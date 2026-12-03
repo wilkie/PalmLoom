@@ -1,0 +1,7 @@
+# What PalmLoom is known to get wrong, by case: retroracle's gaps file.
+#
+# Each entry has its kind, its reason and, where it covers more than one
+# record, how many agree. An entry whose records all agree fails the run,
+# and so does one whose count has changed: the list only shrinks.
+#
+# Nothing is recorded yet, so nothing is excused.

@@ -1,0 +1,123 @@
+# Roadmap
+
+In the order the other Looms' histories suggest: the oracle early, before the
+implementation has habits to unlearn; the CPU held to vectors from the start;
+one machine and one OS until a real program runs, then widen.
+
+Nothing below is done. The repository is a scaffold (`README.md`, "Status").
+
+## Scope
+
+In, and in this order:
+
+| Stage | Reference | Why |
+| --- | --- | --- |
+| First | Palm III, Palm OS 3.0, one and two bits | One machine and one OS until a real program runs |
+| Then | Palm OS 3.3, 2.0 and 1.0 on the same machine | MAME's one driver takes all four by a switch |
+| Then | Palm IIIc, Palm OS 4.0, colour | The large change: colour, new bitmaps, new window structures |
+| Later | Palm OS 4.1, the m500s | Needs a second host for the oracle (`oracle/README.md`, "Hosts") |
+| Last | 68000 programs written for Palm OS 5 | The programs are still 68000 code; the OS under them differs |
+
+Out:
+
+- ARM-native code on Palm OS 5, and Palm OS 6.
+- Recognising Graffiti strokes (`ARCHITECTURE.md`, "Events and input").
+- What one maker added: Handspring's Springboard, Sony's high resolution and
+  jog dial, the Palm VII's radio.
+- The desktop's side of HotSync: conduits, Palm Desktop.
+- Emulating the hardware.
+
+## Phase 0 -- the oracle runs once
+
+`rectops` recorded on a Palm III's ROM and Palm OS 3.0 under MAME, three
+times with the same bytes. Getting there settles the three things nothing
+else can start without:
+
+- **A probe gets onto the device**, by injection at idle, and a `launch`
+  probe shows that a program so launched finds what one launched by a tap on
+  its icon finds (`oracle/README.md`, "Getting a probe onto the device").
+- **Records come out** through the UART's register, and the end of a run
+  stops the host.
+- **A run is the same each time** from the save state.
+
+Then `trapsurv` and `lowmem`: the survey of the trap table, which `KEPT` is
+held to, and low memory as an application finds it. And the probe toolchain
+chosen and pinned.
+
+Built on retroracle, as its first consumer (`oracle/README.md`).
+
+## Phase 1 -- the 68000, held to vectors
+
+The core shared with MacLoom and AmiLoom, passing its vectors in this
+workspace. Nothing new is expected: the DragonBall's core is a 68000's.
+
+## Phase 2 -- a probe replays
+
+`rectops`' own binary runs on PalmLoom and every record agrees, or each that
+does not is a named gap. The smallest engine that does it:
+
+- the launch: `code` 1, the globals from `code` 0 and `data` 0, `PilotMain`;
+- the trap table in guest memory, the stubs and the dispatcher;
+- as little of the Memory Manager as the probe's start-up code needs;
+- the rectangle traps;
+- the UART's register, taking the records;
+- the conformance test: every recording a trial, the gaps, the report.
+
+## Phase 3 -- memory and data
+
+`memory`, `strings`, `features`, `time`, `float` and `datamgr` replay. The
+heaps are the real layout. A database made by the same calls on the
+reference and on PalmLoom is the same file, but for its dates.
+
+## Phase 4 -- pixels
+
+`drawing` and `text` replay bit for bit, at one bit and at two: rectangles,
+lines, patterns, copies and their modes, the fonts' metrics and glyphs, word
+wrap.
+
+## Phase 5 -- forms and events
+
+`forms`, `events`, `fields`, `menus`, `lists`, `tables` and `alerts` replay:
+every screen, and every order of events. The system's own dialogs.
+
+## Phase 6 -- the first real program
+
+**Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
+Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,
+fields, lists, menus and the Data Manager. Then a memo written, and
+`MemoDB.pdb` the same as the real device's.
+
+## Phase 7 -- in a page
+
+The WebAssembly build; the mirror and the text map for screen readers; the
+free asset bundle, so that PalmLoom runs with no ROM. A phone runs it.
+
+## Phase 8 -- widen
+
+Palm OS 3.3, 2.0 and 1.0; the IIIc's colour; shared libraries; hacks; sound;
+4.1 on a second host; Palm OS 5's 68000 programs. The corpus's survey, run
+from phase 6 on, decides the order.
+
+## Risks
+
+| Risk | Why it matters | What retires it |
+| --- | --- | --- |
+| Injection changes what a program finds | Every recording would carry the difference | The `launch` comparison, in phase 0 |
+| MAME's Palm III is wrong somewhere | The reference is an emulator of the hardware | The same probes on two drivers where their ROMs overlap; a real device where one is to hand |
+| ROMs cannot be handed out | Nobody can use the oracle without their own | The free bundle; committed recordings; a replay that needs no ROM for most cases |
+| Structures differ between versions | A program built for one misreads another | One configuration until phase 8; a page per layout per version |
+| Programs touch the hardware | Each needs a register modelled | Unmodelled accesses logged; the corpus ranks them |
+| No unpatched host for 4.1 | The m500s were the commonest late devices | Establish whether Mu qualifies; otherwise 4.0 on the IIIc is the ceiling |
+| The OS's own controls must be drawn | More to write than MacLoom, which ran the System's | Begin at one-bit 3.0; whole-screen probes of every control's states |
+| The save state takes the host's time | MAME sets the clock from the host | The clock pinned; what cannot be pinned masked, by the probe |
+
+## Open decisions
+
+| Decision | Proposal | Why |
+| --- | --- | --- |
+| The reference OS | 3.0 on the Palm III | What the device shipped with, one bit by default, and one driver reaches three other versions |
+| The 68000 core | One crate shared with MacLoom and AmiLoom | A third copy would drift; all three want the same vectors and baseline |
+| The probe toolchain | prc-tools 2.3 (GCC for Palm OS) as patched for current systems, PilRC, and Palm's SDK headers, in a pinned container | Real Palm applications with the real start-up code. The other way, a plain 68000 compiler and a `.prc` writer of our own, needs no SDK and adds a writer the oracle then rests on |
+| How records leave | The UART's register; a block of memory, as MacLoom's, if that disturbs the OS | Nothing of the OS under test is in the way, and it says when a run is done |
+| The oracle's tooling | retroracle, from the first recording | Nothing to convert later |
+| Licence | As WinLoom's: AGPL-3.0-or-later for the code, CC BY-SA for `kb/` | To confirm |

@@ -1,0 +1,384 @@
+{
+  "about": "The Palm ROM dumps MAME's working drivers accept, by size and hash: written by scripts/oracle/mame-roms.mjs, never by hand. Nothing of Palm's is here.",
+  "mame": "0.264 (unknown)",
+  "drivers": {
+    "pilot1k": {
+      "description": "Pilot 1000",
+      "cpu": "MC68328 DragonBall Processor",
+      "status": "good",
+      "savestate": "supported",
+      "ram": [
+        131072,
+        524288,
+        1048576,
+        2097152,
+        4194304,
+        8388608
+      ],
+      "defaultRam": 131072
+    },
+    "pilot5k": {
+      "description": "Pilot 5000",
+      "cpu": "MC68328 DragonBall Processor",
+      "status": "good",
+      "savestate": "supported",
+      "ram": [
+        524288,
+        1048576,
+        2097152,
+        4194304,
+        8388608
+      ],
+      "defaultRam": 524288
+    },
+    "palmpers": {
+      "description": "Palm Pilot Personal",
+      "cpu": "MC68328 DragonBall Processor",
+      "status": "good",
+      "savestate": "supported",
+      "ram": [
+        524288,
+        1048576,
+        2097152,
+        4194304,
+        8388608
+      ],
+      "defaultRam": 524288
+    },
+    "palmpro": {
+      "description": "Palm Pilot Pro",
+      "cpu": "MC68328 DragonBall Processor",
+      "status": "good",
+      "savestate": "supported",
+      "ram": [
+        1048576,
+        2097152,
+        4194304,
+        8388608
+      ],
+      "defaultRam": 1048576
+    },
+    "palmiii": {
+      "description": "Palm III",
+      "cpu": "MC68328 DragonBall Processor",
+      "status": "good",
+      "savestate": "supported",
+      "ram": [
+        2097152,
+        4194304,
+        8388608
+      ],
+      "defaultRam": 2097152
+    },
+    "palmiiic": {
+      "description": "Palm IIIc",
+      "cpu": "MC68EZ328 DragonBall-EZ Processor",
+      "status": "good",
+      "savestate": "supported",
+      "ram": [
+        8388608
+      ],
+      "defaultRam": 8388608
+    },
+    "palmm100": {
+      "description": "Palm m100",
+      "cpu": "MC68EZ328 DragonBall-EZ Processor",
+      "status": "imperfect",
+      "savestate": "supported",
+      "ram": [
+        2097152
+      ],
+      "defaultRam": 2097152
+    }
+  },
+  "roms": [
+    {
+      "name": "palmiiic350-ch.rom",
+      "bios": "3.5c",
+      "os": "3.5",
+      "language": "zh",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "a9779f3a",
+      "sha1": "1541102cd5234665233072afe8f0e052134a5334",
+      "drivers": [
+        "palmiiic"
+      ]
+    },
+    {
+      "name": "palmiiic350-en-beta.rom",
+      "bios": "3.5eb",
+      "os": "3.5",
+      "language": "en",
+      "debug": false,
+      "beta": true,
+      "variant": "b",
+      "size": 2097152,
+      "crc32": "d58521a4",
+      "sha1": "508742ea1e078737666abd4283cf5e6985401c9e",
+      "drivers": [
+        "palmiiic"
+      ]
+    },
+    {
+      "name": "palmiiic40-en.rom",
+      "bios": "4.0e",
+      "os": "4.0",
+      "language": "en",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "6b2a5ad2",
+      "sha1": "54321dcaedcc80de57a819cfd599d8d1b2e26eeb",
+      "drivers": [
+        "palmiiic"
+      ]
+    },
+    {
+      "name": "palmis20-en-pro-dbg.rom",
+      "bios": "2.0eprod",
+      "os": "2.0",
+      "language": "en",
+      "debug": true,
+      "beta": false,
+      "variant": "pro",
+      "size": 1048576,
+      "crc32": "0d1d3a3b",
+      "sha1": "f18a80baa306d4d46b490589ee9a2a5091f6081c",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmm100-351-en.rom",
+      "bios": "3.51e",
+      "os": "3.51",
+      "language": "en",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "ae8dda60",
+      "sha1": "c46248d6f05cb2f4337985610cedfbdc12ac47cf",
+      "drivers": [
+        "palmm100"
+      ]
+    },
+    {
+      "name": "palmos10-en.rom",
+      "bios": "1.0e",
+      "os": "1.0",
+      "language": "en",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 524288,
+      "crc32": "82030062",
+      "sha1": "00d85c6a0588133cc4651555e9605a61fc1901fc",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos20-en-pers.rom",
+      "bios": "2.0eper",
+      "os": "2.0",
+      "language": "en",
+      "debug": false,
+      "beta": false,
+      "variant": "per",
+      "size": 1048576,
+      "crc32": "40ea8baa",
+      "sha1": "8e26e213de42da1317c375fb1f394bb945b9d178",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos20-en-pro.rom",
+      "bios": "2.0epro",
+      "os": "2.0",
+      "language": "en",
+      "debug": false,
+      "beta": false,
+      "variant": "pro",
+      "size": 1048576,
+      "crc32": "baa5b36a",
+      "sha1": "535bd9548365d300f85f514f318460443a021476",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos30-de.rom",
+      "bios": "3.0g",
+      "os": "3.0",
+      "language": "de",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "b991d6c3",
+      "sha1": "73e7539517b0d931e9fa99d6f6914ad46fb857b4",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos30-en-dbg.rom",
+      "bios": "3.0ed",
+      "os": "3.0",
+      "language": "en",
+      "debug": true,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "4deda226",
+      "sha1": "1c67d6fee2b6a4acd51cda6ef3490305730357ad",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos30-en.rom",
+      "bios": "3.0e",
+      "os": "3.0",
+      "language": "en",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "6f461f3d",
+      "sha1": "7fbf592b4dc8c222be510f6cfda21d48ebe22413",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos30-fr.rom",
+      "bios": "3.0f",
+      "os": "3.0",
+      "language": "fr",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "a2a9ff6c",
+      "sha1": "7cb119f896017e76e4680510bee96207d9d28e44",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos30-sp.rom",
+      "bios": "3.0s",
+      "os": "3.0",
+      "language": "es",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "63a595be",
+      "sha1": "f6e03a2fedf0cbe6228613f50f8e8717e797877d",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos33-de-iii.rom",
+      "bios": "3.3g",
+      "os": "3.3",
+      "language": "de",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "a5a99c45",
+      "sha1": "209b0154942dab80b56d5e6e68fa20b9eb75f5fe",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos33-en-iii.rom",
+      "bios": "3.3e",
+      "os": "3.3",
+      "language": "en",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "1eae0253",
+      "sha1": "e4626f1d33eca8368284d906b2152dcd28b71bbd",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    },
+    {
+      "name": "palmos33-fr-iii.rom",
+      "bios": "3.3f",
+      "os": "3.3",
+      "language": "fr",
+      "debug": false,
+      "beta": false,
+      "variant": null,
+      "size": 2097152,
+      "crc32": "d7894f5f",
+      "sha1": "c7c90df814d4f97958194e0bc28c595e967a4529",
+      "drivers": [
+        "pilot1k",
+        "pilot5k",
+        "palmpers",
+        "palmpro",
+        "palmiii"
+      ]
+    }
+  ]
+}

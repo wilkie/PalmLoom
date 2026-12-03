@@ -1,0 +1,99 @@
+# PalmLoom
+
+A clean-room, high-level implementation of Palm OS -- versions 1.0 to 4, on
+the 68000-family Palm handhelds -- held to the real thing by measurement. It
+is the sibling of [WinLoom](https://github.com/wilkie/WinLoom),
+[MacLoom](https://github.com/wilkie/MacLoom) and
+[AmiLoom](https://github.com/wilkie/AmiLoom), and it is built on the same
+ideas:
+
+1. **Run the program's own code, answer its calls ourselves.** A 68000 core
+   runs the application's machine code; every system call, each a `TRAP #15`
+   and a selector, is answered by PalmLoom's implementation in Rust
+   (`ARCHITECTURE.md`).
+2. **The real system is the oracle.** Small probe applications call the OS
+   with known inputs and record what comes back, on a real ROM under an
+   emulator of the hardware; the same binaries are replayed on PalmLoom and
+   every record is compared (`oracle/README.md`).
+3. **No regressions.** What PalmLoom is known to get wrong is a list, each
+   entry with its reason and count, that can only shrink.
+4. **Read the ROM where measuring is not enough, and prove the reading.**
+   Tables and subtle rules are read out of the ROM, cited by address, and
+   confirmed by a probe whose records they reproduce.
+5. **Write down what is known, and how.** A knowledge base, a page for every
+   trap, every claim labelled Documented, Measured, Read out, Inferred or
+   Refused (`KNOWLEDGE_BASE_SPEC.md`).
+6. **Try it on real programs.** A corpus of Palm software, fetched from where
+   it is published, surveyed on PalmLoom and on the real ROM
+   (`corpus/README.md`).
+
+The goals are the other Looms': compatibility with the programs of the day,
+preservation quality, accessibility (a screen reader is given the form, its
+controls and its text, not the pixels), and running in a browser. Palm adds
+one: **a phone is the right size for it.** A 160 by 160 touch screen with a
+few buttons is the one computer of its day a modern phone can stand in for
+without compromise.
+
+## Status
+
+A scaffold. Nothing of Palm OS is implemented, and nothing has been recorded.
+What exists:
+
+- this design, parallel to the other Looms' documents: `ARCHITECTURE.md`,
+  `oracle/README.md`, `KNOWLEDGE_BASE_SPEC.md`, `kb/README.md`,
+  `corpus/README.md`, and the plan in `ROADMAP.md`;
+- a Rust workspace with the first boundaries in place: a reader of `.prc` and
+  `.pdb` files (`crates/palmloom-pdb`), big-endian memory
+  (`crates/palmloom-machine`), and how a selector decodes, with a `KEPT`
+  table that is empty until something is measured (`crates/palmloom-os`);
+- the table of Palm ROM dumps MAME's working drivers accept
+  (`oracle/media/roms.json`, written from MAME itself), and
+  `scripts/oracle/check-roms.mjs`, which says which of a person's own ROMs are
+  which and what configurations they make possible;
+- the probe harness (`oracle/probes/probe.h`) and the first probe,
+  `rectops`, the counterpart of WinLoom's and MacLoom's. **Written, not yet
+  built or run**: the toolchain is not chosen (`ROADMAP.md`, "Open
+  decisions").
+
+What does not exist: the 68000 core (to be shared with MacLoom and AmiLoom,
+not copied a third time), the oracle's pipeline, any recording, the engine.
+
+Everything this repository says of Palm OS's insides is from its
+documentation, and is marked so. It becomes Measured one probe at a time.
+
+## Development
+
+Rust 1.95 (`rust-toolchain.toml`), Node 22.12 or newer, pnpm.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm check` | Clippy with warnings refused, every Rust test, every script test |
+| `pnpm test:rust` | `cargo test --workspace` |
+| `pnpm test:scripts` | The oracle scripts' own tests; they need no ROM and no emulator |
+| `pnpm oracle:roms` | Which ROMs are in `oracle/roms/`, and which configurations are ready |
+| `pnpm oracle:roms:table` | Writes `oracle/media/roms.json` again from the MAME installed |
+| `retroracle media` | The same question asked of `oracle/oracle.toml` by retroracle: what media is to hand |
+
+## The oracle, and retroracle
+
+PalmLoom's oracle is to be the first built on retroracle (`../retroracle`,
+a repository beside this one), the oracle tooling the Looms share: media pinned and fetched, the reference installed, the emulator run,
+and what it answers captured, in one form across the projects. PalmLoom has
+no recordings to convert, so it takes retroracle's formats from its first
+(`oracle/README.md`). WinLoom is to follow.
+
+## PalmLoom and MacLoom, side by side
+
+| MacLoom | PalmLoom |
+| --- | --- |
+| 68000 core | The same core, shared |
+| An A-line word, `$A8AA`, is a call | `TRAP #15` and a selector word, `$A0xx`, is a call |
+| Three conventions: Pascal, registers, selectors | One: C's, arguments on the stack |
+| Applications are resource forks: `CODE`, `DLOG`, `MENU` | Applications are resource databases: `code`, `tFRM`, `MBAR` |
+| Files with two forks, on HFS volumes | Databases in the storage heap; no file system |
+| The System's own `WDEF`s and `CDEF`s run as guest code | The OS draws its own controls; PalmLoom draws them, held to whole screens |
+| Mouse and keyboard | A pen, a few buttons, and text that came from handwriting |
+| Mac Plus ROM and System 6.0.8 under MAME | Palm III ROM, Palm OS 3.0, under MAME |
+| Probes built by Retro68 | Probes built by GCC for Palm OS (to settle) |
+| Records out through low memory | Records out through the UART's register |
+| The probe booted from a floppy | The probe injected at idle, through the OS's own calls |

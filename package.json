@@ -1,0 +1,17 @@
+{
+  "name": "palmloom",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test:scripts": "node --test scripts/oracle/*.test.mjs",
+    "test:rust": "cargo test --workspace",
+    "oracle:roms": "node scripts/oracle/check-roms.mjs",
+    "oracle:roms:table": "node scripts/oracle/mame-roms.mjs",
+    "check": "cargo clippy -q --workspace --all-targets -- -D warnings && cargo test -q --workspace && pnpm -s test:scripts"
+  }
+}
