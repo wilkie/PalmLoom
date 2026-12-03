@@ -53,7 +53,8 @@ What exists:
 - the probe harness (`oracle/probes/probe.h`) and the first probe,
   `rectops`, the counterpart of WinLoom's and MacLoom's. **Built, not yet
   run**: `retroracle build` makes `rectops.prc` in a pinned container
-  (`oracle/toolchain`), the same bytes each time. Running it wants a ROM.
+  (`oracle/toolchain`), the same bytes each time. The reference's ROMs are fetched and MAME boots
+  them; no probe has run on one yet.
 
 What does not exist: the 68000 core (to be shared with MacLoom and AmiLoom,
 not copied a third time), the run of a probe on a ROM, any recording, the
@@ -75,7 +76,7 @@ Rust 1.95 (`rust-toolchain.toml`), Node 22.12 or newer, pnpm.
 | `pnpm oracle:roms:table` | Writes `oracle/media/roms.json` again from the MAME installed |
 | `pnpm oracle:build` | Builds the probes to `.prc`s, in the toolchain's container (Docker) |
 | `pnpm retroracle <command>` | retroracle, built from the repository beside this one: `status`, `record`, `cases` |
-| `retroracle media` | The same question asked of `oracle/oracle.toml` by retroracle: what media is to hand |
+| `pnpm retroracle media --fetch` | Fetches the reference's ROMs into `oracle/.cache`, each held to its hash |
 
 ## The oracle, and retroracle
 

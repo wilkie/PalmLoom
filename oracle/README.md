@@ -4,9 +4,9 @@ PalmLoom's answers are held to a real Palm ROM's, so that the expected
 answers come from the real thing, not from another implementation that might
 share our misconceptions.
 
-**None of this runs yet.** This is the design, and what is already known of
-the ground it stands on. What was checked on a real installation of MAME says
-so; the rest is the plan.
+**No probe has run yet.** The ROMs are fetched, MAME boots them, and the
+probes build; the rest is the design. What was checked on a real
+installation of MAME says so.
 
 The oracle is to be built on **retroracle**, the tooling the Looms' oracles
 share, and PalmLoom is its first consumer. The words here are retroracle's:
@@ -60,16 +60,25 @@ where MAME is wrong, PalmLoom is wrong with it.
 
 ## ROMs
 
-A Palm ROM is the person's own, from their own device. They go in
-`oracle/roms/`, under any name, and are never committed.
+A Palm ROM is Palm's, and is never committed. The reference's two are
+fetched, by `oracle.toml`, from the Internet Archive's copy of MAME 0.221's
+ROM set, into `oracle/.cache`, and held to a SHA-256:
 
 ```shell
-pnpm oracle:roms
+pnpm retroracle media --fetch
 ```
 
-`scripts/oracle/check-roms.mjs` tells each apart by its size and SHA-1
-against `oracle/media/roms.json`, and says which configurations are ready. A
-file that is none of the known dumps is named and not used.
+They are the dumps MAME's Palm drivers list as `palmos30-en.rom` and
+`palmos30-en-dbg.rom`: each one's SHA-1 was checked against
+`oracle/media/roms.json` when its SHA-256 was pinned. **MAME 0.264 boots the
+Palm III from the first**, with no window, to Palm OS's first screen: "Tap
+center of target".
+
+A person's own dumps, of these or of other versions, go in `oracle/roms/`
+under any name. `pnpm oracle:roms` (`scripts/oracle/check-roms.mjs`) tells
+each apart by its size and SHA-1 against `oracle/media/roms.json`, and says
+which configurations it would make ready. A file that is none of the known
+dumps is named and not used.
 
 `oracle/media/roms.json` is written by `scripts/oracle/mame-roms.mjs` from
 MAME's own list -- names, sizes, CRC-32s and SHA-1s, nothing of Palm's -- and
@@ -79,7 +88,8 @@ what MAME changed.
 ## oracle.toml
 
 `oracle/oracle.toml` is what retroracle reads: the media (MAME by its
-version, each ROM by its size and SHA-1), the host, and the configurations.
+version, each ROM by where it is fetched from and its SHA-256), the host,
+the cases and the configurations.
 So far it holds the reference and its debug ROM; the others join it as they
 are taken up.
 

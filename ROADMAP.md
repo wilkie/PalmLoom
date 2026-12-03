@@ -106,7 +106,7 @@ from phase 6 on, decides the order.
 | --- | --- | --- |
 | Injection changes what a program finds | Every recording would carry the difference | The `launch` comparison, in phase 0 |
 | MAME's Palm III is wrong somewhere | The reference is an emulator of the hardware | The same probes on two drivers where their ROMs overlap; a real device where one is to hand |
-| ROMs cannot be handed out | Nobody can use the oracle without their own | The free bundle; committed recordings; a replay that needs no ROM for most cases |
+| ROMs cannot be handed out | The oracle fetches the reference's from the Internet Archive, which may not keep them; nothing built here may carry one | Each is held to its hash, so another copy serves; the free bundle; committed recordings; a replay that needs no ROM for most cases |
 | Structures differ between versions | A program built for one misreads another | One configuration until phase 8; a page per layout per version |
 | Programs touch the hardware | Each needs a register modelled | Unmodelled accesses logged; the corpus ranks them |
 | No unpatched host for 4.1 | The m500s were the commonest late devices | Establish whether Mu qualifies; otherwise 4.0 on the IIIc is the ceiling |
