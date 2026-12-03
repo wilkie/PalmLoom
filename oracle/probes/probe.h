@@ -1,9 +1,9 @@
 /*
  * Shared machinery for oracle probes.
  *
- * NOT YET BUILT OR RUN. Written from Palm OS's documentation, before the
- * toolchain was chosen (oracle/README.md, "The toolchain"); the first build
- * is its first test.
+ * BUILT, AND NOT YET RUN. Written from Palm OS's documentation; it compiles
+ * with the toolchain (oracle/README.md, "The toolchain"), and its first run
+ * on a ROM is its first test.
  *
  * A probe is a real Palm application that calls part of the OS with known
  * inputs and writes down what came back. The same binary runs twice: once on
@@ -38,10 +38,13 @@
  * the MC68EZ328's manuals place it. */
 #define PROBE_UTX ((volatile UInt8 *)0xFFFFF907L)
 
+/* A probe uses what it needs of this; the rest is not a mistake. */
+#define PROBE_UNUSED __attribute__((unused))
+
 /* Scratch space for building the two variable fields of a record. The
  * result is in the probe's heap (probeOpen): a drawing's bitmap in hex
  * outgrows what a probe's globals should hold. */
-static Char probeArgs[256];
+static Char probeArgs[256] PROBE_UNUSED;
 #define PROBE_RESULT 16384L
 static Char *probeResult = 0;
 
@@ -89,14 +92,14 @@ static void probe(const Char *function, const Char *args, const Char *result)
 }
 
 /* A note: the records after it are of this section. */
-static void probeNote(const Char *text)
+PROBE_UNUSED static void probeNote(const Char *text)
 {
     probe("#", "", text);
 }
 
 /* A number in decimal, with no library behind it: one less thing between
  * the probe and what it measures. Answers where the text ends. */
-static Char *probeNumber(Char *out, Int32 value)
+PROBE_UNUSED static Char *probeNumber(Char *out, Int32 value)
 {
     Char digits[12];
     Int16 count = 0;
@@ -115,7 +118,7 @@ static Char *probeNumber(Char *out, Int32 value)
 }
 
 /* `count` bytes in hex, two digits each. Answers where the text ends. */
-static Char *probeHex(Char *out, const UInt8 *bytes, UInt16 count)
+PROBE_UNUSED static Char *probeHex(Char *out, const UInt8 *bytes, UInt16 count)
 {
     static const Char digits[] = "0123456789ABCDEF";
 

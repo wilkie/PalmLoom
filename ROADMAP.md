@@ -41,8 +41,10 @@ else can start without:
 - **A run is the same each time** from the save state.
 
 Then `trapsurv` and `lowmem`: the survey of the trap table, which `KEPT` is
-held to, and low memory as an application finds it. And the probe toolchain
-chosen and pinned.
+held to, and low memory as an application finds it.
+
+The probe toolchain is chosen and pinned (`oracle/toolchain`), and `rectops`
+builds with it, to the same bytes each time.
 
 Built on retroracle, as its first consumer (`oracle/README.md`).
 
@@ -117,7 +119,6 @@ from phase 6 on, decides the order.
 | --- | --- | --- |
 | The reference OS | 3.0 on the Palm III | What the device shipped with, one bit by default, and one driver reaches three other versions |
 | The 68000 core | One crate shared with MacLoom and AmiLoom | A third copy would drift; all three want the same vectors and baseline |
-| The probe toolchain | prc-tools 2.3 (GCC for Palm OS) as patched for current systems, PilRC, and Palm's SDK headers, in a pinned container | Real Palm applications with the real start-up code. The other way, a plain 68000 compiler and a `.prc` writer of our own, needs no SDK and adds a writer the oracle then rests on |
 | How records leave | The UART's register; a block of memory, as MacLoom's, if that disturbs the OS | Nothing of the OS under test is in the way, and it says when a run is done |
 | The oracle's tooling | retroracle, from the first recording | Nothing to convert later |
 | Licence | As WinLoom's: AGPL-3.0-or-later for the code, CC BY-SA for `kb/` | To confirm |

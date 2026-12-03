@@ -134,7 +134,8 @@ function <TAB> arguments <TAB> result <LF>
 with `\\`, `\t`, `\r` and `\n` escaped, a function of `#` a note, and the
 last line the end marker, `#end <TAB> <TAB> ok`.
 
-`probe.h` and `rectops.c` are written and **have not been built or run**.
+`probe.h` and `rectops.c` are **built, and have not been run**: what they
+say of the UART is still to measure.
 
 ### Records through the UART
 
@@ -241,11 +242,32 @@ retroracle's, from the first recording:
 
 ## The toolchain
 
-To settle (`ROADMAP.md`, "Open decisions"). The proposal is prc-tools 2.3,
-GCC for Palm OS, as patched to build on current systems, with PilRC for
-resources and Palm's SDK for headers, pinned and run in a container as
-MacLoom runs Retro68.
+prc-tools 2.3 -- GCC 2.95 for Palm OS, with the real start-up code -- as
+prc-tools-remix patches it to build on current systems, and Palm's SDK 3.5
+for headers. Both are in a container, `oracle/toolchain/Dockerfile`, where
+everything is pinned: the base image by its digest, the toolchain's package
+by its SHA-256, the SDK by its commit.
+
+```shell
+pnpm oracle:build           # retroracle build: every probe to its .prc
+```
+
+`toolchain/build-probe.sh` builds one probe, and retroracle runs it for each
+case (`oracle.toml`, `[cases]`). The image is built the first time, which
+fetches about 30 MB of SDKs.
+
+- **The same source gives the same bytes.** `build-prc` dates a database
+  with the time it was made, so the two dates in its header are set to a
+  constant after it. A recording holds its probe's hash, so a probe that
+  builds differently is found before it is replayed (`retroracle status`).
+- Every probe is the same application to the device: type `appl`, creator
+  `PLpb`, named for its case.
+- PilRC, for resources, is not in the image yet: no probe has a form.
 
 The SDK's headers are Palm's. They are fetched and pinned, never committed,
 as AmiLoom treats the NDK; they say what the public interface is, and are
 Documented in the knowledge base's sense.
+
+`cargo run -q -p palmloom-pdb --example describe -- FILE` says what is in a
+`.prc`, by PalmLoom's own reader: `rectops.prc` is `code` 0 and 1, `data` 0
+and `pref` 0, as a Palm application is.

@@ -51,12 +51,13 @@ What exists:
   `scripts/oracle/check-roms.mjs`, which says which of a person's own ROMs are
   which and what configurations they make possible;
 - the probe harness (`oracle/probes/probe.h`) and the first probe,
-  `rectops`, the counterpart of WinLoom's and MacLoom's. **Written, not yet
-  built or run**: the toolchain is not chosen (`ROADMAP.md`, "Open
-  decisions").
+  `rectops`, the counterpart of WinLoom's and MacLoom's. **Built, not yet
+  run**: `retroracle build` makes `rectops.prc` in a pinned container
+  (`oracle/toolchain`), the same bytes each time. Running it wants a ROM.
 
 What does not exist: the 68000 core (to be shared with MacLoom and AmiLoom,
-not copied a third time), the oracle's pipeline, any recording, the engine.
+not copied a third time), the run of a probe on a ROM, any recording, the
+engine.
 
 Everything this repository says of Palm OS's insides is from its
 documentation, and is marked so. It becomes Measured one probe at a time.
@@ -72,6 +73,8 @@ Rust 1.95 (`rust-toolchain.toml`), Node 22.12 or newer, pnpm.
 | `pnpm test:scripts` | The oracle scripts' own tests; they need no ROM and no emulator |
 | `pnpm oracle:roms` | Which ROMs are in `oracle/roms/`, and which configurations are ready |
 | `pnpm oracle:roms:table` | Writes `oracle/media/roms.json` again from the MAME installed |
+| `pnpm oracle:build` | Builds the probes to `.prc`s, in the toolchain's container (Docker) |
+| `pnpm retroracle <command>` | retroracle, built from the repository beside this one: `status`, `record`, `cases` |
 | `retroracle media` | The same question asked of `oracle/oracle.toml` by retroracle: what media is to hand |
 
 ## The oracle, and retroracle

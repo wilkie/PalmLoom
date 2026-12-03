@@ -12,6 +12,8 @@
     "test:rust": "cargo test --workspace",
     "oracle:roms": "node scripts/oracle/check-roms.mjs",
     "oracle:roms:table": "node scripts/oracle/mame-roms.mjs",
+    "retroracle": "cargo run -q --manifest-path ../retroracle/Cargo.toml -p retroracle-cli --",
+    "oracle:build": "pnpm -s retroracle build",
     "check": "cargo clippy -q --workspace --all-targets -- -D warnings && cargo test -q --workspace && pnpm -s test:scripts"
   }
 }
