@@ -1,0 +1,262 @@
+//! Alerts: a `Talt` resource shown as a modal dialog that waits inside the
+//! call for a button to be tapped [measured: case:alerts].
+//!
+//! Its icons are bitmaps in the ROM, read from a person's own when PalmLoom
+//! runs, as the fonts' glyphs are: what they look like is never here.
+
+use super::font::{self, Ink};
+use super::window::Mode;
+use super::{Answer, Engine, fault};
+use crate::fonts::HEADER;
+
+/// `dialogFrame`: corners of three, two wide.
+const DIALOG_FRAME: u16 = 0x0302;
+/// A button's frame.
+const ROUND_FRAME: u16 = 0x0401;
+const BOLD: u8 = 1;
+const STANDARD: u8 = 0;
+/// The first alert icon's resource ID; one an alert type, from
+/// information to error.
+const FIRST_ICON: u16 = 10004;
+const ICONS: u16 = 4;
+
+// The layout, in the alert's window [measured: case:alerts]. It is as wide
+// as the screen but for its frame, and stands on the screen's bottom.
+const LEFT: i32 = 2;
+const WIDTH: i32 = 156;
+const ICON_AT: (i32, i32) = (8, 19);
+const MESSAGE_AT: (i32, i32) = (32, 19);
+/// The message's lines wrap at this: somewhere from 121 to 123, by the
+/// one message that wraps [measured: case:alerts#error].
+const MESSAGE_WIDTH: i32 = 121;
+/// The message is never less high than this, a short one under the icon.
+const MESSAGE_LEAST: i32 = 22;
+const BUTTON_WIDTH: i32 = 36;
+const BUTTON_HEIGHT: i32 = 13;
+/// From one button's left to the next one's.
+const BUTTON_STEP: i32 = 42;
+const BUTTON_LEFT: i32 = 5;
+/// Below the message, to the buttons; below them, to the window's bottom.
+const ABOVE_BUTTONS: i32 = 9;
+const BELOW_BUTTONS: i32 = 5;
+
+/// The alert icons from a ROM: None where they are not all there. The
+/// resource directory's entries for them give their places as local IDs;
+/// the standard font's entry, `NFNT` 9000, and where its header is found
+/// by its metrics give how local IDs become places in the ROM's image.
+pub fn icons_in(rom: &[u8]) -> Option<Vec<Vec<u8>>> {
+    let key: Vec<u8> = HEADER[0]
+        .iter()
+        .flat_map(|field| field.to_be_bytes())
+        .collect();
+    let font_at = once(rom, &key)?;
+    let entry = once(rom, b"NFNT\x23\x28")?;
+    let base = u32::from_be_bytes(rom.get(entry + 6..entry + 10)?.try_into().ok()?)
+        .checked_sub(u32::try_from(font_at).ok()?)?;
+    (FIRST_ICON..FIRST_ICON + ICONS)
+        .map(|id| {
+            let mut entry = *b"Tbmp\0\0";
+            entry[4..].copy_from_slice(&id.to_be_bytes());
+            rom.windows(entry.len())
+                .enumerate()
+                .filter(|(_, window)| *window == entry.as_slice())
+                .find_map(|(at, _)| {
+                    let local = u32::from_be_bytes(rom.get(at + 6..at + 10)?.try_into().ok()?);
+                    bitmap(rom, local.checked_sub(base)? as usize)
+                })
+        })
+        .collect()
+}
+
+fn once(rom: &[u8], key: &[u8]) -> Option<usize> {
+    let mut found = rom
+        .windows(key.len())
+        .enumerate()
+        .filter(|(_, window)| *window == key);
+    let (at, _) = found.next()?;
+    found.next().is_none().then_some(at)
+}
+
+/// An uncompressed bitmap of one bit, small enough to be an icon, at a
+/// place: its header and rows.
+fn bitmap(rom: &[u8], at: usize) -> Option<Vec<u8>> {
+    let field = |index: usize| -> Option<usize> {
+        Some(usize::from(u16::from_be_bytes(
+            rom.get(at + index * 2..at + index * 2 + 2)?
+                .try_into()
+                .ok()?,
+        )))
+    };
+    let (width, height, row_bytes, flags) = (field(0)?, field(1)?, field(2)?, field(3)?);
+    if !(1..=32).contains(&width) || !(1..=32).contains(&height) || flags != 0 {
+        return None;
+    }
+    if row_bytes * 8 < width || row_bytes > 4 {
+        return None;
+    }
+    rom.get(at..at + 16 + row_bytes * height)
+        .map(<[u8]>::to_vec)
+}
+
+impl Engine {
+    /// `UInt16 FrmAlert(UInt16 alertId)`: the button tapped, from the left.
+    pub(super) fn frm_alert(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        self.alert(id, [0; 3])
+    }
+
+    /// `UInt16 FrmCustomAlert(UInt16 alertId, const Char *s1, const Char
+    /// *s2, const Char *s3)`: the same, `^1`, `^2` and `^3` in the message
+    /// the strings [measured: case:alerts#warning].
+    pub(super) fn frm_custom_alert(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        let strings = [self.arg32(2)?, self.arg32(6)?, self.arg32(10)?];
+        self.alert(id, strings)
+    }
+
+    /// The alert drawn [measured: case:alerts]: the bits behind saved; a
+    /// window of a dialog's frame, as wide as the screen and on its
+    /// bottom, as high as its message needs; the title on a bar twelve
+    /// rows deep, centered, as a modal form's; the icon of its type; the
+    /// message in the bold font, wrapped; the buttons along the bottom.
+    /// The window active, with no window events, and the pen waited for
+    /// until it goes down on a button; then all put back, and the window
+    /// events saying the pen's point in the alert's window.
+    fn alert(&mut self, id: u16, strings: [u32; 3]) -> Answer {
+        let Some(resource) = self.resource(*b"Talt", id).map(<[u8]>::to_vec) else {
+            return fault(format!("Talt {id}: none"));
+        };
+        let word = |at: usize| {
+            resource
+                .get(at..at + 2)
+                .map(|b| u16::from_be_bytes([b[0], b[1]]))
+        };
+        let (Some(kind), Some(count)) = (word(0), word(4)) else {
+            return fault(format!("Talt {id}: too short"));
+        };
+        let mut texts = resource[8..].split(|&byte| byte == 0).map(<[u8]>::to_vec);
+        let title = texts.next().unwrap_or_default();
+        let mut message = texts.next().unwrap_or_default();
+        let buttons: Vec<Vec<u8>> = texts.take(usize::from(count)).collect();
+        for (index, &string) in strings.iter().enumerate() {
+            let with = if string == 0 {
+                Vec::new()
+            } else {
+                self.string(string)?
+            };
+            message = replace(&message, &[b'^', b'1' + index as u8], &with);
+        }
+        let Some(starts) = font::starts(usize::from(BOLD), &message, MESSAGE_WIDTH) else {
+            return fault("an alert's message that does not wrap");
+        };
+        let (_, line) = Self::measured(BOLD, b"")?;
+        let lines = starts.len() as i32;
+        let height = MESSAGE_AT.1
+            + (lines * line).max(MESSAGE_LEAST)
+            + ABOVE_BUTTONS
+            + BUTTON_HEIGHT
+            + BELOW_BUTTONS;
+        let bounds @ [left, top, width, _] = [LEFT, 160 - LEFT - height, WIDTH, height];
+        let framed = Self::frames_rectangle(DIALOG_FRAME, bounds);
+        let saved = self.save_bits(framed)?;
+        let window = self.new_window(bounds, DIALOG_FRAME)?;
+        self.erase_on_display(bounds)?;
+        self.draw_frame_of(window)?;
+        let was_draw = self.draw;
+        self.draw = window;
+        self.rectangle_in_draw([0, 0, width, 12], 0, Mode::Draw)?;
+        let (wide, _) = Self::measured(BOLD, &title)?;
+        self.draw_text(
+            BOLD,
+            &title,
+            ((width - wide + 1) / 2, 0),
+            Ink::PaintInverted,
+        )?;
+        self.draw_icon(kind, ICON_AT)?;
+        for (index, &start) in starts.iter().enumerate() {
+            let end = starts.get(index + 1).copied().unwrap_or(message.len());
+            let text = &message[start..end];
+            let text = text.strip_suffix(b"\n").unwrap_or(text);
+            let y = MESSAGE_AT.1 + index as i32 * line;
+            self.draw_text(BOLD, text, (MESSAGE_AT.0, y), Ink::Paint)?;
+        }
+        let (_, button_line) = Self::measured(STANDARD, b"")?;
+        let mut places = Vec::new();
+        for (index, label) in buttons.iter().enumerate() {
+            let place @ [x, y, w, h] = [
+                BUTTON_LEFT + index as i32 * BUTTON_STEP,
+                height - BELOW_BUTTONS - BUTTON_HEIGHT,
+                BUTTON_WIDTH,
+                BUTTON_HEIGHT,
+            ];
+            self.rectangle_in_draw(place, 0, Mode::Erase)?;
+            self.frame_in_draw(ROUND_FRAME, place, Mode::Draw)?;
+            let (wide, _) = Self::measured(STANDARD, label)?;
+            let at = (x + (w - wide + 1) / 2, y + (h - button_line) / 2);
+            self.draw_text(STANDARD, label, at, Ink::Paint)?;
+            places.push(place);
+        }
+        let was_active = self.events.active;
+        self.events.active = window;
+        self.pictures_later()?;
+        let (chosen, point) = loop {
+            let (x, y) = self.tap_later()?;
+            let (x, y) = (i32::from(x) - left, i32::from(y) - top);
+            let on = places
+                .iter()
+                .position(|&[l, t, w, h]| (l..l + w).contains(&x) && (t..t + h).contains(&y));
+            if let Some(chosen) = on {
+                break (chosen, (x as i16, y as i16));
+            }
+        };
+        self.set_last_point(point);
+        self.forget_window(window)?;
+        self.restore_bits(saved, (framed[0], framed[1]))?;
+        self.draw = was_draw;
+        self.set_active_window(was_active);
+        self.cpu.registers.d[0] = chosen as u32;
+        Ok(())
+    }
+
+    /// An alert type's icon, painted in the draw window.
+    fn draw_icon(&mut self, kind: u16, (x, y): (i32, i32)) -> Answer {
+        let Some(icon) = self
+            .icons
+            .as_ref()
+            .and_then(|icons| icons.get(usize::from(kind)))
+            .cloned()
+        else {
+            return fault(format!("alert icon {kind}: none in the ROM read"));
+        };
+        let field =
+            |index: usize| i32::from(u16::from_be_bytes([icon[index * 2], icon[index * 2 + 1]]));
+        let (width, height, row_bytes) = (field(0), field(1), field(2));
+        for row in 0..height {
+            for column in 0..width {
+                let byte = icon[(16 + row * row_bytes + column / 8) as usize];
+                let mode = if byte & (0x80 >> (column % 8)) != 0 {
+                    Mode::Draw
+                } else {
+                    Mode::Erase
+                };
+                self.rectangle_in_draw([x + column, y + row, 1, 1], 0, mode)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+fn replace(text: &[u8], what: &[u8], with: &[u8]) -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut at = 0;
+    while at < text.len() {
+        if text[at..].starts_with(what) {
+            out.extend_from_slice(with);
+            at += what.len();
+        } else {
+            out.push(text[at]);
+            at += 1;
+        }
+    }
+    out
+}

@@ -1,0 +1,508 @@
+{
+  "case": "alerts",
+  "caseHash": "sha256:a856ebeba6a53c002c4ed3183ddef73a3e897d14288b3bc163703b9003ffbe32",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1700",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1700",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "9DC23ABC 832 0 0 159 128",
+          "section": "open"
+        },
+        {
+          "args": "information",
+          "function": "picture",
+          "result": "500",
+          "section": "information"
+        },
+        {
+          "args": "tap 12 148 after 1000",
+          "function": "pen",
+          "result": "200",
+          "section": "information"
+        },
+        {
+          "args": "information",
+          "function": "drawn",
+          "result": "9661E963 3956 0 0 159 159",
+          "section": "information"
+        },
+        {
+          "args": "information",
+          "function": "answer",
+          "result": "0",
+          "section": "information"
+        },
+        {
+          "args": "information 0",
+          "function": "event",
+          "result": "6 1 10 57 the form's other",
+          "section": "information"
+        },
+        {
+          "args": "information 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "information"
+        },
+        {
+          "args": "information 1",
+          "function": "event",
+          "result": "5 1 10 57 the form's other",
+          "section": "information"
+        },
+        {
+          "args": "information 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "information"
+        },
+        {
+          "args": "information 2",
+          "function": "event",
+          "result": "2 0 12 147 12 147 12 147",
+          "section": "information"
+        },
+        {
+          "args": "information 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "information"
+        },
+        {
+          "args": "information",
+          "function": "events",
+          "result": "3",
+          "section": "information"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "9DC23ABC 832 0 0 159 128",
+          "section": "information"
+        },
+        {
+          "args": "confirmation",
+          "function": "picture",
+          "result": "500",
+          "section": "confirmation"
+        },
+        {
+          "args": "tap 12 148 after 1000",
+          "function": "pen",
+          "result": "200",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation",
+          "function": "drawn",
+          "result": "26D3AD29 3864 0 0 159 159",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation",
+          "function": "answer",
+          "result": "0",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation 0",
+          "function": "event",
+          "result": "6 1 10 57 the form's other",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation 1",
+          "function": "event",
+          "result": "5 1 10 57 the form's other",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation 2",
+          "function": "event",
+          "result": "2 0 12 147 12 147 12 147",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "confirmation"
+        },
+        {
+          "args": "confirmation",
+          "function": "events",
+          "result": "3",
+          "section": "confirmation"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "9DC23ABC 832 0 0 159 128",
+          "section": "confirmation"
+        },
+        {
+          "args": "warning",
+          "function": "picture",
+          "result": "500",
+          "section": "warning"
+        },
+        {
+          "args": "tap 12 148 after 1000",
+          "function": "pen",
+          "result": "200",
+          "section": "warning"
+        },
+        {
+          "args": "warning",
+          "function": "drawn",
+          "result": "4DF7C423 3957 0 0 159 159",
+          "section": "warning"
+        },
+        {
+          "args": "warning",
+          "function": "answer",
+          "result": "0",
+          "section": "warning"
+        },
+        {
+          "args": "warning 0",
+          "function": "event",
+          "result": "6 1 10 57 the form's other",
+          "section": "warning"
+        },
+        {
+          "args": "warning 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "warning"
+        },
+        {
+          "args": "warning 1",
+          "function": "event",
+          "result": "5 1 10 57 the form's other",
+          "section": "warning"
+        },
+        {
+          "args": "warning 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "warning"
+        },
+        {
+          "args": "warning 2",
+          "function": "event",
+          "result": "2 0 12 147 12 147 12 147",
+          "section": "warning"
+        },
+        {
+          "args": "warning 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "warning"
+        },
+        {
+          "args": "warning",
+          "function": "events",
+          "result": "3",
+          "section": "warning"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "9DC23ABC 832 0 0 159 128",
+          "section": "warning"
+        },
+        {
+          "args": "error",
+          "function": "picture",
+          "result": "500",
+          "section": "error"
+        },
+        {
+          "args": "tap 12 148 after 1000",
+          "function": "pen",
+          "result": "200",
+          "section": "error"
+        },
+        {
+          "args": "error",
+          "function": "drawn",
+          "result": "160D8A9C 5125 0 0 159 159",
+          "section": "error"
+        },
+        {
+          "args": "error",
+          "function": "answer",
+          "result": "0",
+          "section": "error"
+        },
+        {
+          "args": "error 0",
+          "function": "event",
+          "result": "6 1 10 90 the form's other",
+          "section": "error"
+        },
+        {
+          "args": "error 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "error"
+        },
+        {
+          "args": "error 1",
+          "function": "event",
+          "result": "5 1 10 90 the form's other",
+          "section": "error"
+        },
+        {
+          "args": "error 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "error"
+        },
+        {
+          "args": "error 2",
+          "function": "event",
+          "result": "2 0 12 147 12 147 12 147",
+          "section": "error"
+        },
+        {
+          "args": "error 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "error"
+        },
+        {
+          "args": "error",
+          "function": "events",
+          "result": "3",
+          "section": "error"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "9DC23ABC 832 0 0 159 128",
+          "section": "error"
+        },
+        {
+          "args": "second",
+          "function": "picture",
+          "result": "500",
+          "section": "second"
+        },
+        {
+          "args": "tap 66 148 after 1000",
+          "function": "pen",
+          "result": "200",
+          "section": "second"
+        },
+        {
+          "args": "second",
+          "function": "drawn",
+          "result": "26D3AD29 3864 0 0 159 159",
+          "section": "second"
+        },
+        {
+          "args": "second",
+          "function": "answer",
+          "result": "1",
+          "section": "second"
+        },
+        {
+          "args": "second 0",
+          "function": "event",
+          "result": "6 1 64 57 the form's other",
+          "section": "second"
+        },
+        {
+          "args": "second 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "second"
+        },
+        {
+          "args": "second 1",
+          "function": "event",
+          "result": "5 1 64 57 the form's other",
+          "section": "second"
+        },
+        {
+          "args": "second 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "second"
+        },
+        {
+          "args": "second 2",
+          "function": "event",
+          "result": "2 0 66 147 66 147 66 147",
+          "section": "second"
+        },
+        {
+          "args": "second 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "second"
+        },
+        {
+          "args": "second",
+          "function": "events",
+          "result": "3",
+          "section": "second"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "9DC23ABC 832 0 0 159 128",
+          "section": "second"
+        },
+        {
+          "args": "missed",
+          "function": "picture",
+          "result": "500",
+          "section": "missed"
+        },
+        {
+          "args": "tap 80 110 after 1000",
+          "function": "pen",
+          "result": "200",
+          "section": "missed"
+        },
+        {
+          "args": "tap 66 148 after 1500",
+          "function": "pen",
+          "result": "200",
+          "section": "missed"
+        },
+        {
+          "args": "missed",
+          "function": "drawn",
+          "result": "4DF7C423 3957 0 0 159 159",
+          "section": "missed"
+        },
+        {
+          "args": "missed",
+          "function": "answer",
+          "result": "1",
+          "section": "missed"
+        },
+        {
+          "args": "missed 0",
+          "function": "event",
+          "result": "6 1 64 57 the form's other",
+          "section": "missed"
+        },
+        {
+          "args": "missed 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "missed"
+        },
+        {
+          "args": "missed 1",
+          "function": "event",
+          "result": "5 1 64 57 the form's other",
+          "section": "missed"
+        },
+        {
+          "args": "missed 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "missed"
+        },
+        {
+          "args": "missed 2",
+          "function": "event",
+          "result": "2 0 66 147 66 147 66 147",
+          "section": "missed"
+        },
+        {
+          "args": "missed 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "missed"
+        },
+        {
+          "args": "missed",
+          "function": "events",
+          "result": "3",
+          "section": "missed"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "9DC23ABC 832 0 0 159 128",
+          "section": "missed"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

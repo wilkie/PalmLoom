@@ -125,8 +125,10 @@ menu opened by its key, its items chosen with the pen and by command
 strokes, the status those show, one pull-down left for another, and the
 window events of all of it; `popups` replays: a popup trigger's list
 popped up and an item chosen or none, and `LstPopupList`, each pictured
-while it waits inside the call. Not yet: dragging, selecting with the pen,
-repeating buttons, tables, alerts.
+while it waits inside the call; `alerts` replays: each type of alert,
+`FrmAlert` and `FrmCustomAlert`, its icon the ROM's own, and a button
+tapped, after a tap on none or not. Not yet: dragging, selecting with the
+pen, repeating buttons, tables, the help button.
 
 ## Phase 6 -- the first real program
 

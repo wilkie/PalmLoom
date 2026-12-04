@@ -1,0 +1,3 @@
+about = "Alerts: each kind, FrmAlert and FrmCustomAlert, a button tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

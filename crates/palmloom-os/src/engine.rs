@@ -16,6 +16,7 @@ use palmloom_pdb::{Database, Entries, FourCc};
 
 use crate::{collation, traps};
 
+mod alerts;
 mod datamgr;
 mod events;
 mod features;
@@ -120,6 +121,8 @@ pub struct Engine {
     font_headers: u32,
     /// The fonts' glyphs, from a person's ROM, and the underline mode.
     glyphs: Option<Vec<font::Glyphs>>,
+    /// The alert icons, from a person's ROM.
+    icons: Option<Vec<Vec<u8>>>,
     underline: u8,
     /// The display's bits a pixel: one, or two.
     depth: i32,
@@ -167,6 +170,7 @@ impl Engine {
             font: 0,
             font_headers: 0,
             glyphs: None,
+            icons: None,
             underline: 0,
             depth: 1,
             events: events::Events::default(),
@@ -485,6 +489,8 @@ impl Engine {
             0xA198 => self.frm_visible(),
             0xA199 => self.frm_get_object_bounds(),
             0xA19B => self.frm_goto_form(),
+            0xA192 => self.frm_alert(),
+            0xA194 => self.frm_custom_alert(),
             0xA19C => self.frm_popup_form(),
             0xA19E => self.frm_return_to_form(),
             0xA19F => self.frm_set_event_handler(),

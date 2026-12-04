@@ -213,6 +213,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA18A, "FrmGetControlGroupSelection", 6),
     kept_trap(0xA18B, "FrmSetControlGroupSelection", 8),
     kept_trap(0xA190, "FrmGetTitle", 4),
+    kept_trap(0xA192, "FrmAlert", 2),
+    kept_trap(0xA194, "FrmCustomAlert", 14),
     kept_trap(0xA197, "FrmGetFirstForm", 0),
     kept_trap(0xA198, "FrmVisible", 4),
     kept_trap(0xA199, "FrmGetObjectBounds", 10),

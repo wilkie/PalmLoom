@@ -1,0 +1,40 @@
+// The form and alerts the alerts probe works with.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Alerts"
+    LABEL "Under the alert" AUTOID AT (10 120)
+END
+
+ALERT ID 1701
+INFORMATION
+BEGIN
+    TITLE "Note"
+    MESSAGE "Something happened."
+    BUTTONS "OK"
+END
+
+ALERT ID 1702
+CONFIRMATION
+BEGIN
+    TITLE "Sure?"
+    MESSAGE "Delete it?"
+    BUTTONS "Yes" "No"
+END
+
+ALERT ID 1703
+WARNING
+BEGIN
+    TITLE "Careful"
+    MESSAGE "^1 and ^2, not ^3."
+    BUTTONS "OK" "Cancel"
+END
+
+ALERT ID 1704
+ERROR
+BEGIN
+    TITLE "Oops"
+    MESSAGE "This message is long enough that it has to be wrapped onto more than one line of the alert."
+    BUTTONS "OK"
+END
