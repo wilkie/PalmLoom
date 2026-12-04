@@ -32,7 +32,7 @@ pub(super) const GRAY: [u8; 8] = [0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55
 
 /// What drawing does to each pixel it reaches.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Mode {
+pub(super) enum Mode {
     Draw,
     Erase,
     Invert,
@@ -287,7 +287,7 @@ pub(super) struct Window {
     width: i32,
     height: i32,
     /// Its clip, in its own coordinates.
-    clip: Bounds,
+    pub(super) clip: Bounds,
     frame: u16,
     offscreen: bool,
 }
@@ -388,7 +388,7 @@ impl Engine {
             .map_or_else(|| fault(format!("{handle:08X}: no window")), Ok)
     }
 
-    fn drawn_in(&self) -> Result<Window, Stop> {
+    pub(super) fn drawn_in(&self) -> Result<Window, Stop> {
         self.window(self.draw)
     }
 
@@ -425,7 +425,14 @@ impl Engine {
 
     /// A pixel drawn in a window, within a clip. The pattern is the
     /// window's, from its corner (on the display, measured; elsewhere not).
-    fn plot_in(&mut self, window: &Window, clip: Bounds, x: i32, y: i32, mode: Mode) -> Answer {
+    pub(super) fn plot_in(
+        &mut self,
+        window: &Window,
+        clip: Bounds,
+        x: i32,
+        y: i32,
+        mode: Mode,
+    ) -> Answer {
         if x < clip.left || x >= clip.right || y < clip.top || y >= clip.bottom {
             return Ok(());
         }
@@ -452,7 +459,7 @@ impl Engine {
         Ok(())
     }
 
-    fn coord(&self, offset: u32) -> Result<i32, Stop> {
+    pub(super) fn coord(&self, offset: u32) -> Result<i32, Stop> {
         Ok(i32::from(self.arg16(offset)? as i16))
     }
 

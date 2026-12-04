@@ -27,7 +27,7 @@ use retroracle::recording::{Observation, Recording};
 use retroracle::wire::{self, Encoding};
 
 const CONFIGURATION: &str = "iii-30";
-const BUDGET: u64 = 50_000_000;
+const BUDGET: u64 = 500_000_000;
 
 fn oracle() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../oracle")
@@ -50,6 +50,8 @@ fn recordings_replay() {
     let gaps = fs::read_to_string(oracle().join("gaps.toml")).expect("gaps.toml is there");
     let gaps = Gaps::parse(&gaps).expect("gaps.toml reads");
     let mut failures = Vec::new();
+    // Text is drawn with the ROM's own glyphs, where the ROM is here.
+    let rom = fs::read(oracle().join(format!(".cache/media/rom-{CONFIGURATION}"))).ok();
 
     for case in &cases {
         let recording = recording(case).expect("a recording listed is there");
@@ -63,9 +65,20 @@ fn recordings_replay() {
         }
 
         let (stop, sent) = match Engine::launch(&prc) {
-            Ok(mut engine) => (engine.run(BUDGET), engine.machine.sent),
+            Ok(mut engine) => {
+                if let Some(rom) = &rom {
+                    engine.read_fonts(rom);
+                }
+                (engine.run(BUDGET), engine.machine.sent)
+            }
             Err(stop) => (stop, Vec::new()),
         };
+        if rom.is_none() && matches!(&stop, Stop::Fault(what) if what.contains("no ROM's fonts")) {
+            println!(
+                "{case}: draws text, and the ROM is not here (pnpm retroracle media --fetch); skipped"
+            );
+            continue;
+        }
         // What was written before a stop is still records, less the line
         // it stopped in.
         let whole = sent

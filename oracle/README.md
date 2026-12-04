@@ -300,6 +300,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `corners` | A rounded corner is no circle that a formula of the diameter reproduced: the shapes are a table, every diameter from 0 to 40 measured. A frame's outside edge is another table, not the fill's of any diameter. A corner of diameter `d` needs a rectangle `2d - 1` wide, or its rows are not drawn; a rectangle too short for both corners draws the rows between them even past itself, so one pixel with corner 7 is four. A shadow is the same whatever the frame's width, two pixels out; a 3D frame with square corners is its right and bottom sides only |
 | `copy` | A window on the screen says the display's size and bits in its structure, not its own, and its clipping bounds in its own coordinates; one off the screen its own, and flag `0x4000`. A created window is not drawn until `WinDrawWindowFrame`, and deleting it with erasing erases its frame. At one bit `winErase` and `winSwap` change nothing; `winMask` clears where the source is black. `WinScrollRectangle` leaves what it vacates as it was, and says it vacated as much as the distance, even past the rectangle. An enum argument is one byte |
 | `text` | Eight fonts; a character a font has not is as wide as its missing-character glyph, 5 in the standard font. `FntCharsWidth` counts a tab and a newline as wide as their glyphs and `FntLineWidth` takes a tab to the next stop of 20; `FntCharsInWidth` stops at a newline, drops spaces at the end, and says whether all of it fitted. `FntWordWrap` lets spaces run past the width, breaks a word that will not fit on a line of its own wherever it stops fitting, even before its first character, and then `FntGetScrollValues` and `FntWordWrapReverseNLines` do not come back; nor does the latter of an empty string |
+| `glyphs` | The fonts are where their measured headers are, once each, in the ROM, laid out as the Macintosh's `NFNT`. `WinDrawChars` paints the text's rectangle, as wide as `FntCharsWidth` says, and draws the glyphs into it at the pen, ignoring the table's offsets and `kernMax`, moving as wide as each glyph is in the image; nothing past the rectangle is drawn, which cuts the symbol font's last glyph short. `WinEraseChars` and `WinInvertChars` touch the glyphs' pixels alone. Gray and solid underlines are the same: every other pixel of the last row, from the second |
 | `trapsurv` | The table has 842 traps, `A000` to `A349`: 831 in ROM, none in RAM, 11 unimplemented. `SysGetTrapAddress` refuses nothing: past `A349` it answers with what follows the table in memory |
 | `launch` | A program is launched with flags 142 (`0x8E`), no parameter block, no form, no active window, the draw window the display's, an empty event queue. A database made from an image keeps the image's dates |
 
@@ -308,8 +309,12 @@ in the documentation; all of it is what an engine has to do to agree.
 What a font measures is recorded: its header, the width of each character,
 where text wraps. What its glyphs look like is not: they are the ROM's, and a
 recording is committed. PalmLoom reads them from a person's own ROM, held to
-its hash, and a probe that draws text is to record what it drew by hash, not
-as pictures.
+its hash, and a probe that draws text records what it drew by hash, not as
+pictures: `glyphs` records each screen's CRC-32, its black pixels and their
+box. Built with `PROBE_PICTURES` it records the rows too, for finding what
+differs on one's own machine; such a build and its recording are never
+committed. Without the ROM, the conformance test skips a case that draws
+text.
 
 ## Surveys
 

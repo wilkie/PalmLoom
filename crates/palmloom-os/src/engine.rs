@@ -111,6 +111,9 @@ pub struct Engine {
     /// once a program has asked.
     font: u8,
     font_headers: u32,
+    /// The fonts' glyphs, from a person's ROM, and the underline mode.
+    glyphs: Option<Vec<font::Glyphs>>,
+    underline: u8,
     /// The display's bits.
     screen: u32,
     /// The windows, the display's first, and the one drawn in.
@@ -150,6 +153,8 @@ impl Engine {
             screen: 0,
             font: 0,
             font_headers: 0,
+            glyphs: None,
+            underline: 0,
             windows: Vec::new(),
             draw: 0,
             pattern: window::GRAY,
@@ -363,6 +368,11 @@ impl Engine {
             0xA306 => self.flp_em_dispatch(),
             0xA175 | 0xA1AC => self.nought_yet(),
             0xA163 => self.fnt_get_font(),
+            0xA220 => self.win_draw_chars(),
+            0xA221 => self.win_erase_chars(),
+            0xA222 => self.win_invert_chars(),
+            0xA225 => self.win_set_underline_mode(),
+            0xA22A => self.win_draw_inverted_chars(),
             0xA164 => self.fnt_set_font(),
             0xA165 => self.fnt_get_font_ptr(),
             0xA166 => self.fnt_base_line(),

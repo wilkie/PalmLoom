@@ -5,6 +5,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
+use super::window::{self, Mode};
 use super::{Answer, Engine, Stop, fault};
 use crate::fonts::{FONTS, HEADER, WIDTH};
 
@@ -281,5 +282,201 @@ impl Engine {
         };
         self.write16(lines_at, back as u16)?;
         self.write16(position_at, to as u16)
+    }
+}
+
+/// A font's glyphs, from a ROM: its `FontType`, its bit image, its
+/// location table and its offset and width table, as the Macintosh's
+/// `NFNT` lays them out [read out: the ROM, where each font's measured
+/// header is found once].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Glyphs {
+    bytes: Vec<u8>,
+}
+
+impl Glyphs {
+    fn field(&self, index: usize) -> i32 {
+        i32::from(i16::from_be_bytes([
+            self.bytes[index * 2],
+            self.bytes[index * 2 + 1],
+        ]))
+    }
+
+    /// The font whose header this is, in a ROM: None where it is not there
+    /// once.
+    fn find(rom: &[u8], header: &[i16; 13]) -> Option<Self> {
+        let key: Vec<u8> = header
+            .iter()
+            .flat_map(|field| field.to_be_bytes())
+            .collect();
+        let mut found = rom
+            .windows(key.len())
+            .enumerate()
+            .filter(|(_, window)| *window == key.as_slice());
+        let (at, _) = found.next()?;
+        if found.next().is_some() {
+            return None;
+        }
+        let (first, last, ow) = (
+            i32::from(header[1]),
+            i32::from(header[2]),
+            i32::from(header[8]),
+        );
+        let end = 16 + ow as usize * 2 + (last - first + 3) as usize * 2;
+        rom.get(at..at + end).map(|bytes| Self {
+            bytes: bytes.to_vec(),
+        })
+    }
+
+    /// A character's glyph: where it is in the image, how wide it is
+    /// there, and how far the pen moves. A character the font has not is
+    /// its missing-character glyph. The glyph is drawn at the pen: the
+    /// table's offsets and `kernMax` are not used, as the bold font's
+    /// three glyphs of offset 0 against a `kernMax` of -1 show
+    /// [measured: case:glyphs#font 1 from 128, case:glyphs#font 1 from 144].
+    /// The pen moves as wide as the glyph is in the image, not as wide as
+    /// the table says, which `FntCharWidth` answers: the symbol font's
+    /// character 16 is 10 in the one and 8 in the other
+    /// [measured: case:glyphs#font 3 from 16].
+    fn glyph(&self, c: u8) -> (i32, i32, i32) {
+        let (first, last) = (self.field(1), self.field(2));
+        let (height, ow, row_words) = (self.field(7), self.field(8), self.field(12));
+        let missing = last - first + 1;
+        let word = |at: usize| u16::from_be_bytes([self.bytes[at], self.bytes[at + 1]]);
+        let ow_at = |index: i32| 16 + ow as usize * 2 + index as usize * 2;
+        let c = i32::from(c);
+        let mut index = if (first..=last).contains(&c) {
+            c - first
+        } else {
+            missing
+        };
+        if word(ow_at(index)) == 0xFFFF {
+            index = missing;
+        }
+        let locations = 26 + (row_words * 2 * height) as usize;
+        let start = i32::from(word(locations + index as usize * 2));
+        let end = i32::from(word(locations + index as usize * 2 + 2));
+        (start, end - start, end - start)
+    }
+
+    fn bit(&self, column: i32, row: i32) -> bool {
+        let row_bytes = self.field(12) * 2;
+        let at = 26 + (row * row_bytes + column / 8) as usize;
+        self.bytes[at] & (0x80 >> (column % 8)) != 0
+    }
+}
+
+/// Each of the eight fonts' glyphs in a ROM, or None where any is not.
+pub fn glyphs_in(rom: &[u8]) -> Option<Vec<Glyphs>> {
+    HEADER
+        .iter()
+        .map(|header| Glyphs::find(rom, header))
+        .collect()
+}
+
+/// How text is drawn: the cell painted, or the glyph's pixels alone.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Ink {
+    Paint,
+    PaintInverted,
+    Erase,
+    Invert,
+}
+
+impl Engine {
+    /// The fonts' glyphs, read from a person's ROM: text is drawn with
+    /// them, and cannot be drawn without. False where the ROM has not all
+    /// eight fonts measured.
+    pub fn read_fonts(&mut self, rom: &[u8]) -> bool {
+        self.glyphs = glyphs_in(rom);
+        self.glyphs.is_some()
+    }
+
+    /// The text traps: `(const Char *chars, Int16 len, Coord x, Coord y)`.
+    /// The text's rectangle is as wide as `FntCharsWidth` says and as high
+    /// as the font, and nothing is drawn past it, though the glyphs within
+    /// are placed by their own widths [measured: case:glyphs#font 3 from
+    /// 16]. Painting makes it white, or black inverted, and draws the
+    /// glyphs in it; erasing and inverting touch the glyph's pixels alone
+    /// [measured: case:glyphs#modes]. An underline, gray or solid, is
+    /// every other pixel of the rectangle's last row, from its second,
+    /// under painted and erased text
+    /// [measured: case:glyphs#underline]; under inverted text it is not
+    /// measured, and not drawn.
+    fn win_chars(&mut self, ink: Ink) -> Answer {
+        let length = i32::from(self.arg16(4)? as i16).max(0) as u32;
+        let text = self.text(self.arg32(0)?, Some(length))?;
+        let (mut pen, top) = (self.coord(6)?, self.coord(8)?);
+        let Some(glyphs) = self.glyphs.as_ref().map(|all| all[self.font()].clone()) else {
+            return fault("text drawn, and no ROM's fonts to draw it with");
+        };
+        let height = glyphs.field(7);
+        let font = self.font();
+        let wide: i32 = text.iter().map(|&c| width(font, c)).sum();
+        let window = self.drawn_in()?;
+        let clip = window::Bounds {
+            left: window.clip.left.max(pen),
+            top: window.clip.top.max(top),
+            right: window.clip.right.min(pen + wide),
+            bottom: window.clip.bottom.min(top + height),
+        };
+        if matches!(ink, Ink::Paint | Ink::PaintInverted) {
+            let ground = if ink == Ink::Paint {
+                Mode::Erase
+            } else {
+                Mode::Draw
+            };
+            for y in top..top + height {
+                for x in pen..pen + wide {
+                    self.plot_in(&window, clip, x, y, ground)?;
+                }
+            }
+        }
+        let mode = match ink {
+            Ink::Paint => Mode::Draw,
+            Ink::PaintInverted | Ink::Erase => Mode::Erase,
+            Ink::Invert => Mode::Invert,
+        };
+        let left = pen;
+        for &c in &text {
+            let (start, columns, advance) = glyphs.glyph(c);
+            for row in 0..height {
+                for column in 0..columns {
+                    if glyphs.bit(start + column, row) {
+                        self.plot_in(&window, clip, pen + column, top + row, mode)?;
+                    }
+                }
+            }
+            pen += advance;
+        }
+        if self.underline != 0 && ink != Ink::Invert {
+            let y = top + height - 1;
+            for x in (left + 1..left + wide).step_by(2) {
+                self.plot_in(&window, clip, x, y, Mode::Draw)?;
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn win_draw_chars(&mut self) -> Answer {
+        self.win_chars(Ink::Paint)
+    }
+    pub(super) fn win_draw_inverted_chars(&mut self) -> Answer {
+        self.win_chars(Ink::PaintInverted)
+    }
+    pub(super) fn win_erase_chars(&mut self) -> Answer {
+        self.win_chars(Ink::Erase)
+    }
+    pub(super) fn win_invert_chars(&mut self) -> Answer {
+        self.win_chars(Ink::Invert)
+    }
+
+    /// `UnderlineModeType WinSetUnderlineMode(UnderlineModeType mode)`: the
+    /// one before [measured: case:glyphs#underline].
+    pub(super) fn win_set_underline_mode(&mut self) -> Answer {
+        let mode = self.byte_arg(0)?;
+        self.cpu.registers.d[0] = u32::from(self.underline);
+        self.underline = mode;
+        Ok(())
     }
 }

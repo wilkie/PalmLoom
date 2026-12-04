@@ -1,0 +1,2 @@
+about = "Text drawn, recorded by hash: the glyphs are the ROM's"
+configurations = ["iii-30", "iii-30-debug"]
