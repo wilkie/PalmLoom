@@ -1,0 +1,3 @@
+about = "The ROM's Calculator launched, 45 times 6 tapped, and stopped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

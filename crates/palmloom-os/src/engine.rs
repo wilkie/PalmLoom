@@ -545,6 +545,11 @@ impl Engine {
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
             0xA320 => self.font_select(),
+            // `SndPlaySystemSound`: PalmLoom has no sound yet; the
+            // Calculator's key click is heard, not seen.
+            0xA234 => Ok(()),
+            0xA2D1 => self.pref_get_preference(),
+            0xA2F9 => self.loc_get_number_separators(),
             0xA19D => self.frm_update_form(),
             0xA122 => self.evt_get_pen_btn_list(),
             0xA058 => self.dm_archive_record(),

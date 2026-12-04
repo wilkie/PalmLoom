@@ -234,15 +234,25 @@ impl Engine {
     /// A bitmap, as a `BitmapType` and its bits, painted in the draw
     /// window: its set bits drawn, the rest erased. Compressed, not yet.
     pub(super) fn draw_bitmap_bytes(&mut self, icon: &[u8], (x, y): (i32, i32)) -> Answer {
-        if icon.len() < 16 || icon[6] & 0x80 != 0 {
-            return fault("a compressed bitmap, or none: not measured");
+        if icon.len() < 16 {
+            return fault("a bitmap shorter than its header");
         }
         let field =
             |index: usize| i32::from(u16::from_be_bytes([icon[index * 2], icon[index * 2 + 1]]));
         let (width, height, row_bytes) = (field(0), field(1), field(2));
+        let bits = if icon[6] & 0x80 == 0 {
+            icon[16..].to_vec()
+        } else {
+            let Some(bits) = scan_lines(&icon[16..], row_bytes as usize, height as usize) else {
+                return fault("a compressed bitmap that ends too soon");
+            };
+            bits
+        };
         for row in 0..height {
             for column in 0..width {
-                let byte = icon[(16 + row * row_bytes + column / 8) as usize];
+                let Some(&byte) = bits.get((row * row_bytes + column / 8) as usize) else {
+                    return fault("a bitmap shorter than its rows");
+                };
                 let mode = if byte & (0x80 >> (column % 8)) != 0 {
                     Mode::Draw
                 } else {
@@ -290,4 +300,31 @@ impl Engine {
             .find(|resource| resource.kind.0 == kind && resource.id == id)
             .map(|resource| resource.data.to_vec())
     }
+}
+
+/// A bitmap's bits compressed by scan line, as the documentation of the
+/// format has it: a word of their size, its own two bytes counted; then
+/// each row in groups of eight bytes, each group a byte of flags, the first
+/// the highest bit, a set flag's byte following, the others the row
+/// above's, the first row's nought.
+fn scan_lines(compressed: &[u8], row_bytes: usize, height: usize) -> Option<Vec<u8>> {
+    let mut bits = vec![0u8; row_bytes * height];
+    let mut at = 2;
+    for row in 0..height {
+        for group in (0..row_bytes).step_by(8) {
+            let flags = *compressed.get(at)?;
+            at += 1;
+            for index in group..(group + 8).min(row_bytes) {
+                bits[row * row_bytes + index] = if flags & (0x80 >> (index - group)) != 0 {
+                    at += 1;
+                    *compressed.get(at - 1)?
+                } else if row > 0 {
+                    bits[(row - 1) * row_bytes + index]
+                } else {
+                    0
+                };
+            }
+        }
+    }
+    Some(bits)
 }

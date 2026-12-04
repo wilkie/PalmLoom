@@ -189,7 +189,16 @@ turns Graffiti's shift up, and the form's indicator shows it. MemoDB after
 is the device's. The pictures are timed for when the reference's blinking
 insertion point is off, which PalmLoom does not draw.
 
-Next: Graffiti, and the blinking insertion point.
+A second program from the ROM: `calculator` launches the Calculator,
+taps 45, times, 6 and equals, and pictures each step; PalmLoom replays it
+whole. It wanted `PrefGetPreference` and `LocGetNumberSeparators`
+(`preference` measures them, an enumeration passed as a byte), bitmaps
+compressed by scan line, a right-justified single-line field in the LED
+font taller than it, and buttons without a frame that leave what is under
+them.
+
+Next: Graffiti, the blinking insertion point, and the other programs of
+the ROM.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

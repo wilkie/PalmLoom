@@ -40,6 +40,8 @@ const SINGLE_LINE: u16 = 0x1000;
 const HAS_FOCUS: u16 = 0x0800;
 const DIRTY: u16 = 0x0100;
 const UNDERLINED: u16 = 0x00C0;
+const JUSTIFICATION: u16 = 0x0030;
+const RIGHT_ALIGN: u16 = 0x0020;
 
 pub(super) const FLD_ENTER: u16 = 15;
 const KEY_DOWN_EVENT: u16 = 4;
@@ -272,10 +274,21 @@ impl Engine {
         let (from, to) = self.selection(field)?;
         let mut y = top;
         let mut index = first;
-        while y + shape.line <= top + height {
+        // A single line drawn though its font be taller than the field,
+        // clipped to it: the Calculator's display, 18 high, in the LED
+        // font's 19 rows [measured: case:calculator#first].
+        let single = attr & SINGLE_LINE != 0;
+        while y + shape.line <= top + height || single && index == first {
             if index < shape.starts.len() {
                 let text = shape.line_text(index).to_vec();
-                self.draw_text(shape.font, &text, (left, y), Ink::Paint)?;
+                // Right-justified, it ends at the field's right
+                // [measured: case:calculator#first]; centered, not measured.
+                let x = match attr & JUSTIFICATION {
+                    0 => left,
+                    RIGHT_ALIGN => left + width - Self::measured(shape.font, &text)?.0,
+                    _ => return super::fault("a field centered: not measured"),
+                };
+                self.draw_text_within(shape.bounds, shape.font, &text, (x, y), Ink::Paint)?;
             }
             if attr & UNDERLINED != 0 {
                 self.rectangle_in_draw(

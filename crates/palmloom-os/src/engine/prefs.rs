@@ -82,3 +82,64 @@ impl Engine {
         Ok(())
     }
 }
+
+/// What `PrefGetPreference` answers of each choice after a reset, 0 to 23:
+/// the version, the country, the formats, the hard buttons' creators...
+/// [measured: case:preference]. Past 23, not measured.
+const CHOICES: [u32; 24] = [
+    4,
+    23,
+    0,
+    7,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1140,
+    1,
+    271,
+    0x6461_7465,
+    0x6164_6472,
+    0x746F_646F,
+    0x6D65_6D6F,
+];
+
+/// Each number format's thousands separator and decimal point
+/// [measured: case:preference].
+const SEPARATORS: [[u8; 2]; 5] = [*b",.", *b".,", *b" ,", *b"'.", *b"',"];
+
+impl Engine {
+    /// `UInt32 PrefGetPreference(SystemPreferencesChoice choice)`.
+    pub(super) fn pref_get_preference(&mut self) -> Answer {
+        // An enumeration of a byte, pushed as a word's first.
+        let choice = self.byte(self.cpu.registers.sp())?;
+        let Some(&value) = CHOICES.get(usize::from(choice)) else {
+            return super::fault(format!(
+                "PrefGetPreference of choice {choice}: not measured"
+            ));
+        };
+        self.cpu.registers.d[0] = value;
+        Ok(())
+    }
+
+    /// `void LocGetNumberSeparators(NumberFormatType numberFormat, Char
+    /// *thousandSeparator, Char *decimalSeparator)`: a character each.
+    pub(super) fn loc_get_number_separators(&mut self) -> Answer {
+        let format = self.byte(self.cpu.registers.sp())?;
+        let Some(&[thousands, decimal]) = SEPARATORS.get(usize::from(format)) else {
+            return super::fault(format!("number format {format}: not measured"));
+        };
+        let (to_thousands, to_decimal) = (self.arg32(2)?, self.arg32(6)?);
+        self.write(to_thousands, &[thousands])?;
+        self.write(to_decimal, &[decimal])
+    }
+}

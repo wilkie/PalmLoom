@@ -432,8 +432,10 @@ impl Engine {
         self.set_control_attr(at, DRAWN, true)?;
         match self.byte(at + CONTROL_STYLE)? {
             BUTTON | REPEATING_BUTTON => {
-                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                // Without a frame, nothing under it erased: the Calculator's
+                // buttons over its bitmaps [measured: case:calculator#first].
                 if frame != 0 {
+                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                     self.frame_in_draw(ROUND_FRAME, bounds, Mode::Draw)?;
                 }
                 self.draw_text(font, &text, centered, Ink::Paint)
