@@ -4,11 +4,12 @@ PalmLoom's answers are held to a real Palm ROM's, so that the expected
 answers come from the real thing, not from another implementation that might
 share our misconceptions.
 
-**No probe has run yet.** The ROMs are fetched, MAME boots them, and the
-probes build; the rest is the design. What was checked on a real
-installation of MAME says so.
+**It runs.** `pnpm retroracle record` builds each probe, runs it on the real
+ROM under MAME, and writes what it answered to `oracle/recordings`. `rectops`
+is the first, on both of the reference's ROMs. What is still only design
+says so.
 
-The oracle is to be built on **retroracle**, the tooling the Looms' oracles
+The oracle is built on **retroracle**, the tooling the Looms' oracles
 share, and PalmLoom is its first consumer. The words here are retroracle's:
 a *reference* (the real system), a *configuration* (one complete reference),
 a *case* (one question), a *recording* (the reference's answer to it), a
@@ -111,10 +112,18 @@ as much.
 | `iii-33`, `iii-20`, `iii-10` | Palm III | 3.3, 2.0, 1.0 | Widening |
 | `iiic-40` | Palm IIIc, 8 MB | 4.0, English | Colour |
 
-An **installation** is small here: the ROM booted once to an idle Launcher,
-its first-run set-up answered, kept as a save state of MAME's. Every
-recording starts from it, so every probe finds the same machine. The answers
-given to the set-up, and the clock, are pinned.
+There is no **installation** to keep: every run boots the ROM cold, as a
+device with its memory empty, and answers its one first-run question. The
+calibration screen is up 4 emulated seconds after power-on; three taps of the
+pen on its targets, and Palm OS 3.0 leaves the device idle in Preferences.
+That is where every probe is injected, 11 seconds in, so every probe finds
+the same machine.
+
+It was to be a save state, taken once. **The MAME installed (0.264, Debian's
+build) crashes loading a state of the Palm III**, inside zlib's `inflate`,
+whether asked on its command line or from Lua. A cold boot costs each run
+about 11 seconds, and has the virtue of resting on nothing kept. The Palm
+III is emulated at about real speed on this machine, throttled or not.
 
 ## Probes
 
@@ -144,8 +153,7 @@ function <TAB> arguments <TAB> result <LF>
 with `\\`, `\t`, `\r` and `\n` escaped, a function of `#` a note, and the
 last line the end marker, `#end <TAB> <TAB> ok`.
 
-`probe.h` and `rectops.c` are **built, and have not been run**: what they
-say of the UART is still to measure.
+`probe.h` and `rectops.c` are built and run.
 
 ### Records through the UART
 
@@ -161,9 +169,11 @@ register itself, not through the Serial Manager.
 - The end marker stops the host at once. MacLoom's probes run for a fixed
   budget of seconds because nothing tells the host they are done.
 
-To measure: that writing the register with the UART off disturbs nothing,
-and where the register is on each processor. If it does disturb the OS, the
-other way is MacLoom's: a block of the probe's memory, found by a tag.
+**Measured** on the Palm III under MAME: a write tap on the register
+(`0xFFF906` on the 24-bit bus) takes every byte, with the UART as Palm OS
+leaves it, and `rectops` ends 0.15 emulated seconds after it is launched.
+Still to measure: where the register is on the MC68EZ328 (the IIIc), and
+that a real device is as undisturbed as MAME's.
 
 ### Getting a probe onto the device
 
@@ -171,23 +181,34 @@ The first thing to settle, and the one part with no counterpart in the other
 Looms. A real Palm is given programs by HotSync, over a serial cradle; MAME's
 Palm drivers have no serial port.
 
-**Proposed: injection at idle, through the OS's own calls.**
+**Injection at idle, through the OS's own calls** (`host/record.lua`).
 
-1. The save state is loaded: the device is idle in the Launcher.
-2. The host has the guest call `MemPtrNew`, and writes the probe's `.prc`
-   into the memory it answers with.
-3. It has the guest call `DmCreateDatabaseFromImage` on those bytes -- the
-   documented call that makes a database from a `.prc`'s image.
-4. It has the guest call `SysUIAppSwitch`, to launch the new database.
+1. The device is idle: an application is asking for events.
+2. At the next call of `EvtGetEvent`, the processor's fetch of that
+   routine's first instruction is answered with a jump. The routine is
+   found through the trap table, whose address is at `0x122` in low memory.
+3. The jump is to code that exists only in the host, shown to the processor
+   at an address nothing is mapped to (`0x800000`). It calls `MemPtrNew`,
+   and the host writes the probe's `.prc` into the chunk it answers with.
+4. It calls `DmCreateDatabaseFromImage` on those bytes -- the documented
+   call that makes a database from a `.prc`'s image -- and frees the chunk.
+5. It calls `DmFindDatabase` by the probe's name, and `SysUIAppSwitch` to
+   launch what it finds.
+6. It jumps to `EvtGetEvent`, which is itself again, and the application
+   that called it is told to stop, as any is when another is launched.
 
-The ROM's own code makes the database and launches it. The host's part is to
-make those calls happen, at a point where the system is waiting for an
-event. The ROM is not patched.
+The ROM's own code makes the database and launches it. **The ROM is not
+patched, and nothing is written to the device's memory but the probe's
+image**, into a chunk the OS allocated for it: the hook and the code are
+only what the processor is shown when it reads. No trap is redirected.
+
+Measured: every call answers success, and the probe is running 0.8 emulated
+seconds after the hook is set (most of it Preferences waiting for an event).
 
 Two things keep it honest:
 
-- A recording says its probe was placed by injection.
-- The `launch` probe is recorded twice: once injected and launched so, and
+- A recording says its probe was placed by injection (`placedBy`).
+- **To come:** the `launch` probe is recorded twice: once injected and launched so, and
   once launched by a scripted tap of the pen on its icon in the Launcher. The
   two recordings must be the same. If they are not, the difference is what
   injection changes, and it is named.

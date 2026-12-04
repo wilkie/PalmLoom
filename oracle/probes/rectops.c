@@ -2,8 +2,6 @@
  * The Rectangle functions, at their edges. The counterpart of WinLoom's and
  * MacLoom's rectops, which ask USER and QuickDraw the same questions.
  *
- * BUILT, AND NOT YET RUN (probe.h).
- *
  * A Palm rectangle is a corner and an extent, not two corners. Each record
  * is one call: its answer (or 0 where it has none), then the rectangle it
  * left, as `x:y:width:height`.

@@ -1,0 +1,37 @@
+#!/bin/sh
+# One run of the reference under MAME, with no window: what retroracle runs
+# as PalmLoom's host (oracle.toml, [host.mame]).
+#
+#     mame.sh -version
+#     mame.sh RUN STIMULUS OUTPUT DRIVER BIOS RAMSIZE ROM ROMFILE
+#
+# RUN is the run's own directory: MAME's ROM path is laid out in it, with
+# ROMFILE under the name MAME knows it by (ROM), and nothing of MAME's own
+# settings is read or kept. record.lua does the rest.
+
+set -eu
+
+if [ "${1:-}" = -version ]; then
+    exec mame -version
+fi
+
+run=$1 stimulus=$2 output=$3 driver=$4 bios=$5 ramsize=$6 rom=$7 romfile=$8
+here=$(cd "$(dirname "$0")" && pwd)
+
+mkdir -p "$run/roms/$driver"
+ln -sf "$romfile" "$run/roms/$driver/$rom"
+
+PALMLOOM_STIMULUS=$stimulus
+PALMLOOM_OUTPUT=$output
+PALMLOOM_NAME=$(basename "$stimulus" .prc)
+export PALMLOOM_STIMULUS PALMLOOM_OUTPUT PALMLOOM_NAME
+# MAME is given no display: with none it does not wait on one.
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+unset DISPLAY WAYLAND_DISPLAY
+
+cd "$run"
+exec mame "$driver" -bios "$bios" -ramsize "$ramsize" -rompath roms \
+    -video none -sound none -nothrottle -skip_gameinfo \
+    -noreadconfig -nonvram_save \
+    -cfg_directory cfg -nvram_directory nvram -snapshot_directory snap \
+    -seconds_to_run 90 -autoboot_script "$here/record.lua"

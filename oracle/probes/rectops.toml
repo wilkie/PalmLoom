@@ -1,0 +1,2 @@
+about = "The Rectangle functions, at their edges"
+configurations = ["iii-30", "iii-30-debug"]

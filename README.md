@@ -36,7 +36,9 @@ without compromise.
 
 ## Status
 
-A scaffold. Nothing of Palm OS is implemented, and nothing has been recorded.
+The oracle runs; the engine does not exist. One probe, `rectops`, is recorded
+on a real Palm OS 3.0 ROM under MAME (`oracle/recordings`). Nothing of Palm OS
+is implemented.
 What exists:
 
 - this design, parallel to the other Looms' documents: `ARCHITECTURE.md`,
@@ -53,15 +55,17 @@ What exists:
 - the probe harness (`oracle/probes/probe.h`) and the first probe,
   `rectops`, the counterpart of WinLoom's and MacLoom's. **Built, not yet
   run**: `retroracle build` makes `rectops.prc` in a pinned container
-  (`oracle/toolchain`), the same bytes each time. The reference's ROMs are fetched and MAME boots
-  them; no probe has run on one yet.
+  (`oracle/toolchain`), the same bytes each time;
+- the run itself (`oracle/host`): MAME with no window, the device calibrated,
+  the probe injected, its records taken from the UART, all by
+  `pnpm retroracle record`.
 
 What does not exist: the 68000 core (to be shared with MacLoom and AmiLoom,
-not copied a third time), the run of a probe on a ROM, any recording, the
-engine.
+not copied a third time), and the engine: nothing replays a recording yet.
 
-Everything this repository says of Palm OS's insides is from its
-documentation, and is marked so. It becomes Measured one probe at a time.
+Nearly everything this repository says of Palm OS's insides is from its
+documentation, and is marked so. It becomes Measured one probe at a time;
+`rectops` is the first.
 
 ## Development
 
@@ -74,6 +78,8 @@ Rust 1.95 (`rust-toolchain.toml`), Node 22.12 or newer, pnpm.
 | `pnpm test:scripts` | The oracle scripts' own tests; they need no ROM and no emulator |
 | `pnpm oracle:roms` | Which ROMs are in `oracle/roms/`, and which configurations are ready |
 | `pnpm oracle:roms:table` | Writes `oracle/media/roms.json` again from the MAME installed |
+| `pnpm retroracle record` | Records every case on its configurations: about 15 seconds a run |
+| `pnpm retroracle reproduce` | Asks the reference again and compares, writing nothing |
 | `pnpm oracle:build` | Builds the probes to `.prc`s, in the toolchain's container (Docker) |
 | `pnpm retroracle <command>` | retroracle, built from the repository beside this one: `status`, `record`, `cases` |
 | `pnpm retroracle media --fetch` | Fetches the reference's ROMs into `oracle/.cache`, each held to its hash |

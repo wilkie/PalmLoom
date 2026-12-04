@@ -1,10 +1,6 @@
 /*
  * Shared machinery for oracle probes.
  *
- * BUILT, AND NOT YET RUN. Written from Palm OS's documentation; it compiles
- * with the toolchain (oracle/README.md, "The toolchain"), and its first run
- * on a ROM is its first test.
- *
  * A probe is a real Palm application that calls part of the OS with known
  * inputs and writes down what came back. The same binary runs twice: once on
  * a real ROM, under an emulator of the hardware, to record the answers, and
@@ -24,9 +20,9 @@
  * register takes them. If the OS is broken the records still arrive, and a
  * crash leaves every record before it.
  *
- * To measure before this is relied on: that writing the register with the
- * UART off disturbs nothing, and that the register is where PROBE_UTX says
- * on each processor.
+ * Measured on the Palm III (MC68328), Palm OS 3.0, under MAME: the bytes
+ * arrive, with the UART as the OS leaves it. Still to measure: that the
+ * register is where PROBE_UTX says on the MC68EZ328.
  */
 
 #ifndef PROBE_H

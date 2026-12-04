@@ -1,0 +1,189 @@
+{
+  "case": "rectops",
+  "caseHash": "sha256:cb2d4680d907164aae1abcac5a53d94d5761a6f1ef1f5174521dcf17e89fd3ac",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "ordinary",
+          "function": "set",
+          "result": "0,10:20:30:40",
+          "section": "set"
+        },
+        {
+          "args": "empty",
+          "function": "set",
+          "result": "0,10:20:0:0",
+          "section": "set"
+        },
+        {
+          "args": "negative extent",
+          "function": "set",
+          "result": "0,10:20:-5:-5",
+          "section": "set"
+        },
+        {
+          "args": "ordinary",
+          "function": "copy",
+          "result": "0,10:20:10:10",
+          "section": "copy"
+        },
+        {
+          "args": "by 2",
+          "function": "inset",
+          "result": "0,12:22:6:6",
+          "section": "inset"
+        },
+        {
+          "args": "by -2",
+          "function": "inset",
+          "result": "0,8:18:14:14",
+          "section": "inset"
+        },
+        {
+          "args": "to nothing",
+          "function": "inset",
+          "result": "0,15:25:0:0",
+          "section": "inset"
+        },
+        {
+          "args": "past nothing",
+          "function": "inset",
+          "result": "0,16:26:-2:-2",
+          "section": "inset"
+        },
+        {
+          "args": "by 0",
+          "function": "inset",
+          "result": "0,10:20:10:10",
+          "section": "inset"
+        },
+        {
+          "args": "by 5,-5",
+          "function": "offset",
+          "result": "0,15:15:10:10",
+          "section": "offset"
+        },
+        {
+          "args": "past 32767",
+          "function": "offset",
+          "result": "0,-32766:-32766:10:10",
+          "section": "offset"
+        },
+        {
+          "args": "past -32768",
+          "function": "offset",
+          "result": "0,32766:32766:10:10",
+          "section": "offset"
+        },
+        {
+          "args": "top left",
+          "function": "ptin",
+          "result": "1,10:20:10:10",
+          "section": "ptin"
+        },
+        {
+          "args": "last inside",
+          "function": "ptin",
+          "result": "1,10:20:10:10",
+          "section": "ptin"
+        },
+        {
+          "args": "right edge",
+          "function": "ptin",
+          "result": "0,10:20:10:10",
+          "section": "ptin"
+        },
+        {
+          "args": "bottom edge",
+          "function": "ptin",
+          "result": "0,10:20:10:10",
+          "section": "ptin"
+        },
+        {
+          "args": "left of it",
+          "function": "ptin",
+          "result": "0,10:20:10:10",
+          "section": "ptin"
+        },
+        {
+          "args": "above it",
+          "function": "ptin",
+          "result": "0,10:20:10:10",
+          "section": "ptin"
+        },
+        {
+          "args": "in an empty one",
+          "function": "ptin",
+          "result": "0,10:20:0:0",
+          "section": "ptin"
+        },
+        {
+          "args": "overlap",
+          "function": "sect",
+          "result": "0,5:5:5:5",
+          "section": "sect"
+        },
+        {
+          "args": "touching",
+          "function": "sect",
+          "result": "0,0:0:0:0",
+          "section": "sect"
+        },
+        {
+          "args": "apart",
+          "function": "sect",
+          "result": "0,0:0:0:0",
+          "section": "sect"
+        },
+        {
+          "args": "inside",
+          "function": "sect",
+          "result": "0,2:2:3:3",
+          "section": "sect"
+        },
+        {
+          "args": "the same",
+          "function": "sect",
+          "result": "0,0:0:10:10",
+          "section": "sect"
+        },
+        {
+          "args": "with empty",
+          "function": "sect",
+          "result": "0,0:0:0:0",
+          "section": "sect"
+        },
+        {
+          "args": "two empty",
+          "function": "sect",
+          "result": "0,0:0:0:0",
+          "section": "sect"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

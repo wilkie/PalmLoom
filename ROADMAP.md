@@ -29,24 +29,29 @@ Out:
 
 ## Phase 0 -- the oracle runs once
 
-`rectops` recorded on a Palm III's ROM and Palm OS 3.0 under MAME, three
-times with the same bytes. Getting there settles the three things nothing
-else can start without:
+**Done, but for `launch`.** `rectops` is recorded on a Palm III's ROM and
+Palm OS 3.0 under MAME, by `retroracle record`: twice with the same bytes to
+be written, and a third time, by `reproduce`, to agree. The debug ROM
+answers the same 26 records, and complains of nothing.
 
-- **A probe gets onto the device**, by injection at idle, and a `launch`
-  probe shows that a program so launched finds what one launched by a tap on
-  its icon finds (`oracle/README.md`, "Getting a probe onto the device").
-- **Records come out** through the UART's register, and the end of a run
-  stops the host.
-- **A run is the same each time** from the save state.
+What it settled (`oracle/README.md`):
 
-Then `trapsurv` and `lowmem`: the survey of the trap table, which `KEPT` is
-held to, and low memory as an application finds it.
+- **A probe gets onto the device**, by injection at idle: the ROM's own
+  calls make the database and launch it, and nothing is written to the
+  device but the probe's image.
+- **Records come out** through the UART's register, and the end marker
+  stops the host: 12 seconds from power-on.
+- **A run is the same each time**, from a cold boot. Not from a save state:
+  the MAME installed crashes loading one.
 
-The probe toolchain is chosen and pinned (`oracle/toolchain`), and `rectops`
-builds with it, to the same bytes each time.
+Still to do here:
 
-Built on retroracle, as its first consumer (`oracle/README.md`).
+- **`launch`**: a program launched by injection shown to find what one
+  launched by a tap on its icon finds.
+- `trapsurv` and `lowmem`: the survey of the trap table, which `KEPT` is
+  held to, and low memory as an application finds it.
+
+Built on retroracle, as its first consumer.
 
 ## Phase 1 -- the 68000, held to vectors
 
