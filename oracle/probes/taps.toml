@@ -1,0 +1,3 @@
+about = "Taps: the pen on each kind of control, and the events that come of it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

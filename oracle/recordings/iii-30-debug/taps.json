@@ -1,0 +1,934 @@
+{
+  "case": "taps",
+  "caseHash": "sha256:35c4126cc96dd1f97708ac0de1d7e0cfeb6afd2815755ffcbabd706c1ae462b3",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1200",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1200",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "A373EF4C 1732 0 0 159 113",
+          "section": "open"
+        },
+        {
+          "args": "tap 25 26",
+          "function": "pen",
+          "result": "200",
+          "section": "button"
+        },
+        {
+          "args": "button 0",
+          "function": "event",
+          "result": "1 1 25 25 170",
+          "section": "button"
+        },
+        {
+          "args": "button 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "button"
+        },
+        {
+          "args": "button 1",
+          "function": "event",
+          "result": "7 1 25 25 170 1201 its object",
+          "section": "button"
+        },
+        {
+          "args": "button 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "button"
+        },
+        {
+          "args": "button 2",
+          "function": "event",
+          "result": "9 0 25 25 1201 its object 0",
+          "section": "button"
+        },
+        {
+          "args": "button 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "button"
+        },
+        {
+          "args": "button 3",
+          "function": "event",
+          "result": "2 0 25 25 25 25 25 25",
+          "section": "button"
+        },
+        {
+          "args": "button 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "events",
+          "result": "4",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "drawn",
+          "result": "A373EF4C 1732 0 0 159 113",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "checkbox",
+          "result": "0",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "group",
+          "result": "255",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "list",
+          "result": "0",
+          "section": "button"
+        },
+        {
+          "args": "tap 14 46",
+          "function": "pen",
+          "result": "200",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 0",
+          "function": "event",
+          "result": "1 1 14 45 170",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 1",
+          "function": "event",
+          "result": "7 1 14 45 170 1202 its object",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 2",
+          "function": "event",
+          "result": "9 0 14 45 1202 its object 1",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 3",
+          "function": "event",
+          "result": "2 0 14 45 14 45 14 45",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "events",
+          "result": "4",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "drawn",
+          "result": "E9BD5D42 1749 0 0 159 113",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "checkbox",
+          "result": "1",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "group",
+          "result": "255",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "list",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "tap 40 66",
+          "function": "pen",
+          "result": "200",
+          "section": "push button"
+        },
+        {
+          "args": "push button 0",
+          "function": "event",
+          "result": "1 1 40 66 170",
+          "section": "push button"
+        },
+        {
+          "args": "push button 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "push button"
+        },
+        {
+          "args": "push button 1",
+          "function": "event",
+          "result": "7 1 40 66 170 1204 its object",
+          "section": "push button"
+        },
+        {
+          "args": "push button 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "push button"
+        },
+        {
+          "args": "push button 2",
+          "function": "event",
+          "result": "9 0 40 66 1204 its object 1",
+          "section": "push button"
+        },
+        {
+          "args": "push button 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "push button"
+        },
+        {
+          "args": "push button 3",
+          "function": "event",
+          "result": "2 0 40 66 40 66 40 66",
+          "section": "push button"
+        },
+        {
+          "args": "push button 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "push button"
+        },
+        {
+          "args": "push button",
+          "function": "events",
+          "result": "4",
+          "section": "push button"
+        },
+        {
+          "args": "push button",
+          "function": "drawn",
+          "result": "5CB949D7 1957 0 0 159 113",
+          "section": "push button"
+        },
+        {
+          "args": "push button",
+          "function": "checkbox",
+          "result": "1",
+          "section": "push button"
+        },
+        {
+          "args": "push button",
+          "function": "group",
+          "result": "4",
+          "section": "push button"
+        },
+        {
+          "args": "push button",
+          "function": "list",
+          "result": "0",
+          "section": "push button"
+        },
+        {
+          "args": "tap 40 66",
+          "function": "pen",
+          "result": "200",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 0",
+          "function": "event",
+          "result": "1 1 40 66 170",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 1",
+          "function": "event",
+          "result": "7 1 40 66 170 1204 its object",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 2",
+          "function": "event",
+          "result": "9 0 40 66 1204 its object 1",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 3",
+          "function": "event",
+          "result": "2 0 40 66 40 66 40 66",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again",
+          "function": "events",
+          "result": "4",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again",
+          "function": "drawn",
+          "result": "5CB949D7 1957 0 0 159 113",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again",
+          "function": "checkbox",
+          "result": "1",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again",
+          "function": "group",
+          "result": "4",
+          "section": "push button again"
+        },
+        {
+          "args": "push button again",
+          "function": "list",
+          "result": "0",
+          "section": "push button again"
+        },
+        {
+          "args": "tap 80 26",
+          "function": "pen",
+          "result": "200",
+          "section": "selector"
+        },
+        {
+          "args": "selector 0",
+          "function": "event",
+          "result": "1 1 80 25 170",
+          "section": "selector"
+        },
+        {
+          "args": "selector 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "selector"
+        },
+        {
+          "args": "selector 1",
+          "function": "event",
+          "result": "7 1 80 25 170 1205 its object",
+          "section": "selector"
+        },
+        {
+          "args": "selector 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "selector"
+        },
+        {
+          "args": "selector 2",
+          "function": "event",
+          "result": "9 0 80 25 1205 its object 0",
+          "section": "selector"
+        },
+        {
+          "args": "selector 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "selector"
+        },
+        {
+          "args": "selector 3",
+          "function": "event",
+          "result": "2 0 80 25 80 25 80 25",
+          "section": "selector"
+        },
+        {
+          "args": "selector 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "selector"
+        },
+        {
+          "args": "selector",
+          "function": "events",
+          "result": "4",
+          "section": "selector"
+        },
+        {
+          "args": "selector",
+          "function": "drawn",
+          "result": "5CB949D7 1957 0 0 159 113",
+          "section": "selector"
+        },
+        {
+          "args": "selector",
+          "function": "checkbox",
+          "result": "1",
+          "section": "selector"
+        },
+        {
+          "args": "selector",
+          "function": "group",
+          "result": "4",
+          "section": "selector"
+        },
+        {
+          "args": "selector",
+          "function": "list",
+          "result": "0",
+          "section": "selector"
+        },
+        {
+          "args": "tap 76 46",
+          "function": "pen",
+          "result": "1000",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 0",
+          "function": "event",
+          "result": "1 1 76 45 170",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 1",
+          "function": "event",
+          "result": "7 1 76 45 170 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 2",
+          "function": "event",
+          "result": "2 0 76 45 76 45 76 45",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "events",
+          "result": "3",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "drawn",
+          "result": "5CB949D7 1957 0 0 159 113",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "checkbox",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "group",
+          "result": "4",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "list",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "tap 110 93",
+          "function": "pen",
+          "result": "200",
+          "section": "list"
+        },
+        {
+          "args": "list 0",
+          "function": "event",
+          "result": "1 1 110 92 170",
+          "section": "list"
+        },
+        {
+          "args": "list 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "list"
+        },
+        {
+          "args": "list 1",
+          "function": "event",
+          "result": "11 1 110 92 170 1209 its object",
+          "section": "list"
+        },
+        {
+          "args": "list 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "list"
+        },
+        {
+          "args": "list 2",
+          "function": "event",
+          "result": "12 0 110 92 1209 its object 1",
+          "section": "list"
+        },
+        {
+          "args": "list 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "list"
+        },
+        {
+          "args": "list 3",
+          "function": "event",
+          "result": "2 0 110 92 110 92 110 92",
+          "section": "list"
+        },
+        {
+          "args": "list 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "list"
+        },
+        {
+          "args": "list",
+          "function": "events",
+          "result": "4",
+          "section": "list"
+        },
+        {
+          "args": "list",
+          "function": "drawn",
+          "result": "8F25270C 1963 0 0 159 113",
+          "section": "list"
+        },
+        {
+          "args": "list",
+          "function": "checkbox",
+          "result": "1",
+          "section": "list"
+        },
+        {
+          "args": "list",
+          "function": "group",
+          "result": "4",
+          "section": "list"
+        },
+        {
+          "args": "list",
+          "function": "list",
+          "result": "1",
+          "section": "list"
+        },
+        {
+          "args": "tap 10 6",
+          "function": "pen",
+          "result": "200",
+          "section": "title"
+        },
+        {
+          "args": "title 0",
+          "function": "event",
+          "result": "1 1 10 5 170",
+          "section": "title"
+        },
+        {
+          "args": "title 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "title 1",
+          "function": "event",
+          "result": "29 0 0 0 0 1200",
+          "section": "title"
+        },
+        {
+          "args": "title 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "title 2",
+          "function": "event",
+          "result": "30 0 0 0 0 1200",
+          "section": "title"
+        },
+        {
+          "args": "title 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "title 3",
+          "function": "event",
+          "result": "2 0 10 5 10 5 10 5",
+          "section": "title"
+        },
+        {
+          "args": "title 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "events",
+          "result": "4",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "drawn",
+          "result": "8F25270C 1963 0 0 159 113",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "checkbox",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "group",
+          "result": "4",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "list",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "tap 15 104",
+          "function": "pen",
+          "result": "200",
+          "section": "label"
+        },
+        {
+          "args": "label 0",
+          "function": "event",
+          "result": "1 1 15 103 170",
+          "section": "label"
+        },
+        {
+          "args": "label 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label 1",
+          "function": "event",
+          "result": "2 0 15 103 15 103 15 103",
+          "section": "label"
+        },
+        {
+          "args": "label 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "events",
+          "result": "2",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "drawn",
+          "result": "8F25270C 1963 0 0 159 113",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "checkbox",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "group",
+          "result": "4",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "list",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "tap 120 140",
+          "function": "pen",
+          "result": "200",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing 0",
+          "function": "event",
+          "result": "1 1 120 138 170",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing 1",
+          "function": "event",
+          "result": "2 0 120 138 120 138 120 138",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing",
+          "function": "events",
+          "result": "2",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing",
+          "function": "drawn",
+          "result": "8F25270C 1963 0 0 159 113",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing",
+          "function": "checkbox",
+          "result": "1",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing",
+          "function": "group",
+          "result": "4",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing",
+          "function": "list",
+          "result": "1",
+          "section": "nothing"
+        },
+        {
+          "args": "tap 25 26",
+          "function": "pen",
+          "result": "1000",
+          "section": "held"
+        },
+        {
+          "args": "held 0",
+          "function": "event",
+          "result": "1 1 25 25 170",
+          "section": "held"
+        },
+        {
+          "args": "held 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "held"
+        },
+        {
+          "args": "held 1",
+          "function": "event",
+          "result": "7 1 25 25 170 1201 its object",
+          "section": "held"
+        },
+        {
+          "args": "held 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "held"
+        },
+        {
+          "args": "held 2",
+          "function": "event",
+          "result": "9 0 25 25 1201 its object 0",
+          "section": "held"
+        },
+        {
+          "args": "held 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "held"
+        },
+        {
+          "args": "held 3",
+          "function": "event",
+          "result": "2 0 25 25 25 25 25 25",
+          "section": "held"
+        },
+        {
+          "args": "held 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "held"
+        },
+        {
+          "args": "held",
+          "function": "events",
+          "result": "4",
+          "section": "held"
+        },
+        {
+          "args": "held",
+          "function": "drawn",
+          "result": "8F25270C 1963 0 0 159 113",
+          "section": "held"
+        },
+        {
+          "args": "held",
+          "function": "checkbox",
+          "result": "1",
+          "section": "held"
+        },
+        {
+          "args": "held",
+          "function": "group",
+          "result": "4",
+          "section": "held"
+        },
+        {
+          "args": "held",
+          "function": "list",
+          "result": "1",
+          "section": "held"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

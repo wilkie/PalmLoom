@@ -17,6 +17,8 @@ const QUEUE: usize = 10;
 /// [measured: case:events#keys, case:events#pen].
 const KEY_QUEUE: u32 = 64;
 const PEN_QUEUE: u32 = 256;
+const PEN_DOWN: u16 = 1;
+const PEN_UP: u16 = 2;
 const KEY_DOWN: u16 = 4;
 const WIN_ENTER: u16 = 5;
 const WIN_EXIT: u16 = 6;
@@ -40,6 +42,13 @@ pub(super) struct Events {
     pub(super) active: u32,
     exited: u32,
     changes: VecDeque<(u16, u32, u32)>,
+    /// The pen on the glass, where a probe has asked for it: where, and
+    /// the tick it is lifted at; whether an event has said it is down, and
+    /// where it went down; how much of what the probe has written is read.
+    touch: Option<(i16, i16, u32)>,
+    said_down: bool,
+    start: (i16, i16),
+    read: usize,
 }
 
 impl Default for Events {
@@ -53,6 +62,10 @@ impl Default for Events {
             active: 0,
             exited: 0,
             changes: VecDeque::new(),
+            touch: None,
+            said_down: false,
+            start: (0, 0),
+            read: 0,
         }
     }
 }
@@ -68,7 +81,7 @@ impl Engine {
 
     /// Where the active window is on the display: points in events are
     /// given in its coordinates [measured: case:forms#popup].
-    fn active_origin(&self) -> Result<(i16, i16), super::Stop> {
+    pub(super) fn active_origin(&self) -> Result<(i16, i16), super::Stop> {
         if self.events.active == 0 {
             return Ok((0, 0));
         }
@@ -115,6 +128,61 @@ impl Engine {
         self.events.active = window;
     }
 
+    /// A probe's asking for the pen, read from what it has written: a
+    /// record `pen`, `tap X Y`, `MS` puts it down at X,Y and lifts it MS
+    /// milliseconds later (`oracle/host/record.lua`). Where the system
+    /// finds it is the reference's digitizer's doing: x as it is, y in 160
+    /// steps of 220 rows, calibrated from taps at rows 10 and 150
+    /// [measured: case:taps, 140 found at 138].
+    pub(super) fn read_pen_requests(&mut self) {
+        let sent = &self.machine.sent;
+        let mut found = None;
+        while let Some(end) = sent[self.events.read..].iter().position(|&b| b == b'\n') {
+            let line = &sent[self.events.read..self.events.read + end];
+            self.events.read += end + 1;
+            let Ok(line) = std::str::from_utf8(line) else {
+                continue;
+            };
+            let mut fields = line.split('\t');
+            if fields.next() != Some("pen") {
+                continue;
+            }
+            let (Some(args), Some(ms)) = (fields.next(), fields.next()) else {
+                continue;
+            };
+            let words: Vec<&str> = args.split(' ').collect();
+            if let (["tap", x, y], Ok(ms)) = (words.as_slice(), ms.parse::<u32>())
+                && let (Ok(x), Ok(y)) = (x.parse::<i32>(), y.parse::<i32>())
+            {
+                let steps = y * 160 / 220;
+                let y = 10 + ((steps - 7) * 137).div_euclid(100);
+                found = Some((x as i16, y as i16, ms));
+            }
+        }
+        if let Some((x, y, ms)) = found {
+            self.events.touch = Some((x, y, self.events.ticks + ms / 10));
+            self.events.pen = (x, y, true);
+        }
+    }
+
+    fn pen_down_now(&self) -> bool {
+        self.events
+            .touch
+            .is_some_and(|(_, _, until)| self.events.ticks < until)
+    }
+
+    /// The pen followed until it is lifted, the ticks passing: where it was
+    /// lifted, on the display.
+    pub(super) fn track_pen(&mut self) -> (i16, i16) {
+        self.read_pen_requests();
+        if let Some((_, _, until)) = self.events.touch {
+            self.events.ticks = self.events.ticks.max(until);
+        }
+        let (x, y, _) = self.events.pen;
+        self.events.pen = (x, y, false);
+        (x, y)
+    }
+
     /// `void EvtGetEvent(EventType *event, Int32 timeout)`: a window event
     /// first, if the active window has changed; else the queue's first,
     /// whole but for its point, made the active window's; else a key, as
@@ -141,6 +209,33 @@ impl Engine {
                 event[offset..offset + 2].copy_from_slice(&(was - by).to_be_bytes());
             }
             return self.write(at, &event);
+        }
+        self.read_pen_requests();
+        let down = self.pen_down_now();
+        if down && !self.events.said_down {
+            // Down: its point, and the tap count left as it was.
+            let (x, y, _) = self.events.pen;
+            let point = (x - left, y - top);
+            self.events.said_down = true;
+            self.events.start = point;
+            self.write16(at, PEN_DOWN)?;
+            self.write(at + 2, &[1])?;
+            self.write16(at + 4, point.0 as u16)?;
+            return self.write16(at + 6, point.1 as u16);
+        }
+        if !down && self.events.said_down {
+            // Up: where it went down and where it came up.
+            let (x, y, _) = self.events.pen;
+            let point = (x - left, y - top);
+            self.events.said_down = false;
+            self.events.touch = None;
+            self.events.pen.2 = false;
+            self.write_pen_event(at, PEN_UP, point)?;
+            let (sx, sy) = self.events.start;
+            for (index, word) in [sx, sy, point.0, point.1].into_iter().enumerate() {
+                self.write16(at + 8 + index as u32 * 2, word as u16)?;
+            }
+            return Ok(());
         }
         if let Some(key) = self.events.keys.pop_front() {
             let point = self.pen_here()?;
@@ -169,6 +264,27 @@ impl Engine {
         let mut event = [0; EVENT];
         event[..2].copy_from_slice(&kind.to_be_bytes());
         event[8..10].copy_from_slice(&form.to_be_bytes());
+        self.enqueue(event)
+    }
+
+    /// An event made of one in memory: its type and data changed, its point
+    /// made the display's again, as the system's own are queued.
+    pub(super) fn enqueue_made_of(
+        &mut self,
+        from: u32,
+        kind: u16,
+        down: bool,
+        data: &[u8],
+    ) -> Answer {
+        let mut event = self.read_event(from)?;
+        event[..2].copy_from_slice(&kind.to_be_bytes());
+        event[2] = u8::from(down);
+        event[8..8 + data.len()].copy_from_slice(data);
+        let (left, top) = self.active_origin()?;
+        for (offset, by) in [(4, left), (6, top)] {
+            let was = i16::from_be_bytes([event[offset], event[offset + 1]]);
+            event[offset..offset + 2].copy_from_slice(&(was + by).to_be_bytes());
+        }
         self.enqueue(event)
     }
 
@@ -263,7 +379,9 @@ impl Engine {
 
     /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`.
     pub(super) fn evt_get_pen(&mut self) -> Answer {
-        let (x, y, down) = self.events.pen;
+        self.read_pen_requests();
+        let (x, y, _) = self.events.pen;
+        let down = self.pen_down_now();
         self.write16(self.arg32(0)?, x as u16)?;
         self.write16(self.arg32(4)?, y as u16)?;
         self.write(self.arg32(8)?, &[u8::from(down)])

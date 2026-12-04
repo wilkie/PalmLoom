@@ -116,8 +116,10 @@ events in place and not, keys and the events they make, the pen, and nil
 events waiting out their ticks; `forms` replays: going to a form and
 popping one up, the events and window events that brings, what a form
 says of its objects, controls' values and labels, objects hidden and
-shown, and every screen drawn, pixel for pixel, by hash. Not yet: tapping
-controls, fields' text, menus, lists popped up, tables, alerts.
+shown, and every screen drawn, pixel for pixel, by hash; `taps` replays:
+the pen on each kind of control, a list and the title, and every event that
+comes of it. Not yet: dragging, repeating buttons, fields' text, menus,
+lists popped up, tables, alerts.
 
 ## Phase 6 -- the first real program
 

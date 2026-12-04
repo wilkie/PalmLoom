@@ -485,6 +485,7 @@ impl Engine {
             0xA1A0 => self.frm_dispatch_event(),
             0xA1A1 => self.frm_close_all_forms(),
             0xA1FF => self.win_get_active_window(),
+            0xA1B3 => self.lst_get_selection(),
             0xA200 | 0xA201 => self.display_window(),
             0xA1FE => self.win_get_draw_window(),
             0xA1F6 => self.win_create_window(),

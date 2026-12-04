@@ -30,6 +30,12 @@
 --                      and then on its icon, at X,Y of the screen
 --   PALMLOOM_SNAP      for looking: emulated seconds at which to take a
 --                      screen, as "12,14.5"
+--
+-- A probe may ask for the pen: a record "pen <TAB> tap X Y <TAB> MS" has it
+-- put down at X,Y of the screen as the record is written, and lifted MS
+-- emulated milliseconds later, at the end of the frame that passes them.
+-- The record is the probe's like any other, and a replay reads it as this
+-- does.
 
 local machine = manager.machine
 local cpu = machine.devices[":maincpu"]
@@ -190,6 +196,18 @@ local function inject()
   end)
 end
 
+local function field(tag)
+  for _, found in pairs(machine.ioport.ports[tag].fields) do return found end
+end
+local pen = { x = field(":PENX"), y = field(":PENY"), down = field(":PENB") }
+
+local function press(x, y)
+  pen.x:set_value(x)
+  pen.y:set_value(y * PEN_STEPS // DIGITIZER_HEIGHT)
+  pen.down:set_value(1)
+end
+
+local lift = nil
 -- The records, a byte at a time, as they are written.
 local line = {}
 keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mask)
@@ -198,6 +216,12 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
   out:write(string.char(byte))
   if byte == 0x0A then
     out:flush()
+    local x, y, ms = table.concat(line):match("^pen\ttap (%d+) (%d+)\t(%d+)$")
+    if x then
+      press(tonumber(x), tonumber(y))
+      lift = machine.time:as_double() + tonumber(ms) / 1000
+      log("pen: down at %s,%s for %sms, at %.3fs", x, y, ms, machine.time:as_double())
+    end
     if table.concat(line) == "#end\t\tok" then
       out:close()
       log("the end marker, at %.3fs", machine.time:as_double())
@@ -209,12 +233,6 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
   end
 end)
 
-local function field(tag)
-  for _, found in pairs(machine.ioport.ports[tag].fields) do return found end
-end
-local pen = { x = field(":PENX"), y = field(":PENY"), down = field(":PENB") }
-
-local lift = nil
 keep.frame = emu.register_frame_done(function()
   local now = machine.time:as_double()
   if lift and now >= lift then
@@ -224,9 +242,7 @@ keep.frame = emu.register_frame_done(function()
   while timeline[1] and now >= timeline[1].at do
     local step = table.remove(timeline, 1)
     if step.tap then
-      pen.x:set_value(step.tap[1])
-      pen.y:set_value(step.tap[2] * PEN_STEPS // DIGITIZER_HEIGHT)
-      pen.down:set_value(1)
+      press(step.tap[1], step.tap[2])
       lift = now + 0.3
     elseif step.inject then
       inject()

@@ -196,6 +196,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA1A0, "FrmDispatchEvent", 4),
     kept_trap(0xA1A1, "FrmCloseAllForms", 0),
     kept_trap(0xA1AC, "InsPtEnabled", 0),
+    kept_trap(0xA1B3, "LstGetSelection", 4),
     kept_trap(0xA1C2, "MenuGetActiveMenu", 0),
     kept_trap(0xA1C4, "RctSetRectangle", 12),
     kept_trap(0xA1C5, "RctCopyRectangle", 8),

@@ -73,6 +73,15 @@ const ROUND_FRAME: u16 = 0x0401;
 const FRM_LOAD: u16 = 0x17;
 const FRM_OPEN: u16 = 0x18;
 const FRM_CLOSE: u16 = 0x1C;
+const FRM_TITLE_ENTER: u16 = 0x1D;
+const FRM_TITLE_SELECT: u16 = 0x1E;
+const PEN_DOWN_EVENT: u16 = 1;
+const CTL_ENTER: u16 = 7;
+const CTL_EXIT: u16 = 8;
+const CTL_SELECT: u16 = 9;
+const LST_ENTER: u16 = 11;
+const LST_SELECT: u16 = 12;
+const LST_EXIT: u16 = 13;
 
 /// What an id is where an object has none.
 const NO_ID: u16 = 0xFFFF;
@@ -395,6 +404,11 @@ impl Engine {
 
     /// A list: framed, its visible items, the current one inverted.
     fn draw_list(&mut self, at: u32) -> Answer {
+        let again = self.read16(at + 10)? & LIST_DRAWN != 0;
+        self.draw_list_inverting(at, !again)
+    }
+
+    fn draw_list_inverting(&mut self, at: u32, whole_row: bool) -> Answer {
         if self.read16(at + 10)? & USABLE == 0 {
             return Ok(());
         }
@@ -408,9 +422,10 @@ impl Engine {
         self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         // Drawn the first time, its current item's row is inverted; drawn
-        // again, the item's text alone is drawn inverted
-        // [measured: case:forms#goto, case:forms#shown].
-        let again = self.read16(at + 10)? & LIST_DRAWN != 0;
+        // again with its form, the item's text alone is drawn inverted
+        // [measured: case:forms#goto, case:forms#shown]; an item chosen by
+        // the pen, its row [measured: case:taps#list].
+        let again = !whole_row;
         let mut y = top;
         let mut item = first;
         while item < items && y + line <= top + height {
@@ -627,9 +642,24 @@ impl Engine {
         Ok(())
     }
 
-    /// What a form does with an event its handler leaves: a
-    /// `frmCloseEvent` erases and deletes it [measured: case:forms#again].
-    /// Nothing else is measured, and nothing else is done.
+    /// What a form does with an event its handler leaves
+    /// [measured: case:forms#again, case:taps]:
+    ///
+    /// - `frmCloseEvent` erases and deletes it.
+    /// - `penDownEvent` on a usable control queues a `ctlEnterEvent`, on a
+    ///   list a `lstEnterEvent`, each the pen's event with its type and
+    ///   data changed; on the title, a `frmTitleEnterEvent` of the form's
+    ///   id, the rest nought. Elsewhere it is not handled.
+    /// - `ctlEnterEvent` follows the pen until it is lifted, and queues a
+    ///   `ctlSelectEvent` saying whether the control is on: a checkbox
+    ///   turned over, a push button on and its group's others off. A
+    ///   repeating button's is not handled, and nothing comes of it.
+    /// - `lstEnterEvent` follows the pen, makes the item under it the
+    ///   list's, and queues a `lstSelectEvent`.
+    /// - `frmTitleEnterEvent` follows the pen, and queues a
+    ///   `frmTitleSelectEvent`; that, without a menu, is not handled.
+    ///
+    /// Nothing else is measured, and nothing else is handled.
     fn handle_event(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         match self.read16(event)? {
             FRM_CLOSE => {
@@ -637,8 +667,150 @@ impl Engine {
                 self.delete_form(form)?;
                 Ok(true)
             }
+            PEN_DOWN_EVENT => self.pen_down_on(form, event),
+            CTL_ENTER => self.control_entered(form, event),
+            LST_ENTER => self.list_entered(event),
+            FRM_TITLE_ENTER => {
+                self.track_pen();
+                let id = self.read16(event + 8)?;
+                self.enqueue_form_event(FRM_TITLE_SELECT, id)?;
+                Ok(true)
+            }
             _ => Ok(false),
         }
+    }
+
+    fn contains([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
+        x >= left && x < left + width && y >= top && y < top + height
+    }
+
+    fn pen_down_on(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
+        let point = (
+            i32::from(self.read16(event + 4)? as i16),
+            i32::from(self.read16(event + 6)? as i16),
+        );
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            let id = self.read16(at)?;
+            let mut data = id.to_be_bytes().to_vec();
+            data.extend_from_slice(&at.to_be_bytes());
+            match kind {
+                CONTROL
+                    if self.control_attr(at)? & USABLE != 0
+                        && Self::contains(self.rect_at(at + 2)?, point) =>
+                {
+                    self.enqueue_made_of(event, CTL_ENTER, true, &data)?;
+                    return Ok(true);
+                }
+                LIST if self.read16(at + 10)? & USABLE != 0
+                    && Self::contains(self.rect_at(at + 2)?, point) =>
+                {
+                    self.enqueue_made_of(event, LST_ENTER, true, &data)?;
+                    return Ok(true);
+                }
+                TITLE => {
+                    let text = self.string(self.read32(at + 8)?)?;
+                    let (wide, _) = Self::measured(TITLE_FONT, &text)?;
+                    if Self::contains([0, 0, wide + 5, 13], point) {
+                        let id = self.read16(form + FORM_ID)?;
+                        self.enqueue_form_event(FRM_TITLE_ENTER, id)?;
+                        return Ok(true);
+                    }
+                }
+                _ => {}
+            }
+        }
+        Ok(false)
+    }
+
+    /// Where the pen was lifted, in the active window.
+    fn lifted(&mut self) -> Result<(i32, i32), Stop> {
+        let (x, y) = self.track_pen();
+        let (left, top) = self.active_origin()?;
+        Ok((i32::from(x - left), i32::from(y - top)))
+    }
+
+    fn control_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
+        let control = self.read32(event + 10)?;
+        let style = self.byte(control + CONTROL_STYLE)?;
+        if style == REPEATING_BUTTON {
+            return Ok(false);
+        }
+        let point = self.lifted()?;
+        let id = self.read16(control)?;
+        let mut data = id.to_be_bytes().to_vec();
+        data.extend_from_slice(&control.to_be_bytes());
+        if !Self::contains(self.rect_at(control + 2)?, point) {
+            self.enqueue_made_of(event, CTL_EXIT, false, &data)?;
+            return Ok(true);
+        }
+        let attr = self.control_attr(control)?;
+        match style {
+            CHECKBOX => {
+                self.set_control_attr(control, ON, attr & ON == 0)?;
+                self.redraw_control(control, false)?;
+            }
+            PUSH_BUTTON => {
+                let group = self.byte(control + CONTROL_GROUP)?;
+                if group != 0 {
+                    for (_, other) in self.controls(form)? {
+                        if other != control
+                            && self.byte(other + CONTROL_GROUP)? == group
+                            && self.control_attr(other)? & ON != 0
+                        {
+                            self.set_control_attr(other, ON, false)?;
+                            self.redraw_control(other, false)?;
+                        }
+                    }
+                }
+                self.set_control_attr(control, ON, true)?;
+                self.redraw_control(control, false)?;
+            }
+            _ => {}
+        }
+        let on = self.control_attr(control)? & ON != 0;
+        data.extend_from_slice(&[u8::from(on), 0]);
+        self.enqueue_made_of(event, CTL_SELECT, false, &data)?;
+        Ok(true)
+    }
+
+    fn list_entered(&mut self, event: u32) -> Result<bool, Stop> {
+        let list = self.read32(event + 10)?;
+        let point = self.lifted()?;
+        let [_, top, _, _] = self.rect_at(list + 2)?;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let mut data = self.read16(list)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&list.to_be_bytes());
+        let items = i32::from(self.read16(list + 16)?);
+        let item = i32::from(self.read16(list + 20)?) + (point.1 - top) / line;
+        if !Self::contains(self.rect_at(list + 2)?, point) || item >= items {
+            self.enqueue_made_of(event, LST_EXIT, false, &data)?;
+            return Ok(true);
+        }
+        self.write16(list + 18, item as u16)?;
+        self.redraw_list(list)?;
+        data.extend_from_slice(&(item as u16).to_be_bytes());
+        self.enqueue_made_of(event, LST_SELECT, false, &data)?;
+        Ok(true)
+    }
+
+    /// A list drawn again, in the active form's window.
+    fn redraw_list(&mut self, list: u32) -> Answer {
+        if self.forms.active == 0 {
+            return Ok(());
+        }
+        let was = self.draw;
+        self.draw = self.forms.active;
+        self.draw_list_inverting(list, true)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    /// `Int16 LstGetSelection(const ListType *listP)`.
+    pub(super) fn lst_get_selection(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        self.cpu.registers.d[0] = u32::from(self.read16(list + 18)?);
+        Ok(())
     }
 
     // --- what a form says of itself -----------------------------------
@@ -868,11 +1040,11 @@ impl Engine {
 
     /// `UInt16 FrmGetControlGroupSelection(const FormType *formP, UInt8
     /// groupNum)`: the index of the group's control that is on
-    /// [measured: case:forms#controls], else 65535.
+    /// [measured: case:forms#controls], else 255 [measured: case:taps].
     pub(super) fn frm_get_control_group_selection(&mut self) -> Answer {
         let form = self.form_arg()?;
         let group = self.byte(self.cpu.registers.sp() + 4)?;
-        let mut selected = u32::from(NO_ID);
+        let mut selected = 0xFF;
         for (index, control) in self.controls(form)? {
             if self.byte(control + CONTROL_GROUP)? == group && self.control_attr(control)? & ON != 0
             {
