@@ -1,0 +1,1198 @@
+{
+  "case": "tables",
+  "caseHash": "sha256:84a4c11e1cb25478418e2cc1a17c891ac700bdaecffd1b4e41b64810284af3a0",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1800",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1800",
+          "section": "open"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "draw",
+          "result": "116 18 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "draw",
+          "result": "116 29 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "draw",
+          "result": "116 40 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "draw",
+          "result": "116 51 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 4 4",
+          "function": "draw",
+          "result": "116 62 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 4 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "draw",
+          "result": "116 73 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "open"
+        },
+        {
+          "args": "after",
+          "function": "font",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "",
+          "function": "rows",
+          "result": "6",
+          "section": "open"
+        },
+        {
+          "args": "row 0",
+          "function": "height",
+          "result": "11",
+          "section": "open"
+        },
+        {
+          "args": "row 0",
+          "function": "usable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 0",
+          "function": "selectable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 0",
+          "function": "invalid",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 0",
+          "function": "id",
+          "result": "100",
+          "section": "open"
+        },
+        {
+          "args": "row 0",
+          "function": "data",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 1",
+          "function": "height",
+          "result": "11",
+          "section": "open"
+        },
+        {
+          "args": "row 1",
+          "function": "usable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 1",
+          "function": "selectable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 1",
+          "function": "invalid",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 1",
+          "function": "id",
+          "result": "101",
+          "section": "open"
+        },
+        {
+          "args": "row 1",
+          "function": "data",
+          "result": "1000",
+          "section": "open"
+        },
+        {
+          "args": "row 2",
+          "function": "height",
+          "result": "11",
+          "section": "open"
+        },
+        {
+          "args": "row 2",
+          "function": "usable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 2",
+          "function": "selectable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 2",
+          "function": "invalid",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 2",
+          "function": "id",
+          "result": "102",
+          "section": "open"
+        },
+        {
+          "args": "row 2",
+          "function": "data",
+          "result": "2000",
+          "section": "open"
+        },
+        {
+          "args": "row 3",
+          "function": "height",
+          "result": "11",
+          "section": "open"
+        },
+        {
+          "args": "row 3",
+          "function": "usable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 3",
+          "function": "selectable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 3",
+          "function": "invalid",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 3",
+          "function": "id",
+          "result": "103",
+          "section": "open"
+        },
+        {
+          "args": "row 3",
+          "function": "data",
+          "result": "3000",
+          "section": "open"
+        },
+        {
+          "args": "row 4",
+          "function": "height",
+          "result": "11",
+          "section": "open"
+        },
+        {
+          "args": "row 4",
+          "function": "usable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 4",
+          "function": "selectable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 4",
+          "function": "invalid",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 4",
+          "function": "id",
+          "result": "104",
+          "section": "open"
+        },
+        {
+          "args": "row 4",
+          "function": "data",
+          "result": "4000",
+          "section": "open"
+        },
+        {
+          "args": "row 5",
+          "function": "height",
+          "result": "11",
+          "section": "open"
+        },
+        {
+          "args": "row 5",
+          "function": "usable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 5",
+          "function": "selectable",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "row 5",
+          "function": "invalid",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 5",
+          "function": "id",
+          "result": "105",
+          "section": "open"
+        },
+        {
+          "args": "row 5",
+          "function": "data",
+          "result": "5000",
+          "section": "open"
+        },
+        {
+          "args": "column 0",
+          "function": "width",
+          "result": "12",
+          "section": "open"
+        },
+        {
+          "args": "column 0",
+          "function": "spacing",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "item 2 0",
+          "function": "bounds",
+          "result": "0 40 12 11",
+          "section": "open"
+        },
+        {
+          "args": "column 1",
+          "function": "width",
+          "result": "36",
+          "section": "open"
+        },
+        {
+          "args": "column 1",
+          "function": "spacing",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "item 2 1",
+          "function": "bounds",
+          "result": "13 40 36 11",
+          "section": "open"
+        },
+        {
+          "args": "column 2",
+          "function": "width",
+          "result": "24",
+          "section": "open"
+        },
+        {
+          "args": "column 2",
+          "function": "spacing",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "item 2 2",
+          "function": "bounds",
+          "result": "50 40 24 11",
+          "section": "open"
+        },
+        {
+          "args": "column 3",
+          "function": "width",
+          "result": "40",
+          "section": "open"
+        },
+        {
+          "args": "column 3",
+          "function": "spacing",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "item 2 3",
+          "function": "bounds",
+          "result": "75 40 40 11",
+          "section": "open"
+        },
+        {
+          "args": "column 4",
+          "function": "width",
+          "result": "30",
+          "section": "open"
+        },
+        {
+          "args": "column 4",
+          "function": "spacing",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "item 2 4",
+          "function": "bounds",
+          "result": "116 40 30 11",
+          "section": "open"
+        },
+        {
+          "args": "item 0 0",
+          "function": "bounds",
+          "result": "0 18 12 11",
+          "section": "open"
+        },
+        {
+          "args": "table",
+          "function": "bounds",
+          "result": "0 18 160 66",
+          "section": "open"
+        },
+        {
+          "args": "",
+          "function": "last usable",
+          "result": "5",
+          "section": "open"
+        },
+        {
+          "args": "",
+          "function": "editing",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "2 2",
+          "function": "item int",
+          "result": "14",
+          "section": "open"
+        },
+        {
+          "args": "103",
+          "function": "find id",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "103",
+          "function": "found",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "200",
+          "function": "find id",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "200",
+          "function": "found",
+          "result": "-9",
+          "section": "open"
+        },
+        {
+          "args": "4000",
+          "function": "find data",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "4000",
+          "function": "found",
+          "result": "4",
+          "section": "open"
+        },
+        {
+          "args": "get",
+          "function": "selected",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "get 0 0",
+          "function": "selection",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "get",
+          "function": "checked",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "row 1",
+          "function": "invalid",
+          "result": "1",
+          "section": "redrawn"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "draw",
+          "result": "116 29 30 11",
+          "section": "redrawn"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "font",
+          "result": "1",
+          "section": "redrawn"
+        },
+        {
+          "args": "row 1 after",
+          "function": "invalid",
+          "result": "0",
+          "section": "redrawn"
+        },
+        {
+          "args": "redrawn",
+          "function": "drawn",
+          "result": "860AE0D0 1910 0 0 159 82",
+          "section": "redrawn"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "draw",
+          "result": "116 18 30 11",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "font",
+          "result": "1",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "draw",
+          "result": "116 29 30 11",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "font",
+          "result": "1",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "draw",
+          "result": "116 40 30 11",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "font",
+          "result": "1",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "draw",
+          "result": "116 51 30 11",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "font",
+          "result": "1",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "draw",
+          "result": "116 62 30 11",
+          "section": "hidden"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "font",
+          "result": "1",
+          "section": "hidden"
+        },
+        {
+          "args": "hidden",
+          "function": "drawn",
+          "result": "F8CCBC70 1698 0 0 159 71",
+          "section": "hidden"
+        },
+        {
+          "args": "hidden",
+          "function": "last usable",
+          "result": "5",
+          "section": "hidden"
+        },
+        {
+          "args": "erased",
+          "function": "drawn",
+          "result": "E0CC2CED 704 0 0 159 14",
+          "section": "erased"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "draw",
+          "result": "116 18 30 11",
+          "section": "erased"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "font",
+          "result": "1",
+          "section": "erased"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "draw",
+          "result": "116 29 30 11",
+          "section": "erased"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "font",
+          "result": "1",
+          "section": "erased"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "draw",
+          "result": "116 40 30 11",
+          "section": "erased"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "font",
+          "result": "1",
+          "section": "erased"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "draw",
+          "result": "116 51 30 11",
+          "section": "erased"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "font",
+          "result": "1",
+          "section": "erased"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "draw",
+          "result": "116 62 30 11",
+          "section": "erased"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "font",
+          "result": "1",
+          "section": "erased"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "F8CCBC70 1698 0 0 159 71",
+          "section": "erased"
+        },
+        {
+          "args": "tap 5 23",
+          "function": "pen",
+          "result": "200",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 0",
+          "function": "event",
+          "result": "1 1 5 22 170",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 1",
+          "function": "event",
+          "result": "18 1 5 22 1801 its object 0 0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 2",
+          "function": "event",
+          "result": "19 1801 its object 0 0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 3",
+          "function": "event",
+          "result": "2 0 5 22 5 22 5 22",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "events",
+          "result": "4",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "drawn",
+          "result": "4FBA0BE4 1715 0 0 159 71",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "selected",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox 0 0",
+          "function": "selection",
+          "result": "0",
+          "section": "checkbox"
+        },
+        {
+          "args": "checkbox",
+          "function": "checked",
+          "result": "1",
+          "section": "checkbox"
+        },
+        {
+          "args": "tap 30 45",
+          "function": "pen",
+          "result": "200",
+          "section": "label"
+        },
+        {
+          "args": "label 0",
+          "function": "event",
+          "result": "1 1 30 44 170",
+          "section": "label"
+        },
+        {
+          "args": "label 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label 1",
+          "function": "event",
+          "result": "18 1 30 44 1801 its object 2 1",
+          "section": "label"
+        },
+        {
+          "args": "label 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label 2",
+          "function": "event",
+          "result": "19 1801 its object 2 1",
+          "section": "label"
+        },
+        {
+          "args": "label 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label 3",
+          "function": "event",
+          "result": "2 0 30 44 30 44 30 44",
+          "section": "label"
+        },
+        {
+          "args": "label 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "events",
+          "result": "4",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "drawn",
+          "result": "755E1483 1997 0 0 159 71",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "selected",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label 2 1",
+          "function": "selection",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "checked",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "tap 60 56",
+          "function": "pen",
+          "result": "200",
+          "section": "number"
+        },
+        {
+          "args": "number 0",
+          "function": "event",
+          "result": "1 1 60 55 170",
+          "section": "number"
+        },
+        {
+          "args": "number 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "number"
+        },
+        {
+          "args": "number 1",
+          "function": "event",
+          "result": "18 1 60 55 1801 its object 3 2",
+          "section": "number"
+        },
+        {
+          "args": "number 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "number"
+        },
+        {
+          "args": "number 2",
+          "function": "event",
+          "result": "19 1801 its object 3 2",
+          "section": "number"
+        },
+        {
+          "args": "number 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "number"
+        },
+        {
+          "args": "number 3",
+          "function": "event",
+          "result": "2 0 60 55 60 55 60 55",
+          "section": "number"
+        },
+        {
+          "args": "number 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "number"
+        },
+        {
+          "args": "number",
+          "function": "events",
+          "result": "4",
+          "section": "number"
+        },
+        {
+          "args": "number",
+          "function": "drawn",
+          "result": "DC60137E 1909 0 0 159 71",
+          "section": "number"
+        },
+        {
+          "args": "number",
+          "function": "selected",
+          "result": "1",
+          "section": "number"
+        },
+        {
+          "args": "number 3 2",
+          "function": "selection",
+          "result": "0",
+          "section": "number"
+        },
+        {
+          "args": "number",
+          "function": "checked",
+          "result": "1",
+          "section": "number"
+        },
+        {
+          "args": "tap 90 34",
+          "function": "pen",
+          "result": "200",
+          "section": "date"
+        },
+        {
+          "args": "date 0",
+          "function": "event",
+          "result": "1 1 90 33 170",
+          "section": "date"
+        },
+        {
+          "args": "date 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "date"
+        },
+        {
+          "args": "date 1",
+          "function": "event",
+          "result": "18 1 90 33 1801 its object 1 3",
+          "section": "date"
+        },
+        {
+          "args": "date 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "date"
+        },
+        {
+          "args": "date 2",
+          "function": "event",
+          "result": "19 1801 its object 1 3",
+          "section": "date"
+        },
+        {
+          "args": "date 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "date"
+        },
+        {
+          "args": "date 3",
+          "function": "event",
+          "result": "2 0 90 33 90 33 90 33",
+          "section": "date"
+        },
+        {
+          "args": "date 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "date"
+        },
+        {
+          "args": "date",
+          "function": "events",
+          "result": "4",
+          "section": "date"
+        },
+        {
+          "args": "date",
+          "function": "drawn",
+          "result": "99F430D3 2085 0 0 159 71",
+          "section": "date"
+        },
+        {
+          "args": "date",
+          "function": "selected",
+          "result": "1",
+          "section": "date"
+        },
+        {
+          "args": "date 1 3",
+          "function": "selection",
+          "result": "0",
+          "section": "date"
+        },
+        {
+          "args": "date",
+          "function": "checked",
+          "result": "1",
+          "section": "date"
+        },
+        {
+          "args": "tap 140 23",
+          "function": "pen",
+          "result": "200",
+          "section": "custom"
+        },
+        {
+          "args": "custom 0",
+          "function": "event",
+          "result": "1 1 140 22 170",
+          "section": "custom"
+        },
+        {
+          "args": "custom 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "custom"
+        },
+        {
+          "args": "custom 1",
+          "function": "event",
+          "result": "18 1 140 22 1801 its object 0 4",
+          "section": "custom"
+        },
+        {
+          "args": "custom 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "custom"
+        },
+        {
+          "args": "custom 2",
+          "function": "event",
+          "result": "19 1801 its object 0 4",
+          "section": "custom"
+        },
+        {
+          "args": "custom 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "custom"
+        },
+        {
+          "args": "custom 3",
+          "function": "event",
+          "result": "2 0 140 22 140 22 140 22",
+          "section": "custom"
+        },
+        {
+          "args": "custom 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "custom"
+        },
+        {
+          "args": "custom",
+          "function": "events",
+          "result": "4",
+          "section": "custom"
+        },
+        {
+          "args": "custom",
+          "function": "drawn",
+          "result": "135A99B1 1921 0 0 159 71",
+          "section": "custom"
+        },
+        {
+          "args": "custom",
+          "function": "selected",
+          "result": "1",
+          "section": "custom"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "selection",
+          "result": "0",
+          "section": "custom"
+        },
+        {
+          "args": "custom",
+          "function": "checked",
+          "result": "1",
+          "section": "custom"
+        },
+        {
+          "args": "tap 80 80",
+          "function": "pen",
+          "result": "200",
+          "section": "below"
+        },
+        {
+          "args": "below 0",
+          "function": "event",
+          "result": "1 1 80 80 170",
+          "section": "below"
+        },
+        {
+          "args": "below 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "below"
+        },
+        {
+          "args": "below 1",
+          "function": "event",
+          "result": "2 0 80 80 80 80 80 80",
+          "section": "below"
+        },
+        {
+          "args": "below 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "below"
+        },
+        {
+          "args": "below",
+          "function": "events",
+          "result": "2",
+          "section": "below"
+        },
+        {
+          "args": "below",
+          "function": "drawn",
+          "result": "135A99B1 1921 0 0 159 71",
+          "section": "below"
+        },
+        {
+          "args": "below",
+          "function": "selected",
+          "result": "1",
+          "section": "below"
+        },
+        {
+          "args": "below 0 4",
+          "function": "selection",
+          "result": "0",
+          "section": "below"
+        },
+        {
+          "args": "below",
+          "function": "checked",
+          "result": "1",
+          "section": "below"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

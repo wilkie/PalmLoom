@@ -27,6 +27,24 @@ RUN curl -fsSL -o /tmp/pilrc.deb "$PILRC" \
  && dpkg -i /tmp/pilrc.deb \
  && rm /tmp/pilrc.deb
 
+# PilRC again, from the source of the same release, with one line
+# mended: on a 64-bit host it keeps a table's column widths as longs in room
+# made for ints, and a table of three columns or more overruns the heap.
+# Its binary takes the package's place.
+ARG PILRC_SOURCE=https://github.com/jichu4n/pilrc
+ARG PILRC_COMMIT=981f88186a1aee57c4c19adc5c497016f01a4743
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential autoconf automake \
+ && git init -q /tmp/pilrc \
+ && git -C /tmp/pilrc fetch -q --depth 1 "$PILRC_SOURCE" "$PILRC_COMMIT" \
+ && git -C /tmp/pilrc checkout -q FETCH_HEAD \
+ && grep -q 'numColumns), sizeof(int))' /tmp/pilrc/pilrc.c \
+ && sed -i 's/numColumns), sizeof(int))/numColumns), sizeof(p_int))/' /tmp/pilrc/pilrc.c \
+ && cd /tmp/pilrc/unix && aclocal && automake --add-missing && autoconf \
+ && CFLAGS="-std=gnu89 -w" ./configure -q --prefix=/usr >/dev/null \
+ && make -s >/dev/null && install -m 0755 pilrc /usr/bin/pilrc \
+ && cd / && rm -rf /tmp/pilrc /var/lib/apt/lists/*
+
 # Palm's SDKs, 1.0 to 5.0, as archived. The probes are built against 3.5,
 # the first whose headers are the ones the documentation of 3.0's calls
 # names (<PalmOS.h>).

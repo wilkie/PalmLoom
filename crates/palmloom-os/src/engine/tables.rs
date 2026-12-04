@@ -1,0 +1,695 @@
+//! Tables: a `TableType` in a form, its columns, rows and items, drawn and
+//! tapped [measured: case:tables].
+//!
+//! A table in a form's resource is its `TableType`, then its columns'
+//! attributes, its rows' and its items', row by row; `FrmInitForm` makes
+//! the three pointers to them. A column the program draws calls the
+//! program's own code for each item, from inside the drawing: so drawing
+//! is a list of steps, which waits while the program's code runs
+//! (`Step`, `Engine::run_steps`). A form is drawn the same way, a table
+//! being one of its objects.
+
+// The traps answer alike, some never failing.
+#![allow(clippy::unnecessary_wraps)]
+
+use std::collections::VecDeque;
+
+use super::font::Ink;
+use super::forms::Waiting;
+use super::window::Mode;
+use super::{Answer, Engine, Stop, fault};
+
+pub(super) const TABLE: u8 = 3;
+pub(super) const TBL_ENTER: u16 = 18;
+pub(super) const TBL_SELECT: u16 = 19;
+
+// A `TableType`'s fields.
+const BOUNDS: u32 = 2;
+const ATTR: u32 = 10;
+const COLUMNS: u32 = 12;
+const ROWS: u32 = 14;
+const CURRENT_ROW: u32 = 16;
+const CURRENT_COLUMN: u32 = 18;
+const TOP_ROW: u32 = 20;
+const COLUMN_ATTRS: u32 = 22;
+const ROW_ATTRS: u32 = 26;
+const ITEMS: u32 = 30;
+/// Its size, with the field it edits in.
+const TABLE_SIZE: u32 = 74;
+const VISIBLE: u16 = 0x8000;
+const EDITING: u16 = 0x2000;
+const SELECTED: u16 = 0x1000;
+
+// A column's attributes: its width, flags, the space after it, and the
+// program's routines.
+const COLUMN_SIZE: u32 = 18;
+const COLUMN_FLAGS: u32 = 2;
+const COLUMN_SPACING: u32 = 4;
+const COLUMN_DRAW: u32 = 6;
+const COLUMN_USABLE: u16 = 0x0100;
+
+// A row's: its id, height, data and flags.
+const ROW_SIZE: u32 = 12;
+const ROW_HEIGHT: u32 = 2;
+const ROW_DATA: u32 = 4;
+const ROW_FLAGS: u32 = 8;
+const ROW_USABLE: u16 = 0x0100;
+const ROW_INVALID: u16 = 0x0004;
+const ROW_SELECTABLE: u16 = 0x0001;
+
+// An item's: its style, font, number and pointer.
+const ITEM_SIZE: u32 = 8;
+const ITEM_FONT: u32 = 1;
+const ITEM_INT: u32 = 2;
+const ITEM_PTR: u32 = 4;
+
+// Items' styles.
+const CHECKBOX_ITEM: u8 = 0;
+const CUSTOM_ITEM: u8 = 1;
+const DATE_ITEM: u8 = 2;
+const LABEL_ITEM: u8 = 3;
+const NUMERIC_ITEM: u8 = 4;
+
+const CHECK_FONT: u8 = 4;
+const BOLD: u8 = 1;
+const STANDARD: u8 = 0;
+
+/// What answers for no row.
+const NO_ROW: i32 = -1;
+
+/// A piece of drawing, done in order; a program's routine called waits
+/// for it to return.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Step {
+    /// A form's object drawn.
+    Object { form: u32, kind: u8, at: u32 },
+    /// The window drawn in.
+    Draw(u32),
+    /// A form said visible.
+    Visible(u32),
+    /// A table's item drawn.
+    Item {
+        table: u32,
+        row: u16,
+        column: u16,
+        bounds: [i32; 4],
+    },
+    /// A table's row drawn, so valid.
+    Valid { table: u32, row: u16 },
+    /// A rectangle of the draw window erased.
+    Erase([i32; 4]),
+    /// The current font.
+    Font(u8),
+}
+
+impl Engine {
+    // --- the structure ------------------------------------------------
+
+    /// A table's pointers to its columns, rows and items, which follow it
+    /// in its form's resource, where they are nil.
+    pub(super) fn place_table(&mut self, at: u32) -> Answer {
+        let (columns, rows) = (self.count(at, COLUMNS)?, self.count(at, ROWS)?);
+        let column_attrs = at + TABLE_SIZE;
+        let row_attrs = column_attrs + columns * COLUMN_SIZE;
+        let items = row_attrs + rows * ROW_SIZE;
+        for (field, place) in [
+            (COLUMN_ATTRS, column_attrs),
+            (ROW_ATTRS, row_attrs),
+            (ITEMS, items),
+        ] {
+            if self.read32(at + field)? == 0 {
+                self.write32(at + field, place)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn count(&self, table: u32, field: u32) -> Result<u32, Stop> {
+        Ok(u32::from(self.read16(table + field)?))
+    }
+
+    fn column_at(&self, table: u32, column: u16) -> Result<u32, Stop> {
+        if u32::from(column) >= self.count(table, COLUMNS)? {
+            return fault(format!("column {column} of a table of fewer"));
+        }
+        Ok(self.read32(table + COLUMN_ATTRS)? + u32::from(column) * COLUMN_SIZE)
+    }
+
+    fn row_at(&self, table: u32, row: u16) -> Result<u32, Stop> {
+        if u32::from(row) >= self.count(table, ROWS)? {
+            return fault(format!("row {row} of a table of fewer"));
+        }
+        Ok(self.read32(table + ROW_ATTRS)? + u32::from(row) * ROW_SIZE)
+    }
+
+    fn item_at(&self, table: u32, row: u16, column: u16) -> Result<u32, Stop> {
+        self.column_at(table, column)?;
+        let index = u32::from(row) * self.count(table, COLUMNS)? + u32::from(column);
+        Ok(self.read32(table + ITEMS)? + self.row_at(table, row).map(|_| index)? * ITEM_SIZE)
+    }
+
+    fn row_flag(&self, table: u32, row: u16, flag: u16) -> Result<bool, Stop> {
+        Ok(self.read16(self.row_at(table, row)? + ROW_FLAGS)? & flag != 0)
+    }
+
+    fn set_row_flag(&mut self, table: u32, row: u16, flag: u16, on: bool) -> Answer {
+        let at = self.row_at(table, row)? + ROW_FLAGS;
+        let flags = self.read16(at)?;
+        self.write16(at, if on { flags | flag } else { flags & !flag })
+    }
+
+    /// The rows drawn, from the top row, the usable ones, each under the
+    /// last, while they fit [measured: case:tables#hidden]: each with its
+    /// top and height.
+    fn placed_rows(&self, table: u32) -> Result<Vec<(u16, i32, i32)>, Stop> {
+        let [_, top, _, height] = self.rect_at_table(table)?;
+        let mut placed = Vec::new();
+        let mut y = top;
+        for row in self.read16(table + TOP_ROW)?..self.read16(table + ROWS)? {
+            if !self.row_flag(table, row, ROW_USABLE)? {
+                continue;
+            }
+            let tall = i32::from(self.read16(self.row_at(table, row)? + ROW_HEIGHT)? as i16);
+            if y + tall > top + height {
+                break;
+            }
+            placed.push((row, y, tall));
+            y += tall;
+        }
+        Ok(placed)
+    }
+
+    /// The usable columns, each with its left and width; each after the
+    /// last and the space after it [measured: case:tables#get].
+    fn placed_columns(&self, table: u32) -> Result<Vec<(u16, i32, i32)>, Stop> {
+        let [left, ..] = self.rect_at_table(table)?;
+        let mut placed = Vec::new();
+        let mut x = left;
+        for column in 0..self.read16(table + COLUMNS)? {
+            let at = self.column_at(table, column)?;
+            if self.read16(at + COLUMN_FLAGS)? & COLUMN_USABLE == 0 {
+                continue;
+            }
+            let wide = i32::from(self.read16(at)? as i16);
+            placed.push((column, x, wide));
+            x += wide + i32::from(self.read16(at + COLUMN_SPACING)? as i16);
+        }
+        Ok(placed)
+    }
+
+    fn rect_at_table(&self, table: u32) -> Result<[i32; 4], Stop> {
+        let (l, t, w, h) = self.plain_rectangle(table + BOUNDS)?;
+        Ok([l, t, w, h])
+    }
+
+    fn item_bounds(&self, table: u32, row: u16, column: u16) -> Result<Option<[i32; 4]>, Stop> {
+        let rows = self.placed_rows(table)?;
+        let columns = self.placed_columns(table)?;
+        let found = rows
+            .iter()
+            .find(|(r, ..)| *r == row)
+            .and_then(|&(_, y, tall)| {
+                columns
+                    .iter()
+                    .find(|(c, ..)| *c == column)
+                    .map(|&(_, x, wide)| [x, y, wide, tall])
+            });
+        Ok(found)
+    }
+
+    /// The item under a point, if any.
+    fn item_under(&self, table: u32, (x, y): (i32, i32)) -> Result<Option<(u16, u16)>, Stop> {
+        let row = self
+            .placed_rows(table)?
+            .into_iter()
+            .find(|&(_, top, tall)| (top..top + tall).contains(&y));
+        let column = self
+            .placed_columns(table)?
+            .into_iter()
+            .find(|&(_, left, wide)| (left..left + wide).contains(&x));
+        Ok(row
+            .zip(column)
+            .map(|((row, ..), (column, ..))| (row, column)))
+    }
+
+    // --- drawing ------------------------------------------------------
+
+    /// The steps that draw a table: every row placed, or the invalid ones
+    /// only; and below the last, to the table's bottom, erased.
+    fn table_steps(&mut self, table: u32, invalid_only: bool) -> Result<VecDeque<Step>, Stop> {
+        let [left, top, width, height] = self.rect_at_table(table)?;
+        let columns = self.placed_columns(table)?;
+        // The font bold while a table draws, a column's routine called
+        // with it, and as it was after [measured: case:tables#open, the
+        // fonts].
+        let mut steps = VecDeque::from([Step::Font(BOLD)]);
+        let mut bottom = top;
+        for (row, y, tall) in self.placed_rows(table)? {
+            bottom = y + tall;
+            if invalid_only && !self.row_flag(table, row, ROW_INVALID)? {
+                continue;
+            }
+            for &(column, x, wide) in &columns {
+                steps.push_back(Step::Item {
+                    table,
+                    row,
+                    column,
+                    bounds: [x, y, wide, tall],
+                });
+            }
+            steps.push_back(Step::Valid { table, row });
+        }
+        steps.push_back(Step::Erase([left, bottom, width, top + height - bottom]));
+        steps.push_back(Step::Font(self.font));
+        let attr = self.read16(table + ATTR)?;
+        self.write16(table + ATTR, attr | VISIBLE)?;
+        Ok(steps)
+    }
+
+    /// Steps done in order, until one calls the program's own code: the
+    /// rest wait for it to return (`drawing_called_back`).
+    pub(super) fn run_steps(&mut self, mut steps: VecDeque<Step>) -> Answer {
+        while let Some(step) = steps.pop_front() {
+            match step {
+                Step::Object { kind, at, .. } if kind == TABLE => {
+                    let mut more = self.table_steps(at, false)?;
+                    more.extend(steps);
+                    steps = more;
+                }
+                Step::Object { form, kind, at } => self.draw_object(form, kind, at)?,
+                Step::Draw(window) => self.draw = window,
+                Step::Font(font) => self.font = font,
+                Step::Visible(form) => self.set_visible(form)?,
+                Step::Valid { table, row } => self.set_row_flag(table, row, ROW_INVALID, false)?,
+                Step::Erase(bounds) => {
+                    if bounds[3] > 0 {
+                        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                    }
+                }
+                Step::Item {
+                    table,
+                    row,
+                    column,
+                    bounds,
+                } => {
+                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                    let item = self.item_at(table, row, column)?;
+                    if self.byte(item)? == CUSTOM_ITEM {
+                        let routine = self.read32(self.column_at(table, column)? + COLUMN_DRAW)?;
+                        if routine != 0 {
+                            return self.call_drawing(routine, table, row, column, bounds, steps);
+                        }
+                    } else {
+                        self.draw_item(item, bounds)?;
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// A column's routine called, `(void *tableP, Int16 row, Int16 column,
+    /// RectangleType *bounds)`, the rectangle on the stack under its
+    /// arguments, as the ROM's own call leaves it.
+    fn call_drawing(
+        &mut self,
+        routine: u32,
+        table: u32,
+        row: u16,
+        column: u16,
+        bounds: [i32; 4],
+        steps: VecDeque<Step>,
+    ) -> Answer {
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        let rectangle = sp - 8;
+        self.write_rectangle(rectangle, bounds)?;
+        let mut at = rectangle;
+        at -= 4;
+        self.write32(at, rectangle)?;
+        at -= 2;
+        self.write16(at, column)?;
+        at -= 2;
+        self.write16(at, row)?;
+        at -= 4;
+        self.write32(at, table)?;
+        at -= 4;
+        self.write32(at, super::CALLED_BACK)?;
+        self.cpu.registers.set_sp(at);
+        self.cpu.registers.pc = routine;
+        self.forms
+            .waiting
+            .push(Waiting::Drawing { resume, sp, steps });
+        Ok(())
+    }
+
+    /// A column's routine has returned: the drawing goes on.
+    pub(super) fn drawing_called_back(
+        &mut self,
+        resume: u32,
+        sp: u32,
+        steps: VecDeque<Step>,
+    ) -> Answer {
+        self.cpu.registers.pc = resume;
+        self.cpu.registers.set_sp(sp);
+        self.run_steps(steps)
+    }
+
+    /// An item of the system's own drawing, in its rectangle, erased
+    /// already [measured: case:tables#open]: a checkbox's glyph; a label's
+    /// text and a colon, to the right; a number in bold, centered; a date
+    /// as month and day, three in from the right, or a line where it is
+    /// none.
+    fn draw_item(&mut self, item: u32, [x, y, wide, _]: [i32; 4]) -> Answer {
+        let value = self.read16(item + ITEM_INT)? as i16;
+        match self.byte(item)? {
+            CHECKBOX_ITEM => {
+                self.draw_text(CHECK_FONT, &[u8::from(value != 0)], (x, y), Ink::Paint)
+            }
+            LABEL_ITEM => {
+                let font = self.byte(item + ITEM_FONT)?;
+                let mut text = self.string(self.read32(item + ITEM_PTR)?)?;
+                text.push(b':');
+                let (width, _) = Self::measured(font, &text)?;
+                self.draw_text(font, &text, (x + wide - width, y), Ink::Paint)
+            }
+            NUMERIC_ITEM => {
+                let text = value.to_string().into_bytes();
+                let (width, _) = Self::measured(BOLD, &text)?;
+                self.draw_text(BOLD, &text, (x + (wide - width) / 2, y), Ink::Paint)
+            }
+            DATE_ITEM => {
+                if value == -1 {
+                    // A line six wide, not a glyph [measured:
+                    // case:tables#open].
+                    return self.rectangle_in_draw([x + wide - 7, y + 6, 6, 1], 0, Mode::Draw);
+                }
+                let date = value as u16;
+                let text = format!("{}/{}", date >> 5 & 15, date & 31).into_bytes();
+                let (width, _) = Self::measured(STANDARD, &text)?;
+                self.draw_text(STANDARD, &text, (x + wide - width - 3, y), Ink::Paint)
+            }
+            style => fault(format!("a table item of style {style}: not measured")),
+        }
+    }
+
+    /// The table drawn in the active form's window, its routines called.
+    fn draw_table_steps(&mut self, table: u32, invalid_only: bool) -> Answer {
+        let was = self.draw;
+        let mut steps = VecDeque::from([Step::Draw(self.forms.active)]);
+        steps.extend(self.table_steps(table, invalid_only)?);
+        steps.push_back(Step::Draw(was));
+        self.run_steps(steps)
+    }
+
+    // --- the traps ----------------------------------------------------
+
+    fn table_arg(&self) -> Result<u32, Stop> {
+        self.arg32(0)
+    }
+
+    /// `void TblDrawTable(TableType *tableP)`.
+    pub(super) fn tbl_draw_table(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        self.draw_table_steps(table, false)
+    }
+
+    /// `void TblRedrawTable(TableType *tableP)`: its invalid rows
+    /// [measured: case:tables#redrawn].
+    pub(super) fn tbl_redraw_table(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        self.draw_table_steps(table, true)
+    }
+
+    /// `void TblEraseTable(TableType *tableP)`.
+    pub(super) fn tbl_erase_table(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        let bounds = self.rect_at_table(table)?;
+        let was = self.draw;
+        self.draw = self.forms.active;
+        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        self.draw = was;
+        let attr = self.read16(table + ATTR)?;
+        self.write16(table + ATTR, attr & !VISIBLE)
+    }
+
+    fn row_arg(&self, offset: u32) -> Result<u16, Stop> {
+        self.arg16(offset)
+    }
+
+    pub(super) fn tbl_set_item_style(&mut self) -> Answer {
+        let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
+        let style = self.byte(self.cpu.registers.sp() + 8)?;
+        self.write(item, &[style])
+    }
+
+    pub(super) fn tbl_set_item_int(&mut self) -> Answer {
+        let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
+        self.write16(item + ITEM_INT, self.arg16(8)?)
+    }
+
+    pub(super) fn tbl_get_item_int(&mut self) -> Answer {
+        let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
+        let value = self.read16(item + ITEM_INT)? as i16;
+        self.answer_number(i32::from(value))
+    }
+
+    pub(super) fn tbl_set_item_ptr(&mut self) -> Answer {
+        let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
+        self.write32(item + ITEM_PTR, self.arg32(8)?)
+    }
+
+    pub(super) fn tbl_set_row_usable(&mut self) -> Answer {
+        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_USABLE, on)
+    }
+
+    pub(super) fn tbl_row_usable(&mut self) -> Answer {
+        let on = self.row_flag(self.table_arg()?, self.row_arg(4)?, ROW_USABLE)?;
+        self.answer_number(i32::from(on))
+    }
+
+    pub(super) fn tbl_row_selectable(&mut self) -> Answer {
+        let on = self.row_flag(self.table_arg()?, self.row_arg(4)?, ROW_SELECTABLE)?;
+        self.answer_number(i32::from(on))
+    }
+
+    pub(super) fn tbl_row_invalid(&mut self) -> Answer {
+        let on = self.row_flag(self.table_arg()?, self.row_arg(4)?, ROW_INVALID)?;
+        self.answer_number(i32::from(on))
+    }
+
+    pub(super) fn tbl_mark_row_invalid(&mut self) -> Answer {
+        self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_INVALID, true)
+    }
+
+    pub(super) fn tbl_mark_table_invalid(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        for row in 0..self.read16(table + ROWS)? {
+            self.set_row_flag(table, row, ROW_INVALID, true)?;
+        }
+        Ok(())
+    }
+
+    pub(super) fn tbl_set_column_usable(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)? + COLUMN_FLAGS;
+        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let flags = self.read16(at)?;
+        self.write16(
+            at,
+            if on {
+                flags | COLUMN_USABLE
+            } else {
+                flags & !COLUMN_USABLE
+            },
+        )
+    }
+
+    pub(super) fn tbl_set_custom_draw_procedure(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
+        self.write32(at + COLUMN_DRAW, self.arg32(6)?)
+    }
+
+    pub(super) fn tbl_get_number_of_rows(&mut self) -> Answer {
+        let rows = self.read16(self.table_arg()? + ROWS)?;
+        self.answer_number(i32::from(rows))
+    }
+
+    pub(super) fn tbl_get_row_height(&mut self) -> Answer {
+        let at = self.row_at(self.table_arg()?, self.row_arg(4)?)?;
+        let height = self.read16(at + ROW_HEIGHT)? as i16;
+        self.answer_number(i32::from(height))
+    }
+
+    pub(super) fn tbl_get_row_id(&mut self) -> Answer {
+        let at = self.row_at(self.table_arg()?, self.row_arg(4)?)?;
+        let id = self.read16(at)?;
+        self.answer_number(i32::from(id))
+    }
+
+    pub(super) fn tbl_set_row_id(&mut self) -> Answer {
+        let at = self.row_at(self.table_arg()?, self.row_arg(4)?)?;
+        self.write16(at, self.arg16(6)?)
+    }
+
+    pub(super) fn tbl_get_row_data(&mut self) -> Answer {
+        let at = self.row_at(self.table_arg()?, self.row_arg(4)?)?;
+        self.cpu.registers.d[0] = self.read32(at + ROW_DATA)?;
+        Ok(())
+    }
+
+    pub(super) fn tbl_set_row_data(&mut self) -> Answer {
+        let at = self.row_at(self.table_arg()?, self.row_arg(4)?)?;
+        self.write32(at + ROW_DATA, self.arg32(6)?)
+    }
+
+    /// `Boolean TblFindRowID(TableType *tableP, UInt16 id, Int16
+    /// *rowP)` and `TblFindRowData(..., UInt32 data, Int16 *rowP)`: the
+    /// first row of it; none found, the row not written
+    /// [measured: case:tables#get].
+    fn find_row(&mut self, field: u32, wide: bool) -> Answer {
+        let table = self.table_arg()?;
+        let (want, pointer) = if wide {
+            (self.arg32(4)?, self.arg32(8)?)
+        } else {
+            (u32::from(self.arg16(4)?), self.arg32(6)?)
+        };
+        for row in 0..self.read16(table + ROWS)? {
+            let at = self.row_at(table, row)? + field;
+            let value = if wide {
+                self.read32(at)?
+            } else {
+                u32::from(self.read16(at)?)
+            };
+            if value == want {
+                self.write16(pointer, row)?;
+                return self.answer_number(1);
+            }
+        }
+        self.answer_number(0)
+    }
+
+    pub(super) fn tbl_find_row_id(&mut self) -> Answer {
+        self.find_row(0, false)
+    }
+
+    pub(super) fn tbl_find_row_data(&mut self) -> Answer {
+        self.find_row(ROW_DATA, true)
+    }
+
+    pub(super) fn tbl_get_column_width(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
+        let width = self.read16(at)? as i16;
+        self.answer_number(i32::from(width))
+    }
+
+    pub(super) fn tbl_get_column_spacing(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
+        let spacing = self.read16(at + COLUMN_SPACING)? as i16;
+        self.answer_number(i32::from(spacing))
+    }
+
+    /// `void TblGetItemBounds(TableType *tableP, Int16 row, Int16 column,
+    /// RectangleType *rP)`: where it is drawn.
+    pub(super) fn tbl_get_item_bounds(&mut self) -> Answer {
+        let (table, row, column) = (self.table_arg()?, self.row_arg(4)?, self.arg16(6)?);
+        let Some(bounds) = self.item_bounds(table, row, column)? else {
+            return fault(format!(
+                "TblGetItemBounds of row {row}, column {column}: not placed"
+            ));
+        };
+        self.write_rectangle(self.arg32(8)?, bounds)
+    }
+
+    pub(super) fn tbl_get_bounds(&mut self) -> Answer {
+        let bounds = self.rect_at_table(self.table_arg()?)?;
+        self.write_rectangle(self.arg32(4)?, bounds)
+    }
+
+    /// `Int16 TblGetLastUsableRow(TableType *tableP)`: the last row
+    /// placed [measured: case:tables#hidden].
+    pub(super) fn tbl_get_last_usable_row(&mut self) -> Answer {
+        let last = self
+            .placed_rows(self.table_arg()?)?
+            .last()
+            .map(|&(row, ..)| row);
+        self.answer_number(last.map_or(NO_ROW, i32::from))
+    }
+
+    pub(super) fn tbl_editing(&mut self) -> Answer {
+        let attr = self.read16(self.table_arg()? + ATTR)?;
+        self.answer_number(i32::from(attr & EDITING != 0))
+    }
+
+    /// `Boolean TblGetSelection(TableType *tableP, Int16 *rowP, Int16
+    /// *columnP)`: whether an item is selected, and the current row and
+    /// column, written either way [measured: case:tables#get].
+    pub(super) fn tbl_get_selection(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        let (row, column) = (
+            self.read16(table + CURRENT_ROW)?,
+            self.read16(table + CURRENT_COLUMN)?,
+        );
+        self.write16(self.arg32(4)?, row)?;
+        self.write16(self.arg32(8)?, column)?;
+        let attr = self.read16(table + ATTR)?;
+        self.answer_number(i32::from(attr & SELECTED != 0))
+    }
+
+    // --- the pen ------------------------------------------------------
+
+    /// The pen down on a table: its item, if the pen is on one.
+    pub(super) fn table_under(
+        &self,
+        table: u32,
+        point: (i32, i32),
+    ) -> Result<Option<(u16, u16)>, Stop> {
+        if self.read16(table + ATTR)? & VISIBLE == 0 {
+            return Ok(None);
+        }
+        self.item_under(table, point)
+    }
+
+    /// A `tblEnterEvent`: the pen followed until it is lifted, and the item
+    /// turned over, a checkbox, or else selected, inverted, and the one
+    /// selected before put back; then a `tblSelectEvent` queued, and the
+    /// event said not handled [measured: case:tables].
+    pub(super) fn table_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
+        let table = self.read32(event + 10)?;
+        let (row, column) = (self.read16(event + 14)?, self.read16(event + 16)?);
+        self.track_pen();
+        let Some(bounds) = self.item_bounds(table, row, column)? else {
+            return Ok(false);
+        };
+        let item = self.item_at(table, row, column)?;
+        let was = self.draw;
+        self.draw = form;
+        if self.byte(item)? == CHECKBOX_ITEM {
+            let value = self.read16(item + ITEM_INT)?;
+            self.write16(item + ITEM_INT, u16::from(value == 0))?;
+            self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+            self.draw_item(item, bounds)?;
+        } else {
+            let attr = self.read16(table + ATTR)?;
+            if attr & SELECTED != 0 {
+                let (before_row, before_column) = (
+                    self.read16(table + CURRENT_ROW)?,
+                    self.read16(table + CURRENT_COLUMN)?,
+                );
+                if let Some(before) = self.item_bounds(table, before_row, before_column)? {
+                    self.rectangle_in_draw(before, 0, Mode::Invert)?;
+                }
+            }
+            self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
+            self.write16(table + CURRENT_ROW, row)?;
+            self.write16(table + CURRENT_COLUMN, column)?;
+            self.write16(table + ATTR, attr | SELECTED)?;
+        }
+        self.draw = was;
+        let mut data = self.read16(table)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&table.to_be_bytes());
+        data.extend_from_slice(&row.to_be_bytes());
+        data.extend_from_slice(&column.to_be_bytes());
+        self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
+        Ok(false)
+    }
+}

@@ -16,7 +16,10 @@
 // The traps answer alike, some never failing.
 #![allow(clippy::unnecessary_wraps)]
 
+use std::collections::VecDeque;
+
 use super::font::Ink;
+use super::tables::{Step, TABLE, TBL_ENTER};
 use super::window::Mode;
 use super::{Answer, Engine, Stop, fault};
 
@@ -92,11 +95,18 @@ const POP_SELECT: u16 = 14;
 const NO_ID: u16 = 0xFFFF;
 
 /// A trap waiting on a program's own code it called.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Waiting {
     /// `FrmDispatchEvent`, on the form's handler: where the program
     /// resumes, the form, the event.
     Dispatched { resume: u32, form: u32, event: u32 },
+    /// Drawing, on a table column's routine: where the program resumes,
+    /// its stack as it was, and the drawing left to do.
+    Drawing {
+        resume: u32,
+        sp: u32,
+        steps: VecDeque<Step>,
+    },
 }
 
 /// What the engine keeps of forms.
@@ -137,7 +147,7 @@ impl Engine {
     fn object_id(&self, form: u32, index: u16) -> Result<u16, Stop> {
         let (kind, at) = self.object(form, index)?;
         match kind {
-            FIELD | CONTROL | LIST | LABEL | GADGET => self.read16(at),
+            FIELD | CONTROL | LIST | TABLE | LABEL | GADGET => self.read16(at),
             TITLE | POPUP | GRAFFITI_STATE => Ok(NO_ID),
             kind => fault(format!("the id of an object of type {kind}: not measured")),
         }
@@ -230,6 +240,7 @@ impl Engine {
                 }
                 return Ok(());
             }
+            TABLE => return self.place_table(at),
             _ => return Ok(()),
         };
         if self.read32(at + pointer)? == 0 {
@@ -278,13 +289,20 @@ impl Engine {
         }
         self.erase_on_display(bounds)?;
         self.draw_frame_of(form)?;
-        let was = self.draw;
-        self.draw = form;
+        // In steps, for a table's column may call the program's own code
+        // (`tables.rs`).
+        let mut steps = VecDeque::from([Step::Draw(form)]);
         for index in 0..self.object_count(form)? {
             let (kind, at) = self.object(form, index)?;
-            self.draw_object(form, kind, at)?;
+            steps.push_back(Step::Object { form, kind, at });
         }
-        self.draw = was;
+        steps.push_back(Step::Draw(self.draw));
+        steps.push_back(Step::Visible(form));
+        self.run_steps(steps)
+    }
+
+    pub(super) fn set_visible(&mut self, form: u32) -> Answer {
+        let attr = self.read16(form + ATTR)?;
         self.write16(form + ATTR, attr | VISIBLE)
     }
 
@@ -296,7 +314,7 @@ impl Engine {
     }
 
     /// An object drawn in its form's window, where it is usable.
-    fn draw_object(&mut self, form: u32, kind: u8, at: u32) -> Answer {
+    pub(super) fn draw_object(&mut self, form: u32, kind: u8, at: u32) -> Answer {
         match kind {
             TITLE => self.draw_title(form, at),
             LABEL => {
@@ -624,6 +642,7 @@ impl Engine {
                 self.cpu.registers.d[0] = u32::from(handled);
                 Ok(())
             }
+            Waiting::Drawing { resume, sp, steps } => self.drawing_called_back(resume, sp, steps),
         }
     }
 
@@ -649,6 +668,8 @@ impl Engine {
     ///   repeating button's is not handled, and nothing comes of it.
     /// - `lstEnterEvent` follows the pen, makes the item under it the
     ///   list's, and queues a `lstSelectEvent`.
+    /// - `penDownEvent` on a table's item queues a `tblEnterEvent`; that
+    ///   turns a checkbox over or selects the item (`tables.rs`).
     /// - `frmTitleEnterEvent` follows the pen, and queues a
     ///   `frmTitleSelectEvent`; that, without a menu, is not handled.
     ///
@@ -664,6 +685,7 @@ impl Engine {
             CTL_ENTER => self.control_entered(form, event),
             CTL_SELECT => self.control_selected(form, event),
             LST_ENTER => self.list_entered(event),
+            TBL_ENTER => self.table_entered(form, event),
             super::fields::FLD_ENTER => {
                 let field = self.read32(event + 10)?;
                 let point = (
@@ -726,6 +748,16 @@ impl Engine {
                 {
                     self.enqueue_made_of(event, LST_ENTER, true, &data)?;
                     return Ok(true);
+                }
+                // The table's item under the pen, after its id and
+                // pointer [measured: case:tables].
+                TABLE => {
+                    if let Some((row, column)) = self.table_under(at, point)? {
+                        data.extend_from_slice(&row.to_be_bytes());
+                        data.extend_from_slice(&column.to_be_bytes());
+                        self.enqueue_made_of(event, TBL_ENTER, true, &data)?;
+                        return Ok(true);
+                    }
                 }
                 TITLE => {
                     let text = self.string(self.read32(at + 8)?)?;

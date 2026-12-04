@@ -28,6 +28,7 @@ mod launched;
 mod memory;
 mod menus;
 mod strings;
+mod tables;
 mod time;
 mod window;
 
@@ -292,9 +293,9 @@ impl Engine {
     /// The code `call` called has returned: its arguments off the stack,
     /// and the trap that waited on it finished.
     fn returned_to_engine(&mut self) -> Answer {
-        let Some(forms::Waiting::Dispatched { .. }) = self.forms.waiting.last() else {
+        if self.forms.waiting.is_empty() {
             return fault("returned to the engine, and nothing waits");
-        };
+        }
         let sp = self.cpu.registers.sp() + 4;
         self.cpu.registers.set_sp(sp);
         self.called_back()
@@ -499,6 +500,36 @@ impl Engine {
             0xA1FF => self.win_get_active_window(),
             0xA1B3 => self.lst_get_selection(),
             0xA1BB => self.lst_popup_list(),
+            0xA1CA => self.tbl_draw_table(),
+            0xA1CB => self.tbl_erase_table(),
+            0xA1CD => self.tbl_get_item_bounds(),
+            0xA1CF => self.tbl_get_item_int(),
+            0xA1D0 => self.tbl_set_item_int(),
+            0xA1D1 => self.tbl_set_item_style(),
+            0xA1D3 => self.tbl_set_row_usable(),
+            0xA1D4 => self.tbl_get_number_of_rows(),
+            0xA1D5 => self.tbl_set_custom_draw_procedure(),
+            0xA1D7 => self.tbl_row_selectable(),
+            0xA1DA => self.tbl_get_bounds(),
+            0xA1DC => self.tbl_get_column_width(),
+            0xA1DD => self.tbl_get_row_id(),
+            0xA1DE => self.tbl_set_row_id(),
+            0xA1DF => self.tbl_mark_row_invalid(),
+            0xA1E0 => self.tbl_mark_table_invalid(),
+            0xA1E1 => self.tbl_get_selection(),
+            0xA1E4 => self.tbl_row_invalid(),
+            0xA1E5 => self.tbl_redraw_table(),
+            0xA1E6 => self.tbl_row_usable(),
+            0xA1E8 => self.tbl_editing(),
+            0xA1EA => self.tbl_set_column_usable(),
+            0xA1EB => self.tbl_get_row_height(),
+            0xA1EE => self.tbl_set_item_ptr(),
+            0xA1EF => self.tbl_find_row_id(),
+            0xA1F0 => self.tbl_get_last_usable_row(),
+            0xA1F1 => self.tbl_get_column_spacing(),
+            0xA1F2 => self.tbl_find_row_data(),
+            0xA1F3 => self.tbl_get_row_data(),
+            0xA1F4 => self.tbl_set_row_data(),
             0xA135 => self.fld_draw_field(),
             0xA136 => self.fld_erase_field(),
             0xA139 => self.fld_get_text_ptr(),

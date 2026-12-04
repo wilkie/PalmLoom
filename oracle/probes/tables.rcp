@@ -1,0 +1,8 @@
+// The form the tables probe works with.
+
+FORM ID 1800 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Tables"
+    TABLE ID 1801 AT (0 18 160 66) ROWS 6 COLUMNS 5 COLUMNWIDTHS 12 36 24 40 30
+END

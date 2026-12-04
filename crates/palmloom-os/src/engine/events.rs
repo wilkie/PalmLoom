@@ -201,12 +201,13 @@ impl Engine {
     /// record `pen`, `tap X Y`, `MS` puts it down at X,Y and lifts it MS
     /// milliseconds later (`oracle/host/record.lua`). Where the system
     /// finds it is the reference's digitizer's doing: x as it is, y in 160
-    /// steps of 220 rows, calibrated from taps at rows 10 and 150, so each
-    /// step about 1.372 rows, a little less than the 140 rows of 102 steps
-    /// the taps were, the steps being the digitizer's and not the pen's.
-    /// Of the factors that find what eight taps found, from 1.3714 to
-    /// 1.3723, one is taken [measured: case:taps, 140 found at 138;
-    /// case:fields#tap, 58 at 58].
+    /// steps of 220 rows, which the emulator's analog input scales again,
+    /// to steps of 1,024 a screen, and the OS calibrates linearly. Not
+    /// one factor finds what nineteen taps found, 56 at 55 and 58 at 58,
+    /// 80 at 80 and 93 at 92; the two roundings do, the second by a
+    /// factor from 0.21402 to 0.21417, of which one is taken
+    /// [measured: case:taps, case:fields#tap, case:tables#below,
+    /// case:alerts, case:popups].
     pub(super) fn read_pen_requests(&mut self) {
         let sent = &self.machine.sent;
         let mut found = None;
@@ -244,7 +245,8 @@ impl Engine {
                 continue;
             };
             let steps = y * 160 / 220;
-            let y = 10 + ((steps - 7) * 13718).div_euclid(10000);
+            let scaled = steps * 1024 / 160;
+            let y = ((scaled + 3) * 2141).div_euclid(10000);
             if let ["tap", _, _, "after", after] = words.as_slice() {
                 let Ok(after) = after.parse::<u32>() else {
                     continue;

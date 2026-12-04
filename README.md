@@ -38,9 +38,9 @@ without compromise.
 
 The oracle runs, and every probe recorded replays: the binaries of `rectops`,
 `launch`, `strings`, `collate`, `memory`, `features`, `time`, `datamgr`,
-`float`, `draw`, `corners`, `copy`, `text`, `glyphs`, `gray`, `events`, `forms`, `taps`, `fields`, `menus`, `popups`, `alerts` and `trapsurv` run on PalmLoom and 4,690 of their 4,691 records agree with the real ROM's;
+`float`, `draw`, `corners`, `copy`, `text`, `glyphs`, `gray`, `events`, `forms`, `taps`, `fields`, `menus`, `popups`, `alerts`, `tables` and `trapsurv` run on PalmLoom and 4,884 of their 4,885 records agree with the real ROM's;
 the one that does not is named in `oracle/gaps.toml`. They are recorded on a real Palm OS 3.0 ROM under MAME
-(`oracle/recordings`). Two hundred and forty-three traps of Palm OS are
+(`oracle/recordings`). Two hundred and seventy-three traps of Palm OS are
 answered, each held to a recording.
 What exists:
 

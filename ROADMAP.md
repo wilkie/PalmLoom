@@ -127,8 +127,11 @@ window events of all of it; `popups` replays: a popup trigger's list
 popped up and an item chosen or none, and `LstPopupList`, each pictured
 while it waits inside the call; `alerts` replays: each type of alert,
 `FrmAlert` and `FrmCustomAlert`, its icon the ROM's own, and a button
-tapped, after a tap on none or not. Not yet: dragging, selecting with the
-pen, repeating buttons, tables, the help button.
+tapped, after a tap on none or not; `tables` replays: a table's items of
+five styles drawn, one by the program's own routine, called from inside the
+drawing, the table traps' answers, rows drawn again and hidden, and the pen
+on each kind of item. Not yet: dragging, selecting with the pen, repeating
+buttons, a table's text, popup and time items, the alert's help button.
 
 ## Phase 6 -- the first real program
 

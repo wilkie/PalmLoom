@@ -1,0 +1,3 @@
+about = "Tables: items of five kinds drawn, the table traps, rows redrawn and hidden, and the pen"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
