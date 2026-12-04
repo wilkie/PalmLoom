@@ -1,7 +1,9 @@
-# What PalmLoom is known to get wrong, by case: retroracle's gaps file.
-#
-# Each entry has its kind, its reason and, where it covers more than one
-# record, how many agree. An entry whose records all agree fails the run,
-# and so does one whose count has changed: the list only shrinks.
-#
-# Nothing is recorded yet, so nothing is excused.
+# Where PalmLoom is known to differ from the reference. The conformance test
+# (crates/palmloom-os/tests/conformance.rs) fails on a difference that is not
+# here, and on an entry here that has come to agree.
+
+[[gap]]
+case = "time"
+where = { function = "to seconds", args = "1903-12-31 0:0:0" }
+kind = "gap"
+reason = "A year before 1904. The reference answers 49F9E080, which is 64,075 days: 1,461 days, four years, short of 65,536. What arithmetic gives that is not found; PalmLoom counts the day before the first, FFFEAE80."

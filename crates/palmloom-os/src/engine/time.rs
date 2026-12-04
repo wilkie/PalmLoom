@@ -1,0 +1,197 @@
+//! Dates and times converted, as `time` recorded them.
+//!
+//! Time is seconds from the first of January 1904. Every fourth year is a
+//! leap year, 1900 and 2100 among them
+//! [measured: case:time#days in month]. Nothing here reads a clock.
+
+// Every routine ends with an answer, though some cannot fail.
+#![allow(clippy::unnecessary_wraps)]
+
+use super::{Answer, Engine, fault};
+
+const DAY: i64 = 86_400;
+/// The first of January 1904 was a Friday.
+const FIRST_WEEKDAY: i64 = 5;
+/// The last day a `DateType` holds, the last of 2031: its year is seven
+/// bits from 1904.
+const LAST_DAY: i64 = 46_751;
+
+fn leap(year: i64) -> bool {
+    year.rem_euclid(4) == 0
+}
+
+/// The days of a month, from 1.
+fn days_in(month: i64, year: i64) -> i64 {
+    match month {
+        2 if leap(year) => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    }
+}
+
+/// Days from the first of 1904. A month past the twelfth counts the whole
+/// year before it, and a day nought is the day before the first
+/// [measured: case:time#to seconds]. A year before 1904 is not as the
+/// reference's (`oracle/gaps.toml`).
+fn days_to(year: i64, month: i64, day: i64) -> i64 {
+    let years = year - 1904;
+    let months: i64 = (1..month)
+        .map(|month| days_in((month - 1) % 12 + 1, year))
+        .sum();
+    years * 365 + (years + 3).div_euclid(4) + months + day - 1
+}
+
+/// The year, month and day that many days from the first of 1904.
+fn date_of(mut days: i64) -> (i64, i64, i64) {
+    let mut year = 1904;
+    while days >= 365 + i64::from(leap(year)) {
+        days -= 365 + i64::from(leap(year));
+        year += 1;
+    }
+    let mut month = 1;
+    while days >= days_in(month, year) {
+        days -= days_in(month, year);
+        month += 1;
+    }
+    (year, month, days + 1)
+}
+
+fn weekday(days: i64) -> i64 {
+    (days + FIRST_WEEKDAY).rem_euclid(7)
+}
+
+impl Engine {
+    fn word(&self, at: u32) -> Result<i64, super::Stop> {
+        Ok(i64::from(self.read16(at)? as i16))
+    }
+
+    /// A `DateTimeType`'s seconds: second, minute, hour, day, month, year,
+    /// each a word. Nothing is held to its range: an hour 24 is a day.
+    fn date_time(&self, at: u32) -> Result<i64, super::Stop> {
+        let [second, minute, hour] = [self.word(at)?, self.word(at + 2)?, self.word(at + 4)?];
+        let [day, month, year] = [self.word(at + 6)?, self.word(at + 8)?, self.word(at + 10)?];
+        Ok(days_to(year, month, day) * DAY + hour * 3600 + minute * 60 + second)
+    }
+
+    fn set_date_time(&mut self, at: u32, seconds: u32) -> Answer {
+        let seconds = i64::from(seconds);
+        let (days, rest) = (seconds / DAY, seconds % DAY);
+        let (year, month, day) = date_of(days);
+        let words = [
+            rest % 60,
+            rest / 60 % 60,
+            rest / 3600,
+            day,
+            month,
+            year,
+            weekday(days),
+        ];
+        for (index, word) in words.into_iter().enumerate() {
+            self.write16(at + index as u32 * 2, word as u16)?;
+        }
+        Ok(())
+    }
+
+    /// A `DateType`: seven bits of years from 1904, four of month, five of
+    /// day. A year past 2031 loses its high bits
+    /// [measured: case:time#date/from days, 46752].
+    fn set_date(&mut self, at: u32, days: i64) -> Answer {
+        let (year, month, day) = date_of(days);
+        self.write16(at, (((year - 1904) & 0x7F) << 9 | month << 5 | day) as u16)
+    }
+
+    fn date(word: u16) -> i64 {
+        let (year, month, day) = (
+            i64::from(word >> 9),
+            i64::from(word >> 5 & 15),
+            i64::from(word & 31),
+        );
+        days_to(1904 + year, month, day)
+    }
+
+    /// `void TimSecondsToDateTime(UInt32 seconds, DateTimePtr dateTimeP)`.
+    pub(super) fn tim_seconds_to_date_time(&mut self) -> Answer {
+        self.set_date_time(self.arg32(4)?, self.arg32(0)?)
+    }
+
+    /// `UInt32 TimDateTimeToSeconds(DateTimePtr dateTimeP)`.
+    pub(super) fn tim_date_time_to_seconds(&mut self) -> Answer {
+        self.cpu.registers.d[0] = self.date_time(self.arg32(0)?)? as u32;
+        Ok(())
+    }
+
+    /// `void TimAdjust(DateTimePtr dateTimeP, Int32 adjustment)`: below
+    /// the first second it is the first second
+    /// [measured: case:time#adjust/1904-1-1 0:0:0, -1]. Past the last is
+    /// not measured.
+    pub(super) fn tim_adjust(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let to = self.date_time(at)? + i64::from(self.arg32(4)? as i32);
+        match u32::try_from(to.max(0)) {
+            Ok(seconds) => self.set_date_time(at, seconds),
+            Err(_) => fault("TimAdjust past the last second: not measured"),
+        }
+    }
+
+    /// `Int16 DaysInMonth(Int16 month, Int16 year)`.
+    pub(super) fn days_in_month(&mut self) -> Answer {
+        let (month, year) = (
+            self.word(self.cpu.registers.sp())?,
+            self.word(self.cpu.registers.sp() + 2)?,
+        );
+        if !(1..=12).contains(&month) {
+            return fault(format!("DaysInMonth of month {month}: not measured"));
+        }
+        self.cpu.registers.d[0] = days_in(month, year) as u32;
+        Ok(())
+    }
+
+    /// `Int16 DayOfWeek(Int16 month, Int16 day, Int16 year)`, from Sunday,
+    /// and `DayOfMonth`, which is the week of the month the day is in,
+    /// from nought, times seven, and the day of the week: the fifth
+    /// Thursday is 32 [measured: case:time#day of month].
+    pub(super) fn day_of(&mut self, of_month: bool) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let (month, day, year) = (self.word(sp)?, self.word(sp + 2)?, self.word(sp + 4)?);
+        let weekday = weekday(days_to(year, month, day));
+        let answer = if of_month {
+            (day - 1) / 7 * 7 + weekday
+        } else {
+            weekday
+        };
+        self.cpu.registers.d[0] = answer as u32;
+        Ok(())
+    }
+
+    /// `UInt32 DateToDays(DateType date)`.
+    pub(super) fn date_to_days(&mut self) -> Answer {
+        self.cpu.registers.d[0] = Self::date(self.arg16(0)?) as u32;
+        Ok(())
+    }
+
+    /// `void DateDaysToDate(UInt32 days, DatePtr date)`.
+    pub(super) fn date_days_to_date(&mut self) -> Answer {
+        self.set_date(self.arg32(4)?, i64::from(self.arg32(0)?))
+    }
+
+    /// `void DateSecondsToDate(UInt32 seconds, DatePtr date)`.
+    pub(super) fn date_seconds_to_date(&mut self) -> Answer {
+        self.set_date(self.arg32(4)?, i64::from(self.arg32(0)?) / DAY)
+    }
+
+    /// `void DateAdjust(DatePtr dateP, Int32 adjustment)`: no earlier than
+    /// the first day and no later than the last. (A date left as it was
+    /// and one held to the end are not told apart by what was measured.)
+    pub(super) fn date_adjust(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let to = Self::date(self.read16(at)?) + i64::from(self.arg32(4)? as i32);
+        self.set_date(at, to.clamp(0, LAST_DAY))
+    }
+
+    /// `UInt16 SysTicksPerSecond(void)`.
+    pub(super) fn sys_ticks_per_second(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 100;
+        Ok(())
+    }
+}

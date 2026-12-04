@@ -1,0 +1,406 @@
+{
+  "case": "time",
+  "caseHash": "sha256:1240c9b59eb3856048c1fc395936275d52fd18ec595ff63996334bfd87ee065c",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0",
+          "function": "to date time",
+          "result": "1904-1-1 0:0:0 5",
+          "section": "to date time"
+        },
+        {
+          "args": "1",
+          "function": "to date time",
+          "result": "1904-1-1 0:0:1 5",
+          "section": "to date time"
+        },
+        {
+          "args": "86399",
+          "function": "to date time",
+          "result": "1904-1-1 23:59:59 5",
+          "section": "to date time"
+        },
+        {
+          "args": "86400",
+          "function": "to date time",
+          "result": "1904-1-2 0:0:0 6",
+          "section": "to date time"
+        },
+        {
+          "args": "the last of February 1904",
+          "function": "to date time",
+          "result": "1904-2-29 0:0:0 1",
+          "section": "to date time"
+        },
+        {
+          "args": "the first of March 1904",
+          "function": "to date time",
+          "result": "1904-3-1 0:0:0 2",
+          "section": "to date time"
+        },
+        {
+          "args": "the end of 1904",
+          "function": "to date time",
+          "result": "1904-12-31 23:59:59 6",
+          "section": "to date time"
+        },
+        {
+          "args": "3034540800",
+          "function": "to date time",
+          "result": "2000-2-28 0:0:0 1",
+          "section": "to date time"
+        },
+        {
+          "args": "2026-01-01",
+          "function": "to date time",
+          "result": "2026-1-1 0:0:0 4",
+          "section": "to date time"
+        },
+        {
+          "args": "7FFFFFFF",
+          "function": "to date time",
+          "result": "1972-1-19 3:14:7 3",
+          "section": "to date time"
+        },
+        {
+          "args": "80000000",
+          "function": "to date time",
+          "result": "1972-1-19 3:14:8 3",
+          "section": "to date time"
+        },
+        {
+          "args": "FFFFFFFF",
+          "function": "to date time",
+          "result": "2040-2-6 6:28:15 1",
+          "section": "to date time"
+        },
+        {
+          "args": "1904-1-1 0:0:0",
+          "function": "to seconds",
+          "result": "00000000",
+          "section": "to seconds"
+        },
+        {
+          "args": "1904-1-1 0:0:1",
+          "function": "to seconds",
+          "result": "00000001",
+          "section": "to seconds"
+        },
+        {
+          "args": "1904-3-1 0:0:0",
+          "function": "to seconds",
+          "result": "004F1A00",
+          "section": "to seconds"
+        },
+        {
+          "args": "1905-1-1 0:0:0",
+          "function": "to seconds",
+          "result": "01E28500",
+          "section": "to seconds"
+        },
+        {
+          "args": "2000-2-29 12:34:56",
+          "function": "to seconds",
+          "result": "B4E16D70",
+          "section": "to seconds"
+        },
+        {
+          "args": "2026-1-1 0:0:0",
+          "function": "to seconds",
+          "result": "E57B6980",
+          "section": "to seconds"
+        },
+        {
+          "args": "2040-2-6 6:28:15",
+          "function": "to seconds",
+          "result": "FFFFFFFF",
+          "section": "to seconds"
+        },
+        {
+          "args": "2001-13-1 0:0:0",
+          "function": "to seconds",
+          "result": "B856AC80",
+          "section": "to seconds"
+        },
+        {
+          "args": "2001-1-0 0:0:0",
+          "function": "to seconds",
+          "result": "B6742780",
+          "section": "to seconds"
+        },
+        {
+          "args": "2001-1-1 24:60:60",
+          "function": "to seconds",
+          "result": "B676D8CC",
+          "section": "to seconds"
+        },
+        {
+          "args": "1903-12-31 0:0:0",
+          "function": "to seconds",
+          "result": "49F9E080",
+          "section": "to seconds"
+        },
+        {
+          "args": "1999-12-31 23:59:59, 1",
+          "function": "adjust",
+          "result": "2000-1-1 0:0:0 6",
+          "section": "adjust"
+        },
+        {
+          "args": "2000-2-28 12:0:0, 86400",
+          "function": "adjust",
+          "result": "2000-2-29 12:0:0 2",
+          "section": "adjust"
+        },
+        {
+          "args": "2000-3-1 0:0:0, -1",
+          "function": "adjust",
+          "result": "2000-2-29 23:59:59 2",
+          "section": "adjust"
+        },
+        {
+          "args": "1904-1-1 0:0:0, -1",
+          "function": "adjust",
+          "result": "1904-1-1 0:0:0 5",
+          "section": "adjust"
+        },
+        {
+          "args": "2001-1-1 0:0:0, 0",
+          "function": "adjust",
+          "result": "2001-1-1 0:0:0 1",
+          "section": "adjust"
+        },
+        {
+          "args": "2026, each",
+          "function": "days in month",
+          "result": "31 28 31 30 31 30 31 31 30 31 30 31",
+          "section": "days in month"
+        },
+        {
+          "args": "2, 1904",
+          "function": "days in month",
+          "result": "29",
+          "section": "days in month"
+        },
+        {
+          "args": "2, 1900",
+          "function": "days in month",
+          "result": "29",
+          "section": "days in month"
+        },
+        {
+          "args": "2, 2000",
+          "function": "days in month",
+          "result": "29",
+          "section": "days in month"
+        },
+        {
+          "args": "2, 2001",
+          "function": "days in month",
+          "result": "28",
+          "section": "days in month"
+        },
+        {
+          "args": "2, 2100",
+          "function": "days in month",
+          "result": "29",
+          "section": "days in month"
+        },
+        {
+          "args": "1904-1-1",
+          "function": "day of week",
+          "result": "5",
+          "section": "day of week"
+        },
+        {
+          "args": "2000-2-29",
+          "function": "day of week",
+          "result": "2",
+          "section": "day of week"
+        },
+        {
+          "args": "2026-1-1",
+          "function": "day of week",
+          "result": "4",
+          "section": "day of week"
+        },
+        {
+          "args": "2031-12-31",
+          "function": "day of week",
+          "result": "3",
+          "section": "day of week"
+        },
+        {
+          "args": "2026-1-1",
+          "function": "day of month",
+          "result": "4",
+          "section": "day of week"
+        },
+        {
+          "args": "2026-1-8",
+          "function": "day of month",
+          "result": "11",
+          "section": "day of week"
+        },
+        {
+          "args": "2026-1-29",
+          "function": "day of month",
+          "result": "32",
+          "section": "day of week"
+        },
+        {
+          "args": "2026-2-28",
+          "function": "day of month",
+          "result": "27",
+          "section": "day of week"
+        },
+        {
+          "args": "to days, 1904-1-1",
+          "function": "date",
+          "result": "0",
+          "section": "date"
+        },
+        {
+          "args": "to days, 1904-3-1",
+          "function": "date",
+          "result": "60",
+          "section": "date"
+        },
+        {
+          "args": "to days, 1905-1-1",
+          "function": "date",
+          "result": "366",
+          "section": "date"
+        },
+        {
+          "args": "to days, 2026-1-1",
+          "function": "date",
+          "result": "44561",
+          "section": "date"
+        },
+        {
+          "args": "to days, 2031-12-31",
+          "function": "date",
+          "result": "46751",
+          "section": "date"
+        },
+        {
+          "args": "from days, 0",
+          "function": "date",
+          "result": "1904-1-1",
+          "section": "date"
+        },
+        {
+          "args": "from days, 59",
+          "function": "date",
+          "result": "1904-2-29",
+          "section": "date"
+        },
+        {
+          "args": "from days, 60",
+          "function": "date",
+          "result": "1904-3-1",
+          "section": "date"
+        },
+        {
+          "args": "from days, 366",
+          "function": "date",
+          "result": "1905-1-1",
+          "section": "date"
+        },
+        {
+          "args": "from days, 44560",
+          "function": "date",
+          "result": "2025-12-31",
+          "section": "date"
+        },
+        {
+          "args": "from days, 46751",
+          "function": "date",
+          "result": "2031-12-31",
+          "section": "date"
+        },
+        {
+          "args": "from days, 46752",
+          "function": "date",
+          "result": "1904-1-1",
+          "section": "date"
+        },
+        {
+          "args": "from seconds, 2026-01-01",
+          "function": "date",
+          "result": "2026-1-1",
+          "section": "date"
+        },
+        {
+          "args": "from seconds, FFFFFFFF",
+          "function": "date",
+          "result": "1912-2-6",
+          "section": "date"
+        },
+        {
+          "args": "adjust 2026-1-31, 1",
+          "function": "date",
+          "result": "2026-2-1",
+          "section": "date"
+        },
+        {
+          "args": "adjust 2024-2-28, 2",
+          "function": "date",
+          "result": "2024-3-1",
+          "section": "date"
+        },
+        {
+          "args": "adjust 2026-1-1, -1",
+          "function": "date",
+          "result": "2025-12-31",
+          "section": "date"
+        },
+        {
+          "args": "adjust 1904-1-1, -1",
+          "function": "date",
+          "result": "1904-1-1",
+          "section": "date"
+        },
+        {
+          "args": "adjust 2031-12-31, 1",
+          "function": "date",
+          "result": "2031-12-31",
+          "section": "date"
+        },
+        {
+          "args": "per second",
+          "function": "ticks",
+          "result": "100",
+          "section": "ticks"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

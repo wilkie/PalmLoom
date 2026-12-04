@@ -69,7 +69,7 @@ crate, which needs the 68020 its own core decodes.
 
 **Done but for one thing.** `rectops`' own binary runs on PalmLoom and all
 26 records agree; the trap table is in guest memory, where the real one
-is, and `trapsurv` replays against it. Not yet: gaps and the report (every other probe is reported, and gates nothing). The smallest
+is, and `trapsurv` replays against it. Gaps are `oracle/gaps.toml`, held by the conformance test. Not yet: the report (every other probe is reported, and gates nothing). The smallest
 engine that does it:
 
 - the launch: `code` 1, the globals from `code` 0 and `data` 0, `PilotMain`;
@@ -81,7 +81,7 @@ engine that does it:
 
 ## Phase 3 -- memory and data
 
-`strings`, `collate` and `memory` replay. `features`, `time`, `float` and
+`strings`, `collate`, `memory`, `features` and `time` replay. `float` and
 `datamgr` are to. The heap answers as the reference's does and is not yet
 laid out as it is: what is in a chunk's header is still to measure. The
 heaps are the real layout. A database made by the same calls on the

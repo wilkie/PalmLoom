@@ -1,0 +1,352 @@
+{
+  "case": "features",
+  "caseHash": "sha256:b04f895f99b9c9393141febffc3290797c02e8d16ba5b50c5a3c685300294713",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "1",
+          "function": "system",
+          "result": "0 03003000",
+          "section": "system"
+        },
+        {
+          "args": "2",
+          "function": "system",
+          "result": "0 00010000",
+          "section": "system"
+        },
+        {
+          "args": "3",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "4",
+          "function": "system",
+          "result": "0 00000001",
+          "section": "system"
+        },
+        {
+          "args": "5",
+          "function": "system",
+          "result": "0 00000017",
+          "section": "system"
+        },
+        {
+          "args": "6",
+          "function": "system",
+          "result": "0 00000000",
+          "section": "system"
+        },
+        {
+          "args": "7",
+          "function": "system",
+          "result": "0 00000001",
+          "section": "system"
+        },
+        {
+          "args": "8",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "9",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "10",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "11",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "12",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "13",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "14",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "15",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "16",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "17",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "18",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "19",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "20",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "21",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "22",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "23",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "24",
+          "function": "system",
+          "result": "3074 DEADBEEF",
+          "section": "system"
+        },
+        {
+          "args": "netl 0",
+          "function": "library",
+          "result": "0 02003000",
+          "section": "libraries"
+        },
+        {
+          "args": "irda 0",
+          "function": "library",
+          "result": "0 03003000",
+          "section": "libraries"
+        },
+        {
+          "args": "zzzz 1",
+          "function": "none",
+          "result": "3074 DEADBEEF",
+          "section": "none"
+        },
+        {
+          "args": "get, before any",
+          "function": "own",
+          "result": "3074 DEADBEEF",
+          "section": "own"
+        },
+        {
+          "args": "set 1",
+          "function": "own",
+          "result": "0",
+          "section": "own"
+        },
+        {
+          "args": "get 1",
+          "function": "own",
+          "result": "0 12345678",
+          "section": "own"
+        },
+        {
+          "args": "get 2",
+          "function": "own",
+          "result": "3074 DEADBEEF",
+          "section": "own"
+        },
+        {
+          "args": "set 1 again",
+          "function": "own",
+          "result": "0",
+          "section": "own"
+        },
+        {
+          "args": "get 1, set again",
+          "function": "own",
+          "result": "0 00000009",
+          "section": "own"
+        },
+        {
+          "args": "set 0",
+          "function": "own",
+          "result": "0",
+          "section": "own"
+        },
+        {
+          "args": "get 0",
+          "function": "own",
+          "result": "0 00000007",
+          "section": "own"
+        },
+        {
+          "args": "unregister 1",
+          "function": "own",
+          "result": "0",
+          "section": "own"
+        },
+        {
+          "args": "get 1, unregistered",
+          "function": "own",
+          "result": "3074 DEADBEEF",
+          "section": "own"
+        },
+        {
+          "args": "get 0, 1 unregistered",
+          "function": "own",
+          "result": "0 00000007",
+          "section": "own"
+        },
+        {
+          "args": "unregister 1 again",
+          "function": "own",
+          "result": "3074",
+          "section": "own"
+        },
+        {
+          "args": "unregister 0",
+          "function": "own",
+          "result": "0",
+          "section": "own"
+        },
+        {
+          "args": "unregister the ROM's version",
+          "function": "own",
+          "result": "3074",
+          "section": "own"
+        },
+        {
+          "args": "the ROM's version, after",
+          "function": "own",
+          "result": "0 03003000",
+          "section": "own"
+        },
+        {
+          "args": "0",
+          "function": "rom table",
+          "result": "psys 1 03003000",
+          "section": "tables"
+        },
+        {
+          "args": "1",
+          "function": "rom table",
+          "result": "psys 2 00010000",
+          "section": "tables"
+        },
+        {
+          "args": "2",
+          "function": "rom table",
+          "result": "3074",
+          "section": "tables"
+        },
+        {
+          "args": "0",
+          "function": "ram table",
+          "result": "psys 5",
+          "section": "tables"
+        },
+        {
+          "args": "1",
+          "function": "ram table",
+          "result": "psys 6",
+          "section": "tables"
+        },
+        {
+          "args": "2",
+          "function": "ram table",
+          "result": "psys 4",
+          "section": "tables"
+        },
+        {
+          "args": "3",
+          "function": "ram table",
+          "result": "psys 7",
+          "section": "tables"
+        },
+        {
+          "args": "4",
+          "function": "ram table",
+          "result": "netl 0",
+          "section": "tables"
+        },
+        {
+          "args": "5",
+          "function": "ram table",
+          "result": "irda 0",
+          "section": "tables"
+        },
+        {
+          "args": "6",
+          "function": "ram table",
+          "result": "3074",
+          "section": "tables"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

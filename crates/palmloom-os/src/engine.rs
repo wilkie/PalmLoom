@@ -16,9 +16,11 @@ use palmloom_pdb::{Database, Entries, FourCc};
 
 use crate::{collation, traps};
 
+mod features;
 mod launched;
 mod memory;
 mod strings;
+mod time;
 
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
@@ -94,6 +96,8 @@ pub struct Engine {
     header: palmloom_pdb::Header,
     /// The resources a handle has been given for: the handle, and which.
     got: std::collections::BTreeMap<u32, ([u8; 4], u16)>,
+    /// The Feature Manager's table in RAM.
+    features: Vec<features::Feature>,
     /// The display's window.
     display: u32,
 }
@@ -123,6 +127,7 @@ impl Engine {
             header: database.header.clone(),
             got: std::collections::BTreeMap::new(),
             display: 0,
+            features: features::at_launch(),
             resources,
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
@@ -286,7 +291,22 @@ impl Engine {
             0xA060 => self.dm_get_1_resource(),
             0xA061 => self.dm_release_resource(),
             0xA0AC => self.sys_cur_app_database(),
+            0xA0FC => self.tim_seconds_to_date_time(),
+            0xA0FD => self.tim_date_time_to_seconds(),
+            0xA0FE => self.tim_adjust(),
             0xA11D => self.evt_get_event(),
+            0xA25F => self.day_of(false),
+            0xA260 => self.days_in_month(),
+            0xA261 => self.day_of(true),
+            0xA262 => self.date_days_to_date(),
+            0xA263 => self.date_to_days(),
+            0xA264 => self.date_adjust(),
+            0xA265 => self.date_seconds_to_date(),
+            0xA27A => self.ftr_unregister(),
+            0xA27B => self.ftr_get(),
+            0xA27C => self.ftr_set(),
+            0xA27D => self.ftr_get_by_index(),
+            0xA2E9 => self.sys_ticks_per_second(),
             0xA163 | 0xA175 | 0xA1AC => self.nought_yet(),
             0xA173 | 0xA197 | 0xA1C2 | 0xA1FF => self.none_yet(),
             0xA1FE | 0xA200 | 0xA201 => self.display_window(),

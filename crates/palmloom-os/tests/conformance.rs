@@ -5,10 +5,9 @@
 //! what it writes to the UART is compared with what the reference wrote,
 //! record by record.
 //!
-//! A case in `REPLAYS` must agree on every record. Every other case is run
-//! and reported -- how far it got, and the trap it stopped at -- and gates
-//! nothing: it says what to build next. A case that agrees and is not in
-//! `REPLAYS` fails the test, so the list cannot fall behind.
+//! Every case must run to its end, and every record agree or be a gap named
+//! in `oracle/gaps.toml`; a gap that has come to agree fails too, so the
+//! list only shrinks.
 //!
 //! The probes are built by `pnpm oracle:build`; where one is not built, or
 //! is not the build that was recorded, the test says so and skips it.
@@ -22,14 +21,11 @@ use std::path::{Path, PathBuf};
 use palmloom_os::engine::{Engine, Stop};
 use palmloom_os::traps;
 use retroracle::compare;
+use retroracle::gaps::Gaps;
 use retroracle::hash::CaseHash;
 use retroracle::recording::{Observation, Recording};
 use retroracle::wire::{self, Encoding};
 
-/// The cases that replay whole.
-const REPLAYS: &[&str] = &[
-    "collate", "launch", "memory", "rectops", "strings", "trapsurv",
-];
 const CONFIGURATION: &str = "iii-30";
 const BUDGET: u64 = 50_000_000;
 
@@ -51,6 +47,8 @@ fn recordings_replay() {
         .filter_map(|entry| Some(entry.ok()?.path().file_stem()?.to_str()?.to_string()))
         .collect();
     cases.sort();
+    let gaps = fs::read_to_string(oracle().join("gaps.toml")).expect("gaps.toml is there");
+    let gaps = Gaps::parse(&gaps).expect("gaps.toml reads");
     let mut failures = Vec::new();
 
     for case in &cases {
@@ -91,7 +89,6 @@ fn recordings_replay() {
             .sum();
         let differences: Vec<_> = comparison.differences().collect();
         let total = agreed + differences.len();
-        let whole = stop == Stop::Ended && differences.is_empty();
 
         let stopped = match &stop {
             Stop::Ended => "ended".to_string(),
@@ -101,22 +98,20 @@ fn recordings_replay() {
             other => format!("{other:?}"),
         };
         println!("{case}: {agreed} of {total} records agree; {stopped}");
-
-        match (REPLAYS.contains(&case.as_str()), whole) {
-            (true, false) => {
-                for (_, entry) in differences.iter().take(10) {
-                    println!(
-                        "  {}({}): {:?}, the reference {:?}",
-                        entry.function.as_deref().unwrap_or(""),
-                        entry.args.as_deref().unwrap_or(""),
-                        entry.actual,
-                        entry.expected
-                    );
-                }
-                failures.push(format!("{case} is to replay whole and does not"));
-            }
-            (false, true) => failures.push(format!("{case} replays whole: add it to REPLAYS")),
-            _ => {}
+        if stop != Stop::Ended {
+            failures.push(format!("{case}: {stopped}"));
+        }
+        for problem in gaps.judge(&comparison) {
+            failures.push(format!("{case}: {problem}"));
+        }
+        for (_, entry) in differences.iter().take(10) {
+            println!(
+                "  {}({}): {:?}, the reference {:?}",
+                entry.function.as_deref().unwrap_or(""),
+                entry.args.as_deref().unwrap_or(""),
+                entry.actual,
+                entry.expected
+            );
         }
     }
     assert!(failures.is_empty(), "{failures:#?}");

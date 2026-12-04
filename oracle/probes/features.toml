@@ -1,0 +1,2 @@
+about = "The Feature Manager: what the system says of itself"
+configurations = ["iii-30", "iii-30-debug"]
