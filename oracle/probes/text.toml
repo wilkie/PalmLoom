@@ -1,0 +1,2 @@
+about = "Fonts' metrics, widths, and where text wraps"
+configurations = ["iii-30", "iii-30-debug"]

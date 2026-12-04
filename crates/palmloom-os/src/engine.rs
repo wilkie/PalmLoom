@@ -19,6 +19,7 @@ use crate::{collation, traps};
 mod datamgr;
 mod features;
 mod float;
+mod font;
 mod launched;
 mod memory;
 mod strings;
@@ -106,6 +107,10 @@ pub struct Engine {
     features: Vec<features::Feature>,
     /// The display's window.
     display: u32,
+    /// The font text is measured in, and where the fonts' headers are,
+    /// once a program has asked.
+    font: u8,
+    font_headers: u32,
     /// The display's bits.
     screen: u32,
     /// The windows, the display's first, and the one drawn in.
@@ -143,6 +148,8 @@ impl Engine {
             got: std::collections::BTreeMap::new(),
             display: 0,
             screen: 0,
+            font: 0,
+            font_headers: 0,
             windows: Vec::new(),
             draw: 0,
             pattern: window::GRAY,
@@ -354,7 +361,22 @@ impl Engine {
             0xA2E9 => self.sys_ticks_per_second(),
             0xA305 => self.flp_dispatch(),
             0xA306 => self.flp_em_dispatch(),
-            0xA163 | 0xA175 | 0xA1AC => self.nought_yet(),
+            0xA175 | 0xA1AC => self.nought_yet(),
+            0xA163 => self.fnt_get_font(),
+            0xA164 => self.fnt_set_font(),
+            0xA165 => self.fnt_get_font_ptr(),
+            0xA166 => self.fnt_base_line(),
+            0xA167 => self.fnt_char_height(),
+            0xA168 => self.fnt_line_height(),
+            0xA169 => self.fnt_average_char_width(),
+            0xA16A => self.fnt_char_width(),
+            0xA16B => self.fnt_chars_width(),
+            0xA16C => self.fnt_descender_height(),
+            0xA16D => self.fnt_chars_in_width(),
+            0xA16E => self.fnt_line_width(),
+            0xA2D9 => self.fnt_word_wrap(),
+            0xA2E3 => self.fnt_word_wrap_reverse_n_lines(),
+            0xA2E4 => self.fnt_get_scroll_values(),
             0xA173 | 0xA197 | 0xA1C2 | 0xA1FF => self.none_yet(),
             0xA200 | 0xA201 => self.display_window(),
             0xA1FE => self.win_get_draw_window(),

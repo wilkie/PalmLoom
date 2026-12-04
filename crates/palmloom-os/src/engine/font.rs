@@ -1,0 +1,285 @@
+//! The Font Manager's measures of text, as `text` recorded them: each
+//! font's metrics, the width of strings, and where text wraps. Nothing
+//! here draws: the glyphs are the ROM's.
+
+// Every routine ends with an answer, though some cannot fail.
+#![allow(clippy::unnecessary_wraps)]
+
+use super::{Answer, Engine, Stop, fault};
+use crate::fonts::{FONTS, HEADER, WIDTH};
+
+/// Tab stops, every so many pixels: `fntTabChrWidth`
+/// [measured: case:text#chars].
+const TAB_STOP: i32 = 20;
+/// `FontType`'s size.
+const HEADER_BYTES: u32 = 26;
+
+const TAB: u8 = b'\t';
+const SPACE: u8 = b' ';
+const NEWLINE: u8 = b'\n';
+
+fn width(font: usize, c: u8) -> i32 {
+    i32::from(WIDTH[font][usize::from(c)])
+}
+
+/// Where a tab starting at `x` ends: the next stop.
+fn tab(x: i32) -> i32 {
+    (x / TAB_STOP + 1) * TAB_STOP
+}
+
+/// The first line's length, as `FntWordWrap` finds it: up to and with a
+/// newline; spaces and tabs, tabs to their stops, never too wide, and
+/// taken with the word before them; a word that is too wide put on the
+/// next line, or, alone on its line, broken where it no longer fits, even
+/// before its first character [measured: case:text#wrap]. A word that
+/// ends exactly at the width and has a space after it goes on the next
+/// line too, when a word is before it: one record measures that.
+fn wrap(font: usize, text: &[u8], max: i32) -> usize {
+    let (mut x, mut at, mut after_space) = (0, 0, None);
+    while let Some(&c) = text.get(at) {
+        if c == NEWLINE {
+            return at + 1;
+        }
+        if c == SPACE || c == TAB {
+            if let Some(space) = after_space
+                && x >= max
+                && at > 0
+                && text[at - 1] != SPACE
+                && text[at - 1] != TAB
+            {
+                return space;
+            }
+            x = if c == TAB { tab(x) } else { x + width(font, c) };
+            at += 1;
+            after_space = Some(at);
+            continue;
+        }
+        if x + width(font, c) > max {
+            return after_space.unwrap_or(at);
+        }
+        x += width(font, c);
+        at += 1;
+    }
+    at
+}
+
+/// Where each line begins, and one more after a last newline. None where
+/// a line would be empty, and the reference's routine would not come back
+/// [measured: case:text#wrap, the calls that are not in it].
+fn starts(font: usize, text: &[u8], max: i32) -> Option<Vec<usize>> {
+    let mut starts = Vec::new();
+    let mut at = 0;
+    while at < text.len() {
+        starts.push(at);
+        let length = wrap(font, &text[at..], max);
+        if length == 0 {
+            return None;
+        }
+        at += length;
+    }
+    if text.last() == Some(&NEWLINE) {
+        starts.push(text.len());
+    }
+    Some(starts)
+}
+
+impl Engine {
+    fn font(&self) -> usize {
+        usize::from(self.font)
+    }
+
+    fn header(&self) -> [i16; 13] {
+        HEADER[self.font()]
+    }
+
+    fn byte_arg(&self, offset: u32) -> Result<u8, Stop> {
+        self.byte(self.cpu.registers.sp() + offset)
+    }
+
+    /// A string of a length, or to its terminator where the length is
+    /// none.
+    fn text(&self, at: u32, length: Option<u32>) -> Result<Vec<u8>, Stop> {
+        match length {
+            Some(length) => (0..length).map(|index| self.byte(at + index)).collect(),
+            None => self.string(at),
+        }
+    }
+
+    /// `FontID FntGetFont(void)`: the standard font at launch
+    /// [measured: case:text#font].
+    pub(super) fn fnt_get_font(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.font);
+        Ok(())
+    }
+
+    /// `FontID FntSetFont(FontID font)`: the one before. A font past the
+    /// eight is not measured.
+    pub(super) fn fnt_set_font(&mut self) -> Answer {
+        let font = self.byte_arg(0)?;
+        if usize::from(font) >= FONTS {
+            return fault(format!("font {font}: none measured"));
+        }
+        self.cpu.registers.d[0] = u32::from(self.font);
+        self.font = font;
+        Ok(())
+    }
+
+    /// `FontPtr FntGetFontPtr(void)`: the font's header, and nothing after
+    /// it here: its glyphs are the ROM's.
+    pub(super) fn fnt_get_font_ptr(&mut self) -> Answer {
+        if self.font_headers == 0 {
+            self.font_headers = self.chunk(HEADER_BYTES * FONTS as u32)?;
+            for (font, header) in HEADER.iter().enumerate() {
+                for (index, &field) in header.iter().enumerate() {
+                    let at = self.font_headers + font as u32 * HEADER_BYTES + index as u32 * 2;
+                    self.write16(at, field as u16)?;
+                }
+            }
+        }
+        self.cpu.registers.a[0] = self.font_headers + self.font() as u32 * HEADER_BYTES;
+        Ok(())
+    }
+
+    /// `FntBaseLine`, the ascent; `FntCharHeight`, the font rectangle's
+    /// height; `FntLineHeight`, that and the leading;
+    /// `FntAverageCharWidth`, the font rectangle's width;
+    /// `FntDescenderHeight`, the descent [measured: case:text#font].
+    pub(super) fn fnt_base_line(&mut self) -> Answer {
+        self.answer_number(i32::from(self.header()[9]))
+    }
+    pub(super) fn fnt_char_height(&mut self) -> Answer {
+        self.answer_number(i32::from(self.header()[7]))
+    }
+    pub(super) fn fnt_line_height(&mut self) -> Answer {
+        let header = self.header();
+        self.answer_number(i32::from(header[7]) + i32::from(header[11]))
+    }
+    pub(super) fn fnt_average_char_width(&mut self) -> Answer {
+        self.answer_number(i32::from(self.header()[6]))
+    }
+    pub(super) fn fnt_descender_height(&mut self) -> Answer {
+        self.answer_number(i32::from(self.header()[10]))
+    }
+
+    /// `Int16 FntCharWidth(Char ch)`.
+    pub(super) fn fnt_char_width(&mut self) -> Answer {
+        let c = self.byte_arg(0)?;
+        self.answer_number(width(self.font(), c))
+    }
+
+    /// `Int16 FntCharsWidth(Char const *chars, Int16 len)`: the widths
+    /// added, a tab and a newline as wide as their glyphs.
+    pub(super) fn fnt_chars_width(&mut self) -> Answer {
+        let text = self.text(self.arg32(0)?, Some(u32::from(self.arg16(4)?)))?;
+        let font = self.font();
+        self.answer_number(text.iter().map(|&c| width(font, c)).sum())
+    }
+
+    /// `Int16 FntLineWidth(Char const *pChars, UInt16 length)`: the same,
+    /// a tab to its stop.
+    pub(super) fn fnt_line_width(&mut self) -> Answer {
+        let text = self.text(self.arg32(0)?, Some(u32::from(self.arg16(4)?)))?;
+        let font = self.font();
+        let line = text.iter().fold(
+            0,
+            |x, &c| if c == TAB { tab(x) } else { x + width(font, c) },
+        );
+        self.answer_number(line)
+    }
+
+    /// `void FntCharsInWidth(Char const *string, Int16 *stringWidthP,
+    /// Int16 *stringLengthP, Boolean *fitWithinWidth)`: as many characters
+    /// as fit, a tab as wide as its glyph, to a newline; spaces and tabs
+    /// at the end left out; and whether every character fitted
+    /// [measured: case:text#chars].
+    pub(super) fn fnt_chars_in_width(&mut self) -> Answer {
+        let (string, width_at, length_at, fits_at) = (
+            self.arg32(0)?,
+            self.arg32(4)?,
+            self.arg32(8)?,
+            self.arg32(12)?,
+        );
+        let max = i32::from(self.read16(width_at)? as i16);
+        let length = u32::from(self.read16(length_at)?);
+        let text = self.text(string, Some(length))?;
+        let font = self.font();
+        let (mut x, mut count) = (0, 0);
+        for &c in &text {
+            if c == NEWLINE || x + width(font, c) > max {
+                break;
+            }
+            x += width(font, c);
+            count += 1;
+        }
+        let fits = count == text.len();
+        while count > 0 && (text[count - 1] == SPACE || text[count - 1] == TAB) {
+            count -= 1;
+            x -= width(font, text[count]);
+        }
+        self.write16(width_at, x as u16)?;
+        self.write16(length_at, count as u16)?;
+        self.write(fits_at, &[u8::from(fits)])
+    }
+
+    /// `UInt16 FntWordWrap(Char const *chars, UInt16 maxWidth)`.
+    pub(super) fn fnt_word_wrap(&mut self) -> Answer {
+        let text = self.text(self.arg32(0)?, None)?;
+        let max = i32::from(self.arg16(4)?);
+        self.answer_number(wrap(self.font(), &text, max) as i32)
+    }
+
+    fn lines(&self, text: &[u8], max: i32) -> Result<Vec<usize>, Stop> {
+        starts(self.font(), text, max).map_or_else(
+            || {
+                fault(format!(
+                    "{max} pixels: narrower than a character, and the reference does not come back"
+                ))
+            },
+            Ok,
+        )
+    }
+
+    /// `void FntGetScrollValues(Char const *chars, UInt16 width, UInt16
+    /// scrollPos, UInt16 *linesP, UInt16 *topLine)`: how many lines, and
+    /// which the position is in [measured: case:text#wrap].
+    pub(super) fn fnt_get_scroll_values(&mut self) -> Answer {
+        let text = self.text(self.arg32(0)?, None)?;
+        let (max, position) = (i32::from(self.arg16(4)?), usize::from(self.arg16(6)?));
+        let starts = self.lines(&text, max)?;
+        let top = starts
+            .iter()
+            .rposition(|&start| start <= position)
+            .unwrap_or(0);
+        self.write16(self.arg32(8)?, starts.len() as u16)?;
+        self.write16(self.arg32(12)?, top as u16)
+    }
+
+    /// `void FntWordWrapReverseNLines(Char const *const chars, UInt16
+    /// maxWidth, UInt16 *linesToScrollP, UInt16 *scrollPosP)`: the start
+    /// of the line so many before the position, and how many that was.
+    /// One line back is measured; more, and the empty string, which does
+    /// not come back, are not.
+    pub(super) fn fnt_word_wrap_reverse_n_lines(&mut self) -> Answer {
+        let text = self.text(self.arg32(0)?, None)?;
+        if text.is_empty() {
+            return fault("FntWordWrapReverseNLines of nothing: the reference does not come back");
+        }
+        let max = i32::from(self.arg16(4)?);
+        let (lines_at, position_at) = (self.arg32(6)?, self.arg32(10)?);
+        let wanted = usize::from(self.read16(lines_at)?);
+        let position = usize::from(self.read16(position_at)?);
+        let before: Vec<usize> = self
+            .lines(&text, max)?
+            .into_iter()
+            .filter(|&start| start < position)
+            .collect();
+        let back = wanted.min(before.len());
+        let to = if back == 0 {
+            position
+        } else {
+            before[before.len() - back]
+        };
+        self.write16(lines_at, back as u16)?;
+        self.write16(position_at, to as u16)
+    }
+}

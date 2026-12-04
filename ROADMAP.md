@@ -96,8 +96,13 @@ wrap.
 Begun: `draw`, `corners` and `copy` replay, at one bit: lines, rectangles
 and their rounded corners, frames, shadows, patterns and the clip; windows
 on and off the screen, copies in every mode, scrolling, saved bits and
-bitmaps, every picture read back from the display's own bits. Not yet:
-text, two bits.
+bitmaps, every picture read back from the display's own bits; `text`, the
+fonts' metrics and widths and where text wraps. Not yet: text drawn, two
+bits.
+
+Text is drawn with the glyphs of a person's own ROM, read when PalmLoom
+runs: what the fonts measure is recorded and committed, what their glyphs
+look like never is (`oracle/README.md`, "Text").
 
 ## Phase 5 -- forms and events
 

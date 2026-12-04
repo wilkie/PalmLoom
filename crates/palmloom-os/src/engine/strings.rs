@@ -47,7 +47,7 @@ impl Engine {
 
     // An answer, as every routine ends with one.
     #[allow(clippy::unnecessary_wraps)]
-    fn answer_number(&mut self, number: i32) -> Answer {
+    pub(super) fn answer_number(&mut self, number: i32) -> Answer {
         self.cpu.registers.d[0] = number as u32;
         Ok(())
     }
