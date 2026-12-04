@@ -1,0 +1,11 @@
+// The form the popups probe works in.
+
+FORM ID 1600 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Popups"
+    POPUPTRIGGER "Pick" ID 1601 AT (40 20 AUTO AUTO) LEFTANCHOR
+    LIST "Red" "Green" "Blue" "Yellow" ID 1602 AT (40 20 50 AUTO) NONUSABLE VISIBLEITEMS 4
+    POPUPLIST ID 1601 1602
+    LABEL "Under the list, partly" AUTOID AT (10 40)
+END

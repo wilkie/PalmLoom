@@ -123,8 +123,10 @@ its limit, a field's font, lines wrapped and scrolled, the focus, keys
 typed and the pen putting the insertion point; `menus` replays: a form's
 menu opened by its key, its items chosen with the pen and by command
 strokes, the status those show, one pull-down left for another, and the
-window events of all of it. Not yet: dragging, selecting with the pen,
-repeating buttons, lists popped up, tables, alerts.
+window events of all of it; `popups` replays: a popup trigger's list
+popped up and an item chosen or none, and `LstPopupList`, each pictured
+while it waits inside the call. Not yet: dragging, selecting with the pen,
+repeating buttons, tables, alerts.
 
 ## Phase 6 -- the first real program
 

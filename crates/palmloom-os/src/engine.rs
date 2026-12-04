@@ -492,6 +492,7 @@ impl Engine {
             0xA1A1 => self.frm_close_all_forms(),
             0xA1FF => self.win_get_active_window(),
             0xA1B3 => self.lst_get_selection(),
+            0xA1BB => self.lst_popup_list(),
             0xA135 => self.fld_draw_field(),
             0xA136 => self.fld_erase_field(),
             0xA139 => self.fld_get_text_ptr(),

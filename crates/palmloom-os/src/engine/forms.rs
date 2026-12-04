@@ -69,6 +69,8 @@ const TITLE_FONT: u8 = 1;
 const CHECK_FONT: u8 = 4;
 const SIMPLE_FRAME: u16 = 0x0001;
 const ROUND_FRAME: u16 = 0x0401;
+/// `popupFrame`: corners of two, a shadow of one, one wide.
+const POPUP_FRAME: u16 = 0x0205;
 
 // The events a form is sent.
 const FRM_LOAD: u16 = 0x17;
@@ -84,6 +86,7 @@ const CTL_SELECT: u16 = 9;
 const LST_ENTER: u16 = 11;
 const LST_SELECT: u16 = 12;
 const LST_EXIT: u16 = 13;
+const POP_SELECT: u16 = 14;
 
 /// What an id is where an object has none.
 const NO_ID: u16 = 0xFFFF;
@@ -659,6 +662,7 @@ impl Engine {
             }
             PEN_DOWN_EVENT => self.pen_down_on(form, event),
             CTL_ENTER => self.control_entered(form, event),
+            CTL_SELECT => self.control_selected(form, event),
             LST_ENTER => self.list_entered(event),
             super::fields::FLD_ENTER => {
                 let field = self.read32(event + 10)?;
@@ -807,6 +811,113 @@ impl Engine {
         data.extend_from_slice(&(item as u16).to_be_bytes());
         self.enqueue_made_of(event, LST_SELECT, false, &data)?;
         Ok(true)
+    }
+
+    /// A popup trigger's `ctlSelectEvent`: its list popped up, and, an item
+    /// chosen, the trigger labelled with it and a `popSelectEvent` queued;
+    /// said not handled all the same [measured: case:popups#pick,
+    /// case:popups#away].
+    fn control_selected(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
+        let control = self.read32(event + 10)?;
+        if self.byte(control + CONTROL_STYLE)? != POPUP_TRIGGER {
+            return Ok(false);
+        }
+        let id = self.read16(control)?;
+        let mut list_id = None;
+        for index in 0..self.object_count(form)? {
+            if let (POPUP, at) = self.object(form, index)?
+                && self.read16(at)? == id
+            {
+                list_id = Some(self.read16(at + 2)?);
+            }
+        }
+        let Some(list_id) = list_id else {
+            return Ok(false);
+        };
+        let (_, list) = self.object(form, self.object_index(form, list_id)?)?;
+        let prior = self.read16(list + 18)?;
+        let Some(item) = self.popup_list(list)? else {
+            return Ok(false);
+        };
+        let table = self.read32(list + 12)?;
+        self.set_label(control, self.read32(table + u32::from(item) * 4)?)?;
+        let mut popped = [0; super::events::EVENT];
+        popped[..2].copy_from_slice(&POP_SELECT.to_be_bytes());
+        popped[8..10].copy_from_slice(&id.to_be_bytes());
+        popped[10..14].copy_from_slice(&control.to_be_bytes());
+        popped[14..16].copy_from_slice(&list_id.to_be_bytes());
+        popped[16..20].copy_from_slice(&list.to_be_bytes());
+        popped[20..22].copy_from_slice(&item.to_be_bytes());
+        popped[22..24].copy_from_slice(&prior.to_be_bytes());
+        self.enqueue(popped)?;
+        Ok(false)
+    }
+
+    /// A list popped up and waiting inside the call for the pen
+    /// [measured: case:popups]: the bits behind it saved, it in a window of
+    /// its own with a popup frame, its items from its top, the current
+    /// one's row inverted, all about it a pixel wide erased; the window active and drawn in, with no window
+    /// events, those the reference's own loop takes. The pen chooses an
+    /// item as it goes down; away from the list, none. The list goes, the
+    /// bits back, and the window before active again: the window events
+    /// say the pen's point in the list's window.
+    fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
+        let bounds @ [left, top, width, height] = self.rect_at(list + 2)?;
+        let [fl, ft, fw, fh] = Self::frames_rectangle(POPUP_FRAME, bounds);
+        // A pixel more erased about the frame and its shadow
+        // [measured: case:popups#popped, a label under the list's left].
+        let framed = [fl - 1, ft - 1, fw + 2, fh + 2];
+        let saved = self.save_bits(framed)?;
+        let window = self.new_window(bounds, POPUP_FRAME)?;
+        self.erase_on_display(framed)?;
+        self.draw_frame_of(window)?;
+        let font = self.byte(list + 22)?;
+        let (_, line) = Self::measured(font, b"")?;
+        let items = self.read16(list + 16)?;
+        let current = self.read16(list + 18)?;
+        let first = self.read16(list + 20)?;
+        let table = self.read32(list + 12)?;
+        let was_draw = self.draw;
+        self.draw = window;
+        let (mut y, mut item) = (0, first);
+        while item < items && y + line <= height {
+            let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
+            self.draw_text(font, &text, (2, y), Ink::Paint)?;
+            if item == current {
+                self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert)?;
+            }
+            y += line;
+            item += 1;
+        }
+        let was_active = self.events.active;
+        self.events.active = window;
+        self.pictures_later()?;
+        let (x, y) = self.tap_later()?;
+        let (x, y) = (i32::from(x) - left, i32::from(y) - top);
+        self.set_last_point((x as i16, y as i16));
+        let chosen = if (0..width).contains(&x) && (0..height).contains(&y) {
+            let item = i32::from(first) + y / line;
+            (item < i32::from(items)).then_some(item as u16)
+        } else {
+            None
+        };
+        self.forget_window(window)?;
+        self.restore_bits(saved, (framed[0], framed[1]))?;
+        self.draw = was_draw;
+        self.set_active_window(was_active);
+        if let Some(item) = chosen {
+            self.write16(list + 18, item)?;
+        }
+        Ok(chosen)
+    }
+
+    /// `Int16 LstPopupList(ListType *listP)`: the item chosen, or -1
+    /// [measured: case:popups#direct].
+    pub(super) fn lst_popup_list(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        let chosen = self.popup_list(list)?;
+        self.cpu.registers.d[0] = u32::from(chosen.unwrap_or(0xFFFF));
+        Ok(())
     }
 
     /// A list drawn again, in the active form's window.
@@ -1118,6 +1229,10 @@ impl Engine {
     pub(super) fn ctl_set_label(&mut self) -> Answer {
         let control = self.arg32(0)?;
         let label = self.arg32(4)?;
+        self.set_label(control, label)
+    }
+
+    fn set_label(&mut self, control: u32, label: u32) -> Answer {
         self.write32(control + CONTROL_TEXT, label)?;
         if self.byte(control + CONTROL_STYLE)? == SELECTOR_TRIGGER {
             let font = self.byte(control + 17)?;

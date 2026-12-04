@@ -87,6 +87,19 @@ static void picture(const Char *name)
 #endif
 }
 
+/* A picture the host takes ms milliseconds from now, for while the probe
+ * waits inside a call: its `drawn` record is the host's, as picture()'s
+ * would be (oracle/host/record.lua). */
+static void pictureLater(const Char *name, Int32 ms)
+{
+    probeNumber(probeResult, ms);
+#ifdef PROBE_PICTURES
+    probe("picture rows", name, probeResult);
+#else
+    probe("picture", name, probeResult);
+#endif
+}
+
 static void pictureOpen(void)
 {
     WindowType *w = (WindowType *)WinGetDisplayWindow();

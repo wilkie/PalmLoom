@@ -227,6 +227,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA1AC, "InsPtEnabled", 0),
     kept_trap(0xA1AE, "InsPtGetHeight", 0),
     kept_trap(0xA1B3, "LstGetSelection", 4),
+    kept_trap(0xA1BB, "LstPopupList", 4),
     kept_trap(0xA1BF, "MenuHandleEvent", 12),
     kept_trap(0xA1C2, "MenuGetActiveMenu", 0),
     kept_trap(0xA1C4, "RctSetRectangle", 12),

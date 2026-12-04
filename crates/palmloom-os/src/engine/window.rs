@@ -12,6 +12,7 @@
 #![allow(clippy::unnecessary_wraps)]
 
 use std::collections::BTreeSet;
+use std::fmt::Write as _;
 
 use super::{Answer, Engine, Stop, fault};
 use crate::corners::{FILL, OUTER};
@@ -1071,6 +1072,57 @@ impl Engine {
             }
         }
         Ok(None)
+    }
+
+    /// The records `picture.h` writes of the display, as the host writes
+    /// them for a picture asked for later: `drawn` with the CRC-32 of its
+    /// bits, how many pixels are black and the box they are in, and, if
+    /// asked, each row that has any, never to be committed. One bit a
+    /// pixel, as the host takes it.
+    pub(super) fn picture_records(&self, name: &str, rows: bool) -> Result<String, Stop> {
+        let row_bytes = ROW_BYTES as u32;
+        let mut bytes = Vec::new();
+        for index in 0..row_bytes * SCREEN as u32 {
+            bytes.push(self.byte(self.screen + index)?);
+        }
+        let mut crc = 0xFFFF_FFFFu32;
+        for &byte in &bytes {
+            crc ^= u32::from(byte);
+            for _ in 0..8 {
+                crc = (crc >> 1) ^ (0xEDB8_8320 & (crc & 1).wrapping_neg());
+            }
+        }
+        let (mut count, mut left, mut top, mut right, mut bottom) = (0, 999, 999, -1, -1);
+        for (index, &byte) in bytes.iter().enumerate() {
+            let y = index as i32 / ROW_BYTES;
+            for bit in 0..8 {
+                if byte >> (7 - bit) & 1 != 0 {
+                    let x = index as i32 % ROW_BYTES * 8 + bit;
+                    count += 1;
+                    left = left.min(x);
+                    right = right.max(x);
+                    top = top.min(y);
+                    bottom = y;
+                }
+            }
+        }
+        let mut result = format!("{:08X} {count}", !crc);
+        if count > 0 {
+            let _ = write!(result, " {left} {top} {right} {bottom}");
+        }
+        let mut records = format!("drawn\t{name}\t{result}\n");
+        if rows {
+            for (y, row) in bytes.chunks(ROW_BYTES as usize).enumerate() {
+                if row.iter().any(|&byte| byte != 0) {
+                    let _ = write!(records, "screen\t{name} {y}\t");
+                    for byte in row {
+                        let _ = write!(records, "{byte:02X}");
+                    }
+                    records.push('\n');
+                }
+            }
+        }
+        Ok(records)
     }
 
     /// A window on the display, made: its structure a chunk of its own.

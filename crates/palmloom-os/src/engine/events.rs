@@ -58,6 +58,17 @@ pub(super) struct Events {
     entered_for_pen: bool,
     start: (i16, i16),
     read: usize,
+    /// What a probe has asked of the host for later, for while it waits
+    /// inside a call: taps, each where, when and for how long, and
+    /// pictures, each its name and whether its rows are wanted.
+    pub(super) later: VecDeque<Later>,
+}
+
+/// A probe's request for later (`oracle/host/record.lua`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Later {
+    Tap { x: i16, y: i16, at: u32, ticks: u32 },
+    Picture { name: String, rows: bool },
 }
 
 impl Default for Events {
@@ -76,6 +87,7 @@ impl Default for Events {
             entered_for_pen: false,
             start: (0, 0),
             read: 0,
+            later: VecDeque::new(),
         }
     }
 }
@@ -205,18 +217,46 @@ impl Engine {
                 continue;
             };
             let mut fields = line.split('\t');
-            if fields.next() != Some("pen") {
-                continue;
-            }
-            let (Some(args), Some(ms)) = (fields.next(), fields.next()) else {
+            let (Some(function), Some(args), Some(ms)) =
+                (fields.next(), fields.next(), fields.next())
+            else {
                 continue;
             };
+            let Ok(ms) = ms.parse::<u32>() else {
+                continue;
+            };
+            if function == "picture" || function == "picture rows" {
+                let picture = Later::Picture {
+                    name: args.to_string(),
+                    rows: function == "picture rows",
+                };
+                self.events.later.push_back(picture);
+                continue;
+            }
+            if function != "pen" {
+                continue;
+            }
             let words: Vec<&str> = args.split(' ').collect();
-            if let (["tap", x, y], Ok(ms)) = (words.as_slice(), ms.parse::<u32>())
-                && let (Ok(x), Ok(y)) = (x.parse::<i32>(), y.parse::<i32>())
-            {
-                let steps = y * 160 / 220;
-                let y = 10 + ((steps - 7) * 13718).div_euclid(10000);
+            let (["tap", x, y] | ["tap", x, y, "after", _]) = words.as_slice() else {
+                continue;
+            };
+            let (Ok(x), Ok(y)) = (x.parse::<i32>(), y.parse::<i32>()) else {
+                continue;
+            };
+            let steps = y * 160 / 220;
+            let y = 10 + ((steps - 7) * 13718).div_euclid(10000);
+            if let ["tap", _, _, "after", after] = words.as_slice() {
+                let Ok(after) = after.parse::<u32>() else {
+                    continue;
+                };
+                let at = self.events.ticks + after / 10;
+                self.events.later.push_back(Later::Tap {
+                    x: x as i16,
+                    y: y as i16,
+                    at,
+                    ticks: ms / 10,
+                });
+            } else {
                 found = Some((x as i16, y as i16, ms));
             }
         }
@@ -224,6 +264,55 @@ impl Engine {
             self.events.touch = Some((x, y, self.events.ticks + ms / 10));
             self.events.pen = (x, y, true);
         }
+    }
+
+    /// The pen put down for a dialog waiting inside a call, at the next tap
+    /// a probe asked for later, the time passing to it: where, on the
+    /// display. An event already says it is down, so its lifting gives a
+    /// `penUpEvent` and its going down none [measured: case:popups].
+    pub(super) fn tap_later(&mut self) -> Result<(i16, i16), super::Stop> {
+        self.read_pen_requests();
+        let Some(index) = self
+            .events
+            .later
+            .iter()
+            .position(|later| matches!(later, Later::Tap { .. }))
+        else {
+            return fault("a dialog waits for the pen, and no tap is asked for");
+        };
+        let Some(Later::Tap { x, y, at, ticks }) = self.events.later.remove(index) else {
+            return fault("a tap asked for, and not one");
+        };
+        self.events.ticks = self.events.ticks.max(at);
+        self.events.touch = Some((x, y, self.events.ticks + ticks));
+        self.events.pen = (x, y, true);
+        self.events.said_down = true;
+        self.events.entered_for_pen = false;
+        self.events.start = (x, y);
+        Ok((x, y))
+    }
+
+    /// The pictures a probe asked for later, taken now, as the host takes
+    /// them: written as the probe's records are.
+    pub(super) fn pictures_later(&mut self) -> Answer {
+        self.read_pen_requests();
+        let mut kept = VecDeque::new();
+        while let Some(later) = self.events.later.pop_front() {
+            match later {
+                Later::Picture { name, rows } => {
+                    let records = self.picture_records(&name, rows)?;
+                    self.machine.sent.extend_from_slice(records.as_bytes());
+                }
+                tap @ Later::Tap { .. } => kept.push_back(tap),
+            }
+        }
+        self.events.later = kept;
+        Ok(())
+    }
+
+    /// The last point, set by a dialog that took the pen inside a call.
+    pub(super) fn set_last_point(&mut self, point: (i16, i16)) {
+        self.events.last = point;
     }
 
     fn pen_down_now(&self) -> bool {

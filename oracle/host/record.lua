@@ -35,7 +35,16 @@
 -- put down at X,Y of the screen as the record is written, and lifted MS
 -- emulated milliseconds later, at the end of the frame that passes them.
 -- The record is the probe's like any other, and a replay reads it as this
--- does.
+-- does. "tap X Y after D" puts it down D milliseconds later instead: for a
+-- tap into a dialog that waits inside a call, where the probe cannot ask.
+--
+-- A probe may ask for a picture of the screen while it waits inside a call
+-- likewise: a record "picture <TAB> NAME <TAB> D" has this write, D
+-- milliseconds later, the record "drawn <TAB> NAME <TAB> ..." that
+-- picture.h's picture(NAME) would; "picture rows" writes its rows too, as
+-- picture.h does built with PROBE_PICTURES, never to be committed. The
+-- display is taken to be one bit a pixel, where the LCD controller's
+-- start address register says it is.
 
 local machine = manager.machine
 local cpu = machine.devices[":maincpu"]
@@ -60,6 +69,9 @@ end
 local BUS = 0xFFFFFF
 -- The UART's transmit register, UTX: its low byte is the character.
 local UTX = 0xFFF906
+-- The LCD controller's screen starting address, and the display's size.
+local LSSA = 0xFFFA00
+local ROW_BYTES, ROWS = 20, 160
 -- Where nothing is mapped: the injected code, and what it reports to.
 local CODE = 0x800000
 local NAME = 0x800080
@@ -208,6 +220,61 @@ local function press(x, y)
 end
 
 local lift = nil
+-- The records the host writes, waiting for the probe to be between lines.
+local pending = {}
+
+local function crc32(bytes)
+  local crc = 0xFFFFFFFF
+  for index = 1, #bytes do
+    crc = crc ~ bytes[index]
+    for _ = 1, 8 do
+      crc = (crc >> 1) ~ (0xEDB88320 & -(crc & 1))
+    end
+  end
+  return (~crc) & 0xFFFFFFFF
+end
+
+-- What picture.h records of the display now, and its rows if asked.
+local function picture(name, rows)
+  local base = mem:read_u32(LSSA)
+  local bytes = {}
+  local count, left, top, right, bottom = 0, 999, 999, -1, -1
+  for y = 0, ROWS - 1 do
+    for x = 0, ROW_BYTES - 1 do
+      local byte = mem:read_u8(base + y * ROW_BYTES + x)
+      bytes[#bytes + 1] = byte
+      for bit = 0, 7 do
+        if (byte >> (7 - bit)) & 1 == 1 then
+          local px = x * 8 + bit
+          count = count + 1
+          if px < left then left = px end
+          if px > right then right = px end
+          if y < top then top = y end
+          bottom = y
+        end
+      end
+    end
+  end
+  local result = string.format("%08X %d", crc32(bytes), count)
+  if count > 0 then
+    result = result .. string.format(" %d %d %d %d", left, top, right, bottom)
+  end
+  local lines = { "drawn\t" .. name .. "\t" .. result .. "\n" }
+  if rows then
+    for y = 0, ROWS - 1 do
+      local hex, any = {}, false
+      for x = 1, ROW_BYTES do
+        local byte = bytes[y * ROW_BYTES + x]
+        any = any or byte ~= 0
+        hex[#hex + 1] = string.format("%02X", byte)
+      end
+      if any then
+        lines[#lines + 1] = "screen\t" .. name .. " " .. y .. "\t" .. table.concat(hex) .. "\n"
+      end
+    end
+  end
+  return table.concat(lines)
+end
 -- The records, a byte at a time, as they are written.
 local line = {}
 keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mask)
@@ -216,7 +283,18 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
   out:write(string.char(byte))
   if byte == 0x0A then
     out:flush()
-    local x, y, ms = table.concat(line):match("^pen\ttap (%d+) (%d+)\t(%d+)$")
+    local record = table.concat(line)
+    local now = machine.time:as_double()
+    local later_x, later_y, after, held = record:match("^pen\ttap (%d+) (%d+) after (%d+)\t(%d+)$")
+    if later_x then
+      schedule({ at = now + tonumber(after) / 1000, tap = { tonumber(later_x), tonumber(later_y) },
+        hold = tonumber(held) / 1000 })
+    end
+    local kind, name, delay = record:match("^(picture[ rows]*)\t([^\t]*)\t(%d+)$")
+    if kind then
+      schedule({ at = now + tonumber(delay) / 1000, picture = name, rows = kind == "picture rows" })
+    end
+    local x, y, ms = record:match("^pen\ttap (%d+) (%d+)\t(%d+)$")
     if x then
       press(tonumber(x), tonumber(y))
       lift = machine.time:as_double() + tonumber(ms) / 1000
@@ -235,15 +313,23 @@ end)
 
 keep.frame = emu.register_frame_done(function()
   local now = machine.time:as_double()
+  if #pending > 0 and #line == 0 then
+    out:write(table.concat(pending))
+    out:flush()
+    pending = {}
+  end
   if lift and now >= lift then
     pen.down:set_value(0)
     lift = nil
   end
   while timeline[1] and now >= timeline[1].at do
     local step = table.remove(timeline, 1)
-    if step.tap then
+    if step.picture then
+      pending[#pending + 1] = picture(step.picture, step.rows)
+      log("picture: %s, at %.3fs", step.picture, now)
+    elseif step.tap then
       press(step.tap[1], step.tap[2])
-      lift = now + 0.3
+      lift = now + (step.hold or 0.3)
     elseif step.inject then
       inject()
     elseif step.snap then
