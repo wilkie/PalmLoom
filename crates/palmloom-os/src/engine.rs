@@ -17,6 +17,7 @@ use palmloom_pdb::{Database, Entries, FourCc};
 use crate::{collation, traps};
 
 mod alerts;
+mod chars;
 mod datamgr;
 mod events;
 mod features;
@@ -122,6 +123,10 @@ pub struct Engine {
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
     prefs: prefs::Prefs,
+    /// Where the character attributes are, once asked for.
+    char_attributes: Option<u32>,
+    /// Graffiti's caps lock, num lock and upper shift.
+    graffiti: [bool; 3],
     /// The Feature Manager's table in RAM.
     features: Vec<features::Feature>,
     /// The display's window.
@@ -196,6 +201,8 @@ impl Engine {
             launch: (0, 0, LAUNCH_FLAGS),
             rom_databases: Vec::new(),
             prefs: prefs::Prefs::default(),
+            char_attributes: None,
+            graffiti: [false; 3],
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
         engine.make_display()?;
@@ -413,7 +420,9 @@ impl Engine {
             0xA079 => self.dm_write_check(),
             0xA07B => self.dm_find_record_by_id(),
             0xA07E => self.dm_set(),
-            0xA060 => self.dm_get_1_resource(),
+            // DmGetResource looks in the program's own first, as
+            // DmGet1Resource does only.
+            0xA05F | 0xA060 => self.dm_get_1_resource(),
             0xA061 => self.dm_release_resource(),
             0xA0AC => self.sys_cur_app_database(),
             0xA0FC => self.tim_seconds_to_date_time(),
@@ -515,6 +524,22 @@ impl Engine {
             0xA1BB => self.lst_popup_list(),
             0xA08E => self.sys_app_launch(),
             0xA0A9 => self.sys_handle_event(),
+            0xA14F => self.fld_get_attributes(),
+            0xA13B => self.fld_handle_event(),
+            0xA150 => self.fld_set_attributes(),
+            0xA158 => self.fld_set_text_handle(),
+            0xA147 => self.fld_set_scroll_position(),
+            0xA144 => self.fld_release_focus(),
+            0xA154 => self.fld_compact_text(),
+            0xA17E => self.frm_get_form_ptr(),
+            0xA19A => self.frm_copy_title(),
+            0xA281 => self.grf_set_state(),
+            0xA023 => self.mem_local_id_to_global(),
+            0xA052 => self.dm_attach_record(),
+            0xA053 => self.dm_detach_record(),
+            0xA2F2 => self.dm_find_sort_position(),
+            0xA059 => self.dm_new_handle(),
+            0xA295 => self.get_char_attr(),
             0xA108 => self.category_set_trigger_label(),
             0xA2B6 => self.scl_set_scroll_bar(),
             0xA22C => self.pref_get_preferences(),

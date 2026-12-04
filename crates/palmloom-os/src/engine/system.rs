@@ -50,3 +50,16 @@ impl Engine {
         Ok(())
     }
 }
+
+impl Engine {
+    /// `void GrfSetState(Boolean capsLock, Boolean numLock, Boolean
+    /// upperShift)`: kept for Graffiti, which PalmLoom has none of yet.
+    /// Memo Pad sets the shift for a new memo; the reference's screen
+    /// shows nothing of it after keys [measured: case:memoedit#launch].
+    pub(super) fn grf_set_state(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
+        self.graffiti = state.map(|flag| flag != 0);
+        Ok(())
+    }
+}

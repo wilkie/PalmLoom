@@ -72,6 +72,10 @@ pub(super) struct DataManager {
     open: BTreeMap<u32, (u32, u16)>,
     made: u32,
     last_error: u32,
+    /// Chunks of the storage heap of no record: made by `DmNewHandle`,
+    /// detached, or given back by an attach. They can be written as a
+    /// record's.
+    loose: Vec<u32>,
 }
 
 impl Engine {
@@ -517,8 +521,10 @@ impl Engine {
             .databases
             .iter()
             .flat_map(|database| &database.records)
-            .find_map(|record| {
-                let (at, size) = self.handle_chunk(record.handle?).ok()?;
+            .filter_map(|record| record.handle)
+            .chain(self.dm.loose.iter().copied())
+            .find_map(|handle| {
+                let (at, size) = self.handle_chunk(handle).ok()?;
                 (at == pointer).then_some(size)
             });
         match inside {
@@ -664,11 +670,12 @@ impl Engine {
         };
         self.dm.made += 1;
         let id = self.dm.made * 2;
-        let next_id = records
-            .iter()
-            .map(|record| record.unique + 1)
-            .max()
-            .unwrap_or(FIRST_ID);
+        // An image's seed of nought is the system's, as a new database's
+        // [measured: case:memoedit#after].
+        if long(image, 68) != 0 {
+            return fault("a default image with an ID seed: not measured");
+        }
+        let next_id = FIRST_ID;
         self.dm.databases.push(Database {
             id,
             name: parsed.header.name.clone(),
@@ -885,5 +892,258 @@ impl Engine {
             self.write(name, &cut)?;
         }
         self.set_label(control, name)
+    }
+}
+
+fn long(bytes: &[u8], at: usize) -> u32 {
+    bytes
+        .get(at..at + 4)
+        .map_or(0, |b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]))
+}
+
+/// `DmFindSortPosition`'s search, waiting on the program's comparator:
+/// the bounds, the record compared, and what the comparator is given.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Search {
+    reference: u32,
+    low: u16,
+    high: u16,
+    probe: u16,
+    /// Whether the record compared was found below a deleted one.
+    moved: bool,
+    /// Past an equal record, going on through those equal.
+    equal: bool,
+    new_record: u32,
+    new_info: u32,
+    compare: u32,
+    other: u16,
+    app_info: u32,
+    resume: u32,
+    sp: u32,
+}
+
+impl Engine {
+    /// `MemPtr MemLocalIDToGlobal(LocalID local, UInt16 cardNo)`: of an app
+    /// info's local ID, its handle.
+    pub(super) fn mem_local_id_to_global(&mut self) -> Answer {
+        let local = self.arg32(0)?;
+        let known = self
+            .dm
+            .databases
+            .iter()
+            .any(|database| database.app_info.map(local_id) == Some(local));
+        if !known {
+            return fault(format!(
+                "MemLocalIDToGlobal of {local:08x}: not an app info's"
+            ));
+        }
+        self.cpu.registers.a[0] = local & !1;
+        Ok(())
+    }
+
+    /// A loose chunk freed is no longer one.
+    pub(super) fn forget_loose(&mut self, handle: u32) {
+        self.dm.loose.retain(|&loose| loose != handle);
+    }
+
+    /// `MemHandle DmNewHandle(DmOpenRef dbP, UInt32 size)`: a chunk of the
+    /// storage heap, of no record yet.
+    pub(super) fn dm_new_handle(&mut self) -> Answer {
+        let size = self.arg32(4)?;
+        let handle = self.new_handle(STORAGE_HEAP, size)?.unwrap_or(0);
+        if handle != 0 {
+            self.dm.loose.push(handle);
+        }
+        self.cpu.registers.a[0] = handle;
+        Ok(())
+    }
+
+    /// `Err DmDetachRecord(DmOpenRef dbP, UInt16 index, MemHandle
+    /// *oldHP)`: the record taken out, its handle given; the modification
+    /// number up by one [measured: case:sorting#detach].
+    pub(super) fn dm_detach_record(&mut self) -> Answer {
+        let (reference, index, out) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
+        let (database, index) = self.record(reference, index)?;
+        let record = database.records.remove(index);
+        database.modification += 1;
+        self.dm.loose.extend(record.handle);
+        self.out32(out, record.handle.unwrap_or(0))?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmAttachRecord(DmOpenRef dbP, UInt16 *atP, MemHandle newH,
+    /// MemHandle *oldHP)`: with somewhere for the old handle, the record at
+    /// the index given the new chunk, its attributes and ID kept, and the
+    /// old handle given; without, a new record at the index, or at the end
+    /// where that is past it, dirty, with the next ID. The modification
+    /// number up by one either way [measured: case:sorting#attach,
+    /// case:sorting#replace, case:sorting#past].
+    pub(super) fn dm_attach_record(&mut self) -> Answer {
+        let (reference, at, handle, old) = (
+            self.arg32(0)?,
+            self.arg32(4)?,
+            self.arg32(8)?,
+            self.arg32(12)?,
+        );
+        let asked = self.read16(at)?;
+        self.dm.loose.retain(|&loose| loose != handle);
+        if old != 0 {
+            let (database, index) = self.record(reference, asked)?;
+            let was = database.records[index].handle.replace(handle);
+            database.modification += 1;
+            self.dm.loose.extend(was);
+            self.write32(old, was.unwrap_or(0))?;
+            return self.dm_error(0);
+        }
+        let (database, _) = self.opened(reference)?;
+        let index = usize::from(asked).min(database.records.len());
+        database.records.insert(
+            index,
+            Record {
+                attributes: DIRTY,
+                unique: database.next_id,
+                handle: Some(handle),
+            },
+        );
+        database.next_id += 1;
+        database.modification += 1;
+        self.write16(at, index as u16)?;
+        self.dm_error(0)
+    }
+
+    /// `UInt16 DmFindSortPosition(DmOpenRef dbP, void *newRecord,
+    /// SortRecordInfoPtr newRecordInfo, DmComparF *compar, Int16 other)`:
+    /// where a record would go among those sorted, the comparator asked of
+    /// the new record and each it is compared with. A search of halves,
+    /// from the whole: the middle record, (low + high) / 2 with high past
+    /// the last; less, it is the new high; more, the new low is past it;
+    /// equal, the records after it are asked in turn until one is not, and
+    /// that is the place. A deleted record in the middle is passed over
+    /// for the nearest before it that is not [measured: case:sorting#search,
+    /// case:sorting#deleted]. The comparator is given the new record and
+    /// its information, the other's and its own -- its attributes and ID
+    /// -- the number asked, and the app info's handle.
+    pub(super) fn dm_find_sort_position(&mut self) -> Answer {
+        let reference = self.arg32(0)?;
+        let (new_record, new_info, compare) = (self.arg32(4)?, self.arg32(8)?, self.arg32(12)?);
+        let other = self.arg16(16)?;
+        let (database, _) = self.opened(reference)?;
+        let high = database.records.len() as u16;
+        let app_info = database.app_info.unwrap_or(0);
+        let search = Search {
+            reference,
+            low: 0,
+            high,
+            probe: 0,
+            moved: false,
+            equal: false,
+            new_record,
+            new_info,
+            compare,
+            other,
+            app_info,
+            resume: self.cpu.registers.pc,
+            sp: self.cpu.registers.sp(),
+        };
+        self.search_on(search)
+    }
+
+    /// The next comparison, or the place found.
+    fn search_on(&mut self, mut search: Search) -> Answer {
+        if search.equal {
+            let count = self.opened(search.reference)?.0.records.len() as u16;
+            search.probe += 1;
+            if search.probe >= count {
+                return self.search_done(&search, search.probe);
+            }
+            if self.is_deleted(search.reference, search.probe)? {
+                return fault(
+                    "DmFindSortPosition past an equal record to a deleted one: not measured",
+                );
+            }
+            return self.compare_with(search);
+        }
+        if search.low >= search.high {
+            return self.search_done(&search, search.low);
+        }
+        let middle = u16::midpoint(search.low, search.high);
+        let mut probe = middle;
+        while self.is_deleted(search.reference, probe)? {
+            if probe == 0 {
+                return fault("DmFindSortPosition with only deleted records before: not measured");
+            }
+            probe -= 1;
+        }
+        search.moved = probe != middle;
+        search.probe = probe;
+        self.compare_with(search)
+    }
+
+    fn is_deleted(&mut self, reference: u32, index: u16) -> Result<bool, Stop> {
+        let (database, index) = self.record(reference, index)?;
+        Ok(database.records[index].attributes & DELETE != 0)
+    }
+
+    fn compare_with(&mut self, search: Search) -> Answer {
+        let (database, index) = self.record(search.reference, search.probe)?;
+        let record = database.records[index].clone();
+        let Some(handle) = record.handle else {
+            return fault("DmFindSortPosition of a record with no chunk");
+        };
+        let (at, _) = self.handle_chunk(handle)?;
+        // Its information under the stack, then the arguments.
+        let info = search.sp - 4;
+        let unique = record.unique.to_be_bytes();
+        self.write(info, &[record.attributes, unique[1], unique[2], unique[3]])?;
+        let mut sp = info;
+        sp -= 4;
+        self.write32(sp, search.app_info)?;
+        sp -= 4;
+        self.write32(sp, info)?;
+        sp -= 4;
+        self.write32(sp, search.new_info)?;
+        sp -= 2;
+        self.write16(sp, search.other)?;
+        sp -= 4;
+        self.write32(sp, at)?;
+        sp -= 4;
+        self.write32(sp, search.new_record)?;
+        sp -= 4;
+        self.write32(sp, super::CALLED_BACK)?;
+        self.cpu.registers.set_sp(sp);
+        self.cpu.registers.pc = search.compare;
+        self.forms
+            .waiting
+            .push(super::forms::Waiting::Sorting(Box::new(search)));
+        Ok(())
+    }
+
+    /// The comparator has answered.
+    pub(super) fn sorting_called_back(&mut self, mut search: Search) -> Answer {
+        let result = self.cpu.registers.d[0] as u16 as i16;
+        self.cpu.registers.pc = search.resume;
+        self.cpu.registers.set_sp(search.sp);
+        if search.equal {
+            if result != 0 {
+                return self.search_done(&search, search.probe);
+            }
+            return self.search_on(search);
+        }
+        if search.moved && result > 0 {
+            return fault("DmFindSortPosition after a record below a deleted one: not measured");
+        }
+        match result.cmp(&0) {
+            std::cmp::Ordering::Less => search.high = search.probe,
+            std::cmp::Ordering::Greater => search.low = search.probe + 1,
+            std::cmp::Ordering::Equal => search.equal = true,
+        }
+        self.search_on(search)
+    }
+
+    fn search_done(&mut self, search: &Search, place: u16) -> Answer {
+        self.cpu.registers.pc = search.resume;
+        self.cpu.registers.set_sp(search.sp);
+        self.cpu.registers.d[0] = u32::from(place);
+        Ok(())
     }
 }

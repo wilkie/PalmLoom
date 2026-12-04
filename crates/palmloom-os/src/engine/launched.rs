@@ -137,6 +137,13 @@ impl Engine {
             .flatten()
     }
 
+    /// Whether an address is where a resource got is.
+    pub(super) fn is_resource_data(&self, at: u32) -> bool {
+        self.got
+            .keys()
+            .any(|&handle| self.read32(handle).ok() == Some(at))
+    }
+
     // --- a user interface with nothing in it -----------------------------
 
     /// `WinGetDisplayWindow`, and `WinGetDrawWindow` and

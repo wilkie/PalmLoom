@@ -67,8 +67,18 @@ pub(super) struct Events {
 /// A probe's request for later (`oracle/host/record.lua`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Later {
-    Tap { x: i16, y: i16, at: u32, ticks: u32 },
-    Picture { name: String, rows: bool },
+    Tap {
+        x: i16,
+        y: i16,
+        at: u32,
+        ticks: u32,
+    },
+    /// A picture, and when it is taken, in ticks.
+    Picture {
+        name: String,
+        rows: bool,
+        at: u32,
+    },
 }
 
 impl Default for Events {
@@ -230,6 +240,7 @@ impl Engine {
                 let picture = Later::Picture {
                     name: args.to_string(),
                     rows: function == "picture rows",
+                    at: self.events.ticks + ms / 10,
                 };
                 self.events.later.push_back(picture);
                 continue;
@@ -301,7 +312,7 @@ impl Engine {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
-                Later::Picture { name, rows } => {
+                Later::Picture { name, rows, .. } => {
                     let records = self.picture_records(&name, rows)?;
                     self.machine.sent.extend_from_slice(records.as_bytes());
                 }
@@ -421,7 +432,7 @@ impl Engine {
         // pictures asked for are taken, and the next tap asked for comes
         // [measured: case:memopad#launch].
         if timeout < 0 && self.tap_waiting() {
-            self.pictures_later()?;
+            self.pictures_before_tap()?;
             self.tap_now();
             return self.evt_get_event();
         }
@@ -435,6 +446,28 @@ impl Engine {
         }
         let point = self.pen_here()?;
         self.write_pen_event(at, 0, point)
+    }
+
+    /// The pictures asked for that are taken before the next tap, by
+    /// their times: a screen waiting for ever until it is tapped is as it
+    /// will be until then.
+    fn pictures_before_tap(&mut self) -> Answer {
+        let tap = self.events.later.iter().find_map(|later| match later {
+            Later::Tap { at, .. } => Some(*at),
+            Later::Picture { .. } => None,
+        });
+        let mut kept = VecDeque::new();
+        while let Some(later) = self.events.later.pop_front() {
+            match later {
+                Later::Picture { name, rows, at } if tap.is_none_or(|tap| at <= tap) => {
+                    let records = self.picture_records(&name, rows)?;
+                    self.machine.sent.extend_from_slice(records.as_bytes());
+                }
+                other => kept.push_back(other),
+            }
+        }
+        self.events.later = kept;
+        Ok(())
     }
 
     fn tap_waiting(&mut self) -> bool {

@@ -219,6 +219,12 @@ impl Engine {
         Ok(())
     }
 
+    /// A handle's chunk unlocked once.
+    pub(super) fn unlock_handle(&mut self, handle: u32) -> Answer {
+        let (at, _) = self.handle_chunk(handle)?;
+        self.unlock(at, "an unlock")
+    }
+
     fn unlock(&mut self, at: u32, asked: &str) -> Answer {
         let chunk = self.chunk_at(at, asked)?;
         let Some(locks) = chunk.locks.checked_sub(1) else {
@@ -279,6 +285,11 @@ impl Engine {
 
     /// `Err MemPtrUnlock(MemPtr p)`.
     pub(super) fn mem_ptr_unlock(&mut self) -> Answer {
+        // A resource's chunk: its locks are not counted yet.
+        if self.is_resource_data(self.arg32(0)?) {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
         self.unlock(self.arg32(0)?, "MemPtrUnlock")
     }
 
@@ -354,6 +365,7 @@ impl Engine {
 
     /// `Err MemHandleFree(MemHandle h)`.
     pub(super) fn mem_handle_free(&mut self) -> Answer {
+        self.forget_loose(self.arg32(0)?);
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleFree")?;
         self.free(at, "MemHandleFree")
     }

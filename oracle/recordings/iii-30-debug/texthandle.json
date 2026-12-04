@@ -1,0 +1,299 @@
+{
+  "case": "texthandle",
+  "caseHash": "sha256:128ab7b84e26585a05c69c0891ac274c7b730a9684f15d1c8b85d211d7ba2017",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "set",
+          "function": "insertion",
+          "result": "1"
+        },
+        {
+          "args": "set",
+          "function": "first",
+          "result": "1"
+        },
+        {
+          "args": "set",
+          "function": "last",
+          "result": "1"
+        },
+        {
+          "args": "set",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "set",
+          "function": "block",
+          "result": "2"
+        },
+        {
+          "args": "set",
+          "function": "text",
+          "result": "H"
+        },
+        {
+          "args": "set",
+          "function": "locks",
+          "result": "1"
+        },
+        {
+          "args": "scrolled",
+          "function": "insertion",
+          "result": "1"
+        },
+        {
+          "args": "scrolled",
+          "function": "first",
+          "result": "1"
+        },
+        {
+          "args": "scrolled",
+          "function": "last",
+          "result": "1"
+        },
+        {
+          "args": "scrolled",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "scrolled",
+          "function": "block",
+          "result": "2"
+        },
+        {
+          "args": "scrolled",
+          "function": "text",
+          "result": "H"
+        },
+        {
+          "args": "drawn",
+          "function": "insertion",
+          "result": "1"
+        },
+        {
+          "args": "drawn",
+          "function": "first",
+          "result": "1"
+        },
+        {
+          "args": "drawn",
+          "function": "last",
+          "result": "1"
+        },
+        {
+          "args": "drawn",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "drawn",
+          "function": "block",
+          "result": "2"
+        },
+        {
+          "args": "drawn",
+          "function": "text",
+          "result": "H"
+        },
+        {
+          "args": "focused",
+          "function": "insertion",
+          "result": "1"
+        },
+        {
+          "args": "focused",
+          "function": "first",
+          "result": "1"
+        },
+        {
+          "args": "focused",
+          "function": "last",
+          "result": "1"
+        },
+        {
+          "args": "focused",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "focused",
+          "function": "block",
+          "result": "2"
+        },
+        {
+          "args": "focused",
+          "function": "text",
+          "result": "H"
+        },
+        {
+          "args": "typed",
+          "function": "insertion",
+          "result": "3"
+        },
+        {
+          "args": "typed",
+          "function": "first",
+          "result": "1"
+        },
+        {
+          "args": "typed",
+          "function": "last",
+          "result": "1"
+        },
+        {
+          "args": "typed",
+          "function": "length",
+          "result": "3"
+        },
+        {
+          "args": "typed",
+          "function": "block",
+          "result": "18"
+        },
+        {
+          "args": "typed",
+          "function": "text",
+          "result": "Hi!"
+        },
+        {
+          "args": "compacted",
+          "function": "insertion",
+          "result": "3"
+        },
+        {
+          "args": "compacted",
+          "function": "first",
+          "result": "1"
+        },
+        {
+          "args": "compacted",
+          "function": "last",
+          "result": "1"
+        },
+        {
+          "args": "compacted",
+          "function": "length",
+          "result": "3"
+        },
+        {
+          "args": "compacted",
+          "function": "block",
+          "result": "4"
+        },
+        {
+          "args": "compacted",
+          "function": "text",
+          "result": "Hi!"
+        },
+        {
+          "args": "compacted",
+          "function": "size",
+          "result": "4"
+        },
+        {
+          "args": "released",
+          "function": "insertion",
+          "result": "3"
+        },
+        {
+          "args": "released",
+          "function": "first",
+          "result": "1"
+        },
+        {
+          "args": "released",
+          "function": "last",
+          "result": "1"
+        },
+        {
+          "args": "released",
+          "function": "length",
+          "result": "3"
+        },
+        {
+          "args": "released",
+          "function": "block",
+          "result": "4"
+        },
+        {
+          "args": "released",
+          "function": "text",
+          "result": "Hi!"
+        },
+        {
+          "args": "handle",
+          "function": "same",
+          "result": "1"
+        },
+        {
+          "args": "taken",
+          "function": "insertion",
+          "result": "0"
+        },
+        {
+          "args": "taken",
+          "function": "first",
+          "result": "0"
+        },
+        {
+          "args": "taken",
+          "function": "last",
+          "result": "0"
+        },
+        {
+          "args": "taken",
+          "function": "length",
+          "result": "0"
+        },
+        {
+          "args": "taken",
+          "function": "block",
+          "result": "0"
+        },
+        {
+          "args": "taken",
+          "function": "text",
+          "result": "(nil)"
+        },
+        {
+          "args": "taken",
+          "function": "locks",
+          "result": "0"
+        },
+        {
+          "args": "taken",
+          "function": "chunk",
+          "result": "Hi!"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

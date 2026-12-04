@@ -117,6 +117,8 @@ pub(super) enum Waiting {
         result: u32,
         program: Box<super::Program>,
     },
+    /// `DmFindSortPosition`, on the program's comparator.
+    Sorting(Box<super::datamgr::Search>),
 }
 
 /// What the engine keeps of forms.
@@ -609,7 +611,8 @@ impl Engine {
     /// `Boolean FrmDispatchEvent(EventType *eventP)`: to the form a form
     /// event names, else the active form; its handler first, and
     /// `FrmHandleEvent` where that does not handle it. A form without a
-    /// handler is a fatal error [measured: case:forms#again].
+    /// handler is a fatal error [measured: case:forms#again]; no form at
+    /// all, nothing handles it.
     pub(super) fn frm_dispatch_event(&mut self) -> Answer {
         let event = self.arg32(0)?;
         let kind = self.read16(event)?;
@@ -623,8 +626,12 @@ impl Engine {
                 }
             }
         }
+        // With no form, as between one closed and the next, not handled:
+        // Memo Pad dispatches the window's events then [measured:
+        // case:memoedit#launch].
         if form == 0 {
-            return fault("FrmDispatchEvent, and no form");
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
         }
         let handler = self.read32(form + HANDLER)?;
         if handler == 0 {
@@ -663,6 +670,7 @@ impl Engine {
                 result,
                 program,
             } => self.launched_returned(resume, sp, result, *program),
+            Waiting::Sorting(search) => self.sorting_called_back(*search),
         }
     }
 
@@ -1390,5 +1398,41 @@ impl Engine {
             self.draw = was;
         }
         Ok(())
+    }
+}
+
+impl Engine {
+    /// `FormType *FrmGetFormPtr(UInt16 formId)`: the form of that id
+    /// loaded, the latest; none, nil.
+    pub(super) fn frm_get_form_ptr(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        let mut found = 0;
+        for &(form, _) in &self.forms.open {
+            if self.read16(form + FORM_ID)? == id {
+                found = form;
+                break;
+            }
+        }
+        self.cpu.registers.a[0] = found;
+        Ok(())
+    }
+
+    /// `void FrmCopyTitle(FormType *formP, const Char *newTitle)`: copied
+    /// over the title the form has. Shown, not measured.
+    pub(super) fn frm_copy_title(&mut self) -> Answer {
+        let (form, title) = (self.form_arg()?, self.arg32(4)?);
+        if self.read16(form + ATTR)? & VISIBLE != 0 {
+            return fault("FrmCopyTitle of a form drawn: not measured");
+        }
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            if kind == TITLE {
+                let text = self.string(title)?;
+                let to = self.read32(at + 8)?;
+                self.write(to, &text)?;
+                return self.write(to + text.len() as u32, &[0]);
+            }
+        }
+        fault("FrmCopyTitle of a form with no title")
     }
 }

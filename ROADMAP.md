@@ -148,8 +148,19 @@ calls (`PALMLOOM_TRACE`) said what Memo Pad calls; `memodb` measured the
 preferences, MemoDB and the routines by category on their own, and
 `category` the trigger's label.
 
-Next: a memo opened, written and saved, and `MemoDB.pdb` the same as the
-real device's; scroll bars with something to scroll.
+A memo written and saved is done too: `memoedit` queues keys before
+launching Memo Pad, whose list takes the first as the start of a new memo;
+the host pictures the memo being written, taps Done, pictures the list and
+taps Applications. PalmLoom replays it whole: the record made, written in
+the field by handle, moved to its sorted place by `DmDetachRecord`,
+`DmFindSortPosition` -- which calls Memo Pad's comparator -- and
+`DmAttachRecord`, MemoDB's records, IDs and modification number after,
+and Memo Pad's preferences. `charattr`, `sorting` and `texthandle`
+measured the character attributes, the search and the attaching, and a
+field's text by handle on their own.
+
+Next: a memo opened from the list and changed, deleted; the menus and the
+Details dialog; scroll bars with something to scroll; Graffiti.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

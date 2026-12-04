@@ -42,6 +42,7 @@ const DIRTY: u16 = 0x0100;
 const UNDERLINED: u16 = 0x00C0;
 
 pub(super) const FLD_ENTER: u16 = 15;
+const KEY_DOWN_EVENT: u16 = 4;
 const FLD_CHANGED: u16 = 17;
 
 // The keys a field takes that are not text.
@@ -59,6 +60,9 @@ pub(super) struct Fields {
     enabled: bool,
     at: (i16, i16),
     height: i16,
+    /// The handles given fields by `FldSetTextHandle`, which they keep
+    /// locked [measured: case:texthandle].
+    locked: std::collections::BTreeSet<u32>,
 }
 
 /// A field's geometry and text, read at once.
@@ -163,10 +167,19 @@ impl Engine {
     }
 
     /// The field's text made this: its block grown to hold it and its
-    /// terminator, where the field has one, else one made for it.
-    fn set_field_text(&mut self, field: u32, text: &[u8]) -> Answer {
+    /// terminator, where the field has one, else one made for it. Typed, a
+    /// block too small grows by sixteen: "i" typed after "H" in a block of
+    /// 2 makes it 18 [measured: case:texthandle#typed]; whether it is
+    /// sixteen more or fifteen past what is needed is not told apart.
+    fn set_field_text(&mut self, field: u32, text: &[u8], typed: bool) -> Answer {
         let mut handle = self.read32(field + HANDLE)?;
-        let size = text.len() as u32 + 1;
+        let needed = text.len() as u32 + 1;
+        let block = u32::from(self.read16(field + BLOCK)?);
+        let size = if typed && handle != 0 && block < needed {
+            needed.max(block + 16)
+        } else {
+            needed
+        };
         if handle == 0 {
             let Some(made) = self.new_handle(0, size)? else {
                 return super::fault("no room for a field's text");
@@ -174,8 +187,15 @@ impl Engine {
             handle = made;
             self.write32(field + HANDLE, handle)?;
             self.write16(field + BLOCK, size as u16)?;
-        } else if u32::from(self.read16(field + BLOCK)?) < size {
+        } else if block < needed {
+            let locked = self.fields.locked.contains(&handle);
+            if locked {
+                self.unlock_handle(handle)?;
+            }
             self.resize_handle(handle, size)?;
+            if locked {
+                self.lock_handle(handle)?;
+            }
             self.write16(field + BLOCK, size as u16)?;
         }
         let (at, _) = self.handle_chunk(handle)?;
@@ -317,7 +337,7 @@ impl Engine {
     /// goes: the insertion point after it, the selection, where there was
     /// one, empty where it began [measured: case:fields#insert]. None where
     /// it would pass the field's limit.
-    fn put_in(&mut self, field: u32, text: &[u8]) -> Result<bool, Stop> {
+    fn put_in(&mut self, field: u32, text: &[u8], typed: bool) -> Result<bool, Stop> {
         let mut whole = self.field_text(field)?;
         let (first, last) = self.selection(field)?;
         let (from, to) = if first < last {
@@ -330,7 +350,7 @@ impl Engine {
             return Ok(false);
         }
         whole.splice(from..to, text.iter().copied());
-        self.set_field_text(field, &whole)?;
+        self.set_field_text(field, &whole, typed)?;
         if first < last {
             self.set_selection(field, (first, first))?;
         }
@@ -345,7 +365,7 @@ impl Engine {
         let to = to.min(whole.len());
         let from = from.min(to);
         whole.drain(from..to);
-        self.set_field_text(field, &whole)?;
+        self.set_field_text(field, &whole, false)?;
         self.set_insertion(field, from as u16)?;
         self.set_field_attr(field, DIRTY, true)?;
         self.redraw_field(field)
@@ -362,7 +382,7 @@ impl Engine {
         let text: Vec<u8> = (0..u32::from(length))
             .map(|index| self.byte(at + index))
             .collect::<Result<_, _>>()?;
-        let done = self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text)?;
+        let done = self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text, false)?;
         if done {
             self.queue_field_changed(field)?;
         }
@@ -655,7 +675,7 @@ impl Engine {
             RIGHT_ARROW => self.set_insertion(field, at + 1)?,
             key if (0x20..0x100).contains(&key) => {
                 if self.field_attr(field)? & EDITABLE != 0 {
-                    self.put_in(field, &[key as u8])?;
+                    self.put_in(field, &[key as u8], true)?;
                 }
             }
             _ => return Ok(false),
@@ -717,6 +737,122 @@ impl Engine {
     /// `Int16 InsPtGetHeight(void)`.
     pub(super) fn ins_pt_get_height(&mut self) -> Answer {
         self.cpu.registers.d[0] = u32::from(self.fields.height as u16);
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// `void FldGetAttributes(const FieldType *fldP, FieldAttrPtr
+    /// attrP)`.
+    pub(super) fn fld_get_attributes(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let attr = self.field_attr(field)?;
+        self.write16(self.arg32(4)?, attr)
+    }
+
+    /// `void FldSetAttributes(FieldType *fldP, const FieldAttrPtr
+    /// attrP)`: not drawn.
+    pub(super) fn fld_set_attributes(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let attr = self.read16(self.arg32(4)?)?;
+        self.write16(field + ATTR, attr)
+    }
+
+    /// `void FldSetTextHandle(FieldType *fldP, MemHandle textHandle)`: its
+    /// text the chunk's, from its start to its terminator, its block the
+    /// chunk, locked while the field has it; the selection and the
+    /// insertion point at the text's end. Nil, none, and both at the
+    /// start; the handle it had unlocked, not freed. Not drawn [measured:
+    /// case:texthandle].
+    pub(super) fn fld_set_text_handle(&mut self) -> Answer {
+        let (field, handle) = (self.field_arg()?, self.arg32(4)?);
+        let was = self.read32(field + HANDLE)?;
+        if was != 0 && self.fields.locked.remove(&was) {
+            self.unlock_handle(was)?;
+        }
+        self.write32(field + HANDLE, handle)?;
+        let mut length = 0;
+        if handle == 0 {
+            self.write32(field + TEXT, 0)?;
+            self.write16(field + LENGTH, 0)?;
+            self.write16(field + BLOCK, 0)?;
+        } else {
+            let (_, size) = self.handle_chunk(handle)?;
+            let at = self.lock_handle(handle)?;
+            self.fields.locked.insert(handle);
+            length = self.string(at)?.len() as u16;
+            self.write32(field + TEXT, at)?;
+            self.write16(field + LENGTH, length)?;
+            self.write16(field + BLOCK, size as u16)?;
+        }
+        self.set_selection(field, (length, length))?;
+        self.fields.kept.insert(field, (length, 0));
+        Ok(())
+    }
+
+    /// `void FldSetScrollPosition(FieldType *fldP, UInt16 pos)`: the line
+    /// the offset is on made the first shown, drawn again where it shows.
+    pub(super) fn fld_set_scroll_position(&mut self) -> Answer {
+        let (field, position) = (self.field_arg()?, self.arg16(4)?);
+        let shape = self.shape(field)?;
+        let line = shape.line_of(usize::from(position).min(shape.text.len()));
+        let at = self.insertion(field);
+        if line != self.top_line(field) {
+            self.fields.kept.insert(field, (at, line as u16));
+            self.redraw_field(field)?;
+        }
+        Ok(())
+    }
+
+    /// `void FldReleaseFocus(FieldType *fldP)`: the insertion point off,
+    /// where it has the focus.
+    pub(super) fn fld_release_focus(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        if self.field_attr(field)? & HAS_FOCUS != 0 {
+            self.focus_field(None, Some(field))?;
+        }
+        Ok(())
+    }
+
+    /// `void FldCompactText(FieldType *fldP)`: its block made no larger
+    /// than its text and terminator.
+    pub(super) fn fld_compact_text(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let handle = self.read32(field + HANDLE)?;
+        if handle == 0 {
+            return Ok(());
+        }
+        let size = u32::from(self.read16(field + LENGTH)?) + 1;
+        if u32::from(self.read16(field + BLOCK)?) > size {
+            let locked = self.fields.locked.contains(&handle);
+            if locked {
+                self.unlock_handle(handle)?;
+            }
+            let mut at = self.resize_handle(handle, size)?;
+            if locked {
+                at = self.lock_handle(handle)?;
+            }
+            self.write32(field + TEXT, at)?;
+            self.write16(field + BLOCK, size as u16)?;
+        }
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// `Boolean FldHandleEvent(FieldType *fldP, EventType *eventP)`: a key,
+    /// to the field with the focus, as the form gives it one [measured:
+    /// case:texthandle#typed]. Any other event, or a field without the
+    /// focus, not measured.
+    pub(super) fn fld_handle_event(&mut self) -> Answer {
+        let (field, event) = (self.field_arg()?, self.arg32(4)?);
+        if self.read16(event)? != KEY_DOWN_EVENT || self.field_attr(field)? & HAS_FOCUS == 0 {
+            return super::fault(
+                "FldHandleEvent but of a key to a field with the focus: not measured",
+            );
+        }
+        let handled = self.field_key(field, self.read16(event + 8)?)?;
+        self.cpu.registers.d[0] = u32::from(handled);
         Ok(())
     }
 }

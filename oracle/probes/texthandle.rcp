@@ -1,0 +1,9 @@
+// The form the texthandle probe works in: a field as Memo Pad's, of many
+// lines.
+
+FORM ID 1800 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Text handle"
+    FIELD ID 1801 AT (0 20 150 110) UNDERLINED MAXCHARS 4096 EDITABLE MULTIPLELINES
+END
