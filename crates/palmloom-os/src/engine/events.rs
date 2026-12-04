@@ -428,20 +428,21 @@ impl Engine {
         if timeout > 0 {
             self.events.ticks = self.events.ticks.wrapping_add(timeout as u32);
         }
+        // Waiting for ever with the pen down, until it is lifted: before
+        // the next tap, which cannot come while it is down.
+        if timeout < 0
+            && let Some((_, _, until)) = self.events.touch
+            && self.events.ticks < until
+        {
+            self.events.ticks = until;
+            return self.evt_get_event();
+        }
         // Waiting for ever, the screen is as it will be until the pen: the
         // pictures asked for are taken, and the next tap asked for comes
         // [measured: case:memopad#launch].
         if timeout < 0 && self.tap_waiting() {
             self.pictures_before_tap()?;
             self.tap_now();
-            return self.evt_get_event();
-        }
-        // Waiting for ever with the pen down, until it is lifted.
-        if timeout < 0
-            && let Some((_, _, until)) = self.events.touch
-            && self.events.ticks < until
-        {
-            self.events.ticks = until;
             return self.evt_get_event();
         }
         let point = self.pen_here()?;

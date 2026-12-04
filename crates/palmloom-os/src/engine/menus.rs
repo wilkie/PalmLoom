@@ -122,10 +122,10 @@ impl Engine {
         };
         let bar = self.chunk(resource.len() as u32)?;
         self.write(bar, &resource)?;
-        let menus = match self.read32(bar + MENUS)? {
-            0 => bar + BAR_SIZE,
-            offset => bar + offset,
-        };
+        // The pull-downs follow the bar: what the resource has for where
+        // they are is nought from PilRC and, from the ROM's compiler, a
+        // pointer of its own machine (Memo Pad's 1000 has 0913341C).
+        let menus = bar + BAR_SIZE;
         self.write32(bar + MENUS, menus)?;
         for index in 0..self.menu_count(bar)? {
             let pull_down = menus + u32::from(index) * PULL_DOWN;
@@ -138,6 +138,19 @@ impl Engine {
         }
         self.menus.bar = bar;
         Ok(Some(bar))
+    }
+
+    /// The active form's menu let go of, as `FrmDeleteForm` lets go of it
+    /// with `MenuDispose`: showing, its pull-down's bits put back and then
+    /// the bar's, over whatever the form's erasing left [measured:
+    /// case:memomenu#after, Memo Pad stopped with its Options open]. Its
+    /// memory is kept.
+    pub(super) fn dispose_menu(&mut self) -> Answer {
+        let bar = std::mem::take(&mut self.menus.bar);
+        if bar != 0 && self.bar_attr(bar)? & VISIBLE != 0 {
+            self.close_menu(bar)?;
+        }
+        Ok(())
     }
 
     /// `MenuBarType *MenuGetActiveMenu(void)`: nil until a form's menu is
@@ -155,16 +168,38 @@ impl Engine {
     }
 
     /// A window for a menu: the bits behind it and its frame saved, it
-    /// erased and framed. The bar's frame and shadow are erased too, a
-    /// pull-down's not, the bar's line and shadow under its corners left
-    /// [measured: case:menus#menu key, the form's title under the bar].
+    /// erased and framed. The bar's frame and shadow are erased too. A
+    /// pull-down's erasing is from its top row to the row under its shadow,
+    /// a column wider than its frame and shadow each side, its corners'
+    /// pixels left: the bar's line and shadow above it left [measured:
+    /// case:menus#menu key, the form's title under the bar;
+    /// case:memomenu#Options, Memo Pad's list under it].
     fn open_menu_window(&mut self, bounds: [i32; 4], whole: bool) -> Result<(u32, u32), Stop> {
         let framed = Self::frames_rectangle(POPUP_FRAME, bounds);
-        let saved = self.save_bits(framed)?;
+        let saved = self.save_bits(if whole {
+            framed
+        } else {
+            Self::behind_pull_down(bounds)
+        })?;
         let window = self.new_window(bounds, POPUP_FRAME)?;
-        self.erase_on_display(if whole { framed } else { bounds })?;
+        if whole {
+            self.erase_on_display(framed)?;
+        } else {
+            let [left, top, width, height] = bounds;
+            let was = self.draw;
+            self.draw = self.display;
+            self.rectangle_in_draw([left - 2, top, width + 4, height + 3], 3, Mode::Erase)?;
+            self.draw = was;
+        }
         self.draw_frame_of(window)?;
         Ok((window, saved))
+    }
+
+    /// What is saved behind a pull-down: its frame and shadow, and the
+    /// column and row more its erasing takes, put back when it goes
+    /// [measured: case:memomenu#after].
+    fn behind_pull_down([left, top, width, height]: [i32; 4]) -> [i32; 4] {
+        [left - 2, top - 1, width + 4, height + 4]
     }
 
     /// The bar opened, and its current pull-down; they the active window
@@ -206,6 +241,19 @@ impl Engine {
         self.write32(pull_down + PULL_DOWN_BITS, saved)?;
         let was = self.draw;
         self.draw = window;
+        // The shortcuts' letters in a column as far in from the right as
+        // the widest of them and two more, the stroke its width before
+        // them [measured: case:menus#menu key, U X S at 9 in;
+        // case:memomenu#Options, F R at 10 in].
+        let mut widest = 0;
+        for item in 0..self.item_count(pull_down)? {
+            let command = self.byte(self.item(pull_down, item)? + 2)?;
+            if command != 0 {
+                widest = widest.max(Self::measured(BOLD, &[command])?.0);
+            }
+        }
+        let letter_x = width - widest - 2;
+        let stroke_x = letter_x - Self::measured(BOLD, &[COMMAND_STROKE])?.0;
         let mut y = 0;
         for item in 0..self.item_count(pull_down)? {
             let at = self.item(pull_down, item)?;
@@ -221,8 +269,8 @@ impl Engine {
             self.draw_text(BOLD, &text, (3, y), Ink::Paint)?;
             let command = self.byte(at + 2)?;
             if command != 0 {
-                self.draw_text(BOLD, &[COMMAND_STROKE], (width - 19, y), Ink::Paint)?;
-                self.draw_text(BOLD, &[command], (width - 9, y), Ink::Paint)?;
+                self.draw_text(BOLD, &[COMMAND_STROKE], (stroke_x, y), Ink::Paint)?;
+                self.draw_text(BOLD, &[command], (letter_x, y), Ink::Paint)?;
             }
             y += Self::measured(STANDARD, b"")?.1;
         }
@@ -242,7 +290,7 @@ impl Engine {
             return Ok(());
         }
         let bounds = self.rect(pull_down + BOUNDS)?;
-        let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, bounds);
+        let [left, top, _, _] = Self::behind_pull_down(bounds);
         self.forget_window(window)?;
         self.restore_bits(self.read32(pull_down + PULL_DOWN_BITS)?, (left, top))?;
         self.write32(pull_down + MENU_WIN, 0)?;

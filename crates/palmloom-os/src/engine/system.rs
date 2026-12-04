@@ -2,9 +2,10 @@
 //! Memo Pad's first screen and its stopping ask [measured:
 //! case:memopad#launch].
 //!
-//! The pen on the silkscreen is the system's: on Applications, as it is
-//! lifted, a launch key, command and all; and that key, the program asked
-//! to stop. Everything else is the program's.
+//! The pen on the silkscreen is the system's: on one of its buttons, as it
+//! is lifted, the button's key, a command key; and the launch key, the
+//! program asked to stop. Everything else is the program's, the menu key
+//! too, which `MenuHandleEvent` takes.
 
 use super::{Answer, Engine};
 
@@ -17,9 +18,15 @@ const LAUNCH: u16 = 0x0108;
 const COMMAND: u16 = 0x0008;
 /// Below the screen is the silkscreen.
 const SILKSCREEN: i16 = 160;
-/// Applications, on the silkscreen: where the host taps it
-/// (`oracle/host/record.lua`, `APPLICATIONS`); its edges not measured.
-const APPLICATIONS: [i16; 4] = [0, 160, 27, 30];
+/// The silkscreen's buttons, as `EvtGetPenBtnList` gives them: each one's
+/// rectangle, and its key's character, key code and modifiers -- Menu,
+/// Applications, Calculator and Find [measured: case:silkscreen].
+const BUTTONS: [([i16; 4], [u16; 3]); 4] = [
+    ([0, 192, 27, 28], [0x0105, 0, COMMAND]),
+    ([0, 164, 27, 28], [LAUNCH, 0, COMMAND]),
+    ([133, 164, 27, 28], [0x010B, 0, COMMAND]),
+    ([133, 192, 27, 28], [0x010A, 0, COMMAND]),
+];
 
 impl Engine {
     /// `Boolean SysHandleEvent(EventPtr eventP)`.
@@ -30,9 +37,11 @@ impl Engine {
         let handled = match self.read16(event)? {
             PEN_DOWN => on_silkscreen,
             PEN_UP if on_silkscreen => {
-                let [left, top, width, height] = APPLICATIONS;
-                if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
-                    self.enqueue_key([LAUNCH, 0, COMMAND]);
+                let button = BUTTONS.iter().find(|([left, top, width, height], _)| {
+                    (*left..left + width).contains(&x) && (*top..top + height).contains(&y)
+                });
+                if let Some(&(_, key)) = button {
+                    self.enqueue_key(key);
                 }
                 true
             }
@@ -60,6 +69,29 @@ impl Engine {
         let sp = self.cpu.registers.sp();
         let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
         self.graffiti = state.map(|flag| flag != 0);
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// `const PenBtnInfoType *EvtGetPenBtnList(UInt16 *numButtons)`: the
+    /// table, made in memory the first time it is asked for.
+    pub(super) fn evt_get_pen_btn_list(&mut self) -> Answer {
+        let at = if let Some(at) = self.pen_buttons {
+            at
+        } else {
+            let mut bytes = Vec::new();
+            for (rectangle, key) in BUTTONS {
+                bytes.extend(rectangle.iter().flat_map(|word| word.to_be_bytes()));
+                bytes.extend(key.iter().flat_map(|word| word.to_be_bytes()));
+            }
+            let at = self.chunk(bytes.len() as u32)?;
+            self.write(at, &bytes)?;
+            self.pen_buttons = Some(at);
+            at
+        };
+        self.write16(self.arg32(0)?, BUTTONS.len() as u16)?;
+        self.cpu.registers.a[0] = at;
         Ok(())
     }
 }

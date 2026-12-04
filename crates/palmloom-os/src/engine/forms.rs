@@ -282,6 +282,7 @@ impl Engine {
         }
         self.forget_window(form)?;
         if self.forms.active == form {
+            self.dispose_menu()?;
             self.forms.active = 0;
             self.set_active_window(0);
         }

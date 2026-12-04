@@ -166,7 +166,15 @@ memo's scroll bar (measured on its own by `scrollbar`), the Details dialog
 with its help icon and checkbox, `FrmDoDialog`'s confirmation with its
 bitmap, and the memo archived and moved to the end.
 
-Next: Memo Pad's menus; a memo changed by the pen; Graffiti.
+Memo Pad's menus are done too: `memomenu` taps the silkscreen's Menu,
+the Options title, a place outside the menu, Menu again, and Applications
+with the menu open. The silkscreen's buttons are as `EvtGetPenBtnList`
+gives them (`silkscreen`). Measured on the way: a pull-down's erasing and
+the bits kept behind it reach a column and a row past its frame and
+shadow; the shortcuts' letters line up by the widest of them; and a form
+deleted with its menu open puts the menu's bits back after its erasing.
+
+Next: a memo changed by the pen; a menu item chosen in Memo Pad; Graffiti.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

@@ -125,6 +125,8 @@ pub struct Engine {
     prefs: prefs::Prefs,
     /// Where the character attributes are, once asked for.
     char_attributes: Option<u32>,
+    /// Where the silkscreen's buttons are, once asked for.
+    pen_buttons: Option<u32>,
     /// Graffiti's caps lock, num lock and upper shift.
     graffiti: [bool; 3],
     /// For looking: each trap answered written to standard error, where
@@ -205,6 +207,7 @@ impl Engine {
             rom_databases: Vec::new(),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
+            pen_buttons: None,
             graffiti: [false; 3],
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
@@ -541,6 +544,7 @@ impl Engine {
             0xA154 => self.fld_compact_text(),
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
+            0xA122 => self.evt_get_pen_btn_list(),
             0xA058 => self.dm_archive_record(),
             0xA19A => self.frm_copy_title(),
             0xA281 => self.grf_set_state(),

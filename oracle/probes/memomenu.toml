@@ -1,0 +1,3 @@
+about = "Memo Pad's menus opened, changed and closed, and Memo Pad stopped with them open"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

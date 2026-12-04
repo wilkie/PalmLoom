@@ -1,0 +1,59 @@
+{
+  "case": "silkscreen",
+  "caseHash": "sha256:c98ff9d557fefae8e5c9b197356006183aacc921a5f4118c57e5790ea0344e47",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "buttons",
+          "result": "4"
+        },
+        {
+          "args": "button 0",
+          "function": "button",
+          "result": "0 192 27 28 261 0 8"
+        },
+        {
+          "args": "button 1",
+          "function": "button",
+          "result": "0 164 27 28 264 0 8"
+        },
+        {
+          "args": "button 2",
+          "function": "button",
+          "result": "133 164 27 28 267 0 8"
+        },
+        {
+          "args": "button 3",
+          "function": "button",
+          "result": "133 192 27 28 266 0 8"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

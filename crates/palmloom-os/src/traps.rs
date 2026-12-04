@@ -161,6 +161,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA11C, "EvtCopyEvent", 8),
     kept_trap(0xA11D, "EvtGetEvent", 8),
     kept_trap(0xA11E, "EvtGetPen", 12),
+    kept_trap(0xA122, "EvtGetPenBtnList", 4),
     kept_trap(0xA124, "EvtPenQueueSize", 0),
     kept_trap(0xA12B, "EvtKeyQueueSize", 0),
     kept_trap(0xA12C, "EvtFlushKeyQueue", 0),
