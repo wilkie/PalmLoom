@@ -496,14 +496,14 @@ impl Engine {
         Ok((left, top, width, height))
     }
 
-    fn plain_rectangle(&self, at: u32) -> Result<(i32, i32, i32, i32), Stop> {
+    pub(super) fn plain_rectangle(&self, at: u32) -> Result<(i32, i32, i32, i32), Stop> {
         let field = |index: u32| -> Result<i32, Stop> {
             Ok(i32::from(self.read16(at + index * 2)? as i16))
         };
         Ok((field(0)?, field(1)?, field(2)?, field(3)?))
     }
 
-    fn write_rectangle(&mut self, at: u32, fields: [i32; 4]) -> Answer {
+    pub(super) fn write_rectangle(&mut self, at: u32, fields: [i32; 4]) -> Answer {
         for (index, value) in fields.into_iter().enumerate() {
             self.write16(at + index as u32 * 2, value as u16)?;
         }
@@ -555,6 +555,33 @@ impl Engine {
         self.plot_all(pixels, mode)
     }
 
+    /// A rectangle drawn in the draw window, rounded.
+    pub(super) fn rectangle_in_draw(
+        &mut self,
+        [l, t, w, h]: [i32; 4],
+        diameter: u16,
+        mode: Mode,
+    ) -> Answer {
+        let pixels = filled(l, t, w, h, diameter)?;
+        self.plot_all(pixels, mode)
+    }
+
+    /// A frame drawn about a rectangle in the draw window; a gray one's
+    /// dots counted from the rectangle's corner.
+    pub(super) fn frame_in_draw(
+        &mut self,
+        frame: u16,
+        [l, t, w, h]: [i32; 4],
+        mode: Mode,
+    ) -> Answer {
+        let mode = match mode {
+            Mode::Gray { .. } => Mode::Gray { from: (l, t) },
+            mode => mode,
+        };
+        let pixels = framed(frame, l, t, w, h)?;
+        self.plot_all(pixels, mode)
+    }
+
     pub(super) fn win_draw_rectangle(&mut self) -> Answer {
         self.win_rectangle(Mode::Draw)
     }
@@ -592,7 +619,7 @@ impl Engine {
     /// A frame's rectangle: as wide as the frame each side and its shadow
     /// more right and below [measured: case:draw#frames,
     /// case:copy#window]. A 3D frame's is not measured.
-    fn frames_rectangle(frame: u16, [left, top, width, height]: [i32; 4]) -> [i32; 4] {
+    pub(super) fn frames_rectangle(frame: u16, [left, top, width, height]: [i32; 4]) -> [i32; 4] {
         let (_, _, shadow, wide) = frame_parts(frame);
         [
             left - wide,
@@ -945,13 +972,97 @@ impl Engine {
         self.write_rectangle(self.arg32(8)?, vacated)
     }
 
+    /// The display's bits in a rectangle, kept in a window off the screen.
+    pub(super) fn save_bits(&mut self, [left, top, width, height]: [i32; 4]) -> Result<u32, Stop> {
+        let saved = self.offscreen(width, height)?;
+        let display = self.window(self.display)?;
+        self.copy(display, saved, [left, top, width, height], (0, 0), 0)?;
+        Ok(saved.handle)
+    }
+
+    /// Saved bits back on the display at a point, and their window gone.
+    pub(super) fn restore_bits(&mut self, handle: u32, at: (i32, i32)) -> Answer {
+        let saved = self.window(handle)?;
+        let display = self.window(self.display)?;
+        self.copy(saved, display, [0, 0, saved.width, saved.height], at, 0)?;
+        self.delete_window(saved, false)
+    }
+
+    /// A window's frame drawn about it, on the display.
+    pub(super) fn draw_frame_of(&mut self, handle: u32) -> Answer {
+        let window = self.window(handle)?;
+        let display = self.window(self.display)?;
+        let pixels = framed(
+            window.frame,
+            window.origin.0,
+            window.origin.1,
+            window.width,
+            window.height,
+        )?;
+        for (x, y) in pixels {
+            self.plot_in(&display, WHOLE, x, y, Mode::Draw)?;
+        }
+        Ok(())
+    }
+
+    /// A rectangle of the display erased.
+    pub(super) fn erase_on_display(&mut self, [left, top, width, height]: [i32; 4]) -> Answer {
+        let display = self.window(self.display)?;
+        for y in top..top + height {
+            for x in left..left + width {
+                self.plot_in(&display, WHOLE, x, y, Mode::Erase)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// A window on the display whose structure is already at `handle`, as a
+    /// form's is, the start of its `FormType`: its bounds and frame are
+    /// the structure's, and are written again with the display's size and
+    /// bits.
+    pub(super) fn make_form_window(&mut self, handle: u32, flags: u16) -> Answer {
+        let (left, top, width, height) = self.plain_rectangle(handle + 10)?;
+        let frame = self.read16(handle + 30)?;
+        let window = Window {
+            handle,
+            bits: self.screen,
+            row_bytes: ROW_BYTES * self.depth,
+            origin: (left, top),
+            width,
+            height,
+            clip: Bounds {
+                left: 0,
+                top: 0,
+                right: width,
+                bottom: height,
+            },
+            frame,
+            offscreen: false,
+            depth: self.depth,
+        };
+        self.make_window(window, flags, (left, top))
+    }
+
+    /// A window's bounds on the display, and its frame's rectangle.
+    pub(super) fn window_rectangles(&self, handle: u32) -> Result<([i32; 4], [i32; 4]), Stop> {
+        let window = self.window(handle)?;
+        let (x, y) = Self::corner(&window);
+        let bounds = [x, y, window.width, window.height];
+        Ok((bounds, Self::frames_rectangle(window.frame, bounds)))
+    }
+
+    /// A window gone, not erased.
+    pub(super) fn forget_window(&mut self, handle: u32) -> Answer {
+        let window = self.window(handle)?;
+        self.delete_window(window, false)
+    }
+
     /// `WinHandle WinSaveBits(const RectangleType *source, UInt16 *error)`:
     /// a window off the screen with the display's bits in it.
     pub(super) fn win_save_bits(&mut self) -> Answer {
         let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
-        let saved = self.offscreen(width, height)?;
-        let display = self.window(self.display)?;
-        self.copy(display, saved, [left, top, width, height], (0, 0), 0)?;
+        let handle = self.save_bits([left, top, width, height])?;
+        let saved = self.window(handle)?;
         let error = self.arg32(4)?;
         if error != 0 {
             self.write16(error, 0)?;
@@ -964,11 +1075,8 @@ impl Engine {
     /// destY)`: them, on the display at a point, and the window gone
     /// [measured: case:copy#restored].
     pub(super) fn win_restore_bits(&mut self) -> Answer {
-        let saved = self.window(self.arg32(0)?)?;
-        let display = self.window(self.display)?;
         let at = (self.coord(4)?, self.coord(6)?);
-        self.copy(saved, display, [0, 0, saved.width, saved.height], at, 0)?;
-        self.delete_window(saved, false)
+        self.restore_bits(self.arg32(0)?, at)
     }
 
     /// `void WinDrawBitmap(BitmapPtr bitmapP, Coord x, Coord y)`: painted,

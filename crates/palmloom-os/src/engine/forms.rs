@@ -1,0 +1,981 @@
+//! Forms: a `tFRM` resource made a `FormType` in memory, its objects and
+//! controls, the forms there are and the active one, and the events going
+//! to a form brings [measured: case:forms].
+//!
+//! A form's resource is its `FormType` as it is in memory, a `WindowType`
+//! first, then the form's fields, its list of objects and each object, an
+//! object's text after it where its pointer is nil. `FrmInitForm` copies it
+//! and makes the offsets pointers, so a program that reads a form's
+//! structure finds what it would.
+//!
+//! Drawn, a form's objects look as the reference's do, pixel for pixel,
+//! for the kinds `forms` has: a title, a modal one, labels, an underlined
+//! field, every style of control and a list. Tables, bitmaps, scroll bars
+//! and the rest are not drawn yet.
+
+// The traps answer alike, some never failing.
+#![allow(clippy::unnecessary_wraps)]
+
+use super::font::Ink;
+use super::window::Mode;
+use super::{Answer, Engine, Stop, fault};
+
+// A `FormType`'s fields, past its `WindowType`.
+const WINDOW_FLAGS: u32 = 8;
+const MODAL: u16 = 0x2000;
+const FORM_ID: u32 = 0x28;
+const ATTR: u32 = 0x2A;
+const BITS_BEHIND: u32 = 0x2E;
+const HANDLER: u32 = 0x32;
+const OBJECT_COUNT: u32 = 0x3E;
+const OBJECTS: u32 = 0x40;
+const FORM_FIELDS: u32 = 0x44;
+
+// `FormAttrType`'s bits.
+const VISIBLE: u16 = 0x2000;
+const SAVE_BEHIND: u16 = 0x0800;
+
+// The objects' types.
+const FIELD: u8 = 0;
+const CONTROL: u8 = 1;
+const LIST: u8 = 2;
+const LABEL: u8 = 8;
+const TITLE: u8 = 9;
+const POPUP: u8 = 10;
+const GRAFFITI_STATE: u8 = 11;
+const GADGET: u8 = 12;
+
+// `ControlType`: its attributes, their bits, and its style.
+const CONTROL_TEXT: u32 = 10;
+const CONTROL_ATTR: u32 = 14;
+const CONTROL_STYLE: u32 = 16;
+const CONTROL_GROUP: u32 = 18;
+const USABLE: u16 = 0x8000;
+const ENABLED: u16 = 0x4000;
+const ON: u16 = 0x1000;
+const DRAWN: u16 = 0x2000;
+/// `ListAttrType`'s visible bit: set once a list is drawn.
+const LIST_DRAWN: u16 = 0x2000;
+const BUTTON: u8 = 0;
+const PUSH_BUTTON: u8 = 1;
+const CHECKBOX: u8 = 2;
+const POPUP_TRIGGER: u8 = 3;
+const SELECTOR_TRIGGER: u8 = 4;
+const REPEATING_BUTTON: u8 = 5;
+
+// The fonts and frames controls are drawn with.
+const TITLE_FONT: u8 = 1;
+const CHECK_FONT: u8 = 4;
+const SIMPLE_FRAME: u16 = 0x0001;
+const ROUND_FRAME: u16 = 0x0401;
+
+// The events a form is sent.
+const FRM_LOAD: u16 = 0x17;
+const FRM_OPEN: u16 = 0x18;
+const FRM_CLOSE: u16 = 0x1C;
+
+/// What an id is where an object has none.
+const NO_ID: u16 = 0xFFFF;
+
+/// A trap waiting on a program's own code it called.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Waiting {
+    /// `FrmDispatchEvent`, on the form's handler: where the program
+    /// resumes, the form, the event.
+    Dispatched { resume: u32, form: u32, event: u32 },
+}
+
+/// What the engine keeps of forms.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(super) struct Forms {
+    /// The forms there are, the latest first, and each one's size.
+    open: Vec<(u32, u32)>,
+    active: u32,
+    /// Chunks forms were in, to be had again: a form deleted and another
+    /// made is where the first was [measured: case:forms#again].
+    free: Vec<(u32, u32)>,
+    pub(super) waiting: Vec<Waiting>,
+}
+
+impl Engine {
+    fn form_arg(&self) -> Result<u32, Stop> {
+        let form = self.arg32(0)?;
+        if self.forms.open.iter().any(|&(at, _)| at == form) {
+            Ok(form)
+        } else {
+            fault(format!("{form:08X}: no form"))
+        }
+    }
+
+    fn object_count(&self, form: u32) -> Result<u16, Stop> {
+        self.read16(form + OBJECT_COUNT)
+    }
+
+    /// An object's type and where it is.
+    fn object(&self, form: u32, index: u16) -> Result<(u8, u32), Stop> {
+        if index >= self.object_count(form)? {
+            return fault(format!("object {index} of a form of fewer"));
+        }
+        let entry = self.read32(form + OBJECTS)? + u32::from(index) * 6;
+        Ok((self.byte(entry)?, self.read32(entry + 2)?))
+    }
+
+    fn object_id(&self, form: u32, index: u16) -> Result<u16, Stop> {
+        let (kind, at) = self.object(form, index)?;
+        match kind {
+            FIELD | CONTROL | LIST | LABEL | GADGET => self.read16(at),
+            TITLE | POPUP | GRAFFITI_STATE => Ok(NO_ID),
+            kind => fault(format!("the id of an object of type {kind}: not measured")),
+        }
+    }
+
+    fn object_index(&self, form: u32, id: u16) -> Result<u16, Stop> {
+        for index in 0..self.object_count(form)? {
+            if self.object_id(form, index)? == id {
+                return Ok(index);
+            }
+        }
+        fault("Form.c, Line:1281, Object not in form")
+    }
+
+    fn controls(&self, form: u32) -> Result<Vec<(u16, u32)>, Stop> {
+        let mut found = Vec::new();
+        for index in 0..self.object_count(form)? {
+            if let (CONTROL, at) = self.object(form, index)? {
+                found.push((index, at));
+            }
+        }
+        Ok(found)
+    }
+
+    // --- making and unmaking ------------------------------------------
+
+    /// `FormType *FrmInitForm(UInt16 rscID)`.
+    pub(super) fn frm_init_form(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        let Some(resource) = self.resource(*b"tFRM", id).map(<[u8]>::to_vec) else {
+            return fault(format!("tFRM {id}: none"));
+        };
+        let size = resource.len() as u32;
+        // The free chunk lowest in memory that it fits.
+        let fits = self
+            .forms
+            .free
+            .iter()
+            .enumerate()
+            .filter(|(_, (_, room))| *room >= size)
+            .min_by_key(|(_, (at, _))| *at)
+            .map(|(index, _)| index);
+        let form = match fits {
+            Some(index) => self.forms.free.remove(index).0,
+            None => self.chunk(size)?,
+        };
+        self.write(form, &resource)?;
+        // The list of objects follows the form's fields, its pointer nil.
+        let objects = match self.read32(form + OBJECTS)? {
+            0 => form + FORM_FIELDS,
+            offset => form + offset,
+        };
+        self.write32(form + OBJECTS, objects)?;
+        for index in 0..self.object_count(form)? {
+            let entry = objects + u32::from(index) * 6;
+            let at = form + self.read32(entry + 2)?;
+            self.write32(entry + 2, at)?;
+            self.place_text(self.byte(entry)?, at)?;
+        }
+        let flags = self.read16(form + WINDOW_FLAGS)?;
+        self.make_form_window(form, flags)?;
+        self.forms.open.insert(0, (form, size));
+        self.cpu.registers.a[0] = form;
+        Ok(())
+    }
+
+    /// An object's text, after it where its pointer is nil, given its
+    /// pointer; a list's items, after the room for their pointers.
+    fn place_text(&mut self, kind: u8, at: u32) -> Answer {
+        let (pointer, size) = match kind {
+            TITLE => (8, 12),
+            LABEL => (10, 14),
+            CONTROL => (CONTROL_TEXT, 20),
+            LIST => {
+                let items = u32::from(self.read16(at + 16)?);
+                if self.read32(at + 12)? == 0 && items > 0 {
+                    let table = at + 32;
+                    self.write32(at + 12, table)?;
+                    let mut text = table + items * 4;
+                    for item in 0..items {
+                        self.write32(table + item * 4, text)?;
+                        text += self.string(text)?.len() as u32 + 1;
+                    }
+                }
+                return Ok(());
+            }
+            _ => return Ok(()),
+        };
+        if self.read32(at + pointer)? == 0 {
+            self.write32(at + pointer, at + size)?;
+        }
+        Ok(())
+    }
+
+    /// `void FrmDeleteForm(FormType *formP)`: gone, not erased.
+    pub(super) fn frm_delete_form(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.delete_form(form)
+    }
+
+    fn delete_form(&mut self, form: u32) -> Answer {
+        let behind = self.read32(form + BITS_BEHIND)?;
+        if behind != 0 {
+            self.forget_window(behind)?;
+        }
+        self.forget_window(form)?;
+        if self.forms.active == form {
+            self.forms.active = 0;
+            self.set_active_window(0);
+        }
+        if let Some(index) = self.forms.open.iter().position(|&(at, _)| at == form) {
+            let kept = self.forms.open.remove(index);
+            self.forms.free.push(kept);
+        }
+        Ok(())
+    }
+
+    /// `void FrmDrawForm(FormType *formP)`: the bits behind it saved, where
+    /// it saves them and has none yet; its window erased and framed; its
+    /// objects drawn; and it visible.
+    pub(super) fn frm_draw_form(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.draw_form(form)
+    }
+
+    fn draw_form(&mut self, form: u32) -> Answer {
+        let attr = self.read16(form + ATTR)?;
+        let (bounds, framed) = self.window_rectangles(form)?;
+        if attr & SAVE_BEHIND != 0 && self.read32(form + BITS_BEHIND)? == 0 {
+            let saved = self.save_bits(framed)?;
+            self.write32(form + BITS_BEHIND, saved)?;
+        }
+        self.erase_on_display(bounds)?;
+        self.draw_frame_of(form)?;
+        let was = self.draw;
+        self.draw = form;
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            self.draw_object(form, kind, at)?;
+        }
+        self.draw = was;
+        self.write16(form + ATTR, attr | VISIBLE)
+    }
+
+    // --- drawing ------------------------------------------------------
+
+    fn rect_at(&self, at: u32) -> Result<[i32; 4], Stop> {
+        let (l, t, w, h) = self.plain_rectangle(at)?;
+        Ok([l, t, w, h])
+    }
+
+    /// An object drawn in its form's window, where it is usable.
+    fn draw_object(&mut self, form: u32, kind: u8, at: u32) -> Answer {
+        match kind {
+            TITLE => self.draw_title(form, at),
+            LABEL => {
+                if self.read16(at + 6)? & USABLE == 0 {
+                    return Ok(());
+                }
+                let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
+                let text = self.string(self.read32(at + 10)?)?;
+                self.draw_text(
+                    self.byte(at + 8)?,
+                    &text,
+                    (i32::from(x), i32::from(y)),
+                    Ink::Paint,
+                )
+            }
+            FIELD => self.draw_field(at),
+            CONTROL => self.draw_control(at),
+            LIST => self.draw_list(at),
+            _ => Ok(()),
+        }
+    }
+
+    /// A form's title: a tab of the bold font's text, white on black, its
+    /// top corners round, on a bar two rows deep across the form; a modal
+    /// form's, a bar twelve rows deep across it, the text centered
+    /// [measured: case:forms#goto, case:forms#popup].
+    fn draw_title(&mut self, form: u32, at: u32) -> Answer {
+        let text = self.string(self.read32(at + 8)?)?;
+        let (wide, _) = Self::measured(TITLE_FONT, &text)?;
+        let ([_, _, width, _], _) = self.window_rectangles(form)?;
+        if self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
+            self.rectangle_in_draw([0, 0, width, 12], 0, Mode::Draw)?;
+            let x = (width - wide + 1) / 2;
+            return self.draw_text(TITLE_FONT, &text, (x, 0), Ink::PaintInverted);
+        }
+        self.rectangle_in_draw([0, 0, wide + 5, 15], 3, Mode::Draw)?;
+        self.rectangle_in_draw([0, 13, width, 2], 0, Mode::Draw)?;
+        self.draw_text(TITLE_FONT, &text, (3, 2), Ink::PaintInverted)
+    }
+
+    /// A field: its lines underlined, gray, where it says so.
+    fn draw_field(&mut self, at: u32) -> Answer {
+        let attr = self.read16(at + 10)?;
+        if attr & USABLE == 0 {
+            return Ok(());
+        }
+        let [left, top, width, height] = self.rect_at(at + 2)?;
+        let (_, line) = Self::measured(self.byte(at + 38)?, b"")?;
+        if attr >> 6 & 3 != 0 {
+            let mut y = top + line - 1;
+            while y < top + height {
+                self.rectangle_in_draw([left, y, width, 1], 0, Mode::Gray { from: (0, 0) })?;
+                y += line;
+            }
+        }
+        Ok(())
+    }
+
+    /// A control, by its style.
+    fn draw_control(&mut self, at: u32) -> Answer {
+        let attr = self.control_attr(at)?;
+        if attr & USABLE == 0 {
+            return Ok(());
+        }
+        let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
+        let font = self.byte(at + 17)?;
+        let text = self.string(self.read32(at + CONTROL_TEXT)?)?;
+        let (wide, line) = Self::measured(font, &text)?;
+        let frame = attr >> 8 & 7;
+        let centered = (left + (width - wide + 1) / 2, top + (height - line) / 2);
+        let on = attr & ON != 0;
+        self.set_control_attr(at, DRAWN, true)?;
+        match self.byte(at + CONTROL_STYLE)? {
+            BUTTON | REPEATING_BUTTON => {
+                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                if frame != 0 {
+                    self.frame_in_draw(ROUND_FRAME, bounds, Mode::Draw)?;
+                }
+                self.draw_text(font, &text, centered, Ink::Paint)
+            }
+            PUSH_BUTTON => {
+                self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
+                self.rectangle_in_draw(bounds, 0, if on { Mode::Draw } else { Mode::Erase })?;
+                let ink = if on { Ink::PaintInverted } else { Ink::Paint };
+                self.draw_text(font, &text, centered, ink)
+            }
+            CHECKBOX => {
+                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                self.draw_text(CHECK_FONT, &[u8::from(on)], (left, top), Ink::Paint)?;
+                self.draw_text(font, &text, (left + 17, top), Ink::Paint)
+            }
+            POPUP_TRIGGER => {
+                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                // A triangle pointing down, of rows 8, 6, 4 and 2 wide, not
+                // a glyph [measured: case:forms#goto].
+                for row in 0..4 {
+                    self.rectangle_in_draw(
+                        [left + 3 + row, top + 4 + row, 8 - 2 * row, 1],
+                        0,
+                        Mode::Draw,
+                    )?;
+                }
+                self.draw_text(font, &text, (left + 15, top), Ink::Paint)
+            }
+            SELECTOR_TRIGGER => {
+                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Gray { from: (0, 0) })?;
+                // From its left, not centered: "Chosen" in a trigger of 33
+                // is at 3, as "Pick" in one of 22 [measured:
+                // case:forms#controls].
+                self.draw_text(font, &text, (left + 3, centered.1), Ink::Paint)
+            }
+            style => fault(format!("a control of style {style}: not measured")),
+        }
+    }
+
+    /// A list: framed, its visible items, the current one inverted.
+    fn draw_list(&mut self, at: u32) -> Answer {
+        if self.read16(at + 10)? & USABLE == 0 {
+            return Ok(());
+        }
+        let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
+        let font = self.byte(at + 22)?;
+        let (_, line) = Self::measured(font, b"")?;
+        let items = self.read16(at + 16)?;
+        let current = self.read16(at + 18)?;
+        let first = self.read16(at + 20)?;
+        let table = self.read32(at + 12)?;
+        self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
+        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        // Drawn the first time, its current item's row is inverted; drawn
+        // again, the item's text alone is drawn inverted
+        // [measured: case:forms#goto, case:forms#shown].
+        let again = self.read16(at + 10)? & LIST_DRAWN != 0;
+        let mut y = top;
+        let mut item = first;
+        while item < items && y + line <= top + height {
+            let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
+            let selected = item == current;
+            let ink = if selected && again {
+                Ink::PaintInverted
+            } else {
+                Ink::Paint
+            };
+            self.draw_text(font, &text, (left + 2, y), ink)?;
+            if selected && !again {
+                self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
+            }
+            y += line;
+            item += 1;
+        }
+        let attr = self.read16(at + 10)?;
+        self.write16(at + 10, attr | LIST_DRAWN)
+    }
+
+    /// `void FrmEraseForm(FormType *formP)`: the bits behind it back, where
+    /// it saved them, else its frame's rectangle erased; and it not
+    /// visible.
+    pub(super) fn frm_erase_form(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.erase_form(form)
+    }
+
+    fn erase_form(&mut self, form: u32) -> Answer {
+        let (_, framed) = self.window_rectangles(form)?;
+        let behind = self.read32(form + BITS_BEHIND)?;
+        if behind == 0 {
+            self.erase_on_display(framed)?;
+        } else {
+            self.restore_bits(behind, (framed[0], framed[1]))?;
+            self.write32(form + BITS_BEHIND, 0)?;
+        }
+        let attr = self.read16(form + ATTR)?;
+        self.write16(form + ATTR, attr & !VISIBLE)
+    }
+
+    // --- the forms there are ------------------------------------------
+
+    /// `void FrmSetActiveForm(FormType *formP)`: it, its window the draw
+    /// window and the active one.
+    pub(super) fn frm_set_active_form(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.set_active_form(form);
+        Ok(())
+    }
+
+    fn set_active_form(&mut self, form: u32) {
+        self.forms.active = form;
+        self.draw = form;
+        self.set_active_window(form);
+    }
+
+    /// `FormType *FrmGetActiveForm(void)`.
+    pub(super) fn frm_get_active_form(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.forms.active;
+        Ok(())
+    }
+
+    /// `UInt16 FrmGetActiveFormID(void)`: nought where none is active.
+    pub(super) fn frm_get_active_form_id(&mut self) -> Answer {
+        let active = self.forms.active;
+        self.cpu.registers.d[0] = if active == 0 {
+            0
+        } else {
+            u32::from(self.read16(active + FORM_ID)?)
+        };
+        Ok(())
+    }
+
+    /// `FormType *FrmGetFirstForm(void)`: the latest made.
+    pub(super) fn frm_get_first_form(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.forms.open.first().map_or(0, |&(at, _)| at);
+        Ok(())
+    }
+
+    /// `WinHandle WinGetActiveWindow(void)`.
+    pub(super) fn win_get_active_window(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.events.active;
+        Ok(())
+    }
+
+    /// `void FrmGotoForm(UInt16 formId)`: a `frmCloseEvent` to the active
+    /// form, if there is one, then a `frmLoadEvent` and a `frmOpenEvent`
+    /// [measured: case:forms#goto, case:forms#again].
+    pub(super) fn frm_goto_form(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        if self.forms.active != 0 {
+            let active = self.read16(self.forms.active + FORM_ID)?;
+            self.enqueue_form_event(FRM_CLOSE, active)?;
+        }
+        self.enqueue_form_event(FRM_LOAD, id)?;
+        self.enqueue_form_event(FRM_OPEN, id)
+    }
+
+    /// `void FrmPopupForm(UInt16 formId)`: a `frmLoadEvent` and a
+    /// `frmOpenEvent`, the active form left as it is
+    /// [measured: case:forms#popup].
+    pub(super) fn frm_popup_form(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        self.enqueue_form_event(FRM_LOAD, id)?;
+        self.enqueue_form_event(FRM_OPEN, id)
+    }
+
+    /// `void FrmReturnToForm(UInt16 formId)`: the active form erased and
+    /// deleted, and the form of that id active, or the latest where it is
+    /// nought; not drawn again [measured: case:forms#popup].
+    pub(super) fn frm_return_to_form(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        let active = self.forms.active;
+        if active != 0 {
+            // From the one window to the other, with no window between
+            // [measured: case:forms#popup].
+            self.forms.active = 0;
+            self.erase_form(active)?;
+            self.delete_form(active)?;
+        }
+        let mut to = 0;
+        for &(form, _) in &self.forms.open {
+            if id == 0 || self.read16(form + FORM_ID)? == id {
+                to = form;
+                break;
+            }
+        }
+        if to == 0 {
+            return fault(format!("FrmReturnToForm({id}): no such form"));
+        }
+        self.set_active_form(to);
+        Ok(())
+    }
+
+    /// `void FrmCloseAllForms(void)`: each erased and deleted, no event
+    /// queued [measured: case:forms#again].
+    pub(super) fn frm_close_all_forms(&mut self) -> Answer {
+        while let Some(&(form, _)) = self.forms.open.first() {
+            self.erase_form(form)?;
+            self.delete_form(form)?;
+        }
+        Ok(())
+    }
+
+    // --- events -------------------------------------------------------
+
+    /// `void FrmSetEventHandler(FormType *formP, FormEventHandlerType
+    /// *handler)`.
+    pub(super) fn frm_set_event_handler(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.write32(form + HANDLER, self.arg32(4)?)
+    }
+
+    /// `Boolean FrmDispatchEvent(EventType *eventP)`: to the form a form
+    /// event names, else the active form; its handler first, and
+    /// `FrmHandleEvent` where that does not handle it. A form without a
+    /// handler is a fatal error [measured: case:forms#again].
+    pub(super) fn frm_dispatch_event(&mut self) -> Answer {
+        let event = self.arg32(0)?;
+        let kind = self.read16(event)?;
+        let mut form = self.forms.active;
+        if (FRM_LOAD..=FRM_CLOSE).contains(&kind) {
+            let id = self.read16(event + 8)?;
+            for &(at, _) in &self.forms.open {
+                if self.read16(at + FORM_ID)? == id {
+                    form = at;
+                    break;
+                }
+            }
+        }
+        if form == 0 {
+            return fault("FrmDispatchEvent, and no form");
+        }
+        let handler = self.read32(form + HANDLER)?;
+        if handler == 0 {
+            return fault("Form.c, Line:3772, No event handler");
+        }
+        let resume = self.cpu.registers.pc;
+        self.forms.waiting.push(Waiting::Dispatched {
+            resume,
+            form,
+            event,
+        });
+        self.call(handler, &[event])
+    }
+
+    /// The program's own code it called has returned, its answer in D0.
+    pub(super) fn called_back(&mut self) -> Answer {
+        let Some(waiting) = self.forms.waiting.pop() else {
+            return fault("returned to the engine, and nothing waits");
+        };
+        match waiting {
+            Waiting::Dispatched {
+                resume,
+                form,
+                event,
+            } => {
+                self.cpu.registers.pc = resume;
+                let handled = self.cpu.registers.d[0] & 0xFF != 0;
+                let handled = handled || self.handle_event(form, event)?;
+                self.cpu.registers.d[0] = u32::from(handled);
+                Ok(())
+            }
+        }
+    }
+
+    /// `Boolean FrmHandleEvent(FormType *formP, EventType *eventP)`.
+    pub(super) fn frm_handle_event(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let handled = self.handle_event(form, self.arg32(4)?)?;
+        self.cpu.registers.d[0] = u32::from(handled);
+        Ok(())
+    }
+
+    /// What a form does with an event its handler leaves: a
+    /// `frmCloseEvent` erases and deletes it [measured: case:forms#again].
+    /// Nothing else is measured, and nothing else is done.
+    fn handle_event(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
+        match self.read16(event)? {
+            FRM_CLOSE => {
+                self.erase_form(form)?;
+                self.delete_form(form)?;
+                Ok(true)
+            }
+            _ => Ok(false),
+        }
+    }
+
+    // --- what a form says of itself -----------------------------------
+
+    /// `UInt16 FrmGetFormId(const FormType *formP)`.
+    pub(super) fn frm_get_form_id(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.cpu.registers.d[0] = u32::from(self.read16(form + FORM_ID)?);
+        Ok(())
+    }
+
+    /// `WinHandle FrmGetWindowHandle(const FormType *formP)`: the form,
+    /// whose structure begins with its window's.
+    pub(super) fn frm_get_window_handle(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.form_arg()?;
+        Ok(())
+    }
+
+    /// `Boolean FrmVisible(const FormType *formP)`.
+    pub(super) fn frm_visible(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.cpu.registers.d[0] = u32::from(self.read16(form + ATTR)? & VISIBLE != 0);
+        Ok(())
+    }
+
+    /// `void FrmGetFormBounds(const FormType *formP, RectangleType *rP)`:
+    /// its frame's rectangle [measured: case:forms#form].
+    pub(super) fn frm_get_form_bounds(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (_, framed) = self.window_rectangles(form)?;
+        self.write_rectangle(self.arg32(4)?, framed)
+    }
+
+    /// `const Char *FrmGetTitle(const FormType *formP)`: nil without one.
+    pub(super) fn frm_get_title(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let mut title = 0;
+        for index in 0..self.object_count(form)? {
+            if let (TITLE, at) = self.object(form, index)? {
+                title = self.read32(at + 8)?;
+            }
+        }
+        self.cpu.registers.a[0] = title;
+        Ok(())
+    }
+
+    /// `UInt16 FrmGetNumberOfObjects(const FormType *formP)`.
+    pub(super) fn frm_get_number_of_objects(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.cpu.registers.d[0] = u32::from(self.object_count(form)?);
+        Ok(())
+    }
+
+    /// `FormObjectKind FrmGetObjectType(const FormType *formP, UInt16
+    /// objIndex)`.
+    pub(super) fn frm_get_object_type(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (kind, _) = self.object(form, self.arg16(4)?)?;
+        self.cpu.registers.d[0] = u32::from(kind);
+        Ok(())
+    }
+
+    /// `UInt16 FrmGetObjectId(const FormType *formP, UInt16 objIndex)`: a
+    /// title's, a popup's and the Graffiti state indicator's is 65535
+    /// [measured: case:forms#form].
+    pub(super) fn frm_get_object_id(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let id = self.object_id(form, self.arg16(4)?)?;
+        self.cpu.registers.d[0] = u32::from(id);
+        Ok(())
+    }
+
+    /// `UInt16 FrmGetObjectIndex(const FormType *formP, UInt16 objID)`: the
+    /// first of that id, 65535 the title's; an id not in the form is a
+    /// fatal error [measured: case:forms#form].
+    pub(super) fn frm_get_object_index(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let index = self.object_index(form, self.arg16(4)?)?;
+        self.cpu.registers.d[0] = u32::from(index);
+        Ok(())
+    }
+
+    /// `void *FrmGetObjectPtr(const FormType *formP, UInt16 objIndex)`.
+    pub(super) fn frm_get_object_ptr(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (_, at) = self.object(form, self.arg16(4)?)?;
+        self.cpu.registers.a[0] = at;
+        Ok(())
+    }
+
+    /// `void FrmGetObjectBounds(const FormType *formP, UInt16 objIndex,
+    /// RectangleType *rP)`: a label's, its text's width and the font's
+    /// line; a title's, its rectangle, nought before and after it is drawn;
+    /// a popup's, nought; the Graffiti state indicator's, 19 by 10 from
+    /// where it is [measured: case:forms#form].
+    pub(super) fn frm_get_object_bounds(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (kind, at) = self.object(form, self.arg16(4)?)?;
+        let point = |engine: &Self, offset: u32| -> Result<(i32, i32), Stop> {
+            Ok((
+                i32::from(engine.read16(at + offset)? as i16),
+                i32::from(engine.read16(at + offset + 2)? as i16),
+            ))
+        };
+        let bounds = match kind {
+            FIELD | CONTROL | LIST => {
+                let (l, t, w, h) = self.plain_rectangle(at + 2)?;
+                [l, t, w, h]
+            }
+            GADGET => {
+                let (l, t, w, h) = self.plain_rectangle(at + 4)?;
+                [l, t, w, h]
+            }
+            TITLE => {
+                let (l, t, w, h) = self.plain_rectangle(at)?;
+                [l, t, w, h]
+            }
+            LABEL => {
+                let (x, y) = point(self, 2)?;
+                let font = self.byte(at + 8)?;
+                let text = self.string(self.read32(at + 10)?)?;
+                let (width, height) = Self::measured(font, &text)?;
+                [x, y, width, height]
+            }
+            POPUP => [0, 0, 0, 0],
+            GRAFFITI_STATE => {
+                let (x, y) = point(self, 0)?;
+                [x, y, 19, 10]
+            }
+            kind => {
+                return fault(format!(
+                    "the bounds of an object of type {kind}: not measured"
+                ));
+            }
+        };
+        self.write_rectangle(self.arg32(6)?, bounds)
+    }
+
+    // --- controls -----------------------------------------------------
+
+    /// A control drawn again where it has been drawn, in the active form's
+    /// window: a value or a label changed [measured: case:forms#controls].
+    fn redraw_control(&mut self, control: u32, erase: bool) -> Answer {
+        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+            return Ok(());
+        }
+        let was = self.draw;
+        self.draw = self.forms.active;
+        if erase {
+            self.erase_control(control)?;
+        }
+        self.draw_control(control)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    /// A control's bounds and the pixel about them erased.
+    fn erase_control(&mut self, control: u32) -> Answer {
+        let [left, top, width, height] = self.rect_at(control + 2)?;
+        self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
+    }
+
+    fn control_attr(&self, control: u32) -> Result<u16, Stop> {
+        self.read16(control + CONTROL_ATTR)
+    }
+
+    fn set_control_attr(&mut self, control: u32, bit: u16, on: bool) -> Answer {
+        let attr = self.control_attr(control)?;
+        self.write16(
+            control + CONTROL_ATTR,
+            if on { attr | bit } else { attr & !bit },
+        )
+    }
+
+    /// `Int16 CtlGetValue(const ControlType *controlP)`: whether it is on,
+    /// a button's never set [measured: case:forms#controls].
+    pub(super) fn ctl_get_value(&mut self) -> Answer {
+        let on = self.control_attr(self.arg32(0)?)? & ON != 0;
+        self.cpu.registers.d[0] = u32::from(on);
+        Ok(())
+    }
+
+    /// `void CtlSetValue(ControlType *controlP, Int16 newValue)`: on for
+    /// any but nought, so 7 is got as 1 [measured: case:forms#controls].
+    pub(super) fn ctl_set_value(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        let value = self.arg16(4)?;
+        self.set_control_attr(control, ON, value != 0)?;
+        self.redraw_control(control, false)
+    }
+
+    /// `Int16 FrmGetControlValue(const FormType *formP, UInt16
+    /// controlID)`, which is the object's index.
+    pub(super) fn frm_get_control_value(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (_, control) = self.object(form, self.arg16(4)?)?;
+        let on = self.control_attr(control)? & ON != 0;
+        self.cpu.registers.d[0] = u32::from(on);
+        Ok(())
+    }
+
+    /// `void FrmSetControlValue(const FormType *formP, UInt16 controlID,
+    /// Int16 newValue)`, whose id is the object's index.
+    pub(super) fn frm_set_control_value(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (_, control) = self.object(form, self.arg16(4)?)?;
+        let value = self.arg16(6)?;
+        self.set_control_attr(control, ON, value != 0)?;
+        self.redraw_control(control, false)
+    }
+
+    /// `void FrmSetControlGroupSelection(const FormType *formP, UInt8
+    /// groupNum, UInt16 controlID)`: that one on, the group's others off.
+    pub(super) fn frm_set_control_group_selection(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let group = self.byte(self.cpu.registers.sp() + 4)?;
+        let id = self.arg16(6)?;
+        for (_, control) in self.controls(form)? {
+            if self.byte(control + CONTROL_GROUP)? == group {
+                let on = self.read16(control)? == id;
+                self.set_control_attr(control, ON, on)?;
+                self.redraw_control(control, false)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// `UInt16 FrmGetControlGroupSelection(const FormType *formP, UInt8
+    /// groupNum)`: the index of the group's control that is on
+    /// [measured: case:forms#controls], else 65535.
+    pub(super) fn frm_get_control_group_selection(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let group = self.byte(self.cpu.registers.sp() + 4)?;
+        let mut selected = u32::from(NO_ID);
+        for (index, control) in self.controls(form)? {
+            if self.byte(control + CONTROL_GROUP)? == group && self.control_attr(control)? & ON != 0
+            {
+                selected = u32::from(index);
+                break;
+            }
+        }
+        self.cpu.registers.d[0] = selected;
+        Ok(())
+    }
+
+    /// `const Char *CtlGetLabel(const ControlType *controlP)`.
+    pub(super) fn ctl_get_label(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.read32(self.arg32(0)? + CONTROL_TEXT)?;
+        Ok(())
+    }
+
+    /// `void CtlSetLabel(ControlType *controlP, const Char *newLabel)`: the
+    /// label, not copied; a selector trigger as wide as it and 4 more
+    /// [measured: case:forms#controls, "Chosen" 29 wide and the trigger
+    /// 33].
+    pub(super) fn ctl_set_label(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        let label = self.arg32(4)?;
+        self.write32(control + CONTROL_TEXT, label)?;
+        if self.byte(control + CONTROL_STYLE)? == SELECTOR_TRIGGER {
+            let font = self.byte(control + 17)?;
+            let text = self.string(label)?;
+            let (width, _) = Self::measured(font, &text)?;
+            self.write16(control + 6, (width + 4) as u16)?;
+        }
+        self.redraw_control(control, true)
+    }
+
+    /// `Boolean CtlEnabled(const ControlType *controlP)`.
+    pub(super) fn ctl_enabled(&mut self) -> Answer {
+        let enabled = self.control_attr(self.arg32(0)?)? & ENABLED != 0;
+        self.cpu.registers.d[0] = u32::from(enabled);
+        Ok(())
+    }
+
+    /// `void CtlSetEnabled(ControlType *controlP, Boolean usable)`: drawn
+    /// no differently [measured: case:forms#shown].
+    pub(super) fn ctl_set_enabled(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        let on = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        self.set_control_attr(control, ENABLED, on)
+    }
+
+    /// `void CtlSetUsable(ControlType *controlP, Boolean usable)`: made
+    /// not usable, a control is not erased, and its form drawn again draws
+    /// it all the same [measured: case:forms#shown]; so nothing is done.
+    #[allow(clippy::unused_self)]
+    pub(super) fn ctl_set_usable(&mut self) -> Answer {
+        Ok(())
+    }
+
+    /// `void FrmHideObject(FormType *formP, UInt16 objIndex)`: not usable.
+    pub(super) fn frm_hide_object(&mut self) -> Answer {
+        self.object_usable(false)
+    }
+
+    /// `void FrmShowObject(FormType *formP, UInt16 objIndex)`: usable.
+    pub(super) fn frm_show_object(&mut self) -> Answer {
+        self.object_usable(true)
+    }
+
+    fn object_usable(&mut self, usable: bool) -> Answer {
+        let form = self.form_arg()?;
+        let (kind, at) = self.object(form, self.arg16(4)?)?;
+        if kind == CONTROL && !usable && self.control_attr(at)? & DRAWN != 0 {
+            // A control hidden is erased; a list is not
+            // [measured: case:forms#shown].
+            let was = self.draw;
+            self.draw = form;
+            self.erase_control(at)?;
+            self.draw = was;
+            self.set_control_attr(at, DRAWN, false)?;
+        }
+        let offset = match kind {
+            CONTROL => CONTROL_ATTR,
+            FIELD => 10,
+            LABEL => 6,
+            GADGET => 2,
+            // A list hidden is drawn all the same [measured:
+            // case:forms#shown].
+            _ => return Ok(()),
+        };
+        let attr = self.read16(at + offset)?;
+        self.write16(
+            at + offset,
+            if usable {
+                attr | USABLE
+            } else {
+                attr & !USABLE
+            },
+        )?;
+        if usable && self.read16(form + ATTR)? & VISIBLE != 0 {
+            let was = self.draw;
+            self.draw = form;
+            self.draw_object(form, kind, at)?;
+            self.draw = was;
+        }
+        Ok(())
+    }
+}

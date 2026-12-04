@@ -113,7 +113,11 @@ every screen, and every order of events. The system's own dialogs.
 
 Begun: `events` replays: the queue of ten, events copied whole, unique
 events in place and not, keys and the events they make, the pen, and nil
-events waiting out their ticks.
+events waiting out their ticks; `forms` replays: going to a form and
+popping one up, the events and window events that brings, what a form
+says of its objects, controls' values and labels, objects hidden and
+shown, and every screen drawn, pixel for pixel, by hash. Not yet: tapping
+controls, fields' text, menus, lists popped up, tables, alerts.
 
 ## Phase 6 -- the first real program
 

@@ -18,6 +18,15 @@ RUN curl -fsSL -o /tmp/prc-tools.deb "$PRC_TOOLS" \
  && dpkg -i /tmp/prc-tools.deb \
  && rm /tmp/prc-tools.deb
 
+# PilRC, the resource compiler: a probe with resources (forms, menus,
+# alerts) has them in a .rcp beside its .c.
+ARG PILRC=https://github.com/jichu4n/pilrc/releases/download/2.3.91/pilrc_3.2.91.bookworm_amd64.deb
+ARG PILRC_SHA256=5236d9ac977219701221c3b4a5bf0678a6b22d4bb35f0eb92207a376c159e156
+RUN curl -fsSL -o /tmp/pilrc.deb "$PILRC" \
+ && echo "$PILRC_SHA256  /tmp/pilrc.deb" | sha256sum -c \
+ && dpkg -i /tmp/pilrc.deb \
+ && rm /tmp/pilrc.deb
+
 # Palm's SDKs, 1.0 to 5.0, as archived. The probes are built against 3.5,
 # the first whose headers are the ones the documentation of 3.0's calls
 # names (<PalmOS.h>).

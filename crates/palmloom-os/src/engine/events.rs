@@ -18,6 +18,8 @@ const QUEUE: usize = 10;
 const KEY_QUEUE: u32 = 64;
 const PEN_QUEUE: u32 = 256;
 const KEY_DOWN: u16 = 4;
+const WIN_ENTER: u16 = 5;
+const WIN_EXIT: u16 = 6;
 
 /// What the engine keeps of events.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -30,6 +32,14 @@ pub(super) struct Events {
     pen: (i16, i16, bool),
     /// Ticks since the engine started: they pass only as nil events wait.
     pub(super) ticks: u32,
+    /// The point the last nil or key event gave, in the window it was given
+    /// in; window events give it again, in theirs.
+    last: (i16, i16),
+    /// The active window, the one last left, and the window events to come
+    /// of changing it: the type, the window entered and the one exited.
+    pub(super) active: u32,
+    exited: u32,
+    changes: VecDeque<(u16, u32, u32)>,
 }
 
 impl Default for Events {
@@ -39,6 +49,10 @@ impl Default for Events {
             keys: VecDeque::new(),
             pen: (80, 59, false),
             ticks: 0,
+            last: (0, 0),
+            active: 0,
+            exited: 0,
+            changes: VecDeque::new(),
         }
     }
 }
@@ -52,31 +66,85 @@ impl Engine {
         Ok(event)
     }
 
-    /// Writes an event's type, whether the pen is down and where it is:
-    /// its tap count and data are left as they were.
-    fn write_pen_event(&mut self, at: u32, kind: u16) -> Answer {
-        let (x, y, _) = self.events.pen;
+    /// Where the active window is on the display: points in events are
+    /// given in its coordinates [measured: case:forms#popup].
+    fn active_origin(&self) -> Result<(i16, i16), super::Stop> {
+        if self.events.active == 0 {
+            return Ok((0, 0));
+        }
+        let ([x, y, _, _], _) = self.window_rectangles(self.events.active)?;
+        Ok((x as i16, y as i16))
+    }
+
+    /// Writes an event's type, that the pen is not down, and a point: its
+    /// tap count and data are left as they were.
+    fn write_pen_event(&mut self, at: u32, kind: u16, (x, y): (i16, i16)) -> Answer {
         self.write16(at, kind)?;
         self.write(at + 2, &[0])?;
         self.write16(at + 4, x as u16)?;
         self.write16(at + 6, y as u16)
     }
 
-    /// `void EvtGetEvent(EventType *event, Int32 timeout)`: the queue's
-    /// first, whole; else a key, as a `keyDownEvent` whose data is the
-    /// character, the key code and the modifiers; else a `nilEvent` after
-    /// the timeout's ticks. A key event and a nil event say the pen, are
-    /// not down, and leave the tap count and the rest as they were
-    /// [measured: case:events]. Waiting for ever, with nothing to come,
-    /// waits no time.
+    /// The pen, in the active window's coordinates; kept for the window
+    /// events to come.
+    fn pen_here(&mut self) -> Result<(i16, i16), super::Stop> {
+        let (x, y, _) = self.events.pen;
+        let (left, top) = self.active_origin()?;
+        self.events.last = (x - left, y - top);
+        Ok(self.events.last)
+    }
+
+    /// Makes a window the active one: a `winExitEvent` from the one there
+    /// was, if any, and a `winEnterEvent` to this, if any, to come before
+    /// any other event. Each says the window entered and the one exited:
+    /// an enter event's, the one last exited, even after it is gone
+    /// [measured: case:forms#goto, case:forms#popup, case:forms#again].
+    pub(super) fn set_active_window(&mut self, window: u32) {
+        let was = self.events.active;
+        if was == window {
+            return;
+        }
+        if was != 0 {
+            self.events.changes.push_back((WIN_EXIT, window, was));
+            self.events.exited = was;
+        }
+        if window != 0 {
+            let exited = self.events.exited;
+            self.events.changes.push_back((WIN_ENTER, window, exited));
+        }
+        self.events.active = window;
+    }
+
+    /// `void EvtGetEvent(EventType *event, Int32 timeout)`: a window event
+    /// first, if the active window has changed; else the queue's first,
+    /// whole but for its point, made the active window's; else a key, as
+    /// a `keyDownEvent` whose data is the character, the key code and the
+    /// modifiers; else a `nilEvent` after the timeout's ticks. A key event
+    /// and a nil event say the pen, in the active window's coordinates, are
+    /// not down, and leave the tap count and the rest as they were; a
+    /// window event says the point the last of them said, made the active
+    /// window's again [measured: case:events, case:forms]. Waiting for ever,
+    /// with nothing to come, waits no time.
     pub(super) fn evt_get_event(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let timeout = self.arg32(4)? as i32;
-        if let Some(event) = self.events.queue.pop_front() {
+        let (left, top) = self.active_origin()?;
+        if let Some((kind, entered, exited)) = self.events.changes.pop_front() {
+            let (x, y) = self.events.last;
+            self.write_pen_event(at, kind, (x - left, y - top))?;
+            self.write32(at + 8, entered)?;
+            return self.write32(at + 12, exited);
+        }
+        if let Some(mut event) = self.events.queue.pop_front() {
+            for (offset, by) in [(4, left), (6, top)] {
+                let was = i16::from_be_bytes([event[offset], event[offset + 1]]);
+                event[offset..offset + 2].copy_from_slice(&(was - by).to_be_bytes());
+            }
             return self.write(at, &event);
         }
         if let Some(key) = self.events.keys.pop_front() {
-            self.write_pen_event(at, KEY_DOWN)?;
+            let point = self.pen_here()?;
+            self.write_pen_event(at, KEY_DOWN, point)?;
             for (index, word) in key.into_iter().enumerate() {
                 self.write16(at + 8 + index as u32 * 2, word)?;
             }
@@ -85,7 +153,8 @@ impl Engine {
         if timeout > 0 {
             self.events.ticks = self.events.ticks.wrapping_add(timeout as u32);
         }
-        self.write_pen_event(at, 0)
+        let point = self.pen_here()?;
+        self.write_pen_event(at, 0, point)
     }
 
     /// `void EvtAddEventToQueue(const EventType *event)`: copied whole.
@@ -94,7 +163,16 @@ impl Engine {
         self.enqueue(event)
     }
 
-    fn enqueue(&mut self, event: [u8; EVENT]) -> Answer {
+    /// An event of a type, its data a form's id, the rest nought: as
+    /// `FrmGotoForm` and `FrmPopupForm` queue them [measured: case:forms].
+    pub(super) fn enqueue_form_event(&mut self, kind: u16, form: u16) -> Answer {
+        let mut event = [0; EVENT];
+        event[..2].copy_from_slice(&kind.to_be_bytes());
+        event[8..10].copy_from_slice(&form.to_be_bytes());
+        self.enqueue(event)
+    }
+
+    pub(super) fn enqueue(&mut self, event: [u8; EVENT]) -> Answer {
         if self.events.queue.len() >= QUEUE {
             return fault("Event.c, Line:163, Event queue full");
         }
@@ -133,9 +211,12 @@ impl Engine {
         self.write(self.arg32(4)?, &event)
     }
 
-    /// `Boolean EvtEventAvail(void)`: an event or a key waiting.
+    /// `Boolean EvtEventAvail(void)`: an event or a key waiting, or a
+    /// window event to come.
     pub(super) fn evt_event_avail(&mut self) -> Answer {
-        let any = !self.events.queue.is_empty() || !self.events.keys.is_empty();
+        let any = !self.events.queue.is_empty()
+            || !self.events.keys.is_empty()
+            || !self.events.changes.is_empty();
         self.cpu.registers.d[0] = u32::from(any);
         Ok(())
     }

@@ -21,6 +21,7 @@ mod events;
 mod features;
 mod float;
 mod font;
+mod forms;
 mod launched;
 mod memory;
 mod strings;
@@ -42,6 +43,9 @@ const ROM: u32 = 0x10C0_0000;
 const TRAP_ENTRY: u32 = ROM;
 const RETURNED: u32 = ROM + 2;
 const ROUTINES: u32 = ROM + 4;
+/// Where the program's own code the engine calls returns to: the last of
+/// the engine's words.
+const CALLED_BACK: u32 = ROM + 2 * (TRAPS as u32 + 2);
 
 /// Where low memory keeps the trap table's address, and where the table is
 /// [measured: oracle/README.md, "Launching a probe"].
@@ -118,6 +122,7 @@ pub struct Engine {
     /// The display's bits a pixel: one, or two.
     depth: i32,
     events: events::Events,
+    forms: forms::Forms,
     /// The display's bits.
     screen: u32,
     /// The windows, the display's first, and the one drawn in.
@@ -146,7 +151,7 @@ impl Engine {
 
         let mut engine = Self {
             cpu: Cpu::default(),
-            machine: Machine::new(RAM, (0..TRAPS + 2).map(|word| 0xA000 | word).collect()),
+            machine: Machine::new(RAM, (0..TRAPS + 3).map(|word| 0xA000 | word).collect()),
             next: FIRST_CHUNK,
             heaps: memory::heaps(),
             dm: datamgr::DataManager::default(),
@@ -161,6 +166,7 @@ impl Engine {
             underline: 0,
             depth: 1,
             events: events::Events::default(),
+            forms: forms::Forms::default(),
             windows: Vec::new(),
             draw: 0,
             pattern: window::GRAY,
@@ -226,6 +232,11 @@ impl Engine {
                     }
                 }
                 Exit::ALine(_) if self.cpu.registers.pc == RETURNED => return Stop::Returned,
+                Exit::ALine(_) if self.cpu.registers.pc == CALLED_BACK => {
+                    if let Err(stop) = self.returned_to_engine() {
+                        return stop;
+                    }
+                }
                 Exit::ALine(selector) if self.cpu.registers.pc == routine(selector) => {
                     // A routine called at its address, the table's or one
                     // SysGetTrapAddress gave: it returns as any does.
@@ -250,6 +261,33 @@ impl Engine {
             }
         }
         Stop::Budget
+    }
+
+    /// Calls the program's own code, a function of these long arguments,
+    /// to return to the engine (`returned_to_engine`); what waits on it is
+    /// the caller's to keep.
+    fn call(&mut self, function: u32, arguments: &[u32]) -> Answer {
+        let mut sp = self.cpu.registers.sp();
+        for &argument in arguments.iter().rev() {
+            sp -= 4;
+            self.write32(sp, argument)?;
+        }
+        sp -= 4;
+        self.write32(sp, CALLED_BACK)?;
+        self.cpu.registers.set_sp(sp);
+        self.cpu.registers.pc = function;
+        Ok(())
+    }
+
+    /// The code `call` called has returned: its arguments off the stack,
+    /// and the trap that waited on it finished.
+    fn returned_to_engine(&mut self) -> Answer {
+        let Some(forms::Waiting::Dispatched { .. }) = self.forms.waiting.last() else {
+            return fault("returned to the engine, and nothing waits");
+        };
+        let sp = self.cpu.registers.sp() + 4;
+        self.cpu.registers.set_sp(sp);
+        self.called_back()
     }
 
     /// Answers a system call. The processor has taken `TRAP #15`'s
@@ -384,7 +422,7 @@ impl Engine {
             0xA2E9 => self.sys_ticks_per_second(),
             0xA305 => self.flp_dispatch(),
             0xA306 => self.flp_em_dispatch(),
-            0xA175 | 0xA1AC => self.nought_yet(),
+            0xA1AC => self.nought_yet(),
             0xA163 => self.fnt_get_font(),
             0xA220 => self.win_draw_chars(),
             0xA33E => self.scr_display_mode(),
@@ -406,7 +444,47 @@ impl Engine {
             0xA2D9 => self.fnt_word_wrap(),
             0xA2E3 => self.fnt_word_wrap_reverse_n_lines(),
             0xA2E4 => self.fnt_get_scroll_values(),
-            0xA173 | 0xA197 | 0xA1C2 | 0xA1FF => self.none_yet(),
+            0xA1C2 => self.none_yet(),
+            0xA111 => self.ctl_get_value(),
+            0xA112 => self.ctl_set_value(),
+            0xA113 => self.ctl_get_label(),
+            0xA114 => self.ctl_set_label(),
+            0xA117 => self.ctl_set_enabled(),
+            0xA118 => self.ctl_set_usable(),
+            0xA119 => self.ctl_enabled(),
+            0xA16F => self.frm_init_form(),
+            0xA170 => self.frm_delete_form(),
+            0xA171 => self.frm_draw_form(),
+            0xA172 => self.frm_erase_form(),
+            0xA173 => self.frm_get_active_form(),
+            0xA174 => self.frm_set_active_form(),
+            0xA175 => self.frm_get_active_form_id(),
+            0xA17A => self.frm_handle_event(),
+            0xA17B => self.frm_get_form_bounds(),
+            0xA17C => self.frm_get_window_handle(),
+            0xA17D => self.frm_get_form_id(),
+            0xA17F => self.frm_get_number_of_objects(),
+            0xA180 => self.frm_get_object_index(),
+            0xA181 => self.frm_get_object_id(),
+            0xA182 => self.frm_get_object_type(),
+            0xA183 => self.frm_get_object_ptr(),
+            0xA184 => self.frm_hide_object(),
+            0xA185 => self.frm_show_object(),
+            0xA188 => self.frm_get_control_value(),
+            0xA189 => self.frm_set_control_value(),
+            0xA18A => self.frm_get_control_group_selection(),
+            0xA18B => self.frm_set_control_group_selection(),
+            0xA190 => self.frm_get_title(),
+            0xA197 => self.frm_get_first_form(),
+            0xA198 => self.frm_visible(),
+            0xA199 => self.frm_get_object_bounds(),
+            0xA19B => self.frm_goto_form(),
+            0xA19C => self.frm_popup_form(),
+            0xA19E => self.frm_return_to_form(),
+            0xA19F => self.frm_set_event_handler(),
+            0xA1A0 => self.frm_dispatch_event(),
+            0xA1A1 => self.frm_close_all_forms(),
+            0xA1FF => self.win_get_active_window(),
             0xA200 | 0xA201 => self.display_window(),
             0xA1FE => self.win_get_draw_window(),
             0xA1F6 => self.win_create_window(),

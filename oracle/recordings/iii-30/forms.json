@@ -1,0 +1,784 @@
+{
+  "case": "forms",
+  "caseHash": "sha256:1125ec38ee9bc6a240eb5b00a3c51df9b3d69557f8f488162110392dc88fc899",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "after goto",
+          "function": "available",
+          "result": "1",
+          "section": "goto"
+        },
+        {
+          "args": "goto main 0",
+          "function": "event",
+          "result": "001700000000000003E80000000000000000000000000000",
+          "section": "goto"
+        },
+        {
+          "args": "goto main 1",
+          "function": "event",
+          "result": "000500AA00000000 main nil AAAAAAAAAAAAAAAA",
+          "section": "goto"
+        },
+        {
+          "args": "goto main 2",
+          "function": "event",
+          "result": "001800000000000003E80000000000000000000000000000",
+          "section": "goto"
+        },
+        {
+          "args": "goto main 2",
+          "function": "drawn",
+          "result": "60E55CD2 2329 0 0 159 152",
+          "section": "goto"
+        },
+        {
+          "args": "goto main 3",
+          "function": "event",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "goto"
+        },
+        {
+          "args": "main",
+          "function": "form id",
+          "result": "1000",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "active form id",
+          "result": "1000",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "is the active form",
+          "result": "1",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "is the first form",
+          "result": "1",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "window is the draw window",
+          "result": "1",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "window is the active window",
+          "result": "1",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "visible",
+          "result": "1",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "frame rect",
+          "result": "-1 -1 162 162",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "form bounds",
+          "result": "-1 -1 162 162",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "title",
+          "result": "Probe",
+          "section": "form"
+        },
+        {
+          "args": "main",
+          "function": "objects",
+          "result": "17",
+          "section": "form"
+        },
+        {
+          "args": "main 0",
+          "function": "object",
+          "result": "9 65535 0 0 0 0 0",
+          "section": "form"
+        },
+        {
+          "args": "main 1",
+          "function": "object",
+          "result": "8 1003 1 4 18 26 11",
+          "section": "form"
+        },
+        {
+          "args": "main 2",
+          "function": "object",
+          "result": "0 1004 2 40 18 80 12",
+          "section": "form"
+        },
+        {
+          "args": "main 3",
+          "function": "object",
+          "result": "1 1005 3 4 34 42 12",
+          "section": "form"
+        },
+        {
+          "args": "main 4",
+          "function": "object",
+          "result": "1 1006 4 4 52 20 12",
+          "section": "form"
+        },
+        {
+          "args": "main 5",
+          "function": "object",
+          "result": "1 1007 5 25 52 20 12",
+          "section": "form"
+        },
+        {
+          "args": "main 6",
+          "function": "object",
+          "result": "1 1008 6 60 52 22 12",
+          "section": "form"
+        },
+        {
+          "args": "main 7",
+          "function": "object",
+          "result": "1 1009 7 110 52 12 12",
+          "section": "form"
+        },
+        {
+          "args": "main 8",
+          "function": "object",
+          "result": "2 1010 8 4 70 50 33",
+          "section": "form"
+        },
+        {
+          "args": "main 9",
+          "function": "object",
+          "result": "1 1012 9 70 70 47 12",
+          "section": "form"
+        },
+        {
+          "args": "main 10",
+          "function": "object",
+          "result": "10 65535 0 0 0 0 0",
+          "section": "form"
+        },
+        {
+          "args": "main 11",
+          "function": "object",
+          "result": "2 1013 11 70 70 40 22",
+          "section": "form"
+        },
+        {
+          "args": "main 12",
+          "function": "object",
+          "result": "12 1011 12 120 90 20 20",
+          "section": "form"
+        },
+        {
+          "args": "main 13",
+          "function": "object",
+          "result": "1 1001 13 4 140 25 12",
+          "section": "form"
+        },
+        {
+          "args": "main 14",
+          "function": "object",
+          "result": "1 1002 14 40 140 30 12",
+          "section": "form"
+        },
+        {
+          "args": "main 15",
+          "function": "object",
+          "result": "1 1014 15 80 140 34 12",
+          "section": "form"
+        },
+        {
+          "args": "main 16",
+          "function": "object",
+          "result": "11 65535 0 145 148 19 10",
+          "section": "form"
+        },
+        {
+          "args": "value 1005",
+          "function": "control",
+          "result": "0",
+          "section": "controls"
+        },
+        {
+          "args": "value 1006",
+          "function": "control",
+          "result": "0",
+          "section": "controls"
+        },
+        {
+          "args": "value 1007",
+          "function": "control",
+          "result": "0",
+          "section": "controls"
+        },
+        {
+          "args": "value 1008",
+          "function": "control",
+          "result": "0",
+          "section": "controls"
+        },
+        {
+          "args": "value 1009",
+          "function": "control",
+          "result": "0",
+          "section": "controls"
+        },
+        {
+          "args": "checked",
+          "function": "drawn",
+          "result": "50D9AEDA 2346 0 0 159 152",
+          "section": "controls"
+        },
+        {
+          "args": "checked",
+          "function": "control",
+          "result": "1",
+          "section": "controls"
+        },
+        {
+          "args": "set to 7",
+          "function": "control",
+          "result": "1",
+          "section": "controls"
+        },
+        {
+          "args": "B selected",
+          "function": "drawn",
+          "result": "0863CDE3 2535 0 0 159 152",
+          "section": "controls"
+        },
+        {
+          "args": "B selected",
+          "function": "group",
+          "result": "5",
+          "section": "controls"
+        },
+        {
+          "args": "A",
+          "function": "control",
+          "result": "0",
+          "section": "controls"
+        },
+        {
+          "args": "B",
+          "function": "control",
+          "result": "1",
+          "section": "controls"
+        },
+        {
+          "args": "A selected",
+          "function": "group",
+          "result": "4",
+          "section": "controls"
+        },
+        {
+          "args": "B after",
+          "function": "control",
+          "result": "0",
+          "section": "controls"
+        },
+        {
+          "args": "Pick",
+          "function": "label",
+          "result": "Pick",
+          "section": "controls"
+        },
+        {
+          "args": "relabelled",
+          "function": "drawn",
+          "result": "1AA2359F 2572 0 0 159 152",
+          "section": "controls"
+        },
+        {
+          "args": "by FrmGetControlValue",
+          "function": "control",
+          "result": "1",
+          "section": "controls"
+        },
+        {
+          "args": "checked by the form",
+          "function": "drawn",
+          "result": "2A9EC797 2589 0 0 159 152",
+          "section": "controls"
+        },
+        {
+          "args": "OK hidden",
+          "function": "drawn",
+          "result": "93D35825 2491 0 0 159 152",
+          "section": "shown"
+        },
+        {
+          "args": "list hidden",
+          "function": "drawn",
+          "result": "93D35825 2491 0 0 159 152",
+          "section": "shown"
+        },
+        {
+          "args": "OK shown",
+          "function": "drawn",
+          "result": "2A9EC797 2589 0 0 159 152",
+          "section": "shown"
+        },
+        {
+          "args": "Bold enabled",
+          "function": "control",
+          "result": "0",
+          "section": "shown"
+        },
+        {
+          "args": "Bold disabled",
+          "function": "drawn",
+          "result": "2A9EC797 2589 0 0 159 152",
+          "section": "shown"
+        },
+        {
+          "args": "Bold not usable",
+          "function": "drawn",
+          "result": "2A9EC797 2589 0 0 159 152",
+          "section": "shown"
+        },
+        {
+          "args": "drawn again",
+          "function": "drawn",
+          "result": "4936AE72 2226 0 0 159 152",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "form id",
+          "result": "1000",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "active form id",
+          "result": "1000",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "is the active form",
+          "result": "1",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "is the first form",
+          "result": "1",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "window is the draw window",
+          "result": "1",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "window is the active window",
+          "result": "1",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "visible",
+          "result": "1",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "frame rect",
+          "result": "-1 -1 162 162",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "form bounds",
+          "result": "-1 -1 162 162",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "title",
+          "result": "Probe",
+          "section": "shown"
+        },
+        {
+          "args": "main again",
+          "function": "objects",
+          "result": "17",
+          "section": "shown"
+        },
+        {
+          "args": "main again 0",
+          "function": "object",
+          "result": "9 65535 0 0 0 0 0",
+          "section": "shown"
+        },
+        {
+          "args": "main again 1",
+          "function": "object",
+          "result": "8 1003 1 4 18 26 11",
+          "section": "shown"
+        },
+        {
+          "args": "main again 2",
+          "function": "object",
+          "result": "0 1004 2 40 18 80 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 3",
+          "function": "object",
+          "result": "1 1005 3 4 34 42 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 4",
+          "function": "object",
+          "result": "1 1006 4 4 52 20 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 5",
+          "function": "object",
+          "result": "1 1007 5 25 52 20 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 6",
+          "function": "object",
+          "result": "1 1008 6 60 52 33 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 7",
+          "function": "object",
+          "result": "1 1009 7 110 52 12 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 8",
+          "function": "object",
+          "result": "2 1010 8 4 70 50 33",
+          "section": "shown"
+        },
+        {
+          "args": "main again 9",
+          "function": "object",
+          "result": "1 1012 9 70 70 47 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 10",
+          "function": "object",
+          "result": "10 65535 0 0 0 0 0",
+          "section": "shown"
+        },
+        {
+          "args": "main again 11",
+          "function": "object",
+          "result": "2 1013 11 70 70 40 22",
+          "section": "shown"
+        },
+        {
+          "args": "main again 12",
+          "function": "object",
+          "result": "12 1011 12 120 90 20 20",
+          "section": "shown"
+        },
+        {
+          "args": "main again 13",
+          "function": "object",
+          "result": "1 1001 13 4 140 25 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 14",
+          "function": "object",
+          "result": "1 1002 14 40 140 30 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 15",
+          "function": "object",
+          "result": "1 1014 15 80 140 34 12",
+          "section": "shown"
+        },
+        {
+          "args": "main again 16",
+          "function": "object",
+          "result": "11 65535 0 145 148 19 10",
+          "section": "shown"
+        },
+        {
+          "args": "popup 0",
+          "function": "event",
+          "result": "0017000000000000044C0000000000000000000000000000",
+          "section": "popup"
+        },
+        {
+          "args": "popup 1",
+          "function": "event",
+          "result": "000600AA004EFFFF dialog main AAAAAAAAAAAAAAAA",
+          "section": "popup"
+        },
+        {
+          "args": "popup 2",
+          "function": "event",
+          "result": "000500AA004EFFFF dialog main AAAAAAAAAAAAAAAA",
+          "section": "popup"
+        },
+        {
+          "args": "popup 3",
+          "function": "event",
+          "result": "00180000FFFEFFC4044C0000000000000000000000000000",
+          "section": "popup"
+        },
+        {
+          "args": "popup 3",
+          "function": "drawn",
+          "result": "372E99DD 4150 0 0 159 159",
+          "section": "popup"
+        },
+        {
+          "args": "popup 4",
+          "function": "event",
+          "result": "000000AA004EFFFFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "form id",
+          "result": "1100",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "active form id",
+          "result": "1100",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "is the active form",
+          "result": "1",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "is the first form",
+          "result": "1",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "window is the draw window",
+          "result": "1",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "window is the active window",
+          "result": "1",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "visible",
+          "result": "1",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "frame rect",
+          "result": "0 58 160 102",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "form bounds",
+          "result": "0 58 160 102",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "title",
+          "result": "Dialog",
+          "section": "popup"
+        },
+        {
+          "args": "dialog",
+          "function": "objects",
+          "result": "3",
+          "section": "popup"
+        },
+        {
+          "args": "dialog 0",
+          "function": "object",
+          "result": "9 65535 0 0 0 0 0",
+          "section": "popup"
+        },
+        {
+          "args": "dialog 1",
+          "function": "object",
+          "result": "8 9998 1 49 20 57 11",
+          "section": "popup"
+        },
+        {
+          "args": "dialog 2",
+          "function": "object",
+          "result": "1 1101 2 6 80 33 12",
+          "section": "popup"
+        },
+        {
+          "args": "returned",
+          "function": "drawn",
+          "result": "4936AE72 2226 0 0 159 152",
+          "section": "popup"
+        },
+        {
+          "args": "returned",
+          "function": "active form id",
+          "result": "1000",
+          "section": "popup"
+        },
+        {
+          "args": "returned 0",
+          "function": "event",
+          "result": "000600AA004EFFFF main dialog AAAAAAAAAAAAAAAA",
+          "section": "popup"
+        },
+        {
+          "args": "returned 1",
+          "function": "event",
+          "result": "000500AA004EFFFF main dialog AAAAAAAAAAAAAAAA",
+          "section": "popup"
+        },
+        {
+          "args": "returned 2",
+          "function": "event",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "popup"
+        },
+        {
+          "args": "goto dialog 0",
+          "function": "event",
+          "result": "001C00000000000003E80000000000000000000000000000",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog 0",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog 1",
+          "function": "event",
+          "result": "000600AA0050003B nil main AAAAAAAAAAAAAAAA",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog 2",
+          "function": "event",
+          "result": "0017000000000000044C0000000000000000000000000000",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog 3",
+          "function": "event",
+          "result": "000500AA004EFFFF dialog dialog AAAAAAAAAAAAAAAA",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog 4",
+          "function": "event",
+          "result": "00180000FFFEFFC4044C0000000000000000000000000000",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog 4",
+          "function": "drawn",
+          "result": "FF3EB389 3033 0 58 159 159",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog 5",
+          "function": "event",
+          "result": "000000AA004EFFFFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "again"
+        },
+        {
+          "args": "goto dialog",
+          "function": "first is the active",
+          "result": "1",
+          "section": "again"
+        },
+        {
+          "args": "all closed",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "again"
+        },
+        {
+          "args": "all closed",
+          "function": "active form",
+          "result": "0",
+          "section": "again"
+        },
+        {
+          "args": "all closed 0",
+          "function": "event",
+          "result": "000600AA004EFFFF nil dialog AAAAAAAAAAAAAAAA",
+          "section": "again"
+        },
+        {
+          "args": "all closed 1",
+          "function": "event",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "again"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

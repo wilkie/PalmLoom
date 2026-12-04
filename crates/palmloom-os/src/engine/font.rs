@@ -93,6 +93,15 @@ impl Engine {
         HEADER[self.font()]
     }
 
+    /// Text's width in a font, and the font's line height.
+    pub(super) fn measured(font: u8, text: &[u8]) -> Result<(i32, i32), Stop> {
+        let Some(header) = HEADER.get(usize::from(font)) else {
+            return fault(format!("font {font}: none such"));
+        };
+        let wide = text.iter().map(|&c| width(usize::from(font), c)).sum();
+        Ok((wide, i32::from(header[7]) + i32::from(header[11])))
+    }
+
     fn byte_arg(&self, offset: u32) -> Result<u8, Stop> {
         self.byte(self.cpu.registers.sp() + offset)
     }
@@ -376,7 +385,7 @@ pub fn glyphs_in(rom: &[u8]) -> Option<Vec<Glyphs>> {
 
 /// How text is drawn: the cell painted, or the glyph's pixels alone.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Ink {
+pub(super) enum Ink {
     Paint,
     PaintInverted,
     Erase,
@@ -406,13 +415,29 @@ impl Engine {
     fn win_chars(&mut self, ink: Ink) -> Answer {
         let length = i32::from(self.arg16(4)? as i16).max(0) as u32;
         let text = self.text(self.arg32(0)?, Some(length))?;
-        let (mut pen, top) = (self.coord(6)?, self.coord(8)?);
-        let Some(glyphs) = self.glyphs.as_ref().map(|all| all[self.font()].clone()) else {
+        let (pen, top) = (self.coord(6)?, self.coord(8)?);
+        let font = self.font;
+        self.draw_text(font, &text, (pen, top), ink)
+    }
+
+    /// Text drawn in a font in the draw window, as the text traps draw it.
+    pub(super) fn draw_text(
+        &mut self,
+        font: u8,
+        text: &[u8],
+        (mut pen, top): (i32, i32),
+        ink: Ink,
+    ) -> Answer {
+        let Some(glyphs) = self
+            .glyphs
+            .as_ref()
+            .and_then(|all| all.get(usize::from(font)))
+            .cloned()
+        else {
             return fault("text drawn, and no ROM's fonts to draw it with");
         };
         let height = glyphs.field(7);
-        let font = self.font();
-        let wide: i32 = text.iter().map(|&c| width(font, c)).sum();
+        let wide: i32 = text.iter().map(|&c| width(usize::from(font), c)).sum();
         let window = self.drawn_in()?;
         let clip = window::Bounds {
             left: window.clip.left.max(pen),
@@ -438,7 +463,7 @@ impl Engine {
             Ink::Invert => Mode::Invert,
         };
         let left = pen;
-        for &c in &text {
+        for &c in text {
             let (start, columns, advance) = glyphs.glyph(c);
             for row in 0..height {
                 for column in 0..columns {

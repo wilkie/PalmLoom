@@ -47,6 +47,10 @@ fn recordings_replay() {
         .filter_map(|entry| Some(entry.ok()?.path().file_stem()?.to_str()?.to_string()))
         .collect();
     cases.sort();
+    // PALMLOOM_CASE=<name> replays that case alone.
+    if let Ok(only) = std::env::var("PALMLOOM_CASE") {
+        cases.retain(|case| *case == only);
+    }
     let gaps = fs::read_to_string(oracle().join("gaps.toml")).expect("gaps.toml is there");
     let gaps = Gaps::parse(&gaps).expect("gaps.toml reads");
     let mut failures = Vec::new();
@@ -117,7 +121,13 @@ fn recordings_replay() {
         for problem in gaps.judge(&comparison) {
             failures.push(format!("{case}: {problem}"));
         }
-        for (_, entry) in differences.iter().take(10) {
+        // PALMLOOM_SHOW=all shows every difference, not the first ten.
+        let shown = if std::env::var("PALMLOOM_SHOW").is_ok_and(|show| show == "all") {
+            usize::MAX
+        } else {
+            10
+        };
+        for (_, entry) in differences.iter().take(shown) {
             println!(
                 "  {}({}): {:?}, the reference {:?}",
                 entry.function.as_deref().unwrap_or(""),

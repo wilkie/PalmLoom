@@ -36,7 +36,14 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$oracle":/work "$image" sh -euc '
     # Every probe is the same application to the device: type appl, creator
     # PLpb. A run starts from a device that has none of them.
     m68k-palmos-gcc -palmos3.5 -O1 -Wall -Werror -o "/tmp/$name" "$source"
-    build-prc -o "$stimulus" -n "$name" -c PLpb "/tmp/$name"
+    # Its resources, if it has any: <name>.rcp beside it, compiled to one
+    # .bin a resource.
+    rcp="${source%.c}.rcp"
+    mkdir /tmp/resources
+    if [ -f "$rcp" ]; then
+        pilrc -q -I "$(dirname "$rcp")" "$rcp" /tmp/resources >/dev/null
+    fi
+    build-prc -o "$stimulus" -n "$name" -c PLpb "/tmp/$name" $(ls /tmp/resources/*.bin 2>/dev/null | sort)
     # build-prc dates a database with the time it was made. The same source
     # is to give the same bytes, so its creation and modification dates (at
     # 36 and 40 of the header) are set to 2026-01-01 00:00:00 UTC, in
