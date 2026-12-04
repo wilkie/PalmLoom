@@ -1,0 +1,2 @@
+about = "The Memory Manager, as a program meets it"
+configurations = ["iii-30", "iii-30-debug"]

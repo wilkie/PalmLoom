@@ -1,0 +1,400 @@
+{
+  "case": "memory",
+  "caseHash": "sha256:1a06c29361b5e127ef6f0682074750cd4f0b21c65795b95ff4db1a010e1595d3",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "1",
+          "function": "ptr size",
+          "result": "1",
+          "section": "ptr"
+        },
+        {
+          "args": "2",
+          "function": "ptr size",
+          "result": "2",
+          "section": "ptr"
+        },
+        {
+          "args": "17",
+          "function": "ptr size",
+          "result": "17",
+          "section": "ptr"
+        },
+        {
+          "args": "even address",
+          "function": "ptr",
+          "result": "1",
+          "section": "ptr"
+        },
+        {
+          "args": "heap id",
+          "function": "ptr",
+          "result": "0",
+          "section": "ptr"
+        },
+        {
+          "args": "free",
+          "function": "ptr",
+          "result": "0",
+          "section": "ptr"
+        },
+        {
+          "args": "a freed chunk's place is taken again",
+          "function": "ptr",
+          "result": "1",
+          "section": "ptr"
+        },
+        {
+          "args": "size",
+          "function": "handle",
+          "result": "10",
+          "section": "handle"
+        },
+        {
+          "args": "lock count, new",
+          "function": "handle",
+          "result": "0",
+          "section": "handle"
+        },
+        {
+          "args": "heap id",
+          "function": "handle",
+          "result": "0",
+          "section": "handle"
+        },
+        {
+          "args": "data storage",
+          "function": "handle",
+          "result": "0",
+          "section": "handle"
+        },
+        {
+          "args": "lock count, locked",
+          "function": "handle",
+          "result": "1",
+          "section": "handle"
+        },
+        {
+          "args": "locked twice, the same pointer",
+          "function": "handle",
+          "result": "1",
+          "section": "handle"
+        },
+        {
+          "args": "lock count, locked twice",
+          "function": "handle",
+          "result": "2",
+          "section": "handle"
+        },
+        {
+          "args": "the pointer is what the handle holds",
+          "function": "handle",
+          "result": "1",
+          "section": "handle"
+        },
+        {
+          "args": "recovered from its pointer",
+          "function": "handle",
+          "result": "1",
+          "section": "handle"
+        },
+        {
+          "args": "ptr size of its pointer",
+          "function": "handle",
+          "result": "10",
+          "section": "handle"
+        },
+        {
+          "args": "unlock",
+          "function": "handle",
+          "result": "0",
+          "section": "handle"
+        },
+        {
+          "args": "ptr unlock",
+          "function": "handle",
+          "result": "0",
+          "section": "handle"
+        },
+        {
+          "args": "lock count, unlocked twice",
+          "function": "handle",
+          "result": "0",
+          "section": "handle"
+        },
+        {
+          "args": "the handle is even",
+          "function": "handle",
+          "result": "1",
+          "section": "handle"
+        },
+        {
+          "args": "free",
+          "function": "handle",
+          "result": "0",
+          "section": "handle"
+        },
+        {
+          "args": "1",
+          "function": "handle apart",
+          "result": "10",
+          "section": "handle"
+        },
+        {
+          "args": "1",
+          "function": "handle apart, the handles",
+          "result": "4",
+          "section": "handle"
+        },
+        {
+          "args": "2",
+          "function": "handle apart",
+          "result": "10",
+          "section": "handle"
+        },
+        {
+          "args": "2",
+          "function": "handle apart, the handles",
+          "result": "4",
+          "section": "handle"
+        },
+        {
+          "args": "16",
+          "function": "handle apart",
+          "result": "24",
+          "section": "handle"
+        },
+        {
+          "args": "16",
+          "function": "handle apart, the handles",
+          "result": "4",
+          "section": "handle"
+        },
+        {
+          "args": "8 to 4",
+          "function": "resize",
+          "result": "0",
+          "section": "resize"
+        },
+        {
+          "args": "8 to 4, its size",
+          "function": "resize",
+          "result": "4",
+          "section": "resize"
+        },
+        {
+          "args": "4 to 6",
+          "function": "resize",
+          "result": "0",
+          "section": "resize"
+        },
+        {
+          "args": "4 to 6, its size",
+          "function": "resize",
+          "result": "6",
+          "section": "resize"
+        },
+        {
+          "args": "the first 4 bytes, kept",
+          "function": "resize",
+          "result": "61626364",
+          "section": "resize"
+        },
+        {
+          "args": "locked, a chunk after it, 6 to 200",
+          "function": "resize",
+          "result": "257",
+          "section": "resize"
+        },
+        {
+          "args": "locked, a chunk after it, its size",
+          "function": "resize",
+          "result": "6",
+          "section": "resize"
+        },
+        {
+          "args": "locked, shrunk to 2",
+          "function": "resize",
+          "result": "0",
+          "section": "resize"
+        },
+        {
+          "args": "locked, shrunk, its size",
+          "function": "resize",
+          "result": "2",
+          "section": "resize"
+        },
+        {
+          "args": "locked, shrunk, the same pointer",
+          "function": "resize",
+          "result": "1",
+          "section": "resize"
+        },
+        {
+          "args": "unlocked, a chunk after it, 2 to 200",
+          "function": "resize",
+          "result": "0",
+          "section": "resize"
+        },
+        {
+          "args": "unlocked, its size",
+          "function": "resize",
+          "result": "200",
+          "section": "resize"
+        },
+        {
+          "args": "moved or not, the first 2 bytes",
+          "function": "resize",
+          "result": "6162",
+          "section": "resize"
+        },
+        {
+          "args": "a pointer, a chunk after it, 8 to 200",
+          "function": "resize",
+          "result": "257",
+          "section": "resize"
+        },
+        {
+          "args": "a pointer, 8 to 4",
+          "function": "resize",
+          "result": "0",
+          "section": "resize"
+        },
+        {
+          "args": "a pointer, its size",
+          "function": "resize",
+          "result": "4",
+          "section": "resize"
+        },
+        {
+          "args": "heaps on card 0",
+          "function": "heap",
+          "result": "3",
+          "section": "heap"
+        },
+        {
+          "args": "cards",
+          "function": "heap",
+          "result": "1",
+          "section": "heap"
+        },
+        {
+          "args": "heap 0 is dynamic",
+          "function": "heap",
+          "result": "1",
+          "section": "heap"
+        },
+        {
+          "args": "heap 1 is dynamic",
+          "function": "heap",
+          "result": "0",
+          "section": "heap"
+        },
+        {
+          "args": "heap 0's size",
+          "function": "heap",
+          "result": "93056",
+          "section": "heap"
+        },
+        {
+          "args": "a pointer of a million bytes is nil",
+          "function": "heap",
+          "result": "1",
+          "section": "heap"
+        },
+        {
+          "args": "a handle of a million bytes is nil",
+          "function": "heap",
+          "result": "1",
+          "section": "heap"
+        },
+        {
+          "args": "move, its answer",
+          "function": "bytes",
+          "result": "0",
+          "section": "bytes"
+        },
+        {
+          "args": "move abcdefgh up 2, 4 bytes",
+          "function": "bytes",
+          "result": "ababcdgh",
+          "section": "bytes"
+        },
+        {
+          "args": "move abcdefgh down 2, 4 bytes",
+          "function": "bytes",
+          "result": "cdefefgh",
+          "section": "bytes"
+        },
+        {
+          "args": "set, its answer",
+          "function": "bytes",
+          "result": "0",
+          "section": "bytes"
+        },
+        {
+          "args": "set 3 bytes to x",
+          "function": "bytes",
+          "result": "xxxfefgh",
+          "section": "bytes"
+        },
+        {
+          "args": "cmp abc, abd",
+          "function": "bytes",
+          "result": "255",
+          "section": "bytes"
+        },
+        {
+          "args": "cmp abd, abc",
+          "function": "bytes",
+          "result": "1",
+          "section": "bytes"
+        },
+        {
+          "args": "cmp abc, abd, 2",
+          "function": "bytes",
+          "result": "0",
+          "section": "bytes"
+        },
+        {
+          "args": "cmp 01, FF",
+          "function": "bytes",
+          "result": "2",
+          "section": "bytes"
+        },
+        {
+          "args": "cmp of nothing",
+          "function": "bytes",
+          "result": "0",
+          "section": "bytes"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

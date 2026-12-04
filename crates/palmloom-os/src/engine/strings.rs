@@ -24,7 +24,7 @@ impl Engine {
         )))
     }
 
-    fn byte(&self, at: u32) -> Result<u8, Stop> {
+    pub(super) fn byte(&self, at: u32) -> Result<u8, Stop> {
         let read = self
             .machine
             .memory

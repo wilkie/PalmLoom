@@ -4,9 +4,9 @@
 //! This is the smallest engine a probe replays on (`ROADMAP.md`, phase 2).
 //! What is not the real thing yet, and says so:
 //!
-//! - **Memory is not the Memory Manager's.** Chunks are handed out one after
-//!   another and never taken back. The heaps as the real ones are laid out
-//!   are phase 3.
+//! - **The heap is not laid out as the real one is** (`memory`): what a
+//!   program can ask of a chunk agrees; what is in the bytes before one
+//!   does not. The program's own code, stack and globals are outside it.
 //! - **One program**, launched once, with the launch code and flags the
 //!   `launch` probe recorded a program being given.
 
@@ -16,13 +16,15 @@ use palmloom_pdb::{Database, Entries, FourCc};
 
 use crate::{collation, traps};
 
+mod memory;
 mod strings;
 
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
-/// Where chunks are handed out from: past the exception vectors and the
-/// low-memory globals, neither of which is laid out yet.
-const FIRST_CHUNK: u32 = 0x0001_0000;
+/// Where the engine's own chunks are handed out from -- the program's code,
+/// its stack, its globals: past the dynamic heap (`memory`). On the
+/// reference the code is in a storage heap and the rest in the dynamic one.
+const FIRST_CHUNK: u32 = 0x0003_0000;
 /// The ROM's place in the 32 bits of an address; the bus sees 24.
 const ROM: u32 = 0x10C0_0000;
 /// The engine's words at `ENGINE_BASE`: where `TRAP #15` arrives, and where
@@ -84,6 +86,7 @@ pub struct Engine {
     pub machine: Machine,
     /// Where the next chunk is handed out from.
     next: u32,
+    heap: memory::Heap,
     /// The running program's resources: type, id, bytes.
     resources: Vec<(FourCc, u16, Vec<u8>)>,
 }
@@ -109,6 +112,7 @@ impl Engine {
             cpu: Cpu::default(),
             machine: Machine::new(RAM, (0..TRAPS + 2).map(|word| 0xA000 | word).collect()),
             next: FIRST_CHUNK,
+            heap: memory::Heap::default(),
             resources,
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
@@ -244,7 +248,29 @@ impl Engine {
             return Err(Stop::Unimplemented { selector, pc: from });
         }
         match selector {
+            0xA007 => self.mem_num_heaps(),
+            0xA00C => self.mem_heap_size(),
+            0xA012 => self.mem_chunk_free(),
             0xA013 => self.mem_ptr_new(),
+            0xA014 => self.mem_ptr_recover_handle(),
+            0xA016 => self.mem_ptr_size(),
+            0xA018 => self.mem_heap_id(false),
+            0xA01C => self.mem_ptr_resize(),
+            0xA01E => self.mem_handle_new(),
+            0xA01F => self.mem_handle_lock_count(),
+            0xA021 => self.mem_handle_lock(),
+            0xA022 => self.mem_handle_unlock(),
+            0xA026 => self.mem_move(),
+            0xA027 => self.mem_set(),
+            0xA02B => self.mem_handle_free(),
+            0xA02D => self.mem_handle_size(),
+            0xA02F => self.mem_heap_id(true),
+            0xA030 => self.mem_handle_data_storage(),
+            0xA033 => self.mem_handle_resize(),
+            0xA035 => self.mem_ptr_unlock(),
+            0xA03A => self.mem_num_cards(),
+            0xA03E => self.mem_heap_dynamic(),
+            0xA2D7 => self.mem_cmp(),
             0xA060 => self.dm_get_1_resource(),
             0xA08F => self.sys_app_startup(),
             0xA0C5 => self.str_copy(),
@@ -428,14 +454,6 @@ impl Engine {
     fn sys_get_trap_address(&mut self) -> Answer {
         let index = self.arg16(0)?.wrapping_sub(traps::SYSTEM_BASE);
         self.cpu.registers.a[0] = self.read32(TRAP_TABLE + u32::from(index) * 4)?;
-        Ok(())
-    }
-
-    /// `MemPtr MemPtrNew(UInt32 size)`.
-    fn mem_ptr_new(&mut self) -> Answer {
-        let size = self.arg32(0)?;
-        let chunk = self.chunk(size)?;
-        self.cpu.registers.a[0] = chunk;
         Ok(())
     }
 

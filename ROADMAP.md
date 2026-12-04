@@ -81,8 +81,9 @@ engine that does it:
 
 ## Phase 3 -- memory and data
 
-`strings` replays, and `collate` with it. `memory`, `features`, `time`,
-`float` and `datamgr` are to. The
+`strings`, `collate` and `memory` replay. `features`, `time`, `float` and
+`datamgr` are to. The heap answers as the reference's does and is not yet
+laid out as it is: what is in a chunk's header is still to measure. The
 heaps are the real layout. A database made by the same calls on the
 reference and on PalmLoom is the same file, but for its dates.
 
