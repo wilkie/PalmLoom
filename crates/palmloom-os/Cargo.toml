@@ -5,5 +5,13 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
+[dependencies]
+macloom-m68k.workspace = true
+palmloom-machine.workspace = true
+palmloom-pdb.workspace = true
+
+[dev-dependencies]
+retroracle.workspace = true
+
 [lints]
 workspace = true

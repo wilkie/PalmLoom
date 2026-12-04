@@ -57,13 +57,20 @@ Built on retroracle, as its first consumer.
 
 ## Phase 1 -- the 68000, held to vectors
 
-The core shared with MacLoom and AmiLoom, passing its vectors in this
-workspace. Nothing new is expected: the DragonBall's core is a 68000's.
+**Done**, by depending on MacLoom's core (`macloom-m68k`) where it is: it
+is held to its vectors there, once. Nothing new was needed: the
+DragonBall's core is a 68000's.
+
+To come: the dependency by revision, not by path, once MacLoom's
+repository has published the core as it is now; and AmiLoom on the same
+crate, which needs the 68020 its own core decodes.
 
 ## Phase 2 -- a probe replays
 
-`rectops`' own binary runs on PalmLoom and every record agrees, or each that
-does not is a named gap. The smallest engine that does it:
+**Done but for two things.** `rectops`' own binary runs on PalmLoom and all
+26 records agree. Not yet: the trap table in guest memory, and gaps and the
+report (every other probe is reported, and gates nothing). The smallest
+engine that does it:
 
 - the launch: `code` 1, the globals from `code` 0 and `data` 0, `PilotMain`;
 - the trap table in guest memory, the stubs and the dispatcher;
@@ -125,7 +132,7 @@ from phase 6 on, decides the order.
 | Decision | Proposal | Why |
 | --- | --- | --- |
 | The reference OS | 3.0 on the Palm III | What the device shipped with, one bit by default, and one driver reaches three other versions |
-| The 68000 core | One crate shared with MacLoom and AmiLoom | A third copy would drift; all three want the same vectors and baseline |
+| The 68000 core | **Decided**: MacLoom's crate, depended on. AmiLoom to follow | A third copy would drift; all three want the same vectors and baseline |
 | How records leave | The UART's register; a block of memory, as MacLoom's, if that disturbs the OS | Nothing of the OS under test is in the way, and it says when a run is done |
 | The oracle's tooling | retroracle, from the first recording | Nothing to convert later |
 | Licence | As WinLoom's: AGPL-3.0-or-later for the code, CC BY-SA for `kb/` | To confirm |

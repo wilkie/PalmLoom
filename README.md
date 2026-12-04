@@ -36,10 +36,11 @@ without compromise.
 
 ## Status
 
-The oracle runs; the engine does not exist. Four probes -- `rectops`, `launch`, `strings` and the survey of the trap
+The oracle runs, and the first probe replays: `rectops`' own binary runs
+on PalmLoom and all 26 of its records agree with the real ROM's. Four probes -- `rectops`, `launch`, `strings` and the survey of the trap
 table, `trapsurv` -- are recorded on a real Palm OS 3.0 ROM under MAME
-(`oracle/recordings`). Nothing of Palm OS
-is implemented.
+(`oracle/recordings`). Ten traps of Palm OS are
+answered, each held to a recording.
 What exists:
 
 - this design, parallel to the other Looms' documents: `ARCHITECTURE.md`,
@@ -54,15 +55,20 @@ What exists:
   `scripts/oracle/check-roms.mjs`, which says which of a person's own ROMs are
   which and what configurations they make possible;
 - the probe harness (`oracle/probes/probe.h`) and the first probe,
-  `rectops`, the counterpart of WinLoom's and MacLoom's. **Built, not yet
-  run**: `retroracle build` makes `rectops.prc` in a pinned container
+  `rectops`, the counterpart of WinLoom's and MacLoom's: `retroracle build` makes `rectops.prc` in a pinned container
   (`oracle/toolchain`), the same bytes each time;
 - the run itself (`oracle/host`): MAME with no window, the device calibrated,
   the probe injected, its records taken from the UART, all by
   `pnpm retroracle record`.
 
-What does not exist: the 68000 core (to be shared with MacLoom and AmiLoom,
-not copied a third time), and the engine: nothing replays a recording yet.
+- the smallest engine (`crates/palmloom-os/src/engine.rs`): a program
+  launched, `TRAP #15` answered, the rectangle traps; and the conformance
+  test that holds it to the recordings and says, for each probe that does
+  not replay yet, the trap it stopped at.
+
+The 68000 is MacLoom's core, not a third copy: this workspace depends on
+`../MacLoom/crates/macloom-m68k`, so **MacLoom's and retroracle's
+repositories must be beside this one to build it**.
 
 Nearly everything this repository says of Palm OS's insides is from its
 documentation, and is marked so. It becomes Measured one probe at a time;

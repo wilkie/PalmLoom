@@ -54,10 +54,30 @@ pub struct Kept {
     pub stub: bool,
 }
 
-/// The traps kept: `MacLoom`'s `KEPT`, `WinLoom`'s `kept.rs`. To be held to
-/// the survey of the real ROM's trap table, so that none is kept that the
-/// reference lacks.
-pub const KEPT: &[Kept] = &[];
+const fn kept_trap(selector: u16, name: &'static str, argument_bytes: u16) -> Kept {
+    Kept {
+        selector,
+        name,
+        argument_bytes,
+        stub: false,
+    }
+}
+
+/// The traps kept: `MacLoom`'s `KEPT`, `WinLoom`'s `kept.rs`, in order of
+/// selector. Held to the survey of the real ROM's trap table
+/// (`tests/conformance.rs`), so that none is kept that the reference lacks.
+pub const KEPT: &[Kept] = &[
+    kept_trap(0xA013, "MemPtrNew", 4),
+    kept_trap(0xA060, "DmGet1Resource", 6),
+    kept_trap(0xA08F, "SysAppStartup", 12),
+    kept_trap(0xA090, "SysAppExit", 12),
+    kept_trap(0xA1C4, "RctSetRectangle", 12),
+    kept_trap(0xA1C5, "RctCopyRectangle", 8),
+    kept_trap(0xA1C6, "RctInsetRectangle", 6),
+    kept_trap(0xA1C7, "RctOffsetRectangle", 8),
+    kept_trap(0xA1C8, "RctPtInRectangle", 8),
+    kept_trap(0xA1C9, "RctGetIntersection", 12),
+];
 
 /// The kept trap for a selector.
 pub fn kept(selector: u16) -> Option<&'static Kept> {
@@ -86,10 +106,11 @@ mod tests {
                 .all(|pair| pair[0].selector < pair[1].selector)
         );
         assert!(KEPT.iter().all(|trap| decode(trap.selector).is_some()));
+        assert_eq!(kept(0xA1C4).map(|trap| trap.name), Some("RctSetRectangle"));
         assert_eq!(
             kept(SYSTEM_BASE),
             None,
-            "nothing is kept before it is measured"
+            "nothing is kept that is not measured"
         );
     }
 }

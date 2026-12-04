@@ -1,0 +1,450 @@
+//! The engine: a program's own code on the 68000, and the system's calls
+//! answered.
+//!
+//! This is the smallest engine a probe replays on (`ROADMAP.md`, phase 2).
+//! What is not the real thing yet, and says so:
+//!
+//! - **Memory is not the Memory Manager's.** Chunks are handed out one after
+//!   another and never taken back. The heaps as the real ones are laid out
+//!   are phase 3.
+//! - **The trap table is not in the guest's memory.** `SysGetTrapAddress`
+//!   has nothing to answer with.
+//! - **One program**, launched once, with the launch code and flags the
+//!   `launch` probe recorded a program being given.
+
+use macloom_m68k::{Cpu, Exit, Registers};
+use palmloom_machine::{ADDRESS_MASK, Machine};
+use palmloom_pdb::{Database, Entries, FourCc};
+
+use crate::traps;
+
+/// A Palm III's RAM, as the reference configuration has it.
+const RAM: usize = 2 << 20;
+/// Where chunks are handed out from: past the exception vectors and the
+/// low-memory globals, neither of which is laid out yet.
+const FIRST_CHUNK: u32 = 0x0001_0000;
+/// The ROM's place in the 32 bits of an address; the bus sees 24.
+const ROM: u32 = 0x10C0_0000;
+/// The engine's words at `ENGINE_BASE`: where `TRAP #15` arrives, and where
+/// a program returns to when `PilotMain`'s caller does.
+const WORDS: [u16; 2] = [0xA000, 0xA001];
+const TRAP_ENTRY: u32 = ROM;
+const RETURNED: u32 = ROM + 2;
+/// `TRAP #15`'s vector.
+const VECTOR_TRAP_15: u32 = 47 * 4;
+
+/// What `PilotMain` is given: a normal launch, no parameter block, and the
+/// flags of a new stack, new globals, a UI application, its data relocated
+/// [measured: case:launch#PilotMain].
+const LAUNCH_FLAGS: u16 = 0x008E;
+/// The stack a program gets where its `pref` 0 does not say.
+const DEFAULT_STACK: u32 = 0x1000;
+
+/// Why a run stopped.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Stop {
+    /// The probe wrote its end marker.
+    Ended,
+    /// The program returned from its entry point.
+    Returned,
+    /// The budget of instructions was spent.
+    Budget,
+    /// A trap that is not kept.
+    Unimplemented { selector: u16, pc: u32 },
+    /// Something the engine does not model, in words.
+    Fault(String),
+}
+
+type Answer = Result<(), Stop>;
+
+#[derive(Debug)]
+pub struct Engine {
+    pub cpu: Cpu,
+    pub machine: Machine,
+    /// Where the next chunk is handed out from.
+    next: u32,
+    /// The running program's resources: type, id, bytes.
+    resources: Vec<(FourCc, u16, Vec<u8>)>,
+}
+
+fn fault<T>(what: impl Into<String>) -> Result<T, Stop> {
+    Err(Stop::Fault(what.into()))
+}
+
+impl Engine {
+    /// Launches a `.prc`: its `code` 1 in memory, its stack, and the
+    /// processor at its first instruction, as the system leaves it.
+    pub fn launch(prc: &[u8]) -> Result<Self, Stop> {
+        let database = Database::parse(prc).or_else(|e| fault(format!("not a database: {e}")))?;
+        let Entries::Resources(found) = &database.entries else {
+            return fault("a database of records, not a program");
+        };
+        let resources: Vec<_> = found
+            .iter()
+            .map(|resource| (resource.kind, resource.id, resource.data.to_vec()))
+            .collect();
+
+        let mut engine = Self {
+            cpu: Cpu::default(),
+            machine: Machine::new(RAM, WORDS.to_vec()),
+            next: FIRST_CHUNK,
+            resources,
+        };
+        engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
+
+        let code = match engine.resource(*b"code", 1) {
+            Some(code) => code.to_vec(),
+            None => return fault("no code 1"),
+        };
+        let entry = engine.chunk(code.len() as u32)?;
+        engine.write(entry, &code)?;
+
+        // `pref` 0: the priority, the stack's size, the heap's least.
+        let stack = match engine.resource(*b"pref", 0) {
+            Some(pref) if pref.len() >= 6 => {
+                u32::from_be_bytes([pref[2], pref[3], pref[4], pref[5]])
+            }
+            _ => DEFAULT_STACK,
+        };
+        let top = engine.chunk(stack)? + stack;
+
+        // Palm OS runs programs in supervisor mode [measured: SR is $2000
+        // inside an application's call of EvtGetEvent, oracle/README.md].
+        engine.cpu.address_mask = ADDRESS_MASK;
+        engine.cpu.line_a_exits = true;
+        engine.cpu.registers.sr = Registers::SUPERVISOR;
+        engine.cpu.registers.set_sp(top - 4);
+        engine.write32(top - 4, RETURNED)?;
+        engine.cpu.registers.pc = entry;
+        Ok(engine)
+    }
+
+    /// Runs until the probe ends, the program returns, something is not
+    /// modelled, or `budget` instructions are spent.
+    pub fn run(&mut self, budget: u64) -> Stop {
+        const SLICE: u64 = 20_000;
+        let until = self.cpu.instructions + budget;
+        while self.cpu.instructions < until {
+            let pc = self.cpu.registers.pc;
+            match self.cpu.run(&mut self.machine, SLICE) {
+                Exit::Budget => {}
+                Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => {
+                    if let Err(stop) = self.trap() {
+                        return stop;
+                    }
+                }
+                Exit::ALine(_) if self.cpu.registers.pc == RETURNED => return Stop::Returned,
+                exit => {
+                    let at = self.cpu.registers.pc;
+                    return Stop::Fault(format!("{exit:?} at {at:08x}, in a run from {pc:08x}"));
+                }
+            }
+            if self.machine.sent.ends_with(b"#end\t\tok\n") {
+                return Stop::Ended;
+            }
+        }
+        Stop::Budget
+    }
+
+    /// Answers a system call. The processor has taken `TRAP #15`'s
+    /// exception: on its stack are the status register and the address of
+    /// the selector, the word after the instruction. The routine is run
+    /// here and the program resumed past the selector, its arguments still
+    /// on its stack, as the ROM's dispatcher and routine would leave it.
+    fn trap(&mut self) -> Answer {
+        let frame = self.cpu.registers.sp();
+        let status = self.read16(frame)?;
+        let at = self.read32(frame + 2)?;
+        let selector = self.read16(at)?;
+        self.cpu.registers.set_sp(frame + 6);
+        self.cpu.registers.sr = status;
+        self.cpu.registers.pc = at + 2;
+
+        if traps::kept(selector).is_none() {
+            return Err(Stop::Unimplemented {
+                selector,
+                pc: at - 2,
+            });
+        }
+        match selector {
+            0xA013 => self.mem_ptr_new(),
+            0xA060 => self.dm_get_1_resource(),
+            0xA08F => self.sys_app_startup(),
+            0xA090 => self.sys_app_exit(),
+            0xA1C4 => self.rct_set_rectangle(),
+            0xA1C5 => self.rct_copy_rectangle(),
+            0xA1C6 => self.rct_inset_rectangle(),
+            0xA1C7 => self.rct_offset_rectangle(),
+            0xA1C8 => self.rct_pt_in_rectangle(),
+            0xA1C9 => self.rct_get_intersection(),
+            _ => fault(format!("{selector:04X} is kept and nothing answers it")),
+        }
+    }
+
+    // --- memory, as the engine reads and writes it -----------------------
+
+    fn read16(&self, address: u32) -> Result<u16, Stop> {
+        let read = self.machine.memory.read16(address & ADDRESS_MASK);
+        read.ok_or_else(|| Stop::Fault(format!("a word read at {address:08x}, which is not RAM")))
+    }
+
+    fn read32(&self, address: u32) -> Result<u32, Stop> {
+        let read = self.machine.memory.read32(address & ADDRESS_MASK);
+        read.ok_or_else(|| Stop::Fault(format!("a long read at {address:08x}, which is not RAM")))
+    }
+
+    fn write(&mut self, address: u32, bytes: &[u8]) -> Answer {
+        let written = self.machine.memory.write(address & ADDRESS_MASK, bytes);
+        written.ok_or_else(|| Stop::Fault(format!("a write at {address:08x}, which is not RAM")))
+    }
+
+    fn write16(&mut self, address: u32, value: u16) -> Answer {
+        self.write(address, &value.to_be_bytes())
+    }
+
+    fn write32(&mut self, address: u32, value: u32) -> Answer {
+        self.write(address, &value.to_be_bytes())
+    }
+
+    /// A chunk of noughts, at an even address. Never taken back.
+    fn chunk(&mut self, size: u32) -> Result<u32, Stop> {
+        let at = self.next;
+        let after = at.checked_add(size.next_multiple_of(2));
+        match after {
+            Some(after) if after as usize <= RAM => {
+                self.next = after;
+                Ok(at)
+            }
+            _ => fault(format!("no room for a chunk of {size} bytes")),
+        }
+    }
+
+    fn resource(&self, kind: [u8; 4], id: u16) -> Option<&[u8]> {
+        let found = self
+            .resources
+            .iter()
+            .find(|(k, i, _)| *k == FourCc(kind) && *i == id);
+        found.map(|(_, _, data)| data.as_slice())
+    }
+
+    // --- arguments: C's convention, on the stack, the first lowest -------
+
+    fn arg16(&self, offset: u32) -> Result<u16, Stop> {
+        self.read16(self.cpu.registers.sp() + offset)
+    }
+
+    fn arg32(&self, offset: u32) -> Result<u32, Stop> {
+        self.read32(self.cpu.registers.sp() + offset)
+    }
+
+    // --- the system ------------------------------------------------------
+
+    /// `Err SysAppStartup(SysAppInfoPtr *appInfoPP, MemPtr *prevGlobalsP,
+    /// MemPtr *globalsPtrP)`: what a program's start-up code calls first.
+    /// It makes the program's globals -- `code` 0 says how many bytes below
+    /// and above A5, `data` 0 holds what they start as -- and points A5 at
+    /// them.
+    fn sys_app_startup(&mut self) -> Answer {
+        let (info_out, previous_out, globals_out) =
+            (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+
+        let Some(sizes) = self.resource(*b"code", 0).filter(|code| code.len() >= 8) else {
+            return fault("no code 0");
+        };
+        let above = u32::from_be_bytes([sizes[0], sizes[1], sizes[2], sizes[3]]);
+        let below = u32::from_be_bytes([sizes[4], sizes[5], sizes[6], sizes[7]]);
+        let globals = self.chunk(below + above)?;
+        let a5 = globals + below;
+        if let Some(data) = self.resource(*b"data", 0).map(<[u8]>::to_vec) {
+            self.unpack_data(&data, a5)?;
+        }
+
+        // The SysAppInfoType a program reads its launch from: the command,
+        // the parameter block, the flags, as the start-up code reads them.
+        let info = self.chunk(64)?;
+        self.write16(info, 0)?;
+        self.write32(info + 2, 0)?;
+        self.write16(info + 6, LAUNCH_FLAGS)?;
+
+        let previous = self.cpu.registers.a[5];
+        self.write32(info_out, info)?;
+        self.write32(previous_out, previous)?;
+        self.write32(globals_out, globals)?;
+        self.cpu.registers.a[5] = a5;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `data` 0: a long (where `code` 1's relocations begin), then three
+    /// runs of packed bytes, each for an offset from A5.
+    fn unpack_data(&mut self, data: &[u8], a5: u32) -> Answer {
+        let mut at = 4;
+        let next = |at: &mut usize| {
+            let byte = data.get(*at).copied();
+            *at += 1;
+            byte.ok_or_else(|| Stop::Fault("data 0 ends inside its packed bytes".into()))
+        };
+        for _ in 0..3 {
+            let mut offset = [0; 4];
+            for byte in &mut offset {
+                *byte = next(&mut at)?;
+            }
+            let mut to = a5.wrapping_add(u32::from_be_bytes(offset));
+            loop {
+                let op = next(&mut at)?;
+                let (count, value) = match op {
+                    0 => break,
+                    0x80..=0xFF => {
+                        for _ in 0..=(op & 0x7F) {
+                            let byte = next(&mut at)?;
+                            self.write(to, &[byte])?;
+                            to += 1;
+                        }
+                        continue;
+                    }
+                    0x40..=0x7F => (u32::from(op & 0x3F) + 1, 0),
+                    0x20..=0x3F => (u32::from(op & 0x1F) + 2, next(&mut at)?),
+                    0x10..=0x1F => (u32::from(op & 0x0F) + 1, 0xFF),
+                    // The four patterns of 1 to 4 are not read out yet.
+                    _ => {
+                        return fault(format!(
+                            "data 0 is packed with {op:#04x}, which is not unpacked yet"
+                        ));
+                    }
+                };
+                for _ in 0..count {
+                    self.write(to, &[value])?;
+                    to += 1;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// `Err SysAppExit(SysAppInfoPtr appInfoP, MemPtr prevGlobalsP, MemPtr
+    /// globalsP)`.
+    fn sys_app_exit(&mut self) -> Answer {
+        self.cpu.registers.a[5] = self.arg32(4)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `MemPtr MemPtrNew(UInt32 size)`.
+    fn mem_ptr_new(&mut self) -> Answer {
+        let size = self.arg32(0)?;
+        let chunk = self.chunk(size)?;
+        self.cpu.registers.a[0] = chunk;
+        Ok(())
+    }
+
+    /// `MemHandle DmGet1Resource(DmResType type, DmResID id)`: only that a
+    /// resource the program has not is not found. One it has would need a
+    /// handle, and there are none yet.
+    fn dm_get_1_resource(&mut self) -> Answer {
+        let kind = self.arg32(0)?.to_be_bytes();
+        let id = self.arg16(4)?;
+        if self.resource(kind, id).is_some() {
+            return fault(format!(
+                "DmGet1Resource of {} {id}, which is there: no handles yet",
+                FourCc(kind)
+            ));
+        }
+        self.cpu.registers.a[0] = 0;
+        Ok(())
+    }
+
+    // --- rectangles: a corner and an extent, four words ------------------
+
+    fn rectangle(&self, at: u32) -> Result<[i16; 4], Stop> {
+        let mut rectangle = [0; 4];
+        for (index, word) in rectangle.iter_mut().enumerate() {
+            *word = self.read16(at + index as u32 * 2)? as i16;
+        }
+        Ok(rectangle)
+    }
+
+    fn set_rectangle(&mut self, at: u32, rectangle: [i16; 4]) -> Answer {
+        for (index, word) in rectangle.iter().enumerate() {
+            self.write16(at + index as u32 * 2, *word as u16)?;
+        }
+        Ok(())
+    }
+
+    /// `void RctSetRectangle(RectangleType *rP, Coord left, Coord top,
+    /// Coord width, Coord height)`.
+    fn rct_set_rectangle(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let rectangle = [
+            self.arg16(4)?,
+            self.arg16(6)?,
+            self.arg16(8)?,
+            self.arg16(10)?,
+        ];
+        self.set_rectangle(at, rectangle.map(|word| word as i16))
+    }
+
+    /// `void RctCopyRectangle(const RectangleType *srcRectP, RectangleType
+    /// *dstRectP)`.
+    fn rct_copy_rectangle(&mut self) -> Answer {
+        let rectangle = self.rectangle(self.arg32(0)?)?;
+        self.set_rectangle(self.arg32(4)?, rectangle)
+    }
+
+    /// `void RctInsetRectangle(RectangleType *rP, Coord insetAmt)`. An
+    /// inset past nothing leaves an extent below nought
+    /// [measured: case:rectops#inset/past nothing].
+    fn rct_inset_rectangle(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let by = self.arg16(4)? as i16;
+        let [x, y, width, height] = self.rectangle(at)?;
+        let twice = by.wrapping_mul(2);
+        let inset = [
+            x.wrapping_add(by),
+            y.wrapping_add(by),
+            width.wrapping_sub(twice),
+            height.wrapping_sub(twice),
+        ];
+        self.set_rectangle(at, inset)
+    }
+
+    /// `void RctOffsetRectangle(RectangleType *rP, Coord deltaX, Coord
+    /// deltaY)`. It wraps [measured: case:rectops#offset/past 32767].
+    fn rct_offset_rectangle(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let (dx, dy) = (self.arg16(4)? as i16, self.arg16(6)? as i16);
+        let [x, y, width, height] = self.rectangle(at)?;
+        self.set_rectangle(at, [x.wrapping_add(dx), y.wrapping_add(dy), width, height])
+    }
+
+    /// `Boolean RctPtInRectangle(Coord x, Coord y, const RectangleType
+    /// *rP)`: the right and bottom edges are outside
+    /// [measured: case:rectops#ptin/right edge].
+    fn rct_pt_in_rectangle(&mut self) -> Answer {
+        let (x, y) = (
+            i32::from(self.arg16(0)? as i16),
+            i32::from(self.arg16(2)? as i16),
+        );
+        let [left, top, width, height] = self.rectangle(self.arg32(4)?)?.map(i32::from);
+        let inside = x >= left && x < left + width && y >= top && y < top + height;
+        self.cpu.registers.d[0] = u32::from(inside);
+        Ok(())
+    }
+
+    /// `void RctGetIntersection(const RectangleType *r1P, const
+    /// RectangleType *r2P, RectangleType *r3P)`. Rectangles that do not
+    /// overlap, or only touch, give all noughts
+    /// [measured: case:rectops#sect/touching].
+    fn rct_get_intersection(&mut self) -> Answer {
+        let a = self.rectangle(self.arg32(0)?)?.map(i32::from);
+        let b = self.rectangle(self.arg32(4)?)?.map(i32::from);
+        let (left, top) = (a[0].max(b[0]), a[1].max(b[1]));
+        let right = (a[0] + a[2]).min(b[0] + b[2]);
+        let bottom = (a[1] + a[3]).min(b[1] + b[3]);
+        let meet = if right > left && bottom > top {
+            [left, top, right - left, bottom - top].map(|word| word as i16)
+        } else {
+            [0; 4]
+        };
+        self.set_rectangle(self.arg32(8)?, meet)
+    }
+}

@@ -44,7 +44,7 @@ The crates, each the counterpart of MacLoom's:
 
 | Crate | What it holds | MacLoom's |
 | --- | --- | --- |
-| `palmloom-m68k` | The 68000 core | `macloom-m68k` |
+| `macloom-m68k` | The 68000 core: MacLoom's own crate, depended on | the same crate |
 | `palmloom-machine` | Memory; the heaps; low-memory globals; the DragonBall registers kept; the clock | `macloom-machine` |
 | `palmloom-pdb` | `.prc` and `.pdb` read and written; ROM images read | `macloom-rsrc`, `macloom-hfs` |
 | `palmloom-raster` | The pixels: windows, bitmaps, patterns, bitmap fonts | `macloom-quickdraw` |
@@ -53,9 +53,12 @@ The crates, each the counterpart of MacLoom's:
 | `palmloom-native` | The engine in a window of the host's | `macloom-native` |
 
 `palmloom-pdb`, `palmloom-machine` and `palmloom-os` exist, each only begun.
-The core is not here: MacLoom's and AmiLoom's each pass all 317,500 of
-SingleStepTests' vectors, and a third copy would drift from both. It is to be
-one crate the three share (`ROADMAP.md`, "Open decisions").
+The core is not here: it is MacLoom's, which passes all 317,500 of
+SingleStepTests' vectors there, and a third copy would drift. This
+workspace depends on it by path, MacLoom's repository beside this one.
+Its `Bus` is `palmloom-machine`'s `Machine`; `TRAP #15` is taken as the
+part takes it, through its vector to a word of the engine's own, where the
+core stops (`Exit::ALine`) and `palmloom-os` answers.
 
 ## Taking control
 

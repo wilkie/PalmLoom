@@ -74,9 +74,73 @@ impl Memory {
     }
 }
 
+/// The address lines a `DragonBall` has: what the core masks an address to
+/// before it asks. The ROM's `0x10C00000` is `0xC00000` on the bus, and the
+/// registers' `0xFFFFF000` are `0xFFF000`.
+pub const ADDRESS_MASK: u32 = 0x00FF_FFFF;
+
+/// The UART's transmit register, UTX: its low byte is the character sent.
+/// A probe writes its records here (`oracle/README.md`, "Records through
+/// the UART").
+pub const UTX_DATA: u32 = 0xFF_F907;
+
+/// Where the engine's own few words of code are, as the ROM's are on the
+/// bus: what the processor is sent to when only the engine can answer.
+pub const ENGINE_BASE: u32 = 0xC0_0000;
+
+/// What the processor's bus reaches: RAM, the engine's own words where the
+/// ROM would be, and the one register kept. Anything else is the host's to
+/// answer, and nothing answers it yet, so the run stops there.
+#[derive(Debug, Clone)]
+pub struct Machine {
+    pub memory: Memory,
+    /// The words at `ENGINE_BASE`.
+    pub engine: Vec<u16>,
+    /// Every byte written to the UART, in order.
+    pub sent: Vec<u8>,
+}
+
+impl Machine {
+    pub fn new(ram: usize, engine: Vec<u16>) -> Self {
+        Self {
+            memory: Memory::new(ram),
+            engine,
+            sent: Vec::new(),
+        }
+    }
+}
+
+impl macloom_m68k::Bus for Machine {
+    fn read_byte(&mut self, address: u32) -> Result<u8, macloom_m68k::Host> {
+        if let Some(byte) = self.memory.read8(address) {
+            return Ok(byte);
+        }
+        let word = address.checked_sub(ENGINE_BASE).and_then(|offset| {
+            self.engine
+                .get(offset as usize / 2)
+                .map(|word| (offset, word))
+        });
+        match word {
+            Some((offset, word)) => Ok(word.to_be_bytes()[offset as usize % 2]),
+            None => Err(macloom_m68k::Host(address)),
+        }
+    }
+
+    fn write_byte(&mut self, address: u32, value: u8) -> Result<(), macloom_m68k::Host> {
+        if address == UTX_DATA {
+            self.sent.push(value);
+            return Ok(());
+        }
+        self.memory
+            .write8(address, value)
+            .ok_or(macloom_m68k::Host(address))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use macloom_m68k::Bus;
 
     #[test]
     fn the_high_byte_comes_first() {
@@ -97,5 +161,24 @@ mod tests {
         assert_eq!(memory.write16(7, 1), None);
         assert_eq!(memory.read8(7), Some(0), "a refused write changes nothing");
         assert_eq!(memory.bytes(u32::MAX, usize::MAX), None);
+    }
+
+    #[test]
+    fn what_the_bus_reaches() {
+        let mut machine = Machine::new(0x1000, vec![0xA000, 0xA001]);
+        machine.write_word(0x10, 0x1234).unwrap();
+        assert_eq!(machine.read_word(0x10), Ok(0x1234));
+        assert_eq!(machine.read_word(ENGINE_BASE + 2), Ok(0xA001));
+        assert_eq!(machine.read_byte(ENGINE_BASE + 1), Ok(0x00));
+
+        machine.write_byte(UTX_DATA, b'a').unwrap();
+        machine.write_byte(UTX_DATA, b'\n').unwrap();
+        assert_eq!(machine.sent, b"a\n");
+
+        // Past RAM, past the engine's words, and the ROM's words written:
+        // each is the host's to answer.
+        assert_eq!(machine.read_byte(0x1000), Err(macloom_m68k::Host(0x1000)));
+        assert!(machine.read_word(ENGINE_BASE + 4).is_err());
+        assert!(machine.write_byte(ENGINE_BASE, 0).is_err());
     }
 }

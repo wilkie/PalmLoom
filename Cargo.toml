@@ -13,6 +13,12 @@ license = "AGPL-3.0-or-later"
 palmloom-machine = { path = "crates/palmloom-machine" }
 palmloom-os = { path = "crates/palmloom-os" }
 palmloom-pdb = { path = "crates/palmloom-pdb" }
+# The 68000 is MacLoom's: one core, held to one set of vectors, there
+# (ROADMAP.md, phase 1). By path while MacLoom's repository is beside this
+# one and ahead of what it has published; by revision once it is not.
+macloom-m68k = { path = "../MacLoom/crates/macloom-m68k" }
+# The oracle's tooling, as the conformance test uses it.
+retroracle = { path = "../retroracle/crates/retroracle" }
 
 [workspace.lints.rust]
 unsafe_code = "warn"

@@ -1,9 +1,14 @@
-//! Palm OS itself: the trap dispatcher and, to come, every manager.
+//! Palm OS itself: the launch, the trap dispatcher and, a manager at a time,
+//! what each trap answers.
 //!
-//! A Palm program calls the system with `TRAP #15` and a selector word; the
-//! core stops there and the call is answered here, in Rust
-//! (`ARCHITECTURE.md`, "Taking control"). For now this holds only how a
-//! selector decodes and the table of traps kept, which is empty: nothing is
-//! answered until a probe has recorded what the real ROM answers.
+//! A Palm program calls the system with `TRAP #15` and a selector word. The
+//! processor takes that exception as the part does, through vector 47, to
+//! one word of the engine's own; the core stops there and the call is
+//! answered here, in Rust (`ARCHITECTURE.md`, "Taking control").
+//!
+//! Nothing is answered that a probe has not recorded the real ROM answering:
+//! `traps::KEPT` is every trap kept, and each is held to a recording by the
+//! conformance test (`tests/conformance.rs`).
 
+pub mod engine;
 pub mod traps;
