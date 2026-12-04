@@ -169,6 +169,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA2E9, "SysTicksPerSecond", 0),
     kept_trap(0xA2ED, "StrNCompare", 12),
     kept_trap(0xA2EE, "StrNCaselessCompare", 12),
+    kept_trap(0xA305, "FlpDispatch", 0),
+    kept_trap(0xA306, "FlpEmDispatch", 0),
 ];
 
 /// The kept trap for a selector.

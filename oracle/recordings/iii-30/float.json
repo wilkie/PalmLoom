@@ -1,0 +1,1234 @@
+{
+  "case": "float",
+  "caseHash": "sha256:fac9e85e11284babfb537dde509e797603089f404e2f1bb61a81643d6590bbdf",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "version",
+          "result": "02008000",
+          "section": "version"
+        },
+        {
+          "args": "0",
+          "function": "ftoa",
+          "result": "0 0",
+          "section": "ftoa"
+        },
+        {
+          "args": "-0",
+          "function": "ftoa",
+          "result": "0 0",
+          "section": "ftoa"
+        },
+        {
+          "args": "1",
+          "function": "ftoa",
+          "result": "0 1.0000000e00",
+          "section": "ftoa"
+        },
+        {
+          "args": "-2",
+          "function": "ftoa",
+          "result": "0 -2.0000000e00",
+          "section": "ftoa"
+        },
+        {
+          "args": "0.1",
+          "function": "ftoa",
+          "result": "0 1.0000000e-01",
+          "section": "ftoa"
+        },
+        {
+          "args": "1/3",
+          "function": "ftoa",
+          "result": "0 3.3333333e-01",
+          "section": "ftoa"
+        },
+        {
+          "args": "1e10",
+          "function": "ftoa",
+          "result": "0 1.0000000e10",
+          "section": "ftoa"
+        },
+        {
+          "args": "123456789",
+          "function": "ftoa",
+          "result": "0 1.2345679e08",
+          "section": "ftoa"
+        },
+        {
+          "args": "1e-5",
+          "function": "ftoa",
+          "result": "0 1.0000000e-05",
+          "section": "ftoa"
+        },
+        {
+          "args": "2^31",
+          "function": "ftoa",
+          "result": "0 2.1474836e09",
+          "section": "ftoa"
+        },
+        {
+          "args": "largest",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "smallest normal",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "smallest",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "infinity",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "-infinity",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "NaN",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "0.5",
+          "function": "ftoa",
+          "result": "0 5.0000000e-01",
+          "section": "ftoa"
+        },
+        {
+          "args": "9.9999999",
+          "function": "ftoa",
+          "result": "0 9.9999999e00",
+          "section": "ftoa"
+        },
+        {
+          "args": "9.99999995",
+          "function": "ftoa",
+          "result": "0 9.9999999e00",
+          "section": "ftoa"
+        },
+        {
+          "args": "9.999999949",
+          "function": "ftoa",
+          "result": "0 1.4100654e00",
+          "section": "ftoa"
+        },
+        {
+          "args": "1e99",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "9.9999999e99",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "1e100, by ten",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "1e-99",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "1e-100, by a tenth",
+          "function": "ftoa",
+          "result": "1665 ###############################################################",
+          "section": "ftoa"
+        },
+        {
+          "args": "-1e-5",
+          "function": "ftoa",
+          "result": "0 -1.0000000e-05",
+          "section": "ftoa"
+        },
+        {
+          "args": "0",
+          "function": "atof",
+          "result": "00000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1.5",
+          "function": "atof",
+          "result": "3FF80000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "-2.25",
+          "function": "atof",
+          "result": "C0020000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "0.1",
+          "function": "atof",
+          "result": "3FB99999 9999999A",
+          "section": "atof"
+        },
+        {
+          "args": "3.14159",
+          "function": "atof",
+          "result": "400921F9 F01B866F",
+          "section": "atof"
+        },
+        {
+          "args": "1e10",
+          "function": "atof",
+          "result": "4202A05F 20000000",
+          "section": "atof"
+        },
+        {
+          "args": "1.5e-3",
+          "function": "atof",
+          "result": "3F589374 BC6A7EFA",
+          "section": "atof"
+        },
+        {
+          "args": "1E2",
+          "function": "atof",
+          "result": "3FF00000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "+7",
+          "function": "atof",
+          "result": "00000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": " 7",
+          "function": "atof",
+          "result": "00000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "7abc",
+          "function": "atof",
+          "result": "401C0000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "abc",
+          "function": "atof",
+          "result": "00000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "empty",
+          "function": "atof",
+          "result": "00000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": ".5",
+          "function": "atof",
+          "result": "3FE00000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "5.",
+          "function": "atof",
+          "result": "40140000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1e400",
+          "function": "atof",
+          "result": "483D6329 F1C35CA5",
+          "section": "atof"
+        },
+        {
+          "args": "1e-400",
+          "function": "atof",
+          "result": "37A16C26 2777579C",
+          "section": "atof"
+        },
+        {
+          "args": "123456789012345678",
+          "function": "atof",
+          "result": "41E4C61E 69C00000",
+          "section": "atof"
+        },
+        {
+          "args": "0.30000000000000004",
+          "function": "atof",
+          "result": "3E4C8E9A 6CF5EFE5",
+          "section": "atof"
+        },
+        {
+          "args": "1e+5",
+          "function": "atof",
+          "result": "3FF00000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1e5x",
+          "function": "atof",
+          "result": "40F86A00 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1e",
+          "function": "atof",
+          "result": "3FF00000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "-",
+          "function": "atof",
+          "result": "80000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "--1",
+          "function": "atof",
+          "result": "80000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1.2.3",
+          "function": "atof",
+          "result": "40289999 9999999A",
+          "section": "atof"
+        },
+        {
+          "args": "4294967296",
+          "function": "atof",
+          "result": "00000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "-0",
+          "function": "atof",
+          "result": "80000000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1e-5",
+          "function": "atof",
+          "result": "3EE4F8B5 88E368F1",
+          "section": "atof"
+        },
+        {
+          "args": "12.5e1",
+          "function": "atof",
+          "result": "405F4000 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1e09",
+          "function": "atof",
+          "result": "41CDCD65 00000000",
+          "section": "atof"
+        },
+        {
+          "args": "1e123",
+          "function": "atof",
+          "result": "426D1A94 A2000000",
+          "section": "atof"
+        },
+        {
+          "args": "0",
+          "function": "base10",
+          "result": "0 0 1 0",
+          "section": "base10"
+        },
+        {
+          "args": "1",
+          "function": "base10",
+          "result": "0 10000000 -7 0",
+          "section": "base10"
+        },
+        {
+          "args": "-2",
+          "function": "base10",
+          "result": "0 20000000 -7 1",
+          "section": "base10"
+        },
+        {
+          "args": "0.1",
+          "function": "base10",
+          "result": "0 10000000 -8 0",
+          "section": "base10"
+        },
+        {
+          "args": "1/3",
+          "function": "base10",
+          "result": "0 33333333 -8 0",
+          "section": "base10"
+        },
+        {
+          "args": "1e10",
+          "function": "base10",
+          "result": "0 10000000 3 0",
+          "section": "base10"
+        },
+        {
+          "args": "123456789",
+          "function": "base10",
+          "result": "0 12345679 1 0",
+          "section": "base10"
+        },
+        {
+          "args": "-0",
+          "function": "base10",
+          "result": "0 0 1 0",
+          "section": "base10"
+        },
+        {
+          "args": "1e99",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "1e100",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "1e-99",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "1e-100",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "largest",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "smallest",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "infinity",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "NaN",
+          "function": "base10",
+          "result": "1665 -1 21845 21845",
+          "section": "base10"
+        },
+        {
+          "args": "up",
+          "function": "bound, by twos",
+          "result": "328 329",
+          "section": "bound"
+        },
+        {
+          "args": "down",
+          "function": "bound, by twos",
+          "result": "-302 -303",
+          "section": "bound"
+        },
+        {
+          "args": "up",
+          "function": "bound, by tens",
+          "result": "98 99",
+          "section": "bound"
+        },
+        {
+          "args": "down",
+          "function": "bound, by tens",
+          "result": "-91 -92",
+          "section": "bound"
+        },
+        {
+          "args": "add 0.1, 0.2, 48",
+          "function": "corrected",
+          "result": "3FD33333 33333334",
+          "section": "corrected"
+        },
+        {
+          "args": "add 1, -1+2^-52, 48",
+          "function": "corrected",
+          "result": "00000000 00000000",
+          "section": "corrected"
+        },
+        {
+          "args": "add 1, -1+2^-52, 30",
+          "function": "corrected",
+          "result": "00000000 00000000",
+          "section": "corrected"
+        },
+        {
+          "args": "sub 1, 1-2^-52, 48",
+          "function": "corrected",
+          "result": "00000000 00000000",
+          "section": "corrected"
+        },
+        {
+          "args": "sub 1, 1-2^-52, 60",
+          "function": "corrected",
+          "result": "3CA00000 00000000",
+          "section": "corrected"
+        },
+        {
+          "args": "sub 3, 1, 48",
+          "function": "corrected",
+          "result": "40000000 00000000",
+          "section": "corrected"
+        },
+        {
+          "args": "add 0.1, 0.2",
+          "function": "d",
+          "result": "3FD33333 33333334",
+          "section": "d"
+        },
+        {
+          "args": "add 1, 2^-53",
+          "function": "d",
+          "result": "3FF00000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "add 1, 2^-53+",
+          "function": "d",
+          "result": "3FF00000 00000001",
+          "section": "d"
+        },
+        {
+          "args": "add 1+2^-52, 2^-53",
+          "function": "d",
+          "result": "3FF00000 00000002",
+          "section": "d"
+        },
+        {
+          "args": "add 0, -0",
+          "function": "d",
+          "result": "00000000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "add -0, -0",
+          "function": "d",
+          "result": "80000000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "sub 1, 1",
+          "function": "d",
+          "result": "00000000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "add inf, -inf",
+          "function": "d",
+          "result": "7FFFFFFF FFFFFFFF",
+          "section": "d"
+        },
+        {
+          "args": "add largest, largest",
+          "function": "d",
+          "result": "7FF00000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "add NaN, 1",
+          "function": "d",
+          "result": "7FF80000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "mul 0.1, 3",
+          "function": "d",
+          "result": "3FD33333 33333334",
+          "section": "d"
+        },
+        {
+          "args": "mul smallest normal, 0.5",
+          "function": "d",
+          "result": "00080000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "mul smallest, 0.5",
+          "function": "d",
+          "result": "00000000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "mul inf, 0",
+          "function": "d",
+          "result": "7FFFFFFF FFFFFFFF",
+          "section": "d"
+        },
+        {
+          "args": "mul -1, 0",
+          "function": "d",
+          "result": "80000000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "div 1, 3",
+          "function": "d",
+          "result": "3FD55555 55555555",
+          "section": "d"
+        },
+        {
+          "args": "div 1, 0",
+          "function": "d",
+          "result": "7FF00000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "div -1, 0",
+          "function": "d",
+          "result": "FFF00000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "div 0, 0",
+          "function": "d",
+          "result": "7FFFFFFF FFFFFFFF",
+          "section": "d"
+        },
+        {
+          "args": "div 1, -0",
+          "function": "d",
+          "result": "FFF00000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "div 2, 3",
+          "function": "d",
+          "result": "3FE55555 55555555",
+          "section": "d"
+        },
+        {
+          "args": "div smallest normal, 2^52",
+          "function": "d",
+          "result": "00000000 00000001",
+          "section": "d"
+        },
+        {
+          "args": "neg 0",
+          "function": "d",
+          "result": "80000000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "neg NaN",
+          "function": "d",
+          "result": "FFF80000 00000000",
+          "section": "d"
+        },
+        {
+          "args": "add a signalling NaN, 1",
+          "function": "d",
+          "result": "7FF80000 00000001",
+          "section": "d"
+        },
+        {
+          "args": "add a NaN with a payload, 1",
+          "function": "d",
+          "result": "FFF81234 0000162E",
+          "section": "d"
+        },
+        {
+          "args": "add 0.1, 0.1",
+          "function": "f",
+          "result": "3E4CCCCD",
+          "section": "f"
+        },
+        {
+          "args": "mul 0.1, 3",
+          "function": "f",
+          "result": "3E99999A",
+          "section": "f"
+        },
+        {
+          "args": "div 1, 3",
+          "function": "f",
+          "result": "3EAAAAAB",
+          "section": "f"
+        },
+        {
+          "args": "sub 1, 1",
+          "function": "f",
+          "result": "00000000",
+          "section": "f"
+        },
+        {
+          "args": "div 1, 0",
+          "function": "f",
+          "result": "7F800000",
+          "section": "f"
+        },
+        {
+          "args": "div 0, 0",
+          "function": "f",
+          "result": "7FFFFFFF",
+          "section": "f"
+        },
+        {
+          "args": "neg 1",
+          "function": "f",
+          "result": "BF800000",
+          "section": "f"
+        },
+        {
+          "args": "itod -7",
+          "function": "convert",
+          "result": "C01C0000 00000000",
+          "section": "convert"
+        },
+        {
+          "args": "itod smallest",
+          "function": "convert",
+          "result": "C1E00000 00000000",
+          "section": "convert"
+        },
+        {
+          "args": "utod largest",
+          "function": "convert",
+          "result": "41EFFFFF FFE00000",
+          "section": "convert"
+        },
+        {
+          "args": "dtoi 2.5",
+          "function": "convert",
+          "result": "2",
+          "section": "convert"
+        },
+        {
+          "args": "dtoi -2.5",
+          "function": "convert",
+          "result": "-2",
+          "section": "convert"
+        },
+        {
+          "args": "dtoi 0.9999",
+          "function": "convert",
+          "result": "0",
+          "section": "convert"
+        },
+        {
+          "args": "dtoi 1e10",
+          "function": "convert",
+          "result": "2147483647",
+          "section": "convert"
+        },
+        {
+          "args": "dtoi -1e10",
+          "function": "convert",
+          "result": "-2147483648",
+          "section": "convert"
+        },
+        {
+          "args": "dtoi NaN",
+          "function": "convert",
+          "result": "-2147483648",
+          "section": "convert"
+        },
+        {
+          "args": "dtoi inf",
+          "function": "convert",
+          "result": "2147483647",
+          "section": "convert"
+        },
+        {
+          "args": "dtou 3e9",
+          "function": "convert",
+          "result": "-1294967296",
+          "section": "convert"
+        },
+        {
+          "args": "dtou -1",
+          "function": "convert",
+          "result": "0",
+          "section": "convert"
+        },
+        {
+          "args": "dtou 1e10",
+          "function": "convert",
+          "result": "-1",
+          "section": "convert"
+        },
+        {
+          "args": "dtof 0.1",
+          "function": "convert",
+          "result": "3DCCCCCD",
+          "section": "convert"
+        },
+        {
+          "args": "dtof 1e10",
+          "function": "convert",
+          "result": "501502F9",
+          "section": "convert"
+        },
+        {
+          "args": "dtof largest",
+          "function": "convert",
+          "result": "7F800000",
+          "section": "convert"
+        },
+        {
+          "args": "dtof smallest",
+          "function": "convert",
+          "result": "00000000",
+          "section": "convert"
+        },
+        {
+          "args": "dtof NaN",
+          "function": "convert",
+          "result": "7FC00000",
+          "section": "convert"
+        },
+        {
+          "args": "dtof 1+2^-24",
+          "function": "convert",
+          "result": "3F800000",
+          "section": "convert"
+        },
+        {
+          "args": "dtof 1+2^-24+",
+          "function": "convert",
+          "result": "3F800001",
+          "section": "convert"
+        },
+        {
+          "args": "ftod 0.1",
+          "function": "convert",
+          "result": "3FB99999 A0000000",
+          "section": "convert"
+        },
+        {
+          "args": "ftod NaN",
+          "function": "convert",
+          "result": "7FF80000 00000000",
+          "section": "convert"
+        },
+        {
+          "args": "itof 16777217",
+          "function": "convert",
+          "result": "4B800000",
+          "section": "convert"
+        },
+        {
+          "args": "utof largest",
+          "function": "convert",
+          "result": "4F800000",
+          "section": "convert"
+        },
+        {
+          "args": "ftoi -1.5",
+          "function": "convert",
+          "result": "-1",
+          "section": "convert"
+        },
+        {
+          "args": "ftou 1e10",
+          "function": "convert",
+          "result": "-1",
+          "section": "convert"
+        },
+        {
+          "args": "cmp 1, 2",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "cmp 2, 1",
+          "function": "compare",
+          "result": "2",
+          "section": "compare"
+        },
+        {
+          "args": "cmp 1, 1",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "cmp 0, -0",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "cmp NaN, 1",
+          "function": "compare",
+          "result": "3",
+          "section": "compare"
+        },
+        {
+          "args": "cmp NaN, NaN",
+          "function": "compare",
+          "result": "3",
+          "section": "compare"
+        },
+        {
+          "args": "cmpe NaN, 1",
+          "function": "compare",
+          "result": "3",
+          "section": "compare"
+        },
+        {
+          "args": "feq 1, 1",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "feq NaN, NaN",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "fne NaN, NaN",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "flt 1, 2",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "flt NaN, 2",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "fle 2, 2",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "fgt 2, 1",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "fge 1, 2",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "fun NaN, 1",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "fun 1, 1",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "for NaN, 1",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "for 1, 1",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "f cmp 1, 3",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "f cmp NaN, 1",
+          "function": "compare",
+          "result": "3",
+          "section": "compare"
+        },
+        {
+          "args": "f flt 1, 3",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "fpscr at launch",
+          "function": "round",
+          "result": "0000F800",
+          "section": "round"
+        },
+        {
+          "args": "to nearest",
+          "function": "round",
+          "result": "0",
+          "section": "round"
+        },
+        {
+          "args": "nearest, div 2, 3",
+          "function": "round",
+          "result": "3FE55555 55555555",
+          "section": "round"
+        },
+        {
+          "args": "toward zero",
+          "function": "round",
+          "result": "16",
+          "section": "round"
+        },
+        {
+          "args": "toward zero, div 2, 3",
+          "function": "round",
+          "result": "3FE55555 55555555",
+          "section": "round"
+        },
+        {
+          "args": "toward zero, div -2, 3",
+          "function": "round",
+          "result": "BFE55555 55555555",
+          "section": "round"
+        },
+        {
+          "args": "toward zero, add largest, largest",
+          "function": "round",
+          "result": "7FEFFFFF FFFFFFFF",
+          "section": "round"
+        },
+        {
+          "args": "toward zero, dtoi 2.5",
+          "function": "round",
+          "result": "2",
+          "section": "round"
+        },
+        {
+          "args": "upward",
+          "function": "round",
+          "result": "48",
+          "section": "round"
+        },
+        {
+          "args": "upward, div 2, 3",
+          "function": "round",
+          "result": "3FE55555 55555556",
+          "section": "round"
+        },
+        {
+          "args": "upward, div -2, 3",
+          "function": "round",
+          "result": "BFE55555 55555555",
+          "section": "round"
+        },
+        {
+          "args": "upward, sub 1, 1",
+          "function": "round",
+          "result": "00000000 00000000",
+          "section": "round"
+        },
+        {
+          "args": "downward",
+          "function": "round",
+          "result": "32",
+          "section": "round"
+        },
+        {
+          "args": "downward, div 2, 3",
+          "function": "round",
+          "result": "3FE55555 55555556",
+          "section": "round"
+        },
+        {
+          "args": "downward, sub 1, 1",
+          "function": "round",
+          "result": "00000000 00000000",
+          "section": "round"
+        },
+        {
+          "args": "downward, add largest, largest",
+          "function": "round",
+          "result": "7FF00000 00000000",
+          "section": "round"
+        },
+        {
+          "args": "back to nearest",
+          "function": "round",
+          "result": "0",
+          "section": "round"
+        },
+        {
+          "args": "a mode of 7",
+          "function": "round",
+          "result": "48",
+          "section": "round"
+        },
+        {
+          "args": "back to nearest again",
+          "function": "round",
+          "result": "0",
+          "section": "round"
+        },
+        {
+          "args": "nothing",
+          "function": "raised",
+          "result": "00000000",
+          "section": "round"
+        },
+        {
+          "args": "add 1, 2",
+          "function": "raised",
+          "result": "00000000",
+          "section": "round"
+        },
+        {
+          "args": "div 1, 3",
+          "function": "raised",
+          "result": "00000800",
+          "section": "round"
+        },
+        {
+          "args": "div 1, 0",
+          "function": "raised",
+          "result": "00001000",
+          "section": "round"
+        },
+        {
+          "args": "div 0, 0",
+          "function": "raised",
+          "result": "00008000",
+          "section": "round"
+        },
+        {
+          "args": "add largest, largest",
+          "function": "raised",
+          "result": "00004800",
+          "section": "round"
+        },
+        {
+          "args": "mul smallest normal, a half and a bit",
+          "function": "raised",
+          "result": "00000000",
+          "section": "round"
+        },
+        {
+          "args": "add NaN, 1",
+          "function": "raised",
+          "result": "00000000",
+          "section": "round"
+        },
+        {
+          "args": "add a signalling NaN, 1",
+          "function": "raised",
+          "result": "00008000",
+          "section": "round"
+        },
+        {
+          "args": "cmpe NaN, 1",
+          "function": "raised",
+          "result": "00008000",
+          "section": "round"
+        },
+        {
+          "args": "cmp NaN, 1",
+          "function": "raised",
+          "result": "00000000",
+          "section": "round"
+        },
+        {
+          "args": "dtoi 1e10",
+          "function": "raised",
+          "result": "00008000",
+          "section": "round"
+        },
+        {
+          "args": "dtoi 2.5",
+          "function": "raised",
+          "result": "00000800",
+          "section": "round"
+        },
+        {
+          "args": "div 1, 3 then 1, 0",
+          "function": "raised",
+          "result": "00001800",
+          "section": "round"
+        },
+        {
+          "args": "all set",
+          "function": "raised",
+          "result": "FFFFFFFF",
+          "section": "round"
+        },
+        {
+          "args": "the mode, all set",
+          "function": "round",
+          "result": "0",
+          "section": "round"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

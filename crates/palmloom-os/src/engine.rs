@@ -18,6 +18,7 @@ use crate::{collation, traps};
 
 mod datamgr;
 mod features;
+mod float;
 mod launched;
 mod memory;
 mod strings;
@@ -92,6 +93,8 @@ pub struct Engine {
     next: u32,
     heaps: [memory::Heap; 2],
     dm: datamgr::DataManager,
+    /// The floating-point emulator's FPSCR.
+    fpscr: u32,
     /// The running program's resources: type, id, bytes.
     resources: Vec<(FourCc, u16, Vec<u8>)>,
     /// The program's database's header.
@@ -127,6 +130,7 @@ impl Engine {
             next: FIRST_CHUNK,
             heaps: memory::heaps(),
             dm: datamgr::DataManager::default(),
+            fpscr: float::AT_LAUNCH,
             header: database.header.clone(),
             got: std::collections::BTreeMap::new(),
             display: 0,
@@ -336,6 +340,8 @@ impl Engine {
             0xA27C => self.ftr_set(),
             0xA27D => self.ftr_get_by_index(),
             0xA2E9 => self.sys_ticks_per_second(),
+            0xA305 => self.flp_dispatch(),
+            0xA306 => self.flp_em_dispatch(),
             0xA163 | 0xA175 | 0xA1AC => self.nought_yet(),
             0xA173 | 0xA197 | 0xA1C2 | 0xA1FF => self.none_yet(),
             0xA1FE | 0xA200 | 0xA201 => self.display_window(),
