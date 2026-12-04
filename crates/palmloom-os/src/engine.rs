@@ -544,6 +544,8 @@ impl Engine {
             0xA154 => self.fld_compact_text(),
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
+            0xA320 => self.font_select(),
+            0xA19D => self.frm_update_form(),
             0xA122 => self.evt_get_pen_btn_list(),
             0xA058 => self.dm_archive_record(),
             0xA19A => self.frm_copy_title(),

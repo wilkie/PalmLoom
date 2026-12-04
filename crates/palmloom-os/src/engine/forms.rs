@@ -59,6 +59,7 @@ const SCROLL_BAR: u8 = 13;
 const CONTROL_TEXT: u32 = 10;
 const CONTROL_ATTR: u32 = 14;
 const CONTROL_STYLE: u32 = 16;
+const CONTROL_FONT: u32 = 17;
 const CONTROL_GROUP: u32 = 18;
 const USABLE: u16 = 0x8000;
 const ENABLED: u16 = 0x4000;
@@ -88,6 +89,7 @@ const POPUP_FRAME: u16 = 0x0205;
 // The events a form is sent.
 const FRM_LOAD: u16 = 0x17;
 const FRM_OPEN: u16 = 0x18;
+const FRM_UPDATE: u16 = 0x1A;
 const FRM_CLOSE: u16 = 0x1C;
 const FRM_TITLE_ENTER: u16 = 0x1D;
 const FRM_TITLE_SELECT: u16 = 0x1E;
@@ -200,7 +202,12 @@ impl Engine {
     /// `FormType *FrmInitForm(UInt16 rscID)`.
     pub(super) fn frm_init_form(&mut self) -> Answer {
         let id = self.arg16(0)?;
-        let Some(resource) = self.resource(*b"tFRM", id).map(<[u8]>::to_vec) else {
+        self.init_form(id)
+    }
+
+    /// A form made from its `tFRM`, the program's or the System's.
+    fn init_form(&mut self, id: u16) -> Answer {
+        let Some(resource) = self.any_resource(*b"tFRM", id) else {
             return fault(format!("tFRM {id}: none"));
         };
         let size = resource.len() as u32;
@@ -366,7 +373,7 @@ impl Engine {
                 }
                 let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
                 let id = self.read16(at + 6)?;
-                let Some(bitmap) = self.bitmap_resource(id) else {
+                let Some(bitmap) = self.any_resource(*b"Tbmp", id) else {
                     return fault(format!("a form's bitmap {id}: none"));
                 };
                 self.draw_bitmap_bytes(&bitmap, (i32::from(x), i32::from(y)))
@@ -413,7 +420,13 @@ impl Engine {
         let text = self.string(self.read32(at + CONTROL_TEXT)?)?;
         let (wide, line) = Self::measured(font, &text)?;
         let frame = attr >> 8 & 7;
-        let centered = (left + (width - wide + 1) / 2, top + (height - line) / 2);
+        // Rounded down, a font taller than the control too: the large bold
+        // font's 15 rows in a push button 14 high begin a row above it
+        // [measured: case:memofont#launch, FontSelect's form].
+        let centered = (
+            left + (width - wide + 1) / 2,
+            top + (height - line).div_euclid(2),
+        );
         let on = attr & ON != 0;
         self.set_control_attr(at, DRAWN, true)?;
         match self.byte(at + CONTROL_STYLE)? {
@@ -428,7 +441,7 @@ impl Engine {
                 self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
                 self.rectangle_in_draw(bounds, 0, if on { Mode::Draw } else { Mode::Erase })?;
                 let ink = if on { Ink::PaintInverted } else { Ink::Paint };
-                self.draw_text(font, &text, centered, ink)
+                self.draw_text_within(bounds, font, &text, centered, ink)
             }
             CHECKBOX => {
                 // As low as the text is centered, as a popup trigger's
@@ -745,6 +758,12 @@ impl Engine {
             FRM_CLOSE => {
                 self.erase_form(form)?;
                 self.delete_form(form)?;
+                Ok(true)
+            }
+            // Drawn again, as the documentation says; not measured, Memo
+            // Pad handling its own.
+            FRM_UPDATE => {
+                self.draw_form(form)?;
                 Ok(true)
             }
             PEN_DOWN_EVENT => self.pen_down_on(form, event),
@@ -1478,22 +1497,30 @@ impl Engine {
 impl Engine {
     /// `UInt16 FrmDoDialog(FormType *formP)`: the form made active and
     /// drawn, and the pen waited for until it is lifted on a button,
-    /// whose id is the answer; the form active before made so again, the
-    /// dialog left drawn for its deleting to take away [measured:
-    /// case:memodelete#launch, Memo Pad's Delete Memo]. A tap on another
-    /// control is not measured; one on nothing is taken whole.
+    /// whose id is the answer; the dialog erased and the form active
+    /// before made so again [measured: case:memodelete#launch, Memo Pad's
+    /// Delete Memo; case:memofont#launch]. A push button tapped is turned
+    /// on, its group's others off; a tap on another control is not
+    /// measured; one on nothing is taken whole.
     pub(super) fn frm_do_dialog(&mut self) -> Answer {
         let form = self.form_arg()?;
+        self.do_dialog(form)
+    }
+
+    fn do_dialog(&mut self, form: u32) -> Answer {
         let was = self.forms.active;
+        // The menu let go of, to be loaded again for the form after
+        // [measured: case:memofont#launch, its trace].
+        self.dispose_menu()?;
         self.set_active_form(form);
         let waiting = self.forms.waiting.len();
         self.draw_form(form)?;
         if self.forms.waiting.len() != waiting {
             return fault("FrmDoDialog of a form whose drawing calls the program: not measured");
         }
-        self.pictures_before_tap()?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
+            self.pictures_before_tap()?;
             let (x, y) = self.tap_later()?;
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
@@ -1502,6 +1529,10 @@ impl Engine {
             }
         };
         self.set_last_point((point.0 as i16, point.1 as i16));
+        // The dialog erased, the bits behind it put back, before the form
+        // before is made active again [measured: case:memofont#launch,
+        // its trace: FrmEraseForm, WinRestoreBits, FrmSetActiveForm].
+        self.erase_form(form)?;
         if was != 0 {
             self.set_active_form(was);
         }
@@ -1509,7 +1540,9 @@ impl Engine {
         Ok(())
     }
 
-    /// The button of a dialog under a point in its window, by its id.
+    /// The button of a dialog under a point in its window, by its id; a
+    /// push button there turned on, its group's others off, and none
+    /// answered.
     fn dialog_control_at(&mut self, form: u32, (x, y): (i32, i32)) -> Result<Option<u16>, Stop> {
         for index in 0..self.object_count(form)? {
             let (kind, at) = self.object(form, index)?;
@@ -1520,11 +1553,84 @@ impl Engine {
             if !((left..left + width).contains(&x) && (top..top + height).contains(&y)) {
                 continue;
             }
-            if self.byte(at + CONTROL_STYLE)? != BUTTON {
-                return fault("FrmDoDialog: a control not a button tapped: not measured");
+            match self.byte(at + CONTROL_STYLE)? {
+                BUTTON => return Ok(Some(self.read16(at)?)),
+                PUSH_BUTTON => {
+                    let group = self.byte(at + CONTROL_GROUP)?;
+                    for (_, other) in self.controls(form)? {
+                        let on = other == at;
+                        if (on || group != 0 && self.byte(other + CONTROL_GROUP)? == group)
+                            && (self.control_attr(other)? & ON != 0) != on
+                        {
+                            self.set_control_attr(other, ON, on)?;
+                            self.redraw_control(other, false)?;
+                        }
+                    }
+                    return Ok(None);
+                }
+                _ => return fault("FrmDoDialog: a control not a button tapped: not measured"),
             }
-            return Ok(Some(self.read16(at)?));
         }
         Ok(None)
+    }
+}
+
+/// `FontSelect`'s form, the System's, its push buttons' group, and its OK.
+const FONT_FORM: u16 = 11900;
+const FONT_GROUP: u8 = 1;
+const FONT_OK: u16 = 11906;
+
+impl Engine {
+    /// `FontID FontSelect(FontID fontID)`: the System's form 11900, its push
+    /// button whose font is the one given turned on, done as a dialog; OK
+    /// answers the font of the push button on, anything else the font
+    /// given [measured: case:memofont#launch, its trace: `FrmInitForm`,
+    /// `FrmSetControlGroupSelection`, `FrmDoDialog`].
+    pub(super) fn font_select(&mut self) -> Answer {
+        let font = self.byte(self.cpu.registers.sp())?;
+        self.init_form(FONT_FORM)?;
+        let form = self.cpu.registers.a[0];
+        let mut given = None;
+        for (_, control) in self.controls(form)? {
+            if self.byte(control + CONTROL_GROUP)? == FONT_GROUP
+                && self.byte(control + CONTROL_FONT)? == font
+            {
+                given = Some(control);
+            }
+        }
+        let Some(given) = given else {
+            return fault(format!("FontSelect of font {font}: none of its buttons"));
+        };
+        self.set_control_attr(given, ON, true)?;
+        self.do_dialog(form)?;
+        let chosen = self.cpu.registers.d[0] as u16;
+        let mut answer = font;
+        if chosen == FONT_OK {
+            for (_, control) in self.controls(form)? {
+                if self.byte(control + CONTROL_GROUP)? == FONT_GROUP
+                    && self.control_attr(control)? & ON != 0
+                {
+                    answer = self.byte(control + CONTROL_FONT)?;
+                }
+            }
+        }
+        self.delete_form(form)?;
+        self.cpu.registers.d[0] = u32::from(answer);
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// `void FrmUpdateForm(UInt16 formId, UInt16 updateCode)`: a
+    /// `frmUpdateEvent` queued, of the form's id and the code
+    /// [measured: case:memofont#launch, Memo Pad's list drawn again in the
+    /// font chosen].
+    pub(super) fn frm_update_form(&mut self) -> Answer {
+        let (id, code) = (self.arg16(0)?, self.arg16(2)?);
+        let mut event = [0; super::events::EVENT];
+        event[..2].copy_from_slice(&FRM_UPDATE.to_be_bytes());
+        event[8..10].copy_from_slice(&id.to_be_bytes());
+        event[10..12].copy_from_slice(&code.to_be_bytes());
+        self.enqueue(event)
     }
 }

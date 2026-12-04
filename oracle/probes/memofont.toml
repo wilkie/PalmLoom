@@ -1,0 +1,3 @@
+about = "Memo Pad's Font dialog, FontSelect, and its list drawn again in the bold font"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -38,8 +38,8 @@ without compromise.
 
 The oracle runs, and every probe recorded replays: the binaries of `rectops`,
 `launch`, `strings`, `collate`, `memory`, `features`, `time`, `datamgr`,
-`float`, `draw`, `corners`, `copy`, `text`, `glyphs`, `gray`, `events`, `forms`, `taps`, `fields`, `menus`, `popups`, `alerts`, `tables`, `memodb`, `category`, `memopad`, `charattr`, `sorting`, `texthandle`, `memoedit`, `scrollbar`, `memodelete`, `silkscreen`, `memomenu` and `trapsurv` run on PalmLoom and 5,458 of their 5,459 records agree with the real ROM's;
-the one that does not is named in `oracle/gaps.toml`. `memopad` runs the ROM's own Memo Pad, read from a person's ROM, to its first screen, every pixel the same, and stops it; `memoedit` writes a memo in it and saves it, `memodelete` opens one and deletes it through its Details dialog, and `memomenu` opens its menus with the silkscreen's Menu button, MemoDB after each the same as the real device's (`ROADMAP.md`, phase 6). They are recorded on a real Palm OS 3.0 ROM under MAME
+`float`, `draw`, `corners`, `copy`, `text`, `glyphs`, `gray`, `events`, `forms`, `taps`, `fields`, `menus`, `popups`, `alerts`, `tables`, `memodb`, `category`, `memopad`, `charattr`, `sorting`, `texthandle`, `memoedit`, `scrollbar`, `memodelete`, `silkscreen`, `memomenu`, `memofont` and `trapsurv` run on PalmLoom and 5,485 of their 5,486 records agree with the real ROM's;
+the one that does not is named in `oracle/gaps.toml`. `memopad` runs the ROM's own Memo Pad, read from a person's ROM, to its first screen, every pixel the same, and stops it; `memoedit` writes a memo in it and saves it, `memodelete` opens one and deletes it through its Details dialog, `memomenu` opens its menus with the silkscreen's Menu button, and `memofont` chooses the bold font in its Font dialog, MemoDB after each the same as the real device's (`ROADMAP.md`, phase 6). They are recorded on a real Palm OS 3.0 ROM under MAME
 (`oracle/recordings`). Two hundred and seventy-three traps of Palm OS are
 answered, each held to a recording.
 What exists:

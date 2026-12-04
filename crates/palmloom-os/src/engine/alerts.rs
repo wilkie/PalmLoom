@@ -271,10 +271,10 @@ fn replace(text: &[u8], what: &[u8], with: &[u8]) -> Vec<u8> {
 }
 
 impl Engine {
-    /// A bitmap resource by id: the running program's own, else the ROM's
-    /// System's, as the reference looks through the databases open.
-    pub(super) fn bitmap_resource(&self, id: u16) -> Option<Vec<u8>> {
-        if let Some(found) = self.resource(*b"Tbmp", id) {
+    /// A resource by kind and id: the running program's own, else the
+    /// ROM's System's, as the reference looks through the databases open.
+    pub(super) fn any_resource(&self, kind: [u8; 4], id: u16) -> Option<Vec<u8>> {
+        if let Some(found) = self.resource(kind, id) {
             return Some(found.to_vec());
         }
         let system = self
@@ -287,7 +287,7 @@ impl Engine {
         };
         resources
             .iter()
-            .find(|resource| resource.kind.0 == *b"Tbmp" && resource.id == id)
+            .find(|resource| resource.kind.0 == kind && resource.id == id)
             .map(|resource| resource.data.to_vec())
     }
 }

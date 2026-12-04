@@ -174,7 +174,14 @@ the bits kept behind it reach a column and a row past its frame and
 shadow; the shortcuts' letters line up by the widest of them; and a form
 deleted with its menu open puts the menu's bits back after its erasing.
 
-Next: a memo changed by the pen; a menu item chosen in Memo Pad; Graffiti.
+A menu item chosen is done: `memofont` picks Options, Font..., the bold
+font and OK. `FontSelect` is the System's form 11900 done as a dialog;
+`FrmDoDialog` turns push buttons on as they are tapped and erases the
+dialog before it returns; `FrmUpdateForm` has Memo Pad draw its list
+again in bold. A control's label is clipped to it, and centered rounding
+down: the large bold "A" begins a row above its push button.
+
+Next: a memo changed by the pen; Graffiti.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

@@ -246,6 +246,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA19A, "FrmCopyTitle", 8),
     kept_trap(0xA19B, "FrmGotoForm", 2),
     kept_trap(0xA19C, "FrmPopupForm", 2),
+    kept_trap(0xA19D, "FrmUpdateForm", 4),
     kept_trap(0xA19E, "FrmReturnToForm", 2),
     kept_trap(0xA19F, "FrmSetEventHandler", 8),
     kept_trap(0xA1A0, "FrmDispatchEvent", 4),
@@ -376,6 +377,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA306, "FlpEmDispatch", 0),
     kept_trap(0xA30F, "ExgRegisterData", 10),
     kept_trap(0xA31F, "TblSetItemFont", 10),
+    kept_trap(0xA320, "FontSelect", 2),
     kept_trap(0xA33E, "ScrDisplayMode", 18),
 ];
 
