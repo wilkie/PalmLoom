@@ -1,0 +1,3 @@
+about = "The shapes of rounded corners and frames"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 180

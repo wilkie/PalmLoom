@@ -1,0 +1,2 @@
+about = "Drawing on the display, read back from its memory"
+configurations = ["iii-30", "iii-30-debug"]

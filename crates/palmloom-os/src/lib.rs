@@ -11,5 +11,6 @@
 //! conformance test (`tests/conformance.rs`).
 
 pub mod collation;
+pub mod corners;
 pub mod engine;
 pub mod traps;

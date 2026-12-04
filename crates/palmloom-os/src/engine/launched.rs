@@ -18,9 +18,6 @@ const SELF: u32 = 0x0000_0001;
 /// A database that is open has this attribute, with the header's own
 /// [measured: case:launch#DmDatabaseInfo/attributes].
 const ATTRIBUTE_OPEN: u16 = 0x8000;
-/// The screen's width and height.
-const SCREEN: i16 = 160;
-
 impl Engine {
     /// Writes through a pointer a program may have left nil.
     pub(super) fn out16(&mut self, pointer: u32, value: u16) -> Answer {
@@ -157,18 +154,8 @@ impl Engine {
 
     /// `WinGetDisplayWindow`, and `WinGetDrawWindow` and
     /// `WinGetFirstWindow`, which are it at launch [measured: case:launch].
-    /// The window is a place and no more: nothing is drawn yet.
     pub(super) fn display_window(&mut self) -> Answer {
         self.cpu.registers.a[0] = self.display;
-        Ok(())
-    }
-
-    /// `void WinGetClip(RectangleType *rP)`: the whole screen.
-    pub(super) fn win_get_clip(&mut self) -> Answer {
-        let at = self.arg32(0)?;
-        for (index, word) in [0, 0, SCREEN, SCREEN].into_iter().enumerate() {
-            self.write16(at + index as u32 * 2, word as u16)?;
-        }
         Ok(())
     }
 

@@ -23,6 +23,7 @@ mod launched;
 mod memory;
 mod strings;
 mod time;
+mod window;
 
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
@@ -105,6 +106,12 @@ pub struct Engine {
     features: Vec<features::Feature>,
     /// The display's window.
     display: u32,
+    /// The display's bits.
+    screen: u32,
+    /// The clip, in the display's window.
+    clip: window::Bounds,
+    /// The pattern `WinFillRectangle` and `WinFillLine` fill with.
+    pattern: [u8; 8],
 }
 
 fn fault<T>(what: impl Into<String>) -> Result<T, Stop> {
@@ -134,11 +141,14 @@ impl Engine {
             header: database.header.clone(),
             got: std::collections::BTreeMap::new(),
             display: 0,
+            screen: 0,
+            clip: window::WHOLE,
+            pattern: window::GRAY,
             features: features::at_launch(),
             resources,
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
-        engine.display = engine.chunk(64)?;
+        engine.make_display()?;
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
         for index in 0..TRAPS {
             let selector = traps::SYSTEM_BASE + index;
@@ -346,6 +356,26 @@ impl Engine {
             0xA173 | 0xA197 | 0xA1C2 | 0xA1FF => self.none_yet(),
             0xA1FE | 0xA200 | 0xA201 => self.display_window(),
             0xA20F => self.win_get_clip(),
+            0xA206 => self.win_erase_window(),
+            0xA20B | 0xA20C => self.win_get_extent(),
+            0xA210 => self.win_set_clip(),
+            0xA211 => self.win_reset_clip(),
+            0xA213 => self.win_draw_line(),
+            0xA214 => self.win_draw_gray_line(),
+            0xA215 => self.win_erase_line(),
+            0xA216 => self.win_invert_line(),
+            0xA217 => self.win_fill_line(),
+            0xA218 => self.win_draw_rectangle(),
+            0xA219 => self.win_erase_rectangle(),
+            0xA21A => self.win_invert_rectangle(),
+            0xA21B => self.win_draw_rectangle_frame(),
+            0xA21C => self.win_draw_gray_rectangle_frame(),
+            0xA21D => self.win_erase_rectangle_frame(),
+            0xA21F => self.win_get_frames_rectangle(),
+            0xA223 => self.win_get_pattern(),
+            0xA224 => self.win_set_pattern(),
+            0xA228 => self.win_get_window_bounds(),
+            0xA229 => self.win_fill_rectangle(),
             0xA08F => self.sys_app_startup(),
             0xA0C5 => self.str_copy(),
             0xA0C6 => self.str_cat(),
