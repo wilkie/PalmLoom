@@ -16,7 +16,9 @@ use macloom_m68k::{Cpu, Exit, Registers};
 use palmloom_machine::{ADDRESS_MASK, Machine};
 use palmloom_pdb::{Database, Entries, FourCc};
 
-use crate::traps;
+use crate::{collation, traps};
+
+mod strings;
 
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
@@ -170,6 +172,21 @@ impl Engine {
             0xA013 => self.mem_ptr_new(),
             0xA060 => self.dm_get_1_resource(),
             0xA08F => self.sys_app_startup(),
+            0xA0C5 => self.str_copy(),
+            0xA0C6 => self.str_cat(),
+            0xA0C7 => self.str_len(),
+            0xA0C8 => self.str_compare(&collation::VALUE, None),
+            0xA0C9 => self.str_i_to_a(),
+            0xA0CA => self.str_compare(&collation::CASELESS, None),
+            0xA0CB => self.str_i_to_h(),
+            0xA0CC => self.str_chr(),
+            0xA0CD => self.str_str(),
+            0xA0CE => self.str_a_to_i(),
+            0xA0CF => self.str_to_lower(),
+            0xA2CE => self.str_n_copy(),
+            0xA2D6 => self.str_n_cat(),
+            0xA2ED => self.str_compare(&collation::VALUE, Some(8)),
+            0xA2EE => self.str_compare(&collation::CASELESS, Some(8)),
             0xA090 => self.sys_app_exit(),
             0xA1C4 => self.rct_set_rectangle(),
             0xA1C5 => self.rct_copy_rectangle(),

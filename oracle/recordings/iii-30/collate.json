@@ -1,0 +1,468 @@
+{
+  "case": "collate",
+  "caseHash": "sha256:9ae30b373540dc3e49bf89ee8b371a0584bc6f7e8504ee6c78cd790b7734ebc2",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "00",
+          "function": "value",
+          "result": "000000010002000300040005000600070008002B002C002D002E002F0009000A"
+        },
+        {
+          "args": "10",
+          "function": "value",
+          "result": "000B000C000D000E000F0010001100120013001400150016001700180019001A"
+        },
+        {
+          "args": "20",
+          "function": "value",
+          "result": "00290030003100320033003400350024003600370038005B00390025003A003B"
+        },
+        {
+          "args": "30",
+          "function": "value",
+          "result": "00750079007B007D007F00800081008200830084003C003D005C005D005E003E"
+        },
+        {
+          "args": "40",
+          "function": "value",
+          "result": "003F008600970099009D00A100AB00AE00B000B200BC00BE00C000C200C400C8"
+        },
+        {
+          "args": "50",
+          "function": "value",
+          "result": "00D900DB00DD00DF00E400E900F300F500F700F900FF00400041004200430045"
+        },
+        {
+          "args": "60",
+          "function": "value",
+          "result": "0046008500960098009C00A000AA00AD00AF00B100BB00BD00BF00C100C300C7"
+        },
+        {
+          "args": "70",
+          "function": "value",
+          "result": "00D800DA00DC00DE00E300E800F200F400F600F800FE004700480049004A001B"
+        },
+        {
+          "args": "80",
+          "function": "value",
+          "result": "001C001D005500AC00580073007000710044007400E1005900D7001E001F0020"
+        },
+        {
+          "args": "90",
+          "function": "value",
+          "result": "00210053005400560057007200270028005200E700E0005A00D60022002300FD"
+        },
+        {
+          "args": "A0",
+          "function": "value",
+          "result": "002A004B0064006500660067004C0068004D006900870060006A0026006B004E"
+        },
+        {
+          "args": "B0",
+          "function": "value",
+          "result": "006C005F007C007E004F006D006E006F0050007A007600C90076007700780051"
+        },
+        {
+          "args": "C0",
+          "function": "value",
+          "result": "008B0089008D0091008F00930095009B00A500A300A700A900B600B400B800BA"
+        },
+        {
+          "args": "D0",
+          "function": "value",
+          "result": "009F00C600CD00CB00CF00D300D1006200D500ED00EB00EF00F100FB00E600E2"
+        },
+        {
+          "args": "E0",
+          "function": "value",
+          "result": "008A0088008C0090008E00920094009A00A400A200A600A800B500B300B700BE"
+        },
+        {
+          "args": "F0",
+          "function": "value",
+          "result": "009E00C500CC00CA00CE00D200D0006300D400EC00EA00EE00F000FA00E500FC"
+        },
+        {
+          "args": "00",
+          "function": "caseless value",
+          "result": "000000010002000300040005000600070008002B002C002D002E002F0009000A"
+        },
+        {
+          "args": "10",
+          "function": "caseless value",
+          "result": "000B000C000D000E000F0010001100120013001400150016001700180019001A"
+        },
+        {
+          "args": "20",
+          "function": "caseless value",
+          "result": "00290030003100320033003400350024003600370038005B00390025003A003B"
+        },
+        {
+          "args": "30",
+          "function": "caseless value",
+          "result": "00750079007B007D007F00800081008200830084003C003D005C005D005E003E"
+        },
+        {
+          "args": "40",
+          "function": "caseless value",
+          "result": "003F008500960098009C00A000AA00AD00AF00B100BB00BD00BF00C100C300C7"
+        },
+        {
+          "args": "50",
+          "function": "caseless value",
+          "result": "00D800DA00DC00DE00E300E800F300F500F600F800FF00400041004200430045"
+        },
+        {
+          "args": "60",
+          "function": "caseless value",
+          "result": "0046008500960098009C00A000AA00AD00AF00B100BB00BD00BF00C100C300C7"
+        },
+        {
+          "args": "70",
+          "function": "caseless value",
+          "result": "00D800DA00DC00DE00E300E800F300F500F600F800FF004700480049004A001B"
+        },
+        {
+          "args": "80",
+          "function": "caseless value",
+          "result": "001C001D005500AA00580073007000710044007400DE005900D6001E001F0020"
+        },
+        {
+          "args": "90",
+          "function": "caseless value",
+          "result": "00210053005400560057007200270028005200E700DE005A00D60022002300F8"
+        },
+        {
+          "args": "A0",
+          "function": "caseless value",
+          "result": "002A004B0064006500660067004C0068004D006900850060006A0026006B004E"
+        },
+        {
+          "args": "B0",
+          "function": "caseless value",
+          "result": "006C005F007C007E004F006D006E006F0050007A00C700C90076007700780051"
+        },
+        {
+          "args": "C0",
+          "function": "caseless value",
+          "result": "0085008500850085008500850094009800A000A000A000A000B100B100B100B1"
+        },
+        {
+          "args": "D0",
+          "function": "caseless value",
+          "result": "009E00C300C700C700C700C700C7006200C700E800E800E800E800F800E500E2"
+        },
+        {
+          "args": "E0",
+          "function": "caseless value",
+          "result": "0085008500850085008500850094009800A000A000A000A000B100B100B100B1"
+        },
+        {
+          "args": "F0",
+          "function": "caseless value",
+          "result": "009E00C300C700C700C700C700C7006300C700E800E800E800E800F800E500F8"
+        },
+        {
+          "args": "00",
+          "function": "step",
+          "result": "00000000000100010001000100010001000100230001000100010001FFDA0001"
+        },
+        {
+          "args": "10",
+          "function": "step",
+          "result": "0001000100010001000100010001000100010001000100010001000100010001"
+        },
+        {
+          "args": "20",
+          "function": "step",
+          "result": "000F000700010001000100010001FFEF0012000100010023FFDEFFEC00150001"
+        },
+        {
+          "args": "30",
+          "function": "step",
+          "result": "003A000400020002000200010001000100010001FFB80001001F00010001FFE0"
+        },
+        {
+          "args": "40",
+          "function": "step",
+          "result": "000100470011000200040004000A000300020002000A00020002000200020004"
+        },
+        {
+          "args": "50",
+          "function": "step",
+          "result": "001100020002000200050005000A0002000200020006FF410001000100010002"
+        },
+        {
+          "args": "60",
+          "function": "step",
+          "result": "0001003F0011000200040004000A000300020002000A00020002000200020004"
+        },
+        {
+          "args": "70",
+          "function": "step",
+          "result": "001100020002000200050005000A0002000200020006FF49000100010001FFD1"
+        },
+        {
+          "args": "80",
+          "function": "step",
+          "result": "0001000100380057FFAC001BFFFD0001FFD30030006DFF78007EFF4700010001"
+        },
+        {
+          "args": "90",
+          "function": "step",
+          "result": "00010032000100020001001BFFB50001002A0095FFF9FF7A007CFF4C000100DA"
+        },
+        {
+          "args": "A0",
+          "function": "step",
+          "result": "FF2D00210019000100010001FFE5001CFFE5001C001EFFD9000AFFBC0045FFE3"
+        },
+        {
+          "args": "B0",
+          "function": "step",
+          "result": "001EFFF3001D0002FFD1001E00010001FFE1002AFFFC0053FFAD00010001FFD9"
+        },
+        {
+          "args": "C0",
+          "function": "step",
+          "result": "003AFFFE00040004FFFE000400020006000AFFFE00040002000DFFFE00040002"
+        },
+        {
+          "args": "D0",
+          "function": "step",
+          "result": "FFE500270007FFFE00040004FFFEFF9100730018FFFE00040002000AFFEBFFFC"
+        },
+        {
+          "args": "E0",
+          "function": "step",
+          "result": "FFA8FFFE00040004FFFE000400020006000AFFFE00040002000DFFFE00040007"
+        },
+        {
+          "args": "F0",
+          "function": "step",
+          "result": "FFE000270007FFFE00040004FFFEFF9300710018FFFE00040002000AFFEB0017"
+        },
+        {
+          "args": "00",
+          "function": "caseless step",
+          "result": "00000000000100010001000100010001000100230001000100010001FFDA0001"
+        },
+        {
+          "args": "10",
+          "function": "caseless step",
+          "result": "0001000100010001000100010001000100010001000100010001000100010001"
+        },
+        {
+          "args": "20",
+          "function": "caseless step",
+          "result": "000F000700010001000100010001FFEF0012000100010023FFDEFFEC00150001"
+        },
+        {
+          "args": "30",
+          "function": "caseless step",
+          "result": "003A000400020002000200010001000100010001FFB80001001F00010001FFE0"
+        },
+        {
+          "args": "40",
+          "function": "caseless step",
+          "result": "000100460011000200040004000A000300020002000A00020002000200020004"
+        },
+        {
+          "args": "50",
+          "function": "caseless step",
+          "result": "001100020002000200050005000B0002000100020007FF410001000100010002"
+        },
+        {
+          "args": "60",
+          "function": "caseless step",
+          "result": "0001003F0011000200040004000A000300020002000A00020002000200020004"
+        },
+        {
+          "args": "70",
+          "function": "caseless step",
+          "result": "001100020002000200050005000B0002000100020007FF48000100010001FFD1"
+        },
+        {
+          "args": "80",
+          "function": "caseless step",
+          "result": "0001000100380055FFAE001BFFFD0001FFD30030006AFF7B007DFF4800010001"
+        },
+        {
+          "args": "90",
+          "function": "caseless step",
+          "result": "00010032000100020001001BFFB50001002A0095FFF7FF7C007CFF4C000100D5"
+        },
+        {
+          "args": "A0",
+          "function": "caseless step",
+          "result": "FF3200210019000100010001FFE5001CFFE5001C001CFFDB000AFFBC0045FFE3"
+        },
+        {
+          "args": "B0",
+          "function": "caseless step",
+          "result": "001EFFF3001D0002FFD1001E00010001FFE1002A004D0002FFAD00010001FFD9"
+        },
+        {
+          "args": "C0",
+          "function": "caseless step",
+          "result": "003400000000000000000000000F000400080000000000000011000000000000"
+        },
+        {
+          "args": "D0",
+          "function": "caseless step",
+          "result": "FFED002500040000000000000000FF9B006500210000000000000010FFEDFFFD"
+        },
+        {
+          "args": "E0",
+          "function": "caseless step",
+          "result": "FFA300000000000000000000000F000400080000000000000011000000000000"
+        },
+        {
+          "args": "F0",
+          "function": "caseless step",
+          "result": "FFED002500040000000000000000FF9C006400210000000000000010FFED0013"
+        },
+        {
+          "args": "a, A",
+          "function": "pair",
+          "result": "-1",
+          "section": "pair"
+        },
+        {
+          "args": "A, a",
+          "function": "pair",
+          "result": "1",
+          "section": "pair"
+        },
+        {
+          "args": "Aa, ab",
+          "function": "pair",
+          "result": "1",
+          "section": "pair"
+        },
+        {
+          "args": "ab, Aa",
+          "function": "pair",
+          "result": "-1",
+          "section": "pair"
+        },
+        {
+          "args": "aB, Ab",
+          "function": "pair",
+          "result": "-1",
+          "section": "pair"
+        },
+        {
+          "args": "Ab, aB",
+          "function": "pair",
+          "result": "1",
+          "section": "pair"
+        },
+        {
+          "args": "Ab, ab",
+          "function": "pair",
+          "result": "1",
+          "section": "pair"
+        },
+        {
+          "args": "abc, Ab",
+          "function": "pair",
+          "result": "-1",
+          "section": "pair"
+        },
+        {
+          "args": "Ab, abc",
+          "function": "pair",
+          "result": "1",
+          "section": "pair"
+        },
+        {
+          "args": "ab, abc",
+          "function": "pair",
+          "result": "-152",
+          "section": "pair"
+        },
+        {
+          "args": "caseless Aa, ab",
+          "function": "pair",
+          "result": "-17",
+          "section": "pair"
+        },
+        {
+          "args": "caseless a, A",
+          "function": "pair",
+          "result": "0",
+          "section": "pair"
+        },
+        {
+          "args": "caseless ab, abc",
+          "function": "pair",
+          "result": "-152",
+          "section": "pair"
+        },
+        {
+          "args": "caseless abc, ab",
+          "function": "pair",
+          "result": "152",
+          "section": "pair"
+        },
+        {
+          "args": "n a, A, 1",
+          "function": "pair",
+          "result": "-1",
+          "section": "pair"
+        },
+        {
+          "args": "n Aa, ab, 2",
+          "function": "pair",
+          "result": "1",
+          "section": "pair"
+        },
+        {
+          "args": "n Aa, ab, 1",
+          "function": "pair",
+          "result": "1",
+          "section": "pair"
+        },
+        {
+          "args": "n abc, ab, 3",
+          "function": "pair",
+          "result": "152",
+          "section": "pair"
+        },
+        {
+          "args": "n caseless abc, ab, 3",
+          "function": "pair",
+          "result": "152",
+          "section": "pair"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -27,7 +27,7 @@ use retroracle::recording::{Observation, Recording};
 use retroracle::wire::{self, Encoding};
 
 /// The cases that replay whole.
-const REPLAYS: &[&str] = &["rectops"];
+const REPLAYS: &[&str] = &["collate", "rectops", "strings"];
 const CONFIGURATION: &str = "iii-30";
 const BUDGET: u64 = 50_000_000;
 

@@ -1,0 +1,213 @@
+//! The String Manager, as `strings` and `collate` recorded it.
+//!
+//! A pointer is answered in A0 and a number in D0, as the compiler's
+//! convention has it. What the upper word of D0 holds after a routine that
+//! answers a word is not measured: the whole register is set, sign and all.
+
+use super::{Answer, Engine, Stop};
+
+/// The longest string read from the guest: longer is a pointer gone wrong.
+const LONGEST: u32 = 0x1_0000;
+
+impl Engine {
+    /// The bytes of a string in the guest, less its terminator.
+    fn string(&self, at: u32) -> Result<Vec<u8>, Stop> {
+        let mut text = Vec::new();
+        for offset in 0..LONGEST {
+            match self.byte(at + offset)? {
+                0 => return Ok(text),
+                byte => text.push(byte),
+            }
+        }
+        Err(Stop::Fault(format!(
+            "a string at {at:08x} that does not end"
+        )))
+    }
+
+    fn byte(&self, at: u32) -> Result<u8, Stop> {
+        let read = self
+            .machine
+            .memory
+            .read8(at & palmloom_machine::ADDRESS_MASK);
+        read.ok_or_else(|| Stop::Fault(format!("a byte read at {at:08x}, which is not RAM")))
+    }
+
+    /// Writes text and its terminator.
+    fn set_string(&mut self, at: u32, text: &[u8]) -> Answer {
+        self.write(at, text)?;
+        self.write(at + text.len() as u32, &[0])
+    }
+
+    fn answer_pointer(&mut self, pointer: u32) -> Answer {
+        self.cpu.registers.a[0] = pointer;
+        Ok(())
+    }
+
+    fn answer_number(&mut self, number: i32) -> Answer {
+        self.cpu.registers.d[0] = number as u32;
+        Ok(())
+    }
+
+    /// `Int16 StrLen(const Char *src)`.
+    pub(super) fn str_len(&mut self) -> Answer {
+        let length = self.string(self.arg32(0)?)?.len();
+        self.answer_number(length as i32)
+    }
+
+    /// `Char *StrCopy(Char *dst, const Char *src)`.
+    pub(super) fn str_copy(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let text = self.string(self.arg32(4)?)?;
+        self.set_string(to, &text)?;
+        self.answer_pointer(to)
+    }
+
+    /// `Char *StrNCopy(Char *dst, const Char *src, Int16 n)`: at most `n`
+    /// characters. A source that ends sooner is ended in the copy, once,
+    /// and the rest of the destination left; one that does not is not
+    /// ended [measured: case:strings#ncopy]. (The debug ROM fills the rest
+    /// with `FE`; this is the retail ROM's.)
+    pub(super) fn str_n_copy(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let mut text = self.string(self.arg32(4)?)?;
+        let count = usize::try_from(self.arg16(8)? as i16).unwrap_or(0);
+        text.push(0);
+        text.truncate(count);
+        self.write(to, &text)?;
+        self.answer_pointer(to)
+    }
+
+    /// `Char *StrCat(Char *dst, const Char *src)`.
+    pub(super) fn str_cat(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let end = to + self.string(to)?.len() as u32;
+        let text = self.string(self.arg32(4)?)?;
+        self.set_string(end, &text)?;
+        self.answer_pointer(to)
+    }
+
+    /// `Char *StrNCat(Char *dst, const Char *src, Int16 n)`: `n` is the
+    /// room the whole destination has, its terminator counted, not how
+    /// much may be added [measured: case:strings#ncat].
+    pub(super) fn str_n_cat(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let has = self.string(to)?.len();
+        let mut text = self.string(self.arg32(4)?)?;
+        let room = usize::try_from(self.arg16(8)? as i16).unwrap_or(0);
+        text.truncate(room.saturating_sub(has + 1));
+        if !text.is_empty() {
+            self.set_string(to + has as u32, &text)?;
+        }
+        self.answer_pointer(to)
+    }
+
+    /// `StrCompare`, `StrCaselessCompare` and, with a count at `counted`
+    /// on the stack, `StrNCompare` and `StrNCaselessCompare`: the
+    /// difference of two characters' values in a table, at the first
+    /// place the strings differ in value; a string's end is nought
+    /// [measured: case:collate#step, case:collate#pair].
+    pub(super) fn str_compare(&mut self, table: &[u8; 256], counted: Option<u32>) -> Answer {
+        let (one, other) = (self.string(self.arg32(0)?)?, self.string(self.arg32(4)?)?);
+        let count = match counted {
+            Some(offset) => usize::try_from(self.arg32(offset)? as i32).unwrap_or(0),
+            None => usize::MAX,
+        };
+        let value = |text: &[u8], at: usize| {
+            text.get(at)
+                .map_or(0, |byte| i32::from(table[usize::from(*byte)]))
+        };
+        let longest = one.len().max(other.len()) + 1;
+        let difference = (0..longest.min(count))
+            .map(|at| value(&one, at) - value(&other, at))
+            .find(|difference| *difference != 0);
+        self.answer_number(difference.unwrap_or(0))
+    }
+
+    /// `Char *StrChr(const Char *str, WChar chr)`: the terminator is
+    /// found, as any character is [measured: case:strings#chr].
+    pub(super) fn str_chr(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let wanted = self.arg16(4)?;
+        let mut text = self.string(at)?;
+        text.push(0);
+        let found = text.iter().position(|byte| u16::from(*byte) == wanted);
+        self.answer_pointer(found.map_or(0, |index| at + index as u32))
+    }
+
+    /// `Char *StrStr(const Char *str, const Char *token)`: the empty
+    /// string is not found [measured: case:strings#str/abcabc, empty].
+    pub(super) fn str_str(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let (text, token) = (self.string(at)?, self.string(self.arg32(4)?)?);
+        let found = match token.len() {
+            0 => None,
+            length => text.windows(length).position(|window| window == token),
+        };
+        self.answer_pointer(found.map_or(0, |index| at + index as u32))
+    }
+
+    /// `Char *StrIToA(Char *s, Int32 i)`. A number below nought is made
+    /// positive, and digits are taken while what is left is above nought:
+    /// the smallest number stays below it, gives one digit that is none,
+    /// and is `-(` [measured: case:strings#itoa/-2147483648].
+    pub(super) fn str_i_to_a(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let mut rest = self.arg32(4)? as i32;
+        let mut text = Vec::new();
+        if rest < 0 {
+            text.push(b'-');
+            rest = rest.wrapping_neg();
+        }
+        let digits = text.len();
+        loop {
+            text.insert(digits, (i32::from(b'0') + rest % 10) as u8);
+            rest /= 10;
+            if rest <= 0 {
+                break;
+            }
+        }
+        self.set_string(to, &text)?;
+        self.answer_pointer(to)
+    }
+
+    /// `Char *StrIToH(Char *s, UInt32 i)`: eight digits, the letters
+    /// capital.
+    pub(super) fn str_i_to_h(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let text = format!("{:08X}", self.arg32(4)?);
+        self.set_string(to, text.as_bytes())?;
+        self.answer_pointer(to)
+    }
+
+    /// `Int32 StrAToI(const Char *str)`: a sign, then digits. No space is
+    /// skipped before them, and a number too large wraps
+    /// [measured: case:strings#atoi].
+    pub(super) fn str_a_to_i(&mut self) -> Answer {
+        let text = self.string(self.arg32(0)?)?;
+        let (negative, digits) = match text.split_first() {
+            Some((b'-', rest)) => (true, rest),
+            Some((b'+', rest)) => (false, rest),
+            _ => (false, text.as_slice()),
+        };
+        let mut number = 0i32;
+        for digit in digits.iter().take_while(|byte| byte.is_ascii_digit()) {
+            number = number
+                .wrapping_mul(10)
+                .wrapping_add(i32::from(digit - b'0'));
+        }
+        self.answer_number(if negative {
+            number.wrapping_neg()
+        } else {
+            number
+        })
+    }
+
+    /// `Char *StrToLower(Char *dst, const Char *src)`: `A` to `Z` only; a
+    /// capital with an accent is left [measured: case:strings#lower].
+    pub(super) fn str_to_lower(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let text = self.string(self.arg32(4)?)?.to_ascii_lowercase();
+        self.set_string(to, &text)?;
+        self.answer_pointer(to)
+    }
+}

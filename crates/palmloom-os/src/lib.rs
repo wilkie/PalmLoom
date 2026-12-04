@@ -10,5 +10,6 @@
 //! `traps::KEPT` is every trap kept, and each is held to a recording by the
 //! conformance test (`tests/conformance.rs`).
 
+pub mod collation;
 pub mod engine;
 pub mod traps;
