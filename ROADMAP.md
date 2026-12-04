@@ -118,8 +118,10 @@ popping one up, the events and window events that brings, what a form
 says of its objects, controls' values and labels, objects hidden and
 shown, and every screen drawn, pixel for pixel, by hash; `taps` replays:
 the pen on each kind of control, a list and the title, and every event that
-comes of it. Not yet: dragging, repeating buttons, fields' text, menus,
-lists popped up, tables, alerts.
+comes of it; `fields` replays: text put in, selected, deleted and held to
+its limit, a field's font, lines wrapped and scrolled, the focus, keys
+typed and the pen putting the insertion point. Not yet: dragging, selecting
+with the pen, repeating buttons, menus, lists popped up, tables, alerts.
 
 ## Phase 6 -- the first real program
 

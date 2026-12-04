@@ -35,7 +35,7 @@ fn tab(x: i32) -> i32 {
 /// before its first character [measured: case:text#wrap]. A word that
 /// ends exactly at the width and has a space after it goes on the next
 /// line too, when a word is before it: one record measures that.
-fn wrap(font: usize, text: &[u8], max: i32) -> usize {
+pub(super) fn wrap(font: usize, text: &[u8], max: i32) -> usize {
     let (mut x, mut at, mut after_space) = (0, 0, None);
     while let Some(&c) = text.get(at) {
         if c == NEWLINE {
@@ -67,7 +67,7 @@ fn wrap(font: usize, text: &[u8], max: i32) -> usize {
 /// Where each line begins, and one more after a last newline. None where
 /// a line would be empty, and the reference's routine would not come back
 /// [measured: case:text#wrap, the calls that are not in it].
-fn starts(font: usize, text: &[u8], max: i32) -> Option<Vec<usize>> {
+pub(super) fn starts(font: usize, text: &[u8], max: i32) -> Option<Vec<usize>> {
     let mut starts = Vec::new();
     let mut at = 0;
     while at < text.len() {

@@ -27,6 +27,7 @@ const FORM_ID: u32 = 0x28;
 const ATTR: u32 = 0x2A;
 const BITS_BEHIND: u32 = 0x2E;
 const HANDLER: u32 = 0x32;
+const FOCUS: u32 = 0x36;
 const OBJECT_COUNT: u32 = 0x3E;
 const OBJECTS: u32 = 0x40;
 const FORM_FIELDS: u32 = 0x44;
@@ -76,6 +77,7 @@ const FRM_CLOSE: u16 = 0x1C;
 const FRM_TITLE_ENTER: u16 = 0x1D;
 const FRM_TITLE_SELECT: u16 = 0x1E;
 const PEN_DOWN_EVENT: u16 = 1;
+const KEY_DOWN_EVENT: u16 = 4;
 const CTL_ENTER: u16 = 7;
 const CTL_EXIT: u16 = 8;
 const CTL_SELECT: u16 = 9;
@@ -99,7 +101,7 @@ pub(super) enum Waiting {
 pub(super) struct Forms {
     /// The forms there are, the latest first, and each one's size.
     open: Vec<(u32, u32)>,
-    active: u32,
+    pub(super) active: u32,
     /// Chunks forms were in, to be had again: a form deleted and another
     /// made is where the first was [measured: case:forms#again].
     free: Vec<(u32, u32)>,
@@ -191,7 +193,13 @@ impl Engine {
             let at = form + self.read32(entry + 2)?;
             self.write32(entry + 2, at)?;
             self.place_text(self.byte(entry)?, at)?;
+            if self.byte(entry)? == FIELD {
+                self.forget_field(at);
+            }
         }
+        // No object has the focus [measured: case:fields#empty].
+        self.write16(form + FOCUS, NO_ID)?;
+        {}
         let flags = self.read16(form + WINDOW_FLAGS)?;
         self.make_form_window(form, flags)?;
         self.forms.open.insert(0, (form, size));
@@ -324,24 +332,6 @@ impl Engine {
         self.rectangle_in_draw([0, 0, wide + 5, 15], 3, Mode::Draw)?;
         self.rectangle_in_draw([0, 13, width, 2], 0, Mode::Draw)?;
         self.draw_text(TITLE_FONT, &text, (3, 2), Ink::PaintInverted)
-    }
-
-    /// A field: its lines underlined, gray, where it says so.
-    fn draw_field(&mut self, at: u32) -> Answer {
-        let attr = self.read16(at + 10)?;
-        if attr & USABLE == 0 {
-            return Ok(());
-        }
-        let [left, top, width, height] = self.rect_at(at + 2)?;
-        let (_, line) = Self::measured(self.byte(at + 38)?, b"")?;
-        if attr >> 6 & 3 != 0 {
-            let mut y = top + line - 1;
-            while y < top + height {
-                self.rectangle_in_draw([left, y, width, 1], 0, Mode::Gray { from: (0, 0) })?;
-                y += line;
-            }
-        }
-        Ok(())
     }
 
     /// A control, by its style.
@@ -670,6 +660,25 @@ impl Engine {
             PEN_DOWN_EVENT => self.pen_down_on(form, event),
             CTL_ENTER => self.control_entered(form, event),
             LST_ENTER => self.list_entered(event),
+            super::fields::FLD_ENTER => {
+                let field = self.read32(event + 10)?;
+                let point = (
+                    i32::from(self.read16(event + 4)? as i16),
+                    i32::from(self.read16(event + 6)? as i16),
+                );
+                for index in 0..self.object_count(form)? {
+                    if self.object(form, index)? == (FIELD, field) {
+                        self.set_focus(form, index)?;
+                    }
+                }
+                self.track_pen();
+                self.field_tapped(field, point)?;
+                Ok(true)
+            }
+            KEY_DOWN_EVENT => match self.focused_field(form)? {
+                Some(field) => self.field_key(field, self.read16(event + 8)?),
+                None => Ok(false),
+            },
             FRM_TITLE_ENTER => {
                 self.track_pen();
                 let id = self.read16(event + 8)?;
@@ -701,6 +710,12 @@ impl Engine {
                 {
                     self.enqueue_made_of(event, CTL_ENTER, true, &data)?;
                     return Ok(true);
+                }
+                // A field's `fldEnterEvent` is queued, and the pen's event
+                // said not handled [measured: case:fields#tap].
+                FIELD if self.field_usable_at(at, point)? => {
+                    self.enqueue_made_of(event, super::fields::FLD_ENTER, true, &data)?;
+                    return Ok(false);
                 }
                 LIST if self.read16(at + 10)? & USABLE != 0
                     && Self::contains(self.rect_at(at + 2)?, point) =>
@@ -804,6 +819,40 @@ impl Engine {
         self.draw_list_inverting(list, true)?;
         self.draw = was;
         Ok(())
+    }
+
+    /// The field with a form's focus, if a field has it.
+    fn focused_field(&self, form: u32) -> Result<Option<u32>, Stop> {
+        let focus = self.read16(form + FOCUS)?;
+        if focus == NO_ID || focus >= self.object_count(form)? {
+            return Ok(None);
+        }
+        Ok(match self.object(form, focus)? {
+            (FIELD, at) => Some(at),
+            _ => None,
+        })
+    }
+
+    /// The focus given an object, or none: a field's insertion point on,
+    /// the one before's off.
+    fn set_focus(&mut self, form: u32, index: u16) -> Answer {
+        let before = self.focused_field(form)?;
+        self.write16(form + FOCUS, index)?;
+        let after = self.focused_field(form)?;
+        self.focus_field(after, before)
+    }
+
+    /// `UInt16 FrmGetFocus(const FormType *formP)`: 65535 for none.
+    pub(super) fn frm_get_focus(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.cpu.registers.d[0] = u32::from(self.read16(form + FOCUS)?);
+        Ok(())
+    }
+
+    /// `void FrmSetFocus(FormType *formP, UInt16 fieldIndex)`.
+    pub(super) fn frm_set_focus(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.set_focus(form, self.arg16(4)?)
     }
 
     /// `Int16 LstGetSelection(const ListType *listP)`.

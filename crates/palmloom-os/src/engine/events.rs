@@ -9,7 +9,7 @@ use std::collections::VecDeque;
 use super::{Answer, Engine, fault};
 
 /// An `EventType`'s size: its type, the pen, and 16 bytes of data.
-const EVENT: usize = 24;
+pub(super) const EVENT: usize = 24;
 /// How many events the queue holds: an eleventh is a fatal error
 /// [measured: case:events#queue].
 const QUEUE: usize = 10;
@@ -26,7 +26,7 @@ const WIN_EXIT: u16 = 6;
 /// What the engine keeps of events.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Events {
-    queue: VecDeque<[u8; EVENT]>,
+    pub(super) queue: VecDeque<[u8; EVENT]>,
     /// Each key's character, key code and modifiers.
     keys: VecDeque<[u16; 3]>,
     /// Where the pen last was, and whether it is down. At launch it is
@@ -132,8 +132,12 @@ impl Engine {
     /// record `pen`, `tap X Y`, `MS` puts it down at X,Y and lifts it MS
     /// milliseconds later (`oracle/host/record.lua`). Where the system
     /// finds it is the reference's digitizer's doing: x as it is, y in 160
-    /// steps of 220 rows, calibrated from taps at rows 10 and 150
-    /// [measured: case:taps, 140 found at 138].
+    /// steps of 220 rows, calibrated from taps at rows 10 and 150, so each
+    /// step about 1.372 rows, a little less than the 140 rows of 102 steps
+    /// the taps were, the steps being the digitizer's and not the pen's.
+    /// Of the factors that find what eight taps found, from 1.3714 to
+    /// 1.3723, one is taken [measured: case:taps, 140 found at 138;
+    /// case:fields#tap, 58 at 58].
     pub(super) fn read_pen_requests(&mut self) {
         let sent = &self.machine.sent;
         let mut found = None;
@@ -155,7 +159,7 @@ impl Engine {
                 && let (Ok(x), Ok(y)) = (x.parse::<i32>(), y.parse::<i32>())
             {
                 let steps = y * 160 / 220;
-                let y = 10 + ((steps - 7) * 137).div_euclid(100);
+                let y = 10 + ((steps - 7) * 13718).div_euclid(10000);
                 found = Some((x as i16, y as i16, ms));
             }
         }

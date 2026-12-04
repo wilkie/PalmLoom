@@ -19,6 +19,7 @@ use crate::{collation, traps};
 mod datamgr;
 mod events;
 mod features;
+mod fields;
 mod float;
 mod font;
 mod forms;
@@ -123,6 +124,7 @@ pub struct Engine {
     depth: i32,
     events: events::Events,
     forms: forms::Forms,
+    fields: fields::Fields,
     /// The display's bits.
     screen: u32,
     /// The windows, the display's first, and the one drawn in.
@@ -167,6 +169,7 @@ impl Engine {
             depth: 1,
             events: events::Events::default(),
             forms: forms::Forms::default(),
+            fields: fields::Fields::default(),
             windows: Vec::new(),
             draw: 0,
             pattern: window::GRAY,
@@ -422,7 +425,6 @@ impl Engine {
             0xA2E9 => self.sys_ticks_per_second(),
             0xA305 => self.flp_dispatch(),
             0xA306 => self.flp_em_dispatch(),
-            0xA1AC => self.nought_yet(),
             0xA163 => self.fnt_get_font(),
             0xA220 => self.win_draw_chars(),
             0xA33E => self.scr_display_mode(),
@@ -486,6 +488,39 @@ impl Engine {
             0xA1A1 => self.frm_close_all_forms(),
             0xA1FF => self.win_get_active_window(),
             0xA1B3 => self.lst_get_selection(),
+            0xA135 => self.fld_draw_field(),
+            0xA136 => self.fld_erase_field(),
+            0xA139 => self.fld_get_text_ptr(),
+            0xA13A => self.fld_get_selection(),
+            0xA140 => self.fld_get_font(),
+            0xA141 => self.fld_set_font(),
+            0xA142 => self.fld_set_selection(),
+            0xA145 => self.fld_get_ins_pt_position(),
+            0xA146 => self.fld_set_ins_pt_position(),
+            0xA148 => self.fld_get_scroll_position(),
+            0xA149 => self.fld_get_text_height(),
+            0xA14A => self.fld_get_text_allocated_size(),
+            0xA14B => self.fld_get_text_length(),
+            0xA14C => self.fld_scroll_field(),
+            0xA14D => self.fld_scrollable(),
+            0xA14E => self.fld_get_visible_lines(),
+            0xA152 => self.fld_calc_field_height(),
+            0xA153 => self.fld_get_text_handle(),
+            0xA155 => self.fld_dirty(),
+            0xA156 => self.fld_word_wrap(),
+            0xA159 => self.fld_set_text_ptr(),
+            0xA15A => self.fld_get_max_chars(),
+            0xA15D => self.fld_insert(),
+            0xA15E => self.fld_delete(),
+            0xA160 => self.fld_set_dirty(),
+            0xA2DA => self.fld_get_scroll_values(),
+            0xA2E8 => self.fld_get_number_of_blank_lines(),
+            0xA178 => self.frm_get_focus(),
+            0xA179 => self.frm_set_focus(),
+            0xA1AA => self.ins_pt_get_location(),
+            0xA1AB => self.ins_pt_enable(),
+            0xA1AC => self.ins_pt_enabled(),
+            0xA1AE => self.ins_pt_get_height(),
             0xA200 | 0xA201 => self.display_window(),
             0xA1FE => self.win_get_draw_window(),
             0xA1F6 => self.win_create_window(),

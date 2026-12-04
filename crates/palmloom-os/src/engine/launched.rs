@@ -145,13 +145,6 @@ impl Engine {
         self.nil()
     }
 
-    /// `FrmGetActiveFormID`, `FntGetFont`, `InsPtEnabled`: nought, no form
-    /// being active, the font the standard one, and no insertion point
-    /// [measured: case:launch].
-    pub(super) fn nought_yet(&mut self) -> Answer {
-        self.nought()
-    }
-
     /// `WinGetDisplayWindow`, and `WinGetDrawWindow` and
     /// `WinGetFirstWindow`, which are it at launch [measured: case:launch].
     pub(super) fn display_window(&mut self) -> Answer {

@@ -1,0 +1,722 @@
+//! Fields: their text put in, selected, deleted and limited; their lines
+//! wrapped and scrolled; focus, keys typed and the pen; and the insertion
+//! point [measured: case:fields].
+//!
+//! A field's text, its length, its block's size, its limit, its selection
+//! and its font are where a program finds them, in its `FieldType`. Where
+//! its insertion point is in the text, and which of its lines is the first
+//! shown, the engine keeps: the reference keeps them as a line and a
+//! column, and its table of lines, and no program measured reads those.
+//!
+//! The insertion point is never drawn. Whether it shows is the time's,
+//! which no picture can share, so `fields` turns it off for each; where it
+//! is, and whether it is on, are recorded, and are kept.
+
+// The traps answer alike, some never failing.
+#![allow(clippy::unnecessary_wraps)]
+
+use super::events::EVENT;
+use super::font::{self, Ink};
+use super::window::Mode;
+use super::{Answer, Engine, Stop};
+
+// `FieldType`'s fields.
+const RECT: u32 = 2;
+const ATTR: u32 = 10;
+const TEXT: u32 = 12;
+const HANDLE: u32 = 16;
+const LENGTH: u32 = 24;
+const BLOCK: u32 = 26;
+const MAX_CHARS: u32 = 28;
+const SELECTION_FIRST: u32 = 30;
+const SELECTION_LAST: u32 = 32;
+const FONT: u32 = 38;
+
+// `FieldAttrType`'s bits.
+const USABLE: u16 = 0x8000;
+const VISIBLE: u16 = 0x4000;
+const EDITABLE: u16 = 0x2000;
+const SINGLE_LINE: u16 = 0x1000;
+const HAS_FOCUS: u16 = 0x0800;
+const DIRTY: u16 = 0x0100;
+const UNDERLINED: u16 = 0x00C0;
+
+pub(super) const FLD_ENTER: u16 = 15;
+const FLD_CHANGED: u16 = 17;
+
+// The keys a field takes that are not text.
+const BACKSPACE: u16 = 0x08;
+const LEFT_ARROW: u16 = 0x1C;
+const RIGHT_ARROW: u16 = 0x1D;
+
+/// What the engine keeps of fields.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(super) struct Fields {
+    /// Each field's insertion point, an offset into its text, and its
+    /// first line shown, by where the field is.
+    kept: std::collections::BTreeMap<u32, (u16, u16)>,
+    /// The insertion point: whether it is on, where, and how tall.
+    enabled: bool,
+    at: (i16, i16),
+    height: i16,
+}
+
+/// A field's geometry and text, read at once.
+struct Shape {
+    bounds: [i32; 4],
+    font: u8,
+    line: i32,
+    text: Vec<u8>,
+    /// Where each line begins; none where there is no text.
+    starts: Vec<usize>,
+}
+
+impl Shape {
+    fn visible(&self) -> usize {
+        (self.bounds[3] / self.line).max(0) as usize
+    }
+
+    /// The line an offset is on.
+    fn line_of(&self, at: usize) -> usize {
+        self.starts
+            .iter()
+            .rposition(|&start| start <= at)
+            .unwrap_or(0)
+    }
+
+    fn line_text(&self, index: usize) -> &[u8] {
+        let start = self.starts.get(index).copied().unwrap_or(0);
+        let end = self
+            .starts
+            .get(index + 1)
+            .copied()
+            .unwrap_or(self.text.len());
+        let mut line = &self.text[start.min(end)..end];
+        if line.last() == Some(&b'\n') {
+            line = &line[..line.len() - 1];
+        }
+        line
+    }
+}
+
+impl Engine {
+    fn field_arg(&self) -> Result<u32, Stop> {
+        self.arg32(0)
+    }
+
+    fn kept(&self, field: u32) -> (u16, u16) {
+        self.fields.kept.get(&field).copied().unwrap_or((0, 0))
+    }
+
+    fn insertion(&self, field: u32) -> u16 {
+        self.kept(field).0
+    }
+
+    fn top_line(&self, field: u32) -> usize {
+        usize::from(self.kept(field).1)
+    }
+
+    /// A form's field made anew: nothing kept of the one that was there.
+    pub(super) fn forget_field(&mut self, field: u32) {
+        self.fields.kept.remove(&field);
+    }
+
+    fn field_attr(&self, field: u32) -> Result<u16, Stop> {
+        self.read16(field + ATTR)
+    }
+
+    fn set_field_attr(&mut self, field: u32, bit: u16, on: bool) -> Answer {
+        let attr = self.field_attr(field)?;
+        self.write16(field + ATTR, if on { attr | bit } else { attr & !bit })
+    }
+
+    fn field_text(&self, field: u32) -> Result<Vec<u8>, Stop> {
+        let text = self.read32(field + TEXT)?;
+        if text == 0 {
+            return Ok(Vec::new());
+        }
+        let length = self.read16(field + LENGTH)?;
+        (0..u32::from(length))
+            .map(|index| self.byte(text + index))
+            .collect()
+    }
+
+    fn shape(&self, field: u32) -> Result<Shape, Stop> {
+        let (l, t, w, h) = self.plain_rectangle(field + RECT)?;
+        let font = self.byte(field + FONT)?;
+        let (_, line) = Self::measured(font, b"")?;
+        let text = self.field_text(field)?;
+        let starts = if text.is_empty() {
+            Vec::new()
+        } else if self.field_attr(field)? & SINGLE_LINE != 0 {
+            vec![0]
+        } else {
+            font::starts(usize::from(font), &text, w).unwrap_or_else(|| vec![0])
+        };
+        Ok(Shape {
+            bounds: [l, t, w, h],
+            font,
+            line,
+            text,
+            starts,
+        })
+    }
+
+    /// The field's text made this: its block grown to hold it and its
+    /// terminator, where the field has one, else one made for it.
+    fn set_field_text(&mut self, field: u32, text: &[u8]) -> Answer {
+        let mut handle = self.read32(field + HANDLE)?;
+        let size = text.len() as u32 + 1;
+        if handle == 0 {
+            let Some(made) = self.new_handle(0, size)? else {
+                return super::fault("no room for a field's text");
+            };
+            handle = made;
+            self.write32(field + HANDLE, handle)?;
+            self.write16(field + BLOCK, size as u16)?;
+        } else if u32::from(self.read16(field + BLOCK)?) < size {
+            self.resize_handle(handle, size)?;
+            self.write16(field + BLOCK, size as u16)?;
+        }
+        let (at, _) = self.handle_chunk(handle)?;
+        self.write(at, text)?;
+        self.write(at + text.len() as u32, &[0])?;
+        self.write32(field + TEXT, at)?;
+        self.write16(field + LENGTH, text.len() as u16)
+    }
+
+    fn selection(&self, field: u32) -> Result<(u16, u16), Stop> {
+        Ok((
+            self.read16(field + SELECTION_FIRST)?,
+            self.read16(field + SELECTION_LAST)?,
+        ))
+    }
+
+    fn set_selection(&mut self, field: u32, (first, last): (u16, u16)) -> Answer {
+        self.write16(field + SELECTION_FIRST, first)?;
+        self.write16(field + SELECTION_LAST, last)
+    }
+
+    /// The insertion point put at an offset, its lines scrolled to show it,
+    /// and the insertion point moved there where the field has the focus.
+    fn set_insertion(&mut self, field: u32, at: u16) -> Answer {
+        let shape = self.shape(field)?;
+        let at = at.min(shape.text.len() as u16);
+        let mut top = self.top_line(field);
+        let line = shape.line_of(usize::from(at));
+        let visible = shape.visible().max(1);
+        if line < top {
+            top = line;
+        } else if line >= top + visible {
+            top = line + 1 - visible;
+        }
+        self.fields.kept.insert(field, (at, top as u16));
+        if self.field_attr(field)? & HAS_FOCUS != 0 {
+            self.place_insertion_point(field)?;
+        }
+        Ok(())
+    }
+
+    /// Where the insertion point is drawn for a field: on the last column
+    /// of the text before it on its line, on that line
+    /// [measured: case:fields#focus, after "Y" 5 wide at 40, 45].
+    fn place_insertion_point(&mut self, field: u32) -> Answer {
+        let shape = self.shape(field)?;
+        let at = usize::from(self.insertion(field));
+        let line = shape.line_of(at);
+        let start = shape.starts.get(line).copied().unwrap_or(0);
+        let (before, _) = Self::measured(shape.font, &shape.text[start..at])?;
+        let row = line as i32 - self.top_line(field) as i32;
+        let [left, top, _, _] = shape.bounds;
+        self.fields.at = ((left + before - 1) as i16, (top + row * shape.line) as i16);
+        self.fields.height = shape.line as i16;
+        Ok(())
+    }
+
+    // --- drawing ------------------------------------------------------
+
+    /// A field drawn in the draw window, where it is usable: its rectangle
+    /// erased, its lines shown, each underlined, gray, where it says so,
+    /// and its selection inverted.
+    pub(super) fn draw_field(&mut self, field: u32) -> Answer {
+        let attr = self.field_attr(field)?;
+        if attr & USABLE == 0 {
+            return Ok(());
+        }
+        let shape = self.shape(field)?;
+        let [left, top, width, height] = shape.bounds;
+        self.rectangle_in_draw(shape.bounds, 0, Mode::Erase)?;
+        let first = self.top_line(field);
+        let (from, to) = self.selection(field)?;
+        let mut y = top;
+        let mut index = first;
+        while y + shape.line <= top + height {
+            if index < shape.starts.len() {
+                let text = shape.line_text(index).to_vec();
+                self.draw_text(shape.font, &text, (left, y), Ink::Paint)?;
+            }
+            if attr & UNDERLINED != 0 {
+                self.rectangle_in_draw(
+                    [left, y + shape.line - 1, width, 1],
+                    0,
+                    // Its dots from its left, whatever the row
+                    // [measured: case:fields#empty].
+                    Mode::Gray {
+                        from: (left, y + shape.line - 1),
+                    },
+                )?;
+            }
+            // The selection inverted after the underline, which it inverts
+            // too [measured: case:fields#selected].
+            if index < shape.starts.len() {
+                let text = shape.line_text(index).to_vec();
+                let start = shape.starts[index];
+                let end = start + text.len();
+                let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
+                if from < to {
+                    let (x0, _) = Self::measured(shape.font, &shape.text[start..from])?;
+                    let (x1, _) = Self::measured(shape.font, &shape.text[start..to])?;
+                    self.rectangle_in_draw([left + x0, y, x1 - x0, shape.line], 0, Mode::Invert)?;
+                }
+            }
+            y += shape.line;
+            index += 1;
+        }
+        self.set_field_attr(field, VISIBLE, true)
+    }
+
+    /// A field drawn again where it is shown, in the active form's window.
+    fn redraw_field(&mut self, field: u32) -> Answer {
+        if self.field_attr(field)? & VISIBLE == 0 || self.forms.active == 0 {
+            return Ok(());
+        }
+        let was = self.draw;
+        self.draw = self.forms.active;
+        self.draw_field(field)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    /// `void FldDrawField(FieldType *fldP)`.
+    pub(super) fn fld_draw_field(&mut self) -> Answer {
+        self.draw_field(self.field_arg()?)
+    }
+
+    /// `void FldEraseField(FieldType *fldP)`: its rectangle erased, and it
+    /// not shown.
+    pub(super) fn fld_erase_field(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let (l, t, w, h) = self.plain_rectangle(field + RECT)?;
+        self.rectangle_in_draw([l, t, w, h], 0, Mode::Erase)?;
+        self.set_field_attr(field, VISIBLE, false)
+    }
+
+    // --- text ---------------------------------------------------------
+
+    /// Text put in at the insertion point, or over the selection, which
+    /// goes: the insertion point after it, the selection, where there was
+    /// one, empty where it began [measured: case:fields#insert]. None where
+    /// it would pass the field's limit.
+    fn put_in(&mut self, field: u32, text: &[u8]) -> Result<bool, Stop> {
+        let mut whole = self.field_text(field)?;
+        let (first, last) = self.selection(field)?;
+        let (from, to) = if first < last {
+            (usize::from(first), usize::from(last).min(whole.len()))
+        } else {
+            let at = usize::from(self.insertion(field)).min(whole.len());
+            (at, at)
+        };
+        if whole.len() - (to - from) + text.len() > usize::from(self.read16(field + MAX_CHARS)?) {
+            return Ok(false);
+        }
+        whole.splice(from..to, text.iter().copied());
+        self.set_field_text(field, &whole)?;
+        if first < last {
+            self.set_selection(field, (first, first))?;
+        }
+        self.set_insertion(field, (from + text.len()) as u16)?;
+        self.set_field_attr(field, DIRTY, true)?;
+        self.redraw_field(field)?;
+        Ok(true)
+    }
+
+    fn take_out(&mut self, field: u32, from: usize, to: usize) -> Answer {
+        let mut whole = self.field_text(field)?;
+        let to = to.min(whole.len());
+        let from = from.min(to);
+        whole.drain(from..to);
+        self.set_field_text(field, &whole)?;
+        self.set_insertion(field, from as u16)?;
+        self.set_field_attr(field, DIRTY, true)?;
+        self.redraw_field(field)
+    }
+
+    /// `Boolean FldInsert(FieldType *fldP, const Char *insertChars, UInt16
+    /// insertLen)`: false where the field cannot be edited or the text
+    /// would pass its limit; else a `fldChangedEvent` queued, one a field
+    /// [measured: case:fields#focus, the events waiting].
+    pub(super) fn fld_insert(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let at = self.arg32(4)?;
+        let length = self.arg16(8)?;
+        let text: Vec<u8> = (0..u32::from(length))
+            .map(|index| self.byte(at + index))
+            .collect::<Result<_, _>>()?;
+        let done = self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text)?;
+        if done {
+            self.queue_field_changed(field)?;
+        }
+        self.cpu.registers.d[0] = u32::from(done);
+        Ok(())
+    }
+
+    fn queue_field_changed(&mut self, field: u32) -> Answer {
+        let id = self.read16(field)?;
+        let mut event = [0; EVENT];
+        event[..2].copy_from_slice(&FLD_CHANGED.to_be_bytes());
+        event[8..10].copy_from_slice(&id.to_be_bytes());
+        event[10..14].copy_from_slice(&field.to_be_bytes());
+        if let Some(queued) = self
+            .events
+            .queue
+            .iter_mut()
+            .find(|queued| queued[..2] == event[..2] && queued[8..14] == event[8..14])
+        {
+            *queued = event;
+            return Ok(());
+        }
+        self.enqueue(event)
+    }
+
+    /// `void FldDelete(FieldType *fldP, UInt16 start, UInt16 end)`: the
+    /// insertion point where the text went, the selection left
+    /// [measured: case:fields#insert].
+    pub(super) fn fld_delete(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let (from, to) = (self.arg16(4)?, self.arg16(6)?);
+        self.take_out(field, usize::from(from), usize::from(to))
+    }
+
+    /// `void FldSetTextPtr(FieldType *fldP, Char *textP)`: its text, not
+    /// copied and not drawn [measured: case:fields#read only].
+    pub(super) fn fld_set_text_ptr(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let text = self.arg32(4)?;
+        let length = if text == 0 {
+            0
+        } else {
+            self.string(text)?.len()
+        };
+        self.write32(field + TEXT, text)?;
+        self.write16(field + LENGTH, length as u16)?;
+        self.write16(field + BLOCK, if text == 0 { 0 } else { length as u16 + 1 })?;
+        self.set_selection(field, (0, 0))?;
+        self.fields.kept.insert(field, (0, 0));
+        Ok(())
+    }
+
+    /// `Char *FldGetTextPtr(const FieldType *fldP)`: nil before it has text.
+    pub(super) fn fld_get_text_ptr(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.read32(self.field_arg()? + TEXT)?;
+        Ok(())
+    }
+
+    /// `MemHandle FldGetTextHandle(const FieldType *fldP)`.
+    pub(super) fn fld_get_text_handle(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.read32(self.field_arg()? + HANDLE)?;
+        Ok(())
+    }
+
+    fn answer_word(&mut self, offset: u32) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.read16(self.field_arg()? + offset)?);
+        Ok(())
+    }
+
+    /// `UInt16 FldGetTextLength(const FieldType *fldP)`.
+    pub(super) fn fld_get_text_length(&mut self) -> Answer {
+        self.answer_word(LENGTH)
+    }
+
+    /// `UInt16 FldGetTextAllocatedSize(const FieldType *fldP)`: the text
+    /// and its terminator [measured: case:fields#insert].
+    pub(super) fn fld_get_text_allocated_size(&mut self) -> Answer {
+        self.answer_word(BLOCK)
+    }
+
+    /// `UInt16 FldGetMaxChars(const FieldType *fldP)`.
+    pub(super) fn fld_get_max_chars(&mut self) -> Answer {
+        self.answer_word(MAX_CHARS)
+    }
+
+    /// `FontID FldGetFont(const FieldType *fldP)`.
+    pub(super) fn fld_get_font(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.byte(self.field_arg()? + FONT)?);
+        Ok(())
+    }
+
+    /// `void FldSetFont(FieldType *fldP, FontID fontID)`: drawn again, and
+    /// the insertion point at the selection's start
+    /// [measured: case:fields#insert, "font set"].
+    pub(super) fn fld_set_font(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let font = self.byte(self.cpu.registers.sp() + 4)?;
+        self.write(field + FONT, &[font])?;
+        let (first, _) = self.selection(field)?;
+        self.set_insertion(field, first)?;
+        self.redraw_field(field)
+    }
+
+    /// `void FldGetSelection(const FieldType *fldP, UInt16 *startPosition,
+    /// UInt16 *endPosition)`.
+    pub(super) fn fld_get_selection(&mut self) -> Answer {
+        let (first, last) = self.selection(self.field_arg()?)?;
+        self.write16(self.arg32(4)?, first)?;
+        self.write16(self.arg32(8)?, last)
+    }
+
+    /// `void FldSetSelection(FieldType *fldP, UInt16 startPosition, UInt16
+    /// endPosition)`: drawn again, the selection inverted; the insertion
+    /// point left [measured: case:fields#insert].
+    pub(super) fn fld_set_selection(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.set_selection(field, (self.arg16(4)?, self.arg16(6)?))?;
+        self.redraw_field(field)
+    }
+
+    /// `UInt16 FldGetInsPtPosition(const FieldType *fldP)`.
+    pub(super) fn fld_get_ins_pt_position(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.insertion(self.field_arg()?));
+        Ok(())
+    }
+
+    /// `void FldSetInsPtPosition(FieldType *fldP, UInt16 pos)`.
+    pub(super) fn fld_set_ins_pt_position(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.set_insertion(field, self.arg16(4)?)
+    }
+
+    /// `Boolean FldDirty(const FieldType *fldP)`.
+    pub(super) fn fld_dirty(&mut self) -> Answer {
+        let dirty = self.field_attr(self.field_arg()?)? & DIRTY != 0;
+        self.cpu.registers.d[0] = u32::from(dirty);
+        Ok(())
+    }
+
+    /// `void FldSetDirty(FieldType *fldP, Boolean dirty)`.
+    pub(super) fn fld_set_dirty(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let dirty = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        self.set_field_attr(field, DIRTY, dirty)
+    }
+
+    // --- lines --------------------------------------------------------
+
+    /// `UInt16 FldGetVisibleLines(const FieldType *fldP)`.
+    pub(super) fn fld_get_visible_lines(&mut self) -> Answer {
+        let shape = self.shape(self.field_arg()?)?;
+        self.cpu.registers.d[0] = shape.visible() as u32;
+        Ok(())
+    }
+
+    /// The lines shown that have text, from the first shown.
+    fn lines_shown(&self, field: u32, shape: &Shape) -> usize {
+        shape
+            .starts
+            .len()
+            .saturating_sub(self.top_line(field))
+            .min(shape.visible())
+    }
+
+    /// `UInt16 FldGetNumberOfBlankLines(const FieldType *fldP)`.
+    pub(super) fn fld_get_number_of_blank_lines(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let shape = self.shape(field)?;
+        self.cpu.registers.d[0] = (shape.visible() - self.lines_shown(field, &shape)) as u32;
+        Ok(())
+    }
+
+    /// `UInt16 FldGetTextHeight(const FieldType *fldP)`: the lines shown
+    /// that have text, one where none has [measured: case:fields#lines].
+    pub(super) fn fld_get_text_height(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let shape = self.shape(field)?;
+        let lines = self.lines_shown(field, &shape).max(1) as i32;
+        self.cpu.registers.d[0] = (lines * shape.line) as u32;
+        Ok(())
+    }
+
+    /// `UInt16 FldGetScrollPosition(const FieldType *fldP)`: where the first
+    /// line shown begins.
+    pub(super) fn fld_get_scroll_position(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let shape = self.shape(field)?;
+        let top = self.top_line(field);
+        self.cpu.registers.d[0] = shape.starts.get(top).copied().unwrap_or(0) as u32;
+        Ok(())
+    }
+
+    /// `Boolean FldScrollable(const FieldType *fldP, WinDirectionType
+    /// direction)`: up, a line above those shown; down, one below.
+    pub(super) fn fld_scrollable(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let down = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let shape = self.shape(field)?;
+        let top = self.top_line(field);
+        let can = if down {
+            shape.starts.len() > top + shape.visible()
+        } else {
+            top > 0
+        };
+        self.cpu.registers.d[0] = u32::from(can);
+        Ok(())
+    }
+
+    /// `void FldGetScrollValues(const FieldType *fldP, UInt16 *scrollPosP,
+    /// UInt16 *textHeightP, UInt16 *fieldHeightP)`: in lines.
+    pub(super) fn fld_get_scroll_values(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let shape = self.shape(field)?;
+        self.write16(self.arg32(4)?, self.top_line(field) as u16)?;
+        self.write16(self.arg32(8)?, shape.starts.len() as u16)?;
+        self.write16(self.arg32(12)?, shape.visible() as u16)
+    }
+
+    /// `void FldScrollField(FieldType *fldP, UInt16 linesToScroll,
+    /// WinDirectionType direction)`: past the last line too, leaving lines
+    /// blank [measured: case:fields#lines]; drawn again.
+    pub(super) fn fld_scroll_field(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let lines = self.arg16(4)?;
+        let down = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let (at, top) = self.kept(field);
+        let top = if down {
+            top.saturating_add(lines)
+        } else {
+            top.saturating_sub(lines)
+        };
+        self.fields.kept.insert(field, (at, top));
+        self.redraw_field(field)
+    }
+
+    /// `Int16 FldWordWrap(const Char *chars, Int16 maxWidth)`: as
+    /// `FntWordWrap`, in the font text is drawn in.
+    pub(super) fn fld_word_wrap(&mut self) -> Answer {
+        let text = self.string(self.arg32(0)?)?;
+        let width = i32::from(self.arg16(4)? as i16);
+        self.cpu.registers.d[0] = font::wrap(usize::from(self.font), &text, width) as u32;
+        Ok(())
+    }
+
+    /// `UInt16 FldCalcFieldHeight(const Char *chars, UInt16
+    /// stringWidth)`: the lines the text takes, one at least.
+    pub(super) fn fld_calc_field_height(&mut self) -> Answer {
+        let text = self.string(self.arg32(0)?)?;
+        let width = i32::from(self.arg16(4)?);
+        let lines =
+            font::starts(usize::from(self.font), &text, width).map_or(1, |s| s.len().max(1));
+        self.cpu.registers.d[0] = lines as u32;
+        Ok(())
+    }
+
+    // --- focus, keys and the pen ----------------------------------------
+
+    /// A field given the focus, or none: the insertion point on in it, or
+    /// off, where it was [measured: case:fields#focus].
+    pub(super) fn focus_field(&mut self, field: Option<u32>, before: Option<u32>) -> Answer {
+        if let Some(before) = before {
+            self.set_field_attr(before, HAS_FOCUS, false)?;
+            self.fields.enabled = false;
+        }
+        if let Some(field) = field {
+            self.set_field_attr(field, HAS_FOCUS, true)?;
+            self.place_insertion_point(field)?;
+            self.fields.enabled = true;
+        }
+        Ok(())
+    }
+
+    /// A key, to the field with the focus: text put in, a backspace taking
+    /// the character before, the arrows moving the insertion point; the
+    /// selection left as it is, and no `fldChangedEvent` queued
+    /// [measured: case:fields#focus].
+    pub(super) fn field_key(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
+        let at = self.insertion(field);
+        match key {
+            BACKSPACE => {
+                let (first, last) = self.selection(field)?;
+                if first < last {
+                    self.set_selection(field, (first, first))?;
+                    self.take_out(field, usize::from(first), usize::from(last))?;
+                } else if at > 0 {
+                    self.take_out(field, usize::from(at - 1), usize::from(at))?;
+                }
+            }
+            LEFT_ARROW => self.set_insertion(field, at.saturating_sub(1))?,
+            RIGHT_ARROW => self.set_insertion(field, at + 1)?,
+            key if (0x20..0x100).contains(&key) => {
+                if self.field_attr(field)? & EDITABLE != 0 {
+                    self.put_in(field, &[key as u8])?;
+                }
+            }
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+
+    /// The pen put down in a field: the insertion point at the character
+    /// boundary nearest it, on the line under it, and the selection
+    /// emptied there [measured: case:fields#tap].
+    pub(super) fn field_tapped(&mut self, field: u32, (x, y): (i32, i32)) -> Answer {
+        let shape = self.shape(field)?;
+        let [left, top, _, _] = shape.bounds;
+        let row = ((y - top) / shape.line).max(0) as usize;
+        let line = (self.top_line(field) + row).min(shape.starts.len().saturating_sub(1));
+        let mut at = shape.starts.get(line).copied().unwrap_or(0);
+        let mut edge = left;
+        for &c in shape.line_text(line) {
+            let (wide, _) = Self::measured(shape.font, &[c])?;
+            if x < edge + wide / 2 {
+                break;
+            }
+            edge += wide;
+            at += 1;
+        }
+        self.set_selection(field, (at as u16, at as u16))?;
+        self.set_insertion(field, at as u16)?;
+        self.place_insertion_point(field)
+    }
+
+    pub(super) fn field_usable_at(&self, field: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
+        let (left, top, width, height) = self.plain_rectangle(field + RECT)?;
+        Ok(self.field_attr(field)? & USABLE != 0
+            && (left..left + width).contains(&x)
+            && (top..top + height).contains(&y))
+    }
+
+    // --- the insertion point ------------------------------------------
+
+    /// `Boolean InsPtEnabled(void)`.
+    pub(super) fn ins_pt_enabled(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.fields.enabled);
+        Ok(())
+    }
+
+    /// `void InsPtEnable(Boolean enableIt)`.
+    pub(super) fn ins_pt_enable(&mut self) -> Answer {
+        self.fields.enabled = self.byte(self.cpu.registers.sp())? != 0;
+        Ok(())
+    }
+
+    /// `void InsPtGetLocation(Int16 *x, Int16 *y)`.
+    pub(super) fn ins_pt_get_location(&mut self) -> Answer {
+        let (x, y) = self.fields.at;
+        self.write16(self.arg32(0)?, x as u16)?;
+        self.write16(self.arg32(4)?, y as u16)
+    }
+
+    /// `Int16 InsPtGetHeight(void)`.
+    pub(super) fn ins_pt_get_height(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.fields.height as u16);
+        Ok(())
+    }
+}

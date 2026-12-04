@@ -1,0 +1,628 @@
+{
+  "case": "fields",
+  "caseHash": "sha256:cc070b6e5e478f837b66e9205d418a763fa02885eefc0c403eb2dc949164a42c",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1300",
+          "section": "empty"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "empty"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "empty"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1300",
+          "section": "empty"
+        },
+        {
+          "args": "empty",
+          "function": "text",
+          "result": "(nil)",
+          "section": "empty"
+        },
+        {
+          "args": "empty",
+          "function": "length insertion selection dirty max waiting",
+          "result": "0 0 0 0 0 20 0",
+          "section": "empty"
+        },
+        {
+          "args": "empty",
+          "function": "handle",
+          "result": "0",
+          "section": "empty"
+        },
+        {
+          "args": "empty",
+          "function": "font",
+          "result": "0",
+          "section": "empty"
+        },
+        {
+          "args": "empty",
+          "function": "insertion point enabled x y height focus",
+          "result": "0 0 0 0 65535",
+          "section": "empty"
+        },
+        {
+          "args": "empty",
+          "function": "drawn",
+          "result": "517A55ED 887 0 0 159 83",
+          "section": "empty"
+        },
+        {
+          "args": "Hello",
+          "function": "inserted",
+          "result": "1",
+          "section": "insert"
+        },
+        {
+          "args": "Hello",
+          "function": "text",
+          "result": "Hello",
+          "section": "insert"
+        },
+        {
+          "args": "Hello",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 5 0 0 1 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "Hello",
+          "function": "handle",
+          "result": "1",
+          "section": "insert"
+        },
+        {
+          "args": "Hello",
+          "function": "allocated",
+          "result": "6",
+          "section": "insert"
+        },
+        {
+          "args": "Hello",
+          "function": "drawn",
+          "result": "178C2CF2 940 0 0 159 83",
+          "section": "insert"
+        },
+        {
+          "args": "selected",
+          "function": "text",
+          "result": "Hello",
+          "section": "insert"
+        },
+        {
+          "args": "selected",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 5 1 3 1 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "selected",
+          "function": "drawn",
+          "result": "C99D85C2 971 0 0 159 83",
+          "section": "insert"
+        },
+        {
+          "args": "XY over the selection",
+          "function": "inserted",
+          "result": "1",
+          "section": "insert"
+        },
+        {
+          "args": "XY",
+          "function": "text",
+          "result": "HXYlo",
+          "section": "insert"
+        },
+        {
+          "args": "XY",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 3 1 1 1 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "XY",
+          "function": "drawn",
+          "result": "AF4E47C8 944 0 0 159 83",
+          "section": "insert"
+        },
+        {
+          "args": "deleted",
+          "function": "text",
+          "result": "Ylo",
+          "section": "insert"
+        },
+        {
+          "args": "deleted",
+          "function": "length insertion selection dirty max waiting",
+          "result": "3 0 1 1 1 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "-- at 2",
+          "function": "inserted",
+          "result": "1",
+          "section": "insert"
+        },
+        {
+          "args": "dashes",
+          "function": "text",
+          "result": "Yl--o",
+          "section": "insert"
+        },
+        {
+          "args": "dashes",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 4 1 1 1 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "past the limit",
+          "function": "inserted",
+          "result": "0",
+          "section": "insert"
+        },
+        {
+          "args": "past the limit",
+          "function": "text",
+          "result": "Yl--o",
+          "section": "insert"
+        },
+        {
+          "args": "past the limit",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 4 1 1 1 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "past the limit",
+          "function": "drawn",
+          "result": "41964238 920 0 0 159 83",
+          "section": "insert"
+        },
+        {
+          "args": "not dirty",
+          "function": "text",
+          "result": "Yl--o",
+          "section": "insert"
+        },
+        {
+          "args": "not dirty",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 4 1 1 0 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "bold",
+          "function": "font",
+          "result": "1",
+          "section": "insert"
+        },
+        {
+          "args": "bold",
+          "function": "waiting",
+          "result": "1",
+          "section": "insert"
+        },
+        {
+          "args": "bold",
+          "function": "drawn",
+          "result": "4A7F9947 951 0 0 159 83",
+          "section": "insert"
+        },
+        {
+          "args": "font set",
+          "function": "text",
+          "result": "Yl--o",
+          "section": "insert"
+        },
+        {
+          "args": "font set",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 1 1 1 0 20 1",
+          "section": "insert"
+        },
+        {
+          "args": "set",
+          "function": "text",
+          "result": "Read only text",
+          "section": "read only"
+        },
+        {
+          "args": "set",
+          "function": "length insertion selection dirty max waiting",
+          "result": "14 0 0 0 0 40 1",
+          "section": "read only"
+        },
+        {
+          "args": "set, not drawn",
+          "function": "drawn",
+          "result": "41964238 920 0 0 159 83",
+          "section": "read only"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "60EEC660 1049 0 0 159 110",
+          "section": "read only"
+        },
+        {
+          "args": "into it",
+          "function": "inserted",
+          "result": "0",
+          "section": "read only"
+        },
+        {
+          "args": "inserted into",
+          "function": "text",
+          "result": "Read only text",
+          "section": "read only"
+        },
+        {
+          "args": "inserted into",
+          "function": "length insertion selection dirty max waiting",
+          "result": "14 0 0 0 0 40 1",
+          "section": "read only"
+        },
+        {
+          "args": "empty",
+          "function": "visible blank height scroll up down values waiting",
+          "result": "4 4 11 0 0 0 0 0 4 1",
+          "section": "lines"
+        },
+        {
+          "args": "long",
+          "function": "inserted",
+          "result": "1",
+          "section": "lines"
+        },
+        {
+          "args": "long",
+          "function": "text",
+          "result": "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs, and then some more words.",
+          "section": "lines"
+        },
+        {
+          "args": "long",
+          "function": "length insertion selection dirty max waiting",
+          "result": "111 111 0 0 1 200 1",
+          "section": "lines"
+        },
+        {
+          "args": "long",
+          "function": "visible blank height scroll up down values waiting",
+          "result": "4 0 44 40 1 0 2 6 4 1",
+          "section": "lines"
+        },
+        {
+          "args": "wrap at 0",
+          "function": "FldWordWrap",
+          "result": "20",
+          "section": "lines"
+        },
+        {
+          "args": "wrap at 20",
+          "function": "FldWordWrap",
+          "result": "20",
+          "section": "lines"
+        },
+        {
+          "args": "wrap at 40",
+          "function": "FldWordWrap",
+          "result": "22",
+          "section": "lines"
+        },
+        {
+          "args": "wrap at 60",
+          "function": "FldWordWrap",
+          "result": "26",
+          "section": "lines"
+        },
+        {
+          "args": "long 100",
+          "function": "FldCalcFieldHeight",
+          "result": "6",
+          "section": "lines"
+        },
+        {
+          "args": "long",
+          "function": "drawn",
+          "result": "A17305F5 1644 0 0 159 110",
+          "section": "lines"
+        },
+        {
+          "args": "scrolled down",
+          "function": "visible blank height scroll up down values waiting",
+          "result": "4 1 33 62 1 0 3 6 4 1",
+          "section": "lines"
+        },
+        {
+          "args": "scrolled down",
+          "function": "drawn",
+          "result": "76B74602 1462 0 0 159 110",
+          "section": "lines"
+        },
+        {
+          "args": "scrolled up",
+          "function": "visible blank height scroll up down values waiting",
+          "result": "4 0 44 40 1 0 2 6 4 1",
+          "section": "lines"
+        },
+        {
+          "args": "erased",
+          "function": "waiting",
+          "result": "1",
+          "section": "lines"
+        },
+        {
+          "args": "erased",
+          "function": "drawn",
+          "result": "7105B502 849 0 0 159 110",
+          "section": "lines"
+        },
+        {
+          "args": "drawn again",
+          "function": "waiting",
+          "result": "1",
+          "section": "lines"
+        },
+        {
+          "args": "drawn again",
+          "function": "drawn",
+          "result": "A17305F5 1644 0 0 159 110",
+          "section": "lines"
+        },
+        {
+          "args": "focused",
+          "function": "insertion point enabled x y height focus",
+          "result": "1 45 20 11 1",
+          "section": "focus"
+        },
+        {
+          "args": "focused",
+          "function": "text",
+          "result": "Yl--o",
+          "section": "focus"
+        },
+        {
+          "args": "focused",
+          "function": "length insertion selection dirty max waiting",
+          "result": "5 1 1 1 0 20 1",
+          "section": "focus"
+        },
+        {
+          "args": "focused",
+          "function": "drawn",
+          "result": "A17305F5 1644 0 0 159 110",
+          "section": "focus"
+        },
+        {
+          "args": "typed 0",
+          "function": "event",
+          "result": "17 0 0 0 1301 its object",
+          "section": "focus"
+        },
+        {
+          "args": "typed 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "focus"
+        },
+        {
+          "args": "typed 1",
+          "function": "event",
+          "result": "17 0 0 0 1302 its object",
+          "section": "focus"
+        },
+        {
+          "args": "typed 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "focus"
+        },
+        {
+          "args": "typed 2",
+          "function": "event",
+          "result": "4 0 80 59 97 0 0",
+          "section": "focus"
+        },
+        {
+          "args": "typed 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "focus"
+        },
+        {
+          "args": "typed 3",
+          "function": "event",
+          "result": "4 0 80 59 98 0 0",
+          "section": "focus"
+        },
+        {
+          "args": "typed 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "focus"
+        },
+        {
+          "args": "typed 4",
+          "function": "event",
+          "result": "4 0 80 59 8 0 0",
+          "section": "focus"
+        },
+        {
+          "args": "typed 4",
+          "function": "dispatched",
+          "result": "1",
+          "section": "focus"
+        },
+        {
+          "args": "typed 5",
+          "function": "event",
+          "result": "4 0 80 59 28 0 0",
+          "section": "focus"
+        },
+        {
+          "args": "typed 5",
+          "function": "dispatched",
+          "result": "1",
+          "section": "focus"
+        },
+        {
+          "args": "typed 6",
+          "function": "event",
+          "result": "4 0 80 59 99 0 0",
+          "section": "focus"
+        },
+        {
+          "args": "typed 6",
+          "function": "dispatched",
+          "result": "1",
+          "section": "focus"
+        },
+        {
+          "args": "typed",
+          "function": "text",
+          "result": "Ycal--o",
+          "section": "focus"
+        },
+        {
+          "args": "typed",
+          "function": "length insertion selection dirty max waiting",
+          "result": "7 2 1 1 1 20 0",
+          "section": "focus"
+        },
+        {
+          "args": "typed",
+          "function": "insertion point enabled x y height focus",
+          "result": "1 49 20 11 1",
+          "section": "focus"
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "C7BD491B 1663 0 0 159 110",
+          "section": "focus"
+        },
+        {
+          "args": "no focus",
+          "function": "insertion point enabled x y height focus",
+          "result": "0 49 20 11 65535",
+          "section": "focus"
+        },
+        {
+          "args": "no focus",
+          "function": "drawn",
+          "result": "C7BD491B 1663 0 0 159 110",
+          "section": "focus"
+        },
+        {
+          "args": "tap 30 58",
+          "function": "pen",
+          "result": "200",
+          "section": "tap"
+        },
+        {
+          "args": "tap 0",
+          "function": "event",
+          "result": "1 1 30 58 170",
+          "section": "tap"
+        },
+        {
+          "args": "tap 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "tap"
+        },
+        {
+          "args": "tap 1",
+          "function": "event",
+          "result": "15 1 30 58 1302 its object",
+          "section": "tap"
+        },
+        {
+          "args": "tap 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "tap"
+        },
+        {
+          "args": "tap 2",
+          "function": "event",
+          "result": "2 0 30 58 30 58 30 58",
+          "section": "tap"
+        },
+        {
+          "args": "tap 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "tap"
+        },
+        {
+          "args": "tapped",
+          "function": "insertion point enabled x y height focus",
+          "result": "1 32 51 11 2",
+          "section": "tap"
+        },
+        {
+          "args": "tapped",
+          "function": "text",
+          "result": "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs, and then some more words.",
+          "section": "tap"
+        },
+        {
+          "args": "tapped",
+          "function": "length insertion selection dirty max waiting",
+          "result": "111 68 68 68 1 200 0",
+          "section": "tap"
+        },
+        {
+          "args": "tapped",
+          "function": "drawn",
+          "result": "C7BD491B 1663 0 0 159 110",
+          "section": "tap"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
