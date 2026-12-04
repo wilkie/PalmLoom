@@ -38,11 +38,15 @@ impl Engine {
         self.write(at + text.len() as u32, &[0])
     }
 
+    // An answer, as every routine ends with one.
+    #[allow(clippy::unnecessary_wraps)]
     fn answer_pointer(&mut self, pointer: u32) -> Answer {
         self.cpu.registers.a[0] = pointer;
         Ok(())
     }
 
+    // An answer, as every routine ends with one.
+    #[allow(clippy::unnecessary_wraps)]
     fn answer_number(&mut self, number: i32) -> Answer {
         self.cpu.registers.d[0] = number as u32;
         Ok(())
