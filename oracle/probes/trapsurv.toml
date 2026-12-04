@@ -1,0 +1,2 @@
+about = "Which system traps this ROM has, and where their routines are"
+configurations = ["iii-30", "iii-30-debug"]

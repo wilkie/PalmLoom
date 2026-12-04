@@ -48,8 +48,10 @@ What it settled (`oracle/README.md`):
 
 Still to do here:
 
-- `trapsurv` and `lowmem`: the survey of the trap table, which `KEPT` is
-  held to, and low memory as an application finds it.
+- `lowmem`: low memory as an application finds it.
+
+`trapsurv`, the survey of the trap table that `KEPT` is to be held to, is
+recorded: 842 traps, `A000` to `A349`, 11 of them unimplemented.
 
 Built on retroracle, as its first consumer.
 

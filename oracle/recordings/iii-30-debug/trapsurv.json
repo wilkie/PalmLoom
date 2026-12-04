@@ -1,0 +1,5110 @@
+{
+  "case": "trapsurv",
+  "caseHash": "sha256:fc1fe24901186f408d48c3fd62d078f07c5d99113b9911f94dbaf8ddc09eeccd",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "A000",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A001",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A002",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A003",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A004",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A005",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A006",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A007",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A008",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A009",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A00A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A00B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A00C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A00D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A00E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A00F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A010",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A011",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A012",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A013",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A014",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A015",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A016",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A017",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A018",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A019",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A01A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A01B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A01C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A01D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A01E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A01F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A020",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A021",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A022",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A023",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A024",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A025",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A026",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A027",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A028",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A029",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A02A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A02B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A02C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A02D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A02E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A02F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A030",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A031",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A032",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A033",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A034",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A035",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A036",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A037",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A038",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A039",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A03A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A03B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A03C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A03D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A03E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A03F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A040",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A041",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A042",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A043",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A044",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A045",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A046",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A047",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A048",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A049",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A04A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A04B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A04C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A04D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A04E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A04F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A050",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A051",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A052",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A053",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A054",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A055",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A056",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A057",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A058",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A059",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A05A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A05B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A05C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A05D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A05E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A05F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A060",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A061",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A062",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A063",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A064",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A065",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A066",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A067",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A068",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A069",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A06A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A06B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A06C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A06D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A06E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A06F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A070",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A071",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A072",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A073",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A074",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A075",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A076",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A077",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A078",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A079",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A07A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A07B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A07C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A07D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A07E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A07F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A080",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A081",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A082",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A083",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A084",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A085",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A086",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A087",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A088",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A089",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A08A",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A08B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A08C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A08D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A08E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A08F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A090",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A091",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A092",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A093",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A094",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A095",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A096",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A097",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A098",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A099",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A09A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A09B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A09C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A09D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A09E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A09F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0A9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0AA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0AB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0AC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0AD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0AE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0AF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0B9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0BA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0BB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0BC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0BD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0BE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0BF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0C9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0CA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0CB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0CC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0CD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0CE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0CF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0D9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0DA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0DB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0DC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0DD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0DE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0DF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0E9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0EA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0EB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0EC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0ED",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0EE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0EF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0F9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0FA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0FB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0FC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0FD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0FE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A0FF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A100",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A101",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A102",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A103",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A104",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A105",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A106",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A107",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A108",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A109",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A10A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A10B",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A10C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A10D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A10E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A10F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A110",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A111",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A112",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A113",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A114",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A115",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A116",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A117",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A118",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A119",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A11A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A11B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A11C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A11D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A11E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A11F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A120",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A121",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A122",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A123",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A124",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A125",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A126",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A127",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A128",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A129",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A12A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A12B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A12C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A12D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A12E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A12F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A130",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A131",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A132",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A133",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A134",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A135",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A136",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A137",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A138",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A139",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A13A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A13B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A13C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A13D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A13E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A13F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A140",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A141",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A142",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A143",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A144",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A145",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A146",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A147",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A148",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A149",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A14A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A14B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A14C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A14D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A14E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A14F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A150",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A151",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A152",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A153",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A154",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A155",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A156",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A157",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A158",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A159",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A15A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A15B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A15C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A15D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A15E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A15F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A160",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A161",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A162",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A163",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A164",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A165",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A166",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A167",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A168",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A169",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A16A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A16B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A16C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A16D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A16E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A16F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A170",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A171",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A172",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A173",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A174",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A175",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A176",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A177",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A178",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A179",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A17A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A17B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A17C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A17D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A17E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A17F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A180",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A181",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A182",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A183",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A184",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A185",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A186",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A187",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A188",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A189",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A18A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A18B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A18C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A18D",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A18E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A18F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A190",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A191",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A192",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A193",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A194",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A195",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A196",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A197",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A198",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A199",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A19A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A19B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A19C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A19D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A19E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A19F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A5",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A1A6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1A9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1AA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1AB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1AC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1AD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1AE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1AF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1B9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1BA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1BB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1BC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1BD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1BE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1BF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1C9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1CA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1CB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1CC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1CD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1CE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1CF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1D9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1DA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1DB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1DC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1DD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1DE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1DF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1E9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1EA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1EB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1EC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1ED",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1EE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1EF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1F9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1FA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1FB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1FC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1FD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1FE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A1FF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A200",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A201",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A202",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A203",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A204",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A205",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A206",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A207",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A208",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A209",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A20A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A20B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A20C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A20D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A20E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A20F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A210",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A211",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A212",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A213",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A214",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A215",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A216",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A217",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A218",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A219",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A21A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A21B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A21C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A21D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A21E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A21F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A220",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A221",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A222",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A223",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A224",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A225",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A226",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A227",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A228",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A229",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A22A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A22B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A22C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A22D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A22E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A22F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A230",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A231",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A232",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A233",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A234",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A235",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A236",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A237",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A238",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A239",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A23A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A23B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A23C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A23D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A23E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A23F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A240",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A241",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A242",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A243",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A244",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A245",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A246",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A247",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A248",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A249",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A24A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A24B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A24C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A24D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A24E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A24F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A250",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A251",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A252",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A253",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A254",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A255",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A256",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A257",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A258",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A259",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A25A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A25B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A25C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A25D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A25E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A25F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A260",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A261",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A262",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A263",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A264",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A265",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A266",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A267",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A268",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A269",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A26A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A26B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A26C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A26D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A26E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A26F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A270",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A271",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A272",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A273",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A274",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A275",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A276",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A277",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A278",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A279",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A27A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A27B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A27C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A27D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A27E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A27F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A280",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A281",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A282",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A283",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A284",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A285",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A286",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A287",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A288",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A289",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A28A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A28B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A28C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A28D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A28E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A28F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A290",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A291",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A292",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A293",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A294",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A295",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A296",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A297",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A298",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A299",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A29A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A29B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A29C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A29D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A29E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A29F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2A9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2AA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2AB",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A2AC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2AD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2AE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2AF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2B9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2BA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2BB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2BC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2BD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2BE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2BF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2C9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2CA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2CB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2CC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2CD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2CE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2CF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2D9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2DA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2DB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2DC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2DD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2DE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2DF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2E9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2EA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2EB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2EC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2ED",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2EE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2EF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F0",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F1",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F2",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F3",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F4",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F5",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F6",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F7",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F8",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2F9",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2FA",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2FB",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2FC",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2FD",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2FE",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A2FF",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A300",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A301",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A302",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A303",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A304",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A305",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A306",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A307",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A308",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A309",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A30A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A30B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A30C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A30D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A30E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A30F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A310",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A311",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A312",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A313",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A314",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A315",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A316",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A317",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A318",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A319",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A31A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A31B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A31C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A31D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A31E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A31F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A320",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A321",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A322",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A323",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A324",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A325",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A326",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A327",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A328",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A329",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A32A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A32B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A32C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A32D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A32E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A32F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A330",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A331",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A332",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A333",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A334",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A335",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A336",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A337",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A338",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A339",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A33A",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A33B",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A33C",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A33D",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A33E",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A33F",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A340",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A341",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A342",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A343",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A344",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A345",
+          "function": "trap",
+          "result": "rom",
+          "section": "traps"
+        },
+        {
+          "args": "A346",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A347",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A348",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "A349",
+          "function": "trap",
+          "result": "unimplemented",
+          "section": "traps"
+        },
+        {
+          "args": "table",
+          "function": "end",
+          "result": "A34A",
+          "section": "end"
+        },
+        {
+          "args": "rom",
+          "function": "count",
+          "result": "831",
+          "section": "count"
+        },
+        {
+          "args": "ram",
+          "function": "count",
+          "result": "0",
+          "section": "count"
+        },
+        {
+          "args": "unimplemented",
+          "function": "count",
+          "result": "11",
+          "section": "count"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

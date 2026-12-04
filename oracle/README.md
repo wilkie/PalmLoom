@@ -277,13 +277,26 @@ In the order that builds an engine:
 | `menus`, `lists`, `tables`, `alerts` | Each drawn, and each used by an enqueued pen |
 | `launch` | What each launch code gives a program; injection against a tap |
 
+### What the first probes found
+
+Recorded on Palm OS 3.0, on the retail ROM and the debug ROM. None of it is
+in the documentation; all of it is what an engine has to do to agree.
+
+| Probe | Found |
+| --- | --- |
+| `rectops` | `RctGetIntersection` of rectangles that only touch, or do not meet, writes a rectangle of all zeros. `RctInsetRectangle` past nothing leaves a negative extent. `RctOffsetRectangle` wraps at 32767 |
+| `strings` | `StrIToA` of -2147483648 answers `-(`: it negates, and the digit it then finds is not one. `StrAToI` skips no leading space, and wraps past 2147483647. `StrStr` does not find the empty string. `StrCompare("abc", "ab")` is 152, not 99: it does not compare character codes. `StrToLower` leaves characters above 127 alone. `StrNCat`'s count is of the whole destination, terminator included |
+| `strings`, the two ROMs | `StrNCopy` with room to spare writes one terminator on the retail ROM and leaves the rest; **the debug ROM fills the rest with `0xFE`**. The only record of any probe so far on which the two ROMs differ |
+| `trapsurv` | The table has 842 traps, `A000` to `A349`: 831 in ROM, none in RAM, 11 unimplemented. `SysGetTrapAddress` refuses nothing: past `A349` it answers with what follows the table in memory |
+| `launch` | A program is launched with flags 142 (`0x8E`), no parameter block, no form, no active window, the draw window the display's, an empty event queue. A database made from an image keeps the image's dates |
+
 ## Surveys
 
 Readings of the reference itself, committed as data, that `KEPT` is held to:
 
 | Survey | What it records |
 | --- | --- |
-| `trapsurv` | Every selector's routine: in the ROM, in RAM, or unimplemented |
+| `trapsurv` | Every selector's routine: in the ROM, in RAM, or unimplemented. **Recorded**, as a probe |
 | `romdbs` | Every database in the ROM's image: name, type, creator, resources. Read from the file; no host |
 | `lowmem` | The low-memory globals, as a launched application finds them |
 | `features` | The feature table: the OS's version, the processor, the screen's depths |

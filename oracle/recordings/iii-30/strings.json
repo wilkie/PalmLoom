@@ -1,0 +1,490 @@
+{
+  "case": "strings",
+  "caseHash": "sha256:2895a8eaacc933562105f08ed29b9bfd5c5a5e3ac3e423ba5f0a05946e6ebb14",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "empty",
+          "function": "len",
+          "result": "0",
+          "section": "len"
+        },
+        {
+          "args": "hello",
+          "function": "len",
+          "result": "5",
+          "section": "len"
+        },
+        {
+          "args": "with a high character",
+          "function": "len",
+          "result": "3",
+          "section": "len"
+        },
+        {
+          "args": "hello",
+          "function": "copy",
+          "result": "hello",
+          "section": "copy"
+        },
+        {
+          "args": "empty",
+          "function": "copy",
+          "result": "",
+          "section": "copy"
+        },
+        {
+          "args": "answers its destination",
+          "function": "copy",
+          "result": "1",
+          "section": "copy"
+        },
+        {
+          "args": "hello, 3",
+          "function": "ncopy",
+          "result": "hel#################",
+          "section": "ncopy"
+        },
+        {
+          "args": "hello, 5",
+          "function": "ncopy",
+          "result": "hello###############",
+          "section": "ncopy"
+        },
+        {
+          "args": "hello, 6",
+          "function": "ncopy",
+          "result": "hello",
+          "section": "ncopy"
+        },
+        {
+          "args": "hello, 9, the bytes",
+          "function": "ncopy",
+          "result": "68656C6C6F00232323232323",
+          "section": "ncopy"
+        },
+        {
+          "args": "hello, 0",
+          "function": "ncopy",
+          "result": "####################",
+          "section": "ncopy"
+        },
+        {
+          "args": "ab, cd",
+          "function": "cat",
+          "result": "abcd",
+          "section": "cat"
+        },
+        {
+          "args": "ab, empty",
+          "function": "cat",
+          "result": "ab",
+          "section": "cat"
+        },
+        {
+          "args": "ab, cdef, 5",
+          "function": "ncat",
+          "result": "abcd",
+          "section": "ncat"
+        },
+        {
+          "args": "ab, cdef, 7",
+          "function": "ncat",
+          "result": "abcdef",
+          "section": "ncat"
+        },
+        {
+          "args": "ab, cdef, 3",
+          "function": "ncat",
+          "result": "ab",
+          "section": "ncat"
+        },
+        {
+          "args": "ab, cdef, 2",
+          "function": "ncat",
+          "result": "ab",
+          "section": "ncat"
+        },
+        {
+          "args": "abc, abc",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "abc, abd",
+          "function": "compare",
+          "result": "-1",
+          "section": "compare"
+        },
+        {
+          "args": "abd, abc",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "abc, ab",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "ab, abc",
+          "function": "compare",
+          "result": "-1",
+          "section": "compare"
+        },
+        {
+          "args": "empty, empty",
+          "function": "compare",
+          "result": "0",
+          "section": "compare"
+        },
+        {
+          "args": "empty, a",
+          "function": "compare",
+          "result": "-1",
+          "section": "compare"
+        },
+        {
+          "args": "abc, ABC",
+          "function": "compare",
+          "result": "-1",
+          "section": "compare"
+        },
+        {
+          "args": "a, B",
+          "function": "compare",
+          "result": "-1",
+          "section": "compare"
+        },
+        {
+          "args": "B, a",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "high, abb",
+          "function": "compare",
+          "result": "1",
+          "section": "compare"
+        },
+        {
+          "args": "high, azb",
+          "function": "compare",
+          "result": "-1",
+          "section": "compare"
+        },
+        {
+          "args": "abc, ABC",
+          "function": "caseless",
+          "result": "0",
+          "section": "caseless"
+        },
+        {
+          "args": "abc, ABD",
+          "function": "caseless",
+          "result": "-1",
+          "section": "caseless"
+        },
+        {
+          "args": "ABD, abc",
+          "function": "caseless",
+          "result": "1",
+          "section": "caseless"
+        },
+        {
+          "args": "a, B",
+          "function": "caseless",
+          "result": "-1",
+          "section": "caseless"
+        },
+        {
+          "args": "abc, ab",
+          "function": "caseless",
+          "result": "1",
+          "section": "caseless"
+        },
+        {
+          "args": "high, aeb",
+          "function": "caseless",
+          "result": "0",
+          "section": "caseless"
+        },
+        {
+          "args": "abcd, abxx, 2",
+          "function": "ncompare",
+          "result": "0",
+          "section": "ncompare"
+        },
+        {
+          "args": "abcd, abxx, 3",
+          "function": "ncompare",
+          "result": "-1",
+          "section": "ncompare"
+        },
+        {
+          "args": "abc, abc, 9",
+          "function": "ncompare",
+          "result": "0",
+          "section": "ncompare"
+        },
+        {
+          "args": "abc, xyz, 0",
+          "function": "ncompare",
+          "result": "0",
+          "section": "ncompare"
+        },
+        {
+          "args": "ABcd, abXX, 2",
+          "function": "ncaseless",
+          "result": "0",
+          "section": "ncompare"
+        },
+        {
+          "args": "ABcd, abXX, 3",
+          "function": "ncaseless",
+          "result": "-1",
+          "section": "ncompare"
+        },
+        {
+          "args": "compare abc, abd",
+          "function": "magnitude",
+          "result": "-4",
+          "section": "magnitude"
+        },
+        {
+          "args": "compare abc, ab",
+          "function": "magnitude",
+          "result": "152",
+          "section": "magnitude"
+        },
+        {
+          "args": "compare a, z",
+          "function": "magnitude",
+          "result": "-121",
+          "section": "magnitude"
+        },
+        {
+          "args": "caseless abc, ABD",
+          "function": "magnitude",
+          "result": "-4",
+          "section": "magnitude"
+        },
+        {
+          "args": "abcabc, b",
+          "function": "chr",
+          "result": "1",
+          "section": "chr"
+        },
+        {
+          "args": "abcabc, z",
+          "function": "chr",
+          "result": "-1",
+          "section": "chr"
+        },
+        {
+          "args": "abcabc, the terminator",
+          "function": "chr",
+          "result": "6",
+          "section": "chr"
+        },
+        {
+          "args": "abcabc, ca",
+          "function": "str",
+          "result": "2",
+          "section": "str"
+        },
+        {
+          "args": "abcabc, abc",
+          "function": "str",
+          "result": "0",
+          "section": "str"
+        },
+        {
+          "args": "abcabc, cb",
+          "function": "str",
+          "result": "-1",
+          "section": "str"
+        },
+        {
+          "args": "abcabc, empty",
+          "function": "str",
+          "result": "-1",
+          "section": "str"
+        },
+        {
+          "args": "abcabc, abcabcabc",
+          "function": "str",
+          "result": "-1",
+          "section": "str"
+        },
+        {
+          "args": "0",
+          "function": "itoa",
+          "result": "0",
+          "section": "itoa"
+        },
+        {
+          "args": "42",
+          "function": "itoa",
+          "result": "42",
+          "section": "itoa"
+        },
+        {
+          "args": "-42",
+          "function": "itoa",
+          "result": "-42",
+          "section": "itoa"
+        },
+        {
+          "args": "2147483647",
+          "function": "itoa",
+          "result": "2147483647",
+          "section": "itoa"
+        },
+        {
+          "args": "-2147483648",
+          "function": "itoa",
+          "result": "-(",
+          "section": "itoa"
+        },
+        {
+          "args": "answers its destination",
+          "function": "itoa",
+          "result": "1",
+          "section": "itoa"
+        },
+        {
+          "args": "0",
+          "function": "itoh",
+          "result": "00000000",
+          "section": "itoh"
+        },
+        {
+          "args": "255",
+          "function": "itoh",
+          "result": "000000FF",
+          "section": "itoh"
+        },
+        {
+          "args": "0xDEADBEEF",
+          "function": "itoh",
+          "result": "DEADBEEF",
+          "section": "itoh"
+        },
+        {
+          "args": "0",
+          "function": "atoi",
+          "result": "0",
+          "section": "atoi"
+        },
+        {
+          "args": "42",
+          "function": "atoi",
+          "result": "42",
+          "section": "atoi"
+        },
+        {
+          "args": "-42",
+          "function": "atoi",
+          "result": "-42",
+          "section": "atoi"
+        },
+        {
+          "args": "+42",
+          "function": "atoi",
+          "result": "42",
+          "section": "atoi"
+        },
+        {
+          "args": "space 42",
+          "function": "atoi",
+          "result": "0",
+          "section": "atoi"
+        },
+        {
+          "args": "42abc",
+          "function": "atoi",
+          "result": "42",
+          "section": "atoi"
+        },
+        {
+          "args": "abc",
+          "function": "atoi",
+          "result": "0",
+          "section": "atoi"
+        },
+        {
+          "args": "empty",
+          "function": "atoi",
+          "result": "0",
+          "section": "atoi"
+        },
+        {
+          "args": "007",
+          "function": "atoi",
+          "result": "7",
+          "section": "atoi"
+        },
+        {
+          "args": "2147483647",
+          "function": "atoi",
+          "result": "2147483647",
+          "section": "atoi"
+        },
+        {
+          "args": "2147483648",
+          "function": "atoi",
+          "result": "-2147483648",
+          "section": "atoi"
+        },
+        {
+          "args": "-2147483648",
+          "function": "atoi",
+          "result": "-2147483648",
+          "section": "atoi"
+        },
+        {
+          "args": "Hello, World 42",
+          "function": "lower",
+          "result": "hello, world 42",
+          "section": "lower"
+        },
+        {
+          "args": "C9 D6 5A, the bytes",
+          "function": "lower",
+          "result": "C9D67A",
+          "section": "lower"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

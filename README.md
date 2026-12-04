@@ -36,8 +36,8 @@ without compromise.
 
 ## Status
 
-The oracle runs; the engine does not exist. Two probes, `rectops` and
-`launch`, are recorded on a real Palm OS 3.0 ROM under MAME
+The oracle runs; the engine does not exist. Four probes -- `rectops`, `launch`, `strings` and the survey of the trap
+table, `trapsurv` -- are recorded on a real Palm OS 3.0 ROM under MAME
 (`oracle/recordings`). Nothing of Palm OS
 is implemented.
 What exists:
@@ -79,7 +79,7 @@ Rust 1.95 (`rust-toolchain.toml`), Node 22.12 or newer, pnpm.
 | `pnpm test:scripts` | The oracle scripts' own tests; they need no ROM and no emulator |
 | `pnpm oracle:roms` | Which ROMs are in `oracle/roms/`, and which configurations are ready |
 | `pnpm oracle:roms:table` | Writes `oracle/media/roms.json` again from the MAME installed |
-| `pnpm retroracle record` | Records every case on its configurations: about 15 seconds a run |
+| `pnpm retroracle record --jobs 4` | Records every case on its configurations: about 15 seconds a run, four at once |
 | `pnpm retroracle reproduce` | Asks the reference again and compares, writing nothing |
 | `pnpm oracle:build` | Builds the probes to `.prc`s, in the toolchain's container (Docker) |
 | `pnpm retroracle <command>` | retroracle, built from the repository beside this one: `status`, `record`, `cases` |

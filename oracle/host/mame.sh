@@ -11,6 +11,12 @@
 
 set -eu
 
+# MAME is given no display: with none it does not wait on one. It waits even
+# to say its version, a minute or more where a display is named and does not
+# answer.
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+unset DISPLAY WAYLAND_DISPLAY
+
 if [ "${1:-}" = -version ]; then
     exec mame -version
 fi
@@ -26,10 +32,6 @@ PALMLOOM_STIMULUS=$stimulus
 PALMLOOM_OUTPUT=$output
 PALMLOOM_NAME=$(basename "$stimulus" .prc)
 export PALMLOOM_STIMULUS PALMLOOM_OUTPUT PALMLOOM_NAME PALMLOOM_LAUNCH
-# MAME is given no display: with none it does not wait on one.
-export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
-unset DISPLAY WAYLAND_DISPLAY
-
 cd "$run"
 exec mame "$driver" -bios "$bios" -ramsize "$ramsize" -rompath roms \
     -video none -sound none -nothrottle -skip_gameinfo \
