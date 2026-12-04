@@ -36,11 +36,10 @@ without compromise.
 
 ## Status
 
-The oracle runs, and five probes replay: the binaries of `rectops`,
-`strings`, `collate`, `memory` and `trapsurv` run on PalmLoom and all 1,092
-of their records agree with the real ROM's. Six probes -- those and
-`launch` -- are recorded on a real Palm OS 3.0 ROM under MAME
-(`oracle/recordings`). Forty-eight traps of Palm OS are
+The oracle runs, and every probe recorded replays: the binaries of `rectops`,
+`launch`, `strings`, `collate`, `memory` and `trapsurv` run on PalmLoom and
+all 1,127 of their records agree with the real ROM's. They are recorded on a real Palm OS 3.0 ROM under MAME
+(`oracle/recordings`). Sixty-three traps of Palm OS are
 answered, each held to a recording.
 What exists:
 

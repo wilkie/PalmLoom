@@ -290,6 +290,12 @@ impl Engine {
     /// is not measured: the documentation says 14, and more is refused
     /// here.
     pub(super) fn mem_handle_lock(&mut self) -> Answer {
+        // A resource's handle: its chunk is not the dynamic heap's, and
+        // its locks are not counted yet.
+        if let Some(at) = self.resource_pointer(self.arg32(0)?) {
+            self.cpu.registers.a[0] = at;
+            return Ok(());
+        }
         let (at, chunk) = self.handle(self.arg32(0)?, "MemHandleLock")?;
         if chunk.locks >= 14 {
             return fault("a chunk locked a fifteenth time: not measured");
@@ -302,6 +308,10 @@ impl Engine {
 
     /// `Err MemHandleUnlock(MemHandle h)`.
     pub(super) fn mem_handle_unlock(&mut self) -> Answer {
+        if self.resource_pointer(self.arg32(0)?).is_some() {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleUnlock")?;
         self.unlock(at, "MemHandleUnlock")
     }

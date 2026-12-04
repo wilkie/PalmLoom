@@ -1,0 +1,181 @@
+//! What a program finds when it is launched, as `launch` recorded it: its
+//! own database, its resources, and a user interface with nothing in it.
+//!
+//! Most of this is the answer before anything has been made -- no form, no
+//! active window, no menu, no event -- and is all that is here until forms,
+//! windows and events are (`ROADMAP.md`, phases 4 to 6). Each routine says
+//! what it does not yet do.
+
+// Every routine ends with an answer, though some cannot fail.
+#![allow(clippy::unnecessary_wraps)]
+
+use super::{Answer, Engine, fault};
+
+/// The running program's database, as `SysCurAppDatabase` names it. The
+/// reference's is an address in a storage heap; this is no address, and
+/// only told from nought.
+const SELF: u32 = 0x0000_0001;
+/// A database that is open has this attribute, with the header's own
+/// [measured: case:launch#DmDatabaseInfo/attributes].
+const ATTRIBUTE_OPEN: u16 = 0x8000;
+/// The screen's width and height.
+const SCREEN: i16 = 160;
+
+impl Engine {
+    /// Writes through a pointer a program may have left nil.
+    fn out16(&mut self, pointer: u32, value: u16) -> Answer {
+        if pointer == 0 {
+            Ok(())
+        } else {
+            self.write16(pointer, value)
+        }
+    }
+
+    fn out32(&mut self, pointer: u32, value: u32) -> Answer {
+        if pointer == 0 {
+            Ok(())
+        } else {
+            self.write32(pointer, value)
+        }
+    }
+
+    fn nil(&mut self) -> Answer {
+        self.cpu.registers.a[0] = 0;
+        Ok(())
+    }
+
+    fn nought(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    // --- the program's own database --------------------------------------
+
+    /// `Err SysCurAppDatabase(UInt16 *cardNoP, LocalID *dbIDP)`.
+    pub(super) fn sys_cur_app_database(&mut self) -> Answer {
+        let (card, id) = (self.arg32(0)?, self.arg32(4)?);
+        self.out16(card, 0)?;
+        self.out32(id, SELF)?;
+        self.nought()
+    }
+
+    /// `Err DmDatabaseInfo(UInt16 cardNo, LocalID dbID, Char *nameP, ...)`:
+    /// the header of the program's own database, which is the file's but
+    /// for being open [measured: case:launch#DmDatabaseInfo]. No other
+    /// database is known.
+    pub(super) fn dm_database_info(&mut self) -> Answer {
+        let (card, id) = (self.arg16(0)?, self.arg32(2)?);
+        if card != 0 || id != SELF {
+            return fault(format!(
+                "DmDatabaseInfo of {id:08x} on card {card}: only the program's own is known"
+            ));
+        }
+        let header = self.header.clone();
+        let name = self.arg32(6)?;
+        if name != 0 {
+            self.write(name, &header.name)?;
+            self.write(name + header.name.len() as u32, &[0])?;
+        }
+        self.out16(self.arg32(10)?, header.attributes | ATTRIBUTE_OPEN)?;
+        self.out16(self.arg32(14)?, header.version)?;
+        let longs = [
+            header.created,
+            header.modified,
+            header.backed_up,
+            header.modification_number,
+            header.app_info,
+            header.sort_info,
+            u32::from_be_bytes(header.kind.0),
+            u32::from_be_bytes(header.creator.0),
+        ];
+        for (index, long) in longs.into_iter().enumerate() {
+            self.out32(self.arg32(18 + index as u32 * 4)?, long)?;
+        }
+        self.nought()
+    }
+
+    /// `MemHandle DmGet1Resource(DmResType type, DmResID id)`: of the
+    /// program's own resources; nil where it has none such. The same
+    /// handle each time. On the reference the chunk is in a storage heap;
+    /// here it is the engine's own, and only locking and unlocking it are
+    /// answered.
+    pub(super) fn dm_get_1_resource(&mut self) -> Answer {
+        let kind = self.arg32(0)?.to_be_bytes();
+        let id = self.arg16(4)?;
+        let Some(data) = self.resource(kind, id).map(<[u8]>::to_vec) else {
+            return self.nil();
+        };
+        let key = (kind, id);
+        let handle = if let Some((handle, _)) = self.got.iter().find(|(_, of)| **of == key) {
+            *handle
+        } else {
+            let at = self.chunk(data.len() as u32)?;
+            self.write(at, &data)?;
+            let handle = self.chunk(4)?;
+            self.write32(handle, at)?;
+            self.got.insert(handle, key);
+            handle
+        };
+        self.cpu.registers.a[0] = handle;
+        Ok(())
+    }
+
+    /// `Err DmReleaseResource(MemHandle resourceH)`.
+    pub(super) fn dm_release_resource(&mut self) -> Answer {
+        let handle = self.arg32(0)?;
+        if !self.got.contains_key(&handle) {
+            return fault(format!(
+                "DmReleaseResource of {handle:08x}, which is no resource's handle"
+            ));
+        }
+        self.nought()
+    }
+
+    /// Where a resource's handle points, if this is one.
+    pub(super) fn resource_pointer(&self, handle: u32) -> Option<u32> {
+        self.got
+            .contains_key(&handle)
+            .then(|| self.read32(handle).ok())
+            .flatten()
+    }
+
+    // --- a user interface with nothing in it -----------------------------
+
+    /// `FrmGetActiveForm`, `FrmGetFirstForm`, `WinGetActiveWindow`,
+    /// `MenuGetActiveMenu`: nil, there being none [measured: case:launch].
+    pub(super) fn none_yet(&mut self) -> Answer {
+        self.nil()
+    }
+
+    /// `FrmGetActiveFormID`, `FntGetFont`, `InsPtEnabled`: nought, no form
+    /// being active, the font the standard one, and no insertion point
+    /// [measured: case:launch].
+    pub(super) fn nought_yet(&mut self) -> Answer {
+        self.nought()
+    }
+
+    /// `WinGetDisplayWindow`, and `WinGetDrawWindow` and
+    /// `WinGetFirstWindow`, which are it at launch [measured: case:launch].
+    /// The window is a place and no more: nothing is drawn yet.
+    pub(super) fn display_window(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.display;
+        Ok(())
+    }
+
+    /// `void WinGetClip(RectangleType *rP)`: the whole screen.
+    pub(super) fn win_get_clip(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        for (index, word) in [0, 0, SCREEN, SCREEN].into_iter().enumerate() {
+            self.write16(at + index as u32 * 2, word as u16)?;
+        }
+        Ok(())
+    }
+
+    /// `void EvtGetEvent(EventType *event, Int32 timeout)`: there are no
+    /// events, so each is a `nilEvent` [measured: case:launch#EvtGetEvent].
+    /// Only the event's type is written, and no time passes.
+    pub(super) fn evt_get_event(&mut self) -> Answer {
+        let event = self.arg32(0)?;
+        self.write16(event, 0)
+    }
+}

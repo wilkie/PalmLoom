@@ -16,6 +16,7 @@ use palmloom_pdb::{Database, Entries, FourCc};
 
 use crate::{collation, traps};
 
+mod launched;
 mod memory;
 mod strings;
 
@@ -89,6 +90,12 @@ pub struct Engine {
     heap: memory::Heap,
     /// The running program's resources: type, id, bytes.
     resources: Vec<(FourCc, u16, Vec<u8>)>,
+    /// The program's database's header.
+    header: palmloom_pdb::Header,
+    /// The resources a handle has been given for: the handle, and which.
+    got: std::collections::BTreeMap<u32, ([u8; 4], u16)>,
+    /// The display's window.
+    display: u32,
 }
 
 fn fault<T>(what: impl Into<String>) -> Result<T, Stop> {
@@ -113,9 +120,13 @@ impl Engine {
             machine: Machine::new(RAM, (0..TRAPS + 2).map(|word| 0xA000 | word).collect()),
             next: FIRST_CHUNK,
             heap: memory::Heap::default(),
+            header: database.header.clone(),
+            got: std::collections::BTreeMap::new(),
+            display: 0,
             resources,
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
+        engine.display = engine.chunk(64)?;
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
         for index in 0..TRAPS {
             let selector = traps::SYSTEM_BASE + index;
@@ -271,7 +282,15 @@ impl Engine {
             0xA03A => self.mem_num_cards(),
             0xA03E => self.mem_heap_dynamic(),
             0xA2D7 => self.mem_cmp(),
+            0xA046 => self.dm_database_info(),
             0xA060 => self.dm_get_1_resource(),
+            0xA061 => self.dm_release_resource(),
+            0xA0AC => self.sys_cur_app_database(),
+            0xA11D => self.evt_get_event(),
+            0xA163 | 0xA175 | 0xA1AC => self.nought_yet(),
+            0xA173 | 0xA197 | 0xA1C2 | 0xA1FF => self.none_yet(),
+            0xA1FE | 0xA200 | 0xA201 => self.display_window(),
+            0xA20F => self.win_get_clip(),
             0xA08F => self.sys_app_startup(),
             0xA0C5 => self.str_copy(),
             0xA0C6 => self.str_cat(),
@@ -454,22 +473,6 @@ impl Engine {
     fn sys_get_trap_address(&mut self) -> Answer {
         let index = self.arg16(0)?.wrapping_sub(traps::SYSTEM_BASE);
         self.cpu.registers.a[0] = self.read32(TRAP_TABLE + u32::from(index) * 4)?;
-        Ok(())
-    }
-
-    /// `MemHandle DmGet1Resource(DmResType type, DmResID id)`: only that a
-    /// resource the program has not is not found. One it has would need a
-    /// handle, and there are none yet.
-    fn dm_get_1_resource(&mut self) -> Answer {
-        let kind = self.arg32(0)?.to_be_bytes();
-        let id = self.arg16(4)?;
-        if self.resource(kind, id).is_some() {
-            return fault(format!(
-                "DmGet1Resource of {} {id}, which is there: no handles yet",
-                FourCc(kind)
-            ));
-        }
-        self.cpu.registers.a[0] = 0;
         Ok(())
     }
 
