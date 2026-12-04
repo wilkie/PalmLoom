@@ -20,6 +20,8 @@ const ERR_CANT_FIND: u32 = 0x0207;
 const ERR_UNIQUE_ID_NOT_FOUND: u32 = 0x0218;
 const ERR_ALREADY_EXISTS: u32 = 0x0219;
 const ERR_INVALID_NAME: u32 = 0x021A;
+const ERR_SEEK_FAILED: u32 = 0x0215;
+const ERR_INDEX_OUT_OF_RANGE: u32 = 0x0202;
 
 /// A database's header attributes while it is open.
 const OPEN: u16 = 0x8000;
@@ -58,6 +60,8 @@ struct Database {
     records: Vec<Record>,
     opens: u16,
     next_id: u32,
+    /// The app info's handle, if it has one.
+    app_info: Option<u32>,
 }
 
 /// The databases made, and those open.
@@ -142,6 +146,7 @@ impl Engine {
             records: Vec::new(),
             opens: 0,
             next_id: FIRST_ID,
+            app_info: None,
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -156,8 +161,12 @@ impl Engine {
             .databases
             .iter()
             .find(|database| database.name == name)
-            .map(|database| database.id)
-            .or_else(|| self.rom_database_named(&name));
+            .map(|database| database.id);
+        let found = match found {
+            Some(id) => Some(id),
+            None => self.default_database(|header| header.name == name)?,
+        }
+        .or_else(|| self.rom_database_named(&name));
         if found.is_none() {
             self.dm.last_error = ERR_CANT_FIND;
         }
@@ -252,7 +261,7 @@ impl Engine {
             0,
             0,
             database.modification,
-            0,
+            database.app_info.map_or(0, local_id),
             0,
             database.kind,
             database.creator,
@@ -340,9 +349,16 @@ impl Engine {
     /// `MemHandle DmQueryRecord(DmOpenRef dbP, UInt16 index)`: nil for a
     /// record marked deleted, its chunk gone or not
     /// [measured: case:datamgr#contents/removed]. (One busy and marked
-    /// deleted was measured; one busy and not, not.)
+    /// deleted was measured; one busy and not, not.) Past the last record,
+    /// nil and `dmErrIndexOutOfRange`, not fatal as some routines are
+    /// [measured: case:memodb#memodb, past and none].
     pub(super) fn dm_query_record(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        if usize::from(index) >= self.opened(reference)?.0.records.len() {
+            self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        }
         let (database, index) = self.record(reference, index)?;
         let record = &database.records[index];
         let handle = if record.attributes & DELETE == 0 {
@@ -560,5 +576,314 @@ impl Engine {
         let (pointer, offset, count) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
         self.record_target(pointer, offset, count)?;
         self.dm_error(0)
+    }
+}
+
+/// A handle's local ID: odd, as a handle's is on the reference; here the
+/// handle itself and one. Only an app info's is given.
+fn local_id(handle: u32) -> u32 {
+    handle | 1
+}
+
+impl Engine {
+    // --- databases made from the ROM's images ----------------------------
+
+    /// A database the reset makes from a program's default image, `dflt`
+    /// 1, if one of the ROM's programs has one that answers: made when it
+    /// is first asked for, as it is there from the reset on the reference
+    /// [measured: case:memopad#find, case:memodb]. Its records are the
+    /// image's, attributes and IDs, and its modification number and app
+    /// info.
+    pub(super) fn default_database(
+        &mut self,
+        wanted: impl Fn(&palmloom_pdb::Header) -> bool,
+    ) -> Result<Option<u32>, Stop> {
+        let mut image = None;
+        for database in &self.rom_databases {
+            let Ok(program) = palmloom_pdb::Database::parse(&database.file) else {
+                continue;
+            };
+            let palmloom_pdb::Entries::Resources(resources) = &program.entries else {
+                continue;
+            };
+            let found = resources
+                .iter()
+                .find(|resource| resource.kind.0 == *b"dflt" && resource.id == 1);
+            if let Some(found) = found
+                && let Ok(made) = palmloom_pdb::Database::parse(found.data)
+                && wanted(&made.header)
+            {
+                image = Some(found.data.to_vec());
+                break;
+            }
+        }
+        let Some(image) = image else {
+            return Ok(None);
+        };
+        self.database_from_image(&image).map(Some)
+    }
+
+    fn database_from_image(&mut self, image: &[u8]) -> Result<u32, Stop> {
+        let Ok(parsed) = palmloom_pdb::Database::parse(image) else {
+            return fault("a default image that does not read");
+        };
+        let palmloom_pdb::Entries::Records(found) = &parsed.entries else {
+            return fault("a default image of resources: not measured");
+        };
+        let offset = |data: &[u8]| data.as_ptr() as usize - image.as_ptr() as usize;
+        let mut records = Vec::new();
+        for record in found {
+            let Some(handle) = self.new_handle(STORAGE_HEAP, record.data.len() as u32)? else {
+                return fault("no room for a default record");
+            };
+            let (at, _) = self.handle_chunk(handle)?;
+            self.write(at, record.data)?;
+            records.push(Record {
+                attributes: record.attributes,
+                unique: record.unique_id,
+                handle: Some(handle),
+            });
+        }
+        let app_info = match parsed.header.app_info as usize {
+            0 => None,
+            start => {
+                let end = found
+                    .iter()
+                    .map(|record| offset(record.data))
+                    .filter(|&at| at > start)
+                    .min()
+                    .unwrap_or(image.len());
+                let bytes = &image[start..end];
+                let Some(handle) = self.new_handle(STORAGE_HEAP, bytes.len() as u32)? else {
+                    return fault("no room for a default app info");
+                };
+                let (at, _) = self.handle_chunk(handle)?;
+                self.write(at, bytes)?;
+                Some(handle)
+            }
+        };
+        self.dm.made += 1;
+        let id = self.dm.made * 2;
+        let next_id = records
+            .iter()
+            .map(|record| record.unique + 1)
+            .max()
+            .unwrap_or(FIRST_ID);
+        self.dm.databases.push(Database {
+            id,
+            name: parsed.header.name.clone(),
+            creator: u32::from_be_bytes(parsed.header.creator.0),
+            kind: u32::from_be_bytes(parsed.header.kind.0),
+            modification: parsed.header.modification_number,
+            records,
+            opens: 0,
+            next_id,
+            app_info,
+        });
+        Ok(id)
+    }
+
+    /// `DmOpenRef DmOpenDatabaseByTypeCreator(UInt32 type, UInt32 creator,
+    /// UInt16 mode)`: the first database of both; none, nil and
+    /// `dmErrCantFind`.
+    pub(super) fn dm_open_database_by_type_creator(&mut self) -> Answer {
+        let (kind, creator, mode) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
+        let found = self
+            .dm
+            .databases
+            .iter()
+            .find(|database| database.kind == kind && database.creator == creator)
+            .map(|database| database.id);
+        let found = match found {
+            Some(id) => Some(id),
+            None => self.default_database(|header| {
+                header.kind.0 == kind.to_be_bytes() && header.creator.0 == creator.to_be_bytes()
+            })?,
+        };
+        let Some(id) = found else {
+            self.dm.last_error = ERR_CANT_FIND;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        };
+        self.open_made(id, mode)
+    }
+
+    fn open_made(&mut self, id: u32, mode: u16) -> Answer {
+        let Some(database) = self.database(id) else {
+            return fault(format!("{id:08x}: no such database"));
+        };
+        database.opens += 1;
+        let reference = self.chunk(8)?;
+        self.dm.open.insert(reference, (id, mode));
+        self.cpu.registers.a[0] = reference;
+        Ok(())
+    }
+
+    /// `MemPtr MemLocalIDToLockedPtr(LocalID local, UInt16 cardNo)`: of an
+    /// app info's local ID, its chunk locked.
+    pub(super) fn mem_local_id_to_locked_ptr(&mut self) -> Answer {
+        let local = self.arg32(0)?;
+        let known = self
+            .dm
+            .databases
+            .iter()
+            .any(|database| database.app_info.map(local_id) == Some(local));
+        if !known {
+            return fault(format!(
+                "MemLocalIDToLockedPtr of {local:08x}: not an app info's"
+            ));
+        }
+        let at = self.lock_handle(local & !1)?;
+        self.cpu.registers.a[0] = at;
+        Ok(())
+    }
+
+    // --- records by category ---------------------------------------------
+
+    /// Whether a record is one of a category, as the routines by category
+    /// see it: not deleted, not secret unless shown.
+    fn in_category(record: &Record, mode: u16, category: u16) -> bool {
+        record.attributes & DELETE == 0
+            && (mode & SHOW_SECRET != 0 || record.attributes & SECRET == 0)
+            && (category == ALL_CATEGORIES || u16::from(record.attributes & CATEGORY) == category)
+    }
+
+    /// The indexes of a category's records, in order.
+    fn category_indexes(&mut self, reference: u32, category: u16) -> Result<Vec<u16>, Stop> {
+        let (database, mode) = self.opened(reference)?;
+        Ok(database
+            .records
+            .iter()
+            .enumerate()
+            .filter(|(_, record)| Self::in_category(record, mode, category))
+            .map(|(index, _)| index as u16)
+            .collect())
+    }
+
+    /// `MemHandle DmQueryNextInCategory(DmOpenRef dbP, UInt16 *indexP,
+    /// UInt16 category)`: the first of the category from the index on,
+    /// and the index made its; none, nil and the index as it was
+    /// [measured: case:memodb#memodb].
+    pub(super) fn dm_query_next_in_category(&mut self) -> Answer {
+        let (reference, at, category) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
+        let from = self.read16(at)?;
+        let found = self
+            .category_indexes(reference, category)?
+            .into_iter()
+            .find(|&index| index >= from);
+        let Some(index) = found else {
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        };
+        self.write16(at, index)?;
+        let (database, index) = self.record(reference, index)?;
+        self.cpu.registers.a[0] = database.records[index].handle.unwrap_or(0);
+        Ok(())
+    }
+
+    /// `Err DmSeekRecordInCategory(DmOpenRef dbP, UInt16 *indexP, Int16
+    /// offset, Int16 direction, UInt16 category)`: from the index, the
+    /// first of the category that way, then as many more as the offset;
+    /// the index made each found in turn, so that where one is not found
+    /// it is the last that was, and `dmErrSeekFailed`
+    /// [measured: case:memodb#memodb].
+    pub(super) fn dm_seek_record_in_category(&mut self) -> Answer {
+        let (reference, at) = (self.arg32(0)?, self.arg32(4)?);
+        let (offset, direction) = (self.arg16(8)? as i16, self.arg16(10)? as i16);
+        let category = self.arg16(12)?;
+        let indexes = self.category_indexes(reference, category)?;
+        let mut index = self.read16(at)?;
+        let backward = direction < 0;
+        for step in 0..=offset.max(0) {
+            let next = if backward {
+                indexes
+                    .iter()
+                    .rev()
+                    .find(|&&i| if step == 0 { i <= index } else { i < index })
+            } else {
+                indexes
+                    .iter()
+                    .find(|&&i| if step == 0 { i >= index } else { i > index })
+            };
+            let Some(&next) = next else {
+                return self.dm_error(ERR_SEEK_FAILED);
+            };
+            index = next;
+            self.write16(at, index)?;
+        }
+        self.dm_error(0)
+    }
+
+    /// `UInt16 DmPositionInCategory(DmOpenRef dbP, UInt16 index, UInt16
+    /// category)`: how many of the category are before the index.
+    pub(super) fn dm_position_in_category(&mut self) -> Answer {
+        let (reference, index, category) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
+        let before = self
+            .category_indexes(reference, category)?
+            .into_iter()
+            .filter(|&i| i < index)
+            .count();
+        self.cpu.registers.d[0] = before as u32;
+        Ok(())
+    }
+
+    /// `void CategoryGetName(DmOpenRef db, UInt16 index, Char *name)`: the
+    /// app info's label of the category, as the standard app info has
+    /// them, sixteen of sixteen bytes after a word [measured:
+    /// case:memodb#memodb].
+    pub(super) fn category_get_name(&mut self) -> Answer {
+        let (reference, index, name) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
+        // All of them: the system's name for that [measured:
+        // case:category#names].
+        if index == ALL_CATEGORIES {
+            return self.write(name, b"All\0");
+        }
+        let (database, _) = self.opened(reference)?;
+        let Some(app_info) = database.app_info else {
+            return fault("CategoryGetName of a database with no app info: not measured");
+        };
+        let (at, _) = self.handle_chunk(app_info)?;
+        let label = self.string(at + 2 + u32::from(index & 15) * 16)?;
+        self.write(name, &label)?;
+        self.write(name + label.len() as u32, &[0])
+    }
+}
+
+/// The widest a category trigger's label may be: "A rather lon..." is 54
+/// and fits, "A rather long..." is 59 and does not [measured:
+/// case:category#labels]. Between, not measured.
+const TRIGGER_FITS: i32 = 54;
+const TRIGGER_TOO_WIDE: i32 = 59;
+
+impl Engine {
+    /// `void CategorySetTriggerLabel(ControlType *ctl, Char *name)`: the
+    /// name cut, where it is too wide, to as much as fits with "..." after
+    /// it, in place, and made the trigger's label [measured:
+    /// case:category#labels].
+    pub(super) fn category_set_trigger_label(&mut self) -> Answer {
+        let (control, name) = (self.arg32(0)?, self.arg32(4)?);
+        let text = self.string(name)?;
+        let wide = |text: &[u8]| Self::measured(0, text).map(|(width, _)| width);
+        let unsure = |width: i32| width > TRIGGER_FITS && width < TRIGGER_TOO_WIDE;
+        if unsure(wide(&text)?) {
+            return fault("a category name of a width not measured");
+        }
+        if wide(&text)? > TRIGGER_FITS {
+            let mut kept = 0;
+            while kept < text.len() {
+                let next = [&text[..=kept], b"..."].concat();
+                let width = wide(&next)?;
+                if unsure(width) {
+                    return fault("a category name cut to a width not measured");
+                }
+                if width > TRIGGER_FITS {
+                    break;
+                }
+                kept += 1;
+            }
+            let cut = [&text[..kept], b"...\0"].concat();
+            self.write(name, &cut)?;
+        }
+        self.set_label(control, name)
     }
 }

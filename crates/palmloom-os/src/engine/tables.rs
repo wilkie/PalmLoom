@@ -106,7 +106,7 @@ impl Engine {
     // --- the structure ------------------------------------------------
 
     /// A table's pointers to its columns, rows and items, which follow it
-    /// in its form's resource, where they are nil.
+    /// in its form's resource, whatever they said.
     pub(super) fn place_table(&mut self, at: u32) -> Answer {
         let (columns, rows) = (self.count(at, COLUMNS)?, self.count(at, ROWS)?);
         let column_attrs = at + TABLE_SIZE;
@@ -117,9 +117,7 @@ impl Engine {
             (ROW_ATTRS, row_attrs),
             (ITEMS, items),
         ] {
-            if self.read32(at + field)? == 0 {
-                self.write32(at + field, place)?;
-            }
+            self.write32(at + field, place)?;
         }
         Ok(())
     }
@@ -440,6 +438,26 @@ impl Engine {
         let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
         let style = self.byte(self.cpu.registers.sp() + 8)?;
         self.write(item, &[style])
+    }
+
+    /// `void TblSetItemFont(TableType *tableP, Int16 row, Int16 column,
+    /// FontID fontID)`.
+    pub(super) fn tbl_set_item_font(&mut self) -> Answer {
+        let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
+        let font = self.byte(self.cpu.registers.sp() + 8)?;
+        self.write(item + ITEM_FONT, &[font])
+    }
+
+    /// `void TblSetRowHeight(TableType *tableP, Int16 row, Coord height)`:
+    /// a row of another height to be drawn again (not measured).
+    pub(super) fn tbl_set_row_height(&mut self) -> Answer {
+        let (table, row, height) = (self.table_arg()?, self.row_arg(4)?, self.arg16(6)?);
+        let at = self.row_at(table, row)? + ROW_HEIGHT;
+        if self.read16(at)? != height {
+            self.write16(at, height)?;
+            self.set_row_flag(table, row, ROW_INVALID, true)?;
+        }
+        Ok(())
     }
 
     pub(super) fn tbl_set_item_int(&mut self) -> Answer {

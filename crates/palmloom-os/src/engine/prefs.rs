@@ -1,0 +1,84 @@
+//! Preferences, the system's and a program's, and the exchange manager's
+//! registry, as far as Memo Pad asks of them [measured: case:memodb].
+
+// Every routine ends with an answer, though some cannot fail.
+#![allow(clippy::unnecessary_wraps)]
+
+use std::collections::BTreeMap;
+
+use super::{Answer, Engine};
+
+/// What `PrefGetPreferences` writes after a reset: version 4, the United
+/// States, and the formats and settings of a new device; eighteen bytes,
+/// the rest of a later structure left [measured: case:memodb#preferences].
+const SYSTEM: [u8; 18] = [
+    0x00, 0x04, 0x17, 0x00, 0x07, 0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00,
+];
+
+/// `noPreferenceFound`.
+const NONE_FOUND: u32 = 0xFFFF_FFFF;
+
+/// A program's preferences set: by creator, id and whether saved, the
+/// version and bytes.
+#[derive(Debug, Default)]
+pub(super) struct Prefs {
+    set: BTreeMap<(u32, u16, bool), (u16, Vec<u8>)>,
+}
+
+impl Engine {
+    /// `void PrefGetPreferences(SystemPreferencesPtr p)`.
+    pub(super) fn pref_get_preferences(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        self.write(at, &SYSTEM)
+    }
+
+    /// `Int16 PrefGetAppPreferences(UInt32 creator, UInt16 id, void
+    /// *prefs, UInt16 *prefsSize, Boolean saved)`: none set,
+    /// `noPreferenceFound`, nothing written [measured:
+    /// case:memodb#preferences]; set, as many bytes as there is room for
+    /// and their size, and the version (not measured).
+    pub(super) fn pref_get_app_preferences(&mut self) -> Answer {
+        let (creator, id, prefs, size_at) = (
+            self.arg32(0)?,
+            self.arg16(4)?,
+            self.arg32(6)?,
+            self.arg32(10)?,
+        );
+        let saved = self.byte(self.cpu.registers.sp() + 14)? != 0;
+        let Some((version, bytes)) = self.prefs.set.get(&(creator, id, saved)).cloned() else {
+            self.cpu.registers.d[0] = NONE_FOUND;
+            return Ok(());
+        };
+        let room = usize::from(self.read16(size_at)?);
+        if prefs != 0 {
+            self.write(prefs, &bytes[..room.min(bytes.len())])?;
+        }
+        self.write16(size_at, bytes.len() as u16)?;
+        self.cpu.registers.d[0] = u32::from(version);
+        Ok(())
+    }
+
+    /// `void PrefSetAppPreferences(UInt32 creator, UInt16 id, Int16
+    /// version, const void *prefs, UInt16 prefsSize, Boolean saved)`.
+    pub(super) fn pref_set_app_preferences(&mut self) -> Answer {
+        let (creator, id, version) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
+        let (prefs, size) = (self.arg32(8)?, self.arg16(12)?);
+        let saved = self.byte(self.cpu.registers.sp() + 14)? != 0;
+        let bytes = (0..u32::from(size))
+            .map(|index| self.byte(prefs + index))
+            .collect::<Result<Vec<_>, _>>()?;
+        self.prefs
+            .set
+            .insert((creator, id, saved), (version, bytes));
+        Ok(())
+    }
+
+    /// `Err ExgRegisterData(UInt32 creatorID, UInt16 id, const Char
+    /// *dataTypesP)`: answered 0, kept nowhere yet [measured:
+    /// case:memodb#preferences].
+    pub(super) fn exg_register_data(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+}

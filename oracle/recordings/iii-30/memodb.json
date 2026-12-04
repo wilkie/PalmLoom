@@ -1,0 +1,898 @@
+{
+  "case": "memodb",
+  "caseHash": "sha256:0fe8d4e8b541a9fa46c33e134b43a78dbbac872d88c7f1d25c08f13a8924bb3d",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "system",
+          "result": "000417000700010002000000000000000000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "preferences"
+        },
+        {
+          "args": "saved",
+          "function": "memo",
+          "result": "-1",
+          "section": "preferences"
+        },
+        {
+          "args": "saved",
+          "function": "memo size",
+          "result": "32",
+          "section": "preferences"
+        },
+        {
+          "args": "saved",
+          "function": "memo bytes",
+          "result": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "preferences"
+        },
+        {
+          "args": "unsaved",
+          "function": "memo",
+          "result": "-1",
+          "section": "preferences"
+        },
+        {
+          "args": "unsaved",
+          "function": "memo size",
+          "result": "32",
+          "section": "preferences"
+        },
+        {
+          "args": "TXT",
+          "function": "exchange",
+          "result": "0",
+          "section": "preferences"
+        },
+        {
+          "args": "",
+          "function": "opened",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "attributes",
+          "result": "32768",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "version",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "modifications",
+          "result": "65",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "records",
+          "result": "2",
+          "section": "memodb"
+        },
+        {
+          "args": "record 0 0",
+          "function": "info",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "record 0 0",
+          "function": "attributes",
+          "result": "64",
+          "section": "memodb"
+        },
+        {
+          "args": "record 0 0",
+          "function": "unique",
+          "result": "12369922",
+          "section": "memodb"
+        },
+        {
+          "args": "record 0 0",
+          "function": "bytes",
+          "result": "457 -1006630322",
+          "section": "memodb"
+        },
+        {
+          "args": "record 1 0",
+          "function": "info",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "record 1 0",
+          "function": "attributes",
+          "result": "64",
+          "section": "memodb"
+        },
+        {
+          "args": "record 1 0",
+          "function": "unique",
+          "result": "12369921",
+          "section": "memodb"
+        },
+        {
+          "args": "record 1 0",
+          "function": "bytes",
+          "result": "495 910745025",
+          "section": "memodb"
+        },
+        {
+          "args": "past",
+          "function": "query",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "past",
+          "function": "last error",
+          "result": "514",
+          "section": "memodb"
+        },
+        {
+          "args": "none",
+          "function": "query",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "none",
+          "function": "last error",
+          "result": "514",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "app info",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "app info bytes",
+          "result": "282 39812567",
+          "section": "memodb"
+        },
+        {
+          "args": "category 0 0",
+          "function": "name",
+          "result": "Unfiled",
+          "section": "memodb"
+        },
+        {
+          "args": "category 1 0",
+          "function": "name",
+          "result": "Business",
+          "section": "memodb"
+        },
+        {
+          "args": "category 2 0",
+          "function": "name",
+          "result": "Personal",
+          "section": "memodb"
+        },
+        {
+          "args": "category 3 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 4 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 5 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 6 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 7 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 8 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 9 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 10 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 11 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 12 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 13 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 14 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "category 15 0",
+          "function": "name",
+          "result": "",
+          "section": "memodb"
+        },
+        {
+          "args": "in 255 0",
+          "function": "count",
+          "result": "2",
+          "section": "memodb"
+        },
+        {
+          "args": "next 255 0",
+          "function": "found",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "next 255 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "position 255 0",
+          "function": "at",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 255 1",
+          "function": "found",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "next 255 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "position 255 1",
+          "function": "at",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "next 255 2",
+          "function": "found",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 255 2",
+          "function": "index",
+          "result": "2",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 0 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 0 by 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 0 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 0 by 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 0 by 1",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 0 by 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 0 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 0 by 1",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 0 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 0 by 2",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 0 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 0 by 2",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 1 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 1 by 0",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 1 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 1 by 0",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 1 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 1 by 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 1 by 1",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 1 by 1",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 1 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 255 1 by 2",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 1 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 255 1 by 2",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "in 0 0",
+          "function": "count",
+          "result": "2",
+          "section": "memodb"
+        },
+        {
+          "args": "next 0 0",
+          "function": "found",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "next 0 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "position 0 0",
+          "function": "at",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 0 1",
+          "function": "found",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "next 0 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "position 0 1",
+          "function": "at",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "next 0 2",
+          "function": "found",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 0 2",
+          "function": "index",
+          "result": "2",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 0 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 0 by 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 0 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 0 by 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 0 by 1",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 0 by 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 0 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 0 by 1",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 0 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 0 by 2",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 0 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 0 by 2",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 1 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 1 by 0",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 1 by 0",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 1 by 0",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 1 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 1 by 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 1 by 1",
+          "function": "err",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 1 by 1",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 1 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 0 1 by 2",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 1 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 0 1 by 2",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "in 1 0",
+          "function": "count",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 1 0",
+          "function": "found",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 1 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "position 1 0",
+          "function": "at",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 1 1",
+          "function": "found",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 1 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "position 1 1",
+          "function": "at",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 1 2",
+          "function": "found",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "next 1 2",
+          "function": "index",
+          "result": "2",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 0 by 0",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 0 by 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 0 by 0",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 0 by 0",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 0 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 0 by 1",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 0 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 0 by 1",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 0 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 0 by 2",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 0 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 0 by 2",
+          "function": "index",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 1 by 0",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 1 by 0",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 1 by 0",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 1 by 0",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 1 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 1 by 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 1 by 1",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 1 by 1",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 1 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek on 1 1 by 2",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 1 by 2",
+          "function": "err",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "seek back 1 1 by 2",
+          "function": "index",
+          "result": "1",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "closed",
+          "result": "0",
+          "section": "memodb"
+        },
+        {
+          "args": "",
+          "function": "last error",
+          "result": "533",
+          "section": "memodb"
+        },
+        {
+          "args": "end",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "memodb"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

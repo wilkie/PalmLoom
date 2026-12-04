@@ -1,0 +1,3 @@
+about = "A category trigger's label, as Memo Pad sets it, and a popup trigger's"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -380,14 +380,20 @@ impl Engine {
             self.cpu.registers.a[0] = at;
             return Ok(());
         }
-        let (at, chunk) = self.handle(self.arg32(0)?, "MemHandleLock")?;
+        let at = self.lock_handle(self.arg32(0)?)?;
+        self.cpu.registers.a[0] = at;
+        Ok(())
+    }
+
+    /// A handle's chunk locked once more, and where it is.
+    pub(super) fn lock_handle(&mut self, handle: u32) -> Result<u32, Stop> {
+        let (at, chunk) = self.handle(handle, "MemHandleLock")?;
         if chunk.locks >= 14 {
             return fault("a chunk locked a fifteenth time: not measured");
         }
         let locks = chunk.locks + 1;
         self.heap_at(at).chunks.insert(at, Chunk { locks, ..chunk });
-        self.cpu.registers.a[0] = at;
-        Ok(())
+        Ok(at)
     }
 
     /// `Err MemHandleUnlock(MemHandle h)`.

@@ -7,9 +7,3 @@ case = "time"
 where = { function = "to seconds", args = "1903-12-31 0:0:0" }
 kind = "gap"
 reason = "A year before 1904. The reference answers 49F9E080, which is 64,075 days: 1,461 days, four years, short of 65,536. What arithmetic gives that is not found; PalmLoom counts the day before the first, FFFEAE80."
-
-[[gap]]
-case = "memopad"
-kind = "gap"
-agree = "7/19"
-reason = "Memo Pad runs from the ROM, launched by SysAppLaunch, and stops at the first of the fourteen traps it calls that PalmLoom does not yet answer, PrefGetPreferences; and MemoDB, which the reference makes at reset from Memo Pad's default image, is not made (ROADMAP.md, phase 6)."

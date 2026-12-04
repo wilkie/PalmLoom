@@ -417,8 +417,62 @@ impl Engine {
         if timeout > 0 {
             self.events.ticks = self.events.ticks.wrapping_add(timeout as u32);
         }
+        // Waiting for ever, the screen is as it will be until the pen: the
+        // pictures asked for are taken, and the next tap asked for comes
+        // [measured: case:memopad#launch].
+        if timeout < 0 && self.tap_waiting() {
+            self.pictures_later()?;
+            self.tap_now();
+            return self.evt_get_event();
+        }
+        // Waiting for ever with the pen down, until it is lifted.
+        if timeout < 0
+            && let Some((_, _, until)) = self.events.touch
+            && self.events.ticks < until
+        {
+            self.events.ticks = until;
+            return self.evt_get_event();
+        }
         let point = self.pen_here()?;
         self.write_pen_event(at, 0, point)
+    }
+
+    fn tap_waiting(&mut self) -> bool {
+        self.read_pen_requests();
+        self.events
+            .later
+            .iter()
+            .any(|later| matches!(later, Later::Tap { .. }))
+    }
+
+    /// The next tap asked for, the time passing to it: the pen down, for
+    /// `EvtGetEvent` to say.
+    fn tap_now(&mut self) {
+        let Some(index) = self
+            .events
+            .later
+            .iter()
+            .position(|later| matches!(later, Later::Tap { .. }))
+        else {
+            return;
+        };
+        if let Some(Later::Tap { x, y, at, ticks }) = self.events.later.remove(index) {
+            self.events.ticks = self.events.ticks.max(at);
+            self.events.touch = Some((x, y, self.events.ticks + ticks));
+            self.events.pen = (x, y, true);
+            self.events.said_down = false;
+            self.events.entered_for_pen = false;
+        }
+    }
+
+    /// Where the pen went down, on the display.
+    pub(super) fn pen_start(&self) -> (i16, i16) {
+        self.events.start
+    }
+
+    /// A key, as `EvtEnqueueKey` queues one.
+    pub(super) fn enqueue_key(&mut self, key: [u16; 3]) {
+        self.events.keys.push_back(key);
     }
 
     /// `void EvtAddEventToQueue(const EventType *event)`: copied whole.

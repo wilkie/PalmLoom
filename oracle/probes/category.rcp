@@ -1,0 +1,12 @@
+// The form the category probe works in: a category trigger as Memo Pad's,
+// at the top right and anchored there, and one anchored at its left.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Category"
+    POPUPTRIGGER "?" ID 1701 AT (160 0 AUTO AUTO) RIGHTANCHOR
+    LIST "" ID 1702 AT (86 1 72 AUTO) NONUSABLE VISIBLEITEMS 0
+    POPUPLIST ID 1701 1702
+    POPUPTRIGGER "?" ID 1703 AT (10 40 AUTO AUTO) LEFTANCHOR
+END

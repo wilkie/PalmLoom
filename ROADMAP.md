@@ -135,16 +135,21 @@ buttons, a table's text, popup and time items, the alert's help button.
 
 ## Phase 6 -- the first real program
 
-Begun: `memopad` sub-launches the ROM's Memo Pad with `SysAppLaunch` and
-pictures its first screen, the host's picture and a tap on Applications
-doing what the probe cannot while Memo Pad runs. PalmLoom reads the ROM's
-databases from a person's own ROM, launches Memo Pad from there, and stops
-at the first trap it lacks. The host's trace of system calls
-(`PALMLOOM_TRACE`) says what Memo Pad calls before its first screen: 141
-calls of 54 traps, 14 not yet answered -- preferences, categories,
-`DmQueryNextInCategory` and its kin, `SysHandleEvent`, two table setters,
-the scroll bar -- and MemoDB is to be made as the reset makes it, from
-Memo Pad's default image.
+The first screen is done: `memopad` sub-launches the ROM's Memo Pad with
+`SysAppLaunch` and pictures its first screen, the host's picture and a tap
+on Applications doing what the probe cannot while Memo Pad runs, and
+PalmLoom replays it whole. PalmLoom reads the ROM's databases from a
+person's own ROM, makes MemoDB from Memo Pad's default image when it is
+first asked for, as the reset makes it on the reference, launches Memo Pad
+from the ROM, draws its list -- the table's rows by Memo Pad's own
+callback, the category trigger, the "New" button -- and stops it through
+`SysHandleEvent` when Applications is tapped. The host's trace of system
+calls (`PALMLOOM_TRACE`) said what Memo Pad calls; `memodb` measured the
+preferences, MemoDB and the routines by category on their own, and
+`category` the trigger's label.
+
+Next: a memo opened, written and saved, and `MemoDB.pdb` the same as the
+real device's; scroll bars with something to scroll.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

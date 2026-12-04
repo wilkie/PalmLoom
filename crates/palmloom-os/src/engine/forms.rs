@@ -48,6 +48,7 @@ const TITLE: u8 = 9;
 const POPUP: u8 = 10;
 const GRAFFITI_STATE: u8 = 11;
 const GADGET: u8 = 12;
+const SCROLL_BAR: u8 = 13;
 
 // `ControlType`: its attributes, their bits, and its style.
 const CONTROL_TEXT: u32 = 10;
@@ -57,6 +58,7 @@ const CONTROL_GROUP: u32 = 18;
 const USABLE: u16 = 0x8000;
 const ENABLED: u16 = 0x4000;
 const ON: u16 = 0x1000;
+const LEFT_ANCHOR: u16 = 0x0800;
 const DRAWN: u16 = 0x2000;
 /// `ListAttrType`'s visible bit: set once a list is drawn.
 const LIST_DRAWN: u16 = 0x2000;
@@ -156,6 +158,8 @@ impl Engine {
         let (kind, at) = self.object(form, index)?;
         match kind {
             FIELD | CONTROL | LIST | TABLE | LABEL | GADGET => self.read16(at),
+            // After its bounds.
+            SCROLL_BAR => self.read16(at + 8),
             TITLE | POPUP | GRAFFITI_STATE => Ok(NO_ID),
             kind => fault(format!("the id of an object of type {kind}: not measured")),
         }
@@ -203,11 +207,10 @@ impl Engine {
             None => self.chunk(size)?,
         };
         self.write(form, &resource)?;
-        // The list of objects follows the form's fields, its pointer nil.
-        let objects = match self.read32(form + OBJECTS)? {
-            0 => form + FORM_FIELDS,
-            offset => form + offset,
-        };
+        // The list of objects follows the form's fields, whatever its
+        // pointer says: nil from pilrc, and in the ROM's forms an address
+        // left by the tool that made them [measured: case:memopad#launch].
+        let objects = form + FORM_FIELDS;
         self.write32(form + OBJECTS, objects)?;
         for index in 0..self.object_count(form)? {
             let entry = objects + u32::from(index) * 6;
@@ -228,7 +231,7 @@ impl Engine {
         Ok(())
     }
 
-    /// An object's text, after it where its pointer is nil, given its
+    /// An object's text, after it, whatever its pointer said, given its
     /// pointer; a list's items, after the room for their pointers.
     fn place_text(&mut self, kind: u8, at: u32) -> Answer {
         let (pointer, size) = match kind {
@@ -237,7 +240,7 @@ impl Engine {
             CONTROL => (CONTROL_TEXT, 20),
             LIST => {
                 let items = u32::from(self.read16(at + 16)?);
-                if self.read32(at + 12)? == 0 && items > 0 {
+                if items > 0 {
                     let table = at + 32;
                     self.write32(at + 12, table)?;
                     let mut text = table + items * 4;
@@ -251,10 +254,8 @@ impl Engine {
             TABLE => return self.place_table(at),
             _ => return Ok(()),
         };
-        if self.read32(at + pointer)? == 0 {
-            self.write32(at + pointer, at + size)?;
-        }
-        Ok(())
+        // Whatever the pointer says, as with the objects' list.
+        self.write32(at + pointer, at + size)
     }
 
     /// `void FrmDeleteForm(FormType *formP)`: gone, not erased.
@@ -341,6 +342,7 @@ impl Engine {
             FIELD => self.draw_field(at),
             CONTROL => self.draw_control(at),
             LIST => self.draw_list(at),
+            SCROLL_BAR => self.draw_scroll_bar(at),
             _ => Ok(()),
         }
     }
@@ -399,15 +401,19 @@ impl Engine {
             POPUP_TRIGGER => {
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                 // A triangle pointing down, of rows 8, 6, 4 and 2 wide, not
-                // a glyph [measured: case:forms#goto].
+                // a glyph [measured: case:forms#goto]; it and the label as
+                // low as the text is centered: one in Memo Pad's trigger,
+                // a row taller than the text and one [measured:
+                // case:memopad#launch].
+                let y = centered.1;
                 for row in 0..4 {
                     self.rectangle_in_draw(
-                        [left + 3 + row, top + 4 + row, 8 - 2 * row, 1],
+                        [left + 3 + row, y + 4 + row, 8 - 2 * row, 1],
                         0,
                         Mode::Draw,
                     )?;
                 }
-                self.draw_text(font, &text, (left + 15, top), Ink::Paint)
+                self.draw_text(font, &text, (left + 15, y), Ink::Paint)
             }
             SELECTOR_TRIGGER => {
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
@@ -1278,15 +1284,40 @@ impl Engine {
         self.set_label(control, label)
     }
 
-    fn set_label(&mut self, control: u32, label: u32) -> Answer {
+    /// A selector trigger is made as wide as its label and 4; a popup
+    /// trigger as its label and 17, its anchored edge kept and what it
+    /// covered erased [measured: case:category#labels].
+    pub(super) fn set_label(&mut self, control: u32, label: u32) -> Answer {
         self.write32(control + CONTROL_TEXT, label)?;
-        if self.byte(control + CONTROL_STYLE)? == SELECTOR_TRIGGER {
+        let style = self.byte(control + CONTROL_STYLE)?;
+        if style == SELECTOR_TRIGGER || style == POPUP_TRIGGER {
             let font = self.byte(control + 17)?;
             let text = self.string(label)?;
             let (width, _) = Self::measured(font, &text)?;
-            self.write16(control + 6, (width + 4) as u16)?;
+            if style == SELECTOR_TRIGGER {
+                self.write16(control + 6, (width + 4) as u16)?;
+            } else {
+                self.erase_drawn_control(control)?;
+                let [left, _, was, _] = self.rect_at(control + 2)?;
+                let wide = width + 17;
+                if self.control_attr(control)? & LEFT_ANCHOR == 0 {
+                    self.write16(control + 2, (left + was - wide) as u16)?;
+                }
+                self.write16(control + 6, wide as u16)?;
+            }
         }
         self.redraw_control(control, true)
+    }
+
+    fn erase_drawn_control(&mut self, control: u32) -> Answer {
+        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+            return Ok(());
+        }
+        let was = self.draw;
+        self.draw = self.forms.active;
+        self.erase_control(control)?;
+        self.draw = was;
+        Ok(())
     }
 
     /// `Boolean CtlEnabled(const ControlType *controlP)`.

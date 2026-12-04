@@ -27,8 +27,11 @@ mod forms;
 mod launched;
 mod memory;
 mod menus;
+mod prefs;
 mod rom;
+mod scroll;
 mod strings;
+mod system;
 mod tables;
 mod time;
 mod window;
@@ -118,6 +121,7 @@ pub struct Engine {
     launch: (u16, u32, u16),
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
+    prefs: prefs::Prefs,
     /// The Feature Manager's table in RAM.
     features: Vec<features::Feature>,
     /// The display's window.
@@ -191,6 +195,7 @@ impl Engine {
             resources,
             launch: (0, 0, LAUNCH_FLAGS),
             rom_databases: Vec::new(),
+            prefs: prefs::Prefs::default(),
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
         engine.make_display()?;
@@ -509,12 +514,27 @@ impl Engine {
             0xA1B3 => self.lst_get_selection(),
             0xA1BB => self.lst_popup_list(),
             0xA08E => self.sys_app_launch(),
+            0xA0A9 => self.sys_handle_event(),
+            0xA108 => self.category_set_trigger_label(),
+            0xA2B6 => self.scl_set_scroll_bar(),
+            0xA22C => self.pref_get_preferences(),
+            0xA2D3 => self.pref_get_app_preferences(),
+            0xA2D4 => self.pref_set_app_preferences(),
+            0xA30F => self.exg_register_data(),
+            0xA075 => self.dm_open_database_by_type_creator(),
+            0xA036 => self.mem_local_id_to_locked_ptr(),
+            0xA070 => self.dm_query_next_in_category(),
+            0xA073 => self.dm_seek_record_in_category(),
+            0xA072 => self.dm_position_in_category(),
+            0xA104 => self.category_get_name(),
             0xA1CA => self.tbl_draw_table(),
             0xA1CB => self.tbl_erase_table(),
             0xA1CD => self.tbl_get_item_bounds(),
             0xA1CF => self.tbl_get_item_int(),
             0xA1D0 => self.tbl_set_item_int(),
             0xA1D1 => self.tbl_set_item_style(),
+            0xA31F => self.tbl_set_item_font(),
+            0xA1DB => self.tbl_set_row_height(),
             0xA1D3 => self.tbl_set_row_usable(),
             0xA1D4 => self.tbl_get_number_of_rows(),
             0xA1D5 => self.tbl_set_custom_draw_procedure(),

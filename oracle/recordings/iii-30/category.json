@@ -1,0 +1,202 @@
+{
+  "case": "category",
+  "caseHash": "sha256:3efade751da8c0adacd7e0368a4969ea6dbdbd0e84619e16e03b0efe39db5040",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "all",
+          "function": "name",
+          "result": "416C6C00AAAAAAAA",
+          "section": "names"
+        },
+        {
+          "args": "drawn",
+          "function": "bounds",
+          "result": "160 0 23 12",
+          "section": "form"
+        },
+        {
+          "args": "drawn",
+          "function": "bounds",
+          "result": "10 40 23 12",
+          "section": "form"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "C172CED3 875 0 0 159 48",
+          "section": "form"
+        },
+        {
+          "args": "category All",
+          "function": "name",
+          "result": "All",
+          "section": "labels"
+        },
+        {
+          "args": "category All",
+          "function": "same",
+          "result": "1",
+          "section": "labels"
+        },
+        {
+          "args": "category All",
+          "function": "bounds",
+          "result": "157 0 26 12",
+          "section": "labels"
+        },
+        {
+          "args": "category All",
+          "function": "drawn",
+          "result": "C172CED3 875 0 0 159 48",
+          "section": "labels"
+        },
+        {
+          "args": "category Business",
+          "function": "name",
+          "result": "Business",
+          "section": "labels"
+        },
+        {
+          "args": "category Business",
+          "function": "same",
+          "result": "1",
+          "section": "labels"
+        },
+        {
+          "args": "category Business",
+          "function": "bounds",
+          "result": "132 0 51 12",
+          "section": "labels"
+        },
+        {
+          "args": "category Business",
+          "function": "drawn",
+          "result": "1984005A 930 0 0 159 48",
+          "section": "labels"
+        },
+        {
+          "args": "category Unfiled",
+          "function": "name",
+          "result": "Unfiled",
+          "section": "labels"
+        },
+        {
+          "args": "category Unfiled",
+          "function": "same",
+          "result": "1",
+          "section": "labels"
+        },
+        {
+          "args": "category Unfiled",
+          "function": "bounds",
+          "result": "137 0 46 12",
+          "section": "labels"
+        },
+        {
+          "args": "category Unfiled",
+          "function": "drawn",
+          "result": "453AEF5C 916 0 0 159 48",
+          "section": "labels"
+        },
+        {
+          "args": "category A rather long category",
+          "function": "name",
+          "result": "A rather lon...",
+          "section": "labels"
+        },
+        {
+          "args": "category A rather long category",
+          "function": "same",
+          "result": "1",
+          "section": "labels"
+        },
+        {
+          "args": "category A rather long category",
+          "function": "bounds",
+          "result": "112 0 71 12",
+          "section": "labels"
+        },
+        {
+          "args": "category A rather long category",
+          "function": "drawn",
+          "result": "E9C602B0 970 0 0 159 48",
+          "section": "labels"
+        },
+        {
+          "args": "label Personal and private",
+          "function": "name",
+          "result": "Personal and private",
+          "section": "labels"
+        },
+        {
+          "args": "label Personal and private",
+          "function": "same",
+          "result": "1",
+          "section": "labels"
+        },
+        {
+          "args": "label Personal and private",
+          "function": "bounds",
+          "result": "82 0 101 12",
+          "section": "labels"
+        },
+        {
+          "args": "label Personal and private",
+          "function": "drawn",
+          "result": "0DA23E8E 1032 0 0 159 48",
+          "section": "labels"
+        },
+        {
+          "args": "label Left and long enough",
+          "function": "name",
+          "result": "Left and long enough",
+          "section": "labels"
+        },
+        {
+          "args": "label Left and long enough",
+          "function": "same",
+          "result": "1",
+          "section": "labels"
+        },
+        {
+          "args": "label Left and long enough",
+          "function": "bounds",
+          "result": "10 40 103 12",
+          "section": "labels"
+        },
+        {
+          "args": "label Left and long enough",
+          "function": "drawn",
+          "result": "6213B1B5 1216 0 0 159 50",
+          "section": "labels"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

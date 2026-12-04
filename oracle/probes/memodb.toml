@@ -1,0 +1,3 @@
+about = "What Memo Pad asks before its first screen, asked on its own: preferences, MemoDB, categories"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
