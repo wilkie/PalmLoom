@@ -1,0 +1,198 @@
+//! The event queue, the key queue, the pen, and the ticks that nil events
+//! wait out [measured: case:events].
+
+// The traps answer alike, some never failing.
+#![allow(clippy::unnecessary_wraps)]
+
+use std::collections::VecDeque;
+
+use super::{Answer, Engine, fault};
+
+/// An `EventType`'s size: its type, the pen, and 16 bytes of data.
+const EVENT: usize = 24;
+/// How many events the queue holds: an eleventh is a fatal error
+/// [measured: case:events#queue].
+const QUEUE: usize = 10;
+/// What `EvtKeyQueueSize` and `EvtPenQueueSize` answer, in bytes
+/// [measured: case:events#keys, case:events#pen].
+const KEY_QUEUE: u32 = 64;
+const PEN_QUEUE: u32 = 256;
+const KEY_DOWN: u16 = 4;
+
+/// What the engine keeps of events.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Events {
+    queue: VecDeque<[u8; EVENT]>,
+    /// Each key's character, key code and modifiers.
+    keys: VecDeque<[u16; 3]>,
+    /// Where the pen last was, and whether it is down. At launch it is
+    /// at (80, 59) and up [measured: case:events#start].
+    pen: (i16, i16, bool),
+    /// Ticks since the engine started: they pass only as nil events wait.
+    pub(super) ticks: u32,
+}
+
+impl Default for Events {
+    fn default() -> Self {
+        Self {
+            queue: VecDeque::new(),
+            keys: VecDeque::new(),
+            pen: (80, 59, false),
+            ticks: 0,
+        }
+    }
+}
+
+impl Engine {
+    fn read_event(&self, at: u32) -> Result<[u8; EVENT], super::Stop> {
+        let mut event = [0; EVENT];
+        for (index, byte) in event.iter_mut().enumerate() {
+            *byte = self.byte(at + index as u32)?;
+        }
+        Ok(event)
+    }
+
+    /// Writes an event's type, whether the pen is down and where it is:
+    /// its tap count and data are left as they were.
+    fn write_pen_event(&mut self, at: u32, kind: u16) -> Answer {
+        let (x, y, _) = self.events.pen;
+        self.write16(at, kind)?;
+        self.write(at + 2, &[0])?;
+        self.write16(at + 4, x as u16)?;
+        self.write16(at + 6, y as u16)
+    }
+
+    /// `void EvtGetEvent(EventType *event, Int32 timeout)`: the queue's
+    /// first, whole; else a key, as a `keyDownEvent` whose data is the
+    /// character, the key code and the modifiers; else a `nilEvent` after
+    /// the timeout's ticks. A key event and a nil event say the pen, are
+    /// not down, and leave the tap count and the rest as they were
+    /// [measured: case:events]. Waiting for ever, with nothing to come,
+    /// waits no time.
+    pub(super) fn evt_get_event(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let timeout = self.arg32(4)? as i32;
+        if let Some(event) = self.events.queue.pop_front() {
+            return self.write(at, &event);
+        }
+        if let Some(key) = self.events.keys.pop_front() {
+            self.write_pen_event(at, KEY_DOWN)?;
+            for (index, word) in key.into_iter().enumerate() {
+                self.write16(at + 8 + index as u32 * 2, word)?;
+            }
+            return Ok(());
+        }
+        if timeout > 0 {
+            self.events.ticks = self.events.ticks.wrapping_add(timeout as u32);
+        }
+        self.write_pen_event(at, 0)
+    }
+
+    /// `void EvtAddEventToQueue(const EventType *event)`: copied whole.
+    pub(super) fn evt_add_event_to_queue(&mut self) -> Answer {
+        let event = self.read_event(self.arg32(0)?)?;
+        self.enqueue(event)
+    }
+
+    fn enqueue(&mut self, event: [u8; EVENT]) -> Answer {
+        if self.events.queue.len() >= QUEUE {
+            return fault("Event.c, Line:163, Event queue full");
+        }
+        self.events.queue.push_back(event);
+        Ok(())
+    }
+
+    /// `void EvtAddUniqueEventToQueue(const EventType *event, UInt32 id,
+    /// Boolean inPlace)`: an event of its type already queued is replaced
+    /// where it is, in place, or else taken out and this added at the end
+    /// [measured: case:events#unique]. The id is not measured.
+    pub(super) fn evt_add_unique_event_to_queue(&mut self) -> Answer {
+        let event = self.read_event(self.arg32(0)?)?;
+        let in_place = self.byte(self.cpu.registers.sp() + 8)? != 0;
+        let same = self
+            .events
+            .queue
+            .iter()
+            .position(|queued| queued[..2] == event[..2]);
+        match same {
+            Some(index) if in_place => {
+                self.events.queue[index] = event;
+                Ok(())
+            }
+            Some(index) => {
+                self.events.queue.remove(index);
+                self.enqueue(event)
+            }
+            None => self.enqueue(event),
+        }
+    }
+
+    /// `void EvtCopyEvent(const EventType *source, EventType *destination)`.
+    pub(super) fn evt_copy_event(&mut self) -> Answer {
+        let event = self.read_event(self.arg32(0)?)?;
+        self.write(self.arg32(4)?, &event)
+    }
+
+    /// `Boolean EvtEventAvail(void)`: an event or a key waiting.
+    pub(super) fn evt_event_avail(&mut self) -> Answer {
+        let any = !self.events.queue.is_empty() || !self.events.keys.is_empty();
+        self.cpu.registers.d[0] = u32::from(any);
+        Ok(())
+    }
+
+    /// `Boolean EvtSysEventAvail(Boolean ignorePenUps)`: a key waiting; the
+    /// queue's events are not the system's [measured: case:events#queue].
+    pub(super) fn evt_sys_event_avail(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(!self.events.keys.is_empty());
+        Ok(())
+    }
+
+    /// `Err EvtEnqueueKey(WChar ascii, UInt16 keycode, UInt16 modifiers)`.
+    pub(super) fn evt_enqueue_key(&mut self) -> Answer {
+        let key = [self.arg16(0)?, self.arg16(2)?, self.arg16(4)?];
+        self.events.keys.push_back(key);
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Boolean EvtKeyQueueEmpty(void)`.
+    pub(super) fn evt_key_queue_empty(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.events.keys.is_empty());
+        Ok(())
+    }
+
+    /// `Err EvtFlushKeyQueue(void)`.
+    pub(super) fn evt_flush_key_queue(&mut self) -> Answer {
+        self.events.keys.clear();
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `UInt32 EvtKeyQueueSize(void)`.
+    pub(super) fn evt_key_queue_size(&mut self) -> Answer {
+        self.cpu.registers.d[0] = KEY_QUEUE;
+        Ok(())
+    }
+
+    /// `UInt32 EvtPenQueueSize(void)`.
+    pub(super) fn evt_pen_queue_size(&mut self) -> Answer {
+        self.cpu.registers.d[0] = PEN_QUEUE;
+        Ok(())
+    }
+
+    /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`.
+    pub(super) fn evt_get_pen(&mut self) -> Answer {
+        let (x, y, down) = self.events.pen;
+        self.write16(self.arg32(0)?, x as u16)?;
+        self.write16(self.arg32(4)?, y as u16)?;
+        self.write(self.arg32(8)?, &[u8::from(down)])
+    }
+
+    /// `UInt32 TimGetTicks(void)`: they pass only as nil events wait out
+    /// their timeouts, a tick each [measured: case:events#nil]. Where they
+    /// start is not measured.
+    pub(super) fn tim_get_ticks(&mut self) -> Answer {
+        self.cpu.registers.d[0] = self.events.ticks;
+        Ok(())
+    }
+}

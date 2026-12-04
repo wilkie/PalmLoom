@@ -1,0 +1,2 @@
+about = "The event queue: events added, keys and pen points, and nil events"
+configurations = ["iii-30", "iii-30-debug"]

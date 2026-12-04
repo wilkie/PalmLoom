@@ -17,6 +17,7 @@ use palmloom_pdb::{Database, Entries, FourCc};
 use crate::{collation, traps};
 
 mod datamgr;
+mod events;
 mod features;
 mod float;
 mod font;
@@ -116,6 +117,7 @@ pub struct Engine {
     underline: u8,
     /// The display's bits a pixel: one, or two.
     depth: i32,
+    events: events::Events,
     /// The display's bits.
     screen: u32,
     /// The windows, the display's first, and the one drawn in.
@@ -158,6 +160,7 @@ impl Engine {
             glyphs: None,
             underline: 0,
             depth: 1,
+            events: events::Events::default(),
             windows: Vec::new(),
             draw: 0,
             pattern: window::GRAY,
@@ -355,6 +358,18 @@ impl Engine {
             0xA0FD => self.tim_date_time_to_seconds(),
             0xA0FE => self.tim_adjust(),
             0xA11D => self.evt_get_event(),
+            0xA11B => self.evt_add_event_to_queue(),
+            0xA11C => self.evt_copy_event(),
+            0xA11E => self.evt_get_pen(),
+            0xA124 => self.evt_pen_queue_size(),
+            0xA12B => self.evt_key_queue_size(),
+            0xA12C => self.evt_flush_key_queue(),
+            0xA12D => self.evt_enqueue_key(),
+            0xA131 => self.evt_key_queue_empty(),
+            0xA2CC => self.evt_event_avail(),
+            0xA2CD => self.evt_sys_event_avail(),
+            0xA2F6 => self.evt_add_unique_event_to_queue(),
+            0xA0F7 => self.tim_get_ticks(),
             0xA25F => self.day_of(false),
             0xA260 => self.days_in_month(),
             0xA261 => self.day_of(true),

@@ -1,0 +1,454 @@
+{
+  "case": "events",
+  "caseHash": "sha256:72960a810066ba28c91126b2b2d010cb6cf81f43f0dcbf0a2c8c08085c74f357",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "at launch",
+          "function": "available",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "at launch",
+          "function": "system available",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "at launch",
+          "function": "system available ignoring pen ups",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "at launch",
+          "function": "keys empty",
+          "result": "1",
+          "section": "start"
+        },
+        {
+          "args": "x",
+          "function": "pen",
+          "result": "80",
+          "section": "start"
+        },
+        {
+          "args": "y",
+          "function": "pen",
+          "result": "59",
+          "section": "start"
+        },
+        {
+          "args": "down",
+          "function": "pen",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "at launch 0",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "start"
+        },
+        {
+          "args": "five added",
+          "function": "available",
+          "result": "1",
+          "section": "queue"
+        },
+        {
+          "args": "five added",
+          "function": "system available",
+          "result": "0",
+          "section": "queue"
+        },
+        {
+          "args": "five added",
+          "function": "system available ignoring pen ups",
+          "result": "0",
+          "section": "queue"
+        },
+        {
+          "args": "five 0",
+          "function": "got",
+          "result": "600011111111111111111111111111111111111111111111",
+          "section": "queue"
+        },
+        {
+          "args": "five 1",
+          "function": "got",
+          "result": "60010122000C002222222222222222222222222222222222",
+          "section": "queue"
+        },
+        {
+          "args": "five 2",
+          "function": "got",
+          "result": "001633333333333333333333333333333333333333333333",
+          "section": "queue"
+        },
+        {
+          "args": "five 3",
+          "function": "got",
+          "result": "000044444444444444444444444444444444444444444444",
+          "section": "queue"
+        },
+        {
+          "args": "drained",
+          "function": "available",
+          "result": "1",
+          "section": "queue"
+        },
+        {
+          "args": "drained",
+          "function": "system available",
+          "result": "0",
+          "section": "queue"
+        },
+        {
+          "args": "drained",
+          "function": "system available ignoring pen ups",
+          "result": "0",
+          "section": "queue"
+        },
+        {
+          "args": "ctlSelect",
+          "function": "copied",
+          "result": "000977777777777777777777777777777777777777777777",
+          "section": "queue"
+        },
+        {
+          "args": "one more 0",
+          "function": "got",
+          "result": "600255555555555555555555555555555555555555555555",
+          "section": "queue"
+        },
+        {
+          "args": "one more 1",
+          "function": "got",
+          "result": "001766666666666666666666666666666666666666666666",
+          "section": "queue"
+        },
+        {
+          "args": "one more 2",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "queue"
+        },
+        {
+          "args": "ten",
+          "function": "available",
+          "result": "1",
+          "section": "queue"
+        },
+        {
+          "args": "ten",
+          "function": "system available",
+          "result": "0",
+          "section": "queue"
+        },
+        {
+          "args": "ten",
+          "function": "system available ignoring pen ups",
+          "result": "0",
+          "section": "queue"
+        },
+        {
+          "args": "ten 0",
+          "function": "got",
+          "result": "601000000000000000000000000000000000000000000000",
+          "section": "queue"
+        },
+        {
+          "args": "ten 1",
+          "function": "got",
+          "result": "601101010101010101010101010101010101010101010101",
+          "section": "queue"
+        },
+        {
+          "args": "ten 2",
+          "function": "got",
+          "result": "601202020202020202020202020202020202020202020202",
+          "section": "queue"
+        },
+        {
+          "args": "ten 3",
+          "function": "got",
+          "result": "601303030303030303030303030303030303030303030303",
+          "section": "queue"
+        },
+        {
+          "args": "ten 4",
+          "function": "got",
+          "result": "601404040404040404040404040404040404040404040404",
+          "section": "queue"
+        },
+        {
+          "args": "ten 5",
+          "function": "got",
+          "result": "601505050505050505050505050505050505050505050505",
+          "section": "queue"
+        },
+        {
+          "args": "ten 6",
+          "function": "got",
+          "result": "601606060606060606060606060606060606060606060606",
+          "section": "queue"
+        },
+        {
+          "args": "ten 7",
+          "function": "got",
+          "result": "601707070707070707070707070707070707070707070707",
+          "section": "queue"
+        },
+        {
+          "args": "ten 8",
+          "function": "got",
+          "result": "601808080808080808080808080808080808080808080808",
+          "section": "queue"
+        },
+        {
+          "args": "ten 9",
+          "function": "got",
+          "result": "601909090909090909090909090909090909090909090909",
+          "section": "queue"
+        },
+        {
+          "args": "ten 10",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "queue"
+        },
+        {
+          "args": "not in place 0",
+          "function": "got",
+          "result": "600402020202020202020202020202020202020202020202",
+          "section": "unique"
+        },
+        {
+          "args": "not in place 1",
+          "function": "got",
+          "result": "600303030303030303030303030303030303030303030303",
+          "section": "unique"
+        },
+        {
+          "args": "not in place 2",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "unique"
+        },
+        {
+          "args": "in place 0",
+          "function": "got",
+          "result": "600303030303030303030303030303030303030303030303",
+          "section": "unique"
+        },
+        {
+          "args": "in place 1",
+          "function": "got",
+          "result": "600402020202020202020202020202020202020202020202",
+          "section": "unique"
+        },
+        {
+          "args": "in place 2",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "unique"
+        },
+        {
+          "args": "none to replace 0",
+          "function": "got",
+          "result": "600504040404040404040404040404040404040404040404",
+          "section": "unique"
+        },
+        {
+          "args": "none to replace 1",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "unique"
+        },
+        {
+          "args": "a",
+          "function": "enqueued",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "one",
+          "function": "keys empty",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "a key",
+          "function": "available",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "a key",
+          "function": "system available",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "a key",
+          "function": "system available ignoring pen ups",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "B shifted",
+          "function": "enqueued",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "page up",
+          "function": "enqueued",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "key code",
+          "function": "enqueued",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "keys 0",
+          "function": "got",
+          "result": "600608080808080808080808080808080808080808080808",
+          "section": "keys"
+        },
+        {
+          "args": "keys 1",
+          "function": "got",
+          "result": "000400AA0050003B006100000000AAAAAAAAAAAAAAAAAAAA",
+          "section": "keys"
+        },
+        {
+          "args": "keys 2",
+          "function": "got",
+          "result": "000400AA0050003B004200000001AAAAAAAAAAAAAAAAAAAA",
+          "section": "keys"
+        },
+        {
+          "args": "keys 3",
+          "function": "got",
+          "result": "000400AA0050003B000B00000008AAAAAAAAAAAAAAAAAAAA",
+          "section": "keys"
+        },
+        {
+          "args": "keys 4",
+          "function": "got",
+          "result": "000400AA0050003B123456780100AAAAAAAAAAAAAAAAAAAA",
+          "section": "keys"
+        },
+        {
+          "args": "keys 5",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "keys"
+        },
+        {
+          "args": "taken",
+          "function": "keys empty",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "four",
+          "function": "flushed",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "flushed",
+          "function": "keys empty",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "after flush 0",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "keys"
+        },
+        {
+          "args": "",
+          "function": "key queue size",
+          "result": "64",
+          "section": "keys"
+        },
+        {
+          "args": "",
+          "function": "pen queue size",
+          "result": "256",
+          "section": "pen"
+        },
+        {
+          "args": "timeout 0",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "nil"
+        },
+        {
+          "args": "timeout 0",
+          "function": "ticks",
+          "result": "0",
+          "section": "nil"
+        },
+        {
+          "args": "timeout 1",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "nil"
+        },
+        {
+          "args": "timeout 1",
+          "function": "ticks",
+          "result": "1",
+          "section": "nil"
+        },
+        {
+          "args": "timeout 5",
+          "function": "got",
+          "result": "000000AA0050003BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "section": "nil"
+        },
+        {
+          "args": "timeout 5",
+          "function": "ticks",
+          "result": "5",
+          "section": "nil"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -158,12 +158,4 @@ impl Engine {
         self.cpu.registers.a[0] = self.display;
         Ok(())
     }
-
-    /// `void EvtGetEvent(EventType *event, Int32 timeout)`: there are no
-    /// events, so each is a `nilEvent` [measured: case:launch#EvtGetEvent].
-    /// Only the event's type is written, and no time passes.
-    pub(super) fn evt_get_event(&mut self) -> Answer {
-        let event = self.arg32(0)?;
-        self.write16(event, 0)
-    }
 }

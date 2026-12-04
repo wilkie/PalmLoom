@@ -111,6 +111,10 @@ look like never is (`oracle/README.md`, "Text").
 `forms`, `events`, `fields`, `menus`, `lists`, `tables` and `alerts` replay:
 every screen, and every order of events. The system's own dialogs.
 
+Begun: `events` replays: the queue of ten, events copied whole, unique
+events in place and not, keys and the events they make, the pen, and nil
+events waiting out their ticks.
+
 ## Phase 6 -- the first real program
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
