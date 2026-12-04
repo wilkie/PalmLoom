@@ -139,12 +139,6 @@ impl Engine {
 
     // --- a user interface with nothing in it -----------------------------
 
-    /// `FrmGetActiveForm`, `FrmGetFirstForm`, `WinGetActiveWindow`,
-    /// `MenuGetActiveMenu`: nil, there being none [measured: case:launch].
-    pub(super) fn none_yet(&mut self) -> Answer {
-        self.nil()
-    }
-
     /// `WinGetDisplayWindow`, and `WinGetDrawWindow` and
     /// `WinGetFirstWindow`, which are it at launch [measured: case:launch].
     pub(super) fn display_window(&mut self) -> Answer {

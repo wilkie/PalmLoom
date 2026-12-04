@@ -25,6 +25,7 @@ mod font;
 mod forms;
 mod launched;
 mod memory;
+mod menus;
 mod strings;
 mod time;
 mod window;
@@ -125,6 +126,7 @@ pub struct Engine {
     events: events::Events,
     forms: forms::Forms,
     fields: fields::Fields,
+    menus: menus::Menus,
     /// The display's bits.
     screen: u32,
     /// The windows, the display's first, and the one drawn in.
@@ -170,6 +172,7 @@ impl Engine {
             events: events::Events::default(),
             forms: forms::Forms::default(),
             fields: fields::Fields::default(),
+            menus: menus::Menus::default(),
             windows: Vec::new(),
             draw: 0,
             pattern: window::GRAY,
@@ -446,7 +449,8 @@ impl Engine {
             0xA2D9 => self.fnt_word_wrap(),
             0xA2E3 => self.fnt_word_wrap_reverse_n_lines(),
             0xA2E4 => self.fnt_get_scroll_values(),
-            0xA1C2 => self.none_yet(),
+            0xA1C2 => self.menu_get_active_menu(),
+            0xA1BF => self.menu_handle_event(),
             0xA111 => self.ctl_get_value(),
             0xA112 => self.ctl_set_value(),
             0xA113 => self.ctl_get_label(),

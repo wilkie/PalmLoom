@@ -1,0 +1,790 @@
+{
+  "case": "menus",
+  "caseHash": "sha256:9c37e7a4fff28a7489d57424d6d236a4ae4a08d054a63c9901077db8e45f9390",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "0 0 nil other",
+          "section": "open"
+        },
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1400",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1400",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "0 0 the form's the form's",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "open"
+        },
+        {
+          "args": "x 0",
+          "function": "event",
+          "result": "4 0 80 59 120 0 8",
+          "section": "command"
+        },
+        {
+          "args": "x 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "command"
+        },
+        {
+          "args": "S 0",
+          "function": "event",
+          "result": "4 0 80 59 83 0 8",
+          "section": "command"
+        },
+        {
+          "args": "S 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "command"
+        },
+        {
+          "args": "q 0",
+          "function": "event",
+          "result": "4 0 80 59 113 0 8",
+          "section": "command"
+        },
+        {
+          "args": "q 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "0 0 the form's the form's",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "command"
+        },
+        {
+          "args": "menu key 0",
+          "function": "event",
+          "result": "4 0 80 59 261 0 8",
+          "section": "menu key"
+        },
+        {
+          "args": "menu key 0",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "menu key"
+        },
+        {
+          "args": "menu key 1",
+          "function": "event",
+          "result": "6 0 74 45 pull-down 0 the form's",
+          "section": "menu key"
+        },
+        {
+          "args": "menu key 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "menu key"
+        },
+        {
+          "args": "menu key 2",
+          "function": "event",
+          "result": "5 0 74 45 pull-down 0 the form's",
+          "section": "menu key"
+        },
+        {
+          "args": "menu key 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "menu key"
+        },
+        {
+          "args": "menu key",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 pull-down 0 pull-down 0 0 -1 1 0",
+          "section": "menu key"
+        },
+        {
+          "args": "menu key",
+          "function": "drawn",
+          "result": "DA16AC58 1541 0 0 159 53",
+          "section": "menu key"
+        },
+        {
+          "args": "tap 80 150",
+          "function": "pen",
+          "result": "200",
+          "section": "menu key"
+        },
+        {
+          "args": "away 0",
+          "function": "event",
+          "result": "6 1 74 135 the form's pull-down 0",
+          "section": "menu key"
+        },
+        {
+          "args": "away 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "menu key"
+        },
+        {
+          "args": "away 1",
+          "function": "event",
+          "result": "5 1 68 121 the form's pull-down 0",
+          "section": "menu key"
+        },
+        {
+          "args": "away 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "menu key"
+        },
+        {
+          "args": "away 2",
+          "function": "event",
+          "result": "1 1 80 149 170",
+          "section": "menu key"
+        },
+        {
+          "args": "away 2",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "menu key"
+        },
+        {
+          "args": "away 3",
+          "function": "event",
+          "result": "2 0 80 149 80 149 80 149",
+          "section": "menu key"
+        },
+        {
+          "args": "away 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "menu key"
+        },
+        {
+          "args": "away",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the form's the form's 0 -1 0 0",
+          "section": "menu key"
+        },
+        {
+          "args": "away",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "menu key"
+        },
+        {
+          "args": "x again 0",
+          "function": "event",
+          "result": "4 0 80 149 120 0 8",
+          "section": "loaded"
+        },
+        {
+          "args": "x again 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "command stroke 0",
+          "function": "event",
+          "result": "4 0 80 149 262 0 8",
+          "section": "loaded"
+        },
+        {
+          "args": "command stroke 0",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "command stroke",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the form's the form's 0 -1 0 1",
+          "section": "loaded"
+        },
+        {
+          "args": "command stroke",
+          "function": "drawn",
+          "result": "A0DB6ECC 1380 0 0 159 159",
+          "section": "loaded"
+        },
+        {
+          "args": "x after it 0",
+          "function": "event",
+          "result": "4 0 80 149 120 0 0",
+          "section": "loaded"
+        },
+        {
+          "args": "x after it 0",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "x after it 1",
+          "function": "event",
+          "result": "21 1402",
+          "section": "loaded"
+        },
+        {
+          "args": "x after it 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "x after it",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the form's the form's 0 -1 0 0",
+          "section": "loaded"
+        },
+        {
+          "args": "x after it",
+          "function": "drawn",
+          "result": "3E8754ED 1061 0 0 159 159",
+          "section": "loaded"
+        },
+        {
+          "args": "q after it 0",
+          "function": "event",
+          "result": "4 0 80 149 262 0 8",
+          "section": "loaded"
+        },
+        {
+          "args": "q after it 0",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "q after it 1",
+          "function": "event",
+          "result": "4 0 80 149 113 0 0",
+          "section": "loaded"
+        },
+        {
+          "args": "q after it 1",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "q after it",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the form's the form's 0 -1 0 0",
+          "section": "loaded"
+        },
+        {
+          "args": "q after it",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Cut 0",
+          "function": "event",
+          "result": "4 0 80 149 261 0 8",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Cut 0",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Cut 1",
+          "function": "event",
+          "result": "6 0 74 135 pull-down 0 the form's",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Cut 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Cut 2",
+          "function": "event",
+          "result": "5 0 74 135 pull-down 0 the form's",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Cut 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "tap 20 30",
+          "function": "pen",
+          "result": "200",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 0",
+          "function": "event",
+          "result": "1 1 14 15 170",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 0",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 1",
+          "function": "event",
+          "result": "6 1 14 15 the form's other",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 2",
+          "function": "event",
+          "result": "5 1 14 15 the form's other",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 3",
+          "function": "event",
+          "result": "21 1402",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 4",
+          "function": "event",
+          "result": "2 0 20 29 20 29 20 29",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the form's the form's 0 1 0 0",
+          "section": "loaded"
+        },
+        {
+          "args": "Cut",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Options 0",
+          "function": "event",
+          "result": "4 0 20 29 261 0 8",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Options 0",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Options 1",
+          "function": "event",
+          "result": "6 0 14 15 pull-down 0 the form's",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Options 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Options 2",
+          "function": "event",
+          "result": "5 0 14 15 pull-down 0 the form's",
+          "section": "loaded"
+        },
+        {
+          "args": "open for Options 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "tap 40 6",
+          "function": "pen",
+          "result": "200",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 0",
+          "function": "event",
+          "result": "6 1 34 -9 the bar pull-down 0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 1",
+          "function": "event",
+          "result": "5 1 28 -23 the bar pull-down 0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 2",
+          "function": "event",
+          "result": "1 1 39 4 170",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 2",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 3",
+          "function": "event",
+          "result": "6 1 38 3 the bar the bar",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 4",
+          "function": "event",
+          "result": "5 1 38 3 the bar the bar",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 5",
+          "function": "event",
+          "result": "2 0 39 4 40 5 40 5",
+          "section": "loaded"
+        },
+        {
+          "args": "Options 5",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the bar the bar 1 -1 1 0",
+          "section": "loaded"
+        },
+        {
+          "args": "Options",
+          "function": "drawn",
+          "result": "86F5E8F2 1476 0 0 159 38",
+          "section": "loaded"
+        },
+        {
+          "args": "tap 50 20",
+          "function": "pen",
+          "result": "200",
+          "section": "loaded"
+        },
+        {
+          "args": "About 0",
+          "function": "event",
+          "result": "6 1 49 18 pull-down 1 the bar",
+          "section": "loaded"
+        },
+        {
+          "args": "About 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "About 1",
+          "function": "event",
+          "result": "5 1 48 17 pull-down 1 the bar",
+          "section": "loaded"
+        },
+        {
+          "args": "About 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "About 2",
+          "function": "event",
+          "result": "1 1 17 5 170",
+          "section": "loaded"
+        },
+        {
+          "args": "About 2",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "About 3",
+          "function": "event",
+          "result": "6 1 17 5 the form's other",
+          "section": "loaded"
+        },
+        {
+          "args": "About 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "About 4",
+          "function": "event",
+          "result": "5 1 17 5 the form's other",
+          "section": "loaded"
+        },
+        {
+          "args": "About 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "About 5",
+          "function": "event",
+          "result": "21 1411",
+          "section": "loaded"
+        },
+        {
+          "args": "About 5",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "About 6",
+          "function": "event",
+          "result": "2 0 50 19 50 19 50 19",
+          "section": "loaded"
+        },
+        {
+          "args": "About 6",
+          "function": "dispatched",
+          "result": "0",
+          "section": "loaded"
+        },
+        {
+          "args": "About",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the form's the form's 1 0 0 0",
+          "section": "loaded"
+        },
+        {
+          "args": "About",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "loaded"
+        },
+        {
+          "args": "tap 10 5",
+          "function": "pen",
+          "result": "200",
+          "section": "title"
+        },
+        {
+          "args": "title 0",
+          "function": "event",
+          "result": "1 1 10 4 170",
+          "section": "title"
+        },
+        {
+          "args": "title 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "title 1",
+          "function": "event",
+          "result": "29 0 0 0 0 1400",
+          "section": "title"
+        },
+        {
+          "args": "title 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "title 2",
+          "function": "event",
+          "result": "30 0 0 0 0 1400",
+          "section": "title"
+        },
+        {
+          "args": "title 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "title 3",
+          "function": "event",
+          "result": "2 0 10 4 10 4 10 4",
+          "section": "title"
+        },
+        {
+          "args": "title 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "menu active, insertion point, active window, draw window, menu, item, visible, pending",
+          "result": "1 0 the form's the form's 1 0 0 0",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "title"
+        },
+        {
+          "args": "tap 80 150",
+          "function": "pen",
+          "result": "200",
+          "section": "title"
+        },
+        {
+          "args": "closed 0",
+          "function": "event",
+          "result": "1 1 80 149 170",
+          "section": "title"
+        },
+        {
+          "args": "closed 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "closed 1",
+          "function": "event",
+          "result": "2 0 80 149 80 149 80 149",
+          "section": "title"
+        },
+        {
+          "args": "closed 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "closed",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "title"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

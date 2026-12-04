@@ -1,0 +1,3 @@
+about = "Menus: command keys, the menu opened by its key and by the title, items chosen with the pen"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

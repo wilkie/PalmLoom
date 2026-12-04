@@ -23,6 +23,12 @@ const KEY_DOWN: u16 = 4;
 const WIN_ENTER: u16 = 5;
 const WIN_EXIT: u16 = 6;
 
+/// A window event to come: its type, the window entered, the one exited,
+/// and the point it says where that is not the last one's. Window events
+/// say the last point made the draw window's, which is the active one but
+/// where a menu is open [measured: case:menus].
+type Change = (u16, u32, u32, Option<(i16, i16)>);
+
 /// What the engine keeps of events.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Events {
@@ -41,12 +47,15 @@ pub(super) struct Events {
     /// of changing it: the type, the window entered and the one exited.
     pub(super) active: u32,
     exited: u32,
-    changes: VecDeque<(u16, u32, u32)>,
+    /// Each with the point it says, where that is not the last one's.
+    changes: VecDeque<Change>,
     /// The pen on the glass, where a probe has asked for it: where, and
     /// the tick it is lifted at; whether an event has said it is down, and
     /// where it went down; how much of what the probe has written is read.
     touch: Option<(i16, i16, u32)>,
     said_down: bool,
+    /// Whether the window under the pen has been made active for it.
+    entered_for_pen: bool,
     start: (i16, i16),
     read: usize,
 }
@@ -64,6 +73,7 @@ impl Default for Events {
             changes: VecDeque::new(),
             touch: None,
             said_down: false,
+            entered_for_pen: false,
             start: (0, 0),
             read: 0,
         }
@@ -98,6 +108,13 @@ impl Engine {
         self.write16(at + 6, y as u16)
     }
 
+    /// Where the draw window is on the display: window events' points are
+    /// given in its coordinates [measured: case:menus, the bar's].
+    fn draw_origin(&self) -> Result<(i16, i16), super::Stop> {
+        let ([x, y, _, _], _) = self.window_rectangles(self.draw)?;
+        Ok((x as i16, y as i16))
+    }
+
     /// The pen, in the active window's coordinates; kept for the window
     /// events to come.
     fn pen_here(&mut self) -> Result<(i16, i16), super::Stop> {
@@ -117,15 +134,55 @@ impl Engine {
         if was == window {
             return;
         }
+        self.change_window(was, window, None);
+    }
+
+    /// The window events of a change, made whether or not the window is
+    /// the one already active: a menu makes its bar active again so
+    /// [measured: case:menus#Options].
+    pub(super) fn change_window(&mut self, was: u32, window: u32, points: Option<[(i16, i16); 2]>) {
         if was != 0 {
-            self.events.changes.push_back((WIN_EXIT, window, was));
+            let point = points.map(|points| points[0]);
+            self.events
+                .changes
+                .push_back((WIN_EXIT, window, was, point));
             self.events.exited = was;
         }
         if window != 0 {
             let exited = self.events.exited;
-            self.events.changes.push_back((WIN_ENTER, window, exited));
+            let point = points.map(|points| points[1]);
+            self.events
+                .changes
+                .push_back((WIN_ENTER, window, exited, point));
         }
         self.events.active = window;
+    }
+
+    /// The pen gone down outside the active window, in another: that one
+    /// made active, its window events saying the pen's point made the draw
+    /// window's, and then that made the draw window's again
+    /// [measured: case:menus#away, case:menus#Options, case:menus#About].
+    fn pen_into_window(&mut self, (x, y): (i16, i16)) -> Answer {
+        let active = self.events.active;
+        if active == 0 {
+            return Ok(());
+        }
+        let inside = |[left, top, width, height]: [i32; 4]| {
+            let (x, y) = (i32::from(x), i32::from(y));
+            x >= left && x < left + width && y >= top && y < top + height
+        };
+        let (bounds, _) = self.window_rectangles(active)?;
+        if inside(bounds) {
+            return Ok(());
+        }
+        let Some(under) = self.window_under(inside)? else {
+            return Ok(());
+        };
+        let (left, top) = self.draw_origin()?;
+        let exit = (x - left, y - top);
+        let enter = (exit.0 - left, exit.1 - top);
+        self.change_window(active, under, Some([exit, enter]));
+        Ok(())
     }
 
     /// A probe's asking for the pen, read from what it has written: a
@@ -200,13 +257,16 @@ impl Engine {
     pub(super) fn evt_get_event(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let timeout = self.arg32(4)? as i32;
-        let (left, top) = self.active_origin()?;
-        if let Some((kind, entered, exited)) = self.events.changes.pop_front() {
+        if let Some((kind, entered, exited, point)) = self.events.changes.pop_front() {
+            let (left, top) = self.draw_origin()?;
             let (x, y) = self.events.last;
-            self.write_pen_event(at, kind, (x - left, y - top))?;
+            self.write_pen_event(at, kind, point.unwrap_or((x - left, y - top)))?;
+            // Whether the pen is down now [measured: case:menus#Cut].
+            self.write(at + 2, &[u8::from(self.pen_down_now())])?;
             self.write32(at + 8, entered)?;
             return self.write32(at + 12, exited);
         }
+        let (left, top) = self.active_origin()?;
         if let Some(mut event) = self.events.queue.pop_front() {
             for (offset, by) in [(4, left), (6, top)] {
                 let was = i16::from_be_bytes([event[offset], event[offset + 1]]);
@@ -216,12 +276,25 @@ impl Engine {
         }
         self.read_pen_requests();
         let down = self.pen_down_now();
+        if down && !self.events.said_down && !self.events.entered_for_pen {
+            let (x, y, _) = self.events.pen;
+            self.events.entered_for_pen = true;
+            self.pen_into_window((x, y))?;
+            if !self.events.changes.is_empty() {
+                return self.evt_get_event();
+            }
+        }
+        let (left, top) = self.active_origin()?;
         if down && !self.events.said_down {
             // Down: its point, and the tap count left as it was.
             let (x, y, _) = self.events.pen;
             let point = (x - left, y - top);
             self.events.said_down = true;
-            self.events.start = point;
+            self.events.entered_for_pen = false;
+            // Where it went down, on the display [measured:
+            // case:menus#Options].
+            self.events.start = (x, y);
+            self.events.last = point;
             self.write16(at, PEN_DOWN)?;
             self.write(at + 2, &[1])?;
             self.write16(at + 4, point.0 as u16)?;
@@ -231,12 +304,13 @@ impl Engine {
             // Up: where it went down and where it came up.
             let (x, y, _) = self.events.pen;
             let point = (x - left, y - top);
+            self.events.last = point;
             self.events.said_down = false;
             self.events.touch = None;
             self.events.pen.2 = false;
             self.write_pen_event(at, PEN_UP, point)?;
             let (sx, sy) = self.events.start;
-            for (index, word) in [sx, sy, point.0, point.1].into_iter().enumerate() {
+            for (index, word) in [sx, sy, x, y].into_iter().enumerate() {
                 self.write16(at + 8 + index as u32 * 2, word as u16)?;
             }
             return Ok(());

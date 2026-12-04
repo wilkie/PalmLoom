@@ -120,8 +120,11 @@ shown, and every screen drawn, pixel for pixel, by hash; `taps` replays:
 the pen on each kind of control, a list and the title, and every event that
 comes of it; `fields` replays: text put in, selected, deleted and held to
 its limit, a field's font, lines wrapped and scrolled, the focus, keys
-typed and the pen putting the insertion point. Not yet: dragging, selecting
-with the pen, repeating buttons, menus, lists popped up, tables, alerts.
+typed and the pen putting the insertion point; `menus` replays: a form's
+menu opened by its key, its items chosen with the pen and by command
+strokes, the status those show, one pull-down left for another, and the
+window events of all of it. Not yet: dragging, selecting with the pen,
+repeating buttons, lists popped up, tables, alerts.
 
 ## Phase 6 -- the first real program
 

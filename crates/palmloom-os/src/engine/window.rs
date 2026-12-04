@@ -1051,6 +1051,37 @@ impl Engine {
         Ok((bounds, Self::frames_rectangle(window.frame, bounds)))
     }
 
+    /// The latest window on the display, other than the display, that a
+    /// test finds a point in: its bounds given to the test.
+    pub(super) fn window_under(
+        &self,
+        inside: impl Fn([i32; 4]) -> bool,
+    ) -> Result<Option<u32>, Stop> {
+        for window in self.windows.iter().rev() {
+            if window.offscreen || window.handle == self.display {
+                continue;
+            }
+            if inside([
+                window.origin.0,
+                window.origin.1,
+                window.width,
+                window.height,
+            ]) {
+                return Ok(Some(window.handle));
+            }
+        }
+        Ok(None)
+    }
+
+    /// A window on the display, made: its structure a chunk of its own.
+    pub(super) fn new_window(&mut self, bounds: [i32; 4], frame: u16) -> Result<u32, Stop> {
+        let handle = self.chunk(WINDOW)?;
+        self.write_rectangle(handle + 10, bounds)?;
+        self.write16(handle + 30, frame)?;
+        self.make_form_window(handle, 0)?;
+        Ok(handle)
+    }
+
     /// A window gone, not erased.
     pub(super) fn forget_window(&mut self, handle: u32) -> Answer {
         let window = self.window(handle)?;

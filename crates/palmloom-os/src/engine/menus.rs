@@ -1,0 +1,463 @@
+//! Menus: a form's menu bar, loaded when it is first asked for; opened by
+//! the menu key, its items chosen with the pen and by command strokes; the
+//! status a command stroke shows [measured: case:menus].
+//!
+//! An `MBAR` resource is its `MenuBarType` as it is in memory, its
+//! pull-downs after it, then their items, then the text, every pointer an
+//! offset; and the pull-downs' bounds and their titles' are worked out
+//! already, by the compiler. Loading it is copying it and making the
+//! offsets pointers, so a program that reads the structure finds what it
+//! would: its windows, the menu and item that are current, whether it is
+//! showing and whether a command is waiting.
+//!
+//! Its windows are named by the structure in the probe, not by where they
+//! are: where the reference puts them is its heap's doing.
+
+// The traps answer alike, some never failing.
+#![allow(clippy::unnecessary_wraps)]
+
+use super::events::EVENT;
+use super::font::Ink;
+use super::window::Mode;
+use super::{Answer, Engine, Stop};
+
+// `MenuBarType`.
+const BAR_WIN: u32 = 0;
+const BITS_BEHIND: u32 = 4;
+const SAVED_ACTIVE: u32 = 8;
+const ATTR: u32 = 16;
+const CUR_MENU: u32 = 18;
+const CUR_ITEM: u32 = 20;
+const NUM_MENUS: u32 = 26;
+const MENUS: u32 = 28;
+const BAR_SIZE: u32 = 32;
+const VISIBLE: u16 = 0x8000;
+const COMMAND_PENDING: u16 = 0x4000;
+
+// `MenuPullDownType`, and `MenuItemType`.
+const PULL_DOWN: u32 = 34;
+const MENU_WIN: u32 = 0;
+const BOUNDS: u32 = 4;
+const PULL_DOWN_BITS: u32 = 12;
+const TITLE_BOUNDS: u32 = 16;
+const TITLE: u32 = 24;
+const ITEM_COUNT: u32 = 28;
+const ITEMS: u32 = 30;
+const ITEM: u32 = 8;
+
+/// `FormType`'s menu's resource id.
+const FORM_MENU: u32 = 0x3C;
+
+/// `popupFrame`: corners of two, a shadow of one, one wide.
+const POPUP_FRAME: u16 = 0x0205;
+/// The bar, across the display under its frame [measured:
+/// case:menus#menu key].
+const BAR_BOUNDS: [i32; 4] = [1, 1, 157, 12];
+
+const KEY_DOWN: u16 = 4;
+const PEN_DOWN: u16 = 1;
+const MENU_EVENT: u16 = 21;
+const COMMAND_KEY_MASK: u16 = 0x0008;
+const VCHR_MENU: u16 = 0x0105;
+const VCHR_COMMAND: u16 = 0x0106;
+
+const STANDARD: u8 = 0;
+const BOLD: u8 = 1;
+/// The bold font's command stroke, before a shortcut's letter.
+const COMMAND_STROKE: u8 = 0x9D;
+/// The status a command stroke shows, bottom left.
+const COMMAND_TEXT: &[u8] = b"Command:";
+const STATUS_AT: (i32, i32) = (1, 147);
+
+/// What the engine keeps of menus. The status a command shows stays until
+/// the next command; the reference's goes after a while, which is not
+/// measured.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(super) struct Menus {
+    /// The active menu bar's structure, once loaded.
+    bar: u32,
+    /// The bits behind the status shown, and where they go back.
+    status: Option<(u32, (i32, i32))>,
+}
+
+impl Engine {
+    fn bar_attr(&self, bar: u32) -> Result<u16, Stop> {
+        self.read16(bar + ATTR)
+    }
+
+    fn set_bar_attr(&mut self, bar: u32, bit: u16, on: bool) -> Answer {
+        let attr = self.bar_attr(bar)?;
+        self.write16(bar + ATTR, if on { attr | bit } else { attr & !bit })
+    }
+
+    fn pull_down(&self, bar: u32, index: u16) -> Result<u32, Stop> {
+        Ok(self.read32(bar + MENUS)? + u32::from(index) * PULL_DOWN)
+    }
+
+    fn menu_count(&self, bar: u32) -> Result<u16, Stop> {
+        self.read16(bar + NUM_MENUS)
+    }
+
+    fn item_count(&self, pull_down: u32) -> Result<u16, Stop> {
+        Ok(self.read16(pull_down + ITEM_COUNT)? & 0x7FFF)
+    }
+
+    fn item(&self, pull_down: u32, index: u16) -> Result<u32, Stop> {
+        Ok(self.read32(pull_down + ITEMS)? + u32::from(index) * ITEM)
+    }
+
+    /// The active form's menu, loaded where it is not yet: none where the
+    /// form has none.
+    fn menu_bar(&mut self) -> Result<Option<u32>, Stop> {
+        if self.menus.bar != 0 {
+            return Ok(Some(self.menus.bar));
+        }
+        let form = self.forms.active;
+        if form == 0 {
+            return Ok(None);
+        }
+        let id = self.read16(form + FORM_MENU)?;
+        let Some(resource) = self.resource(*b"MBAR", id).map(<[u8]>::to_vec) else {
+            return Ok(None);
+        };
+        let bar = self.chunk(resource.len() as u32)?;
+        self.write(bar, &resource)?;
+        let menus = match self.read32(bar + MENUS)? {
+            0 => bar + BAR_SIZE,
+            offset => bar + offset,
+        };
+        self.write32(bar + MENUS, menus)?;
+        for index in 0..self.menu_count(bar)? {
+            let pull_down = menus + u32::from(index) * PULL_DOWN;
+            self.write32(pull_down + TITLE, bar + self.read32(pull_down + TITLE)?)?;
+            self.write32(pull_down + ITEMS, bar + self.read32(pull_down + ITEMS)?)?;
+            for item in 0..self.item_count(pull_down)? {
+                let at = self.item(pull_down, item)?;
+                self.write32(at + 4, bar + self.read32(at + 4)?)?;
+            }
+        }
+        self.menus.bar = bar;
+        Ok(Some(bar))
+    }
+
+    /// `MenuBarType *MenuGetActiveMenu(void)`: nil until a form's menu is
+    /// first asked for [measured: case:menus#open].
+    pub(super) fn menu_get_active_menu(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.menus.bar;
+        Ok(())
+    }
+
+    // --- drawing ------------------------------------------------------
+
+    fn rect(&self, at: u32) -> Result<[i32; 4], Stop> {
+        let (l, t, w, h) = self.plain_rectangle(at)?;
+        Ok([l, t, w, h])
+    }
+
+    /// A window for a menu: the bits behind it and its frame saved, it
+    /// erased and framed. The bar's frame and shadow are erased too, a
+    /// pull-down's not, the bar's line and shadow under its corners left
+    /// [measured: case:menus#menu key, the form's title under the bar].
+    fn open_menu_window(&mut self, bounds: [i32; 4], whole: bool) -> Result<(u32, u32), Stop> {
+        let framed = Self::frames_rectangle(POPUP_FRAME, bounds);
+        let saved = self.save_bits(framed)?;
+        let window = self.new_window(bounds, POPUP_FRAME)?;
+        self.erase_on_display(if whole { framed } else { bounds })?;
+        self.draw_frame_of(window)?;
+        Ok((window, saved))
+    }
+
+    /// The bar opened, and its current pull-down; they the active window
+    /// and the draw window [measured: case:menus#menu key].
+    fn open_menu(&mut self, bar: u32) -> Answer {
+        let (window, saved) = self.open_menu_window(BAR_BOUNDS, true)?;
+        self.write32(bar + BAR_WIN, window)?;
+        self.write32(bar + BITS_BEHIND, saved)?;
+        self.write32(bar + SAVED_ACTIVE, self.events.active)?;
+        let was = self.draw;
+        self.draw = window;
+        // Each title in the bold font, four in from its place.
+        for index in 0..self.menu_count(bar)? {
+            let pull_down = self.pull_down(bar, index)?;
+            let [left, top, _, _] = self.rect(pull_down + TITLE_BOUNDS)?;
+            let title = self.string(self.read32(pull_down + TITLE)?)?;
+            self.draw_text(BOLD, &title, (left + 4, top), Ink::Paint)?;
+        }
+        self.draw = was;
+        self.set_bar_attr(bar, VISIBLE, true)?;
+        let current = self.read16(bar + CUR_MENU)?;
+        self.open_pull_down(bar, current)?;
+        let pull_down = self.read32(self.pull_down(bar, current)? + MENU_WIN)?;
+        let active = self.events.active;
+        self.change_window(active, pull_down, None);
+        self.draw = pull_down;
+        Ok(())
+    }
+
+    /// A pull-down drawn: its items in the bold font, a separator a dotted line across five
+    /// rows, a shortcut the bold font's command stroke and its letter at
+    /// the right; and its title inverted in the bar
+    /// [measured: case:menus#menu key, case:menus#Options].
+    fn open_pull_down(&mut self, bar: u32, index: u16) -> Answer {
+        let pull_down = self.pull_down(bar, index)?;
+        let bounds @ [_, _, width, _] = self.rect(pull_down + BOUNDS)?;
+        let (window, saved) = self.open_menu_window(bounds, false)?;
+        self.write32(pull_down + MENU_WIN, window)?;
+        self.write32(pull_down + PULL_DOWN_BITS, saved)?;
+        let was = self.draw;
+        self.draw = window;
+        let mut y = 0;
+        for item in 0..self.item_count(pull_down)? {
+            let at = self.item(pull_down, item)?;
+            if self.byte(at + 3)? != 0 {
+                continue;
+            }
+            let text = self.string(self.read32(at + 4)?)?;
+            if text == b"-" {
+                self.rectangle_in_draw([0, y + 2, width, 1], 0, Mode::Gray { from: (0, y + 2) })?;
+                y += 5;
+                continue;
+            }
+            self.draw_text(BOLD, &text, (3, y), Ink::Paint)?;
+            let command = self.byte(at + 2)?;
+            if command != 0 {
+                self.draw_text(BOLD, &[COMMAND_STROKE], (width - 19, y), Ink::Paint)?;
+                self.draw_text(BOLD, &[command], (width - 9, y), Ink::Paint)?;
+            }
+            y += Self::measured(STANDARD, b"")?.1;
+        }
+        self.draw = self.read32(bar + BAR_WIN)?;
+        let title = self.rect(pull_down + TITLE_BOUNDS)?;
+        self.rectangle_in_draw(title, 0, Mode::Invert)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    /// A pull-down gone, the bits behind it back, and its title no longer
+    /// inverted.
+    fn close_pull_down(&mut self, bar: u32, index: u16) -> Answer {
+        let pull_down = self.pull_down(bar, index)?;
+        let window = self.read32(pull_down + MENU_WIN)?;
+        if window == 0 {
+            return Ok(());
+        }
+        let bounds = self.rect(pull_down + BOUNDS)?;
+        let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, bounds);
+        self.forget_window(window)?;
+        self.restore_bits(self.read32(pull_down + PULL_DOWN_BITS)?, (left, top))?;
+        self.write32(pull_down + MENU_WIN, 0)?;
+        self.write32(pull_down + PULL_DOWN_BITS, 0)?;
+        let was = self.draw;
+        self.draw = self.read32(bar + BAR_WIN)?;
+        let title = self.rect(pull_down + TITLE_BOUNDS)?;
+        self.rectangle_in_draw(title, 0, Mode::Invert)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    /// The menu gone: the bits behind it back, and the window that was
+    /// active before it active again and drawn in.
+    fn close_menu(&mut self, bar: u32) -> Answer {
+        let current = self.read16(bar + CUR_MENU)?;
+        self.close_pull_down(bar, current)?;
+        let window = self.read32(bar + BAR_WIN)?;
+        let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, BAR_BOUNDS);
+        self.forget_window(window)?;
+        self.restore_bits(self.read32(bar + BITS_BEHIND)?, (left, top))?;
+        self.write32(bar + BAR_WIN, 0)?;
+        self.write32(bar + BITS_BEHIND, 0)?;
+        self.set_bar_attr(bar, VISIBLE, false)?;
+        let saved = self.read32(bar + SAVED_ACTIVE)?;
+        let active = self.events.active;
+        if active != saved {
+            self.change_window(active, saved, None);
+        }
+        self.draw = saved;
+        Ok(())
+    }
+
+    /// The status a command stroke shows: its text, bold, white in a black
+    /// box at the bottom left, three wider than it; the bits behind it
+    /// saved [measured: case:menus#command stroke, case:menus#x after it].
+    fn show_status(&mut self, text: &[u8]) -> Answer {
+        self.erase_status()?;
+        let (wide, _) = Self::measured(BOLD, text)?;
+        let (left, top) = STATUS_AT;
+        let bounds = [left, top, wide + 3, 13];
+        let saved = self.save_bits(bounds)?;
+        self.menus.status = Some((saved, (left, top)));
+        let was = self.draw;
+        self.draw = self.display;
+        self.rectangle_in_draw(bounds, 3, Mode::Draw)?;
+        self.draw_text(BOLD, text, (left + 2, top + 1), Ink::PaintInverted)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    fn erase_status(&mut self) -> Answer {
+        if let Some((saved, at)) = self.menus.status.take() {
+            self.restore_bits(saved, at)?;
+        }
+        Ok(())
+    }
+
+    // --- events -------------------------------------------------------
+
+    fn queue_menu_event(&mut self, id: u16) -> Answer {
+        let mut event = [0; EVENT];
+        event[..2].copy_from_slice(&MENU_EVENT.to_be_bytes());
+        event[8..10].copy_from_slice(&id.to_be_bytes());
+        self.enqueue(event)
+    }
+
+    /// The item whose shortcut a letter is, either case: its pull-down,
+    /// index and id.
+    fn shortcut(&self, bar: u32, letter: u16) -> Result<Option<(u16, u16, u32)>, Stop> {
+        let upper = |c: u16| {
+            if (0x61..=0x7A).contains(&c) {
+                c - 0x20
+            } else {
+                c
+            }
+        };
+        for index in 0..self.menu_count(bar)? {
+            let pull_down = self.pull_down(bar, index)?;
+            for item in 0..self.item_count(pull_down)? {
+                let at = self.item(pull_down, item)?;
+                let command = u16::from(self.byte(at + 2)?);
+                if command != 0 && upper(command) == upper(letter) {
+                    return Ok(Some((index, item, at)));
+                }
+            }
+        }
+        Ok(None)
+    }
+
+    /// `Boolean MenuHandleEvent(MenuBarType *menuP, EventType *event,
+    /// UInt16 *error)` [measured: case:menus]:
+    ///
+    /// - The menu key opens the form's menu, loading it the first time.
+    /// - The command stroke shows "Command:" and waits for a letter: a
+    ///   shortcut's queues its item's `menuEvent` and shows the item;
+    ///   another takes the status away. A letter with the command key's
+    ///   modifier and no stroke before it is not handled.
+    /// - With the menu open, the pen down on a title opens its pull-down
+    ///   and makes the bar active again; on an item, chooses it, closing
+    ///   the menu and queueing its `menuEvent`; elsewhere, closes it.
+    pub(super) fn menu_handle_event(&mut self) -> Answer {
+        let event = self.arg32(4)?;
+        let error = self.arg32(8)?;
+        let handled = self.menu_event(event)?;
+        if handled && error != 0 {
+            self.write16(error, 0)?;
+        }
+        self.cpu.registers.d[0] = u32::from(handled);
+        Ok(())
+    }
+
+    fn menu_event(&mut self, event: u32) -> Result<bool, Stop> {
+        match self.read16(event)? {
+            KEY_DOWN => {
+                let chr = self.read16(event + 8)?;
+                let modifiers = self.read16(event + 12)?;
+                let command = modifiers & COMMAND_KEY_MASK != 0;
+                if command && chr == VCHR_MENU {
+                    let Some(bar) = self.menu_bar()? else {
+                        return Ok(false);
+                    };
+                    if self.bar_attr(bar)? & VISIBLE == 0 {
+                        self.open_menu(bar)?;
+                    }
+                    return Ok(true);
+                }
+                if command && chr == VCHR_COMMAND {
+                    let Some(bar) = self.menu_bar()? else {
+                        return Ok(false);
+                    };
+                    self.set_bar_attr(bar, COMMAND_PENDING, true)?;
+                    self.show_status(COMMAND_TEXT)?;
+                    return Ok(true);
+                }
+                let bar = self.menus.bar;
+                if bar == 0 || self.bar_attr(bar)? & COMMAND_PENDING == 0 {
+                    return Ok(false);
+                }
+                self.set_bar_attr(bar, COMMAND_PENDING, false)?;
+                match self.shortcut(bar, chr)? {
+                    Some((_, _, item)) => {
+                        let text = self.string(self.read32(item + 4)?)?;
+                        self.show_status(&text)?;
+                        self.queue_menu_event(self.read16(item)?)?;
+                    }
+                    None => self.erase_status()?,
+                }
+                Ok(true)
+            }
+            PEN_DOWN => {
+                let bar = self.menus.bar;
+                if bar == 0 || self.bar_attr(bar)? & VISIBLE == 0 {
+                    return Ok(false);
+                }
+                let (left, top) = self.active_origin()?;
+                let point = (
+                    i32::from(self.read16(event + 4)? as i16) + i32::from(left),
+                    i32::from(self.read16(event + 6)? as i16) + i32::from(top),
+                );
+                self.menu_pen(bar, point)?;
+                Ok(true)
+            }
+            _ => Ok(false),
+        }
+    }
+
+    fn menu_pen(&mut self, bar: u32, (x, y): (i32, i32)) -> Answer {
+        let inside = |[left, top, width, height]: [i32; 4], (x, y): (i32, i32)| {
+            x >= left && x < left + width && y >= top && y < top + height
+        };
+        let current = self.read16(bar + CUR_MENU)?;
+        if inside(BAR_BOUNDS, (x, y)) {
+            let at = (x - BAR_BOUNDS[0], y - BAR_BOUNDS[1]);
+            for index in 0..self.menu_count(bar)? {
+                let pull_down = self.pull_down(bar, index)?;
+                if inside(self.rect(pull_down + TITLE_BOUNDS)?, at) && index != current {
+                    self.close_pull_down(bar, current)?;
+                    self.write16(bar + CUR_MENU, index)?;
+                    self.write16(bar + CUR_ITEM, 0xFFFF)?;
+                    self.open_pull_down(bar, index)?;
+                }
+            }
+            let window = self.read32(bar + BAR_WIN)?;
+            self.change_window(self.events.active, window, None);
+            self.draw = window;
+            return Ok(());
+        }
+        let pull_down = self.pull_down(bar, current)?;
+        let bounds @ [_, top, _, _] = self.rect(pull_down + BOUNDS)?;
+        if !inside(bounds, (x, y)) {
+            self.write16(bar + CUR_ITEM, 0xFFFF)?;
+            return self.close_menu(bar);
+        }
+        // Chosen as the pen goes down, not followed until it is lifted: the
+        // window events after say it is down [measured: case:menus#Cut].
+        let line = Self::measured(STANDARD, b"")?.1;
+        let mut row = top;
+        for item in 0..self.item_count(pull_down)? {
+            let at = self.item(pull_down, item)?;
+            if self.byte(at + 3)? != 0 {
+                continue;
+            }
+            let separator = self.string(self.read32(at + 4)?)? == b"-";
+            let height = if separator { 5 } else { line };
+            if y >= row && y < row + height {
+                if separator {
+                    return Ok(());
+                }
+                self.write16(bar + CUR_ITEM, item)?;
+                self.close_menu(bar)?;
+                return self.queue_menu_event(self.read16(at)?);
+            }
+            row += height;
+        }
+        Ok(())
+    }
+}

@@ -1,0 +1,24 @@
+// The form and menu the menus probe works in.
+
+MENU ID 1400
+BEGIN
+    PULLDOWN "Edit"
+    BEGIN
+        MENUITEM "Undo" ID 1401 "U"
+        MENUITEM "Cut" ID 1402 "X"
+        MENUITEM SEPARATOR
+        MENUITEM "Select All" ID 1404 "S"
+    END
+    PULLDOWN "Options"
+    BEGIN
+        MENUITEM "About Menus" ID 1411
+    END
+END
+
+FORM ID 1400 AT (0 0 160 160)
+USABLE
+MENUID 1400
+BEGIN
+    TITLE "Menus"
+    LABEL "Under the menu" AUTOID AT (10 30)
+END
