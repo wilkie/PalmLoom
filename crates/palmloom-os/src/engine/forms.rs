@@ -90,6 +90,7 @@ const POPUP_FRAME: u16 = 0x0205;
 const FRM_LOAD: u16 = 0x17;
 const FRM_OPEN: u16 = 0x18;
 const FRM_UPDATE: u16 = 0x1A;
+const MENU_EVENT: u16 = 21;
 const FRM_CLOSE: u16 = 0x1C;
 const FRM_TITLE_ENTER: u16 = 0x1D;
 const FRM_TITLE_SELECT: u16 = 0x1E;
@@ -786,6 +787,10 @@ impl Engine {
                 self.field_tapped(field, point)?;
                 Ok(true)
             }
+            MENU_EVENT => match self.focused_field(form)? {
+                Some(field) => self.field_edit_command(field, self.read16(event + 8)?),
+                None => Ok(false),
+            },
             KEY_DOWN_EVENT => match self.focused_field(form)? {
                 Some(field) => self.field_key(field, self.read16(event + 8)?),
                 None => Ok(false),
@@ -1632,5 +1637,52 @@ impl Engine {
         event[8..10].copy_from_slice(&id.to_be_bytes());
         event[10..12].copy_from_slice(&code.to_be_bytes());
         self.enqueue(event)
+    }
+}
+
+/// The symbol font, and its character the upper shift shows.
+const SHIFT_FONT: u8 = 3;
+const UPPER_SHIFT: u8 = 15;
+
+impl Engine {
+    /// Where the active form's Graffiti state indicator is, in its window.
+    fn graffiti_state_at(&self) -> Result<Option<(i32, i32)>, Stop> {
+        let form = self.forms.active;
+        if form == 0 {
+            return Ok(None);
+        }
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            if kind == GRAFFITI_STATE {
+                let (x, y) = (self.read16(at)? as i16, self.read16(at + 2)? as i16);
+                return Ok(Some((i32::from(x), i32::from(y))));
+            }
+        }
+        Ok(None)
+    }
+
+    /// The upper shift turned on or off, and the active form's indicator
+    /// showing it: the symbol font's character 15, an arrow up, where the
+    /// form has the indicator [measured: case:memoclip#launch, Memo Pad's
+    /// memo cut empty]. Its going is not measured: its glyph's place
+    /// erased.
+    pub(super) fn set_upper_shift(&mut self, on: bool) -> Answer {
+        if self.graffiti[2] == on {
+            return Ok(());
+        }
+        self.graffiti[2] = on;
+        let Some(at) = self.graffiti_state_at()? else {
+            return Ok(());
+        };
+        let was = self.draw;
+        self.draw = self.forms.active;
+        let drawn = if on {
+            self.draw_text(SHIFT_FONT, &[UPPER_SHIFT], at, Ink::Paint)
+        } else {
+            let (wide, high) = Self::measured(SHIFT_FONT, &[UPPER_SHIFT])?;
+            self.rectangle_in_draw([at.0, at.1, wide, high], 0, Mode::Erase)
+        };
+        self.draw = was;
+        drawn
     }
 }

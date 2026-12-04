@@ -169,11 +169,12 @@ impl Engine {
 
     /// A window for a menu: the bits behind it and its frame saved, it
     /// erased and framed. The bar's frame and shadow are erased too. A
-    /// pull-down's erasing is from its top row to the row under its shadow,
-    /// a column wider than its frame and shadow each side, its corners'
-    /// pixels left: the bar's line and shadow above it left [measured:
+    /// pull-down's erasing is of its bounds, and from the row under its top
+    /// to the row under its shadow, a column past its frame and shadow each
+    /// side: the bar's line and shadow above it left [measured:
     /// case:menus#menu key, the form's title under the bar;
-    /// case:memomenu#Options, Memo Pad's list under it].
+    /// case:memomenu#Options, Memo Pad's list under it;
+    /// case:memoclip#launch, its memo under the Record menu].
     fn open_menu_window(&mut self, bounds: [i32; 4], whole: bool) -> Result<(u32, u32), Stop> {
         let framed = Self::frames_rectangle(POPUP_FRAME, bounds);
         let saved = self.save_bits(if whole {
@@ -188,7 +189,8 @@ impl Engine {
             let [left, top, width, height] = bounds;
             let was = self.draw;
             self.draw = self.display;
-            self.rectangle_in_draw([left - 2, top, width + 4, height + 3], 3, Mode::Erase)?;
+            self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+            self.rectangle_in_draw([left - 2, top + 1, width + 5, height + 2], 0, Mode::Erase)?;
             self.draw = was;
         }
         self.draw_frame_of(window)?;
@@ -199,7 +201,7 @@ impl Engine {
     /// column and row more its erasing takes, put back when it goes
     /// [measured: case:memomenu#after].
     fn behind_pull_down([left, top, width, height]: [i32; 4]) -> [i32; 4] {
-        [left - 2, top - 1, width + 4, height + 4]
+        [left - 2, top - 1, width + 5, height + 4]
     }
 
     /// The bar opened, and its current pull-down; they the active window
@@ -262,7 +264,12 @@ impl Engine {
             }
             let text = self.string(self.read32(at + 4)?)?;
             if text == b"-" {
-                self.rectangle_in_draw([0, y + 2, width, 1], 0, Mode::Gray { from: (0, y + 2) })?;
+                // Its dots where the pull-down's column and row add to an
+                // even number, whichever row it is [measured: case:menus#menu
+                // key, its row 24; case:memoclip#launch, the Edit menu's
+                // row 57].
+                let gray = Mode::Gray { from: (0, 0) };
+                self.rectangle_in_draw([0, y + 2, width, 1], 0, gray)?;
                 y += 5;
                 continue;
             }

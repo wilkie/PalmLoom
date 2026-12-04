@@ -1,0 +1,3 @@
+about = "A memo changed in Memo Pad by Select All, Cut and Paste twice; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

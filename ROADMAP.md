@@ -181,7 +181,15 @@ dialog before it returns; `FrmUpdateForm` has Memo Pad draw its list
 again in bold. A control's label is clipped to it, and centered rounding
 down: the large bold "A" begins a row above its push button.
 
-Next: a memo changed by the pen; Graffiti.
+A memo changed is done: `memoclip` opens the first memo and, from the
+Edit menu, selects all, cuts, and pastes twice, then taps Done. The form
+does the system's Edit commands on the field with the focus, with a
+clipboard; a selection inverts each line's linefeed too; an emptied field
+turns Graffiti's shift up, and the form's indicator shows it. MemoDB after
+is the device's. The pictures are timed for when the reference's blinking
+insertion point is off, which PalmLoom does not draw.
+
+Next: Graffiti, and the blinking insertion point.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

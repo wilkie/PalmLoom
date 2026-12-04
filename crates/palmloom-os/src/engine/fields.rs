@@ -63,6 +63,8 @@ pub(super) struct Fields {
     /// The handles given fields by `FldSetTextHandle`, which they keep
     /// locked [measured: case:texthandle].
     locked: std::collections::BTreeSet<u32>,
+    /// The clipboard's text, what was cut or copied last.
+    clipboard: Vec<u8>,
 }
 
 /// A field's geometry and text, read at once.
@@ -287,11 +289,16 @@ impl Engine {
                 )?;
             }
             // The selection inverted after the underline, which it inverts
-            // too [measured: case:fields#selected].
+            // too [measured: case:fields#selected]; a line's linefeed too,
+            // as wide as the font has it [measured: case:memoclip#launch,
+            // a memo selected whole].
             if index < shape.starts.len() {
-                let text = shape.line_text(index).to_vec();
                 let start = shape.starts[index];
-                let end = start + text.len();
+                let end = shape
+                    .starts
+                    .get(index + 1)
+                    .copied()
+                    .unwrap_or(shape.text.len());
                 let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
                 if from < to {
                     let (x0, _) = Self::measured(shape.font, &shape.text[start..from])?;
@@ -677,6 +684,7 @@ impl Engine {
                 if self.field_attr(field)? & EDITABLE != 0 {
                     self.put_in(field, &[key as u8], true)?;
                 }
+                self.set_upper_shift(false)?;
             }
             _ => return Ok(false),
         }
@@ -854,5 +862,63 @@ impl Engine {
         let handled = self.field_key(field, self.read16(event + 8)?)?;
         self.cpu.registers.d[0] = u32::from(handled);
         Ok(())
+    }
+}
+
+/// The system's Edit menu's commands, as a form takes them for its field
+/// with the focus.
+const EDIT_UNDO: u16 = 10000;
+const EDIT_CUT: u16 = 10001;
+const EDIT_COPY: u16 = 10002;
+const EDIT_PASTE: u16 = 10003;
+const EDIT_SELECT_ALL: u16 = 10004;
+
+impl Engine {
+    /// A `menuEvent` of the system's Edit menu, done on the field with the
+    /// focus, as the form does it [measured: case:memoclip#launch, its
+    /// trace]: Select All selects the whole text; Cut puts the selection
+    /// on the clipboard and deletes it; Copy puts it there; Paste puts the
+    /// clipboard's text in, as `FldInsert`. A change queues a
+    /// `fldChangedEvent`. With nothing selected, Cut and Copy do nothing
+    /// (not measured); Undo is not measured. Not one of them: not handled.
+    pub(super) fn field_edit_command(&mut self, field: u32, command: u16) -> Result<bool, Stop> {
+        let (first, last) = self.selection(field)?;
+        let selected = || -> Result<Vec<u8>, Stop> {
+            Ok(self.field_text(field)?[usize::from(first)..usize::from(last)].to_vec())
+        };
+        match command {
+            EDIT_SELECT_ALL => {
+                let length = self.field_text(field)?.len() as u16;
+                self.set_selection(field, (0, length))?;
+                self.redraw_field(field)?;
+            }
+            EDIT_CUT | EDIT_COPY if first < last => {
+                self.fields.clipboard = selected()?;
+                if command == EDIT_CUT && self.field_attr(field)? & EDITABLE != 0 {
+                    self.set_selection(field, (first, first))?;
+                    self.take_out(field, usize::from(first), usize::from(last))?;
+                    self.queue_field_changed(field)?;
+                    // Empty, it begins a sentence: Graffiti's shift up
+                    // [measured: case:memoclip#launch]. Elsewhere, not
+                    // measured.
+                    if self.field_text(field)?.is_empty() {
+                        self.set_upper_shift(true)?;
+                    }
+                }
+            }
+            EDIT_CUT | EDIT_COPY => {}
+            EDIT_PASTE => {
+                let text = self.fields.clipboard.clone();
+                if !text.is_empty()
+                    && self.field_attr(field)? & EDITABLE != 0
+                    && self.put_in(field, &text, false)?
+                {
+                    self.queue_field_changed(field)?;
+                }
+            }
+            EDIT_UNDO => return super::fault("Undo: not measured"),
+            _ => return Ok(false),
+        }
+        Ok(true)
     }
 }
