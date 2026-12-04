@@ -1,0 +1,244 @@
+{
+  "case": "launch",
+  "caseHash": "sha256:57f86647faa293dcef3ee18ba66a30b7d7a292b782ecdb51c2e26f7a4265a71b",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "cmd",
+          "function": "PilotMain",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "parameter block is null",
+          "function": "PilotMain",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "launchFlags",
+          "function": "PilotMain",
+          "result": "142",
+          "section": "launch"
+        },
+        {
+          "args": "err",
+          "function": "SysCurAppDatabase",
+          "result": "0",
+          "section": "self"
+        },
+        {
+          "args": "card",
+          "function": "SysCurAppDatabase",
+          "result": "0",
+          "section": "self"
+        },
+        {
+          "args": "found",
+          "function": "SysCurAppDatabase",
+          "result": "1",
+          "section": "self"
+        },
+        {
+          "args": "err",
+          "function": "DmDatabaseInfo",
+          "result": "0",
+          "section": "self"
+        },
+        {
+          "args": "name",
+          "function": "DmDatabaseInfo",
+          "result": "launch",
+          "section": "self"
+        },
+        {
+          "args": "attributes",
+          "function": "DmDatabaseInfo",
+          "result": "32769",
+          "section": "self"
+        },
+        {
+          "args": "version",
+          "function": "DmDatabaseInfo",
+          "result": "1",
+          "section": "self"
+        },
+        {
+          "args": "created / 2",
+          "function": "DmDatabaseInfo",
+          "result": "1925035200",
+          "section": "self"
+        },
+        {
+          "args": "modified / 2",
+          "function": "DmDatabaseInfo",
+          "result": "1925035200",
+          "section": "self"
+        },
+        {
+          "args": "backed up",
+          "function": "DmDatabaseInfo",
+          "result": "0",
+          "section": "self"
+        },
+        {
+          "args": "modification number",
+          "function": "DmDatabaseInfo",
+          "result": "0",
+          "section": "self"
+        },
+        {
+          "args": "has app info",
+          "function": "DmDatabaseInfo",
+          "result": "0",
+          "section": "self"
+        },
+        {
+          "args": "has sort info",
+          "function": "DmDatabaseInfo",
+          "result": "0",
+          "section": "self"
+        },
+        {
+          "args": "type",
+          "function": "DmDatabaseInfo",
+          "result": "appl",
+          "section": "self"
+        },
+        {
+          "args": "creator",
+          "function": "DmDatabaseInfo",
+          "result": "PLpb",
+          "section": "self"
+        },
+        {
+          "args": "is null",
+          "function": "FrmGetActiveForm",
+          "result": "1",
+          "section": "ui"
+        },
+        {
+          "args": "",
+          "function": "FrmGetActiveFormID",
+          "result": "0",
+          "section": "ui"
+        },
+        {
+          "args": "is null",
+          "function": "FrmGetFirstForm",
+          "result": "1",
+          "section": "ui"
+        },
+        {
+          "args": "is the display",
+          "function": "WinGetDrawWindow",
+          "result": "1",
+          "section": "ui"
+        },
+        {
+          "args": "is null",
+          "function": "WinGetActiveWindow",
+          "result": "1",
+          "section": "ui"
+        },
+        {
+          "args": "is the display",
+          "function": "WinGetActiveWindow",
+          "result": "0",
+          "section": "ui"
+        },
+        {
+          "args": "is the display",
+          "function": "WinGetFirstWindow",
+          "result": "1",
+          "section": "ui"
+        },
+        {
+          "args": "",
+          "function": "FntGetFont",
+          "result": "0",
+          "section": "ui"
+        },
+        {
+          "args": "",
+          "function": "InsPtEnabled",
+          "result": "0",
+          "section": "ui"
+        },
+        {
+          "args": "is null",
+          "function": "MenuGetActiveMenu",
+          "result": "1",
+          "section": "ui"
+        },
+        {
+          "args": "",
+          "function": "WinGetClip",
+          "result": "0:0:160:160",
+          "section": "ui"
+        },
+        {
+          "args": "first",
+          "function": "EvtGetEvent",
+          "result": "0",
+          "section": "events"
+        },
+        {
+          "args": "second",
+          "function": "EvtGetEvent",
+          "result": "0",
+          "section": "events"
+        },
+        {
+          "args": "third",
+          "function": "EvtGetEvent",
+          "result": "0",
+          "section": "events"
+        },
+        {
+          "args": "fourth",
+          "function": "EvtGetEvent",
+          "result": "0",
+          "section": "events"
+        },
+        {
+          "args": "fifth",
+          "function": "EvtGetEvent",
+          "result": "0",
+          "section": "events"
+        },
+        {
+          "args": "sixth",
+          "function": "EvtGetEvent",
+          "result": "0",
+          "section": "events"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

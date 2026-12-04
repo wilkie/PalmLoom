@@ -116,6 +116,11 @@ There is no **installation** to keep: every run boots the ROM cold, as a
 device with its memory empty, and answers its one first-run question. The
 calibration screen is up 4 emulated seconds after power-on; three taps of the
 pen on its targets, and Palm OS 3.0 leaves the device idle in Preferences.
+
+MAME's pen has 160 steps each way, and the digitizer is 220 tall: the screen
+and the silkscreen below it. The OS learns what the pen's numbers mean from
+where the targets are tapped, so they are tapped where a pen that reached
+all 220 would report them, and the silkscreen's buttons are in reach.
 That is where every probe is injected, 11 seconds in, so every probe finds
 the same machine.
 
@@ -208,10 +213,35 @@ seconds after the hook is set (most of it Preferences waiting for an event).
 Two things keep it honest:
 
 - A recording says its probe was placed by injection (`placedBy`).
-- **To come:** the `launch` probe is recorded twice: once injected and launched so, and
-  once launched by a scripted tap of the pen on its icon in the Launcher. The
-  two recordings must be the same. If they are not, the difference is what
-  injection changes, and it is named.
+- **Measured: injection changes nothing a program finds.** See below.
+
+### Injection, held to a tap on the icon
+
+The `launch` probe records what a program finds when it is launched: what
+`PilotMain` is given, what the system says of the running database, the
+state of the interface, and its first six events. It is recorded on
+`iii-30`, launched by the injected code's `SysUIAppSwitch` as every probe
+is; and on `iii-30-tapped`, where the injected code only makes the database,
+and the probe is then launched as a person would launch it: a tap of the pen
+on Applications, and a tap on its icon in the Launcher.
+
+**Of 35 records, 34 are the same.** The one that differs:
+
+| Record | Injected | Tapped | Why |
+| --- | --- | --- | --- |
+| `EvtGetEvent(first)` | 0, `nilEvent` | 2, `penUpEvent` | The pen lifting from the icon. It is the tap's, not the launch's |
+
+So a probe that reads its event queue starts with it empty, where a
+program a person launched starts with the pen's lifting in it. Nothing else
+a program is given, or finds, is changed by how it got there.
+`scripts/oracle/launch.test.mjs` holds the two recordings to each other,
+and fails on a difference that is not named in it.
+
+What this does not show: that a database made by
+`DmCreateDatabaseFromImage` is what HotSync would have made. Both
+recordings make it the same way. `launch` records what the system says of
+it (its dates are the image's, its attributes `0x8001`, open and of
+resources) for when there is something to hold that to.
 
 Refused: adding the probe to the ROM's image (a ROM so changed is not the
 ROM), and building the storage heap on the host (the oracle would then rest

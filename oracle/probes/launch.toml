@@ -1,0 +1,2 @@
+about = "What a program finds when it is launched; and injection held to a tap on its icon"
+configurations = ["iii-30", "iii-30-debug", "iii-30-tapped"]

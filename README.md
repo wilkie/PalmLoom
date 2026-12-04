@@ -36,8 +36,9 @@ without compromise.
 
 ## Status
 
-The oracle runs; the engine does not exist. One probe, `rectops`, is recorded
-on a real Palm OS 3.0 ROM under MAME (`oracle/recordings`). Nothing of Palm OS
+The oracle runs; the engine does not exist. Two probes, `rectops` and
+`launch`, are recorded on a real Palm OS 3.0 ROM under MAME
+(`oracle/recordings`). Nothing of Palm OS
 is implemented.
 What exists:
 

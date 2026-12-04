@@ -24,6 +24,12 @@
 --   PALMLOOM_STIMULUS  the probe's .prc
 --   PALMLOOM_OUTPUT    where the records go
 --   PALMLOOM_NAME      the database's name, as build-probe.sh gave it
+--   PALMLOOM_LAUNCH    how the probe is launched once it is a database:
+--                      "inject", by SysUIAppSwitch from the injected code;
+--                      or "tap:X:Y", by a tap of the pen on Applications
+--                      and then on its icon, at X,Y of the screen
+--   PALMLOOM_SNAP      for looking: emulated seconds at which to take a
+--                      screen, as "12,14.5"
 
 local machine = manager.machine
 local cpu = machine.devices[":maincpu"]
@@ -35,6 +41,11 @@ end
 local prc = assert(io.open(env("PALMLOOM_STIMULUS"), "rb")):read("a")
 local name = env("PALMLOOM_NAME")
 local out = assert(io.open(env("PALMLOOM_OUTPUT"), "wb"))
+local launch = os.getenv("PALMLOOM_LAUNCH") or "inject"
+local icon_x, icon_y = launch:match("^tap:(%d+):(%d+)$")
+assert(launch == "inject" or icon_x, "PALMLOOM_LAUNCH is " .. launch)
+local snaps = {}
+for at in (os.getenv("PALMLOOM_SNAP") or ""):gmatch("[%d.]+") do snaps[#snaps + 1] = tonumber(at) end
 local function log(...)
   print(string.format(...))
 end
@@ -60,10 +71,29 @@ local TRAP = {
 -- Low memory: the pointer to the table of the traps' routines.
 local DISPATCH_TABLE = 0x122
 
+-- The digitizer is the screen, 160 by 160, and the silkscreen below it, to
+-- 220. MAME's pen has 160 steps each way, and the OS learns what they mean
+-- from where the calibration's targets are tapped: so they are tapped where
+-- a pen that reached all 220 would report them, and the silkscreen's
+-- buttons are in reach.
+local DIGITIZER_HEIGHT, PEN_STEPS = 220, 160
+-- The silkscreen's Applications button.
+local APPLICATIONS = { 14, 175 }
+
 -- When each thing happens, in emulated seconds. Calibration's screen is up
 -- 4 seconds after power-on; its three targets are where OS 3.0 draws them.
-local TAPS = { { 5.0, 10, 10 }, { 6.5, 150, 150 }, { 8.0, 80, 60 } }
-local INJECT_AT = 11.0
+local timeline = {
+  { at = 5.0, tap = { 10, 10 } },
+  { at = 6.5, tap = { 150, 150 } },
+  { at = 8.0, tap = { 80, 60 } },
+  { at = 11.0, inject = true },
+}
+for _, at in ipairs(snaps) do timeline[#timeline + 1] = { at = at, snap = true } end
+local function schedule(step)
+  timeline[#timeline + 1] = step
+  table.sort(timeline, function(a, b) return a.at < b.at end)
+end
+table.sort(timeline, function(a, b) return a.at < b.at end)
 
 local keep = {} -- taps are removed when nothing holds them
 local phantom = {} -- address -> word, for the unmapped region
@@ -98,13 +128,15 @@ local function assemble(entry)
   emit(0x23C0, hi(REPORT.found), lo(REPORT.found)) -- move.l d0,(found).l
   emit(0x6700, 0)                             -- beq.w done
   local second = #code
-  emit(0x42A7)                                -- clr.l -(sp): no parameter block
-  emit(0x4267)                                -- clr.w -(sp): a normal launch
-  emit(0x2F00)                                -- move.l d0,-(sp): the database
-  emit(0x4267)                                -- clr.w -(sp): card 0
-  trap(TRAP.SysUIAppSwitch)
-  emit(0x4FEF, 0x000C)                        -- lea 12(sp),sp
-  emit(0x33C0, hi(REPORT.switched), lo(REPORT.switched)) -- move.w d0,(switched).l
+  if launch == "inject" then
+    emit(0x42A7)                              -- clr.l -(sp): no parameter block
+    emit(0x4267)                              -- clr.w -(sp): a normal launch
+    emit(0x2F00)                              -- move.l d0,-(sp): the database
+    emit(0x4267)                              -- clr.w -(sp): card 0
+    trap(TRAP.SysUIAppSwitch)
+    emit(0x4FEF, 0x000C)                      -- lea 12(sp),sp
+    emit(0x33C0, hi(REPORT.switched), lo(REPORT.switched)) -- move.w d0,(switched).l
+  end
   local done = #code
   emit(0x4EF9, hi(entry), lo(entry))          -- done: jmp (EvtGetEvent).l
 
@@ -145,6 +177,13 @@ local function inject()
       log("inject: DmCreateDatabaseFromImage answered %04x", data)
     elseif offset == REPORT.found then
       log("inject: DmFindDatabase answered %08x", cpu.state["D0"].value)
+      if icon_x then
+        -- The database is made. The rest is a person's: Applications, and
+        -- then its icon.
+        local now = machine.time:as_double()
+        schedule({ at = now + 0.5, tap = APPLICATIONS })
+        schedule({ at = now + 2.5, tap = { tonumber(icon_x), tonumber(icon_y) } })
+      end
     elseif offset == REPORT.switched then
       log("inject: SysUIAppSwitch answered %04x at %.3fs", data, machine.time:as_double())
     end
@@ -175,22 +214,24 @@ local function field(tag)
 end
 local pen = { x = field(":PENX"), y = field(":PENY"), down = field(":PENB") }
 
-local tap, lift, injected = 1, nil, false
+local lift = nil
 keep.frame = emu.register_frame_done(function()
   local now = machine.time:as_double()
   if lift and now >= lift then
     pen.down:set_value(0)
     lift = nil
   end
-  if TAPS[tap] and now >= TAPS[tap][1] then
-    pen.x:set_value(TAPS[tap][2])
-    pen.y:set_value(TAPS[tap][3])
-    pen.down:set_value(1)
-    lift = now + 0.3
-    tap = tap + 1
-  end
-  if not injected and now >= INJECT_AT then
-    injected = true
-    inject()
+  while timeline[1] and now >= timeline[1].at do
+    local step = table.remove(timeline, 1)
+    if step.tap then
+      pen.x:set_value(step.tap[1])
+      pen.y:set_value(step.tap[2] * PEN_STEPS // DIGITIZER_HEIGHT)
+      pen.down:set_value(1)
+      lift = now + 0.3
+    elseif step.inject then
+      inject()
+    elseif step.snap then
+      machine.video:snapshot()
+    end
   end
 end)

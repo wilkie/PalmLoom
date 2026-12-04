@@ -29,7 +29,7 @@ Out:
 
 ## Phase 0 -- the oracle runs once
 
-**Done, but for `launch`.** `rectops` is recorded on a Palm III's ROM and
+**Done.** `rectops` is recorded on a Palm III's ROM and
 Palm OS 3.0 under MAME, by `retroracle record`: twice with the same bytes to
 be written, and a third time, by `reproduce`, to agree. The debug ROM
 answers the same 26 records, and complains of nothing.
@@ -38,7 +38,9 @@ What it settled (`oracle/README.md`):
 
 - **A probe gets onto the device**, by injection at idle: the ROM's own
   calls make the database and launch it, and nothing is written to the
-  device but the probe's image.
+  device but the probe's image. The `launch` probe, launched that way and
+  by a tap on its icon in the Launcher, finds the same but for the pen's
+  lifting in its event queue.
 - **Records come out** through the UART's register, and the end marker
   stops the host: 12 seconds from power-on.
 - **A run is the same each time**, from a cold boot. Not from a save state:
@@ -46,8 +48,6 @@ What it settled (`oracle/README.md`):
 
 Still to do here:
 
-- **`launch`**: a program launched by injection shown to find what one
-  launched by a tap on its icon finds.
 - `trapsurv` and `lowmem`: the survey of the trap table, which `KEPT` is
   held to, and low memory as an application finds it.
 
@@ -109,7 +109,7 @@ from phase 6 on, decides the order.
 
 | Risk | Why it matters | What retires it |
 | --- | --- | --- |
-| Injection changes what a program finds | Every recording would carry the difference | The `launch` comparison, in phase 0 |
+| Injection changes what a program finds | Every recording would carry the difference | Measured, by `launch`: it changes the first event and nothing else. The test stays, for every OS version taken up |
 | MAME's Palm III is wrong somewhere | The reference is an emulator of the hardware | The same probes on two drivers where their ROMs overlap; a real device where one is to hand |
 | ROMs cannot be handed out | The oracle fetches the reference's from the Internet Archive, which may not keep them; nothing built here may carry one | Each is held to its hash, so another copy serves; the free bundle; committed recordings; a replay that needs no ROM for most cases |
 | Structures differ between versions | A program built for one misreads another | One configuration until phase 8; a page per layout per version |

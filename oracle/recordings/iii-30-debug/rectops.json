@@ -180,6 +180,7 @@
     "options": {
       "bios": "3.0ed",
       "driver": "palmiii",
+      "launch": "inject",
       "media": "rom-iii-30-debug",
       "ramsize": "2M",
       "rom": "palmos30-en-dbg.rom"
