@@ -219,7 +219,7 @@ impl Engine {
     }
 
     /// An alert type's icon, painted in the draw window.
-    fn draw_icon(&mut self, kind: u16, (x, y): (i32, i32)) -> Answer {
+    fn draw_icon(&mut self, kind: u16, at: (i32, i32)) -> Answer {
         let Some(icon) = self
             .icons
             .as_ref()
@@ -228,6 +228,15 @@ impl Engine {
         else {
             return fault(format!("alert icon {kind}: none in the ROM read"));
         };
+        self.draw_bitmap_bytes(&icon, at)
+    }
+
+    /// A bitmap, as a `BitmapType` and its bits, painted in the draw
+    /// window: its set bits drawn, the rest erased. Compressed, not yet.
+    pub(super) fn draw_bitmap_bytes(&mut self, icon: &[u8], (x, y): (i32, i32)) -> Answer {
+        if icon.len() < 16 || icon[6] & 0x80 != 0 {
+            return fault("a compressed bitmap, or none: not measured");
+        }
         let field =
             |index: usize| i32::from(u16::from_be_bytes([icon[index * 2], icon[index * 2 + 1]]));
         let (width, height, row_bytes) = (field(0), field(1), field(2));
@@ -259,4 +268,26 @@ fn replace(text: &[u8], what: &[u8], with: &[u8]) -> Vec<u8> {
         }
     }
     out
+}
+
+impl Engine {
+    /// A bitmap resource by id: the running program's own, else the ROM's
+    /// System's, as the reference looks through the databases open.
+    pub(super) fn bitmap_resource(&self, id: u16) -> Option<Vec<u8>> {
+        if let Some(found) = self.resource(*b"Tbmp", id) {
+            return Some(found.to_vec());
+        }
+        let system = self
+            .rom_databases
+            .iter()
+            .find(|database| database.name == b"System")?;
+        let parsed = palmloom_pdb::Database::parse(&system.file).ok()?;
+        let palmloom_pdb::Entries::Resources(resources) = parsed.entries else {
+            return None;
+        };
+        resources
+            .iter()
+            .find(|resource| resource.kind.0 == *b"Tbmp" && resource.id == id)
+            .map(|resource| resource.data.to_vec())
+    }
 }

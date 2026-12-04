@@ -451,7 +451,7 @@ impl Engine {
     /// The pictures asked for that are taken before the next tap, by
     /// their times: a screen waiting for ever until it is tapped is as it
     /// will be until then.
-    fn pictures_before_tap(&mut self) -> Answer {
+    pub(super) fn pictures_before_tap(&mut self) -> Answer {
         let tap = self.events.later.iter().find_map(|later| match later {
             Later::Tap { at, .. } => Some(*at),
             Later::Picture { .. } => None,
@@ -633,11 +633,17 @@ impl Engine {
         Ok(())
     }
 
-    /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`.
+    /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`. Asked while
+    /// the pen is down, a tick passes: a program following the pen itself
+    /// asks until it is lifted, as Memo Pad's list does a row tapped
+    /// [measured: case:memodelete#launch].
     pub(super) fn evt_get_pen(&mut self) -> Answer {
         self.read_pen_requests();
         let (x, y, _) = self.events.pen;
         let down = self.pen_down_now();
+        if down {
+            self.events.ticks += 1;
+        }
         self.write16(self.arg32(0)?, x as u16)?;
         self.write16(self.arg32(4)?, y as u16)?;
         self.write(self.arg32(8)?, &[u8::from(down)])

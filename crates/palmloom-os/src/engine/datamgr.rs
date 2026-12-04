@@ -496,6 +496,18 @@ impl Engine {
         self.dm_error(0)
     }
 
+    /// `Err DmArchiveRecord(DmOpenRef dbP, UInt16 index)`: the record kept
+    /// and its chunk, marked deleted and dirty, busy as it was: Memo Pad's
+    /// memo archived while it has it is busy after [measured:
+    /// case:memodelete#after].
+    pub(super) fn dm_archive_record(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let (database, index) = self.record(reference, index)?;
+        database.records[index].attributes |= DELETE | DIRTY;
+        database.modification += 1;
+        self.dm_error(0)
+    }
+
     /// `Err DmRemoveRecord(DmOpenRef dbP, UInt16 index)`: the record gone;
     /// the modification number up by two.
     pub(super) fn dm_remove_record(&mut self) -> Answer {

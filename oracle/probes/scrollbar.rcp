@@ -1,0 +1,9 @@
+// The form the scrollbar probe works in: a scroll bar where Memo Pad's
+// edit view has one, and a shorter one.
+
+FORM ID 1900 AT (0 0 160 160)
+USABLE
+BEGIN
+    SCROLLBAR ID 1901 AT (153 19 7 119) VALUE 0 MIN 0 MAX 0 PAGESIZE 10
+    SCROLLBAR ID 1902 AT (120 20 7 40) VALUE 0 MIN 0 MAX 0 PAGESIZE 10
+END

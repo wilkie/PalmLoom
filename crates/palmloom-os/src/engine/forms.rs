@@ -31,6 +31,7 @@ const ATTR: u32 = 0x2A;
 const BITS_BEHIND: u32 = 0x2E;
 const HANDLER: u32 = 0x32;
 const FOCUS: u32 = 0x36;
+const HELP: u32 = 0x3A;
 const OBJECT_COUNT: u32 = 0x3E;
 const OBJECTS: u32 = 0x40;
 const FORM_FIELDS: u32 = 0x44;
@@ -43,6 +44,10 @@ const SAVE_BEHIND: u16 = 0x0800;
 const FIELD: u8 = 0;
 const CONTROL: u8 = 1;
 const LIST: u8 = 2;
+const BITMAP: u8 = 4;
+const LINE: u8 = 5;
+const FRAME: u8 = 6;
+const RECTANGLE: u8 = 7;
 const LABEL: u8 = 8;
 const TITLE: u8 = 9;
 const POPUP: u8 = 10;
@@ -72,6 +77,9 @@ const REPEATING_BUTTON: u8 = 5;
 // The fonts and frames controls are drawn with.
 const TITLE_FONT: u8 = 1;
 const CHECK_FONT: u8 = 4;
+const SYMBOL_FONT: u8 = 3;
+const HELP_SYMBOL: u8 = 10;
+const HELP_CORNER: u16 = 4;
 const SIMPLE_FRAME: u16 = 0x0001;
 const ROUND_FRAME: u16 = 0x0401;
 /// `popupFrame`: corners of two, a shadow of one, one wide.
@@ -162,7 +170,8 @@ impl Engine {
             FIELD | CONTROL | LIST | TABLE | LABEL | GADGET => self.read16(at),
             // After its bounds.
             SCROLL_BAR => self.read16(at + 8),
-            TITLE | POPUP | GRAFFITI_STATE => Ok(NO_ID),
+            // As the reference's FrmGetObjectIndex passes them by.
+            TITLE | POPUP | GRAFFITI_STATE | BITMAP | LINE | FRAME | RECTANGLE => Ok(NO_ID),
             kind => fault(format!("the id of an object of type {kind}: not measured")),
         }
     }
@@ -293,12 +302,15 @@ impl Engine {
 
     fn draw_form(&mut self, form: u32) -> Answer {
         let attr = self.read16(form + ATTR)?;
-        let (bounds, framed) = self.window_rectangles(form)?;
+        let (_, framed) = self.window_rectangles(form)?;
         if attr & SAVE_BEHIND != 0 && self.read32(form + BITS_BEHIND)? == 0 {
             let saved = self.save_bits(framed)?;
             self.write32(form + BITS_BEHIND, saved)?;
         }
-        self.erase_on_display(bounds)?;
+        // The frame's rectangle erased whole, its round corners too: what
+        // was behind them does not show [measured: case:memodelete#launch,
+        // Memo Pad's Delete Memo over a field's dotted line].
+        self.erase_on_display(framed)?;
         self.draw_frame_of(form)?;
         // In steps, for a table's column may call the program's own code
         // (`tables.rs`).
@@ -319,7 +331,7 @@ impl Engine {
 
     // --- drawing ------------------------------------------------------
 
-    fn rect_at(&self, at: u32) -> Result<[i32; 4], Stop> {
+    pub(super) fn rect_at(&self, at: u32) -> Result<[i32; 4], Stop> {
         let (l, t, w, h) = self.plain_rectangle(at)?;
         Ok([l, t, w, h])
     }
@@ -345,6 +357,19 @@ impl Engine {
             CONTROL => self.draw_control(at),
             LIST => self.draw_list(at),
             SCROLL_BAR => self.draw_scroll_bar(at),
+            // Its attributes, where it is, and its bitmap's id
+            // [measured: case:memodelete#launch, Memo Pad's Delete Memo].
+            BITMAP => {
+                if self.read16(at)? & USABLE == 0 {
+                    return Ok(());
+                }
+                let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
+                let id = self.read16(at + 6)?;
+                let Some(bitmap) = self.bitmap_resource(id) else {
+                    return fault(format!("a form's bitmap {id}: none"));
+                };
+                self.draw_bitmap_bytes(&bitmap, (i32::from(x), i32::from(y)))
+            }
             _ => Ok(()),
         }
     }
@@ -360,7 +385,16 @@ impl Engine {
         if self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
             self.rectangle_in_draw([0, 0, width, 12], 0, Mode::Draw)?;
             let x = (width - wide + 1) / 2;
-            return self.draw_text(TITLE_FONT, &text, (x, 0), Ink::PaintInverted);
+            self.draw_text(TITLE_FONT, &text, (x, 0), Ink::PaintInverted)?;
+            // A form with help: at the title's right, a round white place
+            // ten wide, and in it the symbol font's "i", character 10
+            // [measured: case:memodelete#launch, Memo Pad's Details]. Its
+            // corners are as 4's and 5's alike.
+            if self.read16(form + HELP)? != 0 {
+                self.rectangle_in_draw([width - 12, 0, 10, 10], HELP_CORNER, Mode::Erase)?;
+                self.draw_text(SYMBOL_FONT, &[HELP_SYMBOL], (width - 9, 0), Ink::Paint)?;
+            }
+            return Ok(());
         }
         self.rectangle_in_draw([0, 0, wide + 5, 15], 3, Mode::Draw)?;
         self.rectangle_in_draw([0, 13, width, 2], 0, Mode::Draw)?;
@@ -396,9 +430,12 @@ impl Engine {
                 self.draw_text(font, &text, centered, ink)
             }
             CHECKBOX => {
+                // As low as the text is centered, as a popup trigger's
+                // [measured: case:memodelete#launch, Memo Pad's Details].
+                let y = centered.1;
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
-                self.draw_text(CHECK_FONT, &[u8::from(on)], (left, top), Ink::Paint)?;
-                self.draw_text(font, &text, (left + 17, top), Ink::Paint)
+                self.draw_text(CHECK_FONT, &[u8::from(on)], (left, y), Ink::Paint)?;
+                self.draw_text(font, &text, (left + 17, y), Ink::Paint)
             }
             POPUP_TRIGGER => {
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
@@ -1434,5 +1471,59 @@ impl Engine {
             }
         }
         fault("FrmCopyTitle of a form with no title")
+    }
+}
+
+impl Engine {
+    /// `UInt16 FrmDoDialog(FormType *formP)`: the form made active and
+    /// drawn, and the pen waited for until it is lifted on a button,
+    /// whose id is the answer; the form active before made so again, the
+    /// dialog left drawn for its deleting to take away [measured:
+    /// case:memodelete#launch, Memo Pad's Delete Memo]. A tap on another
+    /// control is not measured; one on nothing is taken whole.
+    pub(super) fn frm_do_dialog(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let was = self.forms.active;
+        self.set_active_form(form);
+        let waiting = self.forms.waiting.len();
+        self.draw_form(form)?;
+        if self.forms.waiting.len() != waiting {
+            return fault("FrmDoDialog of a form whose drawing calls the program: not measured");
+        }
+        self.pictures_before_tap()?;
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        let (chosen, point) = loop {
+            let (x, y) = self.tap_later()?;
+            let point = (i32::from(x) - left, i32::from(y) - top);
+            self.track_pen();
+            if let Some(chosen) = self.dialog_control_at(form, point)? {
+                break (chosen, point);
+            }
+        };
+        self.set_last_point((point.0 as i16, point.1 as i16));
+        if was != 0 {
+            self.set_active_form(was);
+        }
+        self.cpu.registers.d[0] = u32::from(chosen);
+        Ok(())
+    }
+
+    /// The button of a dialog under a point in its window, by its id.
+    fn dialog_control_at(&mut self, form: u32, (x, y): (i32, i32)) -> Result<Option<u16>, Stop> {
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            if kind != CONTROL || self.control_attr(at)? & USABLE == 0 {
+                continue;
+            }
+            let [left, top, width, height] = self.rect_at(at + 2)?;
+            if !((left..left + width).contains(&x) && (top..top + height).contains(&y)) {
+                continue;
+            }
+            if self.byte(at + CONTROL_STYLE)? != BUTTON {
+                return fault("FrmDoDialog: a control not a button tapped: not measured");
+            }
+            return Ok(Some(self.read16(at)?));
+        }
+        Ok(None)
     }
 }

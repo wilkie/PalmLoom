@@ -127,6 +127,9 @@ pub struct Engine {
     char_attributes: Option<u32>,
     /// Graffiti's caps lock, num lock and upper shift.
     graffiti: [bool; 3],
+    /// For looking: each trap answered written to standard error, where
+    /// `PALMLOOM_TRAPS` is set.
+    trace: bool,
     /// The Feature Manager's table in RAM.
     features: Vec<features::Feature>,
     /// The display's window.
@@ -203,6 +206,7 @@ impl Engine {
             prefs: prefs::Prefs::default(),
             char_attributes: None,
             graffiti: [false; 3],
+            trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
         engine.make_display()?;
@@ -363,6 +367,10 @@ impl Engine {
     // A table, a line a trap: long as there are traps.
     #[allow(clippy::too_many_lines)]
     fn answer(&mut self, selector: u16, from: u32) -> Answer {
+        if self.trace {
+            let name = traps::kept(selector).map_or("?", |kept| kept.name);
+            eprintln!("trap {selector:04X} {name} from {from:08x}");
+        }
         if selector == SYS_UNIMPLEMENTED {
             return fault(format!(
                 "a trap the reference does not implement, called from {from:08x}"
@@ -532,6 +540,8 @@ impl Engine {
             0xA144 => self.fld_release_focus(),
             0xA154 => self.fld_compact_text(),
             0xA17E => self.frm_get_form_ptr(),
+            0xA193 => self.frm_do_dialog(),
+            0xA058 => self.dm_archive_record(),
             0xA19A => self.frm_copy_title(),
             0xA281 => self.grf_set_state(),
             0xA023 => self.mem_local_id_to_global(),
@@ -542,6 +552,7 @@ impl Engine {
             0xA295 => self.get_char_attr(),
             0xA108 => self.category_set_trigger_label(),
             0xA2B6 => self.scl_set_scroll_bar(),
+            0xA2E7 => self.scl_get_scroll_bar(),
             0xA22C => self.pref_get_preferences(),
             0xA2D3 => self.pref_get_app_preferences(),
             0xA2D4 => self.pref_set_app_preferences(),

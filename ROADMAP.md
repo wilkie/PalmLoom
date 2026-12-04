@@ -159,8 +159,14 @@ and Memo Pad's preferences. `charattr`, `sorting` and `texthandle`
 measured the character attributes, the search and the attaching, and a
 field's text by handle on their own.
 
-Next: a memo opened from the list and changed, deleted; the menus and the
-Details dialog; scroll bars with something to scroll; Graffiti.
+A memo opened and deleted is done as well: `memodelete` taps the first
+memo, Details..., Delete... and OK, picturing each screen. PalmLoom
+replays it whole: Memo Pad following the pen itself in its list, the
+memo's scroll bar (measured on its own by `scrollbar`), the Details dialog
+with its help icon and checkbox, `FrmDoDialog`'s confirmation with its
+bitmap, and the memo archived and moved to the end.
+
+Next: Memo Pad's menus; a memo changed by the pen; Graffiti.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

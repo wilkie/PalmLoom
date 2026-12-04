@@ -1,0 +1,3 @@
+about = "Scroll bars drawn, of values, ranges and pages"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

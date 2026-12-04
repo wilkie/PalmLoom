@@ -1,0 +1,3 @@
+about = "A memo opened in Memo Pad, the ROM's, and deleted; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
