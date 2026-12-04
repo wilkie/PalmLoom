@@ -399,6 +399,7 @@ impl Engine {
     pub fn read_fonts(&mut self, rom: &[u8]) -> bool {
         self.glyphs = glyphs_in(rom);
         self.icons = super::alerts::icons_in(rom);
+        self.rom_databases = super::rom::databases_in(rom).unwrap_or_default();
         self.glyphs.is_some()
     }
 

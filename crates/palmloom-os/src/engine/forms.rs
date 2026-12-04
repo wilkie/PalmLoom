@@ -107,6 +107,14 @@ pub(super) enum Waiting {
         sp: u32,
         steps: VecDeque<Step>,
     },
+    /// `SysAppLaunch`, on the program it runs: where the caller resumes,
+    /// its stack, where the answer goes, and the caller's own.
+    Launched {
+        resume: u32,
+        sp: u32,
+        result: u32,
+        program: Box<super::Program>,
+    },
 }
 
 /// What the engine keeps of forms.
@@ -643,6 +651,12 @@ impl Engine {
                 Ok(())
             }
             Waiting::Drawing { resume, sp, steps } => self.drawing_called_back(resume, sp, steps),
+            Waiting::Launched {
+                resume,
+                sp,
+                result,
+                program,
+            } => self.launched_returned(resume, sp, result, *program),
         }
     }
 

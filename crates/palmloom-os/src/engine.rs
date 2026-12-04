@@ -27,6 +27,7 @@ mod forms;
 mod launched;
 mod memory;
 mod menus;
+mod rom;
 mod strings;
 mod tables;
 mod time;
@@ -112,6 +113,11 @@ pub struct Engine {
     header: palmloom_pdb::Header,
     /// The resources a handle has been given for: the handle, and which.
     got: std::collections::BTreeMap<u32, ([u8; 4], u16)>,
+    /// The command, parameter block and flags the running program was
+    /// launched with, as `SysAppStartup` gives them.
+    launch: (u16, u32, u16),
+    /// The ROM's databases, from a person's ROM.
+    rom_databases: Vec<rom::RomDatabase>,
     /// The Feature Manager's table in RAM.
     features: Vec<features::Feature>,
     /// The display's window.
@@ -183,6 +189,8 @@ impl Engine {
             pattern: window::GRAY,
             features: features::at_launch(),
             resources,
+            launch: (0, 0, LAUNCH_FLAGS),
+            rom_databases: Vec::new(),
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
         engine.make_display()?;
@@ -500,6 +508,7 @@ impl Engine {
             0xA1FF => self.win_get_active_window(),
             0xA1B3 => self.lst_get_selection(),
             0xA1BB => self.lst_popup_list(),
+            0xA08E => self.sys_app_launch(),
             0xA1CA => self.tbl_draw_table(),
             0xA1CB => self.tbl_erase_table(),
             0xA1CD => self.tbl_get_item_bounds(),
@@ -709,9 +718,10 @@ impl Engine {
         // The SysAppInfoType a program reads its launch from: the command,
         // the parameter block, the flags, as the start-up code reads them.
         let info = self.chunk(64)?;
-        self.write16(info, 0)?;
-        self.write32(info + 2, 0)?;
-        self.write16(info + 6, LAUNCH_FLAGS)?;
+        let (command, block, flags) = self.launch;
+        self.write16(info, command)?;
+        self.write32(info + 2, block)?;
+        self.write16(info + 6, flags)?;
 
         let previous = self.cpu.registers.a[5];
         self.write32(info_out, info)?;
@@ -878,5 +888,92 @@ impl Engine {
             [0; 4]
         };
         self.set_rectangle(self.arg32(8)?, meet)
+    }
+}
+
+/// A program's own: what `SysAppLaunch` puts aside for the one it runs.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Program {
+    resources: Vec<(FourCc, u16, Vec<u8>)>,
+    header: palmloom_pdb::Header,
+    got: std::collections::BTreeMap<u32, ([u8; 4], u16)>,
+    launch: (u16, u32, u16),
+    a5: u32,
+}
+
+/// `sysAppLaunchFlagNewGlobals`, and the flag the system adds that the
+/// program's data is where it is to be.
+const NEW_GLOBALS: u16 = 0x0004;
+const DATA_RELOCATED: u16 = 0x0080;
+
+impl Engine {
+    /// `Err SysAppLaunch(UInt16 cardNo, LocalID dbID, UInt16 launchFlags,
+    /// UInt16 cmd, MemPtr cmdPBP, UInt32 *resultP)`: a program of the ROM
+    /// run to its end, with globals of its own, on the caller's stack,
+    /// what it answers written [measured: case:memopad#launch]. Its
+    /// resources are its own while it runs.
+    fn sys_app_launch(&mut self) -> Answer {
+        let (card, id, flags) = (self.arg16(0)?, self.arg32(2)?, self.arg16(6)?);
+        let (command, block, result) = (self.arg16(8)?, self.arg32(10)?, self.arg32(14)?);
+        if card != 0 || flags != NEW_GLOBALS {
+            return fault(format!(
+                "SysAppLaunch on card {card}, flags {flags:04x}: not measured"
+            ));
+        }
+        let Some(file) = self.rom_database(id).map(|database| database.file.clone()) else {
+            return fault(format!("SysAppLaunch of {id:08x}: no program of the ROM's"));
+        };
+        let Ok(parsed) = Database::parse(&file) else {
+            return fault("a ROM's program that does not read");
+        };
+        let Entries::Resources(found) = &parsed.entries else {
+            return fault("SysAppLaunch of a database of records");
+        };
+        let resources = found
+            .iter()
+            .map(|resource| (resource.kind, resource.id, resource.data.to_vec()))
+            .collect();
+        let program = Program {
+            resources: std::mem::replace(&mut self.resources, resources),
+            header: std::mem::replace(&mut self.header, parsed.header.clone()),
+            got: std::mem::take(&mut self.got),
+            launch: std::mem::replace(&mut self.launch, (command, block, flags | DATA_RELOCATED)),
+            a5: self.cpu.registers.a[5],
+        };
+        let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) else {
+            return fault("a ROM's program with no code 1");
+        };
+        let entry = self.chunk(code.len() as u32)?;
+        self.write(entry, &code)?;
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        self.forms.waiting.push(forms::Waiting::Launched {
+            resume,
+            sp,
+            result,
+            program: Box::new(program),
+        });
+        self.call(entry, &[])
+    }
+
+    /// A program `SysAppLaunch` ran has returned: the caller's own again,
+    /// and its answer written.
+    pub(super) fn launched_returned(
+        &mut self,
+        resume: u32,
+        sp: u32,
+        result: u32,
+        program: Program,
+    ) -> Answer {
+        let answer = self.cpu.registers.d[0];
+        self.resources = program.resources;
+        self.header = program.header;
+        self.got = program.got;
+        self.launch = program.launch;
+        self.cpu.registers.a[5] = program.a5;
+        self.cpu.registers.pc = resume;
+        self.cpu.registers.set_sp(sp);
+        self.out32(result, answer)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
     }
 }

@@ -30,6 +30,8 @@
 --                      and then on its icon, at X,Y of the screen
 --   PALMLOOM_SNAP      for looking: emulated seconds at which to take a
 --                      screen, as "12,14.5"
+--   PALMLOOM_TRACE     for looking: a file to write every system call to,
+--                      by its trap number, between the probe's records
 --
 -- A probe may ask for the pen: a record "pen <TAB> tap X Y <TAB> MS" has it
 -- put down at X,Y of the screen as the record is written, and lifted MS
@@ -275,6 +277,19 @@ local function picture(name, rows)
   end
   return table.concat(lines)
 end
+-- For looking, every system call: TRAP #15's vector read, the selector
+-- the word after the instruction, whose address the exception has stacked.
+local trace = os.getenv("PALMLOOM_TRACE")
+trace = trace and assert(io.open(trace, "w"))
+if trace then
+  keep.trace = mem:install_read_tap(0xBC, 0xBF, "TRAP #15", function(offset)
+    if offset ~= 0xBC then return end
+    local sp = cpu.state["SP"].value
+    local pc = mem:read_u32(sp + 2) & BUS
+    trace:write(string.format("trap\t%04X\t%06X\n", mem:read_u16(pc), pc))
+  end)
+end
+
 -- The records, a byte at a time, as they are written.
 local line = {}
 keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mask)
@@ -284,6 +299,7 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
   if byte == 0x0A then
     out:flush()
     local record = table.concat(line)
+    if trace then trace:write("record\t", record, "\n") end
     local now = machine.time:as_double()
     local later_x, later_y, after, held = record:match("^pen\ttap (%d+) (%d+) after (%d+)\t(%d+)$")
     if later_x then

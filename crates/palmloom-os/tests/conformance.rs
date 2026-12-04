@@ -7,7 +7,8 @@
 //!
 //! Every case must run to its end, and every record agree or be a gap named
 //! in `oracle/gaps.toml`; a gap that has come to agree fails too, so the
-//! list only shrinks.
+//! list only shrinks. A case a gap covers whole, a program not yet run to
+//! its end, may stop short, its count held by the gap.
 //!
 //! The probes are built by `pnpm oracle:build`; where one is not built, or
 //! is not the build that was recorded, the test says so and skips it.
@@ -21,7 +22,7 @@ use std::path::{Path, PathBuf};
 use palmloom_os::engine::{Engine, Stop};
 use palmloom_os::traps;
 use retroracle::compare;
-use retroracle::gaps::Gaps;
+use retroracle::gaps::{Gaps, Where};
 use retroracle::hash::CaseHash;
 use retroracle::recording::{Observation, Recording};
 use retroracle::wire::{self, Encoding};
@@ -115,7 +116,13 @@ fn recordings_replay() {
             other => format!("{other:?}"),
         };
         println!("{case}: {agreed} of {total} records agree; {stopped}");
-        if stop != Stop::Ended {
+        // A case a gap covers whole may stop short: its gap says why, and
+        // its count of what agrees still holds it.
+        let covered_whole = gaps
+            .gaps
+            .iter()
+            .any(|gap| gap.case == *case && gap.covers == Where::default());
+        if stop != Stop::Ended && !covered_whole {
             failures.push(format!("{case}: {stopped}"));
         }
         for problem in gaps.judge(&comparison) {

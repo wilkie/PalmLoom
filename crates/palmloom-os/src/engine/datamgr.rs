@@ -156,7 +156,8 @@ impl Engine {
             .databases
             .iter()
             .find(|database| database.name == name)
-            .map(|database| database.id);
+            .map(|database| database.id)
+            .or_else(|| self.rom_database_named(&name));
         if found.is_none() {
             self.dm.last_error = ERR_CANT_FIND;
         }
@@ -232,6 +233,9 @@ impl Engine {
     /// (here, nought), never backed up, no app info
     /// [measured: case:datamgr#open/header].
     pub(super) fn made_database_info(&mut self, id: u32) -> Answer {
+        if self.rom_database(id).is_some() {
+            return self.rom_database_info(id);
+        }
         let Some(database) = self.database(id).cloned() else {
             return fault(format!("DmDatabaseInfo of {id:08x}: no such database"));
         };

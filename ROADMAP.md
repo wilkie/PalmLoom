@@ -135,6 +135,17 @@ buttons, a table's text, popup and time items, the alert's help button.
 
 ## Phase 6 -- the first real program
 
+Begun: `memopad` sub-launches the ROM's Memo Pad with `SysAppLaunch` and
+pictures its first screen, the host's picture and a tap on Applications
+doing what the probe cannot while Memo Pad runs. PalmLoom reads the ROM's
+databases from a person's own ROM, launches Memo Pad from there, and stops
+at the first trap it lacks. The host's trace of system calls
+(`PALMLOOM_TRACE`) says what Memo Pad calls before its first screen: 141
+calls of 54 traps, 14 not yet answered -- preferences, categories,
+`DmQueryNextInCategory` and its kin, `SysHandleEvent`, two table setters,
+the scroll bar -- and MemoDB is to be made as the reset makes it, from
+Memo Pad's default image.
+
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,
 fields, lists, menus and the Data Manager. Then a memo written, and

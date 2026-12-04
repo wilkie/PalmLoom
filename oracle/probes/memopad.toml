@@ -1,0 +1,3 @@
+about = "Memo Pad, the ROM's, launched to its first screen, pictured by hash"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

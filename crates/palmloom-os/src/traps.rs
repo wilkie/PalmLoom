@@ -116,6 +116,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA079, "DmWriteCheck", 12),
     kept_trap(0xA07B, "DmFindRecordByID", 12),
     kept_trap(0xA07E, "DmSet", 14),
+    kept_trap(0xA08E, "SysAppLaunch", 18),
     kept_trap(0xA08F, "SysAppStartup", 12),
     kept_trap(0xA090, "SysAppExit", 12),
     kept_trap(0xA093, "SysGetTrapAddress", 2),

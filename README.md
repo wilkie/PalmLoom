@@ -39,7 +39,7 @@ without compromise.
 The oracle runs, and every probe recorded replays: the binaries of `rectops`,
 `launch`, `strings`, `collate`, `memory`, `features`, `time`, `datamgr`,
 `float`, `draw`, `corners`, `copy`, `text`, `glyphs`, `gray`, `events`, `forms`, `taps`, `fields`, `menus`, `popups`, `alerts`, `tables` and `trapsurv` run on PalmLoom and 4,884 of their 4,885 records agree with the real ROM's;
-the one that does not is named in `oracle/gaps.toml`. They are recorded on a real Palm OS 3.0 ROM under MAME
+the one that does not is named in `oracle/gaps.toml`. `memopad` runs the ROM's own Memo Pad, read from a person's ROM, as far as PalmLoom answers what it calls; it is a gap there too (`ROADMAP.md`, phase 6). They are recorded on a real Palm OS 3.0 ROM under MAME
 (`oracle/recordings`). Two hundred and seventy-three traps of Palm OS are
 answered, each held to a recording.
 What exists:
