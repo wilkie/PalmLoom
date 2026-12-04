@@ -23,7 +23,7 @@ const SCREEN: i16 = 160;
 
 impl Engine {
     /// Writes through a pointer a program may have left nil.
-    fn out16(&mut self, pointer: u32, value: u16) -> Answer {
+    pub(super) fn out16(&mut self, pointer: u32, value: u16) -> Answer {
         if pointer == 0 {
             Ok(())
         } else {
@@ -31,7 +31,7 @@ impl Engine {
         }
     }
 
-    fn out32(&mut self, pointer: u32, value: u32) -> Answer {
+    pub(super) fn out32(&mut self, pointer: u32, value: u32) -> Answer {
         if pointer == 0 {
             Ok(())
         } else {
@@ -65,10 +65,11 @@ impl Engine {
     /// database is known.
     pub(super) fn dm_database_info(&mut self) -> Answer {
         let (card, id) = (self.arg16(0)?, self.arg32(2)?);
-        if card != 0 || id != SELF {
-            return fault(format!(
-                "DmDatabaseInfo of {id:08x} on card {card}: only the program's own is known"
-            ));
+        if card != 0 {
+            return fault(format!("DmDatabaseInfo on card {card}: there is one card"));
+        }
+        if id != SELF {
+            return self.made_database_info(id);
         }
         let header = self.header.clone();
         let name = self.arg32(6)?;

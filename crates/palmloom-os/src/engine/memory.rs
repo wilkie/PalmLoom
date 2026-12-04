@@ -18,11 +18,13 @@ use super::{Answer, Engine, Stop, fault};
 /// not been measured.
 const HEAP: u32 = 0x0001_0000;
 const HEAP_SIZE: u32 = 93_056;
-/// The handles' pointers, at the heap's start: four bytes each
+/// The storage heap the Data Manager's records are in: heap 1. Where it
+/// is and its size are not measured.
+const STORAGE: u32 = 0x0010_0000;
+const STORAGE_SIZE: u32 = 0x0008_0000;
+/// The handles' pointers, at a heap's start: four bytes each
 /// [measured: case:memory#handle apart, the handles].
 const HANDLES: u32 = 256;
-const FIRST: u32 = HEAP + HANDLES * 4;
-const AFTER: u32 = HEAP + HEAP_SIZE;
 /// What is before each chunk.
 const HEADER: u32 = 8;
 
@@ -46,25 +48,59 @@ impl Chunk {
     }
 }
 
-/// The dynamic heap's chunks, by the address of their contents.
-#[derive(Debug, Default)]
+/// A heap's chunks, by the address of their contents.
+#[derive(Debug)]
 pub(super) struct Heap {
+    id: u16,
+    base: u32,
+    size: u32,
     chunks: BTreeMap<u32, Chunk>,
 }
 
+/// The dynamic heap and the storage heap, by their IDs.
+pub(super) fn heaps() -> [Heap; 2] {
+    let heap = |id, base, size| Heap {
+        id,
+        base,
+        size,
+        chunks: BTreeMap::new(),
+    };
+    [heap(0, HEAP, HEAP_SIZE), heap(1, STORAGE, STORAGE_SIZE)]
+}
+
+/// The heap a program's own chunks are in, and the Data Manager's.
+pub(super) const DYNAMIC: usize = 0;
+pub(super) const STORAGE_HEAP: usize = 1;
+
 impl Heap {
+    fn first(&self) -> u32 {
+        self.base + HANDLES * 4
+    }
+
+    fn after(&self) -> u32 {
+        self.base + self.size
+    }
+
+    fn contains(&self, address: u32) -> bool {
+        (self.base..self.after()).contains(&address)
+    }
+
+    fn is_handle(&self, address: u32) -> bool {
+        (self.base..self.first()).contains(&address) && address.is_multiple_of(4)
+    }
+
     /// The free runs of the heap, lowest first: where each begins and ends.
     fn holes(&self) -> Vec<(u32, u32)> {
         let mut holes = Vec::new();
-        let mut from = FIRST;
+        let mut from = self.first();
         for (at, chunk) in &self.chunks {
             if at - HEADER > from {
                 holes.push((from, at - HEADER));
             }
             from = at + Chunk::room(chunk.size);
         }
-        if AFTER > from {
-            holes.push((from, AFTER));
+        if self.after() > from {
+            holes.push((from, self.after()));
         }
         holes
     }
@@ -90,20 +126,30 @@ impl Heap {
     /// ends.
     fn limit(&self, at: u32) -> u32 {
         let after = self.chunks.range(at + 1..).next();
-        after.map_or(AFTER, |(next, _)| next - HEADER)
+        after.map_or(self.after(), |(next, _)| next - HEADER)
     }
 }
 
 impl Engine {
+    /// The index of the heap an address is in.
+    fn heap_of(&self, address: u32) -> Option<usize> {
+        self.heaps.iter().position(|heap| heap.contains(address))
+    }
+
+    fn heap_at(&mut self, at: u32) -> &mut Heap {
+        let index = self.heap_of(at).expect("a chunk found is in a heap");
+        &mut self.heaps[index]
+    }
+
     fn chunk_at(&self, at: u32, asked: &str) -> Result<Chunk, Stop> {
-        let found = self.heap.chunks.get(&at).copied();
+        let heap = self.heap_of(at).map(|index| &self.heaps[index]);
+        let found = heap.and_then(|heap| heap.chunks.get(&at).copied());
         found.ok_or_else(|| Stop::Fault(format!("{asked} of {at:08x}, which is no chunk")))
     }
 
     /// The chunk a handle is of: where it is, and what it is.
     fn handle(&self, handle: u32, asked: &str) -> Result<(u32, Chunk), Stop> {
-        let table = HEAP..HEAP + HANDLES * 4;
-        if !table.contains(&handle) || !handle.is_multiple_of(4) {
+        if !self.heaps.iter().any(|heap| heap.is_handle(handle)) {
             return fault(format!("{asked} of {handle:08x}, which is no handle"));
         }
         let at = self.read32(handle)?;
@@ -114,14 +160,16 @@ impl Engine {
         Ok((at, chunk))
     }
 
-    fn new_chunk(&mut self, size: u32, handle: Option<u32>) -> Option<u32> {
-        let at = self.heap.place(size, handle.is_some())?;
+    /// A chunk in a heap: by handle, from the bottom; by pointer, from the
+    /// top.
+    fn new_chunk(&mut self, heap: usize, size: u32, handle: Option<u32>) -> Option<u32> {
+        let at = self.heaps[heap].place(size, handle.is_some())?;
         let chunk = Chunk {
             size,
             locks: 0,
             handle,
         };
-        self.heap.chunks.insert(at, chunk);
+        self.heaps[heap].chunks.insert(at, chunk);
         Some(at)
     }
 
@@ -132,8 +180,8 @@ impl Engine {
         if size == 0 {
             return fault(format!("{asked} to no bytes: not measured"));
         }
-        if at + Chunk::room(size) <= self.heap.limit(at) {
-            self.heap.chunks.insert(at, Chunk { size, ..chunk });
+        if at + Chunk::room(size) <= self.heap_at(at).limit(at) {
+            self.heap_at(at).chunks.insert(at, Chunk { size, ..chunk });
             return Ok(0);
         }
         let Some(handle) = chunk.handle.filter(|_| chunk.locks == 0) else {
@@ -147,14 +195,15 @@ impl Engine {
         else {
             return fault("a chunk that is not in RAM");
         };
-        self.heap.chunks.remove(&at);
-        let Some(to) = self.heap.place(size, true) else {
-            self.heap.chunks.insert(at, chunk);
+        let heap = self.heap_at(at);
+        heap.chunks.remove(&at);
+        let Some(to) = heap.place(size, true) else {
+            heap.chunks.insert(at, chunk);
             return fault(format!(
                 "{asked}: no room, and what the reference answers is not measured"
             ));
         };
-        self.heap.chunks.insert(to, Chunk { size, ..chunk });
+        self.heap_at(to).chunks.insert(to, Chunk { size, ..chunk });
         self.write(to, &bytes)?;
         self.write32(handle, to)?;
         Ok(0)
@@ -162,7 +211,7 @@ impl Engine {
 
     fn free(&mut self, at: u32, asked: &str) -> Answer {
         let chunk = self.chunk_at(at, asked)?;
-        self.heap.chunks.remove(&at);
+        self.heap_at(at).chunks.remove(&at);
         if let Some(handle) = chunk.handle {
             self.write32(handle, 0)?;
         }
@@ -177,7 +226,7 @@ impl Engine {
                 "{asked} of a chunk that is not locked: not measured"
             ));
         };
-        self.heap.chunks.insert(at, Chunk { locks, ..chunk });
+        self.heap_at(at).chunks.insert(at, Chunk { locks, ..chunk });
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -191,7 +240,7 @@ impl Engine {
         if size == 0 {
             return fault("MemPtrNew of no bytes: not measured");
         }
-        self.cpu.registers.a[0] = self.new_chunk(size, None).unwrap_or(0);
+        self.cpu.registers.a[0] = self.new_chunk(DYNAMIC, size, None).unwrap_or(0);
         Ok(())
     }
 
@@ -233,16 +282,25 @@ impl Engine {
         self.unlock(self.arg32(0)?, "MemPtrUnlock")
     }
 
-    /// `UInt16 MemPtrHeapID(MemPtr p)` and `MemHandleHeapID`: the dynamic
-    /// heap is heap 0.
-    pub(super) fn mem_heap_id(&mut self, of_handle: bool) -> Answer {
-        let asked = self.arg32(0)?;
-        if of_handle {
-            self.handle(asked, "MemHandleHeapID")?;
+    /// The heap a chunk asked of by pointer or by handle is in.
+    fn heap_asked(&self, asked: u32, of_handle: bool, what: &str) -> Result<&Heap, Stop> {
+        let at = if of_handle {
+            self.handle(asked, what)?.0
         } else {
-            self.chunk_at(asked, "MemPtrHeapID")?;
-        }
-        self.cpu.registers.d[0] = 0;
+            asked
+        };
+        self.chunk_at(at, what)?;
+        Ok(&self.heaps[self.heap_of(at).expect("a chunk is in a heap")])
+    }
+
+    /// `UInt16 MemPtrHeapID(MemPtr p)` and `MemHandleHeapID`: the dynamic
+    /// heap is heap 0 [measured: case:memory#ptr/heap id]. That the
+    /// storage heap is 1 is not measured.
+    pub(super) fn mem_heap_id(&mut self, of_handle: bool) -> Answer {
+        let id = self
+            .heap_asked(self.arg32(0)?, of_handle, "the heap ID")?
+            .id;
+        self.cpu.registers.d[0] = u32::from(id);
         Ok(())
     }
 
@@ -256,16 +314,42 @@ impl Engine {
         if size == 0 {
             return fault("MemHandleNew of no bytes: not measured");
         }
-        let mut free = (0..HANDLES).map(|index| HEAP + index * 4);
+        self.cpu.registers.a[0] = self.new_handle(DYNAMIC, size)?.unwrap_or(0);
+        Ok(())
+    }
+
+    /// A chunk by handle in a heap: the handle, or none where there is no
+    /// room.
+    pub(super) fn new_handle(&mut self, heap: usize, size: u32) -> Result<Option<u32>, Stop> {
+        let base = self.heaps[heap].base;
+        let mut free = (0..HANDLES).map(|index| base + index * 4);
         let Some(handle) = free.find(|handle| self.read32(*handle) == Ok(0)) else {
             return fault("more handles than there are pointers for");
         };
-        let at = self.new_chunk(size, Some(handle));
+        let at = self.new_chunk(heap, size, Some(handle));
         if let Some(at) = at {
             self.write32(handle, at)?;
         }
-        self.cpu.registers.a[0] = at.map_or(0, |_| handle);
-        Ok(())
+        Ok(at.map(|_| handle))
+    }
+
+    /// Frees a chunk by its handle, answering nothing.
+    pub(super) fn free_handle(&mut self, handle: u32) -> Answer {
+        let (at, _) = self.handle(handle, "freeing")?;
+        self.heap_at(at).chunks.remove(&at);
+        self.write32(handle, 0)
+    }
+
+    /// A handle's chunk: where it is and its size.
+    pub(super) fn handle_chunk(&self, handle: u32) -> Result<(u32, u32), Stop> {
+        let (at, chunk) = self.handle(handle, "a record's chunk")?;
+        Ok((at, chunk.size))
+    }
+
+    /// Resizes a chunk by its handle: the error, as `MemHandleResize`'s.
+    pub(super) fn resize_handle(&mut self, handle: u32, size: u32) -> Result<u32, Stop> {
+        let (at, _) = self.handle(handle, "resizing")?;
+        self.resize(at, size, "resizing")
     }
 
     /// `Err MemHandleFree(MemHandle h)`.
@@ -301,7 +385,7 @@ impl Engine {
             return fault("a chunk locked a fifteenth time: not measured");
         }
         let locks = chunk.locks + 1;
-        self.heap.chunks.insert(at, Chunk { locks, ..chunk });
+        self.heap_at(at).chunks.insert(at, Chunk { locks, ..chunk });
         self.cpu.registers.a[0] = at;
         Ok(())
     }
@@ -324,10 +408,13 @@ impl Engine {
     }
 
     /// `Boolean MemHandleDataStorage(MemHandle h)`: a chunk of the dynamic
-    /// heap is not storage.
+    /// heap is not storage [measured: case:memory#handle/data storage]; a
+    /// record's is [measured: case:datamgr#records/new, in a storage heap].
     pub(super) fn mem_handle_data_storage(&mut self) -> Answer {
-        self.handle(self.arg32(0)?, "MemHandleDataStorage")?;
-        self.cpu.registers.d[0] = 0;
+        let id = self
+            .heap_asked(self.arg32(0)?, true, "MemHandleDataStorage")?
+            .id;
+        self.cpu.registers.d[0] = u32::from(id != 0);
         Ok(())
     }
 

@@ -1,0 +1,598 @@
+{
+  "case": "datamgr",
+  "caseHash": "sha256:a5d6f1d61dc120d98980c6c3969f29dee92a6a915464ceab59d372649ef18ab4",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "find, before",
+          "function": "create",
+          "result": "0",
+          "section": "create"
+        },
+        {
+          "args": "last error, after",
+          "function": "create",
+          "result": "519",
+          "section": "create"
+        },
+        {
+          "args": "create",
+          "function": "create",
+          "result": "0",
+          "section": "create"
+        },
+        {
+          "args": "create again",
+          "function": "create",
+          "result": "537",
+          "section": "create"
+        },
+        {
+          "args": "find, after",
+          "function": "create",
+          "result": "1",
+          "section": "create"
+        },
+        {
+          "args": "a name 32 long",
+          "function": "create",
+          "result": "538",
+          "section": "create"
+        },
+        {
+          "args": "opened",
+          "function": "open",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "info",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "info, the same database",
+          "function": "open",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "info, open count",
+          "function": "open",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "info, mode",
+          "function": "open",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "info, card",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "info, resource database",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "header, attributes",
+          "function": "open",
+          "result": "32768",
+          "section": "open"
+        },
+        {
+          "args": "header, version",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "header, made and changed together",
+          "function": "open",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "header, backed up",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "header, modification number",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "header, app info",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "records",
+          "function": "open",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "the first ID, its low 12 bits",
+          "function": "records",
+          "result": "1",
+          "section": "records"
+        },
+        {
+          "args": "the first ID, the rest is not nought",
+          "function": "records",
+          "result": "1",
+          "section": "records"
+        },
+        {
+          "args": "one new",
+          "function": "modification number",
+          "result": "2",
+          "section": "records"
+        },
+        {
+          "args": "new at the end, its index",
+          "function": "records",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "new at the end, its size",
+          "function": "records",
+          "result": "10",
+          "section": "records"
+        },
+        {
+          "args": "new, in a storage heap",
+          "function": "records",
+          "result": "1",
+          "section": "records"
+        },
+        {
+          "args": "new, lock count",
+          "function": "records",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "new, before release",
+          "function": "info",
+          "result": "0 96 0 1",
+          "section": "records"
+        },
+        {
+          "args": "release, dirty",
+          "function": "records",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "released dirty",
+          "function": "info",
+          "result": "0 64 0 1",
+          "section": "records"
+        },
+        {
+          "args": "one new, released dirty",
+          "function": "modification number",
+          "result": "3",
+          "section": "records"
+        },
+        {
+          "args": "new at the start, its index",
+          "function": "records",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "two new",
+          "function": "modification number",
+          "result": "5",
+          "section": "records"
+        },
+        {
+          "args": "release, clean",
+          "function": "records",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "two new, released clean",
+          "function": "modification number",
+          "result": "5",
+          "section": "records"
+        },
+        {
+          "args": "released clean",
+          "function": "info",
+          "result": "0 64 1 1",
+          "section": "records"
+        },
+        {
+          "args": "the first, now second",
+          "function": "info",
+          "result": "0 64 0 1",
+          "section": "records"
+        },
+        {
+          "args": "new past the end, its index",
+          "function": "records",
+          "result": "2",
+          "section": "records"
+        },
+        {
+          "args": "past the end",
+          "function": "info",
+          "result": "0 64 2 1",
+          "section": "records"
+        },
+        {
+          "args": "records",
+          "function": "records",
+          "result": "3",
+          "section": "records"
+        },
+        {
+          "args": "three new, released",
+          "function": "modification number",
+          "result": "7",
+          "section": "records"
+        },
+        {
+          "args": "got",
+          "function": "info",
+          "result": "0 96 0 1",
+          "section": "write"
+        },
+        {
+          "args": "write",
+          "function": "write",
+          "result": "0",
+          "section": "write"
+        },
+        {
+          "args": "str copy",
+          "function": "write",
+          "result": "0",
+          "section": "write"
+        },
+        {
+          "args": "set",
+          "function": "write",
+          "result": "0",
+          "section": "write"
+        },
+        {
+          "args": "check, inside",
+          "function": "write",
+          "result": "0",
+          "section": "write"
+        },
+        {
+          "args": "the bytes",
+          "function": "write",
+          "result": "6162585900662323696A",
+          "section": "write"
+        },
+        {
+          "args": "written, before release",
+          "function": "modification number",
+          "result": "7",
+          "section": "write"
+        },
+        {
+          "args": "written and released clean",
+          "function": "info",
+          "result": "0 64 0 1",
+          "section": "write"
+        },
+        {
+          "args": "written, released clean",
+          "function": "modification number",
+          "result": "7",
+          "section": "write"
+        },
+        {
+          "args": "after writing",
+          "function": "contents",
+          "result": ". a . d e",
+          "section": "write"
+        },
+        {
+          "args": "by its ID",
+          "function": "find",
+          "result": "0",
+          "section": "find"
+        },
+        {
+          "args": "by its ID, the index",
+          "function": "find",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "an ID there is not",
+          "function": "find",
+          "result": "536",
+          "section": "find"
+        },
+        {
+          "args": "an ID there is not, the index",
+          "function": "find",
+          "result": "99",
+          "section": "find"
+        },
+        {
+          "args": "0 to 3",
+          "function": "move",
+          "result": "0",
+          "section": "move"
+        },
+        {
+          "args": "0 to 3",
+          "function": "contents",
+          "result": "a . . d e",
+          "section": "move"
+        },
+        {
+          "args": "moved",
+          "function": "modification number",
+          "result": "12",
+          "section": "move"
+        },
+        {
+          "args": "4 to 0",
+          "function": "move",
+          "result": "0",
+          "section": "move"
+        },
+        {
+          "args": "4 to 0",
+          "function": "contents",
+          "result": "e a . . d",
+          "section": "move"
+        },
+        {
+          "args": "1 to 5",
+          "function": "move",
+          "result": "0",
+          "section": "move"
+        },
+        {
+          "args": "1 to 5",
+          "function": "contents",
+          "result": "e . . d a",
+          "section": "move"
+        },
+        {
+          "args": "2 to 2",
+          "function": "move",
+          "result": "0",
+          "section": "move"
+        },
+        {
+          "args": "to 300",
+          "function": "resize",
+          "result": "1",
+          "section": "resize"
+        },
+        {
+          "args": "to 300, its size",
+          "function": "resize",
+          "result": "300",
+          "section": "resize"
+        },
+        {
+          "args": "to 300, the same handle",
+          "function": "resize",
+          "result": "1",
+          "section": "resize"
+        },
+        {
+          "args": "to 2, its size",
+          "function": "resize",
+          "result": "2",
+          "section": "resize"
+        },
+        {
+          "args": "resized",
+          "function": "info",
+          "result": "0 64 4 1",
+          "section": "resize"
+        },
+        {
+          "args": "resized",
+          "function": "modification number",
+          "result": "17",
+          "section": "resize"
+        },
+        {
+          "args": "set info",
+          "function": "category",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "category 3, secret",
+          "function": "info",
+          "result": "0 19 1 1",
+          "section": "category"
+        },
+        {
+          "args": "set its ID",
+          "function": "category",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "its ID, read back",
+          "function": "category",
+          "result": "1193046",
+          "section": "category"
+        },
+        {
+          "args": "info set",
+          "function": "modification number",
+          "result": "19",
+          "section": "category"
+        },
+        {
+          "args": "in category 0",
+          "function": "category",
+          "result": "4",
+          "section": "category"
+        },
+        {
+          "args": "in category 3",
+          "function": "category",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "in all",
+          "function": "category",
+          "result": "4",
+          "section": "category"
+        },
+        {
+          "args": "set busy and delete",
+          "function": "category",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "busy and delete asked",
+          "function": "info",
+          "result": "0 160 3 1",
+          "section": "category"
+        },
+        {
+          "args": "delete 0",
+          "function": "delete",
+          "result": "0",
+          "section": "delete"
+        },
+        {
+          "args": "deleted",
+          "function": "info",
+          "result": "0 192 4 0",
+          "section": "delete"
+        },
+        {
+          "args": "deleted, query is nil",
+          "function": "delete",
+          "result": "1",
+          "section": "delete"
+        },
+        {
+          "args": "records",
+          "function": "delete",
+          "result": "5",
+          "section": "delete"
+        },
+        {
+          "args": "in all categories",
+          "function": "delete",
+          "result": "2",
+          "section": "delete"
+        },
+        {
+          "args": "deleted",
+          "function": "modification number",
+          "result": "21",
+          "section": "delete"
+        },
+        {
+          "args": "remove 1",
+          "function": "delete",
+          "result": "0",
+          "section": "delete"
+        },
+        {
+          "args": "removed",
+          "function": "modification number",
+          "result": "23",
+          "section": "delete"
+        },
+        {
+          "args": "removed, records",
+          "function": "delete",
+          "result": "4",
+          "section": "delete"
+        },
+        {
+          "args": "removed",
+          "function": "contents",
+          "result": "- . - a",
+          "section": "delete"
+        },
+        {
+          "args": "delete the database while open",
+          "function": "close",
+          "result": "517",
+          "section": "close"
+        },
+        {
+          "args": "close",
+          "function": "close",
+          "result": "0",
+          "section": "close"
+        },
+        {
+          "args": "delete the database",
+          "function": "close",
+          "result": "0",
+          "section": "close"
+        },
+        {
+          "args": "find it after",
+          "function": "close",
+          "result": "0",
+          "section": "close"
+        },
+        {
+          "args": "last error",
+          "function": "close",
+          "result": "519",
+          "section": "close"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

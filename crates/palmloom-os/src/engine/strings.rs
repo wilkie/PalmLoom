@@ -11,7 +11,7 @@ const LONGEST: u32 = 0x1_0000;
 
 impl Engine {
     /// The bytes of a string in the guest, less its terminator.
-    fn string(&self, at: u32) -> Result<Vec<u8>, Stop> {
+    pub(super) fn string(&self, at: u32) -> Result<Vec<u8>, Stop> {
         let mut text = Vec::new();
         for offset in 0..LONGEST {
             match self.byte(at + offset)? {

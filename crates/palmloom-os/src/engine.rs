@@ -16,6 +16,7 @@ use palmloom_pdb::{Database, Entries, FourCc};
 
 use crate::{collation, traps};
 
+mod datamgr;
 mod features;
 mod launched;
 mod memory;
@@ -89,7 +90,8 @@ pub struct Engine {
     pub machine: Machine,
     /// Where the next chunk is handed out from.
     next: u32,
-    heap: memory::Heap,
+    heaps: [memory::Heap; 2],
+    dm: datamgr::DataManager,
     /// The running program's resources: type, id, bytes.
     resources: Vec<(FourCc, u16, Vec<u8>)>,
     /// The program's database's header.
@@ -123,7 +125,8 @@ impl Engine {
             cpu: Cpu::default(),
             machine: Machine::new(RAM, (0..TRAPS + 2).map(|word| 0xA000 | word).collect()),
             next: FIRST_CHUNK,
-            heap: memory::Heap::default(),
+            heaps: memory::heaps(),
+            dm: datamgr::DataManager::default(),
             header: database.header.clone(),
             got: std::collections::BTreeMap::new(),
             display: 0,
@@ -254,6 +257,8 @@ impl Engine {
 
     /// Runs a routine of the system's: its arguments are at the top of the
     /// stack, and the processor is already where it returns to.
+    // A table, a line a trap: long as there are traps.
+    #[allow(clippy::too_many_lines)]
     fn answer(&mut self, selector: u16, from: u32) -> Answer {
         if selector == SYS_UNIMPLEMENTED {
             return fault(format!(
@@ -287,7 +292,31 @@ impl Engine {
             0xA03A => self.mem_num_cards(),
             0xA03E => self.mem_heap_dynamic(),
             0xA2D7 => self.mem_cmp(),
+            0xA041 => self.dm_create_database(),
+            0xA042 => self.dm_delete_database(),
+            0xA045 => self.dm_find_database(),
             0xA046 => self.dm_database_info(),
+            0xA049 => self.dm_open_database(),
+            0xA04A => self.dm_close_database(),
+            0xA04C => self.dm_open_database_info(),
+            0xA04E => self.dm_get_last_err(),
+            0xA04F => self.dm_num_records(),
+            0xA050 => self.dm_record_info(),
+            0xA051 => self.dm_set_record_info(),
+            0xA054 => self.dm_move_record(),
+            0xA055 => self.dm_new_record(),
+            0xA056 => self.dm_remove_record(),
+            0xA057 => self.dm_delete_record(),
+            0xA05B => self.dm_query_record(),
+            0xA05C => self.dm_get_record(),
+            0xA05D => self.dm_resize_record(),
+            0xA05E => self.dm_release_record(),
+            0xA071 => self.dm_num_records_in_category(),
+            0xA076 => self.dm_write(),
+            0xA077 => self.dm_str_copy(),
+            0xA079 => self.dm_write_check(),
+            0xA07B => self.dm_find_record_by_id(),
+            0xA07E => self.dm_set(),
             0xA060 => self.dm_get_1_resource(),
             0xA061 => self.dm_release_resource(),
             0xA0AC => self.sys_cur_app_database(),

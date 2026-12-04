@@ -1,0 +1,560 @@
+//! The Data Manager, for databases a program makes, as `datamgr` recorded
+//! it: records made, written, moved, resized, deleted and removed.
+//!
+//! A record's chunk is a chunk by handle in the storage heap (`memory`).
+//! What is not the reference's yet, and says so: the database is not in a
+//! storage heap's directory (no `LocalID` is an address), no date is kept,
+//! and nothing of a database outlives the run.
+
+// Every routine ends with an answer, though some cannot fail.
+#![allow(clippy::unnecessary_wraps)]
+
+use std::collections::BTreeMap;
+
+use super::memory::STORAGE_HEAP;
+use super::{Answer, Engine, Stop, fault};
+
+/// The Data Manager's errors [measured: case:datamgr].
+const ERR_DATABASE_OPEN: u32 = 0x0205;
+const ERR_CANT_FIND: u32 = 0x0207;
+const ERR_UNIQUE_ID_NOT_FOUND: u32 = 0x0218;
+const ERR_ALREADY_EXISTS: u32 = 0x0219;
+const ERR_INVALID_NAME: u32 = 0x021A;
+
+/// A database's header attributes while it is open.
+const OPEN: u16 = 0x8000;
+/// A record's attributes.
+const DELETE: u8 = 0x80;
+const DIRTY: u8 = 0x40;
+const BUSY: u8 = 0x20;
+const SECRET: u8 = 0x10;
+const CATEGORY: u8 = 0x0F;
+/// `dmModeShowSecret`.
+const SHOW_SECRET: u16 = 0x0010;
+/// `dmAllCategories`.
+const ALL_CATEGORIES: u16 = 0xFF;
+/// The longest name, its terminator counted.
+const NAME: usize = 32;
+/// Where a database's record IDs begin. On the reference the low twelve
+/// bits are 1 and the rest is the system's, and differs between the retail
+/// and the debug ROM [measured: case:datamgr#records/the first ID].
+const FIRST_ID: u32 = 0x0000_1001;
+
+#[derive(Debug, Clone)]
+struct Record {
+    attributes: u8,
+    unique: u32,
+    /// Its chunk's handle; none once it is deleted.
+    handle: Option<u32>,
+}
+
+#[derive(Debug, Clone)]
+struct Database {
+    id: u32,
+    name: Vec<u8>,
+    creator: u32,
+    kind: u32,
+    modification: u32,
+    records: Vec<Record>,
+    opens: u16,
+    next_id: u32,
+}
+
+/// The databases made, and those open.
+#[derive(Debug, Default)]
+pub(super) struct DataManager {
+    databases: Vec<Database>,
+    /// An open database's reference: its database's ID, and the mode.
+    open: BTreeMap<u32, (u32, u16)>,
+    made: u32,
+    last_error: u32,
+}
+
+impl Engine {
+    fn dm_error(&mut self, err: u32) -> Answer {
+        if err != 0 {
+            self.dm.last_error = err;
+        }
+        self.cpu.registers.d[0] = err;
+        Ok(())
+    }
+
+    fn database(&mut self, id: u32) -> Option<&mut Database> {
+        self.dm
+            .databases
+            .iter_mut()
+            .find(|database| database.id == id)
+    }
+
+    /// The database an open reference is of, and the mode it was opened in.
+    fn opened(&mut self, reference: u32) -> Result<(&mut Database, u16), Stop> {
+        let Some(&(id, mode)) = self.dm.open.get(&reference) else {
+            return fault(format!("{reference:08x} is no open database"));
+        };
+        let database = self.database(id).expect("an open database is there");
+        Ok((database, mode))
+    }
+
+    /// The database and index of a record asked of, which must be there:
+    /// past the end is a fatal error on the reference
+    /// [seen: "DataMgr.c, Line:6503, Index out of range"].
+    fn record(&mut self, reference: u32, index: u16) -> Result<(&mut Database, usize), Stop> {
+        let (database, _) = self.opened(reference)?;
+        let index = usize::from(index);
+        if index >= database.records.len() {
+            return fault(format!(
+                "record {index} of {}: Index out of range, fatal on the reference",
+                database.records.len()
+            ));
+        }
+        Ok((database, index))
+    }
+
+    // --- databases -------------------------------------------------------
+
+    /// `Err DmCreateDatabase(UInt16 cardNo, const Char *nameP, UInt32
+    /// creator, UInt32 type, Boolean resDB)`.
+    pub(super) fn dm_create_database(&mut self) -> Answer {
+        let name = self.string(self.arg32(2)?)?;
+        let (creator, kind) = (self.arg32(6)?, self.arg32(10)?);
+        if self.byte(self.cpu.registers.sp() + 14)? != 0 {
+            return fault("DmCreateDatabase of a resource database: not measured");
+        }
+        if name.len() >= NAME {
+            return self.dm_error(ERR_INVALID_NAME);
+        }
+        if self
+            .dm
+            .databases
+            .iter()
+            .any(|database| database.name == name)
+        {
+            return self.dm_error(ERR_ALREADY_EXISTS);
+        }
+        self.dm.made += 1;
+        let id = self.dm.made * 2;
+        let database = Database {
+            id,
+            name,
+            creator,
+            kind,
+            modification: 0,
+            records: Vec::new(),
+            opens: 0,
+            next_id: FIRST_ID,
+        };
+        self.dm.databases.push(database);
+        self.dm_error(0)
+    }
+
+    /// `LocalID DmFindDatabase(UInt16 cardNo, const Char *nameP)`: nought,
+    /// and the last error `dmErrCantFind`, where there is none.
+    pub(super) fn dm_find_database(&mut self) -> Answer {
+        let name = self.string(self.arg32(2)?)?;
+        let found = self
+            .dm
+            .databases
+            .iter()
+            .find(|database| database.name == name)
+            .map(|database| database.id);
+        if found.is_none() {
+            self.dm.last_error = ERR_CANT_FIND;
+        }
+        self.cpu.registers.d[0] = found.unwrap_or(0);
+        Ok(())
+    }
+
+    /// `Err DmDeleteDatabase(UInt16 cardNo, LocalID dbID)`: not while it is
+    /// open.
+    pub(super) fn dm_delete_database(&mut self) -> Answer {
+        let id = self.arg32(2)?;
+        let Some(index) = self
+            .dm
+            .databases
+            .iter()
+            .position(|database| database.id == id)
+        else {
+            return self.dm_error(ERR_CANT_FIND);
+        };
+        if self.dm.databases[index].opens > 0 {
+            return self.dm_error(ERR_DATABASE_OPEN);
+        }
+        let database = self.dm.databases.remove(index);
+        for handle in database.records.iter().filter_map(|record| record.handle) {
+            self.free_handle(handle)?;
+        }
+        self.dm_error(0)
+    }
+
+    /// `DmOpenRef DmOpenDatabase(UInt16 cardNo, LocalID dbID, UInt16
+    /// mode)`.
+    pub(super) fn dm_open_database(&mut self) -> Answer {
+        let (id, mode) = (self.arg32(2)?, self.arg16(6)?);
+        let Some(database) = self.database(id) else {
+            return fault(format!(
+                "DmOpenDatabase of {id:08x}: no such database, and not measured"
+            ));
+        };
+        database.opens += 1;
+        let reference = self.chunk(8)?;
+        self.dm.open.insert(reference, (id, mode));
+        self.cpu.registers.a[0] = reference;
+        Ok(())
+    }
+
+    /// `Err DmCloseDatabase(DmOpenRef dbP)`.
+    pub(super) fn dm_close_database(&mut self) -> Answer {
+        let reference = self.arg32(0)?;
+        self.opened(reference)?.0.opens -= 1;
+        self.dm.open.remove(&reference);
+        self.dm_error(0)
+    }
+
+    /// `Err DmOpenDatabaseInfo(DmOpenRef dbP, LocalID *dbIDP, UInt16
+    /// *openCountP, UInt16 *modeP, UInt16 *cardNoP, Boolean *resDBP)`.
+    pub(super) fn dm_open_database_info(&mut self) -> Answer {
+        let reference = self.arg32(0)?;
+        let (database, mode) = self.opened(reference)?;
+        let (id, opens) = (database.id, database.opens);
+        self.out32(self.arg32(4)?, id)?;
+        self.out16(self.arg32(8)?, opens)?;
+        self.out16(self.arg32(12)?, mode)?;
+        self.out16(self.arg32(16)?, 0)?;
+        let resource = self.arg32(20)?;
+        if resource != 0 {
+            self.write(resource, &[0])?;
+        }
+        self.dm_error(0)
+    }
+
+    /// `DmDatabaseInfo` of a database the program made: its header, open
+    /// while it is, version nought, made and changed at the same moment
+    /// (here, nought), never backed up, no app info
+    /// [measured: case:datamgr#open/header].
+    pub(super) fn made_database_info(&mut self, id: u32) -> Answer {
+        let Some(database) = self.database(id).cloned() else {
+            return fault(format!("DmDatabaseInfo of {id:08x}: no such database"));
+        };
+        let name = self.arg32(6)?;
+        if name != 0 {
+            self.write(name, &database.name)?;
+            self.write(name + database.name.len() as u32, &[0])?;
+        }
+        let attributes = if database.opens > 0 { OPEN } else { 0 };
+        self.out16(self.arg32(10)?, attributes)?;
+        self.out16(self.arg32(14)?, 0)?;
+        let longs = [
+            0,
+            0,
+            0,
+            database.modification,
+            0,
+            0,
+            database.kind,
+            database.creator,
+        ];
+        for (index, long) in longs.into_iter().enumerate() {
+            self.out32(self.arg32(18 + index as u32 * 4)?, long)?;
+        }
+        self.dm_error(0)
+    }
+
+    /// `Err DmGetLastErr(void)`.
+    pub(super) fn dm_get_last_err(&mut self) -> Answer {
+        self.cpu.registers.d[0] = self.dm.last_error;
+        Ok(())
+    }
+
+    // --- records ---------------------------------------------------------
+
+    /// `UInt16 DmNumRecords(DmOpenRef dbP)`: deleted records counted.
+    pub(super) fn dm_num_records(&mut self) -> Answer {
+        let count = self.opened(self.arg32(0)?)?.0.records.len();
+        self.cpu.registers.d[0] = count as u32;
+        Ok(())
+    }
+
+    /// `UInt16 DmNumRecordsInCategory(DmOpenRef dbP, UInt16 category)`:
+    /// neither a deleted record nor, unless the database was opened to
+    /// show them, a secret one [measured: case:datamgr#category,
+    /// case:datamgr#delete/in all categories].
+    pub(super) fn dm_num_records_in_category(&mut self) -> Answer {
+        let category = self.arg16(4)?;
+        let (database, mode) = self.opened(self.arg32(0)?)?;
+        let shown = |record: &&Record| {
+            record.attributes & DELETE == 0
+                && (mode & SHOW_SECRET != 0 || record.attributes & SECRET == 0)
+                && (category == ALL_CATEGORIES
+                    || u16::from(record.attributes & CATEGORY) == category)
+        };
+        let count = database.records.iter().filter(shown).count();
+        self.cpu.registers.d[0] = count as u32;
+        Ok(())
+    }
+
+    /// `MemHandle DmNewRecord(DmOpenRef dbP, UInt16 *atP, UInt32 size)`:
+    /// at the index asked, or at the end where that is past it; busy and
+    /// dirty, with the next ID. The modification number goes up by two
+    /// [measured: case:datamgr#records, case:datamgr#modification number].
+    pub(super) fn dm_new_record(&mut self) -> Answer {
+        let (reference, at, size) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+        let asked = usize::from(self.read16(at)?);
+        let Some(handle) = self.new_handle(STORAGE_HEAP, size)? else {
+            return fault("DmNewRecord with no room: not measured");
+        };
+        let (database, _) = self.opened(reference)?;
+        let index = asked.min(database.records.len());
+        let record = Record {
+            attributes: BUSY | DIRTY,
+            unique: database.next_id,
+            handle: Some(handle),
+        };
+        database.next_id += 1;
+        database.records.insert(index, record);
+        database.modification += 2;
+        self.write16(at, index as u16)?;
+        self.cpu.registers.a[0] = handle;
+        Ok(())
+    }
+
+    /// `Err DmReleaseRecord(DmOpenRef dbP, UInt16 index, Boolean dirty)`:
+    /// not busy; dirty, and the modification number up by one, if asked.
+    /// Released clean, a record made dirty stays dirty.
+    pub(super) fn dm_release_record(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let dirty = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let (database, index) = self.record(reference, index)?;
+        let record = &mut database.records[index];
+        record.attributes &= !BUSY;
+        if dirty {
+            record.attributes |= DIRTY;
+            database.modification += 1;
+        }
+        self.dm_error(0)
+    }
+
+    /// `MemHandle DmQueryRecord(DmOpenRef dbP, UInt16 index)`: nil for a
+    /// record marked deleted, its chunk gone or not
+    /// [measured: case:datamgr#contents/removed]. (One busy and marked
+    /// deleted was measured; one busy and not, not.)
+    pub(super) fn dm_query_record(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let (database, index) = self.record(reference, index)?;
+        let record = &database.records[index];
+        let handle = if record.attributes & DELETE == 0 {
+            record.handle
+        } else {
+            None
+        };
+        self.cpu.registers.a[0] = handle.unwrap_or(0);
+        Ok(())
+    }
+
+    /// `MemHandle DmGetRecord(DmOpenRef dbP, UInt16 index)`: busy.
+    pub(super) fn dm_get_record(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let (database, index) = self.record(reference, index)?;
+        let record = &mut database.records[index];
+        if record.attributes & BUSY != 0 {
+            return fault("DmGetRecord of a busy record: not measured");
+        }
+        record.attributes |= BUSY;
+        let handle = record.handle;
+        self.cpu.registers.a[0] = handle.unwrap_or(0);
+        Ok(())
+    }
+
+    /// `Err DmRecordInfo(DmOpenRef dbP, UInt16 index, UInt16 *attrP,
+    /// UInt32 *uniqueIDP, LocalID *chunkIDP)`. The chunk's ID is no
+    /// `LocalID` here, and only told from nought.
+    pub(super) fn dm_record_info(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let (database, index) = self.record(reference, index)?;
+        let record = database.records[index].clone();
+        self.out16(self.arg32(6)?, u16::from(record.attributes))?;
+        self.out32(self.arg32(10)?, record.unique)?;
+        self.out32(self.arg32(14)?, record.handle.unwrap_or(0))?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmSetRecordInfo(DmOpenRef dbP, UInt16 index, UInt16 *attrP,
+    /// UInt32 *uniqueIDP)`: the attributes are as given, all of them --
+    /// dirty is not kept, and busy is taken [measured: case:datamgr#info/
+    /// busy and delete asked]. The modification number up by one.
+    pub(super) fn dm_set_record_info(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let (attributes, unique) = (self.arg32(6)?, self.arg32(10)?);
+        let attributes = if attributes == 0 {
+            None
+        } else {
+            Some(self.read16(attributes)? as u8)
+        };
+        let unique = if unique == 0 {
+            None
+        } else {
+            Some(self.read32(unique)?)
+        };
+        let (database, index) = self.record(reference, index)?;
+        let record = &mut database.records[index];
+        if let Some(attributes) = attributes {
+            record.attributes = attributes;
+        }
+        if let Some(unique) = unique {
+            record.unique = unique;
+        }
+        database.modification += 1;
+        self.dm_error(0)
+    }
+
+    /// `Err DmFindRecordByID(DmOpenRef dbP, UInt32 uniqueID, UInt16
+    /// *indexP)`: the index is left where there is none.
+    pub(super) fn dm_find_record_by_id(&mut self) -> Answer {
+        let (reference, unique, out) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+        let (database, _) = self.opened(reference)?;
+        match database
+            .records
+            .iter()
+            .position(|record| record.unique == unique)
+        {
+            Some(index) => {
+                self.write16(out, index as u16)?;
+                self.dm_error(0)
+            }
+            None => self.dm_error(ERR_UNIQUE_ID_NOT_FOUND),
+        }
+    }
+
+    /// `Err DmMoveRecord(DmOpenRef dbP, UInt16 from, UInt16 to)`: to before
+    /// the record that was at `to`, or the end; the modification number up
+    /// by one, a move to where it is too [measured: case:datamgr#move].
+    pub(super) fn dm_move_record(&mut self) -> Answer {
+        let (reference, from, to) = (self.arg32(0)?, self.arg16(4)?, usize::from(self.arg16(6)?));
+        let (database, from) = self.record(reference, from)?;
+        if to > database.records.len() {
+            return fault("DmMoveRecord past the end: not measured");
+        }
+        let record = database.records.remove(from);
+        database
+            .records
+            .insert(if to > from { to - 1 } else { to }, record);
+        database.modification += 1;
+        self.dm_error(0)
+    }
+
+    /// `MemHandle DmResizeRecord(DmOpenRef dbP, UInt16 index, UInt32
+    /// newSize)`: the same handle [measured: case:datamgr#resize].
+    pub(super) fn dm_resize_record(&mut self) -> Answer {
+        let (reference, index, size) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
+        let (database, index) = self.record(reference, index)?;
+        database.modification += 1;
+        let Some(handle) = database.records[index].handle else {
+            return fault("DmResizeRecord of a deleted record: not measured");
+        };
+        if self.resize_handle(handle, size)? != 0 {
+            return fault("DmResizeRecord that cannot: not measured");
+        }
+        self.cpu.registers.a[0] = handle;
+        Ok(())
+    }
+
+    /// `Err DmDeleteRecord(DmOpenRef dbP, UInt16 index)`: the chunk gone,
+    /// the record kept, marked deleted and dirty.
+    pub(super) fn dm_delete_record(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let (database, index) = self.record(reference, index)?;
+        let record = &mut database.records[index];
+        record.attributes = (record.attributes | DELETE | DIRTY) & !BUSY;
+        let handle = record.handle.take();
+        database.modification += 1;
+        if let Some(handle) = handle {
+            self.free_handle(handle)?;
+        }
+        self.dm_error(0)
+    }
+
+    /// `Err DmRemoveRecord(DmOpenRef dbP, UInt16 index)`: the record gone;
+    /// the modification number up by two.
+    pub(super) fn dm_remove_record(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        let (database, index) = self.record(reference, index)?;
+        let record = database.records.remove(index);
+        database.modification += 2;
+        if let Some(handle) = record.handle {
+            self.free_handle(handle)?;
+        }
+        self.dm_error(0)
+    }
+
+    // --- writing ---------------------------------------------------------
+
+    /// Where a write into a record would go: the record's pointer, which
+    /// must be a record's, and the bytes inside it. Outside it is a fatal
+    /// error on the reference [seen: "DataMgr.c, Line:5206, `DmWriteCheck`
+    /// failed"].
+    fn record_target(&self, pointer: u32, offset: u32, count: u32) -> Result<u32, Stop> {
+        let inside = self
+            .dm
+            .databases
+            .iter()
+            .flat_map(|database| &database.records)
+            .find_map(|record| {
+                let (at, size) = self.handle_chunk(record.handle?).ok()?;
+                (at == pointer).then_some(size)
+            });
+        match inside {
+            Some(size) if offset.checked_add(count).is_some_and(|end| end <= size) => {
+                Ok(pointer + offset)
+            }
+            Some(_) => {
+                fault("a write past a record's end: DmWriteCheck failed, fatal on the reference")
+            }
+            None => fault(format!("a write into {pointer:08x}, which is no record")),
+        }
+    }
+
+    /// `Err DmWrite(void *recordP, UInt32 offset, const void *srcP, UInt32
+    /// bytes)`.
+    pub(super) fn dm_write(&mut self) -> Answer {
+        let (pointer, offset, from, count) = (
+            self.arg32(0)?,
+            self.arg32(4)?,
+            self.arg32(8)?,
+            self.arg32(12)?,
+        );
+        let to = self.record_target(pointer, offset, count)?;
+        let mut bytes = Vec::with_capacity(count as usize);
+        for index in 0..count {
+            bytes.push(self.byte(from + index)?);
+        }
+        self.write(to, &bytes)?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmStrCopy(void *recordP, UInt32 offset, const Char *srcP)`: the
+    /// terminator too.
+    pub(super) fn dm_str_copy(&mut self) -> Answer {
+        let (pointer, offset) = (self.arg32(0)?, self.arg32(4)?);
+        let mut text = self.string(self.arg32(8)?)?;
+        text.push(0);
+        let to = self.record_target(pointer, offset, text.len() as u32)?;
+        self.write(to, &text)?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmSet(void *recordP, UInt32 offset, UInt32 bytes, UInt8
+    /// value)`.
+    pub(super) fn dm_set(&mut self) -> Answer {
+        let (pointer, offset, count) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+        let value = self.byte(self.cpu.registers.sp() + 12)?;
+        let to = self.record_target(pointer, offset, count)?;
+        self.write(to, &vec![value; count as usize])?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmWriteCheck(void *recordP, UInt32 offset, UInt32 bytes)`.
+    pub(super) fn dm_write_check(&mut self) -> Answer {
+        let (pointer, offset, count) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+        self.record_target(pointer, offset, count)?;
+        self.dm_error(0)
+    }
+}

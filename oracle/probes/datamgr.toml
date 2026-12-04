@@ -1,0 +1,2 @@
+about = "The Data Manager, on a database the probe makes"
+configurations = ["iii-30", "iii-30-debug"]
