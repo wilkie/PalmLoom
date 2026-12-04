@@ -1,0 +1,2 @@
+about = "Windows, copies, scrolling, saved bits and bitmaps"
+configurations = ["iii-30", "iii-30-debug"]

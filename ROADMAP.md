@@ -93,10 +93,11 @@ reference and on PalmLoom is the same file, but for its dates.
 lines, patterns, copies and their modes, the fonts' metrics and glyphs, word
 wrap.
 
-Begun: `draw` and `corners` replay, at one bit, on the display: lines,
-rectangles and their rounded corners, frames, shadows, patterns and the
-clip, every picture read back from the display's own bits. Not yet: copies
-and bitmaps, windows off the screen, text, two bits.
+Begun: `draw`, `corners` and `copy` replay, at one bit: lines, rectangles
+and their rounded corners, frames, shadows, patterns and the clip; windows
+on and off the screen, copies in every mode, scrolling, saved bits and
+bitmaps, every picture read back from the display's own bits. Not yet:
+text, two bits.
 
 ## Phase 5 -- forms and events
 

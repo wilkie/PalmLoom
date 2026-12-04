@@ -1,0 +1,2740 @@
+{
+  "case": "copy",
+  "caseHash": "sha256:aff399a3b3871cfaf42fc7049124df67914167d449de420ae011e644887d70a3",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "error",
+          "function": "offscreen",
+          "result": "0",
+          "section": "offscreen"
+        },
+        {
+          "args": "made",
+          "function": "offscreen",
+          "result": "1",
+          "section": "offscreen"
+        },
+        {
+          "args": "width",
+          "function": "offscreen",
+          "result": "20",
+          "section": "offscreen"
+        },
+        {
+          "args": "height",
+          "function": "offscreen",
+          "result": "16",
+          "section": "offscreen"
+        },
+        {
+          "args": "its bits are the display's",
+          "function": "offscreen",
+          "result": "0",
+          "section": "offscreen"
+        },
+        {
+          "args": "flags",
+          "function": "offscreen",
+          "result": "16384",
+          "section": "offscreen"
+        },
+        {
+          "args": "bounds",
+          "function": "offscreen",
+          "result": "0 0 20 16",
+          "section": "offscreen"
+        },
+        {
+          "args": "clipping bounds",
+          "function": "offscreen",
+          "result": "0 0 19 15",
+          "section": "offscreen"
+        },
+        {
+          "args": "frame",
+          "function": "offscreen",
+          "result": "0",
+          "section": "offscreen"
+        },
+        {
+          "args": "the draw window was the display's",
+          "function": "offscreen",
+          "result": "1",
+          "section": "offscreen"
+        },
+        {
+          "args": "the draw window",
+          "function": "offscreen",
+          "result": "1",
+          "section": "offscreen"
+        },
+        {
+          "args": "its clip",
+          "function": "offscreen",
+          "result": "0 0 20 16",
+          "section": "offscreen"
+        },
+        {
+          "args": "its extent",
+          "function": "offscreen",
+          "result": "20 16",
+          "section": "offscreen"
+        },
+        {
+          "args": "nothing on the display",
+          "function": "rows set",
+          "result": "0",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 010",
+          "function": "screen",
+          "result": "0020002000800000020002000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 011",
+          "function": "screen",
+          "result": "0010002000400000010002000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 012",
+          "function": "screen",
+          "result": "0008002000200000008002000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 013",
+          "function": "screen",
+          "result": "0004002000100000004002000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 014",
+          "function": "screen",
+          "result": "0002002000080000002002000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 015",
+          "function": "screen",
+          "result": "0001002000E40000001002000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 016",
+          "function": "screen",
+          "result": "0000802000E20000000802000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 017",
+          "function": "screen",
+          "result": "0000402000E10000000402000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 018",
+          "function": "screen",
+          "result": "0000202000E08000000202000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 019",
+          "function": "screen",
+          "result": "000F902000E0400000F902000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 020",
+          "function": "screen",
+          "result": "000F88200000000000F882000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 021",
+          "function": "screen",
+          "result": "000F84200000000000F842000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 022",
+          "function": "screen",
+          "result": "000F82200000000000F822000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 023",
+          "function": "screen",
+          "result": "000F81200000000000F812000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 024",
+          "function": "screen",
+          "result": "000000A00000000000000A000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 025",
+          "function": "screen",
+          "result": "00000FFC000000000000FFC00000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 040",
+          "function": "screen",
+          "result": "0010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 041",
+          "function": "screen",
+          "result": "0010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 042",
+          "function": "screen",
+          "result": "0010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 043",
+          "function": "screen",
+          "result": "0010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 044",
+          "function": "screen",
+          "result": "0010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 045",
+          "function": "screen",
+          "result": "8010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 046",
+          "function": "screen",
+          "result": "4010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 047",
+          "function": "screen",
+          "result": "2010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 048",
+          "function": "screen",
+          "result": "1010000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 049",
+          "function": "screen",
+          "result": "C810000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 050",
+          "function": "screen",
+          "result": "C410000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 051",
+          "function": "screen",
+          "result": "C210000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 052",
+          "function": "screen",
+          "result": "C110000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 053",
+          "function": "screen",
+          "result": "C090000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 054",
+          "function": "screen",
+          "result": "0050000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 055",
+          "function": "screen",
+          "result": "07FE000000000000000000000000000000000000",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 150",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000200",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 151",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000100",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 152",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000080",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 153",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000040",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 154",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000020",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 155",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000010",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 156",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000008",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 157",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000004",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 158",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000002",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies 159",
+          "function": "screen",
+          "result": "00000000000000000000000000000000000000F9",
+          "section": "offscreen"
+        },
+        {
+          "args": "copies",
+          "function": "rows set",
+          "result": "42",
+          "section": "offscreen"
+        },
+        {
+          "args": "modes 010",
+          "function": "screen",
+          "result": "0800002ABFC02AFF00ABFC0AAFF01FFFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 011",
+          "function": "screen",
+          "result": "0400002ABFC0AAFF03ABFC0EAFF02FFFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 012",
+          "function": "screen",
+          "result": "0200002ABFC08AFF022BFC0AAFF037FFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 013",
+          "function": "screen",
+          "result": "0100002ABFC0AAFF02EBFC0BAFF03BFFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 014",
+          "function": "screen",
+          "result": "0080002ABFC0A2FF028BFC0AAFF03DFFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 015",
+          "function": "screen",
+          "result": "0040002ABFC0AAFF02BBFC0AEFF03EFFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 016",
+          "function": "screen",
+          "result": "0020002ABFC0A8FF02A3FC0AAFF03F7FC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 017",
+          "function": "screen",
+          "result": "0010002ABFC0AAFF02AFFC0ABFF03FBFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 018",
+          "function": "screen",
+          "result": "0008002ABFC0AA7F02A9FC0AAFF03FDFC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 019",
+          "function": "screen",
+          "result": "03E4002ABFC080BF0252FC0BEFF0306FC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 020",
+          "function": "screen",
+          "result": "03E2002ABFC080DF02537C0BEFF03077C0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 021",
+          "function": "screen",
+          "result": "03E1002ABFC080EF0253BC0BEFF0307BC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 022",
+          "function": "screen",
+          "result": "03E0802ABFC080F70253DC0BEFF0307DC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 023",
+          "function": "screen",
+          "result": "03E0402ABFC080FB0253EC0BEFF0307EC0AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 024",
+          "function": "screen",
+          "result": "0000202ABFC0AAFD02ABF40AAFF03FFF40AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes 025",
+          "function": "screen",
+          "result": "0003F02ABFC0AAC002AB000AAFF03FF000AAFF00",
+          "section": "modes"
+        },
+        {
+          "args": "modes",
+          "function": "rows set",
+          "result": "16",
+          "section": "modes"
+        },
+        {
+          "args": "its clip after swap",
+          "function": "offscreen",
+          "result": "0 0 20 16",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 010",
+          "function": "screen",
+          "result": "0020002000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 011",
+          "function": "screen",
+          "result": "0010002000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 012",
+          "function": "screen",
+          "result": "0008002000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 013",
+          "function": "screen",
+          "result": "0004002000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 014",
+          "function": "screen",
+          "result": "0002002000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 015",
+          "function": "screen",
+          "result": "0001002000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 016",
+          "function": "screen",
+          "result": "0000802000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 017",
+          "function": "screen",
+          "result": "0000402000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 018",
+          "function": "screen",
+          "result": "0000202000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 019",
+          "function": "screen",
+          "result": "000F902000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 020",
+          "function": "screen",
+          "result": "000F882000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 021",
+          "function": "screen",
+          "result": "000F842000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 022",
+          "function": "screen",
+          "result": "000F822000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 023",
+          "function": "screen",
+          "result": "000F812000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 024",
+          "function": "screen",
+          "result": "000000A000000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap 025",
+          "function": "screen",
+          "result": "00000FFC00000000000000000000000000000000",
+          "section": "modes"
+        },
+        {
+          "args": "the source after swap",
+          "function": "rows set",
+          "result": "16",
+          "section": "modes"
+        },
+        {
+          "args": "error",
+          "function": "window",
+          "result": "0",
+          "section": "window"
+        },
+        {
+          "args": "width",
+          "function": "window",
+          "result": "160",
+          "section": "window"
+        },
+        {
+          "args": "height",
+          "function": "window",
+          "result": "160",
+          "section": "window"
+        },
+        {
+          "args": "its bits are the display's",
+          "function": "window",
+          "result": "1",
+          "section": "window"
+        },
+        {
+          "args": "flags",
+          "function": "window",
+          "result": "0",
+          "section": "window"
+        },
+        {
+          "args": "bounds",
+          "function": "window",
+          "result": "20 30 60 40",
+          "section": "window"
+        },
+        {
+          "args": "clipping bounds",
+          "function": "window",
+          "result": "0 0 59 39",
+          "section": "window"
+        },
+        {
+          "args": "frame",
+          "function": "window",
+          "result": "1",
+          "section": "window"
+        },
+        {
+          "args": "made",
+          "function": "rows set",
+          "result": "0",
+          "section": "window"
+        },
+        {
+          "args": "framed 029",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 030",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 031",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 032",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 033",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 034",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 035",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 036",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 037",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 038",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 039",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 040",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 041",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 042",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 043",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 044",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 045",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 046",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 047",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 048",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 049",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 050",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 051",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 052",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 053",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 054",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 055",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 056",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 057",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 058",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 059",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 060",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 061",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 062",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 063",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 064",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 065",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 066",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 067",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 068",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 069",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed 070",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "framed",
+          "function": "rows set",
+          "result": "42",
+          "section": "window"
+        },
+        {
+          "args": "its clip",
+          "function": "window",
+          "result": "0 0 60 40",
+          "section": "window"
+        },
+        {
+          "args": "WinGetWindowBounds",
+          "function": "window",
+          "result": "20 30 60 40",
+          "section": "window"
+        },
+        {
+          "args": "WinGetWindowFrameRect",
+          "function": "window",
+          "result": "19 29 62 42",
+          "section": "window"
+        },
+        {
+          "args": "its extent",
+          "function": "window",
+          "result": "60 40",
+          "section": "window"
+        },
+        {
+          "args": "5 7 to the display",
+          "function": "window",
+          "result": "25 37",
+          "section": "window"
+        },
+        {
+          "args": "5 7 from the display",
+          "function": "window",
+          "result": "-15 -23",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 029",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 030",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 031",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 032",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 033",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 034",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 035",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 036",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 037",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 038",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 039",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 040",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 041",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 042",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 043",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 044",
+          "function": "screen",
+          "result": "0000107FE0000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 045",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 046",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 047",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 048",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 049",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 050",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 051",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 052",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 053",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 054",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 055",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 056",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 057",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 058",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 059",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 060",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 061",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 062",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 063",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 064",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 065",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 066",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 067",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 068",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 069",
+          "function": "screen",
+          "result": "000010000000000003FF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in 070",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "drawn in",
+          "function": "rows set",
+          "result": "42",
+          "section": "window"
+        },
+        {
+          "args": "its clip set",
+          "function": "window",
+          "result": "10 10 20 20",
+          "section": "window"
+        },
+        {
+          "args": "its clip reset",
+          "function": "window",
+          "result": "0 0 60 40",
+          "section": "window"
+        },
+        {
+          "args": "erased 029",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 030",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 031",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 032",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 033",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 034",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 035",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 036",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 037",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 038",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 039",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 040",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 041",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 042",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 043",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 044",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 045",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 046",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 047",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 048",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 049",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 050",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 051",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 052",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 053",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 054",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 055",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 056",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 057",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 058",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 059",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 060",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 061",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 062",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 063",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 064",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 065",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 066",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 067",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 068",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 069",
+          "function": "screen",
+          "result": "0000100000000000000080000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased 070",
+          "function": "screen",
+          "result": "00001FFFFFFFFFFFFFFF80000000000000000000",
+          "section": "window"
+        },
+        {
+          "args": "erased",
+          "function": "rows set",
+          "result": "42",
+          "section": "window"
+        },
+        {
+          "args": "the draw window after",
+          "function": "window",
+          "result": "1",
+          "section": "window"
+        },
+        {
+          "args": "deleted",
+          "function": "rows set",
+          "result": "0",
+          "section": "window"
+        },
+        {
+          "args": "up",
+          "function": "vacated",
+          "result": "20 44 40 6",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 019",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 020",
+          "function": "screen",
+          "result": "0000100800000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 021",
+          "function": "screen",
+          "result": "0000100600000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 022",
+          "function": "screen",
+          "result": "0000100100000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 023",
+          "function": "screen",
+          "result": "0000100080000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 024",
+          "function": "screen",
+          "result": "0000100060000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 025",
+          "function": "screen",
+          "result": "0000100010000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 026",
+          "function": "screen",
+          "result": "0000100008000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 027",
+          "function": "screen",
+          "result": "0000100006000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 028",
+          "function": "screen",
+          "result": "0000100001000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 029",
+          "function": "screen",
+          "result": "0000100000800008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 030",
+          "function": "screen",
+          "result": "0000100000600008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 031",
+          "function": "screen",
+          "result": "0000100000100008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 032",
+          "function": "screen",
+          "result": "0000100000080008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 033",
+          "function": "screen",
+          "result": "0000100000060008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 034",
+          "function": "screen",
+          "result": "0000100000010008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 035",
+          "function": "screen",
+          "result": "0000100000008008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 036",
+          "function": "screen",
+          "result": "0000100000006008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 037",
+          "function": "screen",
+          "result": "0000100000001008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 038",
+          "function": "screen",
+          "result": "0000100000000808000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 039",
+          "function": "screen",
+          "result": "0000100000000608000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 040",
+          "function": "screen",
+          "result": "0000100000000108000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 041",
+          "function": "screen",
+          "result": "0000100000000088000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 042",
+          "function": "screen",
+          "result": "0000100000000068000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 043",
+          "function": "screen",
+          "result": "0000100000000018000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 044",
+          "function": "screen",
+          "result": "0000100000000808000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 045",
+          "function": "screen",
+          "result": "0000100000000608000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 046",
+          "function": "screen",
+          "result": "0000100000000108000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 047",
+          "function": "screen",
+          "result": "0000100000000088000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 048",
+          "function": "screen",
+          "result": "0000100000000068000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 049",
+          "function": "screen",
+          "result": "0000100000000018000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up 050",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled up",
+          "function": "rows set",
+          "result": "32",
+          "section": "scroll"
+        },
+        {
+          "args": "down",
+          "function": "vacated",
+          "result": "20 20 40 6",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 019",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 020",
+          "function": "screen",
+          "result": "0000180000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 021",
+          "function": "screen",
+          "result": "0000160000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 022",
+          "function": "screen",
+          "result": "0000110000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 023",
+          "function": "screen",
+          "result": "0000108000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 024",
+          "function": "screen",
+          "result": "0000106000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 025",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 026",
+          "function": "screen",
+          "result": "0000180000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 027",
+          "function": "screen",
+          "result": "0000160000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 028",
+          "function": "screen",
+          "result": "0000110000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 029",
+          "function": "screen",
+          "result": "0000108000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 030",
+          "function": "screen",
+          "result": "0000106000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 031",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 032",
+          "function": "screen",
+          "result": "0000100800000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 033",
+          "function": "screen",
+          "result": "0000100600000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 034",
+          "function": "screen",
+          "result": "0000100100000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 035",
+          "function": "screen",
+          "result": "0000100080000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 036",
+          "function": "screen",
+          "result": "0000100060000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 037",
+          "function": "screen",
+          "result": "0000100010000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 038",
+          "function": "screen",
+          "result": "0000100008000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 039",
+          "function": "screen",
+          "result": "0000100006000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 040",
+          "function": "screen",
+          "result": "0000100001000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 041",
+          "function": "screen",
+          "result": "0000100000800008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 042",
+          "function": "screen",
+          "result": "0000100000600008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 043",
+          "function": "screen",
+          "result": "0000100000100008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 044",
+          "function": "screen",
+          "result": "0000100000080008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 045",
+          "function": "screen",
+          "result": "0000100000060008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 046",
+          "function": "screen",
+          "result": "0000100000010008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 047",
+          "function": "screen",
+          "result": "0000100000008008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 048",
+          "function": "screen",
+          "result": "0000100000006008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 049",
+          "function": "screen",
+          "result": "0000100000001008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down 050",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down",
+          "function": "rows set",
+          "result": "32",
+          "section": "scroll"
+        },
+        {
+          "args": "left",
+          "function": "vacated",
+          "result": "54 20 6 30",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 019",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 020",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 021",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 022",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 023",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 024",
+          "function": "screen",
+          "result": "0000180000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 025",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 026",
+          "function": "screen",
+          "result": "0000120000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 027",
+          "function": "screen",
+          "result": "0000118000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 028",
+          "function": "screen",
+          "result": "0000104000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 029",
+          "function": "screen",
+          "result": "0000102000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 030",
+          "function": "screen",
+          "result": "0000101800000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 031",
+          "function": "screen",
+          "result": "0000100400000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 032",
+          "function": "screen",
+          "result": "0000100200000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 033",
+          "function": "screen",
+          "result": "0000100180000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 034",
+          "function": "screen",
+          "result": "0000100040000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 035",
+          "function": "screen",
+          "result": "0000100020000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 036",
+          "function": "screen",
+          "result": "0000100018000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 037",
+          "function": "screen",
+          "result": "0000100004000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 038",
+          "function": "screen",
+          "result": "0000100002000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 039",
+          "function": "screen",
+          "result": "0000100001800008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 040",
+          "function": "screen",
+          "result": "0000100000400008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 041",
+          "function": "screen",
+          "result": "0000100000200008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 042",
+          "function": "screen",
+          "result": "0000100000180008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 043",
+          "function": "screen",
+          "result": "0000100000040008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 044",
+          "function": "screen",
+          "result": "0000100000020008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 045",
+          "function": "screen",
+          "result": "0000100000018208000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 046",
+          "function": "screen",
+          "result": "0000100000004108000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 047",
+          "function": "screen",
+          "result": "0000100000002088000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 048",
+          "function": "screen",
+          "result": "0000100000001868000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 049",
+          "function": "screen",
+          "result": "0000100000000418000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left 050",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled left",
+          "function": "rows set",
+          "result": "32",
+          "section": "scroll"
+        },
+        {
+          "args": "right",
+          "function": "vacated",
+          "result": "20 20 6 30",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 019",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 020",
+          "function": "screen",
+          "result": "0000182000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 021",
+          "function": "screen",
+          "result": "0000161800000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 022",
+          "function": "screen",
+          "result": "0000110400000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 023",
+          "function": "screen",
+          "result": "0000108200000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 024",
+          "function": "screen",
+          "result": "0000104180000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 025",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 026",
+          "function": "screen",
+          "result": "0000100020000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 027",
+          "function": "screen",
+          "result": "0000100018000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 028",
+          "function": "screen",
+          "result": "0000100004000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 029",
+          "function": "screen",
+          "result": "0000100002000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 030",
+          "function": "screen",
+          "result": "0000100001800008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 031",
+          "function": "screen",
+          "result": "0000100000400008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 032",
+          "function": "screen",
+          "result": "0000100000200008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 033",
+          "function": "screen",
+          "result": "0000100000180008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 034",
+          "function": "screen",
+          "result": "0000100000040008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 035",
+          "function": "screen",
+          "result": "0000100000020008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 036",
+          "function": "screen",
+          "result": "0000100000018008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 037",
+          "function": "screen",
+          "result": "0000100000004008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 038",
+          "function": "screen",
+          "result": "0000100000002008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 039",
+          "function": "screen",
+          "result": "0000100000001808000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 040",
+          "function": "screen",
+          "result": "0000100000000408000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 041",
+          "function": "screen",
+          "result": "0000100000000208000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 042",
+          "function": "screen",
+          "result": "0000100000000188000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 043",
+          "function": "screen",
+          "result": "0000100000000048000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 044",
+          "function": "screen",
+          "result": "0000100000000028000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 045",
+          "function": "screen",
+          "result": "0000100000000018000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 046",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 047",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 048",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 049",
+          "function": "screen",
+          "result": "0000100000000008000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right 050",
+          "function": "screen",
+          "result": "00001FFFFFFFFFF8000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled right",
+          "function": "rows set",
+          "result": "32",
+          "section": "scroll"
+        },
+        {
+          "args": "down past it",
+          "function": "vacated",
+          "result": "20 20 40 50",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 020",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 021",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 022",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 023",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 024",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 025",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 026",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 027",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 028",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 029",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 030",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 031",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 032",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 033",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 034",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 035",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 036",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 037",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 038",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 039",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 040",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 041",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 042",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 043",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 044",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 045",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 046",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 047",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 048",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it 049",
+          "function": "screen",
+          "result": "00000FFFFFFFFFF0000000000000000000000000",
+          "section": "scroll"
+        },
+        {
+          "args": "scrolled down past it",
+          "function": "rows set",
+          "result": "30",
+          "section": "scroll"
+        },
+        {
+          "args": "error",
+          "function": "save",
+          "result": "0",
+          "section": "save"
+        },
+        {
+          "args": "saved",
+          "function": "save",
+          "result": "1",
+          "section": "save"
+        },
+        {
+          "args": "restored 040",
+          "function": "screen",
+          "result": "0000000200020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 041",
+          "function": "screen",
+          "result": "0000000100020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 042",
+          "function": "screen",
+          "result": "0000000080020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 043",
+          "function": "screen",
+          "result": "0000000040020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 044",
+          "function": "screen",
+          "result": "0000000020020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 045",
+          "function": "screen",
+          "result": "0000000010020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 046",
+          "function": "screen",
+          "result": "0000000008020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 047",
+          "function": "screen",
+          "result": "0000000004020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 048",
+          "function": "screen",
+          "result": "0000000002020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 049",
+          "function": "screen",
+          "result": "00000000F9020000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 050",
+          "function": "screen",
+          "result": "00000000F8820000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 051",
+          "function": "screen",
+          "result": "00000000F8420000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 052",
+          "function": "screen",
+          "result": "00000000F8220000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 053",
+          "function": "screen",
+          "result": "00000000F8120000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 054",
+          "function": "screen",
+          "result": "00000000000A0000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 055",
+          "function": "screen",
+          "result": "0000000000060000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored 056",
+          "function": "screen",
+          "result": "00000003FFFE0000000000000000000000000000",
+          "section": "save"
+        },
+        {
+          "args": "restored",
+          "function": "rows set",
+          "result": "17",
+          "section": "save"
+        },
+        {
+          "args": "bitmaps 008",
+          "function": "screen",
+          "result": "000000000000000003FFFFC00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 009",
+          "function": "screen",
+          "result": "000000000000000003FFFFC00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 010",
+          "function": "screen",
+          "result": "003FFC0303002AA803FFFFC00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 011",
+          "function": "screen",
+          "result": "00200400CC002AA803E007C00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 012",
+          "function": "screen",
+          "result": "002954003000156803E957C00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 013",
+          "function": "screen",
+          "result": "00200403FF00156803E007C00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 014",
+          "function": "screen",
+          "result": "002044000000157C03E047C00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 015",
+          "function": "screen",
+          "result": "003FFC000000000003FFFFC00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 016",
+          "function": "screen",
+          "result": "000000000000000003FFFFC00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 017",
+          "function": "screen",
+          "result": "000000000000000003FFFFC00000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 020",
+          "function": "screen",
+          "result": "000000000000000000000000000000000000003F",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 021",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000020",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 022",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000029",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 023",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000020",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 024",
+          "function": "screen",
+          "result": "0000000000000000000000000000000000000020",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 025",
+          "function": "screen",
+          "result": "000000000000000000000000000000000000003F",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 030",
+          "function": "screen",
+          "result": "FF00000000000000000000000000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 031",
+          "function": "screen",
+          "result": "0100000000000000000000000000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 032",
+          "function": "screen",
+          "result": "5500000000000000000000000000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 033",
+          "function": "screen",
+          "result": "0100000000000000000000000000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 034",
+          "function": "screen",
+          "result": "1100000000000000000000000000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps 035",
+          "function": "screen",
+          "result": "FF00000000000000000000000000000000000000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmaps",
+          "function": "rows set",
+          "result": "22",
+          "section": "bitmap"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -2,10 +2,11 @@
 //! recorded them: the window's structure, lines, rectangles with rounded
 //! corners, frames and their shadows, patterns, and the clip.
 //!
-//! The display's window is a `WindowType` in guest memory, as Palm OS 3.0
-//! lays it out, and its bits are where its `displayAddrV20` says: a
-//! program may read them, as the probes do. The display window is the only
-//! window, and the one drawn in.
+//! Each window is a `WindowType` in guest memory, as Palm OS 3.0 lays it
+//! out, and the display's bits are where its `displayAddrV20` says: a
+//! program may read them, as the probes do. A window on the screen draws
+//! into the display's bits, offset by its corner and clipped to itself; a
+//! window off the screen has bits of its own [measured: case:copy].
 
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
@@ -21,6 +22,11 @@ pub(super) const SCREEN: i32 = 160;
 const ROW_BYTES: i32 = SCREEN / 8;
 /// `WindowType`'s size.
 pub(super) const WINDOW: u32 = 40;
+/// `windowFlags`: off the screen, modal, focusable [measured:
+/// case:copy#offscreen].
+const OFFSCREEN: u16 = 0x4000;
+const MODAL: u16 = 0x2000;
+const FOCUSABLE: u16 = 0x1000;
 /// The pattern a program first finds: gray [measured: case:draw#window].
 pub(super) const GRAY: [u8; 8] = [0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55];
 
@@ -268,6 +274,67 @@ fn clipped(clip: Bounds, [x0, y0, x1, y1]: [i32; 4]) -> Option<[i32; 4]> {
     (inside(ends[0]) && inside(ends[1])).then_some([x0, y0, x1, y1])
 }
 
+/// A window, as the engine keeps it beside its structure.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct Window {
+    /// Its `WindowType`, and its handle.
+    handle: u32,
+    /// Where its bits are, their bytes a row, and where in them its
+    /// corner is.
+    bits: u32,
+    row_bytes: i32,
+    origin: (i32, i32),
+    width: i32,
+    height: i32,
+    /// Its clip, in its own coordinates.
+    clip: Bounds,
+    frame: u16,
+    offscreen: bool,
+}
+
+impl Window {
+    fn extent(&self) -> Bounds {
+        Bounds {
+            left: 0,
+            top: 0,
+            right: self.width,
+            bottom: self.height,
+        }
+    }
+
+    /// Where a pixel of it is in its bits: the byte and the bit. None past
+    /// its bits.
+    fn at(&self, x: i32, y: i32) -> Option<(u32, u8)> {
+        let (x, y) = (x + self.origin.0, y + self.origin.1);
+        let (columns, rows) = if self.offscreen {
+            (self.width, self.height)
+        } else {
+            (SCREEN, SCREEN)
+        };
+        (x >= 0 && y >= 0 && x < columns && y < rows).then(|| {
+            (
+                self.bits + (y * self.row_bytes + x / 8) as u32,
+                0x80u8 >> (x % 8),
+            )
+        })
+    }
+}
+
+/// A copy's pixel, from the source's and the destination's: the seven
+/// modes of `WinDrawOperation`. At one bit, `winErase` and `winSwap`
+/// change nothing [measured: case:copy#modes].
+fn combine(mode: u16, source: bool, destination: bool) -> Result<bool, Stop> {
+    Ok(match mode {
+        0 => source,
+        1 | 6 => destination,
+        2 => destination && !source,
+        3 => destination != source,
+        4 => destination || source,
+        5 => !source,
+        mode => return fault(format!("WinCopyRectangle in mode {mode}: none such")),
+    })
+}
+
 impl Engine {
     /// The display's window and its bits, as a program first finds them
     /// [measured: case:draw#window]: 160 by 160, no flags, no frame, its
@@ -276,56 +343,111 @@ impl Engine {
     pub(super) fn make_display(&mut self) -> Answer {
         self.screen = self.chunk((ROW_BYTES * SCREEN) as u32)?;
         self.display = self.chunk(WINDOW)?;
-        let window = self.display;
-        self.write16(window, SCREEN as u16)?;
-        self.write16(window + 2, SCREEN as u16)?;
-        self.write32(window + 4, self.screen)?;
-        self.write16(window + 8, 0)?;
-        for (index, word) in [0, 0, SCREEN, SCREEN].into_iter().enumerate() {
-            self.write16(window + 10 + index as u32 * 2, word as u16)?;
-        }
-        self.set_clip(WHOLE)
+        let display = Window {
+            handle: self.display,
+            bits: self.screen,
+            row_bytes: ROW_BYTES,
+            origin: (0, 0),
+            width: SCREEN,
+            height: SCREEN,
+            clip: WHOLE,
+            frame: 0,
+            offscreen: false,
+        };
+        self.draw = self.display;
+        self.make_window(display, 0, (0, 0))
     }
 
-    /// Sets the clip, and the window's `clippingBounds`, which are its
-    /// last column and row, not past them.
-    fn set_clip(&mut self, clip: Bounds) -> Answer {
-        self.clip = clip;
-        let window = self.display;
+    /// Writes a window's structure and keeps it. A window on the screen
+    /// says the display's size and bits, not its own [measured:
+    /// case:copy#window].
+    fn make_window(&mut self, window: Window, flags: u16, corner: (i32, i32)) -> Answer {
+        let at = window.handle;
+        let (size, bits) = if window.offscreen {
+            ((window.width, window.height), window.bits)
+        } else {
+            ((SCREEN, SCREEN), self.screen)
+        };
+        self.write16(at, size.0 as u16)?;
+        self.write16(at + 2, size.1 as u16)?;
+        self.write32(at + 4, bits)?;
+        self.write16(at + 8, flags)?;
+        self.write_rectangle(at + 10, [corner.0, corner.1, window.width, window.height])?;
+        self.write16(at + 30, window.frame)?;
+        self.windows.retain(|kept| kept.handle != at);
+        self.windows.push(window);
+        self.set_clip(at, window.clip)
+    }
+
+    fn window(&self, handle: u32) -> Result<Window, Stop> {
+        let handle = if handle == 0 { self.draw } else { handle };
+        self.windows
+            .iter()
+            .find(|window| window.handle == handle)
+            .copied()
+            .map_or_else(|| fault(format!("{handle:08X}: no window")), Ok)
+    }
+
+    fn drawn_in(&self) -> Result<Window, Stop> {
+        self.window(self.draw)
+    }
+
+    /// Sets a window's clip, and its `clippingBounds`, which are its last
+    /// column and row, not past them, in its own coordinates
+    /// [measured: case:copy#window].
+    fn set_clip(&mut self, handle: u32, clip: Bounds) -> Answer {
+        for window in &mut self.windows {
+            if window.handle == handle {
+                window.clip = clip;
+            }
+        }
         let corners = [clip.left, clip.top, clip.right - 1, clip.bottom - 1];
         for (index, word) in corners.into_iter().enumerate() {
-            self.write16(window + 18 + index as u32 * 2, word as u16)?;
+            self.write16(handle + 18 + index as u32 * 2, word as u16)?;
         }
         Ok(())
     }
 
-    fn plot(&mut self, x: i32, y: i32, mode: Mode) -> Answer {
-        let clip = self.clip;
+    fn pixel(&self, window: &Window, x: i32, y: i32) -> Result<bool, Stop> {
+        match window.at(x, y) {
+            Some((at, bit)) => Ok(self.byte(at)? & bit != 0),
+            None => Ok(false),
+        }
+    }
+
+    fn set_pixel(&mut self, window: &Window, x: i32, y: i32, black: bool) -> Answer {
+        let Some((at, bit)) = window.at(x, y) else {
+            return Ok(());
+        };
+        let was = self.byte(at)?;
+        self.write(at, &[if black { was | bit } else { was & !bit }])
+    }
+
+    /// A pixel drawn in a window, within a clip. The pattern is the
+    /// window's, from its corner (on the display, measured; elsewhere not).
+    fn plot_in(&mut self, window: &Window, clip: Bounds, x: i32, y: i32, mode: Mode) -> Answer {
         if x < clip.left || x >= clip.right || y < clip.top || y >= clip.bottom {
             return Ok(());
         }
-        let at = self.screen + (y * ROW_BYTES + x / 8) as u32;
-        let bit = 0x80u8 >> (x % 8);
-        let pattern = self.pattern[(y % 8) as usize] & bit != 0;
-        let was = self.byte(at)?;
+        let was = self.pixel(window, x, y)?;
+        let pattern = self.pattern[y.rem_euclid(8) as usize] & (0x80 >> x.rem_euclid(8)) != 0;
         let black = match mode {
             Mode::Draw => Some(true),
             Mode::Erase => Some(false),
-            Mode::Invert => Some(was & bit == 0),
+            Mode::Invert => Some(!was),
             Mode::Fill => Some(pattern),
             Mode::Gray { from } => ((x - from.0 + y - from.1) % 2 == 0).then_some(true),
         };
-        let now = match black {
-            Some(true) => was | bit,
-            Some(false) => was & !bit,
-            None => was,
-        };
-        self.write(at, &[now])
+        match black {
+            Some(black) => self.set_pixel(window, x, y, black),
+            None => Ok(()),
+        }
     }
 
     fn plot_all(&mut self, pixels: impl IntoIterator<Item = (i32, i32)>, mode: Mode) -> Answer {
+        let window = self.drawn_in()?;
         for (x, y) in pixels {
-            self.plot(x, y, mode)?;
+            self.plot_in(&window, window.clip, x, y, mode)?;
         }
         Ok(())
     }
@@ -338,11 +460,7 @@ impl Engine {
     /// negative height is the rectangle that far above [measured:
     /// case:draw#rectangles]; a negative width, alike, is not measured.
     fn drawn_rectangle(&self, at: u32) -> Result<(i32, i32, i32, i32), Stop> {
-        let field = |index: u32| -> Result<i32, Stop> {
-            Ok(i32::from(self.read16(at + index * 2)? as i16))
-        };
-        let (mut left, mut top, mut width, mut height) =
-            (field(0)?, field(1)?, field(2)?, field(3)?);
+        let (mut left, mut top, mut width, mut height) = self.plain_rectangle(at)?;
         if width < 0 {
             left += width;
             width = -width;
@@ -354,6 +472,13 @@ impl Engine {
         Ok((left, top, width, height))
     }
 
+    fn plain_rectangle(&self, at: u32) -> Result<(i32, i32, i32, i32), Stop> {
+        let field = |index: u32| -> Result<i32, Stop> {
+            Ok(i32::from(self.read16(at + index * 2)? as i16))
+        };
+        Ok((field(0)?, field(1)?, field(2)?, field(3)?))
+    }
+
     fn write_rectangle(&mut self, at: u32, fields: [i32; 4]) -> Answer {
         for (index, value) in fields.into_iter().enumerate() {
             self.write16(at + index as u32 * 2, value as u16)?;
@@ -361,10 +486,14 @@ impl Engine {
         Ok(())
     }
 
-    /// `WinEraseWindow`: every pixel of the window white.
+    /// `WinEraseWindow`: the draw window white, within its clip; not its
+    /// frame [measured: case:copy#erased].
     pub(super) fn win_erase_window(&mut self) -> Answer {
-        let bytes = vec![0; (ROW_BYTES * SCREEN) as usize];
-        self.write(self.screen, &bytes)
+        let window = self.drawn_in()?;
+        let pixels: Vec<_> = (0..window.height)
+            .flat_map(|y| (0..window.width).map(move |x| (x, y)))
+            .collect();
+        self.plot_all(pixels, Mode::Erase)
     }
 
     /// The five line traps: `(Coord x1, Coord y1, Coord x2, Coord y2)`.
@@ -375,7 +504,7 @@ impl Engine {
             self.coord(4)?,
             self.coord(6)?,
         ];
-        let pixels = line(self.clip, ends);
+        let pixels = line(self.drawn_in()?.clip, ends);
         self.plot_all(pixels, mode)
     }
 
@@ -436,26 +565,25 @@ impl Engine {
         self.win_frame(Mode::Erase)
     }
 
+    /// A frame's rectangle: as wide as the frame each side and its shadow
+    /// more right and below [measured: case:draw#frames,
+    /// case:copy#window]. A 3D frame's is not measured.
+    fn frames_rectangle(frame: u16, [left, top, width, height]: [i32; 4]) -> [i32; 4] {
+        let (_, _, shadow, wide) = frame_parts(frame);
+        [
+            left - wide,
+            top - wide,
+            width + 2 * wide + shadow,
+            height + 2 * wide + shadow,
+        ]
+    }
+
     /// `void WinGetFramesRectangle(FrameType frame, RectangleType *rP,
-    /// RectangleType *obscuredRectP)`: the rectangle and its frame, as
-    /// wide as the frame each side and its shadow more right and below
-    /// [measured: case:draw#frames]. A 3D frame's is not measured.
+    /// RectangleType *obscuredRectP)`.
     pub(super) fn win_get_frames_rectangle(&mut self) -> Answer {
-        let (_, _, shadow, wide) = frame_parts(self.arg16(0)?);
-        let from = self.arg32(2)?;
-        let field = |index: u32| -> Result<i32, Stop> {
-            Ok(i32::from(self.read16(from + index * 2)? as i16))
-        };
-        let (left, top, width, height) = (field(0)?, field(1)?, field(2)?, field(3)?);
-        self.write_rectangle(
-            self.arg32(6)?,
-            [
-                left - wide,
-                top - wide,
-                width + 2 * wide + shadow,
-                height + 2 * wide + shadow,
-            ],
-        )
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(2)?)?;
+        let framed = Self::frames_rectangle(self.arg16(0)?, [left, top, width, height]);
+        self.write_rectangle(self.arg32(6)?, framed)
     }
 
     /// `void WinSetPattern(const CustomPatternType *patternP)`.
@@ -474,26 +602,29 @@ impl Engine {
     }
 
     /// `void WinSetClip(const RectangleType *rP)`: the clip, within the
-    /// window [measured: case:draw#clip]. Past the window is not measured.
+    /// window [measured: case:draw#clip, case:copy#window]. Past the window
+    /// is not measured.
     pub(super) fn win_set_clip(&mut self) -> Answer {
+        let window = self.drawn_in()?;
         let (left, top, width, height) = self.drawn_rectangle(self.arg32(0)?)?;
         let clip = Bounds {
             left: left.max(0),
             top: top.max(0),
-            right: (left + width).min(SCREEN),
-            bottom: (top + height).min(SCREEN),
+            right: (left + width).min(window.width),
+            bottom: (top + height).min(window.height),
         };
-        self.set_clip(clip)
+        self.set_clip(window.handle, clip)
     }
 
     /// `void WinResetClip(void)`: the whole window again.
     pub(super) fn win_reset_clip(&mut self) -> Answer {
-        self.set_clip(WHOLE)
+        let window = self.drawn_in()?;
+        self.set_clip(window.handle, window.extent())
     }
 
     /// `void WinGetClip(RectangleType *rP)` [measured: case:draw#clip].
     pub(super) fn win_get_clip(&mut self) -> Answer {
-        let clip = self.clip;
+        let clip = self.drawn_in()?.clip;
         let at = self.arg32(0)?;
         self.write_rectangle(
             at,
@@ -506,17 +637,361 @@ impl Engine {
         )
     }
 
-    /// `void WinGetWindowBounds(RectangleType *rP)`, and
-    /// `WinGetDisplayExtent` and `WinGetWindowExtent`, `(Coord *x, Coord
-    /// *y)`: the whole display [measured: case:draw#window].
-    pub(super) fn win_get_window_bounds(&mut self) -> Answer {
-        let at = self.arg32(0)?;
-        self.write_rectangle(at, [0, 0, SCREEN, SCREEN])
+    /// Where a window is on the display: its corner, or none off it.
+    fn corner(window: &Window) -> (i32, i32) {
+        if window.offscreen {
+            (0, 0)
+        } else {
+            window.origin
+        }
     }
 
-    pub(super) fn win_get_extent(&mut self) -> Answer {
+    /// `void WinGetWindowBounds(RectangleType *rP)`: the draw window's,
+    /// on the display [measured: case:copy#window].
+    pub(super) fn win_get_window_bounds(&mut self) -> Answer {
+        let window = self.drawn_in()?;
+        let (x, y) = Self::corner(&window);
+        let at = self.arg32(0)?;
+        self.write_rectangle(at, [x, y, window.width, window.height])
+    }
+
+    /// `WinGetDisplayExtent(Coord *x, Coord *y)`: the display's.
+    pub(super) fn win_get_display_extent(&mut self) -> Answer {
         let (x, y) = (self.arg32(0)?, self.arg32(4)?);
         self.write16(x, SCREEN as u16)?;
         self.write16(y, SCREEN as u16)
+    }
+
+    /// `WinGetWindowExtent(Coord *x, Coord *y)`: the draw window's.
+    pub(super) fn win_get_window_extent(&mut self) -> Answer {
+        let window = self.drawn_in()?;
+        let (x, y) = (self.arg32(0)?, self.arg32(4)?);
+        self.write16(x, window.width as u16)?;
+        self.write16(y, window.height as u16)
+    }
+
+    /// `WinWindowToDisplayPt` and `WinDisplayToWindowPt`, `(Coord *x,
+    /// Coord *y)`: by the draw window's corner [measured: case:copy#window].
+    pub(super) fn win_point(&mut self, to_display: bool) -> Answer {
+        let (x, y) = Self::corner(&self.drawn_in()?);
+        let sign = if to_display { 1 } else { -1 };
+        for (at, by) in [(self.arg32(0)?, x), (self.arg32(4)?, y)] {
+            let was = i32::from(self.read16(at)? as i16);
+            self.write16(at, (was + sign * by) as u16)?;
+        }
+        Ok(())
+    }
+
+    /// `WinHandle WinCreateWindow(const RectangleType *bounds, FrameType
+    /// frame, Boolean modal, Boolean focusable, UInt16 *error)`: a window
+    /// on the screen, not drawn [measured: case:copy#made].
+    pub(super) fn win_create_window(&mut self) -> Answer {
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
+        let frame = self.arg16(4)?;
+        let flags = (if self.byte(self.cpu.registers.sp() + 6)? != 0 {
+            MODAL
+        } else {
+            0
+        }) | (if self.byte(self.cpu.registers.sp() + 8)? != 0 {
+            FOCUSABLE
+        } else {
+            0
+        });
+        let error = self.arg32(10)?;
+        let handle = self.chunk(WINDOW)?;
+        let window = Window {
+            handle,
+            bits: self.screen,
+            row_bytes: ROW_BYTES,
+            origin: (left, top),
+            width,
+            height,
+            clip: Bounds {
+                left: 0,
+                top: 0,
+                right: width,
+                bottom: height,
+            },
+            frame,
+            offscreen: false,
+        };
+        self.make_window(window, flags, (left, top))?;
+        if error != 0 {
+            self.write16(error, 0)?;
+        }
+        self.cpu.registers.a[0] = handle;
+        Ok(())
+    }
+
+    /// A window off the screen of a size, white. Its rows are a whole
+    /// number of words, which no probe sees.
+    fn offscreen(&mut self, width: i32, height: i32) -> Result<Window, Stop> {
+        let row_bytes = (width + 15) / 16 * 2;
+        let bits = self.chunk((row_bytes * height.max(0)) as u32)?;
+        let handle = self.chunk(WINDOW)?;
+        let window = Window {
+            handle,
+            bits,
+            row_bytes,
+            origin: (0, 0),
+            width,
+            height,
+            clip: Bounds {
+                left: 0,
+                top: 0,
+                right: width,
+                bottom: height,
+            },
+            frame: 0,
+            offscreen: true,
+        };
+        self.make_window(window, OFFSCREEN, (0, 0))?;
+        Ok(window)
+    }
+
+    /// `WinHandle WinCreateOffscreenWindow(Coord width, Coord height,
+    /// WindowFormatType format, UInt16 *error)` [measured:
+    /// case:copy#offscreen].
+    pub(super) fn win_create_offscreen_window(&mut self) -> Answer {
+        let window = self.offscreen(self.coord(0)?, self.coord(2)?)?;
+        let error = self.arg32(6)?;
+        if error != 0 {
+            self.write16(error, 0)?;
+        }
+        self.cpu.registers.a[0] = window.handle;
+        Ok(())
+    }
+
+    /// `void WinDeleteWindow(WinHandle winHandle, Boolean eraseIt)`: gone,
+    /// and erased with its frame if asked; the draw window the display's
+    /// if it was the draw window [measured: case:copy#deleted].
+    pub(super) fn win_delete_window(&mut self) -> Answer {
+        let window = self.window(self.arg32(0)?)?;
+        let erase = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        self.delete_window(window, erase)
+    }
+
+    fn delete_window(&mut self, window: Window, erase: bool) -> Answer {
+        if erase && !window.offscreen {
+            let display = self.window(self.display)?;
+            let [left, top, width, height] = Self::frames_rectangle(
+                window.frame,
+                [
+                    window.origin.0,
+                    window.origin.1,
+                    window.width,
+                    window.height,
+                ],
+            );
+            for y in top..top + height {
+                for x in left..left + width {
+                    self.plot_in(&display, WHOLE, x, y, Mode::Erase)?;
+                }
+            }
+        }
+        self.windows.retain(|kept| kept.handle != window.handle);
+        if self.draw == window.handle {
+            self.draw = self.display;
+        }
+        Ok(())
+    }
+
+    /// `WinHandle WinSetDrawWindow(WinHandle winHandle)`: the one before.
+    pub(super) fn win_set_draw_window(&mut self) -> Answer {
+        let window = self.window(self.arg32(0)?)?;
+        self.cpu.registers.a[0] = self.draw;
+        self.draw = window.handle;
+        Ok(())
+    }
+
+    /// `WinHandle WinGetDrawWindow(void)`.
+    pub(super) fn win_get_draw_window(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.draw;
+        Ok(())
+    }
+
+    /// `void WinDrawWindowFrame(void)`: the draw window's frame, about it
+    /// on the display, outside its clip [measured: case:copy#framed].
+    pub(super) fn win_draw_window_frame(&mut self) -> Answer {
+        let window = self.drawn_in()?;
+        let display = self.window(self.display)?;
+        let pixels = framed(
+            window.frame,
+            window.origin.0,
+            window.origin.1,
+            window.width,
+            window.height,
+        )?;
+        for (x, y) in pixels {
+            self.plot_in(&display, WHOLE, x, y, Mode::Draw)?;
+        }
+        Ok(())
+    }
+
+    /// `void WinGetWindowFrameRect(WinHandle winHandle, RectangleType *r)`
+    /// [measured: case:copy#window].
+    pub(super) fn win_get_window_frame_rect(&mut self) -> Answer {
+        let window = self.window(self.arg32(0)?)?;
+        let (x, y) = Self::corner(&window);
+        let framed = Self::frames_rectangle(window.frame, [x, y, window.width, window.height]);
+        self.write_rectangle(self.arg32(4)?, framed)
+    }
+
+    /// Copies a rectangle of one window to a point of another: every
+    /// source pixel read before any is written, the destination's clip
+    /// kept to.
+    fn copy(
+        &mut self,
+        from: Window,
+        to: Window,
+        [left, top, width, height]: [i32; 4],
+        at: (i32, i32),
+        mode: u16,
+    ) -> Answer {
+        let mut source = Vec::new();
+        for y in 0..height {
+            for x in 0..width {
+                source.push(self.pixel(&from, left + x, top + y)?);
+            }
+        }
+        let clip = to.clip;
+        for y in 0..height {
+            for x in 0..width {
+                let (dx, dy) = (at.0 + x, at.1 + y);
+                if dx < clip.left || dx >= clip.right || dy < clip.top || dy >= clip.bottom {
+                    continue;
+                }
+                let was = self.pixel(&to, dx, dy)?;
+                let now = combine(mode, source[(y * width + x) as usize], was)?;
+                self.set_pixel(&to, dx, dy, now)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// `void WinCopyRectangle(WinHandle srcWin, WinHandle dstWin, const
+    /// RectangleType *srcRect, Coord destX, Coord destY, WinDrawOperation
+    /// mode)`: a nil window is the draw window [measured: case:copy#copies].
+    pub(super) fn win_copy_rectangle(&mut self) -> Answer {
+        let (from, to) = (self.window(self.arg32(0)?)?, self.window(self.arg32(4)?)?);
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(8)?)?;
+        let at = (self.coord(12)?, self.coord(14)?);
+        // An enum is a byte, in the high half of its word.
+        let mode = u16::from(self.byte(self.cpu.registers.sp() + 16)?);
+        self.copy(from, to, [left, top, width, height], at, mode)
+    }
+
+    /// `void WinScrollRectangle(const RectangleType *rP, WinDirectionType
+    /// direction, Coord distance, RectangleType *vacatedP)`: what is in
+    /// the rectangle moved within it, and what it leaves as it was; the
+    /// vacated rectangle as deep as the distance, even past the rectangle
+    /// [measured: case:copy#scroll].
+    pub(super) fn win_scroll_rectangle(&mut self) -> Answer {
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
+        let direction = self.byte(self.cpu.registers.sp() + 4)?;
+        let distance = self.coord(6)?;
+        let (dx, dy, vacated) = match direction {
+            0 => (
+                0,
+                -distance,
+                [left, top + height - distance, width, distance],
+            ),
+            1 => (0, distance, [left, top, width, distance]),
+            2 => (
+                -distance,
+                0,
+                [left + width - distance, top, distance, height],
+            ),
+            3 => (distance, 0, [left, top, distance, height]),
+            way => return fault(format!("WinScrollRectangle {way}: no such way")),
+        };
+        let window = self.drawn_in()?;
+        let (w, h) = (width - dx.abs(), height - dy.abs());
+        if w > 0 && h > 0 {
+            let from = [left + (-dx).max(0), top + (-dy).max(0), w, h];
+            let at = (left + dx.max(0), top + dy.max(0));
+            self.copy(window, window, from, at, 0)?;
+        }
+        self.write_rectangle(self.arg32(8)?, vacated)
+    }
+
+    /// `WinHandle WinSaveBits(const RectangleType *source, UInt16 *error)`:
+    /// a window off the screen with the display's bits in it.
+    pub(super) fn win_save_bits(&mut self) -> Answer {
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
+        let saved = self.offscreen(width, height)?;
+        let display = self.window(self.display)?;
+        self.copy(display, saved, [left, top, width, height], (0, 0), 0)?;
+        let error = self.arg32(4)?;
+        if error != 0 {
+            self.write16(error, 0)?;
+        }
+        self.cpu.registers.a[0] = saved.handle;
+        Ok(())
+    }
+
+    /// `void WinRestoreBits(WinHandle winHandle, Coord destX, Coord
+    /// destY)`: them, on the display at a point, and the window gone
+    /// [measured: case:copy#restored].
+    pub(super) fn win_restore_bits(&mut self) -> Answer {
+        let saved = self.window(self.arg32(0)?)?;
+        let display = self.window(self.display)?;
+        let at = (self.coord(4)?, self.coord(6)?);
+        self.copy(saved, display, [0, 0, saved.width, saved.height], at, 0)?;
+        self.delete_window(saved, false)
+    }
+
+    /// `void WinDrawBitmap(BitmapPtr bitmapP, Coord x, Coord y)`: painted,
+    /// white and black, in the draw window's clip. One bit a pixel, its
+    /// version 0 or 1, and compressed by rows: each row a byte of flags
+    /// for each eight of its bytes, a bit for each that differs from the
+    /// row above, and those bytes [measured: case:copy#bitmaps].
+    pub(super) fn win_draw_bitmap(&mut self) -> Answer {
+        let bitmap = self.arg32(0)?;
+        let (x, y) = (self.coord(4)?, self.coord(6)?);
+        let field = |offset: u32| self.read16(bitmap + offset);
+        let (width, height) = (i32::from(field(0)? as i16), i32::from(field(2)? as i16));
+        let row_bytes = u32::from(field(4)?);
+        let (flags, depth) = (field(6)?, self.byte(bitmap + 8)?);
+        if depth > 1 {
+            return fault(format!("a bitmap of {depth} bits a pixel: not measured"));
+        }
+        let mut rows = Vec::new();
+        if flags & 0x8000 != 0 {
+            let mut at = bitmap + 16 + 2;
+            let mut row = vec![0u8; row_bytes as usize];
+            for _ in 0..height {
+                for group in row.chunks_mut(8) {
+                    let which = self.byte(at)?;
+                    at += 1;
+                    for (index, byte) in group.iter_mut().enumerate() {
+                        if which & (0x80 >> index) != 0 {
+                            *byte = self.byte(at)?;
+                            at += 1;
+                        }
+                    }
+                }
+                rows.push(row.clone());
+            }
+        } else {
+            for index in 0..height {
+                let mut row = vec![0u8; row_bytes as usize];
+                for (column, byte) in row.iter_mut().enumerate() {
+                    *byte = self.byte(bitmap + 16 + index as u32 * row_bytes + column as u32)?;
+                }
+                rows.push(row);
+            }
+        }
+        let window = self.drawn_in()?;
+        for (row, bytes) in rows.iter().enumerate() {
+            for column in 0..width {
+                let black = bytes
+                    .get((column / 8) as usize)
+                    .is_some_and(|byte| byte & (0x80 >> (column % 8)) != 0);
+                let mode = if black { Mode::Draw } else { Mode::Erase };
+                self.plot_in(&window, window.clip, x + column, y + row as i32, mode)?;
+            }
+        }
+        Ok(())
     }
 }
