@@ -1,0 +1,502 @@
+{
+  "case": "gray",
+  "caseHash": "sha256:3b698a85803a037961a155e346815b021790f3fa0b47053aabadab177e710642",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "at launch defaults",
+          "function": "mode",
+          "result": "0 160 160 1 0",
+          "section": "mode"
+        },
+        {
+          "args": "at launch now",
+          "function": "mode",
+          "result": "0 160 160 1 0",
+          "section": "mode"
+        },
+        {
+          "args": "at launch depths",
+          "function": "mode",
+          "result": "1282 99 99 99 99",
+          "section": "mode"
+        },
+        {
+          "args": "at launch color",
+          "function": "mode",
+          "result": "1282 99 99 99 99",
+          "section": "mode"
+        },
+        {
+          "args": "set to two",
+          "function": "mode",
+          "result": "0",
+          "section": "mode"
+        },
+        {
+          "args": "at two defaults",
+          "function": "mode",
+          "result": "0 160 160 1 0",
+          "section": "mode"
+        },
+        {
+          "args": "at two now",
+          "function": "mode",
+          "result": "0 160 160 2 0",
+          "section": "mode"
+        },
+        {
+          "args": "at two depths",
+          "function": "mode",
+          "result": "1282 99 99 99 99",
+          "section": "mode"
+        },
+        {
+          "args": "at two color",
+          "function": "mode",
+          "result": "1282 99 99 99 99",
+          "section": "mode"
+        },
+        {
+          "args": "width",
+          "function": "window",
+          "result": "160",
+          "section": "mode"
+        },
+        {
+          "args": "height",
+          "function": "window",
+          "result": "160",
+          "section": "mode"
+        },
+        {
+          "args": "the same bits",
+          "function": "window",
+          "result": "1",
+          "section": "mode"
+        },
+        {
+          "args": "just set",
+          "function": "rows set",
+          "result": "0",
+          "section": "mode"
+        },
+        {
+          "args": "set to three",
+          "function": "mode",
+          "result": "1282",
+          "section": "mode"
+        },
+        {
+          "args": "set to four",
+          "function": "mode",
+          "result": "1282",
+          "section": "mode"
+        },
+        {
+          "args": "after three and four now",
+          "function": "mode",
+          "result": "0 160 160 2 0",
+          "section": "mode"
+        },
+        {
+          "args": "erased",
+          "function": "rows set",
+          "result": "0",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 002",
+          "function": "screen",
+          "result": "0FFFFFFFFFFFFFFFFFFFC0000FFFFFFFFFF0003FFFFFFFC000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 003",
+          "function": "screen",
+          "result": "0000000000000000000000000FFFFFFFFFF000FFFFFFFFF000FFFFFFFFFF00000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 004",
+          "function": "screen",
+          "result": "0C00000000000000000000000FFC0003FFF003FFFFFFFFFC030000000000C0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 005",
+          "function": "screen",
+          "result": "03C0000000000000000000000FFC0003FFF003FFFFFFFFFC030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 006",
+          "function": "screen",
+          "result": "003C000000000000000000000FFC0003FFF003FFFFFFFFFC030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 007",
+          "function": "screen",
+          "result": "0003C00000000000000000000FFC0003FFF003FFFFFFFFFC030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 008",
+          "function": "screen",
+          "result": "0000300000000000000000000FFFFFFFFFF003FFFFFFFFFC030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 009",
+          "function": "screen",
+          "result": "00000F0000000000000000000FFFFFFFFFF003FFFFFFFFFC030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 010",
+          "function": "screen",
+          "result": "000000F000000000000000000FFFFFFFFFF000FFFFFFFFF0030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 011",
+          "function": "screen",
+          "result": "0000000F00000000000000000FFFFFFFFFF0003FFFFFFFC0030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 012",
+          "function": "screen",
+          "result": "00000000C000000000000000000000000000000000000000030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 013",
+          "function": "screen",
+          "result": "000000003C00000000000000000000000000000000000000030000000000F0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 014",
+          "function": "screen",
+          "result": "0000000003C000000000000000000000000000000000000000FFFFFFFFFFC0000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 015",
+          "function": "screen",
+          "result": "00000000003C000000000000000000000000000000000000003FFFFFFFFF00000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 016",
+          "function": "screen",
+          "result": "00000000000300000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 017",
+          "function": "screen",
+          "result": "000000000000F0000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 018",
+          "function": "screen",
+          "result": "0000000000000F000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 019",
+          "function": "screen",
+          "result": "00000000000000F00000000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 020",
+          "function": "screen",
+          "result": "000000000000000C0000000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 024",
+          "function": "screen",
+          "result": "0CCCCCCCCCCCCCCCCCCCC00000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 029",
+          "function": "screen",
+          "result": "00000000000000000003333333333333333000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 030",
+          "function": "screen",
+          "result": "00FF00FF00FF00FF0000000000000000000C00000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 031",
+          "function": "screen",
+          "result": "00FF00FF00FF00FF0003000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 032",
+          "function": "screen",
+          "result": "0F00FF00FF00FF000000000000000000000C00000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 033",
+          "function": "screen",
+          "result": "0F00FF00FF00FF000003000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 034",
+          "function": "screen",
+          "result": "0F00FF00FF00FF000000000000000000000C00000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 035",
+          "function": "screen",
+          "result": "0F00FF00FF00FF000003000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 036",
+          "function": "screen",
+          "result": "00FF00FF00FF00FF0000000000000000000C00000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 037",
+          "function": "screen",
+          "result": "00FF00FF00FF00FF0003000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 038",
+          "function": "screen",
+          "result": "00FF00FF00FF00FF0000000000000000000C00000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 039",
+          "function": "screen",
+          "result": "00FF00FF00FF00FF0003000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 040",
+          "function": "screen",
+          "result": "0F00FF00FF00FF000000000000000000000C00000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 041",
+          "function": "screen",
+          "result": "0F00FF00FF00FF000003000000000000000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes 042",
+          "function": "screen",
+          "result": "00000000000000000000CCCCCCCCCCCCCCCC00000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "shapes",
+          "function": "rows set",
+          "result": "34",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 000",
+          "function": "screen",
+          "result": "00000000000000000000FFFFFFFFFFFFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 001",
+          "function": "screen",
+          "result": "00000000000000000000FFFFFFFFFFFFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 002",
+          "function": "screen",
+          "result": "0FFFFFF0000055AAFF00FF0055AAFFFFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 003",
+          "function": "screen",
+          "result": "0CCCCCC0001B1BE4E400FF1B1BE4E4FFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 004",
+          "function": "screen",
+          "result": "000FF00000FFAA550000FFFFAA5500FFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 005",
+          "function": "screen",
+          "result": "00000000000000000000FFFFFFFFFFFFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 006",
+          "function": "screen",
+          "result": "00000000000000000000FFFFFFFFFFFFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps 007",
+          "function": "screen",
+          "result": "00000000000000000000FFFFFFFFFFFFFFF000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "bitmaps",
+          "function": "rows set",
+          "result": "8",
+          "section": "drawn"
+        },
+        {
+          "args": "error",
+          "function": "offscreen",
+          "result": "0",
+          "section": "drawn"
+        },
+        {
+          "args": "width",
+          "function": "offscreen",
+          "result": "24",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 010",
+          "function": "screen",
+          "result": "000000055AAFF00000000055AAFF0000000FFAA5500FFFF000FFAA5500FFFF000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 011",
+          "function": "screen",
+          "result": "000001B1BE4E400000001B1BE4E40000000E4E41B1BFFFF000E4E41B1BFFFF000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 012",
+          "function": "screen",
+          "result": "00000FFAA55000000000FFAA550000000000055AAFFFFFF0000055AAFFFFFF000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 013",
+          "function": "screen",
+          "result": "00000000000000000000000000000000000FFFFFFFFFFFF000FFFFFFFFFFFF000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 014",
+          "function": "screen",
+          "result": "00000000000000000000000000000000000FFFFFFFFFFFF000FFFFFFFFFFFF000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 015",
+          "function": "screen",
+          "result": "00000000000000000000000000000000000FFFFFFFFFFFF000FFFFFFFFFFFF000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 016",
+          "function": "screen",
+          "result": "00000FFFFFFFFFFFF000FFFFFFFFFFFF000000000000000000000000000000000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies 017",
+          "function": "screen",
+          "result": "00000000000000000000000000000000000FFFFFFFFFFFF000FFFFFFFFFFFF000000000000000000",
+          "section": "drawn"
+        },
+        {
+          "args": "copies",
+          "function": "rows set",
+          "result": "8",
+          "section": "drawn"
+        },
+        {
+          "args": "set to defaults",
+          "function": "mode",
+          "result": "0",
+          "section": "back"
+        },
+        {
+          "args": "back defaults",
+          "function": "mode",
+          "result": "0 160 160 1 0",
+          "section": "back"
+        },
+        {
+          "args": "back now",
+          "function": "mode",
+          "result": "0 160 160 1 0",
+          "section": "back"
+        },
+        {
+          "args": "back depths",
+          "function": "mode",
+          "result": "1282 99 99 99 99",
+          "section": "back"
+        },
+        {
+          "args": "back color",
+          "function": "mode",
+          "result": "1282 99 99 99 99",
+          "section": "back"
+        },
+        {
+          "args": "back at one",
+          "function": "rows set",
+          "result": "0",
+          "section": "back"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -34,6 +34,8 @@ pub(super) const GRAY: [u8; 8] = [0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Mode {
     Draw,
+    /// A pixel's value as it is: a bitmap's at its own depth.
+    Value(u8),
     Erase,
     Invert,
     /// The pattern's pixel, black or white.
@@ -290,6 +292,8 @@ pub(super) struct Window {
     pub(super) clip: Bounds,
     frame: u16,
     offscreen: bool,
+    /// Its bits a pixel: a window on the screen has the display's.
+    depth: i32,
 }
 
 impl Window {
@@ -313,24 +317,30 @@ impl Window {
         };
         (x >= 0 && y >= 0 && x < columns && y < rows).then(|| {
             (
-                self.bits + (y * self.row_bytes + x / 8) as u32,
-                0x80u8 >> (x % 8),
+                self.bits + (y * self.row_bytes + x * self.depth / 8) as u32,
+                (8 - self.depth - x * self.depth % 8) as u8,
             )
         })
+    }
+
+    /// Its black: every bit of a pixel set.
+    fn black(&self) -> u8 {
+        (1 << self.depth) - 1
     }
 }
 
 /// A copy's pixel, from the source's and the destination's: the seven
-/// modes of `WinDrawOperation`. At one bit, `winErase` and `winSwap`
-/// change nothing [measured: case:copy#modes].
-fn combine(mode: u16, source: bool, destination: bool) -> Result<bool, Stop> {
+/// modes of `WinDrawOperation`, on each bit of the pixel. At one bit,
+/// `winErase` and `winSwap` change nothing [measured: case:copy#modes]; at
+/// two, the others work on both bits [measured: case:gray#copies].
+fn combine(mode: u16, source: u8, destination: u8, black: u8) -> Result<u8, Stop> {
     Ok(match mode {
         0 => source,
         1 | 6 => destination,
-        2 => destination && !source,
-        3 => destination != source,
-        4 => destination || source,
-        5 => !source,
+        2 => destination & !source & black,
+        3 => destination ^ source,
+        4 => destination | source,
+        5 => !source & black,
         mode => return fault(format!("WinCopyRectangle in mode {mode}: none such")),
     })
 }
@@ -341,7 +351,9 @@ impl Engine {
     /// clip the whole of it. Where it keeps its bitmap and draw state is
     /// not measured, and nil here.
     pub(super) fn make_display(&mut self) -> Answer {
-        self.screen = self.chunk((ROW_BYTES * SCREEN) as u32)?;
+        // Room for the display at two bits a pixel, its bits where they
+        // were at one [measured: case:gray#mode].
+        self.screen = self.chunk((ROW_BYTES * 2 * SCREEN) as u32)?;
         self.display = self.chunk(WINDOW)?;
         let display = Window {
             handle: self.display,
@@ -353,6 +365,7 @@ impl Engine {
             clip: WHOLE,
             frame: 0,
             offscreen: false,
+            depth: 1,
         };
         self.draw = self.display;
         self.make_window(display, 0, (0, 0))
@@ -408,19 +421,19 @@ impl Engine {
         Ok(())
     }
 
-    fn pixel(&self, window: &Window, x: i32, y: i32) -> Result<bool, Stop> {
+    fn pixel(&self, window: &Window, x: i32, y: i32) -> Result<u8, Stop> {
         match window.at(x, y) {
-            Some((at, bit)) => Ok(self.byte(at)? & bit != 0),
-            None => Ok(false),
+            Some((at, shift)) => Ok(self.byte(at)? >> shift & window.black()),
+            None => Ok(0),
         }
     }
 
-    fn set_pixel(&mut self, window: &Window, x: i32, y: i32, black: bool) -> Answer {
-        let Some((at, bit)) = window.at(x, y) else {
+    fn set_pixel(&mut self, window: &Window, x: i32, y: i32, value: u8) -> Answer {
+        let Some((at, shift)) = window.at(x, y) else {
             return Ok(());
         };
-        let was = self.byte(at)?;
-        self.write(at, &[if black { was | bit } else { was & !bit }])
+        let (was, mask) = (self.byte(at)?, window.black() << shift);
+        self.write(at, &[was & !mask | (value << shift) & mask])
     }
 
     /// A pixel drawn in a window, within a clip. The pattern is the
@@ -438,15 +451,19 @@ impl Engine {
         }
         let was = self.pixel(window, x, y)?;
         let pattern = self.pattern[y.rem_euclid(8) as usize] & (0x80 >> x.rem_euclid(8)) != 0;
-        let black = match mode {
-            Mode::Draw => Some(true),
-            Mode::Erase => Some(false),
-            Mode::Invert => Some(!was),
-            Mode::Fill => Some(pattern),
-            Mode::Gray { from } => ((x - from.0 + y - from.1) % 2 == 0).then_some(true),
+        // Black at two bits is every bit set: gray lines, frames and
+        // patterns are black and white dots still [measured: case:gray#shapes].
+        let black = window.black();
+        let value = match mode {
+            Mode::Draw => Some(black),
+            Mode::Value(value) => Some(value & black),
+            Mode::Erase => Some(0),
+            Mode::Invert => Some(was ^ black),
+            Mode::Fill => Some(if pattern { black } else { 0 }),
+            Mode::Gray { from } => ((x - from.0 + y - from.1) % 2 == 0).then_some(black),
         };
-        match black {
-            Some(black) => self.set_pixel(window, x, y, black),
+        match value {
+            Some(value) => self.set_pixel(window, x, y, value),
             None => Ok(()),
         }
     }
@@ -709,7 +726,7 @@ impl Engine {
         let window = Window {
             handle,
             bits: self.screen,
-            row_bytes: ROW_BYTES,
+            row_bytes: ROW_BYTES * self.depth,
             origin: (left, top),
             width,
             height,
@@ -721,6 +738,7 @@ impl Engine {
             },
             frame,
             offscreen: false,
+            depth: self.depth,
         };
         self.make_window(window, flags, (left, top))?;
         if error != 0 {
@@ -730,10 +748,11 @@ impl Engine {
         Ok(())
     }
 
-    /// A window off the screen of a size, white. Its rows are a whole
-    /// number of words, which no probe sees.
+    /// A window off the screen of a size, white, at the display's depth
+    /// [measured: case:gray#copies]. Its rows are a whole number of words,
+    /// which no probe sees.
     fn offscreen(&mut self, width: i32, height: i32) -> Result<Window, Stop> {
-        let row_bytes = (width + 15) / 16 * 2;
+        let row_bytes = (width * self.depth + 15) / 16 * 2;
         let bits = self.chunk((row_bytes * height.max(0)) as u32)?;
         let handle = self.chunk(WINDOW)?;
         let window = Window {
@@ -751,6 +770,7 @@ impl Engine {
             },
             frame: 0,
             offscreen: true,
+            depth: self.depth,
         };
         self.make_window(window, OFFSCREEN, (0, 0))?;
         Ok(window)
@@ -855,6 +875,9 @@ impl Engine {
         at: (i32, i32),
         mode: u16,
     ) -> Answer {
+        if from.depth != to.depth {
+            return fault("a copy between depths: not measured");
+        }
         let mut source = Vec::new();
         for y in 0..height {
             for x in 0..width {
@@ -869,7 +892,7 @@ impl Engine {
                     continue;
                 }
                 let was = self.pixel(&to, dx, dy)?;
-                let now = combine(mode, source[(y * width + x) as usize], was)?;
+                let now = combine(mode, source[(y * width + x) as usize], was, to.black())?;
                 self.set_pixel(&to, dx, dy, now)?;
             }
         }
@@ -952,17 +975,26 @@ impl Engine {
     /// white and black, in the draw window's clip. One bit a pixel, its
     /// version 0 or 1, and compressed by rows: each row a byte of flags
     /// for each eight of its bytes, a bit for each that differs from the
-    /// row above, and those bytes [measured: case:copy#bitmaps].
+    /// row above, and those bytes [measured: case:copy#bitmaps]. At two
+    /// bits, one bit's black is black, and two bits' pixels are as they
+    /// are [measured: case:gray#bitmaps]; two bits drawn at one is not
+    /// measured.
     pub(super) fn win_draw_bitmap(&mut self) -> Answer {
         let bitmap = self.arg32(0)?;
         let (x, y) = (self.coord(4)?, self.coord(6)?);
         let field = |offset: u32| self.read16(bitmap + offset);
         let (width, height) = (i32::from(field(0)? as i16), i32::from(field(2)? as i16));
         let row_bytes = u32::from(field(4)?);
-        let (flags, depth) = (field(6)?, self.byte(bitmap + 8)?);
-        if depth > 1 {
-            return fault(format!("a bitmap of {depth} bits a pixel: not measured"));
+        // A version 0 bitmap's depth is nought: one bit.
+        let (flags, depth) = (field(6)?, self.byte(bitmap + 8)?.max(1));
+        let window = self.drawn_in()?;
+        if !(depth == 1 || i32::from(depth) == window.depth) {
+            return fault(format!(
+                "a bitmap of {depth} bits a pixel at {}: not measured",
+                window.depth
+            ));
         }
+        let depth = i32::from(depth);
         let mut rows = Vec::new();
         if flags & 0x8000 != 0 {
             let mut at = bitmap + 16 + 2;
@@ -989,16 +1021,86 @@ impl Engine {
                 rows.push(row);
             }
         }
-        let window = self.drawn_in()?;
         for (row, bytes) in rows.iter().enumerate() {
             for column in 0..width {
-                let black = bytes
-                    .get((column / 8) as usize)
-                    .is_some_and(|byte| byte & (0x80 >> (column % 8)) != 0);
-                let mode = if black { Mode::Draw } else { Mode::Erase };
+                let bit = column * depth;
+                let value = bytes
+                    .get((bit / 8) as usize)
+                    .map_or(0, |byte| byte >> (8 - depth - bit % 8) & ((1 << depth) - 1));
+                let mode = match (depth, value) {
+                    (1, 1) => Mode::Draw,
+                    (1, _) => Mode::Erase,
+                    _ => Mode::Value(value),
+                };
                 self.plot_in(&window, window.clip, x + column, y + row as i32, mode)?;
             }
         }
         Ok(())
+    }
+}
+
+/// What `ScrDisplayMode` answers for a depth it has not, and for what it
+/// does not do at all [measured: case:gray#mode].
+const NO_SUCH_MODE: u32 = 0x0502;
+
+impl Engine {
+    /// `Err ScrDisplayMode(ScrDisplayModeOperation operation, UInt32
+    /// *widthP, UInt32 *heightP, UInt32 *depthP, Boolean *enableColorP)`,
+    /// `WinScreenMode` from 3.5: the defaults are 160 by 160 at one bit,
+    /// without color; one bit or two may be set, and setting either
+    /// leaves the display white, its window and bits where they were;
+    /// asking the depths there are, or whether there is color, is not
+    /// done [measured: case:gray#mode].
+    pub(super) fn scr_display_mode(&mut self) -> Answer {
+        let operation = self.byte(self.cpu.registers.sp())?;
+        let pointers = [
+            self.arg32(2)?,
+            self.arg32(6)?,
+            self.arg32(10)?,
+            self.arg32(14)?,
+        ];
+        let say = |engine: &mut Self, depth: i32| -> Answer {
+            for (at, value) in pointers[..3].iter().zip([SCREEN, SCREEN, depth]) {
+                if *at != 0 {
+                    engine.write32(*at, value as u32)?;
+                }
+            }
+            if pointers[3] != 0 {
+                engine.write(pointers[3], &[0])?;
+            }
+            Ok(())
+        };
+        let error = match operation {
+            0 => say(self, 1).map(|()| 0)?,
+            1 => say(self, self.depth).map(|()| 0)?,
+            2 => self.set_depth(1).map(|()| 0)?,
+            3 => {
+                let depth = if pointers[2] == 0 {
+                    self.depth
+                } else {
+                    self.read32(pointers[2])? as i32
+                };
+                if matches!(depth, 1 | 2) {
+                    self.set_depth(depth)?;
+                    0
+                } else {
+                    NO_SUCH_MODE
+                }
+            }
+            _ => NO_SUCH_MODE,
+        };
+        self.cpu.registers.d[0] = error;
+        Ok(())
+    }
+
+    fn set_depth(&mut self, depth: i32) -> Answer {
+        self.depth = depth;
+        for window in &mut self.windows {
+            if !window.offscreen {
+                window.depth = depth;
+                window.row_bytes = ROW_BYTES * depth;
+            }
+        }
+        self.write(self.screen, &vec![0; (ROW_BYTES * 2 * SCREEN) as usize])
     }
 }

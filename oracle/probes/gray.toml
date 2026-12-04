@@ -1,0 +1,2 @@
+about = "Two bits a pixel: the display's modes, and drawing at two"
+configurations = ["iii-30", "iii-30-debug"]
