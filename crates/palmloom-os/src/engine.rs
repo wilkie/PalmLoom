@@ -7,8 +7,6 @@
 //! - **Memory is not the Memory Manager's.** Chunks are handed out one after
 //!   another and never taken back. The heaps as the real ones are laid out
 //!   are phase 3.
-//! - **The trap table is not in the guest's memory.** `SysGetTrapAddress`
-//!   has nothing to answer with.
 //! - **One program**, launched once, with the launch code and flags the
 //!   `launch` probe recorded a program being given.
 
@@ -29,9 +27,30 @@ const FIRST_CHUNK: u32 = 0x0001_0000;
 const ROM: u32 = 0x10C0_0000;
 /// The engine's words at `ENGINE_BASE`: where `TRAP #15` arrives, and where
 /// a program returns to when `PilotMain`'s caller does.
-const WORDS: [u16; 2] = [0xA000, 0xA001];
+/// After them, a word for each trap of the table: the routine's address,
+/// as the table has it.
 const TRAP_ENTRY: u32 = ROM;
 const RETURNED: u32 = ROM + 2;
+const ROUTINES: u32 = ROM + 4;
+
+/// Where low memory keeps the trap table's address, and where the table is
+/// [measured: oracle/README.md, "Launching a probe"].
+const TRAP_TABLE_POINTER: u32 = 0x122;
+const TRAP_TABLE: u32 = 0x722;
+/// The traps Palm OS 3.0's table has, `A000` on
+/// [measured: case:trapsurv#end/table].
+const TRAPS: u16 = 0x34A;
+/// `SysUnimplemented`, and the traps whose routine it is
+/// [measured: case:trapsurv#trap].
+const SYS_UNIMPLEMENTED: u16 = 0xA08A;
+const UNIMPLEMENTED: [u16; 10] = [
+    0xA029, 0xA10B, 0xA18D, 0xA1A5, 0xA2AB, 0xA328, 0xA346, 0xA347, 0xA348, 0xA349,
+];
+
+/// The address the table has for a trap that is the system's own.
+fn routine(selector: u16) -> u32 {
+    ROUTINES + u32::from(selector - traps::SYSTEM_BASE) * 2
+}
 /// `TRAP #15`'s vector.
 const VECTOR_TRAP_15: u32 = 47 * 4;
 
@@ -88,11 +107,25 @@ impl Engine {
 
         let mut engine = Self {
             cpu: Cpu::default(),
-            machine: Machine::new(RAM, WORDS.to_vec()),
+            machine: Machine::new(RAM, (0..TRAPS + 2).map(|word| 0xA000 | word).collect()),
             next: FIRST_CHUNK,
             resources,
         };
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
+        engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
+        for index in 0..TRAPS {
+            let selector = traps::SYSTEM_BASE + index;
+            let is = if UNIMPLEMENTED.contains(&selector) {
+                SYS_UNIMPLEMENTED
+            } else {
+                selector
+            };
+            engine.write32(TRAP_TABLE + u32::from(index) * 4, routine(is))?;
+        }
+        // What follows the table is not the table, and SysGetTrapAddress
+        // answers with it all the same. On the reference it is no address
+        // in ROM or RAM [measured: case:trapsurv#end/table]; here, all ones.
+        engine.write32(TRAP_TABLE + u32::from(TRAPS) * 4, 0xFFFF_FFFF)?;
 
         let code = match engine.resource(*b"code", 1) {
             Some(code) => code.to_vec(),
@@ -136,6 +169,20 @@ impl Engine {
                     }
                 }
                 Exit::ALine(_) if self.cpu.registers.pc == RETURNED => return Stop::Returned,
+                Exit::ALine(selector) if self.cpu.registers.pc == routine(selector) => {
+                    // A routine called at its address, the table's or one
+                    // SysGetTrapAddress gave: it returns as any does.
+                    let from = self.cpu.registers.sp();
+                    let back = match self.read32(from) {
+                        Ok(back) => back,
+                        Err(stop) => return stop,
+                    };
+                    self.cpu.registers.set_sp(from + 4);
+                    self.cpu.registers.pc = back;
+                    if let Err(stop) = self.answer(selector, back) {
+                        return stop;
+                    }
+                }
                 exit => {
                     let at = self.cpu.registers.pc;
                     return Stop::Fault(format!("{exit:?} at {at:08x}, in a run from {pc:08x}"));
@@ -162,11 +209,39 @@ impl Engine {
         self.cpu.registers.sr = status;
         self.cpu.registers.pc = at + 2;
 
+        // The routine is the table's, which a program may have changed
+        // (`SysSetTrapAddress`, to come).
+        let index = selector.wrapping_sub(traps::SYSTEM_BASE);
+        if index >= TRAPS {
+            return fault(format!(
+                "trap {selector:04X}, called from {:08x}: past the table",
+                at - 2
+            ));
+        }
+        let address = self.read32(TRAP_TABLE + u32::from(index) * 4)?;
+        let own = address.wrapping_sub(ROUTINES) / 2;
+        if address < ROUTINES || own >= u32::from(TRAPS) {
+            // Code of the program's own: called as the dispatcher calls
+            // it, to return past the selector.
+            let sp = self.cpu.registers.sp() - 4;
+            self.cpu.registers.set_sp(sp);
+            self.write32(sp, at + 2)?;
+            self.cpu.registers.pc = address;
+            return Ok(());
+        }
+        self.answer(traps::SYSTEM_BASE + own as u16, at - 2)
+    }
+
+    /// Runs a routine of the system's: its arguments are at the top of the
+    /// stack, and the processor is already where it returns to.
+    fn answer(&mut self, selector: u16, from: u32) -> Answer {
+        if selector == SYS_UNIMPLEMENTED {
+            return fault(format!(
+                "a trap the reference does not implement, called from {from:08x}"
+            ));
+        }
         if traps::kept(selector).is_none() {
-            return Err(Stop::Unimplemented {
-                selector,
-                pc: at - 2,
-            });
+            return Err(Stop::Unimplemented { selector, pc: from });
         }
         match selector {
             0xA013 => self.mem_ptr_new(),
@@ -188,6 +263,7 @@ impl Engine {
             0xA2ED => self.str_compare(&collation::VALUE, Some(8)),
             0xA2EE => self.str_compare(&collation::CASELESS, Some(8)),
             0xA090 => self.sys_app_exit(),
+            0xA093 => self.sys_get_trap_address(),
             0xA1C4 => self.rct_set_rectangle(),
             0xA1C5 => self.rct_copy_rectangle(),
             0xA1C6 => self.rct_inset_rectangle(),
@@ -343,6 +419,15 @@ impl Engine {
     fn sys_app_exit(&mut self) -> Answer {
         self.cpu.registers.a[5] = self.arg32(4)?;
         self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `void *SysGetTrapAddress(UInt16 trapNum)`: the table's long for the
+    /// trap. A trap past the table's end is refused nothing: what follows
+    /// the table is answered [measured: case:trapsurv#end/table].
+    fn sys_get_trap_address(&mut self) -> Answer {
+        let index = self.arg16(0)?.wrapping_sub(traps::SYSTEM_BASE);
+        self.cpu.registers.a[0] = self.read32(TRAP_TABLE + u32::from(index) * 4)?;
         Ok(())
     }
 

@@ -67,9 +67,9 @@ crate, which needs the 68020 its own core decodes.
 
 ## Phase 2 -- a probe replays
 
-**Done but for two things.** `rectops`' own binary runs on PalmLoom and all
-26 records agree. Not yet: the trap table in guest memory, and gaps and the
-report (every other probe is reported, and gates nothing). The smallest
+**Done but for one thing.** `rectops`' own binary runs on PalmLoom and all
+26 records agree; the trap table is in guest memory, where the real one
+is, and `trapsurv` replays against it. Not yet: gaps and the report (every other probe is reported, and gates nothing). The smallest
 engine that does it:
 
 - the launch: `code` 1, the globals from `code` 0 and `data` 0, `PilotMain`;
@@ -81,7 +81,8 @@ engine that does it:
 
 ## Phase 3 -- memory and data
 
-`memory`, `strings`, `features`, `time`, `float` and `datamgr` replay. The
+`strings` replays, and `collate` with it. `memory`, `features`, `time`,
+`float` and `datamgr` are to. The
 heaps are the real layout. A database made by the same calls on the
 reference and on PalmLoom is the same file, but for its dates.
 

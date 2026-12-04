@@ -71,6 +71,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA060, "DmGet1Resource", 6),
     kept_trap(0xA08F, "SysAppStartup", 12),
     kept_trap(0xA090, "SysAppExit", 12),
+    kept_trap(0xA093, "SysGetTrapAddress", 2),
     kept_trap(0xA0C5, "StrCopy", 8),
     kept_trap(0xA0C6, "StrCat", 8),
     kept_trap(0xA0C7, "StrLen", 4),
