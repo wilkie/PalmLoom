@@ -1,0 +1,3 @@
+about = "The ROM's To Do List's font changed from its menu, after its Phone Lookup alert; ToDoDB and its preferences after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

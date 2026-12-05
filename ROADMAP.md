@@ -296,6 +296,10 @@ dialog's pictures taken only up to its next tap.
 Private and OK, and the alert's OK. It wanted only a field's text kept
 when it is compacted in a chunk the program locked itself.
 
+`todofont` opens To Do's menu: Phone Lookup's alert, then Font..., the
+bold font and OK. It wanted only a popup trigger erased without the
+pixel round it that a framed control's erase takes.
+
 Next: more of the alphabet as programs need it; more of each program's
 dialogs and menus.
 

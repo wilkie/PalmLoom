@@ -1349,8 +1349,14 @@ impl Engine {
     }
 
     /// A control's bounds and the pixel about them erased.
+    /// A control's rectangle erased and a pixel round it, where its frame
+    /// is; a popup trigger, which has none, only its own: To Do's category
+    /// trigger leaves the title's line under it [measured: case:todofont].
     fn erase_control(&mut self, control: u32) -> Answer {
         let [left, top, width, height] = self.rect_at(control + 2)?;
+        if self.byte(control + CONTROL_STYLE)? == POPUP_TRIGGER {
+            return self.rectangle_in_draw([left, top, width, height], 0, Mode::Erase);
+        }
         self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
     }
 
