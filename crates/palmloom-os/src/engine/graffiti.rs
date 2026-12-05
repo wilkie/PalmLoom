@@ -38,7 +38,7 @@ const NUMBERS: std::ops::Range<i16> = 95..133;
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
 /// is a "c". Q is an O with a line off to the right at its top. X is two
 /// strokes, below.
-const LETTER_STROKES: [(&[Way], u16); 30] = [
+const LETTER_STROKES: [(&[Way], u16); 31] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
@@ -85,7 +85,12 @@ const LETTER_STROKES: [(&[Way], u16); 30] = [
         ],
         b'q' as u16,
     ),
+    (&[North], SHIFT),
 ];
+/// What the shift stroke, a line up in the letters' half, is answered
+/// as: no character, but the shift's turn [measured: case:capitals].
+pub(super) const SHIFT: u16 = 0xFFFF;
+
 /// The letters of two strokes, in the letters' half: the first, which
 /// makes nothing, and the second, which alone is something else, and the
 /// character the two make [measured: case:alphabet, X: a line down and

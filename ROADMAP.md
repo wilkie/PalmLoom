@@ -318,7 +318,13 @@ as the probes draw it.
 `numbers` draws each digit in the numbers' half: all nine guesses were
 read as meant by both references.
 
-Next: capitals and punctuation, as programs need them; more of each program's
+`capitals` draws the shift: a line up, no key; once, the next letter a
+capital; twice, caps lock; a third time, neither. It wanted
+`FrmSetFocus` on a field to set the shift as `FldGrabFocus` does, and
+down where the field is not empty: Memo Pad begins a memo with its
+capital, and the next letter is small.
+
+Next: punctuation, as programs need it; more of each program's
 dialogs and menus.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo

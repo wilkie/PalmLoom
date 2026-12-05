@@ -1,0 +1,3 @@
+about = "Graffiti's shift and caps lock, and the keys the reference makes of letters under them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

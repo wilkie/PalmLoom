@@ -7,7 +7,7 @@
 //! program asked to stop. Everything else is the program's, the menu key
 //! too, which `MenuHandleEvent` takes.
 
-use super::{Answer, Engine};
+use super::{Answer, Engine, fault};
 
 const PEN_DOWN: u16 = 1;
 const PEN_UP: u16 = 2;
@@ -58,7 +58,7 @@ impl Engine {
                 if let Some((points, ms)) = self.take_stroke() {
                     let pending = &mut self.events.first_stroke;
                     if let Some(character) = super::graffiti::recognize(&points, ms, pending)? {
-                        self.enqueue_key([character, 0, 0]);
+                        self.graffiti_key(character)?;
                     }
                 }
                 true
@@ -89,6 +89,40 @@ impl Engine {
 }
 
 impl Engine {
+    /// A Graffiti stroke's character: the shift stroke turns the shift
+    /// on, then caps lock, then neither, and makes no key; a letter under
+    /// the shift is a capital, and the shift goes off; under caps lock,
+    /// every letter is [measured: case:capitals].
+    fn graffiti_key(&mut self, character: u16) -> Answer {
+        let [caps_lock, _, shift] = self.graffiti;
+        if character == super::graffiti::SHIFT {
+            if caps_lock {
+                self.graffiti[0] = false;
+            } else if shift {
+                if self.graffiti_state_at()?.is_some() {
+                    return fault("caps lock shown by a Graffiti state indicator: not measured");
+                }
+                self.set_upper_shift(false)?;
+                self.graffiti[0] = true;
+            } else {
+                self.set_upper_shift(true)?;
+            }
+            return Ok(());
+        }
+        let letter = (u16::from(b'a')..=u16::from(b'z')).contains(&character);
+        let mut key = character;
+        if letter && (caps_lock || shift) {
+            key = character - 0x20;
+            if shift {
+                self.set_upper_shift(false)?;
+            }
+        } else if shift && !letter {
+            return fault("a Graffiti key not a letter under the shift: not measured");
+        }
+        self.enqueue_key([key, 0, 0]);
+        Ok(())
+    }
+
     /// `void GrfSetState(Boolean capsLock, Boolean numLock, Boolean
     /// upperShift)`: kept for Graffiti, which PalmLoom has none of yet.
     /// Memo Pad sets the shift for a new memo; the reference's screen
@@ -171,7 +205,7 @@ impl Engine {
         let width = self.arg16(6)? as i16;
         let (compare, other) = (self.arg32(8)?, self.arg32(12)?);
         if width <= 0 {
-            return super::fault(format!("SysInsertionSort of elements {width} wide"));
+            return fault(format!("SysInsertionSort of elements {width} wide"));
         }
         let sort = Insertion {
             base,

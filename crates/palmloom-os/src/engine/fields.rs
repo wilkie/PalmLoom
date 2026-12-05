@@ -311,13 +311,17 @@ impl Engine {
         self.shift_if_empty(field)
     }
 
-    /// A field given the focus that is empty, and shifts itself, begins a
-    /// sentence: Graffiti's shift up [measured: case:addredit, a new
-    /// address's last name; case:datedetails, a new appointment's
-    /// description tapped].
+    /// A field given the focus that shifts itself sets Graffiti's shift:
+    /// up where it is empty, beginning a sentence [measured:
+    /// case:addredit, a new address's last name; case:datedetails, a new
+    /// appointment's description tapped], down where it is not
+    /// [measured: case:memograffiti, its trace: `FldGrabFocus` calls
+    /// `GrfSetState` on a new memo Memo Pad has begun with "N", and the
+    /// next letter is small].
     pub(super) fn shift_if_empty(&mut self, field: u32) -> Answer {
-        if self.field_attr(field)? & AUTO_SHIFT != 0 && self.field_text(field)?.is_empty() {
-            self.set_upper_shift(true)?;
+        if self.field_attr(field)? & AUTO_SHIFT != 0 {
+            let empty = self.field_text(field)?.is_empty();
+            self.set_upper_shift(empty)?;
         }
         Ok(())
     }

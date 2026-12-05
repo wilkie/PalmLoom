@@ -1185,7 +1185,18 @@ impl Engine {
     /// `void FrmSetFocus(FormType *formP, UInt16 fieldIndex)`.
     pub(super) fn frm_set_focus(&mut self) -> Answer {
         let form = self.form_arg()?;
-        self.set_focus(form, self.arg16(4)?)
+        let index = self.arg16(4)?;
+        self.set_focus(form, index)?;
+        // A field given it sets Graffiti's shift, as `FldGrabFocus` does
+        // [measured: case:memograffiti, its trace: `FrmSetFocus`,
+        // `FldGrabFocus`, `GrfSetState`].
+        if index != NO_ID
+            && index < self.object_count(form)?
+            && let (FIELD, field) = self.object(form, index)?
+        {
+            self.shift_if_empty(field)?;
+        }
+        Ok(())
     }
 
     /// `Int16 LstGetSelection(const ListType *listP)`.
@@ -1779,7 +1790,7 @@ const UPPER_SHIFT: u8 = 15;
 
 impl Engine {
     /// Where the active form's Graffiti state indicator is, in its window.
-    fn graffiti_state_at(&self) -> Result<Option<(i32, i32)>, Stop> {
+    pub(super) fn graffiti_state_at(&self) -> Result<Option<(i32, i32)>, Stop> {
         let form = self.forms.active;
         if form == 0 {
             return Ok(None);
