@@ -95,3 +95,22 @@ impl Engine {
         Ok(())
     }
 }
+
+impl Engine {
+    /// `UInt32 KeyCurrentState(void)`: the hard keys held down, none, as
+    /// the host presses none.
+    #[allow(clippy::unnecessary_wraps)]
+    pub(super) fn key_current_state(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `UInt32 KeySetMask(UInt32 keyMask)`: the mask before, all the keys
+    /// after a reset. What a key masked does is not yet modelled: the host
+    /// presses none.
+    pub(super) fn key_set_mask(&mut self) -> Answer {
+        let mask = self.arg32(0)?;
+        self.cpu.registers.d[0] = std::mem::replace(&mut self.key_mask, mask);
+        Ok(())
+    }
+}

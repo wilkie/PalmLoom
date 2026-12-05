@@ -1,0 +1,136 @@
+{
+  "case": "address",
+  "caseHash": "sha256:26d304a45f354dcea1c11e11847383b8512defaf017047468fe7b37edc6b2825",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Address Book",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "creator",
+          "result": "1633969266",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "first",
+          "function": "picture",
+          "result": "1850",
+          "section": "launch"
+        },
+        {
+          "args": "tap 40 23 after 2200",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "view",
+          "function": "picture",
+          "result": "3000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 3500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "first",
+          "function": "drawn",
+          "result": "B89E2484 1943 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "view",
+          "function": "drawn",
+          "result": "D5992C26 4905 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "creator",
+          "result": "1633969266",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

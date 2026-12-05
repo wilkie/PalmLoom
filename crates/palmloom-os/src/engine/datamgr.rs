@@ -810,6 +810,10 @@ impl Engine {
         let (reference, at) = (self.arg32(0)?, self.arg32(4)?);
         let (offset, direction) = (self.arg16(8)? as i16, self.arg16(10)? as i16);
         let category = self.arg16(12)?;
+        // A seek's last error is its own, none when it finds one: the
+        // Address Book asks `DmGetLastErr` after each, a failed seek before
+        // [measured: case:address#first, its two rows].
+        self.dm.last_error = 0;
         let indexes = self.category_indexes(reference, category)?;
         let mut index = self.read16(at)?;
         let backward = direction < 0;

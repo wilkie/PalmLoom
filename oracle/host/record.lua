@@ -318,6 +318,7 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
     end
     if table.concat(line) == "#end\t\tok" then
       out:close()
+      if trace then trace:close() end
       log("the end marker, at %.3fs", machine.time:as_double())
       machine:exit()
     end

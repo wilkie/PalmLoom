@@ -204,8 +204,15 @@ and drawn there, with a note's glyph; column widths and spacing;
 `FrmUpdateScrollers`; and the clock, which no probe records. A field's
 gray underline has its dots on the window's even columns.
 
-Next: Graffiti, the blinking insertion point, and the Address Book and
-Date Book.
+A fourth: `address` launches the Address Book, pictures its list, taps
+the first address and pictures its record view; PalmLoom replays it
+whole. It wanted the hard keys' state and mask; a seek that finds a
+record clearing the last error; `FntCharsInWidth` ending at a string's
+NUL; a bitmap found by its resource's ID and hidden; scroll arrows
+enabled and gray; and `FrmSetCategoryLabel`, which moves the label to
+end at the form's right.
+
+Next: Graffiti, the blinking insertion point, and the Date Book.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

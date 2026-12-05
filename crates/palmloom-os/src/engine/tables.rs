@@ -805,6 +805,16 @@ impl Engine {
         self.answer_number(i32::from(attr & SELECTED != 0))
     }
 
+    /// `void TblUnhighlightSelection(TableType *tableP)`: with nothing
+    /// selected, nothing; a selection's unhighlighting is not measured.
+    pub(super) fn tbl_unhighlight_selection(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        if self.read16(table + ATTR)? & SELECTED != 0 {
+            return fault("TblUnhighlightSelection of a selection: not measured");
+        }
+        Ok(())
+    }
+
     // --- the pen ------------------------------------------------------
 
     /// The pen down on a table: its item, if the pen is on one.

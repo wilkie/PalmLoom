@@ -173,8 +173,11 @@ impl Engine {
             FIELD | CONTROL | LIST | TABLE | LABEL | GADGET => self.read16(at),
             // After its bounds.
             SCROLL_BAR => self.read16(at + 8),
+            // A bitmap's is its resource's: the Address Book's record view
+            // finds its bitmap 1710 so [measured: case:address#view].
+            BITMAP => self.read16(at + 6),
             // As the reference's FrmGetObjectIndex passes them by.
-            TITLE | POPUP | GRAFFITI_STATE | BITMAP | LINE | FRAME | RECTANGLE => Ok(NO_ID),
+            TITLE | POPUP | GRAFFITI_STATE | LINE | FRAME | RECTANGLE => Ok(NO_ID),
             kind => fault(format!("the id of an object of type {kind}: not measured")),
         }
     }
@@ -1447,6 +1450,18 @@ impl Engine {
             FIELD => 10,
             LABEL => 6,
             GADGET => 2,
+            BITMAP => {
+                // A bitmap hidden that was not usable, as the Address
+                // Book's record view hides its own [measured:
+                // case:address#view]; one drawn, hidden, is not measured.
+                if !usable
+                    && self.read16(at)? & USABLE != 0
+                    && self.read16(form + ATTR)? & VISIBLE != 0
+                {
+                    return fault("a bitmap drawn, hidden: not measured");
+                }
+                0
+            }
             // A list hidden is drawn all the same [measured:
             // case:forms#shown].
             _ => return Ok(()),
@@ -1698,17 +1713,34 @@ impl Engine {
     /// `void FrmUpdateScrollers(FormType *formP, UInt16 upIndex, UInt16
     /// downIndex, Boolean scrollableUp, Boolean scrollableDown)`: with
     /// nothing to scroll either way, both hidden [measured:
-    /// case:todo#first, nothing where To Do's arrows are]. Either way
-    /// scrollable is not measured.
+    /// case:todo#first, nothing where To Do's arrows are]; else both
+    /// shown, each its arrow, enabled, where it can scroll, and the gray
+    /// one, disabled, where it cannot: the arrows' labels are one
+    /// character, of the symbol font of seven, written in place [measured:
+    /// case:address#view].
     pub(super) fn frm_update_scrollers(&mut self) -> Answer {
         let form = self.form_arg()?;
         let (up, down) = (self.arg16(4)?, self.arg16(6)?);
         let sp = self.cpu.registers.sp();
-        if self.byte(sp + 8)? != 0 || self.byte(sp + 10)? != 0 {
-            return fault("FrmUpdateScrollers with something to scroll: not measured");
+        let (up_on, down_on) = (self.byte(sp + 8)? != 0, self.byte(sp + 10)? != 0);
+        if !up_on && !down_on {
+            self.set_object_usable(form, up, false)?;
+            return self.set_object_usable(form, down, false);
         }
-        self.set_object_usable(form, up, false)?;
-        self.set_object_usable(form, down, false)
+        for (index, on, glyph) in [
+            (up, up_on, if up_on { 1 } else { 3 }),
+            (down, down_on, if down_on { 2 } else { 4 }),
+        ] {
+            let (kind, at) = self.object(form, index)?;
+            if kind != CONTROL {
+                return fault("FrmUpdateScrollers of an object not a control");
+            }
+            let label = self.read32(at + CONTROL_TEXT)?;
+            self.write(label, &[glyph])?;
+            self.set_control_attr(at, ENABLED, on)?;
+            self.set_object_usable(form, index, true)?;
+        }
+        Ok(())
     }
 
     /// `void FrmSaveAllForms(void)`: a `frmSaveEvent` for each open form,
@@ -1717,5 +1749,30 @@ impl Engine {
     #[allow(clippy::unused_self, clippy::unnecessary_wraps)]
     pub(super) fn frm_save_all_forms(&mut self) -> Answer {
         Ok(())
+    }
+}
+
+impl Engine {
+    /// `void FrmSetCategoryLabel(const FormType *formP, UInt16 objIndex,
+    /// Char *newLabel)`: the label's text the pointer given, and the label
+    /// moved to end at the form's right [measured: case:address#view,
+    /// "Unfiled" at 127 in the record view's title, where its resource
+    /// puts it at 123]. Before its form is drawn, as the Address Book's
+    /// record view sets it; a form drawn already, the label drawn again,
+    /// is not measured.
+    pub(super) fn frm_set_category_label(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (kind, at) = self.object(form, self.arg16(4)?)?;
+        if kind != LABEL {
+            return fault("FrmSetCategoryLabel of an object not a label");
+        }
+        if self.read16(form + ATTR)? & VISIBLE != 0 {
+            return fault("FrmSetCategoryLabel on a form drawn: not measured");
+        }
+        let text = self.arg32(6)?;
+        self.write32(at + 10, text)?;
+        let (width, _) = Self::measured(self.byte(at + 8)?, &self.string(text)?)?;
+        let ([_, _, form_width, _], _) = self.window_rectangles(form)?;
+        self.write16(at + 2, (form_width - width) as u16)
     }
 }

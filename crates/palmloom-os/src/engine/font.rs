@@ -211,7 +211,13 @@ impl Engine {
         );
         let max = i32::from(self.read16(width_at)? as i16);
         let length = u32::from(self.read16(length_at)?);
-        let text = self.text(string, Some(length))?;
+        let mut text = self.text(string, Some(length))?;
+        // The string ends at its NUL, whatever the length says: the
+        // Address Book gives the width for the length, and its names fit
+        // [measured: case:address#first].
+        if let Some(end) = text.iter().position(|&c| c == 0) {
+            text.truncate(end);
+        }
         let font = self.font();
         let (mut x, mut count) = (0, 0);
         for &c in &text {

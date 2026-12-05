@@ -127,6 +127,8 @@ pub struct Engine {
     char_attributes: Option<u32>,
     /// Where the silkscreen's buttons are, once asked for.
     pen_buttons: Option<u32>,
+    /// The hard keys that make key events, `KeySetMask`'s.
+    key_mask: u32,
     /// Graffiti's caps lock, num lock and upper shift.
     graffiti: [bool; 3],
     /// For looking: each trap answered written to standard error, where
@@ -208,6 +210,7 @@ impl Engine {
             prefs: prefs::Prefs::default(),
             char_attributes: None,
             pen_buttons: None,
+            key_mask: u32::MAX,
             graffiti: [false; 3],
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
@@ -545,6 +548,10 @@ impl Engine {
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
             0xA320 => self.font_select(),
+            0xA18F => self.frm_set_category_label(),
+            0xA2A2 => self.key_current_state(),
+            0xA2CF => self.key_set_mask(),
+            0xA1D2 => self.tbl_unhighlight_selection(),
             0xA1EC => self.tbl_set_column_width(),
             0xA1F5 => self.tbl_set_column_spacing(),
             0xA1D8 => self.tbl_set_load_data_procedure(),
