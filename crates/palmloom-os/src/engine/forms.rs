@@ -1286,6 +1286,60 @@ impl Engine {
         Ok(())
     }
 
+    /// `const Char *FrmGetLabel(const FormType *formP, UInt16 labelID)`:
+    /// the label's text.
+    pub(super) fn frm_get_label(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (kind, at) = self.object(form, self.object_index(form, self.arg16(4)?)?)?;
+        if kind != LABEL {
+            return fault("FrmGetLabel of an object not a label");
+        }
+        self.cpu.registers.a[0] = self.read32(at + 10)?;
+        Ok(())
+    }
+
+    /// `void FrmCopyLabel(FormType *formP, UInt16 labelID, const Char
+    /// *newLabel)`: the text copied over the label's own, its length not
+    /// checked. On a form shown, what is drawn is not measured.
+    pub(super) fn frm_copy_label(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (kind, at) = self.object(form, self.object_index(form, self.arg16(4)?)?)?;
+        if kind != LABEL {
+            return fault("FrmCopyLabel of an object not a label");
+        }
+        if self.read16(form + ATTR)? & VISIBLE != 0 {
+            return fault("FrmCopyLabel on a form shown: not measured");
+        }
+        let text = self.string(self.arg32(6)?)?;
+        let to = self.read32(at + 10)?;
+        self.write(to, &text)?;
+        self.write(to + text.len() as u32, &[0])
+    }
+
+    /// `void FrmSetGadgetData(FormType *formP, UInt16 objIndex, const void
+    /// *data)`: kept after the gadget's rectangle.
+    pub(super) fn frm_set_gadget_data(&mut self) -> Answer {
+        let at = self.gadget_arg()?;
+        self.write32(at + 12, self.arg32(6)?)
+    }
+
+    /// `void *FrmGetGadgetData(const FormType *formP, UInt16 objIndex)`.
+    pub(super) fn frm_get_gadget_data(&mut self) -> Answer {
+        let at = self.gadget_arg()?;
+        self.cpu.registers.a[0] = self.read32(at + 12)?;
+        Ok(())
+    }
+
+    /// The gadget the form and index arguments name.
+    fn gadget_arg(&mut self) -> Result<u32, Stop> {
+        let form = self.form_arg()?;
+        let (kind, at) = self.object(form, self.arg16(4)?)?;
+        if kind != GADGET {
+            return fault("a gadget's data of an object not a gadget");
+        }
+        Ok(at)
+    }
+
     /// `void *FrmGetObjectPtr(const FormType *formP, UInt16 objIndex)`.
     pub(super) fn frm_get_object_ptr(&mut self) -> Answer {
         let form = self.form_arg()?;

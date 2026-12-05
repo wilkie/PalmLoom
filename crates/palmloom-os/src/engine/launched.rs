@@ -98,9 +98,25 @@ impl Engine {
     /// here it is the engine's own, and only locking and unlocking it are
     /// answered.
     pub(super) fn dm_get_1_resource(&mut self) -> Answer {
+        self.get_resource(false)
+    }
+
+    /// `MemHandle DmGetResource(DmResType type, DmResID resID)`: the
+    /// program's, or else the system's, as the Date Book's month view gets
+    /// a string of the system's [measured: case:dateviews#month].
+    pub(super) fn dm_get_resource(&mut self) -> Answer {
+        self.get_resource(true)
+    }
+
+    fn get_resource(&mut self, system_too: bool) -> Answer {
         let kind = self.arg32(0)?.to_be_bytes();
         let id = self.arg16(4)?;
-        let Some(data) = self.resource(kind, id).map(<[u8]>::to_vec) else {
+        let found = match self.resource(kind, id) {
+            Some(data) => Some(data.to_vec()),
+            None if system_too => self.any_resource(kind, id),
+            None => None,
+        };
+        let Some(data) = found else {
             return self.nil();
         };
         let key = (kind, id);

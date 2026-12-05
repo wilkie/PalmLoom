@@ -330,6 +330,11 @@ and down, for an apostrophe, a comma, a hyphen and a caret. It wanted a
 tap in the writing area read when the pen is lifted, and taps begun, as
 strokes were, while a program waits with a timeout.
 
+`dateviews` taps the Date Book's week and month views. It wanted
+FrmGetLabel, FrmCopyLabel, a gadget's data, DmGetResource finding the
+system's resources as well as the program's, and WinDrawGrayLine
+drawing white between its dots, over the lines already there.
+
 Next: more punctuation, as programs need it; more of each program's
 dialogs and menus.
 

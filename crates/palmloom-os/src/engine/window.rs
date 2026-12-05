@@ -50,6 +50,11 @@ pub(super) enum Mode {
     Gray {
         from: (i32, i32),
     },
+    /// `WinDrawGrayLine`'s: black where the column and row add to an even
+    /// number, and white elsewhere, over what was there: the Date Book's
+    /// week view draws its hours' lines over its days', which are broken
+    /// where the gray is white [measured: case:dateviews#week].
+    GrayLine,
 }
 
 /// A rectangle: left, top, and the first column and row past it.
@@ -488,6 +493,7 @@ impl Engine {
             Mode::Invert => Some(was ^ black),
             Mode::Fill => Some(if pattern { black } else { 0 }),
             Mode::Gray { from } => ((x - from.0 + y - from.1) % 2 == 0).then_some(black),
+            Mode::GrayLine => Some(if (x + y) % 2 == 0 { black } else { 0 }),
         };
         match value {
             Some(value) => self.set_pixel(window, x, y, value),
@@ -563,7 +569,7 @@ impl Engine {
         self.win_line(Mode::Draw)
     }
     pub(super) fn win_draw_gray_line(&mut self) -> Answer {
-        self.win_line(Mode::Gray { from: (0, 0) })
+        self.win_line(Mode::GrayLine)
     }
     pub(super) fn win_erase_line(&mut self) -> Answer {
         self.win_line(Mode::Erase)

@@ -437,7 +437,8 @@ impl Engine {
             0xA07E => self.dm_set(),
             // DmGetResource looks in the program's own first, as
             // DmGet1Resource does only.
-            0xA05F | 0xA060 => self.dm_get_1_resource(),
+            0xA05F => self.dm_get_resource(),
+            0xA060 => self.dm_get_1_resource(),
             0xA061 => self.dm_release_resource(),
             0xA0AC => self.sys_cur_app_database(),
             0xA0FC => self.tim_seconds_to_date_time(),
@@ -549,6 +550,10 @@ impl Engine {
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
             0xA320 => self.font_select(),
+            0xA18E => self.frm_get_label(),
+            0xA18C => self.frm_copy_label(),
+            0xA1A4 => self.frm_set_gadget_data(),
+            0xA1A3 => self.frm_get_gadget_data(),
             0xA267 => self.date_to_dow_dm_format(),
             0xA31E => self.tbl_get_item_font(),
             0xA13F => self.fld_set_text(),
