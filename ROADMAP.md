@@ -131,7 +131,7 @@ tapped, after a tap on none or not; `tables` replays: a table's items of
 five styles drawn, one by the program's own routine, called from inside the
 drawing, the table traps' answers, rows drawn again and hidden, and the pen
 on each kind of item. Not yet: dragging, selecting with the pen, repeating
-buttons, a table's text edited with the pen, popup and time items, the alert's help button.
+buttons, time items, the alert's help button.
 
 ## Phase 6 -- the first real program
 
@@ -276,7 +276,16 @@ ticks pass only while a program waits, not while code runs. Fifty ticks
 a half is finer than that. It waits on a clock that counts the device's
 time spent running, and that clock is not near.
 
-Next: more of the alphabet as programs need it.
+`todocheck` checks off To Do's to-do, which agreed with nothing new.
+`tododetails` taps its description, then Details..., priority 3 and OK.
+It wanted a table's text item begun by the pen -- the program's load
+routine called, the focus the table's, the insertion point where the pen
+went down -- its editing ended when a control is tapped, `FldSetText`,
+`LstSetSelection`, `LstGetSelectionText`, and `FrmSaveAllForms` sending
+each open form its event, each made active.
+
+Next: more of the alphabet as programs need it; the Date Book's and the
+Address Book's dialogs.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

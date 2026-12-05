@@ -119,6 +119,14 @@ pub(super) enum Waiting {
     /// `FrmCloseAllForms`, on a form's handler: where the program resumes,
     /// its stack, the form.
     Closing { resume: u32, sp: u32, form: u32 },
+    /// `FrmSaveAllForms`, on a form's handler: where the program resumes,
+    /// its stack, the forms left, and the form that was active.
+    Saving {
+        resume: u32,
+        sp: u32,
+        forms: Vec<u32>,
+        was: u32,
+    },
     /// Drawing, on a table column's routine: where the program resumes,
     /// its stack as it was, and the drawing left to do.
     Drawing {
@@ -779,6 +787,12 @@ impl Engine {
             }
             Waiting::Drawing { resume, sp, steps } => self.drawing_called_back(resume, sp, steps),
             Waiting::Closing { resume, sp, form } => self.closing_called_back(resume, sp, form),
+            Waiting::Saving {
+                resume,
+                sp,
+                forms,
+                was,
+            } => self.save_next_form(resume, sp, forms, was),
             Waiting::Launched {
                 resume,
                 sp,
@@ -889,6 +903,18 @@ impl Engine {
                         && Self::contains(self.rect_at(at + 2)?, point) =>
                 {
                     self.enqueue_made_of(event, CTL_ENTER, true, &data)?;
+                    // A table editing lets its focus go first, its save
+                    // routine called [measured: case:tododetails, To Do's
+                    // Details tapped while its description is edited].
+                    let focus = self.read16(form + FOCUS)?;
+                    if focus != NO_ID
+                        && focus < self.object_count(form)?
+                        && let (TABLE, table) = self.object(form, focus)?
+                        && self.table_editing_field(table)?.is_some()
+                    {
+                        self.write16(form + FOCUS, NO_ID)?;
+                        self.release_table_focus(table, Some(1))?;
+                    }
                     return Ok(true);
                 }
                 // A field's `fldEnterEvent` is queued, and the pen's event
@@ -1805,33 +1831,48 @@ impl Engine {
         Ok(())
     }
 
-    /// `void FrmSaveAllForms(void)`: a `frmSaveEvent` of the active form's
-    /// id to its handler, which the Date Book takes to save what it edits
-    /// [measured: case:dateedit#typed, its trace]; what the form does with
-    /// it after is nothing. Other open forms', not measured.
+    /// `void FrmSaveAllForms(void)`: a `frmSaveEvent` of each open
+    /// form's id to its handler, the topmost first, each made active and
+    /// drawn in -- To Do's list, under its Details dialog, finds its own
+    /// table in the active form -- and the active form put back after; the
+    /// Date Book and To Do take it to save what they edit [measured:
+    /// case:dateedit#typed, case:tododetails, their traces]. What a form
+    /// does with it after is nothing.
     pub(super) fn frm_save_all_forms(&mut self) -> Answer {
-        if self.forms.open.len() > 1 {
-            return fault("FrmSaveAllForms with more than one form open: not measured");
-        }
-        let form = self.forms.active;
-        if form == 0 {
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        let forms: Vec<u32> = self.forms.open.iter().map(|&(form, _)| form).collect();
+        let was = self.forms.active;
+        self.save_next_form(resume, sp, forms, was)
+    }
+
+    /// The next form sent its `frmSaveEvent`; with none left, the program
+    /// resumes, drawing where it drew.
+    fn save_next_form(&mut self, resume: u32, sp: u32, mut forms: Vec<u32>, was: u32) -> Answer {
+        if forms.is_empty() {
+            if was != 0 && self.forms.open.iter().any(|&(at, _)| at == was) {
+                self.set_active_form(was);
+            }
+            self.cpu.registers.pc = resume;
+            self.cpu.registers.set_sp(sp);
             return Ok(());
         }
+        let form = forms.remove(0);
         let handler = self.read32(form + HANDLER)?;
         if handler == 0 {
-            return fault("Form.c, Line:3772, No event handler");
+            return self.save_next_form(resume, sp, forms, was);
         }
-        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let event = sp - EVENT_SIZE;
         let mut bytes = [0; EVENT_SIZE as usize];
         bytes[..2].copy_from_slice(&FRM_SAVE.to_be_bytes());
         bytes[8..10].copy_from_slice(&self.read16(form + FORM_ID)?.to_be_bytes());
         self.write(event, &bytes)?;
         self.cpu.registers.set_sp(event);
-        self.forms.waiting.push(Waiting::Drawing {
+        self.set_active_form(form);
+        self.forms.waiting.push(Waiting::Saving {
             resume,
             sp,
-            steps: VecDeque::new(),
+            forms,
+            was,
         });
         self.call(handler, &[event])
     }
@@ -1901,5 +1942,46 @@ impl Engine {
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
         let height = i32::from(self.arg16(4)? as i16) * line;
         self.write16(list + 8, height as u16)
+    }
+}
+
+impl Engine {
+    /// `void LstSetSelection(ListType *listP, Int16 itemNum)`: the item
+    /// selected, -1 none. A list shown is drawn again [measured:
+    /// case:tododetails, To Do's Details, its lists not shown].
+    pub(super) fn lst_set_selection(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        self.write16(list + 18, self.arg16(4)?)?;
+        if self.read16(list + 10)? & LIST_DRAWN != 0 {
+            return fault("LstSetSelection of a list shown: not measured");
+        }
+        Ok(())
+    }
+
+    /// `Char *LstGetSelectionText(const ListType *listP, Int16 itemNum)`:
+    /// the item's text [measured: case:tododetails]. A list drawn by its
+    /// own routine, not measured.
+    pub(super) fn lst_get_selection_text(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        let item = self.arg16(4)?;
+        let texts = self.read32(list + 12)?;
+        if texts == 0 || item >= self.read16(list + 16)? {
+            return fault(format!("LstGetSelectionText of item {item}: not measured"));
+        }
+        self.cpu.registers.a[0] = self.read32(texts + 4 * u32::from(item))?;
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// The focus given a form's object, by where it is: a table's editing
+    /// field's insertion point on.
+    pub(super) fn focus_object_at(&mut self, form: u32, at: u32) -> Answer {
+        for index in 0..self.object_count(form)? {
+            if self.object(form, index)?.1 == at {
+                return self.set_focus(form, index);
+            }
+        }
+        fault("the focus given an object not in the form")
     }
 }

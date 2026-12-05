@@ -1123,3 +1123,19 @@ impl Engine {
         self.set_field_attr(field, VISIBLE, true)
     }
 }
+
+impl Engine {
+    /// `void FldSetText(FieldType *fldP, MemHandle textHandle, UInt16
+    /// offset, UInt16 size)`: the text from an offset into the chunk,
+    /// `size` bytes its block, the handle it had let go, not freed. Not
+    /// drawn [measured: case:tododetails, To Do's Details].
+    pub(super) fn fld_set_text(&mut self) -> Answer {
+        let (field, handle) = (self.field_arg()?, self.arg32(4)?);
+        let (offset, size) = (self.arg16(8)?, self.arg16(10)?);
+        self.release_field_text(field)?;
+        if handle == 0 {
+            return Ok(());
+        }
+        self.set_field_text_at(field, handle, u32::from(offset), size)
+    }
+}

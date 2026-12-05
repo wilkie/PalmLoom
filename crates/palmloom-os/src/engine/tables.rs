@@ -122,6 +122,19 @@ pub(super) enum Step {
     },
     /// A text item's save routine has returned.
     Saved { table: u32, row: u16, column: u16 },
+    /// A text item tapped, loaded and its editing begun: the focus the
+    /// table's, the insertion point where the pen went down, in the
+    /// form's coordinates, and a `tblSelectEvent` made of the
+    /// `tblEnterEvent`.
+    Tapped {
+        form: u32,
+        table: u32,
+        point: (i32, i32),
+        event: u32,
+        data: Vec<u8>,
+    },
+    /// What the trap that waited answers, in D0.
+    Answer(u32),
     /// A text item drawn, its text's handle, offset and size where the
     /// program's routine put them.
     Loaded {
@@ -332,6 +345,14 @@ impl Engine {
                     slots,
                 } => self.grabbed(table, row, column, slots)?,
                 Step::Saved { table, row, column } => self.saved(table, row, column)?,
+                Step::Tapped {
+                    form,
+                    table,
+                    point,
+                    event,
+                    data,
+                } => self.text_tapped(form, table, point, event, &data)?,
+                Step::Answer(answer) => self.cpu.registers.d[0] = answer,
                 Step::Erase(bounds) => {
                     if bounds[3] > 0 {
                         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
@@ -930,9 +951,27 @@ impl Engine {
             return Ok(false);
         };
         let item = self.item_at(table, row, column)?;
+        let mut data = self.read16(table)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&table.to_be_bytes());
+        data.extend_from_slice(&row.to_be_bytes());
+        data.extend_from_slice(&column.to_be_bytes());
+        // A text item's text, not its note's glyph: its editing begun
+        // [measured: case:tododetails, To Do's description tapped].
+        let style = self.byte(item)?;
+        if matches!(style, TEXT_ITEM | TEXT_NOTE_ITEM) {
+            let point = (
+                i32::from(self.read16(event + 4)? as i16),
+                i32::from(self.read16(event + 6)? as i16),
+            );
+            let (note_wide, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
+            let on_note = style == TEXT_NOTE_ITEM && point.0 >= bounds[0] + bounds[2] - note_wide;
+            if !on_note {
+                return self.text_entered(form, table, row, column, point, event, data);
+            }
+        }
         let was = self.draw;
         self.draw = form;
-        if self.byte(item)? == CHECKBOX_ITEM {
+        if style == CHECKBOX_ITEM {
             let value = self.read16(item + ITEM_INT)?;
             self.write16(item + ITEM_INT, u16::from(value == 0))?;
             self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
@@ -941,12 +980,67 @@ impl Engine {
             self.select_item(table, row, column, bounds)?;
         }
         self.draw = was;
-        let mut data = self.read16(table)?.to_be_bytes().to_vec();
-        data.extend_from_slice(&table.to_be_bytes());
-        data.extend_from_slice(&row.to_be_bytes());
-        data.extend_from_slice(&column.to_be_bytes());
         self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
         Ok(false)
+    }
+
+    /// A text item tapped: its routine called to load it, editable, its
+    /// editing begun as `TblGrabFocus` begins it, then the focus the
+    /// table's and the insertion point where the pen went down, and a
+    /// `tblSelectEvent` queued; not handled [measured: case:tododetails,
+    /// its trace: the load routine, the edit indicator inverted, an event
+    /// queued, the field given the pen, its focus].
+    #[allow(clippy::too_many_arguments)]
+    fn text_entered(
+        &mut self,
+        form: u32,
+        table: u32,
+        row: u16,
+        column: u16,
+        point: (i32, i32),
+        event: u32,
+        data: Vec<u8>,
+    ) -> Result<bool, Stop> {
+        if self.read16(table + ATTR)? & EDITING != 0 {
+            return fault("a text item tapped while the table edits: not measured");
+        }
+        let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
+        if routine == 0 {
+            return fault("a text item tapped without a routine to load it");
+        }
+        let slots = self.cpu.registers.sp() - 8;
+        let steps = VecDeque::from([
+            Step::Grabbed {
+                table,
+                row,
+                column,
+                slots,
+            },
+            Step::Tapped {
+                form,
+                table,
+                point,
+                event,
+                data,
+            },
+            Step::Answer(0),
+        ]);
+        self.call_load_routine(routine, table, row, column, true, steps)?;
+        Ok(false)
+    }
+
+    fn text_tapped(
+        &mut self,
+        form: u32,
+        table: u32,
+        point: (i32, i32),
+        event: u32,
+        data: &[u8],
+    ) -> Answer {
+        self.enqueue_made_of(event, TBL_SELECT, false, data)?;
+        self.focus_object_at(form, table)?;
+        let field = table + TABLE_FIELD;
+        self.field_tapped(field, point)
     }
 }
 
@@ -1069,6 +1163,12 @@ impl Engine {
     /// editing, nothing.
     pub(super) fn tbl_release_focus(&mut self) -> Answer {
         let table = self.table_arg()?;
+        self.release_table_focus(table, None)
+    }
+
+    /// A table's editing ended, as `TblReleaseFocus` ends it; then, if
+    /// given, an answer in D0 for the trap that waited.
+    pub(super) fn release_table_focus(&mut self, table: u32, answer: Option<u32>) -> Answer {
         let Some(field) = self.table_editing_field(table)? else {
             return Ok(());
         };
@@ -1079,7 +1179,11 @@ impl Engine {
         self.compact_field(field)?;
         let routine = self.read32(self.column_at(table, column)? + COLUMN_SAVE)?;
         if routine == 0 {
-            return self.saved(table, row, column);
+            self.saved(table, row, column)?;
+            if let Some(answer) = answer {
+                self.cpu.registers.d[0] = answer;
+            }
+            return Ok(());
         }
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let mut at = sp;
@@ -1093,7 +1197,8 @@ impl Engine {
         self.write32(at, super::CALLED_BACK)?;
         self.cpu.registers.set_sp(at);
         self.cpu.registers.pc = routine;
-        let steps = VecDeque::from([Step::Saved { table, row, column }]);
+        let mut steps = VecDeque::from([Step::Saved { table, row, column }]);
+        steps.extend(answer.map(Step::Answer));
         self.forms
             .waiting
             .push(Waiting::Drawing { resume, sp, steps });

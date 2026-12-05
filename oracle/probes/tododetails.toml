@@ -1,0 +1,3 @@
+about = "A to-do's priority changed in the ROM's To Do List's Details dialog; ToDoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
