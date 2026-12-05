@@ -246,8 +246,14 @@ left empty, as the program closes. It wanted `GetCharCaselessValue`,
 a table's popup trigger items, and `FrmCloseAllForms` sending each form
 its `frmCloseEvent`.
 
-Next: Graffiti, the blinking insertion point, and the host typing into a
-program after it starts.
+The host can now type into a program after it starts: a probe asks, as
+it asks for the pen, and at the time asked the host has the OS's own
+`EvtEnqueueKey` queue the keys, from code entered at the next call of
+`EvtGetEvent` or `InsPtCheckBlink`. `addrtype` types "Smith" into a new
+address, and the Address Book keeps it. Keys so queued leave Graffiti's
+shift as it was.
+
+Next: Graffiti, the blinking insertion point.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

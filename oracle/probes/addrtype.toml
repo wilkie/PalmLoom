@@ -1,0 +1,3 @@
+about = "An address typed by the host into the ROM's Address Book, and kept; AddressDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

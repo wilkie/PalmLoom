@@ -40,6 +40,15 @@
 -- does. "tap X Y after D" puts it down D milliseconds later instead: for a
 -- tap into a dialog that waits inside a call, where the probe cannot ask.
 --
+-- A probe may ask for keys likewise: a record "key <TAB> type TEXT after D
+-- <TAB> 0" has TEXT's characters queued, D milliseconds later, by the OS's
+-- own EvtEnqueueKey, as a program would queue them: at the next call of
+-- EvtGetEvent or of InsPtCheckBlink, which the OS makes as the insertion
+-- point blinks while a program waits, the processor's fetch of the
+-- routine's first instruction is answered with a jump to code that exists
+-- only here, which queues them, puts the registers back, and jumps to the
+-- routine as if it had never been away.
+--
 -- A probe may ask for a picture of the screen while it waits inside a call
 -- likewise: a record "picture <TAB> NAME <TAB> D" has this write, D
 -- milliseconds later, the record "drawn <TAB> NAME <TAB> ..." that
@@ -78,6 +87,11 @@ local ROW_BYTES, ROWS = 20, 160
 local CODE = 0x800000
 local NAME = 0x800080
 local REPORT = { chunk = 0x800100, created = 0x800104, found = 0x800108, switched = 0x80010C }
+-- Each typing's place, its own: its code, one copy for each routine it may
+-- be entered from, and what it reports to when it begins.
+local TYPING, TYPING_SIZE = 0x801000, 0x1000
+local TYPING_AT = { EvtGetEvent = 0x000, InsPtCheckBlink = 0x400 }
+local TYPED_AT = 0x800
 
 -- System traps, by their selectors (Palm's SDK 3.5, CoreTraps.h).
 local TRAP = {
@@ -87,6 +101,8 @@ local TRAP = {
   DmCreateDatabaseFromImage = 0xA07F,
   SysUIAppSwitch = 0xA0A7,
   EvtGetEvent = 0xA11D,
+  EvtEnqueueKey = 0xA12D,
+  InsPtCheckBlink = 0xA1AF,
 }
 -- Low memory: the pointer to the table of the traps' routines.
 local DISPATCH_TABLE = 0x122
@@ -210,6 +226,57 @@ local function inject()
   end)
 end
 
+-- Keys typed: the code, in 68000 machine code, for each routine, and the
+-- routines' entries answered with jumps to it until it begins.
+local typings = 0
+local typing = nil
+local function type_keys(text)
+  assert(not typing, "keys asked for while others wait")
+  local base = TYPING + typings * TYPING_SIZE
+  local typed = base + TYPED_AT
+  typings = typings + 1
+  typing = {}
+  local codes = {}
+  for routine, offset in pairs(TYPING_AT) do
+    local place = base + offset
+    local entry = mem:read_u32(mem:read_u32(DISPATCH_TABLE) + (TRAP[routine] & 0xFFF) * 4)
+    local code = {
+      0x48E7, 0xE0C0,                                -- movem.l d0-d2/a0-a1,-(sp)
+      0x33FC, 0x0001, hi(typed), lo(typed),          -- move.w #1,(typed).l
+    }
+    for index = 1, #text do
+      for _, word in ipairs({
+        0x4267,                                      -- clr.w -(sp): no modifiers
+        0x4267,                                      -- clr.w -(sp): no key code
+        0x3F3C, text:byte(index),                    -- move.w #char,-(sp)
+        0x4E4F, TRAP.EvtEnqueueKey,                  -- trap #15
+        0x5C8F,                                      -- addq.l #6,sp
+      }) do code[#code + 1] = word end
+    end
+    for _, word in ipairs({
+      0x4CDF, 0x0307,                                -- movem.l (sp)+,d0-d2/a0-a1
+      0x4EF9, hi(entry), lo(entry),                  -- jmp (routine).l
+    }) do code[#code + 1] = word end
+    assert(#code * 2 <= 0x400, "too many keys at once")
+    for index, word in ipairs(code) do codes[place + (index - 1) * 2] = word end
+    local at = entry & BUS
+    local jump = { [at] = 0x4EF9, [at + 2] = hi(place), [at + 4] = lo(place) }
+    typing[#typing + 1] = mem:install_read_tap(at, at + 5, routine .. "'s entry", function(offset)
+      return jump[offset]
+    end)
+  end
+  local entries = #typing
+  keep[#keep + 1] = mem:install_read_tap(base, base + TYPED_AT - 1, "typing's code", function(offset)
+    return codes[offset] or 0x4E71
+  end)
+  keep[#keep + 1] = mem:install_write_tap(typed, typed + 1, "typing's report", function()
+    -- The code has begun: the routines are themselves again.
+    for index = 1, entries do typing[index]:remove() end
+    typing = nil
+    log("keys: %q queued, at %.3fs", text, machine.time:as_double())
+  end)
+end
+
 local function field(tag)
   for _, found in pairs(machine.ioport.ports[tag].fields) do return found end
 end
@@ -306,6 +373,10 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
       schedule({ at = now + tonumber(after) / 1000, tap = { tonumber(later_x), tonumber(later_y) },
         hold = tonumber(held) / 1000 })
     end
+    local text, typed_after = record:match("^key\ttype (.-) after (%d+)\t%d+$")
+    if text then
+      schedule({ at = now + tonumber(typed_after) / 1000, keys = text })
+    end
     local kind, name, delay = record:match("^(picture[ rows]*)\t([^\t]*)\t(%d+)$")
     if kind then
       schedule({ at = now + tonumber(delay) / 1000, picture = name, rows = kind == "picture rows" })
@@ -349,6 +420,8 @@ keep.frame = emu.register_frame_done(function()
       lift = now + (step.hold or 0.3)
     elseif step.inject then
       inject()
+    elseif step.keys then
+      type_keys(step.keys)
     elseif step.snap then
       machine.video:snapshot()
     end

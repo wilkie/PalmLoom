@@ -834,7 +834,6 @@ impl Engine {
                 if self.field_attr(field)? & EDITABLE != 0 {
                     self.put_in(field, &[key as u8], true)?;
                 }
-                self.set_upper_shift(false)?;
             }
             _ => return Ok(false),
         }

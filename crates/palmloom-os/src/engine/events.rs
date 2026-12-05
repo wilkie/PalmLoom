@@ -73,6 +73,9 @@ pub(super) enum Later {
         at: u32,
         ticks: u32,
     },
+    /// Keys the host types, its `EvtEnqueueKey` queuing them, and when, in
+    /// ticks.
+    Keys { text: Vec<u8>, at: u32 },
     /// A picture, and when it is taken, in ticks.
     Picture {
         name: String,
@@ -245,6 +248,23 @@ impl Engine {
                 self.events.later.push_back(picture);
                 continue;
             }
+            // Keys the host types: `key`, `type TEXT after D`
+            // (`oracle/host/record.lua`).
+            if function == "key" {
+                let typed = args
+                    .strip_prefix("type ")
+                    .and_then(|rest| rest.rsplit_once(" after "));
+                if let Some((text, after)) = typed
+                    && let Ok(after) = after.parse::<u32>()
+                {
+                    let at = self.events.ticks + after / 10;
+                    self.events.later.push_back(Later::Keys {
+                        text: text.as_bytes().to_vec(),
+                        at,
+                    });
+                }
+                continue;
+            }
             if function != "pen" {
                 continue;
             }
@@ -316,7 +336,7 @@ impl Engine {
                     let records = self.picture_records(&name, rows)?;
                     self.machine.sent.extend_from_slice(records.as_bytes());
                 }
-                tap @ Later::Tap { .. } => kept.push_back(tap),
+                other => kept.push_back(other),
             }
         }
         self.events.later = kept;
@@ -377,6 +397,7 @@ impl Engine {
             return self.write(at, &event);
         }
         self.read_pen_requests();
+        self.keys_due();
         let down = self.pen_down_now();
         if down && !self.events.said_down && !self.events.entered_for_pen {
             let (x, y, _) = self.events.pen;
@@ -453,10 +474,7 @@ impl Engine {
     /// their times: a screen waiting for ever until it is tapped is as it
     /// will be until then.
     pub(super) fn pictures_before_tap(&mut self) -> Answer {
-        let tap = self.events.later.iter().find_map(|later| match later {
-            Later::Tap { at, .. } => Some(*at),
-            Later::Picture { .. } => None,
-        });
+        let tap = self.next_coming().map(|(_, at)| at);
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
@@ -473,30 +491,64 @@ impl Engine {
 
     fn tap_waiting(&mut self) -> bool {
         self.read_pen_requests();
+        self.next_coming().is_some()
+    }
+
+    /// The tap or the keys asked for that come first: which, and when.
+    fn next_coming(&self) -> Option<(usize, u32)> {
         self.events
             .later
             .iter()
-            .any(|later| matches!(later, Later::Tap { .. }))
+            .enumerate()
+            .filter_map(|(index, later)| match later {
+                Later::Tap { at, .. } | Later::Keys { at, .. } => Some((index, *at)),
+                Later::Picture { .. } => None,
+            })
+            .min_by_key(|&(index, at)| (at, index))
     }
 
-    /// The next tap asked for, the time passing to it: the pen down, for
-    /// `EvtGetEvent` to say.
+    /// The next tap or keys asked for, the time passing to them: the pen
+    /// down, for `EvtGetEvent` to say, or the keys queued.
     fn tap_now(&mut self) {
-        let Some(index) = self
-            .events
-            .later
-            .iter()
-            .position(|later| matches!(later, Later::Tap { .. }))
-        else {
+        let Some((index, _)) = self.next_coming() else {
             return;
         };
-        if let Some(Later::Tap { x, y, at, ticks }) = self.events.later.remove(index) {
-            self.events.ticks = self.events.ticks.max(at);
-            self.events.touch = Some((x, y, self.events.ticks + ticks));
-            self.events.pen = (x, y, true);
-            self.events.said_down = false;
-            self.events.entered_for_pen = false;
+        match self.events.later.remove(index) {
+            Some(Later::Tap { x, y, at, ticks }) => {
+                self.events.ticks = self.events.ticks.max(at);
+                self.events.touch = Some((x, y, self.events.ticks + ticks));
+                self.events.pen = (x, y, true);
+                self.events.said_down = false;
+                self.events.entered_for_pen = false;
+            }
+            Some(Later::Keys { text, at }) => {
+                self.events.ticks = self.events.ticks.max(at);
+                self.type_keys(&text);
+            }
+            _ => {}
         }
+    }
+
+    /// Characters queued as `EvtEnqueueKey` queues them, no key code and no
+    /// modifiers.
+    fn type_keys(&mut self, text: &[u8]) {
+        for &character in text {
+            self.enqueue_key([u16::from(character), 0, 0]);
+        }
+    }
+
+    /// The keys asked for whose time has come, waiting with a timeout,
+    /// queued.
+    fn keys_due(&mut self) {
+        let ticks = self.events.ticks;
+        let mut kept = VecDeque::new();
+        while let Some(later) = self.events.later.pop_front() {
+            match later {
+                Later::Keys { text, at } if at <= ticks => self.type_keys(&text),
+                other => kept.push_back(other),
+            }
+        }
+        self.events.later = kept;
     }
 
     /// Where the pen went down, on the display.
