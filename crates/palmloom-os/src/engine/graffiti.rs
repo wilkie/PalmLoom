@@ -23,7 +23,7 @@ enum Way {
     NorthEast,
 }
 
-use Way::{East, North, South, SouthEast, West};
+use Way::{East, North, NorthEast, NorthWest, South, SouthEast, SouthWest, West};
 
 /// The letters' half of the writing area, and the numbers', on the
 /// digitizer, by where a stroke begins: between them is not measured.
@@ -31,14 +31,47 @@ const LETTERS: std::ops::Range<i16> = 27..76;
 const NUMBERS: std::ops::Range<i16> = 95..133;
 
 /// The strokes recognized, in the letters' half and in the numbers', and
-/// the character each makes [measured: case:graffiti].
-const LETTER_STROKES: [(&[Way], u16); 6] = [
+/// the character each makes [measured: case:graffiti, case:alphabet]. The
+/// shapes are those the probes drew; the reference's own are rounder, and
+/// another stroke of the same directions may be read otherwise by it. A
+/// "<", which K is said to be, is a "c"; Q, X and K are not here.
+const LETTER_STROKES: [(&[Way], u16); 28] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
     (&[West], 0x08),
     (&[South, North], b'u' as u16),
     (&[North, SouthEast, North], b'n' as u16),
+    (&[NorthEast, SouthEast], b'a' as u16),
+    (
+        &[South, North, East, SouthWest, SouthEast, West],
+        b'b' as u16,
+    ),
+    (&[West, SouthWest, SouthEast, East], b'c' as u16),
+    (&[South, North, SouthEast, South, SouthWest], b'd' as u16),
+    (&[West, SouthEast, SouthWest, East], b'e' as u16),
+    (&[West, South], b'f' as u16),
+    (&[West, South, East, North, West], b'g' as u16),
+    (&[South, North, East, South], b'h' as u16),
+    (&[South, West, North], b'j' as u16),
+    (&[North, SouthEast, NorthEast, South], b'm' as u16),
+    (
+        &[
+            West, SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West,
+        ],
+        b'o' as u16,
+    ),
+    (&[North, East, SouthWest], b'p' as u16),
+    (&[North, East, SouthWest, SouthEast], b'r' as u16),
+    (&[West, South, East, South, West], b's' as u16),
+    (&[East, South], b't' as u16),
+    (&[South, East, North], b'u' as u16),
+    (&[SouthWest, NorthWest], b'v' as u16),
+    (&[South, North, South, North], b'w' as u16),
+    (&[SouthWest], b'\n' as u16),
+    (&[SouthEast, SouthWest, NorthWest, NorthEast], b'y' as u16),
+    (&[East, SouthWest, East], b'z' as u16),
+    (&[SouthWest, SouthEast], b'c' as u16),
 ];
 const NUMBER_STROKES: [(&[Way], u16); 1] = [(&[South], b'1' as u16)];
 
@@ -50,14 +83,7 @@ fn way((dx, dy): (i32, i32)) -> Way {
     let angle = f64::from(dy).atan2(f64::from(dx)).to_degrees();
     let sector = ((angle / 45.0).round() as i32).rem_euclid(8);
     [
-        East,
-        SouthEast,
-        South,
-        Way::SouthWest,
-        West,
-        Way::NorthWest,
-        North,
-        Way::NorthEast,
+        East, SouthEast, South, SouthWest, West, NorthWest, North, NorthEast,
     ][sector as usize]
 }
 
