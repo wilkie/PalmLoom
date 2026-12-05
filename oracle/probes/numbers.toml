@@ -1,0 +1,3 @@
+about = "A Graffiti stroke for each digit, and the keys the reference makes of them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

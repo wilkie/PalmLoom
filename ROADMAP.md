@@ -315,7 +315,10 @@ line down and left, which makes the X. The shapes kept are the probe's polylines
 reads strokes by their timing too, so a shape in the table is one drawn
 as the probes draw it.
 
-Next: capitals, numbers and punctuation, as programs need them; more of each program's
+`numbers` draws each digit in the numbers' half: all nine guesses were
+read as meant by both references.
+
+Next: capitals and punctuation, as programs need them; more of each program's
 dialogs and menus.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo

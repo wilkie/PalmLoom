@@ -31,7 +31,8 @@ const LETTERS: std::ops::Range<i16> = 27..76;
 const NUMBERS: std::ops::Range<i16> = 95..133;
 
 /// The strokes recognized, in the letters' half and in the numbers', and
-/// the character each makes [measured: case:graffiti, case:alphabet]. The
+/// the character each makes [measured: case:graffiti, case:alphabet,
+/// case:numbers]. The
 /// shapes are those the probes drew; the reference's own are rounder, and
 /// another stroke of the same directions may be read otherwise by it. K
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
@@ -91,7 +92,43 @@ const LETTER_STROKES: [(&[Way], u16); 30] = [
 /// right, then a return's line down and left].
 const LETTER_PAIRS: [(&[Way], &[Way], u16); 1] = [(&[SouthEast], &[SouthWest], b'x' as u16)];
 
-const NUMBER_STROKES: [(&[Way], u16); 1] = [(&[South], b'1' as u16)];
+const NUMBER_STROKES: [(&[Way], u16); 10] = [
+    (&[South], b'1' as u16),
+    (
+        &[
+            West, SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West,
+        ],
+        b'0' as u16,
+    ),
+    (
+        &[NorthEast, East, SouthEast, South, SouthWest, East],
+        b'2' as u16,
+    ),
+    (
+        &[East, SouthWest, SouthEast, South, SouthWest, West],
+        b'3' as u16,
+    ),
+    (&[South, East], b'4' as u16),
+    (
+        &[West, South, East, SouthEast, SouthWest, West],
+        b'5' as u16,
+    ),
+    (
+        &[SouthWest, SouthEast, East, NorthEast, NorthWest, West],
+        b'6' as u16,
+    ),
+    (&[East, SouthWest], b'7' as u16),
+    (
+        &[
+            West, South, SouthEast, South, West, North, NorthEast, North, NorthWest,
+        ],
+        b'8' as u16,
+    ),
+    (
+        &[NorthWest, West, SouthWest, SouthEast, East, South],
+        b'9' as u16,
+    ),
+];
 
 /// The shortest time a stroke has taken that was recognized, in
 /// milliseconds: the same strokes in 300 were not, or were otherwise.
