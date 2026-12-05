@@ -342,10 +342,13 @@ impl Engine {
         if locked {
             self.unlock_handle(handle)?;
         }
-        let mut at = self.resize_handle(handle, size)?;
+        self.resize_handle(handle, size)?;
         if locked {
-            at = self.lock_handle(handle)?;
+            self.lock_handle(handle)?;
         }
+        // Where the chunk is after: the field's text, whoever locked it
+        // [measured: case:addrdetails, the Address Book's own lock].
+        let (at, _) = self.handle_chunk(handle)?;
         self.write32(field + TEXT, at)?;
         self.write16(field + BLOCK, size as u16)
     }

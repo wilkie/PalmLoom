@@ -1,0 +1,3 @@
+about = "An address made private in the ROM's Address Book's Details dialog; AddressDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

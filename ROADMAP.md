@@ -292,8 +292,12 @@ wrapped at 122 and its frame's corners erased, alerts found in the
 running program, `FrmEraseForm` leaving a form already erased, and a
 dialog's pictures taken only up to its next tap.
 
-Next: more of the alphabet as programs need it; the Address Book's
-dialogs.
+`addrdetails` types an address in the Address Book, taps Details...,
+Private and OK, and the alert's OK. It wanted only a field's text kept
+when it is compacted in a chunk the program locked itself.
+
+Next: more of the alphabet as programs need it; more of each program's
+dialogs and menus.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,
