@@ -50,6 +50,7 @@ const COLUMN_LOAD: u32 = 10;
 const COLUMN_SAVE: u32 = 14;
 const COLUMN_USABLE: u16 = 0x0100;
 const COLUMN_EDIT_INDICATOR: u16 = 0x0200;
+const EDIT_INDICATOR_CORNER: u16 = 3;
 
 // A row's: its id, height, data and flags.
 const ROW_SIZE: u32 = 12;
@@ -111,6 +112,15 @@ pub(super) enum Step {
     Erase([i32; 4]),
     /// The current font.
     Font(u8),
+    /// A text item's routine has loaded it to be edited.
+    Grabbed {
+        table: u32,
+        row: u16,
+        column: u16,
+        slots: u32,
+    },
+    /// A text item's save routine has returned.
+    Saved { table: u32, row: u16, column: u16 },
     /// A text item drawn, its text's handle, offset and size where the
     /// program's routine put them.
     Loaded {
@@ -138,6 +148,14 @@ impl Engine {
             (ITEMS, items),
         ] {
             self.write32(at + field, place)?;
+        }
+        // Every column shows editing until the program says not
+        // [measured: case:dateedit#typed, the Date Book's time column
+        // inverted, which it never turns on].
+        for column in 0..columns {
+            let flags = column_attrs + column * COLUMN_SIZE + COLUMN_FLAGS;
+            let was = self.read16(flags)?;
+            self.write16(flags, was | COLUMN_EDIT_INDICATOR)?;
         }
         Ok(())
     }
@@ -306,6 +324,13 @@ impl Engine {
                     bounds,
                     slots,
                 } => self.draw_loaded(table, row, column, bounds, slots)?,
+                Step::Grabbed {
+                    table,
+                    row,
+                    column,
+                    slots,
+                } => self.grabbed(table, row, column, slots)?,
+                Step::Saved { table, row, column } => self.saved(table, row, column)?,
                 Step::Erase(bounds) => {
                     if bounds[3] > 0 {
                         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
@@ -388,6 +413,28 @@ impl Engine {
         bounds: [i32; 4],
         mut steps: VecDeque<Step>,
     ) -> Answer {
+        let slots = self.cpu.registers.sp() - 8;
+        steps.push_front(Step::Loaded {
+            table,
+            row,
+            column,
+            bounds,
+            slots,
+        });
+        self.call_load_routine(routine, table, row, column, false, steps)
+    }
+
+    /// A text item's routine called to load it, editable or not, the steps
+    /// after it waiting; the slots it answers in are just under the stack.
+    fn call_load_routine(
+        &mut self,
+        routine: u32,
+        table: u32,
+        row: u16,
+        column: u16,
+        editable: bool,
+        steps: VecDeque<Step>,
+    ) -> Answer {
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let slots = sp - 8;
         self.write(slots, &[0; 8])?;
@@ -398,7 +445,8 @@ impl Engine {
             self.write32(at, word)?;
         }
         at -= 2;
-        self.write16(at, 0)?;
+        // A Boolean, in the first byte of its word.
+        self.write16(at, if editable { 0x0100 } else { 0 })?;
         at -= 2;
         self.write16(at, column)?;
         at -= 2;
@@ -409,13 +457,6 @@ impl Engine {
         self.write32(at, super::CALLED_BACK)?;
         self.cpu.registers.set_sp(at);
         self.cpu.registers.pc = routine;
-        steps.push_front(Step::Loaded {
-            table,
-            row,
-            column,
-            bounds,
-            slots,
-        });
         self.forms
             .waiting
             .push(Waiting::Drawing { resume, sp, steps });
@@ -894,5 +935,146 @@ impl Engine {
         data.extend_from_slice(&column.to_be_bytes());
         self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
         Ok(false)
+    }
+}
+
+impl Engine {
+    /// The table's own field, where the table is editing.
+    pub(super) fn table_editing_field(&self, table: u32) -> Result<Option<u32>, Stop> {
+        Ok((self.read16(table + ATTR)? & EDITING != 0).then_some(table + TABLE_FIELD))
+    }
+
+    /// Each item of a row in a column that shows editing, but the one
+    /// edited, inverted, its corners round [measured: case:dateedit#typed,
+    /// the Date Book's time inverted while its description is edited: it
+    /// turns column 0's indicator off, and its description's column, on as
+    /// every column's is, is not inverted].
+    fn invert_edit_indicators(&mut self, table: u32, row: u16, edited: u16) -> Answer {
+        let was = self.draw;
+        self.draw = self.forms.active;
+        for column in 0..self.read16(table + COLUMNS)? {
+            let at = self.column_at(table, column)?;
+            if column == edited || self.read16(at + COLUMN_FLAGS)? & COLUMN_EDIT_INDICATOR == 0 {
+                continue;
+            }
+            if let Some(bounds) = self.item_bounds(table, row, column)? {
+                self.rectangle_in_draw(bounds, EDIT_INDICATOR_CORNER, Mode::Invert)?;
+            }
+        }
+        self.draw = was;
+        Ok(())
+    }
+
+    /// `void TblGrabFocus(TableType *tableP, Int16 row, Int16 column)`: a
+    /// text item made the one edited: its routine called to load it,
+    /// editable, into the table's field, which takes the item's bounds and
+    /// font; the table editing it, and the columns that show editing
+    /// inverted [measured: case:dateedit#typed, its trace]. The field is
+    /// not drawn; `FldGrabFocus` gives it the focus.
+    pub(super) fn tbl_grab_focus(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        let (row, column) = (self.arg16(4)?, self.arg16(6)?);
+        if self.read16(table + ATTR)? & EDITING != 0 {
+            return fault("TblGrabFocus of a table editing already: not measured");
+        }
+        let item = self.item_at(table, row, column)?;
+        if !matches!(self.byte(item)?, TEXT_ITEM | TEXT_NOTE_ITEM) {
+            return fault("TblGrabFocus of an item not text: not measured");
+        }
+        let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
+        if routine == 0 {
+            return fault("TblGrabFocus of a text item without a routine to load it");
+        }
+        let slots = self.cpu.registers.sp() - 8;
+        let steps = VecDeque::from([Step::Grabbed {
+            table,
+            row,
+            column,
+            slots,
+        }]);
+        self.call_load_routine(routine, table, row, column, true, steps)
+    }
+
+    fn grabbed(&mut self, table: u32, row: u16, column: u16, slots: u32) -> Answer {
+        let item = self.item_at(table, row, column)?;
+        let (handle, offset, size) = (
+            self.read32(slots)?,
+            self.read16(slots + 4)?,
+            self.read16(slots + 6)?,
+        );
+        if handle == 0 {
+            return fault("TblGrabFocus of an item its routine gives no text: not measured");
+        }
+        let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? else {
+            return fault("TblGrabFocus of an item not shown");
+        };
+        let note = self.byte(item)? == TEXT_NOTE_ITEM;
+        let (note_wide, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
+        let wide = if note { wide - note_wide } else { wide };
+        let field = table + TABLE_FIELD;
+        self.write_rectangle(field + 2, [x, y, wide, tall])?;
+        self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;
+        self.set_field_text_at(field, handle, u32::from(offset), size)?;
+        self.write16(table + CURRENT_ROW, row)?;
+        self.write16(table + CURRENT_COLUMN, column)?;
+        let attr = self.read16(table + ATTR)?;
+        self.write16(table + ATTR, attr | EDITING)?;
+        self.invert_edit_indicators(table, row, column)
+    }
+
+    /// `FieldPtr TblGetCurrentField(TableType *tableP)`: the table's own
+    /// field while it edits, else nil.
+    pub(super) fn tbl_get_current_field(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        self.cpu.registers.a[0] = self.table_editing_field(table)?.unwrap_or(0);
+        Ok(())
+    }
+
+    /// `void TblReleaseFocus(TableType *tableP)`: where it edits, its
+    /// field's text compacted, the column's save routine called, `Boolean
+    /// (void *tableP, Int16 row, Int16 column)`; then the field's focus
+    /// let go, the columns that show editing put back, and the text let
+    /// go, not freed [measured: case:dateedit#typed, its trace]. Not
+    /// editing, nothing.
+    pub(super) fn tbl_release_focus(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        let Some(field) = self.table_editing_field(table)? else {
+            return Ok(());
+        };
+        let (row, column) = (
+            self.read16(table + CURRENT_ROW)?,
+            self.read16(table + CURRENT_COLUMN)?,
+        );
+        self.compact_field(field)?;
+        let routine = self.read32(self.column_at(table, column)? + COLUMN_SAVE)?;
+        if routine == 0 {
+            return self.saved(table, row, column);
+        }
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        let mut at = sp;
+        at -= 2;
+        self.write16(at, column)?;
+        at -= 2;
+        self.write16(at, row)?;
+        at -= 4;
+        self.write32(at, table)?;
+        at -= 4;
+        self.write32(at, super::CALLED_BACK)?;
+        self.cpu.registers.set_sp(at);
+        self.cpu.registers.pc = routine;
+        let steps = VecDeque::from([Step::Saved { table, row, column }]);
+        self.forms
+            .waiting
+            .push(Waiting::Drawing { resume, sp, steps });
+        Ok(())
+    }
+
+    fn saved(&mut self, table: u32, row: u16, column: u16) -> Answer {
+        let field = table + TABLE_FIELD;
+        self.release_focus_of(field)?;
+        self.invert_edit_indicators(table, row, column)?;
+        self.release_field_text(field)?;
+        let attr = self.read16(table + ATTR)?;
+        self.write16(table + ATTR, attr & !EDITING)
     }
 }

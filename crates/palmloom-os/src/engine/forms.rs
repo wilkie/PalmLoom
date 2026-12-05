@@ -92,6 +92,9 @@ const FRM_OPEN: u16 = 0x18;
 const FRM_UPDATE: u16 = 0x1A;
 const MENU_EVENT: u16 = 21;
 const FRM_CLOSE: u16 = 0x1C;
+const FRM_SAVE: u16 = 0x1B;
+/// An `EventType`'s size.
+const EVENT_SIZE: u32 = 24;
 const FRM_TITLE_ENTER: u16 = 0x1D;
 const FRM_TITLE_SELECT: u16 = 0x1E;
 const PEN_DOWN_EVENT: u16 = 1;
@@ -130,6 +133,8 @@ pub(super) enum Waiting {
     },
     /// `DmFindSortPosition`, on the program's comparator.
     Sorting(Box<super::datamgr::Search>),
+    /// `SysInsertionSort`, on the program's comparator.
+    Inserting(Box<super::system::Insertion>),
 }
 
 /// What the engine keeps of forms.
@@ -740,6 +745,7 @@ impl Engine {
                 program,
             } => self.launched_returned(resume, sp, result, *program),
             Waiting::Sorting(search) => self.sorting_called_back(*search),
+            Waiting::Inserting(sort) => self.insertion_called_back(*sort),
         }
     }
 
@@ -1079,6 +1085,9 @@ impl Engine {
         }
         Ok(match self.object(form, focus)? {
             (FIELD, at) => Some(at),
+            // A table's own field, while it edits [measured:
+            // case:dateedit#typed, keys to the Date Book's description].
+            (TABLE, at) => self.table_editing_field(at)?,
             _ => None,
         })
     }
@@ -1755,12 +1764,35 @@ impl Engine {
         Ok(())
     }
 
-    /// `void FrmSaveAllForms(void)`: a `frmSaveEvent` for each open form,
-    /// which To Do's list, stopping, makes nothing of. Not sent: no
-    /// program's handling of one is measured.
-    #[allow(clippy::unused_self, clippy::unnecessary_wraps)]
+    /// `void FrmSaveAllForms(void)`: a `frmSaveEvent` of the active form's
+    /// id to its handler, which the Date Book takes to save what it edits
+    /// [measured: case:dateedit#typed, its trace]; what the form does with
+    /// it after is nothing. Other open forms', not measured.
     pub(super) fn frm_save_all_forms(&mut self) -> Answer {
-        Ok(())
+        if self.forms.open.len() > 1 {
+            return fault("FrmSaveAllForms with more than one form open: not measured");
+        }
+        let form = self.forms.active;
+        if form == 0 {
+            return Ok(());
+        }
+        let handler = self.read32(form + HANDLER)?;
+        if handler == 0 {
+            return fault("Form.c, Line:3772, No event handler");
+        }
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        let event = sp - EVENT_SIZE;
+        let mut bytes = [0; EVENT_SIZE as usize];
+        bytes[..2].copy_from_slice(&FRM_SAVE.to_be_bytes());
+        bytes[8..10].copy_from_slice(&self.read16(form + FORM_ID)?.to_be_bytes());
+        self.write(event, &bytes)?;
+        self.cpu.registers.set_sp(event);
+        self.forms.waiting.push(Waiting::Drawing {
+            resume,
+            sp,
+            steps: VecDeque::new(),
+        });
+        self.call(handler, &[event])
     }
 }
 

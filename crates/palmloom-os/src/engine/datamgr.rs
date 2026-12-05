@@ -386,6 +386,10 @@ impl Engine {
             self.cpu.registers.a[0] = 0;
             return Ok(());
         }
+        // A query that finds its record leaves no last error: the Date
+        // Book asks `DmGetLastErr` after one, an open that failed before
+        // [measured: case:dateedit#typed].
+        self.dm.last_error = 0;
         let (database, index) = self.record(reference, index)?;
         let record = &database.records[index];
         let handle = if record.attributes & DELETE == 0 {

@@ -131,7 +131,7 @@ tapped, after a tap on none or not; `tables` replays: a table's items of
 five styles drawn, one by the program's own routine, called from inside the
 drawing, the table traps' answers, rows drawn again and hidden, and the pen
 on each kind of item. Not yet: dragging, selecting with the pen, repeating
-buttons, editing a table's text, popup and time items, the alert's help button.
+buttons, a table's text edited with the pen, popup and time items, the alert's help button.
 
 ## Phase 6 -- the first real program
 
@@ -222,8 +222,20 @@ table's empty text items underlined, and push buttons that, drawn the
 first time, erase nothing under them.
 
 The four programs of the hard buttons and the Calculator now start as on
-the device. Next: Graffiti, the blinking insertion point, and editing in
-them: an event in the Date Book, an address, a to-do.
+the device.
+
+Editing in them has begun: `dateedit` types "Lunch" into the Date Book's
+day view, which makes an appointment of the first key and takes the rest
+in its description, a table's text item edited in the table's own field;
+stopped, it saves it. PalmLoom replays it whole, the record's bytes too.
+It wanted `TblGrabFocus`, `TblGetCurrentField` and `TblReleaseFocus`, which
+call the program's load and save routines, `FldGrabFocus`, a field whose
+text begins inside its chunk, `FrmSaveAllForms` sending its event,
+`SysInsertionSort` calling the program's comparator, and the columns that
+show editing inverted.
+
+Next: Graffiti, the blinking insertion point, and more editing: an
+address, a to-do.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

@@ -114,3 +114,102 @@ impl Engine {
         Ok(())
     }
 }
+
+/// `SysInsertionSort`'s sort, waiting on the program's comparator: the
+/// elements, the one being put in its place (`index`) and where it is now
+/// (`at`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Insertion {
+    base: u32,
+    count: u16,
+    width: u32,
+    compare: u32,
+    other: u32,
+    index: u16,
+    at: u16,
+    resume: u32,
+    sp: u32,
+}
+
+impl Engine {
+    /// `void SysInsertionSort(void *baseP, Int16 numOfElements, Int16
+    /// width, CmpFuncPtr comparF, Int32 other)`: stable, the comparator
+    /// called with an element and the one after it, `(void *, void *,
+    /// Int32 other)`, and the two swapped while it answers more than
+    /// nought. How many times the ROM's calls it, and in what order, is
+    /// not measured: a comparator that only compares sees no difference.
+    pub(super) fn sys_insertion_sort(&mut self) -> Answer {
+        let (base, count) = (self.arg32(0)?, self.arg16(4)? as i16);
+        let width = self.arg16(6)? as i16;
+        let (compare, other) = (self.arg32(8)?, self.arg32(12)?);
+        if width <= 0 {
+            return super::fault(format!("SysInsertionSort of elements {width} wide"));
+        }
+        let sort = Insertion {
+            base,
+            count: count.max(0) as u16,
+            width: width as u32,
+            compare,
+            other,
+            index: 1,
+            at: 1,
+            resume: self.cpu.registers.pc,
+            sp: self.cpu.registers.sp(),
+        };
+        self.insertion_on(sort)
+    }
+
+    fn insertion_on(&mut self, mut sort: Insertion) -> Answer {
+        if sort.at == 0 {
+            sort.index += 1;
+            sort.at = sort.index;
+        }
+        if sort.index >= sort.count {
+            self.cpu.registers.pc = sort.resume;
+            self.cpu.registers.set_sp(sort.sp);
+            return Ok(());
+        }
+        let before = sort.base + u32::from(sort.at - 1) * sort.width;
+        let mut sp = sort.sp;
+        sp -= 4;
+        self.write32(sp, sort.other)?;
+        sp -= 4;
+        self.write32(sp, before + sort.width)?;
+        sp -= 4;
+        self.write32(sp, before)?;
+        sp -= 4;
+        self.write32(sp, super::CALLED_BACK)?;
+        self.cpu.registers.set_sp(sp);
+        self.cpu.registers.pc = sort.compare;
+        self.forms
+            .waiting
+            .push(super::forms::Waiting::Inserting(Box::new(sort)));
+        Ok(())
+    }
+
+    /// The comparator has answered: the two swapped if out of order and
+    /// the element followed down, else the next element taken.
+    pub(super) fn insertion_called_back(&mut self, mut sort: Insertion) -> Answer {
+        let result = self.cpu.registers.d[0] as u16 as i16;
+        self.cpu.registers.pc = sort.resume;
+        self.cpu.registers.set_sp(sort.sp);
+        if result > 0 {
+            let before = sort.base + u32::from(sort.at - 1) * sort.width;
+            let after = before + sort.width;
+            let (a, b) = (
+                self.bytes(before, sort.width)?,
+                self.bytes(after, sort.width)?,
+            );
+            self.write(before, &b)?;
+            self.write(after, &a)?;
+            sort.at -= 1;
+        } else {
+            sort.at = 0;
+        }
+        self.insertion_on(sort)
+    }
+
+    fn bytes(&self, at: u32, count: u32) -> Result<Vec<u8>, super::Stop> {
+        (0..count).map(|index| self.byte(at + index)).collect()
+    }
+}

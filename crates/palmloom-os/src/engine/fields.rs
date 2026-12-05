@@ -68,6 +68,10 @@ pub(super) struct Fields {
     locked: std::collections::BTreeSet<u32>,
     /// The clipboard's text, what was cut or copied last.
     clipboard: Vec<u8>,
+    /// Where a field's text begins in its handle's chunk, where not at its
+    /// start: a table's field editing a record's text, after the record's
+    /// other fields.
+    offsets: std::collections::BTreeMap<u32, u32>,
 }
 
 /// A field's geometry and text, read at once.
@@ -185,6 +189,19 @@ impl Engine {
         } else {
             needed
         };
+        if let Some(&offset) = self.fields.offsets.get(&field)
+            && handle != 0
+        {
+            if block < needed {
+                self.resize_block(field, handle, offset, block, size)?;
+            }
+            let (chunk, _) = self.handle_chunk(handle)?;
+            let at = chunk + offset;
+            self.write(at, text)?;
+            self.write(at + text.len() as u32, &[0])?;
+            self.write32(field + TEXT, at)?;
+            return self.write16(field + LENGTH, text.len() as u16);
+        }
         if handle == 0 {
             let Some(made) = self.new_handle(0, size)? else {
                 return super::fault("no room for a field's text");
@@ -208,6 +225,116 @@ impl Engine {
         self.write(at + text.len() as u32, &[0])?;
         self.write32(field + TEXT, at)?;
         self.write16(field + LENGTH, text.len() as u16)
+    }
+
+    /// A block that begins inside its chunk made another size, what follows
+    /// it in the chunk moved with its end.
+    fn resize_block(
+        &mut self,
+        field: u32,
+        handle: u32,
+        offset: u32,
+        block: u32,
+        size: u32,
+    ) -> Answer {
+        let (chunk, whole) = self.handle_chunk(handle)?;
+        let after = chunk + offset + block;
+        let rest: Vec<u8> = (after..chunk + whole)
+            .map(|at| self.byte(at))
+            .collect::<Result<_, _>>()?;
+        let locked = self.fields.locked.contains(&handle);
+        if locked {
+            self.unlock_handle(handle)?;
+        }
+        self.resize_handle(handle, offset + size + rest.len() as u32)?;
+        if locked {
+            self.lock_handle(handle)?;
+        }
+        let (chunk, _) = self.handle_chunk(handle)?;
+        self.write(chunk + offset + size, &rest)?;
+        self.write16(field + BLOCK, size as u16)
+    }
+
+    /// A field given text in a chunk from an offset, `size` bytes of it its
+    /// block, as `FldSetText` gives it: the text to its terminator, the
+    /// insertion point at its end and nothing selected. The chunk locked
+    /// while the field has it.
+    pub(super) fn set_field_text_at(
+        &mut self,
+        field: u32,
+        handle: u32,
+        offset: u32,
+        size: u16,
+    ) -> Answer {
+        self.release_field_text(field)?;
+        let at = self.lock_handle(handle)? + offset;
+        self.fields.locked.insert(handle);
+        self.fields.offsets.insert(field, offset);
+        let mut length = 0;
+        while length < size && self.byte(at + u32::from(length))? != 0 {
+            length += 1;
+        }
+        self.write32(field + HANDLE, handle)?;
+        self.write32(field + TEXT, at)?;
+        self.write16(field + LENGTH, length)?;
+        self.write16(field + BLOCK, size)?;
+        // Shown, so drawn again as it is typed in [measured:
+        // case:dateedit#typed].
+        self.set_field_attr(field, VISIBLE, true)?;
+        self.set_selection(field, (length, length))?;
+        self.fields.kept.insert(field, (length, 0));
+        Ok(())
+    }
+
+    /// A field's text let go, not freed: its handle unlocked, and none.
+    pub(super) fn release_field_text(&mut self, field: u32) -> Answer {
+        let was = self.read32(field + HANDLE)?;
+        if was != 0 && self.fields.locked.remove(&was) {
+            self.unlock_handle(was)?;
+        }
+        self.fields.offsets.remove(&field);
+        self.write32(field + HANDLE, 0)?;
+        self.write32(field + TEXT, 0)?;
+        self.write16(field + LENGTH, 0)?;
+        self.write16(field + BLOCK, 0)?;
+        self.set_selection(field, (0, 0))?;
+        self.fields.kept.remove(&field);
+        Ok(())
+    }
+
+    /// `void FldGrabFocus(FieldType *fldP)`: the field's, the insertion
+    /// point on in it.
+    pub(super) fn fld_grab_focus(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.focus_field(Some(field), None)
+    }
+
+    /// A field's text compacted, as `FldCompactText` does.
+    pub(super) fn compact_field(&mut self, field: u32) -> Answer {
+        let handle = self.read32(field + HANDLE)?;
+        if handle == 0 {
+            return Ok(());
+        }
+        let size = u32::from(self.read16(field + LENGTH)?) + 1;
+        let block = u32::from(self.read16(field + BLOCK)?);
+        if block <= size {
+            return Ok(());
+        }
+        if let Some(&offset) = self.fields.offsets.get(&field) {
+            self.resize_block(field, handle, offset, block, size)?;
+            let (chunk, _) = self.handle_chunk(handle)?;
+            return self.write32(field + TEXT, chunk + offset);
+        }
+        let locked = self.fields.locked.contains(&handle);
+        if locked {
+            self.unlock_handle(handle)?;
+        }
+        let mut at = self.resize_handle(handle, size)?;
+        if locked {
+            at = self.lock_handle(handle)?;
+        }
+        self.write32(field + TEXT, at)?;
+        self.write16(field + BLOCK, size as u16)
     }
 
     fn selection(&self, field: u32) -> Result<(u16, u16), Stop> {
@@ -795,6 +922,7 @@ impl Engine {
             self.unlock_handle(was)?;
         }
         self.write32(field + HANDLE, handle)?;
+        self.fields.offsets.remove(&field);
         let mut length = 0;
         if handle == 0 {
             self.write32(field + TEXT, 0)?;
@@ -832,6 +960,10 @@ impl Engine {
     /// where it has the focus.
     pub(super) fn fld_release_focus(&mut self) -> Answer {
         let field = self.field_arg()?;
+        self.release_focus_of(field)
+    }
+
+    pub(super) fn release_focus_of(&mut self, field: u32) -> Answer {
         if self.field_attr(field)? & HAS_FOCUS != 0 {
             self.focus_field(None, Some(field))?;
         }
@@ -842,24 +974,7 @@ impl Engine {
     /// than its text and terminator.
     pub(super) fn fld_compact_text(&mut self) -> Answer {
         let field = self.field_arg()?;
-        let handle = self.read32(field + HANDLE)?;
-        if handle == 0 {
-            return Ok(());
-        }
-        let size = u32::from(self.read16(field + LENGTH)?) + 1;
-        if u32::from(self.read16(field + BLOCK)?) > size {
-            let locked = self.fields.locked.contains(&handle);
-            if locked {
-                self.unlock_handle(handle)?;
-            }
-            let mut at = self.resize_handle(handle, size)?;
-            if locked {
-                at = self.lock_handle(handle)?;
-            }
-            self.write32(field + TEXT, at)?;
-            self.write16(field + BLOCK, size as u16)?;
-        }
-        Ok(())
+        self.compact_field(field)
     }
 }
 
@@ -945,6 +1060,9 @@ impl Engine {
     /// kept [measured: case:todo#first, To Do adds only Graffiti's
     /// auto-shift, and the text is drawn underlined].
     pub(super) fn ready_table_field(&mut self, field: u32) -> Answer {
+        // As many characters as a table's text item holds,
+        // `tableMaxTextItemSize`: the Date Book's typing takes them.
+        self.write16(field + MAX_CHARS, 255)?;
         self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE)
     }
 

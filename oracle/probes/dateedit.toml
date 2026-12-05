@@ -1,0 +1,3 @@
+about = "An appointment typed in the ROM's Date Book, and saved; DatebookDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
