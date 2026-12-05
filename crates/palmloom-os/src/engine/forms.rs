@@ -16,6 +16,8 @@
 // The traps answer alike, some never failing.
 #![allow(clippy::unnecessary_wraps)]
 
+mod select_day;
+
 use std::collections::VecDeque;
 
 use super::font::Ink;
@@ -1300,20 +1302,28 @@ impl Engine {
 
     /// `void FrmCopyLabel(FormType *formP, UInt16 labelID, const Char
     /// *newLabel)`: the text copied over the label's own, its length not
-    /// checked. On a form shown, what is drawn is not measured.
+    /// checked.
     pub(super) fn frm_copy_label(&mut self) -> Answer {
         let form = self.form_arg()?;
         let (kind, at) = self.object(form, self.object_index(form, self.arg16(4)?)?)?;
         if kind != LABEL {
             return fault("FrmCopyLabel of an object not a label");
         }
-        if self.read16(form + ATTR)? & VISIBLE != 0 {
-            return fault("FrmCopyLabel on a form shown: not measured");
-        }
+        let drawn = self.read16(form + ATTR)? & VISIBLE != 0 && self.read16(at + 6)? & USABLE != 0;
         let text = self.string(self.arg32(6)?)?;
         let to = self.read32(at + 10)?;
+        let was = self.draw;
+        // On a form drawn, the new text drawn over the old, nothing erased
+        // [measured: case:dategoto#chosen, its trace: only `WinDrawChars`].
         self.write(to, &text)?;
-        self.write(to + text.len() as u32, &[0])
+        self.write(to + text.len() as u32, &[0])?;
+        if drawn {
+            self.draw = form;
+            let done = self.draw_object(form, LABEL, at);
+            self.draw = was;
+            return done;
+        }
+        Ok(())
     }
 
     /// `void FrmSetGadgetData(FormType *formP, UInt16 objIndex, const void
@@ -1451,7 +1461,17 @@ impl Engine {
     pub(super) fn ctl_set_value(&mut self) -> Answer {
         let control = self.arg32(0)?;
         let value = self.arg16(4)?;
-        self.set_control_attr(control, ON, value != 0)?;
+        self.set_control_value(control, value != 0)
+    }
+
+    /// A control turned on or off, and drawn again only if that changes it:
+    /// one set as it was draws nothing [measured: case:dategoto#chosen, the
+    /// Date Book's week view's push button set again after `SelectDay`].
+    fn set_control_value(&mut self, control: u32, on: bool) -> Answer {
+        if (self.control_attr(control)? & ON != 0) == on {
+            return Ok(());
+        }
+        self.set_control_attr(control, ON, on)?;
         self.redraw_control(control, false)
     }
 
@@ -1471,8 +1491,7 @@ impl Engine {
         let form = self.form_arg()?;
         let (_, control) = self.object(form, self.arg16(4)?)?;
         let value = self.arg16(6)?;
-        self.set_control_attr(control, ON, value != 0)?;
-        self.redraw_control(control, false)
+        self.set_control_value(control, value != 0)
     }
 
     /// `void FrmSetControlGroupSelection(const FormType *formP, UInt8
@@ -1484,8 +1503,7 @@ impl Engine {
         for (_, control) in self.controls(form)? {
             if self.byte(control + CONTROL_GROUP)? == group {
                 let on = self.read16(control)? == id;
-                self.set_control_attr(control, ON, on)?;
-                self.redraw_control(control, false)?;
+                self.set_control_value(control, on)?;
             }
         }
         Ok(())
@@ -1673,16 +1691,35 @@ impl Engine {
     /// over the title the form has. Shown, not measured.
     pub(super) fn frm_copy_title(&mut self) -> Answer {
         let (form, title) = (self.form_arg()?, self.arg32(4)?);
-        if self.read16(form + ATTR)? & VISIBLE != 0 {
-            return fault("FrmCopyTitle of a form drawn: not measured");
+        let drawn = self.read16(form + ATTR)? & VISIBLE != 0;
+        if drawn && self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
+            return fault("FrmCopyTitle of a dialog drawn: not measured");
         }
         for index in 0..self.object_count(form)? {
             let (kind, at) = self.object(form, index)?;
             if kind == TITLE {
                 let text = self.string(title)?;
                 let to = self.read32(at + 8)?;
+                // On a form drawn, the old title's tab erased and the new
+                // drawn [measured: case:dategoto#chosen, the Date Book's
+                // week view].
+                if drawn {
+                    let (wide, _) = Self::measured(TITLE_FONT, &self.string(to)?)?;
+                    let was = self.draw;
+                    self.draw = form;
+                    self.rectangle_in_draw([0, 0, wide + 5, 13], 0, Mode::Erase)?;
+                    self.draw = was;
+                }
                 self.write(to, &text)?;
-                return self.write(to + text.len() as u32, &[0]);
+                self.write(to + text.len() as u32, &[0])?;
+                if drawn {
+                    let was = self.draw;
+                    self.draw = form;
+                    let done = self.draw_title(form, at);
+                    self.draw = was;
+                    return done;
+                }
+                return Ok(());
             }
         }
         fault("FrmCopyTitle of a form with no title")

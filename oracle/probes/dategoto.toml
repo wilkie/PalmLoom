@@ -1,0 +1,3 @@
+about = "The Date Book's Go To: SelectDay's dialog, its months, its year's arrow, its days and its buttons"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 900

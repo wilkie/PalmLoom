@@ -1,0 +1,325 @@
+//! `SelectDay`, the System's dialog for choosing a date.
+
+use super::super::font::Ink;
+use super::super::prefs::WEEK_START;
+use super::super::time::{DAY, date_of, days_in, days_to, weekday};
+use super::super::window::Mode;
+use super::super::{Answer, Engine, Stop, fault};
+use super::{CONTROL, CONTROL_GROUP, GADGET, LABEL, ON, TITLE, USABLE};
+
+/// The System's form, its year's label, its arrows, its months' push
+/// buttons' group, its Cancel, and its days' gadget.
+const FORM: u16 = 10100;
+const YEAR: u16 = 10102;
+const MONTHS: u8 = 1;
+const CANCEL: u16 = 10119;
+const EARLIER: u16 = 10103;
+const LATER: u16 = 10104;
+
+/// The button shown for each way of choosing: Today, This Week, This
+/// Month [measured: case:dategoto, the week view's This Week].
+const SHOWN: [u16; 3] = [10118, 10121, 10122];
+
+/// The date chosen, and the month shown.
+struct Chosen {
+    by: u8,
+    month: i16,
+    day: i16,
+    year: i16,
+    shown: (i16, i16),
+}
+
+impl Engine {
+    /// `Boolean SelectDay(const SelectDayType selectDayBy, Int16 *month,
+    /// Int16 *day, Int16 *year, const Char *title)`: the System's form
+    /// 10100, its title the one given, its year's label the year, the
+    /// month's push button on, and the button for the way of choosing
+    /// shown, done as a dialog [measured: case:dategoto, its trace].
+    /// Cancel answers false, the date left as it was.
+    pub(in super::super) fn select_day(&mut self) -> Answer {
+        let by = self.byte(self.cpu.registers.sp())?;
+        let (month_at, day_at, year_at) = (self.arg32(2)?, self.arg32(6)?, self.arg32(10)?);
+        let title = self.arg32(14)?;
+        let chosen = Chosen {
+            by,
+            month: self.read16(month_at)? as i16,
+            day: self.read16(day_at)? as i16,
+            year: self.read16(year_at)? as i16,
+            shown: (0, 0),
+        };
+        let mut chosen = Chosen {
+            shown: (chosen.year, chosen.month),
+            ..chosen
+        };
+        let Some(&shown) = SHOWN.get(usize::from(by)) else {
+            return fault(format!("SelectDay by {by}: none such"));
+        };
+        if !(1..=12).contains(&chosen.month) {
+            return fault(format!("SelectDay of month {}", chosen.month));
+        }
+        self.init_form(FORM)?;
+        let form = self.cpu.registers.a[0];
+        for index in 0..self.object_count(form)? {
+            match self.object(form, index)? {
+                (TITLE, at) => self.write32(at + 8, title)?,
+                (LABEL, at) if self.read16(at)? == YEAR => {
+                    let text = chosen.year.to_string();
+                    let to = self.read32(at + 10)?;
+                    self.write(to, text.as_bytes())?;
+                    self.write(to + text.len() as u32, &[0])?;
+                }
+                (CONTROL, at) => {
+                    let id = self.read16(at)?;
+                    if self.byte(at + CONTROL_GROUP)? == MONTHS && id == chosen.month as u16 {
+                        self.set_control_attr(at, ON, true)?;
+                    }
+                    if id == shown {
+                        self.set_control_attr(at, USABLE, true)?;
+                    }
+                }
+                _ => {}
+            }
+        }
+        let answer = self.select_day_dialog(form, &mut chosen)?;
+        self.delete_form(form)?;
+        if answer {
+            self.write16(month_at, chosen.month as u16)?;
+            self.write16(day_at, chosen.day as u16)?;
+            self.write16(year_at, chosen.year as u16)?;
+        }
+        self.cpu.registers.d[0] = u32::from(answer);
+        Ok(())
+    }
+
+    /// The dialog drawn, and the pen followed until it is done: whether a
+    /// date was chosen.
+    fn select_day_dialog(&mut self, form: u32, chosen: &mut Chosen) -> Result<bool, Stop> {
+        let was = self.forms.active;
+        self.dispose_menu()?;
+        self.set_active_form(form);
+        self.draw_form(form)?;
+        self.draw_days(form, chosen)?;
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        let (answer, point) = loop {
+            self.pictures_later()?;
+            let (x, y) = self.tap_later()?;
+            let point = (i32::from(x) - left, i32::from(y) - top);
+            self.track_pen();
+            if super::super::system::on_applications(x, y) {
+                self.take_pen_up();
+                self.enqueue_app_stop()?;
+                break (false, point);
+            }
+            if let Some(answer) = self.select_day_tap(form, chosen, point)? {
+                break (answer, point);
+            }
+        };
+        self.set_last_point((point.0 as i16, point.1 as i16));
+        self.erase_form(form)?;
+        if was != 0 {
+            self.set_active_form(was);
+        }
+        Ok(answer)
+    }
+}
+
+impl Engine {
+    /// A tap in the dialog, at a point in its window: whether it is done,
+    /// and if so whether a date was chosen [measured: case:dategoto].
+    fn select_day_tap(
+        &mut self,
+        form: u32,
+        chosen: &mut Chosen,
+        (x, y): (i32, i32),
+    ) -> Result<Option<bool>, Stop> {
+        let [left, top, wide, high] = self.days_gadget(form)?;
+        if (left..left + wide).contains(&x) && (top..top + high).contains(&y) {
+            // A day: chosen, and the dialog done. Its number is counted
+            // from where the first falls in the month the date chosen is
+            // in, not the month shown: in February after January, the
+            // place of the 11th gives the 7th [measured:
+            // case:dategoto#chosen]. Before the first is the month
+            // before's last [measured: case:dategoto#d3].
+            if y - top < WEEK_HIGH {
+                return fault("SelectDay: a tap on the weekdays' initials: not measured");
+            }
+            let cell = i64::from((y - top) / WEEK_HIGH - 1) * 7 + i64::from((x - left) / DAY_WIDE);
+            let day = cell - first_column(i64::from(chosen.year), i64::from(chosen.month));
+            let (year, month) = (i64::from(chosen.shown.0), i64::from(chosen.shown.1));
+            if day >= days_in(month, year) {
+                return fault("SelectDay: a tap past the month's last day: not measured");
+            }
+            let mut days = days_to(year, month, 1) + day;
+            // Choosing a week, the day of it on the weekday of the date
+            // chosen before: a Thursday stays a Thursday [measured:
+            // case:dategoto#s0 to #s4, the day view after].
+            if chosen.by == 1 {
+                let was = days_to(
+                    i64::from(chosen.year),
+                    i64::from(chosen.month),
+                    i64::from(chosen.day),
+                );
+                let column = |days: i64| (weekday(days) - i64::from(WEEK_START)).rem_euclid(7);
+                days += column(was) - column(days);
+            }
+            let (year, month, day) = date_of(days);
+            (chosen.year, chosen.month, chosen.day) = (year as i16, month as i16, day as i16);
+            return Ok(Some(true));
+        }
+        let mut tapped = None;
+        for (_, at) in self.controls(form)? {
+            let id = self.read16(at)?;
+            if self.control_attr(at)? & USABLE == 0 {
+                continue;
+            }
+            let [c_left, c_top, c_wide, c_high] = self.rect_at(at + 2)?;
+            if (c_left..c_left + c_wide).contains(&x) && (c_top..c_top + c_high).contains(&y) {
+                tapped = Some((id, at));
+            }
+        }
+        let Some((id, at)) = tapped else {
+            return fault("SelectDay: a tap on none of its controls: not measured");
+        };
+        match id {
+            CANCEL => Ok(Some(false)),
+            _ if id == SHOWN[usize::from(chosen.by)] => {
+                let (year, month, day) = date_of(i64::from(self.seconds_now()) / DAY);
+                (chosen.year, chosen.month, chosen.day) = (year as i16, month as i16, day as i16);
+                Ok(Some(true))
+            }
+            // The later year's arrow: its tap comes to nothing, the year
+            // and the days as they were [measured: case:dategoto#year,
+            // the pen held on it 600 ms].
+            LATER => Ok(None),
+            EARLIER => fault("SelectDay: the earlier year's arrow: not measured"),
+            1..=12 if self.byte(at + CONTROL_GROUP)? == MONTHS => {
+                self.dialog_control_at(form, (x, y))?;
+                chosen.shown.1 = id as i16;
+                self.redraw_days(form, chosen)?;
+                Ok(None)
+            }
+            _ => fault(format!("SelectDay: control {id} tapped: not measured")),
+        }
+    }
+
+    /// The days erased and drawn again, for another month.
+    fn redraw_days(&mut self, form: u32, chosen: &Chosen) -> Answer {
+        let rect = self.days_gadget(form)?;
+        let was = self.draw;
+        self.draw = form;
+        self.rectangle_in_draw(rect, 0, Mode::Erase)?;
+        self.draw = was;
+        self.draw_days(form, chosen)
+    }
+
+    /// The days' gadget's rectangle, in the dialog's window.
+    fn days_gadget(&self, form: u32) -> Result<[i32; 4], Stop> {
+        for index in 0..self.object_count(form)? {
+            if let (GADGET, at) = self.object(form, index)? {
+                return self.rect_at(at + 4);
+            }
+        }
+        fault("SelectDay's form without its gadget")
+    }
+}
+
+/// The column of a month's first day, from the first of the week.
+fn first_column(year: i64, month: i64) -> i64 {
+    (weekday(days_to(year, month, 1)) - i64::from(WEEK_START)).rem_euclid(7)
+}
+
+/// The days' gadget: a row of the weekdays' initials, bold, then a row a
+/// week, each ten high, each day twenty wide, its number right of its
+/// middle [measured: case:dategoto].
+const DAY_WIDE: i32 = 20;
+const WEEK_HIGH: i32 = 10;
+const INITIAL_RIGHT: i32 = 16;
+const NUMBER_RIGHT: i32 = 15;
+const NUMBER_DOWN: i32 = 0;
+const BOLD: u8 = 1;
+const STANDARD: u8 = 0;
+/// The System's string of the weekdays' names, each four characters.
+const WEEKDAYS: u16 = 10000;
+/// Today's marks, either side of its day, and how far in each is.
+const TODAY: [(u8, i32); 2] = [(b'(', 1), (b')', 16)];
+/// The week chosen inverted, rounded so [measured: case:dategoto].
+const CHOSEN_CORNERS: u16 = 4;
+
+impl Engine {
+    /// The days of the month shown drawn in the dialog's gadget.
+    fn draw_days(&mut self, form: u32, chosen: &Chosen) -> Answer {
+        let [left, top, wide, _] = self.days_gadget(form)?;
+        let Some(names) = self.any_resource(*b"tSTR", WEEKDAYS) else {
+            return fault("SelectDay: the weekdays' names, none");
+        };
+        let was = self.draw;
+        self.draw = form;
+        for column in 0..7 {
+            let day = (i64::from(WEEK_START) + column).rem_euclid(7) as usize;
+            let Some(&initial) = names.get(day * 4) else {
+                return fault("SelectDay: the weekdays' names, short");
+            };
+            let (width, _) = Self::measured(BOLD, &[initial])?;
+            let x = left + DAY_WIDE * column as i32 + INITIAL_RIGHT - width;
+            self.draw_text(BOLD, &[initial], (x, top), Ink::Paint)?;
+        }
+        let (year, month) = (i64::from(chosen.shown.0), i64::from(chosen.shown.1));
+        let first = first_column(year, month);
+        let place = |day: i64| {
+            let cell = first + day - 1;
+            (
+                left + DAY_WIDE * (cell % 7) as i32,
+                top + WEEK_HIGH * (1 + cell / 7) as i32,
+            )
+        };
+        for day in 1..=days_in(month, year) {
+            let text = day.to_string();
+            let (width, _) = Self::measured(STANDARD, text.as_bytes())?;
+            let (x, y) = place(day);
+            self.draw_text(
+                STANDARD,
+                text.as_bytes(),
+                (x + NUMBER_RIGHT - width, y + NUMBER_DOWN),
+                Ink::Paint,
+            )?;
+        }
+        let (today_year, today_month, today) = date_of(i64::from(self.seconds_now()) / DAY);
+        if (today_year, today_month) == (year, month) {
+            let (x, y) = place(today);
+            for (mark, inset) in TODAY {
+                self.draw_text(STANDARD, &[mark], (x + inset, y), Ink::Paint)?;
+            }
+        }
+        match chosen.by {
+            // The day or week chosen inverted only in its own month: a
+            // day its place, a week the gadget's width [measured:
+            // case:dategoto#goto, #dgoto].
+            0 | 1 if chosen.shown != (chosen.year, chosen.month) => {}
+            0 => {
+                let (x, y) = place(i64::from(chosen.day));
+                self.rectangle_in_draw(
+                    [x, y, DAY_WIDE, WEEK_HIGH + 1],
+                    CHOSEN_CORNERS,
+                    Mode::Invert,
+                )?;
+            }
+            1 => {
+                let (_, y) = place(i64::from(chosen.day));
+                self.rectangle_in_draw(
+                    [left, y, wide, WEEK_HIGH + 1],
+                    CHOSEN_CORNERS,
+                    Mode::Invert,
+                )?;
+            }
+            _ => {
+                self.draw = was;
+                return fault(format!(
+                    "SelectDay by {}: its choice drawn, not measured",
+                    chosen.by
+                ));
+            }
+        }
+        self.draw = was;
+        Ok(())
+    }
+}

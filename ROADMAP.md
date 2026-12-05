@@ -338,6 +338,15 @@ drawing white between its dots, over the lines already there.
 `datenav` taps the month's next arrow, a day in it, the week view and
 its next arrow; it agreed from the first.
 
+`dategoto` opens the Date Book's Go To, the System's `SelectDay`, from
+the week and day views: its months, its year's arrow, days tapped, This
+Week and Today. The dialog is the System's form 10100 with the days
+drawn in its gadget. A day tapped is counted from where the first falls
+in the month the date chosen is in, not the month shown, and choosing a
+week keeps the weekday of the date before. The later year's arrow comes
+to nothing. It also wanted `FrmCopyTitle` and `FrmCopyLabel` on a form
+drawn, and controls set to what they were drawing nothing.
+
 Next: more punctuation, as programs need it; more of each program's
 dialogs and menus.
 

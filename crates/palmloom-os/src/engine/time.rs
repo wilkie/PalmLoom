@@ -9,7 +9,7 @@
 
 use super::{Answer, Engine, fault};
 
-const DAY: i64 = 86_400;
+pub(super) const DAY: i64 = 86_400;
 /// The first of January 1904 was a Friday.
 const FIRST_WEEKDAY: i64 = 5;
 /// The last day a `DateType` holds, the last of 2031: its year is seven
@@ -21,7 +21,7 @@ fn leap(year: i64) -> bool {
 }
 
 /// The days of a month, from 1.
-fn days_in(month: i64, year: i64) -> i64 {
+pub(super) fn days_in(month: i64, year: i64) -> i64 {
     match month {
         2 if leap(year) => 29,
         2 => 28,
@@ -34,7 +34,7 @@ fn days_in(month: i64, year: i64) -> i64 {
 /// year before it, and a day nought is the day before the first
 /// [measured: case:time#to seconds]. A year before 1904 is not as the
 /// reference's (`oracle/gaps.toml`).
-fn days_to(year: i64, month: i64, day: i64) -> i64 {
+pub(super) fn days_to(year: i64, month: i64, day: i64) -> i64 {
     let years = year - 1904;
     let months: i64 = (1..month)
         .map(|month| days_in((month - 1) % 12 + 1, year))
@@ -43,7 +43,7 @@ fn days_to(year: i64, month: i64, day: i64) -> i64 {
 }
 
 /// The year, month and day that many days from the first of 1904.
-fn date_of(mut days: i64) -> (i64, i64, i64) {
+pub(super) fn date_of(mut days: i64) -> (i64, i64, i64) {
     let mut year = 1904;
     while days >= 365 + i64::from(leap(year)) {
         days -= 365 + i64::from(leap(year));
@@ -57,7 +57,7 @@ fn date_of(mut days: i64) -> (i64, i64, i64) {
     (year, month, days + 1)
 }
 
-fn weekday(days: i64) -> i64 {
+pub(super) fn weekday(days: i64) -> i64 {
     (days + FIRST_WEEKDAY).rem_euclid(7)
 }
 
@@ -207,8 +207,13 @@ impl Engine {
     /// 15:11:07 on the other when a probe asks, so no probe records it: this
     /// is PalmLoom's choice.
     pub(super) fn tim_get_seconds(&mut self) -> Answer {
-        self.cpu.registers.d[0] = CLOCK_START.wrapping_add(self.events.ticks / 100);
+        self.cpu.registers.d[0] = self.seconds_now();
         Ok(())
+    }
+
+    /// The clock, in seconds from the first of 1904.
+    pub(super) fn seconds_now(&self) -> u32 {
+        CLOCK_START.wrapping_add(self.events.ticks / 100)
     }
 }
 

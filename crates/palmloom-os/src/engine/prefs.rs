@@ -16,6 +16,10 @@ const SYSTEM: [u8; 18] = [
     0x00, 0x00,
 ];
 
+/// The day weeks begin on, nought for Sunday, of the system's
+/// preferences.
+pub(super) const WEEK_START: u8 = SYSTEM[5];
+
 /// `noPreferenceFound`.
 const NONE_FOUND: u32 = 0xFFFF_FFFF;
 

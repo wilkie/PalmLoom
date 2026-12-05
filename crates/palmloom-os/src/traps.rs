@@ -395,6 +395,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA2CD, "EvtSysEventAvail", 2),
     kept_trap(0xA2CE, "StrNCopy", 10),
     kept_trap(0xA2CF, "KeySetMask", 4),
+    kept_trap(0xA2D0, "SelectDay", 18),
     kept_trap(0xA2D1, "PrefGetPreference", 2),
     kept_trap(0xA2D3, "PrefGetAppPreferences", 16),
     kept_trap(0xA2D4, "PrefSetAppPreferences", 16),
