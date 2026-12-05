@@ -1,0 +1,3 @@
+about = "Graffiti strokes drawn by the host, and the keys the system makes of them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

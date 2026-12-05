@@ -18,6 +18,9 @@ const LAUNCH: u16 = 0x0108;
 const COMMAND: u16 = 0x0008;
 /// Below the screen is the silkscreen.
 const SILKSCREEN: i16 = 160;
+/// The writing area, between the silkscreen's buttons.
+const WRITING_LEFT: i16 = 27;
+const WRITING_RIGHT: i16 = 133;
 /// The silkscreen's buttons, as `EvtGetPenBtnList` gives them: each one's
 /// rectangle, and its key's character, key code and modifiers -- Menu,
 /// Applications, Calculator and Find [measured: case:silkscreen].
@@ -35,6 +38,16 @@ impl Engine {
         let (x, y) = self.pen_start();
         let on_silkscreen = y >= SILKSCREEN;
         let handled = match self.read16(event)? {
+            // A stroke in the writing area, the pen down when it is drawn:
+            // the key it makes queued [measured: case:graffiti, the
+            // reference's GrfProcessStroke from here].
+            PEN_DOWN if on_silkscreen && (WRITING_LEFT..WRITING_RIGHT).contains(&x) => {
+                if let Some((points, ms)) = self.take_stroke() {
+                    let character = super::graffiti::recognize(&points, ms)?;
+                    self.enqueue_key([character, 0, 0]);
+                }
+                true
+            }
             PEN_DOWN => on_silkscreen,
             PEN_UP if on_silkscreen => {
                 let button = BUTTONS.iter().find(|([left, top, width, height], _)| {

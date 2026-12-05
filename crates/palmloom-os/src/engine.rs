@@ -25,6 +25,7 @@ mod fields;
 mod float;
 mod font;
 mod forms;
+mod graffiti;
 mod launched;
 mod memory;
 mod menus;

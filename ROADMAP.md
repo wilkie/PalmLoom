@@ -253,7 +253,16 @@ it asks for the pen, and at the time asked the host has the OS's own
 address, and the Address Book keeps it. Keys so queued leave Graffiti's
 shift as it was.
 
-Next: Graffiti, the blinking insertion point.
+Graffiti has begun: the host draws strokes of the pen in the writing
+area, and `graffiti` records the keys the system makes of them. The
+ROM's recognizer is not PalmLoom's to have, and none is written in its
+stead: PalmLoom keeps a table of the strokes measured, by their lines'
+directions and the half of the area they were drawn in, and faults on any
+other. The stroke's `penDownEvent` comes once it is drawn, its
+`penUpEvent` next, then the key.
+
+Next: strokes into a program's field, more of the alphabet as programs
+need it, and the blinking insertion point.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

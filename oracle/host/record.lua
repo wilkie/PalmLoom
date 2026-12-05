@@ -40,6 +40,12 @@
 -- does. "tap X Y after D" puts it down D milliseconds later instead: for a
 -- tap into a dialog that waits inside a call, where the probe cannot ask.
 --
+-- A probe may ask for a stroke of the pen likewise: a record "pen <TAB>
+-- stroke X,Y X,Y ... after D <TAB> MS" has it put down at the first point D
+-- milliseconds later, moved along the points at an even speed, a step each
+-- frame, and lifted at the last MS milliseconds after it went down: for
+-- Graffiti, in the silkscreen's writing area, y to 220.
+--
 -- A probe may ask for keys likewise: a record "key <TAB> type TEXT after D
 -- <TAB> 0" has TEXT's characters queued, D milliseconds later, by the OS's
 -- own EvtEnqueueKey, as a program would queue them: at the next call of
@@ -289,6 +295,29 @@ local function press(x, y)
 end
 
 local lift = nil
+-- A stroke being drawn: its points, when it began, how long it takes.
+local stroking = nil
+
+-- Where along a stroke the pen is, a fraction of the way along it.
+local function along(points, fraction)
+  local lengths, total = {}, 0
+  for index = 2, #points do
+    local dx, dy = points[index][1] - points[index - 1][1], points[index][2] - points[index - 1][2]
+    lengths[index] = math.sqrt(dx * dx + dy * dy)
+    total = total + lengths[index]
+  end
+  local left = fraction * total
+  for index = 2, #points do
+    if left <= lengths[index] or index == #points then
+      local part = lengths[index] > 0 and math.min(left / lengths[index], 1) or 1
+      local from, to = points[index - 1], points[index]
+      return math.floor(from[1] + (to[1] - from[1]) * part + 0.5),
+        math.floor(from[2] + (to[2] - from[2]) * part + 0.5)
+    end
+    left = left - lengths[index]
+  end
+  return points[1][1], points[1][2]
+end
 -- The records the host writes, waiting for the probe to be between lines.
 local pending = {}
 
@@ -373,6 +402,13 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
       schedule({ at = now + tonumber(after) / 1000, tap = { tonumber(later_x), tonumber(later_y) },
         hold = tonumber(held) / 1000 })
     end
+    local stroke, stroke_after, stroke_ms = record:match("^pen\tstroke (.-) after (%d+)\t(%d+)$")
+    if stroke then
+      local points = {}
+      for px, py in stroke:gmatch("(%d+),(%d+)") do points[#points + 1] = { tonumber(px), tonumber(py) } end
+      assert(#points >= 2, "a stroke of fewer than two points")
+      schedule({ at = now + tonumber(stroke_after) / 1000, stroke = points, duration = tonumber(stroke_ms) / 1000 })
+    end
     local text, typed_after = record:match("^key\ttype (.-) after (%d+)\t%d+$")
     if text then
       schedule({ at = now + tonumber(typed_after) / 1000, keys = text })
@@ -410,6 +446,17 @@ keep.frame = emu.register_frame_done(function()
     pen.down:set_value(0)
     lift = nil
   end
+  if stroking then
+    local fraction = (now - stroking.began) / stroking.duration
+    if fraction >= 1 then
+      local last = stroking.points[#stroking.points]
+      press(last[1], last[2])
+      lift = now
+      stroking = nil
+    else
+      press(along(stroking.points, fraction))
+    end
+  end
   while timeline[1] and now >= timeline[1].at do
     local step = table.remove(timeline, 1)
     if step.picture then
@@ -420,6 +467,10 @@ keep.frame = emu.register_frame_done(function()
       lift = now + (step.hold or 0.3)
     elseif step.inject then
       inject()
+    elseif step.stroke then
+      assert(not stroking, "a stroke asked for while another is drawn")
+      press(step.stroke[1][1], step.stroke[1][2])
+      stroking = { points = step.stroke, began = now, duration = step.duration }
     elseif step.keys then
       type_keys(step.keys)
     elseif step.snap then

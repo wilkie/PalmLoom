@@ -1,0 +1,98 @@
+//! Graffiti: a stroke of the pen in the silkscreen's writing area, made a
+//! key. The ROM's recognizer is not PalmLoom's to have, and none is
+//! written here in its stead: what is kept is a table of the strokes the
+//! reference has been seen to recognize, each by its shape and the half of
+//! the writing area it was drawn in [measured: case:graffiti]. A stroke is
+//! the host's, a line through points (`oracle/host/record.lua`); its shape
+//! is the direction of each of its lines, to the nearest of eight, the
+//! same one twice running counted once. A stroke not in the table, or
+//! drawn faster than the strokes measured, is a fault, not a guess.
+
+use super::{Stop, fault};
+
+/// A direction on the digitizer, y growing down.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Way {
+    East,
+    SouthEast,
+    South,
+    SouthWest,
+    West,
+    NorthWest,
+    North,
+    NorthEast,
+}
+
+use Way::{East, North, South, SouthEast, West};
+
+/// The letters' half of the writing area, and the numbers', on the
+/// digitizer, by where a stroke begins: between them is not measured.
+const LETTERS: std::ops::Range<i16> = 27..76;
+const NUMBERS: std::ops::Range<i16> = 95..133;
+
+/// The strokes recognized, in the letters' half and in the numbers', and
+/// the character each makes [measured: case:graffiti].
+const LETTER_STROKES: [(&[Way], u16); 6] = [
+    (&[South], b'i' as u16),
+    (&[South, East], b'l' as u16),
+    (&[East], b' ' as u16),
+    (&[West], 0x08),
+    (&[South, North], b'u' as u16),
+    (&[North, SouthEast, North], b'n' as u16),
+];
+const NUMBER_STROKES: [(&[Way], u16); 1] = [(&[South], b'1' as u16)];
+
+/// The shortest time a stroke has taken that was recognized, in
+/// milliseconds: the same strokes in 300 were not, or were otherwise.
+pub(super) const SLOWEST_MEASURED: u32 = 1000;
+
+fn way((dx, dy): (i32, i32)) -> Way {
+    let angle = f64::from(dy).atan2(f64::from(dx)).to_degrees();
+    let sector = ((angle / 45.0).round() as i32).rem_euclid(8);
+    [
+        East,
+        SouthEast,
+        South,
+        Way::SouthWest,
+        West,
+        Way::NorthWest,
+        North,
+        Way::NorthEast,
+    ][sector as usize]
+}
+
+/// The character a stroke through these points makes, on the digitizer,
+/// drawn in this many milliseconds.
+pub(super) fn recognize(points: &[(i16, i16)], ms: u32) -> Result<u16, Stop> {
+    if ms < SLOWEST_MEASURED {
+        return fault(format!("a Graffiti stroke of {ms} ms: not measured"));
+    }
+    let mut ways: Vec<Way> = Vec::new();
+    for pair in points.windows(2) {
+        let (dx, dy) = (
+            i32::from(pair[1].0 - pair[0].0),
+            i32::from(pair[1].1 - pair[0].1),
+        );
+        if (dx, dy) == (0, 0) {
+            continue;
+        }
+        let next = way((dx, dy));
+        if ways.last() != Some(&next) {
+            ways.push(next);
+        }
+    }
+    let Some(&(x, _)) = points.first() else {
+        return fault("a Graffiti stroke of no points");
+    };
+    let table: &[(&[Way], u16)] = if LETTERS.contains(&x) {
+        &LETTER_STROKES
+    } else if NUMBERS.contains(&x) {
+        &NUMBER_STROKES
+    } else {
+        return fault(format!("a Graffiti stroke begun at x {x}: not measured"));
+    };
+    match table.iter().find(|(shape, _)| *shape == ways.as_slice()) {
+        Some(&(_, character)) => Ok(character),
+        None => fault(format!("a Graffiti stroke {ways:?}: not measured")),
+    }
+}

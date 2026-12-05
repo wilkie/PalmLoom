@@ -62,6 +62,9 @@ pub(super) struct Events {
     /// inside a call: taps, each where, when and for how long, and
     /// pictures, each its name and whether its rows are wanted.
     pub(super) later: VecDeque<Later>,
+    /// A Graffiti stroke the pen is drawing: its points on the digitizer,
+    /// and how long it takes, in milliseconds.
+    pub(super) stroke: Option<(Vec<(i16, i16)>, u32)>,
 }
 
 /// A probe's request for later (`oracle/host/record.lua`).
@@ -73,9 +76,19 @@ pub(super) enum Later {
         at: u32,
         ticks: u32,
     },
+    /// A stroke of the pen the host draws: its points on the digitizer,
+    /// when it begins, in ticks, and how long it takes, in milliseconds.
+    Stroke {
+        points: Vec<(i16, i16)>,
+        at: u32,
+        ms: u32,
+    },
     /// Keys the host types, its `EvtEnqueueKey` queuing them, and when, in
     /// ticks.
-    Keys { text: Vec<u8>, at: u32 },
+    Keys {
+        text: Vec<u8>,
+        at: u32,
+    },
     /// A picture, and when it is taken, in ticks.
     Picture {
         name: String,
@@ -101,6 +114,7 @@ impl Default for Events {
             start: (0, 0),
             read: 0,
             later: VecDeque::new(),
+            stroke: None,
         }
     }
 }
@@ -268,6 +282,26 @@ impl Engine {
             if function != "pen" {
                 continue;
             }
+            // A stroke: `stroke X,Y X,Y ... after D`, MS.
+            if let Some(rest) = args.strip_prefix("stroke ") {
+                let Some((points, after)) = rest.rsplit_once(" after ") else {
+                    continue;
+                };
+                let points: Option<Vec<(i16, i16)>> = points
+                    .split(' ')
+                    .map(|point| {
+                        let (x, y) = point.split_once(',')?;
+                        Some((x.parse().ok()?, y.parse().ok()?))
+                    })
+                    .collect();
+                if let (Some(points), Ok(after)) = (points, after.parse::<u32>()) {
+                    let at = self.events.ticks + after / 10;
+                    self.events
+                        .later
+                        .push_back(Later::Stroke { points, at, ms });
+                }
+                continue;
+            }
             let words: Vec<&str> = args.split(' ').collect();
             let (["tap", x, y] | ["tap", x, y, "after", _]) = words.as_slice() else {
                 continue;
@@ -275,9 +309,7 @@ impl Engine {
             let (Ok(x), Ok(y)) = (x.parse::<i32>(), y.parse::<i32>()) else {
                 continue;
             };
-            let steps = y * 160 / 220;
-            let scaled = steps * 1024 / 160;
-            let y = ((scaled + 3) * 2141).div_euclid(10000);
+            let y = digitized(y);
             if let ["tap", _, _, "after", after] = words.as_slice() {
                 let Ok(after) = after.parse::<u32>() else {
                     continue;
@@ -297,6 +329,23 @@ impl Engine {
             self.events.touch = Some((x, y, self.events.ticks + ms / 10));
             self.events.pen = (x, y, true);
         }
+    }
+
+    /// A stroke drawn, its time passed: the pen down at its start, as the
+    /// system says it once the stroke is over, and lifted when
+    /// `SysHandleEvent` has taken it [measured: case:graffiti, its trace:
+    /// the stroke's points are all queued before its `penDownEvent`, and
+    /// its `penUpEvent` comes before the key]. The stroke kept for
+    /// `SysHandleEvent`.
+    fn stroke_now(&mut self, points: Vec<(i16, i16)>, at: u32, ms: u32) {
+        let (x, y) = points[0];
+        let y = digitized(i32::from(y)) as i16;
+        self.events.ticks = self.events.ticks.max(at) + ms / 10;
+        self.events.touch = Some((x, y, u32::MAX));
+        self.events.pen = (x, y, true);
+        self.events.said_down = false;
+        self.events.entered_for_pen = false;
+        self.events.stroke = Some((points, ms));
     }
 
     /// The pen put down for a dialog waiting inside a call, at the next tap
@@ -501,7 +550,9 @@ impl Engine {
             .iter()
             .enumerate()
             .filter_map(|(index, later)| match later {
-                Later::Tap { at, .. } | Later::Keys { at, .. } => Some((index, *at)),
+                Later::Tap { at, .. } | Later::Keys { at, .. } | Later::Stroke { at, .. } => {
+                    Some((index, *at))
+                }
                 Later::Picture { .. } => None,
             })
             .min_by_key(|&(index, at)| (at, index))
@@ -525,6 +576,7 @@ impl Engine {
                 self.events.ticks = self.events.ticks.max(at);
                 self.type_keys(&text);
             }
+            Some(Later::Stroke { points, at, ms }) => self.stroke_now(points, at, ms),
             _ => {}
         }
     }
@@ -537,18 +589,42 @@ impl Engine {
         }
     }
 
-    /// The keys asked for whose time has come, waiting with a timeout,
-    /// queued.
+    /// The keys and strokes asked for whose time has come, waiting with a
+    /// timeout: the keys queued, a stroke begun while the pen is up.
     fn keys_due(&mut self) {
         let ticks = self.events.ticks;
         let mut kept = VecDeque::new();
+        let mut stroke = None;
         while let Some(later) = self.events.later.pop_front() {
             match later {
                 Later::Keys { text, at } if at <= ticks => self.type_keys(&text),
+                Later::Stroke { points, at, ms }
+                    if at <= ticks
+                        && stroke.is_none()
+                        && !self.pen_down_now()
+                        && !self.events.said_down =>
+                {
+                    stroke = Some((points, at, ms));
+                }
                 other => kept.push_back(other),
             }
         }
         self.events.later = kept;
+        if let Some((points, at, ms)) = stroke {
+            self.stroke_now(points, at, ms);
+        }
+    }
+
+    /// The stroke the pen has drawn, taken: its points and milliseconds,
+    /// and the pen lifted.
+    pub(super) fn take_stroke(&mut self) -> Option<(Vec<(i16, i16)>, u32)> {
+        let stroke = self.events.stroke.take();
+        if stroke.is_some()
+            && let Some((x, y, _)) = self.events.touch
+        {
+            self.events.touch = Some((x, y, self.events.ticks));
+        }
+        stroke
     }
 
     /// Where the pen went down, on the display.
@@ -709,4 +785,13 @@ impl Engine {
         self.cpu.registers.d[0] = self.events.ticks;
         Ok(())
     }
+}
+
+/// Where the system finds a point's y on the digitizer, given the host's:
+/// in 160 steps of 220 rows, scaled to 1,024 a screen, calibrated
+/// (`read_pen_requests`).
+fn digitized(y: i32) -> i32 {
+    let steps = y * 160 / 220;
+    let scaled = steps * 1024 / 160;
+    ((scaled + 3) * 2141).div_euclid(10000)
 }
