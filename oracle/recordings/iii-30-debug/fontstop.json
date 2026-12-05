@@ -1,0 +1,244 @@
+{
+  "case": "fontstop",
+  "caseHash": "sha256:3e19af2fddfdb1fa0309e7766587b249716b457cfc488e1dae50a5bac6d33c5c",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "To Do List",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "To Do List",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "To Do List",
+          "function": "creator",
+          "result": "1953457263",
+          "section": "find"
+        },
+        {
+          "args": "To Do List",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "tap 14 206 after 1500",
+          "function": "pen",
+          "result": "200",
+          "section": "alert"
+        },
+        {
+          "args": "tap 80 6 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "alert"
+        },
+        {
+          "args": "tap 90 31 after 2250",
+          "function": "pen",
+          "result": "200",
+          "section": "alert"
+        },
+        {
+          "args": "alert",
+          "function": "picture",
+          "result": "3000",
+          "section": "alert"
+        },
+        {
+          "args": "tap 14 175 after 3500",
+          "function": "pen",
+          "result": "200",
+          "section": "alert"
+        },
+        {
+          "args": "alert",
+          "function": "drawn",
+          "result": "209F8B91 5929 0 0 159 159",
+          "section": "alert"
+        },
+        {
+          "args": "alert",
+          "function": "launched",
+          "result": "0",
+          "section": "alert"
+        },
+        {
+          "args": "alert",
+          "function": "result",
+          "result": "0",
+          "section": "alert"
+        },
+        {
+          "args": "after alert",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "alert"
+        },
+        {
+          "args": "tap 14 206 after 1500",
+          "function": "pen",
+          "result": "200",
+          "section": "font"
+        },
+        {
+          "args": "tap 80 6 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "font"
+        },
+        {
+          "args": "tap 90 19 after 2250",
+          "function": "pen",
+          "result": "200",
+          "section": "font"
+        },
+        {
+          "args": "fonts",
+          "function": "picture",
+          "result": "3000",
+          "section": "font"
+        },
+        {
+          "args": "tap 94 124 after 3250",
+          "function": "pen",
+          "result": "200",
+          "section": "font"
+        },
+        {
+          "args": "tap 14 175 after 4250",
+          "function": "pen",
+          "result": "200",
+          "section": "font"
+        },
+        {
+          "args": "fonts",
+          "function": "drawn",
+          "result": "F6BF9F80 4644 0 0 159 159",
+          "section": "font"
+        },
+        {
+          "args": "font",
+          "function": "launched",
+          "result": "0",
+          "section": "font"
+        },
+        {
+          "args": "font",
+          "function": "result",
+          "result": "0",
+          "section": "font"
+        },
+        {
+          "args": "after font",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "font"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "found",
+          "result": "1",
+          "section": "font"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "font"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "creator",
+          "result": "1953457263",
+          "section": "font"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "font"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "records",
+          "result": "1",
+          "section": "font"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "64",
+          "section": "font"
+        },
+        {
+          "args": "record 0",
+          "function": "size",
+          "result": "394",
+          "section": "font"
+        },
+        {
+          "args": "record 0",
+          "function": "hash",
+          "result": "-1263342258",
+          "section": "font"
+        },
+        {
+          "args": "record 0",
+          "function": "head",
+          "result": "16776961",
+          "section": "font"
+        },
+        {
+          "args": "saved",
+          "function": "todo",
+          "result": "3",
+          "section": "font"
+        },
+        {
+          "args": "saved",
+          "function": "todo size",
+          "result": "14",
+          "section": "font"
+        },
+        {
+          "args": "saved",
+          "function": "todo bytes",
+          "result": "00FF000101000001000100000000",
+          "section": "font"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

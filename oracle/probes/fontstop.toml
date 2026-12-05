@@ -1,0 +1,3 @@
+about = "Applications tapped while the ROM's To Do List's alert, then its Select Font dialog, waits"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

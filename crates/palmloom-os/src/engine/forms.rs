@@ -31,6 +31,7 @@ const ATTR: u32 = 0x2A;
 const BITS_BEHIND: u32 = 0x2E;
 const HANDLER: u32 = 0x32;
 const FOCUS: u32 = 0x36;
+const DEFAULT_BUTTON: u32 = 0x38;
 const HELP: u32 = 0x3A;
 const OBJECT_COUNT: u32 = 0x3E;
 const OBJECTS: u32 = 0x40;
@@ -1630,7 +1631,10 @@ impl Engine {
     /// before made so again [measured: case:memodelete#launch, Memo Pad's
     /// Delete Memo; case:memofont#launch]. A push button tapped is turned
     /// on, its group's others off; a tap on another control is not
-    /// measured; one on nothing is taken whole.
+    /// measured; one on nothing is taken whole. The Applications button
+    /// ends it as its default button, and the `appStopEvent` it makes is
+    /// queued for the program [measured: case:fontstop, To Do's Select
+    /// Font, its trace: `SysUIAppSwitch`, then `EvtAddEventToQueue`].
     pub(super) fn frm_do_dialog(&mut self) -> Answer {
         let form = self.form_arg()?;
         self.do_dialog(form)
@@ -1649,10 +1653,15 @@ impl Engine {
         }
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
-            self.pictures_before_tap()?;
+            self.pictures_later()?;
             let (x, y) = self.tap_later()?;
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
+            if super::system::on_applications(x, y) {
+                self.take_pen_up();
+                self.enqueue_app_stop()?;
+                break (self.read16(form + DEFAULT_BUTTON)?, point);
+            }
             if let Some(chosen) = self.dialog_control_at(form, point)? {
                 break (chosen, point);
             }

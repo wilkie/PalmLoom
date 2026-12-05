@@ -379,25 +379,7 @@ impl Engine {
     /// are. A dialog that waits for the pen takes them.
     pub(super) fn pictures_later(&mut self) -> Answer {
         self.read_pen_requests();
-        let tap = self.events.later.iter().find_map(|later| match later {
-            Later::Tap { at, .. } => Some(*at),
-            _ => None,
-        });
-        let mut kept = VecDeque::new();
-        while let Some(later) = self.events.later.pop_front() {
-            match later {
-                Later::Picture { at, .. } if tap.is_some_and(|tap| at > tap) => {
-                    kept.push_back(later);
-                }
-                Later::Picture { name, rows, .. } => {
-                    let records = self.picture_records(&name, rows)?;
-                    self.machine.sent.extend_from_slice(records.as_bytes());
-                }
-                other => kept.push_back(other),
-            }
-        }
-        self.events.later = kept;
-        Ok(())
+        self.pictures_before_tap()
     }
 
     /// The last point, set by a dialog that took the pen inside a call.
@@ -409,6 +391,13 @@ impl Engine {
         self.events
             .touch
             .is_some_and(|(_, _, until)| self.events.ticks < until)
+    }
+
+    /// The pen followed until it is lifted, and its lifting taken by a
+    /// dialog's own loop: no `penUpEvent` for it after.
+    pub(super) fn take_pen_up(&mut self) {
+        self.track_pen();
+        self.events.said_down = false;
     }
 
     /// The pen followed until it is lifted, the ticks passing: where it was

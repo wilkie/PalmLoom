@@ -132,7 +132,7 @@ impl Engine {
                 .get(at..at + 2)
                 .map(|b| u16::from_be_bytes([b[0], b[1]]))
         };
-        let (Some(kind), Some(count)) = (word(0), word(4)) else {
+        let (Some(kind), Some(count), Some(default)) = (word(0), word(4), word(6)) else {
             return fault(format!("Talt {id}: too short"));
         };
         let mut texts = resource[8..].split(|&byte| byte == 0).map(<[u8]>::to_vec);
@@ -204,6 +204,14 @@ impl Engine {
         let (chosen, point) = loop {
             self.pictures_later()?;
             let (x, y) = self.tap_later()?;
+            // The Applications button ends it as its default button, the
+            // `appStopEvent` queued for the program [measured: case:fontstop,
+            // To Do's Phone Lookup alert, its trace].
+            if super::system::on_applications(x, y) {
+                self.take_pen_up();
+                self.enqueue_app_stop()?;
+                break (usize::from(default), (x - left as i16, y - top as i16));
+            }
             let (x, y) = (i32::from(x) - left, i32::from(y) - top);
             let on = places
                 .iter()

@@ -31,7 +31,20 @@ const BUTTONS: [([i16; 4], [u16; 3]); 4] = [
     ([133, 192, 27, 28], [0x010A, 0, COMMAND]),
 ];
 
+/// Whether a point on the display is on the silkscreen's Applications
+/// button.
+pub(super) fn on_applications(x: i16, y: i16) -> bool {
+    let ([left, top, width, height], _) = BUTTONS[1];
+    (left..left + width).contains(&x) && (top..top + height).contains(&y)
+}
+
 impl Engine {
+    /// An `appStopEvent` queued, as the Applications button's key makes
+    /// one.
+    pub(super) fn enqueue_app_stop(&mut self) -> Answer {
+        self.enqueue_form_event(APP_STOP, 0)
+    }
+
     /// `Boolean SysHandleEvent(EventPtr eventP)`.
     pub(super) fn sys_handle_event(&mut self) -> Answer {
         let event = self.arg32(0)?;

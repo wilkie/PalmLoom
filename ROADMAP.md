@@ -300,6 +300,12 @@ when it is compacted in a chunk the program locked itself.
 bold font and OK. It wanted only a popup trigger erased without the
 pixel round it that a framed control's erase takes.
 
+`fontstop` taps Applications while To Do's Phone Lookup alert, then its
+Select Font dialog, waits. Each ends as its default button, the pen's
+lifting taken by the dialog's own loop, and the `appStopEvent` queued for
+the program, which stops; a picture asked for while a dialog waits is
+read before the dialog takes its pictures.
+
 Next: more of the alphabet as programs need it; more of each program's
 dialogs and menus.
 
