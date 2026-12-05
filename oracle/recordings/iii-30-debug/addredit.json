@@ -1,0 +1,184 @@
+{
+  "case": "addredit",
+  "caseHash": "sha256:41b553eaaa2fd8c91a1589e9a918703a3cdb79afb31e995f0443ba34f2243d98",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Address Book",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "creator",
+          "result": "1633969266",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "lookup",
+          "function": "picture",
+          "result": "1750",
+          "section": "launch"
+        },
+        {
+          "args": "tap 108 152 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "edit",
+          "function": "picture",
+          "result": "3000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 3500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "lookup",
+          "function": "drawn",
+          "result": "39B9D2B0 3037 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "edit",
+          "function": "drawn",
+          "result": "DEBCDEA2 3283 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "creator",
+          "result": "1633969266",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "records",
+          "result": "3",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "size",
+          "result": "451",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "hash",
+          "result": "-597800400",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "size",
+          "result": "467",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "hash",
+          "result": "-1757961866",
+          "section": "launch"
+        },
+        {
+          "args": "record 2",
+          "function": "attr",
+          "result": "192",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

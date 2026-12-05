@@ -238,8 +238,16 @@ show editing inverted.
 wanted `TblInsertRow`, the indicator columns inverted as one, and a
 default database's records dirty, as a program's are.
 
-Next: Graffiti, the blinking insertion point, and more editing: an
-address.
+`addredit` types "Pa" into the Address Book's look-up, which selects the
+address it finds, then taps New and Applications: an address begun, its
+last name's field with the focus and Graffiti's shift up, then deleted,
+left empty, as the program closes. It wanted `GetCharCaselessValue`,
+`TblSelectItem`, `LstSetListChoices`, `LstSetHeight`, `FldFreeMemory`,
+a table's popup trigger items, and `FrmCloseAllForms` sending each form
+its `frmCloseEvent`.
+
+Next: Graffiti, the blinking insertion point, and the host typing into a
+program after it starts.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

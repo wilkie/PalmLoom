@@ -43,6 +43,7 @@ const UNDERLINED: u16 = 0x00C0;
 const GRAY_UNDERLINE: u16 = 0x0040;
 const JUSTIFICATION: u16 = 0x0030;
 const RIGHT_ALIGN: u16 = 0x0020;
+const AUTO_SHIFT: u16 = 0x0008;
 
 pub(super) const FLD_ENTER: u16 = 15;
 const KEY_DOWN_EVENT: u16 = 4;
@@ -306,7 +307,13 @@ impl Engine {
     /// point on in it.
     pub(super) fn fld_grab_focus(&mut self) -> Answer {
         let field = self.field_arg()?;
-        self.focus_field(Some(field), None)
+        self.focus_field(Some(field), None)?;
+        // Empty, and shifting itself, it begins a sentence: Graffiti's
+        // shift up [measured: case:addredit, a new address's last name].
+        if self.field_attr(field)? & AUTO_SHIFT != 0 && self.field_text(field)?.is_empty() {
+            self.set_upper_shift(true)?;
+        }
+        Ok(())
     }
 
     /// A field's text compacted, as `FldCompactText` does.
@@ -1088,5 +1095,32 @@ impl Engine {
         self.write16(field + LENGTH, 0)?;
         self.fields.kept.remove(&field);
         Ok(())
+    }
+}
+
+impl Engine {
+    /// `void FldFreeMemory(FieldType *fldP)`: its text's handle freed, and
+    /// none [measured: case:addredit, the Address Book's edit view]. A
+    /// text that is a record's, not measured.
+    pub(super) fn fld_free_memory(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let handle = self.read32(field + HANDLE)?;
+        if self.fields.offsets.contains_key(&field) {
+            return super::fault(
+                "FldFreeMemory of a field whose text is inside a chunk: not measured",
+            );
+        }
+        self.release_field_text(field)?;
+        if handle != 0 {
+            self.free_handle(handle)?;
+        }
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// A field marked shown, so drawn again as it is typed in.
+    pub(super) fn show_field(&mut self, field: u32) -> Answer {
+        self.set_field_attr(field, VISIBLE, true)
     }
 }

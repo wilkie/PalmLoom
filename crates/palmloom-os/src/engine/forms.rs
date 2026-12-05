@@ -116,6 +116,9 @@ pub(super) enum Waiting {
     /// `FrmDispatchEvent`, on the form's handler: where the program
     /// resumes, the form, the event.
     Dispatched { resume: u32, form: u32, event: u32 },
+    /// `FrmCloseAllForms`, on a form's handler: where the program resumes,
+    /// its stack, the form.
+    Closing { resume: u32, sp: u32, form: u32 },
     /// Drawing, on a table column's routine: where the program resumes,
     /// its stack as it was, and the drawing left to do.
     Drawing {
@@ -666,11 +669,48 @@ impl Engine {
     /// `void FrmCloseAllForms(void)`: each erased and deleted, no event
     /// queued [measured: case:forms#again].
     pub(super) fn frm_close_all_forms(&mut self) -> Answer {
-        while let Some(&(form, _)) = self.forms.open.first() {
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        self.close_next_form(resume, sp)
+    }
+
+    /// The first open form made active and sent a `frmCloseEvent` of its
+    /// id, to its handler, which the Address Book takes to delete an
+    /// address left empty [measured: case:addredit, its trace; Memo Pad's
+    /// handler, its active form deleted, asks for the active form,
+    /// case:memodelete]; then erased and deleted, whatever the handler
+    /// said; then the next. The program resumes with none left.
+    fn close_next_form(&mut self, resume: u32, sp: u32) -> Answer {
+        let Some(&(form, _)) = self.forms.open.first() else {
+            self.cpu.registers.pc = resume;
+            self.cpu.registers.set_sp(sp);
+            return Ok(());
+        };
+        let handler = self.read32(form + HANDLER)?;
+        if handler == 0 {
+            self.erase_form(form)?;
+            self.delete_form(form)?;
+            return self.close_next_form(resume, sp);
+        }
+        let event = sp - EVENT_SIZE;
+        let mut bytes = [0; EVENT_SIZE as usize];
+        bytes[..2].copy_from_slice(&FRM_CLOSE.to_be_bytes());
+        bytes[8..10].copy_from_slice(&self.read16(form + FORM_ID)?.to_be_bytes());
+        self.write(event, &bytes)?;
+        self.cpu.registers.set_sp(event);
+        self.set_active_form(form);
+        self.forms
+            .waiting
+            .push(Waiting::Closing { resume, sp, form });
+        self.call(handler, &[event])
+    }
+
+    /// A form's handler has had its `frmCloseEvent`.
+    fn closing_called_back(&mut self, resume: u32, sp: u32, form: u32) -> Answer {
+        if self.forms.open.iter().any(|&(at, _)| at == form) {
             self.erase_form(form)?;
             self.delete_form(form)?;
         }
-        Ok(())
+        self.close_next_form(resume, sp)
     }
 
     // --- events -------------------------------------------------------
@@ -738,6 +778,7 @@ impl Engine {
                 Ok(())
             }
             Waiting::Drawing { resume, sp, steps } => self.drawing_called_back(resume, sp, steps),
+            Waiting::Closing { resume, sp, form } => self.closing_called_back(resume, sp, form),
             Waiting::Launched {
                 resume,
                 sp,
@@ -1838,5 +1879,27 @@ impl Engine {
             }
         }
         fault("FrmSetTitle of a form without a title")
+    }
+}
+
+impl Engine {
+    /// `void LstSetListChoices(ListType *listP, Char **itemsText, UInt16
+    /// numItems)`: the items, not drawn [measured: case:addredit, the
+    /// Address Book's edit view]. What it does to the selection and the
+    /// first shown is not measured: kept.
+    pub(super) fn lst_set_list_choices(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        self.write32(list + 12, self.arg32(4)?)?;
+        self.write16(list + 16, self.arg16(8)?)
+    }
+
+    /// `void LstSetHeight(ListType *listP, Int16 visibleItems)`: as tall
+    /// as that many of its font's lines, not drawn [measured:
+    /// case:addredit].
+    pub(super) fn lst_set_height(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let height = i32::from(self.arg16(4)? as i16) * line;
+        self.write16(list + 8, height as u16)
     }
 }

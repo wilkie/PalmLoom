@@ -73,6 +73,7 @@ const CUSTOM_ITEM: u8 = 1;
 const DATE_ITEM: u8 = 2;
 const LABEL_ITEM: u8 = 3;
 const NUMERIC_ITEM: u8 = 4;
+const POPUP_ITEM: u8 = 5;
 const TEXT_ITEM: u8 = 6;
 const TEXT_NOTE_ITEM: u8 = 7;
 
@@ -558,6 +559,30 @@ impl Engine {
                 let (width, _) = Self::measured(STANDARD, &text)?;
                 self.draw_text(STANDARD, &text, (x + wide - width - 3, y), Ink::Paint)
             }
+            POPUP_ITEM => {
+                // The list's item of the number, and a colon, to the
+                // right; before it, four apart, the triangle a popup
+                // trigger has [measured: case:addredit, the Address Book's
+                // phone labels].
+                let font = self.byte(item + ITEM_FONT)?;
+                let list = self.read32(item + ITEM_PTR)?;
+                if value < 0 || value as u16 >= self.read16(list + 16)? {
+                    return fault(format!("a popup item of item {value}, past its list's"));
+                }
+                let texts = self.read32(list + 12)?;
+                let mut text = self.string(self.read32(texts + 4 * value as u32)?)?;
+                text.push(b':');
+                let (width, _) = Self::measured(font, &text)?;
+                let left = x + wide - width;
+                for row in 0..4 {
+                    self.rectangle_in_draw(
+                        [left - 12 + row, y + 4 + row, 8 - 2 * row, 1],
+                        0,
+                        Mode::Draw,
+                    )?;
+                }
+                self.draw_text(font, &text, (left, y), Ink::Paint)
+            }
             style => fault(format!("a table item of style {style}: not measured")),
         }
     }
@@ -913,20 +938,7 @@ impl Engine {
             self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
             self.draw_item(item, bounds)?;
         } else {
-            let attr = self.read16(table + ATTR)?;
-            if attr & SELECTED != 0 {
-                let (before_row, before_column) = (
-                    self.read16(table + CURRENT_ROW)?,
-                    self.read16(table + CURRENT_COLUMN)?,
-                );
-                if let Some(before) = self.item_bounds(table, before_row, before_column)? {
-                    self.rectangle_in_draw(before, 0, Mode::Invert)?;
-                }
-            }
-            self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
-            self.write16(table + CURRENT_ROW, row)?;
-            self.write16(table + CURRENT_COLUMN, column)?;
-            self.write16(table + ATTR, attr | SELECTED)?;
+            self.select_item(table, row, column, bounds)?;
         }
         self.draw = was;
         let mut data = self.read16(table)?.to_be_bytes().to_vec();
@@ -958,7 +970,12 @@ impl Engine {
             if column == edited || self.read16(at + COLUMN_FLAGS)? & COLUMN_EDIT_INDICATOR == 0 {
                 continue;
             }
-            if let Some(bounds) = self.item_bounds(table, row, column)? {
+            if let Some(mut bounds) = self.item_bounds(table, row, column)? {
+                // One line of the item's font, in a row taller [measured:
+                // case:addredit, the Address Book's label].
+                let font = self.byte(self.item_at(table, row, column)? + ITEM_FONT)?;
+                let (_, line) = Self::measured(font, b"")?;
+                bounds[3] = bounds[3].min(line);
                 span = Some(match span {
                     None => bounds,
                     Some([x, y, _, height]) => [x, y, bounds[0] + bounds[2] - x, height],
@@ -1012,9 +1029,6 @@ impl Engine {
             self.read16(slots + 4)?,
             self.read16(slots + 6)?,
         );
-        if handle == 0 {
-            return fault("TblGrabFocus of an item its routine gives no text: not measured");
-        }
         let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? else {
             return fault("TblGrabFocus of an item not shown");
         };
@@ -1024,7 +1038,14 @@ impl Engine {
         let field = table + TABLE_FIELD;
         self.write_rectangle(field + 2, [x, y, wide, tall])?;
         self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;
-        self.set_field_text_at(field, handle, u32::from(offset), size)?;
+        if handle == 0 {
+            // No text, as an empty new address's last name: the field has
+            // none, shown [measured: case:addredit].
+            self.release_field_text(field)?;
+            self.show_field(field)?;
+        } else {
+            self.set_field_text_at(field, handle, u32::from(offset), size)?;
+        }
         self.write16(table + CURRENT_ROW, row)?;
         self.write16(table + CURRENT_COLUMN, column)?;
         let attr = self.read16(table + ATTR)?;
@@ -1115,5 +1136,43 @@ impl Engine {
             }
         }
         self.set_row_flag(table, row, ROW_INVALID, true)
+    }
+}
+
+impl Engine {
+    /// An item made the one selected, inverted, and the one selected before
+    /// put back, in the window drawn in.
+    fn select_item(&mut self, table: u32, row: u16, column: u16, bounds: [i32; 4]) -> Answer {
+        let attr = self.read16(table + ATTR)?;
+        if attr & SELECTED != 0 {
+            let (before_row, before_column) = (
+                self.read16(table + CURRENT_ROW)?,
+                self.read16(table + CURRENT_COLUMN)?,
+            );
+            if let Some(before) = self.item_bounds(table, before_row, before_column)? {
+                self.rectangle_in_draw(before, 0, Mode::Invert)?;
+            }
+        }
+        self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
+        self.write16(table + CURRENT_ROW, row)?;
+        self.write16(table + CURRENT_COLUMN, column)?;
+        self.write16(table + ATTR, attr | SELECTED)
+    }
+
+    /// `void TblSelectItem(TableType *tableP, Int16 row, Int16 column)`:
+    /// the item selected as the pen selects it, in the active form
+    /// [measured: case:addrlook, the Address Book's look-up]. An item not
+    /// shown is not measured.
+    pub(super) fn tbl_select_item(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        let (row, column) = (self.arg16(4)?, self.arg16(6)?);
+        let Some(bounds) = self.item_bounds(table, row, column)? else {
+            return fault("TblSelectItem of an item not shown: not measured");
+        };
+        let was = self.draw;
+        self.draw = self.forms.active;
+        let selected = self.select_item(table, row, column, bounds);
+        self.draw = was;
+        selected
     }
 }

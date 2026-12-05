@@ -1,0 +1,3 @@
+about = "An address begun in the ROM's Address Book after a look-up, and left empty; AddressDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

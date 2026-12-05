@@ -215,3 +215,15 @@ impl Engine {
         self.answer_pointer(to)
     }
 }
+
+impl Engine {
+    /// `UInt8 GetCharCaselessValue(Char c)`: the character's value in the
+    /// table `StrCaselessCompare` compares by [measured: case:addrlook,
+    /// the Address Book's look-up finding its record].
+    pub(super) fn get_char_caseless_value(&mut self) -> Answer {
+        let character = self.byte(self.cpu.registers.sp())?;
+        self.answer_number(i32::from(
+            crate::collation::CASELESS[usize::from(character)],
+        ))
+    }
+}
