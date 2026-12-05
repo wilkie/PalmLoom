@@ -1,0 +1,3 @@
+about = "TimeToAscii in each time format, and DateToAscii in each date format"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

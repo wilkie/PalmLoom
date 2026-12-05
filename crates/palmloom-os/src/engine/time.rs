@@ -211,3 +211,104 @@ impl Engine {
         Ok(())
     }
 }
+
+const MONTHS: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
+
+/// A time as text in a `TimeFormatType` [measured: case:timetext]: the
+/// minutes two digits, the hour none padded; twelve hours but in the
+/// formats of 24, midnight twelve; "am" and "pm" after a space.
+fn time_text(hours: u8, minutes: u8, format: u8) -> Option<String> {
+    let twelve = if hours.is_multiple_of(12) {
+        12
+    } else {
+        hours % 12
+    };
+    let half = if hours < 12 { "am" } else { "pm" };
+    Some(match format {
+        0 => format!("{twelve}:{minutes:02}"),
+        1 => format!("{twelve}:{minutes:02} {half}"),
+        2 => format!("{hours}:{minutes:02}"),
+        3 => format!("{twelve}.{minutes:02}"),
+        4 => format!("{twelve}.{minutes:02} {half}"),
+        5 => format!("{hours}.{minutes:02}"),
+        6 => format!("{twelve} {half}"),
+        7 => format!("{hours}"),
+        8 => format!("{hours},{minutes:02}"),
+        _ => return None,
+    })
+}
+
+/// A date as text in a `DateFormatType` [measured: case:timetext]: the
+/// short formats' year two digits, the long ones' four; the months' names
+/// English, of three letters but in format 10.
+fn date_text(month: u8, day: u8, year: u16, format: u8) -> Option<String> {
+    let name = MONTHS.get(usize::from(month).checked_sub(1)?)?;
+    let short = &name[..3];
+    let yy = year % 100;
+    Some(match format {
+        0 => format!("{month}/{day}/{yy:02}"),
+        1 => format!("{day}/{month}/{yy:02}"),
+        2 => format!("{day}.{month}.{yy:02}"),
+        3 => format!("{day}-{month}-{yy:02}"),
+        4 => format!("{yy:02}/{month}/{day}"),
+        5 => format!("{yy:02}.{month}.{day}"),
+        6 => format!("{yy:02}-{month}-{day}"),
+        7 => format!("{short} {day}, {year}"),
+        8 => format!("{day} {short} {year}"),
+        9 => format!("{day}. {short} {year}"),
+        10 => format!("{name} {year}"),
+        11 => format!("{day} {short}, {year}"),
+        12 => format!("{year}.{month}.{day}"),
+        13 => format!("{year} {short} {day}"),
+        14 => format!("{short} '{yy:02}"),
+        _ => return None,
+    })
+}
+
+impl Engine {
+    /// `void TimeToAscii(UInt8 hours, UInt8 minutes, TimeFormatType
+    /// timeFormat, Char *pString)`: each argument a byte, the first of the
+    /// word pushed.
+    pub(super) fn time_to_ascii(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let (hours, minutes, format) = (self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?);
+        let Some(text) = time_text(hours, minutes, format) else {
+            return fault(format!("TimeToAscii in format {format}: not 3.0's"));
+        };
+        self.write_string(self.arg32(6)?, text.as_bytes())
+    }
+
+    /// `void DateToAscii(UInt8 months, UInt8 days, UInt16 years,
+    /// DateFormatType dateFormat, Char *pString)`. Format 15 is not 3.0's:
+    /// the release ROM writes nothing, the debug ROM fills the string with
+    /// 0xFE [measured: case:timetext, first recorded].
+    pub(super) fn date_to_ascii(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let (month, day) = (self.byte(sp)?, self.byte(sp + 2)?);
+        let (year, format) = (self.arg16(4)?, self.byte(sp + 6)?);
+        let Some(text) = date_text(month, day, year, format) else {
+            return fault(format!(
+                "DateToAscii of {month}/{day}/{year} in format {format}: not measured"
+            ));
+        };
+        self.write_string(self.arg32(8)?, text.as_bytes())
+    }
+
+    fn write_string(&mut self, at: u32, text: &[u8]) -> Answer {
+        self.write(at, text)?;
+        self.write(at + text.len() as u32, &[0])
+    }
+}

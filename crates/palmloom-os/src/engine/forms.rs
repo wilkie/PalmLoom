@@ -432,6 +432,7 @@ impl Engine {
             top + (height - line).div_euclid(2),
         );
         let on = attr & ON != 0;
+        let redrawn = attr & DRAWN != 0;
         self.set_control_attr(at, DRAWN, true)?;
         match self.byte(at + CONTROL_STYLE)? {
             BUTTON | REPEATING_BUTTON => {
@@ -444,10 +445,21 @@ impl Engine {
                 self.draw_text(font, &text, centered, Ink::Paint)
             }
             PUSH_BUTTON => {
+                // Its frame and label, and on, its bounds inverted after.
+                // Drawn the first time nothing under it is erased: the Date
+                // Book's view buttons over their bitmap [measured:
+                // case:datebook#first, the day view's box inverted with its
+                // dots]; drawn again, it is [measured: case:forms#relabelled,
+                // case:taps#push button again].
                 self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
-                self.rectangle_in_draw(bounds, 0, if on { Mode::Draw } else { Mode::Erase })?;
-                let ink = if on { Ink::PaintInverted } else { Ink::Paint };
-                self.draw_text_within(bounds, font, &text, centered, ink)
+                if redrawn {
+                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                }
+                self.draw_text_within(bounds, font, &text, centered, Ink::Paint)?;
+                if on {
+                    self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
+                }
+                Ok(())
             }
             CHECKBOX => {
                 // As low as the text is centered, as a popup trigger's
@@ -1774,5 +1786,25 @@ impl Engine {
         let (width, _) = Self::measured(self.byte(at + 8)?, &self.string(text)?)?;
         let ([_, _, form_width, _], _) = self.window_rectangles(form)?;
         self.write16(at + 2, (form_width - width) as u16)
+    }
+}
+
+impl Engine {
+    /// `void FrmSetTitle(FormType *formP, Char *newTitle)`: the title the
+    /// pointer given. Before the form is drawn, as the Date Book sets its
+    /// date [measured: case:datebook#first]; drawn again on a form drawn,
+    /// not measured.
+    pub(super) fn frm_set_title(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        if self.read16(form + ATTR)? & VISIBLE != 0 {
+            return fault("FrmSetTitle on a form drawn: not measured");
+        }
+        let title = self.arg32(4)?;
+        for index in 0..self.object_count(form)? {
+            if let (TITLE, at) = self.object(form, index)? {
+                return self.write32(at + 8, title);
+            }
+        }
+        fault("FrmSetTitle of a form without a title")
     }
 }

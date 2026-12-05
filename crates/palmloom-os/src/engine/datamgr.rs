@@ -62,6 +62,10 @@ struct Database {
     next_id: u32,
     /// The app info's handle, if it has one.
     app_info: Option<u32>,
+    /// The header's attributes, but for open, and version, as
+    /// `DmSetDatabaseInfo` leaves them.
+    attributes: u16,
+    version: u16,
 }
 
 /// The databases made, and those open.
@@ -76,6 +80,9 @@ pub(super) struct DataManager {
     /// detached, or given back by an attach. They can be written as a
     /// record's.
     loose: Vec<u32>,
+    /// The ROM's databases open, by reference: a program's own, opened
+    /// for its resources.
+    rom_open: BTreeMap<u32, u32>,
 }
 
 impl Engine {
@@ -151,6 +158,8 @@ impl Engine {
             opens: 0,
             next_id: FIRST_ID,
             app_info: None,
+            attributes: 0,
+            version: 0,
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -204,6 +213,17 @@ impl Engine {
     /// mode)`.
     pub(super) fn dm_open_database(&mut self) -> Answer {
         let (id, mode) = (self.arg32(2)?, self.arg16(6)?);
+        if self.rom_database(id).is_some() {
+            // Read only, for its resources, as the Date Book opens its
+            // own [measured: case:datebook#first].
+            if mode & 0x0002 != 0 {
+                return fault("a ROM's database opened to write");
+            }
+            let reference = self.chunk(8)?;
+            self.dm.rom_open.insert(reference, id);
+            self.cpu.registers.a[0] = reference;
+            return Ok(());
+        }
         let Some(database) = self.database(id) else {
             return fault(format!(
                 "DmOpenDatabase of {id:08x}: no such database, and not measured"
@@ -219,6 +239,9 @@ impl Engine {
     /// `Err DmCloseDatabase(DmOpenRef dbP)`.
     pub(super) fn dm_close_database(&mut self) -> Answer {
         let reference = self.arg32(0)?;
+        if self.dm.rom_open.remove(&reference).is_some() {
+            return self.dm_error(0);
+        }
         self.opened(reference)?.0.opens -= 1;
         self.dm.open.remove(&reference);
         self.dm_error(0)
@@ -257,9 +280,9 @@ impl Engine {
             self.write(name, &database.name)?;
             self.write(name + database.name.len() as u32, &[0])?;
         }
-        let attributes = if database.opens > 0 { OPEN } else { 0 };
+        let attributes = database.attributes | if database.opens > 0 { OPEN } else { 0 };
         self.out16(self.arg32(10)?, attributes)?;
-        self.out16(self.arg32(14)?, 0)?;
+        self.out16(self.arg32(14)?, database.version)?;
         let longs = [
             0,
             0,
@@ -534,6 +557,12 @@ impl Engine {
             .iter()
             .flat_map(|database| &database.records)
             .filter_map(|record| record.handle)
+            .chain(
+                self.dm
+                    .databases
+                    .iter()
+                    .filter_map(|database| database.app_info),
+            )
             .chain(self.dm.loose.iter().copied())
             .find_map(|handle| {
                 let (at, size) = self.handle_chunk(handle).ok()?;
@@ -698,6 +727,8 @@ impl Engine {
             opens: 0,
             next_id,
             app_info,
+            attributes: 0,
+            version: 0,
         });
         Ok(id)
     }
@@ -1160,6 +1191,139 @@ impl Engine {
         self.cpu.registers.pc = search.resume;
         self.cpu.registers.set_sp(search.sp);
         self.cpu.registers.d[0] = u32::from(place);
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// `Err DmGetNextDatabaseByTypeCreator(Boolean newSearch,
+    /// DmSearchStatePtr stateInfoP, UInt32 type, UInt32 creator, Boolean
+    /// onlyLatestVers, UInt16 *cardNoP, LocalID *dbIDP)`: the databases
+    /// made, then the ROM's, in order, the next of both; the state the
+    /// count passed. `dmErrCantFind` past the last. The Date Book finds
+    /// itself so [measured: case:datebook#first].
+    pub(super) fn dm_get_next_database_by_type_creator(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let new_search = self.byte(sp)? != 0;
+        let (state, kind, creator) = (self.arg32(2)?, self.arg32(6)?, self.arg32(10)?);
+        let (card, id_at) = (self.arg32(16)?, self.arg32(20)?);
+        let from = if new_search {
+            0
+        } else {
+            self.read32(state)? as usize
+        };
+        let made = self
+            .dm
+            .databases
+            .iter()
+            .map(|database| (database.id, database.kind, database.creator));
+        let rom = self.rom_databases.iter().map(|database| {
+            let long = |at: usize| {
+                database
+                    .file
+                    .get(at..at + 4)
+                    .map_or(0, |b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]))
+            };
+            (database.id, long(60), long(64))
+        });
+        let all: Vec<_> = made.chain(rom).collect();
+        let found =
+            all.iter().enumerate().skip(from).find(|(_, (_, k, c))| {
+                (kind == 0 || *k == kind) && (creator == 0 || *c == creator)
+            });
+        let Some((index, &(id, _, _))) = found else {
+            return self.dm_error(ERR_CANT_FIND);
+        };
+        self.write32(state, index as u32 + 1)?;
+        self.out16(card, 0)?;
+        self.out32(id_at, id)?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmSetDatabaseInfo(UInt16 cardNo, LocalID dbID, const Char
+    /// *nameP, UInt16 *attributesP, UInt16 *versionP, UInt32 *crDateP,
+    /// UInt32 *modDateP, UInt32 *bckUpDateP, UInt32 *modNumP, LocalID
+    /// *appInfoIDP, LocalID *sortInfoIDP, UInt32 *typeP, UInt32
+    /// *creatorP)`: of a database made, what is given. Its dates and sort
+    /// info are not kept, and not measured.
+    pub(super) fn dm_set_database_info(&mut self) -> Answer {
+        let id = self.arg32(2)?;
+        let pointer = |engine: &Self, offset: u32| engine.arg32(offset);
+        for (offset, what) in [
+            (18, "a date"),
+            (22, "a date"),
+            (26, "a date"),
+            (38, "sort info"),
+        ] {
+            if pointer(self, offset)? != 0 {
+                return fault(format!("DmSetDatabaseInfo of {what}: not measured"));
+            }
+        }
+        let name = match pointer(self, 6)? {
+            0 => None,
+            at => Some(self.string(at)?),
+        };
+        let word = |engine: &Self, offset: u32| -> Result<Option<u16>, Stop> {
+            match engine.arg32(offset)? {
+                0 => Ok(None),
+                at => engine.read16(at).map(Some),
+            }
+        };
+        let long = |engine: &Self, offset: u32| -> Result<Option<u32>, Stop> {
+            match engine.arg32(offset)? {
+                0 => Ok(None),
+                at => engine.read32(at).map(Some),
+            }
+        };
+        let (attributes, version) = (word(self, 10)?, word(self, 14)?);
+        let (modification, app_info) = (long(self, 30)?, long(self, 34)?);
+        let (kind, creator) = (long(self, 42)?, long(self, 46)?);
+        if let Some(local) = app_info
+            && local != 0
+            && !self.dm.loose.contains(&(local & !1))
+        {
+            return fault(format!(
+                "DmSetDatabaseInfo of app info {local:08x}: no chunk of DmNewHandle's"
+            ));
+        }
+        if let Some(local) = app_info {
+            self.forget_loose(local & !1);
+        }
+        let Some(database) = self.database(id) else {
+            return fault(format!("DmSetDatabaseInfo of {id:08x}: no database made"));
+        };
+        if let Some(name) = name {
+            database.name = name;
+        }
+        if let Some(attributes) = attributes {
+            database.attributes = attributes & !OPEN;
+        }
+        if let Some(version) = version {
+            database.version = version;
+        }
+        if let Some(modification) = modification {
+            database.modification = modification;
+        }
+        if let Some(local) = app_info {
+            database.app_info = (local != 0).then_some(local & !1);
+        }
+        if let Some(kind) = kind {
+            database.kind = kind;
+        }
+        if let Some(creator) = creator {
+            database.creator = creator;
+        }
+        self.dm_error(0)
+    }
+
+    /// `LocalID MemHandleToLocalID(MemHandle h)`: a chunk of the storage
+    /// heap's, as an app info's is given (`local_id`).
+    pub(super) fn mem_handle_to_local_id(&mut self) -> Answer {
+        let handle = self.arg32(0)?;
+        if !self.dm.loose.contains(&handle) {
+            return fault(format!("MemHandleToLocalID of {handle:08x}: not measured"));
+        }
+        self.cpu.registers.d[0] = local_id(handle);
         Ok(())
     }
 }

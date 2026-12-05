@@ -1,0 +1,3 @@
+about = "The ROM's Date Book launched to its day view, and stopped; DatebookDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

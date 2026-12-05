@@ -49,6 +49,7 @@ const COLUMN_DRAW: u32 = 6;
 const COLUMN_LOAD: u32 = 10;
 const COLUMN_SAVE: u32 = 14;
 const COLUMN_USABLE: u16 = 0x0100;
+const COLUMN_EDIT_INDICATOR: u16 = 0x0200;
 
 // A row's: its id, height, data and flags.
 const ROW_SIZE: u32 = 12;
@@ -442,22 +443,28 @@ impl Engine {
         let note = self.byte(item)? == TEXT_NOTE_ITEM;
         let (note_wide, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
         let text_wide = if note { wide - note_wide } else { wide };
-        if handle != 0 {
+        // Without a handle, the field drawn empty: its underline all the
+        // same [measured: case:datebook#first, the Date Book's empty
+        // hours].
+        let (text, length) = if handle == 0 {
+            (0, 0)
+        } else {
             let (chunk, _) = self.handle(handle, "a table's text")?;
             let text = chunk + u32::from(offset);
             let mut length = 0;
             while length < size && self.byte(text + u32::from(length))? != 0 {
                 length += 1;
             }
-            let font = self.byte(item + ITEM_FONT)?;
-            self.draw_table_text(
-                table + TABLE_FIELD,
-                [x, y, text_wide, tall],
-                font,
-                text,
-                length,
-            )?;
-        }
+            (text, length)
+        };
+        let font = self.byte(item + ITEM_FONT)?;
+        self.draw_table_text(
+            table + TABLE_FIELD,
+            [x, y, text_wide, tall],
+            font,
+            text,
+            length,
+        )?;
         if note {
             self.draw_text(NOTE_FONT, &[NOTE_GLYPH], (x + text_wide, y), Ink::Paint)?;
         }
@@ -658,6 +665,22 @@ impl Engine {
     pub(super) fn tbl_set_column_spacing(&mut self) -> Answer {
         let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
         self.write16(at + COLUMN_SPACING, self.arg16(6)?)
+    }
+
+    /// `void TblSetColumnEditIndicator(TableType *tableP, Int16 column,
+    /// Boolean editIndicator)`: kept; what it draws is not yet measured.
+    pub(super) fn tbl_set_column_edit_indicator(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)? + COLUMN_FLAGS;
+        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let flags = self.read16(at)?;
+        self.write16(
+            at,
+            if on {
+                flags | COLUMN_EDIT_INDICATOR
+            } else {
+                flags & !COLUMN_EDIT_INDICATOR
+            },
+        )
     }
 
     /// `void TblSetLoadDataProcedure(TableType *tableP, Int16 column,

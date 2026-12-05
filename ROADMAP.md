@@ -212,7 +212,18 @@ NUL; a bitmap found by its resource's ID and hidden; scroll arrows
 enabled and gray; and `FrmSetCategoryLabel`, which moves the label to
 end at the form's right.
 
-Next: Graffiti, the blinking insertion point, and the Date Book.
+A fifth: `datebook` launches the Date Book to its day view of the
+clock's day, 1 January 1998 on both references and on PalmLoom; PalmLoom
+replays it whole, and DatebookDB, which the Date Book makes with an app
+info, after. It wanted `DateToAscii` and `TimeToAscii` (`timetext`
+measures every format), the program's own database opened from the ROM,
+`DmGetNextDatabaseByTypeCreator`, `DmSetDatabaseInfo`, `FrmSetTitle`, a
+table's empty text items underlined, and push buttons that, drawn the
+first time, erase nothing under them.
+
+The four programs of the hard buttons and the Calculator now start as on
+the device. Next: Graffiti, the blinking insertion point, and editing in
+them: an event in the Date Book, an address, a to-do.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,
