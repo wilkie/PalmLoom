@@ -131,7 +131,7 @@ tapped, after a tap on none or not; `tables` replays: a table's items of
 five styles drawn, one by the program's own routine, called from inside the
 drawing, the table traps' answers, rows drawn again and hidden, and the pen
 on each kind of item. Not yet: dragging, selecting with the pen, repeating
-buttons, a table's text, popup and time items, the alert's help button.
+buttons, editing a table's text, popup and time items, the alert's help button.
 
 ## Phase 6 -- the first real program
 
@@ -197,8 +197,15 @@ compressed by scan line, a right-justified single-line field in the LED
 font taller than it, and buttons without a frame that leave what is under
 them.
 
-Next: Graffiti, the blinking insertion point, and the other programs of
-the ROM.
+A third: `todo` launches the To Do List, taps its one item's checkbox,
+and records ToDoDB after; PalmLoom replays it whole. It wanted a table's
+text items, loaded by the program's routine into the table's own field
+and drawn there, with a note's glyph; column widths and spacing;
+`FrmUpdateScrollers`; and the clock, which no probe records. A field's
+gray underline has its dots on the window's even columns.
+
+Next: Graffiti, the blinking insertion point, and the Address Book and
+Date Book.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

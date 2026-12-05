@@ -1427,7 +1427,12 @@ impl Engine {
 
     fn object_usable(&mut self, usable: bool) -> Answer {
         let form = self.form_arg()?;
-        let (kind, at) = self.object(form, self.arg16(4)?)?;
+        let index = self.arg16(4)?;
+        self.set_object_usable(form, index, usable)
+    }
+
+    fn set_object_usable(&mut self, form: u32, index: u16, usable: bool) -> Answer {
+        let (kind, at) = self.object(form, index)?;
         if kind == CONTROL && !usable && self.control_attr(at)? & DRAWN != 0 {
             // A control hidden is erased; a list is not
             // [measured: case:forms#shown].
@@ -1686,5 +1691,31 @@ impl Engine {
         };
         self.draw = was;
         drawn
+    }
+}
+
+impl Engine {
+    /// `void FrmUpdateScrollers(FormType *formP, UInt16 upIndex, UInt16
+    /// downIndex, Boolean scrollableUp, Boolean scrollableDown)`: with
+    /// nothing to scroll either way, both hidden [measured:
+    /// case:todo#first, nothing where To Do's arrows are]. Either way
+    /// scrollable is not measured.
+    pub(super) fn frm_update_scrollers(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (up, down) = (self.arg16(4)?, self.arg16(6)?);
+        let sp = self.cpu.registers.sp();
+        if self.byte(sp + 8)? != 0 || self.byte(sp + 10)? != 0 {
+            return fault("FrmUpdateScrollers with something to scroll: not measured");
+        }
+        self.set_object_usable(form, up, false)?;
+        self.set_object_usable(form, down, false)
+    }
+
+    /// `void FrmSaveAllForms(void)`: a `frmSaveEvent` for each open form,
+    /// which To Do's list, stopping, makes nothing of. Not sent: no
+    /// program's handling of one is measured.
+    #[allow(clippy::unused_self, clippy::unnecessary_wraps)]
+    pub(super) fn frm_save_all_forms(&mut self) -> Answer {
+        Ok(())
     }
 }

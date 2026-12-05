@@ -195,3 +195,19 @@ impl Engine {
         Ok(())
     }
 }
+
+/// The seconds from 1904 to 1998, the year both references' clocks are in
+/// after their cold boot.
+const CLOCK_START: u32 = 0xB0D0_8D00;
+
+impl Engine {
+    /// `UInt32 TimGetSeconds(void)`: the first of 1998, midnight, and the
+    /// ticks gone since, a hundred a second. Each reference's clock is the
+    /// same run to run but its own, 1998-01-01 at 02:02:21 on the one and
+    /// 15:11:07 on the other when a probe asks, so no probe records it: this
+    /// is PalmLoom's choice.
+    pub(super) fn tim_get_seconds(&mut self) -> Answer {
+        self.cpu.registers.d[0] = CLOCK_START.wrapping_add(self.events.ticks / 100);
+        Ok(())
+    }
+}

@@ -46,6 +46,8 @@ const COLUMN_SIZE: u32 = 18;
 const COLUMN_FLAGS: u32 = 2;
 const COLUMN_SPACING: u32 = 4;
 const COLUMN_DRAW: u32 = 6;
+const COLUMN_LOAD: u32 = 10;
+const COLUMN_SAVE: u32 = 14;
 const COLUMN_USABLE: u16 = 0x0100;
 
 // A row's: its id, height, data and flags.
@@ -69,6 +71,14 @@ const CUSTOM_ITEM: u8 = 1;
 const DATE_ITEM: u8 = 2;
 const LABEL_ITEM: u8 = 3;
 const NUMERIC_ITEM: u8 = 4;
+const TEXT_ITEM: u8 = 6;
+const TEXT_NOTE_ITEM: u8 = 7;
+
+/// The table's own field, after its pointers.
+const TABLE_FIELD: u32 = 34;
+/// A note's glyph, the symbol font's 11 [measured: case:todo#first].
+const NOTE_FONT: u8 = 3;
+const NOTE_GLYPH: u8 = 11;
 
 const CHECK_FONT: u8 = 4;
 const BOLD: u8 = 1;
@@ -100,6 +110,15 @@ pub(super) enum Step {
     Erase([i32; 4]),
     /// The current font.
     Font(u8),
+    /// A text item drawn, its text's handle, offset and size where the
+    /// program's routine put them.
+    Loaded {
+        table: u32,
+        row: u16,
+        column: u16,
+        bounds: [i32; 4],
+        slots: u32,
+    },
 }
 
 impl Engine {
@@ -279,6 +298,13 @@ impl Engine {
                 Step::Font(font) => self.font = font,
                 Step::Visible(form) => self.set_visible(form)?,
                 Step::Valid { table, row } => self.set_row_flag(table, row, ROW_INVALID, false)?,
+                Step::Loaded {
+                    table,
+                    row,
+                    column,
+                    bounds,
+                    slots,
+                } => self.draw_loaded(table, row, column, bounds, slots)?,
                 Step::Erase(bounds) => {
                     if bounds[3] > 0 {
                         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
@@ -292,6 +318,13 @@ impl Engine {
                 } => {
                     self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                     let item = self.item_at(table, row, column)?;
+                    if matches!(self.byte(item)?, TEXT_ITEM | TEXT_NOTE_ITEM) {
+                        let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
+                        if routine == 0 {
+                            return fault("a text item without a routine to load it");
+                        }
+                        return self.call_loading(routine, table, row, column, bounds, steps);
+                    }
                     if self.byte(item)? == CUSTOM_ITEM {
                         let routine = self.read32(self.column_at(table, column)? + COLUMN_DRAW)?;
                         if routine != 0 {
@@ -340,6 +373,97 @@ impl Engine {
         Ok(())
     }
 
+    /// A column's routine to load a text item called, `Err (void *tableP,
+    /// Int16 row, Int16 column, Boolean editable, MemHandle *dataH, Int16
+    /// *dataOffset, Int16 *dataSize, FieldPtr fld)`, not to edit: the
+    /// handle, offset and size it answers in slots under the stack, and the
+    /// table's own field given it.
+    fn call_loading(
+        &mut self,
+        routine: u32,
+        table: u32,
+        row: u16,
+        column: u16,
+        bounds: [i32; 4],
+        mut steps: VecDeque<Step>,
+    ) -> Answer {
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        let slots = sp - 8;
+        self.write(slots, &[0; 8])?;
+        self.ready_table_field(table + TABLE_FIELD)?;
+        let mut at = slots;
+        for word in [table + TABLE_FIELD, slots + 6, slots + 4, slots] {
+            at -= 4;
+            self.write32(at, word)?;
+        }
+        at -= 2;
+        self.write16(at, 0)?;
+        at -= 2;
+        self.write16(at, column)?;
+        at -= 2;
+        self.write16(at, row)?;
+        at -= 4;
+        self.write32(at, table)?;
+        at -= 4;
+        self.write32(at, super::CALLED_BACK)?;
+        self.cpu.registers.set_sp(at);
+        self.cpu.registers.pc = routine;
+        steps.push_front(Step::Loaded {
+            table,
+            row,
+            column,
+            bounds,
+            slots,
+        });
+        self.forms
+            .waiting
+            .push(Waiting::Drawing { resume, sp, steps });
+        Ok(())
+    }
+
+    /// A text item drawn with what its routine loaded: the text in the
+    /// table's field, in the item's font, as wide as the item less the
+    /// note's place where it has one; and the note's glyph at its right
+    /// [measured: case:todo#first].
+    fn draw_loaded(
+        &mut self,
+        table: u32,
+        row: u16,
+        column: u16,
+        [x, y, wide, tall]: [i32; 4],
+        slots: u32,
+    ) -> Answer {
+        let item = self.item_at(table, row, column)?;
+        let (handle, offset, size) = (
+            self.read32(slots)?,
+            self.read16(slots + 4)?,
+            self.read16(slots + 6)?,
+        );
+        let note = self.byte(item)? == TEXT_NOTE_ITEM;
+        let (note_wide, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
+        let text_wide = if note { wide - note_wide } else { wide };
+        if handle != 0 {
+            let (chunk, _) = self.handle(handle, "a table's text")?;
+            let text = chunk + u32::from(offset);
+            let mut length = 0;
+            while length < size && self.byte(text + u32::from(length))? != 0 {
+                length += 1;
+            }
+            let font = self.byte(item + ITEM_FONT)?;
+            self.draw_table_text(
+                table + TABLE_FIELD,
+                [x, y, text_wide, tall],
+                font,
+                text,
+                length,
+            )?;
+        }
+        if note {
+            self.draw_text(NOTE_FONT, &[NOTE_GLYPH], (x + text_wide, y), Ink::Paint)?;
+        }
+        Ok(())
+    }
+
     /// A column's routine has returned: the drawing goes on.
     pub(super) fn drawing_called_back(
         &mut self,
@@ -373,7 +497,7 @@ impl Engine {
             NUMERIC_ITEM => {
                 let text = value.to_string().into_bytes();
                 let (width, _) = Self::measured(BOLD, &text)?;
-                self.draw_text(BOLD, &text, (x + (wide - width) / 2, y), Ink::Paint)
+                self.draw_text(BOLD, &text, (x + (wide - width + 1) / 2, y), Ink::Paint)
             }
             DATE_ITEM => {
                 if value == -1 {
@@ -520,6 +644,34 @@ impl Engine {
                 flags & !COLUMN_USABLE
             },
         )
+    }
+
+    /// `void TblSetColumnWidth(TableType *tableP, Int16 column, Coord
+    /// width)`.
+    pub(super) fn tbl_set_column_width(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
+        self.write16(at, self.arg16(6)?)
+    }
+
+    /// `void TblSetColumnSpacing(TableType *tableP, Int16 column, Coord
+    /// spacing)`.
+    pub(super) fn tbl_set_column_spacing(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
+        self.write16(at + COLUMN_SPACING, self.arg16(6)?)
+    }
+
+    /// `void TblSetLoadDataProcedure(TableType *tableP, Int16 column,
+    /// TableLoadDataFuncPtr loadDataFunc)`.
+    pub(super) fn tbl_set_load_data_procedure(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
+        self.write32(at + COLUMN_LOAD, self.arg32(6)?)
+    }
+
+    /// `void TblSetSaveDataProcedure(TableType *tableP, Int16 column,
+    /// TableSaveDataFuncPtr saveDataFunc)`.
+    pub(super) fn tbl_set_save_data_procedure(&mut self) -> Answer {
+        let at = self.column_at(self.table_arg()?, self.arg16(4)?)?;
+        self.write32(at + COLUMN_SAVE, self.arg32(6)?)
     }
 
     pub(super) fn tbl_set_custom_draw_procedure(&mut self) -> Answer {

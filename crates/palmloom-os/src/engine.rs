@@ -545,6 +545,13 @@ impl Engine {
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
             0xA320 => self.font_select(),
+            0xA1EC => self.tbl_set_column_width(),
+            0xA1F5 => self.tbl_set_column_spacing(),
+            0xA1D8 => self.tbl_set_load_data_procedure(),
+            0xA1D9 => self.tbl_set_save_data_procedure(),
+            0xA196 => self.frm_update_scrollers(),
+            0xA1A2 => self.frm_save_all_forms(),
+            0xA0F5 => self.tim_get_seconds(),
             // `SndPlaySystemSound`: PalmLoom has no sound yet; the
             // Calculator's key click is heard, not seen.
             0xA234 => Ok(()),

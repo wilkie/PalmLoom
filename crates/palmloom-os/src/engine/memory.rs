@@ -33,7 +33,7 @@ const HEADER: u32 = 8;
 const ERR_CHUNK_LOCKED: u32 = 0x0101;
 
 #[derive(Debug, Clone, Copy)]
-struct Chunk {
+pub(super) struct Chunk {
     /// As it was asked for.
     size: u32,
     locks: u32,
@@ -148,7 +148,7 @@ impl Engine {
     }
 
     /// The chunk a handle is of: where it is, and what it is.
-    fn handle(&self, handle: u32, asked: &str) -> Result<(u32, Chunk), Stop> {
+    pub(super) fn handle(&self, handle: u32, asked: &str) -> Result<(u32, Chunk), Stop> {
         if !self.heaps.iter().any(|heap| heap.is_handle(handle)) {
             return fault(format!("{asked} of {handle:08x}, which is no handle"));
         }

@@ -40,6 +40,7 @@ const SINGLE_LINE: u16 = 0x1000;
 const HAS_FOCUS: u16 = 0x0800;
 const DIRTY: u16 = 0x0100;
 const UNDERLINED: u16 = 0x00C0;
+const GRAY_UNDERLINE: u16 = 0x0040;
 const JUSTIFICATION: u16 = 0x0030;
 const RIGHT_ALIGN: u16 = 0x0020;
 
@@ -294,10 +295,12 @@ impl Engine {
                 self.rectangle_in_draw(
                     [left, y + shape.line - 1, width, 1],
                     0,
-                    // Its dots from its left, whatever the row
-                    // [measured: case:fields#empty].
+                    // Its dots on the window's even columns, whatever the
+                    // row [measured: case:fields#empty, where the fields'
+                    // lefts are even, and case:todo#first, where To Do's
+                    // is 25 and its dots begin at 26].
                     Mode::Gray {
-                        from: (left, y + shape.line - 1),
+                        from: (0, y + shape.line - 1),
                     },
                 )?;
             }
@@ -933,5 +936,39 @@ impl Engine {
             _ => return Ok(false),
         }
         Ok(true)
+    }
+}
+
+impl Engine {
+    /// A table's own field made ready for a text item's routine to load:
+    /// usable, editable and underlined in gray, what the routine adds to it
+    /// kept [measured: case:todo#first, To Do adds only Graffiti's
+    /// auto-shift, and the text is drawn underlined].
+    pub(super) fn ready_table_field(&mut self, field: u32) -> Answer {
+        self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE)
+    }
+
+    /// A table's own field drawn with a text item's text: its bounds the
+    /// item's, its font the item's, its text the program's, and after, its
+    /// text let go [measured: case:todo#first, its trace: `FldSetText`,
+    /// `FldDrawField`, `FldSetTextHandle` of none].
+    pub(super) fn draw_table_text(
+        &mut self,
+        field: u32,
+        bounds: [i32; 4],
+        font: u8,
+        text: u32,
+        length: u16,
+    ) -> Answer {
+        self.write_rectangle(field + RECT, bounds)?;
+        self.write(field + FONT, &[font])?;
+        self.write32(field + TEXT, text)?;
+        self.write16(field + LENGTH, length)?;
+        self.fields.kept.remove(&field);
+        self.draw_field(field)?;
+        self.write32(field + TEXT, 0)?;
+        self.write16(field + LENGTH, 0)?;
+        self.fields.kept.remove(&field);
+        Ok(())
     }
 }
