@@ -266,8 +266,17 @@ Pad saves it: PalmLoom replays it whole with nothing new. Its pictures
 also measured the insertion point's blink: a key typed turns it on for
 half a second, then off for half.
 
-Next: more of the alphabet as programs need it, and the blinking
-insertion point drawn.
+The insertion point is not drawn, and pictures are taken while it is
+off. Drawing it in each picture where the blink is on, from the tick it
+was placed, was tried: `memograffiti` agreed, its key's time being the
+host's, and seven other cases did not. The blink restarts when the
+insertion point is placed, so its phase is set by how long the device took
+to get there -- launching a program, drawing a form -- and PalmLoom's
+ticks pass only while a program waits, not while code runs. Fifty ticks
+a half is finer than that. It waits on a clock that counts the device's
+time spent running, and that clock is not near.
+
+Next: more of the alphabet as programs need it.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,
