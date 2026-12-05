@@ -335,6 +335,9 @@ FrmGetLabel, FrmCopyLabel, a gadget's data, DmGetResource finding the
 system's resources as well as the program's, and WinDrawGrayLine
 drawing white between its dots, over the lines already there.
 
+`datenav` taps the month's next arrow, a day in it, the week view and
+its next arrow; it agreed from the first.
+
 Next: more punctuation, as programs need it; more of each program's
 dialogs and menus.
 

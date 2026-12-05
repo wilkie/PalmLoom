@@ -305,6 +305,7 @@ In the order that builds an engine:
 | `capitals` | Graffiti's shift and caps lock, and the keys the reference makes of letters under them |
 | `punctuation` | Graffiti's punctuation shift, and the keys the reference makes of taps and strokes after it |
 | `dateviews` | The Date Book's week and month views, drawn |
+| `datenav` | The Date Book's month and week views' arrows, and a day tapped in the month |
 | `memograffiti` | A memo written in Graffiti strokes drawn by the host in the ROM's Memo Pad |
 | `silkscreen` | The silkscreen's buttons, as `EvtGetPenBtnList` gives them |
 | `scrollbar` | Scroll bars drawn, of values, ranges and pages |
@@ -369,6 +370,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `capitals` | A line up in the letters' half makes no key: the shift. The next letter is a capital, and the shift goes; two make caps lock, every letter a capital until a third. `FldGrabFocus`, and `FrmSetFocus` on a field, which calls it, set the shift of a field that shifts itself: up where it is empty, down where not (case:memograffiti's trace) |
 | `punctuation` | A tap in the writing area makes no key: the punctuation shift. Then a tap is a period, its key after the second tap's `penUpEvent`; in the letters' half a line down is an apostrophe, down and left a comma, right a hyphen, up and down a caret. A line left after it made no key, not recorded |
 | `dateviews` | The week view and the month view, by hash. WinDrawGrayLine writes white between its black dots: the week's gray hour lines break its days' lines where they cross. The month view gets a string of the system's with DmGetResource |
+| `datenav` | The month, the next month, the day view of a day tapped in it, its week, and the next week, by hash |
 | `memograffiti` | Three strokes, N, I and L, write "Nil" into Memo Pad: the first, a key in its list, begins a new memo, and Memo Pad makes it a capital itself. Pictures every 50 milliseconds after the last stroke (not committed) measured the insertion point's blink: the key's character is drawn about 60 milliseconds after the stroke ends, the insertion point on with it for half a second, then off for half, then on. After the first key, which opens the edit form, its phase is otherwise, and not measured |
 | `silkscreen` | Four buttons, each 27 by 28: Menu (0, 192), Applications (0, 164), Calculator (133, 164) and Find (133, 192); their keys 0105, 0108, 010B and 010A, the command modifier |
 | `scrollbar` | A bar is drawn only with its maximum past its minimum, the value kept to the range. Arrows of rows 1, 3, 5 and 7 below its top row and above its bottom; between them, a row apart, a gray track twelve rows fewer than the bar and three wide, a dot on where x and y together are odd; on it the car, a row erased about it, the track as tall to the page and range as it is to the page, never fewer than ten rows, as far down the rest as the value is through the range, each rounded down. The arrows are drawn, not glyphs |

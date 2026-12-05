@@ -1,0 +1,3 @@
+about = "The Date Book's month and week views' arrows, and a day tapped in the month"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
