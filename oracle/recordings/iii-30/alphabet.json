@@ -1,6 +1,6 @@
 {
   "case": "alphabet",
-  "caseHash": "sha256:a6ce717cc5d6c5e42ca6e4f57d3ee499051a3e1de3dc8d726a2ff4d246c4c8d4",
+  "caseHash": "sha256:92e8096c27ff32faffb5ad4fd121aa0574633085053bf71a78c38a3241177fcf",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -108,17 +108,32 @@
           "result": "1000"
         },
         {
-          "args": "stroke 36,172 58,204 50,208 42,204 64,172 after 30500",
+          "args": "stroke 46,173 39,177 34,184 33,192 35,200 41,206 50,208 58,206 64,200 67,192 65,183 60,176 53,173 46,174 66,173 after 30500",
           "function": "pen",
           "result": "1000"
         },
         {
-          "args": "stroke 36,172 64,172 36,208 64,208 after 32000",
+          "args": "stroke 36,172 64,208 after 32000",
           "function": "pen",
           "result": "1000"
         },
         {
-          "args": "stroke 64,172 38,192 64,208 after 33500",
+          "args": "stroke 64,172 36,208 after 33500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 36,172 58,204 50,208 42,204 64,172 after 35000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 36,172 64,172 36,208 64,208 after 36500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 64,172 38,192 64,208 after 38000",
           "function": "pen",
           "result": "1000"
         },
@@ -435,7 +450,7 @@
         {
           "args": "event 62",
           "function": "event",
-          "result": "4 0 121 0 0"
+          "result": "4 0 113 0 0"
         },
         {
           "args": "event 63",
@@ -450,20 +465,60 @@
         {
           "args": "event 65",
           "function": "event",
-          "result": "4 0 122 0 0"
+          "result": "1 1"
         },
         {
           "args": "event 66",
           "function": "event",
-          "result": "1 1"
+          "result": "2 1"
         },
         {
           "args": "event 67",
           "function": "event",
-          "result": "2 1"
+          "result": "4 0 120 0 0"
         },
         {
           "args": "event 68",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 69",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 70",
+          "function": "event",
+          "result": "4 0 121 0 0"
+        },
+        {
+          "args": "event 71",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 72",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 73",
+          "function": "event",
+          "result": "4 0 122 0 0"
+        },
+        {
+          "args": "event 74",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 75",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 76",
           "function": "event",
           "result": "4 0 99 0 0"
         }

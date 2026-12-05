@@ -56,8 +56,10 @@ impl Engine {
             // reference's GrfProcessStroke from here].
             PEN_DOWN if on_silkscreen && (WRITING_LEFT..WRITING_RIGHT).contains(&x) => {
                 if let Some((points, ms)) = self.take_stroke() {
-                    let character = super::graffiti::recognize(&points, ms)?;
-                    self.enqueue_key([character, 0, 0]);
+                    let pending = &mut self.events.first_stroke;
+                    if let Some(character) = super::graffiti::recognize(&points, ms, pending)? {
+                        self.enqueue_key([character, 0, 0]);
+                    }
                 }
                 true
             }

@@ -35,8 +35,9 @@ const NUMBERS: std::ops::Range<i16> = 95..133;
 /// shapes are those the probes drew; the reference's own are rounder, and
 /// another stroke of the same directions may be read otherwise by it. K
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
-/// is a "c". Q and X are not here.
-const LETTER_STROKES: [(&[Way], u16); 29] = [
+/// is a "c". Q is an O with a line off to the right at its top. X is two
+/// strokes, below.
+const LETTER_STROKES: [(&[Way], u16); 30] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
@@ -77,7 +78,19 @@ const LETTER_STROKES: [(&[Way], u16); 29] = [
         &[SouthWest, West, NorthWest, NorthEast, East, SouthEast],
         b'k' as u16,
     ),
+    (
+        &[
+            SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West, East,
+        ],
+        b'q' as u16,
+    ),
 ];
+/// The letters of two strokes, in the letters' half: the first, which
+/// makes nothing, and the second, which alone is something else, and the
+/// character the two make [measured: case:alphabet, X: a line down and
+/// right, then a return's line down and left].
+const LETTER_PAIRS: [(&[Way], &[Way], u16); 1] = [(&[SouthEast], &[SouthWest], b'x' as u16)];
+
 const NUMBER_STROKES: [(&[Way], u16); 1] = [(&[South], b'1' as u16)];
 
 /// The shortest time a stroke has taken that was recognized, in
@@ -93,8 +106,13 @@ fn way((dx, dy): (i32, i32)) -> Way {
 }
 
 /// The character a stroke through these points makes, on the digitizer,
-/// drawn in this many milliseconds.
-pub(super) fn recognize(points: &[(i16, i16)], ms: u32) -> Result<u16, Stop> {
+/// drawn in this many milliseconds; none where it begins a letter of two,
+/// which `pending` then keeps for the next.
+pub(super) fn recognize(
+    points: &[(i16, i16)],
+    ms: u32,
+    pending: &mut Option<usize>,
+) -> Result<Option<u16>, Stop> {
     if ms < SLOWEST_MEASURED {
         return fault(format!("a Graffiti stroke of {ms} ms: not measured"));
     }
@@ -122,8 +140,26 @@ pub(super) fn recognize(points: &[(i16, i16)], ms: u32) -> Result<u16, Stop> {
     } else {
         return fault(format!("a Graffiti stroke begun at x {x}: not measured"));
     };
+    let letters = LETTERS.contains(&x);
+    if let Some(first) = pending.take() {
+        let (_, second, character) = LETTER_PAIRS[first];
+        if letters && second == ways.as_slice() {
+            return Ok(Some(character));
+        }
+        return fault(format!(
+            "a Graffiti stroke {ways:?} after the first of a letter of two: not measured"
+        ));
+    }
+    if letters
+        && let Some(first) = LETTER_PAIRS
+            .iter()
+            .position(|(shape, _, _)| *shape == ways.as_slice())
+    {
+        *pending = Some(first);
+        return Ok(None);
+    }
     match table.iter().find(|(shape, _)| *shape == ways.as_slice()) {
-        Some(&(_, character)) => Ok(character),
+        Some(&(_, character)) => Ok(Some(character)),
         None => fault(format!("a Graffiti stroke {ways:?}: not measured")),
     }
 }

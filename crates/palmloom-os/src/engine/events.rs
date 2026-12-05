@@ -65,6 +65,9 @@ pub(super) struct Events {
     /// A Graffiti stroke the pen is drawing: its points on the digitizer,
     /// and how long it takes, in milliseconds.
     pub(super) stroke: Option<(Vec<(i16, i16)>, u32)>,
+    /// A Graffiti stroke that begins a letter of two, waiting for the
+    /// second: its index among the pairs.
+    pub(super) first_stroke: Option<usize>,
 }
 
 /// A probe's request for later (`oracle/host/record.lua`).
@@ -115,6 +118,7 @@ impl Default for Events {
             read: 0,
             later: VecDeque::new(),
             stroke: None,
+            first_stroke: None,
         }
     }
 }
