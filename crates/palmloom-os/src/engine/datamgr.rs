@@ -689,8 +689,10 @@ impl Engine {
             };
             let (at, _) = self.handle_chunk(handle)?;
             self.write(at, record.data)?;
+            // Made as a program makes one, so dirty [measured:
+            // case:todoedit, To Do's default record].
             records.push(Record {
-                attributes: record.attributes,
+                attributes: record.attributes | DIRTY,
                 unique: record.unique_id,
                 handle: Some(handle),
             });

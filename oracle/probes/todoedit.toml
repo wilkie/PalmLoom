@@ -1,0 +1,3 @@
+about = "A to-do typed in the ROM's To Do List, and saved; ToDoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

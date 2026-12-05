@@ -234,8 +234,12 @@ text begins inside its chunk, `FrmSaveAllForms` sending its event,
 `SysInsertionSort` calling the program's comparator, and the columns that
 show editing inverted.
 
+`todoedit` types "Call" into the To Do List the same way, which also
+wanted `TblInsertRow`, the indicator columns inverted as one, and a
+default database's records dirty, as a program's are.
+
 Next: Graffiti, the blinking insertion point, and more editing: an
-address, a to-do.
+address.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

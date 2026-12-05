@@ -295,6 +295,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA1DF, "TblMarkRowInvalid", 6),
     kept_trap(0xA1E0, "TblMarkTableInvalid", 4),
     kept_trap(0xA1E1, "TblGetSelection", 12),
+    kept_trap(0xA1E2, "TblInsertRow", 6),
     kept_trap(0xA1E4, "TblRowInvalid", 6),
     kept_trap(0xA1E5, "TblRedrawTable", 4),
     kept_trap(0xA1E6, "TblRowUsable", 6),

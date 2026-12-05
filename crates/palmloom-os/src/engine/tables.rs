@@ -944,25 +944,35 @@ impl Engine {
         Ok((self.read16(table + ATTR)? & EDITING != 0).then_some(table + TABLE_FIELD))
     }
 
-    /// Each item of a row in a column that shows editing, but the one
-    /// edited, inverted, its corners round [measured: case:dateedit#typed,
-    /// the Date Book's time inverted while its description is edited: it
-    /// turns column 0's indicator off, and its description's column, on as
-    /// every column's is, is not inverted].
+    /// The items of a row in the columns that show editing, but the one
+    /// edited, inverted as one, from the first's left to the last's right,
+    /// its corners round [measured: case:dateedit#typed, the Date Book's
+    /// time inverted while its description is edited: it turns column 0's
+    /// indicator off, and its description's column, on as every column's
+    /// is, is not inverted; case:todoedit#typed, To Do's checkbox and
+    /// priority in one].
     fn invert_edit_indicators(&mut self, table: u32, row: u16, edited: u16) -> Answer {
-        let was = self.draw;
-        self.draw = self.forms.active;
+        let mut span: Option<[i32; 4]> = None;
         for column in 0..self.read16(table + COLUMNS)? {
             let at = self.column_at(table, column)?;
             if column == edited || self.read16(at + COLUMN_FLAGS)? & COLUMN_EDIT_INDICATOR == 0 {
                 continue;
             }
             if let Some(bounds) = self.item_bounds(table, row, column)? {
-                self.rectangle_in_draw(bounds, EDIT_INDICATOR_CORNER, Mode::Invert)?;
+                span = Some(match span {
+                    None => bounds,
+                    Some([x, y, _, height]) => [x, y, bounds[0] + bounds[2] - x, height],
+                });
             }
         }
+        let Some(span) = span else {
+            return Ok(());
+        };
+        let was = self.draw;
+        self.draw = self.forms.active;
+        let drawn = self.rectangle_in_draw(span, EDIT_INDICATOR_CORNER, Mode::Invert);
         self.draw = was;
-        Ok(())
+        drawn
     }
 
     /// `void TblGrabFocus(TableType *tableP, Int16 row, Int16 column)`: a
@@ -1076,5 +1086,34 @@ impl Engine {
         self.release_field_text(field)?;
         let attr = self.read16(table + ATTR)?;
         self.write16(table + ATTR, attr & !EDITING)
+    }
+}
+
+impl Engine {
+    /// `void TblInsertRow(TableType *tableP, Int16 row)`: the rows from it
+    /// moved down one, attributes and items, the last let go; the row
+    /// inserted as the one there was, but invalid. What its attributes are
+    /// is not measured: To Do sets them all after [measured: case:todoedit,
+    /// its trace].
+    pub(super) fn tbl_insert_row(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        let row = self.arg16(4)?;
+        let rows = self.read16(table + ROWS)?;
+        if row >= rows {
+            return fault(format!("TblInsertRow at row {row} of {rows}"));
+        }
+        let columns = self.count(table, COLUMNS)?;
+        let (row_attrs, items) = (self.read32(table + ROW_ATTRS)?, self.read32(table + ITEMS)?);
+        for to in (row + 1..rows).rev() {
+            let from = to - 1;
+            for (base, size) in [(row_attrs, ROW_SIZE), (items, columns * ITEM_SIZE)] {
+                let source = base + u32::from(from) * size;
+                let bytes: Vec<u8> = (0..size)
+                    .map(|index| self.byte(source + index))
+                    .collect::<Result<_, _>>()?;
+                self.write(base + u32::from(to) * size, &bytes)?;
+            }
+        }
+        self.set_row_flag(table, row, ROW_INVALID, true)
     }
 }

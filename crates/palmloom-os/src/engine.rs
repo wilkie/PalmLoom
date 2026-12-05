@@ -548,6 +548,7 @@ impl Engine {
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
             0xA320 => self.font_select(),
+            0xA1E2 => self.tbl_insert_row(),
             0xA1ED => self.tbl_grab_focus(),
             0xA1E9 => self.tbl_get_current_field(),
             0xA1E7 => self.tbl_release_focus(),
