@@ -1,0 +1,3 @@
+about = "Graffiti's punctuation shift, and the keys the reference makes of taps and strokes after it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

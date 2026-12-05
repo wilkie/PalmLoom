@@ -1,0 +1,209 @@
+{
+  "case": "punctuation",
+  "caseHash": "sha256:121c7dc99f571245c38d0392cde2bef687cc7e4c3d4752503fb5964355650f02",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 50 190 after 500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 50 190 after 2000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 50 190 after 3500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 5000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 50 190 after 6500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 58,180 44,200 after 8000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 50 190 after 9500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,190 65,190 after 11000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 50 190 after 12500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,208 50,172 65,208 after 14000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "event 0",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 1",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 2",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 3",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 4",
+          "function": "event",
+          "result": "4 0 46 0 0"
+        },
+        {
+          "args": "event 5",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 6",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 7",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 8",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 9",
+          "function": "event",
+          "result": "4 0 39 0 0"
+        },
+        {
+          "args": "event 10",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 11",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 12",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 13",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 14",
+          "function": "event",
+          "result": "4 0 44 0 0"
+        },
+        {
+          "args": "event 15",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 16",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 17",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 18",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 19",
+          "function": "event",
+          "result": "4 0 45 0 0"
+        },
+        {
+          "args": "event 20",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 21",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 22",
+          "function": "event",
+          "result": "1 1"
+        },
+        {
+          "args": "event 23",
+          "function": "event",
+          "result": "2 1"
+        },
+        {
+          "args": "event 24",
+          "function": "event",
+          "result": "4 0 94 0 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

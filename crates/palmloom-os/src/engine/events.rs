@@ -29,6 +29,19 @@ const WIN_EXIT: u16 = 6;
 /// where a menu is open [measured: case:menus].
 type Change = (u16, u32, u32, Option<(i16, i16)>);
 
+/// What Graffiti keeps between strokes.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(super) struct GraffitiInput {
+    /// A stroke that begins a letter of two, waiting for the second: its
+    /// index among the pairs.
+    pub(super) first_stroke: Option<usize>,
+    /// The punctuation shift, a tap in the writing area.
+    pub(super) punctuation: bool,
+    /// The pen down in the writing area for no stroke: a tap, read when it
+    /// is lifted.
+    pub(super) tapping: bool,
+}
+
 /// What the engine keeps of events.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Events {
@@ -65,9 +78,8 @@ pub(super) struct Events {
     /// A Graffiti stroke the pen is drawing: its points on the digitizer,
     /// and how long it takes, in milliseconds.
     pub(super) stroke: Option<(Vec<(i16, i16)>, u32)>,
-    /// A Graffiti stroke that begins a letter of two, waiting for the
-    /// second: its index among the pairs.
-    pub(super) first_stroke: Option<usize>,
+    /// What Graffiti keeps between strokes.
+    pub(super) graffiti: GraffitiInput,
 }
 
 /// A probe's request for later (`oracle/host/record.lua`).
@@ -118,7 +130,7 @@ impl Default for Events {
             read: 0,
             later: VecDeque::new(),
             stroke: None,
-            first_stroke: None,
+            graffiti: GraffitiInput::default(),
         }
     }
 }
@@ -590,29 +602,37 @@ impl Engine {
         }
     }
 
-    /// The keys and strokes asked for whose time has come, waiting with a
-    /// timeout: the keys queued, a stroke begun while the pen is up.
+    /// The keys, strokes and taps asked for whose time has come, waiting
+    /// with a timeout: the keys queued, the first stroke or tap begun while
+    /// the pen is up [measured: case:punctuation, taps between strokes in
+    /// the writing area].
     fn keys_due(&mut self) {
         let ticks = self.events.ticks;
         let mut kept = VecDeque::new();
-        let mut stroke = None;
+        let mut pen = None;
+        let free = !self.pen_down_now() && !self.events.said_down;
         while let Some(later) = self.events.later.pop_front() {
             match later {
                 Later::Keys { text, at } if at <= ticks => self.type_keys(&text),
-                Later::Stroke { points, at, ms }
-                    if at <= ticks
-                        && stroke.is_none()
-                        && !self.pen_down_now()
-                        && !self.events.said_down =>
+                Later::Stroke { at, .. } | Later::Tap { at, .. }
+                    if at <= ticks && pen.is_none() && free =>
                 {
-                    stroke = Some((points, at, ms));
+                    pen = Some(later);
                 }
                 other => kept.push_back(other),
             }
         }
         self.events.later = kept;
-        if let Some((points, at, ms)) = stroke {
-            self.stroke_now(points, at, ms);
+        match pen {
+            Some(Later::Stroke { points, at, ms }) => self.stroke_now(points, at, ms),
+            Some(Later::Tap { x, y, at, ticks }) => {
+                self.events.ticks = self.events.ticks.max(at);
+                self.events.touch = Some((x, y, self.events.ticks + ticks));
+                self.events.pen = (x, y, true);
+                self.events.said_down = false;
+                self.events.entered_for_pen = false;
+            }
+            _ => {}
         }
     }
 

@@ -324,7 +324,13 @@ capital; twice, caps lock; a third time, neither. It wanted
 down where the field is not empty: Memo Pad begins a memo with its
 capital, and the next letter is small.
 
-Next: punctuation, as programs need it; more of each program's
+`punctuation` taps the writing area, the punctuation shift, then taps
+again for a period, or draws a line down, down and left, right, or up
+and down, for an apostrophe, a comma, a hyphen and a caret. It wanted a
+tap in the writing area read when the pen is lifted, and taps begun, as
+strokes were, while a program waits with a timeout.
+
+Next: more punctuation, as programs need it; more of each program's
 dialogs and menus.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo

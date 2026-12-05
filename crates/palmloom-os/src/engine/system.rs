@@ -55,11 +55,40 @@ impl Engine {
             // the key it makes queued [measured: case:graffiti, the
             // reference's GrfProcessStroke from here].
             PEN_DOWN if on_silkscreen && (WRITING_LEFT..WRITING_RIGHT).contains(&x) => {
-                if let Some((points, ms)) = self.take_stroke() {
-                    let pending = &mut self.events.first_stroke;
-                    if let Some(character) = super::graffiti::recognize(&points, ms, pending)? {
-                        self.graffiti_key(character)?;
+                match self.take_stroke() {
+                    // After a tap, the punctuation shift, a stroke is a
+                    // mark [measured: case:punctuation].
+                    Some((points, ms)) if self.events.graffiti.punctuation => {
+                        self.events.graffiti.punctuation = false;
+                        let character = super::graffiti::punctuation(&points, ms)?;
+                        self.enqueue_key([character, 0, 0]);
                     }
+                    Some((points, ms)) => {
+                        let pending = &mut self.events.graffiti.first_stroke;
+                        if let Some(character) = super::graffiti::recognize(&points, ms, pending)? {
+                            self.graffiti_key(character)?;
+                        }
+                    }
+                    // A tap, read when the pen is lifted.
+                    None => self.events.graffiti.tapping = true,
+                }
+                true
+            }
+            // A tap in the writing area: the punctuation shift, or with it
+            // on, a period, its key after the pen's lifting [measured:
+            // case:punctuation].
+            PEN_UP if self.events.graffiti.tapping => {
+                self.events.graffiti.tapping = false;
+                if self.events.graffiti.punctuation {
+                    self.events.graffiti.punctuation = false;
+                    self.enqueue_key([super::graffiti::PERIOD, 0, 0]);
+                } else {
+                    if self.graffiti_state_at()?.is_some() {
+                        return fault(
+                            "the punctuation shift shown by a Graffiti state indicator: not measured",
+                        );
+                    }
+                    self.events.graffiti.punctuation = true;
                 }
                 true
             }

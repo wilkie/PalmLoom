@@ -147,14 +147,9 @@ fn way((dx, dy): (i32, i32)) -> Way {
     ][sector as usize]
 }
 
-/// The character a stroke through these points makes, on the digitizer,
-/// drawn in this many milliseconds; none where it begins a letter of two,
-/// which `pending` then keeps for the next.
-pub(super) fn recognize(
-    points: &[(i16, i16)],
-    ms: u32,
-    pending: &mut Option<usize>,
-) -> Result<Option<u16>, Stop> {
+/// A stroke's shape: the direction of each of its lines, the same one
+/// twice running counted once.
+fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
     if ms < SLOWEST_MEASURED {
         return fault(format!("a Graffiti stroke of {ms} ms: not measured"));
     }
@@ -172,6 +167,46 @@ pub(super) fn recognize(
             ways.push(next);
         }
     }
+    Ok(ways)
+}
+
+/// The strokes recognized after a tap, the punctuation shift, in the
+/// letters' half, and the character each makes; a second tap is a period
+/// [measured: case:punctuation].
+const PUNCTUATION_STROKES: [(&[Way], u16); 4] = [
+    (&[South], b'\'' as u16),
+    (&[SouthWest], b',' as u16),
+    (&[East], b'-' as u16),
+    (&[NorthEast, SouthEast], b'^' as u16),
+];
+
+/// What a tap in the writing area makes when the punctuation shift is on.
+pub(super) const PERIOD: u16 = b'.' as u16;
+
+/// The character a stroke makes after the punctuation shift.
+pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<u16, Stop> {
+    let ways = shape(points, ms)?;
+    if !points.first().is_some_and(|&(x, _)| LETTERS.contains(&x)) {
+        return fault("a punctuation stroke outside the letters' half: not measured");
+    }
+    match PUNCTUATION_STROKES
+        .iter()
+        .find(|(shape, _)| *shape == ways.as_slice())
+    {
+        Some(&(_, character)) => Ok(character),
+        None => fault(format!("a punctuation stroke {ways:?}: not measured")),
+    }
+}
+
+/// The character a stroke through these points makes, on the digitizer,
+/// drawn in this many milliseconds; none where it begins a letter of two,
+/// which `pending` then keeps for the next.
+pub(super) fn recognize(
+    points: &[(i16, i16)],
+    ms: u32,
+    pending: &mut Option<usize>,
+) -> Result<Option<u16>, Stop> {
+    let ways = shape(points, ms)?;
     let Some(&(x, _)) = points.first() else {
         return fault("a Graffiti stroke of no points");
     };
