@@ -308,8 +308,14 @@ impl Engine {
     pub(super) fn fld_grab_focus(&mut self) -> Answer {
         let field = self.field_arg()?;
         self.focus_field(Some(field), None)?;
-        // Empty, and shifting itself, it begins a sentence: Graffiti's
-        // shift up [measured: case:addredit, a new address's last name].
+        self.shift_if_empty(field)
+    }
+
+    /// A field given the focus that is empty, and shifts itself, begins a
+    /// sentence: Graffiti's shift up [measured: case:addredit, a new
+    /// address's last name; case:datedetails, a new appointment's
+    /// description tapped].
+    pub(super) fn shift_if_empty(&mut self, field: u32) -> Answer {
         if self.field_attr(field)? & AUTO_SHIFT != 0 && self.field_text(field)?.is_empty() {
             self.set_upper_shift(true)?;
         }

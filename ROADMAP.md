@@ -284,8 +284,16 @@ went down -- its editing ended when a control is tapped, `FldSetText`,
 `LstSetSelection`, `LstGetSelectionText`, and `FrmSaveAllForms` sending
 each open form its event, each made active.
 
-Next: more of the alphabet as programs need it; the Date Book's and the
-Address Book's dialogs.
+`datedetails` types an appointment in the Date Book, taps Details...,
+Private and OK, and the alert's OK. It wanted `DateToDOWDMFormat`,
+`TblGetItemFont`, the shift set when a table's empty text item is begun
+by the pen, a selector trigger's width made odd, an alert's message
+wrapped at 122 and its frame's corners erased, alerts found in the
+running program, `FrmEraseForm` leaving a form already erased, and a
+dialog's pictures taken only up to its next tap.
+
+Next: more of the alphabet as programs need it; the Address Book's
+dialogs.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

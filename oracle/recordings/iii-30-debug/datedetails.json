@@ -1,0 +1,184 @@
+{
+  "case": "datedetails",
+  "caseHash": "sha256:90e873cb2aa7e3eddf20de7ca6ab0b1635075e8523a6def4cc8d06341ea0a878",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Date Book",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "creator",
+          "result": "1684108389",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "tap 81 152 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "details",
+          "function": "picture",
+          "result": "3000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 126 after 3250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "private",
+          "function": "picture",
+          "result": "4000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 146 after 4250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "alert",
+          "function": "picture",
+          "result": "5250",
+          "section": "launch"
+        },
+        {
+          "args": "tap 22 148 after 5500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 6500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "details",
+          "function": "drawn",
+          "result": "2E9813C2 5628 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "private",
+          "function": "drawn",
+          "result": "E157D26D 5645 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "alert",
+          "function": "drawn",
+          "result": "8CD0AFDC 7150 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "creator",
+          "result": "1684108389",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "attributes",
+          "result": "8",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "records",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "80",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "bytes",
+          "result": "FFFFFFFFBC2104--4C756E636800",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

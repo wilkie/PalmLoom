@@ -549,6 +549,8 @@ impl Engine {
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
             0xA320 => self.font_select(),
+            0xA267 => self.date_to_dow_dm_format(),
+            0xA31E => self.tbl_get_item_font(),
             0xA13F => self.fld_set_text(),
             0xA1B7 => self.lst_set_selection(),
             0xA1B4 => self.lst_get_selection_text(),

@@ -117,7 +117,7 @@ impl Engine {
             return Ok(None);
         }
         let id = self.read16(form + FORM_MENU)?;
-        let Some(resource) = self.resource(*b"MBAR", id).map(<[u8]>::to_vec) else {
+        let Some(resource) = self.any_resource(*b"MBAR", id) else {
             return Ok(None);
         };
         let bar = self.chunk(resource.len() as u32)?;

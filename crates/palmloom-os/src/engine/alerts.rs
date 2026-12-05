@@ -26,9 +26,10 @@ const LEFT: i32 = 2;
 const WIDTH: i32 = 156;
 const ICON_AT: (i32, i32) = (8, 19);
 const MESSAGE_AT: (i32, i32) = (32, 19);
-/// The message's lines wrap at this: somewhere from 121 to 123, by the
-/// one message that wraps [measured: case:alerts#error].
-const MESSAGE_WIDTH: i32 = 121;
+/// The message's lines wrap at this: somewhere from 122 to 123, by the
+/// messages that wrap [measured: case:alerts#error; case:datedetails, the
+/// Date Book's Private alert, a line of 122].
+const MESSAGE_WIDTH: i32 = 122;
 /// The message is never less high than this, a short one under the icon.
 const MESSAGE_LEAST: i32 = 22;
 const BUTTON_WIDTH: i32 = 36;
@@ -123,7 +124,7 @@ impl Engine {
     /// until it goes down on a button; then all put back, and the window
     /// events saying the pen's point in the alert's window.
     fn alert(&mut self, id: u16, strings: [u32; 3]) -> Answer {
-        let Some(resource) = self.resource(*b"Talt", id).map(<[u8]>::to_vec) else {
+        let Some(resource) = self.any_resource(*b"Talt", id) else {
             return fault(format!("Talt {id}: none"));
         };
         let word = |at: usize| {
@@ -160,7 +161,9 @@ impl Engine {
         let framed = Self::frames_rectangle(DIALOG_FRAME, bounds);
         let saved = self.save_bits(framed)?;
         let window = self.new_window(bounds, DIALOG_FRAME)?;
-        self.erase_on_display(bounds)?;
+        // The frame's rectangle erased, its rounded corners left white
+        // [measured: case:datedetails, an alert over a dialog's title].
+        self.erase_on_display(framed)?;
         self.draw_frame_of(window)?;
         let was_draw = self.draw;
         self.draw = window;
@@ -198,8 +201,8 @@ impl Engine {
         }
         let was_active = self.events.active;
         self.events.active = window;
-        self.pictures_later()?;
         let (chosen, point) = loop {
+            self.pictures_later()?;
             let (x, y) = self.tap_later()?;
             let (x, y) = (i32::from(x) - left, i32::from(y) - top);
             let on = places

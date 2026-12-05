@@ -567,7 +567,13 @@ impl Engine {
         self.erase_form(form)
     }
 
+    /// A form not drawn, or erased already, is left as it is: the Date
+    /// Book erases its Details dialog, then `FrmReturnToForm` erases it
+    /// again, and what was behind it stays [measured: case:datedetails].
     fn erase_form(&mut self, form: u32) -> Answer {
+        if self.read16(form + ATTR)? & VISIBLE == 0 {
+            return Ok(());
+        }
         let (_, framed) = self.window_rectangles(form)?;
         let behind = self.read32(form + BITS_BEHIND)?;
         if behind == 0 {
@@ -1447,9 +1453,11 @@ impl Engine {
         self.set_label(control, label)
     }
 
-    /// A selector trigger is made as wide as its label and 4; a popup
-    /// trigger as its label and 17, its anchored edge kept and what it
-    /// covered erased [measured: case:category#labels].
+    /// A selector trigger is made as wide as its label and 4, made odd:
+    /// "Chosen", 29, in 33, and "None", 21, in 25, but "Thu 1/1/98", 48,
+    /// in 53 [measured: case:forms#relabelled, case:datedetails, the Date
+    /// Book's Details]; a popup trigger as its label and 17, its anchored edge kept and what it covered
+    /// erased [measured: case:category#labels].
     pub(super) fn set_label(&mut self, control: u32, label: u32) -> Answer {
         self.write32(control + CONTROL_TEXT, label)?;
         let style = self.byte(control + CONTROL_STYLE)?;
@@ -1458,7 +1466,7 @@ impl Engine {
             let text = self.string(label)?;
             let (width, _) = Self::measured(font, &text)?;
             if style == SELECTOR_TRIGGER {
-                self.write16(control + 6, (width + 4) as u16)?;
+                self.write16(control + 6, ((width + 4) | 1) as u16)?;
             } else {
                 self.erase_drawn_control(control)?;
                 let [left, _, was, _] = self.rect_at(control + 2)?;

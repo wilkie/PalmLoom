@@ -307,6 +307,25 @@ impl Engine {
         self.write_string(self.arg32(8)?, text.as_bytes())
     }
 
+    /// `void DateToDOWDMFormat(UInt8 months, UInt8 days, UInt16 years,
+    /// DateFormatType dateFormat, Char *pString)`: the day of the week's
+    /// three letters, a space, and the date as `DateToAscii` gives it:
+    /// "Thu 1/1/98" [measured: case:datedetails, the Date Book's Details].
+    pub(super) fn date_to_dow_dm_format(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let (month, day) = (self.byte(sp)?, self.byte(sp + 2)?);
+        let (year, format) = (self.arg16(4)?, self.byte(sp + 6)?);
+        let Some(date) = date_text(month, day, year, format) else {
+            return fault(format!(
+                "DateToDOWDMFormat of {month}/{day}/{year} in format {format}: not measured"
+            ));
+        };
+        let days = days_to(i64::from(year), i64::from(month), i64::from(day));
+        let name = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][weekday(days) as usize];
+        let text = format!("{name} {date}");
+        self.write_string(self.arg32(8)?, text.as_bytes())
+    }
+
     fn write_string(&mut self, at: u32, text: &[u8]) -> Answer {
         self.write(at, text)?;
         self.write(at + text.len() as u32, &[0])

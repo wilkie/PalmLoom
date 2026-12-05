@@ -1,0 +1,3 @@
+about = "An appointment made private in the ROM's Date Book's Details dialog; DatebookDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

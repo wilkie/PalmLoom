@@ -375,12 +375,20 @@ impl Engine {
     }
 
     /// The pictures a probe asked for later, taken now, as the host takes
-    /// them: written as the probe's records are.
+    /// them, those due before the next tap: written as the probe's records
+    /// are. A dialog that waits for the pen takes them.
     pub(super) fn pictures_later(&mut self) -> Answer {
         self.read_pen_requests();
+        let tap = self.events.later.iter().find_map(|later| match later {
+            Later::Tap { at, .. } => Some(*at),
+            _ => None,
+        });
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
+                Later::Picture { at, .. } if tap.is_some_and(|tap| at > tap) => {
+                    kept.push_back(later);
+                }
                 Later::Picture { name, rows, .. } => {
                     let records = self.picture_records(&name, rows)?;
                     self.machine.sent.extend_from_slice(records.as_bytes());

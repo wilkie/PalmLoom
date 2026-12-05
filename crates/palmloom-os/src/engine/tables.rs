@@ -1040,7 +1040,16 @@ impl Engine {
         self.enqueue_made_of(event, TBL_SELECT, false, data)?;
         self.focus_object_at(form, table)?;
         let field = table + TABLE_FIELD;
-        self.field_tapped(field, point)
+        self.field_tapped(field, point)?;
+        self.shift_if_empty(field)
+    }
+
+    /// `FontID TblGetItemFont(const TableType *tableP, Int16 row, Int16
+    /// column)`.
+    pub(super) fn tbl_get_item_font(&mut self) -> Answer {
+        let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
+        self.cpu.registers.d[0] = u32::from(self.byte(item + ITEM_FONT)?);
+        Ok(())
     }
 }
 
