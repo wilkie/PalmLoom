@@ -306,14 +306,14 @@ lifting taken by the dialog's own loop, and the `appStopEvent` queued for
 the program, which stops; a picture asked for while a dialog waits is
 read before the dialog takes its pictures.
 
-`alphabet` draws a stroke for each letter: 22 more letters and the
-return stroke, read alike by both references. Q and X came out as other
-letters, or differently on the two; no K tried was read as one, a "<"
-being a "c". The shapes kept are the probe's polylines; the reference
+`alphabet` draws a stroke for each letter: 23 more letters and the
+return stroke, read alike by both references. K is a "<" whose corner
+is a small loop, round clockwise; with a plain corner it is a "c". Q and
+X came out as other letters, or differently on the two. The shapes kept are the probe's polylines; the reference
 reads strokes by their timing too, so a shape in the table is one drawn
 as the probes draw it.
 
-Next: Q, X and K, if a program needs them; more of each program's
+Next: Q and X, if a program needs them; more of each program's
 dialogs and menus.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo

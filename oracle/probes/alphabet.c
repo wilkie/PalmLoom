@@ -5,10 +5,10 @@
  * events that come of them, as case:graffiti records them. Each is a
  * guess at the letter's shape, kept where both references made the
  * letter of it; V is drawn from its right. A line down and left is a
- * return. Q and X are not here: the shapes tried came out as other
- * letters, or as one letter on one reference and another on the other.
- * The last, a "<", is what K is said to be: the reference makes a "c" of
- * it, and of every K tried.
+ * return. K is a "<" whose corner is a loop, round clockwise. Q and X are
+ * not here: the shapes tried came out as other letters, or as one letter
+ * on one reference and another on the other. The last, a "<" with a plain
+ * corner, the reference makes a "c" of.
  */
 
 #include "probe.h"
@@ -33,6 +33,7 @@ static const Char *strokes[] = {
     "72,172 50,208 30,172", /* v */
     "32,172 40,208 50,180 60,208 68,172", /* w */
     "64,172 36,208", /* return */
+    "66,170 50,188 42,196 35,196 32,189 36,182 44,182 50,188 66,208", /* k */
     "36,172 58,204 50,208 42,204 64,172", /* y */
     "36,172 64,172 36,208 64,208", /* z */
     "64,172 38,192 64,208", /* < */
