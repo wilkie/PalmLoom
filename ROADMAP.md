@@ -261,8 +261,13 @@ directions and the half of the area they were drawn in, and faults on any
 other. The stroke's `penDownEvent` comes once it is drawn, its
 `penUpEvent` next, then the key.
 
-Next: strokes into a program's field, more of the alphabet as programs
-need it, and the blinking insertion point.
+`memograffiti` writes "Nil" into Memo Pad in three strokes, and Memo
+Pad saves it: PalmLoom replays it whole with nothing new. Its pictures
+also measured the insertion point's blink: a key typed turns it on for
+half a second, then off for half.
+
+Next: more of the alphabet as programs need it, and the blinking
+insertion point drawn.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo
 Pad is the TeachText of Palm OS: small, in every ROM, and made of forms,

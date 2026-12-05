@@ -1,0 +1,3 @@
+about = "A memo written in Graffiti strokes drawn by the host in the ROM's Memo Pad"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
