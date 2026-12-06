@@ -396,7 +396,10 @@ is called inside the trap that draws, run to its return (`call_now`).
 `todoshow` opens To Do's Show dialog and About: the dialog sorts the
 records again with `DmInsertionSort`, whose comparisons `insertsort`
 measures one by one; About takes the database's name where a program has
-no `tAIN`.
+no `tAIN`. `todonote` attaches a note to a new to-do and writes it: the
+form's closing lets the table's editing go first, its text compacted, as
+the reference does, or the record keeps the room the typing took.
+`tododelete` deletes a to-do without its backup copy.
 
 `memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
 Address Book's Edit and Options menus, which agree with nothing new but

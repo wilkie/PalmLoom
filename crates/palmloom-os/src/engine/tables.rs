@@ -134,6 +134,8 @@ pub(super) enum Step {
         event: u32,
         data: Vec<u8>,
     },
+    /// A form closed, as `frmCloseEvent` closes it: erased and deleted.
+    Closed(u32),
     /// What the trap that waited answers, in D0.
     Answer(u32),
     /// A text item drawn, its text's handle, offset and size where the
@@ -329,6 +331,10 @@ impl Engine {
                 }
                 Step::Object { form, kind, at } => self.draw_object(form, kind, at)?,
                 Step::Draw(window) => self.draw = window,
+                Step::Closed(form) => {
+                    self.erase_form(form)?;
+                    self.delete_form(form)?;
+                }
                 Step::Font(font) => self.font = font,
                 Step::Visible(form) => self.set_visible(form)?,
                 Step::Valid { table, row } => self.set_row_flag(table, row, ROW_INVALID, false)?,
@@ -1247,14 +1253,14 @@ impl Engine {
     /// editing, nothing.
     pub(super) fn tbl_release_focus(&mut self) -> Answer {
         let table = self.table_arg()?;
-        self.release_table_focus(table, None)
+        self.release_table_focus(table, Vec::new())
     }
 
     /// A table's editing ended, as `TblReleaseFocus` ends it; then, if
     /// given, an answer in D0 for the trap that waited.
-    pub(super) fn release_table_focus(&mut self, table: u32, answer: Option<u32>) -> Answer {
+    pub(super) fn release_table_focus(&mut self, table: u32, then: Vec<Step>) -> Answer {
         let Some(field) = self.table_editing_field(table)? else {
-            return Ok(());
+            return self.run_steps(then.into());
         };
         let (row, column) = (
             self.read16(table + CURRENT_ROW)?,
@@ -1264,10 +1270,7 @@ impl Engine {
         let routine = self.read32(self.column_at(table, column)? + COLUMN_SAVE)?;
         if routine == 0 {
             self.saved(table, row, column)?;
-            if let Some(answer) = answer {
-                self.cpu.registers.d[0] = answer;
-            }
-            return Ok(());
+            return self.run_steps(then.into());
         }
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let mut at = sp;
@@ -1282,7 +1285,7 @@ impl Engine {
         self.cpu.registers.set_sp(at);
         self.cpu.registers.pc = routine;
         let mut steps = VecDeque::from([Step::Saved { table, row, column }]);
-        steps.extend(answer.map(Step::Answer));
+        steps.extend(then);
         self.forms
             .waiting
             .push(Waiting::Drawing { resume, sp, steps });

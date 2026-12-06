@@ -1,0 +1,3 @@
+about = "To Do's Delete Item: a new to-do deleted without its backup copy"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

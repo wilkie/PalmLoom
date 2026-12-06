@@ -1,0 +1,3 @@
+about = "To Do's Attach Note: a note typed into a new to-do's note view, and Done"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -310,7 +310,7 @@ impl Engine {
         self.delete_form(form)
     }
 
-    fn delete_form(&mut self, form: u32) -> Answer {
+    pub(super) fn delete_form(&mut self, form: u32) -> Answer {
         let behind = self.read32(form + BITS_BEHIND)?;
         if behind != 0 {
             self.forget_window(behind)?;
@@ -604,7 +604,7 @@ impl Engine {
     /// A form not drawn, or erased already, is left as it is: the Date
     /// Book erases its Details dialog, then `FrmReturnToForm` erases it
     /// again, and what was behind it stays [measured: case:datedetails].
-    fn erase_form(&mut self, form: u32) -> Answer {
+    pub(super) fn erase_form(&mut self, form: u32) -> Answer {
         if self.read16(form + ATTR)? & VISIBLE == 0 {
             return Ok(());
         }
@@ -881,7 +881,21 @@ impl Engine {
     /// Nothing else is measured, and nothing else is handled.
     fn handle_event(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         match self.read16(event)? {
+            // A table editing lets its focus go first, its text compacted
+            // and its save routine called [measured: case:todonote, To
+            // Do's description, then Attach Note].
             FRM_CLOSE => {
+                let focus = self.read16(form + FOCUS)?;
+                if focus != NO_ID
+                    && focus < self.object_count(form)?
+                    && let (TABLE, table) = self.object(form, focus)?
+                    && self.table_editing_field(table)?.is_some()
+                {
+                    self.write16(form + FOCUS, NO_ID)?;
+                    return self
+                        .release_table_focus(table, vec![Step::Closed(form), Step::Answer(1)])
+                        .map(|()| true);
+                }
                 self.erase_form(form)?;
                 self.delete_form(form)?;
                 Ok(true)
@@ -960,7 +974,7 @@ impl Engine {
                         && self.table_editing_field(table)?.is_some()
                     {
                         self.write16(form + FOCUS, NO_ID)?;
-                        self.release_table_focus(table, Some(1))?;
+                        self.release_table_focus(table, vec![Step::Answer(1)])?;
                     }
                     return Ok(true);
                 }
