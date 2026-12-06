@@ -954,6 +954,19 @@ impl Engine {
         }
         self.set_label(control, name)
     }
+
+    /// `void CategoryTruncateName(Char *name, UInt16 maxWidth)`: a name
+    /// that fits in the standard font left as it is [measured:
+    /// case:dateprefs, the Date Book's alarm sound]. One too wide is not
+    /// measured.
+    pub(super) fn category_truncate_name(&mut self) -> Answer {
+        let text = self.string(self.arg32(0)?)?;
+        let most = i32::from(self.arg16(4)?);
+        if Self::measured(0, &text)?.0 > most {
+            return fault("CategoryTruncateName of a name too wide: not measured");
+        }
+        Ok(())
+    }
 }
 
 fn long(bytes: &[u8], at: usize) -> u32 {

@@ -368,7 +368,13 @@ device starts, and `SndCreateMidiList`. Its names and tracks are the
 ROM's, found in a person's ROM by their lengths and CRC-32s, as the
 fonts are by their headers.
 
-Next: the Date Book's Preferences; more punctuation, as
+`dateprefs` opens the Date Book's Preferences: its start and end
+arrows, the alarm preset, the alarm sound's popup, whose items the Date
+Book draws itself, a sound chosen and OK. A program's drawing function
+is called inside the trap that draws, run to its return (`call_now`).
+`preference` now reads choices to 36, where the debug ROM stops.
+
+Next: more punctuation, as
 programs need it; more of each program's
 dialogs and menus.
 

@@ -57,6 +57,9 @@ const ROUTINES: u32 = ROM + 4;
 /// Where the program's own code the engine calls returns to: the last of
 /// the engine's words.
 const CALLED_BACK: u32 = ROM + 2 * (TRAPS as u32 + 2);
+/// Where the program's own code the engine runs to its end returns to
+/// (`call_now`).
+const NESTED: u32 = ROM + 2 * (TRAPS as u32 + 3);
 
 /// Where low memory keeps the trap table's address, and where the table is
 /// [measured: oracle/README.md, "Launching a probe"].
@@ -186,7 +189,7 @@ impl Engine {
 
         let mut engine = Self {
             cpu: Cpu::default(),
-            machine: Machine::new(RAM, (0..TRAPS + 3).map(|word| 0xA000 | word).collect()),
+            machine: Machine::new(RAM, (0..TRAPS + 4).map(|word| 0xA000 | word).collect()),
             next: FIRST_CHUNK,
             heaps: memory::heaps(),
             dm: datamgr::DataManager::default(),
@@ -285,16 +288,7 @@ impl Engine {
                     }
                 }
                 Exit::ALine(selector) if self.cpu.registers.pc == routine(selector) => {
-                    // A routine called at its address, the table's or one
-                    // SysGetTrapAddress gave: it returns as any does.
-                    let from = self.cpu.registers.sp();
-                    let back = match self.read32(from) {
-                        Ok(back) => back,
-                        Err(stop) => return stop,
-                    };
-                    self.cpu.registers.set_sp(from + 4);
-                    self.cpu.registers.pc = back;
-                    if let Err(stop) = self.answer(selector, back) {
+                    if let Err(stop) = self.routine_called(selector) {
                         return stop;
                     }
                 }
@@ -308,6 +302,53 @@ impl Engine {
             }
         }
         Stop::Budget
+    }
+
+    /// A routine called at its address, the table's or one
+    /// `SysGetTrapAddress` gave: it returns as any does.
+    fn routine_called(&mut self, selector: u16) -> Answer {
+        let from = self.cpu.registers.sp();
+        let back = self.read32(from)?;
+        self.cpu.registers.set_sp(from + 4);
+        self.cpu.registers.pc = back;
+        self.answer(selector, back)
+    }
+
+    /// Calls the program's own code and runs it to its return, inside a
+    /// trap: its arguments, as they are on the stack, and its answer, D0.
+    /// The trap's place and stack are as they were after. What it calls
+    /// must not itself wait on the program.
+    fn call_now(&mut self, function: u32, arguments: &[u8]) -> Result<u32, Stop> {
+        const SLICE: u64 = 20_000;
+        const BUDGET: u64 = 10_000_000;
+        let (pc, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        let frame = (sp - arguments.len() as u32) & !1;
+        self.write(frame, arguments)?;
+        self.write32(frame - 4, NESTED)?;
+        self.cpu.registers.set_sp(frame - 4);
+        self.cpu.registers.pc = function;
+        let until = self.cpu.instructions + BUDGET;
+        loop {
+            match self.cpu.run(&mut self.machine, SLICE) {
+                Exit::Budget => {}
+                Exit::ALine(_) if self.cpu.registers.pc == NESTED => break,
+                Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => self.trap()?,
+                Exit::ALine(selector) if self.cpu.registers.pc == routine(selector) => {
+                    self.routine_called(selector)?;
+                }
+                exit => {
+                    let at = self.cpu.registers.pc;
+                    return fault(format!("{exit:?} at {at:08x}, in the program's code called from {pc:08x}"));
+                }
+            }
+            if self.cpu.instructions > until {
+                return fault(format!("the program's code at {function:08x} did not return"));
+            }
+        }
+        let answer = self.cpu.registers.d[0];
+        self.cpu.registers.pc = pc;
+        self.cpu.registers.set_sp(sp);
+        Ok(answer)
     }
 
     /// Calls the program's own code, a function of these long arguments,
@@ -558,6 +599,11 @@ impl Engine {
             0xA18E => self.frm_get_label(),
             0xA2D0 => self.select_day(),
             0xA2AE => self.snd_create_midi_list(),
+            0xA1B0 => self.lst_set_draw_function(),
+            0xA109 => self.category_truncate_name(),
+            0xA186 => self.frm_get_object_position(),
+            0xA10E => self.ctl_erase_control(),
+            0xA10D => self.ctl_draw_control(),
             0xA25B => self.select_time(),
             0xA2AF => self.abt_show_about(),
             0xA18C => self.frm_copy_label(),
@@ -600,6 +646,12 @@ impl Engine {
             // `SndPlaySystemSound`: PalmLoom has no sound yet; the
             // Calculator's key click is heard, not seen.
             0xA234 => Ok(()),
+            // `SndPlaySmf`: nor the Date Book's alarm sound, played as it
+            // is chosen [measured: case:dateprefs#chosen]; no error.
+            0xA2AD => {
+                self.cpu.registers.d[0] = 0;
+                Ok(())
+            }
             0xA2D1 => self.pref_get_preference(),
             0xA2F9 => self.loc_get_number_separators(),
             0xA19D => self.frm_update_form(),

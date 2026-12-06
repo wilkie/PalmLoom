@@ -72,6 +72,9 @@ const LEFT_ANCHOR: u16 = 0x0800;
 const DRAWN: u16 = 0x2000;
 /// `ListAttrType`'s visible bit: set once a list is drawn.
 const LIST_DRAWN: u16 = 0x2000;
+/// `ListType`'s `drawItemsCallback`, the program's own drawing of its
+/// items [documented: `List.h`].
+const LIST_DRAW_FUNCTION: u32 = 28;
 const BUTTON: u8 = 0;
 const PUSH_BUTTON: u8 = 1;
 const CHECKBOX: u8 = 2;
@@ -489,8 +492,11 @@ impl Engine {
             CHECKBOX => {
                 // As low as the text is centered, as a popup trigger's
                 // [measured: case:memodelete#launch, Memo Pad's Details].
+                // Only its glyph and its text are painted, not all its
+                // bounds: the Date Book's alarm checkbox, without text,
+                // leaves the label it is drawn over [measured:
+                // case:dateprefs].
                 let y = centered.1;
-                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                 self.draw_text(CHECK_FONT, &[u8::from(on)], (left, y), Ink::Paint)?;
                 self.draw_text(font, &text, (left + 17, y), Ink::Paint)
             }
@@ -532,6 +538,9 @@ impl Engine {
     fn draw_list_inverting(&mut self, at: u32, whole_row: bool) -> Answer {
         if self.read16(at + 10)? & USABLE == 0 {
             return Ok(());
+        }
+        if self.read32(at + LIST_DRAW_FUNCTION)? != 0 {
+            return fault("a list drawn by its program's function: not yet");
         }
         let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
         let font = self.byte(at + 22)?;
@@ -598,9 +607,15 @@ impl Engine {
     // --- the forms there are ------------------------------------------
 
     /// `void FrmSetActiveForm(FormType *formP)`: it, its window the draw
-    /// window and the active one.
+    /// window and the active one. Another form made active lets go of the
+    /// menu, which opens again on its first pull-down: the Date Book's
+    /// Preferences, popped up from its Options [measured:
+    /// case:dateprefs#again, and its trace's `MenuDispose`].
     pub(super) fn frm_set_active_form(&mut self) -> Answer {
         let form = self.form_arg()?;
+        if form != self.forms.active {
+            self.dispose_menu()?;
+        }
         self.set_active_form(form);
         Ok(())
     }
@@ -1088,8 +1103,17 @@ impl Engine {
     /// item as it goes down; away from the list, none. The list goes, the
     /// bits back, and the window before active again: the window events
     /// say the pen's point in the list's window.
+    ///
+    /// Its bounds are the active window's: in the Date Book's Preferences,
+    /// a dialog at (2, 2), the list is two right and two down of its
+    /// bounds, and raised so that it, its frame and its shadow stay on the
+    /// screen [measured: case:dateprefs#sound].
     fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
-        let bounds @ [left, top, width, height] = self.rect_at(list + 2)?;
+        let [left, top, width, height] = self.rect_at(list + 2)?;
+        let (x, y) = self.active_origin()?;
+        let (left, top) = (left + i32::from(x), top + i32::from(y));
+        let top = top.min(super::window::SCREEN - height - 2);
+        let bounds = [left, top, width, height];
         let [fl, ft, fw, fh] = Self::frames_rectangle(POPUP_FRAME, bounds);
         // A pixel more erased about the frame and its shadow
         // [measured: case:popups#popped, a label under the list's left].
@@ -1106,10 +1130,21 @@ impl Engine {
         let table = self.read32(list + 12)?;
         let was_draw = self.draw;
         self.draw = window;
+        // A list with a drawing function of its program's has each item
+        // drawn by it, given the item, its row and the list's texts, and
+        // the current item's row inverted after [measured: case:dateprefs,
+        // the Date Book's alarm sounds]. The row given it begins 2 in, as
+        // the system's own items are drawn [measured: case:dateprefs#sound,
+        // its text]; its width, the rest of the list, not measured.
+        let function = self.read32(list + LIST_DRAW_FUNCTION)?;
         let (mut y, mut item) = (0, first);
         while item < items && y + line <= height {
-            let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
-            self.draw_text(font, &text, (2, y), Ink::Paint)?;
+            if function == 0 {
+                let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
+                self.draw_text(font, &text, (2, y), Ink::Paint)?;
+            } else {
+                self.draw_item_by_function(function, item, [2, y, width - 2, line], table)?;
+            }
             if item == current {
                 self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert)?;
             }
@@ -1136,6 +1171,28 @@ impl Engine {
             self.write16(list + 18, item)?;
         }
         Ok(chosen)
+    }
+
+    /// `void ListDrawDataFuncType(Int16 itemNum, RectangleType *bounds,
+    /// Char **itemsText)`, the program's, called for an item: its bounds
+    /// below the stack.
+    fn draw_item_by_function(
+        &mut self,
+        function: u32,
+        item: u16,
+        bounds: [i32; 4],
+        table: u32,
+    ) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let rectangle = sp - 8;
+        self.write_rectangle(rectangle, bounds)?;
+        self.cpu.registers.set_sp(rectangle);
+        let mut arguments = item.to_be_bytes().to_vec();
+        arguments.extend_from_slice(&rectangle.to_be_bytes());
+        arguments.extend_from_slice(&table.to_be_bytes());
+        self.call_now(function, &arguments)?;
+        self.cpu.registers.set_sp(sp);
+        Ok(())
     }
 
     /// `Int16 LstPopupList(ListType *listP)`: the item chosen, or -1
@@ -1371,14 +1428,29 @@ impl Engine {
     /// where it is [measured: case:forms#form].
     pub(super) fn frm_get_object_bounds(&mut self) -> Answer {
         let form = self.form_arg()?;
-        let (kind, at) = self.object(form, self.arg16(4)?)?;
+        let bounds = self.object_bounds(form, self.arg16(4)?)?;
+        self.write_rectangle(self.arg32(6)?, bounds)
+    }
+
+    /// `void FrmGetObjectPosition(const FormType *formP, UInt16 objIndex,
+    /// Coord *x, Coord *y)`: where its bounds begin [measured:
+    /// case:dateprefs, the Date Book's Preferences].
+    pub(super) fn frm_get_object_position(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let [x, y, _, _] = self.object_bounds(form, self.arg16(4)?)?;
+        self.out16(self.arg32(6)?, x as u16)?;
+        self.out16(self.arg32(10)?, y as u16)
+    }
+
+    fn object_bounds(&self, form: u32, index: u16) -> Result<[i32; 4], Stop> {
+        let (kind, at) = self.object(form, index)?;
         let point = |engine: &Self, offset: u32| -> Result<(i32, i32), Stop> {
             Ok((
                 i32::from(engine.read16(at + offset)? as i16),
                 i32::from(engine.read16(at + offset + 2)? as i16),
             ))
         };
-        let bounds = match kind {
+        Ok(match kind {
             FIELD | CONTROL | LIST => {
                 let (l, t, w, h) = self.plain_rectangle(at + 2)?;
                 [l, t, w, h]
@@ -1413,8 +1485,7 @@ impl Engine {
                     "the bounds of an object of type {kind}: not measured"
                 ));
             }
-        };
-        self.write_rectangle(self.arg32(6)?, bounds)
+        })
     }
 
     // --- controls -----------------------------------------------------
@@ -1588,6 +1659,30 @@ impl Engine {
         let was = self.draw;
         self.draw = self.forms.active;
         self.erase_control(control)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    /// `void CtlEraseControl(ControlType *controlP)`: a control drawn,
+    /// erased with the pixel about it where it has a frame, and not drawn
+    /// [measured: case:dateprefs#chosen, the Date Book's sound trigger
+    /// relabelled].
+    pub(super) fn ctl_erase_control(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        self.erase_drawn_control(control)?;
+        self.set_control_attr(control, DRAWN, false)
+    }
+
+    /// `void CtlDrawControl(ControlType *controlP)`: drawn in the active
+    /// form, as the form draws it [measured: case:dateprefs#chosen].
+    pub(super) fn ctl_draw_control(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        if self.forms.active == 0 {
+            return fault("CtlDrawControl without a form: not measured");
+        }
+        let was = self.draw;
+        self.draw = self.forms.active;
+        self.draw_control(control)?;
         self.draw = was;
         Ok(())
     }
@@ -2153,6 +2248,13 @@ impl Engine {
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
         let height = i32::from(self.arg16(4)? as i16) * line;
         self.write16(list + 8, height as u16)
+    }
+
+    /// `void LstSetDrawFunction(ListType *listP, ListDrawDataFuncPtr
+    /// func)`: kept, not drawn.
+    pub(super) fn lst_set_draw_function(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        self.write32(list + LIST_DRAW_FUNCTION, self.arg32(4)?)
     }
 }
 

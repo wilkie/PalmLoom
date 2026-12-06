@@ -1,0 +1,3 @@
+about = "The Date Book's Preferences: its arrows, the alarm preset, the sound popup drawn by the program, OK"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1000,14 +1000,18 @@ impl Engine {
 impl Engine {
     /// `Boolean FldHandleEvent(FieldType *fldP, EventType *eventP)`: a key,
     /// to the field with the focus, as the form gives it one [measured:
-    /// case:texthandle#typed]. Any other event, or a field without the
-    /// focus, not measured.
+    /// case:texthandle#typed]. A key to a field without the focus is not
+    /// handled: the Date Book's Preferences passes it Applications' key,
+    /// which the system then takes [measured: case:dateprefs]. Any other
+    /// event not measured.
     pub(super) fn fld_handle_event(&mut self) -> Answer {
         let (field, event) = (self.field_arg()?, self.arg32(4)?);
-        if self.read16(event)? != KEY_DOWN_EVENT || self.field_attr(field)? & HAS_FOCUS == 0 {
-            return super::fault(
-                "FldHandleEvent but of a key to a field with the focus: not measured",
-            );
+        if self.read16(event)? != KEY_DOWN_EVENT {
+            return super::fault("FldHandleEvent but of a key: not measured");
+        }
+        if self.field_attr(field)? & HAS_FOCUS == 0 {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
         }
         let handled = self.field_key(field, self.read16(event + 8)?)?;
         self.cpu.registers.d[0] = u32::from(handled);

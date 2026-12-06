@@ -1,6 +1,6 @@
 {
   "case": "preference",
-  "caseHash": "sha256:ee67305df66f338ce025584c3b4f71ec7a7c7d1d60e6d3a8b44682fcefff9623",
+  "caseHash": "sha256:f33010cc2e4355ca122771dd26878f1bcd1b700ddabfb8b00a2fe3b58050c296",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -151,6 +151,71 @@
           "args": "choice 23",
           "function": "preference",
           "result": "1835363695"
+        },
+        {
+          "args": "choice 24",
+          "function": "preference",
+          "result": "1667329123"
+        },
+        {
+          "args": "choice 25",
+          "function": "preference",
+          "result": "1937337955"
+        },
+        {
+          "args": "choice 26",
+          "function": "preference",
+          "result": "1819173736"
+        },
+        {
+          "args": "choice 27",
+          "function": "preference",
+          "result": "0"
+        },
+        {
+          "args": "choice 28",
+          "function": "preference",
+          "result": "1937337955"
+        },
+        {
+          "args": "choice 29",
+          "function": "preference",
+          "result": "1"
+        },
+        {
+          "args": "choice 30",
+          "function": "preference",
+          "result": "64"
+        },
+        {
+          "args": "choice 31",
+          "function": "preference",
+          "result": "64"
+        },
+        {
+          "args": "choice 32",
+          "function": "preference",
+          "result": "64"
+        },
+        {
+          "args": "choice 33",
+          "function": "preference",
+          "result": "1"
+        },
+        {
+          "args": "choice 34",
+          "function": "preference",
+          "result": "0"
+        },
+        {
+          "args": "choice 35",
+          "function": "preference",
+          "result": "10000"
+        },
+        {
+          "args": "choice 36",
+          "function": "preference",
+          "result": "1966289464"
         }
       ]
     }

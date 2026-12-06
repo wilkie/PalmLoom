@@ -1,5 +1,6 @@
 /*
- * PrefGetPreference of each choice, in order, as far as the ROM answers;
+ * PrefGetPreference of each choice, in order, as far as the ROM answers:
+ * the debug ROM stops at choice 37;
  * and LocGetNumberSeparators of each number format.
  */
 
@@ -26,7 +27,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
         probeNumber(p, (UInt8)decimal[0]);
         probe("separators", args, probeResult);
     }
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < 37; i++) {
         StrCopy(args, "choice ");
         probeNumber(args + 7, i);
         probeNumber(probeResult, (Int32)PrefGetPreference((SystemPreferencesChoice)i));

@@ -90,10 +90,11 @@ impl Engine {
     }
 }
 
-/// What `PrefGetPreference` answers of each choice after a reset, 0 to 23:
-/// the version, the country, the formats, the hard buttons' creators...
-/// [measured: case:preference]. Past 23, not measured.
-const CHOICES: [u32; 24] = [
+/// What `PrefGetPreference` answers of each choice after a reset, 0 to 36:
+/// the version, the country, the formats, the hard buttons' creators, the
+/// sound volumes... [measured: case:preference]. The debug ROM stops at
+/// 37; past 36, not measured.
+const CHOICES: [u32; 37] = [
     4,
     23,
     0,
@@ -118,6 +119,19 @@ const CHOICES: [u32; 24] = [
     0x6164_6472,
     0x746F_646F,
     0x6D65_6D6F,
+    0x6361_6C63,
+    0x7379_6E63,
+    0x6C6E_6368,
+    0,
+    0x7379_6E63,
+    1,
+    64,
+    64,
+    64,
+    1,
+    0,
+    10000,
+    0x7533_3238,
 ];
 
 /// Each number format's thousands separator and decimal point
