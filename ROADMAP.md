@@ -409,7 +409,11 @@ and deleted, and an address deleted, after which the list it goes back
 to is drawn with the row the program selected before drawing it.
 `memorecord` does Memo Pad's: New Memo, and Delete Memo without its
 backup copy, which deletes the memo while Memo Pad has it, and it stays
-busy, as an archived one does.
+busy, as an archived one does. `memoundo3` undoes a Paste over a
+selection and a key typed over one, each taken out and what it replaced
+put back; the menu opened again shows the item chosen last inverted. A
+key typed while text is selected waits for the next event, there being no
+insertion point to blink, so the probe taps nothing after it.
 
 `memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
 Address Book's Edit and Options menus, which agree with nothing new but

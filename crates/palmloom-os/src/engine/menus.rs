@@ -239,6 +239,31 @@ impl Engine {
         let active = self.events.active;
         self.change_window(active, pull_down, None);
         self.draw = pull_down;
+        self.invert_chosen(bar, current)
+    }
+
+    /// The item chosen last, where the menu opens again on its pull-down:
+    /// its line inverted [measured: case:memoundo3#menu, Undo;
+    /// case:memoundo3#again, Select All].
+    fn invert_chosen(&mut self, bar: u32, current: u16) -> Answer {
+        let chosen = self.read16(bar + CUR_ITEM)?;
+        if chosen == 0xFFFF {
+            return Ok(());
+        }
+        let pull_down = self.pull_down(bar, current)?;
+        let [_, _, width, _] = self.rect(pull_down + BOUNDS)?;
+        let line = Self::measured(STANDARD, b"")?.1;
+        let mut y = 0;
+        for item in 0..self.item_count(pull_down)? {
+            let at = self.item(pull_down, item)?;
+            if self.byte(at + 3)? != 0 {
+                continue;
+            }
+            if item == chosen {
+                return self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert);
+            }
+            y += if self.string(self.read32(at + 4)?)? == b"-" { 5 } else { line };
+        }
         Ok(())
     }
 

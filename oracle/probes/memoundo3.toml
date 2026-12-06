@@ -1,0 +1,3 @@
+about = "Undo in Memo Pad of a Paste over a selection and of typing over one; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

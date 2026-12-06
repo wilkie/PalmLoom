@@ -93,6 +93,9 @@ enum Undo {
     /// Backspaces one after another: where the first character they took
     /// was, and the characters.
     Backspace(u16, Vec<u8>),
+    /// A Paste or a key over a selection: where its text went, how long,
+    /// and the text it took the place of.
+    Replaced(u16, u16, Vec<u8>),
     /// Any other change, its undoing not measured.
     Other,
 }
@@ -1048,10 +1051,19 @@ impl Engine {
             RIGHT_ARROW => self.set_insertion(field, at + 1)?,
             key if (0x20..0x100).contains(&key) => {
                 // Keys typed leave nothing to undo [measured:
-                // case:memoundo#undone, its trace: FldUndo sounds].
+                // case:memoundo#undone, its trace: FldUndo sounds], but
+                // for one over a selection, which Undo puts back
+                // [measured: case:memoundo3#untyped, its trace].
+                let (first, last) = self.selection(field)?;
+                let replaced = self.field_text(field)?
+                    [usize::from(first)..usize::from(last)]
+                    .to_vec();
                 self.fields.undo = None;
-                if self.field_attr(field)? & EDITABLE != 0 {
-                    self.put_in(field, &[key as u8], true)?;
+                if self.field_attr(field)? & EDITABLE != 0
+                    && self.put_in(field, &[key as u8], true)?
+                    && !replaced.is_empty()
+                {
+                    self.fields.undo = Some((field, Undo::Replaced(first, 1, replaced)));
                 }
             }
             _ => return Ok(false),
@@ -1290,13 +1302,14 @@ impl Engine {
             EDIT_PASTE => {
                 let text = self.fields.clipboard.clone();
                 let at = if first < last { first } else { self.insertion(field) };
+                let replaced = selected()?;
                 if !text.is_empty()
                     && self.field_attr(field)? & EDITABLE != 0
                     && self.put_in(field, &text, false)?
                 {
                     self.queue_field_changed(field)?;
                     let undo = if first < last {
-                        Undo::Other
+                        Undo::Replaced(at, text.len() as u16, replaced)
                     } else {
                         Undo::Paste(at, text.len() as u16)
                     };
@@ -1322,6 +1335,18 @@ impl Engine {
                     if self.put_in(field, &text, false)? {
                         self.queue_field_changed(field)?;
                     }
+                }
+                // What went in over a selection taken out, as `FldDelete`
+                // takes it, and what it took the place of put back, as
+                // `FldInsert` puts it [measured: case:memoundo3#unpasted,
+                // case:memoundo3#untyped, their traces].
+                Some((undone, Undo::Replaced(at, length, text))) if undone == field => {
+                    self.fields.undo = None;
+                    self.set_selection(field, (at, at))?;
+                    self.take_out(field, usize::from(at), usize::from(at + length))?;
+                    self.set_insertion(field, at)?;
+                    self.put_in(field, &text, false)?;
+                    self.queue_field_changed(field)?;
                 }
                 Some((undone, Undo::Cut(at))) if undone == field => {
                     // The clipboard's text put back where the cut was, as
