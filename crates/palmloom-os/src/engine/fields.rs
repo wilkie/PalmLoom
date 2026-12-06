@@ -69,6 +69,9 @@ pub(super) struct Fields {
     locked: std::collections::BTreeSet<u32>,
     /// The clipboard's text, what was cut or copied last.
     clipboard: Vec<u8>,
+    /// The fields whose text has been changed by the user, as far as
+    /// `fldChangedEvent` tells: those Undo might undo.
+    changed: std::collections::BTreeSet<u32>,
     /// Where a field's text begins in its handle's chunk, where not at its
     /// start: a table's field editing a record's text, after the record's
     /// other fields.
@@ -561,6 +564,7 @@ impl Engine {
     }
 
     fn queue_field_changed(&mut self, field: u32) -> Answer {
+        self.fields.changed.insert(field);
         let id = self.read16(field)?;
         let mut event = [0; EVENT];
         event[..2].copy_from_slice(&FLD_CHANGED.to_be_bytes());
@@ -1034,7 +1038,9 @@ impl Engine {
     /// on the clipboard and deletes it; Copy puts it there; Paste puts the
     /// clipboard's text in, as `FldInsert`. A change queues a
     /// `fldChangedEvent`. With nothing selected, Cut and Copy do nothing
-    /// (not measured); Undo is not measured. Not one of them: not handled.
+    /// (not measured). Undo of a field never changed does nothing
+    /// [measured: case:addrmenu#undo, the Address Book's empty Look Up];
+    /// of one changed, not measured. Not one of them: not handled.
     pub(super) fn field_edit_command(&mut self, field: u32, command: u16) -> Result<bool, Stop> {
         let (first, last) = self.selection(field)?;
         let selected = || -> Result<Vec<u8>, Stop> {
@@ -1070,7 +1076,8 @@ impl Engine {
                     self.queue_field_changed(field)?;
                 }
             }
-            EDIT_UNDO => return super::fault("Undo: not measured"),
+            EDIT_UNDO if !self.fields.changed.contains(&field) => {}
+            EDIT_UNDO => return super::fault("Undo of a field changed: not measured"),
             _ => return Ok(false),
         }
         Ok(true)

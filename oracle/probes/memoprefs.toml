@@ -1,0 +1,3 @@
+about = "Memo Pad's Preferences, its sort popup over the dialog, Alphabetic, OK, and About"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

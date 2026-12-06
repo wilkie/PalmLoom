@@ -1,0 +1,250 @@
+{
+  "case": "memoprefs",
+  "caseHash": "sha256:d846fccdd61abcd494f86881a52f02464b2eb1dad39d4a6ecaa8279d2dffd585",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Memo Pad",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "creator",
+          "result": "1835363695",
+          "section": "find"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "creator",
+          "result": "1835363695",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "find"
+        },
+        {
+          "args": "tap 14 206 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 70 7 after 3500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 32 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 80 125 after 6500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "popup",
+          "function": "picture",
+          "result": "8000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 80 136 after 8500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "alpha",
+          "function": "picture",
+          "result": "10000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 22 147 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "ok",
+          "function": "picture",
+          "result": "12000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 12500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 70 7 after 14000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 43 after 15500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "about",
+          "function": "picture",
+          "result": "17000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 80 147 after 17500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "aboutok",
+          "function": "picture",
+          "result": "19000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 19500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "popup",
+          "function": "drawn",
+          "result": "A3A37D76 5246 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "alpha",
+          "function": "drawn",
+          "result": "C6ECD082 4258 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "ok",
+          "function": "drawn",
+          "result": "D1CC1A99 1484 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "about",
+          "function": "drawn",
+          "result": "BA2F560C 5569 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "aboutok",
+          "function": "drawn",
+          "result": "D1CC1A99 1484 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "creator",
+          "result": "1835363695",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

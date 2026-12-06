@@ -384,6 +384,10 @@ records again with `DmInsertionSort`, whose comparisons `insertsort`
 measures one by one; About takes the database's name where a program has
 no `tAIN`.
 
+`memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
+Address Book's Edit and Options menus, which agree with nothing new but
+Undo of a field never changed, which does nothing.
+
 Next: more punctuation, as
 programs need it; more of each program's
 dialogs and menus.
