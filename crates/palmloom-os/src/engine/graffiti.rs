@@ -172,11 +172,14 @@ fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
 
 /// The strokes recognized after a tap, the punctuation shift, in the
 /// letters' half, and the character each makes, or none; a second tap is
-/// a period [measured: case:punctuation, case:punctuation2]. A line left
-/// makes nothing, and the shift is gone after it as after a mark. An A
-/// with its bar is read as the caret, its shape not the caret's measured
-/// before: the reference's matching is not exact, and this table is.
-const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 20] = [
+/// a period [measured: case:punctuation, case:punctuation2,
+/// case:punctuation3]. A line left makes nothing, as two strokes of
+/// three lines do, and the shift is gone after them as after a mark. The
+/// reference's matching is not by directions: an A with its bar is read
+/// as the caret; a bracket's shape as a parenthesis or a question mark;
+/// and down, up and down is a number sign apart and an apostrophe on one
+/// line, which this table cannot tell apart, and has as the first.
+const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 31] = [
     (&[South], Some(b'\'')),
     (&[SouthWest], Some(b',')),
     (&[East], Some(b'-')),
@@ -197,6 +200,25 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 20] = [
     (&[North, SouthEast], Some(b'\t')),
     (&[SouthWest, East], Some(b'(')),
     (&[East, SouthWest, SouthEast, West], Some(b'}')),
+    (&[West, South, East], Some(b'(')),
+    (&[East, South, West], Some(b'?')),
+    (&[West, SouthEast, SouthWest, East], Some(b'{')),
+    (&[NorthEast, West], Some(b'>')),
+    (&[SouthEast, West], Some(b')')),
+    (&[NorthWest, East], Some(b'<')),
+    (&[East, NorthWest, South], None),
+    (&[SouthEast, North, SouthWest], Some(b'*')),
+    (
+        &[NorthWest, SouthWest, SouthEast, SouthWest, NorthWest],
+        Some(b'$'),
+    ),
+    (&[East, NorthWest, SouthWest], None),
+    (
+        &[
+            SouthWest, NorthWest, North, NorthEast, SouthEast, South, SouthEast,
+        ],
+        Some(b'`'),
+    ),
 ];
 
 /// What a tap in the writing area makes when the punctuation shift is on.

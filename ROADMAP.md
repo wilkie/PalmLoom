@@ -339,7 +339,10 @@ tap in the writing area read when the pen is lifted, and taps begun, as
 strokes were, while a program waits with a timeout. `punctuation2` draws
 sixteen more strokes after the shift: slashes either way, `!`, `(` and
 `)`, `?`, `#`, `"`, `=`, `:`, `_`, a tab and `}`; a line left makes
-nothing, and the shift goes all the same.
+nothing, and the shift goes all the same. `punctuation3` adds `{`, `<`,
+`>`, `*`, `$` and the grave accent. The reference does not read a stroke
+by its directions alone, as PalmLoom's table does: down, up and down is
+a number sign drawn apart and an apostrophe on one line.
 
 `dateviews` taps the Date Book's week and month views. It wanted
 FrmGetLabel, FrmCopyLabel, a gadget's data, DmGetResource finding the
