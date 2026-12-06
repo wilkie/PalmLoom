@@ -1,0 +1,3 @@
+about = "The Date Book's Delete Event, its backup copy unchecked: the record deleted"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -343,10 +343,16 @@ impl Engine {
             let saved = self.save_bits(framed)?;
             self.write32(form + BITS_BEHIND, saved)?;
         }
-        // The frame's rectangle erased whole, its round corners too: what
-        // was behind them does not show [measured: case:memodelete#launch,
-        // Memo Pad's Delete Memo over a field's dotted line].
-        self.erase_on_display(framed)?;
+        // A form that saves what is behind it: its frame's rectangle erased
+        // whole, its round corners too, what was behind them not showing
+        // [measured: case:memodelete#launch, Memo Pad's Delete Memo over a
+        // field's dotted line; case:datelookup#lookup, the Address Book's
+        // lookup over the Date Book]. Another's not: what its program drew
+        // before stays [measured: case:datenote#note, the Date Book's note
+        // title].
+        if attr & SAVE_BEHIND != 0 {
+            self.erase_on_display(framed)?;
+        }
         self.draw_frame_of(form)?;
         // In steps, for a table's column may call the program's own code
         // (`tables.rs`).
@@ -1915,8 +1921,8 @@ impl Engine {
     }
 
     /// The button of a dialog under a point in its window, by its id; a
-    /// push button there turned on, its group's others off, and none
-    /// answered.
+    /// push button there turned on, its group's others off, a checkbox
+    /// turned over, and none answered.
     fn dialog_control_at(&mut self, form: u32, (x, y): (i32, i32)) -> Result<Option<u16>, Stop> {
         for index in 0..self.object_count(form)? {
             let (kind, at) = self.object(form, index)?;
@@ -1940,6 +1946,15 @@ impl Engine {
                             self.redraw_control(other, false)?;
                         }
                     }
+                    return Ok(None);
+                }
+                // A checkbox turned over, drawn again, the dialog not ended
+                // [measured: case:datedelete#unchecked, the Date Book's
+                // Delete Event without a backup copy].
+                CHECKBOX => {
+                    let on = self.control_attr(at)? & ON != 0;
+                    self.set_control_attr(at, ON, !on)?;
+                    self.redraw_control(at, false)?;
                     return Ok(None);
                 }
                 _ => return fault("FrmDoDialog: a control not a button tapped: not measured"),
