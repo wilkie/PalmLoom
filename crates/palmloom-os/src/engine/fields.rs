@@ -71,13 +71,21 @@ pub(super) struct Fields {
     locked: std::collections::BTreeSet<u32>,
     /// The clipboard's text, what was cut or copied last.
     clipboard: Vec<u8>,
-    /// The fields whose text has been changed by the user, as far as
-    /// `fldChangedEvent` tells: those Undo might undo.
-    changed: std::collections::BTreeSet<u32>,
+    /// What Undo would undo, and in which field: the last change.
+    undo: Option<(u32, Undo)>,
     /// Where a field's text begins in its handle's chunk, where not at its
     /// start: a table's field editing a record's text, after the record's
     /// other fields.
     offsets: std::collections::BTreeMap<u32, u32>,
+}
+
+/// A change Undo would undo.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Undo {
+    /// A Cut, from where its text was.
+    Cut(u16),
+    /// Any other change, its undoing not measured.
+    Other,
 }
 
 /// A field's geometry and text, read at once.
@@ -584,6 +592,7 @@ impl Engine {
         self.set_selection(field, (from, to))?;
         if self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, text, false)? {
             self.queue_field_changed(field)?;
+            self.fields.undo = Some((field, Undo::Other));
         }
         Ok(())
     }
@@ -613,13 +622,13 @@ impl Engine {
         let done = self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text, false)?;
         if done {
             self.queue_field_changed(field)?;
+            self.fields.undo = Some((field, Undo::Other));
         }
         self.cpu.registers.d[0] = u32::from(done);
         Ok(())
     }
 
     fn queue_field_changed(&mut self, field: u32) -> Answer {
-        self.fields.changed.insert(field);
         let id = self.read16(field)?;
         let mut event = [0; EVENT];
         event[..2].copy_from_slice(&FLD_CHANGED.to_be_bytes());
@@ -650,6 +659,7 @@ impl Engine {
         self.take_out(field, usize::from(from), usize::from(to))?;
         if self.field_text(field)?.len() < had {
             self.queue_field_changed(field)?;
+            self.fields.undo = Some((field, Undo::Other));
         }
         Ok(())
     }
@@ -920,11 +930,13 @@ impl Engine {
     /// A key, to the field with the focus: text put in, a backspace taking
     /// the character before, the arrows moving the insertion point; the
     /// selection left as it is, and no `fldChangedEvent` queued
-    /// [measured: case:fields#focus].
+    /// [measured: case:fields#focus] but where the lines scroll.
     pub(super) fn field_key(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
         let at = self.insertion(field);
+        let top = self.top_line(field);
         match key {
             BACKSPACE => {
+                self.fields.undo = Some((field, Undo::Other));
                 let (first, last) = self.selection(field)?;
                 if first < last {
                     self.set_selection(field, (first, first))?;
@@ -936,11 +948,20 @@ impl Engine {
             LEFT_ARROW => self.set_insertion(field, at.saturating_sub(1))?,
             RIGHT_ARROW => self.set_insertion(field, at + 1)?,
             key if (0x20..0x100).contains(&key) => {
+                // Keys typed leave nothing to undo [measured:
+                // case:memoundo#undone, its trace: FldUndo sounds].
+                self.fields.undo = None;
                 if self.field_attr(field)? & EDITABLE != 0 {
                     self.put_in(field, &[key as u8], true)?;
                 }
             }
             _ => return Ok(false),
+        }
+        // Its lines scrolled, a `fldChangedEvent` queued, for the program's
+        // scroll bar [measured: case:memoundo#undone, Memo Pad's, its
+        // trace].
+        if self.top_line(field) != top {
+            self.queue_field_changed(field)?;
         }
         Ok(true)
     }
@@ -1128,7 +1149,8 @@ impl Engine {
     /// `fldChangedEvent`. With nothing selected, Cut and Copy do nothing
     /// (not measured). Undo of a field never changed does nothing
     /// [measured: case:addrmenu#undo, the Address Book's empty Look Up];
-    /// of one changed, not measured. Not one of them: not handled.
+    /// of one cut, the clipboard's text put back; of other changes, not
+    /// measured. Not one of them: not handled.
     pub(super) fn field_edit_command(&mut self, field: u32, command: u16) -> Result<bool, Stop> {
         let (first, last) = self.selection(field)?;
         let selected = || -> Result<Vec<u8>, Stop> {
@@ -1146,6 +1168,7 @@ impl Engine {
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
                     self.queue_field_changed(field)?;
+                    self.fields.undo = Some((field, Undo::Cut(first)));
                     // Empty, it begins a sentence: Graffiti's shift up
                     // [measured: case:memoclip#launch]. Elsewhere, not
                     // measured.
@@ -1162,10 +1185,29 @@ impl Engine {
                     && self.put_in(field, &text, false)?
                 {
                     self.queue_field_changed(field)?;
+                    self.fields.undo = Some((field, Undo::Other));
                 }
             }
-            EDIT_UNDO if !self.fields.changed.contains(&field) => {}
-            EDIT_UNDO => return super::fault("Undo of a field changed: not measured"),
+            EDIT_UNDO => match self.fields.undo {
+                Some((undone, Undo::Cut(at))) if undone == field => {
+                    // The clipboard's text put back where the cut was, as
+                    // `FldInsert` puts it, and nothing left to undo
+                    // [measured: case:memoundo#restored, its trace].
+                    self.fields.undo = None;
+                    self.set_selection(field, (at, at))?;
+                    self.set_insertion(field, at)?;
+                    let text = self.fields.clipboard.clone();
+                    if self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text, false)? {
+                        self.queue_field_changed(field)?;
+                    }
+                }
+                Some((undone, Undo::Other)) if undone == field => {
+                    return super::fault("Undo of a change but a Cut: not measured");
+                }
+                // Nothing to undo: a sound, and nothing changed
+                // [measured: case:memoundo#undone, after keys typed].
+                _ => {}
+            },
             _ => return Ok(false),
         }
         Ok(true)

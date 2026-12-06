@@ -187,7 +187,10 @@ does the system's Edit commands on the field with the focus, with a
 clipboard; a selection inverts each line's linefeed too; an emptied field
 turns Graffiti's shift up, and the form's indicator shows it. MemoDB after
 is the device's. The pictures are timed for when the reference's blinking
-insertion point is off, which PalmLoom does not draw.
+insertion point is off, which PalmLoom does not draw. `memoundo` types
+into a memo and undoes: keys typed leave nothing to undo, and a key that
+scrolls the field queues `fldChangedEvent` for the scroll bar; then Undo of
+a Cut puts the clipboard's text back, after which there is nothing to undo.
 
 A second program from the ROM: `calculator` launches the Calculator,
 taps 45, times, 6 and equals, and pictures each step; PalmLoom replays it

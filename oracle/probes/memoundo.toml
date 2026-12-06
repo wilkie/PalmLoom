@@ -1,0 +1,3 @@
+about = "Undo in Memo Pad: of keys typed, which has none, and of a Cut, twice; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
