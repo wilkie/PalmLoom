@@ -325,6 +325,7 @@ In the order that builds an engine:
 | `datearchive` | The Date Book's Delete Event, its backup copy kept: the record archived |
 | `datedelete` | The Date Book's Delete Event, its backup copy unchecked: the record deleted |
 | `datenote` | The Date Book's Attach Note: its note view, and Done with the note empty |
+| `datewrite` | The Date Book's note written: keys typed into its note view, and Done |
 | `insertsort` | DmInsertionSort by a comparator of the probe's: its calls, and the order after |
 | `memograffiti` | A memo written in Graffiti strokes drawn by the host in the ROM's Memo Pad |
 | `silkscreen` | The silkscreen's buttons, as `EvtGetPenBtnList` gives them |
@@ -410,6 +411,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `datearchive` | Screens by hash. The alert from the Record menu, which the menu opens on; OK archives the record, deleted and dirty after |
 | `datedelete` | Screens by hash. A checkbox in an alert's form, tapped in `FrmDoDialog`, turns over and is drawn again; the dialog goes on |
 | `datenote` | Screens by hash. The Date Book draws the note view's title itself, then `FrmDrawForm`, which erases nothing first: only a form that saves what is behind it, as a dialog does, has its frame's rectangle erased |
+| `datewrite` | Screens by hash. A note kept in the appointment's record; its row a narrow text item, its width less the item's number at the right, where the column's routine to draw, given the item's whole rectangle, draws the note icon after the text |
 | `insertsort` | Six records, keys 3 1 2 1 3 0, sorted stably. Each is compared with the one before; where that is greater, its place is searched by halves among those before (low 0, high one before it; while low is below high, the middle: below it, high is one below the middle, else low one above), then compared with the record at low, and put before it or after. The comparator is given the record being placed first, `other`, both records' attributes and IDs, and the app info, nil here. The attributes and IDs are unchanged: records move, nothing is made dirty |
 | `memograffiti` | Three strokes, N, I and L, write "Nil" into Memo Pad: the first, a key in its list, begins a new memo, and Memo Pad makes it a capital itself. Pictures every 50 milliseconds after the last stroke (not committed) measured the insertion point's blink: the key's character is drawn about 60 milliseconds after the stroke ends, the insertion point on with it for half a second, then off for half, then on. After the first key, which opens the edit form, its phase is otherwise, and not measured |
 | `silkscreen` | Four buttons, each 27 by 28: Menu (0, 192), Applications (0, 164), Calculator (133, 164) and Find (133, 192); their keys 0105, 0108, 010B and 010A, the command modifier |

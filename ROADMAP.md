@@ -400,7 +400,9 @@ program launches another, and puts the Date Book back after.
 with `fldHeightChangedEvent` and the table making room for it;
 `datechoose` chooses one from the Address Book's list and adds it.
 `datearchive`, `datedelete` and `datenote` delete an appointment, with
-and without its backup copy, and open its note.
+and without its backup copy, and open its note. `datewrite` writes the
+note, typed in, and the appointment's row narrows for the Date Book's
+note icon, which its own routine draws.
 
 Next: more punctuation, as
 programs need it; more of each program's

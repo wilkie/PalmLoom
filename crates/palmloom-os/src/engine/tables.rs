@@ -76,6 +76,7 @@ const NUMERIC_ITEM: u8 = 4;
 const POPUP_ITEM: u8 = 5;
 const TEXT_ITEM: u8 = 6;
 const TEXT_NOTE_ITEM: u8 = 7;
+const NARROW_TEXT_ITEM: u8 = 9;
 
 /// The table's own field, after its pointers.
 const TABLE_FIELD: u32 = 34;
@@ -337,7 +338,20 @@ impl Engine {
                     column,
                     bounds,
                     slots,
-                } => self.draw_loaded(table, row, column, bounds, slots)?,
+                } => {
+                    self.draw_loaded(table, row, column, bounds, slots)?;
+                    // A narrow item's space at the right, the column's
+                    // routine to draw, given the item's whole rectangle,
+                    // draws in [measured: case:datewrite, the Date Book's
+                    // note icon].
+                    let item = self.item_at(table, row, column)?;
+                    if self.byte(item)? == NARROW_TEXT_ITEM {
+                        let routine = self.read32(self.column_at(table, column)? + COLUMN_DRAW)?;
+                        if routine != 0 {
+                            return self.call_drawing(routine, table, row, column, bounds, steps);
+                        }
+                    }
+                }
                 Step::Grabbed {
                     table,
                     row,
@@ -366,7 +380,7 @@ impl Engine {
                 } => {
                     self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                     let item = self.item_at(table, row, column)?;
-                    if matches!(self.byte(item)?, TEXT_ITEM | TEXT_NOTE_ITEM) {
+                    if Self::is_text(self.byte(item)?) {
                         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
                         if routine == 0 {
                             return fault("a text item without a routine to load it");
@@ -504,8 +518,7 @@ impl Engine {
             self.read16(slots + 6)?,
         );
         let note = self.byte(item)? == TEXT_NOTE_ITEM;
-        let (note_wide, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
-        let text_wide = if note { wide - note_wide } else { wide };
+        let text_wide = self.text_wide(item, wide)?;
         // Without a handle, the field drawn empty: its underline all the
         // same [measured: case:datebook#first, the Date Book's empty
         // hours].
@@ -958,15 +971,17 @@ impl Engine {
         // A text item's text, not its note's glyph: its editing begun
         // [measured: case:tododetails, To Do's description tapped].
         let style = self.byte(item)?;
-        if matches!(style, TEXT_ITEM | TEXT_NOTE_ITEM) {
+        if Self::is_text(style) {
             let point = (
                 i32::from(self.read16(event + 4)? as i16),
                 i32::from(self.read16(event + 6)? as i16),
             );
-            let (note_wide, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
-            let on_note = style == TEXT_NOTE_ITEM && point.0 >= bounds[0] + bounds[2] - note_wide;
-            if !on_note {
+            let text_wide = self.text_wide(item, bounds[2])?;
+            if point.0 < bounds[0] + text_wide {
                 return self.text_entered(form, table, row, column, point, event, data);
+            }
+            if style == NARROW_TEXT_ITEM {
+                return fault("a tap on a narrow text item's space at its right: not measured");
             }
         }
         let was = self.draw;
@@ -1044,6 +1059,23 @@ impl Engine {
         self.shift_if_empty(field)
     }
 
+    /// Whether an item's style is of text the table's field edits.
+    fn is_text(style: u8) -> bool {
+        matches!(style, TEXT_ITEM | TEXT_NOTE_ITEM | NARROW_TEXT_ITEM)
+    }
+
+    /// How wide a text item's text is: its rectangle less, at the right, a
+    /// note's glyph, or a narrow item's number of pixels, which the
+    /// program draws in [measured: case:datewrite, the Date Book's
+    /// appointment with a note].
+    fn text_wide(&self, item: u32, wide: i32) -> Result<i32, Stop> {
+        Ok(match self.byte(item)? {
+            TEXT_NOTE_ITEM => wide - Self::measured(NOTE_FONT, &[NOTE_GLYPH])?.0,
+            NARROW_TEXT_ITEM => wide - i32::from(self.read16(item + ITEM_INT)? as i16),
+            _ => wide,
+        })
+    }
+
     /// `FontID TblGetItemFont(const TableType *tableP, Int16 row, Int16
     /// column)`.
     pub(super) fn tbl_get_item_font(&mut self) -> Answer {
@@ -1108,7 +1140,7 @@ impl Engine {
             return fault("TblGrabFocus of a table editing already: not measured");
         }
         let item = self.item_at(table, row, column)?;
-        if !matches!(self.byte(item)?, TEXT_ITEM | TEXT_NOTE_ITEM) {
+        if !Self::is_text(self.byte(item)?) {
             return fault("TblGrabFocus of an item not text: not measured");
         }
         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
@@ -1135,9 +1167,7 @@ impl Engine {
         let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? else {
             return fault("TblGrabFocus of an item not shown");
         };
-        let note = self.byte(item)? == TEXT_NOTE_ITEM;
-        let (note_wide, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
-        let wide = if note { wide - note_wide } else { wide };
+        let wide = self.text_wide(item, wide)?;
         let field = table + TABLE_FIELD;
         self.write_rectangle(field + 2, [x, y, wide, tall])?;
         self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;

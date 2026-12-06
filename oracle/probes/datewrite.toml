@@ -1,0 +1,3 @@
+about = "The Date Book's note written: keys typed into its note view, and Done"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
