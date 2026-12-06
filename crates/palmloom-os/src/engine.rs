@@ -744,6 +744,8 @@ impl Engine {
             0xA159 => self.fld_set_text_ptr(),
             0xA15A => self.fld_get_max_chars(),
             0xA15D => self.fld_insert(),
+            0xA10A => self.clipboard_add_item(),
+            0xA10C => self.clipboard_get_item(),
             0xA15E => self.fld_delete(),
             0xA160 => self.fld_set_dirty(),
             0xA2DA => self.fld_get_scroll_values(),

@@ -203,7 +203,11 @@ whole. It wanted `PrefGetPreference` and `LocGetNumberSeparators`
 (`preference` measures them, an enumeration passed as a byte), bitmaps
 compressed by scan line, a right-justified single-line field in the LED
 font taller than it, and buttons without a frame that leave what is under
-them.
+them. `calcmenu` goes on into its menus: Copy and Paste, which want
+`ClipboardAddItem` and `ClipboardGetItem`, the text in a chunk of the
+clipboard's own; Recent Calculations; and About Calculator, which a menu
+opened after a dialog reaches by its title again, for it reopens on its
+first pulldown.
 
 A third: `todo` launches the To Do List, taps its one item's checkbox,
 and records ToDoDB after; PalmLoom replays it whole. It wanted a table's

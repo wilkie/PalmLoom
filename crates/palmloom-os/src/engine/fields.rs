@@ -18,6 +18,7 @@
 use super::events::EVENT;
 use super::font::{self, Ink};
 use super::window::Mode;
+use super::memory::DYNAMIC;
 use super::{Answer, Engine, Stop};
 
 // `FieldType`'s fields.
@@ -71,6 +72,9 @@ pub(super) struct Fields {
     locked: std::collections::BTreeSet<u32>,
     /// The clipboard's text, what was cut or copied last.
     clipboard: Vec<u8>,
+    /// The chunk `ClipboardAddItem` keeps the clipboard's text in, where
+    /// a program put it there itself.
+    clipboard_handle: Option<u32>,
     /// What Undo would undo, and in which field: the last change.
     undo: Option<(u32, Undo)>,
     /// Where a field's text begins in its handle's chunk, where not at its
@@ -614,6 +618,55 @@ impl Engine {
             self.queue_field_changed(field)?;
             self.fields.undo = Some((field, Undo::Other));
         }
+        Ok(())
+    }
+
+    /// `void ClipboardAddItem(const ClipboardFormatType format, const
+    /// void *ptr, UInt16 length)`: the text copied to a new chunk, of its
+    /// length, the clipboard's [measured: case:calcmenu, the Calculator's
+    /// Copy; the reference allocates it with `MemHandleNew`].
+    pub(super) fn clipboard_add_item(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let (format, at, length) = (self.byte(sp)?, self.arg32(2)?, self.arg16(6)?);
+        if format != 0 {
+            return super::fault(format!("ClipboardAddItem of format {format}: not measured"));
+        }
+        if length == 0 || self.fields.clipboard_handle.is_some() {
+            return super::fault("ClipboardAddItem of nothing, or a second time: not measured");
+        }
+        let text: Vec<u8> = (0..u32::from(length))
+            .map(|index| self.byte(at + index))
+            .collect::<Result<_, _>>()?;
+        let Some(handle) = self.new_handle(DYNAMIC, u32::from(length))? else {
+            return super::fault("ClipboardAddItem with no room: not measured");
+        };
+        let (chunk, _) = self.handle_chunk(handle)?;
+        self.write(chunk, &text)?;
+        self.fields.clipboard = text;
+        self.fields.clipboard_handle = Some(handle);
+        Ok(())
+    }
+
+    /// `MemHandle ClipboardGetItem(const ClipboardFormatType format,
+    /// UInt16 *length)`: the chunk `ClipboardAddItem` made, and the
+    /// text's length [measured: case:calcmenu, the Calculator's Paste].
+    pub(super) fn clipboard_get_item(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let (format, length) = (self.byte(sp)?, self.arg32(2)?);
+        let Some(handle) = self.fields.clipboard_handle.filter(|_| format == 0) else {
+            return super::fault("ClipboardGetItem but of a program's text: not measured");
+        };
+        let (chunk, _) = self.handle_chunk(handle)?;
+        let held: Vec<u8> = (0..self.fields.clipboard.len() as u32)
+            .map(|index| self.byte(chunk + index))
+            .collect::<Result<_, _>>()?;
+        if held != self.fields.clipboard {
+            return super::fault("ClipboardGetItem after a field's Cut or Copy: not measured");
+        }
+        if length != 0 {
+            self.write16(length, self.fields.clipboard.len() as u16)?;
+        }
+        self.cpu.registers.a[0] = handle;
         Ok(())
     }
 

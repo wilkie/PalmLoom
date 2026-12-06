@@ -156,6 +156,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA104, "CategoryGetName", 10),
     kept_trap(0xA108, "CategorySetTriggerLabel", 8),
     kept_trap(0xA109, "CategoryTruncateName", 6),
+    kept_trap(0xA10A, "ClipboardAddItem", 8),
+    kept_trap(0xA10C, "ClipboardGetItem", 6),
     kept_trap(0xA10D, "CtlDrawControl", 4),
     kept_trap(0xA10E, "CtlEraseControl", 4),
     kept_trap(0xA111, "CtlGetValue", 4),

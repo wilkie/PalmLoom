@@ -1,0 +1,3 @@
+about = "The Calculator's Edit and Options menus: Copy, Paste, Recent Calculations and About Calculator"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
