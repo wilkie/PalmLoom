@@ -191,6 +191,11 @@ insertion point is off, which PalmLoom does not draw. `memoundo` types
 into a memo and undoes: keys typed leave nothing to undo, and a key that
 scrolls the field queues `fldChangedEvent` for the scroll bar; then Undo of
 a Cut puts the clipboard's text back, after which there is nothing to undo.
+`memoundo2` undoes a Paste, taken out again, and two backspaces, put back
+together; a Paste that ends a line turns Graffiti's shift up, and a tap
+within a line turns it down. `scrollvalues` measures what
+`FldGetScrollValues` answers: one more than the top line where that line
+follows a linefeed, which Memo Pad's scroll bar shows.
 
 A second program from the ROM: `calculator` launches the Calculator,
 taps 45, times, 6 and equals, and pictures each step; PalmLoom replays it

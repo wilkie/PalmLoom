@@ -1,0 +1,3 @@
+about = "A field's scroll values: text inserted, the insertion point moved, scrolled"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

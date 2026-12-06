@@ -80,10 +80,15 @@ pub(super) struct Fields {
 }
 
 /// A change Undo would undo.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 enum Undo {
     /// A Cut, from where its text was.
     Cut(u16),
+    /// A Paste over nothing selected: where its text went, and how long.
+    Paste(u16, u16),
+    /// Backspaces one after another: where the first character they took
+    /// was, and the characters.
+    Backspace(u16, Vec<u8>),
     /// Any other change, its undoing not measured.
     Other,
 }
@@ -335,6 +340,21 @@ impl Engine {
         if self.field_attr(field)? & AUTO_SHIFT != 0 {
             let empty = self.field_text(field)?.is_empty();
             self.set_upper_shift(empty)?;
+        }
+        Ok(())
+    }
+
+    /// A field that shifts by itself, its insertion point at the start of
+    /// a line after a Paste: Graffiti's shift up [measured:
+    /// case:memoundo2#pasted, the memo pasted ending in a linefeed].
+    /// Elsewhere, not measured, the shift left as it is.
+    fn shift_at_line_start(&mut self, field: u32) -> Answer {
+        if self.field_attr(field)? & AUTO_SHIFT == 0 {
+            return Ok(());
+        }
+        let at = usize::from(self.insertion(field));
+        if at == 0 || self.field_text(field)?.get(at - 1) == Some(&b'\n') {
+            self.set_upper_shift(true)?;
         }
         Ok(())
     }
@@ -828,11 +848,18 @@ impl Engine {
     }
 
     /// `UInt16 FldGetTextHeight(const FieldType *fldP)`: the lines shown
-    /// that have text, one where none has [measured: case:fields#lines].
+    /// that have text, one where none has [measured: case:fields#lines],
+    /// the empty line after a linefeed at the end not among them.
     pub(super) fn fld_get_text_height(&mut self) -> Answer {
         let field = self.field_arg()?;
         let shape = self.shape(field)?;
-        let lines = self.lines_shown(field, &shape).max(1) as i32;
+        let shown = self.lines_shown(field, &shape);
+        // The empty line after a linefeed that ends the text, shown, not
+        // counted [measured: case:scrollvalues#inserted].
+        let last_empty = shape.starts.last() == Some(&shape.text.len())
+            && !shape.text.is_empty()
+            && self.top_line(field) + shown == shape.starts.len();
+        let lines = (shown - usize::from(last_empty)).max(1) as i32;
         self.cpu.registers.d[0] = (lines * shape.line) as u32;
         Ok(())
     }
@@ -868,7 +895,13 @@ impl Engine {
     pub(super) fn fld_get_scroll_values(&mut self) -> Answer {
         let field = self.field_arg()?;
         let shape = self.shape(field)?;
-        self.write16(self.arg32(4)?, self.top_line(field) as u16)?;
+        // One more where the top line follows a linefeed; where it
+        // follows a line wrapped, its own [measured: case:scrollvalues,
+        // and case:fields#lines].
+        let top = self.top_line(field);
+        let start = shape.starts.get(top).copied().unwrap_or(0);
+        let after_linefeed = start > 0 && shape.text.get(start - 1) == Some(&b'\n');
+        self.write16(self.arg32(4)?, (top + usize::from(after_linefeed)) as u16)?;
         self.write16(self.arg32(8)?, shape.starts.len() as u16)?;
         self.write16(self.arg32(12)?, shape.visible() as u16)
     }
@@ -936,12 +969,25 @@ impl Engine {
         let top = self.top_line(field);
         match key {
             BACKSPACE => {
-                self.fields.undo = Some((field, Undo::Other));
                 let (first, last) = self.selection(field)?;
                 if first < last {
+                    self.fields.undo = Some((field, Undo::Other));
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
                 } else if at > 0 {
+                    // Undo puts back what backspaces one after another took
+                    // [measured: case:memoundo2#unerased, two].
+                    let taken = self.field_text(field)?[usize::from(at - 1)];
+                    let mut text = match self.fields.undo.take() {
+                        Some((undone, Undo::Backspace(from, text)))
+                            if undone == field && from == at =>
+                        {
+                            text
+                        }
+                        _ => Vec::new(),
+                    };
+                    text.insert(0, taken);
+                    self.fields.undo = Some((field, Undo::Backspace(at - 1, text)));
                     self.take_out(field, usize::from(at - 1), usize::from(at))?;
                 }
             }
@@ -968,7 +1014,8 @@ impl Engine {
 
     /// The pen put down in a field: the insertion point at the character
     /// boundary nearest it, on the line under it, and the selection
-    /// emptied there [measured: case:fields#tap].
+    /// emptied there [measured: case:fields#tap]; Graffiti's shift down
+    /// within a line.
     pub(super) fn field_tapped(&mut self, field: u32, (x, y): (i32, i32)) -> Answer {
         let shape = self.shape(field)?;
         let [left, top, _, _] = shape.bounds;
@@ -986,6 +1033,15 @@ impl Engine {
         }
         self.set_selection(field, (at as u16, at as u16))?;
         self.set_insertion(field, at as u16)?;
+        // In a field that shifts by itself, within a line: Graffiti's
+        // shift down [measured: case:memoundo2#erased, its trace's
+        // GrfFieldChange]. At a line's start, not measured.
+        if self.field_attr(field)? & AUTO_SHIFT != 0
+            && at > 0
+            && shape.text.get(at - 1) != Some(&b'\n')
+        {
+            self.set_upper_shift(false)?;
+        }
         self.place_insertion_point(field)
     }
 
@@ -1180,15 +1236,40 @@ impl Engine {
             EDIT_CUT | EDIT_COPY => {}
             EDIT_PASTE => {
                 let text = self.fields.clipboard.clone();
+                let at = if first < last { first } else { self.insertion(field) };
                 if !text.is_empty()
                     && self.field_attr(field)? & EDITABLE != 0
                     && self.put_in(field, &text, false)?
                 {
                     self.queue_field_changed(field)?;
-                    self.fields.undo = Some((field, Undo::Other));
+                    let undo = if first < last {
+                        Undo::Other
+                    } else {
+                        Undo::Paste(at, text.len() as u16)
+                    };
+                    self.fields.undo = Some((field, undo));
+                    self.shift_at_line_start(field)?;
                 }
             }
-            EDIT_UNDO => match self.fields.undo {
+            EDIT_UNDO => match self.fields.undo.clone() {
+                // The text pasted taken out, as `FldDelete` takes it
+                // [measured: case:memoundo2#unpasted, its trace].
+                Some((undone, Undo::Paste(at, length))) if undone == field => {
+                    self.fields.undo = None;
+                    self.set_selection(field, (at, at))?;
+                    self.take_out(field, usize::from(at), usize::from(at + length))?;
+                    self.queue_field_changed(field)?;
+                }
+                // What backspaces took put back, as `FldInsert` puts it
+                // [measured: case:memoundo2#unerased, its trace].
+                Some((undone, Undo::Backspace(at, text))) if undone == field => {
+                    self.fields.undo = None;
+                    self.set_selection(field, (at, at))?;
+                    self.set_insertion(field, at)?;
+                    if self.put_in(field, &text, false)? {
+                        self.queue_field_changed(field)?;
+                    }
+                }
                 Some((undone, Undo::Cut(at))) if undone == field => {
                     // The clipboard's text put back where the cut was, as
                     // `FldInsert` puts it, and nothing left to undo
@@ -1202,7 +1283,7 @@ impl Engine {
                     }
                 }
                 Some((undone, Undo::Other)) if undone == field => {
-                    return super::fault("Undo of a change but a Cut: not measured");
+                    return super::fault("Undo of this change: not measured");
                 }
                 // Nothing to undo: a sound, and nothing changed
                 // [measured: case:memoundo#undone, after keys typed].

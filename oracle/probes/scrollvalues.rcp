@@ -1,0 +1,8 @@
+// The form the scrollvalues probe works in.
+
+FORM ID 1500 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Scroll values"
+    FIELD ID 1501 AT (10 40 100 44) UNDERLINED MAXCHARS 400 EDITABLE MULTIPLELINES
+END

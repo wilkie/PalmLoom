@@ -1,0 +1,136 @@
+{
+  "case": "scrollvalues",
+  "caseHash": "sha256:1ba697b5b375b4535ac616d03f60f32ff281ba4de652b1f517356df2e090e0f9",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "empty",
+          "function": "values text shown position height blank insertion",
+          "result": "0 0 4 0 11 4 0",
+          "section": "values"
+        },
+        {
+          "args": "inserted",
+          "function": "values text shown position height blank insertion",
+          "result": "5 8 4 15 33 0 29",
+          "section": "values"
+        },
+        {
+          "args": "at the start",
+          "function": "values text shown position height blank insertion",
+          "result": "0 8 4 0 44 0 0",
+          "section": "values"
+        },
+        {
+          "args": "inserted again",
+          "function": "values text shown position height blank insertion",
+          "result": "5 15 4 15 44 0 29",
+          "section": "values"
+        },
+        {
+          "args": "at the second line",
+          "function": "values text shown position height blank insertion",
+          "result": "2 15 4 4 44 0 4",
+          "section": "values"
+        },
+        {
+          "args": "scrolled to the third",
+          "function": "values text shown position height blank",
+          "result": "3 15 4 8 44 0",
+          "section": "values"
+        },
+        {
+          "args": "scrolled down",
+          "function": "values text shown position height blank",
+          "result": "4 15 4 9 44 0",
+          "section": "values"
+        },
+        {
+          "args": "at the end",
+          "function": "values text shown position height blank insertion",
+          "result": "12 15 4 44 33 0 58",
+          "section": "values"
+        },
+        {
+          "args": "plain",
+          "function": "values text shown position height blank insertion",
+          "result": "3 6 4 8 44 0 27",
+          "section": "values"
+        },
+        {
+          "args": "plain second",
+          "function": "values text shown position height blank",
+          "result": "2 6 4 4 44 0",
+          "section": "values"
+        },
+        {
+          "args": "plain third",
+          "function": "values text shown position height blank",
+          "result": "3 6 4 8 44 0",
+          "section": "values"
+        },
+        {
+          "args": "ended",
+          "function": "values text shown position height blank insertion",
+          "result": "4 7 4 14 33 0 28",
+          "section": "values"
+        },
+        {
+          "args": "ended second",
+          "function": "values text shown position height blank",
+          "result": "2 7 4 4 44 0",
+          "section": "values"
+        },
+        {
+          "args": "ended third",
+          "function": "values text shown position height blank",
+          "result": "3 7 4 8 44 0",
+          "section": "values"
+        },
+        {
+          "args": "empty",
+          "function": "values text shown position height blank insertion",
+          "result": "4 7 4 9 44 0 28",
+          "section": "values"
+        },
+        {
+          "args": "empty second",
+          "function": "values text shown position height blank",
+          "result": "2 7 4 4 44 0",
+          "section": "values"
+        },
+        {
+          "args": "empty third",
+          "function": "values text shown position height blank",
+          "result": "3 7 4 8 44 0",
+          "section": "values"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
