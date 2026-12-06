@@ -1,0 +1,3 @@
+about = "The Address Book's Attach Note: a note typed and Done; then Delete Note, and Yes"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

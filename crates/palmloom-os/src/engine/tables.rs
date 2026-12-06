@@ -134,6 +134,8 @@ pub(super) enum Step {
         event: u32,
         data: Vec<u8>,
     },
+    /// A rectangle of the draw window inverted: a selected item's.
+    Invert([i32; 4]),
     /// A form closed, as `frmCloseEvent` closes it: erased and deleted.
     Closed(u32),
     /// What the trap that waited answers, in D0.
@@ -310,6 +312,16 @@ impl Engine {
                     bounds: [x, y, wide, tall],
                 });
             }
+            // The item selected, drawn so [measured: case:addrdelete#listed,
+            // the Address Book's selection made before its form is drawn].
+            if self.read16(table + ATTR)? & SELECTED != 0
+                && self.read16(table + CURRENT_ROW)? == row
+            {
+                let current = self.read16(table + CURRENT_COLUMN)?;
+                if let Some(&(_, x, wide)) = columns.iter().find(|&&(column, _, _)| column == current) {
+                    steps.push_back(Step::Invert([x, y, wide, tall]));
+                }
+            }
             steps.push_back(Step::Valid { table, row });
         }
         steps.push_back(Step::Erase([left, bottom, width, top + height - bottom]));
@@ -331,6 +343,7 @@ impl Engine {
                 }
                 Step::Object { form, kind, at } => self.draw_object(form, kind, at)?,
                 Step::Draw(window) => self.draw = window,
+                Step::Invert(bounds) => self.rectangle_in_draw(bounds, 0, Mode::Invert)?,
                 Step::Closed(form) => {
                     self.erase_form(form)?;
                     self.delete_form(form)?;
@@ -1353,11 +1366,18 @@ impl Engine {
 
     /// `void TblSelectItem(TableType *tableP, Int16 row, Int16 column)`:
     /// the item selected as the pen selects it, in the active form
-    /// [measured: case:addrlook, the Address Book's look-up]. An item not
-    /// shown is not measured.
+    /// [measured: case:addrlook, the Address Book's look-up]; of a table not
+    /// drawn yet, only said selected, drawn so when it is [measured:
+    /// case:addrdelete#listed]. An item not shown is not measured.
     pub(super) fn tbl_select_item(&mut self) -> Answer {
         let table = self.table_arg()?;
         let (row, column) = (self.arg16(4)?, self.arg16(6)?);
+        let attr = self.read16(table + ATTR)?;
+        if attr & VISIBLE == 0 {
+            self.write16(table + CURRENT_ROW, row)?;
+            self.write16(table + CURRENT_COLUMN, column)?;
+            return self.write16(table + ATTR, attr | SELECTED);
+        }
         let Some(bounds) = self.item_bounds(table, row, column)? else {
             return fault("TblSelectItem of an item not shown: not measured");
         };

@@ -2139,12 +2139,11 @@ impl Engine {
     /// The upper shift turned on or off, and the active form's indicator
     /// showing it: the symbol font's character 15, an arrow up, where the
     /// form has the indicator [measured: case:memoclip#launch, Memo Pad's
-    /// memo cut empty]. Its going is not measured: its glyph's place
+    /// memo cut empty], drawn again where it was on already [measured:
+    /// case:addrnote#written, the Address Book's empty note given the
+    /// focus, its form new]. Its going is not measured: its glyph's place
     /// erased.
     pub(super) fn set_upper_shift(&mut self, on: bool) -> Answer {
-        if self.graffiti[2] == on {
-            return Ok(());
-        }
         self.graffiti[2] = on;
         let Some(at) = self.graffiti_state_at()? else {
             return Ok(());
