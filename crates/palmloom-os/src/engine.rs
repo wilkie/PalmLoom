@@ -604,6 +604,7 @@ impl Engine {
             0xA186 => self.frm_get_object_position(),
             0xA10E => self.ctl_erase_control(),
             0xA10D => self.ctl_draw_control(),
+            0xA2B4 => self.dm_insertion_sort(),
             0xA25B => self.select_time(),
             0xA2AF => self.abt_show_about(),
             0xA18C => self.frm_copy_label(),
@@ -644,8 +645,11 @@ impl Engine {
             0xA1A2 => self.frm_save_all_forms(),
             0xA0F5 => self.tim_get_seconds(),
             // `SndPlaySystemSound`: PalmLoom has no sound yet; the
-            // Calculator's key click is heard, not seen.
-            0xA234 => Ok(()),
+            // Calculator's key click is heard, not seen. `MenuEraseStatus`:
+            // the status a command stroke shows, which PalmLoom never
+            // shows; none shown, nothing erased [measured:
+            // case:todoshow#about, To Do's About from its menu].
+            0xA234 | 0xA1C1 => Ok(()),
             // `SndPlaySmf`: nor the Date Book's alarm sound, played as it
             // is chosen [measured: case:dateprefs#chosen]; no error.
             0xA2AD => {

@@ -1,0 +1,3 @@
+about = "DmInsertionSort by a comparator of the probe's: its calls, and the order after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -379,6 +379,11 @@ Book draws itself, a sound chosen and OK. A program's drawing function
 is called inside the trap that draws, run to its return (`call_now`).
 `preference` now reads choices to 36, where the debug ROM stops.
 
+`todoshow` opens To Do's Show dialog and About: the dialog sorts the
+records again with `DmInsertionSort`, whose comparisons `insertsort`
+measures one by one; About takes the database's name where a program has
+no `tAIN`.
+
 Next: more punctuation, as
 programs need it; more of each program's
 dialogs and menus.

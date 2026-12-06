@@ -1,0 +1,3 @@
+about = "To Do's Show dialog, its sort chosen and the records sorted again, and About"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

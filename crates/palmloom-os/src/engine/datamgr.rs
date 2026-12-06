@@ -1192,6 +1192,89 @@ impl Engine {
         Ok(())
     }
 
+    /// `Err DmInsertionSort(DmOpenRef dbR, DmComparF *compar, Int16
+    /// other)`: the records put in order by the program's comparator, an
+    /// insertion sort, so that records equal keep their order. Each record
+    /// is compared with the one before; where that one is greater, its
+    /// place among those before is searched by halves, below the middle
+    /// going below it, then compared with the record where the search
+    /// ends, and it goes before that one or after it: the calls, in their
+    /// order, are the reference's [measured: case:insertsort#calls]. The
+    /// comparator is given the record put in place first, then the other,
+    /// `other`, their attributes and IDs, and the app info, as
+    /// `DmFindSortPosition` gives them [measured: case:insertsort]. A
+    /// deleted record is not measured.
+    pub(super) fn dm_insertion_sort(&mut self) -> Answer {
+        let (reference, compare) = (self.arg32(0)?, self.arg32(4)?);
+        let other = self.arg16(8)?;
+        let (database, _) = self.opened(reference)?;
+        let app_info = database.app_info.unwrap_or(0);
+        let mut records = database.records.clone();
+        if records
+            .iter()
+            .any(|record| record.attributes & DELETE != 0 || record.handle.is_none())
+        {
+            return fault("DmInsertionSort of deleted records: not measured");
+        }
+        for next in 1..records.len() {
+            if self.compare_records(compare, &records[next - 1], &records[next], other, app_info)? <= 0 {
+                continue;
+            }
+            let record = records[next].clone();
+            let (mut low, mut high) = (0_i32, next as i32 - 1);
+            while low < high {
+                let middle = i32::midpoint(low, high);
+                let order = self.compare_records(compare, &record, &records[middle as usize], other, app_info)?;
+                if order < 0 {
+                    high = middle - 1;
+                } else {
+                    low = middle + 1;
+                }
+            }
+            let place = low as usize;
+            let order = self.compare_records(compare, &record, &records[place], other, app_info)?;
+            let place = if order < 0 { place } else { place + 1 };
+            records.remove(next);
+            records.insert(place, record);
+        }
+        let (database, _) = self.opened(reference)?;
+        database.records = records;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// The program's comparator of two records, run to its answer.
+    fn compare_records(
+        &mut self,
+        compare: u32,
+        one: &Record,
+        two: &Record,
+        other: u16,
+        app_info: u32,
+    ) -> Result<i16, Stop> {
+        let sp = self.cpu.registers.sp();
+        let info = sp - 8;
+        let mut chunks = [0; 2];
+        for (index, record) in [one, two].into_iter().enumerate() {
+            let unique = record.unique.to_be_bytes();
+            let at = info + index as u32 * 4;
+            self.write(at, &[record.attributes, unique[1], unique[2], unique[3]])?;
+            let handle = record.handle.unwrap_or(0);
+            chunks[index] = self.handle_chunk(handle)?.0;
+        }
+        self.cpu.registers.set_sp(info);
+        let mut arguments = Vec::new();
+        arguments.extend_from_slice(&chunks[0].to_be_bytes());
+        arguments.extend_from_slice(&chunks[1].to_be_bytes());
+        arguments.extend_from_slice(&other.to_be_bytes());
+        arguments.extend_from_slice(&info.to_be_bytes());
+        arguments.extend_from_slice(&(info + 4).to_be_bytes());
+        arguments.extend_from_slice(&app_info.to_be_bytes());
+        let answer = self.call_now(compare, &arguments);
+        self.cpu.registers.set_sp(sp);
+        Ok(answer? as u16 as i16)
+    }
+
     /// The comparator has answered.
     pub(super) fn sorting_called_back(&mut self, mut search: Search) -> Answer {
         let result = self.cpu.registers.d[0] as u16 as i16;

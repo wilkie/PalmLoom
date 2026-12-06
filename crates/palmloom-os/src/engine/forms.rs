@@ -1978,11 +1978,13 @@ impl Engine {
         if creator != u32::from_be_bytes(self.header.creator.0) {
             return fault("AbtShowAbout of another program than the one running: not measured");
         }
-        let (Some(name), Some(version)) = (
-            self.resource(*b"tAIN", ABOUT_NAME).map(<[u8]>::to_vec),
-            self.resource(*b"tver", ABOUT_VERSION).map(<[u8]>::to_vec),
-        ) else {
-            return fault("AbtShowAbout of a program without its name or version");
+        // Its name, or where it has none, its database's: To Do's
+        // [measured: case:todoshow#about].
+        let name = self
+            .resource(*b"tAIN", ABOUT_NAME)
+            .map_or_else(|| self.header.name.clone(), <[u8]>::to_vec);
+        let Some(version) = self.resource(*b"tver", ABOUT_VERSION).map(<[u8]>::to_vec) else {
+            return fault("AbtShowAbout of a program without its version");
         };
         let until_nul = |bytes: &[u8]| {
             bytes
