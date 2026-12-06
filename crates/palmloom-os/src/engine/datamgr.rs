@@ -177,7 +177,11 @@ impl Engine {
             .map(|database| database.id);
         let found = match found {
             Some(id) => Some(id),
-            None => self.default_database(|header| header.name == name)?,
+            None => match self.default_database(|header| header.name == name)? {
+                Some(id) => Some(id),
+                None if name == super::sounds::MIDI_DATABASE => self.midi_sounds()?,
+                None => None,
+            },
         }
         .or_else(|| self.rom_database_named(&name));
         if found.is_none() {
@@ -752,9 +756,13 @@ impl Engine {
             .map(|database| database.id);
         let found = match found {
             Some(id) => Some(id),
-            None => self.default_database(|header| {
+            None => match self.default_database(|header| {
                 header.kind.0 == kind.to_be_bytes() && header.creator.0 == creator.to_be_bytes()
-            })?,
+            })? {
+                Some(id) => Some(id),
+                None if (kind, creator) == super::sounds::MIDI_KINDS => self.midi_sounds()?,
+                None => None,
+            },
         };
         let Some(id) = found else {
             self.dm.last_error = ERR_CANT_FIND;
@@ -1331,5 +1339,72 @@ impl Engine {
         }
         self.cpu.registers.d[0] = local_id(handle);
         Ok(())
+    }
+
+    /// A database made as the system makes one when the device starts:
+    /// its records' attributes and bytes, in order, each ID the next.
+    pub(super) fn system_database(
+        &mut self,
+        name: &[u8],
+        (kind, creator): (u32, u32),
+        attributes: u16,
+        records: &[(u8, Vec<u8>)],
+    ) -> Result<u32, Stop> {
+        let mut made = Vec::new();
+        let mut next_id = FIRST_ID;
+        for (attributes, bytes) in records {
+            let Some(handle) = self.new_handle(STORAGE_HEAP, bytes.len() as u32)? else {
+                return fault("no room for a system record");
+            };
+            let (at, _) = self.handle_chunk(handle)?;
+            self.write(at, bytes)?;
+            made.push(Record {
+                attributes: *attributes,
+                unique: next_id,
+                handle: Some(handle),
+            });
+            next_id += 1;
+        }
+        self.dm.made += 1;
+        let id = self.dm.made * 2;
+        self.dm.databases.push(Database {
+            id,
+            name: name.to_vec(),
+            creator,
+            kind,
+            modification: 0,
+            records: made,
+            opens: 0,
+            next_id,
+            app_info: None,
+            attributes,
+            version: 0,
+        });
+        Ok(id)
+    }
+
+    /// The records of the databases of a type and creator, any creator for
+    /// nought, in the order made: each database's ID, and each record's
+    /// unique ID and chunk. Only the first database's unless `multiple`.
+    pub(super) fn records_of(
+        &self,
+        kind: u32,
+        creator: u32,
+        multiple: bool,
+    ) -> Result<Vec<(u32, u32, u32)>, Stop> {
+        let mut found = Vec::new();
+        let databases = self
+            .dm
+            .databases
+            .iter()
+            .filter(|database| database.kind == kind && (creator == 0 || database.creator == creator));
+        for database in databases.take(if multiple { usize::MAX } else { 1 }) {
+            for record in &database.records {
+                if let Some(handle) = record.handle {
+                    found.push((database.id, record.unique, self.read32(handle)?));
+                }
+            }
+        }
+        Ok(found)
     }
 }

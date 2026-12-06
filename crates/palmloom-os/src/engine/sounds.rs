@@ -1,0 +1,171 @@
+//! The System's MIDI sounds: the database "System MIDI Sounds", which the
+//! system makes in RAM when the device starts, and `SndCreateMidiList`,
+//! which lists it, as the Date Book does for its alarm.
+//!
+//! Its records' names and tracks are the ROM's, and nothing of them is
+//! committed (`oracle/README.md`, "Text"): each was measured by its length
+//! and its CRC-32 [measured: case:midilist], and is found by them in a
+//! person's ROM, as its fonts are by their headers. A name is a string of
+//! its length followed by a terminator; a track begins `MThd`.
+
+use std::sync::Arc;
+
+use super::memory::DYNAMIC;
+use super::{Answer, Engine, Stop, fault};
+use crate::collation;
+
+/// The database's name, its type `smfr` and creator `psys`, and its
+/// attributes, backup [measured: case:midilist#database].
+pub(super) const MIDI_DATABASE: &[u8] = b"System MIDI Sounds";
+pub(super) const MIDI_KINDS: (u32, u32) = (u32::from_be_bytes(*b"smfr"), u32::from_be_bytes(*b"psys"));
+const ATTRIBUTES: u16 = 0x0008;
+/// Each record's attributes, dirty and busy, and its header: the
+/// signature `PMrc`, the offset of its track, nought; its name and its
+/// terminator follow, then its track [measured: case:midilist#database;
+/// documented: `SoundMgr.h`].
+const RECORD_ATTRIBUTES: u8 = 0x60;
+const SIGNATURE: &[u8; 4] = b"PMrc";
+const HEADER: usize = 6;
+const TRACK: &[u8; 4] = b"MThd";
+/// The records, in order: each name's length and CRC-32, and each
+/// track's [measured: case:midilist#database, the same on the retail and
+/// the debug ROM].
+const SOUNDS: [((usize, u32), (usize, u32)); 7] = [
+    ((5, 0xB55E_69D9), (68, 0x9925_8A29)),
+    ((5, 0xD63C_69C5), (65, 0x07C6_55D9)),
+    ((4, 0x0089_0130), (47, 0xED74_43E5)),
+    ((8, 0x9E71_3EE8), (92, 0x09AE_9B78)),
+    ((5, 0x858E_B8D9), (299, 0x5F1E_8F78)),
+    ((6, 0x9438_AE80), (99, 0xBCB2_26D1)),
+    ((7, 0x60AC_2FBA), (83, 0x1D07_0859)),
+];
+/// `SndMidiListItemType`: a name's room, its terminator counted, then the
+/// record's unique ID, the database's ID and the card [documented:
+/// `SoundMgr.h`].
+const NAME: usize = 32;
+const ITEM: usize = NAME + 10;
+
+/// Where the sounds are: no ROM, a ROM not yet looked in, none found in
+/// it, or the database made.
+#[derive(Debug, Clone, Default)]
+pub(super) enum Midi {
+    #[default]
+    None,
+    Unread(Arc<[u8]>),
+    Made(u32),
+}
+
+/// CRC-32, as the probes' pictures are hashed.
+fn crc32(bytes: &[u8]) -> u32 {
+    let mut crc = 0xFFFF_FFFF_u32;
+    for byte in bytes {
+        crc ^= u32::from(*byte);
+        for _ in 0..8 {
+            crc = (crc >> 1) ^ (0xEDB8_8320 & (crc & 1).wrapping_neg());
+        }
+    }
+    !crc
+}
+
+/// Bytes of a length and CRC-32 in a ROM, where `starts` says one may
+/// begin.
+fn found(rom: &[u8], (length, crc): (usize, u32), starts: impl Fn(&[u8], usize) -> bool) -> Option<&[u8]> {
+    (0..rom.len().saturating_sub(length))
+        .filter(|&at| starts(rom, at))
+        .map(|at| &rom[at..at + length])
+        .find(|bytes| crc32(bytes) == crc)
+}
+
+/// The records' bytes, from a ROM: None where any is not in it.
+fn records_in(rom: &[u8]) -> Option<Vec<(u8, Vec<u8>)>> {
+    SOUNDS
+        .iter()
+        .map(|&(name, track)| {
+            let name = found(rom, name, |rom, at| rom.get(at + name.0) == Some(&0))?;
+            let track = found(rom, track, |rom, at| rom[at..].starts_with(TRACK))?;
+            let mut bytes = SIGNATURE.to_vec();
+            bytes.extend_from_slice(&[(HEADER + name.len() + 1) as u8, 0]);
+            bytes.extend_from_slice(name);
+            bytes.push(0);
+            bytes.extend_from_slice(track);
+            Some((RECORD_ATTRIBUTES, bytes))
+        })
+        .collect()
+}
+
+impl Engine {
+    /// The MIDI sounds' database, made the first time it is looked for:
+    /// None without a ROM, or where it has not the sounds.
+    pub(super) fn midi_sounds(&mut self) -> Result<Option<u32>, Stop> {
+        let rom = match &self.midi {
+            Midi::None => return Ok(None),
+            Midi::Made(id) => return Ok(Some(*id)),
+            Midi::Unread(rom) => Arc::clone(rom),
+        };
+        let Some(records) = records_in(&rom) else {
+            self.midi = Midi::None;
+            return Ok(None);
+        };
+        let id = self.system_database(MIDI_DATABASE, MIDI_KINDS, ATTRIBUTES, &records)?;
+        self.midi = Midi::Made(id);
+        Ok(Some(id))
+    }
+
+    /// `Boolean SndCreateMidiList(UInt32 creator, Boolean multipleDBs,
+    /// UInt16 *wCountP, MemHandle *entHP)`: the MIDI records of the `smfr`
+    /// databases of the creator, or of any for nought, each its name, its
+    /// unique ID, its database and card 0, sorted by name as `StrCompare`
+    /// sorts, in a new handle; the count. None found answers false, the
+    /// count nought and the handle nil [measured: case:midilist].
+    pub(super) fn snd_create_midi_list(&mut self) -> Answer {
+        let creator = self.arg32(0)?;
+        let multiple = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let (count_at, handle_at) = (self.arg32(6)?, self.arg32(10)?);
+        if creator == 0 || creator == MIDI_KINDS.1 {
+            self.midi_sounds()?;
+        }
+        let mut items = Vec::new();
+        for (id, unique, at) in self.records_of(MIDI_KINDS.0, creator, multiple)? {
+            if self.read32(at)?.to_be_bytes() != *SIGNATURE {
+                continue;
+            }
+            let mut name = self.string(at + HEADER as u32)?;
+            name.truncate(NAME - 1);
+            items.push((name, unique, id));
+        }
+        let value = |text: &[u8], at: usize| {
+            text.get(at)
+                .map_or(0, |byte| collation::VALUE[usize::from(*byte)])
+        };
+        items.sort_by(|(one, ..), (other, ..)| {
+            let longest = one.len().max(other.len()) + 1;
+            (0..longest)
+                .map(|at| value(one, at).cmp(&value(other, at)))
+                .find(|order| order.is_ne())
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if items.is_empty() {
+            self.out16(count_at, 0)?;
+            self.out32(handle_at, 0)?;
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
+        let mut bytes = Vec::with_capacity(items.len() * ITEM);
+        for (name, unique, id) in &items {
+            let mut item = [0; ITEM];
+            item[..name.len()].copy_from_slice(name);
+            item[NAME..NAME + 4].copy_from_slice(&unique.to_be_bytes());
+            item[NAME + 4..NAME + 8].copy_from_slice(&id.to_be_bytes());
+            bytes.extend_from_slice(&item);
+        }
+        let Some(handle) = self.new_handle(DYNAMIC, bytes.len() as u32)? else {
+            return fault("SndCreateMidiList without room");
+        };
+        let at = self.read32(handle)?;
+        self.write(at, &bytes)?;
+        self.out16(count_at, items.len() as u16)?;
+        self.out32(handle_at, handle)?;
+        self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+}

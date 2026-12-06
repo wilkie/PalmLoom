@@ -1,0 +1,1000 @@
+{
+  "case": "midilist",
+  "caseHash": "sha256:b2671791cf1dd545fa5e2261d5f3967748684fb21bee8e5dc8fcb7100092ba40",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "found",
+          "result": "1",
+          "section": "database"
+        },
+        {
+          "args": "",
+          "function": "type",
+          "result": "1936549490",
+          "section": "database"
+        },
+        {
+          "args": "",
+          "function": "creator",
+          "result": "1886615923",
+          "section": "database"
+        },
+        {
+          "args": "",
+          "function": "attributes",
+          "result": "8",
+          "section": "database"
+        },
+        {
+          "args": "",
+          "function": "opened",
+          "result": "1",
+          "section": "database"
+        },
+        {
+          "args": "",
+          "function": "records",
+          "result": "7",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "96",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "unique",
+          "result": "1",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "size",
+          "result": "80",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "signature",
+          "result": "1347252835",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "offset",
+          "result": "12",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "reserved",
+          "result": "0",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "name",
+          "result": "5 -1252103719",
+          "section": "database"
+        },
+        {
+          "args": "record 0",
+          "function": "data",
+          "result": "68 -1725593047",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "attr",
+          "result": "96",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "unique",
+          "result": "2",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "size",
+          "result": "77",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "signature",
+          "result": "1347252835",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "offset",
+          "result": "12",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "reserved",
+          "result": "0",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "name",
+          "result": "5 -700683835",
+          "section": "database"
+        },
+        {
+          "args": "record 1",
+          "function": "data",
+          "result": "65 130438617",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "attr",
+          "result": "96",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "unique",
+          "result": "3",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "size",
+          "result": "58",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "signature",
+          "result": "1347252835",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "offset",
+          "result": "11",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "reserved",
+          "result": "0",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "name",
+          "result": "4 8978736",
+          "section": "database"
+        },
+        {
+          "args": "record 2",
+          "function": "data",
+          "result": "47 -311147547",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "attr",
+          "result": "96",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "unique",
+          "result": "4",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "size",
+          "result": "107",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "signature",
+          "result": "1347252835",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "offset",
+          "result": "15",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "reserved",
+          "result": "0",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "name",
+          "result": "8 -1636745496",
+          "section": "database"
+        },
+        {
+          "args": "record 3",
+          "function": "data",
+          "result": "92 162438008",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "attr",
+          "result": "96",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "unique",
+          "result": "5",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "size",
+          "result": "311",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "signature",
+          "result": "1347252835",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "offset",
+          "result": "12",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "reserved",
+          "result": "0",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "name",
+          "result": "5 -2054244135",
+          "section": "database"
+        },
+        {
+          "args": "record 4",
+          "function": "data",
+          "result": "299 1595838328",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "attr",
+          "result": "96",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "unique",
+          "result": "6",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "size",
+          "result": "112",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "signature",
+          "result": "1347252835",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "offset",
+          "result": "13",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "reserved",
+          "result": "0",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "name",
+          "result": "6 -1808224640",
+          "section": "database"
+        },
+        {
+          "args": "record 5",
+          "function": "data",
+          "result": "99 -1129175343",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "attr",
+          "result": "96",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "unique",
+          "result": "7",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "size",
+          "result": "97",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "signature",
+          "result": "1347252835",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "offset",
+          "result": "14",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "reserved",
+          "result": "0",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "name",
+          "result": "7 1621897146",
+          "section": "database"
+        },
+        {
+          "args": "record 6",
+          "function": "data",
+          "result": "83 487000153",
+          "section": "database"
+        },
+        {
+          "args": "psys",
+          "function": "answer",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "psys",
+          "function": "count",
+          "result": "7",
+          "section": "psys"
+        },
+        {
+          "args": "psys",
+          "function": "handle",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "psys",
+          "function": "size",
+          "result": "294",
+          "section": "psys"
+        },
+        {
+          "args": "item 0",
+          "function": "name",
+          "result": "5 -1252103719",
+          "section": "psys"
+        },
+        {
+          "args": "item 0",
+          "function": "unique",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 0",
+          "function": "found database",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 0",
+          "function": "card",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "item 1",
+          "function": "name",
+          "result": "5 -700683835",
+          "section": "psys"
+        },
+        {
+          "args": "item 1",
+          "function": "unique",
+          "result": "2",
+          "section": "psys"
+        },
+        {
+          "args": "item 1",
+          "function": "found database",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 1",
+          "function": "card",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "item 2",
+          "function": "name",
+          "result": "4 8978736",
+          "section": "psys"
+        },
+        {
+          "args": "item 2",
+          "function": "unique",
+          "result": "3",
+          "section": "psys"
+        },
+        {
+          "args": "item 2",
+          "function": "found database",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 2",
+          "function": "card",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "item 3",
+          "function": "name",
+          "result": "8 -1636745496",
+          "section": "psys"
+        },
+        {
+          "args": "item 3",
+          "function": "unique",
+          "result": "4",
+          "section": "psys"
+        },
+        {
+          "args": "item 3",
+          "function": "found database",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 3",
+          "function": "card",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "item 4",
+          "function": "name",
+          "result": "5 -2054244135",
+          "section": "psys"
+        },
+        {
+          "args": "item 4",
+          "function": "unique",
+          "result": "5",
+          "section": "psys"
+        },
+        {
+          "args": "item 4",
+          "function": "found database",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 4",
+          "function": "card",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "item 5",
+          "function": "name",
+          "result": "6 -1808224640",
+          "section": "psys"
+        },
+        {
+          "args": "item 5",
+          "function": "unique",
+          "result": "6",
+          "section": "psys"
+        },
+        {
+          "args": "item 5",
+          "function": "found database",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 5",
+          "function": "card",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "item 6",
+          "function": "name",
+          "result": "7 1621897146",
+          "section": "psys"
+        },
+        {
+          "args": "item 6",
+          "function": "unique",
+          "result": "7",
+          "section": "psys"
+        },
+        {
+          "args": "item 6",
+          "function": "found database",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "item 6",
+          "function": "card",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "psys many",
+          "function": "answer",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "psys many",
+          "function": "count",
+          "result": "7",
+          "section": "psys many"
+        },
+        {
+          "args": "psys many",
+          "function": "handle",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "psys many",
+          "function": "size",
+          "result": "294",
+          "section": "psys many"
+        },
+        {
+          "args": "item 0",
+          "function": "name",
+          "result": "5 -1252103719",
+          "section": "psys many"
+        },
+        {
+          "args": "item 0",
+          "function": "unique",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 0",
+          "function": "found database",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 0",
+          "function": "card",
+          "result": "0",
+          "section": "psys many"
+        },
+        {
+          "args": "item 1",
+          "function": "name",
+          "result": "5 -700683835",
+          "section": "psys many"
+        },
+        {
+          "args": "item 1",
+          "function": "unique",
+          "result": "2",
+          "section": "psys many"
+        },
+        {
+          "args": "item 1",
+          "function": "found database",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 1",
+          "function": "card",
+          "result": "0",
+          "section": "psys many"
+        },
+        {
+          "args": "item 2",
+          "function": "name",
+          "result": "4 8978736",
+          "section": "psys many"
+        },
+        {
+          "args": "item 2",
+          "function": "unique",
+          "result": "3",
+          "section": "psys many"
+        },
+        {
+          "args": "item 2",
+          "function": "found database",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 2",
+          "function": "card",
+          "result": "0",
+          "section": "psys many"
+        },
+        {
+          "args": "item 3",
+          "function": "name",
+          "result": "8 -1636745496",
+          "section": "psys many"
+        },
+        {
+          "args": "item 3",
+          "function": "unique",
+          "result": "4",
+          "section": "psys many"
+        },
+        {
+          "args": "item 3",
+          "function": "found database",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 3",
+          "function": "card",
+          "result": "0",
+          "section": "psys many"
+        },
+        {
+          "args": "item 4",
+          "function": "name",
+          "result": "5 -2054244135",
+          "section": "psys many"
+        },
+        {
+          "args": "item 4",
+          "function": "unique",
+          "result": "5",
+          "section": "psys many"
+        },
+        {
+          "args": "item 4",
+          "function": "found database",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 4",
+          "function": "card",
+          "result": "0",
+          "section": "psys many"
+        },
+        {
+          "args": "item 5",
+          "function": "name",
+          "result": "6 -1808224640",
+          "section": "psys many"
+        },
+        {
+          "args": "item 5",
+          "function": "unique",
+          "result": "6",
+          "section": "psys many"
+        },
+        {
+          "args": "item 5",
+          "function": "found database",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 5",
+          "function": "card",
+          "result": "0",
+          "section": "psys many"
+        },
+        {
+          "args": "item 6",
+          "function": "name",
+          "result": "7 1621897146",
+          "section": "psys many"
+        },
+        {
+          "args": "item 6",
+          "function": "unique",
+          "result": "7",
+          "section": "psys many"
+        },
+        {
+          "args": "item 6",
+          "function": "found database",
+          "result": "1",
+          "section": "psys many"
+        },
+        {
+          "args": "item 6",
+          "function": "card",
+          "result": "0",
+          "section": "psys many"
+        },
+        {
+          "args": "any",
+          "function": "answer",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "any",
+          "function": "count",
+          "result": "7",
+          "section": "any"
+        },
+        {
+          "args": "any",
+          "function": "handle",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "any",
+          "function": "size",
+          "result": "294",
+          "section": "any"
+        },
+        {
+          "args": "item 0",
+          "function": "name",
+          "result": "5 -1252103719",
+          "section": "any"
+        },
+        {
+          "args": "item 0",
+          "function": "unique",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 0",
+          "function": "found database",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 0",
+          "function": "card",
+          "result": "0",
+          "section": "any"
+        },
+        {
+          "args": "item 1",
+          "function": "name",
+          "result": "5 -700683835",
+          "section": "any"
+        },
+        {
+          "args": "item 1",
+          "function": "unique",
+          "result": "2",
+          "section": "any"
+        },
+        {
+          "args": "item 1",
+          "function": "found database",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 1",
+          "function": "card",
+          "result": "0",
+          "section": "any"
+        },
+        {
+          "args": "item 2",
+          "function": "name",
+          "result": "4 8978736",
+          "section": "any"
+        },
+        {
+          "args": "item 2",
+          "function": "unique",
+          "result": "3",
+          "section": "any"
+        },
+        {
+          "args": "item 2",
+          "function": "found database",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 2",
+          "function": "card",
+          "result": "0",
+          "section": "any"
+        },
+        {
+          "args": "item 3",
+          "function": "name",
+          "result": "8 -1636745496",
+          "section": "any"
+        },
+        {
+          "args": "item 3",
+          "function": "unique",
+          "result": "4",
+          "section": "any"
+        },
+        {
+          "args": "item 3",
+          "function": "found database",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 3",
+          "function": "card",
+          "result": "0",
+          "section": "any"
+        },
+        {
+          "args": "item 4",
+          "function": "name",
+          "result": "5 -2054244135",
+          "section": "any"
+        },
+        {
+          "args": "item 4",
+          "function": "unique",
+          "result": "5",
+          "section": "any"
+        },
+        {
+          "args": "item 4",
+          "function": "found database",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 4",
+          "function": "card",
+          "result": "0",
+          "section": "any"
+        },
+        {
+          "args": "item 5",
+          "function": "name",
+          "result": "6 -1808224640",
+          "section": "any"
+        },
+        {
+          "args": "item 5",
+          "function": "unique",
+          "result": "6",
+          "section": "any"
+        },
+        {
+          "args": "item 5",
+          "function": "found database",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 5",
+          "function": "card",
+          "result": "0",
+          "section": "any"
+        },
+        {
+          "args": "item 6",
+          "function": "name",
+          "result": "7 1621897146",
+          "section": "any"
+        },
+        {
+          "args": "item 6",
+          "function": "unique",
+          "result": "7",
+          "section": "any"
+        },
+        {
+          "args": "item 6",
+          "function": "found database",
+          "result": "1",
+          "section": "any"
+        },
+        {
+          "args": "item 6",
+          "function": "card",
+          "result": "0",
+          "section": "any"
+        },
+        {
+          "args": "none",
+          "function": "answer",
+          "result": "0",
+          "section": "none"
+        },
+        {
+          "args": "none",
+          "function": "count",
+          "result": "0",
+          "section": "none"
+        },
+        {
+          "args": "none",
+          "function": "handle",
+          "result": "0",
+          "section": "none"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

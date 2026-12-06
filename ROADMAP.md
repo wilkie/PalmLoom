@@ -362,6 +362,12 @@ keep the event's length; End Time shows the end; OK makes the event.
 Not yet: Cancel, No Time, the hours' arrows, an end changed, and
 midnight shown.
 
+`midilist` measures the System's MIDI sounds, which the Date Book's
+Preferences lists for its alarm: the database the system makes when the
+device starts, and `SndCreateMidiList`. Its names and tracks are the
+ROM's, found in a person's ROM by their lengths and CRC-32s, as the
+fonts are by their headers.
+
 Next: the Date Book's Preferences; more punctuation, as
 programs need it; more of each program's
 dialogs and menus.

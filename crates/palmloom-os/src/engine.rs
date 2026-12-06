@@ -32,6 +32,7 @@ mod menus;
 mod prefs;
 mod rom;
 mod scroll;
+mod sounds;
 mod strings;
 mod system;
 mod tables;
@@ -147,6 +148,9 @@ pub struct Engine {
     glyphs: Option<Vec<font::Glyphs>>,
     /// The alert icons, from a person's ROM.
     icons: Option<Vec<Vec<u8>>>,
+    /// The System's MIDI sounds, their names and tracks, from a person's
+    /// ROM, once looked for.
+    midi: sounds::Midi,
     underline: u8,
     /// The display's bits a pixel: one, or two.
     depth: i32,
@@ -195,6 +199,7 @@ impl Engine {
             font_headers: 0,
             glyphs: None,
             icons: None,
+            midi: sounds::Midi::default(),
             underline: 0,
             depth: 1,
             events: events::Events::default(),
@@ -552,6 +557,7 @@ impl Engine {
             0xA320 => self.font_select(),
             0xA18E => self.frm_get_label(),
             0xA2D0 => self.select_day(),
+            0xA2AE => self.snd_create_midi_list(),
             0xA25B => self.select_time(),
             0xA2AF => self.abt_show_about(),
             0xA18C => self.frm_copy_label(),

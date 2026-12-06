@@ -1,0 +1,3 @@
+about = "SndCreateMidiList: the System MIDI Sounds database, and its list by creator"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
