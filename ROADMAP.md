@@ -355,7 +355,14 @@ of the menu, which opens again on its first pull-down. Not yet: New
 Event's Set Time (`SelectTimeV33`) and Preferences' alarm sounds
 (`SndCreateMidiList`).
 
-Next: the Date Book's Set Time and Preferences; more punctuation, as
+`datetime` opens New Event's Set Time, the System's `SelectTimeV33`:
+its hours' and minutes' lists, drawn by the dialog itself, with the
+symbol font's arrows; an hour and a minute tapped move the start and
+keep the event's length; End Time shows the end; OK makes the event.
+Not yet: Cancel, No Time, the hours' arrows, an end changed, and
+midnight shown.
+
+Next: the Date Book's Preferences; more punctuation, as
 programs need it; more of each program's
 dialogs and menus.
 

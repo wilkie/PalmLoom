@@ -20,6 +20,9 @@ const SYSTEM: [u8; 18] = [
 /// preferences.
 pub(super) const WEEK_START: u8 = SYSTEM[5];
 
+/// The time format, 1 for "8:00 am", of the system's preferences.
+pub(super) const TIME_FORMAT: u8 = SYSTEM[6];
+
 /// `noPreferenceFound`.
 const NONE_FOUND: u32 = 0xFFFF_FFFF;
 

@@ -17,6 +17,7 @@
 #![allow(clippy::unnecessary_wraps)]
 
 mod select_day;
+mod select_time;
 
 use std::collections::VecDeque;
 

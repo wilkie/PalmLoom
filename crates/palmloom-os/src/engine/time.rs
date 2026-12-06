@@ -235,7 +235,7 @@ const MONTHS: [&str; 12] = [
 /// A time as text in a `TimeFormatType` [measured: case:timetext]: the
 /// minutes two digits, the hour none padded; twelve hours but in the
 /// formats of 24, midnight twelve; "am" and "pm" after a space.
-fn time_text(hours: u8, minutes: u8, format: u8) -> Option<String> {
+pub(super) fn time_text(hours: u8, minutes: u8, format: u8) -> Option<String> {
     let twelve = if hours.is_multiple_of(12) {
         12
     } else {

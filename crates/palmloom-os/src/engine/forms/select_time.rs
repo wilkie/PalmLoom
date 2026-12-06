@@ -1,0 +1,292 @@
+//! `SelectTimeV33`, the System's dialog for an event's start and end.
+
+use super::super::font::Ink;
+use super::super::prefs::TIME_FORMAT;
+use super::super::time::time_text;
+use super::super::window::Mode;
+use super::super::{Answer, Engine, Stop, fault};
+use super::{CONTROL, CONTROL_TEXT, LIST, ON, SIMPLE_FRAME, TITLE, USABLE};
+
+/// The System's form, its start and end push buttons, its lists, and its
+/// buttons [measured: case:datetime, its trace].
+const FORM: u16 = 10200;
+const START: u16 = 10204;
+const END: u16 = 10205;
+const HOURS: u16 = 10206;
+const MINUTES: u16 = 10207;
+const OK: u16 = 10208;
+const CANCEL: u16 = 10209;
+
+/// The lists' font, bold, and each list's numbers' right edge in from its
+/// left; the minutes' marks, three square, beside :00 and :30
+/// [measured: case:datetime#settime].
+const BOLD: u8 = 1;
+const HOURS_RIGHT: i32 = 14;
+const MINUTES_RIGHT: i32 = 18;
+const MARK: [i32; 3] = [2, 4, 3];
+/// The hours' arrows, the symbol font's characters 8 and 7, ten in from
+/// the list's right and a row down in its first and last rows
+/// [measured: case:datetime#settime].
+const SYMBOL: u8 = 3;
+const ARROWS: [u8; 2] = [8, 7];
+const ARROW_IN: i32 = 10;
+
+/// What the dialog keeps: the start and end, in minutes from midnight,
+/// whether there is no time, which of start or end the lists show, and
+/// the hours' list's first row.
+struct Times {
+    start: i32,
+    end: i32,
+    untimed: bool,
+    editing_end: bool,
+    top: i32,
+}
+
+impl Engine {
+    /// `Boolean SelectTimeV33(TimeType *startTimeP, TimeType *endTimeP,
+    /// Boolean untimed, const Char *titleP, Int16 startOfDay)`: the
+    /// System's form 10200 done as a dialog, its title the one given; the
+    /// hours' list from the start of day. OK answers true and the times;
+    /// Cancel false, the times as they were [measured: case:datetime].
+    pub(in super::super) fn select_time(&mut self) -> Answer {
+        let (start_at, end_at) = (self.arg32(0)?, self.arg32(4)?);
+        let untimed = self.byte(self.cpu.registers.sp() + 8)? != 0;
+        let title = self.arg32(10)?;
+        let start_of_day = i32::from(self.arg16(14)? as i16);
+        if TIME_FORMAT != 1 {
+            return fault("SelectTimeV33 in a time format not 12 hours: not measured");
+        }
+        let minutes_at = |engine: &Self, at: u32| -> Result<i32, Stop> {
+            Ok(i32::from(engine.byte(at)?) * 60 + i32::from(engine.byte(at + 1)?))
+        };
+        let mut times = Times {
+            start: minutes_at(self, start_at)?,
+            end: minutes_at(self, end_at)?,
+            untimed,
+            editing_end: false,
+            top: start_of_day,
+        };
+        if !(0..24).contains(&start_of_day) || times.end < times.start {
+            return fault("SelectTimeV33 of times not measured");
+        }
+        self.init_form(FORM)?;
+        let form = self.cpu.registers.a[0];
+        for index in 0..self.object_count(form)? {
+            match self.object(form, index)? {
+                (TITLE, at) => self.write32(at + 8, title)?,
+                // The lists drawn here, not as lists.
+                (LIST, at) => {
+                    let attr = self.read16(at + 10)?;
+                    self.write16(at + 10, attr & !USABLE)?;
+                }
+                _ => {}
+            }
+        }
+        self.time_labels(form, &times, false)?;
+        let answer = self.select_time_dialog(form, &mut times)?;
+        self.delete_form(form)?;
+        if answer {
+            for (at, time) in [(start_at, times.start), (end_at, times.end)] {
+                self.write(at, &[(time / 60) as u8, (time % 60) as u8])?;
+            }
+        }
+        self.cpu.registers.d[0] = u32::from(answer);
+        Ok(())
+    }
+
+    /// The control of the form with this id.
+    fn time_control(&self, form: u32, id: u16) -> Result<u32, Stop> {
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            if (kind == CONTROL || kind == LIST) && self.read16(at)? == id {
+                return Ok(at);
+            }
+        }
+        fault(format!("SelectTimeV33's form without {id}"))
+    }
+
+    /// The start and end push buttons' labels: the times, or nothing with
+    /// no time; drawn again if the form is.
+    fn time_labels(&mut self, form: u32, times: &Times, drawn: bool) -> Answer {
+        for (id, time) in [(START, times.start), (END, times.end)] {
+            let control = self.time_control(form, id)?;
+            let text = if times.untimed {
+                String::new()
+            } else {
+                time_text((time / 60) as u8, (time % 60) as u8, TIME_FORMAT).unwrap_or_default()
+            };
+            let to = self.read32(control + CONTROL_TEXT)?;
+            self.write(to, text.as_bytes())?;
+            self.write(to + text.len() as u32, &[0])?;
+            if drawn {
+                self.redraw_control(control, true)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The dialog drawn and the pen followed: whether OK was tapped.
+    fn select_time_dialog(&mut self, form: u32, times: &mut Times) -> Result<bool, Stop> {
+        let was = self.forms.active;
+        self.dispose_menu()?;
+        self.set_active_form(form);
+        self.draw_form(form)?;
+        self.draw_time_lists(form, times)?;
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        let (answer, point) = loop {
+            self.pictures_later()?;
+            let (x, y) = self.tap_later()?;
+            let point = (i32::from(x) - left, i32::from(y) - top);
+            self.track_pen();
+            if super::super::system::on_applications(x, y) {
+                self.take_pen_up();
+                self.enqueue_app_stop()?;
+                break (false, point);
+            }
+            if let Some(answer) = self.select_time_tap(form, times, point)? {
+                break (answer, point);
+            }
+        };
+        self.set_last_point((point.0 as i16, point.1 as i16));
+        self.erase_form(form)?;
+        if was != 0 {
+            self.set_active_form(was);
+        }
+        Ok(answer)
+    }
+
+    /// A tap in the dialog: whether it is done, and if so whether OK.
+    fn select_time_tap(
+        &mut self,
+        form: u32,
+        times: &mut Times,
+        (x, y): (i32, i32),
+    ) -> Result<Option<bool>, Stop> {
+        let inside = |[l, t, w, h]: [i32; 4]| (l..l + w).contains(&x) && (t..t + h).contains(&y);
+        let line = Self::measured(BOLD, b"")?.1;
+        for list in [HOURS, MINUTES] {
+            let at = self.time_control(form, list)?;
+            let bounds @ [_, top, _, _] = self.rect_at(at + 2)?;
+            if !inside(bounds) {
+                continue;
+            }
+            let row = (y - top) / line;
+            // An hour or a minute: the time the lists show set to it, the
+            // end as far after the start as it was [measured:
+            // case:datetime#hour, #minute].
+            if times.editing_end {
+                // The end's hour or minute set, the start left [measured:
+                // case:datetime#endhour, the hour it had]. One before the
+                // start is not measured.
+                let (hour, minute) = (times.end / 60, times.end % 60);
+                let end = if list == HOURS {
+                    (times.top + row) % 24 * 60 + minute
+                } else {
+                    hour * 60 + row * 5
+                };
+                if end != times.end {
+                    return fault("SelectTimeV33: the end changed: not measured");
+                }
+                return Ok(None);
+            }
+            let length = times.end - times.start;
+            let (hour, minute) = (times.start / 60, times.start % 60);
+            times.start = if list == HOURS {
+                (times.top + row) % 24 * 60 + minute
+            } else {
+                hour * 60 + row * 5
+            };
+            times.end = times.start + length;
+            if times.end >= 24 * 60 {
+                return fault("SelectTimeV33: an end past midnight: not measured");
+            }
+            times.untimed = false;
+            self.time_labels(form, times, true)?;
+            self.draw_time_lists(form, times)?;
+            return Ok(None);
+        }
+        for (_, at) in self.controls(form)? {
+            let id = self.read16(at)?;
+            if self.control_attr(at)? & USABLE == 0 || !inside(self.rect_at(at + 2)?) {
+                continue;
+            }
+            return match id {
+                OK => Ok(Some(true)),
+                CANCEL => Ok(Some(false)),
+                // The end's push button: on, and the lists showing the end
+                // [measured: case:datetime#end].
+                END if !times.untimed => {
+                    times.editing_end = true;
+                    self.set_control_attr(at, ON, true)?;
+                    self.redraw_control(at, false)?;
+                    self.draw_time_lists(form, times)?;
+                    Ok(None)
+                }
+                _ => fault(format!("SelectTimeV33: control {id} tapped: not measured")),
+            };
+        }
+        fault("SelectTimeV33: a tap on none of its controls: not measured")
+    }
+
+    /// The hours' and minutes' lists drawn: framed, each number bold and
+    /// right-aligned, the hours twelve to a page from the first row kept,
+    /// with arrows where there are more; the time shown inverted, none
+    /// with no time [measured: case:datetime].
+    fn draw_time_lists(&mut self, form: u32, times: &Times) -> Answer {
+        let was = self.draw;
+        self.draw = form;
+        let drawn = self.draw_time_lists_in(form, times);
+        self.draw = was;
+        drawn
+    }
+
+    fn draw_time_lists_in(&mut self, form: u32, times: &Times) -> Answer {
+        let line = Self::measured(BOLD, b"")?.1;
+        let shown = if times.editing_end { times.end } else { times.start };
+        for list in [HOURS, MINUTES] {
+            let at = self.time_control(form, list)?;
+            let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
+            self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
+            self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+            let rows = height / line;
+            for row in 0..rows {
+                let y = top + row * line;
+                // Noon is "12" with a P after it, the 12 placed as the other
+                // hours are [measured: case:datetime#settime]; midnight is
+                // not measured.
+                let (text, chosen, after) = if list == HOURS {
+                    let hour = (times.top + row) % 24;
+                    if hour == 0 {
+                        return fault("SelectTimeV33 showing midnight: not measured");
+                    }
+                    let twelve = if hour % 12 == 0 { 12 } else { hour % 12 };
+                    (twelve.to_string(), hour == shown / 60, if hour == 12 { "P" } else { "" })
+                } else {
+                    (format!("{:02}", row * 5), row * 5 == shown % 60, "")
+                };
+                let (wide, _) = Self::measured(BOLD, text.as_bytes())?;
+                let text = format!("{text}{after}");
+                let right = if list == HOURS { HOURS_RIGHT } else { MINUTES_RIGHT };
+                self.draw_text(BOLD, text.as_bytes(), (left + right - wide, y), Ink::Paint)?;
+                if list == MINUTES && (row == 0 || row == 6) {
+                    let [x, down, side] = MARK;
+                    self.rectangle_in_draw([left + x, y + down, side, side], 0, Mode::Draw)?;
+                }
+                if chosen && !times.untimed {
+                    self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
+                }
+            }
+            if list == HOURS {
+                let more = [times.top > 0, times.top + rows < 24];
+                for (index, (arrow, shown)) in ARROWS.into_iter().zip(more).enumerate() {
+                    if !shown {
+                        continue;
+                    }
+                    let y = 1 + if index == 0 { top } else { top + (rows - 1) * line };
+                    self.draw_text(SYMBOL, &[arrow], (left + width - ARROW_IN, y), Ink::Invert)?;
+                }
+            }
+        }
+        Ok(())
+    }
+}
