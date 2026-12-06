@@ -60,8 +60,9 @@ impl Engine {
                     // mark [measured: case:punctuation].
                     Some((points, ms)) if self.events.graffiti.punctuation => {
                         self.events.graffiti.punctuation = false;
-                        let character = super::graffiti::punctuation(&points, ms)?;
-                        self.enqueue_key([character, 0, 0]);
+                        if let Some(character) = super::graffiti::punctuation(&points, ms)? {
+                            self.enqueue_key([character, 0, 0]);
+                        }
                     }
                     Some((points, ms)) => {
                         let pending = &mut self.events.graffiti.first_stroke;

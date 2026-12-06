@@ -171,20 +171,39 @@ fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
 }
 
 /// The strokes recognized after a tap, the punctuation shift, in the
-/// letters' half, and the character each makes; a second tap is a period
-/// [measured: case:punctuation].
-const PUNCTUATION_STROKES: [(&[Way], u16); 4] = [
-    (&[South], b'\'' as u16),
-    (&[SouthWest], b',' as u16),
-    (&[East], b'-' as u16),
-    (&[NorthEast, SouthEast], b'^' as u16),
+/// letters' half, and the character each makes, or none; a second tap is
+/// a period [measured: case:punctuation, case:punctuation2]. A line left
+/// makes nothing, and the shift is gone after it as after a mark. An A
+/// with its bar is read as the caret, its shape not the caret's measured
+/// before: the reference's matching is not exact, and this table is.
+const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 20] = [
+    (&[South], Some(b'\'')),
+    (&[SouthWest], Some(b',')),
+    (&[East], Some(b'-')),
+    (&[NorthEast, SouthEast], Some(b'^')),
+    (&[NorthEast], Some(b'/')),
+    (&[SouthEast], Some(b'\\')),
+    (&[North], Some(b'!')),
+    (&[West], None),
+    (&[SouthWest, SouthEast], Some(b'(')),
+    (&[SouthEast, SouthWest], Some(b')')),
+    (&[NorthEast, SouthEast, SouthWest, South], Some(b'?')),
+    (&[South, North, South], Some(b'#')),
+    (&[NorthEast, SouthEast, NorthEast], Some(b'"')),
+    (&[East, SouthWest, East], Some(b'=')),
+    (&[South, North], Some(b':')),
+    (&[East, West], Some(b'_')),
+    (&[NorthEast, SouthEast, NorthWest, East], Some(b'^')),
+    (&[North, SouthEast], Some(b'\t')),
+    (&[SouthWest, East], Some(b'(')),
+    (&[East, SouthWest, SouthEast, West], Some(b'}')),
 ];
 
 /// What a tap in the writing area makes when the punctuation shift is on.
 pub(super) const PERIOD: u16 = b'.' as u16;
 
-/// The character a stroke makes after the punctuation shift.
-pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<u16, Stop> {
+/// The character a stroke makes after the punctuation shift, or none.
+pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<Option<u16>, Stop> {
     let ways = shape(points, ms)?;
     if !points.first().is_some_and(|&(x, _)| LETTERS.contains(&x)) {
         return fault("a punctuation stroke outside the letters' half: not measured");
@@ -193,7 +212,7 @@ pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<u16, Stop> {
         .iter()
         .find(|(shape, _)| *shape == ways.as_slice())
     {
-        Some(&(_, character)) => Ok(character),
+        Some(&(_, character)) => Ok(character.map(u16::from)),
         None => fault(format!("a punctuation stroke {ways:?}: not measured")),
     }
 }

@@ -307,6 +307,7 @@ In the order that builds an engine:
 | `numbers` | A Graffiti stroke for each digit, and the keys the reference makes of them |
 | `capitals` | Graffiti's shift and caps lock, and the keys the reference makes of letters under them |
 | `punctuation` | Graffiti's punctuation shift, and the keys the reference makes of taps and strokes after it |
+| `punctuation2` | Graffiti's punctuation: more strokes after the punctuation shift, and what each makes |
 | `dateviews` | The Date Book's week and month views, drawn |
 | `datenav` | The Date Book's month and week views' arrows, and a day tapped in the month |
 | `dategoto` | The Date Book's Go To: SelectDay's dialog, its months, its year's arrow, its days and its buttons |
@@ -396,6 +397,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `numbers` | In the numbers' half, strokes drawn as the digits are written make 0 and 2 to 9: an oval from the top, counterclockwise, is 0; an L is 4; a 7 is a line right and one down to the left |
 | `capitals` | A line up in the letters' half makes no key: the shift. The next letter is a capital, and the shift goes; two make caps lock, every letter a capital until a third. `FldGrabFocus`, and `FrmSetFocus` on a field, which calls it, set the shift of a field that shifts itself: up where it is empty, down where not (case:memograffiti's trace) |
 | `punctuation` | A tap in the writing area makes no key: the punctuation shift. Then a tap is a period, its key after the second tap's `penUpEvent`; in the letters' half a line down is an apostrophe, down and left a comma, right a hyphen, up and down a caret. A line left after it made no key, not recorded |
+| `punctuation2` | After the shift, in the letters' half: up and right `/`, down and right `\`, up `!`, down-left then down-right `(` as down-left then right does, its mirror `)`, a question mark's shape `?`, down, up, down `#`, a wave `"`, a Z `=`, down and up `:`, right and left `_`, an A with its bar `^`, up with a flag right a tab, a zigzag down `}`. A line left makes no key, and the shift is gone after it as after a mark: the next tap is the shift again |
 | `dateviews` | The week view and the month view, by hash. WinDrawGrayLine writes white between its black dots: the week's gray hour lines break its days' lines where they cross. The month view gets a string of the system's with DmGetResource |
 | `datenav` | The month, the next month, the day view of a day tapped in it, its week, and the next week, by hash |
 | `dategoto` | Screens by hash. The days: the weekdays' initials bold, each day 20 wide and each week 10 high, numbers right-aligned, today between marks, the week or day chosen inverted with round corners, only in its own month. A day tapped is counted from the first of the month the date chosen is in, not the one shown; one before the first is the month before's last; choosing a week keeps the weekday chosen before. The later year's arrow, held 600 ms, changes nothing. After it, the Date Book's `FrmCopyLabel` on its form drawn only draws, and a push button set as it was draws nothing |

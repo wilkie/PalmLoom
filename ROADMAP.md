@@ -336,7 +336,10 @@ capital, and the next letter is small.
 again for a period, or draws a line down, down and left, right, or up
 and down, for an apostrophe, a comma, a hyphen and a caret. It wanted a
 tap in the writing area read when the pen is lifted, and taps begun, as
-strokes were, while a program waits with a timeout.
+strokes were, while a program waits with a timeout. `punctuation2` draws
+sixteen more strokes after the shift: slashes either way, `!`, `(` and
+`)`, `?`, `#`, `"`, `=`, `:`, `_`, a tab and `}`; a line left makes
+nothing, and the shift goes all the same.
 
 `dateviews` taps the Date Book's week and month views. It wanted
 FrmGetLabel, FrmCopyLabel, a gadget's data, DmGetResource finding the
