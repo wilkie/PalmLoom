@@ -26,9 +26,12 @@ const LIST_PHONE: u8 = 23;
 const PARAMS: u32 = 36;
 const RESULT_HANDLE: u32 = 28;
 
-/// What waits on the Address Book's lookup: the block it was given.
+/// What waits on the Address Book's lookup: the field, the word's place
+/// in it, and the block the Address Book was given.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct Lookup {
+    field: u32,
+    word: (u16, u16),
     block: u32,
 }
 
@@ -81,16 +84,27 @@ impl Engine {
         params[24..28].copy_from_slice(&strings[2].to_be_bytes());
         self.write(block, &params)?;
         let result = self.chunk(4)?;
-        self.launch_program(address, (LOOKUP, block, 0), result, Some(Lookup { block }))
+        self.launch_program(address, (LOOKUP, block, 0), result, Some(Lookup {
+                field,
+                word: (start as u16, end as u16),
+                block,
+            }))
     }
 
-    /// The Address Book's lookup has ended: nothing pasted, nothing
-    /// changed [measured: case:datelookup, Cancel].
+    /// The Address Book's lookup has ended. Cancelled, nothing pasted,
+    /// nothing changed [measured: case:datelookup, Cancel]. With a result,
+    /// its text put on the clipboard and pasted over the word, and its
+    /// handle let go [measured: case:datepaste#pasted, "Palm" found
+    /// alone, so pasted with no form shown].
     pub(super) fn lookup_returned(&mut self, lookup: Lookup) -> Answer {
-        if self.read32(lookup.block + RESULT_HANDLE)? != 0 {
-            return fault("PhoneNumberLookup of a number pasted: not measured");
+        let handle = self.read32(lookup.block + RESULT_HANDLE)?;
+        if handle == 0 {
+            return Ok(());
         }
-        Ok(())
+        let (at, _) = self.handle_chunk(handle)?;
+        let text = self.string(at)?;
+        self.paste_over(lookup.field, &text, lookup.word)?;
+        self.free_handle(handle)
     }
 
     /// The ROM's Address Book, its type `appl` and creator `addr`.

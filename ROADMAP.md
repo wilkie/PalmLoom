@@ -396,6 +396,8 @@ its ties taken otherwise.
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one
 program launches another, and puts the Date Book back after.
+`datepaste` finds a number and pastes it: the appointment grows a line,
+with `fldHeightChangedEvent` and the table making room for it.
 
 Next: more punctuation, as
 programs need it; more of each program's

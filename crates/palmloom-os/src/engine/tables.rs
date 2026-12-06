@@ -1156,6 +1156,51 @@ impl Engine {
         self.invert_edit_indicators(table, row, column)
     }
 
+    /// `Boolean TblHandleEvent(TableType *tableP, EventType *event)`, of
+    /// a `fldHeightChangedEvent` of the field it edits: the rows below the
+    /// one edited moved down by what it grows, the screen's bits with
+    /// them, what they leave erased; the row and its field as tall as the
+    /// event says, the field drawn from its first line; the insertion
+    /// point where it says; handled [measured:
+    /// case:datepaste#pasted, its trace: `WinScrollRectangle`,
+    /// `FldSetBounds`, `FldSetInsPtPosition`, and the Date Book draws its
+    /// table again after]. Shorter, another event, or not editing: not
+    /// measured.
+    pub(super) fn tbl_handle_event(&mut self) -> Answer {
+        let (table, event) = (self.table_arg()?, self.arg32(4)?);
+        let kind = self.read16(event)?;
+        if kind != super::fields::FLD_HEIGHT_CHANGED {
+            return fault(format!("TblHandleEvent of event {kind}: not measured"));
+        }
+        let Some(field) = self.table_editing_field(table)? else {
+            return fault("TblHandleEvent of a field's height, not editing: not measured");
+        };
+        let height = i32::from(self.read16(event + 14)? as i16);
+        let at = self.read16(event + 16)?;
+        let (l, t, w, h) = self.plain_rectangle(field + 2)?;
+        let grown = height - h;
+        if grown < 0 {
+            return fault("a table's field grown shorter: not measured");
+        }
+        if grown > 0 {
+            let [tl, tt, tw, th] = self.rect_at_table(table)?;
+            let below = t + h;
+            let (from_height, to) = (tt + th - below - grown, below + grown);
+            if from_height > 0 {
+                self.move_bits([tl, below, tw, from_height], (tl, to))?;
+            }
+            self.rectangle_in_draw([tl, below, tw, grown.min(tt + th - below)], 0, Mode::Erase)?;
+            let row = self.read16(table + CURRENT_ROW)?;
+            let at_row = self.row_at(table, row)? + ROW_HEIGHT;
+            let tall = self.read16(at_row)? as i16;
+            self.write16(at_row, (i32::from(tall) + grown) as u16)?;
+            self.write_rectangle(field + 2, [l, t, w, height])?;
+        }
+        self.show_grown(field, at)?;
+        self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+
     /// `FieldPtr TblGetCurrentField(TableType *tableP)`: the table's own
     /// field while it edits, else nil.
     pub(super) fn tbl_get_current_field(&mut self) -> Answer {

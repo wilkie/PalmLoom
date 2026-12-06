@@ -1,0 +1,3 @@
+about = "The Date Book's Phone Lookup finding one address, pasted over the word, the appointment grown"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

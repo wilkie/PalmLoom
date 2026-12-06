@@ -38,6 +38,7 @@ const VISIBLE: u16 = 0x4000;
 const EDITABLE: u16 = 0x2000;
 const SINGLE_LINE: u16 = 0x1000;
 const HAS_FOCUS: u16 = 0x0800;
+const DYNAMIC_SIZE: u16 = 0x0400;
 const DIRTY: u16 = 0x0100;
 const UNDERLINED: u16 = 0x00C0;
 const GRAY_UNDERLINE: u16 = 0x0040;
@@ -47,6 +48,7 @@ const AUTO_SHIFT: u16 = 0x0008;
 
 pub(super) const FLD_ENTER: u16 = 15;
 const KEY_DOWN_EVENT: u16 = 4;
+pub(super) const FLD_HEIGHT_CHANGED: u16 = 16;
 const FLD_CHANGED: u16 = 17;
 
 // The keys a field takes that are not text.
@@ -374,7 +376,7 @@ impl Engine {
 
     /// The insertion point put at an offset, its lines scrolled to show it,
     /// and the insertion point moved there where the field has the focus.
-    fn set_insertion(&mut self, field: u32, at: u16) -> Answer {
+    pub(super) fn set_insertion(&mut self, field: u32, at: u16) -> Answer {
         let shape = self.shape(field)?;
         let at = at.min(shape.text.len() as u16);
         let mut top = self.top_line(field);
@@ -530,7 +532,60 @@ impl Engine {
         self.set_insertion(field, (from + text.len()) as u16)?;
         self.set_field_attr(field, DIRTY, true)?;
         self.redraw_field(field)?;
+        self.queue_height_changed(field)?;
         Ok(true)
+    }
+
+    /// A field of dynamic size whose text now takes more lines or fewer
+    /// than it shows: a `fldHeightChangedEvent` queued, one a field, its
+    /// new height the lines' and where the insertion point is, for the
+    /// program to make room [measured: case:datepaste#pasted, the Date
+    /// Book's appointment grown to two lines]. Fewer lines, not measured.
+    fn queue_height_changed(&mut self, field: u32) -> Answer {
+        if self.field_attr(field)? & DYNAMIC_SIZE == 0 {
+            return Ok(());
+        }
+        let shape = self.shape(field)?;
+        let needed = shape.starts.len().max(1);
+        let visible = shape.visible();
+        if needed == visible {
+            return Ok(());
+        }
+        if needed < visible {
+            return super::fault("a field of dynamic size grown shorter: not measured");
+        }
+        let id = self.read16(field)?;
+        let height = (needed as i32 * shape.line) as i16;
+        let at = self.insertion(field);
+        let mut event = [0; EVENT];
+        event[..2].copy_from_slice(&FLD_HEIGHT_CHANGED.to_be_bytes());
+        event[8..10].copy_from_slice(&id.to_be_bytes());
+        event[10..14].copy_from_slice(&field.to_be_bytes());
+        event[14..16].copy_from_slice(&height.to_be_bytes());
+        event[16..18].copy_from_slice(&at.to_be_bytes());
+        if let Some(queued) = self
+            .events
+            .queue
+            .iter_mut()
+            .find(|queued| queued[..2] == event[..2] && queued[8..14] == event[8..14])
+        {
+            *queued = event;
+            return Ok(());
+        }
+        self.enqueue(event)
+    }
+
+    /// Text put on the clipboard, then pasted over part of a field's
+    /// text, selected for it, as `ClipboardAddItem`, `FldSetSelection` and
+    /// `FldPaste` do it: a `fldChangedEvent` queued where it went in
+    /// [measured: case:datepaste#pasted, the lookup's result].
+    pub(super) fn paste_over(&mut self, field: u32, text: &[u8], (from, to): (u16, u16)) -> Answer {
+        self.fields.clipboard = text.to_vec();
+        self.set_selection(field, (from, to))?;
+        if self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, text, false)? {
+            self.queue_field_changed(field)?;
+        }
+        Ok(())
     }
 
     fn take_out(&mut self, field: u32, from: usize, to: usize) -> Answer {
@@ -702,6 +757,31 @@ impl Engine {
         let dirty = self.field_attr(self.field_arg()?)? & DIRTY != 0;
         self.cpu.registers.d[0] = u32::from(dirty);
         Ok(())
+    }
+
+    /// `void FldGetBounds(const FieldType *fldP, RectangleType *rect)`.
+    pub(super) fn fld_get_bounds(&mut self) -> Answer {
+        let (l, t, w, h) = self.plain_rectangle(self.field_arg()? + RECT)?;
+        self.write_rectangle(self.arg32(4)?, [l, t, w, h])
+    }
+
+    /// `void FldSetBounds(FieldType *fldP, const RectangleType *rect)`:
+    /// its rectangle, nothing drawn [measured: case:datepaste#pasted,
+    /// the table's field grown].
+    pub(super) fn fld_set_bounds(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let (l, t, w, h) = self.plain_rectangle(self.arg32(4)?)?;
+        self.write_rectangle(field + RECT, [l, t, w, h])
+    }
+
+    /// A field grown to show its text: its first line shown again, the
+    /// insertion point put, and it drawn [measured:
+    /// case:datepaste#pasted].
+    pub(super) fn show_grown(&mut self, field: u32, at: u16) -> Answer {
+        let kept = self.kept(field);
+        self.fields.kept.insert(field, (kept.0, 0));
+        self.set_insertion(field, at)?;
+        self.redraw_field(field)
     }
 
     /// `void FldSetDirty(FieldType *fldP, Boolean dirty)`.
@@ -1096,12 +1176,13 @@ impl Engine {
     /// A table's own field made ready for a text item's routine to load:
     /// usable, editable and underlined in gray, what the routine adds to it
     /// kept [measured: case:todo#first, To Do adds only Graffiti's
-    /// auto-shift, and the text is drawn underlined].
+    /// auto-shift, and the text is drawn underlined]; of dynamic size, as
+    /// it grows to take its text [measured: case:datepaste#pasted].
     pub(super) fn ready_table_field(&mut self, field: u32) -> Answer {
         // As many characters as a table's text item holds,
         // `tableMaxTextItemSize`: the Date Book's typing takes them.
         self.write16(field + MAX_CHARS, 255)?;
-        self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE)
+        self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | DYNAMIC_SIZE)
     }
 
     /// A table's own field drawn with a text item's text: its bounds the

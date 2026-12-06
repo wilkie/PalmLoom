@@ -1005,6 +1005,13 @@ impl Engine {
         self.write_rectangle(self.arg32(8)?, vacated)
     }
 
+    /// The draw window's bits in a rectangle moved to a point within it,
+    /// as `WinScrollRectangle` moves them.
+    pub(super) fn move_bits(&mut self, from: [i32; 4], to: (i32, i32)) -> Answer {
+        let window = self.drawn_in()?;
+        self.copy(window, window, from, to, 0)
+    }
+
     /// The display's bits in a rectangle, kept in a window off the screen.
     pub(super) fn save_bits(&mut self, [left, top, width, height]: [i32; 4]) -> Result<u32, Stop> {
         let saved = self.offscreen(width, height)?;
