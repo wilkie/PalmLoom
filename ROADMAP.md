@@ -359,8 +359,13 @@ Event's Set Time (`SelectTimeV33`) and Preferences' alarm sounds
 its hours' and minutes' lists, drawn by the dialog itself, with the
 symbol font's arrows; an hour and a minute tapped move the start and
 keep the event's length; End Time shows the end; OK makes the event.
-Not yet: Cancel, No Time, the hours' arrows, an end changed, and
-midnight shown.
+`datetimepage` and `datetimeend` take it further: the hours' arrows
+page by a page less a row, and a tap where no arrow is left does
+nothing; No Time of an event with none changes nothing; Cancel; End
+Time tapped first gives the event its times and shows the end, whose
+hour and minute then set it; Start Time shows the start again. Not yet:
+No Time of an event with a time, an end before the start, and midnight
+shown.
 
 `midilist` measures the System's MIDI sounds, which the Date Book's
 Preferences lists for its alarm: the database the system makes when the

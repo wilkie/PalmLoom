@@ -16,6 +16,10 @@ const HOURS: u16 = 10206;
 const MINUTES: u16 = 10207;
 const OK: u16 = 10208;
 const CANCEL: u16 = 10209;
+const NO_TIME: u16 = 10210;
+/// How far an arrow moves the hours: a page less a row [measured:
+/// case:datetime, from 8 down to noon, the last, and up to 1].
+const PAGE_LESS: i32 = 1;
 
 /// The lists' font, bold, and each list's numbers' right edge in from its
 /// left; the minutes' marks, three square, beside :00 and :30
@@ -171,22 +175,52 @@ impl Engine {
                 continue;
             }
             let row = (y - top) / line;
+            // The hours' arrows, in the first and last rows' right: a page
+            // up or down, the hours shown again. Where there is no arrow
+            // there, nothing: the last row's, the list at its end
+            // [measured: case:datetime#down2].
+            let [left, _, width, height] = bounds;
+            let rows = height / line;
+            if list == HOURS && x >= left + width - ARROW_IN {
+                let page = rows - PAGE_LESS;
+                let moved = if row == 0 && times.top > 0 {
+                    Some((times.top - page).max(0))
+                } else if row == rows - 1 && times.top + rows < 24 {
+                    Some((times.top + page).min(24 - rows))
+                } else {
+                    None
+                };
+                if let Some(top) = moved {
+                    times.top = top;
+                    self.draw_time_lists(form, times)?;
+                    return Ok(None);
+                }
+                if row == rows - 1 {
+                    return Ok(None);
+                }
+                if row == 0 {
+                    return fault("SelectTimeV33: the first row's arrow place, at the top: not measured");
+                }
+            }
             // An hour or a minute: the time the lists show set to it, the
             // end as far after the start as it was [measured:
             // case:datetime#hour, #minute].
             if times.editing_end {
                 // The end's hour or minute set, the start left [measured:
-                // case:datetime#endhour, the hour it had]. One before the
-                // start is not measured.
+                // case:datetime#endhour, case:datetime#endminute]. One
+                // before the start is not measured.
                 let (hour, minute) = (times.end / 60, times.end % 60);
                 let end = if list == HOURS {
                     (times.top + row) % 24 * 60 + minute
                 } else {
                     hour * 60 + row * 5
                 };
-                if end != times.end {
-                    return fault("SelectTimeV33: the end changed: not measured");
+                if end < times.start {
+                    return fault("SelectTimeV33: an end before the start: not measured");
                 }
+                times.end = end;
+                self.time_labels(form, times, true)?;
+                self.draw_time_lists(form, times)?;
                 return Ok(None);
             }
             let length = times.end - times.start;
@@ -213,13 +247,35 @@ impl Engine {
             return match id {
                 OK => Ok(Some(true)),
                 CANCEL => Ok(Some(false)),
-                // The end's push button: on, and the lists showing the end
-                // [measured: case:datetime#end].
-                END if !times.untimed => {
-                    times.editing_end = true;
+                // A push button: on, the other off, and the lists showing
+                // its time; with no time, the times as they were given
+                // [measured: case:datetime#end, the end tapped with no time].
+                START | END => {
+                    times.editing_end = id == END;
+                    let had_none = times.untimed;
+                    times.untimed = false;
+                    for (button, on) in [(START, id == START), (END, id == END)] {
+                        let control = self.time_control(form, button)?;
+                        if self.control_attr(control)? & ON != 0 && !on {
+                            self.set_control_attr(control, ON, false)?;
+                            self.redraw_control(control, true)?;
+                        }
+                    }
+                    if had_none {
+                        self.time_labels(form, times, true)?;
+                    }
                     self.set_control_attr(at, ON, true)?;
-                    self.redraw_control(at, false)?;
+                    self.redraw_control(at, true)?;
                     self.draw_time_lists(form, times)?;
+                    Ok(None)
+                }
+                // No Time: the times' labels emptied and nothing chosen in
+                // the lists; with none already, nothing [measured:
+                // case:datetime#notime].
+                NO_TIME => {
+                    if !times.untimed {
+                        return fault("SelectTimeV33: No Time of a time: not measured");
+                    }
                     Ok(None)
                 }
                 _ => fault(format!("SelectTimeV33: control {id} tapped: not measured")),
