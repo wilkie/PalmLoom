@@ -1,0 +1,3 @@
+about = "The Date Book's Phone Lookup: the Address Book launched to look up a word, and cancelled"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

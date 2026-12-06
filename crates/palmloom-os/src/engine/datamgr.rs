@@ -1342,7 +1342,8 @@ impl Engine {
     /// onlyLatestVers, UInt16 *cardNoP, LocalID *dbIDP)`: the databases
     /// made, then the ROM's, in order, the next of both; the state the
     /// count passed. `dmErrCantFind` past the last. The Date Book finds
-    /// itself so [measured: case:datebook#first].
+    /// itself so [measured: case:datebook#first]. A database the reset
+    /// makes is there to be found.
     pub(super) fn dm_get_next_database_by_type_creator(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let new_search = self.byte(sp)? != 0;
@@ -1353,6 +1354,20 @@ impl Engine {
         } else {
             self.read32(state)? as usize
         };
+        // A database the reset makes, made when first sought so: AddressDB
+        // by the Address Book's lookup [measured: case:datelookup].
+        if kind != 0
+            && creator != 0
+            && !self
+                .dm
+                .databases
+                .iter()
+                .any(|database| database.kind == kind && database.creator == creator)
+        {
+            self.default_database(|header| {
+                header.kind.0 == kind.to_be_bytes() && header.creator.0 == creator.to_be_bytes()
+            })?;
+        }
         let made = self
             .dm
             .databases

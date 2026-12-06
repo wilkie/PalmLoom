@@ -392,6 +392,11 @@ dialogs; its Preferences sort the records again with `DmQuickSort`,
 which on Palm OS 3.0 is, `quicksort` measures, the insertion sort with
 its ties taken otherwise.
 
+`dateoptions` opens the Date Book's Font, Display Options and Phone
+Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
+launches the Address Book inside the Date Book, with no globals, as one
+program launches another, and puts the Date Book back after.
+
 Next: more punctuation, as
 programs need it; more of each program's
 dialogs and menus.

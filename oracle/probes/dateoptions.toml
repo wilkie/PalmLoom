@@ -1,0 +1,3 @@
+about = "The Date Book's Font, Display Options and Phone Lookup, from its day view"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

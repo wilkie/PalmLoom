@@ -148,6 +148,7 @@ pub(super) enum Waiting {
         sp: u32,
         result: u32,
         program: Box<super::Program>,
+        lookup: Option<Box<super::lookup::Lookup>>,
     },
     /// `DmFindSortPosition`, on the program's comparator.
     Sorting(Box<super::datamgr::Search>),
@@ -435,6 +436,15 @@ impl Engine {
                 self.draw_text(SYMBOL_FONT, &[HELP_SYMBOL], (width - 9, 0), Ink::Paint)?;
             }
             return Ok(());
+        }
+        // A title given bounds, as the Address Book's lookup sets them to
+        // its window's: a bar as wide, its text in the middle
+        // [measured: case:datelookup#lookup].
+        let (_, _, bar, _) = self.plain_rectangle(at)?;
+        if bar > 0 {
+            self.rectangle_in_draw([0, 0, bar, 13], 3, Mode::Draw)?;
+            let x = (bar - wide + 1) / 2;
+            return self.draw_text(TITLE_FONT, &text, (x, 1), Ink::PaintInverted);
         }
         self.rectangle_in_draw([0, 0, wide + 5, 15], 3, Mode::Draw)?;
         self.rectangle_in_draw([0, 13, width, 2], 0, Mode::Draw)?;
@@ -828,7 +838,8 @@ impl Engine {
                 sp,
                 result,
                 program,
-            } => self.launched_returned(resume, sp, result, *program),
+                lookup,
+            } => self.launched_returned(resume, sp, result, *program, lookup.map(|lookup| *lookup)),
             Waiting::Sorting(search) => self.sorting_called_back(*search),
             Waiting::Inserting(sort) => self.insertion_called_back(*sort),
         }
@@ -1440,6 +1451,23 @@ impl Engine {
         let [x, y, _, _] = self.object_bounds(form, self.arg16(4)?)?;
         self.out16(self.arg32(6)?, x as u16)?;
         self.out16(self.arg32(10)?, y as u16)
+    }
+
+    /// `void FrmSetObjectBounds(FormType *formP, UInt16 objIndex, const
+    /// RectangleType *bounds)`: a field's, a control's, a list's or a
+    /// title's rectangle set, nothing drawn [measured: case:datelookup,
+    /// the Address Book's lookup sizing its title]. Another's, not
+    /// measured.
+    pub(super) fn frm_set_object_bounds(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let index = self.arg16(4)?;
+        let (l, t, w, h) = self.plain_rectangle(self.arg32(6)?)?;
+        let (kind, at) = self.object(form, index)?;
+        match kind {
+            FIELD | CONTROL | LIST => self.write_rectangle(at + 2, [l, t, w, h]),
+            TITLE => self.write_rectangle(at, [l, t, w, h]),
+            kind => fault(format!("FrmSetObjectBounds of an object of type {kind}: not measured")),
+        }
     }
 
     fn object_bounds(&self, form: u32, index: u16) -> Result<[i32; 4], Stop> {

@@ -125,7 +125,7 @@ impl Engine {
         self.fields.kept.get(&field).copied().unwrap_or((0, 0))
     }
 
-    fn insertion(&self, field: u32) -> u16 {
+    pub(super) fn insertion(&self, field: u32) -> u16 {
         self.kept(field).0
     }
 
@@ -147,7 +147,7 @@ impl Engine {
         self.write16(field + ATTR, if on { attr | bit } else { attr & !bit })
     }
 
-    fn field_text(&self, field: u32) -> Result<Vec<u8>, Stop> {
+    pub(super) fn field_text(&self, field: u32) -> Result<Vec<u8>, Stop> {
         let text = self.read32(field + TEXT)?;
         if text == 0 {
             return Ok(Vec::new());
@@ -360,7 +360,7 @@ impl Engine {
         self.write16(field + BLOCK, size as u16)
     }
 
-    fn selection(&self, field: u32) -> Result<(u16, u16), Stop> {
+    pub(super) fn selection(&self, field: u32) -> Result<(u16, u16), Stop> {
         Ok((
             self.read16(field + SELECTION_FIRST)?,
             self.read16(field + SELECTION_LAST)?,
@@ -584,11 +584,19 @@ impl Engine {
 
     /// `void FldDelete(FieldType *fldP, UInt16 start, UInt16 end)`: the
     /// insertion point where the text went, the selection left
-    /// [measured: case:fields#insert].
+    /// [measured: case:fields#insert]; where text went, a
+    /// `fldChangedEvent` queued, one a field has replaced: the Address
+    /// Book's lookup takes its word out so, letter by letter, as nothing
+    /// matches [measured: case:datelookup#lookup].
     pub(super) fn fld_delete(&mut self) -> Answer {
         let field = self.field_arg()?;
         let (from, to) = (self.arg16(4)?, self.arg16(6)?);
-        self.take_out(field, usize::from(from), usize::from(to))
+        let had = self.field_text(field)?.len();
+        self.take_out(field, usize::from(from), usize::from(to))?;
+        if self.field_text(field)?.len() < had {
+            self.queue_field_changed(field)?;
+        }
+        Ok(())
     }
 
     /// `void FldSetTextPtr(FieldType *fldP, Char *textP)`: its text, not

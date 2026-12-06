@@ -27,6 +27,7 @@ mod font;
 mod forms;
 mod graffiti;
 mod launched;
+mod lookup;
 mod memory;
 mod menus;
 mod prefs;
@@ -606,6 +607,8 @@ impl Engine {
             0xA10D => self.ctl_draw_control(),
             0xA2B4 => self.dm_insertion_sort(),
             0xA06F => self.dm_quick_sort(),
+            0xA2EF => self.phone_number_lookup(),
+            0xA303 => self.frm_set_object_bounds(),
             0xA25B => self.select_time(),
             0xA2AF => self.abt_show_about(),
             0xA18C => self.frm_copy_label(),
@@ -879,6 +882,20 @@ impl Engine {
     fn sys_app_startup(&mut self) -> Answer {
         let (info_out, previous_out, globals_out) =
             (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+        let (command, block, flags) = self.launch;
+        if flags & NEW_GLOBALS == 0 {
+            // Launched with no globals of its own, as a lookup is: none
+            // made, A5 the caller's [measured: case:datelookup].
+            let info = self.chunk(64)?;
+            self.write16(info, command)?;
+            self.write32(info + 2, block)?;
+            self.write16(info + 6, flags)?;
+            self.write32(info_out, info)?;
+            self.write32(previous_out, self.cpu.registers.a[5])?;
+            self.write32(globals_out, 0)?;
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
 
         let Some(sizes) = self.resource(*b"code", 0).filter(|code| code.len() >= 8) else {
             return fault("no code 0");
@@ -894,7 +911,6 @@ impl Engine {
         // The SysAppInfoType a program reads its launch from: the command,
         // the parameter block, the flags, as the start-up code reads them.
         let info = self.chunk(64)?;
-        let (command, block, flags) = self.launch;
         self.write16(info, command)?;
         self.write32(info + 2, block)?;
         self.write16(info + 6, flags)?;
@@ -1096,6 +1112,19 @@ impl Engine {
                 "SysAppLaunch on card {card}, flags {flags:04x}: not measured"
             ));
         }
+        self.launch_program(id, (command, block, flags | DATA_RELOCATED), result, None)
+    }
+
+    /// A program of the ROM run to its end on the caller's stack, its
+    /// launch the command, block and flags given; where it returns, its
+    /// answer written to `result`, then what waits on it done.
+    fn launch_program(
+        &mut self,
+        id: u32,
+        launch: (u16, u32, u16),
+        result: u32,
+        lookup: Option<lookup::Lookup>,
+    ) -> Answer {
         let Some(file) = self.rom_database(id).map(|database| database.file.clone()) else {
             return fault(format!("SysAppLaunch of {id:08x}: no program of the ROM's"));
         };
@@ -1113,7 +1142,7 @@ impl Engine {
             resources: std::mem::replace(&mut self.resources, resources),
             header: std::mem::replace(&mut self.header, parsed.header.clone()),
             got: std::mem::take(&mut self.got),
-            launch: std::mem::replace(&mut self.launch, (command, block, flags | DATA_RELOCATED)),
+            launch: std::mem::replace(&mut self.launch, launch),
             a5: self.cpu.registers.a[5],
         };
         let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) else {
@@ -1127,18 +1156,20 @@ impl Engine {
             sp,
             result,
             program: Box::new(program),
+            lookup: lookup.map(Box::new),
         });
         self.call(entry, &[])
     }
 
     /// A program `SysAppLaunch` ran has returned: the caller's own again,
     /// and its answer written.
-    pub(super) fn launched_returned(
+    fn launched_returned(
         &mut self,
         resume: u32,
         sp: u32,
         result: u32,
         program: Program,
+        lookup: Option<lookup::Lookup>,
     ) -> Answer {
         let answer = self.cpu.registers.d[0];
         self.resources = program.resources;
@@ -1150,6 +1181,9 @@ impl Engine {
         self.cpu.registers.set_sp(sp);
         self.out32(result, answer)?;
         self.cpu.registers.d[0] = 0;
-        Ok(())
+        match lookup {
+            Some(lookup) => self.lookup_returned(lookup),
+            None => Ok(()),
+        }
     }
 }
