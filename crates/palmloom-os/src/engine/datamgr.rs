@@ -1205,6 +1205,25 @@ impl Engine {
     /// `DmFindSortPosition` gives them [measured: case:insertsort]. A
     /// deleted record is not measured.
     pub(super) fn dm_insertion_sort(&mut self) -> Answer {
+        self.sort_records(false)
+    }
+
+    /// `Err DmQuickSort(DmOpenRef dbR, DmComparF *compar, Int16 other)`:
+    /// on Palm OS 3.0, for ten records, no quicksort but the insertion
+    /// sort of `DmInsertionSort`, its ties taken otherwise, so that
+    /// records equal do not keep their order: a record equal to the one
+    /// before stays; one found equal to the middle of the search goes
+    /// before it, the search ended; one equal to the record where the
+    /// search ends goes before it. The calls in their order and the order
+    /// after are the reference's [measured: case:quicksort]; more records,
+    /// not measured, may be sorted otherwise. The Address Book sorts again
+    /// so when its Preferences change [measured: case:addrprefs].
+    pub(super) fn dm_quick_sort(&mut self) -> Answer {
+        self.sort_records(true)
+    }
+
+    /// `DmInsertionSort`, or with `quick`, `DmQuickSort`.
+    fn sort_records(&mut self, quick: bool) -> Answer {
         let (reference, compare) = (self.arg32(0)?, self.arg32(4)?);
         let other = self.arg16(8)?;
         let (database, _) = self.opened(reference)?;
@@ -1214,7 +1233,10 @@ impl Engine {
             .iter()
             .any(|record| record.attributes & DELETE != 0 || record.handle.is_none())
         {
-            return fault("DmInsertionSort of deleted records: not measured");
+            return fault("a sort of deleted records: not measured");
+        }
+        if quick && records.len() > 10 {
+            return fault("DmQuickSort of more than ten records: not measured");
         }
         for next in 1..records.len() {
             if self.compare_records(compare, &records[next - 1], &records[next], other, app_info)? <= 0 {
@@ -1222,18 +1244,27 @@ impl Engine {
             }
             let record = records[next].clone();
             let (mut low, mut high) = (0_i32, next as i32 - 1);
+            let mut found = None;
             while low < high {
                 let middle = i32::midpoint(low, high);
                 let order = self.compare_records(compare, &record, &records[middle as usize], other, app_info)?;
+                if quick && order == 0 {
+                    found = Some(middle as usize);
+                    break;
+                }
                 if order < 0 {
                     high = middle - 1;
                 } else {
                     low = middle + 1;
                 }
             }
-            let place = low as usize;
-            let order = self.compare_records(compare, &record, &records[place], other, app_info)?;
-            let place = if order < 0 { place } else { place + 1 };
+            let place = if let Some(place) = found {
+                place
+            } else {
+                let place = low as usize;
+                let order = self.compare_records(compare, &record, &records[place], other, app_info)?;
+                if order < 0 || (quick && order == 0) { place } else { place + 1 }
+            };
             records.remove(next);
             records.insert(place, record);
         }

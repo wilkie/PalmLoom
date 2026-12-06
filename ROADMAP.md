@@ -386,7 +386,11 @@ no `tAIN`.
 
 `memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
 Address Book's Edit and Options menus, which agree with nothing new but
-Undo of a field never changed, which does nothing.
+Undo of a field never changed, which does nothing. `addrprefs` goes on
+into the Address Book's Font, Preferences and Rename Custom Fields
+dialogs; its Preferences sort the records again with `DmQuickSort`,
+which on Palm OS 3.0 is, `quicksort` measures, the insertion sort with
+its ties taken otherwise.
 
 Next: more punctuation, as
 programs need it; more of each program's

@@ -316,6 +316,8 @@ In the order that builds an engine:
 | `todoshow` | To Do's Show dialog, its sort chosen and the records sorted again, and About |
 | `memoprefs` | Memo Pad's Preferences, its sort popup over the dialog, Alphabetic, OK, and About |
 | `addrmenu` | The Address Book's Edit menu, Undo of its empty Look Up, Options and About |
+| `addrprefs` | The Address Book's Font, Preferences (sorted again) and Rename Custom Fields dialogs |
+| `quicksort` | DmQuickSort by a comparator of the probe's: its calls, and the order after |
 | `insertsort` | DmInsertionSort by a comparator of the probe's: its calls, and the order after |
 | `memograffiti` | A memo written in Graffiti strokes drawn by the host in the ROM's Memo Pad |
 | `silkscreen` | The silkscreen's buttons, as `EvtGetPenBtnList` gives them |
@@ -392,6 +394,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `todoshow` | Screens by hash. To Do's Show dialog, a checkbox, its Sort by popup and OK, which calls `DmInsertionSort`; `MenuEraseStatus`, before About, with no command status shown, changes nothing. `AbtShowAbout` of a program without a `tAIN` 1000, as To Do has none, takes its database's name, "To Do List" |
 | `memoprefs` | Screens by hash. Memo Pad's Preferences and About need nothing new: what `memomenu`, `memofont` and the popups measured draws them the same |
 | `addrmenu` | Screens by hash. Undo of a field never changed, the empty Look Up, does nothing. The Look Up's insertion point, which PalmLoom does not draw, is off between 0.8 and 1.2 seconds after a tap here, and on at 0.6 and 1.4: the pictures after Undo and OK are taken at 1 second |
+| `addrprefs` | Screens by hash. The Preferences' OK sorts AddressDB again with `DmQuickSort`; the rest needs nothing new |
+| `quicksort` | Ten records, keys 3 1 2 1 3 0 5 2 4 1. No quicksort: `DmInsertionSort`'s calls, its ties taken otherwise. A record not above the one before stays; one found equal to the middle of the search goes before it, the search ended; one equal to the record where the search ends goes before it. Records equal do not keep their order: keys 1 end j d b. Attributes and IDs unchanged |
 | `insertsort` | Six records, keys 3 1 2 1 3 0, sorted stably. Each is compared with the one before; where that is greater, its place is searched by halves among those before (low 0, high one before it; while low is below high, the middle: below it, high is one below the middle, else low one above), then compared with the record at low, and put before it or after. The comparator is given the record being placed first, `other`, both records' attributes and IDs, and the app info, nil here. The attributes and IDs are unchanged: records move, nothing is made dirty |
 | `memograffiti` | Three strokes, N, I and L, write "Nil" into Memo Pad: the first, a key in its list, begins a new memo, and Memo Pad makes it a capital itself. Pictures every 50 milliseconds after the last stroke (not committed) measured the insertion point's blink: the key's character is drawn about 60 milliseconds after the stroke ends, the insertion point on with it for half a second, then off for half, then on. After the first key, which opens the edit form, its phase is otherwise, and not measured |
 | `silkscreen` | Four buttons, each 27 by 28: Menu (0, 192), Applications (0, 164), Calculator (133, 164) and Find (133, 192); their keys 0105, 0108, 010B and 010A, the command modifier |

@@ -1,0 +1,274 @@
+{
+  "case": "quicksort",
+  "caseHash": "sha256:67a2a600a39e490187768e728aacac15a03bc124edd3a5e919d65cf0afad0478",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "create",
+          "result": "0"
+        },
+        {
+          "args": "attributes",
+          "function": "info one",
+          "result": "64"
+        },
+        {
+          "args": "id",
+          "function": "info one",
+          "result": "1"
+        },
+        {
+          "args": "attributes",
+          "function": "info two",
+          "result": "64"
+        },
+        {
+          "args": "id",
+          "function": "info two",
+          "result": "2"
+        },
+        {
+          "args": "",
+          "function": "app info",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "calls",
+          "result": "ab7 ba7 ac7 cb7 ca7 ad7 dc7 db7 ae7 ef7 fc7 fd7 fd7 eg7 gh7 hc7 gi7 ih7 ia7 ie7 ig7 gj7 jc7 jd7 "
+        },
+        {
+          "args": "record 0",
+          "function": "key",
+          "result": "0"
+        },
+        {
+          "args": "record 0",
+          "function": "tag",
+          "result": "f"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 0",
+          "function": "unique",
+          "result": "6"
+        },
+        {
+          "args": "record 1",
+          "function": "key",
+          "result": "1"
+        },
+        {
+          "args": "record 1",
+          "function": "tag",
+          "result": "j"
+        },
+        {
+          "args": "record 1",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 1",
+          "function": "unique",
+          "result": "10"
+        },
+        {
+          "args": "record 2",
+          "function": "key",
+          "result": "1"
+        },
+        {
+          "args": "record 2",
+          "function": "tag",
+          "result": "d"
+        },
+        {
+          "args": "record 2",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 2",
+          "function": "unique",
+          "result": "4"
+        },
+        {
+          "args": "record 3",
+          "function": "key",
+          "result": "1"
+        },
+        {
+          "args": "record 3",
+          "function": "tag",
+          "result": "b"
+        },
+        {
+          "args": "record 3",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 3",
+          "function": "unique",
+          "result": "2"
+        },
+        {
+          "args": "record 4",
+          "function": "key",
+          "result": "2"
+        },
+        {
+          "args": "record 4",
+          "function": "tag",
+          "result": "h"
+        },
+        {
+          "args": "record 4",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 4",
+          "function": "unique",
+          "result": "8"
+        },
+        {
+          "args": "record 5",
+          "function": "key",
+          "result": "2"
+        },
+        {
+          "args": "record 5",
+          "function": "tag",
+          "result": "c"
+        },
+        {
+          "args": "record 5",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 5",
+          "function": "unique",
+          "result": "3"
+        },
+        {
+          "args": "record 6",
+          "function": "key",
+          "result": "3"
+        },
+        {
+          "args": "record 6",
+          "function": "tag",
+          "result": "a"
+        },
+        {
+          "args": "record 6",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 6",
+          "function": "unique",
+          "result": "1"
+        },
+        {
+          "args": "record 7",
+          "function": "key",
+          "result": "3"
+        },
+        {
+          "args": "record 7",
+          "function": "tag",
+          "result": "e"
+        },
+        {
+          "args": "record 7",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 7",
+          "function": "unique",
+          "result": "5"
+        },
+        {
+          "args": "record 8",
+          "function": "key",
+          "result": "4"
+        },
+        {
+          "args": "record 8",
+          "function": "tag",
+          "result": "i"
+        },
+        {
+          "args": "record 8",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 8",
+          "function": "unique",
+          "result": "9"
+        },
+        {
+          "args": "record 9",
+          "function": "key",
+          "result": "5"
+        },
+        {
+          "args": "record 9",
+          "function": "tag",
+          "result": "g"
+        },
+        {
+          "args": "record 9",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "record 9",
+          "function": "unique",
+          "result": "7"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -605,6 +605,7 @@ impl Engine {
             0xA10E => self.ctl_erase_control(),
             0xA10D => self.ctl_draw_control(),
             0xA2B4 => self.dm_insertion_sort(),
+            0xA06F => self.dm_quick_sort(),
             0xA25B => self.select_time(),
             0xA2AF => self.abt_show_about(),
             0xA18C => self.frm_copy_label(),
