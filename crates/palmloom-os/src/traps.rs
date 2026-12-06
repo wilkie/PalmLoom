@@ -389,6 +389,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA295, "GetCharAttr", 0),
     kept_trap(0xA296, "GetCharCaselessValue", 2),
     kept_trap(0xA2A2, "KeyCurrentState", 0),
+    kept_trap(0xA2AF, "AbtShowAbout", 4),
     kept_trap(0xA2B3, "SysInsertionSort", 16),
     kept_trap(0xA2B6, "SclSetScrollBar", 12),
     kept_trap(0xA2CC, "EvtEventAvail", 0),

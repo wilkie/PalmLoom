@@ -127,6 +127,10 @@ impl Engine {
         let Some(resource) = self.any_resource(*b"Talt", id) else {
             return fault(format!("Talt {id}: none"));
         };
+        // The menu let go of, as a dialog lets it go, to be loaded again
+        // on its first pull-down [measured: case:todofont, To Do's menu
+        // opened again on Record after Lookup's alert].
+        self.dispose_menu()?;
         let word = |at: usize| {
             resource
                 .get(at..at + 2)

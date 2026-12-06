@@ -377,12 +377,17 @@ impl Engine {
                 }
                 let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
                 let text = self.string(self.read32(at + 10)?)?;
-                self.draw_text(
-                    self.byte(at + 8)?,
-                    &text,
-                    (i32::from(x), i32::from(y)),
-                    Ink::Paint,
-                )
+                let font = self.byte(at + 8)?;
+                // A line a carriage return, each the font's height below
+                // the last [measured: case:datemenus#purge, "Delete events
+                // older" and "than:"]; a linefeed taken the same.
+                let (_, high) = Self::measured(font, b"")?;
+                let mut y = i32::from(y);
+                for line in text.split(|&byte| byte == b'\r' || byte == b'\n') {
+                    self.draw_text(font, line, (i32::from(x), y), Ink::Paint)?;
+                    y += high;
+                }
+                Ok(())
             }
             FIELD => self.draw_field(at),
             CONTROL => self.draw_control(at),
@@ -1389,7 +1394,12 @@ impl Engine {
                 let (x, y) = point(self, 2)?;
                 let font = self.byte(at + 8)?;
                 let text = self.string(self.read32(at + 10)?)?;
-                let (width, height) = Self::measured(font, &text)?;
+                let (mut width, mut height) = (0, 0);
+                for line in text.split(|&byte| byte == b'\r' || byte == b'\n') {
+                    let (wide, high) = Self::measured(font, line)?;
+                    width = width.max(wide);
+                    height += high;
+                }
                 [x, y, width, height]
             }
             POPUP => [0, 0, 0, 0],
@@ -1861,6 +1871,75 @@ impl Engine {
 }
 
 impl Engine {
+    /// `void AbtShowAbout(UInt32 creator)`: the System's form 11000 done
+    /// as a dialog and deleted, the program's name, its `tAIN` 1000, put
+    /// in its title at the `%` and over its first label, and its version,
+    /// its `tver` 1, in its second label after "v. " [measured:
+    /// case:datemenus#about, its trace]. The program asked about is the
+    /// one running; another is not measured.
+    pub(super) fn abt_show_about(&mut self) -> Answer {
+        let creator = self.arg32(0)?;
+        if creator != u32::from_be_bytes(self.header.creator.0) {
+            return fault("AbtShowAbout of another program than the one running: not measured");
+        }
+        let (Some(name), Some(version)) = (
+            self.resource(*b"tAIN", ABOUT_NAME).map(<[u8]>::to_vec),
+            self.resource(*b"tver", ABOUT_VERSION).map(<[u8]>::to_vec),
+        ) else {
+            return fault("AbtShowAbout of a program without its name or version");
+        };
+        let until_nul = |bytes: &[u8]| {
+            bytes
+                .iter()
+                .take_while(|&&b| b != 0)
+                .copied()
+                .collect::<Vec<u8>>()
+        };
+        let (name, version) = (until_nul(&name), until_nul(&version));
+        self.init_form(ABOUT_FORM)?;
+        let form = self.cpu.registers.a[0];
+        let mut labels = 0;
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            let (to, from) = match kind {
+                TITLE => {
+                    let to = self.read32(at + 8)?;
+                    let text = self.string(to)?;
+                    let Some(at) = text.iter().position(|&b| b == b'%') else {
+                        return fault("AbtShowAbout's title without its %");
+                    };
+                    (to + at as u32, name.clone())
+                }
+                LABEL if labels < 2 => {
+                    labels += 1;
+                    let to = self.read32(at + 10)?;
+                    if labels == 1 {
+                        (to, name.clone())
+                    } else {
+                        let text = self.string(to)?;
+                        let Some(at) = text.iter().position(|&b| b == b' ') else {
+                            return fault("AbtShowAbout's version without its space");
+                        };
+                        (to + at as u32 + 1, version.clone())
+                    }
+                }
+                _ => continue,
+            };
+            let room = self.string(to)?.len();
+            if from.len() > room {
+                return fault(
+                    "AbtShowAbout: a name or version longer than its place: not measured",
+                );
+            }
+            self.write(to, &from)?;
+            self.write(to + from.len() as u32, &[0])?;
+        }
+        self.do_dialog(form)?;
+        self.delete_form(form)
+    }
+}
+
+impl Engine {
     /// `void FrmUpdateForm(UInt16 formId, UInt16 updateCode)`: a
     /// `frmUpdateEvent` queued, of the form's id and the code
     /// [measured: case:memofont#launch, Memo Pad's list drawn again in the
@@ -1874,6 +1953,12 @@ impl Engine {
         self.enqueue(event)
     }
 }
+
+/// `AbtShowAbout`'s form, the System's, and the ids of the program's name
+/// and version among its resources.
+const ABOUT_FORM: u16 = 11000;
+const ABOUT_NAME: u16 = 1000;
+const ABOUT_VERSION: u16 = 1;
 
 /// The symbol font, and its character the upper shift shows.
 const SHIFT_FONT: u8 = 3;

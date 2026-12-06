@@ -347,7 +347,16 @@ week keeps the weekday of the date before. The later year's arrow comes
 to nothing. It also wanted `FrmCopyTitle` and `FrmCopyLabel` on a form
 drawn, and controls set to what they were drawing nothing.
 
-Next: more punctuation, as programs need it; more of each program's
+`datemenus` taps the Date Book's menus: the open pull-down's title,
+which closes it and leaves the bar, so that the menu opens again on the
+bar alone; Purge, whose label breaks its line at a carriage return; and
+About, the System's `AbtShowAbout`. An alert, as a dialog does, lets go
+of the menu, which opens again on its first pull-down. Not yet: New
+Event's Set Time (`SelectTimeV33`) and Preferences' alarm sounds
+(`SndCreateMidiList`).
+
+Next: the Date Book's Set Time and Preferences; more punctuation, as
+programs need it; more of each program's
 dialogs and menus.
 
 **Memo Pad, from the ROM, to its first screen, the same every pixel.** Memo

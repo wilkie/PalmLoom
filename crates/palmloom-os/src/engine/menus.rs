@@ -27,6 +27,8 @@ const BITS_BEHIND: u32 = 4;
 const SAVED_ACTIVE: u32 = 8;
 const ATTR: u32 = 16;
 const CUR_MENU: u32 = 18;
+/// `noMenuSelection`: no pull-down current.
+const NO_MENU: u16 = 0xFFFF;
 const CUR_ITEM: u32 = 20;
 const NUM_MENUS: u32 = 26;
 const MENUS: u32 = 28;
@@ -223,6 +225,15 @@ impl Engine {
         self.draw = was;
         self.set_bar_attr(bar, VISIBLE, true)?;
         let current = self.read16(bar + CUR_MENU)?;
+        // The bar alone, its pull-down closed by its title before
+        // [measured: case:datemenus#reopened].
+        if current == NO_MENU {
+            let window = self.read32(bar + BAR_WIN)?;
+            let active = self.events.active;
+            self.change_window(active, window, None);
+            self.draw = window;
+            return Ok(());
+        }
         self.open_pull_down(bar, current)?;
         let pull_down = self.read32(self.pull_down(bar, current)? + MENU_WIN)?;
         let active = self.events.active;
@@ -314,7 +325,9 @@ impl Engine {
     /// active before it active again and drawn in.
     fn close_menu(&mut self, bar: u32) -> Answer {
         let current = self.read16(bar + CUR_MENU)?;
-        self.close_pull_down(bar, current)?;
+        if current != NO_MENU {
+            self.close_pull_down(bar, current)?;
+        }
         let window = self.read32(bar + BAR_WIN)?;
         let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, BAR_BOUNDS);
         self.forget_window(window)?;
@@ -474,8 +487,20 @@ impl Engine {
             let at = (x - BAR_BOUNDS[0], y - BAR_BOUNDS[1]);
             for index in 0..self.menu_count(bar)? {
                 let pull_down = self.pull_down(bar, index)?;
-                if inside(self.rect(pull_down + TITLE_BOUNDS)?, at) && index != current {
+                if !inside(self.rect(pull_down + TITLE_BOUNDS)?, at) {
+                    continue;
+                }
+                if index == current {
+                    // The title of the pull-down open: it closed, the bar
+                    // left, and none current, so that the menu opens again
+                    // without one [measured: case:datemenus#title,
+                    // #reopened].
                     self.close_pull_down(bar, current)?;
+                    self.write16(bar + CUR_MENU, NO_MENU)?;
+                } else {
+                    if current != NO_MENU {
+                        self.close_pull_down(bar, current)?;
+                    }
                     self.write16(bar + CUR_MENU, index)?;
                     self.write16(bar + CUR_ITEM, 0xFFFF)?;
                     self.open_pull_down(bar, index)?;
@@ -485,6 +510,9 @@ impl Engine {
             self.change_window(self.events.active, window, None);
             self.draw = window;
             return Ok(());
+        }
+        if current == NO_MENU {
+            return self.close_menu(bar);
         }
         let pull_down = self.pull_down(bar, current)?;
         let bounds @ [_, top, _, _] = self.rect(pull_down + BOUNDS)?;

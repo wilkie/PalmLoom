@@ -552,6 +552,7 @@ impl Engine {
             0xA320 => self.font_select(),
             0xA18E => self.frm_get_label(),
             0xA2D0 => self.select_day(),
+            0xA2AF => self.abt_show_about(),
             0xA18C => self.frm_copy_label(),
             0xA1A4 => self.frm_set_gadget_data(),
             0xA1A3 => self.frm_get_gadget_data(),
