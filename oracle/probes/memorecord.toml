@@ -1,0 +1,3 @@
+about = "Memo Pad's Record menu: New Memo, and Delete Memo without its backup copy; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -513,12 +513,14 @@ impl Engine {
     }
 
     /// `Err DmDeleteRecord(DmOpenRef dbP, UInt16 index)`: the chunk gone,
-    /// the record kept, marked deleted and dirty.
+    /// the record kept, marked deleted and dirty, busy as it was: Memo
+    /// Pad's memo deleted while it has it is busy after [measured:
+    /// case:memorecord#after].
     pub(super) fn dm_delete_record(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
         let (database, index) = self.record(reference, index)?;
         let record = &mut database.records[index];
-        record.attributes = (record.attributes | DELETE | DIRTY) & !BUSY;
+        record.attributes |= DELETE | DIRTY;
         let handle = record.handle.take();
         database.modification += 1;
         if let Some(handle) = handle {
