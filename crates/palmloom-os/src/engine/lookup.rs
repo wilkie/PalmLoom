@@ -43,7 +43,8 @@ impl Engine {
     /// strings; listed by the sort field, beside the list's phone. The
     /// Address Book's own form shows over the caller's, and puts the
     /// caller's back when it ends [measured: case:datelookup, "Lunch"
-    /// looked up and cancelled]. A selection, a word longer than eleven
+    /// looked up and cancelled]. No word there, nothing looked up: the
+    /// Address Book lists all [measured: case:datechoose#lookup]. A selection, a word longer than eleven
     /// characters and a number pasted are not measured.
     pub(super) fn phone_number_lookup(&mut self) -> Answer {
         let field = self.arg32(0)?;
@@ -95,7 +96,8 @@ impl Engine {
     /// nothing changed [measured: case:datelookup, Cancel]. With a result,
     /// its text put on the clipboard and pasted over the word, and its
     /// handle let go [measured: case:datepaste#pasted, "Palm" found
-    /// alone, so pasted with no form shown].
+    /// alone, so pasted with no form shown; case:datechoose#added, an
+    /// address chosen from the list and added where no word was].
     pub(super) fn lookup_returned(&mut self, lookup: Lookup) -> Answer {
         let handle = self.read32(lookup.block + RESULT_HANDLE)?;
         if handle == 0 {

@@ -1,0 +1,3 @@
+about = "The Date Book's Phone Lookup listing addresses, one chosen and added at the insertion point"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
