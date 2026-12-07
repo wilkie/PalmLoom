@@ -965,6 +965,36 @@ impl Engine {
 }
 
 impl Engine {
+    /// `void CategoryInitialize(AppInfoPtr appInfoP, UInt16
+    /// localizedAppInfoStrID)`: the categories named from the program's
+    /// `tAIS`, its strings one after another, a name to each category it
+    /// has one for, copied with its terminator, and the category marked
+    /// renamed; every category's unique ID its index, and the last ID
+    /// fifteen [measured: case:expense#after, Expense's new database, its
+    /// app info's bytes; its trace: `StrLen`, `DmStrCopy`, `DmWrite` and
+    /// `DmSet` for each]. A category with no name in it is left as it
+    /// was: Expense has cleared them all before.
+    pub(super) fn category_initialize(&mut self) -> Answer {
+        let (at, id) = (self.arg32(0)?, self.arg16(4)?);
+        let Some(strings) = self.any_resource(*b"tAIS", id) else {
+            return fault(format!("tAIS {id}: none"));
+        };
+        let mut names = strings.split(|&byte| byte == 0);
+        let mut renamed = self.read16(at)?;
+        for index in 0..16u32 {
+            let name = names.next().unwrap_or_default();
+            if !name.is_empty() {
+                let label = at + 2 + index * 16;
+                self.write(label, name)?;
+                self.write(label + name.len() as u32, &[0])?;
+                renamed |= 1 << index;
+            }
+            self.write(at + 258 + index, &[index as u8])?;
+        }
+        self.write16(at, renamed)?;
+        self.write(at + 274, &[15])
+    }
+
     /// Whether a category holds a record, not deleted, as
     /// `DmSeekRecordInCategory` finds one.
     pub(super) fn category_holds(&mut self, reference: u32, index: usize) -> Result<bool, Stop> {
@@ -1490,8 +1520,9 @@ impl Engine {
     /// *nameP, UInt16 *attributesP, UInt16 *versionP, UInt32 *crDateP,
     /// UInt32 *modDateP, UInt32 *bckUpDateP, UInt32 *modNumP, LocalID
     /// *appInfoIDP, LocalID *sortInfoIDP, UInt32 *typeP, UInt32
-    /// *creatorP)`: of a database made, what is given. Its dates and sort
-    /// info are not kept, and not measured.
+    /// *creatorP)`: of a database made, what is given, and its
+    /// modification number up by one. Its dates and sort info are not
+    /// kept, and not measured.
     pub(super) fn dm_set_database_info(&mut self) -> Answer {
         let id = self.arg32(2)?;
         let pointer = |engine: &Self, offset: u32| engine.arg32(offset);
@@ -1547,9 +1578,12 @@ impl Engine {
         if let Some(version) = version {
             database.version = version;
         }
-        if let Some(modification) = modification {
-            database.modification = modification;
+        // Each call puts the modification number up by one, whatever it
+        // sets [measured: case:dbsetinfo]; one given is not measured.
+        if modification.is_some() {
+            return fault("DmSetDatabaseInfo of a modification number: not measured");
         }
+        database.modification += 1;
         if let Some(local) = app_info {
             database.app_info = (local != 0).then_some(local & !1);
         }

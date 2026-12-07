@@ -221,6 +221,8 @@ pub(super) struct Insertion {
     at: u16,
     resume: u32,
     sp: u32,
+    /// `SysQSort`'s: two elements found equal are not measured.
+    quick: bool,
 }
 
 impl Engine {
@@ -231,11 +233,26 @@ impl Engine {
     /// nought. How many times the ROM's calls it, and in what order, is
     /// not measured: a comparator that only compares sees no difference.
     pub(super) fn sys_insertion_sort(&mut self) -> Answer {
+        self.sort_on_comparator("SysInsertionSort", false)
+    }
+
+    /// `void SysQSort(void *baseP, Int16 numOfElements, Int16 width,
+    /// CmpFuncPtr comparF, Int32 other)`: sorted as `SysInsertionSort`
+    /// sorts, which comes to the same where no two elements are equal
+    /// [measured: case:expense, its trace: Expense's own comparator].
+    /// Which comparisons the ROM's makes is not measured; nor where equal
+    /// elements end, which is not stable in a quicksort: a comparator
+    /// answering nought stops it.
+    pub(super) fn sys_q_sort(&mut self) -> Answer {
+        self.sort_on_comparator("SysQSort", true)
+    }
+
+    fn sort_on_comparator(&mut self, name: &str, quick: bool) -> Answer {
         let (base, count) = (self.arg32(0)?, self.arg16(4)? as i16);
         let width = self.arg16(6)? as i16;
         let (compare, other) = (self.arg32(8)?, self.arg32(12)?);
         if width <= 0 {
-            return fault(format!("SysInsertionSort of elements {width} wide"));
+            return fault(format!("{name} of elements {width} wide"));
         }
         let sort = Insertion {
             base,
@@ -247,6 +264,7 @@ impl Engine {
             at: 1,
             resume: self.cpu.registers.pc,
             sp: self.cpu.registers.sp(),
+            quick,
         };
         self.insertion_on(sort)
     }
@@ -283,6 +301,9 @@ impl Engine {
     /// the element followed down, else the next element taken.
     pub(super) fn insertion_called_back(&mut self, mut sort: Insertion) -> Answer {
         let result = self.cpu.registers.d[0] as u16 as i16;
+        if sort.quick && result == 0 {
+            return fault("SysQSort of two elements equal: not measured");
+        }
         self.cpu.registers.pc = sort.resume;
         self.cpu.registers.set_sp(sort.sp);
         if result > 0 {

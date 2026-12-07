@@ -1,0 +1,3 @@
+about = "Expense, the ROM's: launched and stopped; ExpenseDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

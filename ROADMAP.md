@@ -439,7 +439,11 @@ it), and a new name of nothing, each leaving all as it was.
 Business chosen, Home added in Edit Categories and chosen. It found that
 Edit Categories opens with the current category selected.
 `addrcategory` does the same in the Address Book, with its QuickList,
-and agreed with nothing new. `memoundo3` undoes a Paste over a
+and agreed with nothing new. `expense` launches Expense, which makes
+ExpenseDB on its first run: it wanted `CategoryInitialize`, naming the
+categories from the program's `tAIS`, and `SysQSort` on Expense's own
+comparator; and `dbsetinfo` found that every `DmSetDatabaseInfo` puts
+the modification number up by one. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no
