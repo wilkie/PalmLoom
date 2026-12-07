@@ -1,0 +1,3 @@
+about = "The Address Book's category list and Edit Categories: Business chosen, Home added and chosen; AddressDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
