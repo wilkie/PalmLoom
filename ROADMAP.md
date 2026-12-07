@@ -431,7 +431,10 @@ a tap on the list selects, Rename asks with the name there selected,
 and Delete, with no records in the category, asks nothing.
 `memocatdelete` deletes Business with a memo in it: the System's alert
 10015 asks first, and its Yes moves the memo to Unfiled; New's Cancel
-changes nothing. `memoundo3` undoes a Paste over a
+changes nothing. `memocaterrors` takes the ways it refuses: Rename or
+Delete with none selected (the System's alert 10000), Rename's Cancel,
+Remove Category's No, a new name had already (alert 10012, the name in
+it), and a new name of nothing, each leaving all as it was. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

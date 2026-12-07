@@ -1,0 +1,3 @@
+about = "Memo Pad's Edit Categories where it refuses: none selected, Cancel, No, a name had, no name; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

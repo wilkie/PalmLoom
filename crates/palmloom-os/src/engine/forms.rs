@@ -1364,7 +1364,11 @@ impl Engine {
             }
             let selected = sorted.get(usize::from(self.read16(list + 18)?)).cloned();
             let buttons = [new, rename, delete];
-            let index = self.category_button(reference, uneditable, button, buttons, selected)?;
+            let index = match self.category_button(reference, uneditable, button, buttons, selected)? {
+                Edited::Unchanged => continue,
+                Edited::Named(index) => Some(index),
+                Edited::Deleted => None,
+            };
             let names = self.category_names(reference)?;
             sorted = Self::sorted_editable(&names, uneditable);
             let texts: Vec<Vec<u8>> = sorted.iter().map(|(name, _)| name.clone()).collect();
@@ -1389,7 +1393,10 @@ impl Engine {
     }
 
     /// Edit Categories' New, Rename or Delete done, as `category_edit`
-    /// says; the category given a name, to be selected after.
+    /// says: none where all is left as it was; else the category given a
+    /// name, to be selected after, if one was. Rename and Delete with none
+    /// selected ask for one with the System's alert, and leave all as it
+    /// was [measured: case:memocaterrors#unselected].
     fn category_button(
         &mut self,
         reference: u32,
@@ -1397,37 +1404,50 @@ impl Engine {
         button: u16,
         [new, rename, delete]: [u16; 3],
         selected: Option<(Vec<u8>, u16)>,
-    ) -> Result<Option<usize>, Stop> {
+    ) -> Result<Edited, Stop> {
+        if button != new && selected.is_none() {
+            self.alert(Self::SELECT_CATEGORY_ALERT, [0; 3])?;
+            return Ok(Edited::Unchanged);
+        }
         if button == new {
-            // Its Cancel leaves all as it was [measured:
-            // case:memocatdelete#cancelled].
+            // Its Cancel, and its OK on no name, leave all as it was
+            // [measured: case:memocatdelete#cancelled,
+            // case:memocaterrors#empty]; a name had already is said so,
+            // with the System's alert, and all left as it was too
+            // [measured: case:memocaterrors#had].
             let Some(name) = self.ask_category_name(b"")? else {
-                return Ok(None);
+                return Ok(Edited::Unchanged);
             };
             let names = self.category_names(reference)?;
+            if name.is_empty() {
+                return Ok(Edited::Unchanged);
+            }
+            if names.contains(&name) {
+                self.say_category_had(&name)?;
+                return Ok(Edited::Unchanged);
+            }
             let Some(index) = (uneditable..16).find(|&index| names[index].is_empty()) else {
                 return fault("a new category with none free: not measured");
             };
-            if name.is_empty() || names.contains(&name) {
-                return fault("a new category's name empty or had: not measured");
-            }
             self.set_category(reference, index, &name, 2)?;
-            Ok(Some(index))
+            Ok(Edited::Named(index))
         } else if button == rename {
             // The name dialog given the category's name, all of it
             // selected [measured: case:memocatrename#renaming].
             let Some((had, index)) = selected else {
                 return fault("Rename with no category selected: not measured");
             };
+            // Its Cancel leaves all as it was [measured:
+            // case:memocaterrors#kept].
             let Some(name) = self.ask_category_name(&had)? else {
-                return fault("Rename's Cancel: not measured");
+                return Ok(Edited::Unchanged);
             };
             let names = self.category_names(reference)?;
             if name.is_empty() || names.contains(&name) {
                 return fault("a category renamed empty, as it was, or as another: not measured");
             }
             self.set_category(reference, usize::from(index), &name, 1)?;
-            Ok(Some(usize::from(index)))
+            Ok(Edited::Named(usize::from(index)))
         } else if button == delete {
             // A category with no records deleted without asking, and none
             // selected after [measured: case:memocatrename#deleted]; one
@@ -1436,14 +1456,16 @@ impl Engine {
             let Some((_, index)) = selected else {
                 return fault("Delete with no category selected: not measured");
             };
+            // Its No leaves all as it was [measured:
+            // case:memocaterrors#refused].
             if self.category_holds(reference, usize::from(index))? {
                 self.alert(Self::REMOVE_CATEGORY_ALERT, [0; 3])?;
                 if self.cpu.registers.d[0] != 0 {
-                    return fault("Remove Category's No: not measured");
+                    return Ok(Edited::Unchanged);
                 }
             }
             self.delete_category(reference, usize::from(index))?;
-            Ok(None)
+            Ok(Edited::Deleted)
         } else {
             fault("an Edit Categories button not known")
         }
@@ -1488,6 +1510,23 @@ impl Engine {
         }
         Ok(name)
     }
+
+    /// A category's name had already, said so with the System's alert,
+    /// the name in its message.
+    fn say_category_had(&mut self, name: &[u8]) -> Answer {
+        let Some(at) = self.new_chunk(super::memory::DYNAMIC, name.len() as u32 + 1, None) else {
+            return fault("no room for a category's name");
+        };
+        self.write(at, name)?;
+        self.write(at + name.len() as u32, &[0])?;
+        self.alert(Self::CATEGORY_HAD_ALERT, [at, 0, 0])?;
+        self.free(at, "MemPtrFree")
+    }
+
+    /// The System's alerts asking for a category to be selected, and
+    /// saying a category's name is had already.
+    const SELECT_CATEGORY_ALERT: u16 = 10000;
+    const CATEGORY_HAD_ALERT: u16 = 10012;
 
     /// The System's alert asking whether to delete a category with
     /// records in it.
@@ -2695,6 +2734,16 @@ impl Engine {
         }
         fault("FrmSetTitle of a form without a title")
     }
+}
+
+/// What an Edit Categories button did.
+enum Edited {
+    /// All left as it was.
+    Unchanged,
+    /// A category given a name, to be selected after.
+    Named(usize),
+    /// A category deleted, none selected after.
+    Deleted,
 }
 
 impl Engine {
