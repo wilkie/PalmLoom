@@ -1312,8 +1312,9 @@ impl Engine {
         };
         self.write32(title_object + 8, title_at)?;
         let buttons = self.buttons_from_left(form)?;
-        let [ok, new] = [buttons.first(), buttons.get(1)];
-        let (Some(&ok), Some(&new)) = (ok, new) else {
+        let [Some(&ok), Some(&new), Some(&rename), Some(&delete)] =
+            [0, 1, 2, 3].map(|index| buttons.get(index))
+        else {
             return fault("an Edit Categories form of other buttons");
         };
         let list = (0..self.object_count(form)?)
@@ -1330,6 +1331,7 @@ impl Engine {
         let sorted = Self::sorted_editable(&names, uneditable);
         let texts: Vec<Vec<u8>> = sorted.iter().map(|(name, _)| name.clone()).collect();
         let mut chunk = self.set_list_names(list, &texts)?;
+        let mut sorted = sorted;
         self.redraw_list(list)?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         loop {
@@ -1338,31 +1340,40 @@ impl Engine {
             self.track_pen();
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.set_last_point((point.0 as i16, point.1 as i16));
+            // A tap on an item selects it [measured:
+            // case:memocatrename#selected].
+            let [list_left, list_top, list_width, list_height] = self.rect_at(list + 2)?;
+            if (list_left..list_left + list_width).contains(&point.0)
+                && (list_top..list_top + list_height).contains(&point.1)
+            {
+                let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+                let row = (point.1 - list_top) / line + i32::from(self.read16(list + 20)?);
+                if row >= sorted.len() as i32 {
+                    return fault("a tap in Edit Categories' list past its items: not measured");
+                }
+                self.take_pen_up();
+                self.write16(list + 18, row as u16)?;
+                self.redraw_list(list)?;
+                continue;
+            }
             let Some(button) = self.dialog_control_at(form, point)? else {
-                return fault("a tap in Edit Categories but on a button: not measured");
+                return fault("a tap in Edit Categories but on a button or its list: not measured");
             };
             if button == ok {
                 break;
             }
-            if button != new {
-                return fault("Edit Categories' Rename or Delete: not measured");
-            }
-            let name = self.ask_category_name()?;
+            let selected = sorted.get(usize::from(self.read16(list + 18)?)).cloned();
+            let buttons = [new, rename, delete];
+            let index = self.category_button(reference, uneditable, button, buttons, selected)?;
             let names = self.category_names(reference)?;
-            let Some(index) = (uneditable..16).find(|&index| names[index].is_empty()) else {
-                return fault("a new category with none free: not measured");
-            };
-            if name.is_empty() || names.contains(&name) {
-                return fault("a new category's name empty or had: not measured");
-            }
-            self.set_category(reference, index, &name)?;
-            let names = self.category_names(reference)?;
-            let sorted = Self::sorted_editable(&names, uneditable);
+            sorted = Self::sorted_editable(&names, uneditable);
             let texts: Vec<Vec<u8>> = sorted.iter().map(|(name, _)| name.clone()).collect();
             self.write32(list + 12, 0)?;
             self.free(chunk, "CategoryFreeList")?;
             chunk = self.set_list_names(list, &texts)?;
-            let selected = sorted.iter().position(|(_, at)| usize::from(*at) == index);
+            let selected = index.and_then(|index| {
+                sorted.iter().position(|(_, at)| usize::from(*at) == index)
+            });
             self.write16(list + 18, selected.map_or(0xFFFF, |at| at as u16))?;
             self.redraw_list(list)?;
         }
@@ -1377,9 +1388,57 @@ impl Engine {
         Ok(())
     }
 
-    /// A new category's name, asked for with the System's form: its OK
-    /// gives the field's text; its Cancel is not measured.
-    fn ask_category_name(&mut self) -> Result<Vec<u8>, Stop> {
+    /// Edit Categories' New, Rename or Delete done, as `category_edit`
+    /// says; the category given a name, to be selected after.
+    fn category_button(
+        &mut self,
+        reference: u32,
+        uneditable: usize,
+        button: u16,
+        [new, rename, delete]: [u16; 3],
+        selected: Option<(Vec<u8>, u16)>,
+    ) -> Result<Option<usize>, Stop> {
+        if button == new {
+            let name = self.ask_category_name(b"")?;
+            let names = self.category_names(reference)?;
+            let Some(index) = (uneditable..16).find(|&index| names[index].is_empty()) else {
+                return fault("a new category with none free: not measured");
+            };
+            if name.is_empty() || names.contains(&name) {
+                return fault("a new category's name empty or had: not measured");
+            }
+            self.set_category(reference, index, &name, 2)?;
+            Ok(Some(index))
+        } else if button == rename {
+            // The name dialog given the category's name, all of it
+            // selected [measured: case:memocatrename#renaming].
+            let Some((had, index)) = selected else {
+                return fault("Rename with no category selected: not measured");
+            };
+            let name = self.ask_category_name(&had)?;
+            let names = self.category_names(reference)?;
+            if name.is_empty() || names.contains(&name) {
+                return fault("a category renamed empty, as it was, or as another: not measured");
+            }
+            self.set_category(reference, usize::from(index), &name, 1)?;
+            Ok(Some(usize::from(index)))
+        } else if button == delete {
+            // A category with no records deleted without asking, and none
+            // selected after [measured: case:memocatrename#deleted].
+            let Some((_, index)) = selected else {
+                return fault("Delete with no category selected: not measured");
+            };
+            self.delete_category(reference, usize::from(index))?;
+            Ok(None)
+        } else {
+            fault("an Edit Categories button not known")
+        }
+    }
+
+    /// A category's name, asked for with the System's form, its field
+    /// given the name there is, all of it selected: its OK gives the
+    /// field's text; its Cancel is not measured.
+    fn ask_category_name(&mut self, had: &[u8]) -> Result<Vec<u8>, Stop> {
         self.init_form(Self::CATEGORY_NAME_FORM)?;
         let form = self.cpu.registers.a[0];
         let buttons = self.buttons_from_left(form)?;
@@ -1396,6 +1455,10 @@ impl Engine {
         let before = self.forms.active;
         self.write16(form + FOCUS, field_index)?;
         self.set_field_max_chars(field, 15)?;
+        if !had.is_empty() {
+            self.set_field_text(field, had, false)?;
+            self.set_field_selection(field, (0, had.len() as u16))?;
+        }
         self.do_dialog(form)?;
         // The field let go of, and Graffiti's shift with it, the dialog
         // gone [measured: its trace: `FldReleaseFocus`, `GrfSetState`].

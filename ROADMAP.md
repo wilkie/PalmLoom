@@ -426,7 +426,9 @@ the category Work with its Edit Categories: the System's forms 10000 and
 11100, its title the editing item's text, New asking for a name as
 `FrmDoDialog` asks with the host's keys typed into its field, and the
 name given to the first free category, its unique ID the last one's two
-after. Its Rename and Delete are next. `memoundo3` undoes a Paste over a
+after. `memocatrename` renames Business to Work and deletes Personal:
+a tap on the list selects, Rename asks with the name there selected,
+and Delete, with no records in the category, asks nothing. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

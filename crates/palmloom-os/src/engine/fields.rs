@@ -214,7 +214,7 @@ impl Engine {
     /// block too small grows by sixteen: "i" typed after "H" in a block of
     /// 2 makes it 18 [measured: case:texthandle#typed]; whether it is
     /// sixteen more or fifteen past what is needed is not told apart.
-    fn set_field_text(&mut self, field: u32, text: &[u8], typed: bool) -> Answer {
+    pub(super) fn set_field_text(&mut self, field: u32, text: &[u8], typed: bool) -> Answer {
         let mut handle = self.read32(field + HANDLE)?;
         let needed = text.len() as u32 + 1;
         let block = u32::from(self.read16(field + BLOCK)?);
@@ -410,6 +410,11 @@ impl Engine {
             self.read16(field + SELECTION_FIRST)?,
             self.read16(field + SELECTION_LAST)?,
         ))
+    }
+
+    /// A field's selection set, not drawn.
+    pub(super) fn set_field_selection(&mut self, field: u32, range: (u16, u16)) -> Answer {
+        self.set_selection(field, range)
     }
 
     fn set_selection(&mut self, field: u32, (first, last): (u16, u16)) -> Answer {

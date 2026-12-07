@@ -1,0 +1,3 @@
+about = "Memo Pad's Edit Categories, the System's dialog: a category renamed and one deleted; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

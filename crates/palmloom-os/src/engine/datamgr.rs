@@ -935,24 +935,61 @@ impl Engine {
 }
 
 impl Engine {
-    /// A category given a name, as Edit Categories' New gives it
-    /// [measured: case:memocatedit#after, the app info's bytes]: the
-    /// name, the category marked renamed, its unique ID the last one's
-    /// two after, and the last that.
-    pub(super) fn set_category(&mut self, reference: u32, index: usize, name: &[u8]) -> Answer {
+    /// A category given a name, as Edit Categories gives it [measured:
+    /// case:memocatedit#after, case:memocatrename#after, the app info's
+    /// bytes]: the name copied over the one before with its terminator,
+    /// what is past it left; the category marked renamed; its unique ID
+    /// the last one's `step` after, and the last that: two for New, one
+    /// for Rename.
+    pub(super) fn set_category(
+        &mut self,
+        reference: u32,
+        index: usize,
+        name: &[u8],
+        step: u8,
+    ) -> Answer {
         let (database, _) = self.opened(reference)?;
         let Some(app_info) = database.app_info else {
             return fault("a category set in a database with no app info");
         };
         let (at, _) = self.handle_chunk(app_info)?;
         let label = at + 2 + index as u32 * 16;
-        self.write(label, &[0; 16])?;
         self.write(label, name)?;
+        self.write(label + name.len() as u32, &[0])?;
         let renamed = self.read16(at)? | 1 << index;
         self.write16(at, renamed)?;
-        let last = self.byte(at + 274)?.wrapping_add(2);
+        let last = self.byte(at + 274)?.wrapping_add(step);
         self.write(at + 258 + index as u32, &[last])?;
         self.write(at + 274, &[last])
+    }
+}
+
+impl Engine {
+    /// A category deleted, as Edit Categories' Delete deletes one with no
+    /// record in it [measured: case:memocatrename#after, the app info's
+    /// bytes]: its name's first byte nought, the rest left, its renamed
+    /// mark cleared, its unique ID kept. Its records are moved to the
+    /// first category with `DmMoveCategory`, which, with none to move,
+    /// puts the modification number up by one [measured:
+    /// case:memocatrename#modifications, its trace: `DmSeekRecordInCategory`,
+    /// `DmMoveCategory`, `CategorySetName`]. Records in it, not measured.
+    pub(super) fn delete_category(&mut self, reference: u32, index: usize) -> Answer {
+        let (database, _) = self.opened(reference)?;
+        database.modification += 1;
+        let holds = database
+            .records
+            .iter()
+            .any(|record| usize::from(record.attributes & CATEGORY) == index);
+        let Some(app_info) = database.app_info else {
+            return fault("a category deleted in a database with no app info");
+        };
+        if holds {
+            return fault("a category deleted with records in it: not measured");
+        }
+        let (at, _) = self.handle_chunk(app_info)?;
+        self.write(at + 2 + index as u32 * 16, &[0])?;
+        let renamed = self.read16(at)? & !(1 << index);
+        self.write16(at, renamed)
     }
 }
 
