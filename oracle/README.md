@@ -256,6 +256,19 @@ on our own understanding of the heap).
 - **From the host**, for programs as they shipped: MAME's pen and button
   ports, on retroracle's timeline.
 
+The host's pen is seen by the reference only when it is lifted. A probe
+polling for the length of a stroke, or of a tap held two seconds, in the
+screen or in the writing area, waiting in `EvtGetEvent` or not, saw nothing
+while it was held: `EvtGetPen` the pen up where it was before,
+`PenGetRawPen` an error; then, as it was lifted, the `penDownEvent` and the
+`penUpEvent` together, both at its last point, and `PenGetRawPen` once
+down at (-1, -1). A tap works, its point being its last; but a drag is
+never followed, so a selection cannot be dragged out in a field, nor a
+double tap make one (seen in Memo Pad): the probes select with Edit's
+Select All instead. Why is MAME's, or how the host sets its ports, and is
+not yet known; Graffiti's strokes, recognized by their shape, are read by
+another way than these.
+
 ### The first probes
 
 In the order that builds an engine:
