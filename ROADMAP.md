@@ -434,7 +434,10 @@ and Delete, with no records in the category, asks nothing.
 changes nothing. `memocaterrors` takes the ways it refuses: Rename or
 Delete with none selected (the System's alert 10000), Rename's Cancel,
 Remove Category's No, a new name had already (alert 10012, the name in
-it), and a new name of nothing, each leaving all as it was. `memoundo3` undoes a Paste over a
+it), and a new name of nothing, each leaving all as it was.
+`todocategory` takes the To Do List through the same System code:
+Business chosen, Home added in Edit Categories and chosen. It found that
+Edit Categories opens with the current category selected. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

@@ -1283,16 +1283,21 @@ impl Engine {
 
     /// The System's Edit Categories [measured: case:memocatedit, its
     /// trace]: its form, 10000, made active and drawn, its list given the
-    /// editable categories, sorted, none selected; then the pen waited
-    /// for, inside the call. New asks for a name with the form 11100 as
-    /// `FrmDoDialog` asks, its field the focus, of fifteen characters at
-    /// most; its OK gives the name to the first category without one,
-    /// marked renamed, its unique ID the last one's two after, the last
-    /// that; the list then made again, the new one selected. OK ends it,
-    /// the form erased and gone, the one before active again. Rename,
-    /// Delete, a tap on the list and the name dialog's Cancel, not
-    /// measured.
-    fn category_edit(&mut self, reference: u32, uneditable: usize, title: &[u8]) -> Answer {
+    /// editable categories, sorted, the current one selected; then the
+    /// pen waited for, inside the call. A tap on an item selects it. New
+    /// asks for a name with the form 11100 as `FrmDoDialog` asks, its
+    /// field the focus, of fifteen characters at most; its OK gives the
+    /// name to the first category without one, as `set_category` does;
+    /// the list then made again, the new one selected. Rename and Delete
+    /// are as `category_button` says. OK ends it, the form erased and
+    /// gone, the one before active again.
+    fn category_edit(
+        &mut self,
+        reference: u32,
+        uneditable: usize,
+        title: &[u8],
+        current: u16,
+    ) -> Answer {
         let before = self.forms.active;
         self.init_form(Self::EDIT_CATEGORIES_FORM)?;
         let form = self.cpu.registers.a[0];
@@ -1323,7 +1328,6 @@ impl Engine {
         let Some(Ok((_, list))) = list else {
             return fault("an Edit Categories form with no list");
         };
-        self.write16(list + 18, 0xFFFF)?;
         self.dispose_menu()?;
         self.set_active_form(form);
         self.draw_form(form)?;
@@ -1331,6 +1335,11 @@ impl Engine {
         let sorted = Self::sorted_editable(&names, uneditable);
         let texts: Vec<Vec<u8>> = sorted.iter().map(|(name, _)| name.clone()).collect();
         let mut chunk = self.set_list_names(list, &texts)?;
+        // The current category selected, none where it is not one of them
+        // [measured: case:todocategory#edit, Business; case:memocatedit#edit,
+        // All].
+        let selected = sorted.iter().position(|(_, at)| *at == current);
+        self.write16(list + 18, selected.map_or(0xFFFF, |at| at as u16))?;
         let mut sorted = sorted;
         self.redraw_list(list)?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
@@ -1640,7 +1649,7 @@ impl Engine {
             self.write32(list + 12, 0)?;
             self.free(chunk, "CategoryFreeList")?;
             let title = items[usize::from(chosen)].0.clone();
-            self.category_edit(reference, uneditable, &title)?;
+            self.category_edit(reference, uneditable, &title, current)?;
             self.cpu.registers.d[0] = 1;
             return Ok(());
         };
