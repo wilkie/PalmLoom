@@ -347,6 +347,10 @@ nothing, and the shift goes all the same. `punctuation3` adds `{`, `<`,
 `>`, `*`, `$` and the grave accent. The reference does not read a stroke
 by its directions alone, as PalmLoom's table does: down, up and down is
 a number sign drawn apart and an apostrophe on one line.
+`punctuation4` adds loops, waves, a cross and mirrored strokes: a loop
+round to the left is `{`, round to the right `&`, a wave begun down `-`,
+a cross `&`, a mirrored Z `$` and a mirrored S `=`; two more make
+nothing. `@ % + ; [ ] | ~` are not found yet.
 
 `dateviews` taps the Date Book's week and month views. It wanted
 FrmGetLabel, FrmCopyLabel, a gadget's data, DmGetResource finding the

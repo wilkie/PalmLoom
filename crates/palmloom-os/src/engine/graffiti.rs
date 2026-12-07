@@ -173,13 +173,15 @@ fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
 /// The strokes recognized after a tap, the punctuation shift, in the
 /// letters' half, and the character each makes, or none; a second tap is
 /// a period [measured: case:punctuation, case:punctuation2,
-/// case:punctuation3]. A line left makes nothing, as two strokes of
-/// three lines do, and the shift is gone after them as after a mark. The
-/// reference's matching is not by directions: an A with its bar is read
-/// as the caret; a bracket's shape as a parenthesis or a question mark;
-/// and down, up and down is a number sign apart and an apostrophe on one
-/// line, which this table cannot tell apart, and has as the first.
-const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 31] = [
+/// case:punctuation3, case:punctuation4]. A line left makes nothing, as
+/// some strokes of three lines or more do, and the shift is gone after
+/// them as after a mark. The reference's matching is not by directions:
+/// an A with its bar is read as the caret; a bracket's shape as a
+/// parenthesis or a question mark; a cross as an ampersand, and a
+/// mirrored S as an equals sign; and down, up and down is a number sign
+/// apart and an apostrophe on one line, which this table cannot tell
+/// apart, and has as the first.
+const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 39] = [
     (&[South], Some(b'\'')),
     (&[SouthWest], Some(b',')),
     (&[East], Some(b'-')),
@@ -219,6 +221,23 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 31] = [
         ],
         Some(b'`'),
     ),
+    (
+        &[NorthWest, SouthWest, South, SouthEast, NorthEast, North],
+        Some(b'{'),
+    ),
+    (
+        &[NorthEast, SouthEast, South, SouthWest, NorthWest, North],
+        Some(b'&'),
+    ),
+    (&[SouthEast, NorthEast, SouthEast], Some(b'-')),
+    (&[South, NorthWest, East], Some(b'&')),
+    (&[West, SouthEast, West], Some(b'$')),
+    (
+        &[NorthEast, SouthEast, SouthWest, SouthEast, NorthEast],
+        Some(b'='),
+    ),
+    (&[NorthWest, NorthEast, SouthEast, SouthWest, East], None),
+    (&[NorthEast, West, South], None),
 ];
 
 /// What a tap in the writing area makes when the punctuation shift is on.

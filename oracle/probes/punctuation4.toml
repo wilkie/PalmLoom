@@ -1,0 +1,3 @@
+about = "Graffiti's punctuation: loops, waves, a cross and mirrored strokes after the punctuation shift, and what each makes"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
