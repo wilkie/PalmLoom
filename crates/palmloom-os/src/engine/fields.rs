@@ -1052,7 +1052,7 @@ impl Engine {
                         [usize::from(first)..usize::from(last)]
                         .to_vec();
                     self.fields.undo =
-                        keeps.then(|| (field, Undo::Replaced(first, 0, replaced)));
+                        keeps.then_some((field, Undo::Replaced(first, 0, replaced)));
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
                 } else if at > 0 {
