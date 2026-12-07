@@ -1305,6 +1305,11 @@ impl Engine {
         Ok(())
     }
 
+    /// A field's most characters, as `FldSetMaxChars` sets them.
+    pub(super) fn set_field_max_chars(&mut self, field: u32, most: u16) -> Answer {
+        self.write16(field + MAX_CHARS, most)
+    }
+
     /// `void FldUndo(FieldType *fldP)`: as Edit's Undo [measured:
     /// case:keylimit].
     pub(super) fn fld_undo(&mut self) -> Answer {

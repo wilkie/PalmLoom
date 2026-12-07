@@ -934,6 +934,28 @@ impl Engine {
     }
 }
 
+impl Engine {
+    /// A category given a name, as Edit Categories' New gives it
+    /// [measured: case:memocatedit#after, the app info's bytes]: the
+    /// name, the category marked renamed, its unique ID the last one's
+    /// two after, and the last that.
+    pub(super) fn set_category(&mut self, reference: u32, index: usize, name: &[u8]) -> Answer {
+        let (database, _) = self.opened(reference)?;
+        let Some(app_info) = database.app_info else {
+            return fault("a category set in a database with no app info");
+        };
+        let (at, _) = self.handle_chunk(app_info)?;
+        let label = at + 2 + index as u32 * 16;
+        self.write(label, &[0; 16])?;
+        self.write(label, name)?;
+        let renamed = self.read16(at)? | 1 << index;
+        self.write16(at, renamed)?;
+        let last = self.byte(at + 274)?.wrapping_add(2);
+        self.write(at + 258 + index as u32, &[last])?;
+        self.write(at + 274, &[last])
+    }
+}
+
 /// The widest a category trigger's label may be: "A rather lon..." is 54
 /// and fits, "A rather long..." is 59 and does not [measured:
 /// case:category#labels]. Between, not measured.

@@ -421,8 +421,12 @@ busy, as an archived one does. `memocategory` chooses Business from
 Memo Pad's category list and then All again, which wanted the System's
 `CategorySelect`: the form's list given "All", the editable categories
 sorted, the uneditable ones and the System's editing item, popped up,
-and the trigger labelled with the category chosen. Its Edit Categories
-is next. `memoundo3` undoes a Paste over a
+and the trigger labelled with the category chosen. `memocatedit` adds
+the category Work with its Edit Categories: the System's forms 10000 and
+11100, its title the editing item's text, New asking for a name as
+`FrmDoDialog` asks with the host's keys typed into its field, and the
+name given to the first free category, its unique ID the last one's two
+after. Its Rename and Delete are next. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

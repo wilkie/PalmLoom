@@ -551,6 +551,23 @@ impl Engine {
         Ok(())
     }
 
+    /// The keys asked for, where they come before any tap: taken, for a
+    /// dialog that waits inside a call to type them into its field.
+    pub(super) fn keys_next(&mut self) -> Option<Vec<u8>> {
+        self.read_pen_requests();
+        let (index, _) = self.next_coming()?;
+        if !matches!(self.events.later.get(index), Some(Later::Keys { .. })) {
+            return None;
+        }
+        match self.events.later.remove(index) {
+            Some(Later::Keys { text, at }) => {
+                self.events.ticks = self.events.ticks.max(at);
+                Some(text)
+            }
+            _ => None,
+        }
+    }
+
     fn tap_waiting(&mut self) -> bool {
         self.read_pen_requests();
         self.next_coming().is_some()

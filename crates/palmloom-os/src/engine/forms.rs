@@ -1227,6 +1227,190 @@ impl Engine {
         Ok(())
     }
 
+    /// The System's form for editing categories, and its form for a
+    /// category's name.
+    const EDIT_CATEGORIES_FORM: u16 = 10000;
+    const CATEGORY_NAME_FORM: u16 = 11100;
+
+    /// A form's buttons' ids, from the left.
+    fn buttons_from_left(&self, form: u32) -> Result<Vec<u16>, Stop> {
+        let mut found = Vec::new();
+        for (_, at) in self.controls(form)? {
+            if self.byte(at + CONTROL_STYLE)? == BUTTON {
+                found.push((self.rect_at(at + 2)?[0], self.read16(at)?));
+            }
+        }
+        found.sort_unstable();
+        Ok(found.into_iter().map(|(_, id)| id).collect())
+    }
+
+    /// The editable categories' names, sorted as `CategoryCreateList`
+    /// sorts them, and their indexes.
+    fn sorted_editable(names: &[Vec<u8>], uneditable: usize) -> Vec<(Vec<u8>, u16)> {
+        let value = |text: &[u8]| -> Vec<u8> {
+            text.iter()
+                .map(|byte| crate::collation::VALUE[usize::from(*byte)])
+                .collect()
+        };
+        let mut editable: Vec<(Vec<u8>, u16)> = (uneditable..names.len())
+            .filter(|&index| !names[index].is_empty())
+            .map(|index| (names[index].clone(), index as u16))
+            .collect();
+        editable.sort_by_key(|(name, _)| value(name));
+        editable
+    }
+
+    /// A list given names as its items, in a chunk of their own, and
+    /// drawn where it shows; the chunk.
+    fn set_list_names(&mut self, list: u32, names: &[Vec<u8>]) -> Result<u32, Stop> {
+        let count = names.len() as u32;
+        let size = (count * 4 + names.iter().map(|name| name.len() as u32 + 1).sum::<u32>()).max(1);
+        let Some(chunk) = self.new_chunk(super::memory::DYNAMIC, size, None) else {
+            return fault("no room for a list's names");
+        };
+        let mut text_at = chunk + count * 4;
+        for (index, name) in names.iter().enumerate() {
+            self.write32(chunk + index as u32 * 4, text_at)?;
+            self.write(text_at, name)?;
+            self.write(text_at + name.len() as u32, &[0])?;
+            text_at += name.len() as u32 + 1;
+        }
+        self.write32(list + 12, chunk)?;
+        self.write16(list + 16, count as u16)?;
+        self.write16(list + 20, 0)?;
+        Ok(chunk)
+    }
+
+    /// The System's Edit Categories [measured: case:memocatedit, its
+    /// trace]: its form, 10000, made active and drawn, its list given the
+    /// editable categories, sorted, none selected; then the pen waited
+    /// for, inside the call. New asks for a name with the form 11100 as
+    /// `FrmDoDialog` asks, its field the focus, of fifteen characters at
+    /// most; its OK gives the name to the first category without one,
+    /// marked renamed, its unique ID the last one's two after, the last
+    /// that; the list then made again, the new one selected. OK ends it,
+    /// the form erased and gone, the one before active again. Rename,
+    /// Delete, a tap on the list and the name dialog's Cancel, not
+    /// measured.
+    fn category_edit(&mut self, reference: u32, uneditable: usize, title: &[u8]) -> Answer {
+        let before = self.forms.active;
+        self.init_form(Self::EDIT_CATEGORIES_FORM)?;
+        let form = self.cpu.registers.a[0];
+        // Its title the editing item's text [measured:
+        // case:memocatedit#edit, the title with its ellipsis; its trace:
+        // `StrCopy`, `StrStr`, `FrmSetTitle`].
+        let Some(title_at) = self.new_chunk(super::memory::DYNAMIC, title.len() as u32 + 1, None) else {
+            return fault("no room for Edit Categories' title");
+        };
+        self.write(title_at, title)?;
+        self.write(title_at + title.len() as u32, &[0])?;
+        let titled = (0..self.object_count(form)?)
+            .map(|index| self.object(form, index))
+            .find(|object| matches!(object, Ok((TITLE, _))));
+        let Some(Ok((_, title_object))) = titled else {
+            return fault("an Edit Categories form with no title");
+        };
+        self.write32(title_object + 8, title_at)?;
+        let buttons = self.buttons_from_left(form)?;
+        let [ok, new] = [buttons.first(), buttons.get(1)];
+        let (Some(&ok), Some(&new)) = (ok, new) else {
+            return fault("an Edit Categories form of other buttons");
+        };
+        let list = (0..self.object_count(form)?)
+            .map(|index| self.object(form, index))
+            .find(|object| matches!(object, Ok((LIST, _))));
+        let Some(Ok((_, list))) = list else {
+            return fault("an Edit Categories form with no list");
+        };
+        self.write16(list + 18, 0xFFFF)?;
+        self.dispose_menu()?;
+        self.set_active_form(form);
+        self.draw_form(form)?;
+        let names = self.category_names(reference)?;
+        let sorted = Self::sorted_editable(&names, uneditable);
+        let texts: Vec<Vec<u8>> = sorted.iter().map(|(name, _)| name.clone()).collect();
+        let mut chunk = self.set_list_names(list, &texts)?;
+        self.redraw_list(list)?;
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        loop {
+            self.pictures_later()?;
+            let (x, y) = self.tap_later()?;
+            self.track_pen();
+            let point = (i32::from(x) - left, i32::from(y) - top);
+            self.set_last_point((point.0 as i16, point.1 as i16));
+            let Some(button) = self.dialog_control_at(form, point)? else {
+                return fault("a tap in Edit Categories but on a button: not measured");
+            };
+            if button == ok {
+                break;
+            }
+            if button != new {
+                return fault("Edit Categories' Rename or Delete: not measured");
+            }
+            let name = self.ask_category_name()?;
+            let names = self.category_names(reference)?;
+            let Some(index) = (uneditable..16).find(|&index| names[index].is_empty()) else {
+                return fault("a new category with none free: not measured");
+            };
+            if name.is_empty() || names.contains(&name) {
+                return fault("a new category's name empty or had: not measured");
+            }
+            self.set_category(reference, index, &name)?;
+            let names = self.category_names(reference)?;
+            let sorted = Self::sorted_editable(&names, uneditable);
+            let texts: Vec<Vec<u8>> = sorted.iter().map(|(name, _)| name.clone()).collect();
+            self.write32(list + 12, 0)?;
+            self.free(chunk, "CategoryFreeList")?;
+            chunk = self.set_list_names(list, &texts)?;
+            let selected = sorted.iter().position(|(_, at)| usize::from(*at) == index);
+            self.write16(list + 18, selected.map_or(0xFFFF, |at| at as u16))?;
+            self.redraw_list(list)?;
+        }
+        self.write32(list + 12, 0)?;
+        self.free(chunk, "CategoryFreeList")?;
+        self.erase_form(form)?;
+        self.delete_form(form)?;
+        self.free(title_at, "MemPtrFree")?;
+        if before != 0 {
+            self.set_active_form(before);
+        }
+        Ok(())
+    }
+
+    /// A new category's name, asked for with the System's form: its OK
+    /// gives the field's text; its Cancel is not measured.
+    fn ask_category_name(&mut self) -> Result<Vec<u8>, Stop> {
+        self.init_form(Self::CATEGORY_NAME_FORM)?;
+        let form = self.cpu.registers.a[0];
+        let buttons = self.buttons_from_left(form)?;
+        let Some(&ok) = buttons.first() else {
+            return fault("a category name form with no button");
+        };
+        let field = (0..self.object_count(form)?).find(|&index| {
+            matches!(self.object(form, index), Ok((FIELD, _)))
+        });
+        let Some(field_index) = field else {
+            return fault("a category name form with no field");
+        };
+        let (_, field) = self.object(form, field_index)?;
+        let before = self.forms.active;
+        self.write16(form + FOCUS, field_index)?;
+        self.set_field_max_chars(field, 15)?;
+        self.do_dialog(form)?;
+        // The field let go of, and Graffiti's shift with it, the dialog
+        // gone [measured: its trace: `FldReleaseFocus`, `GrfSetState`].
+        self.set_upper_shift(false)?;
+        if self.cpu.registers.d[0] != u32::from(ok) {
+            return fault("the category name's Cancel: not measured");
+        }
+        let name = self.field_text(field)?;
+        self.delete_form(form)?;
+        if before != 0 {
+            self.set_active_form(before);
+        }
+        Ok(name)
+    }
+
     /// The System's string for the categories' editing item.
     const DEFAULT_EDITING_STRING: u16 = 10005;
 
@@ -1242,9 +1426,9 @@ impl Engine {
     /// category current selected. A category
     /// chosen is copied to `categoryName`, found by its name for
     /// `categoryP`, and the trigger labelled with it, as
-    /// `CategorySetTriggerLabel` labels it; the list freed. Edit
-    /// Categories, and none chosen, not measured. Answers whether the
-    /// categories were edited.
+    /// `CategorySetTriggerLabel` labels it; the list freed. None chosen
+    /// leaves all as it was; Edit Categories edits them, as
+    /// `category_edit` does. Answers whether the categories were edited.
     pub(super) fn category_select(&mut self) -> Answer {
         let (reference, form) = (self.arg32(0)?, self.arg32(4)?);
         let (control_id, list_id) = (self.arg16(8)?, self.arg16(10)?);
@@ -1318,12 +1502,26 @@ impl Engine {
         self.write16(list + 18, selected as u16)?;
         self.write16(list + 20, 0)?;
         let chosen = self.popup_list(list)?;
+        // None chosen, a tap away from the list: all left as it was, the
+        // list let go of [measured: case:memocatedit#closed].
         let Some(chosen) = chosen else {
-            return fault("CategorySelect with none chosen: not measured");
+            self.write32(list + 12, 0)?;
+            self.free(chunk, "CategoryFreeList")?;
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
         };
         let (text, category) = items[usize::from(chosen)].clone();
         let Some(category) = category else {
-            return fault("CategorySelect's Edit Categories: not measured");
+            // The list let go of, and the categories edited; the category
+            // and the trigger left as they were [measured:
+            // case:memocatedit, its trace: `CategoryEdit`, then
+            // `CategoryFreeList`].
+            self.write32(list + 12, 0)?;
+            self.free(chunk, "CategoryFreeList")?;
+            let title = items[usize::from(chosen)].0.clone();
+            self.category_edit(reference, uneditable, &title)?;
+            self.cpu.registers.d[0] = 1;
+            return Ok(());
         };
         self.write(name_at, &text)?;
         self.write(name_at + text.len() as u32, &[0])?;
@@ -2016,9 +2214,30 @@ impl Engine {
         if self.forms.waiting.len() != waiting {
             return fault("FrmDoDialog of a form whose drawing calls the program: not measured");
         }
+        // A field given the focus before is given it again, now drawn,
+        // and Graffiti's shift set for it [measured: case:memocatedit#named,
+        // the shift's arrow; its trace: `FrmDrawForm`, `FrmSetFocus`,
+        // `FldGrabFocus`, `GrfSetState`].
+        if let Some(field) = self.focused_field(form)? {
+            let focus = self.read16(form + FOCUS)?;
+            self.write16(form + FOCUS, NO_ID)?;
+            self.set_focus(form, focus)?;
+            self.shift_if_empty(field)?;
+        }
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
             self.pictures_later()?;
+            // Keys the host types, into the field with the focus
+            // [measured: case:memocatedit#named, a category's name].
+            if let Some(text) = self.keys_next() {
+                let Some(field) = self.focused_field(form)? else {
+                    return fault("keys typed into a dialog with no field: not measured");
+                };
+                for byte in text {
+                    self.field_key(field, u16::from(byte))?;
+                }
+                continue;
+            }
             let (x, y) = self.tap_later()?;
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
