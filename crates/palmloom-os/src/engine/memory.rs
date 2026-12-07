@@ -162,7 +162,7 @@ impl Engine {
 
     /// A chunk in a heap: by handle, from the bottom; by pointer, from the
     /// top.
-    fn new_chunk(&mut self, heap: usize, size: u32, handle: Option<u32>) -> Option<u32> {
+    pub(super) fn new_chunk(&mut self, heap: usize, size: u32, handle: Option<u32>) -> Option<u32> {
         let at = self.heaps[heap].place(size, handle.is_some())?;
         let chunk = Chunk {
             size,
@@ -209,7 +209,7 @@ impl Engine {
         Ok(0)
     }
 
-    fn free(&mut self, at: u32, asked: &str) -> Answer {
+    pub(super) fn free(&mut self, at: u32, asked: &str) -> Answer {
         let chunk = self.chunk_at(at, asked)?;
         self.heap_at(at).chunks.remove(&at);
         if let Some(handle) = chunk.handle {

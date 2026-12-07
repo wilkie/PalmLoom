@@ -318,6 +318,7 @@ In the order that builds an engine:
 | `addrnote` | The Address Book's Attach Note: a note typed and Done; then Delete Note, and Yes |
 | `addrdelete` | The Address Book's Delete Address: a new address deleted without its backup copy |
 | `memorecord` | Memo Pad's Record menu: New Memo, and Delete Memo without its backup copy; MemoDB after |
+| `memocategory` | Memo Pad's category list: Business chosen, then All; MemoDB after |
 | `calcmenu` | The Calculator's Edit and Options menus: Copy, Paste, Recent Calculations and About Calculator |
 | `memoundo3` | Undo in Memo Pad of a Paste over a selection and of typing over one; MemoDB after |
 | `memoundo4` | Pasting over a selection too long for Undo in Memo Pad: its alert, Cancel and OK; MemoDB after |
@@ -420,6 +421,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrdetails` | Details... ends the edit of the last name: the table's field compacted, its text, in a chunk the Address Book locked, kept where it is and still drawn. The private alert is the Date Book's. OK saves the address private (0x50) |
 | `addrnote` | Screens by hash; the ROM's own records by size and hash. The note view's empty field given the focus sets Graffiti's shift, already up, and its indicator draws it. As it stops, the Address Book saves the last name unchanged and calls `FldFreeMemory` on a text it set at the start of a chunk it fills: freed (`MemHandleFree`) |
 | `addrdelete` | Screens by hash; the ROM's own records by size and hash. `TblSelectItem` before the list's form is drawn: the table drawn with the item inverted |
+| `memocategory` | Screens by hash; MemoDB's application info by size and CRC. `CategorySelect` gives the form's list "All", where asked, then the editable categories sorted by `StrCompare` (`SysQSort`), then the uneditable ones by index, then the editing item: with an `editingStrID` of 0, as Memo Pad passes, the System's string 10005. The list is as tall as its items, the current category selected, and popped up as `LstPopupList` pops it; the category chosen is copied to the name given, found again by name (`CategoryFind`), and the trigger labelled by `CategorySetTriggerLabel`; then `CategoryFreeList` |
 | `memorecord` | Screens by hash; the ROM's own memos by size and CRC. `DmDeleteRecord` of a record the program has keeps it busy, as `DmArchiveRecord` does |
 | `calcmenu` | Screens by hash. `ClipboardAddItem` copies the text to a new chunk of its length, which `ClipboardGetItem` answers. A menu opened again after a dialog opens on its first pulldown |
 | `memoundo3` | Screens by hash. Undo of a Paste or a key over a selection is `FldDelete` of what went in and `FldInsert` of what it replaced. A menu opened again on the pull-down it was closed from shows the item chosen last inverted, its line from the pull-down's top row. A key queued while text is selected waits for the next event: with no insertion point there is no `InsPtCheckBlink`. Pasting over a selection too long to keep for Undo asks first with an alert (`memoundo4`) |

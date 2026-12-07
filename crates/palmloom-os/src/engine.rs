@@ -687,6 +687,7 @@ impl Engine {
             0xA073 => self.dm_seek_record_in_category(),
             0xA072 => self.dm_position_in_category(),
             0xA104 => self.category_get_name(),
+            0xA2C6 => self.category_select(),
             0xA1CA => self.tbl_draw_table(),
             0xA1CB => self.tbl_erase_table(),
             0xA1CD => self.tbl_get_item_bounds(),

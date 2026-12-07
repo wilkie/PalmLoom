@@ -34,7 +34,7 @@ const CATEGORY: u8 = 0x0F;
 /// `dmModeShowSecret`.
 const SHOW_SECRET: u16 = 0x0010;
 /// `dmAllCategories`.
-const ALL_CATEGORIES: u16 = 0xFF;
+pub(super) const ALL_CATEGORIES: u16 = 0xFF;
 /// The longest name, its terminator counted.
 const NAME: usize = 32;
 /// Where a database's record IDs begin. On the reference the low twelve
@@ -919,6 +919,21 @@ impl Engine {
     }
 }
 
+impl Engine {
+    /// A database's sixteen category names, from its app info as the
+    /// standard app info has them.
+    pub(super) fn category_names(&mut self, reference: u32) -> Result<Vec<Vec<u8>>, Stop> {
+        let (database, _) = self.opened(reference)?;
+        let Some(app_info) = database.app_info else {
+            return fault("the categories of a database with no app info: not measured");
+        };
+        let (at, _) = self.handle_chunk(app_info)?;
+        (0..16)
+            .map(|index| self.string(at + 2 + index * 16))
+            .collect()
+    }
+}
+
 /// The widest a category trigger's label may be: "A rather lon..." is 54
 /// and fits, "A rather long..." is 59 and does not [measured:
 /// case:category#labels]. Between, not measured.
@@ -932,6 +947,12 @@ impl Engine {
     /// case:category#labels].
     pub(super) fn category_set_trigger_label(&mut self) -> Answer {
         let (control, name) = (self.arg32(0)?, self.arg32(4)?);
+        self.set_category_label(control, name)
+    }
+
+    /// A category trigger's label set, as `CategorySetTriggerLabel` sets
+    /// it.
+    pub(super) fn set_category_label(&mut self, control: u32, name: u32) -> Answer {
         let text = self.string(name)?;
         let wide = |text: &[u8]| Self::measured(0, text).map(|(width, _)| width);
         let unsure = |width: i32| width > TRIGGER_FITS && width < TRIGGER_TOO_WIDE;

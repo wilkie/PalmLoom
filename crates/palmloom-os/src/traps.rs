@@ -410,6 +410,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA2B3, "SysInsertionSort", 16),
     kept_trap(0xA2B4, "DmInsertionSort", 10),
     kept_trap(0xA2B6, "SclSetScrollBar", 12),
+    kept_trap(0xA2C6, "CategorySelect", 28),
     kept_trap(0xA2CC, "EvtEventAvail", 0),
     kept_trap(0xA2CD, "EvtSysEventAvail", 2),
     kept_trap(0xA2CE, "StrNCopy", 10),

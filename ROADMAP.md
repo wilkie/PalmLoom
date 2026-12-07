@@ -417,7 +417,12 @@ and deleted, and an address deleted, after which the list it goes back
 to is drawn with the row the program selected before drawing it.
 `memorecord` does Memo Pad's: New Memo, and Delete Memo without its
 backup copy, which deletes the memo while Memo Pad has it, and it stays
-busy, as an archived one does. `memoundo3` undoes a Paste over a
+busy, as an archived one does. `memocategory` chooses Business from
+Memo Pad's category list and then All again, which wanted the System's
+`CategorySelect`: the form's list given "All", the editable categories
+sorted, the uneditable ones and the System's editing item, popped up,
+and the trigger labelled with the category chosen. Its Edit Categories
+is next. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

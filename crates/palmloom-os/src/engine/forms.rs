@@ -24,6 +24,7 @@ use std::collections::VecDeque;
 use super::font::Ink;
 use super::tables::{Step, TABLE, TBL_ENTER};
 use super::window::Mode;
+use super::datamgr::ALL_CATEGORIES;
 use super::{Answer, Engine, Stop, fault};
 
 // A `FormType`'s fields, past its `WindowType`.
@@ -1223,6 +1224,114 @@ impl Engine {
         arguments.extend_from_slice(&table.to_be_bytes());
         self.call_now(function, &arguments)?;
         self.cpu.registers.set_sp(sp);
+        Ok(())
+    }
+
+    /// The System's string for the categories' editing item.
+    const DEFAULT_EDITING_STRING: u16 = 10005;
+
+    /// `Boolean CategorySelect(DmOpenRef db, const FormType *frm, UInt16
+    /// ctlID, UInt16 lstID, Boolean title, UInt16 *categoryP, Char
+    /// *categoryName, UInt8 numUneditableCategories, UInt32
+    /// editingStrID)`: the form's list given the categories, popped up
+    /// over the trigger, and the one chosen made the trigger's label
+    /// [measured: case:memocategory, its trace]. The list: "All" where
+    /// `title` asks for it; the editable categories, by `StrCompare`; the
+    /// uneditable ones, by their index; and the editing item, the string
+    /// resource `editingStrID`, the System's where it is none. The
+    /// category current selected. A category
+    /// chosen is copied to `categoryName`, found by its name for
+    /// `categoryP`, and the trigger labelled with it, as
+    /// `CategorySetTriggerLabel` labels it; the list freed. Edit
+    /// Categories, and none chosen, not measured. Answers whether the
+    /// categories were edited.
+    pub(super) fn category_select(&mut self) -> Answer {
+        let (reference, form) = (self.arg32(0)?, self.arg32(4)?);
+        let (control_id, list_id) = (self.arg16(8)?, self.arg16(10)?);
+        let sp = self.cpu.registers.sp();
+        let title = self.byte(sp + 12)? != 0;
+        let (category_at, name_at) = (self.arg32(14)?, self.arg32(18)?);
+        let uneditable = usize::from(self.byte(sp + 22)?);
+        let editing = self.arg32(24)?;
+        let names = self.category_names(reference)?;
+        let current = self.read16(category_at)?;
+        // Each item: its text and its category, none for the editing one.
+        let mut items: Vec<(Vec<u8>, Option<u16>)> = Vec::new();
+        if title {
+            items.push((b"All".to_vec(), Some(ALL_CATEGORIES)));
+        }
+        let mut editable: Vec<(Vec<u8>, Option<u16>)> = (uneditable..16)
+            .filter(|&index| !names[index].is_empty())
+            .map(|index| (names[index].clone(), Some(index as u16)))
+            .collect();
+        let value = |text: &[u8]| -> Vec<u8> {
+            text.iter()
+                .map(|byte| crate::collation::VALUE[usize::from(*byte)])
+                .collect()
+        };
+        editable.sort_by_key(|(name, _)| value(name));
+        items.extend(editable);
+        items.extend(
+            (0..uneditable.min(16))
+                .filter(|&index| !names[index].is_empty())
+                .map(|index| (names[index].clone(), Some(index as u16))),
+        );
+        // None asked for, the System's: Memo Pad's asks for none
+        // [measured: case:memocategory#categories, the last item].
+        let editing_id = match editing {
+            0 => Self::DEFAULT_EDITING_STRING,
+            id => match u16::try_from(id) {
+                Ok(id) => id,
+                Err(_) => return fault(format!("CategorySelect's editing string {id}")),
+            },
+        };
+        let Some(mut editing_text) = self.any_resource(*b"tSTR", editing_id) else {
+            return fault(format!("tSTR {editing_id}: none"));
+        };
+        if let Some(end) = editing_text.iter().position(|&byte| byte == 0) {
+            editing_text.truncate(end);
+        }
+        items.push((editing_text, None));
+        // The texts and the table of them in a chunk of their own.
+        let count = items.len() as u32;
+        let size = count * 4 + items.iter().map(|(text, _)| text.len() as u32 + 1).sum::<u32>();
+        let Some(chunk) = self.new_chunk(super::memory::DYNAMIC, size, None) else {
+            return fault("no room for a category list");
+        };
+        let mut text_at = chunk + count * 4;
+        for (index, (text, _)) in items.iter().enumerate() {
+            self.write32(chunk + index as u32 * 4, text_at)?;
+            self.write(text_at, text)?;
+            self.write(text_at + text.len() as u32, &[0])?;
+            text_at += text.len() as u32 + 1;
+        }
+        let list = self.object(form, self.object_index(form, list_id)?)?.1;
+        let control = self.object(form, self.object_index(form, control_id)?)?.1;
+        self.write32(list + 12, chunk)?;
+        self.write16(list + 16, count as u16)?;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        self.write16(list + 8, (count as i32 * line) as u16)?;
+        let selected = items
+            .iter()
+            .position(|(_, category)| *category == Some(current))
+            .unwrap_or(0);
+        self.write16(list + 18, selected as u16)?;
+        self.write16(list + 20, 0)?;
+        let chosen = self.popup_list(list)?;
+        let Some(chosen) = chosen else {
+            return fault("CategorySelect with none chosen: not measured");
+        };
+        let (text, category) = items[usize::from(chosen)].clone();
+        let Some(category) = category else {
+            return fault("CategorySelect's Edit Categories: not measured");
+        };
+        self.write(name_at, &text)?;
+        self.write(name_at + text.len() as u32, &[0])?;
+        self.write16(category_at, category)?;
+        self.set_category_label(control, name_at)?;
+        self.write32(list + 12, 0)?;
+        self.free(chunk, "CategoryFreeList")?;
+        self.cpu.registers.d[0] = 0;
         Ok(())
     }
 
