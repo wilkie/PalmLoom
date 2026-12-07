@@ -965,27 +965,35 @@ impl Engine {
 }
 
 impl Engine {
+    /// Whether a category holds a record, not deleted, as
+    /// `DmSeekRecordInCategory` finds one.
+    pub(super) fn category_holds(&mut self, reference: u32, index: usize) -> Result<bool, Stop> {
+        let (database, _) = self.opened(reference)?;
+        Ok(database.records.iter().any(|record| {
+            record.attributes & DELETE == 0 && usize::from(record.attributes & CATEGORY) == index
+        }))
+    }
+
     /// A category deleted, as Edit Categories' Delete deletes one with no
     /// record in it [measured: case:memocatrename#after, the app info's
     /// bytes]: its name's first byte nought, the rest left, its renamed
     /// mark cleared, its unique ID kept. Its records are moved to the
-    /// first category with `DmMoveCategory`, which, with none to move,
-    /// puts the modification number up by one [measured:
-    /// case:memocatrename#modifications, its trace: `DmSeekRecordInCategory`,
-    /// `DmMoveCategory`, `CategorySetName`]. Records in it, not measured.
+    /// first category, Unfiled, and marked dirty with `DmMoveCategory`,
+    /// which puts the modification number up by one, with none to move
+    /// too [measured: case:memocatrename#modifications,
+    /// case:memocatdelete#after; their traces: `DmSeekRecordInCategory`,
+    /// `DmMoveCategory`, `CategorySetName`].
     pub(super) fn delete_category(&mut self, reference: u32, index: usize) -> Answer {
         let (database, _) = self.opened(reference)?;
         database.modification += 1;
-        let holds = database
-            .records
-            .iter()
-            .any(|record| usize::from(record.attributes & CATEGORY) == index);
+        for record in &mut database.records {
+            if usize::from(record.attributes & CATEGORY) == index {
+                record.attributes = (record.attributes & !CATEGORY) | DIRTY;
+            }
+        }
         let Some(app_info) = database.app_info else {
             return fault("a category deleted in a database with no app info");
         };
-        if holds {
-            return fault("a category deleted with records in it: not measured");
-        }
         let (at, _) = self.handle_chunk(app_info)?;
         self.write(at + 2 + index as u32 * 16, &[0])?;
         let renamed = self.read16(at)? & !(1 << index);

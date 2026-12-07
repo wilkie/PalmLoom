@@ -428,7 +428,10 @@ the category Work with its Edit Categories: the System's forms 10000 and
 name given to the first free category, its unique ID the last one's two
 after. `memocatrename` renames Business to Work and deletes Personal:
 a tap on the list selects, Rename asks with the name there selected,
-and Delete, with no records in the category, asks nothing. `memoundo3` undoes a Paste over a
+and Delete, with no records in the category, asks nothing.
+`memocatdelete` deletes Business with a memo in it: the System's alert
+10015 asks first, and its Yes moves the memo to Unfiled; New's Cancel
+changes nothing. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

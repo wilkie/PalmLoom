@@ -1399,7 +1399,11 @@ impl Engine {
         selected: Option<(Vec<u8>, u16)>,
     ) -> Result<Option<usize>, Stop> {
         if button == new {
-            let name = self.ask_category_name(b"")?;
+            // Its Cancel leaves all as it was [measured:
+            // case:memocatdelete#cancelled].
+            let Some(name) = self.ask_category_name(b"")? else {
+                return Ok(None);
+            };
             let names = self.category_names(reference)?;
             let Some(index) = (uneditable..16).find(|&index| names[index].is_empty()) else {
                 return fault("a new category with none free: not measured");
@@ -1415,7 +1419,9 @@ impl Engine {
             let Some((had, index)) = selected else {
                 return fault("Rename with no category selected: not measured");
             };
-            let name = self.ask_category_name(&had)?;
+            let Some(name) = self.ask_category_name(&had)? else {
+                return fault("Rename's Cancel: not measured");
+            };
             let names = self.category_names(reference)?;
             if name.is_empty() || names.contains(&name) {
                 return fault("a category renamed empty, as it was, or as another: not measured");
@@ -1424,10 +1430,18 @@ impl Engine {
             Ok(Some(usize::from(index)))
         } else if button == delete {
             // A category with no records deleted without asking, and none
-            // selected after [measured: case:memocatrename#deleted].
+            // selected after [measured: case:memocatrename#deleted]; one
+            // with records asks first with the System's alert, whose Yes
+            // goes on [measured: case:memocatdelete#asking].
             let Some((_, index)) = selected else {
                 return fault("Delete with no category selected: not measured");
             };
+            if self.category_holds(reference, usize::from(index))? {
+                self.alert(Self::REMOVE_CATEGORY_ALERT, [0; 3])?;
+                if self.cpu.registers.d[0] != 0 {
+                    return fault("Remove Category's No: not measured");
+                }
+            }
             self.delete_category(reference, usize::from(index))?;
             Ok(None)
         } else {
@@ -1437,8 +1451,8 @@ impl Engine {
 
     /// A category's name, asked for with the System's form, its field
     /// given the name there is, all of it selected: its OK gives the
-    /// field's text; its Cancel is not measured.
-    fn ask_category_name(&mut self, had: &[u8]) -> Result<Vec<u8>, Stop> {
+    /// field's text, its Cancel none.
+    fn ask_category_name(&mut self, had: &[u8]) -> Result<Option<Vec<u8>>, Stop> {
         self.init_form(Self::CATEGORY_NAME_FORM)?;
         let form = self.cpu.registers.a[0];
         let buttons = self.buttons_from_left(form)?;
@@ -1463,16 +1477,21 @@ impl Engine {
         // The field let go of, and Graffiti's shift with it, the dialog
         // gone [measured: its trace: `FldReleaseFocus`, `GrfSetState`].
         self.set_upper_shift(false)?;
-        if self.cpu.registers.d[0] != u32::from(ok) {
-            return fault("the category name's Cancel: not measured");
-        }
-        let name = self.field_text(field)?;
+        let name = if self.cpu.registers.d[0] == u32::from(ok) {
+            Some(self.field_text(field)?)
+        } else {
+            None
+        };
         self.delete_form(form)?;
         if before != 0 {
             self.set_active_form(before);
         }
         Ok(name)
     }
+
+    /// The System's alert asking whether to delete a category with
+    /// records in it.
+    const REMOVE_CATEGORY_ALERT: u16 = 10015;
 
     /// The System's string for the categories' editing item.
     const DEFAULT_EDITING_STRING: u16 = 10005;
