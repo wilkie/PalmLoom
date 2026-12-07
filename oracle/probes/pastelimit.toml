@@ -1,0 +1,3 @@
+about = "How long a selection FldPaste keeps for Undo: its alert where it is longer"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

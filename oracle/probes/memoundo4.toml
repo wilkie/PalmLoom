@@ -1,0 +1,3 @@
+about = "Pasting over a selection too long for Undo in Memo Pad: its alert, Cancel and OK; MemoDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

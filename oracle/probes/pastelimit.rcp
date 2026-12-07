@@ -1,0 +1,8 @@
+// The form the pastelimit probe works in.
+
+FORM ID 1600 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Paste limit"
+    FIELD ID 1601 AT (10 20 140 100) UNDERLINED MAXCHARS 1000 EDITABLE MULTIPLELINES
+END

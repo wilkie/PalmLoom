@@ -414,6 +414,11 @@ selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no
 insertion point to blink, so the probe taps nothing after it.
+`memoundo4` pastes over a whole memo, a selection too long to keep for
+Undo, and Memo Pad asks first with the System's alert, "This editing
+operation cannot be undone": Cancel leaves the memo, OK pastes and leaves
+nothing to undo. `pastelimit` measures how long is too long, with
+`FldPaste` of its own: 99 characters are kept, 100 are asked about.
 
 `memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
 Address Book's Edit and Options menus, which agree with nothing new but

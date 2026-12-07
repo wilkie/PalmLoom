@@ -184,6 +184,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA139, "FldGetTextPtr", 4),
     kept_trap(0xA13A, "FldGetSelection", 12),
     kept_trap(0xA13B, "FldHandleEvent", 8),
+    kept_trap(0xA13C, "FldPaste", 4),
     kept_trap(0xA13E, "FldSetBounds", 8),
     kept_trap(0xA13F, "FldSetText", 12),
     kept_trap(0xA140, "FldGetFont", 4),

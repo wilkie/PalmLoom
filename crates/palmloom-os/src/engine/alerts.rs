@@ -123,7 +123,7 @@ impl Engine {
     /// The window active, with no window events, and the pen waited for
     /// until it goes down on a button; then all put back, and the window
     /// events saying the pen's point in the alert's window.
-    fn alert(&mut self, id: u16, strings: [u32; 3]) -> Answer {
+    pub(super) fn alert(&mut self, id: u16, strings: [u32; 3]) -> Answer {
         let Some(resource) = self.any_resource(*b"Talt", id) else {
             return fault(format!("Talt {id}: none"));
         };

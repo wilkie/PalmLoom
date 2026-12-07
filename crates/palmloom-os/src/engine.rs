@@ -589,6 +589,7 @@ impl Engine {
             0xA0A9 => self.sys_handle_event(),
             0xA14F => self.fld_get_attributes(),
             0xA13B => self.fld_handle_event(),
+            0xA13C => self.fld_paste(),
             0xA150 => self.fld_set_attributes(),
             0xA158 => self.fld_set_text_handle(),
             0xA147 => self.fld_set_scroll_position(),

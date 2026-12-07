@@ -100,6 +100,13 @@ enum Undo {
     Other,
 }
 
+/// The longest selection a Paste over it keeps for Undo: over a longer
+/// one, it asks first [measured: case:pastelimit, 99 kept, 100 asked].
+const UNDO_KEPT: u16 = 99;
+/// The System's alert it asks with, "This editing operation cannot be
+/// undone", OK and Cancel [measured: case:memoundo4#alert].
+const UNDO_ALERT: u16 = 10004;
+
 /// A field's geometry and text, read at once.
 struct Shape {
     bounds: [i32; 4],
@@ -1055,6 +1062,9 @@ impl Engine {
                 // for one over a selection, which Undo puts back
                 // [measured: case:memoundo3#untyped, its trace].
                 let (first, last) = self.selection(field)?;
+                if last - first > UNDO_KEPT {
+                    return super::fault("a key over a selection too long to keep: not measured");
+                }
                 let replaced = self.field_text(field)?
                     [usize::from(first)..usize::from(last)]
                     .to_vec();
@@ -1272,10 +1282,18 @@ impl Engine {
     /// [measured: case:addrmenu#undo, the Address Book's empty Look Up];
     /// of one cut, the clipboard's text put back; of other changes, not
     /// measured. Not one of them: not handled.
+    /// `void FldPaste(FieldType *fldP)`: the clipboard's text put in, as
+    /// Edit's Paste puts it [measured: case:pastelimit].
+    pub(super) fn fld_paste(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.field_edit_command(field, EDIT_PASTE)?;
+        Ok(())
+    }
+
     pub(super) fn field_edit_command(&mut self, field: u32, command: u16) -> Result<bool, Stop> {
         let (first, last) = self.selection(field)?;
-        let selected = || -> Result<Vec<u8>, Stop> {
-            Ok(self.field_text(field)?[usize::from(first)..usize::from(last)].to_vec())
+        let selected = |engine: &Self| -> Result<Vec<u8>, Stop> {
+            Ok(engine.field_text(field)?[usize::from(first)..usize::from(last)].to_vec())
         };
         match command {
             EDIT_SELECT_ALL => {
@@ -1284,7 +1302,7 @@ impl Engine {
                 self.redraw_field(field)?;
             }
             EDIT_CUT | EDIT_COPY if first < last => {
-                self.fields.clipboard = selected()?;
+                self.fields.clipboard = selected(self)?;
                 if command == EDIT_CUT && self.field_attr(field)? & EDITABLE != 0 {
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
@@ -1300,20 +1318,32 @@ impl Engine {
             }
             EDIT_CUT | EDIT_COPY => {}
             EDIT_PASTE => {
+                // Over a selection too long to keep, an alert first:
+                // Cancel leaves all as it was; OK pastes, and leaves
+                // nothing to undo [measured: case:memoundo4#cancelled,
+                // case:memoundo4#undone].
+                if last - first > UNDO_KEPT {
+                    self.alert(UNDO_ALERT, [0; 3])?;
+                    if self.cpu.registers.d[0] != 0 {
+                        return Ok(true);
+                    }
+                }
                 let text = self.fields.clipboard.clone();
                 let at = if first < last { first } else { self.insertion(field) };
-                let replaced = selected()?;
+                let replaced = selected(self)?;
                 if !text.is_empty()
                     && self.field_attr(field)? & EDITABLE != 0
                     && self.put_in(field, &text, false)?
                 {
                     self.queue_field_changed(field)?;
-                    let undo = if first < last {
-                        Undo::Replaced(at, text.len() as u16, replaced)
+                    let undo = if last - first > UNDO_KEPT {
+                        None
+                    } else if first < last {
+                        Some(Undo::Replaced(at, text.len() as u16, replaced))
                     } else {
-                        Undo::Paste(at, text.len() as u16)
+                        Some(Undo::Paste(at, text.len() as u16))
                     };
-                    self.fields.undo = Some((field, undo));
+                    self.fields.undo = undo.map(|undo| (field, undo));
                     self.shift_at_line_start(field)?;
                 }
             }
