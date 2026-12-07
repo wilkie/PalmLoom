@@ -93,8 +93,9 @@ enum Undo {
     /// Backspaces one after another: where the first character they took
     /// was, and the characters.
     Backspace(u16, Vec<u8>),
-    /// A Paste or a key over a selection: where its text went, how long,
-    /// and the text it took the place of.
+    /// A Paste, a key or a backspace over a selection: where its text
+    /// went, how long, none for a backspace, and the text it took the
+    /// place of.
     Replaced(u16, u16, Vec<u8>),
     /// Any other change, its undoing not measured.
     Other,
@@ -1030,11 +1031,28 @@ impl Engine {
     pub(super) fn field_key(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
         let at = self.insertion(field);
         let top = self.top_line(field);
+        // A character or a backspace over a selection too long to keep
+        // for Undo asks first, as a Paste does: Cancel leaves all as it
+        // was, OK goes on and leaves nothing to undo [measured:
+        // case:keylimit].
+        let (first, last) = self.selection(field)?;
+        let keeps = last - first <= UNDO_KEPT;
+        if !keeps && (key == BACKSPACE || (0x20..0x100).contains(&key)) {
+            self.alert(UNDO_ALERT, [0; 3])?;
+            if self.cpu.registers.d[0] != 0 {
+                return Ok(true);
+            }
+        }
         match key {
             BACKSPACE => {
-                let (first, last) = self.selection(field)?;
                 if first < last {
-                    self.fields.undo = Some((field, Undo::Other));
+                    // Undo puts back what it took [measured:
+                    // case:keylimit, over 50].
+                    let replaced = self.field_text(field)?
+                        [usize::from(first)..usize::from(last)]
+                        .to_vec();
+                    self.fields.undo =
+                        keeps.then(|| (field, Undo::Replaced(first, 0, replaced)));
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
                 } else if at > 0 {
@@ -1061,10 +1079,6 @@ impl Engine {
                 // case:memoundo#undone, its trace: FldUndo sounds], but
                 // for one over a selection, which Undo puts back
                 // [measured: case:memoundo3#untyped, its trace].
-                let (first, last) = self.selection(field)?;
-                if last - first > UNDO_KEPT {
-                    return super::fault("a key over a selection too long to keep: not measured");
-                }
                 let replaced = self.field_text(field)?
                     [usize::from(first)..usize::from(last)]
                     .to_vec();
@@ -1072,6 +1086,7 @@ impl Engine {
                 if self.field_attr(field)? & EDITABLE != 0
                     && self.put_in(field, &[key as u8], true)?
                     && !replaced.is_empty()
+                    && keeps
                 {
                     self.fields.undo = Some((field, Undo::Replaced(first, 1, replaced)));
                 }
@@ -1290,6 +1305,14 @@ impl Engine {
         Ok(())
     }
 
+    /// `void FldUndo(FieldType *fldP)`: as Edit's Undo [measured:
+    /// case:keylimit].
+    pub(super) fn fld_undo(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.field_edit_command(field, EDIT_UNDO)?;
+        Ok(())
+    }
+
     pub(super) fn field_edit_command(&mut self, field: u32, command: u16) -> Result<bool, Stop> {
         let (first, last) = self.selection(field)?;
         let selected = |engine: &Self| -> Result<Vec<u8>, Stop> {
@@ -1373,7 +1396,9 @@ impl Engine {
                 Some((undone, Undo::Replaced(at, length, text))) if undone == field => {
                     self.fields.undo = None;
                     self.set_selection(field, (at, at))?;
-                    self.take_out(field, usize::from(at), usize::from(at + length))?;
+                    if length > 0 {
+                        self.take_out(field, usize::from(at), usize::from(at + length))?;
+                    }
                     self.set_insertion(field, at)?;
                     self.put_in(field, &text, false)?;
                     self.queue_field_changed(field)?;

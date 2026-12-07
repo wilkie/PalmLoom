@@ -214,6 +214,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA15A, "FldGetMaxChars", 4),
     kept_trap(0xA15D, "FldInsert", 10),
     kept_trap(0xA15E, "FldDelete", 8),
+    kept_trap(0xA15F, "FldUndo", 4),
     kept_trap(0xA160, "FldSetDirty", 6),
     kept_trap(0xA163, "FntGetFont", 0),
     kept_trap(0xA164, "FntSetFont", 2),

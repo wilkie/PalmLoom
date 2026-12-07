@@ -748,6 +748,7 @@ impl Engine {
             0xA10A => self.clipboard_add_item(),
             0xA10C => self.clipboard_get_item(),
             0xA15E => self.fld_delete(),
+            0xA15F => self.fld_undo(),
             0xA160 => self.fld_set_dirty(),
             0xA2DA => self.fld_get_scroll_values(),
             0xA2E8 => self.fld_get_number_of_blank_lines(),

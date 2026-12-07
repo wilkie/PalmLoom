@@ -1,0 +1,266 @@
+{
+  "case": "keylimit",
+  "caseHash": "sha256:3f1f503a5c78aac49af3b694f43d8aa5bfdd90924427dfc5343b532c8787fa1e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 66 147 after 2000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 66 147 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 66 147 after 4000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 66 147 after 5000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 66 147 after 6000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 66 147 after 7000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 20 147 after 8000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 20 147 after 9000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "Y over 99",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 99",
+          "function": "length",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 100",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 100",
+          "function": "length",
+          "result": "100",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 101",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 101",
+          "function": "length",
+          "result": "101",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 200",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 200",
+          "function": "length",
+          "result": "200",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 99",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 99",
+          "function": "length",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 100",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 100",
+          "function": "length",
+          "result": "100",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 101",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 101",
+          "function": "length",
+          "result": "101",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 200",
+          "function": "handled",
+          "result": "1",
+          "section": "keys"
+        },
+        {
+          "args": "backspace over 200",
+          "function": "length",
+          "result": "200",
+          "section": "keys"
+        },
+        {
+          "args": "Y over 100",
+          "function": "handled",
+          "result": "1",
+          "section": "OK"
+        },
+        {
+          "args": "Y over 100",
+          "function": "length",
+          "result": "1",
+          "section": "OK"
+        },
+        {
+          "args": "Y over 100",
+          "function": "undone",
+          "result": "1",
+          "section": "OK"
+        },
+        {
+          "args": "Y over 100",
+          "function": "insertion",
+          "result": "1",
+          "section": "OK"
+        },
+        {
+          "args": "backspace over 100",
+          "function": "handled",
+          "result": "1",
+          "section": "OK"
+        },
+        {
+          "args": "backspace over 100",
+          "function": "length",
+          "result": "0",
+          "section": "OK"
+        },
+        {
+          "args": "backspace over 100",
+          "function": "undone",
+          "result": "0",
+          "section": "OK"
+        },
+        {
+          "args": "backspace over 100",
+          "function": "insertion",
+          "result": "0",
+          "section": "OK"
+        },
+        {
+          "args": "Y over 50",
+          "function": "handled",
+          "result": "1",
+          "section": "short"
+        },
+        {
+          "args": "Y over 50",
+          "function": "length",
+          "result": "1",
+          "section": "short"
+        },
+        {
+          "args": "Y over 50",
+          "function": "undone",
+          "result": "50",
+          "section": "short"
+        },
+        {
+          "args": "Y over 50",
+          "function": "insertion",
+          "result": "50",
+          "section": "short"
+        },
+        {
+          "args": "backspace over 50",
+          "function": "handled",
+          "result": "1",
+          "section": "short"
+        },
+        {
+          "args": "backspace over 50",
+          "function": "length",
+          "result": "0",
+          "section": "short"
+        },
+        {
+          "args": "backspace over 50",
+          "function": "undone",
+          "result": "50",
+          "section": "short"
+        },
+        {
+          "args": "backspace over 50",
+          "function": "insertion",
+          "result": "50",
+          "section": "short"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

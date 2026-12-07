@@ -419,6 +419,9 @@ Undo, and Memo Pad asks first with the System's alert, "This editing
 operation cannot be undone": Cancel leaves the memo, OK pastes and leaves
 nothing to undo. `pastelimit` measures how long is too long, with
 `FldPaste` of its own: 99 characters are kept, 100 are asked about.
+`keylimit` does the same with a key and a backspace through
+`FldHandleEvent`, which ask alike, and `FldUndo` after, which puts back
+what a short selection was.
 
 `memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
 Address Book's Edit and Options menus, which agree with nothing new but

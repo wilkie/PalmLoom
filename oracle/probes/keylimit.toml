@@ -1,0 +1,3 @@
+about = "A key over a selection too long to keep for Undo: FldHandleEvent of a character and a backspace"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
