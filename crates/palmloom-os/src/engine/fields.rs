@@ -1468,22 +1468,12 @@ impl Engine {
 
 impl Engine {
     /// `void FldFreeMemory(FieldType *fldP)`: its text's handle freed, and
-    /// none [measured: case:addredit, the Address Book's edit view]; so
-    /// too a text set at the start of a chunk it fills [measured:
-    /// case:addrnote, its trace, the Address Book's last name saved
-    /// unchanged as it stops: `MemHandleFree`]. A text elsewhere in a
-    /// chunk, not measured.
+    /// none [measured: case:addredit, the Address Book's edit view];
+    /// wherever in its chunk the text is, and whether it fills it or not
+    /// [measured: case:freememory].
     pub(super) fn fld_free_memory(&mut self) -> Answer {
         let field = self.field_arg()?;
         let handle = self.read32(field + HANDLE)?;
-        let fills = handle != 0
-            && self.fields.offsets.get(&field) == Some(&0)
-            && u32::from(self.read16(field + BLOCK)?) == self.handle_chunk(handle)?.1;
-        if self.fields.offsets.contains_key(&field) && !fills {
-            return super::fault(
-                "FldFreeMemory of a field whose text is inside a chunk: not measured",
-            );
-        }
         self.release_field_text(field)?;
         if handle != 0 {
             self.free_handle(handle)?;

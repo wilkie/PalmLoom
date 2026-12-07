@@ -352,6 +352,10 @@ round to the left is `{`, round to the right `&`, a wave begun down `-`,
 a cross `&`, a mirrored Z `$` and a mirrored S `=`; two more make
 nothing. `@ % + ; [ ] | ~` are not found yet.
 
+`freememory` gives a field text at the start of a chunk and inside it,
+filling it and not, by `FldSetText`, and `FldFreeMemory` frees the chunk
+each way, the field left with no text.
+
 `dateviews` taps the Date Book's week and month views. It wanted
 FrmGetLabel, FrmCopyLabel, a gadget's data, DmGetResource finding the
 system's resources as well as the program's, and WinDrawGrayLine

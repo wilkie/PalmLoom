@@ -1,0 +1,3 @@
+about = "FldFreeMemory of a field whose text is a part of a chunk: whether the chunk is freed"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

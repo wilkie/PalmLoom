@@ -1,0 +1,8 @@
+// The form the freememory probe works in.
+
+FORM ID 1800 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Free memory"
+    FIELD ID 1801 AT (10 20 140 44) UNDERLINED MAXCHARS 100 EDITABLE MULTIPLELINES
+END
