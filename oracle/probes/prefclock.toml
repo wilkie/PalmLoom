@@ -1,0 +1,3 @@
+about = "General panel: Set Time, an hour on and OK; Set Date, the 15th"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

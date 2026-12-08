@@ -1,0 +1,3 @@
+about = "PrefSetPreference: Auto-off changed, read back, the system preferences after; SysSetAutoOffTime"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

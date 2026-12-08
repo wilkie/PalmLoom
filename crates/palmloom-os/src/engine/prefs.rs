@@ -35,7 +35,20 @@ pub(super) struct Prefs {
     password: Option<Vec<u8>>,
     /// The system's preferences, where a program has set them.
     system: Option<[u8; 18]>,
+    /// The choices `PrefSetPreference` has changed.
+    choices: BTreeMap<u8, u32>,
+    /// The seconds before the device turns itself off, where a program
+    /// has set them.
+    auto_off: Option<u16>,
 }
+
+/// The seconds before the device turns itself off, after the reset: the
+/// two minutes Auto-off shows [measured: case:prefset].
+const AUTO_OFF_SECONDS: u16 = 120;
+
+/// `prefAutoOffDuration`, and its byte of the system's preferences.
+const AUTO_OFF: u8 = 7;
+const AUTO_OFF_BYTE: usize = 8;
 
 impl Engine {
     /// `void PrefGetPreferences(SystemPreferencesPtr p)`.
@@ -56,7 +69,8 @@ impl Engine {
         for (index, byte) in system.iter_mut().enumerate() {
             *byte = self.byte(at + index as u32)?;
         }
-        if system[..12] != SYSTEM[..12] {
+        let current = self.prefs.system.unwrap_or(SYSTEM);
+        if system[..12] != current[..12] {
             return super::fault("PrefSetPreferences changing the formats: not measured");
         }
         self.prefs.system = Some(system);
@@ -204,21 +218,53 @@ impl Engine {
     /// value)`: set to what it is, nothing changed [measured:
     /// case:prefgeneral#launch, the General panel setting the auto-off
     /// it shows; case:prefformats#launch, the Formats panel its time
-    /// format]. Another value is not measured.
+    /// format]. Auto-off changed is read back so, and is the system's
+    /// preferences' byte 8 [measured: case:prefset]. Any other changed is
+    /// not measured.
     pub(super) fn pref_set_preference(&mut self) -> Answer {
         let choice = self.byte(self.cpu.registers.sp())?;
         let value = self.arg32(2)?;
-        if CHOICES.get(usize::from(choice)) != Some(&value) {
+        if self.choice(choice) == Some(value) {
+            return Ok(());
+        }
+        let Ok(byte) = u8::try_from(value) else {
+            return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
+        };
+        if choice != AUTO_OFF {
             return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
         }
+        self.prefs.choices.insert(choice, value);
+        let mut system = self.prefs.system.unwrap_or(SYSTEM);
+        system[AUTO_OFF_BYTE] = byte;
+        self.prefs.system = Some(system);
         Ok(())
+    }
+
+    /// `UInt16 SysSetAutoOffTime(UInt16 seconds)`: the seconds kept, and
+    /// those before answered [measured: case:prefset]. PalmLoom does not
+    /// turn itself off.
+    pub(super) fn sys_set_auto_off_time(&mut self) -> Answer {
+        let seconds = self.arg16(0)?;
+        let before = self.prefs.auto_off.replace(seconds).unwrap_or(AUTO_OFF_SECONDS);
+        self.cpu.registers.d[0] = u32::from(before);
+        Ok(())
+    }
+
+    /// A choice's value: as `PrefSetPreference` changed it, or as the
+    /// reset leaves it.
+    fn choice(&self, choice: u8) -> Option<u32> {
+        self.prefs
+            .choices
+            .get(&choice)
+            .or_else(|| CHOICES.get(usize::from(choice)))
+            .copied()
     }
 
     /// `UInt32 PrefGetPreference(SystemPreferencesChoice choice)`.
     pub(super) fn pref_get_preference(&mut self) -> Answer {
         // An enumeration of a byte, pushed as a word's first.
         let choice = self.byte(self.cpu.registers.sp())?;
-        let Some(&value) = CHOICES.get(usize::from(choice)) else {
+        let Some(value) = self.choice(choice) else {
             return super::fault(format!(
                 "PrefGetPreference of choice {choice}: not measured"
             ));

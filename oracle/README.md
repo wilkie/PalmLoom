@@ -344,6 +344,9 @@ In the order that builds an engine:
 | `prefbuttons` | The Buttons panel launched; the Date Book button's list of applications; Applications |
 | `prefowner` | The Owner panel launched; Applications |
 | `prefshortcuts` | The ShortCuts panel launched; di chosen; Edit, its dialog; Cancel; Applications |
+| `prefclock` | The General panel: Set Time, the hour's arrow up, OK; Set Date, the 15th; Applications |
+| `prefset` | Auto-off read, set to 3, read, set back; the system preferences' 18 bytes each time; `SysSetAutoOffTime` of 180, then 120 |
+| `prefautooff` | The General panel: Auto-off after, 3 minutes; Applications; Auto-off read after, set back |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -477,6 +480,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `prefbuttons` | Screens by hash. The probe is among the applications listed, by its name |
 | `prefowner` | Screens by hash. The empty field is focused before the form is drawn: the shift is shown as the form's Graffiti indicator is drawn |
 | `prefshortcuts` | Screens by hash. Only the shortcuts not beginning with a period are listed; drawn again after the dialog, the list's current row is inverted whole |
+| `prefclock` | Screens by hash. Set Time is the panel's own dialog, Set Date the System's `SelectDay`; the panel sets the clock with `TimSetSeconds` |
+| `prefset` | Auto-off is read back as set, and is byte 8 of the system preferences. `SysSetAutoOffTime` answers the seconds before: 120 after the reset |
+| `prefautooff` | Screens by hash. The panel sets the preference as it is chosen and calls `SysSetAutoOffTime`; read after its exit, it is 3 |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

@@ -500,7 +500,11 @@ image (`dflt` 10000, `macr` 10000) and three the reset adds, `.t`, `.i`
 and `.s`, found by their sizes and CRCs (`macros`); its list is drawn by
 its own function, and drawn again the current row is inverted whole.
 Modem reads a resource from the preferences database itself, and
-Network asks for the Net Library: neither runs yet. `memoundo3` undoes a Paste over a
+Network asks for the Net Library: neither runs yet. `prefclock` sets the
+time and the date in the General panel's own dialogs, which needed
+nothing new; `prefautooff` changes its Auto-off, which `PrefSetPreference`
+keeps, the system preferences' byte 8 with it, and `SysSetAutoOffTime`
+answers the seconds before (`prefset`). `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

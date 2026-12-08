@@ -139,6 +139,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA0AB, "SysQSort", 16),
     kept_trap(0xA0AC, "SysCurAppDatabase", 8),
     kept_trap(0xA0BA, "SysLibFind", 8),
+    kept_trap(0xA0C0, "SysSetAutoOffTime", 2),
     kept_trap(0xA0C1, "SysFormPointerArrayToStrings", 6),
     kept_trap(0xA0C5, "StrCopy", 8),
     kept_trap(0xA0C6, "StrCat", 8),
