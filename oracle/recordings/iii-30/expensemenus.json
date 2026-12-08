@@ -1,6 +1,6 @@
 {
   "case": "expensemenus",
-  "caseHash": "sha256:fe2fc9d297132ba67ca02cec32b305ba5eb5fcaabdd7042ff665116eac4efe7b",
+  "caseHash": "sha256:3796e21093938f90ae49fb5eda0dd997fa3019ae32fffa3e75022dd7ccc6950c",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -194,7 +194,61 @@
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 28000",
+          "args": "tap 120 110 after 28000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "type Peru after 28500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "tap 120 126 after 29000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "type S after 29500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "typed",
+          "function": "picture",
+          "result": "30500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 146 after 31000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "custom",
+          "function": "picture",
+          "result": "32000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 146 after 32500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "closed",
+          "function": "picture",
+          "result": "33500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 34000",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -254,6 +308,24 @@
           "section": "launch"
         },
         {
+          "args": "typed",
+          "function": "drawn",
+          "result": "553EDF40 3934 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "custom",
+          "function": "drawn",
+          "result": "67F47DB4 4899 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "closed",
+          "function": "drawn",
+          "result": "E00F1603 1253 0 0 159 159",
+          "section": "launch"
+        },
+        {
           "args": "",
           "function": "launched",
           "result": "0",
@@ -310,7 +382,7 @@
         {
           "args": "",
           "function": "app info hashed",
-          "result": "392 -672577622",
+          "result": "392 1642337319",
           "section": "after"
         },
         {

@@ -1,0 +1,3 @@
+about = "Expense's About and Delete Item, with no record selected and with one; ExpenseDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

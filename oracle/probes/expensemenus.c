@@ -3,9 +3,11 @@
  * menu, pictured, and leaves it; Record's Purge..., pictured; taps
  * Unfiled and Purge, pictured; Yes, pictured; Done, pictured; Options'
  * Preferences, pictured; clears its automatic fill, pictured; OK; Options'
- * Custom Currencies, pictured; Country 1, pictured; then Applications,
- * which stops it (oracle/host/record.lua). ExpenseDB after: its records
- * and its application info by size and CRC. Screens by hash only.
+ * Custom Currencies, pictured; Country 1, pictured; taps its Country
+ * and types Peru, taps its Symbol and types S, pictured; OK, pictured;
+ * OK, pictured; then Applications, which stops it
+ * (oracle/host/record.lua). ExpenseDB after: its records and its
+ * application info by size and CRC. Screens by hash only.
  */
 
 #define PICTURE_LATER
@@ -170,7 +172,16 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("currencies", 26000);
     ask(75, 74, 26500);
     pictureLater("country", 27500);
-    ask(14, 175, 28000);
+    ask(120, 110, 28000);
+    probe("key", "type Peru after 28500", "0");
+    ask(120, 126, 29000);
+    probe("key", "type S after 29500", "0");
+    pictureLater("typed", 30500);
+    ask(20, 146, 31000);
+    pictureLater("custom", 32000);
+    ask(20, 146, 32500);
+    pictureLater("closed", 33500);
+    ask(14, 175, 34000);
     err = SysAppLaunch(0, app, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);
