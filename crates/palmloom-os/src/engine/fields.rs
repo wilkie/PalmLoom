@@ -464,13 +464,27 @@ impl Engine {
     /// erased, its lines shown, each underlined, gray, where it says so,
     /// and its selection inverted.
     pub(super) fn draw_field(&mut self, field: u32) -> Answer {
+        self.draw_field_erasing(field, true)
+    }
+
+    /// A field drawn, its rectangle erased whole, or, drawn again after
+    /// an edit, only as many rows as its whole lines take: what is below
+    /// them in it is left [measured: case:security#again, the Security
+    /// program's password verified, a field twenty high of one line of
+    /// eleven over its label].
+    fn draw_field_erasing(&mut self, field: u32, whole: bool) -> Answer {
         let attr = self.field_attr(field)?;
         if attr & USABLE == 0 {
             return Ok(());
         }
         let shape = self.shape(field)?;
         let [left, top, width, height] = shape.bounds;
-        self.rectangle_in_draw(shape.bounds, 0, Mode::Erase)?;
+        let erased = if whole || height < shape.line {
+            height
+        } else {
+            height / shape.line * shape.line
+        };
+        self.rectangle_in_draw([left, top, width, erased], 0, Mode::Erase)?;
         let first = self.top_line(field);
         let (from, to) = self.selection(field)?;
         let mut y = top;
@@ -535,7 +549,7 @@ impl Engine {
         }
         let was = self.draw;
         self.draw = self.forms.active;
-        self.draw_field(field)?;
+        self.draw_field_erasing(field, false)?;
         self.draw = was;
         Ok(())
     }

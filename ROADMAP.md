@@ -461,7 +461,10 @@ of a form already shown drawing over it, not erasing it.
 and `LstSetSelection` letting go of a shown list's selection; it goes
 on to make a custom currency. `expensedelete` takes About Expense and
 Delete Item, with and without a record selected; both wanted nothing
-new. `memoundo3` undoes a Paste over a
+new. `security` takes the Security program: `PwdExists`, `PwdSet`,
+`PwdVerify` and `PrefSetPreferences`; an alert's help "i"; a field
+drawn again after a key erasing only its whole lines; and a selector
+trigger relabelled narrower erasing its old frame. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

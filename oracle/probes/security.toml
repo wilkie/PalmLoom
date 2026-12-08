@@ -1,0 +1,3 @@
+about = "The Security program: private records hidden, a password assigned and verified, private records shown with it, Forgotten Password declined"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -31,13 +31,36 @@ const NONE_FOUND: u32 = 0xFFFF_FFFF;
 #[derive(Debug, Default)]
 pub(super) struct Prefs {
     set: BTreeMap<(u32, u16, bool), (u16, Vec<u8>)>,
+    /// The password, where one is set.
+    password: Option<Vec<u8>>,
+    /// The system's preferences, where a program has set them.
+    system: Option<[u8; 18]>,
 }
 
 impl Engine {
     /// `void PrefGetPreferences(SystemPreferencesPtr p)`.
     pub(super) fn pref_get_preferences(&mut self) -> Answer {
         let at = self.arg32(0)?;
-        self.write(at, &SYSTEM)
+        let system = self.prefs.system.unwrap_or(SYSTEM);
+        self.write(at, &system)
+    }
+
+    /// `void PrefSetPreferences(SystemPreferencesPtr p)`: the eighteen
+    /// bytes `PrefGetPreferences` gives, kept for it to give again
+    /// [measured: case:security, the Security program's private records
+    /// shown and hidden]. The formats, which the rest of PalmLoom takes as
+    /// they are after a reset, changed is not measured.
+    pub(super) fn pref_set_preferences(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let mut system = [0; 18];
+        for (index, byte) in system.iter_mut().enumerate() {
+            *byte = self.byte(at + index as u32)?;
+        }
+        if system[..12] != SYSTEM[..12] {
+            return super::fault("PrefSetPreferences changing the formats: not measured");
+        }
+        self.prefs.system = Some(system);
+        Ok(())
     }
 
     /// `Int16 PrefGetAppPreferences(UInt32 creator, UInt16 id, void
@@ -139,6 +162,44 @@ const CHOICES: [u32; 37] = [
 const SEPARATORS: [[u8; 2]; 5] = [*b",.", *b".,", *b" ,", *b"'.", *b"',"];
 
 impl Engine {
+    /// `Boolean PwdExists(void)`: whether a password is set; after a
+    /// reset, none [measured: case:security#launch, the Security
+    /// program's -Unassigned-].
+    pub(super) fn pwd_exists(&mut self) -> Answer {
+        self.cpu.registers.d[0] = u32::from(self.prefs.password.is_some());
+        Ok(())
+    }
+
+    /// `void PwdSet(Char *oldPassword, Char *newPassword)`: the password
+    /// set, none being set before [measured: case:security#assigned].
+    /// Another set over one, or one set empty, is not measured.
+    pub(super) fn pwd_set(&mut self) -> Answer {
+        let (old, new) = (self.arg32(0)?, self.arg32(4)?);
+        if self.prefs.password.is_some() {
+            return super::fault("PwdSet over a password: not measured");
+        }
+        let old = if old == 0 { Vec::new() } else { self.string(old)? };
+        let new = if new == 0 { Vec::new() } else { self.string(new)? };
+        if !old.is_empty() || new.is_empty() {
+            return super::fault("PwdSet with an old password, or none new: not measured");
+        }
+        self.prefs.password = Some(new);
+        Ok(())
+    }
+
+    /// `Boolean PwdVerify(Char *string)`: whether it is the password
+    /// [measured: case:security#assigned, the one just set]. Another, or
+    /// none set, is not measured.
+    pub(super) fn pwd_verify(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let given = if at == 0 { Vec::new() } else { self.string(at)? };
+        if self.prefs.password.as_ref() != Some(&given) {
+            return super::fault("PwdVerify of another than the password: not measured");
+        }
+        self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+
     /// `UInt32 PrefGetPreference(SystemPreferencesChoice choice)`.
     pub(super) fn pref_get_preference(&mut self) -> Answer {
         // An enumeration of a byte, pushed as a word's first.

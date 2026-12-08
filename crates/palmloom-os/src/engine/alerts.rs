@@ -122,6 +122,20 @@ impl Engine {
     /// message in the bold font, wrapped; the buttons along the bottom.
     /// The window active, with no window events, and the pen waited for
     /// until it goes down on a button; then all put back, and the window
+    /// An alert's title: a bar twelve rows deep, the text centered, white
+    /// on black; with help, the "i" at its right, as a form's [measured:
+    /// case:security#hide, the Security program's Hide Records].
+    fn draw_alert_title(&mut self, title: &[u8], width: i32, help: bool) -> Answer {
+        self.rectangle_in_draw([0, 0, width, 12], 0, Mode::Draw)?;
+        let (wide, _) = Self::measured(BOLD, title)?;
+        self.draw_text(BOLD, title, ((width - wide + 1) / 2, 0), Ink::PaintInverted)?;
+        if help {
+            self.rectangle_in_draw([width - 12, 0, 10, 10], super::forms::HELP_CORNER, Mode::Erase)?;
+            self.draw_text(super::forms::SYMBOL_FONT, &[super::forms::HELP_SYMBOL], (width - 9, 0), Ink::Paint)?;
+        }
+        Ok(())
+    }
+
     /// events saying the pen's point in the alert's window.
     pub(super) fn alert(&mut self, id: u16, strings: [u32; 3]) -> Answer {
         let Some(resource) = self.any_resource(*b"Talt", id) else {
@@ -136,7 +150,9 @@ impl Engine {
                 .get(at..at + 2)
                 .map(|b| u16::from_be_bytes([b[0], b[1]]))
         };
-        let (Some(kind), Some(count), Some(default)) = (word(0), word(4), word(6)) else {
+        let (Some(kind), Some(help), Some(count), Some(default)) =
+            (word(0), word(2), word(4), word(6))
+        else {
             return fault(format!("Talt {id}: too short"));
         };
         let mut texts = resource[8..].split(|&byte| byte == 0).map(<[u8]>::to_vec);
@@ -171,14 +187,7 @@ impl Engine {
         self.draw_frame_of(window)?;
         let was_draw = self.draw;
         self.draw = window;
-        self.rectangle_in_draw([0, 0, width, 12], 0, Mode::Draw)?;
-        let (wide, _) = Self::measured(BOLD, &title)?;
-        self.draw_text(
-            BOLD,
-            &title,
-            ((width - wide + 1) / 2, 0),
-            Ink::PaintInverted,
-        )?;
+        self.draw_alert_title(&title, width, help != 0)?;
         self.draw_icon(kind, ICON_AT)?;
         for (index, &start) in starts.iter().enumerate() {
             let end = starts.get(index + 1).copied().unwrap_or(message.len());

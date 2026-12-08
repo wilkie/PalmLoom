@@ -88,9 +88,9 @@ const REPEATING_BUTTON: u8 = 5;
 // The fonts and frames controls are drawn with.
 const TITLE_FONT: u8 = 1;
 const CHECK_FONT: u8 = 4;
-const SYMBOL_FONT: u8 = 3;
-const HELP_SYMBOL: u8 = 10;
-const HELP_CORNER: u16 = 4;
+pub(super) const SYMBOL_FONT: u8 = 3;
+pub(super) const HELP_SYMBOL: u8 = 10;
+pub(super) const HELP_CORNER: u16 = 4;
 const SIMPLE_FRAME: u16 = 0x0001;
 const ROUND_FRAME: u16 = 0x0401;
 /// `popupFrame`: corners of two, a shadow of one, one wide.
@@ -2255,8 +2255,9 @@ impl Engine {
     /// A selector trigger is made as wide as its label and 4, made odd:
     /// "Chosen", 29, in 33, and "None", 21, in 25, but "Thu 1/1/98", 48,
     /// in 53 [measured: case:forms#relabelled, case:datedetails, the Date
-    /// Book's Details]; a popup trigger as its label and 17, its anchored edge kept and what it covered
-    /// erased [measured: case:category#labels].
+    /// Book's Details]; a popup trigger as its label and 17, its anchored
+    /// edge kept [measured: case:category#labels]; what either covered
+    /// erased.
     pub(super) fn set_label(&mut self, control: u32, label: u32) -> Answer {
         self.write32(control + CONTROL_TEXT, label)?;
         let style = self.byte(control + CONTROL_STYLE)?;
@@ -2265,6 +2266,10 @@ impl Engine {
             let text = self.string(label)?;
             let (width, _) = Self::measured(font, &text)?;
             if style == SELECTOR_TRIGGER {
+                // What it covered erased first: narrower, its old frame's
+                // right goes [measured: case:security#assigned,
+                // -Unassigned- to -Assigned-].
+                self.erase_drawn_control(control)?;
                 self.write16(control + 6, ((width + 4) | 1) as u16)?;
             } else {
                 self.erase_drawn_control(control)?;
