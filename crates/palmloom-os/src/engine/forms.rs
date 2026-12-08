@@ -48,6 +48,8 @@ const SAVE_BEHIND: u16 = 0x0800;
 // The objects' types.
 const FIELD: u8 = 0;
 const CONTROL: u8 = 1;
+/// The symbol font's arrow a list shows where it has items below.
+const LIST_DOWN_ARROW: u8 = 7;
 const LIST: u8 = 2;
 const BITMAP: u8 = 4;
 const LINE: u8 = 5;
@@ -1183,6 +1185,23 @@ impl Engine {
             y += line;
             item += 1;
         }
+        // Items below those shown: the symbol font's arrow, character 7,
+        // its cell a pixel past the list's right and on its bottom, and the
+        // cell's blank columns left past the list [measured:
+        // case:expensedetails#type, Expense's types]; items above, not
+        // measured.
+        if first > 0 {
+            return fault("a popup list scrolled from its first item: not measured");
+        }
+        if item < items {
+            let (wide, high) = Self::measured(SYMBOL_FONT, &[LIST_DOWN_ARROW])?;
+            self.draw_text(
+                SYMBOL_FONT,
+                &[LIST_DOWN_ARROW],
+                (width - wide + 1, height - high),
+                Ink::Paint,
+            )?;
+        }
         let was_active = self.events.active;
         self.events.active = window;
         self.pictures_later()?;
@@ -1730,6 +1749,15 @@ impl Engine {
             self.shift_if_empty(field)?;
         }
         Ok(())
+    }
+
+    /// `void LstSetPosition(ListType *listP, Coord x, Coord y)`: the list's
+    /// corner, in its form's window [measured: case:expensedetails#currency,
+    /// Expense's currencies popped up by their trigger].
+    pub(super) fn lst_set_position(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        self.write16(list + 2, self.arg16(4)?)?;
+        self.write16(list + 4, self.arg16(6)?)
     }
 
     /// `Int16 LstGetNumberOfItems(const ListType *listP)` [measured:

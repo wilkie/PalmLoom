@@ -693,6 +693,7 @@ impl Engine {
             0xA104 => self.category_get_name(),
             0xA2C6 => self.category_select(),
             0xA1BA => self.lst_get_number_of_items(),
+            0xA1BC => self.lst_set_position(),
             0xA212 => self.win_clip_rectangle(),
             0xA2FC => self.category_initialize(),
             0xA1CA => self.tbl_draw_table(),

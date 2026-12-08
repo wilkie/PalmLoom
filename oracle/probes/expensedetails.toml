@@ -1,0 +1,3 @@
+about = "Expense's Details: its popups opened and chosen from, a vendor typed, OK; ExpenseDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

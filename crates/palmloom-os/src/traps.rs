@@ -290,6 +290,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA1B8, "LstSetListChoices", 10),
     kept_trap(0xA1BA, "LstGetNumberOfItems", 4),
     kept_trap(0xA1BB, "LstPopupList", 4),
+    kept_trap(0xA1BC, "LstSetPosition", 8),
     kept_trap(0xA1BF, "MenuHandleEvent", 12),
     kept_trap(0xA1C1, "MenuEraseStatus", 4),
     kept_trap(0xA1C2, "MenuGetActiveMenu", 0),

@@ -447,7 +447,11 @@ the modification number up by one. `expensenew` adds an expense and
 types Lunch, which chooses its type by its letters: it wanted
 `WinClipRectangle` and `LstGetNumberOfItems`, and showed that
 `GetCharCaselessValue` takes no argument and answers its table's
-address, which Expense looks in itself. `memoundo3` undoes a Paste over a
+address, which Expense looks in itself. `expensedetails` opens its
+Details dialog and each popup there: a popup list with items below
+those shown draws the symbol font's arrow at its bottom right, Expense
+places its currencies with `LstSetPosition`, and `TblReleaseFocus` does
+nothing where the item edited is not text, as Expense's amount is not. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

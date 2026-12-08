@@ -1263,7 +1263,7 @@ impl Engine {
     /// (void *tableP, Int16 row, Int16 column)`; then the field's focus
     /// let go, the columns that show editing put back, and the text let
     /// go, not freed [measured: case:dateedit#typed, its trace]. Not
-    /// editing, nothing.
+    /// editing, or editing an item not text, nothing.
     pub(super) fn tbl_release_focus(&mut self) -> Answer {
         let table = self.table_arg()?;
         self.release_table_focus(table, Vec::new())
@@ -1279,6 +1279,14 @@ impl Engine {
             self.read16(table + CURRENT_ROW)?,
             self.read16(table + CURRENT_COLUMN)?,
         );
+        // Its item not text, nothing: the table still edits, and its field
+        // is still the current one [measured: case:expensedetails, Expense's
+        // amount, a custom item whose field Expense edits itself; its
+        // trace: `TblReleaseFocus` calls nothing, and `TblGetCurrentField`
+        // after gives the field].
+        if !Self::is_text(self.byte(self.item_at(table, row, column)?)?) {
+            return self.run_steps(then.into());
+        }
         self.compact_field(field)?;
         let routine = self.read32(self.column_at(table, column)? + COLUMN_SAVE)?;
         if routine == 0 {
