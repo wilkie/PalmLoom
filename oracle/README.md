@@ -332,6 +332,9 @@ In the order that builds an engine:
 | `mail` | Mail: the welcome message read, scrolled, its full header shown, Done; New, To bob, Subj Hi, Body Hello, Send; MailDB after |
 | `mailreply` | Mail's Reply: Comment original text checked, OK, Send; Done; the category popup, Outbox; MailDB after |
 | `mailshow` | Mail's Show Options: Sort by Sender, OK; MailDB after |
+| `maildetails` | Mail's Message Details: High priority, BCC checked, OK, the message to bob sent; MailDB after |
+| `mailmenus` | Mail's menus: Options opened, then closed by the bar past its titles; Font, bold, OK; MailDB after |
+| `mailsync` | Mail's Preferences, a signature typed, OK; HotSync Options, Filter, Truncate; MailDB after |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -453,6 +456,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `mail` | Screens by hash; MailDB's records by size and CRC but for each one's last byte, which Mail never writes (0x55 in the welcome Mail rewrote, 0 in the message it made, on the reference; PalmLoom's memory held otherwise), found by dumping them locally. Mail's scroll bar, nothing to scroll, drawn after its list over the list's right leaves the date's last digit. Its header's buttons are push buttons without labels over a bitmap: tapped, the other's `CtlSetValue` and the tapped one's `CtlHandleEvent` each invert, nothing drawn again. Mail passes its new message table's taps to `TblHandleEvent` itself; the pen down on Subj while To is edited ends the editing first, `TblUnhighlightSelection` and the save routine, then queues the `tblEnterEvent`. Typing into its body, many lines high, queues no `fldHeightChangedEvent` |
 | `mailreply` | Screens by hash; MailDB as in `mail`. The reply's picture is at 6600, the insertion point's blink off: at 6300 the reference shows it, which PalmLoom does not draw. Mail changes category with `TblEraseTable`, then sets its rows and draws: its message, selected in the Inbox, is not inverted in the Outbox, so `TblEraseTable` lets the selection go |
 | `mailshow` | Screens by hash; MailDB as in `mail`. Sorted again, Mail calls `TblSetBounds` on its list shown, then `TblEraseTable` and `TblDrawTable` itself; `TblSetBounds` draws nothing |
+| `maildetails` | Screens by hash; MailDB as in `mail`. Nothing new |
+| `mailmenus` | Screens by hash; MailDB as in `mail`. The pen down on the menu bar past its titles closes the pull-down open and leaves the bar, no title chosen, as the pen on that pull-down's own title does |
+| `mailsync` | Screens by hash; MailDB as in `mail`. Filter chosen, Mail hides the label explaining All with `FrmHideObject`, which erases the rectangle of its lines (as wide as the widest), and shows the filter's objects with `FrmShowObject`, each drawn |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

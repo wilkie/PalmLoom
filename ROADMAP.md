@@ -472,7 +472,11 @@ not drawn again; the pen on another item of a table editing ending its
 editing first; and a field of dynamic size with fewer lines than it
 shows queuing nothing. `mailreply` and `mailshow` take its Reply, its
 Outbox and its Show Options: `TblEraseTable` letting go of the
-selection, and `TblSetBounds` of a table shown drawing nothing. `memoundo3` undoes a Paste over a
+selection, and `TblSetBounds` of a table shown drawing nothing.
+`maildetails`, `mailmenus` and `mailsync` take its Details, menus,
+Font, Preferences and HotSync Options: the pen on the menu bar past its
+titles closing the pull-down open, and `FrmHideObject` of a label shown
+erasing its lines. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

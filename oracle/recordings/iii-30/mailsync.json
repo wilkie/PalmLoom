@@ -1,0 +1,196 @@
+{
+  "case": "mailsync",
+  "caseHash": "sha256:8d17c712c93951676a1bce96cb2203c244a368fa9920dfe04aa879cc74e07234",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 14 206 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 75 5 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 31 after 4000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 100 80 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "type Bob after 5500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "signed",
+          "function": "picture",
+          "result": "6500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 23 147 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 8000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 75 5 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 41 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 94 47 after 11000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "filter",
+          "function": "picture",
+          "result": "12000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 111 146 after 12500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "truncate",
+          "function": "picture",
+          "result": "13500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 14000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "signed",
+          "function": "drawn",
+          "result": "922FF6A8 4869 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "filter",
+          "function": "drawn",
+          "result": "07501E20 5498 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "truncate",
+          "function": "drawn",
+          "result": "11BAC401 7098 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "opened",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "modifications",
+          "result": "2",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "records",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "attributes",
+          "result": "64",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "unique",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "hashed",
+          "result": "929 29555547",
+          "section": "after"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

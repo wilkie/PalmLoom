@@ -2389,6 +2389,16 @@ impl Engine {
             self.draw = was;
             self.set_control_attr(at, DRAWN, false)?;
         }
+        // A label shown, hidden: the rectangle its lines take erased
+        // [measured: case:mailsync#filter, Mail's HotSync Options; its
+        // trace: `FrmHideObject`, `WinEraseRectangle`].
+        if kind == LABEL
+            && !usable
+            && self.read16(at + 6)? & USABLE != 0
+            && self.read16(form + ATTR)? & VISIBLE != 0
+        {
+            self.erase_label(form, at)?;
+        }
         let offset = match kind {
             CONTROL => CONTROL_ATTR,
             FIELD => 10,
@@ -2430,6 +2440,25 @@ impl Engine {
 }
 
 impl Engine {
+    /// A label's lines erased, as wide as the widest.
+    fn erase_label(&mut self, form: u32, at: u32) -> Answer {
+        let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
+        let text = self.string(self.read32(at + 10)?)?;
+        let font = self.byte(at + 8)?;
+        let (_, line) = Self::measured(font, b"")?;
+        let mut wide = 0;
+        let mut lines = 0;
+        for part in text.split(|&byte| byte == b'\r' || byte == b'\n') {
+            wide = wide.max(Self::measured(font, part)?.0);
+            lines += 1;
+        }
+        let was = self.draw;
+        self.draw = form;
+        self.rectangle_in_draw([i32::from(x), i32::from(y), wide, lines * line], 0, Mode::Erase)?;
+        self.draw = was;
+        Ok(())
+    }
+
     /// `FormType *FrmGetFormPtr(UInt16 formId)`: the form of that id
     /// loaded, the latest; none, nil.
     pub(super) fn frm_get_form_ptr(&mut self) -> Answer {

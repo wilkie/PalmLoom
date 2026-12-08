@@ -1,0 +1,3 @@
+about = "Mail's Preferences with a signature, and HotSync Options' Filter and Truncate; MailDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

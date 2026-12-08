@@ -510,11 +510,13 @@ impl Engine {
         let current = self.read16(bar + CUR_MENU)?;
         if inside(BAR_BOUNDS, (x, y)) {
             let at = (x - BAR_BOUNDS[0], y - BAR_BOUNDS[1]);
+            let mut on_title = false;
             for index in 0..self.menu_count(bar)? {
                 let pull_down = self.pull_down(bar, index)?;
                 if !inside(self.rect(pull_down + TITLE_BOUNDS)?, at) {
                     continue;
                 }
+                on_title = true;
                 if index == current {
                     // The title of the pull-down open: it closed, the bar
                     // left, and none current, so that the menu opens again
@@ -530,6 +532,13 @@ impl Engine {
                     self.write16(bar + CUR_ITEM, 0xFFFF)?;
                     self.open_pull_down(bar, index)?;
                 }
+            }
+            // The bar past its titles: the pull-down open closed, the bar
+            // left, as by its title [measured: case:mailmenus#bar, Mail's
+            // Options closed so].
+            if !on_title && current != NO_MENU {
+                self.close_pull_down(bar, current)?;
+                self.write16(bar + CUR_MENU, NO_MENU)?;
             }
             let window = self.read32(bar + BAR_WIN)?;
             self.change_window(self.events.active, window, None);

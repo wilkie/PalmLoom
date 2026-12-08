@@ -1,0 +1,3 @@
+about = "Mail's Message Details: High priority and BCC, the message sent; MailDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
