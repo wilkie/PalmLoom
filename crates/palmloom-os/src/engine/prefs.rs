@@ -46,16 +46,24 @@ pub(super) struct Prefs {
 /// two minutes Auto-off shows [measured: case:prefset].
 const AUTO_OFF_SECONDS: u16 = 120;
 
-/// `prefAutoOffDuration`, and its byte of the system's preferences.
-const AUTO_OFF: u8 = 7;
-const AUTO_OFF_BYTE: usize = 8;
+/// The choices `PrefSetPreference` is measured changing, each with its
+/// byte of the system's preferences: `prefAutoOffDuration`, byte 8;
+/// `prefWeekStartDay`, byte 5; the date, long date, time and number
+/// formats, bytes 3, 4, 6 and 7 [measured: case:prefset].
+const CHANGED: [(u8, usize); 6] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7)];
 
 impl Engine {
     /// `void PrefGetPreferences(SystemPreferencesPtr p)`.
     pub(super) fn pref_get_preferences(&mut self) -> Answer {
         let at = self.arg32(0)?;
-        let system = self.prefs.system.unwrap_or(SYSTEM);
+        let system = self.system_preferences();
         self.write(at, &system)
+    }
+
+    /// The system's preferences' eighteen bytes, as set or as the reset
+    /// leaves them.
+    pub(super) fn system_preferences(&self) -> [u8; 18] {
+        self.prefs.system.unwrap_or(SYSTEM)
     }
 
     /// `void PrefSetPreferences(SystemPreferencesPtr p)`: the eighteen
@@ -218,9 +226,9 @@ impl Engine {
     /// value)`: set to what it is, nothing changed [measured:
     /// case:prefgeneral#launch, the General panel setting the auto-off
     /// it shows; case:prefformats#launch, the Formats panel its time
-    /// format]. Auto-off changed is read back so, and is the system's
-    /// preferences' byte 8 [measured: case:prefset]. Any other changed is
-    /// not measured.
+    /// format]. Auto-off, the week's first day or a format changed is
+    /// read back so, and is its byte of the system's preferences
+    /// [measured: case:prefset]. Any other changed is not measured.
     pub(super) fn pref_set_preference(&mut self) -> Answer {
         let choice = self.byte(self.cpu.registers.sp())?;
         let value = self.arg32(2)?;
@@ -230,12 +238,12 @@ impl Engine {
         let Ok(byte) = u8::try_from(value) else {
             return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
         };
-        if choice != AUTO_OFF {
+        let Some(&(_, at)) = CHANGED.iter().find(|(changed, _)| *changed == choice) else {
             return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
-        }
+        };
         self.prefs.choices.insert(choice, value);
-        let mut system = self.prefs.system.unwrap_or(SYSTEM);
-        system[AUTO_OFF_BYTE] = byte;
+        let mut system = self.system_preferences();
+        system[at] = byte;
         self.prefs.system = Some(system);
         Ok(())
     }

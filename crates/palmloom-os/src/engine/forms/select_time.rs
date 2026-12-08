@@ -57,7 +57,9 @@ impl Engine {
         let untimed = self.byte(self.cpu.registers.sp() + 8)? != 0;
         let title = self.arg32(10)?;
         let start_of_day = i32::from(self.arg16(14)? as i16);
-        if TIME_FORMAT != 1 {
+        // The time format the reset leaves, as `PrefSetPreference` may
+        // change it: another is not measured.
+        if TIME_FORMAT != 1 || self.system_preferences()[6] != TIME_FORMAT {
             return fault("SelectTimeV33 in a time format not 12 hours: not measured");
         }
         let minutes_at = |engine: &Self, at: u32| -> Result<i32, Stop> {

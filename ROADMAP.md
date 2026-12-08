@@ -508,7 +508,12 @@ answers the seconds before (`prefset`). `maildelete` and `mailfile`
 delete a message in Mail, show the Deleted folder and purge it, and file
 one, moving it out of the inbox: both agree with nothing new, MailDB after
 included -- the purged message left a deleted header, the filed one in
-category 3. `memoundo3` undoes a Paste over a
+category 3. `prefformatset` changes the Formats panel's time, date and
+number formats and the week's first day; `prefset` measures each as
+`PrefSetPreference` keeps it, choice n being byte n+1 of the system's
+preferences, D/M/Y setting the long date format too. `SelectDay` and
+`SelectTime`, which lay out by the week's first day and the time format,
+refuse another than the reset's, not measured. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

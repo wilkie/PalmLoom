@@ -38,6 +38,11 @@ impl Engine {
     /// Cancel answers false, the date left as it was.
     pub(in super::super) fn select_day(&mut self) -> Answer {
         let by = self.byte(self.cpu.registers.sp())?;
+        // Its weeks begin on the day the reset leaves, Sunday; another,
+        // which `PrefSetPreference` may make it, is not measured.
+        if self.system_preferences()[5] != WEEK_START {
+            return fault("SelectDay with weeks beginning on another day: not measured");
+        }
         let (month_at, day_at, year_at) = (self.arg32(2)?, self.arg32(6)?, self.arg32(10)?);
         let title = self.arg32(14)?;
         let chosen = Chosen {

@@ -1,6 +1,6 @@
 {
   "case": "prefset",
-  "caseHash": "sha256:33fe692fc3fff9ebb3faea3ce3a4ddcabfc410262f9ff10b0e0b7c6c3d434b11",
+  "caseHash": "sha256:4e1c43444862f907005af083298d5823b7599917a2cc19046b788a32211fc62c",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -46,6 +46,61 @@
           "args": "120",
           "function": "auto-off time",
           "result": "180"
+        },
+        {
+          "args": "before",
+          "function": "week start",
+          "result": "0"
+        },
+        {
+          "args": "after",
+          "function": "week start",
+          "result": "1"
+        },
+        {
+          "args": "monday",
+          "function": "preferences",
+          "result": "000417000701010002000000000000000000"
+        },
+        {
+          "args": "back",
+          "function": "week start",
+          "result": "0"
+        },
+        {
+          "args": "sunday",
+          "function": "preferences",
+          "result": "000417000700010002000000000000000000"
+        },
+        {
+          "args": "",
+          "function": "date format",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "long date format",
+          "result": "8"
+        },
+        {
+          "args": "",
+          "function": "time format",
+          "result": "2"
+        },
+        {
+          "args": "",
+          "function": "number format",
+          "result": "1"
+        },
+        {
+          "args": "formats",
+          "function": "preferences",
+          "result": "000417010800020102000000000000000000"
+        },
+        {
+          "args": "formats back",
+          "function": "preferences",
+          "result": "000417000700010002000000000000000000"
         }
       ]
     }
