@@ -347,6 +347,8 @@ In the order that builds an engine:
 | `prefclock` | The General panel: Set Time, the hour's arrow up, OK; Set Date, the 15th; Applications |
 | `prefset` | Auto-off read, set to 3, read, set back; the system preferences' 18 bytes each time; `SysSetAutoOffTime` of 180, then 120 |
 | `prefautooff` | The General panel: Auto-off after, 3 minutes; Applications; Auto-off read after, set back |
+| `maildelete` | Mail: the welcome opened, Delete, Yes; the Deleted folder; Purge Deleted, Yes; MailDB after |
+| `mailfile` | Mail: the welcome opened, Menu, File, No; the Filed folder; MailDB after |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -483,6 +485,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `prefclock` | Screens by hash. Set Time is the panel's own dialog, Set Date the System's `SelectDay`; the panel sets the clock with `TimSetSeconds` |
 | `prefset` | Auto-off is read back as set, and is byte 8 of the system preferences. `SysSetAutoOffTime` answers the seconds before: 120 after the reset |
 | `prefautooff` | Screens by hash. The panel sets the preference as it is chosen and calls `SysSetAutoOffTime`; read after its exit, it is 3 |
+| `maildelete` | Screens by hash. Deleted, the welcome is in category 2 (Deleted); purged, its record is left as a deleted header, attributes 0xC2 |
+| `mailfile` | Screens by hash. No moves the message: its record's category is 3 (Filed), dirty |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

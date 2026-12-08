@@ -504,7 +504,11 @@ Network asks for the Net Library: neither runs yet. `prefclock` sets the
 time and the date in the General panel's own dialogs, which needed
 nothing new; `prefautooff` changes its Auto-off, which `PrefSetPreference`
 keeps, the system preferences' byte 8 with it, and `SysSetAutoOffTime`
-answers the seconds before (`prefset`). `memoundo3` undoes a Paste over a
+answers the seconds before (`prefset`). `maildelete` and `mailfile`
+delete a message in Mail, show the Deleted folder and purge it, and file
+one, moving it out of the inbox: both agree with nothing new, MailDB after
+included -- the purged message left a deleted header, the filed one in
+category 3. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

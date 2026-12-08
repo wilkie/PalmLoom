@@ -1,0 +1,3 @@
+about = "Mail: a message filed, moved out of the inbox; the Filed folder; MailDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
