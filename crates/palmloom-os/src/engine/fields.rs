@@ -1056,6 +1056,9 @@ impl Engine {
         if let Some(before) = before {
             self.set_field_attr(before, HAS_FOCUS, false)?;
             self.fields.enabled = false;
+            // Graffiti's shift goes with the focus [measured:
+            // case:addrdelete#listed, case:expensewho#back].
+            self.graffiti[2] = false;
         }
         if let Some(field) = field {
             self.set_field_attr(field, HAS_FOCUS, true)?;
@@ -1282,6 +1285,8 @@ impl Engine {
         self.release_focus_of(field)
     }
 
+    /// A field's focus let go of, where it has it, and Graffiti's shift
+    /// with it.
     pub(super) fn release_focus_of(&mut self, field: u32) -> Answer {
         if self.field_attr(field)? & HAS_FOCUS != 0 {
             self.focus_field(None, Some(field))?;

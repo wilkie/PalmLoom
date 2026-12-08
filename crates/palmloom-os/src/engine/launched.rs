@@ -14,7 +14,7 @@ use super::{Answer, Engine, Stop, fault};
 /// The running program's database, as `SysCurAppDatabase` names it. The
 /// reference's is an address in a storage heap; this is no address, and
 /// only told from nought.
-const SELF: u32 = 0x0000_0001;
+pub(super) const SELF: u32 = 0x0000_0001;
 /// A database that is open has this attribute, with the header's own
 /// [measured: case:launch#DmDatabaseInfo/attributes].
 const ATTRIBUTE_OPEN: u16 = 0x8000;

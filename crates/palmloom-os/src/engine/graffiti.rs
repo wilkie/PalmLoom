@@ -300,3 +300,105 @@ pub(super) fn recognize(
         None => fault(format!("a Graffiti stroke {ways:?}: not measured")),
     }
 }
+
+/// A shortcut: its name and its expansion.
+type Shortcut = (Vec<u8>, Vec<u8>);
+
+/// The shortcuts the reset gives: the System's default image of Graffiti
+/// `ShortCuts`, `dflt` 10000, its `macr` 10000. That resource is a word,
+/// then where its table is; the table a count, then for each shortcut
+/// where its name is, its expansion's length, and where its expansion is
+/// [measured: case:macros, the fifteen in that order].
+fn rom_macros(image: &[u8]) -> Result<Vec<Shortcut>, Stop> {
+    let Ok(parsed) = palmloom_pdb::Database::parse(image) else {
+        return fault("the shortcuts' image does not read");
+    };
+    let palmloom_pdb::Entries::Resources(resources) = &parsed.entries else {
+        return fault("the shortcuts' image is not of resources");
+    };
+    let Some(table) = resources
+        .iter()
+        .find(|resource| resource.kind.0 == *b"macr" && resource.id == 10000)
+        .map(|resource| resource.data)
+    else {
+        return fault("the shortcuts' image has no macr 10000");
+    };
+    let word = |at: usize| {
+        table
+            .get(at..at + 2)
+            .map(|bytes| usize::from(u16::from_be_bytes([bytes[0], bytes[1]])))
+            .ok_or_else(|| Stop::Fault("the shortcuts' table ends early".into()))
+    };
+    let start = word(2)?;
+    let mut macros = Vec::new();
+    for index in 0..word(start)? {
+        let entry = start + 2 + index * 6;
+        let (name, length, data) = (word(entry)?, word(entry + 2)?, word(entry + 4)?);
+        let name = table.get(name..).unwrap_or(&[]);
+        let name = name.split(|&byte| byte == 0).next().unwrap_or(&[]).to_vec();
+        let Some(expansion) = table.get(data..data + length) else {
+            return fault("a shortcut's expansion past the table");
+        };
+        macros.push((name, expansion.to_vec()));
+    }
+    Ok(macros)
+}
+
+/// The shortcuts the reset adds after the image's: `.t`, its expansion
+/// `.x`'s, then `.i` and `.s`, each a command and twelve digits; their
+/// names and expansions found by their sizes and CRCs [measured:
+/// case:macros, 15 to 17].
+const ADDED: [(&[u8], &[u8]); 3] = [
+    (b".t", b"\x01011500020400"),
+    (b".i", b"\x01011700020400"),
+    (b".s", b"\x0101FE00020400"),
+];
+
+/// `grfErrMacroNotFound`.
+const MACRO_NOT_FOUND: u32 = 0x1006;
+
+impl super::Engine {
+    fn macros(&self) -> Result<Vec<Shortcut>, Stop> {
+        let Some(image) = self.any_resource(*b"dflt", 10000) else {
+            return fault("no default image of the shortcuts");
+        };
+        let mut macros = rom_macros(&image)?;
+        macros.extend(ADDED.iter().map(|(name, expansion)| (name.to_vec(), expansion.to_vec())));
+        Ok(macros)
+    }
+
+    /// `Err GrfGetMacroName(UInt16 index, Char *nameP)`: the name of the
+    /// shortcut of that index, as the reset left them [measured:
+    /// case:macros]; past the last, `grfErrMacroNotFound`.
+    pub(super) fn grf_get_macro_name(&mut self) -> super::Answer {
+        let (index, to) = (self.arg16(0)?, self.arg32(2)?);
+        let macros = self.macros()?;
+        let Some((name, _)) = macros.get(usize::from(index)) else {
+            self.cpu.registers.d[0] = MACRO_NOT_FOUND;
+            return Ok(());
+        };
+        self.set_string(to, name)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Err GrfGetMacro(Char *nameP, UInt8 *macroDataP, UInt16
+    /// *dataLenP)`: the expansion of the shortcut of that name, and its
+    /// length [measured: case:macros]. A name there is none of, or room
+    /// too little for it, is not measured.
+    pub(super) fn grf_get_macro(&mut self) -> super::Answer {
+        let name = self.string(self.arg32(0)?)?;
+        let (to, length_at) = (self.arg32(4)?, self.arg32(8)?);
+        let macros = self.macros()?;
+        let Some((_, expansion)) = macros.iter().find(|(found, _)| *found == name) else {
+            return fault("GrfGetMacro of a name there is none of: not measured");
+        };
+        if usize::from(self.read16(length_at)?) < expansion.len() {
+            return fault("GrfGetMacro with too little room: not measured");
+        }
+        self.write(to, expansion)?;
+        self.write16(length_at, expansion.len() as u16)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+}

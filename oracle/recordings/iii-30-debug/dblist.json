@@ -1,0 +1,556 @@
+{
+  "case": "dblist",
+  "caseHash": "sha256:0f19254af8794ff1e9b5c4865da0e7049c0ccad17ba62a797a0b9fe4bd13f26d",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "12",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "624",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Address",
+          "section": "named"
+        },
+        {
+          "args": "Address",
+          "function": "creator",
+          "result": "61646472",
+          "section": "named"
+        },
+        {
+          "args": "Address",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Address",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Address",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Address",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Address",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Applications",
+          "section": "named"
+        },
+        {
+          "args": "Applications",
+          "function": "creator",
+          "result": "6C6E6368",
+          "section": "named"
+        },
+        {
+          "args": "Applications",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Applications",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Applications",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Applications",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Applications",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Calc",
+          "section": "named"
+        },
+        {
+          "args": "Calc",
+          "function": "creator",
+          "result": "63616C63",
+          "section": "named"
+        },
+        {
+          "args": "Calc",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Calc",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Calc",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Calc",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Calc",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "dblist",
+          "section": "named"
+        },
+        {
+          "args": "dblist",
+          "function": "creator",
+          "result": "504C7062",
+          "section": "named"
+        },
+        {
+          "args": "dblist",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "dblist",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "dblist",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "dblist",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "dblist",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Date Book",
+          "section": "named"
+        },
+        {
+          "args": "Date Book",
+          "function": "creator",
+          "result": "64617465",
+          "section": "named"
+        },
+        {
+          "args": "Date Book",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Date Book",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Date Book",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Date Book",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Date Book",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Expense",
+          "section": "named"
+        },
+        {
+          "args": "Expense",
+          "function": "creator",
+          "result": "65787073",
+          "section": "named"
+        },
+        {
+          "args": "Expense",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Expense",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Expense",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Expense",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Expense",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "HotSync",
+          "section": "named"
+        },
+        {
+          "args": "HotSync",
+          "function": "creator",
+          "result": "73796E63",
+          "section": "named"
+        },
+        {
+          "args": "HotSync",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "HotSync",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "HotSync",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "HotSync",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "HotSync",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Mail",
+          "section": "named"
+        },
+        {
+          "args": "Mail",
+          "function": "creator",
+          "result": "6D61696C",
+          "section": "named"
+        },
+        {
+          "args": "Mail",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Mail",
+          "function": "version",
+          "result": "2",
+          "section": "named"
+        },
+        {
+          "args": "Mail",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Mail",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Mail",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Memo Pad",
+          "section": "named"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "creator",
+          "result": "6D656D6F",
+          "section": "named"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Prefs",
+          "section": "named"
+        },
+        {
+          "args": "Prefs",
+          "function": "creator",
+          "result": "70726566",
+          "section": "named"
+        },
+        {
+          "args": "Prefs",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Prefs",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Prefs",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Prefs",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Prefs",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Security",
+          "section": "named"
+        },
+        {
+          "args": "Security",
+          "function": "creator",
+          "result": "73656372",
+          "section": "named"
+        },
+        {
+          "args": "Security",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "Security",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Security",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "Security",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "Security",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "To Do List",
+          "section": "named"
+        },
+        {
+          "args": "To Do List",
+          "function": "creator",
+          "result": "746F646F",
+          "section": "named"
+        },
+        {
+          "args": "To Do List",
+          "function": "type",
+          "result": "6170706C",
+          "section": "named"
+        },
+        {
+          "args": "To Do List",
+          "function": "version",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "To Do List",
+          "function": "found",
+          "result": "1",
+          "section": "named"
+        },
+        {
+          "args": "To Do List",
+          "function": "card",
+          "result": "0",
+          "section": "named"
+        },
+        {
+          "args": "To Do List",
+          "function": "icon",
+          "result": "0",
+          "section": "named"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

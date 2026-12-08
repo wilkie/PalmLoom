@@ -1,0 +1,3 @@
+about = "Owner panel: launched, its field focused and shifted"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

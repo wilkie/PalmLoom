@@ -1,0 +1,3 @@
+about = "ShortCuts panel: its list, a shortcut chosen, Edit and Cancel"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

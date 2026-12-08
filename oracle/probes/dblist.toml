@@ -1,0 +1,3 @@
+about = "SysCreateDataBaseList: the applications, their names looked up"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

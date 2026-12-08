@@ -488,7 +488,19 @@ clock with a timeout, so a picture is taken when its time has passed,
 not only when the program waits for ever; the probes set the clock to
 midnight with `TimSetSeconds`, the two references' clocks being their
 own. A popup list near the screen's right is moved left so its frame
-and shadow stay on it, as one near the bottom is raised. `memoundo3` undoes a Paste over a
+and shadow stay on it, as one near the bottom is raised. `prefbuttons`,
+`prefowner` and `prefshortcuts` run three more. Buttons lists the
+applications with `SysCreateDataBaseList`, by their `tAIN` names in
+`StrCompare`'s order, the probe among them (`dblist`). Owner focuses its
+empty field before its form is drawn, and the form's Graffiti indicator
+shows the shift as it is drawn; the shift goes with a field's focus, and
+a form deleted lets go of its field's. ShortCuts lists the Graffiti
+shortcuts by `GrfGetMacroName`: the fifteen of the System's default
+image (`dflt` 10000, `macr` 10000) and three the reset adds, `.t`, `.i`
+and `.s`, found by their sizes and CRCs (`macros`); its list is drawn by
+its own function, and drawn again the current row is inverted whole.
+Modem reads a resource from the preferences database itself, and
+Network asks for the Net Library: neither runs yet. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

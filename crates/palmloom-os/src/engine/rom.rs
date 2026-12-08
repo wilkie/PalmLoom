@@ -12,6 +12,9 @@
 
 use super::{Answer, Engine, fault};
 
+/// A database listed: its name, ID, creator, type and version.
+type Listed = (Vec<u8>, u32, [u8; 4], [u8; 4], u16);
+
 /// The card header's `bigROMOffset`: where in the card the image begins.
 const BIG_ROM_OFFSET: usize = 104;
 /// The storage header, after the card header's 0x100 bytes.
@@ -117,41 +120,125 @@ impl Engine {
 
     /// `Boolean SysCreatePanelList(UInt16 *panelCount, MemHandle
     /// *panelIDs)`: the ROM's panels, its databases of type `panl`, in
-    /// their names' order, each a `SysDBListItemType` of 52 bytes in a
-    /// handle of their own -- the name, the creator, the type, the
-    /// version, the ID, card 0 and no icon; true [measured:
+    /// their names' order, as `list_databases` makes them [measured:
     /// case:panellist].
     pub(super) fn sys_create_panel_list(&mut self) -> Answer {
-        const ITEM: u32 = 52;
         let (count_at, handle_at) = (self.arg32(0)?, self.arg32(4)?);
-        let mut panels: Vec<(Vec<u8>, u32, Vec<u8>)> = self
-            .rom_databases
-            .iter()
-            .filter(|database| database.file.get(60..64) == Some(b"panl"))
-            .filter_map(|database| {
-                let header = database.file.get(..72)?.to_vec();
-                Some((database.name.clone(), database.id, header))
-            })
-            .collect();
-        panels.sort();
-        if panels.is_empty() {
-            return fault("SysCreatePanelList with no panels: not measured");
+        let mut panels = self.listed_databases(*b"panl", None, false)?;
+        panels.sort_by(|one, other| one.0.cmp(&other.0));
+        self.list_databases(&panels, count_at, handle_at)
+    }
+
+    /// `Boolean SysCreateDataBaseList(UInt32 type, UInt32 creator, UInt16
+    /// *dbCount, MemHandle *dbIDs, Boolean lookupName)`, its names looked
+    /// up: each database of the type, and of the creator unless it is
+    /// nought, named by its `tAIN` 1000 where it has one -- Calc, Prefs,
+    /// Applications -- and in the order `StrCompare` gives the names, the
+    /// probe running among them [measured: case:dblist#named]. Not looked
+    /// up they come in the directory's order, not measured; nor are none.
+    pub(super) fn sys_create_data_base_list(&mut self) -> Answer {
+        let (kind, creator) = (self.arg32(0)?.to_be_bytes(), self.arg32(4)?);
+        let (count_at, handle_at) = (self.arg32(8)?, self.arg32(12)?);
+        let lookup = self.byte(self.cpu.registers.sp() + 16)? != 0;
+        if !lookup {
+            return fault("SysCreateDataBaseList, its names not looked up: not measured");
         }
-        let size = panels.len() as u32 * ITEM;
+        if self.made_of_kind(u32::from_be_bytes(kind)) {
+            return fault("SysCreateDataBaseList with a database made among them: not measured");
+        }
+        let creator = (creator != 0).then_some(creator.to_be_bytes());
+        let mut found = self.listed_databases(kind, creator, true)?;
+        let own = self.own_header();
+        if own.kind.0 == kind && creator.is_none_or(|creator| own.creator.0 == creator) {
+            let name = own.name.clone();
+            found.push((name, super::launched::SELF, own.creator.0, own.kind.0, own.version));
+        }
+        let value = |text: &[u8], at: usize| {
+            text.get(at).map_or(0, |byte| crate::collation::VALUE[usize::from(*byte)])
+        };
+        found.sort_by(|(one, ..), (other, ..)| {
+            (0..=one.len().max(other.len()))
+                .map(|at| value(one, at).cmp(&value(other, at)))
+                .find(|order| order.is_ne())
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if found.is_empty() {
+            return fault("SysCreateDataBaseList finding none: not measured");
+        }
+        self.list_databases(&found, count_at, handle_at)
+    }
+
+    /// The header of the program the probe is, under any that
+    /// `SysAppLaunch` runs.
+    fn own_header(&self) -> &palmloom_pdb::Header {
+        self.forms
+            .waiting
+            .iter()
+            .find_map(|waiting| match waiting {
+                super::forms::Waiting::Launched { program, .. } => Some(&program.header),
+                _ => None,
+            })
+            .unwrap_or(&self.header)
+    }
+
+    /// The ROM's databases of a type, and of a creator where one is given:
+    /// each one's name -- its `tAIN` 1000's where `named` and it has one
+    /// -- ID, creator, type and version.
+    fn listed_databases(
+        &self,
+        kind: [u8; 4],
+        creator: Option<[u8; 4]>,
+        named: bool,
+    ) -> Result<Vec<Listed>, super::Stop> {
+        let mut found = Vec::new();
+        for database in &self.rom_databases {
+            let Some(header) = database.file.get(..72) else {
+                continue;
+            };
+            let four = |at: usize| [header[at], header[at + 1], header[at + 2], header[at + 3]];
+            if four(60) != kind || creator.is_some_and(|creator| four(64) != creator) {
+                continue;
+            }
+            let mut name = database.name.clone();
+            if named {
+                let Ok(parsed) = palmloom_pdb::Database::parse(&database.file) else {
+                    return fault("a ROM's database that does not read");
+                };
+                if let palmloom_pdb::Entries::Resources(resources) = &parsed.entries
+                    && let Some(text) = resources
+                        .iter()
+                        .find(|resource| resource.kind.0 == *b"tAIN" && resource.id == 1000)
+                {
+                    name = text.data.split(|&byte| byte == 0).next().unwrap_or(&[]).to_vec();
+                }
+            }
+            let version = u16::from_be_bytes([header[34], header[35]]);
+            found.push((name, database.id, four(64), four(60), version));
+        }
+        Ok(found)
+    }
+
+    /// A list of databases in a handle of its own, each a
+    /// `SysDBListItemType` of 52 bytes: the name, the creator, the type,
+    /// the version, the ID, card 0 and no icon; its count written, and
+    /// true [measured: case:panellist, case:dblist].
+    fn list_databases(&mut self, found: &[Listed], count_at: u32, handle_at: u32) -> Answer {
+        const ITEM: u32 = 52;
+        let size = found.len() as u32 * ITEM;
         let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
-            return fault("no room for the panel list");
+            return fault("no room for a list of databases");
         };
         let at = self.read32(handle)?;
         self.write(at, &vec![0; size as usize])?;
-        for (index, (name, id, header)) in panels.iter().enumerate() {
+        for (index, (name, id, creator, kind, version)) in found.iter().enumerate() {
             let item = at + index as u32 * ITEM;
             self.write(item, name)?;
-            self.write(item + 32, &header[64..68])?;
-            self.write(item + 36, &header[60..64])?;
-            self.write(item + 40, &header[34..36])?;
+            self.write(item + 32, creator)?;
+            self.write(item + 36, kind)?;
+            self.write16(item + 40, *version)?;
             self.write32(item + 42, *id)?;
         }
-        self.write16(count_at, panels.len() as u16)?;
+        self.write16(count_at, found.len() as u16)?;
         self.write32(handle_at, handle)?;
         self.cpu.registers.d[0] = 1;
         Ok(())

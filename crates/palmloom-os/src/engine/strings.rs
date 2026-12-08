@@ -33,7 +33,7 @@ impl Engine {
     }
 
     /// Writes text and its terminator.
-    fn set_string(&mut self, at: u32, text: &[u8]) -> Answer {
+    pub(super) fn set_string(&mut self, at: u32, text: &[u8]) -> Answer {
         self.write(at, text)?;
         self.write(at + text.len() as u32, &[0])
     }
@@ -125,6 +125,30 @@ impl Engine {
             .map(|at| value(&one, at) - value(&other, at))
             .find(|difference| *difference != 0);
         self.answer_number(difference.unwrap_or(0))
+    }
+
+    /// `MemHandle SysFormPointerArrayToStrings(Char *c, Int16
+    /// stringCount)`: a handle of its own holding a pointer to each of
+    /// that many strings, one after another from `c`, as Palm's
+    /// documentation has it: the Modem panel's lists. Not measured.
+    pub(super) fn sys_form_pointer_array_to_strings(&mut self) -> Answer {
+        let (mut at, count) = (self.arg32(0)?, self.arg16(4)? as i16);
+        let Ok(count) = u32::try_from(count) else {
+            return super::fault("SysFormPointerArrayToStrings of fewer than none");
+        };
+        if count == 0 {
+            return super::fault("SysFormPointerArrayToStrings of none: not measured");
+        }
+        let Some(handle) = self.new_handle(super::memory::DYNAMIC, count * 4)? else {
+            return super::fault("no room for an array of pointers");
+        };
+        let array = self.read32(handle)?;
+        for index in 0..count {
+            self.write32(array + index * 4, at)?;
+            at += self.string(at)?.len() as u32 + 1;
+        }
+        self.cpu.registers.a[0] = handle;
+        Ok(())
     }
 
     /// `Char *StrChr(const Char *str, WChar chr)`: the terminator is

@@ -1,0 +1,399 @@
+{
+  "case": "macros",
+  "caseHash": "sha256:9a3b3d9e06f4428e9973f956a7678e1f701ac9ecbdd7c86ad22f68cb415b1f2a",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "0",
+          "function": "name",
+          "result": "2 452991977"
+        },
+        {
+          "args": "0",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "0",
+          "function": "macro",
+          "result": "13 -320172565"
+        },
+        {
+          "args": "1",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "name",
+          "result": "2 -2113320365"
+        },
+        {
+          "args": "1",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "macro",
+          "result": "13 -1611598751"
+        },
+        {
+          "args": "2",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "name",
+          "result": "2 -183600443"
+        },
+        {
+          "args": "2",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "macro",
+          "result": "2 -2063982576"
+        },
+        {
+          "args": "3",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "name",
+          "result": "2 1802170214"
+        },
+        {
+          "args": "3",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "macro",
+          "result": "2 -201518970"
+        },
+        {
+          "args": "4",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "name",
+          "result": "2 476962800"
+        },
+        {
+          "args": "4",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "macro",
+          "result": "2 1838777637"
+        },
+        {
+          "args": "5",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "5",
+          "function": "name",
+          "result": "2 -2057007542"
+        },
+        {
+          "args": "5",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "5",
+          "function": "macro",
+          "result": "2 446608819"
+        },
+        {
+          "args": "6",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "6",
+          "function": "name",
+          "result": "2 -228344100"
+        },
+        {
+          "args": "6",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "6",
+          "function": "macro",
+          "result": "2 -2087197687"
+        },
+        {
+          "args": "7",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "7",
+          "function": "name",
+          "result": "2 335602397"
+        },
+        {
+          "args": "7",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "7",
+          "function": "macro",
+          "result": "13 341571730"
+        },
+        {
+          "args": "8",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "name",
+          "result": "2 -1474753590"
+        },
+        {
+          "args": "8",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "macro",
+          "result": "10 -1022682601"
+        },
+        {
+          "args": "9",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "9",
+          "function": "name",
+          "result": "2 1948673440"
+        },
+        {
+          "args": "9",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "9",
+          "function": "macro",
+          "result": "7 -1756124179"
+        },
+        {
+          "args": "10",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "name",
+          "result": "2 -1991992102"
+        },
+        {
+          "args": "10",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "macro",
+          "result": "3 -374546787"
+        },
+        {
+          "args": "11",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "11",
+          "function": "name",
+          "result": "3 851453594"
+        },
+        {
+          "args": "11",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "11",
+          "function": "macro",
+          "result": "4 -512345565"
+        },
+        {
+          "args": "12",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "12",
+          "function": "name",
+          "result": "2 -1459702809"
+        },
+        {
+          "args": "12",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "12",
+          "function": "macro",
+          "result": "6 -12046299"
+        },
+        {
+          "args": "13",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "13",
+          "function": "name",
+          "result": "2 -1403874622"
+        },
+        {
+          "args": "13",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "13",
+          "function": "macro",
+          "result": "8 1340748026"
+        },
+        {
+          "args": "14",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "14",
+          "function": "name",
+          "result": "2 -1014591861"
+        },
+        {
+          "args": "14",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "14",
+          "function": "macro",
+          "result": "3 -1553019700"
+        },
+        {
+          "args": "15",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "15",
+          "function": "name",
+          "result": "2 498511606"
+        },
+        {
+          "args": "15",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "15",
+          "function": "macro",
+          "result": "13 341571730"
+        },
+        {
+          "args": "16",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "16",
+          "function": "name",
+          "result": "2 2125513263"
+        },
+        {
+          "args": "16",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "16",
+          "function": "macro",
+          "result": "13 984469524"
+        },
+        {
+          "args": "17",
+          "function": "name error",
+          "result": "0"
+        },
+        {
+          "args": "17",
+          "function": "name",
+          "result": "2 -2083374251"
+        },
+        {
+          "args": "17",
+          "function": "macro error",
+          "result": "0"
+        },
+        {
+          "args": "17",
+          "function": "macro",
+          "result": "13 -261249626"
+        },
+        {
+          "args": "18",
+          "function": "name error",
+          "result": "4102"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

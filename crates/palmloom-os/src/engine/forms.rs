@@ -318,6 +318,14 @@ impl Engine {
     }
 
     pub(super) fn delete_form(&mut self, form: u32) -> Answer {
+        // A field of its with the focus lets go of it, and of Graffiti's
+        // shift [measured: case:expensewho#back, Expense's note written
+        // and closed; case:addrdelete#listed].
+        for index in 0..self.object_count(form)? {
+            if let (FIELD, at) = self.object(form, index)? {
+                self.release_focus_of(at)?;
+            }
+        }
         let behind = self.read32(form + BITS_BEHIND)?;
         if behind != 0 {
             self.forget_window(behind)?;
@@ -427,6 +435,13 @@ impl Engine {
                     return fault(format!("a form's bitmap {id}: none"));
                 };
                 self.draw_bitmap_bytes(&bitmap, (i32::from(x), i32::from(y)))
+            }
+            // Graffiti's shift on, the form's indicator shows it as the
+            // form is drawn [measured: case:prefowner#launch, the Owner
+            // panel's field focused before its form is drawn].
+            GRAFFITI_STATE if self.graffiti[2] => {
+                let (x, y) = (self.read16(at)? as i16, self.read16(at + 2)? as i16);
+                self.draw_text(SHIFT_FONT, &[UPPER_SHIFT], (i32::from(x), i32::from(y)), Ink::Paint)
             }
             _ => Ok(()),
         }
@@ -566,9 +581,7 @@ impl Engine {
         if self.read16(at + 10)? & USABLE == 0 {
             return Ok(());
         }
-        if self.read32(at + LIST_DRAW_FUNCTION)? != 0 {
-            return fault("a list drawn by its program's function: not yet");
-        }
+        let function = self.read32(at + LIST_DRAW_FUNCTION)?;
         let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
         let font = self.byte(at + 22)?;
         let (_, line) = Self::measured(font, b"")?;
@@ -586,15 +599,23 @@ impl Engine {
         let mut y = top;
         let mut item = first;
         while item < items && y + line <= top + height {
-            let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
             let selected = item == current;
-            let ink = if selected && again {
-                Ink::PaintInverted
+            // A list its program draws: each item by its function, as a
+            // popup list's, the current one's row inverted after, drawn
+            // first or again [measured: case:prefshortcuts#launch,
+            // case:prefshortcuts#cancelled].
+            if function != 0 {
+                self.draw_item_by_function(function, item, [left + 2, y, width - 2, line], table)?;
             } else {
-                Ink::Paint
-            };
-            self.draw_text(font, &text, (left + 2, y), ink)?;
-            if selected && !again {
+                let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
+                let ink = if selected && again {
+                    Ink::PaintInverted
+                } else {
+                    Ink::Paint
+                };
+                self.draw_text(font, &text, (left + 2, y), ink)?;
+            }
+            if selected && (!again || function != 0) {
                 self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
             }
             y += line;

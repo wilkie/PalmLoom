@@ -1,0 +1,3 @@
+about = "Graffiti shortcuts after the reset: each name and expansion by size and CRC"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

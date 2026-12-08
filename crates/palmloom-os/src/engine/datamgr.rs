@@ -1471,6 +1471,11 @@ impl Engine {
 }
 
 impl Engine {
+    /// Whether a database a program made is of that type.
+    pub(super) fn made_of_kind(&self, kind: u32) -> bool {
+        self.dm.databases.iter().any(|database| database.kind == kind)
+    }
+
     /// `Err DmGetNextDatabaseByTypeCreator(Boolean newSearch,
     /// DmSearchStatePtr stateInfoP, UInt32 type, UInt32 creator, Boolean
     /// onlyLatestVers, UInt16 *cardNoP, LocalID *dbIDP)`: the databases

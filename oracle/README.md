@@ -339,6 +339,11 @@ In the order that builds an engine:
 | `panellist` | `SysCreatePanelList`: the count, the handle's size, each entry's name, creator, type, version, ID, card and icon |
 | `prefgeneral` | The clock set to midnight; the General panel launched, its list of panels, Auto-off after; Applications |
 | `prefformats` | The clock set to midnight; the Formats panel launched, its list of panels, Week starts; Applications |
+| `dblist` | `SysCreateDataBaseList` of applications, their names looked up: the count, the size, each entry's name, creator, type, version, ID, card and icon |
+| `macros` | `GrfGetMacroName` of each index until it refuses, the name by size and CRC; `GrfGetMacro` of each, its expansion by size and CRC |
+| `prefbuttons` | The Buttons panel launched; the Date Book button's list of applications; Applications |
+| `prefowner` | The Owner panel launched; Applications |
+| `prefshortcuts` | The ShortCuts panel launched; di chosen; Edit, its dialog; Cancel; Applications |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -467,6 +472,11 @@ in the documentation; all of it is what an engine has to do to agree.
 | `panellist` | Eight panels, Buttons to ShortCuts in name order, 416 bytes: each a whole 52-byte `SysDBListItemType`, version 1, card 0, no icon, its ID the one `DmFindDatabase` finds |
 | `prefgeneral` | Screens by hash. The panel launches Preferences (flags 0, its own command), so the system is not reached otherwise; it waits with a timeout to keep its clock. `TimSetSeconds` read back at once is two seconds on, so the time is not recorded but pictured |
 | `prefformats` | Screens by hash. The Formats panel sizes a resource with `MemPtrSize` and shows its country with `LstMakeItemVisible`; the list of panels, near the screen's right, is moved left so its frame and shadow stay on the screen |
+| `dblist` | Twelve, 624 bytes, sorted by their `tAIN` names (Address, Applications, Calc, the probe, ... Prefs), case aside as `StrCompare` has it; no icons. Not looked up, they come in the directory's order. A type there is none of answers false and a count of nought, and the probe that asked it ended its run without its end marker, so it is not asked |
+| `macros` | Eighteen: the fifteen of the System's `dflt` 10000 (`macr` 10000), in its table's order, then `.t`, `.i` and `.s`, which the reset adds; the nineteenth answers 4102 (`grfErrMacroNotFound`) |
+| `prefbuttons` | Screens by hash. The probe is among the applications listed, by its name |
+| `prefowner` | Screens by hash. The empty field is focused before the form is drawn: the shift is shown as the form's Graffiti indicator is drawn |
+| `prefshortcuts` | Screens by hash. Only the shortcuts not beginning with a period are listed; drawn again after the dialog, the list's current row is inverted whole |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |
