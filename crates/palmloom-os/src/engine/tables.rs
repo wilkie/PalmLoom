@@ -669,7 +669,10 @@ impl Engine {
         self.draw_table_steps(table, true)
     }
 
-    /// `void TblEraseTable(TableType *tableP)`.
+    /// `void TblEraseTable(TableType *tableP)`: its bounds erased, it not
+    /// shown, and its selection let go of: drawn again, none is inverted
+    /// [measured: case:mailreply#outbox, Mail's list after another
+    /// category, its message selected before].
     pub(super) fn tbl_erase_table(&mut self) -> Answer {
         let table = self.table_arg()?;
         let bounds = self.rect_at_table(table)?;
@@ -678,7 +681,7 @@ impl Engine {
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         self.draw = was;
         let attr = self.read16(table + ATTR)?;
-        self.write16(table + ATTR, attr & !VISIBLE)
+        self.write16(table + ATTR, attr & !(VISIBLE | SELECTED))
     }
 
     fn row_arg(&self, offset: u32) -> Result<u16, Stop> {
@@ -930,13 +933,12 @@ impl Engine {
     }
 
     /// `void TblSetBounds(TableType *tableP, const RectangleType *rP)`:
-    /// the bounds, the table not shown [measured: case:mail#launch, Mail
-    /// fitting its list to its form before drawing]. Shown, not measured.
+    /// the bounds, nothing drawn [measured: case:mail#launch, Mail fitting
+    /// its list to its form before drawing; case:mailshow#sorted, the list
+    /// shown, its trace: `TblSetBounds`, then Mail's own `TblEraseTable`
+    /// and `TblDrawTable`].
     pub(super) fn tbl_set_bounds(&mut self) -> Answer {
         let table = self.table_arg()?;
-        if self.read16(table + ATTR)? & VISIBLE != 0 {
-            return fault("TblSetBounds of a table shown: not measured");
-        }
         let from = self.arg32(4)?;
         for offset in (0..8).step_by(2) {
             self.write16(table + BOUNDS + offset, self.read16(from + offset)?)?;

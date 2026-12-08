@@ -1,0 +1,3 @@
+about = "Mail's Show Options, sorted by sender; MailDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
