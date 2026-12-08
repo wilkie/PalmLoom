@@ -258,7 +258,14 @@ impl Engine {
     /// `UInt32 MemPtrSize(MemPtr p)`: as it was asked for, not as it was
     /// rounded [measured: case:memory#ptr size].
     pub(super) fn mem_ptr_size(&mut self) -> Answer {
-        self.cpu.registers.d[0] = self.chunk_at(self.arg32(0)?, "MemPtrSize")?.size;
+        let at = self.arg32(0)?;
+        // A resource's, locked: its size [measured: case:prefformats#launch,
+        // the Formats panel sizing its country list].
+        if let Some(size) = self.resource_size_at(at)? {
+            self.cpu.registers.d[0] = size;
+            return Ok(());
+        }
+        self.cpu.registers.d[0] = self.chunk_at(at, "MemPtrSize")?.size;
         Ok(())
     }
 

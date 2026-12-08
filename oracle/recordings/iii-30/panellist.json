@@ -1,0 +1,329 @@
+{
+  "case": "panellist",
+  "caseHash": "sha256:fef45670f65eddbf3fa62857ca8d615c5d533e041ac9b643a838c049e261a9ef",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "made",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "8"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "416"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Buttons"
+        },
+        {
+          "args": "Buttons",
+          "function": "creator",
+          "result": "6274746E"
+        },
+        {
+          "args": "Buttons",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "Buttons",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Buttons",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Buttons",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "Buttons",
+          "function": "icon",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Digitizer"
+        },
+        {
+          "args": "Digitizer",
+          "function": "creator",
+          "result": "64696769"
+        },
+        {
+          "args": "Digitizer",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "Digitizer",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Digitizer",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Digitizer",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "Digitizer",
+          "function": "icon",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Formats"
+        },
+        {
+          "args": "Formats",
+          "function": "creator",
+          "result": "66726D74"
+        },
+        {
+          "args": "Formats",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "Formats",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Formats",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Formats",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "Formats",
+          "function": "icon",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "General"
+        },
+        {
+          "args": "General",
+          "function": "creator",
+          "result": "676E726C"
+        },
+        {
+          "args": "General",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "General",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "General",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "General",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "General",
+          "function": "icon",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Modem"
+        },
+        {
+          "args": "Modem",
+          "function": "creator",
+          "result": "6D6F646D"
+        },
+        {
+          "args": "Modem",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "Modem",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Modem",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Modem",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "Modem",
+          "function": "icon",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Network"
+        },
+        {
+          "args": "Network",
+          "function": "creator",
+          "result": "6E657477"
+        },
+        {
+          "args": "Network",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "Network",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Network",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Network",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "Network",
+          "function": "icon",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Owner"
+        },
+        {
+          "args": "Owner",
+          "function": "creator",
+          "result": "6F776E72"
+        },
+        {
+          "args": "Owner",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "Owner",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Owner",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Owner",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "Owner",
+          "function": "icon",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "ShortCuts"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "creator",
+          "result": "73686374"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "type",
+          "result": "70616E6C"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "card",
+          "result": "0"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "icon",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -476,7 +476,19 @@ selection, and `TblSetBounds` of a table shown drawing nothing.
 `maildetails`, `mailmenus` and `mailsync` take its Details, menus,
 Font, Preferences and HotSync Options: the pen on the menu bar past its
 titles closing the pull-down open, and `FrmHideObject` of a label shown
-erasing its lines. `memoundo3` undoes a Paste over a
+erasing its lines. `prefgeneral` and `prefformats` run two of the
+Preferences panels, General and Formats, each launched on its own: the
+panel launches Preferences with no globals and a command of its own,
+finds the IrDA Library with `SysLibFind` and asks it whether Beam
+Receive is on (`ExgLibControl`, the one library trap answered), lists
+the panels with `SysCreatePanelList` -- 52-byte `SysDBListItemType`s in
+name order, as `panellist` measures -- and finds itself in the list by
+`SysCurAppDatabase`, now the launched program's own. The panel keeps its
+clock with a timeout, so a picture is taken when its time has passed,
+not only when the program waits for ever; the probes set the clock to
+midnight with `TimSetSeconds`, the two references' clocks being their
+own. A popup list near the screen's right is moved left so its frame
+and shadow stay on it, as one near the bottom is raised. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

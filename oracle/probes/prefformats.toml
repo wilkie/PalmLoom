@@ -1,0 +1,3 @@
+about = "Formats panel: launched, its list of panels, its Week starts list"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

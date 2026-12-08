@@ -200,6 +200,20 @@ impl Engine {
         Ok(())
     }
 
+    /// `void PrefSetPreference(SystemPreferencesChoice choice, UInt32
+    /// value)`: set to what it is, nothing changed [measured:
+    /// case:prefgeneral#launch, the General panel setting the auto-off
+    /// it shows; case:prefformats#launch, the Formats panel its time
+    /// format]. Another value is not measured.
+    pub(super) fn pref_set_preference(&mut self) -> Answer {
+        let choice = self.byte(self.cpu.registers.sp())?;
+        let value = self.arg32(2)?;
+        if CHOICES.get(usize::from(choice)) != Some(&value) {
+            return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
+        }
+        Ok(())
+    }
+
     /// `UInt32 PrefGetPreference(SystemPreferencesChoice choice)`.
     pub(super) fn pref_get_preference(&mut self) -> Answer {
         // An enumeration of a byte, pushed as a word's first.

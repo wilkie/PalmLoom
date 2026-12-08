@@ -1,0 +1,3 @@
+about = "SysCreatePanelList: the count, the size, and each entry"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

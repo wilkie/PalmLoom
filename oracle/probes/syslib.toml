@@ -1,0 +1,3 @@
+about = "SysLibFind: the IrDA Library, and one there is none of"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

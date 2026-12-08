@@ -211,9 +211,22 @@ impl Engine {
         Ok(())
     }
 
+    /// `void TimSetSeconds(UInt32 seconds)`: the clock set, to go on from
+    /// there: midnight shows as 12:00 am seconds after [measured:
+    /// case:prefgeneral#launch]. Read at once, the reference's clock is two
+    /// seconds on from what was set, which no probe records.
+    pub(super) fn tim_set_seconds(&mut self) -> Answer {
+        let seconds = self.arg32(0)?;
+        let now = CLOCK_START.wrapping_add(self.events.ticks / 100);
+        self.events.clock = seconds.wrapping_sub(now);
+        Ok(())
+    }
+
     /// The clock, in seconds from the first of 1904.
     pub(super) fn seconds_now(&self) -> u32 {
-        CLOCK_START.wrapping_add(self.events.ticks / 100)
+        CLOCK_START
+            .wrapping_add(self.events.clock)
+            .wrapping_add(self.events.ticks / 100)
     }
 }
 

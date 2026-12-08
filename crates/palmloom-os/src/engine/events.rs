@@ -53,6 +53,8 @@ pub(super) struct Events {
     pen: (i16, i16, bool),
     /// Ticks since the engine started: they pass only as nil events wait.
     pub(super) ticks: u32,
+    /// Seconds the clock has been set on by, from where it starts.
+    pub(super) clock: u32,
     /// The point the last nil or key event gave, in the window it was given
     /// in; window events give it again, in theirs.
     last: (i16, i16),
@@ -115,6 +117,7 @@ pub(super) enum Later {
 impl Default for Events {
     fn default() -> Self {
         Self {
+            clock: 0,
             queue: VecDeque::new(),
             keys: VecDeque::new(),
             pen: (80, 59, false),
@@ -459,6 +462,7 @@ impl Engine {
             return self.write(at, &event);
         }
         self.read_pen_requests();
+        self.pictures_due()?;
         self.keys_due();
         let down = self.pen_down_now();
         if down && !self.events.said_down && !self.events.entered_for_pen {
@@ -530,6 +534,26 @@ impl Engine {
         }
         let point = self.pen_here()?;
         self.write_pen_event(at, 0, point)
+    }
+
+    /// The pictures whose time has come, taken: a program that waits a
+    /// while for each event, as the General panel does to keep its clock,
+    /// is pictured when the time has passed [measured:
+    /// case:prefgeneral#launch].
+    fn pictures_due(&mut self) -> Answer {
+        let ticks = self.events.ticks;
+        let mut kept = VecDeque::new();
+        while let Some(later) = self.events.later.pop_front() {
+            match later {
+                Later::Picture { name, rows, at } if at <= ticks => {
+                    let records = self.picture_records(&name, rows)?;
+                    self.machine.sent.extend_from_slice(records.as_bytes());
+                }
+                other => kept.push_back(other),
+            }
+        }
+        self.events.later = kept;
+        Ok(())
     }
 
     /// The pictures asked for that are taken before the next tap, by

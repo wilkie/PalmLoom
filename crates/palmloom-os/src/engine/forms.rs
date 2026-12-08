@@ -1166,12 +1166,14 @@ impl Engine {
     /// Its bounds are the active window's: in the Date Book's Preferences,
     /// a dialog at (2, 2), the list is two right and two down of its
     /// bounds, and raised so that it, its frame and its shadow stay on the
-    /// screen [measured: case:dateprefs#sound].
+    /// screen [measured: case:dateprefs#sound]; moved left so, likewise
+    /// [measured: case:prefgeneral#panels, the list of panels].
     fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let (x, y) = self.active_origin()?;
         let (left, top) = (left + i32::from(x), top + i32::from(y));
         let top = top.min(super::window::SCREEN - height - 2);
+        let left = left.min(super::window::SCREEN - width - 2);
         let bounds = [left, top, width, height];
         let [fl, ft, fw, fh] = Self::frames_rectangle(POPUP_FRAME, bounds);
         // A pixel more erased about the frame and its shadow
@@ -3008,6 +3010,25 @@ impl Engine {
     pub(super) fn lst_draw_list(&mut self) -> Answer {
         let list = self.arg32(0)?;
         self.draw_list(list)
+    }
+
+    /// `void LstMakeItemVisible(ListType *listP, Int16 itemNum)`: the item
+    /// among those shown, the list's first moved as little as it may; not
+    /// drawn [measured: case:prefformats#launch, the Formats panel's
+    /// countries].
+    pub(super) fn lst_make_item_visible(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        let item = self.arg16(4)?;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let [_, _, _, height] = self.rect_at(list + 2)?;
+        let shown = (height / line).max(1) as u16;
+        let first = self.read16(list + 20)?;
+        if item < first {
+            self.write16(list + 20, item)?;
+        } else if item >= first + shown {
+            self.write16(list + 20, item + 1 - shown)?;
+        }
+        Ok(())
     }
 
     /// A shown list's row of that item inverted, where it shows.

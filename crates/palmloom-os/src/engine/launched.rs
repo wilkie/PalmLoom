@@ -9,7 +9,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
-use super::{Answer, Engine, fault};
+use super::{Answer, Engine, Stop, fault};
 
 /// The running program's database, as `SysCurAppDatabase` names it. The
 /// reference's is an address in a storage heap; this is no address, and
@@ -52,7 +52,10 @@ impl Engine {
     pub(super) fn sys_cur_app_database(&mut self) -> Answer {
         let (card, id) = (self.arg32(0)?, self.arg32(4)?);
         self.out16(card, 0)?;
-        self.out32(id, SELF)?;
+        // A program of the ROM's that `SysAppLaunch` runs, its own
+        // [measured: case:prefgeneral#panels, the General panel finding
+        // itself in the list of panels].
+        self.out32(id, self.running.unwrap_or(SELF))?;
         self.nought()
     }
 
@@ -132,6 +135,21 @@ impl Engine {
         };
         self.cpu.registers.a[0] = handle;
         Ok(())
+    }
+
+    /// The size of the resource whose data is at that address, where a
+    /// handle `DmGetResource` gave holds it.
+    pub(super) fn resource_size_at(&self, at: u32) -> Result<Option<u32>, Stop> {
+        for (&handle, &(kind, id)) in &self.got {
+            if self.read32(handle)? == at {
+                let size = match self.resource(kind, id) {
+                    Some(data) => data.len(),
+                    None => self.any_resource(kind, id).map_or(0, |data| data.len()),
+                };
+                return Ok(Some(size as u32));
+            }
+        }
+        Ok(None)
     }
 
     /// `Err DmReleaseResource(MemHandle resourceH)`.

@@ -115,6 +115,48 @@ impl Engine {
         self.rom_databases.iter().find(|database| database.id == id)
     }
 
+    /// `Boolean SysCreatePanelList(UInt16 *panelCount, MemHandle
+    /// *panelIDs)`: the ROM's panels, its databases of type `panl`, in
+    /// their names' order, each a `SysDBListItemType` of 52 bytes in a
+    /// handle of their own -- the name, the creator, the type, the
+    /// version, the ID, card 0 and no icon; true [measured:
+    /// case:panellist].
+    pub(super) fn sys_create_panel_list(&mut self) -> Answer {
+        const ITEM: u32 = 52;
+        let (count_at, handle_at) = (self.arg32(0)?, self.arg32(4)?);
+        let mut panels: Vec<(Vec<u8>, u32, Vec<u8>)> = self
+            .rom_databases
+            .iter()
+            .filter(|database| database.file.get(60..64) == Some(b"panl"))
+            .filter_map(|database| {
+                let header = database.file.get(..72)?.to_vec();
+                Some((database.name.clone(), database.id, header))
+            })
+            .collect();
+        panels.sort();
+        if panels.is_empty() {
+            return fault("SysCreatePanelList with no panels: not measured");
+        }
+        let size = panels.len() as u32 * ITEM;
+        let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
+            return fault("no room for the panel list");
+        };
+        let at = self.read32(handle)?;
+        self.write(at, &vec![0; size as usize])?;
+        for (index, (name, id, header)) in panels.iter().enumerate() {
+            let item = at + index as u32 * ITEM;
+            self.write(item, name)?;
+            self.write(item + 32, &header[64..68])?;
+            self.write(item + 36, &header[60..64])?;
+            self.write(item + 40, &header[34..36])?;
+            self.write32(item + 42, *id)?;
+        }
+        self.write16(count_at, panels.len() as u16)?;
+        self.write32(handle_at, handle)?;
+        self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+
     /// The ROM's database of a name.
     pub(super) fn rom_database_named(&self, name: &[u8]) -> Option<u32> {
         self.rom_databases

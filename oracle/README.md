@@ -335,6 +335,10 @@ In the order that builds an engine:
 | `maildetails` | Mail's Message Details: High priority, BCC checked, OK, the message to bob sent; MailDB after |
 | `mailmenus` | Mail's menus: Options opened, then closed by the bar past its titles; Font, bold, OK; MailDB after |
 | `mailsync` | Mail's Preferences, a signature typed, OK; HotSync Options, Filter, Truncate; MailDB after |
+| `syslib` | `SysLibFind` of "IrDA Library" and of a name there is none of; `ExgLibControl` of the IrDA Library, `irGetScanningMode` |
+| `panellist` | `SysCreatePanelList`: the count, the handle's size, each entry's name, creator, type, version, ID, card and icon |
+| `prefgeneral` | The clock set to midnight; the General panel launched, its list of panels, Auto-off after; Applications |
+| `prefformats` | The clock set to midnight; the Formats panel launched, its list of panels, Week starts; Applications |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -459,6 +463,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `maildetails` | Screens by hash; MailDB as in `mail`. Nothing new |
 | `mailmenus` | Screens by hash; MailDB as in `mail`. The pen down on the menu bar past its titles closes the pull-down open and leaves the bar, no title chosen, as the pen on that pull-down's own title does |
 | `mailsync` | Screens by hash; MailDB as in `mail`. Filter chosen, Mail hides the label explaining All with `FrmHideObject`, which erases the rectangle of its lines (as wide as the widest), and shows the filter's objects with `FrmShowObject`, each drawn |
+| `syslib` | "IrDA Library" is found, reference 2; a library there is none of answers 1290 (`sysErrLibNotFound`) and the reference -1. `irGetScanningMode` answers no error, its byte 0 (Beam Receive off), the length left as given |
+| `panellist` | Eight panels, Buttons to ShortCuts in name order, 416 bytes: each a whole 52-byte `SysDBListItemType`, version 1, card 0, no icon, its ID the one `DmFindDatabase` finds |
+| `prefgeneral` | Screens by hash. The panel launches Preferences (flags 0, its own command), so the system is not reached otherwise; it waits with a timeout to keep its clock. `TimSetSeconds` read back at once is two seconds on, so the time is not recorded but pictured |
+| `prefformats` | Screens by hash. The Formats panel sizes a resource with `MemPtrSize` and shows its country with `LstMakeItemVisible`; the list of panels, near the screen's right, is moved left so its frame and shadow stay on the screen |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

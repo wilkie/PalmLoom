@@ -126,6 +126,8 @@ pub struct Engine {
     /// The command, parameter block and flags the running program was
     /// launched with, as `SysAppStartup` gives them.
     launch: (u16, u32, u16),
+    /// The ROM's database `SysAppLaunch` is running, where it is one.
+    running: Option<u32>,
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
     prefs: prefs::Prefs,
@@ -199,6 +201,7 @@ impl Engine {
             fpscr: float::AT_LAUNCH,
             header: database.header.clone(),
             got: std::collections::BTreeMap::new(),
+            running: None,
             display: 0,
             screen: 0,
             font: 0,
@@ -398,6 +401,9 @@ impl Engine {
 
         // The routine is the table's, which a program may have changed
         // (`SysSetTrapAddress`, to come).
+        if selector >= LIBRARY_BASE {
+            return self.library_trap(selector, at - 2);
+        }
         let index = selector.wrapping_sub(traps::SYSTEM_BASE);
         if index >= TRAPS {
             return fault(format!(
@@ -491,6 +497,8 @@ impl Engine {
             0xA060 => self.dm_get_1_resource(),
             0xA061 => self.dm_release_resource(),
             0xA0AC => self.sys_cur_app_database(),
+            0xA0F6 => self.tim_set_seconds(),
+            0xA0BA => self.sys_lib_find(),
             0xA0FC => self.tim_seconds_to_date_time(),
             0xA0FD => self.tim_date_time_to_seconds(),
             0xA0FE => self.tim_adjust(),
@@ -588,6 +596,9 @@ impl Engine {
             0xA1A1 => self.frm_close_all_forms(),
             0xA1FF => self.win_get_active_window(),
             0xA1B1 => self.lst_draw_list(),
+            0xA1B9 => self.lst_make_item_visible(),
+            0xA2DC => self.sys_create_panel_list(),
+            0xA2D2 => self.pref_set_preference(),
             0xA1B3 => self.lst_get_selection(),
             0xA1BB => self.lst_popup_list(),
             0xA08E => self.sys_app_launch(),
@@ -1119,12 +1130,20 @@ pub(super) struct Program {
     header: palmloom_pdb::Header,
     got: std::collections::BTreeMap<u32, ([u8; 4], u16)>,
     launch: (u16, u32, u16),
+    running: Option<u32>,
     a5: u32,
 }
 
 /// `sysAppLaunchFlagNewGlobals`, and the flag the system adds that the
 /// program's data is where it is to be.
 const NEW_GLOBALS: u16 = 0x0004;
+
+/// `sysLibTrapBase`; `exgLibTrapControl`; the reference number of the
+/// library `"IrDA Library"` (case:syslib); `irGetScanningMode`.
+const LIBRARY_BASE: u16 = 0xA800;
+const EXG_LIB_CONTROL: u16 = 0xA80D;
+const IRDA_LIBRARY: u16 = 2;
+const IR_GET_SCANNING_MODE: u16 = 0x8001;
 const DATA_RELOCATED: u16 = 0x0080;
 
 impl Engine {
@@ -1136,12 +1155,59 @@ impl Engine {
     fn sys_app_launch(&mut self) -> Answer {
         let (card, id, flags) = (self.arg16(0)?, self.arg32(2)?, self.arg16(6)?);
         let (command, block, result) = (self.arg16(8)?, self.arg32(10)?, self.arg32(14)?);
-        if card != 0 || flags != NEW_GLOBALS {
+        if card != 0 || (flags != NEW_GLOBALS && flags != 0) {
             return fault(format!(
                 "SysAppLaunch on card {card}, flags {flags:04x}: not measured"
             ));
         }
+        // Without globals, as a panel launches Preferences with its own
+        // command to make itself the one shown: none made, as for a lookup
+        // [measured: case:prefgeneral#launch, the General panel].
+        if flags == 0 {
+            return self.launch_program(id, (command, block, 0), result, None);
+        }
         self.launch_program(id, (command, block, flags | DATA_RELOCATED), result, None)
+    }
+
+    /// `Err SysLibFind(const Char *nameP, UInt16 *refNumP)`: the IR
+    /// library, `"IrDA Library"`, loaded, its reference 2; "PalmLoom None",
+    /// none, the error `sysErrLibNotFound` and the reference -1 [measured: case:syslib].
+    /// Any other name is not measured.
+    fn sys_lib_find(&mut self) -> Answer {
+        let (name, reference) = (self.string(self.arg32(0)?)?, self.arg32(4)?);
+        let (error, number) = match name.as_slice() {
+            b"IrDA Library" => (0, 2),
+            b"PalmLoom None" => (0x050A, 0xFFFF),
+            _ => {
+                return fault(format!(
+                    "SysLibFind({:?}): not measured",
+                    String::from_utf8_lossy(&name)
+                ));
+            }
+        };
+        self.write16(reference, number)?;
+        self.cpu.registers.d[0] = error;
+        Ok(())
+    }
+
+    /// A library's trap, `sysLibTrapBase` and after, its reference number
+    /// the first argument. Of the IR library, `ExgLibControl(UInt16
+    /// libRefNum, UInt16 op, void *valueP, UInt16 *valueLenP)` of
+    /// `irGetScanningMode`: no error, Beam Receive off, its byte nought and
+    /// the length left [measured: case:syslib]. Nothing else is measured.
+    fn library_trap(&mut self, selector: u16, from: u32) -> Answer {
+        if self.trace {
+            eprintln!("trap {selector:04X} library from {from:08x}");
+        }
+        let (reference, op) = (self.arg16(0)?, self.arg16(2)?);
+        if (selector, reference, op) == (EXG_LIB_CONTROL, IRDA_LIBRARY, IR_GET_SCANNING_MODE) {
+            self.write(self.arg32(4)?, &[0])?;
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
+        fault(format!(
+            "library trap {selector:04X} of library {reference}, called from {from:08x}: not measured"
+        ))
     }
 
     /// A program of the ROM run to its end on the caller's stack, its
@@ -1172,6 +1238,7 @@ impl Engine {
             header: std::mem::replace(&mut self.header, parsed.header.clone()),
             got: std::mem::take(&mut self.got),
             launch: std::mem::replace(&mut self.launch, launch),
+            running: self.running.replace(id),
             a5: self.cpu.registers.a[5],
         };
         let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) else {
@@ -1205,6 +1272,7 @@ impl Engine {
         self.header = program.header;
         self.got = program.got;
         self.launch = program.launch;
+        self.running = program.running;
         self.cpu.registers.a[5] = program.a5;
         self.cpu.registers.pc = resume;
         self.cpu.registers.set_sp(sp);
