@@ -1,0 +1,346 @@
+{
+  "case": "expensemenus",
+  "caseHash": "sha256:fe2fc9d297132ba67ca02cec32b305ba5eb5fcaabdd7042ff665116eac4efe7b",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "opened",
+          "result": "0",
+          "section": "before"
+        },
+        {
+          "args": "tap 15 152 after 2500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "type Lunch after 3500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 4500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 98 5 after 5500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "options",
+          "function": "picture",
+          "result": "6500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 80 100 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 8000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 30 5 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 30 30 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "purge",
+          "function": "picture",
+          "result": "11000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 40 53 after 11500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 59 146 after 12500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "confirm",
+          "function": "picture",
+          "result": "13500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 24 146 after 14000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "purged",
+          "function": "picture",
+          "result": "15000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 146 after 15500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "done",
+          "function": "picture",
+          "result": "16500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 17000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 98 5 after 18000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 40 20 after 19000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "prefs",
+          "function": "picture",
+          "result": "20000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 10 89 after 20500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "unfilled",
+          "function": "picture",
+          "result": "21500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 146 after 22000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 23000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 98 5 after 24000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 40 31 after 25000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "currencies",
+          "function": "picture",
+          "result": "26000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 75 74 after 26500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "country",
+          "function": "picture",
+          "result": "27500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 28000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "options",
+          "function": "drawn",
+          "result": "5B860AFC 2826 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "purge",
+          "function": "drawn",
+          "result": "D86B8E66 3752 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "confirm",
+          "function": "drawn",
+          "result": "14C18F8C 7553 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "purged",
+          "function": "drawn",
+          "result": "9BEF42BF 3677 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "done",
+          "function": "drawn",
+          "result": "E00F1603 1253 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "prefs",
+          "function": "drawn",
+          "result": "31463B99 4663 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "unfilled",
+          "function": "drawn",
+          "result": "DA09935F 4646 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "currencies",
+          "function": "drawn",
+          "result": "45F2F071 4952 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "country",
+          "function": "drawn",
+          "result": "35DB0D93 3879 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "opened",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "modifications",
+          "result": "16",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "records",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "attributes",
+          "result": "192",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "unique",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "",
+          "function": "app info",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "",
+          "function": "app info hashed",
+          "result": "392 -672577622",
+          "section": "after"
+        },
+        {
+          "args": "3",
+          "function": "category",
+          "result": "",
+          "section": "after"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

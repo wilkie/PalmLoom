@@ -455,7 +455,10 @@ nothing where the item edited is not text, as Expense's amount is not.
 `expensewho` takes its Attendees, Note and Show Options: it wanted
 `SysStringByIndex` for the note's title, `FrmReturnToForm` giving the
 focused field the focus again, with Graffiti's shift, and `FrmDrawForm`
-of a form already shown drawing over it, not erasing it. `memoundo3` undoes a Paste over a
+of a form already shown drawing over it, not erasing it.
+`expensemenus` takes its menus: Purge Categories wanted
+`CategoryCreateList`, `CategoryFreeList`, `CategoryFind`, `LstDrawList`,
+and `LstSetSelection` letting go of a shown list's selection. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

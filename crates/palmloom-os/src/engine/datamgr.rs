@@ -897,6 +897,20 @@ impl Engine {
         Ok(())
     }
 
+    /// `UInt16 CategoryFind(DmOpenRef db, Char *name)`: the index of the
+    /// category of that name [measured: case:expensemenus#confirm,
+    /// Expense's purge of Unfiled]. None of it is not measured.
+    pub(super) fn category_find(&mut self) -> Answer {
+        let (reference, name) = (self.arg32(0)?, self.arg32(4)?);
+        let name = self.string(name)?;
+        let names = self.category_names(reference)?;
+        let Some(index) = names.iter().position(|label| *label == name) else {
+            return fault("CategoryFind of a name not a category's: not measured");
+        };
+        self.cpu.registers.d[0] = index as u32;
+        Ok(())
+    }
+
     /// `void CategoryGetName(DmOpenRef db, UInt16 index, Char *name)`: the
     /// app info's label of the category, as the standard app info has
     /// them, sixteen of sixteen bytes after a word [measured:

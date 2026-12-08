@@ -171,6 +171,10 @@ pub(super) struct Forms {
     pub(super) waiting: Vec<Waiting>,
 }
 
+/// An item of a category list: its text, and its category, none for the
+/// editing string.
+type CategoryItem = (Vec<u8>, Option<u16>);
+
 impl Engine {
     fn form_arg(&self) -> Result<u32, Stop> {
         let form = self.arg32(0)?;
@@ -1601,29 +1605,7 @@ impl Engine {
         let (category_at, name_at) = (self.arg32(14)?, self.arg32(18)?);
         let uneditable = usize::from(self.byte(sp + 22)?);
         let editing = self.arg32(24)?;
-        let names = self.category_names(reference)?;
         let current = self.read16(category_at)?;
-        // Each item: its text and its category, none for the editing one.
-        let mut items: Vec<(Vec<u8>, Option<u16>)> = Vec::new();
-        if title {
-            items.push((b"All".to_vec(), Some(ALL_CATEGORIES)));
-        }
-        let mut editable: Vec<(Vec<u8>, Option<u16>)> = (uneditable..16)
-            .filter(|&index| !names[index].is_empty())
-            .map(|index| (names[index].clone(), Some(index as u16)))
-            .collect();
-        let value = |text: &[u8]| -> Vec<u8> {
-            text.iter()
-                .map(|byte| crate::collation::VALUE[usize::from(*byte)])
-                .collect()
-        };
-        editable.sort_by_key(|(name, _)| value(name));
-        items.extend(editable);
-        items.extend(
-            (0..uneditable.min(16))
-                .filter(|&index| !names[index].is_empty())
-                .map(|index| (names[index].clone(), Some(index as u16))),
-        );
         // None asked for, the System's: Memo Pad's asks for none
         // [measured: case:memocategory#categories, the last item].
         let editing_id = match editing {
@@ -1633,28 +1615,11 @@ impl Engine {
                 Err(_) => return fault(format!("CategorySelect's editing string {id}")),
             },
         };
-        let Some(mut editing_text) = self.any_resource(*b"tSTR", editing_id) else {
-            return fault(format!("tSTR {editing_id}: none"));
-        };
-        if let Some(end) = editing_text.iter().position(|&byte| byte == 0) {
-            editing_text.truncate(end);
-        }
-        items.push((editing_text, None));
-        // The texts and the table of them in a chunk of their own.
-        let count = items.len() as u32;
-        let size = count * 4 + items.iter().map(|(text, _)| text.len() as u32 + 1).sum::<u32>();
-        let Some(chunk) = self.new_chunk(super::memory::DYNAMIC, size, None) else {
-            return fault("no room for a category list");
-        };
-        let mut text_at = chunk + count * 4;
-        for (index, (text, _)) in items.iter().enumerate() {
-            self.write32(chunk + index as u32 * 4, text_at)?;
-            self.write(text_at, text)?;
-            self.write(text_at + text.len() as u32, &[0])?;
-            text_at += text.len() as u32 + 1;
-        }
+        let items = self.category_items(reference, title, uneditable, true, Some(editing_id))?;
+        let chunk = self.category_chunk(&items)?;
         let list = self.object(form, self.object_index(form, list_id)?)?.1;
         let control = self.object(form, self.object_index(form, control_id)?)?.1;
+        let count = items.len() as u32;
         self.write32(list + 12, chunk)?;
         self.write16(list + 16, count as u16)?;
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
@@ -1665,6 +1630,19 @@ impl Engine {
             .unwrap_or(0);
         self.write16(list + 18, selected as u16)?;
         self.write16(list + 20, 0)?;
+        self.chosen_category(reference, list, control, chunk, &items, (uneditable, current, category_at, name_at))
+    }
+
+    /// What `CategorySelect` does with the item chosen from its list.
+    fn chosen_category(
+        &mut self,
+        reference: u32,
+        list: u32,
+        control: u32,
+        chunk: u32,
+        items: &[CategoryItem],
+        (uneditable, current, category_at, name_at): (usize, u16, u32, u32),
+    ) -> Answer {
         let chosen = self.popup_list(list)?;
         // None chosen, a tap away from the list: all left as it was, the
         // list let go of [measured: case:memocatedit#closed].
@@ -1695,6 +1673,119 @@ impl Engine {
         self.free(chunk, "CategoryFreeList")?;
         self.cpu.registers.d[0] = 0;
         Ok(())
+    }
+
+    /// A category list's items, each its text and its category, none for
+    /// the editing one: All where asked, the editable categories in their
+    /// collation's order, the uneditable where asked, and the editing
+    /// string where there is one [measured: case:memocategory,
+    /// case:expensemenus#purge].
+    fn category_items(
+        &mut self,
+        reference: u32,
+        all: bool,
+        uneditable: usize,
+        uneditables: bool,
+        editing: Option<u16>,
+    ) -> Result<Vec<CategoryItem>, Stop> {
+        let names = self.category_names(reference)?;
+        let mut items: Vec<CategoryItem> = Vec::new();
+        if all {
+            items.push((b"All".to_vec(), Some(ALL_CATEGORIES)));
+        }
+        let mut editable: Vec<CategoryItem> = (uneditable..16)
+            .filter(|&index| !names[index].is_empty())
+            .map(|index| (names[index].clone(), Some(index as u16)))
+            .collect();
+        let value = |text: &[u8]| -> Vec<u8> {
+            text.iter()
+                .map(|byte| crate::collation::VALUE[usize::from(*byte)])
+                .collect()
+        };
+        editable.sort_by_key(|(name, _)| value(name));
+        items.extend(editable);
+        if uneditables {
+            items.extend(
+                (0..uneditable.min(16))
+                    .filter(|&index| !names[index].is_empty())
+                    .map(|index| (names[index].clone(), Some(index as u16))),
+            );
+        }
+        if let Some(id) = editing {
+            let Some(mut text) = self.any_resource(*b"tSTR", id) else {
+                return fault(format!("tSTR {id}: none"));
+            };
+            if let Some(end) = text.iter().position(|&byte| byte == 0) {
+                text.truncate(end);
+            }
+            items.push((text, None));
+        }
+        Ok(items)
+    }
+
+    /// The texts of a category list and the table of them, in a chunk of
+    /// their own.
+    fn category_chunk(&mut self, items: &[CategoryItem]) -> Result<u32, Stop> {
+        let count = items.len() as u32;
+        let size = count * 4 + items.iter().map(|(text, _)| text.len() as u32 + 1).sum::<u32>();
+        let Some(chunk) = self.new_chunk(super::memory::DYNAMIC, size, None) else {
+            return fault("no room for a category list");
+        };
+        let mut text_at = chunk + count * 4;
+        for (index, (text, _)) in items.iter().enumerate() {
+            self.write32(chunk + index as u32 * 4, text_at)?;
+            self.write(text_at, text)?;
+            self.write(text_at + text.len() as u32, &[0])?;
+            text_at += text.len() as u32 + 1;
+        }
+        Ok(chunk)
+    }
+
+    /// `void CategoryFreeList(DmOpenRef db, const ListType *listP, Boolean
+    /// showAll, UInt32 editingStrID)`: the chunk of its items freed.
+    pub(super) fn category_free_list(&mut self) -> Answer {
+        let list = self.arg32(4)?;
+        let chunk = self.read32(list + 12)?;
+        if chunk != 0 {
+            self.free(chunk, "CategoryFreeList")?;
+        }
+        Ok(())
+    }
+
+    /// `void CategoryCreateList(DmOpenRef db, ListType *listP, UInt16
+    /// currentCategory, Boolean showAll, Boolean showUneditables, UInt8
+    /// numUneditableCategories, UInt32 editingStrID, Boolean
+    /// resizeList)`: the list's items made, in a chunk of their own, not
+    /// drawn; no editing string where its id is nought [measured:
+    /// case:expensemenus#purge, Expense's Purge Categories].
+    pub(super) fn category_create_list(&mut self) -> Answer {
+        let (reference, list, current) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
+        let sp = self.cpu.registers.sp();
+        let (all, uneditables) = (self.byte(sp + 10)? != 0, self.byte(sp + 12)? != 0);
+        let uneditable = usize::from(self.byte(sp + 14)?);
+        let editing = match self.arg32(16)? {
+            0 => None,
+            id => match u16::try_from(id) {
+                Ok(id) => Some(id),
+                Err(_) => return fault(format!("CategoryCreateList's editing string {id}")),
+            },
+        };
+        if self.byte(sp + 20)? != 0 {
+            return fault("CategoryCreateList resizing its list: not measured");
+        }
+        let items = self.category_items(reference, all, uneditable, uneditables, editing)?;
+        let chunk = self.category_chunk(&items)?;
+        self.write32(list + 12, chunk)?;
+        self.write16(list + 16, items.len() as u16)?;
+        // The current category's item selected; not among them, as All
+        // where All is not shown, none [measured: case:expensemenus#purge,
+        // Expense's Purge Categories, no item inverted].
+        let selected = items
+            .iter()
+            .position(|(_, category)| *category == Some(current))
+            .map_or(u16::MAX, |at| at as u16);
+        self.write16(list + 18, selected)?;
+        self.write16(list + 20, 0)
     }
 
     /// `Int16 LstPopupList(ListType *listP)`: the item chosen, or -1
@@ -2837,15 +2928,47 @@ impl Engine {
 
 impl Engine {
     /// `void LstSetSelection(ListType *listP, Int16 itemNum)`: the item
-    /// selected, -1 none. A list shown is drawn again [measured:
-    /// case:tododetails, To Do's Details, its lists not shown].
+    /// selected, -1 none [measured: case:tododetails, To Do's Details, its
+    /// lists not shown].
     pub(super) fn lst_set_selection(&mut self) -> Answer {
         let list = self.arg32(0)?;
-        self.write16(list + 18, self.arg16(4)?)?;
-        if self.read16(list + 10)? & LIST_DRAWN != 0 {
-            return fault("LstSetSelection of a list shown: not measured");
+        let item = self.arg16(4)?;
+        let old = self.read16(list + 18)?;
+        self.write16(list + 18, item)?;
+        if self.read16(list + 10)? & LIST_DRAWN == 0 || item == old {
+            return Ok(());
         }
-        Ok(())
+        // Shown, its selection let go of: the old item's row inverted
+        // back, where it shows [measured: case:expensemenus#purged,
+        // Expense's Purge Categories after a purge; its trace: one
+        // `WinInvertRectangle`]. Another item selected is not measured.
+        if item != u16::MAX {
+            return fault("LstSetSelection of an item of a list shown: not measured");
+        }
+        self.invert_list_row(list, old)
+    }
+
+    /// `void LstDrawList(ListType *listP)`: drawn in the draw window, as
+    /// with its form [measured: case:expensemenus#purged, Expense's Purge
+    /// Categories after a purge].
+    pub(super) fn lst_draw_list(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        self.draw_list(list)
+    }
+
+    /// A shown list's row of that item inverted, where it shows.
+    fn invert_list_row(&mut self, list: u32, item: u16) -> Answer {
+        let [left, top, width, height] = self.rect_at(list + 2)?;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let first = self.read16(list + 20)?;
+        if item < first || item >= self.read16(list + 16)? {
+            return Ok(());
+        }
+        let y = top + i32::from(item - first) * line;
+        if y + line > top + height {
+            return Ok(());
+        }
+        self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)
     }
 
     /// `Char *LstGetSelectionText(const ListType *listP, Int16 itemNum)`:
