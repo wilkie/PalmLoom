@@ -1732,6 +1732,14 @@ impl Engine {
         Ok(())
     }
 
+    /// `Int16 LstGetNumberOfItems(const ListType *listP)` [measured:
+    /// case:expensenew, Expense's types, by the first letters typed].
+    pub(super) fn lst_get_number_of_items(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        self.cpu.registers.d[0] = u32::from(self.read16(list + 16)?);
+        Ok(())
+    }
+
     /// `Int16 LstGetSelection(const ListType *listP)`.
     pub(super) fn lst_get_selection(&mut self) -> Answer {
         let list = self.arg32(0)?;

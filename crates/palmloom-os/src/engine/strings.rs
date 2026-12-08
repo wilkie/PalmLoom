@@ -217,13 +217,20 @@ impl Engine {
 }
 
 impl Engine {
-    /// `UInt8 GetCharCaselessValue(Char c)`: the character's value in the
-    /// table `StrCaselessCompare` compares by [measured: case:addrlook,
-    /// the Address Book's look-up finding its record].
+    /// `const UInt8 *GetCharCaselessValue(void)`: the table
+    /// `StrCaselessCompare` compares by, each character's value, in a
+    /// chunk of its own made once [measured: case:expensenew, Expense
+    /// finding a type by the letters typed, which passes no character and
+    /// looks in the table itself; case:addredit].
     pub(super) fn get_char_caseless_value(&mut self) -> Answer {
-        let character = self.byte(self.cpu.registers.sp())?;
-        self.answer_number(i32::from(
-            crate::collation::CASELESS[usize::from(character)],
-        ))
+        let at = if let Some(at) = self.char_caseless {
+            at
+        } else {
+            let at = self.chunk(256)?;
+            self.write(at, &crate::collation::CASELESS)?;
+            self.char_caseless = Some(at);
+            at
+        };
+        self.answer_pointer(at)
     }
 }

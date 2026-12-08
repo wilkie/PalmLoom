@@ -721,6 +721,25 @@ impl Engine {
         )
     }
 
+    /// `void WinClipRectangle(RectangleType *rP)`: the rectangle made what
+    /// of it is inside the draw window's clip, in the window's coordinates
+    /// [measured: case:expensenew, Expense's rows drawn by its own
+    /// routine]. One wholly outside it is not measured.
+    pub(super) fn win_clip_rectangle(&mut self) -> Answer {
+        let clip = self.drawn_in()?.clip;
+        let at = self.arg32(0)?;
+        let [left, top, width, height] = self.rect_at(at)?;
+        let (from_x, from_y) = (left.max(clip.left), top.max(clip.top));
+        let (to_x, to_y) = (
+            (left + width).min(clip.right),
+            (top + height).min(clip.bottom),
+        );
+        if to_x <= from_x || to_y <= from_y {
+            return fault("WinClipRectangle of one outside the clip: not measured");
+        }
+        self.write_rectangle(at, [from_x, from_y, to_x - from_x, to_y - from_y])
+    }
+
     /// Where a window is on the display: its corner, or none off it.
     fn corner(window: &Window) -> (i32, i32) {
         if window.offscreen {

@@ -131,6 +131,8 @@ pub struct Engine {
     prefs: prefs::Prefs,
     /// Where the character attributes are, once asked for.
     char_attributes: Option<u32>,
+    /// Where `GetCharCaselessValue`'s table is, once it is asked for.
+    char_caseless: Option<u32>,
     /// Where the silkscreen's buttons are, once asked for.
     pen_buttons: Option<u32>,
     /// The hard keys that make key events, `KeySetMask`'s.
@@ -219,6 +221,7 @@ impl Engine {
             rom_databases: Vec::new(),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
+            char_caseless: None,
             pen_buttons: None,
             key_mask: u32::MAX,
             graffiti: [false; 3],
@@ -689,6 +692,8 @@ impl Engine {
             0xA072 => self.dm_position_in_category(),
             0xA104 => self.category_get_name(),
             0xA2C6 => self.category_select(),
+            0xA1BA => self.lst_get_number_of_items(),
+            0xA212 => self.win_clip_rectangle(),
             0xA2FC => self.category_initialize(),
             0xA1CA => self.tbl_draw_table(),
             0xA1CB => self.tbl_erase_table(),
