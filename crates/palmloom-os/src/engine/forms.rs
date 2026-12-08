@@ -1019,7 +1019,7 @@ impl Engine {
                         data.extend_from_slice(&row.to_be_bytes());
                         data.extend_from_slice(&column.to_be_bytes());
                         self.enqueue_made_of(event, TBL_ENTER, true, &data)?;
-                        return Ok(true);
+                        return self.table_pen_down(at, row, column).map(|()| true);
                     }
                 }
                 TITLE => {
@@ -1073,12 +1073,18 @@ impl Engine {
                             && self.control_attr(other)? & ON != 0
                         {
                             self.set_control_attr(other, ON, false)?;
-                            self.redraw_control(other, false)?;
+                            self.invert_control(other)?;
                         }
                     }
                 }
-                self.set_control_attr(control, ON, true)?;
-                self.redraw_control(control, false)?;
+                // Turned on, inverted, not drawn again: what it is drawn
+                // over stays, as Mail's header buttons' bitmap [measured:
+                // case:mail#full; its trace: `CtlSetValue` of the other
+                // and `CtlHandleEvent` each invert].
+                if attr & ON == 0 {
+                    self.set_control_attr(control, ON, true)?;
+                    self.invert_control(control)?;
+                }
             }
             _ => {}
         }
@@ -2133,6 +2139,20 @@ impl Engine {
         Ok(())
     }
 
+    /// A push button turned on or off where it is shown: its bounds
+    /// inverted.
+    fn invert_control(&mut self, control: u32) -> Answer {
+        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+            return Ok(());
+        }
+        let was = self.draw;
+        self.draw = self.forms.active;
+        let bounds = self.rect_at(control + 2)?;
+        self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
+        self.draw = was;
+        Ok(())
+    }
+
     /// A control's bounds and the pixel about them erased.
     /// A control's rectangle erased and a pixel round it, where its frame
     /// is; a popup trigger, which has none, only its own: To Do's category
@@ -2562,7 +2582,7 @@ impl Engine {
                             && (self.control_attr(other)? & ON != 0) != on
                         {
                             self.set_control_attr(other, ON, on)?;
-                            self.redraw_control(other, false)?;
+                            self.invert_control(other)?;
                         }
                     }
                     return Ok(None);

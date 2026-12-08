@@ -602,7 +602,7 @@ impl Engine {
     /// than it shows: a `fldHeightChangedEvent` queued, one a field, its
     /// new height the lines' and where the insertion point is, for the
     /// program to make room [measured: case:datepaste#pasted, the Date
-    /// Book's appointment grown to two lines]. Fewer lines, not measured.
+    /// Book's appointment grown to two lines]; fewer, none.
     fn queue_height_changed(&mut self, field: u32) -> Answer {
         if self.field_attr(field)? & DYNAMIC_SIZE == 0 {
             return Ok(());
@@ -610,11 +610,11 @@ impl Engine {
         let shape = self.shape(field)?;
         let needed = shape.starts.len().max(1);
         let visible = shape.visible();
-        if needed == visible {
+        // Fewer lines than it shows, nothing: Mail's body, many lines
+        // high, typed into [measured: case:mail#body; its trace: each key
+        // one `TblHandleEvent`, no height's event].
+        if needed <= visible {
             return Ok(());
-        }
-        if needed < visible {
-            return super::fault("a field of dynamic size grown shorter: not measured");
         }
         let id = self.read16(field)?;
         let height = (needed as i32 * shape.line) as i16;
@@ -818,6 +818,14 @@ impl Engine {
         self.answer_word(MAX_CHARS)
     }
 
+    /// `void FldSetMaxChars(FieldType *fldP, UInt16 maxChars)`: kept, the
+    /// text as it is [measured: case:mail#new, Mail's new message].
+    pub(super) fn fld_set_max_chars(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let most = self.arg16(4)?;
+        self.set_field_max_chars(field, most)
+    }
+
     /// `FontID FldGetFont(const FieldType *fldP)`.
     pub(super) fn fld_get_font(&mut self) -> Answer {
         self.cpu.registers.d[0] = u32::from(self.byte(self.field_arg()? + FONT)?);
@@ -910,6 +918,20 @@ impl Engine {
     pub(super) fn fld_get_visible_lines(&mut self) -> Answer {
         let shape = self.shape(self.field_arg()?)?;
         self.cpu.registers.d[0] = shape.visible() as u32;
+        Ok(())
+    }
+
+    /// `Boolean FldMakeFullyVisible(FieldType *fldP)`: its text all shown
+    /// from its first line, nothing to do, and false [measured:
+    /// case:mail#body, Mail's new message, a line in a field of one].
+    /// More than it shows is not measured.
+    pub(super) fn fld_make_fully_visible(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let shape = self.shape(field)?;
+        if self.top_line(field) != 0 || shape.starts.len() > shape.visible() {
+            return super::fault("FldMakeFullyVisible of a field not showing all its text: not measured");
+        }
+        self.cpu.registers.d[0] = 0;
         Ok(())
     }
 

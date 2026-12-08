@@ -464,7 +464,13 @@ Delete Item, with and without a record selected; both wanted nothing
 new. `security` takes the Security program: `PwdExists`, `PwdSet`,
 `PwdVerify` and `PrefSetPreferences`; an alert's help "i"; a field
 drawn again after a key erasing only its whole lines; and a selector
-trigger relabelled narrower erasing its old frame. `memoundo3` undoes a Paste over a
+trigger relabelled narrower erasing its old frame. `mail` takes Mail:
+`TblSetBounds`, `TblHasScrollBar`, `FldSetMaxChars`,
+`FldMakeFullyVisible`, `TblHandleEvent` of a `tblEnterEvent`; a scroll
+bar with nothing to scroll not erasing; a push button tapped inverted,
+not drawn again; the pen on another item of a table editing ending its
+editing first; and a field of dynamic size with fewer lines than it
+shows queuing nothing. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

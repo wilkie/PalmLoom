@@ -70,10 +70,16 @@ impl Engine {
         let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
             .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
         let (value, min, max, page) = (value?, min?, max?, page?);
-        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        // Nothing to scroll: it erased where it showed, else what is
+        // there left [measured: case:mail#launch, Mail's list drawn
+        // under its scroll bar before the bar is].
         if max <= min {
+            if attr & SHOWN != 0 {
+                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+            }
             return self.write16(bar + ATTR, (attr | VISIBLE) & !SHOWN);
         }
+        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         self.write16(bar + ATTR, attr | VISIBLE | SHOWN)?;
         let middle = left + 3;
         let bottom = top + height - 1;

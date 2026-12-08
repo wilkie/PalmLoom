@@ -1,0 +1,3 @@
+about = "Mail: the welcome message read, its full header; a new message written and sent; MailDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -38,6 +38,7 @@ const ITEMS: u32 = 30;
 const TABLE_SIZE: u32 = 74;
 const VISIBLE: u16 = 0x8000;
 const EDITING: u16 = 0x2000;
+const HAS_SCROLL_BAR: u16 = 0x0800;
 const SELECTED: u16 = 0x1000;
 
 // A column's attributes: its width, flags, the space after it, and the
@@ -917,6 +918,32 @@ impl Engine {
         self.write_rectangle(self.arg32(4)?, bounds)
     }
 
+    /// `void TblHasScrollBar(TableType *tableP, Boolean hasScrollBar)`: its
+    /// attribute so, and nothing drawn [measured: case:mail#new, Mail's
+    /// new message].
+    pub(super) fn tbl_has_scroll_bar(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        let has = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let attr = self.read16(table + ATTR)?;
+        let attr = if has { attr | HAS_SCROLL_BAR } else { attr & !HAS_SCROLL_BAR };
+        self.write16(table + ATTR, attr)
+    }
+
+    /// `void TblSetBounds(TableType *tableP, const RectangleType *rP)`:
+    /// the bounds, the table not shown [measured: case:mail#launch, Mail
+    /// fitting its list to its form before drawing]. Shown, not measured.
+    pub(super) fn tbl_set_bounds(&mut self) -> Answer {
+        let table = self.table_arg()?;
+        if self.read16(table + ATTR)? & VISIBLE != 0 {
+            return fault("TblSetBounds of a table shown: not measured");
+        }
+        let from = self.arg32(4)?;
+        for offset in (0..8).step_by(2) {
+            self.write16(table + BOUNDS + offset, self.read16(from + offset)?)?;
+        }
+        Ok(())
+    }
+
     /// `Int16 TblGetLastUsableRow(TableType *tableP)`: the last row
     /// placed [measured: case:tables#hidden].
     pub(super) fn tbl_get_last_usable_row(&mut self) -> Answer {
@@ -958,6 +985,25 @@ impl Engine {
     }
 
     // --- the pen ------------------------------------------------------
+
+    /// The pen down on another item than the one a table edits: its
+    /// editing ended, as `TblReleaseFocus` ends it, its save routine
+    /// called, before the `tblEnterEvent` queued is taken [measured:
+    /// case:mail#body, Mail's new message, Subj tapped while To is edited;
+    /// its trace: `TblHandleEvent`, `TblUnhighlightSelection`, the save
+    /// routine, the field's focus let go, the event queued].
+    pub(super) fn table_pen_down(&mut self, table: u32, row: u16, column: u16) -> Answer {
+        if self.read16(table + ATTR)? & EDITING == 0
+            || (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?)
+                == (row, column)
+        {
+            return Ok(());
+        }
+        if self.read16(table + ATTR)? & SELECTED != 0 {
+            return fault("the pen down on a table editing with a selection: not measured");
+        }
+        self.release_table_focus(table, vec![Step::Answer(1)])
+    }
 
     /// The pen down on a table: its item, if the pen is on one.
     pub(super) fn table_under(
@@ -1218,6 +1264,13 @@ impl Engine {
     pub(super) fn tbl_handle_event(&mut self) -> Answer {
         let (table, event) = (self.table_arg()?, self.arg32(4)?);
         let kind = self.read16(event)?;
+        // A `tblEnterEvent` as the form takes it [measured: case:mail#body,
+        // Mail's new message passing its taps to its table itself].
+        if kind == TBL_ENTER {
+            let handled = self.table_entered(self.forms.active, event)?;
+            self.cpu.registers.d[0] = u32::from(handled);
+            return Ok(());
+        }
         if kind != super::fields::FLD_HEIGHT_CHANGED {
             return fault(format!("TblHandleEvent of event {kind}: not measured"));
         }
