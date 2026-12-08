@@ -1,0 +1,3 @@
+about = "Expense's Attendees, Note and Show Options; ExpenseDB after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

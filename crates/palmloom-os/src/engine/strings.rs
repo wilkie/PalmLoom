@@ -206,6 +206,38 @@ impl Engine {
         })
     }
 
+    /// `Char *SysStringByIndex(UInt16 resID, UInt16 index, Char *strP,
+    /// UInt16 maxLen)`: of the string list `tSTL` `resID` -- its prefix,
+    /// a count, then its strings, each ended -- the prefix and the string
+    /// `index` put together, as much as `maxLen` holds with its end
+    /// [measured: case:expensewho#note, Expense's note titled with its
+    /// type]. An index past its strings is not measured.
+    pub(super) fn sys_string_by_index(&mut self) -> Answer {
+        let (id, index) = (self.arg16(0)?, self.arg16(2)?);
+        let (to, room) = (self.arg32(4)?, self.arg16(8)?);
+        let Some(list) = self.any_resource(*b"tSTL", id) else {
+            return super::fault(format!("tSTL {id}: none"));
+        };
+        let mut parts = list.splitn(2, |&byte| byte == 0);
+        let prefix = parts.next().unwrap_or_default().to_vec();
+        let rest = parts.next().unwrap_or_default();
+        let Some(&[high, low]) = rest.get(..2) else {
+            return super::fault(format!("tSTL {id}: no count"));
+        };
+        let count = u16::from_be_bytes([high, low]);
+        if index >= count {
+            return super::fault(format!("SysStringByIndex({id}, {index}) of {count}: not measured"));
+        }
+        let Some(string) = rest[2..].split(|&byte| byte == 0).nth(usize::from(index)) else {
+            return super::fault(format!("tSTL {id}: fewer strings than its count"));
+        };
+        let mut text = prefix;
+        text.extend_from_slice(string);
+        text.truncate(usize::from(room).saturating_sub(1));
+        self.set_string(to, &text)?;
+        self.answer_pointer(to)
+    }
+
     /// `Char *StrToLower(Char *dst, const Char *src)`: `A` to `Z` only; a
     /// capital with an accent is left [measured: case:strings#lower].
     pub(super) fn str_to_lower(&mut self) -> Answer {

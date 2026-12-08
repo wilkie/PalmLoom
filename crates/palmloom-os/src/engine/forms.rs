@@ -353,7 +353,11 @@ impl Engine {
         // lookup over the Date Book]. Another's not: what its program drew
         // before stays [measured: case:datenote#note, the Date Book's note
         // title].
-        if attr & SAVE_BEHIND != 0 {
+        // One shown already is drawn over, not erased: Expense's Details
+        // drawn again keeps Graffiti's shift drawn on it [measured:
+        // case:expensewho#attended; its trace: `FrmDrawForm` erases
+        // nothing].
+        if attr & SAVE_BEHIND != 0 && attr & VISIBLE == 0 {
             self.erase_on_display(framed)?;
         }
         self.draw_frame_of(form)?;
@@ -698,7 +702,8 @@ impl Engine {
 
     /// `void FrmReturnToForm(UInt16 formId)`: the active form erased and
     /// deleted, and the form of that id active, or the latest where it is
-    /// nought; not drawn again [measured: case:forms#popup].
+    /// nought, its field with the focus given it again; not drawn again
+    /// [measured: case:forms#popup].
     pub(super) fn frm_return_to_form(&mut self) -> Answer {
         let id = self.arg16(0)?;
         let active = self.forms.active;
@@ -720,6 +725,16 @@ impl Engine {
             return fault(format!("FrmReturnToForm({id}): no such form"));
         }
         self.set_active_form(to);
+        // Its field with the focus given it again, and Graffiti's shift set
+        // for it [measured: case:expensewho#attended, Expense's Details
+        // after its Attendees, the shift's arrow; its trace:
+        // `FrmSetActiveForm`, `FldGrabFocus`, `GrfSetState`].
+        if let Some(field) = self.focused_field(to)? {
+            let focus = self.read16(to + FOCUS)?;
+            self.write16(to + FOCUS, NO_ID)?;
+            self.set_focus(to, focus)?;
+            self.shift_if_empty(field)?;
+        }
         Ok(())
     }
 

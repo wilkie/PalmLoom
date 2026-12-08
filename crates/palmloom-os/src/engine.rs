@@ -696,6 +696,7 @@ impl Engine {
             0xA1BC => self.lst_set_position(),
             0xA212 => self.win_clip_rectangle(),
             0xA2FC => self.category_initialize(),
+            0xA2F5 => self.sys_string_by_index(),
             0xA1CA => self.tbl_draw_table(),
             0xA1CB => self.tbl_erase_table(),
             0xA1CD => self.tbl_get_item_bounds(),

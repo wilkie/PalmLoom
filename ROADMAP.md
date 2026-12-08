@@ -451,7 +451,11 @@ address, which Expense looks in itself. `expensedetails` opens its
 Details dialog and each popup there: a popup list with items below
 those shown draws the symbol font's arrow at its bottom right, Expense
 places its currencies with `LstSetPosition`, and `TblReleaseFocus` does
-nothing where the item edited is not text, as Expense's amount is not. `memoundo3` undoes a Paste over a
+nothing where the item edited is not text, as Expense's amount is not.
+`expensewho` takes its Attendees, Note and Show Options: it wanted
+`SysStringByIndex` for the note's title, `FrmReturnToForm` giving the
+focused field the focus again, with Graffiti's shift, and `FrmDrawForm`
+of a form already shown drawing over it, not erasing it. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

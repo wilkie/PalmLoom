@@ -437,6 +437,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA2EE, "StrNCaselessCompare", 12),
     kept_trap(0xA2EF, "PhoneNumberLookup", 4),
     kept_trap(0xA2F2, "DmFindSortPosition", 18),
+    kept_trap(0xA2F5, "SysStringByIndex", 10),
     kept_trap(0xA2F6, "EvtAddUniqueEventToQueue", 10),
     kept_trap(0xA2F9, "LocGetNumberSeparators", 10),
     kept_trap(0xA2FC, "CategoryInitialize", 6),
