@@ -7,7 +7,14 @@
  * to 0. Then the formats as the Formats panel sets them for 0:00, D/M/Y
  * and 1.000,00: the date format to 1, the long date format to 8, the
  * time format to 2, the number format to 1, each read back, the bytes
- * after them all; then each set back.
+ * after them all; then each set back. Then the volumes: the system's,
+ * the game's and the alarm's choices read, each set to 8 and read back,
+ * set back; SndGetDefaultVolume before, after SndSetDefaultVolume of a
+ * system volume of 8 alone, after one of 8 for the alarm, and after both
+ * set back to 64. Then each volume set to 0, the levels (the system's,
+ * the game's and the alarm's sound levels, choices 8 to 10) read, and
+ * the system's preferences' bytes; each
+ * set back to 64, the levels read again.
  */
 
 #include "probe.h"
@@ -26,6 +33,30 @@ static void bytes(const Char *when)
     PrefGetPreferences(&prefs);
     probeHex(probeResult, (const UInt8 *)&prefs, 18);
     probe("preferences", when, probeResult);
+}
+
+static void volumes(const Char *when)
+{
+    number("system volume", when, (Int32)PrefGetPreference(prefSysSoundVolume));
+    number("game volume", when, (Int32)PrefGetPreference(prefGameSoundVolume));
+    number("alarm volume", when, (Int32)PrefGetPreference(prefAlarmSoundVolume));
+}
+
+static void levels(const Char *when)
+{
+    number("system level", when, (Int32)PrefGetPreference(prefSysSoundLevelV20));
+    number("game level", when, (Int32)PrefGetPreference(prefGameSoundLevelV20));
+    number("alarm level", when, (Int32)PrefGetPreference(prefAlarmSoundLevelV20));
+}
+
+static void defaults(const Char *when)
+{
+    UInt16 alarm = 0xBEEF, system = 0xBEEF, master = 0xBEEF;
+
+    SndGetDefaultVolume(&alarm, &system, &master);
+    number("default alarm", when, alarm);
+    number("default system", when, system);
+    number("default master", when, master);
 }
 
 UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
@@ -65,6 +96,36 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     PrefSetPreference(prefTimeFormat, 1);
     PrefSetPreference(prefNumberFormat, 0);
     bytes("formats back");
+    volumes("before");
+    PrefSetPreference(prefSysSoundVolume, 8);
+    PrefSetPreference(prefGameSoundVolume, 8);
+    PrefSetPreference(prefAlarmSoundVolume, 8);
+    volumes("set");
+    PrefSetPreference(prefSysSoundVolume, 64);
+    PrefSetPreference(prefGameSoundVolume, 64);
+    PrefSetPreference(prefAlarmSoundVolume, 64);
+    volumes("back");
+    defaults("before");
+    {
+        UInt16 eight = 8, back = 64;
+
+        SndSetDefaultVolume(0, &eight, 0);
+        defaults("system");
+        SndSetDefaultVolume(&eight, 0, 0);
+        defaults("alarm");
+        SndSetDefaultVolume(&back, &back, 0);
+        defaults("back");
+    }
+    levels("before");
+    PrefSetPreference(prefSysSoundVolume, 0);
+    PrefSetPreference(prefGameSoundVolume, 0);
+    PrefSetPreference(prefAlarmSoundVolume, 0);
+    levels("silent");
+    bytes("silent");
+    PrefSetPreference(prefSysSoundVolume, 64);
+    PrefSetPreference(prefGameSoundVolume, 64);
+    PrefSetPreference(prefAlarmSoundVolume, 64);
+    levels("loud");
     probeEnd();
     return 0;
 }

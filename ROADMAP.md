@@ -513,7 +513,11 @@ number formats and the week's first day; `prefset` measures each as
 `PrefSetPreference` keeps it, choice n being byte n+1 of the system's
 preferences, D/M/Y setting the long date format too. `SelectDay` and
 `SelectTime`, which lay out by the week's first day and the time format,
-refuse another than the reset's, not measured. `memoundo3` undoes a Paste over a
+refuse another than the reset's, not measured. `prefsound` changes the
+General panel's sounds: it sets the default volumes with
+`SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
+leaving the volumes' choices, each of which sets its level too -- off
+for a volume of nought, the system preferences' bytes 9 to 11. `memoundo3` undoes a Paste over a
 selection and a key typed over one, each taken out and what it replaced
 put back; the menu opened again shows the item chosen last inverted. A
 key typed while text is selected waits for the next event, there being no

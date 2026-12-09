@@ -40,7 +40,20 @@ pub(super) struct Prefs {
     /// The seconds before the device turns itself off, where a program
     /// has set them.
     auto_off: Option<u16>,
+    /// The default volumes, alarm, system and master, where a program has
+    /// set them.
+    volumes: Option<[u16; 3]>,
 }
+
+/// The default volumes after the reset, alarm, system and master
+/// [measured: case:prefset].
+const VOLUMES: [u16; 3] = [64; 3];
+
+/// The volumes' choices, the system's, the game's and the alarm's, which
+/// are not of the eighteen bytes: changed, read back so, and each one's
+/// level -- choices 8, 9 and 10, bytes 9, 10 and 11 -- off, 1, for a
+/// volume of nought, else on, nought [measured: case:prefset].
+const VOLUME_CHOICES: [u8; 3] = [30, 31, 32];
 
 /// The seconds before the device turns itself off, after the reset: the
 /// two minutes Auto-off shows [measured: case:prefset].
@@ -228,11 +241,21 @@ impl Engine {
     /// it shows; case:prefformats#launch, the Formats panel its time
     /// format]. Auto-off, the week's first day or a format changed is
     /// read back so, and is its byte of the system's preferences
-    /// [measured: case:prefset]. Any other changed is not measured.
+    /// [measured: case:prefset]; a volume, read back so. Any other
+    /// changed is not measured.
     pub(super) fn pref_set_preference(&mut self) -> Answer {
         let choice = self.byte(self.cpu.registers.sp())?;
         let value = self.arg32(2)?;
         if self.choice(choice) == Some(value) {
+            return Ok(());
+        }
+        if let Some(index) = VOLUME_CHOICES.iter().position(|&volume| volume == choice) {
+            self.prefs.choices.insert(choice, value);
+            let level = u8::from(value == 0);
+            self.prefs.choices.insert(8 + index as u8, u32::from(level));
+            let mut system = self.system_preferences();
+            system[9 + index] = level;
+            self.prefs.system = Some(system);
             return Ok(());
         }
         let Ok(byte) = u8::try_from(value) else {
@@ -245,6 +268,33 @@ impl Engine {
         let mut system = self.system_preferences();
         system[at] = byte;
         self.prefs.system = Some(system);
+        Ok(())
+    }
+
+    /// `void SndSetDefaultVolume(UInt16 *alarmAmpP, UInt16 *sysAmpP,
+    /// UInt16 *defAmpP)`: each given kept, each nil left [measured:
+    /// case:prefset]. PalmLoom makes no sound.
+    pub(super) fn snd_set_default_volume(&mut self) -> Answer {
+        let mut volumes = self.prefs.volumes.unwrap_or(VOLUMES);
+        for (index, volume) in volumes.iter_mut().enumerate() {
+            let at = self.arg32(index as u32 * 4)?;
+            if at != 0 {
+                *volume = self.read16(at)?;
+            }
+        }
+        self.prefs.volumes = Some(volumes);
+        Ok(())
+    }
+
+    /// `void SndGetDefaultVolume(UInt16 *alarmAmpP, UInt16 *sysAmpP,
+    /// UInt16 *masterAmpP)`: as set, or as the reset leaves them
+    /// [measured: case:prefset].
+    pub(super) fn snd_get_default_volume(&mut self) -> Answer {
+        let volumes = self.prefs.volumes.unwrap_or(VOLUMES);
+        for (index, volume) in volumes.into_iter().enumerate() {
+            let at = self.arg32(index as u32 * 4)?;
+            self.out16(at, volume)?;
+        }
         Ok(())
     }
 

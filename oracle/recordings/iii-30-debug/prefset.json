@@ -1,6 +1,6 @@
 {
   "case": "prefset",
-  "caseHash": "sha256:4e1c43444862f907005af083298d5823b7599917a2cc19046b788a32211fc62c",
+  "caseHash": "sha256:f5bc9575e5e520cb29c1651e015d20e986e459851c0bcc75a79c5d2c7d14f016",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -101,6 +101,161 @@
           "args": "formats back",
           "function": "preferences",
           "result": "000417000700010002000000000000000000"
+        },
+        {
+          "args": "before",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "alarm volume",
+          "result": "64"
+        },
+        {
+          "args": "set",
+          "function": "system volume",
+          "result": "8"
+        },
+        {
+          "args": "set",
+          "function": "game volume",
+          "result": "8"
+        },
+        {
+          "args": "set",
+          "function": "alarm volume",
+          "result": "8"
+        },
+        {
+          "args": "back",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "alarm volume",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "default alarm",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "default system",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "default master",
+          "result": "64"
+        },
+        {
+          "args": "system",
+          "function": "default alarm",
+          "result": "64"
+        },
+        {
+          "args": "system",
+          "function": "default system",
+          "result": "8"
+        },
+        {
+          "args": "system",
+          "function": "default master",
+          "result": "64"
+        },
+        {
+          "args": "alarm",
+          "function": "default alarm",
+          "result": "8"
+        },
+        {
+          "args": "alarm",
+          "function": "default system",
+          "result": "8"
+        },
+        {
+          "args": "alarm",
+          "function": "default master",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "default alarm",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "default system",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "default master",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "system level",
+          "result": "0"
+        },
+        {
+          "args": "before",
+          "function": "game level",
+          "result": "0"
+        },
+        {
+          "args": "before",
+          "function": "alarm level",
+          "result": "0"
+        },
+        {
+          "args": "silent",
+          "function": "system level",
+          "result": "1"
+        },
+        {
+          "args": "silent",
+          "function": "game level",
+          "result": "1"
+        },
+        {
+          "args": "silent",
+          "function": "alarm level",
+          "result": "1"
+        },
+        {
+          "args": "silent",
+          "function": "preferences",
+          "result": "000417000700010002010101000000000000"
+        },
+        {
+          "args": "loud",
+          "function": "system level",
+          "result": "0"
+        },
+        {
+          "args": "loud",
+          "function": "game level",
+          "result": "0"
+        },
+        {
+          "args": "loud",
+          "function": "alarm level",
+          "result": "0"
         }
       ]
     }

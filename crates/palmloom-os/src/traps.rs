@@ -398,6 +398,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA22A, "WinDrawInvertedChars", 10),
     kept_trap(0xA22C, "PrefGetPreferences", 4),
     kept_trap(0xA22D, "PrefSetPreferences", 4),
+    kept_trap(0xA231, "SndSetDefaultVolume", 12),
+    kept_trap(0xA232, "SndGetDefaultVolume", 12),
     kept_trap(0xA234, "SndPlaySystemSound", 2),
     kept_trap(0xA25B, "SelectTimeV33", 16),
     kept_trap(0xA25F, "DayOfWeek", 6),

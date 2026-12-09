@@ -1,0 +1,316 @@
+{
+  "case": "prefsound",
+  "caseHash": "sha256:60b2671d25fab8890b746ee01f3c5083efdc6f50ce14a71a4b1d78b3d7fb6a61",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "launch",
+          "function": "picture",
+          "result": "2000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 105 89 after 2500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 105 100 after 3500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "system",
+          "function": "picture",
+          "result": "4500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 105 107 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 105 129 after 6000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "alarm",
+          "function": "picture",
+          "result": "7000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 105 125 after 7500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 105 119 after 8500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "game",
+          "function": "picture",
+          "result": "9500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "launch",
+          "function": "drawn",
+          "result": "B68D2AA8 3089 0 0 159 146",
+          "section": "launch"
+        },
+        {
+          "args": "system",
+          "function": "drawn",
+          "result": "11F2C232 3071 0 0 159 146",
+          "section": "launch"
+        },
+        {
+          "args": "alarm",
+          "function": "drawn",
+          "result": "D048906A 3106 0 0 159 146",
+          "section": "launch"
+        },
+        {
+          "args": "game",
+          "function": "drawn",
+          "result": "8B4303BC 3089 0 0 159 146",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "8",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "9",
+          "function": "choice",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "10",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "11",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "12",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "13",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "14",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "15",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "16",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "17",
+          "function": "choice",
+          "result": "1140",
+          "section": "launch"
+        },
+        {
+          "args": "18",
+          "function": "choice",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "19",
+          "function": "choice",
+          "result": "271",
+          "section": "launch"
+        },
+        {
+          "args": "20",
+          "function": "choice",
+          "result": "1684108389",
+          "section": "launch"
+        },
+        {
+          "args": "21",
+          "function": "choice",
+          "result": "1633969266",
+          "section": "launch"
+        },
+        {
+          "args": "22",
+          "function": "choice",
+          "result": "1953457263",
+          "section": "launch"
+        },
+        {
+          "args": "23",
+          "function": "choice",
+          "result": "1835363695",
+          "section": "launch"
+        },
+        {
+          "args": "24",
+          "function": "choice",
+          "result": "1667329123",
+          "section": "launch"
+        },
+        {
+          "args": "25",
+          "function": "choice",
+          "result": "1937337955",
+          "section": "launch"
+        },
+        {
+          "args": "26",
+          "function": "choice",
+          "result": "1819173736",
+          "section": "launch"
+        },
+        {
+          "args": "27",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "28",
+          "function": "choice",
+          "result": "1937337955",
+          "section": "launch"
+        },
+        {
+          "args": "29",
+          "function": "choice",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "30",
+          "function": "choice",
+          "result": "8",
+          "section": "launch"
+        },
+        {
+          "args": "31",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "32",
+          "function": "choice",
+          "result": "32",
+          "section": "launch"
+        },
+        {
+          "args": "33",
+          "function": "choice",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "34",
+          "function": "choice",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "35",
+          "function": "choice",
+          "result": "10000",
+          "section": "launch"
+        },
+        {
+          "args": "36",
+          "function": "choice",
+          "result": "1966289464",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

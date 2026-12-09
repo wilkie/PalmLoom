@@ -500,6 +500,8 @@ impl Engine {
             0xA0F6 => self.tim_set_seconds(),
             0xA0BA => self.sys_lib_find(),
             0xA0C0 => self.sys_set_auto_off_time(),
+            0xA231 => self.snd_set_default_volume(),
+            0xA232 => self.snd_get_default_volume(),
             0xA0C1 => self.sys_form_pointer_array_to_strings(),
             0xA0FC => self.tim_seconds_to_date_time(),
             0xA0FD => self.tim_date_time_to_seconds(),
