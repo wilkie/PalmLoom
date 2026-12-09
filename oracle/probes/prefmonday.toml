@@ -1,0 +1,3 @@
+about = "SelectDay with weeks beginning on Monday, from the General panel's Set Date"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

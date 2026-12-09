@@ -512,8 +512,11 @@ category 3. `prefformatset` changes the Formats panel's time, date and
 number formats and the week's first day; `prefset` measures each as
 `PrefSetPreference` keeps it, choice n being byte n+1 of the system's
 preferences, D/M/Y setting the long date format too. `SelectDay` and
-`SelectTime`, which lay out by the week's first day and the time format,
-refuse another than the reset's, not measured. `prefsound` changes the
+`SelectTime` lay out by the week's first day and the time format:
+`prefmonday` measures the calendar with weeks beginning on Monday, its
+columns and taps moved, and `prefhours` the time dialog in 24 hours, its
+hours as they are with no P at noon; other formats are refused, not
+measured. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

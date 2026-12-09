@@ -35,6 +35,10 @@ const SYMBOL: u8 = 3;
 const ARROWS: [u8; 2] = [8, 7];
 const ARROW_IN: i32 = 10;
 
+/// The time formats measured: the reset's, 12 hours with am and pm, and
+/// 24 hours, HH:MM [measured: case:datetime, case:prefhours].
+const TIME_FORMATS: [u8; 2] = [TIME_FORMAT, 2];
+
 /// What the dialog keeps: the start and end, in minutes from midnight,
 /// whether there is no time, which of start or end the lists show, and
 /// the hours' list's first row.
@@ -57,10 +61,10 @@ impl Engine {
         let untimed = self.byte(self.cpu.registers.sp() + 8)? != 0;
         let title = self.arg32(10)?;
         let start_of_day = i32::from(self.arg16(14)? as i16);
-        // The time format the reset leaves, as `PrefSetPreference` may
-        // change it: another is not measured.
-        if TIME_FORMAT != 1 || self.system_preferences()[6] != TIME_FORMAT {
-            return fault("SelectTimeV33 in a time format not 12 hours: not measured");
+        // The time format the reset leaves, 12 hours, or 24 hours as
+        // `PrefSetPreference` may make it: another is not measured.
+        if !TIME_FORMATS.contains(&self.time_format()) {
+            return fault("SelectTimeV33 in a time format not measured");
         }
         let minutes_at = |engine: &Self, at: u32| -> Result<i32, Stop> {
             Ok(i32::from(engine.byte(at)?) * 60 + i32::from(engine.byte(at + 1)?))
@@ -119,7 +123,7 @@ impl Engine {
             let text = if times.untimed {
                 String::new()
             } else {
-                time_text((time / 60) as u8, (time % 60) as u8, TIME_FORMAT).unwrap_or_default()
+                time_text((time / 60) as u8, (time % 60) as u8, self.time_format()).unwrap_or_default()
             };
             let to = self.read32(control + CONTROL_TEXT)?;
             self.write(to, text.as_bytes())?;
@@ -301,6 +305,7 @@ impl Engine {
     fn draw_time_lists_in(&mut self, form: u32, times: &Times) -> Answer {
         let line = Self::measured(BOLD, b"")?.1;
         let shown = if times.editing_end { times.end } else { times.start };
+        let twelve_hours = self.time_format() == TIME_FORMAT;
         for list in [HOURS, MINUTES] {
             let at = self.time_control(form, list)?;
             let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
@@ -310,15 +315,17 @@ impl Engine {
             for row in 0..rows {
                 let y = top + row * line;
                 // Noon is "12" with a P after it, the 12 placed as the other
-                // hours are [measured: case:datetime#settime]; midnight is
-                // not measured.
+                // hours are [measured: case:datetime#settime]; in 24 hours,
+                // the hours as they are, no P [measured:
+                // case:prefhours#settime]. Midnight is not measured.
                 let (text, chosen, after) = if list == HOURS {
                     let hour = (times.top + row) % 24;
                     if hour == 0 {
                         return fault("SelectTimeV33 showing midnight: not measured");
                     }
                     let twelve = if hour % 12 == 0 { 12 } else { hour % 12 };
-                    (twelve.to_string(), hour == shown / 60, if hour == 12 { "P" } else { "" })
+                    let (shown_hour, p) = if twelve_hours { (twelve, hour == 12) } else { (hour, false) };
+                    (shown_hour.to_string(), hour == shown / 60, if p { "P" } else { "" })
                 } else {
                     (format!("{:02}", row * 5), row * 5 == shown % 60, "")
                 };

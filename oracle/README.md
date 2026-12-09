@@ -348,6 +348,8 @@ In the order that builds an engine:
 | `prefset` | Auto-off read, set to 3, read, set back; the system preferences' 18 bytes each time; `SysSetAutoOffTime` of 180, then 120; the week's first day set to Monday and back; the four formats set as the Formats panel sets them, and back; the three volumes set and back; the default volumes set and read; each volume set to 0 and back, the levels after |
 | `prefformatset` | The Formats panel: HH:MM, D/M/Y, 1.000,00, Monday; Applications; the choices 1 to 7 after, the formats set back |
 | `prefsound` | The General panel: System Sound Low, Alarm Sound Medium, Game Sound Off; Applications; the choices 8 to 36 after, the volumes set back |
+| `prefmonday` | The week's first day set to Monday; the General panel: Set Date, the 15th; Applications; set back |
+| `prefhours` | The time format set to 24 hours; the Date Book: New Event, 14, End Time, Cancel; Applications; set back; DatebookDB after |
 | `prefautooff` | The General panel: Auto-off after, 3 minutes; Applications; Auto-off read after, set back |
 | `maildelete` | Mail: the welcome opened, Delete, Yes; the Deleted folder; Purge Deleted, Yes; MailDB after |
 | `mailfile` | Mail: the welcome opened, Menu, File, No; the Filed folder; MailDB after |
@@ -488,6 +490,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `prefset` | Auto-off is read back as set, and is byte 8 of the system preferences. `SysSetAutoOffTime` answers the seconds before: 120 after the reset. Each choice n of 2 to 10 is byte n+1 of the system preferences. A volume set to 0 sets its level off, 1; to another, on, 0. `SndSetDefaultVolume` leaves those it is given nil; all are 64 after the reset |
 | `prefformatset` | Screens by hash. The panel's samples are drawn again in each format. After: date format 1, long date format 8 (D/M/Y sets both), the week starting on 1, Monday, time format 2, number format 1 |
 | `prefsound` | Screens by hash. After: the system's volume 8, the alarm's 32, the game's 0 and its level off (1), the others on |
+| `prefmonday` | Screens by hash. The calendar's columns begin with M; a tap finds its day in the moved columns |
+| `prefhours` | Screens by hash. The hours listed 8 to 19, noon "12" with no P; the times "14:00" and "15:00" |
 | `prefautooff` | Screens by hash. The panel sets the preference as it is chosen and calls `SysSetAutoOffTime`; read after its exit, it is 3 |
 | `maildelete` | Screens by hash. Deleted, the welcome is in category 2 (Deleted); purged, its record is left as a deleted header, attributes 0xC2 |
 | `mailfile` | Screens by hash. No moves the message: its record's category is 3 (Filed), dirty |

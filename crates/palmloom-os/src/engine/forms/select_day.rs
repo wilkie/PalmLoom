@@ -1,7 +1,6 @@
 //! `SelectDay`, the System's dialog for choosing a date.
 
 use super::super::font::Ink;
-use super::super::prefs::WEEK_START;
 use super::super::time::{DAY, date_of, days_in, days_to, weekday};
 use super::super::window::Mode;
 use super::super::{Answer, Engine, Stop, fault};
@@ -38,11 +37,6 @@ impl Engine {
     /// Cancel answers false, the date left as it was.
     pub(in super::super) fn select_day(&mut self) -> Answer {
         let by = self.byte(self.cpu.registers.sp())?;
-        // Its weeks begin on the day the reset leaves, Sunday; another,
-        // which `PrefSetPreference` may make it, is not measured.
-        if self.system_preferences()[5] != WEEK_START {
-            return fault("SelectDay with weeks beginning on another day: not measured");
-        }
         let (month_at, day_at, year_at) = (self.arg32(2)?, self.arg32(6)?, self.arg32(10)?);
         let title = self.arg32(14)?;
         let chosen = Chosen {
@@ -149,7 +143,8 @@ impl Engine {
                 return fault("SelectDay: a tap on the weekdays' initials: not measured");
             }
             let cell = i64::from((y - top) / WEEK_HIGH - 1) * 7 + i64::from((x - left) / DAY_WIDE);
-            let day = cell - first_column(i64::from(chosen.year), i64::from(chosen.month));
+            let day = cell
+                - first_column(i64::from(chosen.year), i64::from(chosen.month), self.week_start());
             let (year, month) = (i64::from(chosen.shown.0), i64::from(chosen.shown.1));
             if day >= days_in(month, year) {
                 return fault("SelectDay: a tap past the month's last day: not measured");
@@ -164,7 +159,8 @@ impl Engine {
                     i64::from(chosen.month),
                     i64::from(chosen.day),
                 );
-                let column = |days: i64| (weekday(days) - i64::from(WEEK_START)).rem_euclid(7);
+                let start = self.week_start();
+                let column = |days: i64| (weekday(days) - start).rem_euclid(7);
                 days += column(was) - column(days);
             }
             let (year, month, day) = date_of(days);
@@ -229,8 +225,8 @@ impl Engine {
 }
 
 /// The column of a month's first day, from the first of the week.
-fn first_column(year: i64, month: i64) -> i64 {
-    (weekday(days_to(year, month, 1)) - i64::from(WEEK_START)).rem_euclid(7)
+fn first_column(year: i64, month: i64, start: i64) -> i64 {
+    (weekday(days_to(year, month, 1)) - start).rem_euclid(7)
 }
 
 /// The days' gadget: a row of the weekdays' initials, bold, then a row a
@@ -260,7 +256,7 @@ impl Engine {
         let was = self.draw;
         self.draw = form;
         for column in 0..7 {
-            let day = (i64::from(WEEK_START) + column).rem_euclid(7) as usize;
+            let day = (self.week_start() + column).rem_euclid(7) as usize;
             let Some(&initial) = names.get(day * 4) else {
                 return fault("SelectDay: the weekdays' names, short");
             };
@@ -269,7 +265,7 @@ impl Engine {
             self.draw_text(BOLD, &[initial], (x, top), Ink::Paint)?;
         }
         let (year, month) = (i64::from(chosen.shown.0), i64::from(chosen.shown.1));
-        let first = first_column(year, month);
+        let first = first_column(year, month, self.week_start());
         let place = |day: i64| {
             let cell = first + day - 1;
             (

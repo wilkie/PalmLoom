@@ -16,10 +16,6 @@ const SYSTEM: [u8; 18] = [
     0x00, 0x00,
 ];
 
-/// The day weeks begin on, nought for Sunday, of the system's
-/// preferences.
-pub(super) const WEEK_START: u8 = SYSTEM[5];
-
 /// The time format, 1 for "8:00 am", of the system's preferences.
 pub(super) const TIME_FORMAT: u8 = SYSTEM[6];
 
@@ -71,6 +67,18 @@ impl Engine {
         let at = self.arg32(0)?;
         let system = self.system_preferences();
         self.write(at, &system)
+    }
+
+    /// The day weeks begin on, nought for Sunday: the system's
+    /// preferences' byte 5, as set or as the reset leaves it.
+    pub(super) fn week_start(&self) -> i64 {
+        i64::from(self.system_preferences()[5])
+    }
+
+    /// The time format, a `TimeFormatType`: the system's preferences'
+    /// byte 6, as set or as the reset leaves it.
+    pub(super) fn time_format(&self) -> u8 {
+        self.system_preferences()[6]
     }
 
     /// The system's preferences' eighteen bytes, as set or as the reset

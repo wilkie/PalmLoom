@@ -1,0 +1,3 @@
+about = "SelectTimeV33 in 24 hours, from the Date Book's New Event"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
