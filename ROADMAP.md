@@ -519,8 +519,14 @@ hours as they are with no P at noon; other formats are refused, not
 measured. `prefbuttonset` gives the Date Book's button to HotSync: the
 panel keeps it as `PrefSetPreference` of the button's choice, which
 `prefset` measures for each of the choices 20 to 26, none of them of the
-eighteen bytes, and shows it so when launched again. Pressing the button
-waits for the host to press one. `prefsound` changes the
+eighteen bytes, and shows it so when launched again. The host now presses
+the hard buttons (`button`, `press N after D`, MS, in
+`oracle/host/record.lua`), and `buttonpress` presses the first: its key,
+`vchrHard1` with the command modifier, comes as it goes down and again
+as it is let go, every one but the first since the reset with
+auto-repeat's too; `SysHandleEvent` leaves it to the program whose
+button it is, and otherwise asks the program to stop, for each of the
+two. Where the system then goes is not measured. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

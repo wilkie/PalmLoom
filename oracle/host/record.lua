@@ -46,6 +46,11 @@
 -- frame, and lifted at the last MS milliseconds after it went down: for
 -- Graffiti, in the silkscreen's writing area, y to 220.
 --
+-- A probe may ask for a hard button likewise: a record "button <TAB> press
+-- N after D <TAB> MS" has button N, 1 to 4 from the left (the machine's
+-- PORTD "Button N"), held down D milliseconds later, and let go MS
+-- milliseconds after that, at the end of the frame that passes them.
+--
 -- A probe may ask for keys likewise: a record "key <TAB> type TEXT after D
 -- <TAB> 0" has TEXT's characters queued, D milliseconds later, by the OS's
 -- own EvtEnqueueKey, as a program would queue them: at the next call of
@@ -288,6 +293,15 @@ local function field(tag)
 end
 local pen = { x = field(":PENX"), y = field(":PENY"), down = field(":PENB") }
 
+-- The hard buttons, 1 to 4, by their names in the machine's PORTD.
+local buttons = {}
+for name, found in pairs(machine.ioport.ports[":PORTD"].fields) do
+  local number = name:match("^Button (%d)$")
+  if number then buttons[tonumber(number)] = found end
+end
+-- The button held, and when it is let go.
+local held_button = nil
+
 local function press(x, y)
   pen.x:set_value(x)
   pen.y:set_value(y * PEN_STEPS // DIGITIZER_HEIGHT)
@@ -409,6 +423,12 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
       assert(#points >= 2, "a stroke of fewer than two points")
       schedule({ at = now + tonumber(stroke_after) / 1000, stroke = points, duration = tonumber(stroke_ms) / 1000 })
     end
+    local button, button_after, button_ms = record:match("^button\tpress (%d) after (%d+)\t(%d+)$")
+    if button then
+      assert(buttons[tonumber(button)], "no such button")
+      schedule({ at = now + tonumber(button_after) / 1000, button = tonumber(button),
+        hold = tonumber(button_ms) / 1000 })
+    end
     local text, typed_after = record:match("^key\ttype (.-) after (%d+)\t%d+$")
     if text then
       schedule({ at = now + tonumber(typed_after) / 1000, keys = text })
@@ -442,6 +462,11 @@ keep.frame = emu.register_frame_done(function()
     out:flush()
     pending = {}
   end
+  if held_button and now >= held_button.release then
+    buttons[held_button.number]:set_value(0)
+    log("button: %d up, at %.3fs", held_button.number, now)
+    held_button = nil
+  end
   if lift and now >= lift then
     pen.down:set_value(0)
     lift = nil
@@ -465,6 +490,11 @@ keep.frame = emu.register_frame_done(function()
     elseif step.tap then
       press(step.tap[1], step.tap[2])
       lift = now + (step.hold or 0.3)
+    elseif step.button then
+      assert(not held_button, "a button asked for while another is held")
+      buttons[step.button]:set_value(1)
+      held_button = { number = step.button, release = now + step.hold }
+      log("button: %d down, at %.3fs", step.button, now)
     elseif step.inject then
       inject()
     elseif step.stroke then

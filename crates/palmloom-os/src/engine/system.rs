@@ -109,7 +109,12 @@ impl Engine {
                 if launch {
                     self.enqueue_form_event(APP_STOP, 0)?;
                 }
-                launch
+                let hard = key.wrapping_sub(super::events::HARD_KEYS);
+                if hard < 4 && modifiers & COMMAND != 0 {
+                    self.hard_button(hard as u8)?
+                } else {
+                    launch
+                }
             }
             _ => false,
         };
@@ -119,6 +124,20 @@ impl Engine {
 }
 
 impl Engine {
+    /// A hard button's key, as it goes down and as it is let go: the
+    /// program asked to stop, unless the button's preference (choices 20
+    /// to 23) names the one running, whose the key is [measured:
+    /// case:buttonpress, its own, the Date Book's and a creator no program
+    /// has]. Where the system goes next is not measured: the probe stays.
+    fn hard_button(&mut self, hard: u8) -> Result<bool, super::Stop> {
+        let creator = self.choice(20 + hard);
+        if creator == Some(u32::from_be_bytes(self.header.creator.0)) {
+            return Ok(false);
+        }
+        self.enqueue_form_event(APP_STOP, 0)?;
+        Ok(true)
+    }
+
     /// A Graffiti stroke's character: the shift stroke turns the shift
     /// on, then caps lock, then neither, and makes no key; a letter under
     /// the shift is a capital, and the shift goes off; under caps lock,

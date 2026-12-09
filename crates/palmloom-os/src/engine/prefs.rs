@@ -328,7 +328,7 @@ impl Engine {
 
     /// A choice's value: as `PrefSetPreference` changed it, or as the
     /// reset leaves it.
-    fn choice(&self, choice: u8) -> Option<u32> {
+    pub(super) fn choice(&self, choice: u8) -> Option<u32> {
         self.prefs
             .choices
             .get(&choice)

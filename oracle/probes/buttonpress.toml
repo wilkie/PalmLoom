@@ -1,0 +1,3 @@
+about = "A hard button pressed: its keys, and SysHandleEvent's answer, the button given to the probe, to the Date Book, to no program"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
