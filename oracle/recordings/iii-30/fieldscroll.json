@@ -1,6 +1,6 @@
 {
   "case": "fieldscroll",
-  "caseHash": "sha256:f4743e4a809c300eb632f6642aefdccd7e562836524ef26b59785c74d6c68954",
+  "caseHash": "sha256:2387ab4f1664750e9e4c1b960962ed4a9d303c8a744e5f4782af29fd939825f3",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -136,6 +136,211 @@
           "args": "down 1 again",
           "function": "visible blank position up down values",
           "result": "4 4 111 1 0 5 6 4"
+        },
+        {
+          "args": "inserted",
+          "function": "attributes",
+          "result": "60224"
+        },
+        {
+          "args": "position 0",
+          "function": "attributes",
+          "result": "59712"
+        },
+        {
+          "args": "position 0 typed",
+          "function": "attributes",
+          "result": "60224"
+        },
+        {
+          "args": "focus position 0 typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 40 1 0 2 6 4"
+        },
+        {
+          "args": "scrolled up",
+          "function": "attributes",
+          "result": "59712"
+        },
+        {
+          "args": "focus scrolled up",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 6 4"
+        },
+        {
+          "args": "scrolled up typed",
+          "function": "attributes",
+          "result": "60224"
+        },
+        {
+          "args": "focus scrolled up typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 40 1 0 2 6 4"
+        },
+        {
+          "args": "position 0 down 1",
+          "function": "attributes",
+          "result": "59712"
+        },
+        {
+          "args": "position 0 down 1 typed",
+          "function": "attributes",
+          "result": "60224"
+        },
+        {
+          "args": "focus position 0 down 1 typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 40 1 0 2 6 4"
+        },
+        {
+          "args": "focus",
+          "function": "waiting",
+          "result": "1"
+        },
+        {
+          "args": "scroll bar scrolled up",
+          "function": "attributes",
+          "result": "59716"
+        },
+        {
+          "args": "scroll bar scrolled up typed",
+          "function": "attributes",
+          "result": "60228"
+        },
+        {
+          "args": "scroll bar scrolled up typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 40 1 0 2 6 4"
+        },
+        {
+          "args": "scroll bar",
+          "function": "waiting",
+          "result": "1"
+        },
+        {
+          "args": "far position 0 typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "far scrolled up",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "far scrolled up typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "far waited",
+          "function": "attributes",
+          "result": "59716"
+        },
+        {
+          "args": "far waited typed",
+          "function": "attributes",
+          "result": "60228"
+        },
+        {
+          "args": "far waited typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "given before",
+          "function": "attributes",
+          "result": "58180"
+        },
+        {
+          "args": "given handle none",
+          "function": "attributes",
+          "result": "57924"
+        },
+        {
+          "args": "given focused",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "given",
+          "function": "attributes",
+          "result": "59460"
+        },
+        {
+          "args": "given typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "given",
+          "function": "insertion",
+          "result": "21"
+        },
+        {
+          "args": "given paged before",
+          "function": "attributes",
+          "result": "57924"
+        },
+        {
+          "args": "given paged handle none",
+          "function": "attributes",
+          "result": "57924"
+        },
+        {
+          "args": "given paged focused",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "given paged paged",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "given paged",
+          "function": "attributes",
+          "result": "59460"
+        },
+        {
+          "args": "given paged typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "given paged",
+          "function": "insertion",
+          "result": "21"
+        },
+        {
+          "args": "given at 8 before",
+          "function": "attributes",
+          "result": "57924"
+        },
+        {
+          "args": "given at 8 handle none",
+          "function": "attributes",
+          "result": "57924"
+        },
+        {
+          "args": "given at 8 focused",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "given at 8",
+          "function": "attributes",
+          "result": "59460"
+        },
+        {
+          "args": "given at 8 typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "given at 8",
+          "function": "insertion",
+          "result": "21"
         }
       ]
     }

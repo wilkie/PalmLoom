@@ -541,7 +541,14 @@ scroll button: they agreed as they were, their paging their own; so did
 `datepage`, the Date Book's day, week and month views, each press two
 days, weeks or months, a step for each of its keys. `addreditpage` pages
 the Address Book's edit view, its last name's field with the focus: the
-page turns, and the focus goes, keys typed after it going nowhere. `prefsound` changes the
+page turns, and the focus goes, keys typed after it going nowhere.
+`fieldscroll` measures `insPtVisible` with the focus: set exactly when the
+insertion point's line is shown, after scrolling, typing or text given;
+a key typed scrolls back to the insertion point. `FldSetTextHandle`
+clears the dirty attribute. Open: the To Do List's note, given its text
+by `FldSetText`, takes a key typed with its insertion point out of sight
+without scrolling to it, which no field the probe made does; not yet
+understood, and no probe of it committed. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

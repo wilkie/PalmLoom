@@ -41,6 +41,8 @@ const SINGLE_LINE: u16 = 0x1000;
 const HAS_FOCUS: u16 = 0x0800;
 const DYNAMIC_SIZE: u16 = 0x0400;
 const DIRTY: u16 = 0x0100;
+/// Whether the insertion point is where it can be seen.
+const INS_PT_VISIBLE: u16 = 0x0200;
 const UNDERLINED: u16 = 0x00C0;
 const GRAY_UNDERLINE: u16 = 0x0040;
 const JUSTIFICATION: u16 = 0x0030;
@@ -1238,10 +1240,20 @@ impl Engine {
 
 impl Engine {
     /// `void FldGetAttributes(const FieldType *fldP, FieldAttrPtr
-    /// attrP)`.
+    /// attrP)`. With the focus, `insPtVisible` is whether the insertion
+    /// point's line is among those shown, however they came to be
+    /// [measured: case:fieldscroll, scrolled, typed into and given text];
+    /// without, as it was, not measured.
     pub(super) fn fld_get_attributes(&mut self) -> Answer {
         let field = self.field_arg()?;
-        let attr = self.field_attr(field)?;
+        let mut attr = self.field_attr(field)?;
+        if attr & HAS_FOCUS != 0 {
+            let shape = self.shape(field)?;
+            let line = shape.line_of(usize::from(self.insertion(field)));
+            let top = self.top_line(field);
+            let shown = (top..top + shape.visible()).contains(&line);
+            attr = if shown { attr | INS_PT_VISIBLE } else { attr & !INS_PT_VISIBLE };
+        }
         self.write16(self.arg32(4)?, attr)
     }
 
@@ -1283,6 +1295,9 @@ impl Engine {
         }
         self.set_selection(field, (length, length))?;
         self.fields.kept.insert(field, (length, 0));
+        // No longer dirty [measured: case:fieldscroll#given handle none].
+        let attr = self.field_attr(field)?;
+        self.write16(field + ATTR, attr & !DIRTY)?;
         self.fields.handed.insert(field);
         Ok(())
     }
