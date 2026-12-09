@@ -1,0 +1,3 @@
+about = "SysQSort with equal elements: the order after and the comparisons"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -189,6 +189,36 @@ impl Engine {
         self.set_date(at, to.clamp(0, LAST_DAY))
     }
 
+    /// `UInt16 SysBatteryInfo(Boolean set, UInt16 *warnThresholdP, UInt16
+    /// *criticalThresholdP, Int16 *maxTicksP, SysBatteryKind *kindP,
+    /// Boolean *pluggedIn, UInt8 *percentP)`, and `SysBatteryInfoV20`
+    /// without the percent: 3.26 volts, warning at 2.00, critical at 0.79,
+    /// alkaline, plugged in, full [measured: case:battery]. Max ticks the
+    /// release ROM's, 5036; the debug ROM's are 5028. Set, not measured.
+    pub(super) fn sys_battery_info(&mut self, percent: bool) -> Answer {
+        if self.byte(self.cpu.registers.sp())? != 0 {
+            return fault("SysBatteryInfo set: not measured");
+        }
+        for (at, value) in [(2, 200u16), (6, 79), (10, 5036)] {
+            let pointer = self.arg32(at)?;
+            if pointer != 0 {
+                self.write16(pointer, value)?;
+            }
+        }
+        let mut bytes = vec![(14, 0u8), (18, 1)];
+        if percent {
+            bytes.push((22, 100));
+        }
+        for (at, value) in bytes {
+            let pointer = self.arg32(at)?;
+            if pointer != 0 {
+                self.write(pointer, &[value])?;
+            }
+        }
+        self.cpu.registers.d[0] = 326;
+        Ok(())
+    }
+
     /// `UInt16 SysTicksPerSecond(void)`.
     pub(super) fn sys_ticks_per_second(&mut self) -> Answer {
         self.cpu.registers.d[0] = 100;

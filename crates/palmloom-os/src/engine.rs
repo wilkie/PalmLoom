@@ -531,6 +531,8 @@ impl Engine {
             0xA27C => self.ftr_set(),
             0xA27D => self.ftr_get_by_index(),
             0xA2E9 => self.sys_ticks_per_second(),
+            0xA324 => self.sys_battery_info(true),
+            0xA0B6 => self.sys_battery_info(false),
             0xA305 => self.flp_dispatch(),
             0xA306 => self.flp_em_dispatch(),
             0xA163 => self.fnt_get_font(),

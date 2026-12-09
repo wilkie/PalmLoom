@@ -138,6 +138,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA0A9, "SysHandleEvent", 4),
     kept_trap(0xA0AB, "SysQSort", 16),
     kept_trap(0xA0AC, "SysCurAppDatabase", 8),
+    kept_trap(0xA0B6, "SysBatteryInfoV20", 22),
     kept_trap(0xA0BA, "SysLibFind", 8),
     kept_trap(0xA0C0, "SysSetAutoOffTime", 2),
     kept_trap(0xA0C1, "SysFormPointerArrayToStrings", 6),
@@ -472,6 +473,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA31E, "TblGetItemFont", 8),
     kept_trap(0xA31F, "TblSetItemFont", 10),
     kept_trap(0xA320, "FontSelect", 2),
+    kept_trap(0xA324, "SysBatteryInfo", 26),
     kept_trap(0xA33E, "ScrDisplayMode", 18),
 ];
 

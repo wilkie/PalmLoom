@@ -561,7 +561,12 @@ even columns and a gray column on even rows, whatever the other; only a
 slope keeps the dots where column and row add to an even number.
 `mailpage` pages Mail's Inbox of twenty-one messages the same way, and
 `mailreadpage` the welcome message in Mail's message view; both agree as
-they stand. `prefsound` changes the
+they stand. The Launcher, run as a program, asks `SysBatteryInfo` first:
+`battery` measures it, 3.26 volts and full. Then it sorts its programs
+with `SysQSort`, all of one category: `qsortties` shows the ROM's
+`SysQSort` is no quicksort but a stable binary insertion sort, and
+records every comparison it makes, which PalmLoom now makes too. The
+Launcher's own screens are next: its icons and names, its battery gauge. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

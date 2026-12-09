@@ -1,0 +1,184 @@
+{
+  "case": "qsortties",
+  "caseHash": "sha256:aa3734a8a2a8e53f497f62f89e91d82e2b14c0fa9f5ac4035f885a8829da4d28",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "2 same",
+          "function": "order",
+          "result": "ab"
+        },
+        {
+          "args": "2 same",
+          "function": "calls",
+          "result": "ab "
+        },
+        {
+          "args": "3 same",
+          "function": "order",
+          "result": "abc"
+        },
+        {
+          "args": "3 same",
+          "function": "calls",
+          "result": "ab bc "
+        },
+        {
+          "args": "4 same",
+          "function": "order",
+          "result": "abcd"
+        },
+        {
+          "args": "4 same",
+          "function": "calls",
+          "result": "ab bc cd "
+        },
+        {
+          "args": "5 same",
+          "function": "order",
+          "result": "abcde"
+        },
+        {
+          "args": "5 same",
+          "function": "calls",
+          "result": "ab bc cd de "
+        },
+        {
+          "args": "6 same",
+          "function": "order",
+          "result": "abcdef"
+        },
+        {
+          "args": "6 same",
+          "function": "calls",
+          "result": "ab bc cd de ef "
+        },
+        {
+          "args": "7 same",
+          "function": "order",
+          "result": "abcdefg"
+        },
+        {
+          "args": "7 same",
+          "function": "calls",
+          "result": "ab bc cd de ef fg "
+        },
+        {
+          "args": "8 same",
+          "function": "order",
+          "result": "abcdefgh"
+        },
+        {
+          "args": "8 same",
+          "function": "calls",
+          "result": "ab bc cd de ef fg gh "
+        },
+        {
+          "args": "9 same",
+          "function": "order",
+          "result": "abcdefghi"
+        },
+        {
+          "args": "9 same",
+          "function": "calls",
+          "result": "ab bc cd de ef fg gh hi "
+        },
+        {
+          "args": "10 same",
+          "function": "order",
+          "result": "abcdefghij"
+        },
+        {
+          "args": "10 same",
+          "function": "calls",
+          "result": "ab bc cd de ef fg gh hi ij "
+        },
+        {
+          "args": "11 same",
+          "function": "order",
+          "result": "abcdefghijk"
+        },
+        {
+          "args": "11 same",
+          "function": "calls",
+          "result": "ab bc cd de ef fg gh hi ij jk "
+        },
+        {
+          "args": "12 same",
+          "function": "order",
+          "result": "abcdefghijkl"
+        },
+        {
+          "args": "12 same",
+          "function": "calls",
+          "result": "ab bc cd de ef fg gh hi ij jk kl "
+        },
+        {
+          "args": "mixed 1",
+          "function": "order",
+          "result": "behdgacf"
+        },
+        {
+          "args": "mixed 1",
+          "function": "calls",
+          "result": "ab ba ac cd da db ce ed eb cf fg gd gc ga fh hg he hd "
+        },
+        {
+          "args": "mixed 2",
+          "function": "order",
+          "result": "jciefabdhg"
+        },
+        {
+          "args": "mixed 2",
+          "function": "calls",
+          "result": "ab bc ca ca bd de ea ec df fa fc fe dg gh ha hd hg gi ia ie ic gj ja ji jc "
+        },
+        {
+          "args": "mixed 3",
+          "function": "order",
+          "result": "adgbecf"
+        },
+        {
+          "args": "mixed 3",
+          "function": "calls",
+          "result": "ab bc cd db da ce ed eb ec cf fg gb ga gd "
+        },
+        {
+          "args": "mixed 4",
+          "function": "order",
+          "result": "kbcdefghija"
+        },
+        {
+          "args": "mixed 4",
+          "function": "calls",
+          "result": "ab ba ac cb ca ad dc da ae ec ed ea af fd fe fa ag gd gf ga ah he hg ha ai ie ig ih ia aj jf jh ji ja ak kf kc kb "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
