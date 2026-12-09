@@ -11,7 +11,10 @@
  * its visible and blank lines, scroll position, whether scrollable up and
  * down, and FldGetScrollValues'. Then, with the focus, the attributes
  * as the insertion point is scrolled out of sight and keys are typed
- * (focused, far), and as text is given by FldSetText (given).
+ * (focused, far), and as text is given by FldSetText (given); then
+ * fields of forms made anew, given text before they are drawn, as the
+ * To Do List gives a note, from a handle, a record, with autoShift, after
+ * FldSetFont (undrawn, stored, fonted).
  */
 
 #include "probe.h"
@@ -218,6 +221,113 @@ static void given(const Char *text, FieldType *f, Boolean paged, UInt16 offset)
     MemHandleFree(h);
 }
 
+/* Ten lines given by FldSetText to the field of a form made anew and not
+ * yet drawn, as the To Do List gives a note; the form drawn, the field
+ * given the focus; the attributes and lines; a key typed; the lines and
+ * the insertion point after. */
+static void undrawn(const Char *text)
+{
+    MemHandle h = MemHandleNew(StrLen(text) + 1);
+    FieldType *f;
+
+    form = FrmInitForm(1300);
+    FrmSetActiveForm(form);
+    f = (FieldType *)FrmGetObjectPtr(form, FrmGetObjectIndex(form, 1302));
+    StrCopy((Char *)MemHandleLock(h), text);
+    MemHandleUnlock(h);
+    FldSetText(f, h, 0, StrLen(text) + 1);
+    attributes("undrawn given", f);
+    FrmDrawForm(form);
+    attributes("undrawn drawn", f);
+    FrmSetFocus(form, FrmGetObjectIndex(form, 1302));
+    attributes("undrawn focused", f);
+    lines("undrawn", "focused", f);
+    typed(f, 'X');
+    lines("undrawn", "typed", f);
+    number_("insertion", "undrawn", FldGetInsPtPosition(f));
+    FrmSetFocus(form, noFocus);
+    FldSetTextHandle(f, 0);
+    MemHandleFree(h);
+    FrmDeleteForm(form);
+}
+
+/* Ten lines in a record of a database the probe makes, given by
+ * FldSetText to the field of a form made anew, as the To Do List gives a
+ * note; drawn, focused, a key typed; the lines and insertion point after.
+ * The database deleted after. */
+static void stored(const Char *text, Boolean shift)
+{
+    const Char *step = shift ? "stored shifting" : "stored";
+    DmOpenRef db;
+    LocalID id;
+    UInt16 at = 0, size = StrLen(text) + 1;
+    MemHandle h;
+    FieldType *f;
+
+    DmCreateDatabase(0, "PalmLoom Scroll", 'plsc', 'DATA', false);
+    id = DmFindDatabase(0, "PalmLoom Scroll");
+    db = DmOpenDatabase(0, id, dmModeReadWrite);
+    h = DmNewRecord(db, &at, size);
+    DmWrite(MemHandleLock(h), 0, text, size);
+    MemHandleUnlock(h);
+    DmReleaseRecord(db, at, true);
+    h = DmGetRecord(db, 0);
+    form = FrmInitForm(1300);
+    FrmSetActiveForm(form);
+    f = (FieldType *)FrmGetObjectPtr(form, FrmGetObjectIndex(form, 1302));
+    if (shift) {
+        FieldAttrType attr;
+
+        FldGetAttributes(f, &attr);
+        attr.autoShift = true;
+        FldSetAttributes(f, &attr);
+    }
+    FldSetText(f, h, 0, size);
+    FrmDrawForm(form);
+    FrmSetFocus(form, FrmGetObjectIndex(form, 1302));
+    attributes(shift ? "stored shifting focused" : "stored focused", f);
+    lines(step, "focused", f);
+    typed(f, 'X');
+    lines(step, "typed", f);
+    number_("insertion", step, FldGetInsPtPosition(f));
+    FrmSetFocus(form, noFocus);
+    FldSetTextHandle(f, 0);
+    DmReleaseRecord(db, 0, true);
+    FrmDeleteForm(form);
+    DmCloseDatabase(db);
+    DmDeleteDatabase(0, id);
+}
+
+/* As the To Do List shows a note: a form made anew, the field's font set
+ * by FldSetFont, ten lines given by FldSetText, drawn, focused, a key
+ * typed. The attributes after each, the lines and insertion point after. */
+static void fonted(const Char *text)
+{
+    MemHandle h = MemHandleNew(StrLen(text) + 1);
+    FieldType *f;
+
+    form = FrmInitForm(1300);
+    FrmSetActiveForm(form);
+    f = (FieldType *)FrmGetObjectPtr(form, FrmGetObjectIndex(form, 1302));
+    FldSetFont(f, stdFont);
+    attributes("fonted font", f);
+    StrCopy((Char *)MemHandleLock(h), text);
+    MemHandleUnlock(h);
+    FldSetText(f, h, 0, StrLen(text) + 1);
+    attributes("fonted given", f);
+    FrmDrawForm(form);
+    attributes("fonted drawn", f);
+    FrmSetFocus(form, FrmGetObjectIndex(form, 1302));
+    attributes("fonted focused", f);
+    typed(f, 'X');
+    lines("fonted", "typed", f);
+    number_("insertion", "fonted", FldGetInsPtPosition(f));
+    FrmSetFocus(form, noFocus);
+    FldSetTextHandle(f, 0);
+    MemHandleFree(h);
+    FrmDeleteForm(form);
+}
+
 UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
 {
     FieldType *f;
@@ -280,6 +390,10 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     given(tenLines, f, true, 0);
     given(tenLines, f, false, 8);
     FrmDeleteForm(form);
+    undrawn(tenLines);
+    stored(tenLines, false);
+    stored(tenLines, true);
+    fonted(tenLines);
     probeEnd();
     return 0;
 }

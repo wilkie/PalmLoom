@@ -1,6 +1,6 @@
 {
   "case": "fieldscroll",
-  "caseHash": "sha256:2387ab4f1664750e9e4c1b960962ed4a9d303c8a744e5f4782af29fd939825f3",
+  "caseHash": "sha256:d41f7e427cb2405af2f7811176c9f1e250b342b88c49a8b9ae6969a78585a529",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -339,6 +339,106 @@
         },
         {
           "args": "given at 8",
+          "function": "insertion",
+          "result": "21"
+        },
+        {
+          "args": "undrawn given",
+          "function": "attributes",
+          "result": "41024"
+        },
+        {
+          "args": "undrawn drawn",
+          "function": "attributes",
+          "result": "57408"
+        },
+        {
+          "args": "undrawn focused",
+          "function": "attributes",
+          "result": "59456"
+        },
+        {
+          "args": "undrawn focused",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "undrawn typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "undrawn",
+          "function": "insertion",
+          "result": "21"
+        },
+        {
+          "args": "stored focused",
+          "function": "attributes",
+          "result": "59456"
+        },
+        {
+          "args": "stored focused",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "stored typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "stored",
+          "function": "insertion",
+          "result": "21"
+        },
+        {
+          "args": "stored shifting focused",
+          "function": "attributes",
+          "result": "59464"
+        },
+        {
+          "args": "stored shifting focused",
+          "function": "visible blank position up down values",
+          "result": "4 0 0 0 1 0 10 4"
+        },
+        {
+          "args": "stored shifting typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "stored shifting",
+          "function": "insertion",
+          "result": "21"
+        },
+        {
+          "args": "fonted font",
+          "function": "attributes",
+          "result": "41536"
+        },
+        {
+          "args": "fonted given",
+          "function": "attributes",
+          "result": "41024"
+        },
+        {
+          "args": "fonted drawn",
+          "function": "attributes",
+          "result": "57408"
+        },
+        {
+          "args": "fonted focused",
+          "function": "attributes",
+          "result": "59456"
+        },
+        {
+          "args": "fonted typed",
+          "function": "visible blank position up down values",
+          "result": "4 0 12 1 0 7 10 4"
+        },
+        {
+          "args": "fonted",
           "function": "insertion",
           "result": "21"
         }

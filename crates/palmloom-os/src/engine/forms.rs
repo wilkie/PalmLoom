@@ -65,6 +65,9 @@ const SCROLL_BAR: u8 = 13;
 // `ControlType`: its attributes, their bits, and its style.
 const CONTROL_TEXT: u32 = 10;
 const CONTROL_ATTR: u32 = 14;
+/// A field's attributes, and among them whether it is shown.
+const FIELD_ATTR: u32 = 10;
+const FIELD_VISIBLE: u16 = 0x4000;
 const CONTROL_STYLE: u32 = 16;
 const CONTROL_FONT: u32 = 17;
 const CONTROL_GROUP: u32 = 18;
@@ -272,6 +275,10 @@ impl Engine {
             self.place_text(self.byte(entry)?, at)?;
             if self.byte(entry)? == FIELD {
                 self.forget_field(at);
+                // Not shown until drawn [measured: case:fieldscroll#undrawn
+                // given].
+                let attr = self.read16(at + FIELD_ATTR)?;
+                self.write16(at + FIELD_ATTR, attr & !FIELD_VISIBLE)?;
             }
         }
         // No object has the focus [measured: case:fields#empty].

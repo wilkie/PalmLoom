@@ -85,6 +85,8 @@ pub(super) struct Fields {
     offsets: std::collections::BTreeMap<u32, u32>,
     /// The fields `FldSetTextHandle` has given text, not drawn since.
     handed: std::collections::BTreeSet<u32>,
+    /// Tables' own fields.
+    tables: std::collections::BTreeSet<u32>,
 }
 
 /// A change Undo would undo.
@@ -316,9 +318,12 @@ impl Engine {
         self.write32(field + TEXT, at)?;
         self.write16(field + LENGTH, length)?;
         self.write16(field + BLOCK, size)?;
-        // Shown, so drawn again as it is typed in [measured:
-        // case:dateedit#typed].
-        self.set_field_attr(field, VISIBLE, true)?;
+        // A table's field shown, so drawn again as it is typed in
+        // [measured: case:dateedit#typed]; a form's, not until drawn
+        // [measured: case:fieldscroll#undrawn given].
+        if self.fields.tables.contains(&field) {
+            self.set_field_attr(field, VISIBLE, true)?;
+        }
         self.set_selection(field, (length, length))?;
         self.fields.kept.insert(field, (length, 0));
         Ok(())
@@ -1078,6 +1083,8 @@ impl Engine {
     /// off, where it was [measured: case:fields#focus].
     pub(super) fn focus_field(&mut self, field: Option<u32>, before: Option<u32>) -> Answer {
         if let Some(before) = before {
+            let shown = self.insertion_shown(before)?;
+            self.set_field_attr(before, INS_PT_VISIBLE, shown)?;
             self.set_field_attr(before, HAS_FOCUS, false)?;
             self.fields.enabled = false;
             // Graffiti's shift goes with the focus [measured:
@@ -1243,18 +1250,24 @@ impl Engine {
     /// attrP)`. With the focus, `insPtVisible` is whether the insertion
     /// point's line is among those shown, however they came to be
     /// [measured: case:fieldscroll, scrolled, typed into and given text];
-    /// without, as it was, not measured.
+    /// without, as it was when the focus went [measured:
+    /// case:fieldscroll#given paged before].
     pub(super) fn fld_get_attributes(&mut self) -> Answer {
         let field = self.field_arg()?;
         let mut attr = self.field_attr(field)?;
         if attr & HAS_FOCUS != 0 {
-            let shape = self.shape(field)?;
-            let line = shape.line_of(usize::from(self.insertion(field)));
-            let top = self.top_line(field);
-            let shown = (top..top + shape.visible()).contains(&line);
+            let shown = self.insertion_shown(field)?;
             attr = if shown { attr | INS_PT_VISIBLE } else { attr & !INS_PT_VISIBLE };
         }
         self.write16(self.arg32(4)?, attr)
+    }
+
+    /// Whether a field's insertion point is on a line it shows.
+    fn insertion_shown(&mut self, field: u32) -> Result<bool, Stop> {
+        let shape = self.shape(field)?;
+        let line = shape.line_of(usize::from(self.insertion(field)));
+        let top = self.top_line(field);
+        Ok((top..top + shape.visible()).contains(&line))
     }
 
     /// `void FldSetAttributes(FieldType *fldP, const FieldAttrPtr
@@ -1538,6 +1551,7 @@ impl Engine {
         // As many characters as a table's text item holds,
         // `tableMaxTextItemSize`: the Date Book's typing takes them.
         self.write16(field + MAX_CHARS, 255)?;
+        self.fields.tables.insert(field);
         self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | DYNAMIC_SIZE)
     }
 
@@ -1598,6 +1612,9 @@ impl Engine {
         let (field, handle) = (self.field_arg()?, self.arg32(4)?);
         let (offset, size) = (self.arg16(8)?, self.arg16(10)?);
         self.release_field_text(field)?;
+        // The insertion point not where it is seen, until drawn or focused
+        // [measured: case:fieldscroll#fonted given].
+        self.set_field_attr(field, INS_PT_VISIBLE, false)?;
         if handle == 0 {
             return Ok(());
         }

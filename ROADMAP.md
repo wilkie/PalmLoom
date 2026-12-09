@@ -548,7 +548,12 @@ a key typed scrolls back to the insertion point. `FldSetTextHandle`
 clears the dirty attribute. Open: the To Do List's note, given its text
 by `FldSetText`, takes a key typed with its insertion point out of sight
 without scrolling to it, which no field the probe made does; not yet
-understood, and no probe of it committed. `prefsound` changes the
+understood, and no probe of it committed. Nor does it come of giving the
+text before the form is drawn, from a record, with `autoShift`, after
+`FldSetFont`, or in a field of the note's size: each of those scrolls on
+the device. They show that a form's field is not `visible` until drawn,
+that `FldSetFont` sets `insPtVisible` and `FldSetText` clears it, and that
+the attribute keeps what it was as the focus goes. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off
