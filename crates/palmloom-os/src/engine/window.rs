@@ -31,6 +31,17 @@ const FOCUSABLE: u16 = 0x1000;
 /// The pattern a program first finds: gray [measured: case:draw#window].
 pub(super) const GRAY: [u8; 8] = [0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55];
 
+/// Which way a gray line goes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Slope {
+    /// Along a row.
+    Row,
+    /// Along a column.
+    Column,
+    /// Neither.
+    Other,
+}
+
 /// What drawing does to each pixel it reaches.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Mode {
@@ -50,11 +61,17 @@ pub(super) enum Mode {
     Gray {
         from: (i32, i32),
     },
-    /// `WinDrawGrayLine`'s: black where the column and row add to an even
-    /// number, and white elsewhere, over what was there: the Date Book's
-    /// week view draws its hours' lines over its days', which are broken
-    /// where the gray is white [measured: case:dateviews#week].
-    GrayLine,
+    /// `WinDrawGrayLine`'s: black and white dots over what was there: the
+    /// Date Book's week view draws its hours' lines over its days', which
+    /// are broken where the gray is white [measured: case:dateviews#week].
+    /// A row's black on even columns and a column's on even rows, whatever
+    /// the other [measured: case:draw#gray, case:expensepage#launch, rows
+    /// 39 and 50]; a slope's where column and row add to an even number
+    /// [measured: case:draw#gray].
+    GrayLine {
+        /// Its slope: a row, a column, or neither.
+        slope: Slope,
+    },
 }
 
 /// A rectangle: left, top, and the first column and row past it.
@@ -493,7 +510,14 @@ impl Engine {
             Mode::Invert => Some(was ^ black),
             Mode::Fill => Some(if pattern { black } else { 0 }),
             Mode::Gray { from } => ((x - from.0 + y - from.1) % 2 == 0).then_some(black),
-            Mode::GrayLine => Some(if (x + y) % 2 == 0 { black } else { 0 }),
+            Mode::GrayLine { slope } => {
+                let even = match slope {
+                    Slope::Row => x % 2 == 0,
+                    Slope::Column => y % 2 == 0,
+                    Slope::Other => (x + y) % 2 == 0,
+                };
+                Some(if even { black } else { 0 })
+            }
         };
         match value {
             Some(value) => self.set_pixel(window, x, y, value),
@@ -562,6 +586,18 @@ impl Engine {
             self.coord(6)?,
         ];
         let pixels = line(self.drawn_in()?.clip, ends);
+        let mode = match mode {
+            Mode::GrayLine { .. } => Mode::GrayLine {
+                slope: if ends[1] == ends[3] {
+                    Slope::Row
+                } else if ends[0] == ends[2] {
+                    Slope::Column
+                } else {
+                    Slope::Other
+                },
+            },
+            mode => mode,
+        };
         self.plot_all(pixels, mode)
     }
 
@@ -569,7 +605,7 @@ impl Engine {
         self.win_line(Mode::Draw)
     }
     pub(super) fn win_draw_gray_line(&mut self) -> Answer {
-        self.win_line(Mode::GrayLine)
+        self.win_line(Mode::GrayLine { slope: Slope::Other })
     }
     pub(super) fn win_erase_line(&mut self) -> Answer {
         self.win_line(Mode::Erase)

@@ -553,7 +553,12 @@ text before the form is drawn, from a record, with `autoShift`, after
 `FldSetFont`, or in a field of the note's size: each of those scrolls on
 the device. They show that a form's field is not `visible` until drawn,
 that `FldSetFont` sets `insPtVisible` and `FldSetText` clears it, and that
-the attribute keeps what it was as the focus goes. `prefsound` changes the
+the attribute keeps what it was as the focus goes.
+`expensepage` pages Expense's list of twenty items with the scroll button,
+down to its end and back. Its amounts' gray lines, drawn by
+`WinDrawGrayLine` on odd rows, showed that a gray row has its dots on
+even columns and a gray column on even rows, whatever the other; only a
+slope keeps the dots where column and row add to an even number. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off
