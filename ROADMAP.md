@@ -535,7 +535,9 @@ past its end to the next memo and back. `FldScrollField` turned out to
 stop at the last full page, but for a single line, which goes on until
 the top line is the text's end (`fieldscroll`); `FldSetScrollPosition`
 stops there too, and draws the field again where `FldSetTextHandle`
-has given it text, the line the same. `prefsound` changes the
+has given it text, the line the same. `addrpage` and `todopage` page the
+Address Book's list and an address's view, and the To Do List, with the
+scroll button: they agreed as they were, their paging their own. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

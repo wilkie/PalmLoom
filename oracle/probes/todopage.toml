@@ -1,0 +1,3 @@
+about = "The scroll button in the To Do List: its list paged"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
