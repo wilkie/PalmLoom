@@ -523,10 +523,13 @@ eighteen bytes, and shows it so when launched again. The host now presses
 the hard buttons (`button`, `press N after D`, MS, in
 `oracle/host/record.lua`), and `buttonpress` presses the first: its key,
 `vchrHard1` with the command modifier, comes as it goes down and again
-as it is let go, every one but the first since the reset with
-auto-repeat's too; `SysHandleEvent` leaves it to the program whose
-button it is, and otherwise asks the program to stop, for each of the
-two. Where the system then goes is not measured. `prefsound` changes the
+as it is let go, the second with auto-repeat's too, and the first too
+where the button pressed last was this one; `SysHandleEvent` leaves it
+to the program whose button it is, and otherwise asks the program to
+stop, for each of the two. Where the system then goes is not measured.
+The scroll button's halves come likewise, `vchrPageUp` and
+`vchrPageDown`, left to the program. Buttons 2 to 4 cannot be measured
+so: in MAME each stops the machine in its debugger. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

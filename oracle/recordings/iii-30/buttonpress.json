@@ -1,6 +1,6 @@
 {
   "case": "buttonpress",
-  "caseHash": "sha256:1c3267281a1037cc5cd8413ed7d5213c931cd93a181537c77e3681adfcdb743e",
+  "caseHash": "sha256:49cc125de6415e03fb3d11613e0d646a6d9258906cf190b0de5dce5db4f9d781",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -210,6 +210,171 @@
         {
           "args": "handled",
           "function": "none",
+          "result": "0"
+        },
+        {
+          "args": "press up after 100",
+          "function": "button",
+          "result": "50"
+        },
+        {
+          "args": "event",
+          "function": "up",
+          "result": "4"
+        },
+        {
+          "args": "chr",
+          "function": "up",
+          "result": "11"
+        },
+        {
+          "args": "keyCode",
+          "function": "up",
+          "result": "0"
+        },
+        {
+          "args": "modifiers",
+          "function": "up",
+          "result": "8"
+        },
+        {
+          "args": "handled",
+          "function": "up",
+          "result": "0"
+        },
+        {
+          "args": "event",
+          "function": "up",
+          "result": "4"
+        },
+        {
+          "args": "chr",
+          "function": "up",
+          "result": "11"
+        },
+        {
+          "args": "keyCode",
+          "function": "up",
+          "result": "0"
+        },
+        {
+          "args": "modifiers",
+          "function": "up",
+          "result": "136"
+        },
+        {
+          "args": "handled",
+          "function": "up",
+          "result": "0"
+        },
+        {
+          "args": "press down after 100",
+          "function": "button",
+          "result": "50"
+        },
+        {
+          "args": "event",
+          "function": "down",
+          "result": "4"
+        },
+        {
+          "args": "chr",
+          "function": "down",
+          "result": "12"
+        },
+        {
+          "args": "keyCode",
+          "function": "down",
+          "result": "0"
+        },
+        {
+          "args": "modifiers",
+          "function": "down",
+          "result": "8"
+        },
+        {
+          "args": "handled",
+          "function": "down",
+          "result": "0"
+        },
+        {
+          "args": "event",
+          "function": "down",
+          "result": "4"
+        },
+        {
+          "args": "chr",
+          "function": "down",
+          "result": "12"
+        },
+        {
+          "args": "keyCode",
+          "function": "down",
+          "result": "0"
+        },
+        {
+          "args": "modifiers",
+          "function": "down",
+          "result": "136"
+        },
+        {
+          "args": "handled",
+          "function": "down",
+          "result": "0"
+        },
+        {
+          "args": "press up after 100",
+          "function": "button",
+          "result": "50"
+        },
+        {
+          "args": "event",
+          "function": "up again",
+          "result": "4"
+        },
+        {
+          "args": "chr",
+          "function": "up again",
+          "result": "11"
+        },
+        {
+          "args": "keyCode",
+          "function": "up again",
+          "result": "0"
+        },
+        {
+          "args": "modifiers",
+          "function": "up again",
+          "result": "8"
+        },
+        {
+          "args": "handled",
+          "function": "up again",
+          "result": "0"
+        },
+        {
+          "args": "event",
+          "function": "up again",
+          "result": "4"
+        },
+        {
+          "args": "chr",
+          "function": "up again",
+          "result": "11"
+        },
+        {
+          "args": "keyCode",
+          "function": "up again",
+          "result": "0"
+        },
+        {
+          "args": "modifiers",
+          "function": "up again",
+          "result": "136"
+        },
+        {
+          "args": "handled",
+          "function": "up again",
           "result": "0"
         }
       ]

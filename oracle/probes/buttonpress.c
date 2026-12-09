@@ -5,7 +5,9 @@
  * key code and modifiers -- and SysHandleEvent's answer. Pressed three
  * times: the button given to the probe itself; as the reset leaves it,
  * the Date Book's; given to a creator no program has. The button given
- * back to the Date Book after.
+ * back to the Date Book after. Then the scroll button's halves likewise:
+ * up, down, up again. (Buttons 2 to 4 are not pressed: in MAME each
+ * stops the machine in the debugger, "cjksbreak", on either ROM.)
  */
 
 #include "probe.h"
@@ -27,13 +29,12 @@ static UInt32 own(void)
     return creator;
 }
 
-static void press(const Char *label, UInt32 creator)
+static void press(const Char *label, const Char *ask)
 {
     EventType event;
     UInt16 waits;
 
-    PrefSetPreference(prefHard1CharAppCreator, creator);
-    probe("button", "press 1 after 100", "50");
+    probe("button", ask, "50");
     for (waits = 0; waits < 100; waits++) {
         EvtGetEvent(&event, 1);
         if (event.eType == nilEvent)
@@ -54,9 +55,15 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
         return 0;
     if (!probeOpen())
         return 0;
-    press("own", own());
-    press("date book", 'date');
-    press("none", 'zzzz');
+    PrefSetPreference(prefHard1CharAppCreator, own());
+    press("own", "press 1 after 100");
+    PrefSetPreference(prefHard1CharAppCreator, 'date');
+    press("date book", "press 1 after 100");
+    PrefSetPreference(prefHard1CharAppCreator, 'zzzz');
+    press("none", "press 1 after 100");
+    press("up", "press up after 100");
+    press("down", "press down after 100");
+    press("up again", "press up after 100");
     PrefSetPreference(prefHard1CharAppCreator, 'date');
     probeEnd();
     return 0;

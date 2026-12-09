@@ -48,7 +48,8 @@
 --
 -- A probe may ask for a hard button likewise: a record "button <TAB> press
 -- N after D <TAB> MS" has button N, 1 to 4 from the left (the machine's
--- PORTD "Button N"), held down D milliseconds later, and let go MS
+-- PORTD "Button N"), or "up" or "down", the scroll button's halves (its
+-- "Up" and "Down"), held down D milliseconds later, and let go MS
 -- milliseconds after that, at the end of the frame that passes them.
 --
 -- A probe may ask for keys likewise: a record "key <TAB> type TEXT after D
@@ -293,11 +294,13 @@ local function field(tag)
 end
 local pen = { x = field(":PENX"), y = field(":PENY"), down = field(":PENB") }
 
--- The hard buttons, 1 to 4, by their names in the machine's PORTD.
+-- The hard buttons, "1" to "4", "up" and "down", by their names in the
+-- machine's PORTD.
 local buttons = {}
 for name, found in pairs(machine.ioport.ports[":PORTD"].fields) do
   local number = name:match("^Button (%d)$")
-  if number then buttons[tonumber(number)] = found end
+  if number then buttons[number] = found end
+  if name == "Up" or name == "Down" then buttons[name:lower()] = found end
 end
 -- The button held, and when it is let go.
 local held_button = nil
@@ -423,10 +426,10 @@ keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mas
       assert(#points >= 2, "a stroke of fewer than two points")
       schedule({ at = now + tonumber(stroke_after) / 1000, stroke = points, duration = tonumber(stroke_ms) / 1000 })
     end
-    local button, button_after, button_ms = record:match("^button\tpress (%d) after (%d+)\t(%d+)$")
+    local button, button_after, button_ms = record:match("^button\tpress (%w+) after (%d+)\t(%d+)$")
     if button then
-      assert(buttons[tonumber(button)], "no such button")
-      schedule({ at = now + tonumber(button_after) / 1000, button = tonumber(button),
+      assert(buttons[button], "no such button")
+      schedule({ at = now + tonumber(button_after) / 1000, button = button,
         hold = tonumber(button_ms) / 1000 })
     end
     local text, typed_after = record:match("^key\ttype (.-) after (%d+)\t%d+$")
@@ -464,7 +467,7 @@ keep.frame = emu.register_frame_done(function()
   end
   if held_button and now >= held_button.release then
     buttons[held_button.number]:set_value(0)
-    log("button: %d up, at %.3fs", held_button.number, now)
+    log("button: %s up, at %.3fs", held_button.number, now)
     held_button = nil
   end
   if lift and now >= lift then
@@ -494,7 +497,7 @@ keep.frame = emu.register_frame_done(function()
       assert(not held_button, "a button asked for while another is held")
       buttons[step.button]:set_value(1)
       held_button = { number = step.button, release = now + step.hold }
-      log("button: %d down, at %.3fs", step.button, now)
+      log("button: %s down, at %.3fs", step.button, now)
     elseif step.inject then
       inject()
     elseif step.stroke then

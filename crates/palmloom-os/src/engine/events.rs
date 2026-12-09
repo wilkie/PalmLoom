@@ -82,14 +82,17 @@ pub(super) struct Events {
     pub(super) stroke: Option<(Vec<(i16, i16)>, u32)>,
     /// What Graffiti keeps between strokes.
     pub(super) graffiti: GraffitiInput,
-    /// Whether a hard button has been pressed since the reset.
-    pressed: bool,
+    /// The key of the hard button pressed last, if any has been.
+    last_button: Option<u16>,
 }
 
 /// The first hard button's key, `vchrHard1`, the others after it; the
-/// modifiers a hard button's key has, a command key's and auto-repeat's
-/// [measured: case:buttonpress].
+/// scroll button's halves', `vchrPageUp` and `vchrPageDown`; the modifiers
+/// a hard button's key has, a command key's and auto-repeat's [measured:
+/// case:buttonpress].
 pub(super) const HARD_KEYS: u16 = 0x0204;
+const PAGE_UP: u16 = 0x000B;
+const PAGE_DOWN: u16 = 0x000C;
 const COMMAND: u16 = 0x0008;
 const AUTO_REPEAT: u16 = 0x0080;
 
@@ -115,10 +118,10 @@ pub(super) enum Later {
         text: Vec<u8>,
         at: u32,
     },
-    /// A hard button the host presses: which, when it goes down and how
-    /// long it is held, in ticks.
+    /// A hard button the host presses: its key's character, when it goes
+    /// down and how long it is held, in ticks.
     Button {
-        number: u16,
+        character: u16,
         at: u32,
         held: u32,
     },
@@ -156,7 +159,7 @@ impl Default for Events {
             later: VecDeque::new(),
             stroke: None,
             graffiti: GraffitiInput::default(),
-            pressed: false,
+            last_button: None,
         }
     }
 }
@@ -660,9 +663,9 @@ impl Engine {
                 self.type_keys(&text);
             }
             Some(Later::Stroke { points, at, ms }) => self.stroke_now(points, at, ms),
-            Some(Later::Button { number, at, held }) => {
+            Some(Later::Button { character, at, held }) => {
                 self.events.ticks = self.events.ticks.max(at);
-                self.press_button(number, at, held);
+                self.press_button(character, at, held);
             }
             Some(Later::Key { key, at }) => {
                 self.events.ticks = self.events.ticks.max(at);
@@ -673,12 +676,12 @@ impl Engine {
     }
 
     /// A hard button pressed: its key, a command key, queued as it goes
-    /// down, and again as it is let go; each but the first since the reset
-    /// with the auto-repeat modifier too [measured: case:buttonpress].
-    fn press_button(&mut self, number: u16, at: u32, held: u32) {
-        let character = HARD_KEYS + number - 1;
-        let first = !std::mem::replace(&mut self.events.pressed, true);
-        let modifiers = if first { COMMAND } else { COMMAND | AUTO_REPEAT };
+    /// down, and again as it is let go with the auto-repeat modifier too;
+    /// as it goes down, with auto-repeat's too where the button pressed
+    /// last, a second before, was this one [measured: case:buttonpress].
+    fn press_button(&mut self, character: u16, at: u32, held: u32) {
+        let again = self.events.last_button.replace(character) == Some(character);
+        let modifiers = if again { COMMAND | AUTO_REPEAT } else { COMMAND };
         self.enqueue_key([character, 0, modifiers]);
         let key = [character, 0, COMMAND | AUTO_REPEAT];
         self.events.later.push_back(Later::Key { key, at: at + held });
@@ -706,8 +709,8 @@ impl Engine {
             match later {
                 Later::Keys { text, at } if at <= ticks => self.type_keys(&text),
                 Later::Key { key, at } if at <= ticks => self.enqueue_key(key),
-                Later::Button { number, at, held } if at <= ticks => {
-                    self.press_button(number, at, held);
+                Later::Button { character, at, held } if at <= ticks => {
+                    self.press_button(character, at, held);
                 }
                 Later::Stroke { at, .. } | Later::Tap { at, .. }
                     if at <= ticks && pen.is_none() && free =>
@@ -913,10 +916,17 @@ fn digitized(y: i32) -> i32 {
 }
 
 /// A hard button the host presses, asked for at a tick: `button`, `press
-/// N after D`, MS. The first, the Date Book's, is measured; the others are
-/// not, and are not pressed.
+/// N after D`, MS. The first, the Date Book's, and the scroll button's
+/// halves, `up` and `down`, are measured; the others are not, and are not
+/// pressed: in the reference's emulator each stops it in its debugger.
 fn button_request(args: &str, ms: u32, ticks: u32) -> Option<Later> {
-    let (number, after) = args.strip_prefix("press ")?.split_once(" after ")?;
+    let (button, after) = args.strip_prefix("press ")?.split_once(" after ")?;
     let after = after.parse::<u32>().ok()?;
-    (number == "1").then_some(Later::Button { number: 1, at: ticks + after / 10, held: ms / 10 })
+    let character = match button {
+        "1" => HARD_KEYS,
+        "up" => PAGE_UP,
+        "down" => PAGE_DOWN,
+        _ => return None,
+    };
+    Some(Later::Button { character, at: ticks + after / 10, held: ms / 10 })
 }
