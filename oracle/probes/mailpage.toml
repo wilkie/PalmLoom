@@ -1,0 +1,3 @@
+about = "The scroll button in Mail: its Inbox of twenty-one messages paged"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
