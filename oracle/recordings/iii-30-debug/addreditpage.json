@@ -1,0 +1,183 @@
+{
+  "case": "addreditpage",
+  "caseHash": "sha256:93e706682dbb7d3b4691f18041174a5c74b79caed41ea9f67a4dd1fbd40cce64",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "records",
+          "result": "22"
+        },
+        {
+          "args": "tap 40 23 after 2500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 59 152 after 3500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "edit",
+          "function": "picture",
+          "result": "4500",
+          "section": "launch"
+        },
+        {
+          "args": "press down after 5000",
+          "function": "button",
+          "result": "50",
+          "section": "launch"
+        },
+        {
+          "args": "down",
+          "function": "picture",
+          "result": "6000",
+          "section": "launch"
+        },
+        {
+          "args": "press down after 6500",
+          "function": "button",
+          "result": "50",
+          "section": "launch"
+        },
+        {
+          "args": "down2",
+          "function": "picture",
+          "result": "7500",
+          "section": "launch"
+        },
+        {
+          "args": "press up after 8000",
+          "function": "button",
+          "result": "50",
+          "section": "launch"
+        },
+        {
+          "args": "up",
+          "function": "picture",
+          "result": "9000",
+          "section": "launch"
+        },
+        {
+          "args": "type X after 9500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "typed",
+          "function": "picture",
+          "result": "10500",
+          "section": "launch"
+        },
+        {
+          "args": "press down after 11000",
+          "function": "button",
+          "result": "50",
+          "section": "launch"
+        },
+        {
+          "args": "type Y after 12000",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "typeddown",
+          "function": "picture",
+          "result": "13000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 13500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "edit",
+          "function": "drawn",
+          "result": "9C0FDC97 4598 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "down",
+          "function": "drawn",
+          "result": "DA9103C5 2868 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "down2",
+          "function": "drawn",
+          "result": "DA9103C5 2868 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "up",
+          "function": "drawn",
+          "result": "1C2C088F 4278 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "1C2C088F 4278 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "typeddown",
+          "function": "drawn",
+          "result": "DA9103C5 2868 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

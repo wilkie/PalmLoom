@@ -360,6 +360,7 @@ In the order that builds an engine:
 | `addrpage` | Twenty addresses added, a name alone each; the Address Book's list paged down, down, up with the scroll button; the first address's view down and up |
 | `todopage` | Twenty items added, priority 5, no due date; the To Do List paged down, down, up with the scroll button |
 | `datepage` | The Date Book's day view with the scroll button down and up; its week view down; its month view down |
+| `addreditpage` | The Address Book's edit view of the first address paged down, down, up with the scroll button; X typed; down, and Y typed |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -509,6 +510,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrpage` | Screens by hash. A press is two keys, each a page: the list to its last page; the view of the ROM's first address to its note's end and back |
 | `todopage` | Screens by hash. A press is two keys, each a page: the list to its last page, and back to its top |
 | `datepage` | Screens by hash. A press is two keys, each a step: January 1st to the 3rd and back; week 1 to week 3; January to March |
+| `addreditpage` | Screens by hash. The view's second page and back, the last name's label shown as the focus's before; after paging no field has the focus: X and Y show nowhere |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

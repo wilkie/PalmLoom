@@ -539,7 +539,9 @@ has given it text, the line the same. `addrpage` and `todopage` page the
 Address Book's list and an address's view, and the To Do List, with the
 scroll button: they agreed as they were, their paging their own; so did
 `datepage`, the Date Book's day, week and month views, each press two
-days, weeks or months, a step for each of its keys. `prefsound` changes the
+days, weeks or months, a step for each of its keys. `addreditpage` pages
+the Address Book's edit view, its last name's field with the focus: the
+page turns, and the focus goes, keys typed after it going nowhere. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off
