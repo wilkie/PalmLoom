@@ -1,0 +1,8 @@
+// The form the fieldscroll probe works in: a field of four lines.
+
+FORM ID 1300 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Scrolling"
+    FIELD ID 1302 AT (10 40 100 44) UNDERLINED MAXCHARS 400 EDITABLE MULTIPLELINES
+END

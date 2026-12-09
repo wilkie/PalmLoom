@@ -529,7 +529,13 @@ to the program whose button it is, and otherwise asks the program to
 stop, for each of the two. Where the system then goes is not measured.
 The scroll button's halves come likewise, `vchrPageUp` and
 `vchrPageDown`, left to the program. Buttons 2 to 4 cannot be measured
-so: in MAME each stops the machine in its debugger. `prefsound` changes the
+so: in MAME each stops the machine in its debugger. `memopage` pages
+Memo Pad with the scroll button: its list, and a memo of thirty lines,
+past its end to the next memo and back. `FldScrollField` turned out to
+stop at the last full page, but for a single line, which goes on until
+the top line is the text's end (`fieldscroll`); `FldSetScrollPosition`
+stops there too, and draws the field again where `FldSetTextHandle`
+has given it text, the line the same. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

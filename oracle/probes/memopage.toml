@@ -1,0 +1,3 @@
+about = "The scroll button in Memo Pad: its list paged, and a long memo, past its end to the next and back"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

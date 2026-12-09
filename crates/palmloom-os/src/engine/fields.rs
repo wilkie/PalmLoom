@@ -81,6 +81,8 @@ pub(super) struct Fields {
     /// start: a table's field editing a record's text, after the record's
     /// other fields.
     offsets: std::collections::BTreeMap<u32, u32>,
+    /// The fields `FldSetTextHandle` has given text, not drawn since.
+    handed: std::collections::BTreeSet<u32>,
 }
 
 /// A change Undo would undo.
@@ -473,6 +475,7 @@ impl Engine {
     /// program's password verified, a field twenty high of one line of
     /// eleven over its label].
     fn draw_field_erasing(&mut self, field: u32, whole: bool) -> Answer {
+        self.fields.handed.remove(&field);
         let attr = self.field_attr(field)?;
         if attr & USABLE == 0 {
             return Ok(());
@@ -975,7 +978,14 @@ impl Engine {
         let field = self.field_arg()?;
         let shape = self.shape(field)?;
         let top = self.top_line(field);
-        self.cpu.registers.d[0] = shape.starts.get(top).copied().unwrap_or(0) as u32;
+        // Scrolled past the last line, the text's end [measured:
+        // case:fieldscroll].
+        let position = match shape.starts.get(top) {
+            Some(&start) => start,
+            None if top > 0 => shape.text.len(),
+            None => 0,
+        };
+        self.cpu.registers.d[0] = position as u32;
         Ok(())
     }
 
@@ -1003,7 +1013,9 @@ impl Engine {
         // One more where the top line follows a linefeed; where it
         // follows a line wrapped, its own [measured: case:scrollvalues,
         // and case:fields#lines].
-        let top = self.top_line(field);
+        // Scrolled past the last line, the last line's [measured:
+        // case:fieldscroll].
+        let top = self.top_line(field).min(shape.starts.len().saturating_sub(1));
         let start = shape.starts.get(top).copied().unwrap_or(0);
         let after_linefeed = start > 0 && shape.text.get(start - 1) == Some(&b'\n');
         self.write16(self.arg32(4)?, (top + usize::from(after_linefeed)) as u16)?;
@@ -1012,15 +1024,25 @@ impl Engine {
     }
 
     /// `void FldScrollField(FieldType *fldP, UInt16 linesToScroll,
-    /// WinDirectionType direction)`: past the last line too, leaving lines
-    /// blank [measured: case:fields#lines]; drawn again.
+    /// WinDirectionType direction)`: drawn again. Down a line, it goes
+    /// while the top line has text, past the last full page too, leaving
+    /// lines blank [measured: case:fields#lines, case:fieldscroll]; down
+    /// more, no further than the last full page, and never up from past
+    /// it [measured: case:fieldscroll].
     pub(super) fn fld_scroll_field(&mut self) -> Answer {
         let field = self.field_arg()?;
         let lines = self.arg16(4)?;
         let down = self.byte(self.cpu.registers.sp() + 6)? != 0;
         let (at, top) = self.kept(field);
         let top = if down {
-            top.saturating_add(lines)
+            let shape = self.shape(field)?;
+            let (total, visible) = (shape.starts.len(), shape.visible());
+            if lines == 1 {
+                if usize::from(top) < total { top + 1 } else { top }
+            } else {
+                let last_page = total.saturating_sub(visible) as u16;
+                top.max(top.saturating_add(lines).min(last_page))
+            }
         } else {
             top.saturating_sub(lines)
         };
@@ -1261,17 +1283,29 @@ impl Engine {
         }
         self.set_selection(field, (length, length))?;
         self.fields.kept.insert(field, (length, 0));
+        self.fields.handed.insert(field);
         Ok(())
     }
 
     /// `void FldSetScrollPosition(FieldType *fldP, UInt16 pos)`: the line
-    /// the offset is on made the first shown, drawn again where it shows.
+    /// the offset is on made the first shown, but past the last full page;
+    /// drawn again where it shows.
     pub(super) fn fld_set_scroll_position(&mut self) -> Answer {
         let (field, position) = (self.field_arg()?, self.arg16(4)?);
         let shape = self.shape(field)?;
-        let line = shape.line_of(usize::from(position).min(shape.text.len()));
+        // No further than the last full page [measured:
+        // case:memopage#memoup, Memo Pad's previous memo shown from its
+        // end; case:fieldscroll].
+        let last_page = shape.starts.len().saturating_sub(shape.visible());
+        let line = shape.line_of(usize::from(position).min(shape.text.len())).min(last_page);
         let at = self.insertion(field);
-        if line != self.top_line(field) {
+        // Drawn again where the line changes, or where `FldSetTextHandle`
+        // has given it text since it was drawn, the line the same
+        // [measured: case:memopage#memodown2, its trace: Memo Pad's next
+        // memo drawn by it alone]. Else not [measured: case:maildetails,
+        // case:mailreply].
+        let handed = self.fields.handed.remove(&field);
+        if line != self.top_line(field) || handed {
             self.fields.kept.insert(field, (at, line as u16));
             self.redraw_field(field)?;
         }

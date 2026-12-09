@@ -1,0 +1,3 @@
+about = "FldScrollField down near the end of the text: lines of linefeeds, and a text that wraps"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
