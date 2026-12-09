@@ -51,6 +51,12 @@ const VOLUMES: [u16; 3] = [64; 3];
 /// volume of nought, else on, nought [measured: case:prefset].
 const VOLUME_CHOICES: [u8; 3] = [30, 31, 32];
 
+/// The hard buttons' applications' creators, choices 20 to 26 -- the
+/// four buttons, the calculator's, the cradle's and the launcher's --
+/// which are not of the eighteen bytes: changed, read back so [measured:
+/// case:prefset].
+const CREATOR_CHOICES: std::ops::RangeInclusive<u8> = 20..=26;
+
 /// The seconds before the device turns itself off, after the reset: the
 /// two minutes Auto-off shows [measured: case:prefset].
 const AUTO_OFF_SECONDS: u16 = 120;
@@ -249,12 +255,16 @@ impl Engine {
     /// it shows; case:prefformats#launch, the Formats panel its time
     /// format]. Auto-off, the week's first day or a format changed is
     /// read back so, and is its byte of the system's preferences
-    /// [measured: case:prefset]; a volume, read back so. Any other
-    /// changed is not measured.
+    /// [measured: case:prefset]; a volume or a hard button's application,
+    /// read back so. Any other changed is not measured.
     pub(super) fn pref_set_preference(&mut self) -> Answer {
         let choice = self.byte(self.cpu.registers.sp())?;
         let value = self.arg32(2)?;
         if self.choice(choice) == Some(value) {
+            return Ok(());
+        }
+        if CREATOR_CHOICES.contains(&choice) {
+            self.prefs.choices.insert(choice, value);
             return Ok(());
         }
         if let Some(index) = VOLUME_CHOICES.iter().position(|&volume| volume == choice) {

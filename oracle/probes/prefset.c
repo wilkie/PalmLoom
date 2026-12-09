@@ -14,7 +14,9 @@
  * set back to 64. Then each volume set to 0, the levels (the system's,
  * the game's and the alarm's sound levels, choices 8 to 10) read, and
  * the system's preferences' bytes; each
- * set back to 64, the levels read again.
+ * set back to 64, the levels read again. Then the hard buttons'
+ * applications, choices 20 to 26, each set to 'sync' and read back, the
+ * system preferences' bytes after, each set back.
  */
 
 #include "probe.h"
@@ -126,6 +128,25 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     PrefSetPreference(prefGameSoundVolume, 64);
     PrefSetPreference(prefAlarmSoundVolume, 64);
     levels("loud");
+    {
+        UInt16 c;
+        UInt32 was[7];
+        Char which[4];
+
+        for (c = 20; c <= 26; c++) {
+            was[c - 20] = PrefGetPreference((SystemPreferencesChoice)c);
+            PrefSetPreference((SystemPreferencesChoice)c, 'sync');
+            probeNumber(which, c);
+            number("creator", which, (Int32)PrefGetPreference((SystemPreferencesChoice)c));
+        }
+        bytes("creators");
+        for (c = 20; c <= 26; c++)
+            PrefSetPreference((SystemPreferencesChoice)c, was[c - 20]);
+        for (c = 20; c <= 26; c++) {
+            probeNumber(which, c);
+            number("creator back", which, (Int32)PrefGetPreference((SystemPreferencesChoice)c));
+        }
+    }
     probeEnd();
     return 0;
 }

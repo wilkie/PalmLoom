@@ -1,0 +1,3 @@
+about = "Buttons panel: the Date Book button given to HotSync, the panel launched again, the choices after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

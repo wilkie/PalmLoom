@@ -1,3 +1,3 @@
-about = "PrefSetPreference: Auto-off, the week's first day, the formats and the volumes changed, read back; SysSetAutoOffTime; SndSetDefaultVolume"
+about = "PrefSetPreference: Auto-off, the week's first day, the formats, the volumes and the hard buttons' applications changed, read back; SysSetAutoOffTime; SndSetDefaultVolume"
 configurations = ["iii-30", "iii-30-debug"]
 timeout = 300

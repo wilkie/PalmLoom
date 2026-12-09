@@ -1,6 +1,6 @@
 {
   "case": "prefset",
-  "caseHash": "sha256:f5bc9575e5e520cb29c1651e015d20e986e459851c0bcc75a79c5d2c7d14f016",
+  "caseHash": "sha256:209a767fd97c9707856b0d0b7e9cffc52c9ccc3bf7f01cde0bc4a3ef5147f355",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -256,6 +256,81 @@
           "args": "loud",
           "function": "alarm level",
           "result": "0"
+        },
+        {
+          "args": "20",
+          "function": "creator",
+          "result": "1937337955"
+        },
+        {
+          "args": "21",
+          "function": "creator",
+          "result": "1937337955"
+        },
+        {
+          "args": "22",
+          "function": "creator",
+          "result": "1937337955"
+        },
+        {
+          "args": "23",
+          "function": "creator",
+          "result": "1937337955"
+        },
+        {
+          "args": "24",
+          "function": "creator",
+          "result": "1937337955"
+        },
+        {
+          "args": "25",
+          "function": "creator",
+          "result": "1937337955"
+        },
+        {
+          "args": "26",
+          "function": "creator",
+          "result": "1937337955"
+        },
+        {
+          "args": "creators",
+          "function": "preferences",
+          "result": "000417000700010002000000000000000000"
+        },
+        {
+          "args": "20",
+          "function": "creator back",
+          "result": "1684108389"
+        },
+        {
+          "args": "21",
+          "function": "creator back",
+          "result": "1633969266"
+        },
+        {
+          "args": "22",
+          "function": "creator back",
+          "result": "1953457263"
+        },
+        {
+          "args": "23",
+          "function": "creator back",
+          "result": "1835363695"
+        },
+        {
+          "args": "24",
+          "function": "creator back",
+          "result": "1667329123"
+        },
+        {
+          "args": "25",
+          "function": "creator back",
+          "result": "1937337955"
+        },
+        {
+          "args": "26",
+          "function": "creator back",
+          "result": "1819173736"
         }
       ]
     }

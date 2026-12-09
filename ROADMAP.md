@@ -516,7 +516,11 @@ preferences, D/M/Y setting the long date format too. `SelectDay` and
 `prefmonday` measures the calendar with weeks beginning on Monday, its
 columns and taps moved, and `prefhours` the time dialog in 24 hours, its
 hours as they are with no P at noon; other formats are refused, not
-measured. `prefsound` changes the
+measured. `prefbuttonset` gives the Date Book's button to HotSync: the
+panel keeps it as `PrefSetPreference` of the button's choice, which
+`prefset` measures for each of the choices 20 to 26, none of them of the
+eighteen bytes, and shows it so when launched again. Pressing the button
+waits for the host to press one. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off
