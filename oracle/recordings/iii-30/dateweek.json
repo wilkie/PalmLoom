@@ -1,0 +1,214 @@
+{
+  "case": "dateweek",
+  "caseHash": "sha256:3ae058d1ffc60c0885e12a9a0cb6a1dcf5a99cacf23100a9036842a42da385be",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Date Book",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "creator",
+          "result": "1684108389",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "tap 40 58 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "type Meet after 3000",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "day",
+          "function": "picture",
+          "result": "5000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 16 152 after 5200",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "week",
+          "function": "picture",
+          "result": "6500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 105 62 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tapped",
+          "function": "picture",
+          "result": "7300",
+          "section": "launch"
+        },
+        {
+          "args": "tap 80 30 after 7500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "later",
+          "function": "picture",
+          "result": "8500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "day",
+          "function": "drawn",
+          "result": "5222BE9E 3358 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "week",
+          "function": "drawn",
+          "result": "96B159C6 3612 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "tapped",
+          "function": "drawn",
+          "result": "B145AF30 2998 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "later",
+          "function": "drawn",
+          "result": "96B159C6 3612 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "creator",
+          "result": "1684108389",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "attributes",
+          "result": "8",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "records",
+          "result": "2",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "bytes",
+          "result": "FFFFFFFFBC2104--4C756E636800",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "bytes",
+          "result": "0A000B00BC2104--4D65657400",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -362,7 +362,11 @@ system's resources as well as the program's, and WinDrawGrayLine
 drawing white between its dots, over the lines already there.
 
 `datenav` taps the month's next arrow, a day in it, the week view and
-its next arrow; it agreed from the first.
+its next arrow; it agreed from the first. So did `dateweek`: a timed
+event a block in the week, tapped for its times and text in a box, the
+box tapped away. The day view's insertion point there blinks slowly and
+unevenly, on for a hundred ticks and more; the day is pictured when it
+is off.
 
 `dategoto` opens the Date Book's Go To, the System's `SelectDay`, from
 the week and day views: its months, its year's arrow, days tapped, This

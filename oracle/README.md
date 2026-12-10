@@ -399,6 +399,7 @@ In the order that builds an engine:
 | `freememory` | FldFreeMemory of a field whose text is a part of a chunk: whether the chunk is freed |
 | `punctuation4` | Graffiti's punctuation: loops, waves, a cross and mirrored strokes after the punctuation shift, and what each makes |
 | `dateviews` | The Date Book's week and month views, drawn |
+| `dateweek` | The week view with an untimed and a 10:00 event: the block tapped, then its box |
 | `datenav` | The Date Book's month and week views' arrows, and a day tapped in the month |
 | `dategoto` | The Date Book's Go To: SelectDay's dialog, its months, its year's arrow, its days and its buttons |
 | `datemenus` | The Date Book's menus: a pull-down's title tapped, Purge and About |
@@ -567,6 +568,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `punctuation3` | After the shift, in the letters' half: a `[` `(`, a `]` `?`, a zigzag begun left `{`, up-right then left `>`, down-right then left `)`, up-left then right `<`, an hourglass `*`, an S `$`, an a with a tail the grave accent; a `<` and a `>` are the parentheses of case:punctuation2, and a hump the caret. Right, then up and down, and a triangle, make no key. Down, up and down on one line, left out, is an apostrophe, the same directions apart a number sign (case:punctuation2) |
 | `punctuation4` | After the shift, in the letters' half: a loop round to the left from the top right `{`, round to the right from the top left `&`, a wave begun up `"`, begun down `-`, down then up-left and right (a cross) `&`, a mirrored Z `$`, a mirrored S `=`, up then down-right a tab; an ampersand's shape and up-right, left and down nothing, the shift gone after them |
 | `freememory` | `FldFreeMemory` frees the text's chunk wherever in it `FldSetText` put the text, at its start or inside, filling it or not; the field after has no handle and no text. Whether it was freed is told by a new chunk of the same size getting the same handle |
+| `dateweek` | Screens by hash. The timed event's block in Thursday's column; tapped, a box at the top with the date, times and text, gone when tapped. DatebookDB after |
 | `dateviews` | The week view and the month view, by hash. WinDrawGrayLine writes white between its black dots: the week's gray hour lines break its days' lines where they cross. The month view gets a string of the system's with DmGetResource |
 | `datenav` | The month, the next month, the day view of a day tapped in it, its week, and the next week, by hash |
 | `dategoto` | Screens by hash. The days: the weekdays' initials bold, each day 20 wide and each week 10 high, numbers right-aligned, today between marks, the week or day chosen inverted with round corners, only in its own month. A day tapped is counted from the first of the month the date chosen is in, not the one shown; one before the first is the month before's last; choosing a week keeps the weekday chosen before. The later year's arrow, held 600 ms, changes nothing. After it, the Date Book's `FrmCopyLabel` on its form drawn only draws, and a push button set as it was draws nothing |
