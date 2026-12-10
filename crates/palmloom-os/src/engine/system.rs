@@ -112,7 +112,12 @@ impl Engine {
                 // running asked to stop [measured: case:launcher, the
                 // Launcher stopped]. Where the system goes next is not
                 // measured: the probe stays.
-                let launch = (key == LAUNCH || key == CALCULATOR) && modifiers & COMMAND != 0;
+                // The Applications' key is the Launcher's own while it
+                // runs: it shows the next category [measured:
+                // case:launcherprefs#next].
+                let launcher = key == LAUNCH && self.header.creator.0 == *b"lnch";
+                let launch =
+                    (key == LAUNCH || key == CALCULATOR) && modifiers & COMMAND != 0 && !launcher;
                 if launch {
                     self.enqueue_form_event(APP_STOP, 0)?;
                 }

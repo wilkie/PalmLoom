@@ -1,0 +1,3 @@
+about = "The Launcher: its categories, its Preferences, and its programs listed"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

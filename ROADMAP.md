@@ -580,7 +580,14 @@ own order, their sizes by `DmDatabaseSize`, the card's and the heaps'
 sizes; `dbsize` the sizes of databases in RAM, each record twenty bytes
 more than its contents. The dialog's free memory is the reference's
 storage heap's, which PalmLoom's does not hold the same of, so the dialog
-waits. `prefsound` changes the
+waits. `launcherprefs` goes on through the Launcher's categories, its
+Preferences and its list view, all of which agree with two changes: the
+Applications button is the Launcher's own key while it runs, its next
+category, and `CategoryCreateList` makes its list as tall as its items
+when asked to. The emulator's battery does not read steadily: 3.27 volts
+and full on a probe left alone some ten seconds in, less after taps. Its
+gauge drawn again then is not what PalmLoom draws, so the probe's taps
+come close together. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

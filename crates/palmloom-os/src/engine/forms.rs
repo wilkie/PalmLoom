@@ -1806,11 +1806,19 @@ impl Engine {
                 Err(_) => return fault(format!("CategoryCreateList's editing string {id}")),
             },
         };
-        if self.byte(sp + 20)? != 0 {
-            return fault("CategoryCreateList resizing its list: not measured");
-        }
+        let resize = self.byte(sp + 20)? != 0;
         let items = self.category_items(reference, all, uneditable, uneditables, editing)?;
         let chunk = self.category_chunk(&items)?;
+        if resize {
+            // As tall as its items, seven of them [measured:
+            // case:launcherprefs#categories, the Launcher's]. More than
+            // fit on the screen, not measured.
+            let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+            if items.len() as i32 * line > 160 {
+                return fault("CategoryCreateList resizing its list past the screen: not measured");
+            }
+            self.write16(list + 8, (items.len() as i32 * line) as u16)?;
+        }
         self.write32(list + 12, chunk)?;
         self.write16(list + 16, items.len() as u16)?;
         // The current category's item selected; not among them, as All
