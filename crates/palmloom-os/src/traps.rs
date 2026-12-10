@@ -67,8 +67,11 @@ const fn kept_trap(selector: u16, name: &'static str, argument_bytes: u16) -> Ke
 /// selector. Held to the survey of the real ROM's trap table
 /// (`tests/conformance.rs`), so that none is kept that the reference lacks.
 pub const KEPT: &[Kept] = &[
+    kept_trap(0xA004, "MemCardInfo", 30),
     kept_trap(0xA007, "MemNumHeaps", 2),
+    kept_trap(0xA009, "MemHeapID", 4),
     kept_trap(0xA00C, "MemHeapSize", 2),
+    kept_trap(0xA00D, "MemHeapFlags", 2),
     kept_trap(0xA012, "MemChunkFree", 4),
     kept_trap(0xA013, "MemPtrNew", 4),
     kept_trap(0xA014, "MemPtrRecoverHandle", 4),
@@ -81,6 +84,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA021, "MemHandleLock", 4),
     kept_trap(0xA022, "MemHandleUnlock", 4),
     kept_trap(0xA023, "MemLocalIDToGlobal", 6),
+    kept_trap(0xA024, "MemLocalIDKind", 4),
     kept_trap(0xA026, "MemMove", 12),
     kept_trap(0xA027, "MemSet", 10),
     kept_trap(0xA02B, "MemHandleFree", 4),
@@ -94,9 +98,12 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA03E, "MemHeapDynamic", 2),
     kept_trap(0xA041, "DmCreateDatabase", 16),
     kept_trap(0xA042, "DmDeleteDatabase", 6),
+    kept_trap(0xA043, "DmNumDatabases", 2),
+    kept_trap(0xA044, "DmGetDatabase", 4),
     kept_trap(0xA045, "DmFindDatabase", 6),
     kept_trap(0xA046, "DmDatabaseInfo", 50),
     kept_trap(0xA047, "DmSetDatabaseInfo", 50),
+    kept_trap(0xA048, "DmDatabaseSize", 18),
     kept_trap(0xA049, "DmOpenDatabase", 8),
     kept_trap(0xA04A, "DmCloseDatabase", 4),
     kept_trap(0xA04C, "DmOpenDatabaseInfo", 24),

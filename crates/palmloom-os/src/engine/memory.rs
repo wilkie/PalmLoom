@@ -22,6 +22,9 @@ const HEAP_SIZE: u32 = 93_056;
 /// is and its size are not measured.
 const STORAGE: u32 = 0x0010_0000;
 const STORAGE_SIZE: u32 = 0x0008_0000;
+/// The reference's storage heap's size, as `MemHeapSize` answers
+/// [measured: case:dbdirectory].
+const REFERENCE_STORAGE_SIZE: u32 = 1_998_578;
 /// The handles' pointers, at a heap's start: four bytes each
 /// [measured: case:memory#handle apart, the handles].
 const HANDLES: u32 = 256;
@@ -379,8 +382,13 @@ impl Engine {
 
     /// `UInt32 MemHandleSize(MemHandle h)`.
     pub(super) fn mem_handle_size(&mut self) -> Answer {
-        self.cpu.registers.d[0] = self.handle(self.arg32(0)?, "MemHandleSize")?.1.size;
+        self.cpu.registers.d[0] = self.handle_size(self.arg32(0)?)?;
         Ok(())
+    }
+
+    /// The size a handle's chunk was asked for.
+    pub(super) fn handle_size(&self, handle: u32) -> Result<u32, Stop> {
+        Ok(self.handle(handle, "MemHandleSize")?.1.size)
     }
 
     /// `UInt16 MemHandleLockCount(MemHandle h)`.
@@ -472,12 +480,59 @@ impl Engine {
         Ok(())
     }
 
-    /// `UInt32 MemHeapSize(UInt16 heapID)`.
+    /// `UInt32 MemHeapSize(UInt16 heapID)`: the dynamic heap's; the
+    /// storage heap's as the reference's is, though PalmLoom's holds less;
+    /// the ROM's, as its header says [measured: case:dbdirectory].
     pub(super) fn mem_heap_size(&mut self) -> Answer {
-        match self.arg16(0)? {
-            0 => self.cpu.registers.d[0] = HEAP_SIZE,
-            heap => return fault(format!("MemHeapSize of heap {heap}: not measured")),
+        self.cpu.registers.d[0] = match self.arg16(0)? {
+            0 => HEAP_SIZE,
+            1 => REFERENCE_STORAGE_SIZE,
+            2 => self.rom_sizes.1,
+            heap => return fault(format!("MemHeapSize of heap {heap}: no such heap")),
+        };
+        Ok(())
+    }
+
+    /// `UInt16 MemHeapID(UInt16 cardNo, UInt16 heapIndex)`: the index's
+    /// own, of the three [measured: case:dbdirectory].
+    pub(super) fn mem_heap_id_of(&mut self) -> Answer {
+        match (self.arg16(0)?, self.arg16(2)?) {
+            (0, index @ 0..=2) => self.cpu.registers.d[0] = u32::from(index),
+            (card, index) => {
+                return fault(format!("MemHeapID of card {card}'s heap {index}: not measured"));
+            }
         }
+        Ok(())
+    }
+
+    /// `UInt16 MemHeapFlags(UInt16 heapID)`: the ROM's heap's read-only,
+    /// the others' not [measured: case:dbdirectory]. The other flags are
+    /// not measured: PalmLoom answers none.
+    pub(super) fn mem_heap_flags(&mut self) -> Answer {
+        self.cpu.registers.d[0] = match self.arg16(0)? {
+            0 | 1 => 0,
+            2 => 1,
+            heap => return fault(format!("MemHeapFlags of heap {heap}: no such heap")),
+        };
+        Ok(())
+    }
+
+    /// `Err MemCardInfo(UInt16 cardNo, Char *cardNameP, Char *manufNameP,
+    /// UInt16 *versionP, UInt32 *crDateP, UInt32 *romSizeP, UInt32
+    /// *ramSizeP, UInt32 *freeBytesP)`: the ROM's size and the RAM's, two
+    /// megabytes [measured: case:dbdirectory]. The rest is not measured.
+    pub(super) fn mem_card_info(&mut self) -> Answer {
+        if self.arg16(0)? != 0 {
+            return fault("MemCardInfo of a card not the first: there is one card");
+        }
+        for (at, what) in [(2, "name"), (6, "manufacturer"), (10, "version"), (14, "date"), (26, "free bytes")] {
+            if self.arg32(at)? != 0 {
+                return fault(format!("MemCardInfo's {what}: not measured"));
+            }
+        }
+        self.out32(self.arg32(18)?, self.rom_sizes.0)?;
+        self.out32(self.arg32(22)?, super::RAM as u32)?;
+        self.cpu.registers.d[0] = 0;
         Ok(())
     }
 

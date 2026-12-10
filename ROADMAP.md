@@ -574,7 +574,13 @@ what the emulator's battery reads once it is first read, 125 ticks or so
 into a probe: `battery` measures both. A program waiting in `EvtGetEvent`
 with a timeout now has the taps asked for and the pen's lifting when
 they come, and the Calculator's button stops the program running as
-Applications' does. `prefsound` changes the
+Applications' does. The Launcher's Info dialog walks the database
+directory: `dbdirectory` measures it, the ROM's databases first in its
+own order, their sizes by `DmDatabaseSize`, the card's and the heaps'
+sizes; `dbsize` the sizes of databases in RAM, each record twenty bytes
+more than its contents. The dialog's free memory is the reference's
+storage heap's, which PalmLoom's does not hold the same of, so the dialog
+waits. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

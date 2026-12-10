@@ -1,0 +1,3 @@
+about = "DmDatabaseSize of databases in RAM: records, an app info, the probe's own"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

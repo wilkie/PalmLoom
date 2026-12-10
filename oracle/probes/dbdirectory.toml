@@ -1,0 +1,3 @@
+about = "The database directory and the memory card, as the Launcher's Info dialog reads them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

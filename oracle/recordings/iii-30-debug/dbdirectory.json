@@ -1,0 +1,1254 @@
+{
+  "case": "dbdirectory",
+  "caseHash": "sha256:64f33618de25da5ebb23e430898e873c744ce151d7f740512f15c390b5d3cf38",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "name",
+          "result": "System"
+        },
+        {
+          "args": "System",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "System",
+          "function": "type",
+          "result": "rsrc"
+        },
+        {
+          "args": "System",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "System",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "System",
+          "function": "records",
+          "result": "125"
+        },
+        {
+          "args": "System",
+          "function": "total bytes",
+          "result": "416069"
+        },
+        {
+          "args": "System",
+          "function": "data bytes",
+          "result": "413739"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "AMX"
+        },
+        {
+          "args": "AMX",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "AMX",
+          "function": "type",
+          "result": "krnl"
+        },
+        {
+          "args": "AMX",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "AMX",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "AMX",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "AMX",
+          "function": "total bytes",
+          "result": "20499"
+        },
+        {
+          "args": "AMX",
+          "function": "data bytes",
+          "result": "20347"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "UIAppShell"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "type",
+          "result": "uish"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "total bytes",
+          "result": "1443"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "data bytes",
+          "result": "1291"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "PADHTAL Library"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "type",
+          "result": "htal"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "creator",
+          "result": "hpad"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "total bytes",
+          "result": "7772"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "data bytes",
+          "result": "7674"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "IrDA Library"
+        },
+        {
+          "args": "IrDA Library",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "IrDA Library",
+          "function": "type",
+          "result": "exgl"
+        },
+        {
+          "args": "IrDA Library",
+          "function": "creator",
+          "result": "irda"
+        },
+        {
+          "args": "IrDA Library",
+          "function": "version",
+          "result": "3"
+        },
+        {
+          "args": "IrDA Library",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "IrDA Library",
+          "function": "total bytes",
+          "result": "40856"
+        },
+        {
+          "args": "IrDA Library",
+          "function": "data bytes",
+          "result": "40740"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Net Library"
+        },
+        {
+          "args": "Net Library",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Net Library",
+          "function": "type",
+          "result": "libr"
+        },
+        {
+          "args": "Net Library",
+          "function": "creator",
+          "result": "netl"
+        },
+        {
+          "args": "Net Library",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Net Library",
+          "function": "records",
+          "result": "6"
+        },
+        {
+          "args": "Net Library",
+          "function": "total bytes",
+          "result": "90966"
+        },
+        {
+          "args": "Net Library",
+          "function": "data bytes",
+          "result": "90778"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "PPP NetIF"
+        },
+        {
+          "args": "PPP NetIF",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "PPP NetIF",
+          "function": "type",
+          "result": "neti"
+        },
+        {
+          "args": "PPP NetIF",
+          "function": "creator",
+          "result": "ppp_"
+        },
+        {
+          "args": "PPP NetIF",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "PPP NetIF",
+          "function": "records",
+          "result": "8"
+        },
+        {
+          "args": "PPP NetIF",
+          "function": "total bytes",
+          "result": "31570"
+        },
+        {
+          "args": "PPP NetIF",
+          "function": "data bytes",
+          "result": "31346"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "SLIP NetIF"
+        },
+        {
+          "args": "SLIP NetIF",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "SLIP NetIF",
+          "function": "type",
+          "result": "neti"
+        },
+        {
+          "args": "SLIP NetIF",
+          "function": "creator",
+          "result": "slip"
+        },
+        {
+          "args": "SLIP NetIF",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "SLIP NetIF",
+          "function": "records",
+          "result": "8"
+        },
+        {
+          "args": "SLIP NetIF",
+          "function": "total bytes",
+          "result": "16604"
+        },
+        {
+          "args": "SLIP NetIF",
+          "function": "data bytes",
+          "result": "16380"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Loopback NetIF"
+        },
+        {
+          "args": "Loopback NetIF",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Loopback NetIF",
+          "function": "type",
+          "result": "neti"
+        },
+        {
+          "args": "Loopback NetIF",
+          "function": "creator",
+          "result": "loop"
+        },
+        {
+          "args": "Loopback NetIF",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Loopback NetIF",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "Loopback NetIF",
+          "function": "total bytes",
+          "result": "1954"
+        },
+        {
+          "args": "Loopback NetIF",
+          "function": "data bytes",
+          "result": "1856"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "MS-CHAP Support"
+        },
+        {
+          "args": "MS-CHAP Support",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "MS-CHAP Support",
+          "function": "type",
+          "result": "extn"
+        },
+        {
+          "args": "MS-CHAP Support",
+          "function": "creator",
+          "result": "palm"
+        },
+        {
+          "args": "MS-CHAP Support",
+          "function": "version",
+          "result": "2"
+        },
+        {
+          "args": "MS-CHAP Support",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "MS-CHAP Support",
+          "function": "total bytes",
+          "result": "4342"
+        },
+        {
+          "args": "MS-CHAP Support",
+          "function": "data bytes",
+          "result": "4226"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Network"
+        },
+        {
+          "args": "Network",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Network",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "Network",
+          "function": "creator",
+          "result": "netw"
+        },
+        {
+          "args": "Network",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Network",
+          "function": "records",
+          "result": "41"
+        },
+        {
+          "args": "Network",
+          "function": "total bytes",
+          "result": "40656"
+        },
+        {
+          "args": "Network",
+          "function": "data bytes",
+          "result": "39838"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Address Book"
+        },
+        {
+          "args": "Address Book",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Address Book",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Address Book",
+          "function": "creator",
+          "result": "addr"
+        },
+        {
+          "args": "Address Book",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Address Book",
+          "function": "records",
+          "result": "34"
+        },
+        {
+          "args": "Address Book",
+          "function": "total bytes",
+          "result": "60559"
+        },
+        {
+          "args": "Address Book",
+          "function": "data bytes",
+          "result": "59867"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Calculator"
+        },
+        {
+          "args": "Calculator",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Calculator",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Calculator",
+          "function": "creator",
+          "result": "calc"
+        },
+        {
+          "args": "Calculator",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Calculator",
+          "function": "records",
+          "result": "42"
+        },
+        {
+          "args": "Calculator",
+          "function": "total bytes",
+          "result": "14599"
+        },
+        {
+          "args": "Calculator",
+          "function": "data bytes",
+          "result": "13763"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Date Book"
+        },
+        {
+          "args": "Date Book",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Date Book",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Date Book",
+          "function": "creator",
+          "result": "date"
+        },
+        {
+          "args": "Date Book",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Date Book",
+          "function": "records",
+          "result": "73"
+        },
+        {
+          "args": "Date Book",
+          "function": "total bytes",
+          "result": "106906"
+        },
+        {
+          "args": "Date Book",
+          "function": "data bytes",
+          "result": "105512"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Launcher"
+        },
+        {
+          "args": "Launcher",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Launcher",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Launcher",
+          "function": "creator",
+          "result": "lnch"
+        },
+        {
+          "args": "Launcher",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Launcher",
+          "function": "records",
+          "result": "52"
+        },
+        {
+          "args": "Launcher",
+          "function": "total bytes",
+          "result": "38681"
+        },
+        {
+          "args": "Launcher",
+          "function": "data bytes",
+          "result": "37665"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "creator",
+          "result": "memo"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "records",
+          "result": "29"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "total bytes",
+          "result": "24331"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "data bytes",
+          "result": "23729"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Preferences"
+        },
+        {
+          "args": "Preferences",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Preferences",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Preferences",
+          "function": "creator",
+          "result": "pref"
+        },
+        {
+          "args": "Preferences",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Preferences",
+          "function": "records",
+          "result": "8"
+        },
+        {
+          "args": "Preferences",
+          "function": "total bytes",
+          "result": "1403"
+        },
+        {
+          "args": "Preferences",
+          "function": "data bytes",
+          "result": "1179"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Security"
+        },
+        {
+          "args": "Security",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Security",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Security",
+          "function": "creator",
+          "result": "secr"
+        },
+        {
+          "args": "Security",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Security",
+          "function": "records",
+          "result": "28"
+        },
+        {
+          "args": "Security",
+          "function": "total bytes",
+          "result": "8474"
+        },
+        {
+          "args": "Security",
+          "function": "data bytes",
+          "result": "7890"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "HotSync"
+        },
+        {
+          "args": "HotSync",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "HotSync",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "HotSync",
+          "function": "creator",
+          "result": "sync"
+        },
+        {
+          "args": "HotSync",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "HotSync",
+          "function": "records",
+          "result": "89"
+        },
+        {
+          "args": "HotSync",
+          "function": "total bytes",
+          "result": "40230"
+        },
+        {
+          "args": "HotSync",
+          "function": "data bytes",
+          "result": "38548"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "To Do List"
+        },
+        {
+          "args": "To Do List",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "To Do List",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "To Do List",
+          "function": "creator",
+          "result": "todo"
+        },
+        {
+          "args": "To Do List",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "To Do List",
+          "function": "records",
+          "result": "25"
+        },
+        {
+          "args": "To Do List",
+          "function": "total bytes",
+          "result": "33676"
+        },
+        {
+          "args": "To Do List",
+          "function": "data bytes",
+          "result": "33146"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Digitizer"
+        },
+        {
+          "args": "Digitizer",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Digitizer",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "Digitizer",
+          "function": "creator",
+          "result": "digi"
+        },
+        {
+          "args": "Digitizer",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Digitizer",
+          "function": "records",
+          "result": "10"
+        },
+        {
+          "args": "Digitizer",
+          "function": "total bytes",
+          "result": "1984"
+        },
+        {
+          "args": "Digitizer",
+          "function": "data bytes",
+          "result": "1724"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "General"
+        },
+        {
+          "args": "General",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "General",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "General",
+          "function": "creator",
+          "result": "gnrl"
+        },
+        {
+          "args": "General",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "General",
+          "function": "records",
+          "result": "23"
+        },
+        {
+          "args": "General",
+          "function": "total bytes",
+          "result": "9177"
+        },
+        {
+          "args": "General",
+          "function": "data bytes",
+          "result": "8683"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Formats"
+        },
+        {
+          "args": "Formats",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Formats",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "Formats",
+          "function": "creator",
+          "result": "frmt"
+        },
+        {
+          "args": "Formats",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Formats",
+          "function": "records",
+          "result": "7"
+        },
+        {
+          "args": "Formats",
+          "function": "total bytes",
+          "result": "4866"
+        },
+        {
+          "args": "Formats",
+          "function": "data bytes",
+          "result": "4660"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "ShortCuts"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "creator",
+          "result": "shct"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "records",
+          "result": "19"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "total bytes",
+          "result": "6637"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "data bytes",
+          "result": "6215"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Owner"
+        },
+        {
+          "args": "Owner",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Owner",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "Owner",
+          "function": "creator",
+          "result": "ownr"
+        },
+        {
+          "args": "Owner",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Owner",
+          "function": "records",
+          "result": "13"
+        },
+        {
+          "args": "Owner",
+          "function": "total bytes",
+          "result": "4225"
+        },
+        {
+          "args": "Owner",
+          "function": "data bytes",
+          "result": "3911"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Buttons"
+        },
+        {
+          "args": "Buttons",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Buttons",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "Buttons",
+          "function": "creator",
+          "result": "bttn"
+        },
+        {
+          "args": "Buttons",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Buttons",
+          "function": "records",
+          "result": "18"
+        },
+        {
+          "args": "Buttons",
+          "function": "total bytes",
+          "result": "7509"
+        },
+        {
+          "args": "Buttons",
+          "function": "data bytes",
+          "result": "7105"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Modem"
+        },
+        {
+          "args": "Modem",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Modem",
+          "function": "type",
+          "result": "panl"
+        },
+        {
+          "args": "Modem",
+          "function": "creator",
+          "result": "modm"
+        },
+        {
+          "args": "Modem",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Modem",
+          "function": "records",
+          "result": "13"
+        },
+        {
+          "args": "Modem",
+          "function": "total bytes",
+          "result": "8542"
+        },
+        {
+          "args": "Modem",
+          "function": "data bytes",
+          "result": "8228"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Mail"
+        },
+        {
+          "args": "Mail",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Mail",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Mail",
+          "function": "creator",
+          "result": "mail"
+        },
+        {
+          "args": "Mail",
+          "function": "version",
+          "result": "2"
+        },
+        {
+          "args": "Mail",
+          "function": "records",
+          "result": "74"
+        },
+        {
+          "args": "Mail",
+          "function": "total bytes",
+          "result": "60413"
+        },
+        {
+          "args": "Mail",
+          "function": "data bytes",
+          "result": "59001"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Expense"
+        },
+        {
+          "args": "Expense",
+          "function": "attributes",
+          "result": "3"
+        },
+        {
+          "args": "Expense",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "Expense",
+          "function": "creator",
+          "result": "exps"
+        },
+        {
+          "args": "Expense",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "Expense",
+          "function": "records",
+          "result": "46"
+        },
+        {
+          "args": "Expense",
+          "function": "total bytes",
+          "result": "42494"
+        },
+        {
+          "args": "Expense",
+          "function": "data bytes",
+          "result": "41586"
+        },
+        {
+          "args": "",
+          "function": "ROM databases",
+          "result": "29"
+        },
+        {
+          "args": "",
+          "function": "first not the ROM's",
+          "result": "29"
+        },
+        {
+          "args": "",
+          "function": "MemCardInfo",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "card rom size",
+          "result": "1150972"
+        },
+        {
+          "args": "",
+          "function": "card ram size",
+          "result": "2097152"
+        },
+        {
+          "args": "",
+          "function": "heaps",
+          "result": "3"
+        },
+        {
+          "args": "0",
+          "function": "heap is ROM",
+          "result": "0"
+        },
+        {
+          "args": "0",
+          "function": "heap size",
+          "result": "93056"
+        },
+        {
+          "args": "1",
+          "function": "heap is ROM",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "heap size",
+          "result": "1998578"
+        },
+        {
+          "args": "2",
+          "function": "heap is ROM",
+          "result": "1"
+        },
+        {
+          "args": "2",
+          "function": "heap size",
+          "result": "1150446"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

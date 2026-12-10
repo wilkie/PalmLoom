@@ -60,6 +60,22 @@ pub fn databases_in(rom: &[u8]) -> Option<Vec<RomDatabase>> {
         .collect()
 }
 
+/// The card header's `checksumBytes`.
+const CHECKSUM_BYTES: usize = 108;
+/// The storage header's `heapListOffset`.
+const HEAP_LIST: usize = STORAGE + 0x30;
+
+/// The ROM's size as `MemCardInfo` answers it, four bytes fewer than the
+/// card header's `checksumBytes`, and its heap's, as its header says
+/// [measured: case:dbdirectory, both ROMs].
+pub fn sizes_in(rom: &[u8]) -> Option<(u32, u32)> {
+    let base = long(rom, BIG_ROM_OFFSET)? as usize;
+    let list = long(rom, HEAP_LIST)? as usize;
+    let heap = long(rom, list.checked_sub(base)? + 2)? as usize;
+    let heap_size = long(rom, heap.checked_sub(base)? + 2)?;
+    Some((long(rom, CHECKSUM_BYTES)?.checked_sub(4)?, heap_size))
+}
+
 /// A chunk's bytes, by its local ID: its size from its header, less the
 /// header and what the size was rounded up by.
 fn chunk(rom: &[u8], start: usize) -> Option<&[u8]> {
@@ -241,6 +257,94 @@ impl Engine {
         self.write16(count_at, found.len() as u16)?;
         self.write32(handle_at, handle)?;
         self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+
+    /// `UInt16 DmNumDatabases(UInt16 cardNo)`: the ROM's, then those in
+    /// RAM, the probe among them.
+    pub(super) fn dm_num_databases(&mut self) -> Answer {
+        self.card_zero("DmNumDatabases")?;
+        self.cpu.registers.d[0] = self.directory().len() as u32;
+        Ok(())
+    }
+
+    /// `LocalID DmGetDatabase(UInt16 cardNo, UInt16 index)`: the ROM's
+    /// first, in its directory's order [measured: case:dbdirectory]; then
+    /// those in RAM, in an order not measured, the probe's last.
+    pub(super) fn dm_get_database(&mut self) -> Answer {
+        self.card_zero("DmGetDatabase")?;
+        let index = usize::from(self.arg16(2)?);
+        let Some(&id) = self.directory().get(index) else {
+            return fault(format!("DmGetDatabase of {index}, past the last: not measured"));
+        };
+        self.cpu.registers.d[0] = id;
+        Ok(())
+    }
+
+    /// Every database's local ID, as `DmGetDatabase` gives them.
+    fn directory(&self) -> Vec<u32> {
+        let rom = self.rom_databases.iter().map(|database| database.id);
+        rom.chain(self.dm.made_ids()).chain([super::launched::SELF]).collect()
+    }
+
+    fn card_zero(&mut self, trap: &str) -> Answer {
+        match self.arg16(0)? {
+            0 => Ok(()),
+            card => fault(format!("{trap} on card {card}: there is one card")),
+        }
+    }
+
+    /// `Err DmDatabaseSize(UInt16 cardNo, LocalID dbID, UInt32
+    /// *numRecordsP, UInt32 *totalBytesP, UInt32 *dataBytesP)`: its
+    /// entries; the bytes of their contents, the app info's not counted;
+    /// and those with its header's and each entry's. A ROM's database's
+    /// header is 80 bytes and each resource 18, its entry and its chunk's
+    /// header [measured: case:dbdirectory, every one]; in RAM the header
+    /// is 84, a record 20 and a resource 22 [measured: case:dbsize, the
+    /// probe's own among them].
+    pub(super) fn dm_database_size(&mut self) -> Answer {
+        self.card_zero("DmDatabaseSize")?;
+        let id = self.arg32(2)?;
+        let (count, data, total) = if let Some(database) = self.rom_database(id) {
+            let Ok(parsed) = palmloom_pdb::Database::parse(&database.file) else {
+                return fault("a ROM's database that does not read");
+            };
+            let palmloom_pdb::Entries::Resources(resources) = &parsed.entries else {
+                return fault("DmDatabaseSize of a ROM's database of records: not measured");
+            };
+            let count = resources.len() as u32;
+            let data: u32 = resources.iter().map(|resource| resource.data.len() as u32).sum();
+            (count, data, data + 80 + 18 * count)
+        } else if id == super::launched::SELF {
+            let count = self.own.1.len() as u32;
+            let data: u32 = self.own.1.iter().map(|(.., bytes)| bytes.len() as u32).sum();
+            (count, data, data + 84 + 22 * count)
+        } else {
+            let sizes = self.made_record_sizes(id)?;
+            let count = sizes.len() as u32;
+            let data: u32 = sizes.iter().sum();
+            (count, data, data + 84 + 20 * count)
+        };
+        self.out32(self.arg32(6)?, count)?;
+        self.out32(self.arg32(10)?, total)?;
+        self.out32(self.arg32(14)?, data)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `LocalIDKind MemLocalIDKind(LocalID local)` of a database: a
+    /// pointer's for the ROM's, a handle's for those in RAM [measured:
+    /// case:dbdirectory].
+    pub(super) fn mem_local_id_kind(&mut self) -> Answer {
+        let local = self.arg32(0)?;
+        let kind = if self.rom_database(local).is_some() {
+            0
+        } else if self.directory().contains(&local) {
+            1
+        } else {
+            return fault(format!("MemLocalIDKind of {local:08x}, not a database's: not measured"));
+        };
+        self.cpu.registers.d[0] = kind;
         Ok(())
     }
 

@@ -1,0 +1,214 @@
+{
+  "case": "dbsize",
+  "caseHash": "sha256:b506390683d7a622e28ece8f64baffd9c7412646550a1f7cac2498de49c1f6cb",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "records, empty",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "records, empty",
+          "function": "records",
+          "result": "0"
+        },
+        {
+          "args": "records, empty",
+          "function": "total bytes",
+          "result": "84"
+        },
+        {
+          "args": "records, empty",
+          "function": "data bytes",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "1",
+          "function": "total bytes",
+          "result": "105"
+        },
+        {
+          "args": "1",
+          "function": "data bytes",
+          "result": "1"
+        },
+        {
+          "args": "2",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "2",
+          "function": "total bytes",
+          "result": "127"
+        },
+        {
+          "args": "2",
+          "function": "data bytes",
+          "result": "3"
+        },
+        {
+          "args": "3",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "records",
+          "result": "3"
+        },
+        {
+          "args": "3",
+          "function": "total bytes",
+          "result": "150"
+        },
+        {
+          "args": "3",
+          "function": "data bytes",
+          "result": "6"
+        },
+        {
+          "args": "4",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "4",
+          "function": "total bytes",
+          "result": "174"
+        },
+        {
+          "args": "4",
+          "function": "data bytes",
+          "result": "10"
+        },
+        {
+          "args": "10",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "records",
+          "result": "5"
+        },
+        {
+          "args": "10",
+          "function": "total bytes",
+          "result": "204"
+        },
+        {
+          "args": "10",
+          "function": "data bytes",
+          "result": "20"
+        },
+        {
+          "args": "app info",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "app info",
+          "function": "records",
+          "result": "5"
+        },
+        {
+          "args": "app info",
+          "function": "total bytes",
+          "result": "204"
+        },
+        {
+          "args": "app info",
+          "function": "data bytes",
+          "result": "20"
+        },
+        {
+          "args": "third removed",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "third removed",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "third removed",
+          "function": "total bytes",
+          "result": "181"
+        },
+        {
+          "args": "third removed",
+          "function": "data bytes",
+          "result": "17"
+        },
+        {
+          "args": "own",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "own",
+          "function": "records",
+          "result": "5"
+        },
+        {
+          "args": "own",
+          "function": "total bytes",
+          "result": "2212"
+        },
+        {
+          "args": "own",
+          "function": "data bytes",
+          "result": "2018"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

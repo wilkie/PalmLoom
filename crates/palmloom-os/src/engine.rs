@@ -138,6 +138,8 @@ pub struct Engine {
     running: Option<u32>,
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
+    /// The ROM's size and its heap's, from a person's ROM.
+    rom_sizes: (u32, u32),
     prefs: prefs::Prefs,
     /// Where the character attributes are, once asked for.
     char_attributes: Option<u32>,
@@ -231,6 +233,7 @@ impl Engine {
             resources,
             launch: (0, 0, LAUNCH_FLAGS),
             rom_databases: Vec::new(),
+            rom_sizes: (0, 0),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
             char_caseless: None,
@@ -453,7 +456,10 @@ impl Engine {
         }
         match selector {
             0xA007 => self.mem_num_heaps(),
+            0xA004 => self.mem_card_info(),
+            0xA009 => self.mem_heap_id_of(),
             0xA00C => self.mem_heap_size(),
+            0xA00D => self.mem_heap_flags(),
             0xA012 => self.mem_chunk_free(),
             0xA013 => self.mem_ptr_new(),
             0xA014 => self.mem_ptr_recover_handle(),
@@ -464,6 +470,7 @@ impl Engine {
             0xA01F => self.mem_handle_lock_count(),
             0xA021 => self.mem_handle_lock(),
             0xA022 => self.mem_handle_unlock(),
+            0xA024 => self.mem_local_id_kind(),
             0xA026 => self.mem_move(),
             0xA027 => self.mem_set(),
             0xA02B => self.mem_handle_free(),
@@ -477,6 +484,9 @@ impl Engine {
             0xA2D7 => self.mem_cmp(),
             0xA041 => self.dm_create_database(),
             0xA042 => self.dm_delete_database(),
+            0xA043 => self.dm_num_databases(),
+            0xA044 => self.dm_get_database(),
+            0xA048 => self.dm_database_size(),
             0xA045 => self.dm_find_database(),
             0xA046 => self.dm_database_info(),
             0xA049 => self.dm_open_database(),

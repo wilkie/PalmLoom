@@ -650,6 +650,30 @@ impl Engine {
 
 /// A handle's local ID: odd, as a handle's is on the reference; here the
 /// handle itself and one. Only an app info's is given.
+impl DataManager {
+    /// The databases made, in the order they were.
+    pub(super) fn made_ids(&self) -> impl Iterator<Item = u32> + '_ {
+        self.databases.iter().map(|database| database.id)
+    }
+}
+
+impl Engine {
+    /// The sizes of a made database's records, for `DmDatabaseSize`.
+    pub(super) fn made_record_sizes(&self, id: u32) -> Result<Vec<u32>, Stop> {
+        let Some(database) = self.dm.databases.iter().find(|database| database.id == id) else {
+            return fault(format!("DmDatabaseSize of {id:08x}: no such database"));
+        };
+        let mut sizes = Vec::new();
+        for record in &database.records {
+            let Some(handle) = record.handle else {
+                return fault("DmDatabaseSize with a record deleted: not measured");
+            };
+            sizes.push(self.handle_size(handle)?);
+        }
+        Ok(sizes)
+    }
+}
+
 fn local_id(handle: u32) -> u32 {
     handle | 1
 }
