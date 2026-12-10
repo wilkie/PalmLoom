@@ -144,6 +144,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA08F, "SysAppStartup", 12),
     kept_trap(0xA090, "SysAppExit", 12),
     kept_trap(0xA093, "SysGetTrapAddress", 2),
+    kept_trap(0xA0A7, "SysUIAppSwitch", 12),
     kept_trap(0xA0A9, "SysHandleEvent", 4),
     kept_trap(0xA0AB, "SysQSort", 16),
     kept_trap(0xA0AC, "SysCurAppDatabase", 8),

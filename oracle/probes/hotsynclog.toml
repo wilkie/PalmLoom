@@ -1,0 +1,3 @@
+about = "HotSync's Log and its Phone Setup"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

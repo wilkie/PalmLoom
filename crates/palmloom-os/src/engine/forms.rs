@@ -2627,7 +2627,9 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
-            if super::system::on_applications(x, y) {
+            // The Calculator's button as well [measured: case:hotsyncabout,
+            // HotSync's About ended so].
+            if super::system::on_applications(x, y) || super::system::on_calculator(x, y) {
                 self.take_pen_up();
                 self.enqueue_app_stop()?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);

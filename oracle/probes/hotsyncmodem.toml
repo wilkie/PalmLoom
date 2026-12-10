@@ -1,0 +1,3 @@
+about = "HotSync's Modem Setup, which switches to the Modem panel"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

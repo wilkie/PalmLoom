@@ -608,7 +608,12 @@ synced; it moves its objects with `FrmSetObjectPosition` and shows
 it does not make one not. A chunk of no bytes is nil (`memzero`), as
 for the empty filter table. `SysCreateDataBaseList` not looked up, of
 HotSync's one transport, agrees; of the eight panels it gives an order
-not yet understood. `prefsound` changes the
+not yet understood. `hotsyncmodem`, `hotsyncabout` and `hotsynclog` go
+through the rest of HotSync: Modem Setup switches to the Modem panel
+with `SysUIAppSwitch`, which asks HotSync to stop; the Calculator's
+button ends a modal dialog as Applications' does; the Log and Phone
+Setup agree as they stand, the latter pictured when the reference's
+insertion point blinks off. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

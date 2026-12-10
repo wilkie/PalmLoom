@@ -1,0 +1,3 @@
+about = "HotSync's About, ended by the Calculator's button"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

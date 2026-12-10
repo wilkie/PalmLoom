@@ -41,6 +41,13 @@ pub(super) fn on_applications(x: i16, y: i16) -> bool {
     (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
 
+/// Whether a point on the display is on the silkscreen's Calculator
+/// button.
+pub(super) fn on_calculator(x: i16, y: i16) -> bool {
+    let ([left, top, width, height], _) = BUTTONS[2];
+    (left..left + width).contains(&x) && (top..top + height).contains(&y)
+}
+
 impl Engine {
     /// An `appStopEvent` queued, as the Applications button's key makes
     /// one.
@@ -447,6 +454,23 @@ impl Engine {
             (Semaphore::Delete, false) => self.semaphores[at].0 = 0,
             _ => return fault(format!("{what:?} of a resource semaphore reserved {reserved}: not measured")),
         }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+}
+
+impl Engine {
+    /// `Err SysUIAppSwitch(UInt16 cardNo, LocalID dbID, UInt16 cmd, MemPtr
+    /// cmdPBP)`: the program running asked to stop, and no error
+    /// [measured: case:hotsyncmodem, HotSync's Modem Setup switching to the
+    /// Modem panel, HotSync stopped]. The program switched to is not run:
+    /// where the system goes next is not measured, the probe stays.
+    pub(super) fn sys_ui_app_switch(&mut self) -> Answer {
+        let card = self.arg16(0)?;
+        if card != 0 {
+            return fault(format!("SysUIAppSwitch on card {card}: there is one card"));
+        }
+        self.enqueue_app_stop()?;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
