@@ -404,3 +404,50 @@ impl Engine {
         (0..count).map(|index| self.byte(at + index)).collect()
     }
 }
+
+/// What is done with a resource semaphore.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Semaphore {
+    Delete,
+    Reserve,
+    Release,
+}
+
+/// Where PalmLoom's resource semaphores' IDs begin: the reference's are
+/// the kernel's, not nought, and not recorded.
+const FIRST_SEMAPHORE: u32 = 0x0000_5E00;
+
+impl Engine {
+    /// `Err SysResSemaphoreCreate(UInt32 *smIDP, UInt32 *tagP)`: a new ID,
+    /// not nought, each its own, and no error; a tag or none, the tag left
+    /// as it was [measured: case:semaphore].
+    pub(super) fn sys_res_semaphore_create(&mut self) -> Answer {
+        let id_at = self.arg32(0)?;
+        let id = FIRST_SEMAPHORE + self.semaphores.len() as u32 * 2;
+        self.semaphores.push((id, false));
+        self.write32(id_at, id)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `SysResSemaphoreDelete`, `SysResSemaphoreReserve` and
+    /// `SysResSemaphoreRelease` of a semaphore made: no error each
+    /// [measured: case:semaphore, one reserved, released and deleted].
+    /// Reserved twice, released or deleted while not, or reserved while
+    /// deleted, not measured.
+    pub(super) fn sys_res_semaphore(&mut self, what: Semaphore) -> Answer {
+        let id = self.arg32(0)?;
+        let Some(at) = self.semaphores.iter().position(|(made, _)| *made == id && id != 0) else {
+            return fault(format!("a resource semaphore of {id:08x}, not made: not measured"));
+        };
+        let reserved = self.semaphores[at].1;
+        match (what, reserved) {
+            (Semaphore::Reserve, false) => self.semaphores[at].1 = true,
+            (Semaphore::Release, true) => self.semaphores[at].1 = false,
+            (Semaphore::Delete, false) => self.semaphores[at].0 = 0,
+            _ => return fault(format!("{what:?} of a resource semaphore reserved {reserved}: not measured")),
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+}

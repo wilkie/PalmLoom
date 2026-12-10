@@ -151,19 +151,17 @@ impl Engine {
     /// nought, named by its `tAIN` 1000 where it has one -- Calc, Prefs,
     /// Applications -- and in the order `StrCompare` gives the names, the
     /// probe running among them [measured: case:dblist#named]. Not looked
-    /// up they come in the directory's order, not measured; nor are none.
+    /// up, of one, as HotSync's of 'htal' [measured: case:dblist#htal];
+    /// of more, their order is not measured; nor are none.
     pub(super) fn sys_create_data_base_list(&mut self) -> Answer {
         let (kind, creator) = (self.arg32(0)?.to_be_bytes(), self.arg32(4)?);
         let (count_at, handle_at) = (self.arg32(8)?, self.arg32(12)?);
         let lookup = self.byte(self.cpu.registers.sp() + 16)? != 0;
-        if !lookup {
-            return fault("SysCreateDataBaseList, its names not looked up: not measured");
-        }
         if self.made_of_kind(u32::from_be_bytes(kind)) {
             return fault("SysCreateDataBaseList with a database made among them: not measured");
         }
         let creator = (creator != 0).then_some(creator.to_be_bytes());
-        let mut found = self.listed_databases(kind, creator, true)?;
+        let mut found = self.listed_databases(kind, creator, lookup)?;
         let own = self.own_header();
         if own.kind.0 == kind && creator.is_none_or(|creator| own.creator.0 == creator) {
             let name = own.name.clone();
@@ -180,6 +178,11 @@ impl Engine {
         });
         if found.is_empty() {
             return fault("SysCreateDataBaseList finding none: not measured");
+        }
+        if !lookup && found.len() > 1 {
+            // Of 'panl', eight, not in the directory's order nor their
+            // names' nor their headers': not understood.
+            return fault("SysCreateDataBaseList, not looked up, of more than one: not measured");
         }
         self.list_databases(&found, count_at, handle_at)
     }

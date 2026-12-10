@@ -1,0 +1,3 @@
+about = "HotSync: its screen, its Options menu, its Conduit Setup"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

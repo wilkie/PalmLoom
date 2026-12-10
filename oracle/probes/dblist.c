@@ -3,7 +3,8 @@
  * names looked up: what it answers, the count, the size of the handle it
  * makes, and each entry as SysDBListItemType says: its name, creator,
  * type and version, whether it has an ID, its card, and whether it has an
- * icon. The handle is freed after.
+ * icon. The handle is freed after. Then one not looked up, of 'htal',
+ * HotSync's transport libraries, as HotSync makes it.
  */
 
 #include "probe.h"
@@ -53,6 +54,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     if (!probeOpen())
         return 0;
     list("named", 'appl', true);
+    list("htal", 'htal', false);
     probeEnd();
     return 0;
 }

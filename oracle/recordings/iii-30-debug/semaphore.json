@@ -1,0 +1,99 @@
+{
+  "case": "semaphore",
+  "caseHash": "sha256:f6dec5ddc53a8ba68bfa456dbc8eb656947dc5180388e8ca230a6637ede1a54f",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "one",
+          "function": "SysResSemaphoreCreate",
+          "result": "0"
+        },
+        {
+          "args": "one",
+          "function": "made",
+          "result": "1"
+        },
+        {
+          "args": "two",
+          "function": "SysResSemaphoreCreate",
+          "result": "0"
+        },
+        {
+          "args": "two",
+          "function": "made",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "the same",
+          "result": "0"
+        },
+        {
+          "args": "one",
+          "function": "SysResSemaphoreReserve",
+          "result": "0"
+        },
+        {
+          "args": "one",
+          "function": "SysResSemaphoreRelease",
+          "result": "0"
+        },
+        {
+          "args": "one",
+          "function": "SysResSemaphoreDelete",
+          "result": "0"
+        },
+        {
+          "args": "two",
+          "function": "SysResSemaphoreDelete",
+          "result": "0"
+        },
+        {
+          "args": "tagged",
+          "function": "SysResSemaphoreCreate",
+          "result": "0"
+        },
+        {
+          "args": "tagged",
+          "function": "made",
+          "result": "1"
+        },
+        {
+          "args": "tagged",
+          "function": "tag",
+          "result": "1"
+        },
+        {
+          "args": "tagged",
+          "function": "SysResSemaphoreDelete",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

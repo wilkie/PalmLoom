@@ -339,7 +339,7 @@ In the order that builds an engine:
 | `panellist` | `SysCreatePanelList`: the count, the handle's size, each entry's name, creator, type, version, ID, card and icon |
 | `prefgeneral` | The clock set to midnight; the General panel launched, its list of panels, Auto-off after; Applications |
 | `prefformats` | The clock set to midnight; the Formats panel launched, its list of panels, Week starts; Applications |
-| `dblist` | `SysCreateDataBaseList` of applications, their names looked up: the count, the size, each entry's name, creator, type, version, ID, card and icon |
+| `dblist` | `SysCreateDataBaseList` of applications, their names looked up: the count, the size, each entry's name, creator, type, version, ID, card and icon. Then of HotSync's transports, `htal`, not looked up |
 | `macros` | `GrfGetMacroName` of each index until it refuses, the name by size and CRC; `GrfGetMacro` of each, its expansion by size and CRC |
 | `prefbuttons` | The Buttons panel launched; the Date Book button's list of applications; Applications |
 | `prefowner` | The Owner panel launched; Applications |
@@ -369,6 +369,10 @@ In the order that builds an engine:
 | `launcher` | The clock set; the Launcher launched; the silkscreen's Menu; the Calculator's button, which stops it |
 | `launcherprefs` | The Launcher as `launcher` runs it: Applications pressed again, its category trigger, All; Options, Preferences, View By, List and OK; the Calculator's button. Taps 400 ticks apart |
 | `launchercat` | The Launcher as `launcher` runs it: Menu, Category; the probe's own trigger, Games, Done; Applications; the Calculator's button. Taps 400 ticks apart, 800 for the dialog |
+| `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
+| `htal` | `SysLibFind`, `SysLibLoad`, `SysLibTblEntry` and `SysLibRemove` of the PADHTAL Library; `DlkControl`'s LAN sync and filter table; `DlkGetSyncInfo`, every pointer given |
+| `semaphore` | Two resource semaphores made, one reserved and released, both deleted; one with a tag |
+| `memzero` | `MemHandleNew(0)` and `MemPtrNew(0)` |
 | `dbdirectory` | Card 0's databases by `DmGetDatabase`, the ROM's: each one's name, attributes, type, creator, version and sizes; how many, and where those in RAM begin. `MemCardInfo`'s sizes; how many cards and RAM heaps; each heap's ID, flags and size |
 | `dbsize` | `DmDatabaseSize` of a database made, empty, after records of 1, 2, 3, 4 and 10 bytes, an app info and a record removed; of the probe's own |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
@@ -499,7 +503,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `panellist` | Eight panels, Buttons to ShortCuts in name order, 416 bytes: each a whole 52-byte `SysDBListItemType`, version 1, card 0, no icon, its ID the one `DmFindDatabase` finds |
 | `prefgeneral` | Screens by hash. The panel launches Preferences (flags 0, its own command), so the system is not reached otherwise; it waits with a timeout to keep its clock. `TimSetSeconds` read back at once is two seconds on, so the time is not recorded but pictured |
 | `prefformats` | Screens by hash. The Formats panel sizes a resource with `MemPtrSize` and shows its country with `LstMakeItemVisible`; the list of panels, near the screen's right, is moved left so its frame and shadow stay on the screen |
-| `dblist` | Twelve, 624 bytes, sorted by their `tAIN` names (Address, Applications, Calc, the probe, ... Prefs), case aside as `StrCompare` has it; no icons. Not looked up, they come in the directory's order. A type there is none of answers false and a count of nought, and the probe that asked it ended its run without its end marker, so it is not asked |
+| `dblist` | Twelve, 624 bytes, sorted by their `tAIN` names (Address, Applications, Calc, the probe, ... Prefs), case aside as `StrCompare` has it; no icons. Not looked up, of `htal`, the PADHTAL Library alone; of `panl`, not recorded, eight in an order neither the directory's, their names' nor their headers'. A type there is none of answers false and a count of nought, and the probe that asked it ended its run without its end marker, so it is not asked |
 | `macros` | Eighteen: the fifteen of the System's `dflt` 10000 (`macr` 10000), in its table's order, then `.t`, `.i` and `.s`, which the reset adds; the nineteenth answers 4102 (`grfErrMacroNotFound`) |
 | `prefbuttons` | Screens by hash. The probe is among the applications listed, by its name |
 | `prefowner` | Screens by hash. The empty field is focused before the form is drawn: the shift is shown as the form's Graffiti indicator is drawn |
@@ -529,6 +533,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launcher` | Screens by hash. Every program's name and icon, read with `DmGet1Resource` from its database as opened, the probe's among them; the Launcher passes over its own creator. Its gauge from the percent alone; its clock from the one set |
 | `launcherprefs` | Screens by hash. Applications takes the Launcher to its next category, Main; its category list as tall as its seven items; its Preferences, and its programs listed with their small icons |
 | `launchercat` | Screens by hash. The dialog lists every program and its category; the trigger's list without All; the probe in Games, and Games its only program |
+| `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
+| `htal` | Not found by its database's name, loaded or not; loaded as reference 4, no error; its entry, its dispatch table of 48 functions and no globals; the entry still there once removed. LAN sync off; no filter table, its size nought and the buffer left; no sync, no dates, the state nought, no name, no log |
+| `semaphore` | Each made has an ID of its own, not nought; no errors; a tag left as it was |
+| `memzero` | Both nil |
 | `dbdirectory` | 41 databases, the ROM's 29 first, in its directory's order, read-only resource databases; their records and data bytes are their resources and contents, their total bytes those and 80, and 18 a resource. The ROM is 1,150,972 bytes, the RAM 2,097,152; one card, two RAM heaps; heaps 0 and 1 of RAM, 93,056 and 1,998,578 bytes, heap 2 the ROM, its size its heap header's |
 | `dbsize` | In RAM: 84 bytes empty, each record its bytes and 20, the app info not counted; the probe's own each resource its bytes and 22 |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |

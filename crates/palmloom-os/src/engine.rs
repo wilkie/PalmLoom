@@ -15,10 +15,12 @@ use palmloom_machine::{ADDRESS_MASK, Machine};
 use palmloom_pdb::{Database, Entries, FourCc};
 
 use crate::{collation, traps};
+use system::Semaphore;
 
 mod alerts;
 mod chars;
 mod datamgr;
+mod library;
 mod events;
 mod features;
 mod fields;
@@ -138,6 +140,11 @@ pub struct Engine {
     running: Option<u32>,
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
+    /// The libraries loaded, by reference number.
+    libraries: library::Libraries,
+    /// The resource semaphores made: each one's ID, and whether it is
+    /// reserved.
+    semaphores: Vec<(u32, bool)>,
     /// The ROM's size and its heap's, from a person's ROM.
     rom_sizes: (u32, u32),
     prefs: prefs::Prefs,
@@ -234,6 +241,8 @@ impl Engine {
             launch: (0, 0, LAUNCH_FLAGS),
             rom_databases: Vec::new(),
             rom_sizes: (0, 0),
+            semaphores: Vec::new(),
+            libraries: library::Libraries::new(),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
             char_caseless: None,
@@ -518,6 +527,12 @@ impl Engine {
             0xA060 => self.dm_get_1_resource(),
             0xA061 => self.dm_release_resource(),
             0xA0AC => self.sys_cur_app_database(),
+            0xA0AE => self.sys_res_semaphore_create(),
+            0xA0B8 => self.sys_lib_remove(),
+            0xA0B9 => self.sys_lib_tbl_entry(),
+            0xA0AF => self.sys_res_semaphore(Semaphore::Delete),
+            0xA0B0 => self.sys_res_semaphore(Semaphore::Reserve),
+            0xA0B1 => self.sys_res_semaphore(Semaphore::Release),
             0xA0F6 => self.tim_set_seconds(),
             0xA0BA => self.sys_lib_find(),
             0xA0C0 => self.sys_set_auto_off_time(),
@@ -646,6 +661,11 @@ impl Engine {
             0xA320 => self.font_select(),
             0xA18E => self.frm_get_label(),
             0xA2D0 => self.select_day(),
+            0xA2A7 => self.dlk_control(),
+            0xA187 => self.frm_set_object_position(),
+            0xA2A9 => self.dlk_get_sync_info(),
+            0xA2AC => self.sys_lib_load(),
+            0xA2F0 => self.frm_set_menu(),
             0xA2AE => self.snd_create_midi_list(),
             0xA1B0 => self.lst_set_draw_function(),
             0xA109 => self.category_truncate_name(),
@@ -1207,7 +1227,8 @@ impl Engine {
         let (name, reference) = (self.string(self.arg32(0)?)?, self.arg32(4)?);
         let (error, number) = match name.as_slice() {
             b"IrDA Library" => (0, 2),
-            b"PalmLoom None" => (0x050A, 0xFFFF),
+            // Not its database's name, loaded or not [measured: case:htal].
+            b"PalmLoom None" | b"PADHTAL Library" => (0x050A, 0xFFFF),
             _ => {
                 return fault(format!(
                     "SysLibFind({:?}): not measured",
@@ -1228,6 +1249,9 @@ impl Engine {
     fn library_trap(&mut self, selector: u16, from: u32) -> Answer {
         if self.trace {
             eprintln!("trap {selector:04X} library from {from:08x}");
+        }
+        if self.loaded_library_trap(selector, from + 4)? {
+            return Ok(());
         }
         let (reference, op) = (self.arg16(0)?, self.arg16(2)?);
         if (selector, reference, op) == (EXG_LIB_CONTROL, IRDA_LIBRARY, IR_GET_SCANNING_MODE) {

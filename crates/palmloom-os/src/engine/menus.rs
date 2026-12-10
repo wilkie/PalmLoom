@@ -155,6 +155,19 @@ impl Engine {
         Ok(())
     }
 
+    /// `void FrmSetMenu(FormType *formP, UInt16 menuRscID)`: the form's
+    /// menu another; of the active form, its menu let go of, to be loaded
+    /// again when next asked for [measured: case:hotsync#menu, HotSync's
+    /// Options].
+    pub(super) fn frm_set_menu(&mut self) -> Answer {
+        let (form, id) = (self.arg32(0)?, self.arg16(4)?);
+        self.write16(form + FORM_MENU, id)?;
+        if form == self.forms.active {
+            self.dispose_menu()?;
+        }
+        Ok(())
+    }
+
     /// `MenuBarType *MenuGetActiveMenu(void)`: nil until a form's menu is
     /// first asked for [measured: case:menus#open].
     pub(super) fn menu_get_active_menu(&mut self) -> Answer {

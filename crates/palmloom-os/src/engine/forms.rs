@@ -2113,6 +2113,23 @@ impl Engine {
         }
     }
 
+    /// `void FrmSetObjectPosition(FormType *formP, UInt16 objIndex, Coord
+    /// x, Coord y)`: where its bounds begin, as `FrmGetObjectPosition`
+    /// reads it, nothing drawn [measured: case:hotsync#launch, HotSync
+    /// placing its objects before its form is drawn].
+    pub(super) fn frm_set_object_position(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        let (index, x, y) = (self.arg16(4)?, self.arg16(6)?, self.arg16(8)?);
+        let (kind, at) = self.object(form, index)?;
+        let offset = match kind {
+            FIELD | CONTROL | LIST | LABEL => 2,
+            GADGET => 4,
+            kind => return fault(format!("FrmSetObjectPosition of an object of type {kind}: not measured")),
+        };
+        self.write16(at + offset, x)?;
+        self.write16(at + offset + 2, y)
+    }
+
     fn object_bounds(&self, form: u32, index: u16) -> Result<[i32; 4], Stop> {
         let (kind, at) = self.object(form, index)?;
         let point = |engine: &Self, offset: u32| -> Result<(i32, i32), Stop> {
@@ -2393,11 +2410,16 @@ impl Engine {
     }
 
     /// `void CtlSetUsable(ControlType *controlP, Boolean usable)`: made
-    /// not usable, a control is not erased, and its form drawn again draws
-    /// it all the same [measured: case:forms#shown]; so nothing is done.
-    #[allow(clippy::unused_self)]
+    /// usable, a control hidden is drawn with its form [measured:
+    /// case:hotsync#launch, HotSync's "Enter phone #"]; made not usable,
+    /// it is not erased, and its form drawn again draws it all the same
+    /// [measured: case:forms#shown], so nothing is done.
     pub(super) fn ctl_set_usable(&mut self) -> Answer {
-        Ok(())
+        let control = self.arg32(0)?;
+        if self.byte(self.cpu.registers.sp() + 4)? == 0 {
+            return Ok(());
+        }
+        self.set_control_attr(control, USABLE, true)
     }
 
     /// `void FrmHideObject(FormType *formP, UInt16 objIndex)`: not usable.

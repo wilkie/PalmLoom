@@ -1,0 +1,3 @@
+about = "A library of the ROM loaded and removed, as HotSync loads its transport"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1,0 +1,169 @@
+{
+  "case": "htal",
+  "caseHash": "sha256:a14c9543f30792d7074da3f47f373135523372423dcc17c550d27175d0b276ab",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "SysLibFind",
+          "result": "1290"
+        },
+        {
+          "args": "",
+          "function": "SysLibLoad",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "reference",
+          "result": "4"
+        },
+        {
+          "args": "after",
+          "function": "SysLibFind",
+          "result": "1290"
+        },
+        {
+          "args": "after",
+          "function": "found",
+          "result": "65535"
+        },
+        {
+          "args": "",
+          "function": "entry",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "dispatch table",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "globals",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name offset",
+          "result": "98"
+        },
+        {
+          "args": "",
+          "function": "name length",
+          "result": "11"
+        },
+        {
+          "args": "",
+          "function": "functions",
+          "result": "48"
+        },
+        {
+          "args": "",
+          "function": "SysLibRemove",
+          "result": "0"
+        },
+        {
+          "args": "removed",
+          "function": "entry",
+          "result": "1"
+        },
+        {
+          "args": "LAN sync",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "LAN sync",
+          "result": "0"
+        },
+        {
+          "args": "filter table, no buffer",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "no buffer",
+          "function": "filter table size",
+          "result": "0"
+        },
+        {
+          "args": "filter table",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "filter table size",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "filter table",
+          "result": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+        },
+        {
+          "args": "",
+          "function": "DlkGetSyncInfo",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "successful sync",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "last sync",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "state",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "user name",
+          "result": ""
+        },
+        {
+          "args": "",
+          "function": "log",
+          "result": ""
+        },
+        {
+          "args": "",
+          "function": "log length",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -595,7 +595,20 @@ dialogs, with `MemNumRAMHeaps` and `MemHeapFreeBytes`: PalmLoom answers
 its own storage heap's, made as big as the reference's, not the
 reference's bytes. The Launcher's Delete shows them and waits with Info.
 The reference shows "Please wait" for more than 400 ticks while the
-Launcher makes its Category dialog; PalmLoom takes no time. `prefsound` changes the
+Launcher makes its Category dialog; PalmLoom takes no time.
+`hotsync` runs HotSync to its screen, its Options menu and its Conduit
+Setup. On the way it makes a resource semaphore (`semaphore`) and loads
+its transport, the PADHTAL Library, from the ROM, which `htal` measures:
+`SysLibLoad` now runs a library's own install code, and a library's
+traps go through its dispatch table to its code. HotSync asks the
+Desktop Link Manager whether LAN sync is on, for the last sync's
+details and for its conduits' filter table, none on a device never
+synced; it moves its objects with `FrmSetObjectPosition` and shows
+"Enter phone #" with `CtlSetUsable`, which makes a control usable though
+it does not make one not. A chunk of no bytes is nil (`memzero`), as
+for the empty filter table. `SysCreateDataBaseList` not looked up, of
+HotSync's one transport, agrees; of the eight panels it gives an order
+not yet understood. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

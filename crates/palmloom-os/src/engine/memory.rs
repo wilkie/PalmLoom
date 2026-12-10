@@ -243,11 +243,13 @@ impl Engine {
     // --- by pointer ------------------------------------------------------
 
     /// `MemPtr MemPtrNew(UInt32 size)`: nil where there is no room
-    /// [measured: case:memory#heap/a pointer of a million bytes is nil].
+    /// [measured: case:memory#heap/a pointer of a million bytes is nil];
+    /// nil of no bytes [measured: case:memzero].
     pub(super) fn mem_ptr_new(&mut self) -> Answer {
         let size = self.arg32(0)?;
         if size == 0 {
-            return fault("MemPtrNew of no bytes: not measured");
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
         }
         self.cpu.registers.a[0] = self.new_chunk(DYNAMIC, size, None).unwrap_or(0);
         Ok(())
@@ -329,11 +331,13 @@ impl Engine {
 
     /// `MemHandle MemHandleNew(UInt32 size)`: the address of the chunk's
     /// pointer [measured: case:memory#handle/the pointer is what the handle
-    /// holds].
+    /// holds]; nil of no bytes, as HotSync's Conduit Setup asks for
+    /// [measured: case:memzero].
     pub(super) fn mem_handle_new(&mut self) -> Answer {
         let size = self.arg32(0)?;
         if size == 0 {
-            return fault("MemHandleNew of no bytes: not measured");
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
         }
         self.cpu.registers.a[0] = self.new_handle(DYNAMIC, size)?.unwrap_or(0);
         Ok(())

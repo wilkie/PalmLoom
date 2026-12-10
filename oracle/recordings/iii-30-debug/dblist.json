@@ -1,6 +1,6 @@
 {
   "case": "dblist",
-  "caseHash": "sha256:0f19254af8794ff1e9b5c4865da0e7049c0ccad17ba62a797a0b9fe4bd13f26d",
+  "caseHash": "sha256:054346de49a58a155170422022f3d949e1512517e56f05f6cd4d13a41b384b8a",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -528,6 +528,66 @@
           "function": "icon",
           "result": "0",
           "section": "named"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "htal"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "1",
+          "section": "htal"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "52",
+          "section": "htal"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "PADHTAL Library",
+          "section": "htal"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "creator",
+          "result": "68706164",
+          "section": "htal"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "type",
+          "result": "6874616C",
+          "section": "htal"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "version",
+          "result": "1",
+          "section": "htal"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "found",
+          "result": "1",
+          "section": "htal"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "card",
+          "result": "0",
+          "section": "htal"
+        },
+        {
+          "args": "PADHTAL Library",
+          "function": "icon",
+          "result": "0",
+          "section": "htal"
         }
       ]
     }
