@@ -1,0 +1,3 @@
+about = "The Date Book's Change Repeat: weekly on two days, ending on a date"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

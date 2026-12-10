@@ -302,7 +302,11 @@ Private and OK, and the alert's OK. It wanted `DateToDOWDMFormat`,
 by the pen, a selector trigger's width made odd, an alert's message
 wrapped at 122 and its frame's corners erased, alerts found in the
 running program, `FrmEraseForm` leaving a form already erased, and a
-dialog's pictures taken only up to its next tap.
+dialog's pictures taken only up to its next tap. `daterepeat` goes on
+to Repeat: Change Repeat, weekly on Monday and Thursday, ending on a
+date chosen in Ending On, then OK twice; it agreed from the first. The
+repeat's two reserved bytes, like the flags' low byte, are what the Date
+Book's stack had, and are not recorded.
 
 `addrdetails` types an address in the Address Book, taps Details...,
 Private and OK, and the alert's OK. It wanted only a field's text kept
