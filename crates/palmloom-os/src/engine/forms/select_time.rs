@@ -54,8 +54,9 @@ impl Engine {
     /// `Boolean SelectTimeV33(TimeType *startTimeP, TimeType *endTimeP,
     /// Boolean untimed, const Char *titleP, Int16 startOfDay)`: the
     /// System's form 10200 done as a dialog, its title the one given; the
-    /// hours' list from the start of day. OK answers true and the times;
-    /// Cancel false, the times as they were [measured: case:datetime].
+    /// hours' list from the start of day. OK answers true and the times,
+    /// or none; Cancel false, the times as they were [measured:
+    /// case:datetime].
     pub(in super::super) fn select_time(&mut self) -> Answer {
         let (start_at, end_at) = (self.arg32(0)?, self.arg32(4)?);
         let untimed = self.byte(self.cpu.registers.sp() + 8)? != 0;
@@ -95,7 +96,12 @@ impl Engine {
         self.time_labels(form, &times, false)?;
         let answer = self.select_time_dialog(form, &mut times)?;
         self.delete_form(form)?;
-        if answer {
+        // No time, `noTime` for both: the Date Book makes its event
+        // untimed [measured: case:datenotime#ok].
+        if answer && times.untimed {
+            self.write(start_at, &[0xFF, 0xFF])?;
+            self.write(end_at, &[0xFF, 0xFF])?;
+        } else if answer {
             for (at, time) in [(start_at, times.start), (end_at, times.end)] {
                 self.write(at, &[(time / 60) as u8, (time % 60) as u8])?;
             }
@@ -213,16 +219,22 @@ impl Engine {
             // case:datetime#hour, #minute].
             if times.editing_end {
                 // The end's hour or minute set, the start left [measured:
-                // case:datetime#endhour, case:datetime#endminute]. One
-                // before the start is not measured.
+                // case:datetime#endhour, case:datetime#endminute]. An
+                // hour before the start's, of the start's minute, is the
+                // start [measured: case:datetimeup#early, 7 for an end of
+                // 9:00 after a start of 8:00]; of another minute, not
+                // measured.
                 let (hour, minute) = (times.end / 60, times.end % 60);
-                let end = if list == HOURS {
+                let mut end = if list == HOURS {
                     (times.top + row) % 24 * 60 + minute
                 } else {
                     hour * 60 + row * 5
                 };
                 if end < times.start {
-                    return fault("SelectTimeV33: an end before the start: not measured");
+                    if end % 60 != times.start % 60 {
+                        return fault("SelectTimeV33: an end before the start, of another minute: not measured");
+                    }
+                    end = times.start;
                 }
                 times.end = end;
                 self.time_labels(form, times, true)?;
@@ -275,19 +287,31 @@ impl Engine {
                     self.draw_time_lists(form, times)?;
                     Ok(None)
                 }
-                // No Time: the times' labels emptied and nothing chosen in
-                // the lists; with none already, nothing [measured:
-                // case:datetime#notime].
-                NO_TIME => {
-                    if !times.untimed {
-                        return fault("SelectTimeV33: No Time of a time: not measured");
-                    }
-                    Ok(None)
-                }
+                // No Time: the times' labels emptied, neither push button
+                // on, and nothing chosen in the lists, which stay where
+                // they were; with none already, nothing [measured:
+                // case:datetime#notime; case:datenotime#notime, of a time].
+                NO_TIME => self.no_time(form, times).map(|()| None),
                 _ => fault(format!("SelectTimeV33: control {id} tapped: not measured")),
             };
         }
         fault("SelectTimeV33: a tap on none of its controls: not measured")
+    }
+
+    /// No Time tapped with a time: none, neither push button on.
+    fn no_time(&mut self, form: u32, times: &mut Times) -> Answer {
+        if times.untimed {
+            return Ok(());
+        }
+        times.untimed = true;
+        for button in [START, END] {
+            let control = self.time_control(form, button)?;
+            if self.control_attr(control)? & ON != 0 {
+                self.set_control_attr(control, ON, false)?;
+            }
+        }
+        self.time_labels(form, times, true)?;
+        self.draw_time_lists(form, times)
     }
 
     /// The hours' and minutes' lists drawn: framed, each number bold and
@@ -317,15 +341,22 @@ impl Engine {
                 // Noon is "12" with a P after it, the 12 placed as the other
                 // hours are [measured: case:datetime#settime]; in 24 hours,
                 // the hours as they are, no P [measured:
-                // case:prefhours#settime]. Midnight is not measured.
+                // case:prefhours#settime]. Midnight is "12" with an A
+                // after it [measured: case:datetimeup#up]; in 24 hours, not
+                // measured.
                 let (text, chosen, after) = if list == HOURS {
                     let hour = (times.top + row) % 24;
-                    if hour == 0 {
-                        return fault("SelectTimeV33 showing midnight: not measured");
+                    if hour == 0 && !twelve_hours {
+                        return fault("SelectTimeV33 showing midnight in 24 hours: not measured");
                     }
                     let twelve = if hour % 12 == 0 { 12 } else { hour % 12 };
-                    let (shown_hour, p) = if twelve_hours { (twelve, hour == 12) } else { (hour, false) };
-                    (shown_hour.to_string(), hour == shown / 60, if p { "P" } else { "" })
+                    let after = match hour {
+                        0 if twelve_hours => "A",
+                        12 if twelve_hours => "P",
+                        _ => "",
+                    };
+                    let shown_hour = if twelve_hours { twelve } else { hour };
+                    (shown_hour.to_string(), hour == shown / 60, after)
                 } else {
                     (format!("{:02}", row * 5), row * 5 == shown % 60, "")
                 };

@@ -370,6 +370,8 @@ In the order that builds an engine:
 | `launcherprefs` | The Launcher as `launcher` runs it: Applications pressed again, its category trigger, All; Options, Preferences, View By, List and OK; the Calculator's button. Taps 400 ticks apart |
 | `launchercat` | The Launcher as `launcher` runs it: Menu, Category; the probe's own trigger, Games, Done; Applications; the Calculator's button. Taps 400 ticks apart, 800 for the dialog |
 | `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
+| `datenotime` | The Date Book's Set Time as `datetimeend` opens it: End Time; No Time; OK |
+| `datetimeup` | Set Time: End Time; the hours' up arrow; 7, before the start; OK |
 | `hotsyncmodem` | HotSync as `hotsync` runs it: Menu, Modem Setup; the probe's picture asked for after |
 | `hotsyncabout` | Menu, About HotSync; the Calculator's button |
 | `hotsynclog` | Log; Done; "Enter phone #"; Cancel; the Calculator's button. The battery read only before |
@@ -537,6 +539,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launcherprefs` | Screens by hash. Applications takes the Launcher to its next category, Main; its category list as tall as its seven items; its Preferences, and its programs listed with their small icons |
 | `launchercat` | Screens by hash. The dialog lists every program and its category; the trigger's list without All; the probe in Games, and Games its only program |
 | `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
+| `datenotime` | Screens by hash. No Time empties both times, turns both buttons off and leaves the lists as they were, nothing chosen; OK makes the event untimed, its row at the top |
+| `datetimeup` | Screens by hash. Midnight "12A" at the top, no up arrow; the end tapped before the start is the start, 8:00 |
 | `hotsyncmodem` | HotSync stopped by its switch to the Modem panel: the picture asked for is never taken, the screen after blank |
 | `hotsyncabout` | Screens by hash. The About dialog, ended by the Calculator's button, HotSync stopped |
 | `hotsynclog` | Screens by hash. "Never synchronized."; Phone Setup, its dial prefix and call waiting texts; HotSync again after Cancel |

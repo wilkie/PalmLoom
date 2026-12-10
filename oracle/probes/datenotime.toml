@@ -1,0 +1,3 @@
+about = "The Date Book's Set Time: No Time of an event with a time, then OK"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -389,9 +389,12 @@ keep the event's length; End Time shows the end; OK makes the event.
 page by a page less a row, and a tap where no arrow is left does
 nothing; No Time of an event with none changes nothing; Cancel; End
 Time tapped first gives the event its times and shows the end, whose
-hour and minute then set it; Start Time shows the start again. Not yet:
-No Time of an event with a time, an end before the start, and midnight
-shown.
+hour and minute then set it; Start Time shows the start again.
+`datenotime` takes an event's time away with No Time: both times empty,
+neither button on, nothing chosen, and OK makes the event untimed.
+`datetimeup` pages the hours up to midnight, "12A", and taps an hour
+before the start for the end, which becomes the start. Not yet: an end
+before the start of another minute, and midnight in 24 hours.
 
 `midilist` measures the System's MIDI sounds, which the Date Book's
 Preferences lists for its alarm: the database the system makes when the
