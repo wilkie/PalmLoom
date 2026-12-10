@@ -69,7 +69,9 @@ const fn kept_trap(selector: u16, name: &'static str, argument_bytes: u16) -> Ke
 pub const KEPT: &[Kept] = &[
     kept_trap(0xA004, "MemCardInfo", 30),
     kept_trap(0xA007, "MemNumHeaps", 2),
+    kept_trap(0xA008, "MemNumRAMHeaps", 2),
     kept_trap(0xA009, "MemHeapID", 4),
+    kept_trap(0xA00B, "MemHeapFreeBytes", 10),
     kept_trap(0xA00C, "MemHeapSize", 2),
     kept_trap(0xA00D, "MemHeapFlags", 2),
     kept_trap(0xA012, "MemChunkFree", 4),

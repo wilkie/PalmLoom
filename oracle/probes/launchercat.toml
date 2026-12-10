@@ -1,0 +1,3 @@
+about = "The Launcher's Category dialog: a program put in Games, and Games shown"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

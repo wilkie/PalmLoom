@@ -587,7 +587,15 @@ category, and `CategoryCreateList` makes its list as tall as its items
 when asked to. The emulator's battery does not read steadily: 3.27 volts
 and full on a probe left alone some ten seconds in, less after taps. Its
 gauge drawn again then is not what PalmLoom draws, so the probe's taps
-come close together. `prefsound` changes the
+come close together. `launchercat` puts the probe in Games with the
+Launcher's Category dialog and shows Games: the dialog's table
+unhighlights its trigger's item with `TblUnhighlightSelection` before its
+list pops up. The Launcher works out the free memory for each of its
+dialogs, with `MemNumRAMHeaps` and `MemHeapFreeBytes`: PalmLoom answers
+its own storage heap's, made as big as the reference's, not the
+reference's bytes. The Launcher's Delete shows them and waits with Info.
+The reference shows "Please wait" for more than 400 ticks while the
+Launcher makes its Category dialog; PalmLoom takes no time. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

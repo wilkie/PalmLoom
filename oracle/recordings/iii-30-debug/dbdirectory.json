@@ -1,6 +1,6 @@
 {
   "case": "dbdirectory",
-  "caseHash": "sha256:64f33618de25da5ebb23e430898e873c744ce151d7f740512f15c390b5d3cf38",
+  "caseHash": "sha256:99ec80598f80a5c8c17564557e5080f2f0d3db4c9372929131355f4165e699bc",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -1191,6 +1191,16 @@
           "args": "",
           "function": "card ram size",
           "result": "2097152"
+        },
+        {
+          "args": "",
+          "function": "cards",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "RAM heaps",
+          "result": "2"
         },
         {
           "args": "",

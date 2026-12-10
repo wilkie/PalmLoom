@@ -493,6 +493,46 @@ impl Engine {
         Ok(())
     }
 
+    /// `UInt16 MemNumRAMHeaps(UInt16 cardNo)`: the dynamic heap and the
+    /// storage heap [measured: case:dbdirectory].
+    pub(super) fn mem_num_ram_heaps(&mut self) -> Answer {
+        match self.arg16(0)? {
+            0 => self.cpu.registers.d[0] = 2,
+            card => return fault(format!("MemNumRAMHeaps of card {card}: there is one card")),
+        }
+        Ok(())
+    }
+
+    /// `Err MemHeapFreeBytes(UInt16 heapID, UInt32 *freeP, UInt32 *maxP)`
+    /// of the storage heap: its free bytes and its largest run of them,
+    /// the heap as big as the reference's (`MemHeapSize`) with PalmLoom's
+    /// chunks in it. The reference's holds more than PalmLoom's -- its
+    /// preferences, its sounds -- so they are not the same: the
+    /// Launcher's Info and Delete, which show them, wait. The other heaps':
+    /// not measured.
+    pub(super) fn mem_heap_free_bytes(&mut self) -> Answer {
+        let heap = self.arg16(0)?;
+        if heap != 1 {
+            return fault(format!("MemHeapFreeBytes of heap {heap}: not measured"));
+        }
+        let more = REFERENCE_STORAGE_SIZE - STORAGE_SIZE;
+        let holes = self.heaps[STORAGE_HEAP].holes();
+        let mut free: u32 = holes.iter().map(|(from, to)| to - from).sum();
+        free += more;
+        let last = holes.last().filter(|(_, to)| *to == self.heaps[STORAGE_HEAP].after());
+        let largest = holes
+            .iter()
+            .map(|(from, to)| to - from)
+            .chain(last.map(|(from, to)| to - from + more))
+            .chain([more])
+            .max()
+            .unwrap_or(more);
+        self.out32(self.arg32(2)?, free)?;
+        self.out32(self.arg32(6)?, largest)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
     /// `UInt16 MemHeapID(UInt16 cardNo, UInt16 heapIndex)`: the index's
     /// own, of the three [measured: case:dbdirectory].
     pub(super) fn mem_heap_id_of(&mut self) -> Answer {

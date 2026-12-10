@@ -4,8 +4,8 @@
  * pointer's, the ROM's, each with its name, attributes, type, creator and
  * version, and its records and bytes by DmDatabaseSize; how many are the
  * ROM's, and that they come first. Then the card's ROM and RAM sizes by
- * MemCardInfo, the rest asked for by nil pointers; and each heap's ID,
- * whether it is ROM, and its size.
+ * MemCardInfo, the rest asked for by nil pointers; how many cards, and
+ * RAM heaps; and each heap's ID, whether it is ROM, and its size.
  */
 
 #include "probe.h"
@@ -72,6 +72,8 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
         number("card rom size", "", (Int32)romSize);
         number("card ram size", "", (Int32)ram);
     }
+    number("cards", "", MemNumCards());
+    number("RAM heaps", "", MemNumRAMHeaps(0));
     heaps = MemNumHeaps(0);
     number("heaps", "", heaps);
     for (i = 0; i < heaps; i++) {

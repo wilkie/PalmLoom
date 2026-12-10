@@ -977,13 +977,24 @@ impl Engine {
     }
 
     /// `void TblUnhighlightSelection(TableType *tableP)`: with nothing
-    /// selected, nothing; a selection's unhighlighting is not measured.
+    /// selected, nothing; a selection's item inverted again, in the
+    /// active form, and nothing selected [measured: case:launchercat#pick,
+    /// the Launcher's Category, a program's trigger chosen].
     pub(super) fn tbl_unhighlight_selection(&mut self) -> Answer {
         let table = self.table_arg()?;
-        if self.read16(table + ATTR)? & SELECTED != 0 {
-            return fault("TblUnhighlightSelection of a selection: not measured");
+        let attr = self.read16(table + ATTR)?;
+        if attr & SELECTED == 0 {
+            return Ok(());
         }
-        Ok(())
+        let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
+        if let Some(bounds) = self.item_bounds(table, row, column)? {
+            let was = self.draw;
+            self.draw = self.forms.active;
+            let inverted = self.rectangle_in_draw(bounds, 0, Mode::Invert);
+            self.draw = was;
+            inverted?;
+        }
+        self.write16(table + ATTR, attr & !SELECTED)
     }
 
     // --- the pen ------------------------------------------------------

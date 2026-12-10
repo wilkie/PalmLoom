@@ -368,7 +368,8 @@ In the order that builds an engine:
 | `qsortties` | `SysQSort` of two-byte elements compared by key only: all equal at sizes 2 to 12, and four patterns with ties; the order after and every comparison |
 | `launcher` | The clock set; the Launcher launched; the silkscreen's Menu; the Calculator's button, which stops it |
 | `launcherprefs` | The Launcher as `launcher` runs it: Applications pressed again, its category trigger, All; Options, Preferences, View By, List and OK; the Calculator's button. Taps 400 ticks apart |
-| `dbdirectory` | Card 0's databases by `DmGetDatabase`, the ROM's: each one's name, attributes, type, creator, version and sizes; how many, and where those in RAM begin. `MemCardInfo`'s sizes; each heap's ID, flags and size |
+| `launchercat` | The Launcher as `launcher` runs it: Menu, Category; the probe's own trigger, Games, Done; Applications; the Calculator's button. Taps 400 ticks apart, 800 for the dialog |
+| `dbdirectory` | Card 0's databases by `DmGetDatabase`, the ROM's: each one's name, attributes, type, creator, version and sizes; how many, and where those in RAM begin. `MemCardInfo`'s sizes; how many cards and RAM heaps; each heap's ID, flags and size |
 | `dbsize` | `DmDatabaseSize` of a database made, empty, after records of 1, 2, 3, 4 and 10 bytes, an app info and a record removed; of the probe's own |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
@@ -527,7 +528,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `qsortties` | Stable. A scan comparing each element with the one before; one out of order binary-searched for among those before while the bounds are apart, then compared with the one at the lower bound |
 | `launcher` | Screens by hash. Every program's name and icon, read with `DmGet1Resource` from its database as opened, the probe's among them; the Launcher passes over its own creator. Its gauge from the percent alone; its clock from the one set |
 | `launcherprefs` | Screens by hash. Applications takes the Launcher to its next category, Main; its category list as tall as its seven items; its Preferences, and its programs listed with their small icons |
-| `dbdirectory` | 41 databases, the ROM's 29 first, in its directory's order, read-only resource databases; their records and data bytes are their resources and contents, their total bytes those and 80, and 18 a resource. The ROM is 1,150,972 bytes, the RAM 2,097,152; heaps 0 and 1 of RAM, 93,056 and 1,998,578 bytes, heap 2 the ROM, its size its heap header's |
+| `launchercat` | Screens by hash. The dialog lists every program and its category; the trigger's list without All; the probe in Games, and Games its only program |
+| `dbdirectory` | 41 databases, the ROM's 29 first, in its directory's order, read-only resource databases; their records and data bytes are their resources and contents, their total bytes those and 80, and 18 a resource. The ROM is 1,150,972 bytes, the RAM 2,097,152; one card, two RAM heaps; heaps 0 and 1 of RAM, 93,056 and 1,998,578 bytes, heap 2 the ROM, its size its heap header's |
 | `dbsize` | In RAM: 84 bytes empty, each record its bytes and 20, the app info not counted; the probe's own each resource its bytes and 22 |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |

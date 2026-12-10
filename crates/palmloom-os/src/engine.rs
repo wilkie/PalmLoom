@@ -457,7 +457,9 @@ impl Engine {
         match selector {
             0xA007 => self.mem_num_heaps(),
             0xA004 => self.mem_card_info(),
+            0xA008 => self.mem_num_ram_heaps(),
             0xA009 => self.mem_heap_id_of(),
+            0xA00B => self.mem_heap_free_bytes(),
             0xA00C => self.mem_heap_size(),
             0xA00D => self.mem_heap_flags(),
             0xA012 => self.mem_chunk_free(),
