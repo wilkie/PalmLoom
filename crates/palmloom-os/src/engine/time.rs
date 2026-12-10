@@ -192,8 +192,10 @@ impl Engine {
     /// `UInt16 SysBatteryInfo(Boolean set, UInt16 *warnThresholdP, UInt16
     /// *criticalThresholdP, Int16 *maxTicksP, SysBatteryKind *kindP,
     /// Boolean *pluggedIn, UInt8 *percentP)`, and `SysBatteryInfoV20`
-    /// without the percent: 3.26 volts, warning at 2.00, critical at 0.79,
-    /// alkaline, plugged in, full [measured: case:battery]. Max ticks the
+    /// without the percent: 3.26 volts and full until the emulator's
+    /// battery is first read (`BATTERY_READ`), then 2.24 and 19 percent;
+    /// warning at 2.00, critical at 0.79, alkaline, plugged in [measured:
+    /// case:battery]. Max ticks the
     /// release ROM's, 5036; the debug ROM's are 5028. Set, not measured.
     pub(super) fn sys_battery_info(&mut self, percent: bool) -> Answer {
         if self.byte(self.cpu.registers.sp())? != 0 {
@@ -205,9 +207,10 @@ impl Engine {
                 self.write16(pointer, value)?;
             }
         }
+        let read = self.events.ticks >= BATTERY_READ;
         let mut bytes = vec![(14, 0u8), (18, 1)];
         if percent {
-            bytes.push((22, 100));
+            bytes.push((22, if read { 19 } else { 100 }));
         }
         for (at, value) in bytes {
             let pointer = self.arg32(at)?;
@@ -215,7 +218,7 @@ impl Engine {
                 self.write(pointer, &[value])?;
             }
         }
-        self.cpu.registers.d[0] = 326;
+        self.cpu.registers.d[0] = if read { 224 } else { 326 };
         Ok(())
     }
 
@@ -225,6 +228,12 @@ impl Engine {
         Ok(())
     }
 }
+
+/// The tick, of the probe's, at which the emulator's battery is first
+/// read, and `SysBatteryInfo` answers what it reads: 130 ticks after the
+/// probe starts on the release ROM, 121 on the debug ROM, the reference's
+/// tick 1,094 on both [measured: case:battery, first recorded].
+const BATTERY_READ: u32 = 125;
 
 /// The seconds from 1904 to 1998, the year both references' clocks are in
 /// after their cold boot.

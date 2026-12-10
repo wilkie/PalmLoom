@@ -543,7 +543,26 @@ impl Engine {
             return Ok(());
         }
         if timeout > 0 {
-            self.events.ticks = self.events.ticks.wrapping_add(timeout as u32);
+            let mut until = self.events.ticks.wrapping_add(timeout as u32);
+            // The pen lifted before the time is out comes then.
+            if let Some((_, _, lifted)) = self.events.touch
+                && self.events.said_down
+                && lifted > self.events.ticks
+            {
+                until = until.min(lifted);
+            }
+            // A tap asked for before the time is out comes then, as the
+            // Launcher, waiting a second at a time, has the pen [measured:
+            // case:launcher#menu].
+            if self.tap_waiting()
+                && let Some((_, at)) = self.next_coming()
+                && at <= until
+            {
+                self.pictures_before_tap()?;
+                self.tap_now();
+                return self.evt_get_event();
+            }
+            self.events.ticks = until;
         }
         // Waiting for ever with the pen down, until it is lifted: before
         // the next tap, which cannot come while it is down.

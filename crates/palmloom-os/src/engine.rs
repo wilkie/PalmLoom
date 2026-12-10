@@ -107,6 +107,9 @@ pub enum Stop {
 
 type Answer = Result<(), Stop>;
 
+/// A program's resources: type, id, bytes.
+type Resources = Vec<(FourCc, u16, Vec<u8>)>;
+
 #[derive(Debug)]
 pub struct Engine {
     pub cpu: Cpu,
@@ -121,8 +124,13 @@ pub struct Engine {
     resources: Vec<(FourCc, u16, Vec<u8>)>,
     /// The program's database's header.
     header: palmloom_pdb::Header,
-    /// The resources a handle has been given for: the handle, and which.
-    got: std::collections::BTreeMap<u32, ([u8; 4], u16)>,
+    /// The header and resources of the program launched first, the probe,
+    /// whatever program it has launched in turn: its database, `SELF`.
+    own: Box<(palmloom_pdb::Header, Resources)>,
+    /// The resources a handle has been given for: the handle, and which,
+    /// with the ROM's database it is of, or nought for the program's or
+    /// the system's.
+    got: std::collections::BTreeMap<u32, ([u8; 4], u16, u32)>,
     /// The command, parameter block and flags the running program was
     /// launched with, as `SysAppStartup` gives them.
     launch: (u16, u32, u16),
@@ -200,6 +208,7 @@ impl Engine {
             dm: datamgr::DataManager::default(),
             fpscr: float::AT_LAUNCH,
             header: database.header.clone(),
+            own: Box::new((database.header.clone(), resources.clone())),
             got: std::collections::BTreeMap::new(),
             running: None,
             display: 0,
@@ -1137,7 +1146,7 @@ impl Engine {
 pub(super) struct Program {
     resources: Vec<(FourCc, u16, Vec<u8>)>,
     header: palmloom_pdb::Header,
-    got: std::collections::BTreeMap<u32, ([u8; 4], u16)>,
+    got: std::collections::BTreeMap<u32, ([u8; 4], u16, u32)>,
     launch: (u16, u32, u16),
     running: Option<u32>,
     a5: u32,

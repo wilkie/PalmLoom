@@ -16,6 +16,9 @@ const APP_STOP: u16 = 22;
 /// `launchChr`, and the modifier a command key has.
 const LAUNCH: u16 = 0x0108;
 const COMMAND: u16 = 0x0008;
+/// The Calculator button's key.
+const CALCULATOR: u16 = 0x010B;
+
 /// Below the screen is the silkscreen.
 const SILKSCREEN: i16 = 160;
 /// The writing area, between the silkscreen's buttons.
@@ -27,7 +30,7 @@ const WRITING_RIGHT: i16 = 133;
 const BUTTONS: [([i16; 4], [u16; 3]); 4] = [
     ([0, 192, 27, 28], [0x0105, 0, COMMAND]),
     ([0, 164, 27, 28], [LAUNCH, 0, COMMAND]),
-    ([133, 164, 27, 28], [0x010B, 0, COMMAND]),
+    ([133, 164, 27, 28], [CALCULATOR, 0, COMMAND]),
     ([133, 192, 27, 28], [0x010A, 0, COMMAND]),
 ];
 
@@ -105,7 +108,11 @@ impl Engine {
             }
             KEY_DOWN => {
                 let (key, modifiers) = (self.read16(event + 8)?, self.read16(event + 12)?);
-                let launch = key == LAUNCH && modifiers & COMMAND != 0;
+                // The Calculator's button as Applications': the program
+                // running asked to stop [measured: case:launcher, the
+                // Launcher stopped]. Where the system goes next is not
+                // measured: the probe stays.
+                let launch = (key == LAUNCH || key == CALCULATOR) && modifiers & COMMAND != 0;
                 if launch {
                     self.enqueue_form_event(APP_STOP, 0)?;
                 }

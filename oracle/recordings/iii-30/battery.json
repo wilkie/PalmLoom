@@ -1,6 +1,6 @@
 {
   "case": "battery",
-  "caseHash": "sha256:75d8fbe8410944a3d42eca7d0f47cb9ef06208ee01110b900e0bff099cf83e4c",
+  "caseHash": "sha256:353949a1108ba139e58a855d39fa60a522db62b68e9e8224de11863035bbeb2a",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -24,8 +24,8 @@
         },
         {
           "args": "first",
-          "function": "max ticks",
-          "result": "5036"
+          "function": "max ticks written",
+          "result": "1"
         },
         {
           "args": "first",
@@ -59,8 +59,8 @@
         },
         {
           "args": "again",
-          "function": "max ticks",
-          "result": "5036"
+          "function": "max ticks written",
+          "result": "1"
         },
         {
           "args": "again",
@@ -83,9 +83,39 @@
           "result": "326"
         },
         {
+          "args": "percent only",
+          "function": "volts",
+          "result": "326"
+        },
+        {
+          "args": "percent only",
+          "function": "percent",
+          "result": "100"
+        },
+        {
           "args": "v20",
           "function": "volts",
           "result": "326"
+        },
+        {
+          "args": "100",
+          "function": "volts after ticks",
+          "result": "326"
+        },
+        {
+          "args": "100",
+          "function": "percent after ticks",
+          "result": "100"
+        },
+        {
+          "args": "150",
+          "function": "volts after ticks",
+          "result": "224"
+        },
+        {
+          "args": "150",
+          "function": "percent after ticks",
+          "result": "19"
         }
       ]
     }

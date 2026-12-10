@@ -364,8 +364,9 @@ In the order that builds an engine:
 | `expensepage` | Expense launched and stopped, so that it makes ExpenseDB; twenty items added, amounts "01" to "20"; Expense paged down, down, up with the scroll button |
 | `mailpage` | Mail launched and stopped, so that it makes MailDB; twenty messages added, subjects "Note 01" to "Note 20"; the Inbox paged down, down, up with the scroll button |
 | `mailreadpage` | The welcome message opened in Mail; paged down, down, up with the scroll button |
-| `battery` | `SysBatteryInfo` read twice, with nil pointers, and `SysBatteryInfoV20` |
+| `battery` | `SysBatteryInfo` read twice, with nil pointers, with only the percent's, and `SysBatteryInfoV20`; then 100 and 150 ticks after the start |
 | `qsortties` | `SysQSort` of two-byte elements compared by key only: all equal at sizes 2 to 12, and four patterns with ties; the order after and every comparison |
+| `launcher` | The clock set; the Launcher launched; the silkscreen's Menu; the Calculator's button, which stops it |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -519,8 +520,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `expensepage` | Screens by hash. Each press a page: the list to its last page, and back to its top. `WinDrawGrayLine` along a row dots even columns, along a column even rows, whatever the other |
 | `mailpage` | Screens by hash. Each press a page: the Inbox to its last page, and back to its top |
 | `mailreadpage` | Screens by hash. Each press a page of the message, and back to its top |
-| `battery` | 326 (3.26 volts); warning 200, critical 79, kind 0, plugged in, 100 percent. Max ticks by whether written: the release ROM's 5036, the debug ROM's 5028 |
+| `battery` | 326 (3.26 volts) and 100 percent until the emulator's battery is first read, at tick 1094, 130 or 121 ticks into the probe; then 224 and 19 percent. Warning 200, critical 79, kind 0, plugged in. Max ticks by whether written: the release ROM's 5036, the debug ROM's 5028 |
 | `qsortties` | Stable. A scan comparing each element with the one before; one out of order binary-searched for among those before while the bounds are apart, then compared with the one at the lower bound |
+| `launcher` | Screens by hash. Every program's name and icon, read with `DmGet1Resource` from its database as opened, the probe's among them; the Launcher passes over its own creator. Its gauge from the percent alone; its clock from the one set |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

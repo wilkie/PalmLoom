@@ -565,8 +565,16 @@ they stand. The Launcher, run as a program, asks `SysBatteryInfo` first:
 `battery` measures it, 3.26 volts and full. Then it sorts its programs
 with `SysQSort`, all of one category: `qsortties` shows the ROM's
 `SysQSort` is no quicksort but a stable binary insertion sort, and
-records every comparison it makes, which PalmLoom now makes too. The
-Launcher's own screens are next: its icons and names, its battery gauge. `prefsound` changes the
+records every comparison it makes, which PalmLoom now makes too. 
+`launcher` runs the Launcher to its screen, its menu, and its stopping.
+`DmGet1Resource` looks in the database opened last, as the Launcher reads
+each program's name and icon; the probe's own database is the probe's
+whatever program runs, and among the Launcher's. Its battery gauge drew
+what the emulator's battery reads once it is first read, 125 ticks or so
+into a probe: `battery` measures both. A program waiting in `EvtGetEvent`
+with a timeout now has the taps asked for and the pen's lifting when
+they come, and the Calculator's button stops the program running as
+Applications' does. `prefsound` changes the
 General panel's sounds: it sets the default volumes with
 `SndSetDefaultVolume`, which `SndGetDefaultVolume` gives back, and on
 leaving the volumes' choices, each of which sets its level too -- off

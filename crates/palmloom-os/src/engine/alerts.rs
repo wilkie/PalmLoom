@@ -307,6 +307,21 @@ fn replace(text: &[u8], what: &[u8], with: &[u8]) -> Vec<u8> {
 impl Engine {
     /// A resource by kind and id: the running program's own, else the
     /// ROM's System's, as the reference looks through the databases open.
+    /// A resource of one of the ROM's databases, or of the probe's.
+    pub(super) fn rom_resource(&self, database: u32, kind: [u8; 4], id: u16) -> Option<Vec<u8>> {
+        if database == super::launched::SELF {
+            return self.own.1.iter().find(|(k, i, _)| k.0 == kind && *i == id).map(|(_, _, data)| data.clone());
+        }
+        let parsed = palmloom_pdb::Database::parse(&self.rom_database(database)?.file).ok()?;
+        let palmloom_pdb::Entries::Resources(resources) = parsed.entries else {
+            return None;
+        };
+        resources
+            .iter()
+            .find(|resource| resource.kind.0 == kind && resource.id == id)
+            .map(|resource| resource.data.to_vec())
+    }
+
     pub(super) fn any_resource(&self, kind: [u8; 4], id: u16) -> Option<Vec<u8>> {
         if let Some(found) = self.resource(kind, id) {
             return Some(found.to_vec());

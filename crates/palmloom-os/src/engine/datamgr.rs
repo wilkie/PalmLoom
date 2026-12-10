@@ -83,9 +83,17 @@ pub(super) struct DataManager {
     /// The ROM's databases open, by reference: a program's own, opened
     /// for its resources.
     rom_open: BTreeMap<u32, u32>,
+    /// Every database open, by reference, in the order opened: the last
+    /// is where `DmGet1Resource` looks.
+    pub(super) order: Vec<u32>,
 }
 
 impl Engine {
+    /// The ROM's database a reference opened, if one of them.
+    pub(super) fn rom_opened(&self, reference: u32) -> Option<u32> {
+        self.dm.rom_open.get(&reference).copied()
+    }
+
     fn dm_error(&mut self, err: u32) -> Answer {
         if err != 0 {
             self.dm.last_error = err;
@@ -217,14 +225,16 @@ impl Engine {
     /// mode)`.
     pub(super) fn dm_open_database(&mut self) -> Answer {
         let (id, mode) = (self.arg32(2)?, self.arg16(6)?);
-        if self.rom_database(id).is_some() {
+        if self.rom_database(id).is_some() || id == super::launched::SELF {
             // Read only, for its resources, as the Date Book opens its
-            // own [measured: case:datebook#first].
+            // own [measured: case:datebook#first], and the Launcher each
+            // program's, the probe's among them [measured: case:launcher].
             if mode & 0x0002 != 0 {
                 return fault("a ROM's database opened to write");
             }
             let reference = self.chunk(8)?;
             self.dm.rom_open.insert(reference, id);
+            self.dm.order.push(reference);
             self.cpu.registers.a[0] = reference;
             return Ok(());
         }
@@ -236,6 +246,7 @@ impl Engine {
         database.opens += 1;
         let reference = self.chunk(8)?;
         self.dm.open.insert(reference, (id, mode));
+        self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
         Ok(())
     }
@@ -243,6 +254,7 @@ impl Engine {
     /// `Err DmCloseDatabase(DmOpenRef dbP)`.
     pub(super) fn dm_close_database(&mut self) -> Answer {
         let reference = self.arg32(0)?;
+        self.dm.order.retain(|&open| open != reference);
         if self.dm.rom_open.remove(&reference).is_some() {
             return self.dm_error(0);
         }
@@ -781,6 +793,7 @@ impl Engine {
         database.opens += 1;
         let reference = self.chunk(8)?;
         self.dm.open.insert(reference, (id, mode));
+        self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
         Ok(())
     }
@@ -1521,7 +1534,14 @@ impl Engine {
             };
             (database.id, long(60), long(64))
         });
-        let all: Vec<_> = made.chain(rom).collect();
+        // The program's own, in RAM as the others made are [measured:
+        // case:launcher, the probe among the Launcher's programs].
+        let own = (
+            super::launched::SELF,
+            u32::from_be_bytes(self.own.0.kind.0),
+            u32::from_be_bytes(self.own.0.creator.0),
+        );
+        let all: Vec<_> = std::iter::once(own).chain(made).chain(rom).collect();
         let found =
             all.iter().enumerate().skip(from).find(|(_, (_, k, c))| {
                 (kind == 0 || *k == kind) && (creator == 0 || *c == creator)

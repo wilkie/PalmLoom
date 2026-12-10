@@ -71,7 +71,9 @@ impl Engine {
         if id != SELF {
             return self.made_database_info(id);
         }
-        let header = self.header.clone();
+        // The probe's, whatever program is running [measured:
+        // case:launcher, the Launcher passing over its own].
+        let header = self.own.0.clone();
         let name = self.arg32(6)?;
         if name != 0 {
             self.write(name, &header.name)?;
@@ -96,8 +98,10 @@ impl Engine {
     }
 
     /// `MemHandle DmGet1Resource(DmResType type, DmResID id)`: of the
-    /// program's own resources; nil where it has none such. The same
-    /// handle each time. On the reference the chunk is in a storage heap;
+    /// database opened last, where that is one of the ROM's, as the
+    /// Launcher gets each program's name and icon [measured:
+    /// case:launcher]; else of the program's own resources; nil where it
+    /// has none such. The same handle each time. On the reference the chunk is in a storage heap;
     /// here it is the engine's own, and only locking and unlocking it are
     /// answered.
     pub(super) fn dm_get_1_resource(&mut self) -> Answer {
@@ -114,15 +118,21 @@ impl Engine {
     fn get_resource(&mut self, system_too: bool) -> Answer {
         let kind = self.arg32(0)?.to_be_bytes();
         let id = self.arg16(4)?;
-        let found = match self.resource(kind, id) {
-            Some(data) => Some(data.to_vec()),
-            None if system_too => self.any_resource(kind, id),
-            None => None,
+        let opened = self.dm.order.last().and_then(|reference| self.rom_opened(*reference));
+        let found = match opened.and_then(|database| self.rom_resource(database, kind, id)) {
+            Some(data) => Some(data),
+            None if opened.is_some() && !system_too => None,
+            None => match self.resource(kind, id) {
+                Some(data) => Some(data.to_vec()),
+                None if system_too => self.any_resource(kind, id),
+                None => None,
+            },
         };
         let Some(data) = found else {
             return self.nil();
         };
-        let key = (kind, id);
+        let source = opened.filter(|&database| self.rom_resource(database, kind, id).is_some());
+        let key = (kind, id, source.unwrap_or(0));
         let handle = if let Some((handle, _)) = self.got.iter().find(|(_, of)| **of == key) {
             *handle
         } else {
@@ -140,9 +150,10 @@ impl Engine {
     /// The size of the resource whose data is at that address, where a
     /// handle `DmGetResource` gave holds it.
     pub(super) fn resource_size_at(&self, at: u32) -> Result<Option<u32>, Stop> {
-        for (&handle, &(kind, id)) in &self.got {
+        for (&handle, &(kind, id, database)) in &self.got {
             if self.read32(handle)? == at {
                 let size = match self.resource(kind, id) {
+                    _ if database != 0 => self.rom_resource(database, kind, id).map_or(0, |data| data.len()),
                     Some(data) => data.len(),
                     None => self.any_resource(kind, id).map_or(0, |data| data.len()),
                 };
