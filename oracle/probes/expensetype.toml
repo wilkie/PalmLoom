@@ -1,0 +1,3 @@
+about = "Expense's list: an item's type from its popup, scrolled, and its date"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

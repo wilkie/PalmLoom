@@ -490,7 +490,10 @@ Details dialog and each popup there: a popup list with items below
 those shown draws the symbol font's arrow at its bottom right, Expense
 places its currencies with `LstSetPosition`, and `TblReleaseFocus` does
 nothing where the item edited is not text, as Expense's amount is not.
-`expensewho` takes its Attendees, Note and Show Options: it wanted
+`expensetype` changes an item's type and date from the list: its types
+pop up from the item's own, which `LstMakeItemVisible` makes the first,
+with the symbol font's arrow up, and the current row is inverted after
+the arrows are drawn. `expensewho` takes its Attendees, Note and Show Options: it wanted
 `SysStringByIndex` for the note's title, `FrmReturnToForm` giving the
 focused field the focus again, with Graffiti's shift, and `FrmDrawForm`
 of a form already shown drawing over it, not erasing it.

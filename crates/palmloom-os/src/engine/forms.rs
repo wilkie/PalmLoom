@@ -50,6 +50,7 @@ const FIELD: u8 = 0;
 const CONTROL: u8 = 1;
 /// The symbol font's arrow a list shows where it has items below.
 const LIST_DOWN_ARROW: u8 = 7;
+const LIST_UP_ARROW: u8 = 8;
 const LIST: u8 = 2;
 const BITMAP: u8 = 4;
 const LINE: u8 = 5;
@@ -1227,6 +1228,7 @@ impl Engine {
         // its text]; its width, the rest of the list, not measured.
         let function = self.read32(list + LIST_DRAW_FUNCTION)?;
         let (mut y, mut item) = (0, first);
+        let mut current_row = None;
         while item < items && y + line <= height {
             if function == 0 {
                 let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
@@ -1235,7 +1237,7 @@ impl Engine {
                 self.draw_item_by_function(function, item, [2, y, width - 2, line], table)?;
             }
             if item == current {
-                self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert)?;
+                current_row = Some(y);
             }
             y += line;
             item += 1;
@@ -1243,10 +1245,12 @@ impl Engine {
         // Items below those shown: the symbol font's arrow, character 7,
         // its cell a pixel past the list's right and on its bottom, and the
         // cell's blank columns left past the list [measured:
-        // case:expensedetails#type, Expense's types]; items above, not
-        // measured.
+        // case:expensedetails#type, Expense's types]; items above, its
+        // arrow up, character 8, a pixel below its top [measured:
+        // case:expensetype#again, Expense's types from Lunch].
         if first > 0 {
-            return fault("a popup list scrolled from its first item: not measured");
+            let (wide, _) = Self::measured(SYMBOL_FONT, &[LIST_UP_ARROW])?;
+            self.draw_text(SYMBOL_FONT, &[LIST_UP_ARROW], (width - wide + 1, 1), Ink::Paint)?;
         }
         if item < items {
             let (wide, high) = Self::measured(SYMBOL_FONT, &[LIST_DOWN_ARROW])?;
@@ -1256,6 +1260,11 @@ impl Engine {
                 (width - wide + 1, height - high),
                 Ink::Paint,
             )?;
+        }
+        // The current item's row inverted after the arrows, an arrow on it
+        // white [measured: case:expensetype#again].
+        if let Some(y) = current_row {
+            self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert)?;
         }
         let was_active = self.events.active;
         self.events.active = window;
@@ -3073,9 +3082,10 @@ impl Engine {
     }
 
     /// `void LstMakeItemVisible(ListType *listP, Int16 itemNum)`: the item
-    /// among those shown, the list's first moved as little as it may; not
-    /// drawn [measured: case:prefformats#launch, the Formats panel's
-    /// countries].
+    /// among those shown, not drawn: one above made the first, one below
+    /// made the first as far as the list's last page allows [measured:
+    /// case:expensetype#again, Expense's Lunch at the top of its types;
+    /// case:prefformats#launch, the Formats panel's countries].
     pub(super) fn lst_make_item_visible(&mut self) -> Answer {
         let list = self.arg32(0)?;
         let item = self.arg16(4)?;
@@ -3086,7 +3096,8 @@ impl Engine {
         if item < first {
             self.write16(list + 20, item)?;
         } else if item >= first + shown {
-            self.write16(list + 20, item + 1 - shown)?;
+            let items = self.read16(list + 16)?;
+            self.write16(list + 20, item.min(items.saturating_sub(shown)))?;
         }
         Ok(())
     }
