@@ -654,7 +654,9 @@ nothing to undo. `pastelimit` measures how long is too long, with
 `FldPaste` of its own: 99 characters are kept, 100 are asked about.
 `keylimit` does the same with a key and a backspace through
 `FldHandleEvent`, which ask alike, and `FldUndo` after, which puts back
-what a short selection was.
+what a short selection was. `tododue` gives the to-do a due date in Details,
+shows due dates and categories, and changes both from the list's own
+popups, the date by the System's Due Date; it agreed from the first.
 
 `memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
 Address Book's Edit and Options menus, which agree with nothing new but

@@ -1,0 +1,3 @@
+about = "The To Do List's due date and category: Details, Show, and the list's popups"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
