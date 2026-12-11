@@ -687,7 +687,9 @@ Undo of a field never changed, which does nothing. `addrprefs` goes on
 into the Address Book's Font, Preferences and Rename Custom Fields
 dialogs; its Preferences sort the records again with `DmQuickSort`,
 which on Palm OS 3.0 is, `quicksort` measures, the insertion sort with
-its ties taken otherwise.
+its ties taken otherwise. `expensesort` sorts Expense's list by type
+from its Show Options: the sort puts the modification number up by one
+for each record it moves, as `sortmod` measures for both sorts.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

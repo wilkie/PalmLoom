@@ -430,6 +430,8 @@ In the order that builds an engine:
 | `addrmenu` | The Address Book's Edit menu, Undo of its empty Look Up, Options and About |
 | `addrprefs` | The Address Book's Font, Preferences (sorted again) and Rename Custom Fields dialogs |
 | `quicksort` | DmQuickSort by a comparator of the probe's: its calls, and the order after |
+| `sortmod` | DmInsertionSort and DmQuickSort of records in order, one moved, two moved and none: the modification number before and after |
+| `expensesort` | Expense's New Taxi and Lunch; Show..., Sort by Type, Distance Kilometers, OK |
 | `dateoptions` | The Date Book's Font, Display Options and Phone Lookup, from its day view |
 | `datelookup` | The Date Book's Phone Lookup: the Address Book launched to look up a word, and cancelled |
 | `datepaste` | The Date Book's Phone Lookup finding one address, pasted over the word, the appointment grown |
@@ -615,6 +617,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrmenu` | Screens by hash. Undo of a field never changed, the empty Look Up, does nothing. The Look Up's insertion point, which PalmLoom does not draw, is off between 0.8 and 1.2 seconds after a tap here, and on at 0.6 and 1.4: the pictures after Undo and OK are taken at 1 second |
 | `addrprefs` | Screens by hash. The Preferences' OK sorts AddressDB again with `DmQuickSort`; the rest needs nothing new |
 | `quicksort` | Ten records, keys 3 1 2 1 3 0 5 2 4 1. No quicksort: `DmInsertionSort`'s calls, its ties taken otherwise. A record not above the one before stays; one found equal to the middle of the search goes before it, the search ended; one equal to the record where the search ends goes before it. Records equal do not keep their order: keys 1 end j d b. Attributes and IDs unchanged |
+| `sortmod` | Both sorts put the modification number up by one for each record moved: 0 for 1 2 3, 1 for 2 1 3, 2 for 3 2 1, 0 for no records |
+| `expensesort` | Screens by hash. Show Options' Sort by and Distance popups; OK with Type sorts Lunch before Taxi, ExpenseDB's modification number up by one for the record moved |
 | `dateoptions` | Screens by hash. Nothing new: with no appointment, Phone Lookup is an alert |
 | `datelookup` | Screens by hash. `PhoneNumberLookup` takes the word at the insertion point and launches the Address Book with `sysAppLaunchCmdLookup` and no globals, its title, paste button and format the System's strings 10009 to 10011. The Address Book finds AddressDB by `DmGetNextDatabaseByTypeCreator`, which the reset made; sets its title's bounds to its window's with `FrmSetObjectBounds`, a title then drawn as a bar 13 high that wide, corners as a frame's of diameter 3, its text centred a row down; and, finding no "Lunch", takes the word out with `FldDelete`, each of which queues a `fldChangedEvent`, until the field is empty. Cancel puts the Date Book back as it was |
 | `datepaste` | Screens by hash; the record by size and hash, as the ROM's address is in it. One address matching, the Address Book shows no form and answers its text; `PhoneNumberLookup` puts it on the clipboard, selects the word and pastes it over. The table's field, of dynamic size, now takes two lines: `FldInsert` queues a `fldChangedEvent` after a `fldHeightChangedEvent` of its new height and insertion point. The Date Book hands that to `TblHandleEvent`, which moves the rows below down by what the field grew (`WinScrollRectangle`), erases what they leave, sets the row's and field's height (`FldSetBounds`), and draws the field from its first line |

@@ -1,0 +1,114 @@
+{
+  "case": "sortmod",
+  "caseHash": "sha256:a50797c9795103d4f891ab31c0edbaac949203b8a089e764d7adb0530d4741d7",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "insertion in order",
+          "function": "changed by",
+          "result": "0"
+        },
+        {
+          "args": "insertion in order",
+          "function": "order",
+          "result": "123"
+        },
+        {
+          "args": "insertion one moved",
+          "function": "changed by",
+          "result": "1"
+        },
+        {
+          "args": "insertion one moved",
+          "function": "order",
+          "result": "123"
+        },
+        {
+          "args": "insertion two moved",
+          "function": "changed by",
+          "result": "2"
+        },
+        {
+          "args": "insertion two moved",
+          "function": "order",
+          "result": "123"
+        },
+        {
+          "args": "insertion none",
+          "function": "changed by",
+          "result": "0"
+        },
+        {
+          "args": "insertion none",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "quick in order",
+          "function": "changed by",
+          "result": "0"
+        },
+        {
+          "args": "quick in order",
+          "function": "order",
+          "result": "123"
+        },
+        {
+          "args": "quick one moved",
+          "function": "changed by",
+          "result": "1"
+        },
+        {
+          "args": "quick one moved",
+          "function": "order",
+          "result": "123"
+        },
+        {
+          "args": "quick two moved",
+          "function": "changed by",
+          "result": "2"
+        },
+        {
+          "args": "quick two moved",
+          "function": "order",
+          "result": "123"
+        },
+        {
+          "args": "quick none",
+          "function": "changed by",
+          "result": "0"
+        },
+        {
+          "args": "quick none",
+          "function": "order",
+          "result": ""
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

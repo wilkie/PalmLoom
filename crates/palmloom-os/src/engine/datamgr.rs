@@ -1409,6 +1409,7 @@ impl Engine {
         if quick && records.len() > 10 {
             return fault("DmQuickSort of more than ten records: not measured");
         }
+        let mut moved = 0;
         for next in 1..records.len() {
             if self.compare_records(compare, &records[next - 1], &records[next], other, app_info)? <= 0 {
                 continue;
@@ -1438,9 +1439,13 @@ impl Engine {
             };
             records.remove(next);
             records.insert(place, record);
+            moved += 1;
         }
+        // The modification number up by one for each record moved, none
+        // where none is [measured: case:sortmod].
         let (database, _) = self.opened(reference)?;
         database.records = records;
+        database.modification += moved;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
