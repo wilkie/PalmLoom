@@ -1,0 +1,3 @@
+about = "The Alarm Manager: AlmGetAlarm and AlmSetAlarm, set, read back and cleared"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

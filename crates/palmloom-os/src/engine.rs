@@ -145,6 +145,8 @@ pub struct Engine {
     /// The resource semaphores made: each one's ID, and whether it is
     /// reserved.
     semaphores: Vec<(u32, bool)>,
+    /// The alarms set, by database: each one's reference and when.
+    alarms: std::collections::BTreeMap<u32, (u32, u32)>,
     /// The ROM's size and its heap's, from a person's ROM.
     rom_sizes: (u32, u32),
     prefs: prefs::Prefs,
@@ -242,6 +244,7 @@ impl Engine {
             rom_databases: Vec::new(),
             rom_sizes: (0, 0),
             semaphores: Vec::new(),
+            alarms: std::collections::BTreeMap::new(),
             libraries: library::Libraries::new(),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
@@ -537,6 +540,8 @@ impl Engine {
             0xA0F6 => self.tim_set_seconds(),
             0xA0BA => self.sys_lib_find(),
             0xA0C0 => self.sys_set_auto_off_time(),
+            0xA238 => self.alm_set_alarm(),
+            0xA239 => self.alm_get_alarm(),
             0xA231 => self.snd_set_default_volume(),
             0xA232 => self.snd_get_default_volume(),
             0xA0C1 => self.sys_form_pointer_array_to_strings(),

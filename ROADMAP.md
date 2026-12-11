@@ -306,7 +306,11 @@ dialog's pictures taken only up to its next tap. `daterepeat` goes on
 to Repeat: Change Repeat, weekly on Monday and Thursday, ending on a
 date chosen in Ending On, then OK twice; it agreed from the first. The
 repeat's two reserved bytes, like the flags' low byte, are what the Date
-Book's stack had, and are not recorded.
+Book's stack had, and are not recorded. `datealarm` gives the
+appointment an alarm, 5 hours before; on OK the Date Book asks the Alarm
+Manager for its alarm and sets the next, which wanted `AlmGetAlarm` and
+`AlmSetAlarm`: one alarm a database, as `alarm` measures them. Not yet:
+an alarm going off.
 
 `addrdetails` types an address in the Address Book, taps Details...,
 Private and OK, and the alert's OK. It wanted only a field's text kept
