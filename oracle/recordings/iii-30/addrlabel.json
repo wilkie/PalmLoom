@@ -1,0 +1,310 @@
+{
+  "case": "addrlabel",
+  "caseHash": "sha256:f0005bc4ebde8d63aa3fcad286719e983c9a3b82339693e15fb708979a93a2e6",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Address Book",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "creator",
+          "result": "1633969266",
+          "section": "find"
+        },
+        {
+          "args": "Address Book",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "tap 108 152 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "type Smith after 3000",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "edit",
+          "function": "picture",
+          "result": "4000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 30 71 after 4500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "popup",
+          "function": "picture",
+          "result": "5500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 15 144 after 6000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "mobile",
+          "function": "picture",
+          "result": "7000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 30 82 after 7500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "home",
+          "function": "picture",
+          "result": "8500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 120 60 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "away",
+          "function": "picture",
+          "result": "10000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 30 82 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 15 100 after 11500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "fax",
+          "function": "picture",
+          "result": "12500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 15 152 after 13000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "done",
+          "function": "picture",
+          "result": "14000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 14500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "edit",
+          "function": "drawn",
+          "result": "A5B669A6 3430 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "popup",
+          "function": "drawn",
+          "result": "38251AEF 3691 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "mobile",
+          "function": "drawn",
+          "result": "1A19C2BF 3404 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "home",
+          "function": "drawn",
+          "result": "ACC5ABBF 3648 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "away",
+          "function": "drawn",
+          "result": "441C4CA2 3096 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "fax",
+          "function": "drawn",
+          "result": "5C8FF5AB 3466 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "done",
+          "function": "drawn",
+          "result": "97DA2991 3570 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "creator",
+          "result": "1633969266",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "AddressDB",
+          "function": "records",
+          "result": "3",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "size",
+          "result": "451",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "hash",
+          "result": "-597800400",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "size",
+          "result": "15",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "hash",
+          "result": "1511241342",
+          "section": "launch"
+        },
+        {
+          "args": "record 1",
+          "function": "bytes",
+          "result": "000432270000000100536D69746800",
+          "section": "launch"
+        },
+        {
+          "args": "record 2",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 2",
+          "function": "size",
+          "result": "467",
+          "section": "launch"
+        },
+        {
+          "args": "record 2",
+          "function": "hash",
+          "result": "-1757961866",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

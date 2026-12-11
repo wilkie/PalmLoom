@@ -1196,7 +1196,7 @@ impl Engine {
     /// bounds, and raised so that it, its frame and its shadow stay on the
     /// screen [measured: case:dateprefs#sound]; moved left so, likewise
     /// [measured: case:prefgeneral#panels, the list of panels].
-    fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
+    pub(super) fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let (x, y) = self.active_origin()?;
         let (left, top) = (left + i32::from(x), top + i32::from(y));

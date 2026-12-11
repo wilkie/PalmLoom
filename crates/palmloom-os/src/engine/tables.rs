@@ -1062,6 +1062,9 @@ impl Engine {
                 return fault("a tap on a narrow text item's space at its right: not measured");
             }
         }
+        if style == POPUP_ITEM {
+            return self.popup_entered(form, item, bounds, event, &data);
+        }
         let was = self.draw;
         self.draw = form;
         if style == CHECKBOX_ITEM {
@@ -1074,6 +1077,44 @@ impl Engine {
         }
         self.draw = was;
         self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
+        Ok(false)
+    }
+
+    /// A popup item tapped: its list popped up at the item, the item's
+    /// value its selection; the item chosen made its value and drawn, and
+    /// a `tblSelectEvent` queued; not handled [measured: case:addrlabel,
+    /// the Address Book's phone labels; its trace: `TblHandleEvent`, a
+    /// popup trigger of its own drawn and followed, `LstSetPosition`,
+    /// `LstSetSelection`, `LstPopupList`]. The list left with none chosen,
+    /// the item is as it was, and nothing queued [measured:
+    /// case:addrlabel#away].
+    fn popup_entered(
+        &mut self,
+        form: u32,
+        item: u32,
+        bounds: [i32; 4],
+        event: u32,
+        data: &[u8],
+    ) -> Result<bool, Stop> {
+        let list = self.read32(item + ITEM_PTR)?;
+        let value = self.read16(item + ITEM_INT)?;
+        // A pixel right of the item, its value's row at the item's
+        // [measured: case:addrlabel#popup, Work, the first; #home, Home,
+        // the second, Work above it].
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        self.write16(list + 2, (bounds[0] + 1) as u16)?;
+        self.write16(list + 4, (bounds[1] - i32::from(value) * line) as u16)?;
+        self.write16(list + 18, value)?;
+        let Some(chosen) = self.popup_list(list)? else {
+            return Ok(false);
+        };
+        self.write16(item + ITEM_INT, chosen)?;
+        let was = self.draw;
+        self.draw = form;
+        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        self.draw_item(item, bounds)?;
+        self.draw = was;
+        self.enqueue_made_of(event, TBL_SELECT, false, data)?;
         Ok(false)
     }
 
@@ -1382,6 +1423,12 @@ impl Engine {
     fn saved(&mut self, table: u32, row: u16, column: u16) -> Answer {
         let field = table + TABLE_FIELD;
         self.release_focus_of(field)?;
+        // Graffiti's shift let go with the field's focus, its indicator
+        // erased, whatever it showed [measured: case:addrlabel#popup, the
+        // Address Book's last name given up, its shift shown; its trace:
+        // `FldReleaseFocus`, `GrfFieldChange`, `GrfSetState`,
+        // `GsiSetShiftState`].
+        self.set_upper_shift(false)?;
         self.invert_edit_indicators(table, row, column)?;
         self.release_field_text(field)?;
         let attr = self.read16(table + ATTR)?;

@@ -331,6 +331,11 @@ waits. Not yet: an alarm whose program is not the ROM's.
 `addrdetails` types an address in the Address Book, taps Details...,
 Private and OK, and the alert's OK. It wanted only a field's text kept
 when it is compacted in a chunk the program locked itself.
+`addrlabel` changes its phone labels, popup items of the edit view's
+table: the list pops up a pixel right of the label, raised so that the
+label's own item is at it; the item chosen is the label, a tap away
+leaves it. Giving up the last name's editing erases the Graffiti shift
+indicator, as `FldReleaseFocus` lets the shift go.
 
 `todofont` opens To Do's menu: Phone Lookup's alert, then Font..., the
 bold font and OK. It wanted only a popup trigger erased without the
