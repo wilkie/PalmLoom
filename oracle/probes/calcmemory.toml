@@ -1,0 +1,3 @@
+about = "The Calculator's point, sign, memory, clear, percent and division by zero"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

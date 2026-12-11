@@ -399,6 +399,7 @@ In the order that builds an engine:
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
 | `memocaterrors` | Memo Pad's Edit Categories where it refuses: Rename and Delete with none selected, Rename's Cancel, Delete's No, New with a name had, New with none; MemoDB after |
 | `calcmenu` | The Calculator's Edit and Options menus: Copy, Paste, Recent Calculations and About Calculator |
+| `calcmemory` | The Calculator's point, +/-, M+, C, a division by zero, MR, CE, MC and percent |
 | `memoundo3` | Undo in Memo Pad of a Paste over a selection and of typing over one; MemoDB after |
 | `memoundo4` | Pasting over a selection too long for Undo in Memo Pad: its alert, Cancel and OK; MemoDB after |
 | `pastelimit` | How long a selection FldPaste keeps for Undo: its alert where it is longer |
@@ -583,6 +584,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |
 | `memorecord` | Screens by hash; the ROM's own memos by size and CRC. `DmDeleteRecord` of a record the program has keeps it busy, as `DmArchiveRecord` does |
 | `calcmenu` | Screens by hash. `ClipboardAddItem` copies the text to a new chunk of its length, which `ClipboardGetItem` answers. A menu opened again after a dialog opens on its first pulldown |
+| `calcmemory` | Screens by hash. 1.5, and -1.5 after +/-; M+ shows the memory's "m", MC takes it away; 9 divided by 0 shows "-e-"; MR gives -1.5 back, times 2 is -3.; CE and C show 0; 40 plus 10 percent shows 4., equals 44. All agree with nothing new |
 | `memoundo3` | Screens by hash. Undo of a Paste or a key over a selection is `FldDelete` of what went in and `FldInsert` of what it replaced. A menu opened again on the pull-down it was closed from shows the item chosen last inverted, its line from the pull-down's top row. A key queued while text is selected waits for the next event: with no insertion point there is no `InsPtCheckBlink`. Pasting over a selection too long to keep for Undo asks first with an alert (`memoundo4`) |
 | `memoundo4` | Screens by hash. `FldPaste` over a selection too long to keep for Undo asks with `FrmAlert` of the System's alert 10004, OK and Cancel: Cancel leaves all as it was, OK pastes and leaves nothing to undo. The menu opened after it opens on its first pull-down, as after any alert |
 | `keylimit` | A character or a backspace over a selection of 100 or more asks with the same alert, `FldHandleEvent` answering true either way: Cancel leaves all, OK goes on and leaves nothing for `FldUndo`. Over 50, `FldUndo` puts the selection back, the insertion point after it, for a backspace as for a character |

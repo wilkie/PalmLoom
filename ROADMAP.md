@@ -207,7 +207,9 @@ them. `calcmenu` goes on into its menus: Copy and Paste, which want
 `ClipboardAddItem` and `ClipboardGetItem`, the text in a chunk of the
 clipboard's own; Recent Calculations; and About Calculator, which a menu
 opened after a dialog reaches by its title again, for it reopens on its
-first pulldown.
+first pulldown. `calcmemory` takes its other keys: the point, +/-, the
+memory's keys and its "m", C, CE, percent, and dividing by zero, "-e-";
+all agree with nothing new.
 
 A third: `todo` launches the To Do List, taps its one item's checkbox,
 and records ToDoDB after; PalmLoom replays it whole. It wanted a table's
