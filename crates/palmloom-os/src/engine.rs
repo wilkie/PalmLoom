@@ -148,7 +148,7 @@ pub struct Engine {
     semaphores: Vec<(u32, bool)>,
     /// The alarms set and gone off.
     alarms: alarms::Alarms,
-    /// Where the program's own code begins, its `PilotMain`'s caller.
+    /// Where the running program's code begins, its `PilotMain`'s caller.
     own_entry: u32,
     /// The ROM's size and its heap's, from a person's ROM.
     rom_sizes: (u32, u32),
@@ -496,6 +496,7 @@ impl Engine {
             0xA02D => self.mem_handle_size(),
             0xA02F => self.mem_heap_id(true),
             0xA030 => self.mem_handle_data_storage(),
+            0xA032 => self.mem_handle_set_owner(),
             0xA033 => self.mem_handle_resize(),
             0xA035 => self.mem_ptr_unlock(),
             0xA03A => self.mem_num_cards(),
@@ -1193,6 +1194,8 @@ pub(super) struct Program {
     launch: (u16, u32, u16),
     running: Option<u32>,
     a5: u32,
+    /// Where its code begins.
+    entry: u32,
 }
 
 /// `sysAppLaunchFlagNewGlobals`, and the flag the system adds that the
@@ -1305,12 +1308,14 @@ impl Engine {
             launch: std::mem::replace(&mut self.launch, launch),
             running: self.running.replace(id),
             a5: self.cpu.registers.a[5],
+            entry: self.own_entry,
         };
         let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) else {
             return fault("a ROM's program with no code 1");
         };
         let entry = self.chunk(code.len() as u32)?;
         self.write(entry, &code)?;
+        self.own_entry = entry;
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         self.forms.waiting.push(forms::Waiting::Launched {
             resume,
@@ -1338,6 +1343,7 @@ impl Engine {
         self.got = program.got;
         self.launch = program.launch;
         self.running = program.running;
+        self.own_entry = program.entry;
         self.cpu.registers.a[5] = program.a5;
         self.cpu.registers.pc = resume;
         self.cpu.registers.set_sp(sp);

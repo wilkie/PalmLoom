@@ -93,6 +93,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA02D, "MemHandleSize", 4),
     kept_trap(0xA02F, "MemHandleHeapID", 4),
     kept_trap(0xA030, "MemHandleDataStorage", 4),
+    kept_trap(0xA032, "MemHandleSetOwner", 6),
     kept_trap(0xA033, "MemHandleResize", 8),
     kept_trap(0xA035, "MemPtrUnlock", 4),
     kept_trap(0xA036, "MemLocalIDToLockedPtr", 6),

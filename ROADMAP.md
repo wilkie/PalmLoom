@@ -314,8 +314,13 @@ Manager for its alarm and sets the next, which wanted `AlmGetAlarm` and
 program launched as a subcall with `sysAppLaunchCmdAlarmTriggered`, the
 alarm taken away, then the alarm key, `vchrAlarm`, which `SysHandleEvent`
 shows with `sysAppLaunchCmdDisplayAlarm`; an alarm the program purges
-gives neither. Not yet: another program's alarm going off, the Date
-Book's dialog among them.
+gives neither. `datealarmoff` lets the Date Book's go off: a 10:00
+appointment, its alarm 5 minutes before, the clock set to just before;
+while the Date Book waits for ever, the alarm comes before the next tap,
+the Date Book is launched for it and shows its Reminder, and OK goes
+back to the day. It wanted `MemHandleSetOwner`, giving the system the
+Date Book's list of alarms, and chunks resized to no bytes, as
+`memresize` measures. Not yet: the alarm of a program not running.
 
 `addrdetails` types an address in the Address Book, taps Details...,
 Private and OK, and the alert's OK. It wanted only a field's text kept

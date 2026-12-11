@@ -1,0 +1,3 @@
+about = "The Date Book's alarm going off: its Reminder, and OK"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

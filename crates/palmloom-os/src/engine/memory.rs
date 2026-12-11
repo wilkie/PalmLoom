@@ -177,12 +177,11 @@ impl Engine {
     }
 
     /// Makes a chunk a size. One that cannot grow where it is moves if it
-    /// may: if it has a handle and is not locked.
+    /// may: if it has a handle and is not locked. No bytes is a size as
+    /// another, the handle's still locking to a pointer [measured:
+    /// case:memresize].
     fn resize(&mut self, at: u32, size: u32, asked: &str) -> Result<u32, Stop> {
         let chunk = self.chunk_at(at, asked)?;
-        if size == 0 {
-            return fault(format!("{asked} to no bytes: not measured"));
-        }
         if at + Chunk::room(size) <= self.heap_at(at).limit(at) {
             self.heap_at(at).chunks.insert(at, Chunk { size, ..chunk });
             return Ok(0);
@@ -435,6 +434,20 @@ impl Engine {
         }
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleUnlock")?;
         self.unlock(at, "MemHandleUnlock")
+    }
+
+    /// `Err MemHandleSetOwner(MemHandle h, UInt16 owner)`: given to the
+    /// system, owner nought, as the Date Book keeps its alarms' list past
+    /// its launch [measured: case:datealarmoff, the alarm shown after].
+    /// The chunks are not freed by owner here, so nothing more is kept;
+    /// another owner is not measured.
+    pub(super) fn mem_handle_set_owner(&mut self) -> Answer {
+        let owner = self.arg16(4)?;
+        if owner != 0 {
+            return fault(format!("MemHandleSetOwner to {owner}: not measured"));
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
     }
 
     /// `Err MemHandleResize(MemHandle h, UInt32 newSize)`.

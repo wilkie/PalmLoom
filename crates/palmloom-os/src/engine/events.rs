@@ -542,30 +542,8 @@ impl Engine {
             }
             return Ok(());
         }
-        if timeout > 0 {
-            let mut until = self.events.ticks.wrapping_add(timeout as u32);
-            // The pen lifted before the time is out comes then.
-            if let Some((_, _, lifted)) = self.events.touch
-                && self.events.said_down
-                && lifted > self.events.ticks
-            {
-                until = until.min(lifted);
-            }
-            // A tap asked for before the time is out comes then, as the
-            // Launcher, waiting a second at a time, has the pen [measured:
-            // case:launcher#menu].
-            if self.tap_waiting()
-                && let Some((_, at)) = self.next_coming()
-                && at <= until
-            {
-                self.pictures_before_tap()?;
-                self.tap_now();
-                return self.evt_get_event();
-            }
-            self.events.ticks = until;
-            if self.alarms_due()? {
-                return self.evt_get_event();
-            }
+        if timeout > 0 && self.wait_timed(timeout as u32)? {
+            return self.evt_get_event();
         }
         // Waiting for ever with the pen down, until it is lifted: before
         // the next tap, which cannot come while it is down.
@@ -580,12 +558,44 @@ impl Engine {
         // pictures asked for are taken, and the next tap asked for comes
         // [measured: case:memopad#launch].
         if timeout < 0 && self.tap_waiting() {
+            if self.alarm_before_tap()? {
+                return self.evt_get_event();
+            }
             self.pictures_before_tap()?;
             self.tap_now();
             return self.evt_get_event();
         }
         let point = self.pen_here()?;
         self.write_pen_event(at, 0, point)
+    }
+
+    /// Waiting a while: until the time is out, the pen is lifted, a tap
+    /// asked for comes or an alarm goes off; whether an event is to be
+    /// had now.
+    fn wait_timed(&mut self, timeout: u32) -> Result<bool, super::Stop> {
+        // An alarm due before the time is out goes off then.
+        let mut until = self.events.ticks.wrapping_add(timeout);
+        until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));
+        // The pen lifted before the time is out comes then.
+        if let Some((_, _, lifted)) = self.events.touch
+            && self.events.said_down
+            && lifted > self.events.ticks
+        {
+            until = until.min(lifted);
+        }
+        // A tap asked for before the time is out comes then, as the
+        // Launcher, waiting a second at a time, has the pen [measured:
+        // case:launcher#menu].
+        if self.tap_waiting()
+            && let Some((_, at)) = self.next_coming()
+            && at <= until
+        {
+            self.pictures_before_tap()?;
+            self.tap_now();
+            return Ok(true);
+        }
+        self.events.ticks = until;
+        self.alarms_due()
     }
 
     /// The pictures whose time has come, taken: a program that waits a
@@ -650,7 +660,7 @@ impl Engine {
     }
 
     /// The tap or the keys asked for that come first: which, and when.
-    fn next_coming(&self) -> Option<(usize, u32)> {
+    pub(super) fn next_coming(&self) -> Option<(usize, u32)> {
         self.events
             .later
             .iter()

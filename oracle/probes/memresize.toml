@@ -1,0 +1,3 @@
+about = "Chunks resized to no bytes, a pointer and a handle, then to 4"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -88,6 +88,31 @@ impl Engine {
         Ok(true)
     }
 
+    /// The tick the next alarm goes off at, where one is set.
+    pub(in super::super) fn next_alarm_tick(&self) -> Option<u32> {
+        let at = self.alarms.set.values().map(|&(_, at)| at).min()?;
+        let ahead = at.saturating_sub(self.seconds_now());
+        if ahead == 0 {
+            return Some(self.events.ticks);
+        }
+        // At the second's turn: the ticks to the next whole second, then
+        // a hundred a second.
+        let to_second = 100 - self.events.ticks % 100;
+        Some(self.events.ticks + to_second + (ahead - 1) * 100)
+    }
+
+    /// Waiting for ever, an alarm due before the next tap gone off first
+    /// [measured: case:datealarmoff#reminder]: whether one did.
+    pub(in super::super) fn alarm_before_tap(&mut self) -> Result<bool, Stop> {
+        match (self.next_alarm_tick(), self.next_coming()) {
+            (Some(alarm), Some((_, tap))) if alarm < tap => {
+                self.events.ticks = alarm;
+                self.alarms_due()
+            }
+            _ => Ok(false),
+        }
+    }
+
     /// The alarm key handled: each alarm gone off launched with
     /// `sysAppLaunchCmdDisplayAlarm`, the sound's byte nought [measured:
     /// case:alarmoff].
@@ -102,8 +127,14 @@ impl Engine {
     /// block, the reference, the seconds and a byte nought: whether it
     /// left the byte set.
     fn alarm_launch(&mut self, db: u32, command: u16, reference: u32, at: u32) -> Result<bool, Stop> {
-        if db != super::launched::SELF {
-            return fault("an alarm going off for another program: not measured");
+        // The running program's: the probe's own, or the ROM's it
+        // launched [measured: case:datealarmoff, the Date Book's].
+        let running = match self.running {
+            Some(id) => id == db,
+            None => db == super::launched::SELF,
+        };
+        if !running {
+            return fault("an alarm going off for a program not running: not measured");
         }
         let entry = self.own_entry;
         let sp = self.cpu.registers.sp();
