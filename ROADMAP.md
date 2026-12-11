@@ -335,7 +335,9 @@ when it is compacted in a chunk the program locked itself.
 table: the list pops up a pixel right of the label, raised so that the
 label's own item is at it; the item chosen is the label, a tap away
 leaves it. Giving up the last name's editing erases the Graffiti shift
-indicator, as `FldReleaseFocus` lets the shift go.
+indicator, as `FldReleaseFocus` lets the shift go. `addrshow` types two
+phones and chooses in Details which the list shows; it agreed from the
+first.
 
 `todofont` opens To Do's menu: Phone Lookup's alert, then Font..., the
 bold font and OK. It wanted only a popup trigger erased without the

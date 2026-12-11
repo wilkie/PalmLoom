@@ -1,0 +1,3 @@
+about = "The Address Book's Show in List: the phone its list shows"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
