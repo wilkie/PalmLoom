@@ -1,0 +1,3 @@
+about = "Memo Pad's new memos sorted alphabetically, then by hand"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

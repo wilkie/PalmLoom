@@ -689,7 +689,9 @@ popups, the date by the System's Due Date; it agreed from the first.
 
 `memoprefs` and `addrmenu` open Memo Pad's Preferences and About and the
 Address Book's Edit and Options menus, which agree with nothing new but
-Undo of a field never changed, which does nothing. `addrprefs` goes on
+Undo of a field never changed, which does nothing. `memosort` adds memos
+sorted alphabetically, Apple first and Zebra last, then by hand, Mango
+last; it agrees with nothing new. `addrprefs` goes on
 into the Address Book's Font, Preferences and Rename Custom Fields
 dialogs; its Preferences sort the records again with `DmQuickSort`,
 which on Palm OS 3.0 is, `quicksort` measures, the insertion sort with

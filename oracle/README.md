@@ -429,6 +429,7 @@ In the order that builds an engine:
 | `todonote` | To Do's Attach Note: a note typed into a new to-do's note view, and Done |
 | `tododelete` | To Do's Delete Item: a new to-do deleted without its backup copy |
 | `memoprefs` | Memo Pad's Preferences, its sort popup over the dialog, Alphabetic, OK, and About |
+| `memosort` | Memo Pad's Preferences to Alphabetic, New Apple and Zebra; to Manual, New Mango |
 | `addrmenu` | The Address Book's Edit menu, Undo of its empty Look Up, Options and About |
 | `addrprefs` | The Address Book's Font, Preferences (sorted again) and Rename Custom Fields dialogs |
 | `quicksort` | DmQuickSort by a comparator of the probe's: its calls, and the order after |
@@ -618,6 +619,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `todonote` | Screens by hash; To Do's own record by size and hash. Attach Note while the description is edited: `FrmGotoForm`'s `frmCloseEvent` has the form let the table's editing go, `TblReleaseFocus`, which compacts the field's text in the record, before it is erased and deleted. The note follows the description in the record |
 | `tododelete` | Screens by hash; To Do's own record by size and hash. Delete Item's dialog, its checkbox unchecked: the record deleted, not archived |
 | `memoprefs` | Screens by hash. Memo Pad's Preferences and About need nothing new: what `memomenu`, `memofont` and the popups measured draws them the same |
+| `memosort` | Screens by hash. Sorted alphabetically, Apple goes first and Zebra last; sorted by hand again, Mango goes last. MemoDB after. All agree with nothing new |
 | `addrmenu` | Screens by hash. Undo of a field never changed, the empty Look Up, does nothing. The Look Up's insertion point, which PalmLoom does not draw, is off between 0.8 and 1.2 seconds after a tap here, and on at 0.6 and 1.4: the pictures after Undo and OK are taken at 1 second |
 | `addrprefs` | Screens by hash. The Preferences' OK sorts AddressDB again with `DmQuickSort`; the rest needs nothing new |
 | `quicksort` | Ten records, keys 3 1 2 1 3 0 5 2 4 1. No quicksort: `DmInsertionSort`'s calls, its ties taken otherwise. A record not above the one before stays; one found equal to the middle of the search goes before it, the search ended; one equal to the record where the search ends goes before it. Records equal do not keep their order: keys 1 end j d b. Attributes and IDs unchanged |
