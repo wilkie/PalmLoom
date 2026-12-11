@@ -1265,7 +1265,8 @@ impl Engine {
     /// equal, the records after it are asked in turn until one is not, and
     /// that is the place. A deleted record in the middle is passed over
     /// for the nearest before it that is not [measured: case:sorting#search,
-    /// case:sorting#deleted]. The comparator is given the new record and
+    /// case:sorting#deleted]; none, the first is the place [measured:
+    /// case:sortdeleted]. The comparator is given the new record and
     /// its information, the other's and its own -- its attributes and ID
     /// -- the number asked, and the app info's handle.
     pub(super) fn dm_find_sort_position(&mut self) -> Answer {
@@ -1314,8 +1315,13 @@ impl Engine {
         let middle = u16::midpoint(search.low, search.high);
         let mut probe = middle;
         while self.is_deleted(search.reference, probe)? {
+            // None but deleted from the middle to the first: the search
+            // ends, the place the first, nothing more asked [measured:
+            // case:sortdeleted]. Only so while the search's low is the
+            // first: a record below a low moved up was compared, so is
+            // not deleted.
             if probe == 0 {
-                return fault("DmFindSortPosition with only deleted records before: not measured");
+                return self.search_done(&search, search.low);
             }
             probe -= 1;
         }
@@ -1493,8 +1499,17 @@ impl Engine {
             }
             return self.search_on(search);
         }
+        // Greater than a record below a deleted middle, with none but
+        // deleted records after it to the high: the place just past it,
+        // nothing more asked [measured: case:sortdeleted, "bDF"]. A record
+        // not deleted among those is not measured.
         if search.moved && result > 0 {
-            return fault("DmFindSortPosition after a record below a deleted one: not measured");
+            for index in search.probe + 1..search.high {
+                if !self.is_deleted(search.reference, index)? {
+                    return fault("DmFindSortPosition after a record below a deleted one: not measured");
+                }
+            }
+            return self.search_done(&search, search.probe + 1);
         }
         match result.cmp(&0) {
             std::cmp::Ordering::Less => search.high = search.probe,

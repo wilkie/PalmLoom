@@ -291,6 +291,12 @@ a half is finer than that. It waits on a clock that counts the device's
 time spent running, and that clock is not near.
 
 `todocheck` checks off To Do's to-do, which agreed with nothing new.
+`todopurge` purges it, then a new to-do, Call, checked off and purged
+without its archive copy: both leave a deleted record. Call's place,
+after the deleted one, wanted `DmFindSortPosition` among deleted records
+at the start, which `sortdeleted` measures: none but deleted from the
+middle down, the first is the place; greater than a record below
+deleted ones to the end, just past it.
 `tododetails` taps its description, then Details..., priority 3 and OK.
 It wanted a table's text item begun by the pen -- the program's load
 routine called, the focus the table's, the insertion point where the pen
