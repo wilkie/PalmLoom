@@ -1,0 +1,3 @@
+about = "Alarms going off: the triggered launch, the alarm key and the display launch; one purged"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

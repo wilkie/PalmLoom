@@ -563,6 +563,9 @@ impl Engine {
                 return self.evt_get_event();
             }
             self.events.ticks = until;
+            if self.alarms_due()? {
+                return self.evt_get_event();
+            }
         }
         // Waiting for ever with the pen down, until it is lifted: before
         // the next tap, which cannot come while it is down.

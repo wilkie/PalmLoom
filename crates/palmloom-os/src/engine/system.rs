@@ -129,7 +129,10 @@ impl Engine {
                     self.enqueue_form_event(APP_STOP, 0)?;
                 }
                 let hard = key.wrapping_sub(super::events::HARD_KEYS);
-                if hard < 4 && modifiers & COMMAND != 0 {
+                if key == super::alarms::ALARM_KEY && modifiers & COMMAND != 0 {
+                    self.alarms_shown()?;
+                    true
+                } else if hard < 4 && modifiers & COMMAND != 0 {
                     self.hard_button(hard as u8)?
                 } else {
                     launch
@@ -460,47 +463,6 @@ impl Engine {
 }
 
 impl Engine {
-    /// `Err AlmSetAlarm(UInt16 cardNo, LocalID dbID, UInt32 ref, UInt32
-    /// alarmSeconds, Boolean quiet)`: the database's one alarm set, the
-    /// one before replaced, or taken away with nought; no error [measured:
-    /// case:alarm]. An alarm not ahead of now, which would go off, and an
-    /// alarm going off, are not measured.
-    pub(super) fn alm_set_alarm(&mut self) -> Answer {
-        let (card, db) = (self.arg16(0)?, self.arg32(2)?);
-        let (reference, seconds) = (self.arg32(6)?, self.arg32(10)?);
-        if card != 0 {
-            return fault(format!("AlmSetAlarm of card {card}: not measured"));
-        }
-        if seconds == 0 {
-            self.alarms.remove(&db);
-        } else if seconds <= self.seconds_now() {
-            return fault("AlmSetAlarm of a time not ahead: not measured");
-        } else {
-            self.alarms.insert(db, (reference, seconds));
-        }
-        self.cpu.registers.d[0] = 0;
-        Ok(())
-    }
-
-    /// `UInt32 AlmGetAlarm(UInt16 cardNo, LocalID dbID, UInt32 *refP)`:
-    /// the database's alarm's seconds, its reference given; with none,
-    /// nought, the reference left as it was [measured: case:alarm].
-    pub(super) fn alm_get_alarm(&mut self) -> Answer {
-        let (card, db, at) = (self.arg16(0)?, self.arg32(2)?, self.arg32(6)?);
-        if card != 0 {
-            return fault(format!("AlmGetAlarm of card {card}: not measured"));
-        }
-        let seconds = match self.alarms.get(&db).copied() {
-            Some((reference, seconds)) => {
-                self.write32(at, reference)?;
-                seconds
-            }
-            None => 0,
-        };
-        self.cpu.registers.d[0] = seconds;
-        Ok(())
-    }
-
     /// `Err SysUIAppSwitch(UInt16 cardNo, LocalID dbID, UInt16 cmd, MemPtr
     /// cmdPBP)`: the program running asked to stop, and no error
     /// [measured: case:hotsyncmodem, HotSync's Modem Setup switching to the

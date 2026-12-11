@@ -1,0 +1,126 @@
+//! The Alarm Manager: an alarm set for a database, and its going off.
+
+use std::collections::BTreeMap;
+
+use super::{Answer, Engine, Stop, fault};
+
+/// `sysAppLaunchCmdAlarmTriggered` and `sysAppLaunchCmdDisplayAlarm`.
+const ALARM_TRIGGERED: u16 = 6;
+const DISPLAY_ALARM: u16 = 7;
+/// The flags of an alarm's launches: `sysAppLaunchFlagSubCall`
+/// [measured: case:alarmoff].
+const SUB_CALL: u16 = 0x0010;
+/// The key an alarm gone off queues, `vchrAlarm`, with `commandKeyMask`
+/// [measured: case:alarmoff].
+pub(super) const ALARM_KEY: u16 = 0x010D;
+const COMMAND: u16 = 0x0008;
+
+/// The alarms set, by database: each one's reference and when; and those
+/// gone off and not yet shown.
+#[derive(Debug, Default)]
+pub(super) struct Alarms {
+    set: BTreeMap<u32, (u32, u32)>,
+    shown: Vec<(u32, u32, u32)>,
+}
+
+impl Engine {
+    /// `Err AlmSetAlarm(UInt16 cardNo, LocalID dbID, UInt32 ref, UInt32
+    /// alarmSeconds, Boolean quiet)`: the database's one alarm set, the
+    /// one before replaced, or taken away with nought; no error [measured:
+    /// case:alarm]. An alarm not ahead of now, which would go off, and an
+    /// alarm going off, are not measured.
+    pub(in super::super) fn alm_set_alarm(&mut self) -> Answer {
+        let (card, db) = (self.arg16(0)?, self.arg32(2)?);
+        let (reference, seconds) = (self.arg32(6)?, self.arg32(10)?);
+        if card != 0 {
+            return fault(format!("AlmSetAlarm of card {card}: not measured"));
+        }
+        if seconds == 0 {
+            self.alarms.set.remove(&db);
+        } else if seconds <= self.seconds_now() {
+            return fault("AlmSetAlarm of a time not ahead: not measured");
+        } else {
+            self.alarms.set.insert(db, (reference, seconds));
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `UInt32 AlmGetAlarm(UInt16 cardNo, LocalID dbID, UInt32 *refP)`:
+    /// the database's alarm's seconds, its reference given; with none,
+    /// nought, the reference left as it was [measured: case:alarm].
+    pub(in super::super) fn alm_get_alarm(&mut self) -> Answer {
+        let (card, db, at) = (self.arg16(0)?, self.arg32(2)?, self.arg32(6)?);
+        if card != 0 {
+            return fault(format!("AlmGetAlarm of card {card}: not measured"));
+        }
+        let seconds = match self.alarms.set.get(&db).copied() {
+            Some((reference, seconds)) => {
+                self.write32(at, reference)?;
+                seconds
+            }
+            None => 0,
+        };
+        self.cpu.registers.d[0] = seconds;
+        Ok(())
+    }
+
+    /// The alarms whose time has come, gone off, earliest first: each one
+    /// taken away, its program launched with `sysAppLaunchCmdAlarmTriggered`,
+    /// and, where it does not purge it, the alarm key queued for
+    /// `SysHandleEvent` to show it [measured: case:alarmoff]. Only the
+    /// running program's own alarm is measured. Whether one went off.
+    pub(in super::super) fn alarms_due(&mut self) -> Result<bool, Stop> {
+        let now = self.seconds_now();
+        let mut due: Vec<_> = self.alarms.set.iter().filter(|(_, (_, at))| *at <= now).map(|(&db, &(r, at))| (at, db, r)).collect();
+        if due.is_empty() {
+            return Ok(false);
+        }
+        due.sort_unstable();
+        for (at, db, reference) in due {
+            self.alarms.set.remove(&db);
+            let purge = self.alarm_launch(db, ALARM_TRIGGERED, reference, at)?;
+            if !purge {
+                self.alarms.shown.push((db, reference, at));
+                self.enqueue_key([ALARM_KEY, 0, COMMAND]);
+            }
+        }
+        Ok(true)
+    }
+
+    /// The alarm key handled: each alarm gone off launched with
+    /// `sysAppLaunchCmdDisplayAlarm`, the sound's byte nought [measured:
+    /// case:alarmoff].
+    pub(in super::super) fn alarms_shown(&mut self) -> Answer {
+        for (db, reference, at) in std::mem::take(&mut self.alarms.shown) {
+            self.alarm_launch(db, DISPLAY_ALARM, reference, at)?;
+        }
+        Ok(())
+    }
+
+    /// The program of the database launched as a subcall with an alarm's
+    /// block, the reference, the seconds and a byte nought: whether it
+    /// left the byte set.
+    fn alarm_launch(&mut self, db: u32, command: u16, reference: u32, at: u32) -> Result<bool, Stop> {
+        if db != super::launched::SELF {
+            return fault("an alarm going off for another program: not measured");
+        }
+        let entry = self.own_entry;
+        let sp = self.cpu.registers.sp();
+        let block = (sp - 16) & !1;
+        self.write32(block, reference)?;
+        self.write32(block + 4, at)?;
+        self.write16(block + 8, 0)?;
+        self.cpu.registers.set_sp(block);
+        let mut arguments = command.to_be_bytes().to_vec();
+        arguments.extend_from_slice(&block.to_be_bytes());
+        arguments.extend_from_slice(&SUB_CALL.to_be_bytes());
+        // The start-up code reads its launch from `SysAppStartup`.
+        let was = std::mem::replace(&mut self.launch, (command, block, SUB_CALL));
+        let called = self.call_now(entry, &arguments);
+        self.launch = was;
+        self.cpu.registers.set_sp(sp);
+        called?;
+        Ok(self.byte(block + 8)? != 0)
+    }
+}

@@ -17,6 +17,7 @@ use palmloom_pdb::{Database, Entries, FourCc};
 use crate::{collation, traps};
 use system::Semaphore;
 
+mod alarms;
 mod alerts;
 mod chars;
 mod datamgr;
@@ -145,8 +146,10 @@ pub struct Engine {
     /// The resource semaphores made: each one's ID, and whether it is
     /// reserved.
     semaphores: Vec<(u32, bool)>,
-    /// The alarms set, by database: each one's reference and when.
-    alarms: std::collections::BTreeMap<u32, (u32, u32)>,
+    /// The alarms set and gone off.
+    alarms: alarms::Alarms,
+    /// Where the program's own code begins, its `PilotMain`'s caller.
+    own_entry: u32,
     /// The ROM's size and its heap's, from a person's ROM.
     rom_sizes: (u32, u32),
     prefs: prefs::Prefs,
@@ -244,7 +247,8 @@ impl Engine {
             rom_databases: Vec::new(),
             rom_sizes: (0, 0),
             semaphores: Vec::new(),
-            alarms: std::collections::BTreeMap::new(),
+            alarms: alarms::Alarms::default(),
+            own_entry: 0,
             libraries: library::Libraries::new(),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
@@ -277,6 +281,7 @@ impl Engine {
         };
         let entry = engine.chunk(code.len() as u32)?;
         engine.write(entry, &code)?;
+        engine.own_entry = entry;
 
         // `pref` 0: the priority, the stack's size, the heap's least.
         let stack = match engine.resource(*b"pref", 0) {

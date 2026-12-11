@@ -309,8 +309,13 @@ repeat's two reserved bytes, like the flags' low byte, are what the Date
 Book's stack had, and are not recorded. `datealarm` gives the
 appointment an alarm, 5 hours before; on OK the Date Book asks the Alarm
 Manager for its alarm and sets the next, which wanted `AlmGetAlarm` and
-`AlmSetAlarm`: one alarm a database, as `alarm` measures them. Not yet:
-an alarm going off.
+`AlmSetAlarm`: one alarm a database, as `alarm` measures them.
+`alarmoff` lets the probe's own alarms go off while it waits: the
+program launched as a subcall with `sysAppLaunchCmdAlarmTriggered`, the
+alarm taken away, then the alarm key, `vchrAlarm`, which `SysHandleEvent`
+shows with `sysAppLaunchCmdDisplayAlarm`; an alarm the program purges
+gives neither. Not yet: another program's alarm going off, the Date
+Book's dialog among them.
 
 `addrdetails` types an address in the Address Book, taps Details...,
 Private and OK, and the alert's OK. It wanted only a field's text kept
