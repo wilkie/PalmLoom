@@ -1288,6 +1288,22 @@ impl Engine {
         result: u32,
         lookup: Option<lookup::Lookup>,
     ) -> Answer {
+        let (program, entry) = self.enter_program(id, launch)?;
+        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
+        self.forms.waiting.push(forms::Waiting::Launched {
+            resume,
+            sp,
+            result,
+            program: Box::new(program),
+            lookup: lookup.map(Box::new),
+        });
+        self.call(entry, &[])
+    }
+
+    /// A program of the ROM made the one running, its launch the one
+    /// given, its code put in a chunk: what it puts aside, and where its
+    /// code begins.
+    fn enter_program(&mut self, id: u32, launch: (u16, u32, u16)) -> Result<(Program, u32), Stop> {
         let Some(file) = self.rom_database(id).map(|database| database.file.clone()) else {
             return fault(format!("SysAppLaunch of {id:08x}: no program of the ROM's"));
         };
@@ -1316,15 +1332,18 @@ impl Engine {
         let entry = self.chunk(code.len() as u32)?;
         self.write(entry, &code)?;
         self.own_entry = entry;
-        let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
-        self.forms.waiting.push(forms::Waiting::Launched {
-            resume,
-            sp,
-            result,
-            program: Box::new(program),
-            lookup: lookup.map(Box::new),
-        });
-        self.call(entry, &[])
+        Ok((program, entry))
+    }
+
+    /// The program put aside the one running again.
+    fn leave_program(&mut self, program: Program) {
+        self.resources = program.resources;
+        self.header = program.header;
+        self.got = program.got;
+        self.launch = program.launch;
+        self.running = program.running;
+        self.own_entry = program.entry;
+        self.cpu.registers.a[5] = program.a5;
     }
 
     /// A program `SysAppLaunch` ran has returned: the caller's own again,
@@ -1338,13 +1357,7 @@ impl Engine {
         lookup: Option<lookup::Lookup>,
     ) -> Answer {
         let answer = self.cpu.registers.d[0];
-        self.resources = program.resources;
-        self.header = program.header;
-        self.got = program.got;
-        self.launch = program.launch;
-        self.running = program.running;
-        self.own_entry = program.entry;
-        self.cpu.registers.a[5] = program.a5;
+        self.leave_program(program);
         self.cpu.registers.pc = resume;
         self.cpu.registers.set_sp(sp);
         self.out32(result, answer)?;

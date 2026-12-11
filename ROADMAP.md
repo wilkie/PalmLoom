@@ -321,7 +321,12 @@ while the Date Book waits for ever, the alarm comes before the next tap,
 the Date Book is launched for it and shows its Reminder, and OK goes
 back to the day. It wanted `MemHandleSetOwner`, giving the system the
 Date Book's list of alarms, and chunks resized to no bytes, as
-`memresize` measures. Not yet: the alarm of a program not running.
+`memresize` measures. `datealarmmemo` stops the Date Book before its
+alarm and runs Memo Pad: the alarm launches the Date Book, not running,
+to its end without globals, and its Reminder shows over Memo Pad and
+goes back to it. Over the probe, which has no form, the debug ROM's
+Reminder ends in a fatal error, "NULL form", so a program with forms
+waits. Not yet: an alarm whose program is not the ROM's.
 
 `addrdetails` types an address in the Address Book, taps Details...,
 Private and OK, and the alert's OK. It wanted only a field's text kept

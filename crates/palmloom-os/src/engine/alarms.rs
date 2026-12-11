@@ -128,15 +128,19 @@ impl Engine {
     /// left the byte set.
     fn alarm_launch(&mut self, db: u32, command: u16, reference: u32, at: u32) -> Result<bool, Stop> {
         // The running program's: the probe's own, or the ROM's it
-        // launched [measured: case:datealarmoff, the Date Book's].
+        // launched [measured: case:datealarmoff, the Date Book's], a
+        // subcall. A ROM program not running is run to its end without
+        // globals of its own, as another program waits [measured:
+        // case:datealarmmemo, the Date Book's Reminder over Memo Pad];
+        // its flags, nought here, are not seen by any probe.
         let running = match self.running {
             Some(id) => id == db,
             None => db == super::launched::SELF,
         };
-        if !running {
-            return fault("an alarm going off for a program not running: not measured");
+        if !running && self.rom_database(db).is_none() {
+            return fault("an alarm going off for a program not running, not the ROM's: not measured");
         }
-        let entry = self.own_entry;
+        let flags = if running { SUB_CALL } else { 0 };
         let sp = self.cpu.registers.sp();
         let block = (sp - 16) & !1;
         self.write32(block, reference)?;
@@ -145,11 +149,19 @@ impl Engine {
         self.cpu.registers.set_sp(block);
         let mut arguments = command.to_be_bytes().to_vec();
         arguments.extend_from_slice(&block.to_be_bytes());
-        arguments.extend_from_slice(&SUB_CALL.to_be_bytes());
-        // The start-up code reads its launch from `SysAppStartup`.
-        let was = std::mem::replace(&mut self.launch, (command, block, SUB_CALL));
-        let called = self.call_now(entry, &arguments);
-        self.launch = was;
+        arguments.extend_from_slice(&flags.to_be_bytes());
+        let called = if running {
+            // The start-up code reads its launch from `SysAppStartup`.
+            let was = std::mem::replace(&mut self.launch, (command, block, flags));
+            let called = self.call_now(self.own_entry, &arguments);
+            self.launch = was;
+            called
+        } else {
+            let (program, entry) = self.enter_program(db, (command, block, flags))?;
+            let called = self.call_now(entry, &arguments);
+            self.leave_program(program);
+            called
+        };
         self.cpu.registers.set_sp(sp);
         called?;
         Ok(self.byte(block + 8)? != 0)

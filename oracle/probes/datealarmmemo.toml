@@ -1,0 +1,3 @@
+about = "The Date Book's alarm going off while Memo Pad runs: its Reminder over Memo Pad"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

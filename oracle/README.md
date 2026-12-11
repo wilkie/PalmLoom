@@ -380,6 +380,7 @@ In the order that builds an engine:
 | `hotsynclog` | Log; Done; "Enter phone #"; Cancel; the Calculator's button. The battery read only before |
 | `alarm` | `AlmGetAlarm` and `AlmSetAlarm` of the probe's database and another: none, set, replaced, cleared |
 | `alarmoff` | The probe's own alarms going off while it waits, each event given to `SysHandleEvent`; the second purged when triggered |
+| `datealarmmemo` | As `datealarmoff`, the Date Book stopped before its alarm; Memo Pad launched, the Reminder over it, OK |
 | `datealarmoff` | The clock at 9:54:52; the Date Book's 10:00 appointment given an alarm 5 minutes before; the Reminder when it goes off; OK |
 | `memresize` | `MemPtrResize` and `MemHandleResize` to nought, then to 4; the handle locked while of no bytes |
 | `datealarm` | The Date Book's Details..., Alarm, the units' popup, Hours, OK |
@@ -558,6 +559,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `hotsynclog` | Screens by hash. "Never synchronized."; Phone Setup, its dial prefix and call waiting texts; HotSync again after Cancel |
 | `alarm` | No error each. One alarm a database, the seconds as set and the reference given, replaced by the next set; another database's its own; nought clears it. With none, nought, and the reference left as it was |
 | `alarmoff` | Inside `EvtGetEvent` the program is launched with `sysAppLaunchCmdAlarmTriggered` (6), flags `sysAppLaunchFlagSubCall` (0x10), its block the reference, the seconds set and `purgeAlarm` false; the alarm is taken away. Then the key `vchrAlarm` (0x10D) with `commandKeyMask`; `SysHandleEvent` takes it, true, and launches `sysAppLaunchCmdDisplayAlarm` (7), the same reference and seconds, `soundAlarm` false. Purged, no key and no display |
+| `datealarmmemo` | Screens by hash. Memo Pad; the Date Book's Reminder over it, the same as over the Date Book; OK, Memo Pad again. The alarm 12 seconds on before, none after |
 | `datealarmoff` | Screens by hash. The Reminder: the alarm clock, "Meet", "10:00 am - 11:00 am", "Thursday, 1/1/98", OK; OK back to the day view. No alarm set after. The program the alarm launches is the one running |
 | `memresize` | No bytes is a size like another: no error, the size nought, the handle locking to a pointer; resized to 4 again, no error |
 | `datealarm` | Screens by hash. The check box gives 5 Minutes; the popup's Minutes, Hours, Days; the day view's alarm clock at the appointment's right. The record's alarm: 5 (05) hours (01) |
