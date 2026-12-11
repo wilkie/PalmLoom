@@ -1373,8 +1373,26 @@ impl Engine {
     /// event not measured.
     pub(super) fn fld_handle_event(&mut self) -> Answer {
         let (field, event) = (self.field_arg()?, self.arg32(4)?);
+        // A `fldEnterEvent`: the focus taken, the pen followed and the
+        // insertion point where it went down, handled [measured:
+        // case:expenseamount, Expense's amount, a table's field Expense
+        // edits itself, given the event by it].
+        if self.read16(event)? == FLD_ENTER {
+            if self.field_attr(field)? & HAS_FOCUS == 0 {
+                self.focus_field(Some(field), None)?;
+                self.shift_if_empty(field)?;
+            }
+            let point = (
+                i32::from(self.read16(event + 4)? as i16),
+                i32::from(self.read16(event + 6)? as i16),
+            );
+            self.track_pen();
+            self.field_tapped(field, point)?;
+            self.cpu.registers.d[0] = 1;
+            return Ok(());
+        }
         if self.read16(event)? != KEY_DOWN_EVENT {
-            return super::fault("FldHandleEvent but of a key: not measured");
+            return super::fault("FldHandleEvent but of a key or the pen entering: not measured");
         }
         if self.field_attr(field)? & HAS_FOCUS == 0 {
             self.cpu.registers.d[0] = 0;
