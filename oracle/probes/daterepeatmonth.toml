@@ -1,0 +1,3 @@
+about = "The Date Book's Change Repeat: daily, yearly, and monthly by day every 12th month"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

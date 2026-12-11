@@ -306,7 +306,8 @@ dialog's pictures taken only up to its next tap. `daterepeat` goes on
 to Repeat: Change Repeat, weekly on Monday and Thursday, ending on a
 date chosen in Ending On, then OK twice; it agreed from the first. The
 repeat's two reserved bytes, like the flags' low byte, are what the Date
-Book's stack had, and are not recorded. `datealarm` gives the
+Book's stack had, and are not recorded. `daterepeatmonth` takes Day,
+Year, then Month by day, and types into Every; it agreed from the first. `datealarm` gives the
 appointment an alarm, 5 hours before; on OK the Date Book asks the Alarm
 Manager for its alarm and sets the next, which wanted `AlmGetAlarm` and
 `AlmSetAlarm`: one alarm a database, as `alarm` measures them.
