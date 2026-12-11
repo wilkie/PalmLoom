@@ -507,7 +507,10 @@ Delete Item, with and without a record selected; both wanted nothing
 new. `security` takes the Security program: `PwdExists`, `PwdSet`,
 `PwdVerify` and `PrefSetPreferences`; an alert's help "i"; a field
 drawn again after a key erasing only its whole lines; and a selector
-trigger relabelled narrower erasing its old frame. `mail` takes Mail:
+trigger relabelled narrower erasing its old frame; it goes on to delete
+the password, which wanted `PwdSet` over one, measured with `PwdVerify`
+by `pwdset`: the old one given rightly, the new set or, empty, none;
+given wrongly, nothing changed. `mail` takes Mail:
 `TblSetBounds`, `TblHasScrollBar`, `FldSetMaxChars`,
 `FldMakeFullyVisible`, `TblHandleEvent` of a `tblEnterEvent`; a scroll
 bar with nothing to scroll not erasing; a push button tapped inverted,

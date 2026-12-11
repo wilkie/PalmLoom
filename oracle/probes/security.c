@@ -3,7 +3,10 @@
  * and the alert's Hide, pictured; the Password trigger, pictured, types
  * abc, pictured; OK, pictured, types abc again, pictured; OK, pictured;
  * Show, pictured, types abc, pictured; Show, pictured; Forgotten
- * Password, pictured; No, pictured; then Applications, which stops it
+ * Password, pictured; No, pictured; the Password trigger again, which
+ * asks for the current password, pictured; types abc and OK, which offers
+ * a new one or Delete, pictured; Delete, pictured; then Applications,
+ * which stops it
  * (oracle/host/record.lua). After: the system's preferences' bytes from
  * the twelfth, and whether a password is set. Screens by hash only.
  */
@@ -95,7 +98,14 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("forgotten", 18500);
     ask(65, 146, 19000);
     pictureLater("kept", 20000);
-    ask(14, 175, 20500);
+    ask(120, 58, 20500);
+    pictureLater("change", 21500);
+    probe("key", "type abc after 22000", "0");
+    ask(18, 145, 23000);
+    pictureLater("current", 24000);
+    ask(110, 146, 24500);
+    pictureLater("deleted", 25500);
+    ask(14, 175, 26000);
     err = SysAppLaunch(0, app, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

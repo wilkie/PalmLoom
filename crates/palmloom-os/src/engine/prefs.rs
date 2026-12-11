@@ -219,33 +219,42 @@ impl Engine {
         Ok(())
     }
 
-    /// `void PwdSet(Char *oldPassword, Char *newPassword)`: the password
-    /// set, none being set before [measured: case:security#assigned].
-    /// Another set over one, or one set empty, is not measured.
+    /// `void PwdSet(Char *oldPassword, Char *newPassword)`: with none
+    /// set, the new one set [measured: case:security#assigned]; over one,
+    /// with the old given rightly, the new one set, or none where it is
+    /// empty or NULL; with the old wrong, nothing changed [measured:
+    /// case:pwdset]. Over one with the old NULL, or none set with an old
+    /// given or none new, is not measured.
     pub(super) fn pwd_set(&mut self) -> Answer {
         let (old, new) = (self.arg32(0)?, self.arg32(4)?);
-        if self.prefs.password.is_some() {
-            return super::fault("PwdSet over a password: not measured");
-        }
-        let old = if old == 0 { Vec::new() } else { self.string(old)? };
+        let given = if old == 0 { None } else { Some(self.string(old)?) };
         let new = if new == 0 { Vec::new() } else { self.string(new)? };
-        if !old.is_empty() || new.is_empty() {
-            return super::fault("PwdSet with an old password, or none new: not measured");
+        match (&self.prefs.password, given) {
+            (Some(_), None) => super::fault("PwdSet over a password with no old one: not measured"),
+            (Some(password), Some(given)) => {
+                if *password == given {
+                    self.prefs.password = (!new.is_empty()).then_some(new);
+                }
+                Ok(())
+            }
+            (None, given) => {
+                if given.is_some_and(|given| !given.is_empty()) || new.is_empty() {
+                    return super::fault("PwdSet with an old password, or none new: not measured");
+                }
+                self.prefs.password = Some(new);
+                Ok(())
+            }
         }
-        self.prefs.password = Some(new);
-        Ok(())
     }
 
-    /// `Boolean PwdVerify(Char *string)`: whether it is the password
-    /// [measured: case:security#assigned, the one just set]. Another, or
-    /// none set, is not measured.
+    /// `Boolean PwdVerify(Char *string)`: whether it is the password,
+    /// letter for letter, capitals not matching small ones; none set,
+    /// false, even of the empty string [measured: case:pwdset;
+    /// case:security#assigned].
     pub(super) fn pwd_verify(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let given = if at == 0 { Vec::new() } else { self.string(at)? };
-        if self.prefs.password.as_ref() != Some(&given) {
-            return super::fault("PwdVerify of another than the password: not measured");
-        }
-        self.cpu.registers.d[0] = 1;
+        self.cpu.registers.d[0] = u32::from(self.prefs.password.as_ref() == Some(&given));
         Ok(())
     }
 

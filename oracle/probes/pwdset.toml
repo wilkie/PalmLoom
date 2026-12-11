@@ -1,0 +1,3 @@
+about = "PwdSet over a password, right and wrong, emptied; PwdVerify"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

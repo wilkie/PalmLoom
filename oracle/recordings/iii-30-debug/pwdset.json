@@ -1,0 +1,144 @@
+{
+  "case": "pwdset",
+  "caseHash": "sha256:59971ec9fe63d973939c5cf13f9096b9f257ac23948f9e77b907d8467190fcff",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "start",
+          "function": "PwdExists",
+          "result": "0"
+        },
+        {
+          "args": "set",
+          "function": "PwdExists",
+          "result": "1"
+        },
+        {
+          "args": "set abc",
+          "function": "PwdVerify",
+          "result": "1"
+        },
+        {
+          "args": "set def",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "changed",
+          "function": "PwdExists",
+          "result": "1"
+        },
+        {
+          "args": "changed abc",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "changed def",
+          "function": "PwdVerify",
+          "result": "1"
+        },
+        {
+          "args": "wrong old",
+          "function": "PwdExists",
+          "result": "1"
+        },
+        {
+          "args": "wrong old def",
+          "function": "PwdVerify",
+          "result": "1"
+        },
+        {
+          "args": "wrong old ghi",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "capitals DEF",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "other",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "empty new",
+          "function": "PwdExists",
+          "result": "0"
+        },
+        {
+          "args": "empty new ",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "empty new def",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "set again",
+          "function": "PwdExists",
+          "result": "1"
+        },
+        {
+          "args": "set again abc",
+          "function": "PwdVerify",
+          "result": "1"
+        },
+        {
+          "args": "set again ",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "none new",
+          "function": "PwdExists",
+          "result": "0"
+        },
+        {
+          "args": "none new ",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "none new abc",
+          "function": "PwdVerify",
+          "result": "0"
+        },
+        {
+          "args": "end",
+          "function": "PwdExists",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

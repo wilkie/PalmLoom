@@ -1,6 +1,6 @@
 {
   "case": "security",
-  "caseHash": "sha256:5e480f03b3e186a0c63cc961e13a7540e3b2097b101380e8aeb8057d9480a78d",
+  "caseHash": "sha256:89ce111d556502dbda9560093e7498ee7f3352d42b2faacc63de69eee8ed0505",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -158,7 +158,49 @@
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 20500",
+          "args": "tap 120 58 after 20500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "change",
+          "function": "picture",
+          "result": "21500",
+          "section": "launch"
+        },
+        {
+          "args": "type abc after 22000",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "tap 18 145 after 23000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "current",
+          "function": "picture",
+          "result": "24000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 110 146 after 24500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "deleted",
+          "function": "picture",
+          "result": "25500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 26000",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -242,6 +284,24 @@
           "section": "launch"
         },
         {
+          "args": "change",
+          "function": "drawn",
+          "result": "70607834 5339 0 0 159 158",
+          "section": "launch"
+        },
+        {
+          "args": "current",
+          "function": "drawn",
+          "result": "D123F435 6238 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "deleted",
+          "function": "drawn",
+          "result": "71D3C4AB 3168 0 0 159 139",
+          "section": "launch"
+        },
+        {
           "args": "",
           "function": "launched",
           "result": "0",
@@ -256,7 +316,7 @@
         {
           "args": "after",
           "function": "drawn",
-          "result": "E308B69E 3134 0 0 159 139",
+          "result": "71D3C4AB 3168 0 0 159 139",
           "section": "launch"
         },
         {
@@ -298,7 +358,7 @@
         {
           "args": "",
           "function": "password",
-          "result": "1",
+          "result": "0",
           "section": "launch"
         }
       ]
