@@ -1,0 +1,8 @@
+// The form the fldinsertion probe works in.
+
+FORM ID 1760 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Insertion"
+    FIELD ID 1761 AT (10 20 60 24) UNDERLINED MAXCHARS 200 EDITABLE MULTIPLELINES
+END

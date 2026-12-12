@@ -826,6 +826,7 @@ impl Engine {
             0xA142 => self.fld_set_selection(),
             0xA145 => self.fld_get_ins_pt_position(),
             0xA146 => self.fld_set_ins_pt_position(),
+            0xA302 => self.fld_set_insertion_point(),
             0xA148 => self.fld_get_scroll_position(),
             0xA149 => self.fld_get_text_height(),
             0xA14A => self.fld_get_text_allocated_size(),

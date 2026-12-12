@@ -1,0 +1,3 @@
+about = "Mail's new message: To's view and Lookup, kept as a draft and edited"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

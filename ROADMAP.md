@@ -626,7 +626,12 @@ slope keeps the dots where column and row add to an even number.
 `mailpage` pages Mail's Inbox of twenty-one messages the same way, and
 `mailreadpage` the welcome message in Mail's message view; both agree as
 they stand, and so does `mailreadfont`, the message view's menus and
-its Font, the message laid out again in bold. The Launcher, run as a program, asks `SysBatteryInfo` first:
+its Font, the message laid out again in bold. `maildraft` writes a new
+message, opens To's own view and its Lookup, and keeps the message as a
+draft, then edits it again: Done from To's view wanted
+`FldSetInsertionPoint`, which `fldinsertion` measures beside
+`FldSetInsPtPosition`: the point put as given, past the text's end too,
+not scrolled to, the selection made empty there. The Launcher, run as a program, asks `SysBatteryInfo` first:
 `battery` measures it, 3.26 volts and full. Then it sorts its programs
 with `SysQSort`, all of one category: `qsortties` shows the ROM's
 `SysQSort` is no quicksort but a stable binary insertion sort, and

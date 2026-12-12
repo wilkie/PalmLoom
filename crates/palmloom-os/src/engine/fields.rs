@@ -65,6 +65,9 @@ pub(super) struct Fields {
     /// Each field's insertion point, an offset into its text, and its
     /// first line shown, by where the field is.
     kept: std::collections::BTreeMap<u32, (u16, u16)>,
+    /// An insertion point `FldSetInsertionPoint` put past the text's end:
+    /// as given, and where it is kept, at the end.
+    past_end: std::collections::BTreeMap<u32, (u16, u16)>,
     /// The insertion point: whether it is on, where, and how tall.
     enabled: bool,
     at: (i16, i16),
@@ -871,13 +874,46 @@ impl Engine {
         self.redraw_field(field)
     }
 
-    /// `UInt16 FldGetInsPtPosition(const FieldType *fldP)`.
+    /// `UInt16 FldGetInsPtPosition(const FieldType *fldP)`: past the
+    /// text's end where `FldSetInsertionPoint` put it so [measured:
+    /// case:fldinsertion].
     pub(super) fn fld_get_ins_pt_position(&mut self) -> Answer {
-        self.cpu.registers.d[0] = u32::from(self.insertion(self.field_arg()?));
+        let field = self.field_arg()?;
+        let at = self.insertion(field);
+        let at = match self.fields.past_end.get(&field) {
+            Some(&(given, kept)) if kept == at => given,
+            _ => at,
+        };
+        self.cpu.registers.d[0] = u32::from(at);
         Ok(())
     }
 
-    /// `void FldSetInsPtPosition(FieldType *fldP, UInt16 pos)`.
+    /// `void FldSetInsertionPoint(FieldType *fldP, UInt16 pos)`: the
+    /// insertion point put as given, past the text's end too; the
+    /// selection made empty there; not scrolled to, and the focus left as
+    /// it is [measured: case:fldinsertion]. Past the end, ours keeps it at
+    /// the end for all but `FldGetInsPtPosition`: what the field does
+    /// with it there is not measured.
+    pub(super) fn fld_set_insertion_point(&mut self) -> Answer {
+        let (field, at) = (self.field_arg()?, self.arg16(4)?);
+        let length = self.field_text(field)?.len() as u16;
+        let kept = at.min(length);
+        let top = self.kept(field).1;
+        self.fields.kept.insert(field, (kept, top));
+        if at > length {
+            self.fields.past_end.insert(field, (at, kept));
+        } else {
+            self.fields.past_end.remove(&field);
+        }
+        self.set_selection(field, (at, at))?;
+        if self.field_attr(field)? & HAS_FOCUS != 0 {
+            self.place_insertion_point(field)?;
+        }
+        Ok(())
+    }
+
+    /// `void FldSetInsPtPosition(FieldType *fldP, UInt16 pos)`: scrolled
+    /// to, the selection kept [measured: case:fldinsertion].
     pub(super) fn fld_set_ins_pt_position(&mut self) -> Answer {
         let field = self.field_arg()?;
         self.set_insertion(field, self.arg16(4)?)

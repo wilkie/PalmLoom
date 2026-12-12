@@ -1,0 +1,189 @@
+{
+  "case": "fldinsertion",
+  "caseHash": "sha256:b91ae73023db5118245080a991c21aabbd78908a685eb43e08e2cff6f7ea91d3",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "length",
+          "result": "96"
+        },
+        {
+          "args": "start focused",
+          "function": "insertion",
+          "result": "0"
+        },
+        {
+          "args": "start focused",
+          "function": "scroll",
+          "result": "0"
+        },
+        {
+          "args": "start focused",
+          "function": "selection start",
+          "result": "0"
+        },
+        {
+          "args": "start focused",
+          "function": "selection end",
+          "result": "0"
+        },
+        {
+          "args": "start focused",
+          "function": "focus",
+          "result": "1"
+        },
+        {
+          "args": "sixth line focused",
+          "function": "insertion",
+          "result": "70"
+        },
+        {
+          "args": "sixth line focused",
+          "function": "scroll",
+          "result": "0"
+        },
+        {
+          "args": "sixth line focused",
+          "function": "selection start",
+          "result": "70"
+        },
+        {
+          "args": "sixth line focused",
+          "function": "selection end",
+          "result": "70"
+        },
+        {
+          "args": "sixth line focused",
+          "function": "focus",
+          "result": "1"
+        },
+        {
+          "args": "past focused",
+          "function": "insertion",
+          "result": "150"
+        },
+        {
+          "args": "past focused",
+          "function": "scroll",
+          "result": "0"
+        },
+        {
+          "args": "past focused",
+          "function": "selection start",
+          "result": "150"
+        },
+        {
+          "args": "past focused",
+          "function": "selection end",
+          "result": "150"
+        },
+        {
+          "args": "past focused",
+          "function": "focus",
+          "result": "1"
+        },
+        {
+          "args": "sixth line",
+          "function": "insertion",
+          "result": "70"
+        },
+        {
+          "args": "sixth line",
+          "function": "scroll",
+          "result": "0"
+        },
+        {
+          "args": "sixth line",
+          "function": "selection start",
+          "result": "70"
+        },
+        {
+          "args": "sixth line",
+          "function": "selection end",
+          "result": "70"
+        },
+        {
+          "args": "sixth line",
+          "function": "focus",
+          "result": "0"
+        },
+        {
+          "args": "InsPt sixth line focused",
+          "function": "insertion",
+          "result": "70"
+        },
+        {
+          "args": "InsPt sixth line focused",
+          "function": "scroll",
+          "result": "49"
+        },
+        {
+          "args": "InsPt sixth line focused",
+          "function": "selection start",
+          "result": "1"
+        },
+        {
+          "args": "InsPt sixth line focused",
+          "function": "selection end",
+          "result": "3"
+        },
+        {
+          "args": "InsPt sixth line focused",
+          "function": "focus",
+          "result": "1"
+        },
+        {
+          "args": "InsPt sixth line",
+          "function": "insertion",
+          "result": "70"
+        },
+        {
+          "args": "InsPt sixth line",
+          "function": "scroll",
+          "result": "49"
+        },
+        {
+          "args": "InsPt sixth line",
+          "function": "selection start",
+          "result": "1"
+        },
+        {
+          "args": "InsPt sixth line",
+          "function": "selection end",
+          "result": "3"
+        },
+        {
+          "args": "InsPt sixth line",
+          "function": "focus",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

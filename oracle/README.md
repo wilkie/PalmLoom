@@ -379,6 +379,7 @@ In the order that builds an engine:
 | `mailpage` | Mail launched and stopped, so that it makes MailDB; twenty messages added, subjects "Note 01" to "Note 20"; the Inbox paged down, down, up with the scroll button |
 | `mailreadpage` | The welcome message opened in Mail; paged down, down, up with the scroll button |
 | `mailreadfont` | The welcome message in Mail: Menu, Options, Font..., bold and OK, then Done |
+| `maildraft` | Mail's New: To, Subj and Body typed; To's view, Lookup, Done; Cancel and Yes; the Draft folder, the draft, Edit |
 | `battery` | `SysBatteryInfo` read twice, with nil pointers, with only the percent's, and `SysBatteryInfoV20`; then 100 and 150 ticks after the start |
 | `qsortties` | `SysQSort` of two-byte elements compared by key only: all equal at sizes 2 to 12, and four patterns with ties; the order after and every comparison |
 | `launcher` | The clock set; the Launcher launched; the silkscreen's Menu; the Calculator's button, which stops it |
@@ -412,6 +413,7 @@ In the order that builds an engine:
 | `pastelimit` | How long a selection FldPaste keeps for Undo: its alert where it is longer |
 | `keylimit` | A key over a selection too long to keep for Undo: FldHandleEvent of a character and a backspace |
 | `fldchanged` | FldHandleEvent of a fldChangedEvent, a narrow field with and without the focus and a wide one |
+| `fldinsertion` | FldSetInsertionPoint and FldSetInsPtPosition on a field of two lines: at 0, on its sixth line and past the end, with the focus and without |
 | `graffiti` | Graffiti strokes drawn by the host, and the keys the system makes of them |
 | `alphabet` | A Graffiti stroke for each letter, and the keys the reference makes of them |
 | `numbers` | A Graffiti stroke for each digit, and the keys the reference makes of them |
@@ -574,6 +576,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `mailpage` | Screens by hash. Each press a page: the Inbox to its last page, and back to its top |
 | `mailreadpage` | Screens by hash. Each press a page of the message, and back to its top |
 | `mailreadfont` | Screens by hash. The message view's Message and Options menus; Font's bold lays the header and the message out again in bold; Done back to the Inbox. All agree with nothing new |
+| `maildraft` | Screens by hash. To's own view and its Lookup, which finds no bob; Cancel's Save Draft alert; Yes; the Draft folder, its message, and Edit back into the message's form |
 | `battery` | 326 (3.26 volts) and 100 percent until the emulator's battery is first read, at tick 1094, 130 or 121 ticks into the probe; then 224 and 19 percent. Warning 200, critical 79, kind 0, plugged in. Max ticks by whether written: the release ROM's 5036, the debug ROM's 5028 |
 | `qsortties` | Stable. A scan comparing each element with the one before; one out of order binary-searched for among those before while the bounds are apart, then compared with the one at the lower bound |
 | `launcher` | Screens by hash. Every program's name and icon, read with `DmGet1Resource` from its database as opened, the probe's among them; the Launcher passes over its own creator. Its gauge from the percent alone; its clock from the one set |
@@ -606,6 +609,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `memoundo4` | Screens by hash. `FldPaste` over a selection too long to keep for Undo asks with `FrmAlert` of the System's alert 10004, OK and Cancel: Cancel leaves all as it was, OK pastes and leaves nothing to undo. The menu opened after it opens on its first pull-down, as after any alert |
 | `keylimit` | A character or a backspace over a selection of 100 or more asks with the same alert, `FldHandleEvent` answering true either way: Cancel leaves all, OK goes on and leaves nothing for `FldUndo`. Over 50, `FldUndo` puts the selection back, the insertion point after it, for a backspace as for a character |
 | `fldchanged` | `FldHandleEvent` of a `fldChangedEvent` answers false and changes nothing: the scroll position and insertion point stay, the focus or not |
+| `fldinsertion` | `FldSetInsertionPoint` puts the insertion point as given, 150 in a text of 96 too, scrolls nothing, makes the selection empty there and leaves the focus; `FldSetInsPtPosition` scrolls to it and keeps the selection |
 | `pastelimit` | A selection of 99 characters is kept for Undo, one of 100 or more is asked about first. The host's taps wait for the alert that takes them: each Cancel |
 | `graffiti` | A probe asks the host for a stroke as it asks for the pen: `pen`, `stroke X,Y X,Y ... after D`, `MS` puts the pen down at the first point D milliseconds later, moves it along the points at an even speed, a step a frame, and lifts it at the last MS milliseconds after (`host/record.lua`). In a second, in the letters' half of the writing area: down is `i`, down and right `l`, right a space, left a backspace, a V `u`, an N `n`; in the numbers' half, down is `1`. In 300 milliseconds an L, a V and an N make nothing and a line right makes `-`: not modelled, a fault. The stroke's points are all queued before its `penDownEvent`, which `SysHandleEvent` takes and gives to `GrfProcessStroke`, which queues the key; `penUpEvent` comes next, taken too, then the key, with no key code or modifiers |
 | `alphabet` | Strokes the probe draws as polylines, each in a second, make a to z, and a line down and left makes a return (10). X is two strokes: a line down and right, which makes no key, then the return's line, which makes the x. Q is an O with a line off to the right at its top. A V drawn from its left is a U; from its right, a V. K is a "<" whose corner is a small loop, round clockwise -- one turning the other way is an "h" -- and a "<" with a plain corner is a "c". Earlier Q and X shapes came out as other letters (u, g, y, p), or differently on the two references; one circle made an "o" in one run and a "u" in another, so the references' reading depends on the stroke's timing |
