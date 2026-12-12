@@ -97,6 +97,10 @@ struct Database {
     dates: [u32; 3],
     /// A database of resources': its resources, in order.
     resources: Vec<Resource>,
+    /// Made by a program, its header in the storage heap counted
+    /// (`header_bytes`); the reset's are of what the heap held at the
+    /// start.
+    program_made: bool,
 }
 
 /// The databases made, and those open.
@@ -171,9 +175,9 @@ impl Engine {
     pub(super) fn dm_create_database(&mut self) -> Answer {
         let name = self.string(self.arg32(2)?)?;
         let (creator, kind) = (self.arg32(6)?, self.arg32(10)?);
-        if self.byte(self.cpu.registers.sp() + 14)? != 0 {
-            return fault("DmCreateDatabase of a resource database: not measured");
-        }
+        // Of resources, its attribute so and none in it [measured:
+        // case:dbheap].
+        let resources = self.byte(self.cpu.registers.sp() + 14)? != 0;
         if name.len() >= NAME {
             return self.dm_error(ERR_INVALID_NAME);
         }
@@ -197,10 +201,11 @@ impl Engine {
             opens: 0,
             next_id: FIRST_ID,
             app_info: None,
-            attributes: 0,
+            attributes: if resources { RESOURCE_DATABASE } else { 0 },
             version: 0,
             dates: [0; 3],
             resources: Vec::new(),
+            program_made: true,
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -839,6 +844,7 @@ impl Engine {
             version: parsed.header.version,
             dates: [parsed.header.created, self.seconds_now(), parsed.header.backed_up],
             resources: Vec::new(),
+            program_made: false,
         });
         Ok(id)
     }
@@ -1779,6 +1785,7 @@ impl Engine {
             version: made.version,
             dates: made.dates,
             resources,
+            program_made: false,
         });
         Ok(id)
     }
@@ -1916,6 +1923,33 @@ impl Engine {
         Ok(())
     }
 
+    /// The storage heap's bytes the headers of the databases programs
+    /// have made take: each its 84 and a chunk's 8, and 8 more for each
+    /// record [measured: case:dbheap, of none and of one]. Of a resource
+    /// put in one, not measured: none can be.
+    pub(super) fn header_bytes(&self) -> u32 {
+        self.dm
+            .databases
+            .iter()
+            .filter(|database| database.program_made)
+            .map(|database| 92 + 8 * database.records.len() as u32)
+            .sum()
+    }
+
+    /// The resources of an open database of resources in RAM: None where
+    /// the reference is not of one.
+    pub(super) fn open_resources(&self, reference: u32) -> Option<Vec<(u32, u16, u32)>> {
+        let &(database, _) = self.dm.open.get(&reference)?;
+        let database = self.dm.databases.iter().find(|made| made.id == database)?;
+        (database.attributes & RESOURCE_DATABASE != 0).then(|| {
+            database
+                .resources
+                .iter()
+                .map(|resource| (resource.kind, resource.id, resource.handle))
+                .collect()
+        })
+    }
+
     /// Whether a handle is a resource's of a database in RAM.
     pub(super) fn is_made_resource(&self, handle: u32) -> bool {
         self.dm
@@ -1964,6 +1998,7 @@ impl Engine {
             version: 0,
             dates: [0; 3],
             resources: Vec::new(),
+            program_made: false,
         });
         Ok(id)
     }

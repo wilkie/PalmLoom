@@ -393,6 +393,8 @@ In the order that builds an engine:
 | `launcherdeleteyes` | The Launcher's Delete of the probe, answered Yes, then OK |
 | `prefdbopen` | `PrefOpenPreferenceDB`, unsaved and saved: what it opens, and resources found there |
 | `deleteself` | `DmDeleteDatabase` of the running probe's own database |
+| `launcherdeleteother` | The Launcher's Delete of a program's database the probe made, not running, answered Yes |
+| `dbheap` | The storage heap's free bytes as a program makes and deletes databases and a record |
 | `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
 | `datenotime` | The Date Book's Set Time as `datetimeend` opens it: End Time; No Time; OK |
 | `datetimeup` | Set Time: End Time; the hours' up arrow; 7, before the start; OK |
@@ -603,6 +605,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launcherdeleteyes` | Yes: "Unable to delete" the running probe, then OK. Every screen agrees |
 | `prefdbopen` | Unsaved Preferences, then Saved Preferences: open once, mode 3 (read and write), card 0, of resources; `DmFindResourceType` of `PLpb` -1 in both, of `memo` 3 in the unsaved and -1 in the saved, `DmFindResource` of `memo` 65533 the same; closed, nought |
 | `deleteself` | `dmErrDatabaseOpen` (0x205); the database still found by its name |
+| `launcherdeleteother` | Victim listed by its database's name, 1K; Yes deletes it, Free Memory 1939K to 1940K; DmFindDatabase finds it no more. Every screen agrees |
+| `dbheap` | 92 bytes free fewer for each database made, of resources (attribute 1, size 84, none in it) or of records; 26 for a record of 10 (size 84 + 20 + 10); all given back deleted, but 4 bytes while the resources' database made first stays. The largest free run moves as chunks are placed |
 | `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
 | `datenotime` | Screens by hash. No Time empties both times, turns both buttons off and leaves the lists as they were, nothing chosen; OK makes the event untimed, its row at the top |
 | `datetimeup` | Screens by hash. Midnight "12A" at the top, no up arrow; the end tapped before the start is the start, 8:00 |

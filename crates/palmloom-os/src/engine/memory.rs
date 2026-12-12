@@ -542,7 +542,7 @@ impl Engine {
         if heap != 1 {
             return fault(format!("MemHeapFreeBytes of heap {heap}: not measured"));
         }
-        let own = self.own_database_size() + UNHELD;
+        let own = self.own_database_size() + UNHELD + self.header_bytes();
         let more = REFERENCE_STORAGE_SIZE - STORAGE_SIZE - own;
         let holes = self.heaps[STORAGE_HEAP].holes();
         let mut free: u32 = holes.iter().map(|(from, to)| to - from).sum();

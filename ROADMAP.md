@@ -693,7 +693,17 @@ answers `dmErrDatabaseOpen` and leaves it, found still by its name
 `PrefOpenPreferenceDB`, read and write, for the program's preferences by
 `DmFindResourceType`: Unsaved Preferences has `memo` at 3, `memo` 65533
 by `DmFindResource` there too, Saved Preferences none (`prefdbopen`).
-Opened twice at once, the debug ROM stops. Not yet: what the
+Opened twice at once, the debug ROM stops. `launcherdeleteother` makes a
+program's database first, "Victim", of resources and none in it: Delete
+lists it by its database's name, `DmGet1Resource` of its name resource
+nil there, Yes deletes it, the free memory a K more, and every screen
+agrees. `dbheap` measures what a program's database takes of the storage
+heap: 92 bytes made, of resources or records, its 84 and a chunk's 8; a
+record of 10 bytes 26 more; all of it given back deleted. PalmLoom counts
+them so. Where the reference puts each chunk, and so its largest free
+run once a program makes one, PalmLoom does not model; and with the
+records' database deleted before the resources' one made before it, the
+reference has 4 bytes fewer free until that one goes too (`oracle/gaps.toml`). Not yet: what the
 heap holds of a database made or deleted after the start; the Info
 list's scroll arrows, which the probe's taps missed. The emulator's
 battery is read a second time a thousand ticks after its first, the
