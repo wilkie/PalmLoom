@@ -574,8 +574,17 @@ in a database of the probe's: added after the last, a change each, the
 heap given back removed. A resource of 5 or 6 bytes takes 2 bytes more of
 the reference's heap than PalmLoom's even chunks do, where one of 3 or
 4 and a record of 10 take none more, which is not found
-(`oracle/gaps.toml`). Network asks for the Net Library: it does not run
-yet. `prefclock` sets the
+(`oracle/gaps.toml`). Digitizer (`prefdigitizer`) asks for three taps,
+each target's centre, top left, bottom right and the middle, and every
+screen agrees: it marks the system busy by `SysUIBusy`, a flag set and
+read back (`pencalib`); resets the pen's calibration, takes the first
+two taps as they come and calls `PenCalibrate`, which answers nought
+for points that increase and -1 for ones that decrease; and flushes the
+pen's queue after the third. PalmLoom's taps are the screen's points,
+calibrated or not; the reference's raw points, which `PenScreenToRaw`
+gives as 255 less x and some 255 less 0.73 y before and 256 less either
+after a reset, PalmLoom does not keep. Network asks for the Net Library:
+it does not run yet. `prefclock` sets the
 time and the date in the General panel's own dialogs, which needed
 nothing new; `prefautooff` changes its Auto-off, which `PrefSetPreference`
 keeps, the system preferences' byte 8 with it, and `SysSetAutoOffTime`

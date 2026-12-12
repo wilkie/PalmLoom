@@ -1,0 +1,3 @@
+about = "The Digitizer panel of Preferences: its three targets tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

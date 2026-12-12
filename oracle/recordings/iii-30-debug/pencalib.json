@@ -1,0 +1,84 @@
+{
+  "case": "pencalib",
+  "caseHash": "sha256:9246ded0d0100a63a420da203f883abd41ecf96c9c2d60ae70e7fcd39b5a03cf",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "read",
+          "function": "busy",
+          "result": "0"
+        },
+        {
+          "args": "set",
+          "function": "busy",
+          "result": "1"
+        },
+        {
+          "args": "read after set",
+          "function": "busy",
+          "result": "1"
+        },
+        {
+          "args": "cleared",
+          "function": "busy",
+          "result": "0"
+        },
+        {
+          "args": "read after cleared",
+          "function": "busy",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "reset",
+          "result": "0"
+        },
+        {
+          "args": "increasing",
+          "function": "calibrated",
+          "result": "0"
+        },
+        {
+          "args": "decreasing",
+          "function": "calibrated",
+          "result": "65535"
+        },
+        {
+          "args": "increasing again",
+          "function": "calibrated",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "flushed",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

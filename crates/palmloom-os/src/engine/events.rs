@@ -46,6 +46,8 @@ pub(super) struct GraffitiInput {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Events {
     pub(super) queue: VecDeque<[u8; EVENT]>,
+    /// The busy flag `SysUIBusy` keeps.
+    busy: bool,
     /// Each key's character, key code and modifiers.
     keys: VecDeque<[u16; 3]>,
     /// Where the pen last was, and whether it is down. At launch it is
@@ -144,6 +146,7 @@ impl Default for Events {
         Self {
             clock: 0,
             queue: VecDeque::new(),
+            busy: false,
             keys: VecDeque::new(),
             pen: (80, 59, false),
             ticks: 0,
@@ -596,6 +599,60 @@ impl Engine {
         }
         self.events.ticks = until;
         self.alarms_due()
+    }
+
+    /// `UInt16 SysUIBusy(Boolean set, Boolean value)`: the flag, clear
+    /// after the reset; set, to the value, the value answered [measured:
+    /// case:pencalib]. What it holds back, not measured.
+    pub(super) fn sys_ui_busy(&mut self) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let (set, value) = (self.byte(sp)? != 0, self.byte(sp + 2)? != 0);
+        if set {
+            self.events.busy = value;
+        }
+        self.cpu.registers.d[0] = u32::from(self.events.busy);
+        Ok(())
+    }
+
+    /// `Err EvtFlushPenQueue(void)`: nought [measured: case:pencalib], as
+    /// the Digitizer panel asks after its last tap. PalmLoom keeps no queue
+    /// of the pen's points: a tap comes when it is asked for. One flushed
+    /// while a stroke is under way, not measured.
+    pub(super) fn evt_flush_pen_queue(&mut self) -> Answer {
+        if self.events.stroke.is_some() {
+            return fault("EvtFlushPenQueue with a stroke under way: not measured");
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Err PenResetCalibration(void)`: nought [measured: case:pencalib].
+    /// PalmLoom's taps are the screen's points, calibrated or not.
+    pub(super) fn pen_reset_calibration(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Err PenCalibrate(PointType *digTopLeftP, PointType *digBotRightP,
+    /// PointType *scrTopLeftP, PointType *scrBotRightP)`: the digitizer's
+    /// points increasing, top left to bottom right, nought; decreasing,
+    /// -1 [measured: case:pencalib, the Digitizer panel's taps]. Otherwise,
+    /// not measured. PalmLoom's taps are the screen's points, whatever the
+    /// calibration.
+    pub(super) fn pen_calibrate(&mut self) -> Answer {
+        let point = |engine: &Self, at: u32| -> Result<(i16, i16), super::Stop> {
+            Ok((engine.read16(at)? as i16, engine.read16(at + 2)? as i16))
+        };
+        let top_left = point(self, self.arg32(0)?)?;
+        let bottom_right = point(self, self.arg32(4)?)?;
+        self.cpu.registers.d[0] = if bottom_right.0 > top_left.0 && bottom_right.1 > top_left.1 {
+            0
+        } else if bottom_right.0 < top_left.0 && bottom_right.1 < top_left.1 {
+            0xFFFF
+        } else {
+            return fault("PenCalibrate of points neither increasing nor decreasing: not measured");
+        };
+        Ok(())
     }
 
     /// `Err SysTaskDelay(Int32 delay)`: the ticks passed, answered nought
