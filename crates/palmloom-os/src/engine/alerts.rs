@@ -32,10 +32,14 @@ const MESSAGE_AT: (i32, i32) = (32, 19);
 const MESSAGE_WIDTH: i32 = 122;
 /// The message is never less high than this, a short one under the icon.
 const MESSAGE_LEAST: i32 = 22;
+/// A button is its label's width and this, and never narrower than
+/// `BUTTON_WIDTH` [measured: case:alertwide, labels from 5 to 59 wide].
 const BUTTON_WIDTH: i32 = 36;
+const BUTTON_MARGIN: i32 = 9;
 const BUTTON_HEIGHT: i32 = 13;
-/// From one button's left to the next one's.
-const BUTTON_STEP: i32 = 42;
+/// From one button's right to the next one's left [measured:
+/// case:alertwide].
+const BUTTON_GAP: i32 = 6;
 const BUTTON_LEFT: i32 = 5;
 /// Below the message, to the buttons; below them, to the window's bottom.
 const ABOVE_BUTTONS: i32 = 9;
@@ -198,16 +202,18 @@ impl Engine {
         }
         let (_, button_line) = Self::measured(STANDARD, b"")?;
         let mut places = Vec::new();
-        for (index, label) in buttons.iter().enumerate() {
+        let mut button_left = BUTTON_LEFT;
+        for label in &buttons {
+            let (wide, _) = Self::measured(STANDARD, label)?;
             let place @ [x, y, w, h] = [
-                BUTTON_LEFT + index as i32 * BUTTON_STEP,
+                button_left,
                 height - BELOW_BUTTONS - BUTTON_HEIGHT,
-                BUTTON_WIDTH,
+                BUTTON_WIDTH.max(wide + BUTTON_MARGIN),
                 BUTTON_HEIGHT,
             ];
+            button_left += w + BUTTON_GAP;
             self.rectangle_in_draw(place, 0, Mode::Erase)?;
             self.frame_in_draw(ROUND_FRAME, place, Mode::Draw)?;
-            let (wide, _) = Self::measured(STANDARD, label)?;
             let at = (x + (w - wide + 1) / 2, y + (h - button_line) / 2);
             self.draw_text(STANDARD, label, at, Ink::Paint)?;
             places.push(place);

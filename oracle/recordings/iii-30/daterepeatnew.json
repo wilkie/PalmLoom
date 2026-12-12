@@ -1,0 +1,340 @@
+{
+  "case": "daterepeatnew",
+  "caseHash": "sha256:fb89457bff60a95ace0590818bfc92a869bbdc7d775904ee6dbcffdbeeaf5059",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Date Book",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "creator",
+          "result": "1684108389",
+          "section": "find"
+        },
+        {
+          "args": "Date Book",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "tap 81 152 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "details",
+          "function": "picture",
+          "result": "3000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 70 110 after 3250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "repeat",
+          "function": "picture",
+          "result": "4250",
+          "section": "launch"
+        },
+        {
+          "args": "tap 75 27 after 4750",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "week",
+          "function": "picture",
+          "result": "5750",
+          "section": "launch"
+        },
+        {
+          "args": "tap 81 80 after 6250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "monday",
+          "function": "picture",
+          "result": "6810",
+          "section": "launch"
+        },
+        {
+          "args": "tap 90 63 after 7800",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "endon",
+          "function": "picture",
+          "result": "8750",
+          "section": "launch"
+        },
+        {
+          "args": "tap 100 76 after 9250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "choose",
+          "function": "picture",
+          "result": "10250",
+          "section": "launch"
+        },
+        {
+          "args": "tap 148 121 after 10750",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "ending",
+          "function": "picture",
+          "result": "11750",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 147 after 12250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "ok",
+          "function": "picture",
+          "result": "13250",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 147 after 13750",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "saved",
+          "function": "picture",
+          "result": "14750",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 15250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "menu",
+          "function": "picture",
+          "result": "16250",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 30 after 16750",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "delete",
+          "function": "picture",
+          "result": "17750",
+          "section": "launch"
+        },
+        {
+          "args": "tap 20 147 after 18250",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "current",
+          "function": "picture",
+          "result": "19250",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 19750",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "details",
+          "function": "drawn",
+          "result": "2E9813C2 5628 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "repeat",
+          "function": "drawn",
+          "result": "77091A0E 5145 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "week",
+          "function": "drawn",
+          "result": "4C35F714 5715 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "monday",
+          "function": "drawn",
+          "result": "0140483C 5832 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "endon",
+          "function": "drawn",
+          "result": "3F5F7720 6351 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "choose",
+          "function": "drawn",
+          "result": "8EE6B072 5625 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "ending",
+          "function": "drawn",
+          "result": "DE46A7EA 5817 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "ok",
+          "function": "drawn",
+          "result": "F92C74F0 5660 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "saved",
+          "function": "drawn",
+          "result": "65586A61 3326 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "menu",
+          "function": "drawn",
+          "result": "9D1F3315 4118 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "delete",
+          "function": "drawn",
+          "result": "AC79958A 5929 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "current",
+          "function": "drawn",
+          "result": "209370D7 3079 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "creator",
+          "result": "1684108389",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "attributes",
+          "result": "8",
+          "section": "launch"
+        },
+        {
+          "args": "DatebookDB",
+          "function": "records",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "attr",
+          "result": "64",
+          "section": "launch"
+        },
+        {
+          "args": "record 0",
+          "function": "bytes",
+          "result": "FFFFFFFFBC212C--02--BC3F011200--0001BC214C756E636800",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

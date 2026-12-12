@@ -1,0 +1,39 @@
+// The form and alerts the alertwide probe works with.
+
+FORM ID 1720 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Wide"
+END
+
+ALERT ID 1721
+CONFIRMATION
+BEGIN
+    TITLE "Repeating"
+    MESSAGE "Which?"
+    BUTTONS "Current" "All" "Cancel"
+END
+
+ALERT ID 1722
+CONFIRMATION
+BEGIN
+    TITLE "Wider"
+    MESSAGE "Which?"
+    BUTTONS "Remember" "Forget it"
+END
+
+ALERT ID 1723
+INFORMATION
+BEGIN
+    TITLE "Widest"
+    MESSAGE "Which?"
+    BUTTONS "Wide as can be"
+END
+
+ALERT ID 1724
+CONFIRMATION
+BEGIN
+    TITLE "Narrow"
+    MESSAGE "Which?"
+    BUTTONS "A" "Bb" "Ccc" "Dddd"
+END
