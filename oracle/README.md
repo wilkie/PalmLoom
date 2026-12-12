@@ -387,6 +387,7 @@ In the order that builds an engine:
 | `launcherprefs` | The Launcher as `launcher` runs it: Applications pressed again, its category trigger, All; Options, Preferences, View By, List and OK; the Calculator's button. Taps 400 ticks apart |
 | `launchercat` | The Launcher as `launcher` runs it: Menu, Category; the probe's own trigger, Games, Done; Applications; the Calculator's button. Taps 400 ticks apart, 800 for the dialog |
 | `launcherinfo` | The Launcher's App menu, Info, then its Version and Records views and Done |
+| `launcherdelete` | The Launcher's App menu, Delete, the probe's row, Delete..., Applications, No and Done |
 | `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
 | `datenotime` | The Date Book's Set Time as `datetimeend` opens it: End Time; No Time; OK |
 | `datetimeup` | Set Time: End Time; the hours' up arrow; 7, before the start; OK |
@@ -591,6 +592,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launcherprefs` | Screens by hash. Applications takes the Launcher to its next category, Main; its category list as tall as its seven items; its Preferences, and its programs listed with their small icons |
 | `launchercat` | Screens by hash. The dialog lists every program and its category; the trigger's list without All; the probe in Games, and Games its only program |
 | `launcherinfo` | Info: "Free Memory: 1939K of 1952K" and each database's size; Version: "System v. 3.0" and each program's; Records: each's count, N/A for a database of resources. Every screen agrees |
+| `launcherdelete` | Delete: the free memory and the probe's row; its alert "Delete the … application and all data?", Yes and No; Applications while it asks leaves it there and the Launcher's category as it was. Every screen agrees |
 | `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
 | `datenotime` | Screens by hash. No Time empties both times, turns both buttons off and leaves the lists as they were, nothing chosen; OK makes the event untimed, its row at the top |
 | `datetimeup` | Screens by hash. Midnight "12A" at the top, no up arrow; the end tapped before the start is the start, 8:00 |

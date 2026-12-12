@@ -2106,10 +2106,11 @@ impl Engine {
     }
 
     /// `void FrmSetObjectBounds(FormType *formP, UInt16 objIndex, const
-    /// RectangleType *bounds)`: a field's, a control's, a list's or a
-    /// title's rectangle set, nothing drawn [measured: case:datelookup,
-    /// the Address Book's lookup sizing its title]. Another's, not
-    /// measured.
+    /// RectangleType *bounds)`: a field's, a control's, a list's, a
+    /// title's or a scroll bar's rectangle set, nothing drawn [measured:
+    /// case:datelookup, the Address Book's lookup sizing its title;
+    /// case:launcherdelete, the Launcher's Delete its scroll bar].
+    /// Another's, not measured.
     pub(super) fn frm_set_object_bounds(&mut self) -> Answer {
         let form = self.form_arg()?;
         let index = self.arg16(4)?;
@@ -2117,7 +2118,7 @@ impl Engine {
         let (kind, at) = self.object(form, index)?;
         match kind {
             FIELD | CONTROL | LIST => self.write_rectangle(at + 2, [l, t, w, h]),
-            TITLE => self.write_rectangle(at, [l, t, w, h]),
+            TITLE | SCROLL_BAR => self.write_rectangle(at, [l, t, w, h]),
             kind => fault(format!("FrmSetObjectBounds of an object of type {kind}: not measured")),
         }
     }
@@ -2156,7 +2157,10 @@ impl Engine {
                 let (l, t, w, h) = self.plain_rectangle(at + 4)?;
                 [l, t, w, h]
             }
-            TITLE => {
+            // A scroll bar's bounds come first, as the Launcher's Delete
+            // reads them to set its table beside it [measured:
+            // case:launcherdelete].
+            TITLE | SCROLL_BAR => {
                 let (l, t, w, h) = self.plain_rectangle(at)?;
                 [l, t, w, h]
             }

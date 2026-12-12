@@ -678,7 +678,15 @@ Memory: 1939K of 1952K", and its Version and Records views, and every
 screen agrees. The Version view asks `SysGetOSVersionString`, "v. 3.0" in
 a new chunk each call (`osversion`), and `HwrGetROMToken`, which finds no
 token on either ROM, the serial number's among them: -1 on card 0, -3
-on another, the data and size nought (`romtoken`). Not yet: what the
+on another, the data and size nought (`romtoken`). `launcherdelete`
+opens the App menu's Delete, its one row the probe, selects it and asks
+Delete..., and every screen agrees: the dialog sets its scroll bar's
+bounds (`FrmGetObjectBounds` and `FrmSetObjectBounds` of a scroll bar,
+its bounds first). The silkscreen's Applications while its alert asks
+leaves the alert there and the key gone, the Launcher's own key, where in
+To Do's alert it ends it (`fontstop`); No and Done leave the Launcher in
+the category it was. Deleting the probe, which runs, the reference
+refuses: "Unable to delete", not yet probed. Not yet: what the
 heap holds of a database made or deleted after the start; the Info
 list's scroll arrows, which the probe's taps missed; and the
 Launcher's battery gauge, which the reference fills a third some ten

@@ -1,0 +1,3 @@
+about = "The Launcher's Delete dialog, its alert, and Applications while it asks"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

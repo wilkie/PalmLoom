@@ -225,7 +225,13 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             // The Applications button ends it as its default button, the
             // `appStopEvent` queued for the program [measured: case:fontstop,
-            // To Do's Phone Lookup alert, its trace].
+            // To Do's Phone Lookup alert, its trace]; but while the
+            // Launcher runs its key is the Launcher's own, and the alert
+            // stays, the key gone [measured: case:launcherdelete].
+            if super::system::on_applications(x, y) && self.header.creator.0 == *b"lnch" {
+                self.take_pen_up();
+                continue;
+            }
             if super::system::on_applications(x, y) {
                 self.take_pen_up();
                 self.enqueue_app_stop()?;
