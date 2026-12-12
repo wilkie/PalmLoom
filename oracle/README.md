@@ -403,6 +403,7 @@ In the order that builds an engine:
 | `memzero` | `MemHandleNew(0)` and `MemPtrNew(0)` |
 | `dbdirectory` | Card 0's databases by `DmGetDatabase`, the ROM's: each one's name, attributes, type, creator, version and sizes; how many, and where those in RAM begin. `MemCardInfo`'s sizes; how many cards and RAM heaps; each heap's ID, flags and size |
 | `dbsize` | `DmDatabaseSize` of a database made, empty, after records of 1, 2, 3, 4 and 10 bytes, an app info and a record removed; of the probe's own |
+| `ramcontents` | The programs' databases in RAM as a probe starts: header, app info, and each record by size and CRC |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -601,6 +602,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `memzero` | Both nil |
 | `dbdirectory` | 41 databases, the ROM's 29 first, in its directory's order, read-only resource databases; their records and data bytes are their resources and contents, their total bytes those and 80, and 18 a resource. The ROM is 1,150,972 bytes, the RAM 2,097,152; one card, two RAM heaps; heaps 0 and 1 of RAM, 93,056 and 1,998,578 bytes, heap 2 the ROM, its size its heap header's |
 | `dbsize` | In RAM: 84 bytes empty, each record its bytes and 20, the app info not counted; the probe's own each resource its bytes and 22 |
+| `ramcontents` | The reset makes AddressDB, LauncherDB, MemoDB, ToDoDB, MailDB and NetworkDB from the ROM's programs' `dflt` images, in the ROM's order with programs before panels: each the image's records, dirty, their IDs, its app info, attributes but open, version and created and backed-up dates, modified at the reset. NetworkDB's modification number is one more than its image's |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

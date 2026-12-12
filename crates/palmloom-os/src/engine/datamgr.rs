@@ -66,6 +66,9 @@ struct Database {
     /// `DmSetDatabaseInfo` leaves them.
     attributes: u16,
     version: u16,
+    /// Created, modified and backed up, as `DmDatabaseInfo` gives them:
+    /// nought but for those made from an image.
+    dates: [u32; 3],
 }
 
 /// The databases made, and those open.
@@ -168,6 +171,7 @@ impl Engine {
             app_info: None,
             attributes: 0,
             version: 0,
+            dates: [0; 3],
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -300,9 +304,9 @@ impl Engine {
         self.out16(self.arg32(10)?, attributes)?;
         self.out16(self.arg32(14)?, database.version)?;
         let longs = [
-            0,
-            0,
-            0,
+            database.dates[0],
+            database.dates[1],
+            database.dates[2],
             database.modification,
             database.app_info.map_or(0, local_id),
             0,
@@ -681,6 +685,47 @@ fn local_id(handle: u32) -> u32 {
 impl Engine {
     // --- databases made from the ROM's images ----------------------------
 
+    /// The databases the reset makes from the ROM's programs' default
+    /// images, there before anything runs: the programs' in the ROM's
+    /// order, then the panels' [measured: case:ramcontents, `AddressDB`,
+    /// `LauncherDB`, `MemoDB`, `ToDoDB`, `MailDB`, then `NetworkDB`]. One that will
+    /// not be made is left to be made when asked for, as before.
+    pub(super) fn reset_databases(&mut self) {
+        let mut images = Vec::new();
+        for wanted in [*b"appl", *b"panl"] {
+            for database in &self.rom_databases {
+                let Ok(program) = palmloom_pdb::Database::parse(&database.file) else {
+                    continue;
+                };
+                if program.header.kind.0 != wanted {
+                    continue;
+                }
+                let palmloom_pdb::Entries::Resources(resources) = &program.entries else {
+                    continue;
+                };
+                if let Some(found) =
+                    resources.iter().find(|resource| resource.kind.0 == *b"dflt" && resource.id == 1)
+                {
+                    images.push(found.data.to_vec());
+                }
+            }
+        }
+        for image in images {
+            let Ok(id) = self.database_from_image(&image) else {
+                continue;
+            };
+            // The Network panel's reset changes NetworkDB once after it is
+            // made: its modification number one more, its records the
+            // image's [measured: case:ramcontents]. What it changes is not
+            // known.
+            if let Some(database) = self.database(id)
+                && database.name == b"NetworkDB"
+            {
+                database.modification += 1;
+            }
+        }
+    }
+
     /// A database the reset makes from a program's default image, `dflt`
     /// 1, if one of the ROM's programs has one that answers: made when it
     /// is first asked for, as it is there from the reset on the reference
@@ -775,8 +820,12 @@ impl Engine {
             opens: 0,
             next_id,
             app_info,
-            attributes: 0,
-            version: 0,
+            // The image's attributes but open, as NetworkDB's has it, and
+            // its dates, but modified when made [measured: case:ramcontents,
+            // LauncherDB's backup attribute, each one's dates].
+            attributes: parsed.header.attributes & !OPEN,
+            version: parsed.header.version,
+            dates: [parsed.header.created, self.seconds_now(), parsed.header.backed_up],
         });
         Ok(id)
     }
@@ -1728,6 +1777,7 @@ impl Engine {
             app_info: None,
             attributes,
             version: 0,
+            dates: [0; 3],
         });
         Ok(id)
     }

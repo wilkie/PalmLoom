@@ -1,0 +1,739 @@
+{
+  "case": "ramcontents",
+  "caseHash": "sha256:dba0f82854622a829a07328aba70847b2a50bb5907dd33a2be403d26b2d2da75",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "database",
+          "result": "AddressDB"
+        },
+        {
+          "args": "AddressDB",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "AddressDB",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "AddressDB",
+          "function": "created",
+          "result": "-1360136778"
+        },
+        {
+          "args": "AddressDB",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "AddressDB",
+          "function": "backed up",
+          "result": "-1326292308"
+        },
+        {
+          "args": "AddressDB",
+          "function": "modification",
+          "result": "97"
+        },
+        {
+          "args": "AddressDB",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "AddressDB",
+          "function": "creator",
+          "result": "addr"
+        },
+        {
+          "args": "AddressDB",
+          "function": "app info size",
+          "result": "638"
+        },
+        {
+          "args": "AddressDB",
+          "function": "app info crc",
+          "result": "-606692722"
+        },
+        {
+          "args": "AddressDB",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "AddressDB",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "AddressDB 0",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "AddressDB 0",
+          "function": "unique",
+          "result": "12746754"
+        },
+        {
+          "args": "AddressDB 0",
+          "function": "size",
+          "result": "451"
+        },
+        {
+          "args": "AddressDB 0",
+          "function": "crc",
+          "result": "-597800400"
+        },
+        {
+          "args": "AddressDB 1",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "AddressDB 1",
+          "function": "unique",
+          "result": "12746753"
+        },
+        {
+          "args": "AddressDB 1",
+          "function": "size",
+          "result": "467"
+        },
+        {
+          "args": "AddressDB 1",
+          "function": "crc",
+          "result": "-1757961866"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "LauncherDB"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "attributes",
+          "result": "8"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "created",
+          "result": "-1354679872"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "modification",
+          "result": "19"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "creator",
+          "result": "lnch"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "app info size",
+          "result": "276"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "app info crc",
+          "result": "-51430519"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "LauncherDB 0",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "LauncherDB 0",
+          "function": "unique",
+          "result": "10985476"
+        },
+        {
+          "args": "LauncherDB 0",
+          "function": "size",
+          "result": "100"
+        },
+        {
+          "args": "LauncherDB 0",
+          "function": "crc",
+          "result": "294947125"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "MemoDB"
+        },
+        {
+          "args": "MemoDB",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "MemoDB",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "MemoDB",
+          "function": "created",
+          "result": "-1361269881"
+        },
+        {
+          "args": "MemoDB",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "MemoDB",
+          "function": "backed up",
+          "result": "-1326292290"
+        },
+        {
+          "args": "MemoDB",
+          "function": "modification",
+          "result": "65"
+        },
+        {
+          "args": "MemoDB",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "MemoDB",
+          "function": "creator",
+          "result": "memo"
+        },
+        {
+          "args": "MemoDB",
+          "function": "app info size",
+          "result": "282"
+        },
+        {
+          "args": "MemoDB",
+          "function": "app info crc",
+          "result": "39812567"
+        },
+        {
+          "args": "MemoDB",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "MemoDB",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "MemoDB 0",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "MemoDB 0",
+          "function": "unique",
+          "result": "12369922"
+        },
+        {
+          "args": "MemoDB 0",
+          "function": "size",
+          "result": "457"
+        },
+        {
+          "args": "MemoDB 0",
+          "function": "crc",
+          "result": "-1006630322"
+        },
+        {
+          "args": "MemoDB 1",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "MemoDB 1",
+          "function": "unique",
+          "result": "12369921"
+        },
+        {
+          "args": "MemoDB 1",
+          "function": "size",
+          "result": "495"
+        },
+        {
+          "args": "MemoDB 1",
+          "function": "crc",
+          "result": "910745025"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "ToDoDB"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "created",
+          "result": "-1360137001"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "backed up",
+          "result": "-1326292287"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "modification",
+          "result": "19"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "creator",
+          "result": "todo"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "app info size",
+          "result": "282"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "app info crc",
+          "result": "1656901579"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "ToDoDB 0",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "ToDoDB 0",
+          "function": "unique",
+          "result": "1073153"
+        },
+        {
+          "args": "ToDoDB 0",
+          "function": "size",
+          "result": "394"
+        },
+        {
+          "args": "ToDoDB 0",
+          "function": "crc",
+          "result": "-1263342258"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "MailDB"
+        },
+        {
+          "args": "MailDB",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "MailDB",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "MailDB",
+          "function": "created",
+          "result": "-1324929335"
+        },
+        {
+          "args": "MailDB",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "MailDB",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "MailDB",
+          "function": "modification",
+          "result": "2"
+        },
+        {
+          "args": "MailDB",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "MailDB",
+          "function": "creator",
+          "result": "mail"
+        },
+        {
+          "args": "MailDB",
+          "function": "app info size",
+          "result": "289"
+        },
+        {
+          "args": "MailDB",
+          "function": "app info crc",
+          "result": "-1428906070"
+        },
+        {
+          "args": "MailDB",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "MailDB",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "MailDB 0",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "MailDB 0",
+          "function": "unique",
+          "result": "6389761"
+        },
+        {
+          "args": "MailDB 0",
+          "function": "size",
+          "result": "929"
+        },
+        {
+          "args": "MailDB 0",
+          "function": "crc",
+          "result": "901447793"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "NetworkDB"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "attributes",
+          "result": "8"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "created",
+          "result": "-1356899702"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "modification",
+          "result": "149"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "creator",
+          "result": "netw"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "app info none",
+          "result": "0"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "records",
+          "result": "9"
+        },
+        {
+          "args": "NetworkDB 0",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 0",
+          "function": "unique",
+          "result": "16162818"
+        },
+        {
+          "args": "NetworkDB 0",
+          "function": "size",
+          "result": "59"
+        },
+        {
+          "args": "NetworkDB 0",
+          "function": "crc",
+          "result": "117158685"
+        },
+        {
+          "args": "NetworkDB 1",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 1",
+          "function": "unique",
+          "result": "16162819"
+        },
+        {
+          "args": "NetworkDB 1",
+          "function": "size",
+          "result": "91"
+        },
+        {
+          "args": "NetworkDB 1",
+          "function": "crc",
+          "result": "-178292416"
+        },
+        {
+          "args": "NetworkDB 2",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 2",
+          "function": "unique",
+          "result": "16162817"
+        },
+        {
+          "args": "NetworkDB 2",
+          "function": "size",
+          "result": "148"
+        },
+        {
+          "args": "NetworkDB 2",
+          "function": "crc",
+          "result": "-1464479986"
+        },
+        {
+          "args": "NetworkDB 3",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 3",
+          "function": "unique",
+          "result": "16162821"
+        },
+        {
+          "args": "NetworkDB 3",
+          "function": "size",
+          "result": "73"
+        },
+        {
+          "args": "NetworkDB 3",
+          "function": "crc",
+          "result": "1087869831"
+        },
+        {
+          "args": "NetworkDB 4",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 4",
+          "function": "unique",
+          "result": "16162820"
+        },
+        {
+          "args": "NetworkDB 4",
+          "function": "size",
+          "result": "67"
+        },
+        {
+          "args": "NetworkDB 4",
+          "function": "crc",
+          "result": "-2135807739"
+        },
+        {
+          "args": "NetworkDB 5",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 5",
+          "function": "unique",
+          "result": "16162822"
+        },
+        {
+          "args": "NetworkDB 5",
+          "function": "size",
+          "result": "59"
+        },
+        {
+          "args": "NetworkDB 5",
+          "function": "crc",
+          "result": "-936153849"
+        },
+        {
+          "args": "NetworkDB 6",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 6",
+          "function": "unique",
+          "result": "16162823"
+        },
+        {
+          "args": "NetworkDB 6",
+          "function": "size",
+          "result": "105"
+        },
+        {
+          "args": "NetworkDB 6",
+          "function": "crc",
+          "result": "1256700415"
+        },
+        {
+          "args": "NetworkDB 7",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 7",
+          "function": "unique",
+          "result": "16162825"
+        },
+        {
+          "args": "NetworkDB 7",
+          "function": "size",
+          "result": "57"
+        },
+        {
+          "args": "NetworkDB 7",
+          "function": "crc",
+          "result": "-1699718443"
+        },
+        {
+          "args": "NetworkDB 8",
+          "function": "attr",
+          "result": "64"
+        },
+        {
+          "args": "NetworkDB 8",
+          "function": "unique",
+          "result": "16162824"
+        },
+        {
+          "args": "NetworkDB 8",
+          "function": "size",
+          "result": "63"
+        },
+        {
+          "args": "NetworkDB 8",
+          "function": "crc",
+          "result": "939842647"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
