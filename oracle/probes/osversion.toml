@@ -1,0 +1,3 @@
+about = "SysGetOSVersionString: its string and its chunk"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

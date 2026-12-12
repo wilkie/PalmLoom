@@ -1,0 +1,3 @@
+about = "The Launcher's Info dialog: its Size, Version and Records views"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

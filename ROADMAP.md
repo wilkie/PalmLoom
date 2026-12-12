@@ -668,8 +668,21 @@ version one and fifteen changes. PalmLoom makes them all so, with
 of resources in RAM, and `DmDatabaseSize` of one, as `dbsize` measured
 the probe's own. The preferences' databases are as the reset leaves
 them: PalmLoom keeps what programs set elsewhere, so one opened after a
-preference is set stops, not measured. Not yet: the heaps' free bytes,
-which the Launcher's Info shows. `launcherprefs` goes on through the Launcher's categories, its
+preference is set stops, not measured. `ramheaps` measures the storage
+heap's free bytes as a probe starts, the same on both ROMs: PalmLoom's
+chunks, less the probe's own database by its size, one for one as a
+copy of the probe a thousand bytes bigger shows, less 1,120 bytes of the
+reference's own, with a free run of 366 apart from the last. With them
+and the databases, `launcherinfo` opens the Launcher's Info, "Free
+Memory: 1939K of 1952K", and its Version and Records views, and every
+screen agrees. The Version view asks `SysGetOSVersionString`, "v. 3.0" in
+a new chunk each call (`osversion`), and `HwrGetROMToken`, which finds no
+token on either ROM, the serial number's among them: -1 on card 0, -3
+on another, the data and size nought (`romtoken`). Not yet: what the
+heap holds of a database made or deleted after the start; the Info
+list's scroll arrows, which the probe's taps missed; and the
+Launcher's battery gauge, which the reference fills a third some ten
+seconds in where PalmLoom's stays empty. `launcherprefs` goes on through the Launcher's categories, its
 Preferences and its list view, all of which agree with two changes: the
 Applications button is the Launcher's own key while it runs, its next
 category, and `CategoryCreateList` makes its list as tall as its items

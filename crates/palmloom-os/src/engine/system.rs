@@ -48,6 +48,9 @@ pub(super) fn on_calculator(x: i16, y: i16) -> bool {
     (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
 
+/// The system's version, as `SysGetOSVersionString` gives it.
+const OS_VERSION: &[u8] = b"v. 3.0";
+
 impl Engine {
     /// An `appStopEvent` queued, as the Applications button's key makes
     /// one.
@@ -268,6 +271,33 @@ pub(super) struct Insertion {
 }
 
 impl Engine {
+    /// `Char *SysGetOSVersionString(void)`: "v. 3.0", in a new chunk of
+    /// the dynamic heap each call, the caller's to free [measured:
+    /// case:osversion].
+    pub(super) fn sys_get_os_version_string(&mut self) -> Answer {
+        let Some(at) = self.new_chunk(super::memory::DYNAMIC, OS_VERSION.len() as u32 + 1, None) else {
+            return fault("SysGetOSVersionString with no room: not measured");
+        };
+        self.write(at, OS_VERSION)?;
+        self.write(at + OS_VERSION.len() as u32, &[0])?;
+        self.cpu.registers.a[0] = at;
+        Ok(())
+    }
+
+    /// `Err HwrGetROMToken(UInt16 cardNo, UInt32 token, UInt8 **dataP,
+    /// UInt16 *sizeP)`, `SysGetROMToken`: the references' ROMs have no
+    /// tokens, the serial number's among them, so none is found: on card
+    /// 0, -1, on another -3; the data nought and the size nought either
+    /// way [measured: case:romtoken].
+    pub(super) fn hwr_get_rom_token(&mut self) -> Answer {
+        let card = self.arg16(0)?;
+        let (data, size) = (self.arg32(6)?, self.arg32(10)?);
+        self.out32(data, 0)?;
+        self.out16(size, 0)?;
+        self.cpu.registers.d[0] = if card == 0 { 0xFFFF } else { 0xFFFD };
+        Ok(())
+    }
+
     /// `void SysInsertionSort(void *baseP, Int16 numOfElements, Int16
     /// width, CmpFuncPtr comparF, Int32 other)`: stable, the comparator
     /// called with an element and the one after it, `(void *, void *,

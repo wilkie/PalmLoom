@@ -1,0 +1,169 @@
+{
+  "case": "romtoken",
+  "caseHash": "sha256:df767ae15953844e71a477a95508b4ab665bc5875ee91e3f723f02124eeeee86",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "snum",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "snum",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "snum",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "irda",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "irda",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "irda",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "flex",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "flex",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "flex",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "cd01",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "cd01",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "cd01",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "cd02",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "cd02",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "cd02",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "cd03",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "cd03",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "cd03",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "hwid",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "hwid",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "hwid",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "ABCD",
+          "function": "error",
+          "result": "65535"
+        },
+        {
+          "args": "ABCD",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "ABCD",
+          "function": "data",
+          "result": "nought"
+        },
+        {
+          "args": "snum card 1",
+          "function": "error",
+          "result": "65533"
+        },
+        {
+          "args": "snum card 1",
+          "function": "size",
+          "result": "0"
+        },
+        {
+          "args": "snum card 1",
+          "function": "data",
+          "result": "nought"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

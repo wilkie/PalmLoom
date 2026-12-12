@@ -1,0 +1,529 @@
+{
+  "case": "ramheaps",
+  "caseHash": "sha256:7e70e0355247d5978d589f988e867cbdb656797a3783fe2ab2598f8e810e1486",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "ram 0",
+          "function": "name",
+          "result": "Unsaved Preferences"
+        },
+        {
+          "args": "ram 0",
+          "function": "attributes",
+          "result": "1"
+        },
+        {
+          "args": "ram 0",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 0",
+          "function": "type",
+          "result": "pref"
+        },
+        {
+          "args": "ram 0",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "ram 0",
+          "function": "records",
+          "result": "7"
+        },
+        {
+          "args": "ram 0",
+          "function": "total bytes",
+          "result": "388"
+        },
+        {
+          "args": "ram 0",
+          "function": "data bytes",
+          "result": "150"
+        },
+        {
+          "args": "ram 1",
+          "function": "name",
+          "result": "Saved Preferences"
+        },
+        {
+          "args": "ram 1",
+          "function": "attributes",
+          "result": "9"
+        },
+        {
+          "args": "ram 1",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 1",
+          "function": "type",
+          "result": "sprf"
+        },
+        {
+          "args": "ram 1",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "ram 1",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "ram 1",
+          "function": "total bytes",
+          "result": "208"
+        },
+        {
+          "args": "ram 1",
+          "function": "data bytes",
+          "result": "80"
+        },
+        {
+          "args": "ram 2",
+          "function": "name",
+          "result": "Graffiti ShortCuts"
+        },
+        {
+          "args": "ram 2",
+          "function": "attributes",
+          "result": "32793"
+        },
+        {
+          "args": "ram 2",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 2",
+          "function": "type",
+          "result": "macr"
+        },
+        {
+          "args": "ram 2",
+          "function": "creator",
+          "result": "graf"
+        },
+        {
+          "args": "ram 2",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "ram 2",
+          "function": "total bytes",
+          "result": "430"
+        },
+        {
+          "args": "ram 2",
+          "function": "data bytes",
+          "result": "324"
+        },
+        {
+          "args": "ram 3",
+          "function": "name",
+          "result": "Net Prefs"
+        },
+        {
+          "args": "ram 3",
+          "function": "attributes",
+          "result": "1"
+        },
+        {
+          "args": "ram 3",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 3",
+          "function": "type",
+          "result": "rsrc"
+        },
+        {
+          "args": "ram 3",
+          "function": "creator",
+          "result": "netl"
+        },
+        {
+          "args": "ram 3",
+          "function": "records",
+          "result": "0"
+        },
+        {
+          "args": "ram 3",
+          "function": "total bytes",
+          "result": "84"
+        },
+        {
+          "args": "ram 3",
+          "function": "data bytes",
+          "result": "0"
+        },
+        {
+          "args": "ram 4",
+          "function": "name",
+          "result": "AddressDB"
+        },
+        {
+          "args": "ram 4",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "ram 4",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 4",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "ram 4",
+          "function": "creator",
+          "result": "addr"
+        },
+        {
+          "args": "ram 4",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "ram 4",
+          "function": "total bytes",
+          "result": "1042"
+        },
+        {
+          "args": "ram 4",
+          "function": "data bytes",
+          "result": "918"
+        },
+        {
+          "args": "ram 5",
+          "function": "name",
+          "result": "LauncherDB"
+        },
+        {
+          "args": "ram 5",
+          "function": "attributes",
+          "result": "8"
+        },
+        {
+          "args": "ram 5",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 5",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "ram 5",
+          "function": "creator",
+          "result": "lnch"
+        },
+        {
+          "args": "ram 5",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "ram 5",
+          "function": "total bytes",
+          "result": "204"
+        },
+        {
+          "args": "ram 5",
+          "function": "data bytes",
+          "result": "100"
+        },
+        {
+          "args": "ram 6",
+          "function": "name",
+          "result": "MemoDB"
+        },
+        {
+          "args": "ram 6",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "ram 6",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 6",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "ram 6",
+          "function": "creator",
+          "result": "memo"
+        },
+        {
+          "args": "ram 6",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "ram 6",
+          "function": "total bytes",
+          "result": "1076"
+        },
+        {
+          "args": "ram 6",
+          "function": "data bytes",
+          "result": "952"
+        },
+        {
+          "args": "ram 7",
+          "function": "name",
+          "result": "ToDoDB"
+        },
+        {
+          "args": "ram 7",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "ram 7",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 7",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "ram 7",
+          "function": "creator",
+          "result": "todo"
+        },
+        {
+          "args": "ram 7",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "ram 7",
+          "function": "total bytes",
+          "result": "498"
+        },
+        {
+          "args": "ram 7",
+          "function": "data bytes",
+          "result": "394"
+        },
+        {
+          "args": "ram 8",
+          "function": "name",
+          "result": "MailDB"
+        },
+        {
+          "args": "ram 8",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "ram 8",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 8",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "ram 8",
+          "function": "creator",
+          "result": "mail"
+        },
+        {
+          "args": "ram 8",
+          "function": "records",
+          "result": "1"
+        },
+        {
+          "args": "ram 8",
+          "function": "total bytes",
+          "result": "1033"
+        },
+        {
+          "args": "ram 8",
+          "function": "data bytes",
+          "result": "929"
+        },
+        {
+          "args": "ram 9",
+          "function": "name",
+          "result": "NetworkDB"
+        },
+        {
+          "args": "ram 9",
+          "function": "attributes",
+          "result": "8"
+        },
+        {
+          "args": "ram 9",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "ram 9",
+          "function": "type",
+          "result": "DATA"
+        },
+        {
+          "args": "ram 9",
+          "function": "creator",
+          "result": "netw"
+        },
+        {
+          "args": "ram 9",
+          "function": "records",
+          "result": "9"
+        },
+        {
+          "args": "ram 9",
+          "function": "total bytes",
+          "result": "986"
+        },
+        {
+          "args": "ram 9",
+          "function": "data bytes",
+          "result": "722"
+        },
+        {
+          "args": "ram 10",
+          "function": "name",
+          "result": "System MIDI Sounds"
+        },
+        {
+          "args": "ram 10",
+          "function": "attributes",
+          "result": "8"
+        },
+        {
+          "args": "ram 10",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "ram 10",
+          "function": "type",
+          "result": "smfr"
+        },
+        {
+          "args": "ram 10",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "ram 10",
+          "function": "records",
+          "result": "7"
+        },
+        {
+          "args": "ram 10",
+          "function": "total bytes",
+          "result": "1066"
+        },
+        {
+          "args": "ram 10",
+          "function": "data bytes",
+          "result": "842"
+        },
+        {
+          "args": "ram 11",
+          "function": "name",
+          "result": "ramheaps"
+        },
+        {
+          "args": "ram 11",
+          "function": "attributes",
+          "result": "32769"
+        },
+        {
+          "args": "ram 11",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "ram 11",
+          "function": "type",
+          "result": "appl"
+        },
+        {
+          "args": "ram 11",
+          "function": "creator",
+          "result": "PLpb"
+        },
+        {
+          "args": "ram 11",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "ram 11",
+          "function": "total bytes",
+          "result": "2226"
+        },
+        {
+          "args": "ram 11",
+          "function": "data bytes",
+          "result": "2054"
+        },
+        {
+          "args": "",
+          "function": "RAM databases",
+          "result": "12"
+        },
+        {
+          "args": "",
+          "function": "storage free",
+          "result": "1986708"
+        },
+        {
+          "args": "",
+          "function": "storage largest",
+          "result": "1986342"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

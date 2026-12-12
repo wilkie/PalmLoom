@@ -386,6 +386,7 @@ In the order that builds an engine:
 | `launcher` | The clock set; the Launcher launched; the silkscreen's Menu; the Calculator's button, which stops it |
 | `launcherprefs` | The Launcher as `launcher` runs it: Applications pressed again, its category trigger, All; Options, Preferences, View By, List and OK; the Calculator's button. Taps 400 ticks apart |
 | `launchercat` | The Launcher as `launcher` runs it: Menu, Category; the probe's own trigger, Games, Done; Applications; the Calculator's button. Taps 400 ticks apart, 800 for the dialog |
+| `launcherinfo` | The Launcher's App menu, Info, then its Version and Records views and Done |
 | `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
 | `datenotime` | The Date Book's Set Time as `datetimeend` opens it: End Time; No Time; OK |
 | `datetimeup` | Set Time: End Time; the hours' up arrow; 7, before the start; OK |
@@ -405,6 +406,9 @@ In the order that builds an engine:
 | `dbsize` | `DmDatabaseSize` of a database made, empty, after records of 1, 2, 3, 4 and 10 bytes, an app info and a record removed; of the probe's own |
 | `ramcontents` | The programs' databases in RAM as a probe starts: header, app info, and each record by size and CRC |
 | `ramsystem` | The system's databases in RAM as a probe starts: header, the preferences' resources by their bytes, others by size and CRC |
+| `ramheaps` | The databases in RAM by size, and the storage heap's free bytes, as a probe starts |
+| `osversion` | `SysGetOSVersionString`: its string and its chunk |
+| `romtoken` | `SysGetROMToken` of several tokens on card 0, and of card 1 |
 | `dbsetinfo` | A database made, its version, attributes and app info set with `DmSetDatabaseInfo`; its modification number after each |
 | `addrcategory` | The Address Book's category list: Business chosen; Edit Categories, Home added; Home chosen; AddressDB after |
 | `todocategory` | The To Do List's category list: Business chosen; Edit Categories, Home added; Home chosen; ToDoDB after |
@@ -586,6 +590,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launcher` | Screens by hash. Every program's name and icon, read with `DmGet1Resource` from its database as opened, the probe's among them; the Launcher passes over its own creator. Its gauge from the percent alone; its clock from the one set |
 | `launcherprefs` | Screens by hash. Applications takes the Launcher to its next category, Main; its category list as tall as its seven items; its Preferences, and its programs listed with their small icons |
 | `launchercat` | Screens by hash. The dialog lists every program and its category; the trigger's list without All; the probe in Games, and Games its only program |
+| `launcherinfo` | Info: "Free Memory: 1939K of 1952K" and each database's size; Version: "System v. 3.0" and each program's; Records: each's count, N/A for a database of resources. Every screen agrees |
 | `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
 | `datenotime` | Screens by hash. No Time empties both times, turns both buttons off and leaves the lists as they were, nothing chosen; OK makes the event untimed, its row at the top |
 | `datetimeup` | Screens by hash. Midnight "12A" at the top, no up arrow; the end tapped before the start is the start, 8:00 |
@@ -605,6 +610,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dbsize` | In RAM: 84 bytes empty, each record its bytes and 20, the app info not counted; the probe's own each resource its bytes and 22 |
 | `ramcontents` | The reset makes AddressDB, LauncherDB, MemoDB, ToDoDB, MailDB and NetworkDB from the ROM's programs' `dflt` images, in the ROM's order with programs before panels: each the image's records, dirty, their IDs, its app info, attributes but open, version and created and backed-up dates, modified at the reset. NetworkDB's modification number is one more than its image's |
 | `ramsystem` | Before the programs' databases: Unsaved Preferences (`pref`/`psys`, resources, 7 resources, 7 changes) and Saved Preferences (`sprf`, backup, 2 resources, 3 changes), made at the reset; Graffiti ShortCuts, the System's `dflt` 10000 with `.t`, `.i` and `.s` added to its table, 34 changes, open; Net Prefs (`rsrc`/`netl`), empty. After them System MIDI Sounds, version 1, 15 changes. The debug ROM's modem preferences have 0xFE where the retail's have nought |
+| `ramheaps` | Each RAM database's size as `DmDatabaseSize` gives it; the storage heap 1,986,708 bytes free, its largest run 1,986,342, on both ROMs; a probe 1,024 bytes bigger leaves 1,024 fewer |
+| `osversion` | "v. 3.0", a new 7-byte chunk of the dynamic heap each call, freed with `MemPtrFree` |
+| `romtoken` | No token on either ROM: `snum`, `irda`, `flex`, `cd01` to `cd03`, `hwid` and any other give -1 (0xFFFF) on card 0 and -3 on card 1, the size and the data pointer written nought |
 | `dbsetinfo` | Every `DmSetDatabaseInfo` puts the modification number up by one, whatever it sets; `DmCreateDatabase`, `DmOpenDatabase`, `DmNewHandle` and `DmCloseDatabase` do not. One that sets the modification number itself is not measured |
 | `addrcategory` | Screens by hash; AddressDB's records by size and CRC, its application info by size and CRC. The Address Book's list has QuickList among its categories, so Edit Categories is a row lower; it agreed with nothing added to PalmLoom |
 | `todocategory` | Screens by hash; ToDoDB's records by size and CRC, its application info by size and CRC. The To Do List's trigger and list are where Memo Pad's are, and the same System code runs them. Edit Categories opens with the current category selected (Business here; with All current, as in the Memo Pad cases, none is) |

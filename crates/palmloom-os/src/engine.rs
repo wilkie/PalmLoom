@@ -583,6 +583,8 @@ impl Engine {
             0xA27C => self.ftr_set(),
             0xA27D => self.ftr_get_by_index(),
             0xA2E9 => self.sys_ticks_per_second(),
+            0xA323 => self.sys_get_os_version_string(),
+            0xA340 => self.hwr_get_rom_token(),
             0xA324 => self.sys_battery_info(true),
             0xA0B6 => self.sys_battery_info(false),
             0xA305 => self.flp_dispatch(),

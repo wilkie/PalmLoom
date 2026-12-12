@@ -1,0 +1,3 @@
+about = "The databases in RAM by size, and the storage heap's free bytes, as a probe starts"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

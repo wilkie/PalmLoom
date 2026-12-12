@@ -25,6 +25,13 @@ const STORAGE_SIZE: u32 = 0x0008_0000;
 /// The reference's storage heap's size, as `MemHeapSize` answers
 /// [measured: case:dbdirectory].
 const REFERENCE_STORAGE_SIZE: u32 = 1_998_578;
+/// What the reference's storage heap holds as a probe starts that
+/// PalmLoom's does not, but the probe's own database: its own workings,
+/// and its databases' headers [measured: case:ramheaps].
+const UNHELD: u32 = 1_120 + HOLE;
+/// A free run in the reference's storage heap apart from its last, as a
+/// probe starts: free, but not the largest [measured: case:ramheaps].
+const HOLE: u32 = 366;
 /// The handles' pointers, at a heap's start: four bytes each
 /// [measured: case:memory#handle apart, the handles].
 const HANDLES: u32 = 256;
@@ -523,19 +530,23 @@ impl Engine {
     /// `Err MemHeapFreeBytes(UInt16 heapID, UInt32 *freeP, UInt32 *maxP)`
     /// of the storage heap: its free bytes and its largest run of them,
     /// the heap as big as the reference's (`MemHeapSize`) with PalmLoom's
-    /// chunks in it. The reference's holds more than PalmLoom's -- its
-    /// preferences, its sounds -- so they are not the same: the
-    /// Launcher's Info and Delete, which show them, wait. The other heaps':
-    /// not measured.
+    /// chunks in it, and what the reference's holds besides: the probe's
+    /// own database, its bytes as `DmDatabaseSize` gives them, the free
+    /// bytes one for one less as it is bigger, and `UNHELD` more, in
+    /// which a free run of `HOLE` bytes apart [measured: case:ramheaps, a
+    /// copy of the probe a thousand bytes bigger]. Past the reset's
+    /// databases what the reference's heap holds of a database made or
+    /// deleted is not measured. The other heaps': not measured.
     pub(super) fn mem_heap_free_bytes(&mut self) -> Answer {
         let heap = self.arg16(0)?;
         if heap != 1 {
             return fault(format!("MemHeapFreeBytes of heap {heap}: not measured"));
         }
-        let more = REFERENCE_STORAGE_SIZE - STORAGE_SIZE;
+        let own = self.own_database_size() + UNHELD;
+        let more = REFERENCE_STORAGE_SIZE - STORAGE_SIZE - own;
         let holes = self.heaps[STORAGE_HEAP].holes();
         let mut free: u32 = holes.iter().map(|(from, to)| to - from).sum();
-        free += more;
+        free += more + HOLE;
         let last = holes.last().filter(|(_, to)| *to == self.heaps[STORAGE_HEAP].after());
         let largest = holes
             .iter()

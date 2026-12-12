@@ -297,6 +297,13 @@ impl Engine {
         }
     }
 
+    /// The probe's own database's bytes, as `DmDatabaseSize` gives them.
+    pub(super) fn own_database_size(&self) -> u32 {
+        let count = self.own.1.len() as u32;
+        let data: u32 = self.own.1.iter().map(|(.., bytes)| bytes.len() as u32).sum();
+        data + 84 + 22 * count
+    }
+
     /// `Err DmDatabaseSize(UInt16 cardNo, LocalID dbID, UInt32
     /// *numRecordsP, UInt32 *totalBytesP, UInt32 *dataBytesP)`: its
     /// entries; the bytes of their contents, the app info's not counted;
@@ -321,7 +328,7 @@ impl Engine {
         } else if id == super::launched::SELF {
             let count = self.own.1.len() as u32;
             let data: u32 = self.own.1.iter().map(|(.., bytes)| bytes.len() as u32).sum();
-            (count, data, data + 84 + 22 * count)
+            (count, data, self.own_database_size())
         } else {
             let (sizes, resources) = self.made_record_sizes(id)?;
             let count = sizes.len() as u32;

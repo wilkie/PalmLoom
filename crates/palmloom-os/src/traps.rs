@@ -501,8 +501,10 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA31E, "TblGetItemFont", 8),
     kept_trap(0xA31F, "TblSetItemFont", 10),
     kept_trap(0xA320, "FontSelect", 2),
+    kept_trap(0xA323, "SysGetOSVersionString", 0),
     kept_trap(0xA324, "SysBatteryInfo", 26),
     kept_trap(0xA33E, "ScrDisplayMode", 18),
+    kept_trap(0xA340, "HwrGetROMToken", 14),
 ];
 
 /// The kept trap for a selector.
