@@ -1,7 +1,7 @@
 {
-  "case": "daterepeatnew",
-  "caseHash": "sha256:fb89457bff60a95ace0590818bfc92a869bbdc7d775904ee6dbcffdbeeaf5059",
-  "configuration": "iii-30-debug",
+  "case": "daterepeatall",
+  "caseHash": "sha256:04d78e1bd5e9abbdac10d0f2b30b7316ce117914bf6682071e52b2faaf886991",
+  "configuration": "iii-30",
   "observations": {
     "records": {
       "kind": "records",
@@ -146,13 +146,7 @@
           "section": "launch"
         },
         {
-          "args": "menu",
-          "function": "picture",
-          "result": "16250",
-          "section": "launch"
-        },
-        {
-          "args": "tap 60 30 after 16750",
+          "args": "tap 45 31 after 16750",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -164,19 +158,31 @@
           "section": "launch"
         },
         {
-          "args": "tap 20 147 after 18250",
+          "args": "tap 60 147 after 18250",
           "function": "pen",
           "result": "200",
           "section": "launch"
         },
         {
-          "args": "current",
+          "args": "after all",
           "function": "picture",
           "result": "19250",
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 19750",
+          "args": "tap 20 146 after 19750",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "deleted",
+          "function": "picture",
+          "result": "20750",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 21250",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -236,19 +242,19 @@
           "section": "launch"
         },
         {
-          "args": "menu",
-          "function": "drawn",
-          "result": "9D1F3315 4118 0 0 159 159",
-          "section": "launch"
-        },
-        {
           "args": "delete",
           "function": "drawn",
           "result": "AC79958A 5929 0 0 159 159",
           "section": "launch"
         },
         {
-          "args": "current",
+          "args": "after all",
+          "function": "drawn",
+          "result": "4AEE735E 5402 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "deleted",
           "function": "drawn",
           "result": "209370D7 3079 0 0 159 159",
           "section": "launch"
@@ -304,13 +310,7 @@
         {
           "args": "record 0",
           "function": "attr",
-          "result": "64",
-          "section": "launch"
-        },
-        {
-          "args": "record 0",
-          "function": "bytes",
-          "result": "FFFFFFFFBC212C--02--BC3F011200--0001BC214C756E636800",
+          "result": "192",
           "section": "launch"
         }
       ]
@@ -323,17 +323,17 @@
       "name": "mame",
       "version": "0.264"
     },
-    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
     "media": {
-      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
     },
     "options": {
-      "bios": "3.0ed",
+      "bios": "3.0e",
       "driver": "palmiii",
       "launch": "inject",
-      "media": "rom-iii-30-debug",
+      "media": "rom-iii-30",
       "ramsize": "2M",
-      "rom": "palmos30-en-dbg.rom"
+      "rom": "palmos30-en.rom"
     },
     "placedBy": "injected"
   }

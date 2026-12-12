@@ -316,10 +316,11 @@ date chosen in Ending On, then OK twice; it agreed from the first. The
 repeat's two reserved bytes, like the flags' low byte, are what the Date
 Book's stack had, and are not recorded. `daterepeatmonth` takes Day,
 Year, then Month by day, and types into Every; it agreed from the first.
-`daterepeatnew` goes on from `daterepeat` to New Event with the repeating
-appointment selected: the Date Book asks Current, All or Cancel, and
-Current leaves the day without it, an exception in its record. The
-alert's buttons are wider than ours were: `alertwide` measures a button
+`daterepeatcurrent` and `daterepeatall` go on from `daterepeat` to
+Delete Event...: the Date Book asks whether to apply it to the current
+occurrence or all. Current deletes this one alone, an exception in the
+record; All asks Delete Event's archive question, and OK archives the
+record. The first alert's buttons are wider than ours were: `alertwide` measures a button
 as its label and 9, never less than 36, each 6 past the last. `datealarm` gives the
 appointment an alarm, 5 hours before; on OK the Date Book asks the Alarm
 Manager for its alarm and sets the next, which wanted `AlmGetAlarm` and

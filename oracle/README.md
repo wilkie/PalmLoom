@@ -311,7 +311,8 @@ In the order that builds an engine:
 | `datedetails` | An appointment made private in the ROM's Date Book's Details dialog; DatebookDB after |
 | `daterepeatmonth` | Change Repeat's Day, Year, Month, Repeat by Day; 2 typed into Every; OK, OK |
 | `daterepeat` | The Date Book's Details..., Repeat, Week, Monday, Choose Date..., the 31st, OK, OK |
-| `daterepeatnew` | `daterepeat`, then Menu, New Event over the weekly appointment, Current |
+| `daterepeatcurrent` | `daterepeat`, then Menu, Delete Event... of the weekly appointment, Current |
+| `daterepeatall` | `daterepeat`, then Menu, Delete Event... of the weekly appointment, All, and OK |
 | `todoedit` | A to-do typed in the ROM's To Do List, and saved; ToDoDB after |
 | `todocheck` | A to-do checked off in the ROM's To Do List; ToDoDB after |
 | `todopurge` | The To Do List's Purge with the archive copy, then of a new to-do without it; ToDoDB's attributes after |
@@ -505,7 +506,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `datedetails` | A tap on an empty text item that shifts itself sets Graffiti's shift, as `FldGrabFocus` does. `TblGetItemFont` answers an item's font. `DateToDOWDMFormat` is the day's three letters, a space and the date: "Thu 1/1/98". `CtlSetLabel` makes a selector trigger as wide as its label and 4, made odd: "Thu 1/1/98", 48, in 53, but "None", 21, in 25. An alert's message wraps at 122 or 123, a line of 122 kept whole; its framed rectangle is erased first, the frame's rounded corners white over what was behind; the Date Book's own alert is found in it. `FrmEraseForm` of a form erased already does nothing: the Date Book erases its dialog, then `FrmReturnToForm` erases it again, and the day view behind stays. OK on a private appointment shows the alert, then saves the record private (0x50) |
 | `daterepeatmonth` | Screens by hash. Every day; January 1st every year; the 1st of every month, then by day the 1st Thursday; 2 typed after Every's 1, every 12th month. The record repeats monthly by day (03), no end (FFFF), every 12 (0C), on the first Thursday (04) |
 | `daterepeat` | Screens by hash. Change Repeat, Week, Monday, End on, Ending On, the 31st, OK, OK all agree. The record repeats weekly (02), ends 1/31/98 (BC3F), every week (01), on Monday and Thursday (12); its reserved bytes not recorded |
-| `daterepeatnew` | Screens by hash. New Event with a repeating appointment selected asks Current, All or Cancel, its buttons as `alertwide` measures; Current leaves the day empty, and the record has an exception of 1/1/98 |
+| `daterepeatcurrent` | Screens by hash. Delete Event... of a repeating appointment asks Current, All or Cancel, its buttons as `alertwide` measures; Current deletes this occurrence, the day left empty, and the record has an exception of 1/1/98 |
+| `daterepeatall` | Screens by hash. All, then Delete Event's alert with Save archive copy on PC checked; OK leaves the day empty and the record archived, attributes 192 |
 | `todoedit` | `TblInsertRow` moves the rows from it down one and marks it invalid; To Do sets the rest. The columns that show editing are inverted as one box, from the first's left to the last's right, corners of 3. A database made from a default image has its records dirty, as `DmNewRecord`, `DmSetRecordInfo` and `DmReleaseRecord`, which make them on the device, leave them. To Do's own first record, the ROM's text, is recorded by size and hash |
 | `todocheck` | A tap on a to-do's checkbox turns it over and sets the high bit of its priority byte, 0x81 after: nothing new |
 | `todopurge` | Screens by hash. Purge's alert with Save archive copy on PC checked; OK empties the list, the to-do left deleted, attributes 192. Call purged with the box cleared is left so too |

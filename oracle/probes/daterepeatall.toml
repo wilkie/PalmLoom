@@ -1,0 +1,3 @@
+about = "The Date Book's Delete Event of a repeating appointment: All"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

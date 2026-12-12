@@ -7,11 +7,11 @@
  * blinking insertion point is off; the End on popup, its two items;
  * Choose Date...: Ending On, a year's days; the 31st, which ends it on
  * Sat 1/31/98; OK, Event Details' Repeat Weekly; OK, the day view, the
- * appointment marked as repeating; Menu, pictured; New Event with the
- * repeating appointment selected, which asks whether the change is to
- * this one or all, pictured; Current, which leaves the day without it,
- * pictured; then Applications, which stops it (oracle/host/record.lua). DatebookDB after, the record's repeat in
- * its bytes. Screens by hash only.
+ * appointment marked as repeating; Menu and Delete Event..., which asks
+ * whether to apply it to this occurrence or all, pictured; All, pictured:
+ * Delete Event, Save archive copy on PC checked; OK, the day left empty,
+ * pictured; then Applications, which stops it (oracle/host/record.lua).
+ * DatebookDB after, the record archived. Screens by hash only.
  */
 
 #define PICTURE_LATER
@@ -149,12 +149,13 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     ask(20, 147, 13750);
     pictureLater("saved", 14750);
     ask(14, 206, 15250);
-    pictureLater("menu", 16250);
-    ask(60, 30, 16750);
+    ask(45, 31, 16750);
     pictureLater("delete", 17750);
-    ask(20, 147, 18250);
-    pictureLater("current", 19250);
-    ask(14, 175, 19750);
+    ask(60, 147, 18250);
+    pictureLater("after all", 19250);
+    ask(20, 146, 19750);
+    pictureLater("deleted", 20750);
+    ask(14, 175, 21250);
     err = SysAppLaunch(0, datebook, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);
