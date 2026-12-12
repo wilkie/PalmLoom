@@ -1,0 +1,224 @@
+{
+  "case": "resedit",
+  "caseHash": "sha256:1a7d0d4f83d25e0e9ac72ef505cc4ffed21316bc6cb2183d124159a5a1211f52",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "made",
+          "function": "modification",
+          "result": "0"
+        },
+        {
+          "args": "made",
+          "function": "free",
+          "result": "1986288"
+        },
+        {
+          "args": "made",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "abcd 1",
+          "function": "given",
+          "result": "1"
+        },
+        {
+          "args": "abcd 1",
+          "function": "size",
+          "result": "5"
+        },
+        {
+          "args": "abcd 1",
+          "function": "written",
+          "result": "0"
+        },
+        {
+          "args": "abcd 1",
+          "function": "released",
+          "result": "0"
+        },
+        {
+          "args": "abcd 1",
+          "function": "modification",
+          "result": "1"
+        },
+        {
+          "args": "abcd 1",
+          "function": "free",
+          "result": "1986262"
+        },
+        {
+          "args": "abcd 1",
+          "function": "order",
+          "result": "abcd1 "
+        },
+        {
+          "args": "abcd 2",
+          "function": "given",
+          "result": "1"
+        },
+        {
+          "args": "abcd 2",
+          "function": "size",
+          "result": "3"
+        },
+        {
+          "args": "abcd 2",
+          "function": "written",
+          "result": "0"
+        },
+        {
+          "args": "abcd 2",
+          "function": "released",
+          "result": "0"
+        },
+        {
+          "args": "abcd 2",
+          "function": "modification",
+          "result": "2"
+        },
+        {
+          "args": "abcd 2",
+          "function": "free",
+          "result": "1986240"
+        },
+        {
+          "args": "abcd 2",
+          "function": "order",
+          "result": "abcd1 abcd2 "
+        },
+        {
+          "args": "wxyz 1",
+          "function": "given",
+          "result": "1"
+        },
+        {
+          "args": "wxyz 1",
+          "function": "size",
+          "result": "4"
+        },
+        {
+          "args": "wxyz 1",
+          "function": "written",
+          "result": "0"
+        },
+        {
+          "args": "wxyz 1",
+          "function": "released",
+          "result": "0"
+        },
+        {
+          "args": "wxyz 1",
+          "function": "modification",
+          "result": "3"
+        },
+        {
+          "args": "wxyz 1",
+          "function": "free",
+          "result": "1986218"
+        },
+        {
+          "args": "wxyz 1",
+          "function": "order",
+          "result": "abcd1 abcd2 wxyz1 "
+        },
+        {
+          "args": "abcd 1",
+          "function": "removed",
+          "result": "0"
+        },
+        {
+          "args": "removed",
+          "function": "modification",
+          "result": "4"
+        },
+        {
+          "args": "removed",
+          "function": "free",
+          "result": "1986244"
+        },
+        {
+          "args": "removed",
+          "function": "order",
+          "result": "abcd2 wxyz1 "
+        },
+        {
+          "args": "abcd 1 again",
+          "function": "given",
+          "result": "1"
+        },
+        {
+          "args": "abcd 1 again",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "abcd 1 again",
+          "function": "written",
+          "result": "0"
+        },
+        {
+          "args": "abcd 1 again",
+          "function": "released",
+          "result": "0"
+        },
+        {
+          "args": "abcd 1 again",
+          "function": "modification",
+          "result": "5"
+        },
+        {
+          "args": "abcd 1 again",
+          "function": "free",
+          "result": "1986218"
+        },
+        {
+          "args": "abcd 1 again",
+          "function": "order",
+          "result": "abcd2 wxyz1 abcd1 "
+        },
+        {
+          "args": "abcd 1",
+          "function": "find",
+          "result": "2"
+        },
+        {
+          "args": "wxyz 1",
+          "function": "find",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "deleted",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

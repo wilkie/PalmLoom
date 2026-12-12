@@ -1,0 +1,339 @@
+{
+  "case": "appprefsdb",
+  "caseHash": "sha256:4a224e9d4c3ac3bf003ac83ab9bbeca157019fc2d35628bb40148ee83ceeca92",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "free",
+          "result": "1986120"
+        },
+        {
+          "args": "PLpa 1",
+          "function": "free",
+          "result": "1986094"
+        },
+        {
+          "args": "PLpa 0",
+          "function": "free",
+          "result": "1986072"
+        },
+        {
+          "args": "addr 1",
+          "function": "free",
+          "result": "1986050"
+        },
+        {
+          "args": "PLpa 1 again",
+          "function": "free",
+          "result": "1986050"
+        },
+        {
+          "args": "unsaved",
+          "function": "modification",
+          "result": "11"
+        },
+        {
+          "args": "unsaved",
+          "function": "resources",
+          "result": "10"
+        },
+        {
+          "args": "unsaved 0",
+          "function": "type",
+          "result": "addr"
+        },
+        {
+          "args": "unsaved 0",
+          "function": "id",
+          "result": "65533"
+        },
+        {
+          "args": "unsaved 0",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "unsaved 1",
+          "function": "type",
+          "result": "date"
+        },
+        {
+          "args": "unsaved 1",
+          "function": "id",
+          "result": "65533"
+        },
+        {
+          "args": "unsaved 1",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "unsaved 2",
+          "function": "type",
+          "result": "lnch"
+        },
+        {
+          "args": "unsaved 2",
+          "function": "id",
+          "result": "65533"
+        },
+        {
+          "args": "unsaved 2",
+          "function": "size",
+          "result": "10"
+        },
+        {
+          "args": "unsaved 3",
+          "function": "type",
+          "result": "memo"
+        },
+        {
+          "args": "unsaved 3",
+          "function": "id",
+          "result": "65533"
+        },
+        {
+          "args": "unsaved 3",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "unsaved 4",
+          "function": "type",
+          "result": "psys"
+        },
+        {
+          "args": "unsaved 4",
+          "function": "id",
+          "result": "7"
+        },
+        {
+          "args": "unsaved 4",
+          "function": "size",
+          "result": "108"
+        },
+        {
+          "args": "unsaved 5",
+          "function": "type",
+          "result": "psys"
+        },
+        {
+          "args": "unsaved 5",
+          "function": "id",
+          "result": "3"
+        },
+        {
+          "args": "unsaved 5",
+          "function": "size",
+          "result": "8"
+        },
+        {
+          "args": "unsaved 6",
+          "function": "type",
+          "result": "pref"
+        },
+        {
+          "args": "unsaved 6",
+          "function": "id",
+          "result": "1"
+        },
+        {
+          "args": "unsaved 6",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "unsaved 7",
+          "function": "type",
+          "result": "PLpa"
+        },
+        {
+          "args": "unsaved 7",
+          "function": "id",
+          "result": "1"
+        },
+        {
+          "args": "unsaved 7",
+          "function": "size",
+          "result": "7"
+        },
+        {
+          "args": "unsaved 7",
+          "function": "bytes",
+          "result": "00031122334455"
+        },
+        {
+          "args": "unsaved 8",
+          "function": "type",
+          "result": "PLpa"
+        },
+        {
+          "args": "unsaved 8",
+          "function": "id",
+          "result": "0"
+        },
+        {
+          "args": "unsaved 8",
+          "function": "size",
+          "result": "3"
+        },
+        {
+          "args": "unsaved 8",
+          "function": "bytes",
+          "result": "000111"
+        },
+        {
+          "args": "unsaved 9",
+          "function": "type",
+          "result": "addr"
+        },
+        {
+          "args": "unsaved 9",
+          "function": "id",
+          "result": "1"
+        },
+        {
+          "args": "unsaved 9",
+          "function": "size",
+          "result": "4"
+        },
+        {
+          "args": "unsaved 9",
+          "function": "bytes",
+          "result": "00011122"
+        },
+        {
+          "args": "PLpa 1 saved",
+          "function": "free",
+          "result": "1986024"
+        },
+        {
+          "args": "saved",
+          "function": "modification",
+          "result": "4"
+        },
+        {
+          "args": "saved",
+          "function": "resources",
+          "result": "3"
+        },
+        {
+          "args": "saved 0",
+          "function": "type",
+          "result": "psys"
+        },
+        {
+          "args": "saved 0",
+          "function": "id",
+          "result": "0"
+        },
+        {
+          "args": "saved 0",
+          "function": "size",
+          "result": "76"
+        },
+        {
+          "args": "saved 1",
+          "function": "type",
+          "result": "irda"
+        },
+        {
+          "args": "saved 1",
+          "function": "id",
+          "result": "0"
+        },
+        {
+          "args": "saved 1",
+          "function": "size",
+          "result": "4"
+        },
+        {
+          "args": "saved 2",
+          "function": "type",
+          "result": "PLpa"
+        },
+        {
+          "args": "saved 2",
+          "function": "id",
+          "result": "1"
+        },
+        {
+          "args": "saved 2",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "saved 2",
+          "function": "bytes",
+          "result": "000411223344"
+        },
+        {
+          "args": "PLpa 1 unsaved",
+          "function": "version",
+          "result": "3"
+        },
+        {
+          "args": "PLpa 1 unsaved",
+          "function": "size",
+          "result": "5"
+        },
+        {
+          "args": "PLpa 1 saved",
+          "function": "version",
+          "result": "4"
+        },
+        {
+          "args": "PLpa 1 saved",
+          "function": "size",
+          "result": "4"
+        },
+        {
+          "args": "PLpa 0 unsaved",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "PLpa 0 unsaved",
+          "function": "size",
+          "result": "1"
+        },
+        {
+          "args": "PLpa 0 saved",
+          "function": "version",
+          "result": "-1"
+        },
+        {
+          "args": "PLpa 0 saved",
+          "function": "size",
+          "result": "8"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

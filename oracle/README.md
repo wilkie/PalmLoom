@@ -357,6 +357,9 @@ In the order that builds an engine:
 | `macros` | `GrfGetMacroName` of each index until it refuses, the name by size and CRC; `GrfGetMacro` of each, its expansion by size and CRC |
 | `prefbuttons` | The Buttons panel launched; the Date Book button's list of applications; Applications |
 | `prefowner` | The Owner panel launched; Applications |
+| `prefmodem` | The Modem panel: the Speed popup, 28,800 bps, Rotary; then its settings in Unsaved Preferences |
+| `appprefsdb` | `PrefSetAppPreferences` as the preferences' databases keep it, and `PrefGetAppPreferences` |
+| `resedit` | `DmNewResource` and `DmRemoveResource` in a database of resources the probe makes |
 | `prefshortcuts` | The ShortCuts panel launched; di chosen; Edit, its dialog; Cancel; Applications |
 | `prefclock` | The General panel: Set Time, the hour's arrow up, OK; Set Date, the 15th; Applications |
 | `prefset` | Auto-off read, set to 3, read, set back; the system preferences' 18 bytes each time; `SysSetAutoOffTime` of 180, then 120; the week's first day set to Monday and back; the four formats set as the Formats panel sets them, and back; the three volumes set and back; the default volumes set and read; each volume set to 0 and back, the levels after; the hard buttons' applications, choices 20 to 26, set to 'sync' and back |
@@ -569,6 +572,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `macros` | Eighteen: the fifteen of the System's `dflt` 10000 (`macr` 10000), in its table's order, then `.t`, `.i` and `.s`, which the reset adds; the nineteenth answers 4102 (`grfErrMacroNotFound`) |
 | `prefbuttons` | Screens by hash. The probe is among the applications listed, by its name |
 | `prefowner` | Screens by hash. The empty field is focused before the form is drawn: the shift is shown as the form's Graffiti indicator is drawn |
+| `prefmodem` | Every screen agrees. Leaving, the panel adds `modm` 2 and writes its settings again, `psys` 7 at the end, 108 bytes, the debug ROM's unused ones 0xFE |
+| `appprefsdb` | Each preference a resource in Unsaved or Saved Preferences of the creator's type and the ID, its version then its bytes; a new one after the last, one set again replaced where it is, a change each; read back, its version and size |
+| `resedit` | `DmNewResource` adds after the last, `DmRemoveResource` takes one out and frees it, a change each; `DmWrite` into one, nought. 22 bytes of the heap for a resource of 3 or 4, 26 for one of 5 or 6 |
 | `prefshortcuts` | Screens by hash. Only the shortcuts not beginning with a period are listed; drawn again after the dialog, the list's current row is inverted whole |
 | `prefclock` | Screens by hash. Set Time is the panel's own dialog, Set Date the System's `SelectDay`; the panel sets the clock with `TimSetSeconds` |
 | `prefset` | Auto-off is read back as set, and is byte 8 of the system preferences. `SysSetAutoOffTime` answers the seconds before: 120 after the reset. Each choice n of 2 to 10 is byte n+1 of the system preferences. A volume set to 0 sets its level off, 1; to another, on, 0. `SndSetDefaultVolume` leaves those it is given nil; all are 64 after the reset. The choices 20 to 26 read back as set, the eighteen bytes unchanged |

@@ -11,7 +11,7 @@
 //! and one opened after a program has set a preference stops.
 
 use super::Engine;
-use super::datamgr::Made;
+use super::datamgr::{Made, SAVED_PREFERENCES, UNSAVED_PREFERENCES};
 use super::graffiti::reset_shortcuts;
 
 /// A four-character code's number.
@@ -82,7 +82,7 @@ impl Engine {
         // system's after the reset's last [measured: case:ramsystem, 7 and
         // 3].
         let _ = self.made_resources(Made {
-            name: b"Unsaved Preferences",
+            name: UNSAVED_PREFERENCES,
             kinds: (code(*b"pref"), SYSTEM),
             attributes: 0x0001,
             version: 0,
@@ -92,7 +92,7 @@ impl Engine {
             resources: resources(&UNSAVED),
         });
         let _ = self.made_resources(Made {
-            name: b"Saved Preferences",
+            name: SAVED_PREFERENCES,
             kinds: (code(*b"sprf"), SYSTEM),
             attributes: 0x0009,
             version: 0,
@@ -118,6 +118,7 @@ impl Engine {
         if let Ok(Some(id)) = self.midi_sounds() {
             self.stamp(id, 1, 15, lately);
         }
+        self.reset_baselines();
     }
 
     /// Graffiti's shortcuts, made from the System's default image 10000,

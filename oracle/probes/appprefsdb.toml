@@ -1,0 +1,3 @@
+about = "PrefSetAppPreferences as the preferences' databases keep it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -560,8 +560,22 @@ shortcuts by `GrfGetMacroName`: the fifteen of the System's default
 image (`dflt` 10000, `macr` 10000) and three the reset adds, `.t`, `.i`
 and `.s`, found by their sizes and CRCs (`macros`); its list is drawn by
 its own function, and drawn again the current row is inverted whole.
-Modem reads a resource from the preferences database itself, and
-Network asks for the Net Library: neither runs yet. `prefclock` sets the
+Modem reads its settings from the preferences' database itself, and
+runs now that PalmLoom keeps that database (`prefmodem`): its Speed
+popup, 28,800 bps and Rotary agree, and on leaving it writes its
+settings back, `psys` 7 removed by `DmRemoveResource` and made again
+after the rest by `DmNewResource`, its own preference `modm` 2 before it,
+the bytes the reference's. A program's preferences are kept there as the
+reference keeps them (`appprefsdb`): `PrefSetAppPreferences` a resource
+of the creator's type and the ID, the version then the bytes, added
+after the last or replaced where it is, a change each; `PrefGetAppPreferences`
+reads it back. `resedit` measures `DmNewResource` and `DmRemoveResource`
+in a database of the probe's: added after the last, a change each, the
+heap given back removed. A resource of 5 or 6 bytes takes 2 bytes more of
+the reference's heap than PalmLoom's even chunks do, where one of 3 or
+4 and a record of 10 take none more, which is not found
+(`oracle/gaps.toml`). Network asks for the Net Library: it does not run
+yet. `prefclock` sets the
 time and the date in the General panel's own dialogs, which needed
 nothing new; `prefautooff` changes its Auto-off, which `PrefSetPreference`
 keeps, the system preferences' byte 8 with it, and `SysSetAutoOffTime`
@@ -703,9 +717,8 @@ record of 10 bytes 26 more; all of it given back deleted. PalmLoom counts
 them so. Where the reference puts each chunk, and so its largest free
 run once a program makes one, PalmLoom does not model; and with the
 records' database deleted before the resources' one made before it, the
-reference has 4 bytes fewer free until that one goes too (`oracle/gaps.toml`). Not yet: what the
-heap holds of a database made or deleted after the start; the Info
-list's scroll arrows, which the probe's taps missed. The emulator's
+reference has 4 bytes fewer free until that one goes too (`oracle/gaps.toml`). Not yet: the
+Info list's scroll arrows, which the probe's taps missed. The emulator's
 battery is read a second time a thousand ticks after its first, the
 reference's tick 2,094 on both ROMs, and `SysBatteryInfo` answers 3.27
 volts and full from then on, as late as the probe's tick 6,000

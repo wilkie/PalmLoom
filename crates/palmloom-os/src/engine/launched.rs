@@ -118,19 +118,21 @@ impl Engine {
     fn get_resource(&mut self, system_too: bool) -> Answer {
         let kind = self.arg32(0)?.to_be_bytes();
         let id = self.arg16(4)?;
-        // Of a database of resources in RAM opened last, its own only: one
-        // with none such gives nil, as the Launcher names a program without
-        // a name resource by its database's [measured:
-        // case:launcherdeleteother].
+        // Of a database of resources in RAM opened last, its own only: its
+        // handle, as the Modem panel reads its settings from the unsaved
+        // preferences [measured: case:prefmodem]; one with none such gives
+        // nil, as the Launcher names a program without a name resource by
+        // its database's [measured: case:launcherdeleteother].
         if !system_too
             && let Some(&last) = self.dm.order.last()
             && let Some(resources) = self.open_resources(last)
         {
             let wanted = u32::from_be_bytes(kind);
             return match resources.iter().find(|&&(of, at, _)| of == wanted && at == id) {
-                Some((.., handle)) => fault(format!(
-                    "DmGet1Resource of a resource in RAM, {handle:08x}: not measured"
-                )),
+                Some(&(.., handle)) => {
+                    self.cpu.registers.a[0] = handle;
+                    Ok(())
+                }
                 None => self.nil(),
             };
         }

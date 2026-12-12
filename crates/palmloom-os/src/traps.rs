@@ -133,6 +133,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA065, "DmFindResource", 14),
     kept_trap(0xA067, "DmNumResources", 4),
     kept_trap(0xA068, "DmResourceInfo", 18),
+    kept_trap(0xA06C, "DmNewResource", 14),
+    kept_trap(0xA06D, "DmRemoveResource", 6),
     kept_trap(0xA06E, "DmGetResourceIndex", 6),
     kept_trap(0xA06F, "DmQuickSort", 10),
     kept_trap(0xA070, "DmQueryNextInCategory", 10),

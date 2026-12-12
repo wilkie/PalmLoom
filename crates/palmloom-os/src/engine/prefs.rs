@@ -72,8 +72,7 @@ impl Engine {
     /// databases the reset made do not follow.
     pub(super) fn preferences_set(&self) -> bool {
         let prefs = &self.prefs;
-        !prefs.set.is_empty()
-            || prefs.password.is_some()
+        prefs.password.is_some()
             || prefs.system.is_some()
             || !prefs.choices.is_empty()
             || prefs.auto_off.is_some()
@@ -137,10 +136,19 @@ impl Engine {
             self.arg32(10)?,
         );
         let saved = self.byte(self.cpu.registers.sp() + 14)? != 0;
-        let Some((version, bytes)) = self.prefs.set.get(&(creator, id, saved)).cloned() else {
+        let kept = match self.app_preference(saved, creator, id)? {
+            Some(kept) => Some(kept),
+            None => self.prefs.set.get(&(creator, id, saved)).map(|(version, bytes)| {
+                let mut kept = version.to_be_bytes().to_vec();
+                kept.extend_from_slice(bytes);
+                kept
+            }),
+        };
+        let Some(kept) = kept.filter(|kept| kept.len() >= 2) else {
             self.cpu.registers.d[0] = NONE_FOUND;
             return Ok(());
         };
+        let (version, bytes) = (u16::from_be_bytes([kept[0], kept[1]]), kept[2..].to_vec());
         let room = usize::from(self.read16(size_at)?);
         if prefs != 0 {
             self.write(prefs, &bytes[..room.min(bytes.len())])?;
@@ -159,9 +167,13 @@ impl Engine {
         let bytes = (0..u32::from(size))
             .map(|index| self.byte(prefs + index))
             .collect::<Result<Vec<_>, _>>()?;
-        self.prefs
-            .set
-            .insert((creator, id, saved), (version, bytes));
+        // Kept in the preferences' database, the version first [measured:
+        // case:appprefsdb]; where the reset made none, here.
+        let mut kept = version.to_be_bytes().to_vec();
+        kept.extend_from_slice(&bytes);
+        if !self.set_app_preference(saved, creator, id, &kept)? {
+            self.prefs.set.insert((creator, id, saved), (version, bytes));
+        }
         Ok(())
     }
 

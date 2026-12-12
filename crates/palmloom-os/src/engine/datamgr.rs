@@ -101,6 +101,9 @@ struct Database {
     /// (`header_bytes`); the reset's are of what the heap held at the
     /// start.
     program_made: bool,
+    /// The bytes its record or resource list held when the reset made it,
+    /// counted in what the heap held at the start (`header_bytes`).
+    baseline: u32,
 }
 
 /// The databases made, and those open.
@@ -206,6 +209,7 @@ impl Engine {
             dates: [0; 3],
             resources: Vec::new(),
             program_made: true,
+            baseline: 0,
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -640,6 +644,13 @@ impl Engine {
                     .iter()
                     .filter_map(|database| database.app_info),
             )
+            // A resource in RAM's as well [measured: case:resedit].
+            .chain(
+                self.dm
+                    .databases
+                    .iter()
+                    .flat_map(|database| database.resources.iter().map(|resource| resource.handle)),
+            )
             .chain(self.dm.loose.iter().copied())
             .find_map(|handle| {
                 let (at, size) = self.handle_chunk(handle).ok()?;
@@ -734,6 +745,16 @@ impl Engine {
         }
         Ok((sizes, false))
     }
+}
+
+/// The preferences' databases' names.
+pub(super) const UNSAVED_PREFERENCES: &[u8] = b"Unsaved Preferences";
+pub(super) const SAVED_PREFERENCES: &[u8] = b"Saved Preferences";
+
+/// What a database's record or resource list holds in its header: 8 for
+/// each record, 10 for each resource.
+fn entry_bytes(database: &Database) -> u32 {
+    8 * database.records.len() as u32 + 10 * database.resources.len() as u32
 }
 
 fn local_id(handle: u32) -> u32 {
@@ -845,6 +866,7 @@ impl Engine {
             dates: [parsed.header.created, self.seconds_now(), parsed.header.backed_up],
             resources: Vec::new(),
             program_made: false,
+            baseline: 0,
         });
         Ok(id)
     }
@@ -1786,6 +1808,7 @@ impl Engine {
             dates: made.dates,
             resources,
             program_made: false,
+            baseline: 0,
         });
         Ok(id)
     }
@@ -1904,7 +1927,7 @@ impl Engine {
     /// once stops the debug ROM; not measured.
     pub(super) fn pref_open_preference_db(&mut self) -> Answer {
         let saved = self.byte(self.cpu.registers.sp())? != 0;
-        let name: &[u8] = if saved { b"Saved Preferences" } else { b"Unsaved Preferences" };
+        let name = if saved { SAVED_PREFERENCES } else { UNSAVED_PREFERENCES };
         if self.preferences_set() {
             return fault("the preferences' database after a preference set: not measured");
         }
@@ -1923,17 +1946,80 @@ impl Engine {
         Ok(())
     }
 
-    /// The storage heap's bytes the headers of the databases programs
-    /// have made take: each its 84 and a chunk's 8, and 8 more for each
-    /// record [measured: case:dbheap, of none and of one]. Of a resource
-    /// put in one, not measured: none can be.
+    /// The storage heap's bytes the databases' headers take beyond what it
+    /// held at the start: a program's database's 84 and a chunk's 8, and
+    /// in any database 8 for each record and 10 for each resource since
+    /// [measured: case:dbheap, a program's of none and of one record;
+    /// case:appprefsdb, the preferences' resources].
     pub(super) fn header_bytes(&self) -> u32 {
         self.dm
             .databases
             .iter()
-            .filter(|database| database.program_made)
-            .map(|database| 92 + 8 * database.records.len() as u32)
+            .map(|database| {
+                let made = if database.program_made { 92 } else { 0 };
+                (made + entry_bytes(database)).saturating_sub(database.baseline)
+            })
             .sum()
+    }
+
+    /// The reset's databases' lists counted as the heap's at the start.
+    pub(super) fn reset_baselines(&mut self) {
+        for database in &mut self.dm.databases {
+            database.baseline = entry_bytes(database);
+        }
+    }
+
+    /// A preference of a program's in a preferences' database: its
+    /// resource of the creator's type and the ID, its version then its
+    /// bytes; None where it is not, or there is no such database.
+    pub(super) fn app_preference(&self, saved: bool, creator: u32, id: u16) -> Result<Option<Vec<u8>>, Stop> {
+        let Some(database) = self.preferences_database(saved) else {
+            return Ok(None);
+        };
+        let Some(resource) = database.resources.iter().find(|resource| resource.kind == creator && resource.id == id) else {
+            return Ok(None);
+        };
+        let (at, _) = self.handle_chunk(resource.handle)?;
+        let size = self.handle_size(resource.handle)?;
+        Ok(Some((0..size).map(|offset| self.byte(at + offset)).collect::<Result<_, _>>()?))
+    }
+
+    /// A program's preference set in a preferences' database: its resource
+    /// replaced where it is, else added after the last; a change counted
+    /// either way [measured: case:appprefsdb]. False where there is no
+    /// such database.
+    pub(super) fn set_app_preference(&mut self, saved: bool, creator: u32, id: u16, bytes: &[u8]) -> Result<bool, Stop> {
+        let Some(index) = self.dm.databases.iter().position(|database| {
+            database.name == if saved { SAVED_PREFERENCES } else { UNSAVED_PREFERENCES }
+        }) else {
+            return Ok(false);
+        };
+        let found = self.dm.databases[index]
+            .resources
+            .iter()
+            .position(|resource| resource.kind == creator && resource.id == id);
+        let handle = if let Some(at) = found {
+            let handle = self.dm.databases[index].resources[at].handle;
+            if self.resize_handle(handle, bytes.len() as u32)? != 0 {
+                return fault("a preference with no room: not measured");
+            }
+            handle
+        } else {
+            let Some(handle) = self.new_handle(STORAGE_HEAP, bytes.len() as u32)? else {
+                return fault("a preference with no room: not measured");
+            };
+            self.dm.databases[index].resources.push(Resource { kind: creator, id, handle });
+            handle
+        };
+        let (at, _) = self.handle_chunk(handle)?;
+        self.write(at, bytes)?;
+        self.dm.databases[index].modification += 1;
+        Ok(true)
+    }
+
+    fn preferences_database(&self, saved: bool) -> Option<&Database> {
+        let name = if saved { SAVED_PREFERENCES } else { UNSAVED_PREFERENCES };
+        self.dm.databases.iter().find(|database| database.name == name)
     }
 
     /// The resources of an open database of resources in RAM: None where
@@ -1948,6 +2034,39 @@ impl Engine {
                 .map(|resource| (resource.kind, resource.id, resource.handle))
                 .collect()
         })
+    }
+
+    /// `MemHandle DmNewResource(DmOpenRef dbP, DmResType resType, DmResID
+    /// resID, UInt32 size)`: of one in RAM, a new resource after the last,
+    /// its handle given, to be released; a change counted [measured:
+    /// case:resedit].
+    pub(super) fn dm_new_resource(&mut self) -> Answer {
+        let (reference, kind, id, size) =
+            (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?, self.arg32(10)?);
+        self.resources_of(reference, "DmNewResource")?;
+        let Some(handle) = self.new_handle(STORAGE_HEAP, size)? else {
+            return fault("DmNewResource with no room: not measured");
+        };
+        let (database, _) = self.opened(reference)?;
+        database.resources.push(Resource { kind, id, handle });
+        database.modification += 1;
+        self.cpu.registers.a[0] = handle;
+        Ok(())
+    }
+
+    /// `Err DmRemoveResource(DmOpenRef dbP, UInt16 index)`: of one in RAM,
+    /// the resource gone and its chunk freed; a change counted [measured:
+    /// case:resedit].
+    pub(super) fn dm_remove_resource(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
+        let resources = self.resources_of(reference, "DmRemoveResource")?;
+        if index >= resources.len() {
+            return fault("DmRemoveResource past the last resource: not measured");
+        }
+        let removed = resources.remove(index);
+        self.opened(reference)?.0.modification += 1;
+        self.free_handle(removed.handle)?;
+        self.dm_error(0)
     }
 
     /// Whether a handle is a resource's of a database in RAM.
@@ -1999,6 +2118,7 @@ impl Engine {
             dates: [0; 3],
             resources: Vec::new(),
             program_made: false,
+            baseline: 0,
         });
         Ok(id)
     }

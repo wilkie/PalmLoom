@@ -37,3 +37,51 @@ case = "dbheap"
 where = { function = "free", args = "records deleted" }
 kind = "gap"
 reason = "The records' database deleted, the reference has 4 bytes fewer free than before it was made, and has them again once the resources' database, made before it, is deleted too. What holds them is not found; PalmLoom gives back all it took."
+
+[[gap]]
+case = "appprefsdb"
+where = { function = "free", args = "PLpa 1" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
+
+[[gap]]
+case = "appprefsdb"
+where = { function = "free", args = "PLpa 0" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
+
+[[gap]]
+case = "appprefsdb"
+where = { function = "free", args = "addr 1" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
+
+[[gap]]
+case = "appprefsdb"
+where = { function = "free", args = "PLpa 1 saved" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
+
+[[gap]]
+case = "resedit"
+where = { function = "free", args = "abcd 1" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
+
+[[gap]]
+case = "resedit"
+where = { function = "free", args = "abcd 2" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
+
+[[gap]]
+case = "resedit"
+where = { function = "free", args = "wxyz 1" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
+
+[[gap]]
+case = "resedit"
+where = { function = "free", args = "abcd 1 again" }
+kind = "gap"
+reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
