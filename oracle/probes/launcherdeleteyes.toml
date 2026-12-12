@@ -1,0 +1,3 @@
+about = "The Launcher's Delete of the running probe: Unable to delete"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

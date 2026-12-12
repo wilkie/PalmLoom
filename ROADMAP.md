@@ -685,8 +685,15 @@ bounds (`FrmGetObjectBounds` and `FrmSetObjectBounds` of a scroll bar,
 its bounds first). The silkscreen's Applications while its alert asks
 leaves the alert there and the key gone, the Launcher's own key, where in
 To Do's alert it ends it (`fontstop`); No and Done leave the Launcher in
-the category it was. Deleting the probe, which runs, the reference
-refuses: "Unable to delete", not yet probed. Not yet: what the
+the category it was. `launcherdeleteyes` answers Yes: the probe, which
+runs, is not deleted, "Unable to delete", and every screen agrees. The
+Launcher asks `DmDeleteDatabase`, which of the running probe's own
+answers `dmErrDatabaseOpen` and leaves it, found still by its name
+(`deleteself`); then it opens each preferences' database by
+`PrefOpenPreferenceDB`, read and write, for the program's preferences by
+`DmFindResourceType`: Unsaved Preferences has `memo` at 3, `memo` 65533
+by `DmFindResource` there too, Saved Preferences none (`prefdbopen`).
+Opened twice at once, the debug ROM stops. Not yet: what the
 heap holds of a database made or deleted after the start; the Info
 list's scroll arrows, which the probe's taps missed. The emulator's
 battery is read a second time a thousand ticks after its first, the

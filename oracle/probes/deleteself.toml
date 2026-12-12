@@ -1,0 +1,3 @@
+about = "DmDeleteDatabase of the running probe's own database"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

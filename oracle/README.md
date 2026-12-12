@@ -390,6 +390,9 @@ In the order that builds an engine:
 | `launcherinfo` | The Launcher's App menu, Info, then its Version and Records views and Done |
 | `launcherdelete` | The Launcher's App menu, Delete, the probe's row, Delete..., Applications, No and Done |
 | `launcherbattery` | The Launcher left alone, pictured either side of the battery's second read |
+| `launcherdeleteyes` | The Launcher's Delete of the probe, answered Yes, then OK |
+| `prefdbopen` | `PrefOpenPreferenceDB`, unsaved and saved: what it opens, and resources found there |
+| `deleteself` | `DmDeleteDatabase` of the running probe's own database |
 | `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
 | `datenotime` | The Date Book's Set Time as `datetimeend` opens it: End Time; No Time; OK |
 | `datetimeup` | Set Time: End Time; the hours' up arrow; 7, before the start; OK |
@@ -597,6 +600,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launcherinfo` | Info: "Free Memory: 1939K of 1952K" and each database's size; Version: "System v. 3.0" and each program's; Records: each's count, N/A for a database of resources. Every screen agrees |
 | `launcherdelete` | Delete: the free memory and the probe's row; its alert "Delete the … application and all data?", Yes and No; Applications while it asks leaves it there and the Launcher's category as it was. Every screen agrees |
 | `launcherbattery` | Its gauge a fifth full at 9 seconds, full at 14, after the battery's second read. Both screens agree |
+| `launcherdeleteyes` | Yes: "Unable to delete" the running probe, then OK. Every screen agrees |
+| `prefdbopen` | Unsaved Preferences, then Saved Preferences: open once, mode 3 (read and write), card 0, of resources; `DmFindResourceType` of `PLpb` -1 in both, of `memo` 3 in the unsaved and -1 in the saved, `DmFindResource` of `memo` 65533 the same; closed, nought |
+| `deleteself` | `dmErrDatabaseOpen` (0x205); the database still found by its name |
 | `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
 | `datenotime` | Screens by hash. No Time empties both times, turns both buttons off and leaves the lists as they were, nothing chosen; OK makes the event untimed, its row at the top |
 | `datetimeup` | Screens by hash. Midnight "12A" at the top, no up arrow; the end tapped before the start is the start, 8:00 |

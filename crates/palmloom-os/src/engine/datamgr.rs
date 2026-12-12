@@ -28,6 +28,8 @@ const OPEN: u16 = 0x8000;
 /// A record's attributes.
 const DELETE: u8 = 0x80;
 const DIRTY: u8 = 0x40;
+/// `dmModeReadWrite`.
+const READ_WRITE: u16 = 0x0003;
 /// A database's attribute that it is of resources.
 const RESOURCE_DATABASE: u16 = 0x0001;
 const BUSY: u8 = 0x20;
@@ -222,7 +224,9 @@ impl Engine {
                 None => None,
             },
         }
-        .or_else(|| self.rom_database_named(&name));
+        .or_else(|| self.rom_database_named(&name))
+        // The probe's own, by its name [measured: case:deleteself].
+        .or_else(|| (name == self.own.0.name).then_some(super::launched::SELF));
         if found.is_none() {
             self.dm.last_error = ERR_CANT_FIND;
         }
@@ -231,9 +235,13 @@ impl Engine {
     }
 
     /// `Err DmDeleteDatabase(UInt16 cardNo, LocalID dbID)`: not while it is
-    /// open.
+    /// open, as the probe's own is while it runs: `dmErrDatabaseOpen`,
+    /// and it stays [measured: case:deleteself].
     pub(super) fn dm_delete_database(&mut self) -> Answer {
         let id = self.arg32(2)?;
+        if id == super::launched::SELF {
+            return self.dm_error(ERR_DATABASE_OPEN);
+        }
         let Some(index) = self
             .dm
             .databases
@@ -248,6 +256,9 @@ impl Engine {
         let database = self.dm.databases.remove(index);
         for handle in database.records.iter().filter_map(|record| record.handle) {
             self.free_handle(handle)?;
+        }
+        for resource in &database.resources {
+            self.free_handle(resource.handle)?;
         }
         self.dm_error(0)
     }
@@ -307,13 +318,14 @@ impl Engine {
         let reference = self.arg32(0)?;
         let (database, mode) = self.opened(reference)?;
         let (id, opens) = (database.id, database.opens);
+        let resources = u8::from(database.attributes & RESOURCE_DATABASE != 0);
         self.out32(self.arg32(4)?, id)?;
         self.out16(self.arg32(8)?, opens)?;
         self.out16(self.arg32(12)?, mode)?;
         self.out16(self.arg32(16)?, 0)?;
         let resource = self.arg32(20)?;
         if resource != 0 {
-            self.write(resource, &[0])?;
+            self.write(resource, &[resources])?;
         }
         self.dm_error(0)
     }
@@ -1843,6 +1855,64 @@ impl Engine {
             return fault("DmGetResourceIndex past the last resource: not measured");
         };
         self.cpu.registers.a[0] = resource.handle;
+        Ok(())
+    }
+
+    /// `UInt16 DmFindResourceType(DmOpenRef dbP, DmResType resType,
+    /// UInt16 typeIndex)`: of one in RAM, the index of that one of the
+    /// type, else -1 [measured: case:prefdbopen].
+    pub(super) fn dm_find_resource_type(&mut self) -> Answer {
+        let (reference, kind, nth) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
+        let found = self
+            .resources_of(reference, "DmFindResourceType")?
+            .iter()
+            .enumerate()
+            .filter(|(_, resource)| resource.kind == kind)
+            .nth(usize::from(nth))
+            .map_or(0xFFFF, |(index, _)| index as u32);
+        self.cpu.registers.d[0] = found;
+        Ok(())
+    }
+
+    /// `UInt16 DmFindResource(DmOpenRef dbP, DmResType resType, DmResID
+    /// resID, MemHandle resH)`: of one in RAM, by type and ID, the index,
+    /// else -1 [measured: case:prefdbopen]. By handle, not measured.
+    pub(super) fn dm_find_resource(&mut self) -> Answer {
+        let (reference, kind, id) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
+        if self.arg32(10)? != 0 {
+            return fault("DmFindResource by handle: not measured");
+        }
+        let found = self
+            .resources_of(reference, "DmFindResource")?
+            .iter()
+            .position(|resource| resource.kind == kind && resource.id == id)
+            .map_or(0xFFFF, |index| index as u32);
+        self.cpu.registers.d[0] = found;
+        Ok(())
+    }
+
+    /// `DmOpenRef PrefOpenPreferenceDB(Boolean saved)`: the reset's
+    /// Unsaved Preferences or Saved Preferences opened to read and write,
+    /// the caller's to close [measured: case:prefdbopen]. Opened twice at
+    /// once stops the debug ROM; not measured.
+    pub(super) fn pref_open_preference_db(&mut self) -> Answer {
+        let saved = self.byte(self.cpu.registers.sp())? != 0;
+        let name: &[u8] = if saved { b"Saved Preferences" } else { b"Unsaved Preferences" };
+        if self.preferences_set() {
+            return fault("the preferences' database after a preference set: not measured");
+        }
+        let Some(database) = self.dm.databases.iter_mut().find(|database| database.name == name) else {
+            return fault("PrefOpenPreferenceDB with no preferences' database: not measured");
+        };
+        if database.opens > 0 {
+            return fault("PrefOpenPreferenceDB of one open: not measured");
+        }
+        database.opens += 1;
+        let id = database.id;
+        let reference = self.chunk(8)?;
+        self.dm.open.insert(reference, (id, READ_WRITE));
+        self.dm.order.push(reference);
+        self.cpu.registers.a[0] = reference;
         Ok(())
     }
 
