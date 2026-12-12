@@ -681,6 +681,8 @@ impl Engine {
             0xA13C => self.fld_paste(),
             0xA150 => self.fld_set_attributes(),
             0xA158 => self.fld_set_text_handle(),
+            0xA13D => self.fld_recalculate_field(),
+            0xA161 => self.fld_send_height_change_notification(),
             0xA147 => self.fld_set_scroll_position(),
             0xA144 => self.fld_release_focus(),
             0xA154 => self.fld_compact_text(),
@@ -909,6 +911,7 @@ impl Engine {
             0xA229 => self.win_fill_rectangle(),
             0xA08F => self.sys_app_startup(),
             0xA0C5 => self.str_copy(),
+            0xA0BC => self.sys_copy_string_resource(),
             0xA0C6 => self.str_cat(),
             0xA0C7 => self.str_len(),
             0xA0C8 => self.str_compare(&collation::VALUE, None),
@@ -1224,6 +1227,8 @@ const NEW_GLOBALS: u16 = 0x0004;
 const LIBRARY_BASE: u16 = 0xA800;
 const EXG_LIB_CONTROL: u16 = 0xA80D;
 const IRDA_LIBRARY: u16 = 2;
+/// The reference number of the library `"Net.lib"` [measured: case:netopen].
+const NET_LIBRARY: u16 = 3;
 const IR_GET_SCANNING_MODE: u16 = 0x8001;
 const DATA_RELOCATED: u16 = 0x0080;
 
@@ -1251,13 +1256,15 @@ impl Engine {
     }
 
     /// `Err SysLibFind(const Char *nameP, UInt16 *refNumP)`: the IR
-    /// library, `"IrDA Library"`, loaded, its reference 2; "PalmLoom None",
+    /// library, `"IrDA Library"`, loaded, its reference 2; the Net
+    /// library, `"Net.lib"`, its reference 3 [measured: case:netopen]; "PalmLoom None",
     /// none, the error `sysErrLibNotFound` and the reference -1 [measured: case:syslib].
     /// Any other name is not measured.
     fn sys_lib_find(&mut self) -> Answer {
         let (name, reference) = (self.string(self.arg32(0)?)?, self.arg32(4)?);
         let (error, number) = match name.as_slice() {
             b"IrDA Library" => (0, 2),
+            b"Net.lib" => (0, NET_LIBRARY),
             // Not its database's name, loaded or not [measured: case:htal].
             b"PalmLoom None" | b"PADHTAL Library" => (0x050A, 0xFFFF),
             _ => {
@@ -1269,6 +1276,57 @@ impl Engine {
         };
         self.write16(reference, number)?;
         self.cpu.registers.d[0] = error;
+        Ok(())
+    }
+
+    /// The Net library's trap. It is never opened here: `NetLibOpenCount`,
+    /// no error and the count nought; `NetLibOpenIfCloseWait`,
+    /// `netErrNotOpen`, and the count still nought [measured:
+    /// case:netopen, as the Network panel asks on launch]. What the panel
+    /// sets on leaving, `NetLibSettingSet` of 0, 1, 2 and 9,
+    /// `NetLibIFSettingSet` of its settings of the PPP interface and
+    /// `NetLibIFAttach` of it and the loopback, each no error [measured:
+    /// case:netsettings]. The reference keeps them in Net Prefs, five
+    /// records; PalmLoom keeps nothing of them (`oracle/gaps.toml`). The
+    /// rest are not measured.
+    fn net_library_trap(&mut self, selector: u16) -> Answer {
+        const OPEN_COUNT: u16 = 0xA82E;
+        const OPEN_IF_CLOSE_WAIT: u16 = 0xA831;
+        const NOT_OPEN: u32 = 0x1202;
+        const SETTING_SET: u16 = 0xA81D;
+        const IF_ATTACH: u16 = 0xA81E;
+        const IF_SETTING_SET: u16 = 0xA822;
+        const PPP: u32 = u32::from_be_bytes(*b"ppp_");
+        const LOOPBACK: u32 = u32::from_be_bytes(*b"loop");
+        match selector {
+            OPEN_COUNT => {
+                self.write16(self.arg32(2)?, 0)?;
+                self.cpu.registers.d[0] = 0;
+            }
+            OPEN_IF_CLOSE_WAIT => self.cpu.registers.d[0] = NOT_OPEN,
+            SETTING_SET => {
+                let setting = self.arg16(2)?;
+                if !matches!(setting, 0 | 1 | 2 | 9) {
+                    return fault(format!("NetLibSettingSet of {setting}: not measured"));
+                }
+                self.cpu.registers.d[0] = 0;
+            }
+            IF_SETTING_SET => {
+                let (interface, instance, setting) = (self.arg32(2)?, self.arg16(6)?, self.arg16(8)?);
+                if interface != PPP || instance != 0 || !matches!(setting, 0 | 0x0C | 0x0D | 0x10 | 0x11 | 0x12 | 0x1C | 0x23 | 0x1004) {
+                    return fault(format!("NetLibIFSettingSet of {interface:08x} {instance} {setting:04x}: not measured"));
+                }
+                self.cpu.registers.d[0] = 0;
+            }
+            IF_ATTACH => {
+                let (interface, instance) = (self.arg32(2)?, self.arg16(6)?);
+                if !matches!(interface, PPP | LOOPBACK) || instance != 0 {
+                    return fault(format!("NetLibIFAttach of {interface:08x} {instance}: not measured"));
+                }
+                self.cpu.registers.d[0] = 0;
+            }
+            _ => return fault(format!("the Net library's trap {selector:04X}: not measured")),
+        }
         Ok(())
     }
 
@@ -1285,6 +1343,9 @@ impl Engine {
             return Ok(());
         }
         let (reference, op) = (self.arg16(0)?, self.arg16(2)?);
+        if reference == NET_LIBRARY {
+            return self.net_library_trap(selector);
+        }
         if (selector, reference, op) == (EXG_LIB_CONTROL, IRDA_LIBRARY, IR_GET_SCANNING_MODE) {
             self.write(self.arg32(4)?, &[0])?;
             self.cpu.registers.d[0] = 0;

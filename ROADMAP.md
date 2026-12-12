@@ -583,8 +583,23 @@ for points that increase and -1 for ones that decrease; and flushes the
 pen's queue after the third. PalmLoom's taps are the screen's points,
 calibrated or not; the reference's raw points, which `PenScreenToRaw`
 gives as 255 less x and some 255 less 0.73 y before and 256 less either
-after a reset, PalmLoom does not keep. Network asks for the Net Library:
-it does not run yet. `prefclock` sets the
+after a reset, PalmLoom does not keep. Network (`prefnetwork`) finds the Net library, reference 3, and on
+launch asks `NetLibOpenIfCloseWait`, which answers `netErrNotOpen` with
+the library never opened (`netopen`); its screen agrees. Its fields
+take their text by `FldSetTextHandle`, then `FldRecalculateField`, which
+for a field of one line does nothing and for one of more, not scrolled,
+draws it when asked (`fieldrecalc`; scrolled, the reference moves the
+insertion point to the first line shown, which is not modelled), and
+`FldSendHeightChangeNotification`, which queues the height's event, the
+lines times the font's line, in place of one that waits
+(`fieldheight`). Its labels come from `SysCopyStringResource`, the
+string and its nought (`copystring`). Leaving, it sets its settings:
+`NetLibSettingSet` of 0, 9, 1 and 2, `NetLibIFSettingSet` of the PPP
+interface's, `NetLibIFAttach` of it and the loopback, each answering
+nought (`netsettings`). The reference's library keeps them in Net Prefs,
+five records, one added the first time each group is set; what they
+hold does not read through the Memory Manager, and PalmLoom keeps
+nothing of them (`oracle/gaps.toml`). `prefclock` sets the
 time and the date in the General panel's own dialogs, which needed
 nothing new; `prefautooff` changes its Auto-off, which `PrefSetPreference`
 keeps, the system preferences' byte 8 with it, and `SysSetAutoOffTime`

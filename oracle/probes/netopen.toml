@@ -1,0 +1,3 @@
+about = "The Net library found, its open count, and NetLibOpenIfCloseWait"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

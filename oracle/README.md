@@ -360,6 +360,12 @@ In the order that builds an engine:
 | `prefmodem` | The Modem panel: the Speed popup, 28,800 bps, Rotary; then its settings in Unsaved Preferences |
 | `prefdigitizer` | The Digitizer panel: each of its three targets tapped at its centre |
 | `pencalib` | `SysUIBusy`, and the pen's calibration as the Digitizer panel sets it |
+| `prefnetwork` | The Network panel: launched, and left |
+| `netopen` | The Net library found, its open count, and `NetLibOpenIfCloseWait` |
+| `netsettings` | The Net library's settings as the Network panel sets them, and Net Prefs |
+| `fieldrecalc` | `FldRecalculateField` after `FldSetTextHandle` |
+| `fieldheight` | `FldSendHeightChangeNotification`: the event it queues |
+| `copystring` | `SysCopyStringResource` of a string of the probe's own |
 | `appprefsdb` | `PrefSetAppPreferences` as the preferences' databases keep it, and `PrefGetAppPreferences` |
 | `resedit` | `DmNewResource` and `DmRemoveResource` in a database of resources the probe makes |
 | `prefshortcuts` | The ShortCuts panel launched; di chosen; Edit, its dialog; Cancel; Applications |
@@ -577,6 +583,12 @@ in the documentation; all of it is what an engine has to do to agree.
 | `prefmodem` | Every screen agrees. Leaving, the panel adds `modm` 2 and writes its settings again, `psys` 7 at the end, 108 bytes, the debug ROM's unused ones 0xFE |
 | `prefdigitizer` | Its three targets, top left, bottom right and middle, each with "Tap center of target", then the panel gone. Every screen agrees |
 | `pencalib` | `SysUIBusy` 0, set 1 and read 1, cleared 0; `PenResetCalibration` 0; `PenCalibrate` 0 for increasing points, -1 (0xFFFF) for decreasing; `EvtFlushPenQueue` 0 |
+| `prefnetwork` | Its screen, the service Aimnet, agrees; leaving, it sets the Net library's settings |
+| `netopen` | "Net.lib" found, reference 3; `NetLibOpenCount` 0, count 0; `NetLibOpenIfCloseWait` 0x1202 (`netErrNotOpen`); the count still 0 |
+| `netsettings` | Every call answers 0; Net Prefs from no records to 5, 102 bytes, 5 changes (PalmLoom: none, three gaps) |
+| `fieldrecalc` | One line: nothing, not drawn; more lines: nothing changed, drawn when asked |
+| `fieldheight` | `fldHeightChangedEvent`, its height lines times 11, its position as given; one sent while another waits takes its place |
+| `copystring` | The string and its nought, nothing past; an empty one, its nought |
 | `appprefsdb` | Each preference a resource in Unsaved or Saved Preferences of the creator's type and the ID, its version then its bytes; a new one after the last, one set again replaced where it is, a change each; read back, its version and size |
 | `resedit` | `DmNewResource` adds after the last, `DmRemoveResource` takes one out and frees it, a change each; `DmWrite` into one, nought. 22 bytes of the heap for a resource of 3 or 4, 26 for one of 5 or 6 |
 | `prefshortcuts` | Screens by hash. Only the shortcuts not beginning with a period are listed; drawn again after the dialog, the list's current row is inverted whole |

@@ -1,0 +1,4 @@
+// The strings the copystring probe copies.
+
+STRING ID 1000 "Hello there"
+STRING ID 1001 ""

@@ -1,0 +1,3 @@
+about = "The Network panel of Preferences, and the settings it sets on leaving"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

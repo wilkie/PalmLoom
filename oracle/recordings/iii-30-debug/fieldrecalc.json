@@ -1,0 +1,144 @@
+{
+  "case": "fieldrecalc",
+  "caseHash": "sha256:ef27a9dc9cd7e9bbede6ac5c224a4c4f0495061c8b05c2dd8956fe4eecb42c54",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1300"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1300"
+        },
+        {
+          "args": "set",
+          "function": "text",
+          "result": "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs, and then some more words.",
+          "section": "handle"
+        },
+        {
+          "args": "set",
+          "function": "length insertion selection dirty max waiting",
+          "result": "111 111 111 111 0 200 0",
+          "section": "handle"
+        },
+        {
+          "args": "set",
+          "function": "visible blank height scroll up down values waiting",
+          "result": "4 0 44 0 0 1 0 6 4 0",
+          "section": "handle"
+        },
+        {
+          "args": "set",
+          "function": "drawn",
+          "result": "517A55ED 887 0 0 159 83",
+          "section": "handle"
+        },
+        {
+          "args": "not redrawn",
+          "function": "text",
+          "result": "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs, and then some more words.",
+          "section": "handle"
+        },
+        {
+          "args": "not redrawn",
+          "function": "length insertion selection dirty max waiting",
+          "result": "111 111 111 111 0 200 0",
+          "section": "handle"
+        },
+        {
+          "args": "not redrawn",
+          "function": "visible blank height scroll up down values waiting",
+          "result": "4 0 44 0 0 1 0 6 4 0",
+          "section": "handle"
+        },
+        {
+          "args": "not redrawn",
+          "function": "drawn",
+          "result": "517A55ED 887 0 0 159 83",
+          "section": "handle"
+        },
+        {
+          "args": "redrawn",
+          "function": "text",
+          "result": "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs, and then some more words.",
+          "section": "handle"
+        },
+        {
+          "args": "redrawn",
+          "function": "length insertion selection dirty max waiting",
+          "result": "111 111 111 111 0 200 0",
+          "section": "handle"
+        },
+        {
+          "args": "redrawn",
+          "function": "visible blank height scroll up down values waiting",
+          "result": "4 0 44 0 0 1 0 6 4 0",
+          "section": "handle"
+        },
+        {
+          "args": "redrawn",
+          "function": "drawn",
+          "result": "882AA29F 1590 0 0 159 83",
+          "section": "handle"
+        },
+        {
+          "args": "one line",
+          "function": "text",
+          "result": "Aimnet",
+          "section": "one line"
+        },
+        {
+          "args": "one line",
+          "function": "length insertion selection dirty max waiting",
+          "result": "6 6 6 6 0 20 0",
+          "section": "one line"
+        },
+        {
+          "args": "one line",
+          "function": "drawn",
+          "result": "882AA29F 1590 0 0 159 83",
+          "section": "one line"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

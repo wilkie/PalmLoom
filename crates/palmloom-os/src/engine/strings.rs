@@ -58,6 +58,20 @@ impl Engine {
         self.answer_number(length as i32)
     }
 
+    /// `void SysCopyStringResource(Char *string, Int16 theID)`: the
+    /// string resource's text and the nought after it, nothing past
+    /// [measured: case:copystring]. One there is none of, not measured.
+    pub(super) fn sys_copy_string_resource(&mut self) -> Answer {
+        let (to, id) = (self.arg32(0)?, self.arg16(4)?);
+        let Some(mut text) = self.any_resource(*b"tSTR", id) else {
+            return super::fault(format!("SysCopyStringResource of {id}, none: not measured"));
+        };
+        let end = text.iter().position(|&byte| byte == 0).unwrap_or(text.len());
+        text.truncate(end);
+        text.push(0);
+        self.write(to, &text)
+    }
+
     /// `Char *StrCopy(Char *dst, const Char *src)`.
     pub(super) fn str_copy(&mut self) -> Answer {
         let to = self.arg32(0)?;

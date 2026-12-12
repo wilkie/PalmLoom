@@ -567,6 +567,33 @@ impl Engine {
         Ok(())
     }
 
+    /// `void FldRecalculateField(FieldType *fldP, Boolean redraw)`, as the
+    /// Network panel calls it after `FldSetTextHandle`. A field of one
+    /// line: nothing, not drawn even when asked. One of more lines, not
+    /// scrolled, its text as it was given: nothing changed, and drawn when
+    /// asked [measured: case:fieldrecalc]. One scrolled, which the
+    /// reference moves the insertion point of to its first line shown, and
+    /// one whose text changed underneath it, are not measured.
+    pub(super) fn fld_recalculate_field(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let redraw = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        if self.field_attr(field)? & SINGLE_LINE != 0 {
+            return Ok(());
+        }
+        if self.top_line(field) != 0 {
+            return super::fault("FldRecalculateField of a field scrolled: not measured");
+        }
+        let text = self.read32(field + TEXT)?;
+        let length = if text == 0 { 0 } else { self.string(text)?.len() };
+        if length != usize::from(self.read16(field + LENGTH)?) {
+            return super::fault("FldRecalculateField of text changed: not measured");
+        }
+        if redraw {
+            self.redraw_field(field)?;
+        }
+        Ok(())
+    }
+
     /// `void FldDrawField(FieldType *fldP)`.
     pub(super) fn fld_draw_field(&mut self) -> Answer {
         self.draw_field(self.field_arg()?)
@@ -629,9 +656,27 @@ impl Engine {
         if needed <= visible {
             return Ok(());
         }
-        let id = self.read16(field)?;
         let height = (needed as i32 * shape.line) as i16;
         let at = self.insertion(field);
+        self.enqueue_height_changed(field, height, at)
+    }
+
+    /// `void FldSendHeightChangeNotification(const FieldType *fldP, UInt16
+    /// pos, Int16 numLines)`: a `fldHeightChangedEvent` queued, its height
+    /// the lines times the font's line, its position the one given; one
+    /// sent while another for the field waits takes its place [measured:
+    /// case:fieldheight].
+    pub(super) fn fld_send_height_change_notification(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let (at, lines) = (self.arg16(4)?, self.arg16(6)? as i16);
+        let line = self.shape(field)?.line;
+        self.enqueue_height_changed(field, (i32::from(lines) * line) as i16, at)
+    }
+
+    /// A `fldHeightChangedEvent` of the field queued, or put in place of
+    /// one of the field's that waits.
+    fn enqueue_height_changed(&mut self, field: u32, height: i16, at: u16) -> Answer {
+        let id = self.read16(field)?;
         let mut event = [0; EVENT];
         event[..2].copy_from_slice(&FLD_HEIGHT_CHANGED.to_be_bytes());
         event[8..10].copy_from_slice(&id.to_be_bytes());
