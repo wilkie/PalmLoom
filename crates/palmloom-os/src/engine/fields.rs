@@ -1391,8 +1391,15 @@ impl Engine {
             self.cpu.registers.d[0] = 1;
             return Ok(());
         }
+        // A `fldChangedEvent`: not handled, nothing changed, the focus or
+        // not [measured: case:fldchanged; case:addrlookup, the Address
+        // Book's Look Up given one after a letter it takes back].
+        if self.read16(event)? == FLD_CHANGED {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
         if self.read16(event)? != KEY_DOWN_EVENT {
-            return super::fault("FldHandleEvent but of a key or the pen entering: not measured");
+            return super::fault("FldHandleEvent but of a key, the pen entering or a change: not measured");
         }
         if self.field_attr(field)? & HAS_FOCUS == 0 {
             self.cpu.registers.d[0] = 0;

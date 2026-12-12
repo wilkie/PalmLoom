@@ -1,0 +1,3 @@
+about = "The Address Book's Look Up among twenty-two addresses"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

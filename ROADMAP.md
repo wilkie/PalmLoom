@@ -596,6 +596,10 @@ scroll button: they agreed as they were, their paging their own; so did
 days, weeks or months, a step for each of its keys. `addreditpage` pages
 the Address Book's edit view, its last name's field with the focus: the
 page turns, and the focus goes, keys typed after it going nowhere.
+`addrlookup` types into the list's Look Up: z selects Zeta 01, "eta 1"
+scrolls to Zeta 10, and x, matching nothing, is taken back with
+`FldDelete` and the field given the `fldChangedEvent` after, which
+`fldchanged` measures `FldHandleEvent` not handling, nothing changed.
 `fieldscroll` measures `insPtVisible` with the focus: set exactly when the
 insertion point's line is shown, after scrolling, typing or text given;
 a key typed scrolls back to the insertion point. `FldSetTextHandle`

@@ -1,0 +1,129 @@
+{
+  "case": "addrlookup",
+  "caseHash": "sha256:03e276ca733580865ecd8ebdef48159dd8e3385b02eb417b351bf15fe13ebe07",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "records",
+          "result": "22"
+        },
+        {
+          "args": "launch",
+          "function": "picture",
+          "result": "1850",
+          "section": "launch"
+        },
+        {
+          "args": "type z after 2000",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "z",
+          "function": "picture",
+          "result": "3000",
+          "section": "launch"
+        },
+        {
+          "args": "type eta 1 after 3500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "zeta 1",
+          "function": "picture",
+          "result": "5400",
+          "section": "launch"
+        },
+        {
+          "args": "type x after 5700",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "x",
+          "function": "picture",
+          "result": "6500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 7200",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "launch",
+          "function": "drawn",
+          "result": "3A9C3519 2655 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "z",
+          "function": "drawn",
+          "result": "3ADC9915 4209 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "zeta 1",
+          "function": "drawn",
+          "result": "04A1CF89 3679 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "x",
+          "function": "drawn",
+          "result": "04A1CF89 3679 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
