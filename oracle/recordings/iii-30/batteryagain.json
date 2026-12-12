@@ -1,0 +1,74 @@
+{
+  "case": "batteryagain",
+  "caseHash": "sha256:c75cdf96b58cc003c0cf60b8c35ddb7470fb49d1e39b76f75a5e42ddff901804",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "1100",
+          "function": "volts",
+          "result": "224"
+        },
+        {
+          "args": "1100",
+          "function": "percent",
+          "result": "19"
+        },
+        {
+          "args": "1160",
+          "function": "volts",
+          "result": "327"
+        },
+        {
+          "args": "1160",
+          "function": "percent",
+          "result": "100"
+        },
+        {
+          "args": "3000",
+          "function": "volts",
+          "result": "327"
+        },
+        {
+          "args": "3000",
+          "function": "percent",
+          "result": "100"
+        },
+        {
+          "args": "6000",
+          "function": "volts",
+          "result": "327"
+        },
+        {
+          "args": "6000",
+          "function": "percent",
+          "result": "100"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

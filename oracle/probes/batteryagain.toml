@@ -1,0 +1,3 @@
+about = "SysBatteryInfo read again, ten seconds on"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

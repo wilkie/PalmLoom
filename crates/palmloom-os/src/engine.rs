@@ -665,6 +665,7 @@ impl Engine {
             0xA1B3 => self.lst_get_selection(),
             0xA1BB => self.lst_popup_list(),
             0xA08E => self.sys_app_launch(),
+            0xA0A0 => self.sys_task_delay(),
             0xA0A9 => self.sys_handle_event(),
             0xA14F => self.fld_get_attributes(),
             0xA13B => self.fld_handle_event(),

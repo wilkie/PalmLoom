@@ -598,6 +598,26 @@ impl Engine {
         self.alarms_due()
     }
 
+    /// `Err SysTaskDelay(Int32 delay)`: the ticks passed, answered nought
+    /// [measured: case:batteryagain]. An alarm due or a tap asked for
+    /// meanwhile, not measured.
+    pub(super) fn sys_task_delay(&mut self) -> Answer {
+        let delay = self.arg32(0)? as i32;
+        let Ok(delay) = u32::try_from(delay) else {
+            return fault("SysTaskDelay of fewer than no ticks: not measured");
+        };
+        let until = self.events.ticks.wrapping_add(delay);
+        if self.next_alarm_tick().is_some_and(|alarm| alarm <= until)
+            || self.next_coming().is_some_and(|(_, at)| at <= until)
+        {
+            return fault("SysTaskDelay with an alarm or a tap meanwhile: not measured");
+        }
+        self.events.ticks = until;
+        self.pictures_due()?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
     /// The pictures whose time has come, taken: a program that waits a
     /// while for each event, as the General panel does to keep its clock,
     /// is pictured when the time has passed [measured:

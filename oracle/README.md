@@ -382,12 +382,14 @@ In the order that builds an engine:
 | `mailreadfont` | The welcome message in Mail: Menu, Options, Font..., bold and OK, then Done |
 | `maildraft` | Mail's New: To, Subj and Body typed; To's view, Lookup, Done; Cancel and Yes; the Draft folder, the draft, Edit |
 | `battery` | `SysBatteryInfo` read twice, with nil pointers, with only the percent's, and `SysBatteryInfoV20`; then 100 and 150 ticks after the start |
+| `batteryagain` | `SysBatteryInfo` read again, either side of ten seconds on, waiting in `SysTaskDelay` |
 | `qsortties` | `SysQSort` of two-byte elements compared by key only: all equal at sizes 2 to 12, and four patterns with ties; the order after and every comparison |
 | `launcher` | The clock set; the Launcher launched; the silkscreen's Menu; the Calculator's button, which stops it |
 | `launcherprefs` | The Launcher as `launcher` runs it: Applications pressed again, its category trigger, All; Options, Preferences, View By, List and OK; the Calculator's button. Taps 400 ticks apart |
 | `launchercat` | The Launcher as `launcher` runs it: Menu, Category; the probe's own trigger, Games, Done; Applications; the Calculator's button. Taps 400 ticks apart, 800 for the dialog |
 | `launcherinfo` | The Launcher's App menu, Info, then its Version and Records views and Done |
 | `launcherdelete` | The Launcher's App menu, Delete, the probe's row, Delete..., Applications, No and Done |
+| `launcherbattery` | The Launcher left alone, pictured either side of the battery's second read |
 | `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
 | `datenotime` | The Date Book's Set Time as `datetimeend` opens it: End Time; No Time; OK |
 | `datetimeup` | Set Time: End Time; the hours' up arrow; 7, before the start; OK |
@@ -587,12 +589,14 @@ in the documentation; all of it is what an engine has to do to agree.
 | `mailreadfont` | Screens by hash. The message view's Message and Options menus; Font's bold lays the header and the message out again in bold; Done back to the Inbox. All agree with nothing new |
 | `maildraft` | Screens by hash. To's own view and its Lookup, which finds no bob; Cancel's Save Draft alert; Yes; the Draft folder, its message, and Edit back into the message's form |
 | `battery` | 326 (3.26 volts) and 100 percent until the emulator's battery is first read, at tick 1094, 130 or 121 ticks into the probe; then 224 and 19 percent. Warning 200, critical 79, kind 0, plugged in. Max ticks by whether written: the release ROM's 5036, the debug ROM's 5028 |
+| `batteryagain` | 2.24 volts and 19 percent at the probe's tick 1,100; 3.27 and 100 at 1,160, 3,000 and 6,000: the battery read again 1,000 ticks after its first read, at the reference's tick 2,094 on both ROMs |
 | `qsortties` | Stable. A scan comparing each element with the one before; one out of order binary-searched for among those before while the bounds are apart, then compared with the one at the lower bound |
 | `launcher` | Screens by hash. Every program's name and icon, read with `DmGet1Resource` from its database as opened, the probe's among them; the Launcher passes over its own creator. Its gauge from the percent alone; its clock from the one set |
 | `launcherprefs` | Screens by hash. Applications takes the Launcher to its next category, Main; its category list as tall as its seven items; its Preferences, and its programs listed with their small icons |
 | `launchercat` | Screens by hash. The dialog lists every program and its category; the trigger's list without All; the probe in Games, and Games its only program |
 | `launcherinfo` | Info: "Free Memory: 1939K of 1952K" and each database's size; Version: "System v. 3.0" and each program's; Records: each's count, N/A for a database of resources. Every screen agrees |
 | `launcherdelete` | Delete: the free memory and the probe's row; its alert "Delete the … application and all data?", Yes and No; Applications while it asks leaves it there and the Launcher's category as it was. Every screen agrees |
+| `launcherbattery` | Its gauge a fifth full at 9 seconds, full at 14, after the battery's second read. Both screens agree |
 | `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
 | `datenotime` | Screens by hash. No Time empties both times, turns both buttons off and leaves the lists as they were, nothing chosen; OK makes the event untimed, its row at the top |
 | `datetimeup` | Screens by hash. Midnight "12A" at the top, no up arrow; the end tapped before the start is the start, 8:00 |

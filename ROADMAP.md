@@ -688,9 +688,13 @@ To Do's alert it ends it (`fontstop`); No and Done leave the Launcher in
 the category it was. Deleting the probe, which runs, the reference
 refuses: "Unable to delete", not yet probed. Not yet: what the
 heap holds of a database made or deleted after the start; the Info
-list's scroll arrows, which the probe's taps missed; and the
-Launcher's battery gauge, which the reference fills a third some ten
-seconds in where PalmLoom's stays empty. `launcherprefs` goes on through the Launcher's categories, its
+list's scroll arrows, which the probe's taps missed. The emulator's
+battery is read a second time a thousand ticks after its first, the
+reference's tick 2,094 on both ROMs, and `SysBatteryInfo` answers 3.27
+volts and full from then on, as late as the probe's tick 6,000
+(`batteryagain`, waiting in `SysTaskDelay`, which PalmLoom now passes);
+the Launcher's gauge, a fifth full before, is full after
+(`launcherbattery`), as PalmLoom's now is. `launcherprefs` goes on through the Launcher's categories, its
 Preferences and its list view, all of which agree with two changes: the
 Applications button is the Launcher's own key while it runs, its next
 category, and `CategoryCreateList` makes its list as tall as its items
