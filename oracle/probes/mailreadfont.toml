@@ -1,0 +1,3 @@
+about = "Mail's message view menus and its Font"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

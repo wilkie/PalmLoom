@@ -374,6 +374,7 @@ In the order that builds an engine:
 | `expensepage` | Expense launched and stopped, so that it makes ExpenseDB; twenty items added, amounts "01" to "20"; Expense paged down, down, up with the scroll button |
 | `mailpage` | Mail launched and stopped, so that it makes MailDB; twenty messages added, subjects "Note 01" to "Note 20"; the Inbox paged down, down, up with the scroll button |
 | `mailreadpage` | The welcome message opened in Mail; paged down, down, up with the scroll button |
+| `mailreadfont` | The welcome message in Mail: Menu, Options, Font..., bold and OK, then Done |
 | `battery` | `SysBatteryInfo` read twice, with nil pointers, with only the percent's, and `SysBatteryInfoV20`; then 100 and 150 ticks after the start |
 | `qsortties` | `SysQSort` of two-byte elements compared by key only: all equal at sizes 2 to 12, and four patterns with ties; the order after and every comparison |
 | `launcher` | The clock set; the Launcher launched; the silkscreen's Menu; the Calculator's button, which stops it |
@@ -564,6 +565,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `expensepage` | Screens by hash. Each press a page: the list to its last page, and back to its top. `WinDrawGrayLine` along a row dots even columns, along a column even rows, whatever the other |
 | `mailpage` | Screens by hash. Each press a page: the Inbox to its last page, and back to its top |
 | `mailreadpage` | Screens by hash. Each press a page of the message, and back to its top |
+| `mailreadfont` | Screens by hash. The message view's Message and Options menus; Font's bold lays the header and the message out again in bold; Done back to the Inbox. All agree with nothing new |
 | `battery` | 326 (3.26 volts) and 100 percent until the emulator's battery is first read, at tick 1094, 130 or 121 ticks into the probe; then 224 and 19 percent. Warning 200, critical 79, kind 0, plugged in. Max ticks by whether written: the release ROM's 5036, the debug ROM's 5028 |
 | `qsortties` | Stable. A scan comparing each element with the one before; one out of order binary-searched for among those before while the bounds are apart, then compared with the one at the lower bound |
 | `launcher` | Screens by hash. Every program's name and icon, read with `DmGet1Resource` from its database as opened, the probe's among them; the Launcher passes over its own creator. Its gauge from the percent alone; its clock from the one set |
