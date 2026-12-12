@@ -201,6 +201,44 @@ impl Engine {
     }
 
     /// Whether an address is where a resource got is.
+    /// The probe's database's header, a chunk of its own made the first
+    /// time it is asked for: its name, its attributes open, its version,
+    /// dates, modification number, app info and sort info, type and
+    /// creator [measured: case:dbheader], in the 78 bytes of a database's
+    /// header; the rest nought. Kept as a resource's is, its unlocking
+    /// answered.
+    pub(super) fn own_header_chunk(&mut self) -> Result<u32, Stop> {
+        const HEADER: [u8; 4] = *b"\0hdr";
+        let key = (HEADER, 0, SELF);
+        if let Some((handle, _)) = self.got.iter().find(|(_, of)| **of == key) {
+            return self.read32(*handle);
+        }
+        let header = self.own.0.clone();
+        let mut bytes = vec![0; 78];
+        bytes[..header.name.len().min(31)].copy_from_slice(&header.name[..header.name.len().min(31)]);
+        bytes[32..34].copy_from_slice(&(header.attributes | ATTRIBUTE_OPEN).to_be_bytes());
+        bytes[34..36].copy_from_slice(&header.version.to_be_bytes());
+        let longs = [
+            header.created,
+            header.modified,
+            header.backed_up,
+            header.modification_number,
+            header.app_info,
+            header.sort_info,
+            u32::from_be_bytes(header.kind.0),
+            u32::from_be_bytes(header.creator.0),
+        ];
+        for (index, long) in longs.into_iter().enumerate() {
+            bytes[36 + index * 4..40 + index * 4].copy_from_slice(&long.to_be_bytes());
+        }
+        let at = self.chunk(bytes.len() as u32)?;
+        self.write(at, &bytes)?;
+        let handle = self.chunk(4)?;
+        self.write32(handle, at)?;
+        self.got.insert(handle, key);
+        Ok(at)
+    }
+
     pub(super) fn is_resource_data(&self, at: u32) -> bool {
         self.got
             .keys()

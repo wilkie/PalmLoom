@@ -399,6 +399,8 @@ In the order that builds an engine:
 | `launcherprefs` | The Launcher as `launcher` runs it: Applications pressed again, its category trigger, All; Options, Preferences, View By, List and OK; the Calculator's button. Taps 400 ticks apart |
 | `launchercat` | The Launcher as `launcher` runs it: Menu, Category; the probe's own trigger, Games, Done; Applications; the Calculator's button. Taps 400 ticks apart, 800 for the dialog |
 | `launcherinfo` | The Launcher's App menu, Info, then its Version and Records views and Done |
+| `launcherscroll` | The Launcher's Info list paged by the scroll button |
+| `dbheader` | `MemLocalIDToLockedPtr` of the probe's database's ID: its header |
 | `launcherdelete` | The Launcher's App menu, Delete, the probe's row, Delete..., Applications, No and Done |
 | `launcherbattery` | The Launcher left alone, pictured either side of the battery's second read |
 | `launcherdeleteyes` | The Launcher's Delete of the probe, answered Yes, then OK |
@@ -622,6 +624,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launcherprefs` | Screens by hash. Applications takes the Launcher to its next category, Main; its category list as tall as its seven items; its Preferences, and its programs listed with their small icons |
 | `launchercat` | Screens by hash. The dialog lists every program and its category; the trigger's list without All; the probe in Games, and Games its only program |
 | `launcherinfo` | Info: "Free Memory: 1939K of 1952K" and each database's size; Version: "System v. 3.0" and each program's; Records: each's count, N/A for a database of resources. Every screen agrees |
+| `launcherscroll` | The scroll button pages the list twice, to the end; the probe's own row "v. 1". Every screen agrees |
+| `dbheader` | A pointer to the header: its name, attributes 0x8001 (open, resources), version 1, no app info or sort info, `appl` `PLpb`; `MemPtrUnlock` 0 |
 | `launcherdelete` | Delete: the free memory and the probe's row; its alert "Delete the … application and all data?", Yes and No; Applications while it asks leaves it there and the Launcher's category as it was. Every screen agrees |
 | `launcherbattery` | Its gauge a fifth full at 9 seconds, full at 14, after the battery's second read. Both screens agree |
 | `launcherdeleteyes` | Yes: "Unable to delete" the running probe, then OK. Every screen agrees |

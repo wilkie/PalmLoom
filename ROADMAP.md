@@ -741,8 +741,12 @@ record of 10 bytes 26 more; all of it given back deleted. PalmLoom counts
 them so. Where the reference puts each chunk, and so its largest free
 run once a program makes one, PalmLoom does not model; and with the
 records' database deleted before the resources' one made before it, the
-reference has 4 bytes fewer free until that one goes too (`oracle/gaps.toml`). Not yet: the
-Info list's scroll arrows, which the probe's taps missed. The emulator's
+reference has 4 bytes fewer free until that one goes too (`oracle/gaps.toml`). The Info
+list's scroll bar takes no tap on the reference, its arrows nor its
+track; the scroll button pages it (`launcherscroll`). Paged to the
+probe's own row, which has no version resource, the Launcher reads the
+version from the database's header, its ID locked by
+`MemLocalIDToLockedPtr`: the header, open, its version 1 (`dbheader`). The emulator's
 battery is read a second time a thousand ticks after its first, the
 reference's tick 2,094 on both ROMs, and `SysBatteryInfo` answers 3.27
 volts and full from then on, as late as the probe's tick 6,000

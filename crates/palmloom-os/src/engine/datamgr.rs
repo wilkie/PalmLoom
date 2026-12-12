@@ -913,9 +913,15 @@ impl Engine {
     }
 
     /// `MemPtr MemLocalIDToLockedPtr(LocalID local, UInt16 cardNo)`: of an
-    /// app info's local ID, its chunk locked.
+    /// app info's local ID, its chunk locked; of the probe's database's ID,
+    /// its header, as the Launcher reads a program's version without a
+    /// version resource [measured: case:dbheader].
     pub(super) fn mem_local_id_to_locked_ptr(&mut self) -> Answer {
         let local = self.arg32(0)?;
+        if local == super::launched::SELF {
+            self.cpu.registers.a[0] = self.own_header_chunk()?;
+            return Ok(());
+        }
         let known = self
             .dm
             .databases

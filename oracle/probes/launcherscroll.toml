@@ -1,0 +1,3 @@
+about = "The Launcher's Info list paged by the scroll button, to the probe's own version"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
