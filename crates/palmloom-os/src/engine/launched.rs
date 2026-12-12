@@ -166,7 +166,7 @@ impl Engine {
     /// `Err DmReleaseResource(MemHandle resourceH)`.
     pub(super) fn dm_release_resource(&mut self) -> Answer {
         let handle = self.arg32(0)?;
-        if !self.got.contains_key(&handle) {
+        if !self.got.contains_key(&handle) && !self.is_made_resource(handle) {
             return fault(format!(
                 "DmReleaseResource of {handle:08x}, which is no resource's handle"
             ));

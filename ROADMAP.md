@@ -658,9 +658,18 @@ programs' default images in the ROM's order, programs before panels,
 with the images' attributes and dates but modified then; the Network
 panel changes NetworkDB once more. PalmLoom now makes them so at its
 start, where it made each when first asked for, and every case agrees
-as before. Not yet: the system's databases made then, the preferences',
-Graffiti ShortCuts, Net Prefs and System MIDI Sounds, which PalmLoom
-keeps otherwise. `launcherprefs` goes on through the Launcher's categories, its
+as before. `ramsystem` measures the system's, made around them: Unsaved
+Preferences and Saved Preferences first, their resources' bytes those
+of the reset; Graffiti ShortCuts, the System's default image with the
+three stamp shortcuts added to its table, a change for each, and kept
+open; Net Prefs, empty; and, after `NetworkDB`, System MIDI Sounds,
+version one and fifteen changes. PalmLoom makes them all so, with
+`DmNumResources`, `DmResourceInfo` and `DmGetResourceIndex` of a database
+of resources in RAM, and `DmDatabaseSize` of one, as `dbsize` measured
+the probe's own. The preferences' databases are as the reset leaves
+them: PalmLoom keeps what programs set elsewhere, so one opened after a
+preference is set stops, not measured. Not yet: the heaps' free bytes,
+which the Launcher's Info shows. `launcherprefs` goes on through the Launcher's categories, its
 Preferences and its list view, all of which agree with two changes: the
 Applications button is the Launcher's own key while it runs, its next
 category, and `CategoryCreateList` makes its list as tall as its items

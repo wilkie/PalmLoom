@@ -34,6 +34,7 @@ mod lookup;
 mod memory;
 mod menus;
 mod prefs;
+mod reset;
 mod rom;
 mod scroll;
 mod sounds;
@@ -535,6 +536,9 @@ impl Engine {
             0xA05F => self.dm_get_resource(),
             0xA060 => self.dm_get_1_resource(),
             0xA061 => self.dm_release_resource(),
+            0xA067 => self.dm_num_resources(),
+            0xA068 => self.dm_resource_info(),
+            0xA06E => self.dm_get_resource_index(),
             0xA0A7 => self.sys_ui_app_switch(),
             0xA0AC => self.sys_cur_app_database(),
             0xA0AE => self.sys_res_semaphore_create(),

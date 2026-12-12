@@ -28,6 +28,8 @@ const OPEN: u16 = 0x8000;
 /// A record's attributes.
 const DELETE: u8 = 0x80;
 const DIRTY: u8 = 0x40;
+/// A database's attribute that it is of resources.
+const RESOURCE_DATABASE: u16 = 0x0001;
 const BUSY: u8 = 0x20;
 const SECRET: u8 = 0x10;
 const CATEGORY: u8 = 0x0F;
@@ -50,6 +52,28 @@ struct Record {
     handle: Option<u32>,
 }
 
+/// A database the reset makes of resources: its header's name, type and
+/// creator, attributes, version, modification number and dates, whether
+/// the system keeps it open, and its resources' types, IDs and bytes.
+pub(super) struct Made<'a> {
+    pub(super) name: &'a [u8],
+    pub(super) kinds: (u32, u32),
+    pub(super) attributes: u16,
+    pub(super) version: u16,
+    pub(super) modification: u32,
+    pub(super) dates: [u32; 3],
+    pub(super) kept_open: bool,
+    pub(super) resources: Vec<(u32, u16, Vec<u8>)>,
+}
+
+/// A resource of a database in RAM: its type, ID and handle.
+#[derive(Debug, Clone)]
+struct Resource {
+    kind: u32,
+    id: u16,
+    handle: u32,
+}
+
 #[derive(Debug, Clone)]
 struct Database {
     id: u32,
@@ -67,8 +91,10 @@ struct Database {
     attributes: u16,
     version: u16,
     /// Created, modified and backed up, as `DmDatabaseInfo` gives them:
-    /// nought but for those made from an image.
+    /// nought but for those the reset makes.
     dates: [u32; 3],
+    /// A database of resources': its resources, in order.
+    resources: Vec<Resource>,
 }
 
 /// The databases made, and those open.
@@ -172,6 +198,7 @@ impl Engine {
             attributes: 0,
             version: 0,
             dates: [0; 3],
+            resources: Vec::new(),
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -241,6 +268,13 @@ impl Engine {
             self.dm.order.push(reference);
             self.cpu.registers.a[0] = reference;
             return Ok(());
+        }
+        if matches!(
+            self.made_name(id),
+            Some(b"Unsaved Preferences" | b"Saved Preferences")
+        ) && self.preferences_set()
+        {
+            return fault("the preferences' database after a preference set: not measured");
         }
         let Some(database) = self.database(id) else {
             return fault(format!(
@@ -662,19 +696,26 @@ impl DataManager {
 }
 
 impl Engine {
-    /// The sizes of a made database's records, for `DmDatabaseSize`.
-    pub(super) fn made_record_sizes(&self, id: u32) -> Result<Vec<u32>, Stop> {
+    /// The sizes of a made database's records, or resources, for
+    /// `DmDatabaseSize`; and whether they are resources.
+    pub(super) fn made_record_sizes(&self, id: u32) -> Result<(Vec<u32>, bool), Stop> {
         let Some(database) = self.dm.databases.iter().find(|database| database.id == id) else {
             return fault(format!("DmDatabaseSize of {id:08x}: no such database"));
         };
         let mut sizes = Vec::new();
+        if database.attributes & RESOURCE_DATABASE != 0 {
+            for resource in &database.resources {
+                sizes.push(self.handle_size(resource.handle)?);
+            }
+            return Ok((sizes, true));
+        }
         for record in &database.records {
             let Some(handle) = record.handle else {
                 return fault("DmDatabaseSize with a record deleted: not measured");
             };
             sizes.push(self.handle_size(handle)?);
         }
-        Ok(sizes)
+        Ok((sizes, false))
     }
 }
 
@@ -684,47 +725,6 @@ fn local_id(handle: u32) -> u32 {
 
 impl Engine {
     // --- databases made from the ROM's images ----------------------------
-
-    /// The databases the reset makes from the ROM's programs' default
-    /// images, there before anything runs: the programs' in the ROM's
-    /// order, then the panels' [measured: case:ramcontents, `AddressDB`,
-    /// `LauncherDB`, `MemoDB`, `ToDoDB`, `MailDB`, then `NetworkDB`]. One that will
-    /// not be made is left to be made when asked for, as before.
-    pub(super) fn reset_databases(&mut self) {
-        let mut images = Vec::new();
-        for wanted in [*b"appl", *b"panl"] {
-            for database in &self.rom_databases {
-                let Ok(program) = palmloom_pdb::Database::parse(&database.file) else {
-                    continue;
-                };
-                if program.header.kind.0 != wanted {
-                    continue;
-                }
-                let palmloom_pdb::Entries::Resources(resources) = &program.entries else {
-                    continue;
-                };
-                if let Some(found) =
-                    resources.iter().find(|resource| resource.kind.0 == *b"dflt" && resource.id == 1)
-                {
-                    images.push(found.data.to_vec());
-                }
-            }
-        }
-        for image in images {
-            let Ok(id) = self.database_from_image(&image) else {
-                continue;
-            };
-            // The Network panel's reset changes NetworkDB once after it is
-            // made: its modification number one more, its records the
-            // image's [measured: case:ramcontents]. What it changes is not
-            // known.
-            if let Some(database) = self.database(id)
-                && database.name == b"NetworkDB"
-            {
-                database.modification += 1;
-            }
-        }
-    }
 
     /// A database the reset makes from a program's default image, `dflt`
     /// 1, if one of the ROM's programs has one that answers: made when it
@@ -761,7 +761,7 @@ impl Engine {
         self.database_from_image(&image).map(Some)
     }
 
-    fn database_from_image(&mut self, image: &[u8]) -> Result<u32, Stop> {
+    pub(super) fn database_from_image(&mut self, image: &[u8]) -> Result<u32, Stop> {
         let Ok(parsed) = palmloom_pdb::Database::parse(image) else {
             return fault("a default image that does not read");
         };
@@ -826,6 +826,7 @@ impl Engine {
             attributes: parsed.header.attributes & !OPEN,
             version: parsed.header.version,
             dates: [parsed.header.created, self.seconds_now(), parsed.header.backed_up],
+            resources: Vec::new(),
         });
         Ok(id)
     }
@@ -1739,6 +1740,120 @@ impl Engine {
         Ok(())
     }
 
+    /// A database of resources made as the reset makes one.
+    pub(super) fn made_resources(&mut self, made: Made<'_>) -> Result<u32, Stop> {
+        let mut resources = Vec::new();
+        for (kind, id, bytes) in made.resources {
+            let Some(handle) = self.new_handle(STORAGE_HEAP, bytes.len() as u32)? else {
+                return fault("no room for a system resource");
+            };
+            let (at, _) = self.handle_chunk(handle)?;
+            self.write(at, &bytes)?;
+            resources.push(Resource { kind, id, handle });
+        }
+        self.dm.made += 1;
+        let id = self.dm.made * 2;
+        self.dm.databases.push(Database {
+            id,
+            name: made.name.to_vec(),
+            creator: made.kinds.1,
+            kind: made.kinds.0,
+            modification: made.modification,
+            records: Vec::new(),
+            opens: u16::from(made.kept_open),
+            next_id: FIRST_ID,
+            app_info: None,
+            attributes: made.attributes,
+            version: made.version,
+            dates: made.dates,
+            resources,
+        });
+        Ok(id)
+    }
+
+    /// A database's header as the reset leaves it: version, modification
+    /// number and dates.
+    pub(super) fn stamp(&mut self, id: u32, version: u16, modification: u32, dates: [u32; 3]) {
+        if let Some(database) = self.database(id) {
+            database.version = version;
+            database.modification = modification;
+            database.dates = dates;
+        }
+    }
+
+    /// Bump a database's modification number, as the reset does after
+    /// making some.
+    pub(super) fn bump(&mut self, id: u32) {
+        if let Some(database) = self.database(id) {
+            database.modification += 1;
+        }
+    }
+
+    /// The name of a database in RAM.
+    pub(super) fn made_name(&self, id: u32) -> Option<&[u8]> {
+        self.dm
+            .databases
+            .iter()
+            .find(|database| database.id == id)
+            .map(|database| database.name.as_slice())
+    }
+
+    /// An open database of resources in RAM, and its resources.
+    fn resources_of(&mut self, reference: u32, trap: &str) -> Result<&mut Vec<Resource>, Stop> {
+        if self.dm.rom_open.contains_key(&reference) {
+            return fault(format!("{trap} of a ROM's database: not measured"));
+        }
+        let (database, _) = self.opened(reference)?;
+        if database.attributes & RESOURCE_DATABASE == 0 {
+            return fault(format!("{trap} of a database of records: not measured"));
+        }
+        Ok(&mut database.resources)
+    }
+
+    /// `UInt16 DmNumResources(DmOpenRef dbP)`: of one in RAM, the
+    /// system's [measured: case:ramsystem].
+    pub(super) fn dm_num_resources(&mut self) -> Answer {
+        let count = self.resources_of(self.arg32(0)?, "DmNumResources")?.len();
+        self.cpu.registers.d[0] = count as u32;
+        Ok(())
+    }
+
+    /// `Err DmResourceInfo(DmOpenRef dbP, UInt16 index, DmResType
+    /// *resTypeP, DmResID *resIDP, LocalID *chunkLocalIDP)`: of one in RAM,
+    /// its type and ID [measured: case:ramsystem]. The chunk's ID is no
+    /// `LocalID` here, and only told from nought.
+    pub(super) fn dm_resource_info(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
+        let Some(resource) = self.resources_of(reference, "DmResourceInfo")?.get(index).cloned()
+        else {
+            return fault("DmResourceInfo past the last resource: not measured");
+        };
+        self.out32(self.arg32(6)?, resource.kind)?;
+        self.out16(self.arg32(10)?, resource.id)?;
+        self.out32(self.arg32(14)?, local_id(resource.handle))?;
+        self.dm_error(0)
+    }
+
+    /// `MemHandle DmGetResourceIndex(DmOpenRef dbP, UInt16 index)`: of one
+    /// in RAM, its handle [measured: case:ramsystem].
+    pub(super) fn dm_get_resource_index(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
+        let Some(resource) = self.resources_of(reference, "DmGetResourceIndex")?.get(index).cloned()
+        else {
+            return fault("DmGetResourceIndex past the last resource: not measured");
+        };
+        self.cpu.registers.a[0] = resource.handle;
+        Ok(())
+    }
+
+    /// Whether a handle is a resource's of a database in RAM.
+    pub(super) fn is_made_resource(&self, handle: u32) -> bool {
+        self.dm
+            .databases
+            .iter()
+            .any(|database| database.resources.iter().any(|resource| resource.handle == handle))
+    }
+
     /// A database made as the system makes one when the device starts:
     /// its records' attributes and bytes, in order, each ID the next.
     pub(super) fn system_database(
@@ -1778,6 +1893,7 @@ impl Engine {
             attributes,
             version: 0,
             dates: [0; 3],
+            resources: Vec::new(),
         });
         Ok(id)
     }

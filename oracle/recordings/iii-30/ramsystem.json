@@ -1,0 +1,674 @@
+{
+  "case": "ramsystem",
+  "caseHash": "sha256:78687849f21b2b461a944ab8769299839beb57e2dffccbf3414faf22c2b4c5fb",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "database",
+          "result": "Unsaved Preferences"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "attributes",
+          "result": "1"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "created",
+          "result": "lately"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "modification",
+          "result": "7"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "type",
+          "result": "pref"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "app info none",
+          "result": "0"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "Saved Preferences"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "attributes",
+          "result": "9"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "created",
+          "result": "lately"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "modification",
+          "result": "3"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "type",
+          "result": "sprf"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "app info none",
+          "result": "0"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000100020000000000000000000000000004740100010F6461746561646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "Graffiti ShortCuts"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "attributes",
+          "result": "32793"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "created",
+          "result": "-1333998978"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "modification",
+          "result": "34"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "type",
+          "result": "macr"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "creator",
+          "result": "graf"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "app info none",
+          "result": "0"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "resources",
+          "result": "1"
+        },
+        {
+          "args": "Graffiti ShortCuts 0",
+          "function": "resource type",
+          "result": "macr"
+        },
+        {
+          "args": "Graffiti ShortCuts 0",
+          "function": "resource id",
+          "result": "10000"
+        },
+        {
+          "args": "Graffiti ShortCuts 0",
+          "function": "size",
+          "result": "324"
+        },
+        {
+          "args": "Graffiti ShortCuts 0",
+          "function": "crc",
+          "result": "126290385"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "Net Prefs"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "attributes",
+          "result": "1"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "created",
+          "result": "lately"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "modification",
+          "result": "0"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "type",
+          "result": "rsrc"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "creator",
+          "result": "netl"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "app info none",
+          "result": "0"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "resources",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "database",
+          "result": "System MIDI Sounds"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "attributes",
+          "result": "8"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "created",
+          "result": "lately"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "modified",
+          "result": "lately"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "modification",
+          "result": "15"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "type",
+          "result": "smfr"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "creator",
+          "result": "psys"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "app info none",
+          "result": "0"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "sort info none",
+          "result": "0"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "records",
+          "result": "7"
+        },
+        {
+          "args": "System MIDI Sounds 0",
+          "function": "attr",
+          "result": "96"
+        },
+        {
+          "args": "System MIDI Sounds 0",
+          "function": "unique after the first's",
+          "result": "0"
+        },
+        {
+          "args": "System MIDI Sounds 0",
+          "function": "size",
+          "result": "80"
+        },
+        {
+          "args": "System MIDI Sounds 0",
+          "function": "crc",
+          "result": "-475839145"
+        },
+        {
+          "args": "System MIDI Sounds 1",
+          "function": "attr",
+          "result": "96"
+        },
+        {
+          "args": "System MIDI Sounds 1",
+          "function": "unique after the first's",
+          "result": "1"
+        },
+        {
+          "args": "System MIDI Sounds 1",
+          "function": "size",
+          "result": "77"
+        },
+        {
+          "args": "System MIDI Sounds 1",
+          "function": "crc",
+          "result": "-34502227"
+        },
+        {
+          "args": "System MIDI Sounds 2",
+          "function": "attr",
+          "result": "96"
+        },
+        {
+          "args": "System MIDI Sounds 2",
+          "function": "unique after the first's",
+          "result": "2"
+        },
+        {
+          "args": "System MIDI Sounds 2",
+          "function": "size",
+          "result": "58"
+        },
+        {
+          "args": "System MIDI Sounds 2",
+          "function": "crc",
+          "result": "832998835"
+        },
+        {
+          "args": "System MIDI Sounds 3",
+          "function": "attr",
+          "result": "96"
+        },
+        {
+          "args": "System MIDI Sounds 3",
+          "function": "unique after the first's",
+          "result": "3"
+        },
+        {
+          "args": "System MIDI Sounds 3",
+          "function": "size",
+          "result": "107"
+        },
+        {
+          "args": "System MIDI Sounds 3",
+          "function": "crc",
+          "result": "-611245562"
+        },
+        {
+          "args": "System MIDI Sounds 4",
+          "function": "attr",
+          "result": "96"
+        },
+        {
+          "args": "System MIDI Sounds 4",
+          "function": "unique after the first's",
+          "result": "4"
+        },
+        {
+          "args": "System MIDI Sounds 4",
+          "function": "size",
+          "result": "311"
+        },
+        {
+          "args": "System MIDI Sounds 4",
+          "function": "crc",
+          "result": "862070433"
+        },
+        {
+          "args": "System MIDI Sounds 5",
+          "function": "attr",
+          "result": "96"
+        },
+        {
+          "args": "System MIDI Sounds 5",
+          "function": "unique after the first's",
+          "result": "5"
+        },
+        {
+          "args": "System MIDI Sounds 5",
+          "function": "size",
+          "result": "112"
+        },
+        {
+          "args": "System MIDI Sounds 5",
+          "function": "crc",
+          "result": "1975588803"
+        },
+        {
+          "args": "System MIDI Sounds 6",
+          "function": "attr",
+          "result": "96"
+        },
+        {
+          "args": "System MIDI Sounds 6",
+          "function": "unique after the first's",
+          "result": "6"
+        },
+        {
+          "args": "System MIDI Sounds 6",
+          "function": "size",
+          "result": "97"
+        },
+        {
+          "args": "System MIDI Sounds 6",
+          "function": "crc",
+          "result": "96545897"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

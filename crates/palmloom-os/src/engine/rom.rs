@@ -323,10 +323,11 @@ impl Engine {
             let data: u32 = self.own.1.iter().map(|(.., bytes)| bytes.len() as u32).sum();
             (count, data, data + 84 + 22 * count)
         } else {
-            let sizes = self.made_record_sizes(id)?;
+            let (sizes, resources) = self.made_record_sizes(id)?;
             let count = sizes.len() as u32;
             let data: u32 = sizes.iter().sum();
-            (count, data, data + 84 + 20 * count)
+            let entry = if resources { 22 } else { 20 };
+            (count, data, data + 84 + entry * count)
         };
         self.out32(self.arg32(6)?, count)?;
         self.out32(self.arg32(10)?, total)?;

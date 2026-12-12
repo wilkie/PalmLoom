@@ -68,6 +68,18 @@ const AUTO_OFF_SECONDS: u16 = 120;
 const CHANGED: [(u8, usize); 6] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7)];
 
 impl Engine {
+    /// Whether a program has set any preference, which the preferences'
+    /// databases the reset made do not follow.
+    pub(super) fn preferences_set(&self) -> bool {
+        let prefs = &self.prefs;
+        !prefs.set.is_empty()
+            || prefs.password.is_some()
+            || prefs.system.is_some()
+            || !prefs.choices.is_empty()
+            || prefs.auto_off.is_some()
+            || prefs.volumes.is_some()
+    }
+
     /// `void PrefGetPreferences(SystemPreferencesPtr p)`.
     pub(super) fn pref_get_preferences(&mut self) -> Answer {
         let at = self.arg32(0)?;

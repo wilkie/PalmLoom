@@ -354,6 +354,46 @@ const ADDED: [(&[u8], &[u8]); 3] = [
     (b".s", b"\x0101FE00020400"),
 ];
 
+/// The shortcuts' table as the reset leaves it in Graffiti `ShortCuts`:
+/// the image's, each shortcut added after its last name and expansion --
+/// the name, its terminator and, to an even place, a byte 4; the
+/// expansion and, to an even place, a byte 2 -- the word saying where the
+/// table is moved past them, and the table its count and each one's
+/// entry, the added after the image's [measured: case:ramsystem, by its
+/// size and CRC]. None where the image's table does not read.
+pub(super) fn reset_shortcuts(table: &[u8]) -> Option<Vec<u8>> {
+    let word = |at: usize| {
+        table
+            .get(at..at + 2)
+            .map(|bytes| u16::from_be_bytes([bytes[0], bytes[1]]))
+    };
+    let start = usize::from(word(2)?);
+    let count = usize::from(word(start)?);
+    let mut entries = table.get(start + 2..start + 2 + count * 6)?.to_vec();
+    let mut data = table.get(..start)?.to_vec();
+    for (name, expansion) in ADDED {
+        let name_at = data.len() as u16;
+        data.extend_from_slice(name);
+        data.push(0);
+        if data.len() % 2 == 1 {
+            data.push(4);
+        }
+        let expansion_at = data.len() as u16;
+        data.extend_from_slice(expansion);
+        if data.len() % 2 == 1 {
+            data.push(2);
+        }
+        for value in [name_at, expansion.len() as u16, expansion_at] {
+            entries.extend_from_slice(&value.to_be_bytes());
+        }
+    }
+    let table_at = data.len() as u16;
+    data[2..4].copy_from_slice(&table_at.to_be_bytes());
+    data.extend_from_slice(&((count + ADDED.len()) as u16).to_be_bytes());
+    data.extend_from_slice(&entries);
+    Some(data)
+}
+
 /// `grfErrMacroNotFound`.
 const MACRO_NOT_FOUND: u32 = 0x1006;
 
