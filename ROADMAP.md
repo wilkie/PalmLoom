@@ -291,6 +291,9 @@ a half is finer than that. It waits on a clock that counts the device's
 time spent running, and that clock is not near.
 
 `todocheck` checks off To Do's to-do, which agreed with nothing new.
+`todocomplete` checks it off with Record Completion Date, which dates
+it today, then hides it with Show Completed Items cleared; it agreed
+with nothing new.
 `todopurge` purges it, then a new to-do, Call, checked off and purged
 without its archive copy: both leave a deleted record. Call's place,
 after the deleted one, wanted `DmFindSortPosition` among deleted records
@@ -426,9 +429,7 @@ drawn, and controls set to what they were drawing nothing.
 which closes it and leaves the bar, so that the menu opens again on the
 bar alone; Purge, whose label breaks its line at a carriage return; and
 About, the System's `AbtShowAbout`. An alert, as a dialog does, lets go
-of the menu, which opens again on its first pull-down. Not yet: New
-Event's Set Time (`SelectTimeV33`) and Preferences' alarm sounds
-(`SndCreateMidiList`).
+of the menu, which opens again on its first pull-down.
 
 `datetime` opens New Event's Set Time, the System's `SelectTimeV33`:
 its hours' and minutes' lists, drawn by the dialog itself, with the
