@@ -145,10 +145,17 @@ taken while x changes are thrown away, and those queued
 (`EvtEnqueuePenPoint`, which signals the event group) do not wake the
 program, which runs again only when `TimHandleInterrupt` does, once,
 after the pen is lifted. `HwrDelay` itself is right (100 of 100 us take
-a tick). So MAME 0.264's DragonBall, its doze or its interrupts while
-the pen is down, is not a Palm III's here; a fix, in MAME or worked
-around in retroracle's host, changes the reference's timing of every
-tap, and wants every recording made again.
+a tick). Read further in the ROM: the pen is sampled by the kernel
+timer `PrvSystemTimerProc`, every few ticks, from timer 2's 10 ms tick
+(`HwrIRQ4Handler`), which goes on while the pen is down; it leaves out
+`TimHandleInterrupt` while the pen is down by design, the same on a
+device. `HwrDelay` counts timer 1's compares, a heartbeat of some 16 us
+with no interrupt. MAME 0.264's DragonBall timers differ from the chip
+(their counters do not count; a write to a timer's compare or control
+restarts it), but nothing found ties those to the program not running.
+What is left is the kernel's switch to the program woken from inside
+an interrupt, which wants MAME's debugger or a trace by instruction to
+find, and a fix changes the reference's timing of every tap.
 
 ## Phase 6 -- the first real program
 
