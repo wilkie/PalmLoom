@@ -361,7 +361,14 @@ erased before the alert is drawn, the table still editing: the device's
 trace shows `FrmSetActiveForm` calling `TblGetCurrentField` and
 `FldReleaseFocus`. Ours does it for an alert and a dialog alike; a
 form's own field, not a table's, keeps its focus as before, not
-measured.
+measured. `addrview` types an address of three fields, Work's item
+tapped again while it is edited: nothing is loaded or inverted, the
+`tblSelectEvent` is queued and the field given the pen, its insertion
+point where it went down. Its record view's Font draws the view again
+on `frmUpdateEvent`, setting the category's label on the form drawn:
+`labeldrawn` measures `FrmSetCategoryLabel` there erasing the old
+label's text and drawing the new, ending at the form's right, any
+label, not only one there.
 
 `todofont` opens To Do's menu: Phone Lookup's alert, then Font..., the
 bold font and OK. It wanted only a popup trigger erased without the

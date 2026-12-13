@@ -1136,7 +1136,19 @@ impl Engine {
         data: Vec<u8>,
     ) -> Result<bool, Stop> {
         if self.read16(table + ATTR)? & EDITING != 0 {
-            return fault("a text item tapped while the table edits: not measured");
+            // The item edited itself: nothing loaded or inverted, the
+            // `tblSelectEvent` queued and the field given the pen, its
+            // insertion point where it went down [measured:
+            // case:addrview#work, the Address Book's Work tapped while
+            // edited; its trace: `TblGetItemBounds`, the event queued,
+            // `FldHandleEvent`].
+            if (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?)
+                == (row, column)
+            {
+                self.text_tapped(form, table, point, event, &data)?;
+                return Ok(false);
+            }
+            return fault("a text item tapped while the table edits another: not measured");
         }
         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
         if routine == 0 {

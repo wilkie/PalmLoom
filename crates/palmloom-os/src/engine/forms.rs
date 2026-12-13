@@ -3013,14 +3013,29 @@ impl Engine {
         if kind != LABEL {
             return fault("FrmSetCategoryLabel of an object not a label");
         }
-        if self.read16(form + ATTR)? & VISIBLE != 0 {
-            return fault("FrmSetCategoryLabel on a form drawn: not measured");
+        let drawn = self.read16(form + ATTR)? & VISIBLE != 0 && self.read16(at + 6)? & USABLE != 0;
+        let font = self.byte(at + 8)?;
+        let was = self.draw;
+        if drawn {
+            let old = self.string(self.read32(at + 10)?)?;
+            let (wide, high) = Self::measured(font, &old)?;
+            let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
+            self.draw = form;
+            self.rectangle_in_draw([i32::from(x), i32::from(y), wide, high], 0, Mode::Erase)?;
+            self.draw = was;
         }
         let text = self.arg32(6)?;
         self.write32(at + 10, text)?;
-        let (width, _) = Self::measured(self.byte(at + 8)?, &self.string(text)?)?;
+        let (width, _) = Self::measured(font, &self.string(text)?)?;
         let ([_, _, form_width, _], _) = self.window_rectangles(form)?;
-        self.write16(at + 2, (form_width - width) as u16)
+        self.write16(at + 2, (form_width - width) as u16)?;
+        if drawn {
+            self.draw = form;
+            let done = self.draw_object(form, LABEL, at);
+            self.draw = was;
+            return done;
+        }
+        Ok(())
     }
 }
 

@@ -1,0 +1,84 @@
+{
+  "case": "labeldrawn",
+  "caseHash": "sha256:9e72e6240ed12d901c7f3625cf0949bd56309dfca094e3a23c67acc34425d878",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "bounds",
+          "result": "131 1 29 11"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "2CFEB05F 810 0 0 159 48"
+        },
+        {
+          "args": "longer",
+          "function": "bounds",
+          "result": "126 1 34 11"
+        },
+        {
+          "args": "longer",
+          "function": "drawn",
+          "result": "D4CB9B55 813 0 0 159 48"
+        },
+        {
+          "args": "shorter",
+          "function": "bounds",
+          "result": "148 1 12 11"
+        },
+        {
+          "args": "shorter",
+          "function": "drawn",
+          "result": "B88F9FD8 767 0 0 159 48"
+        },
+        {
+          "args": "other",
+          "function": "bounds",
+          "result": "120 40 40 11"
+        },
+        {
+          "args": "other",
+          "function": "drawn",
+          "result": "FCDBBD38 804 0 0 159 48"
+        },
+        {
+          "args": "again",
+          "function": "bounds",
+          "result": "148 1 12 11"
+        },
+        {
+          "args": "again",
+          "function": "drawn",
+          "result": "FCDBBD38 804 0 0 159 48"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,3 @@
+about = "FrmSetCategoryLabel on a form drawn: longer, shorter, and a label not at the right"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

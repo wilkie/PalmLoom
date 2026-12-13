@@ -1,0 +1,10 @@
+// The form the labeldrawn probe relabels: a title, and a label at its
+// right as the Address Book's record view has its category.
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Probe"
+    LABEL "Unfiled" ID 1001 AT (123 1)
+    LABEL "Below" ID 1002 AT (40 40)
+END
