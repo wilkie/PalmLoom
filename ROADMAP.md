@@ -372,6 +372,10 @@ label, not only one there. `addrviewpage` pages the ROM's first
 address in its record view with the scroll button, on through its note
 to the next address and back; it agreed from the first. Taps on the
 view's own arrows did nothing on either ROM; why is not found.
+`addrviewnote` opens that address's note from the record view's menu,
+pages it with the scroll button, and deletes it with Delete Note...;
+it agreed from the first, its pictures timed for the note's blinking
+insertion point to be off.
 
 `todofont` opens To Do's menu: Phone Lookup's alert, then Font..., the
 bold font and OK. It wanted only a popup trigger erased without the

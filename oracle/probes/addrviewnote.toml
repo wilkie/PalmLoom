@@ -1,0 +1,3 @@
+about = "The Address Book's note from its record view's menu: Attach Note, paged, then Delete Note"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

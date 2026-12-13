@@ -329,6 +329,7 @@ In the order that builds an engine:
 | `addrcard` | The Address Book's New, "Smith"; Menu, Select Business Card..., Yes; Done |
 | `addrview` | The Address Book's New, "Smith"; Company, Acme; Work, 555; Work again, 777; Done; Smith's row, the record view; Menu, Options, Font..., the small font, OK |
 | `addrviewpage` | The Address Book's first row, Palm III Accessories, its record view; the scroll button down, down again, up |
+| `addrviewnote` | The Address Book's first row, its record view; Menu, Attach Note, its note; the scroll button down, down, up; Done; Menu, Delete Note..., Yes |
 | `labeldrawn` | A form drawn with a label at its right, "Unfiled"; `FrmSetCategoryLabel` of "Business", "QA", and of another label "Elsewhere"; the form drawn again |
 | `addrnote` | The Address Book's Attach Note: a note typed and Done; then Delete Note, and Yes |
 | `addrdelete` | The Address Book's Delete Address: a new address deleted without its backup copy |
@@ -558,6 +559,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrcard` | Screens by hash. The Record menu and the alert agreed from the first; after Yes the device's edit view had no shift arrow where ours kept it. Its trace: the alert's `FrmSetActiveForm` lets the table's field go, `FldReleaseFocus`, `GrfSetState`, `GsiSetShiftState`, before the alert is drawn. The card's icon shows in the edit view's title |
 | `addrview` | Screens by hash. Work tapped while edited faulted: its trace shows the table queue its `tblSelectEvent` and pass the pen to the field, nothing loaded. The Font's frmUpdateEvent wanted `FrmSetCategoryLabel` on a form drawn, which `labeldrawn` measures |
 | `addrviewpage` | Screens by hash. Agreed from the first: down shows the note's last lines, down again the next address, Technical Support, from its top, and up the one before from its top. Taps on the view's arrows, at (153, 155) and (152, 152), did nothing on either ROM |
+| `addrviewnote` | Screens by hash. Agreed from the first. The note's insertion point, at its end, is on from 8.7 to 9.1 seconds and off at 9.2 to 9.4 on both ROMs: the paged pictures are taken at 9.3 and 11.3. AddressDB's first record, its note gone, by size and hash |
 | `labeldrawn` | Screens by hash. The old text's place erased and the new drawn, the label moved to end at the form's right: 131, 126, 148; "Elsewhere", at 40 before, at 120. Drawing the form again changes nothing |
 | `addrnote` | Screens by hash; the ROM's own records by size and hash. The note view's empty field given the focus sets Graffiti's shift, already up, and its indicator draws it. As it stops, the Address Book saves the last name unchanged and calls `FldFreeMemory` on a text it set at the start of a chunk it fills: freed (`MemHandleFree`) |
 | `addrdelete` | Screens by hash; the ROM's own records by size and hash. `TblSelectItem` before the list's form is drawn: the table drawn with the item inverted |
