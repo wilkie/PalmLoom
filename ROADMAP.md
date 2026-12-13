@@ -471,8 +471,9 @@ hour and minute then set it; Start Time shows the start again.
 `datenotime` takes an event's time away with No Time: both times empty,
 neither button on, nothing chosen, and OK makes the event untimed.
 `datetimeup` pages the hours up to midnight, "12A", and taps an hour
-before the start for the end, which becomes the start. Not yet: an end
-before the start of another minute, and midnight in 24 hours.
+before the start for the end, which becomes the start. `datetimeup24`
+does the same in 24 hours: midnight is "0", and an end of 8:45 given the
+hour 7, before the 8:00 start, becomes the start, minutes and all.
 
 `midilist` measures the System's MIDI sounds, which the Date Book's
 Preferences lists for its alarm: the database the system makes when the

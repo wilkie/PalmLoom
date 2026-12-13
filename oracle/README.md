@@ -429,6 +429,7 @@ In the order that builds an engine:
 | `hotsync` | HotSync run as `launcher` runs the Launcher: launched; Menu; Conduit Setup; the Calculator's button |
 | `datenotime` | The Date Book's Set Time as `datetimeend` opens it: End Time; No Time; OK |
 | `datetimeup` | Set Time: End Time; the hours' up arrow; 7, before the start; OK |
+| `datetimeup24` | The time format set to 24 hours; the Date Book; Menu, New Event, End Time; the hours' up arrow; the hour 7; the minute 45; the hour 7; OK; Applications |
 | `hotsyncmodem` | HotSync as `hotsync` runs it: Menu, Modem Setup; the probe's picture asked for after |
 | `hotsyncabout` | Menu, About HotSync; the Calculator's button |
 | `hotsynclog` | Log; Done; "Enter phone #"; Cancel; the Calculator's button. The battery read only before |
@@ -672,6 +673,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `hotsync` | Screens by hash. HotSync's welcome, its Options menu of its own, its Conduit Setup |
 | `datenotime` | Screens by hash. No Time empties both times, turns both buttons off and leaves the lists as they were, nothing chosen; OK makes the event untimed, its row at the top |
 | `datetimeup` | Screens by hash. Midnight "12A" at the top, no up arrow; the end tapped before the start is the start, 8:00 |
+| `datetimeup24` | Screens by hash. In 24 hours, midnight is "0", no letter after it; an end of 8:45 given the hour 7, before the 8:00 start, becomes 8:00. The empty event deleted as the Date Book stops |
 | `hotsyncmodem` | HotSync stopped by its switch to the Modem panel: the picture asked for is never taken, the screen after blank |
 | `hotsyncabout` | Screens by hash. The About dialog, ended by the Calculator's button, HotSync stopped |
 | `hotsynclog` | Screens by hash. "Never synchronized."; Phone Setup, its dial prefix and call waiting texts; HotSync again after Cancel |

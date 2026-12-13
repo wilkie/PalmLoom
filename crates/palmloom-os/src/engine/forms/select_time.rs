@@ -219,11 +219,11 @@ impl Engine {
             // case:datetime#hour, #minute].
             if times.editing_end {
                 // The end's hour or minute set, the start left [measured:
-                // case:datetime#endhour, case:datetime#endminute]. An
-                // hour before the start's, of the start's minute, is the
-                // start [measured: case:datetimeup#early, 7 for an end of
-                // 9:00 after a start of 8:00]; of another minute, not
-                // measured.
+                // case:datetime#endhour, case:datetime#endminute]. An end
+                // before the start is the start, minutes and all
+                // [measured: case:datetimeup#early, 7 for an end of 9:00
+                // after a start of 8:00; case:datetimeup24#earlier, 7 for
+                // an end of 8:45, which becomes 8:00].
                 let (hour, minute) = (times.end / 60, times.end % 60);
                 let mut end = if list == HOURS {
                     (times.top + row) % 24 * 60 + minute
@@ -231,9 +231,6 @@ impl Engine {
                     hour * 60 + row * 5
                 };
                 if end < times.start {
-                    if end % 60 != times.start % 60 {
-                        return fault("SelectTimeV33: an end before the start, of another minute: not measured");
-                    }
                     end = times.start;
                 }
                 times.end = end;
@@ -342,13 +339,10 @@ impl Engine {
                 // hours are [measured: case:datetime#settime]; in 24 hours,
                 // the hours as they are, no P [measured:
                 // case:prefhours#settime]. Midnight is "12" with an A
-                // after it [measured: case:datetimeup#up]; in 24 hours, not
-                // measured.
+                // after it [measured: case:datetimeup#up]; in 24 hours, "0"
+                // [measured: case:datetimeup24#up].
                 let (text, chosen, after) = if list == HOURS {
                     let hour = (times.top + row) % 24;
-                    if hour == 0 && !twelve_hours {
-                        return fault("SelectTimeV33 showing midnight in 24 hours: not measured");
-                    }
                     let twelve = if hour % 12 == 0 { 12 } else { hour % 12 };
                     let after = match hour {
                         0 if twelve_hours => "A",
