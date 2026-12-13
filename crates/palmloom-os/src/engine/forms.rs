@@ -1603,6 +1603,42 @@ impl Engine {
         Ok(name)
     }
 
+    /// The System's Find form, and its results'.
+    const FIND_FORM: u16 = 10500;
+
+    /// The Find button's key: the System's Find form as a dialog, its
+    /// field focused [measured: case:find#find, its trace: `Find`,
+    /// `FrmInitForm`, `FldSetTextHandle`, `FrmSetFocus`,
+    /// `FldSetSelection`, `FrmDoDialog`]; Cancel closes it, the form
+    /// under it as it was [measured: case:find#cancelled]. The text kept
+    /// from a search before, and OK's search, are not measured.
+    pub(super) fn find(&mut self) -> Answer {
+        self.init_form(Self::FIND_FORM)?;
+        let form = self.cpu.registers.a[0];
+        let buttons = self.buttons_from_left(form)?;
+        let Some(&ok) = buttons.first() else {
+            return fault("the Find form with no button");
+        };
+        let field = (0..self.object_count(form)?).find(|&index| {
+            matches!(self.object(form, index), Ok((FIELD, _)))
+        });
+        let Some(field_index) = field else {
+            return fault("the Find form with no field");
+        };
+        let before = self.forms.active;
+        self.write16(form + FOCUS, field_index)?;
+        self.do_dialog(form)?;
+        self.set_upper_shift(false)?;
+        if self.cpu.registers.d[0] == u32::from(ok) {
+            return fault("Find's OK, its search: not measured");
+        }
+        self.delete_form(form)?;
+        if before != 0 {
+            self.set_active_form(before);
+        }
+        Ok(())
+    }
+
     /// A category's name had already, said so with the System's alert,
     /// the name in its message.
     fn say_category_had(&mut self, name: &[u8]) -> Answer {

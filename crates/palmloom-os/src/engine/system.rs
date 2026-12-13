@@ -24,6 +24,8 @@ const SILKSCREEN: i16 = 160;
 /// The writing area, between the silkscreen's buttons.
 const WRITING_LEFT: i16 = 27;
 const WRITING_RIGHT: i16 = 133;
+/// The Find button's key, `vchrFind`.
+const FIND: u16 = 0x010A;
 /// The silkscreen's buttons, as `EvtGetPenBtnList` gives them: each one's
 /// rectangle, and its key's character, key code and modifiers -- Menu,
 /// Applications, Calculator and Find [measured: case:silkscreen].
@@ -31,7 +33,7 @@ const BUTTONS: [([i16; 4], [u16; 3]); 4] = [
     ([0, 192, 27, 28], [0x0105, 0, COMMAND]),
     ([0, 164, 27, 28], [LAUNCH, 0, COMMAND]),
     ([133, 164, 27, 28], [CALCULATOR, 0, COMMAND]),
-    ([133, 192, 27, 28], [0x010A, 0, COMMAND]),
+    ([133, 192, 27, 28], [FIND, 0, COMMAND]),
 ];
 
 /// Whether a point on the display is on the silkscreen's Applications
@@ -134,6 +136,9 @@ impl Engine {
                 let hard = key.wrapping_sub(super::events::HARD_KEYS);
                 if key == super::alarms::ALARM_KEY && modifiers & COMMAND != 0 {
                     self.alarms_shown()?;
+                    true
+                } else if key == FIND && modifiers & COMMAND != 0 {
+                    self.find()?;
                     true
                 } else if hard < 4 && modifiers & COMMAND != 0 {
                     self.hard_button(hard as u8)?

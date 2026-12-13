@@ -487,7 +487,16 @@ form's closing lets the table's editing go first, its text compacted, as
 the reference does, or the record keeps the room the typing took.
 `tododelete` deletes a to-do without its backup copy, and
 `tododeletenote` its note, from the Record menu's Delete Note...; it
-agreed from the first, and so did `datedeletenote`, the Date Book's. `addrnote` and
+agreed from the first, and so did `datedeletenote`, the Date Book's.
+
+`find` taps the silkscreen's Find in Memo Pad: the System's Find form,
+10500, as a dialog, its field focused, a word typed, and Cancel, the
+list under it as it was. Not yet: OK's search. The device's trace
+shows it keeps the word in the preferences, launches the program
+running to save its data, opens the results form, 10600, and launches
+each program with `sysAppLaunchCmdFind`, which draws its own header and
+lines with `FindDrawHeader`, `FindStrInStr`, `FindSaveMatch` and
+`FindGetLineBounds`. `addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written
 and deleted, and an address deleted, after which the list it goes back
 to is drawn with the row the program selected before drawing it.
