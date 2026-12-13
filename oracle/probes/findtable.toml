@@ -1,0 +1,3 @@
+about = "Find over the Address Book's edit view: the word kept, or the name chosen in its table's field"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

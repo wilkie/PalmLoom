@@ -324,7 +324,8 @@ impl Engine {
     /// one [measured: case:findmemo#again, Memo Pad's list;
     /// case:findselected#find1, a memo with the focus and nothing chosen].
     /// With no form active, nothing [measured: case:findsaved, the probe's
-    /// own Find]. A focus not a field's is not measured.
+    /// own Find]. A table's focus, the field it edits, the same
+    /// [measured: case:findtable]. Another focus is not measured.
     pub(super) fn find_word_kept(&mut self, before: u32, field: u32) -> Answer {
         if before == 0 {
             return Ok(());
@@ -332,12 +333,21 @@ impl Engine {
         let focus = self.read16(before + super::forms::FOCUS)?;
         let mut word = None;
         if focus != super::forms::NO_ID {
-            let (kind, focused) = self.object(before, focus)?;
-            if kind != super::forms::FIELD {
-                return fault("Find over a form whose focus is not a field: not measured");
-            }
-            let (first, last) = self.selection(focused)?;
-            if first < last {
+            let (kind, at) = self.object(before, focus)?;
+            // A table's, the field it edits [measured: case:findtable,
+            // the Address Book's edit view].
+            let focused = match kind {
+                super::forms::FIELD => Some(at),
+                super::tables::TABLE => self.table_editing_field(at)?,
+                _ => return fault("Find over a form whose focus is neither a field's nor a table's: not measured"),
+            };
+            let (first, last) = match focused {
+                Some(field) => self.selection(field)?,
+                None => (0, 0),
+            };
+            if let Some(focused) = focused
+                && first < last
+            {
                 let text = self.field_text(focused)?;
                 let chosen = text.get(usize::from(first)..usize::from(last)).unwrap_or_default();
                 word = Some(chosen.iter().copied().take(MAX_FIND_LENGTH).collect::<Vec<u8>>());

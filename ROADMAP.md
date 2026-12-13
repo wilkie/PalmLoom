@@ -527,9 +527,16 @@ Find over a memo being edited: with nothing chosen, the word kept;
 with the memo all chosen (Edit, Select All), as much of it as Find
 keeps, "Entering text in". Searching that, the results' label cuts the
 word to fit the window, three full stops after it: "Entering tex...".
+`findtable` does the same over the Address Book's edit view, whose
+focus is its table: the field the table edits is taken as a field with
+the focus, the word kept with nothing chosen, the name after Select
+All. The Address Book saves its data with `FrmSaveAllForms`, calling
+its list's handler from inside Find's launch, which ours now finishes
+there. The new address's first byte, the reserved byte of its options,
+is whatever was in the program's memory, and the probe leaves it out.
 Not yet: a match of a program other than the one that called Find, a
 heading drawn on a continued page or on the page's last line, and Find
-over a form whose focus is not a field's, such as a table's.
+over a form whose focus is neither a field's nor a table's.
 `addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written
 and deleted, and an address deleted, after which the list it goes back

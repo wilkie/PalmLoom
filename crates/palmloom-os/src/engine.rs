@@ -359,7 +359,7 @@ impl Engine {
     /// Calls the program's own code and runs it to its return, inside a
     /// trap: its arguments, as they are on the stack, and its answer, D0.
     /// The trap's place and stack are as they were after. What it calls
-    /// must not itself wait on the program.
+    /// may call the program back, and be finished when it returns.
     fn call_now(&mut self, function: u32, arguments: &[u8]) -> Result<u32, Stop> {
         const SLICE: u64 = 20_000;
         const BUDGET: u64 = 10_000_000;
@@ -375,6 +375,9 @@ impl Engine {
                 Exit::Budget => {}
                 Exit::ALine(_) if self.cpu.registers.pc == NESTED => break,
                 Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => self.trap()?,
+                // A trap that called the program back, as `FrmSaveAllForms`
+                // calls each form's handler, finished as at the top.
+                Exit::ALine(_) if self.cpu.registers.pc == CALLED_BACK => self.returned_to_engine()?,
                 Exit::ALine(selector) if self.cpu.registers.pc == routine(selector) => {
                     self.routine_called(selector)?;
                 }
