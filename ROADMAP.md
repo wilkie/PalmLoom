@@ -131,7 +131,14 @@ tapped, after a tap on none or not; `tables` replays: a table's items of
 five styles drawn, one by the program's own routine, called from inside the
 drawing, the table traps' answers, rows drawn again and hidden, and the pen
 on each kind of item. Not yet: dragging, selecting with the pen, repeating
-buttons, time items, the alert's help button.
+buttons, time items, the alert's help button. Dragging is out of reach of
+the reference as it stands: a stroke the host draws over the display, of
+one second or of three, reaches a program only once it is over, as one
+`penDownEvent` near where it began and its `penUpEvent` at once, with no
+`penMoveEvent` between, the last point's y differing between the ROMs
+(112 and 115). A real Palm gives the moves as the pen goes; the
+emulator's digitizer, or the host's way of moving its pen, does not, and
+wants looking into in retroracle before a drag is measured.
 
 ## Phase 6 -- the first real program
 
