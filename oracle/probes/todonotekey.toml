@@ -1,0 +1,3 @@
+about = "A key typed into a to-do's note paged up away from its insertion point: the note scrolled to it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

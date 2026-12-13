@@ -669,15 +669,18 @@ scrolls to Zeta 10, and x, matching nothing, is taken back with
 `fieldscroll` measures `insPtVisible` with the focus: set exactly when the
 insertion point's line is shown, after scrolling, typing or text given;
 a key typed scrolls back to the insertion point. `FldSetTextHandle`
-clears the dirty attribute. Open: the To Do List's note, given its text
-by `FldSetText`, takes a key typed with its insertion point out of sight
-without scrolling to it, which no field the probe made does; not yet
-understood, and no probe of it committed. Nor does it come of giving the
-text before the form is drawn, from a record, with `autoShift`, after
-`FldSetFont`, or in a field of the note's size: each of those scrolls on
-the device. They show that a form's field is not `visible` until drawn,
-that `FldSetFont` sets `insPtVisible` and `FldSetText` clears it, and that
-the attribute keeps what it was as the focus goes.
+clears the dirty attribute. The To Do List's note seemed to take a key
+typed with its insertion point out of sight without scrolling to it,
+which no field the probe made does. It does scroll: `todonotekey` shows
+the key never reached it. The host queues keys as the program next
+calls `EvtGetEvent` or `InsPtCheckBlink`; with the insertion point out
+of sight nothing blinks, and To Do, waiting for ever, takes the key
+only as the next event wakes it, here the scroll button, which then
+finds nothing more to scroll. The cases tried on the way, text given
+before the form is drawn, from a record, with `autoShift`, after
+`FldSetFont`, each scrolling, show that a form's field is not `visible`
+until drawn, that `FldSetFont` sets `insPtVisible` and `FldSetText`
+clears it, and that the attribute keeps what it was as the focus goes.
 `expensepage` pages Expense's list of twenty items with the scroll button,
 down to its end and back. Its amounts' gray lines, drawn by
 `WinDrawGrayLine` on odd rows, showed that a gray row has its dots on
