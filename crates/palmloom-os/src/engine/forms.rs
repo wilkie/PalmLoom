@@ -1862,6 +1862,34 @@ impl Engine {
         Ok(())
     }
 
+    /// The active form left for an alert or a dialog: where its focus is
+    /// a table editing, the table's field let go of, and Graffiti's
+    /// shift with it, its indicator erased before the new form is drawn;
+    /// the table still editing [measured: case:addrcard#yes, the Address
+    /// Book's last name under Select Business Card; its trace:
+    /// `FrmSetActiveForm`, `TblGetCurrentField`, `FldReleaseFocus`,
+    /// `GrfSetState`, `GsiSetShiftState`, then `FrmDrawForm`]. A field's
+    /// own focus there is not measured, and left as it is.
+    pub(super) fn leave_for_dialog(&mut self) -> Answer {
+        self.dispose_menu()?;
+        let form = self.forms.active;
+        if form == 0 {
+            return Ok(());
+        }
+        let focus = self.read16(form + FOCUS)?;
+        if focus == NO_ID || focus >= self.object_count(form)? {
+            return Ok(());
+        }
+        if let (TABLE, table) = self.object(form, focus)?
+            && let Some(field) = self.table_editing_field(table)?
+            && self.field_attr(field)? & super::fields::HAS_FOCUS != 0
+        {
+            self.release_focus_of(field)?;
+            self.set_upper_shift(false)?;
+        }
+        Ok(())
+    }
+
     /// The field with a form's focus, if a field has it.
     fn focused_field(&self, form: u32) -> Result<Option<u32>, Stop> {
         let focus = self.read16(form + FOCUS)?;
@@ -2606,7 +2634,7 @@ impl Engine {
         let was = self.forms.active;
         // The menu let go of, to be loaded again for the form after
         // [measured: case:memofont#launch, its trace].
-        self.dispose_menu()?;
+        self.leave_for_dialog()?;
         self.set_active_form(form);
         let waiting = self.forms.waiting.len();
         self.draw_form(form)?;

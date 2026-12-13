@@ -354,7 +354,14 @@ label's own item is at it; the item chosen is the label, a tap away
 leaves it. Giving up the last name's editing erases the Graffiti shift
 indicator, as `FldReleaseFocus` lets the shift go. `addrshow` types two
 phones and chooses in Details which the list shows; it agreed from the
-first.
+first. `addrcard` makes a new address the business card from the edit
+view's Record menu, its alert's Yes. As the alert opens, the form left
+lets its table's field go, and Graffiti's shift with it, the indicator
+erased before the alert is drawn, the table still editing: the device's
+trace shows `FrmSetActiveForm` calling `TblGetCurrentField` and
+`FldReleaseFocus`. Ours does it for an alert and a dialog alike; a
+form's own field, not a table's, keeps its focus as before, not
+measured.
 
 `todofont` opens To Do's menu: Phone Lookup's alert, then Font..., the
 bold font and OK. It wanted only a popup trigger erased without the

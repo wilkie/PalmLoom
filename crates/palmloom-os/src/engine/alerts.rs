@@ -148,7 +148,7 @@ impl Engine {
         // The menu let go of, as a dialog lets it go, to be loaded again
         // on its first pull-down [measured: case:todofont, To Do's menu
         // opened again on Record after Lookup's alert].
-        self.dispose_menu()?;
+        self.leave_for_dialog()?;
         let word = |at: usize| {
             resource
                 .get(at..at + 2)

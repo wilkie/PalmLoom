@@ -1,0 +1,3 @@
+about = "The Address Book's Select Business Card: a new address made the card, and the shift let go as its alert opens"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

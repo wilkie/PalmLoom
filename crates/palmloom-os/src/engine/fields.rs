@@ -38,7 +38,7 @@ const USABLE: u16 = 0x8000;
 const VISIBLE: u16 = 0x4000;
 const EDITABLE: u16 = 0x2000;
 const SINGLE_LINE: u16 = 0x1000;
-const HAS_FOCUS: u16 = 0x0800;
+pub(super) const HAS_FOCUS: u16 = 0x0800;
 const DYNAMIC_SIZE: u16 = 0x0400;
 const DIRTY: u16 = 0x0100;
 /// Whether the insertion point is where it can be seen.
@@ -177,7 +177,7 @@ impl Engine {
         self.fields.kept.remove(&field);
     }
 
-    fn field_attr(&self, field: u32) -> Result<u16, Stop> {
+    pub(super) fn field_attr(&self, field: u32) -> Result<u16, Stop> {
         self.read16(field + ATTR)
     }
 
