@@ -3,7 +3,7 @@
 //! its matches into the results; and the four calls the programs make.
 
 use super::font::{Ink, width};
-use super::forms::{CONTROL, FORM_ID, LABEL};
+use super::forms::{CONTROL, FORM_ID, LABEL, Waited};
 use super::launched::SELF;
 use super::window::Mode;
 use super::{Answer, Engine, Stop, fault};
@@ -17,8 +17,10 @@ const STOP: u16 = 10607;
 /// `tSTR` "Matches for ".
 const MATCHES_FOR: u16 = 10608;
 
-/// `sysAppLaunchCmdFind` and `sysAppLaunchCmdSaveData`.
+/// `sysAppLaunchCmdFind`, `sysAppLaunchCmdGoTo` and
+/// `sysAppLaunchCmdSaveData`.
 const FIND: u16 = 1;
+const GO_TO: u16 = 2;
 const SAVE_DATA: u16 = 10;
 
 /// `FindParamsType`'s fields, as the SDK's `Find.h` places them.
@@ -61,7 +63,7 @@ impl Engine {
     /// back what was under the results [measured: case:findmemo#cancelled].
     /// A page of results filled, a search with no match, and a match
     /// tapped are not measured.
-    pub(super) fn find_search(&mut self, typed: &[u8]) -> Answer {
+    pub(super) fn find_search(&mut self, typed: &[u8], go_to: u32) -> Answer {
         if typed.is_empty() || typed.len() > MAX_FIND_LENGTH {
             return fault("Find's OK with nothing typed, or more than it keeps: not measured");
         }
@@ -126,13 +128,73 @@ impl Engine {
 
         let index = self.object_index(form, RESULTS_TABLE)?;
         let lines = self.object_bounds(form, index)?;
-        self.dialog_wait(form, Some(lines))?;
+        let chosen = match self.dialog_wait(form, Some(lines))? {
+            Waited::Button(_) => None,
+            Waited::Within((_, y)) => Some(self.match_at(table, params, y)?),
+        };
+        // Find's own loop has taken the window events of its forms; the
+        // results' leaving is left [measured: case:findgoto#event, a
+        // `winExitEvent`, the probe with no form before].
+        self.events_taken_by_dialog();
         self.erase_form(form)?;
         self.delete_form(form)?;
-        if before != 0 {
+        if before == 0 {
+            self.set_active_window(0);
+        } else {
             self.set_active_form(before);
         }
+        if let Some(found) = chosen {
+            self.go_to_match(found, typed.len() as u16, go_to)?;
+        }
         self.free(params, "MemPtrFree")
+    }
+
+    /// The match on the results' line at a height in their window, where
+    /// it is kept in the parameters. A line of no match is not measured.
+    fn match_at(&mut self, table: u32, params: u32, y: i32) -> Result<u32, Stop> {
+        for row in 0..MAX_FINDS {
+            let [_, top, _, tall] = self.row_rectangle(table, row)?;
+            if !(top..top + tall).contains(&y) {
+                continue;
+            }
+            if self.row_usable_selectable(table, row)? != (true, true) {
+                break;
+            }
+            let index = self.item_number(table, row)?;
+            return Ok(params + MATCHES + u32::from(index) * MATCH_SIZE);
+        }
+        fault("a line of Find's results with no match tapped: not measured")
+    }
+
+    /// A match tapped: the program that called Find launched with
+    /// `sysAppLaunchCmdGoTo`, a subcall, the length of what was typed and
+    /// where the match is; and the same written where Find was told
+    /// [measured: case:findgoto#given, case:findgoto#after]. A match of
+    /// another program, and one with nowhere to write it, are not measured.
+    fn go_to_match(&mut self, found: u32, length: u16, go_to: u32) -> Answer {
+        if go_to == 0 {
+            return fault("a match tapped, Find told nowhere to keep it: not measured");
+        }
+        if self.byte(found + 6)? == 0 {
+            return fault("a match of a program but the one that called Find tapped: not measured");
+        }
+        let mut block = length.to_be_bytes().to_vec();
+        block.extend_from_slice(&self.read16(found + 8)?.to_be_bytes());
+        for offset in [10, 14, 16, 18, 20] {
+            let width = if matches!(offset, 10 | 20) { 4 } else { 2 };
+            for at in 0..width {
+                block.push(self.byte(found + offset + at)?);
+            }
+        }
+        self.write(go_to, &block)?;
+        let program = self.read32(found + 2)?;
+        let sp = self.cpu.registers.sp();
+        let at = (sp - block.len() as u32) & !1;
+        self.write(at, &block)?;
+        self.cpu.registers.set_sp(at);
+        let called = self.launch_now(program, GO_TO, at);
+        self.cpu.registers.set_sp(sp);
+        called.map(|_| ())
     }
 
     /// "Matches for", and what was typed in curved quotes two pixels past
@@ -172,13 +234,11 @@ impl Engine {
     }
 
     /// `void Find(GoToParamsPtr goToP)`: Find's dialog, as the silkscreen's
-    /// button opens it [measured: case:findcalls]. A match to go to is not
-    /// measured.
+    /// button opens it, a match tapped written where told [measured:
+    /// case:findcalls, case:findgoto].
     pub(super) fn find_trap(&mut self) -> Answer {
-        if self.arg32(0)? != 0 {
-            return fault("Find with a match to go to: not measured");
-        }
-        self.find()
+        let go_to = self.arg32(0)?;
+        self.find(go_to)
     }
 
     /// `Boolean FindStrInStr(Char const *strToSearch, Char const
@@ -266,6 +326,7 @@ impl Engine {
         self.write16(params + NUM_MATCHES, count + 1)?;
         let table = self.results_table(self.forms.active)?;
         self.set_row_usable(table, line, true, true)?;
+        self.set_item_number(table, line, count)?;
         self.answer_number(0)
     }
 

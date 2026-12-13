@@ -179,6 +179,13 @@ pub(super) struct Forms {
 /// editing string.
 type CategoryItem = (Vec<u8>, Option<u16>);
 
+/// What ended a dialog's wait: a button, by its id, or the pen down in
+/// the rectangle given, the point in the window.
+pub(super) enum Waited {
+    Button(u16),
+    Within((i32, i32)),
+}
+
 impl Engine {
     fn form_arg(&self) -> Result<u32, Stop> {
         let form = self.arg32(0)?;
@@ -1612,7 +1619,7 @@ impl Engine {
     /// `FldSetSelection`, `FrmDoDialog`]; Cancel closes it, the form
     /// under it as it was [measured: case:find#cancelled]; OK searches
     /// (`find_search`). The text kept from a search before is not measured.
-    pub(super) fn find(&mut self) -> Answer {
+    pub(super) fn find(&mut self, go_to: u32) -> Answer {
         self.init_form(Self::FIND_FORM)?;
         let form = self.cpu.registers.a[0];
         let buttons = self.buttons_from_left(form)?;
@@ -1637,7 +1644,7 @@ impl Engine {
             self.set_active_form(before);
         }
         if searched {
-            return self.find_search(&text);
+            return self.find_search(&text, go_to);
         }
         Ok(())
     }
@@ -2690,7 +2697,9 @@ impl Engine {
             self.set_focus(form, focus)?;
             self.shift_if_empty(field)?;
         }
-        let chosen = self.dialog_wait(form, None)?;
+        let Waited::Button(chosen) = self.dialog_wait(form, None)? else {
+            return fault("a dialog waited on with no rectangle, a tap in it");
+        };
         // The dialog erased, the bits behind it put back, before the form
         // before is made active again [measured: case:memofont#launch,
         // its trace: FrmEraseForm, WinRestoreBits, FrmSetActiveForm].
@@ -2702,10 +2711,10 @@ impl Engine {
         Ok(())
     }
 
-    /// A dialog drawn waited on until one of its buttons is tapped, keys
-    /// typed into its field with the focus: the button. A tap in the
-    /// rectangle given is not measured.
-    pub(super) fn dialog_wait(&mut self, form: u32, unmeasured: Option<[i32; 4]>) -> Result<u16, Stop> {
+    /// A dialog drawn waited on until one of its buttons is tapped, or the
+    /// pen comes down in the rectangle given, keys typed into its field
+    /// with the focus.
+    pub(super) fn dialog_wait(&mut self, form: u32, within: Option<[i32; 4]>) -> Result<Waited, Stop> {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
             self.pictures_later()?;
@@ -2730,18 +2739,18 @@ impl Engine {
                 self.enqueue_app_stop()?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);
             }
-            if let Some([l, t, w, h]) = unmeasured
+            if let Some([l, t, w, h]) = within
                 && (l..l + w).contains(&point.0)
                 && (t..t + h).contains(&point.1)
             {
-                return fault("a tap on a match in Find's results: not measured");
+                return Ok(Waited::Within(point));
             }
             if let Some(chosen) = self.dialog_control_at(form, point)? {
                 break (chosen, point);
             }
         };
         self.set_last_point((point.0 as i16, point.1 as i16));
-        Ok(chosen)
+        Ok(Waited::Button(chosen))
     }
 
     /// The button of a dialog under a point in its window, by its id; a

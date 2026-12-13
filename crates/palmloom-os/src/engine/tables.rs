@@ -228,6 +228,24 @@ impl Engine {
         Ok([left, top, width, tall])
     }
 
+    /// Whether a row is usable and selectable.
+    pub(super) fn row_usable_selectable(&self, table: u32, row: u16) -> Result<(bool, bool), Stop> {
+        Ok((
+            self.row_flag(table, row, ROW_USABLE)?,
+            self.row_flag(table, row, ROW_SELECTABLE)?,
+        ))
+    }
+
+    /// An item's number, set and read.
+    pub(super) fn set_item_number(&mut self, table: u32, row: u16, value: u16) -> Answer {
+        let item = self.item_at(table, row, 0)?;
+        self.write16(item + ITEM_INT, value)
+    }
+    pub(super) fn item_number(&self, table: u32, row: u16) -> Result<u16, Stop> {
+        let item = self.item_at(table, row, 0)?;
+        self.read16(item + ITEM_INT)
+    }
+
     /// A row made usable, or not, and selectable, or not.
     pub(super) fn set_row_usable(&mut self, table: u32, row: u16, usable: bool, selectable: bool) -> Answer {
         self.set_row_flag(table, row, ROW_USABLE, usable)?;

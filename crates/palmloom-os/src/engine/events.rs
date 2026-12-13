@@ -400,6 +400,11 @@ impl Engine {
         self.events.stroke = Some((points, ms));
     }
 
+    /// The window events made so far taken by a dialog's own loop.
+    pub(super) fn events_taken_by_dialog(&mut self) {
+        self.events.changes.clear();
+    }
+
     /// The pen put down for a dialog waiting inside a call, at the next tap
     /// a probe asked for later, the time passing to it: where, on the
     /// display. An event already says it is down, so its lifting gives a

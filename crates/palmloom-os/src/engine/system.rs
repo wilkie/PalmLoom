@@ -138,7 +138,7 @@ impl Engine {
                     self.alarms_shown()?;
                     true
                 } else if key == FIND && modifiers & COMMAND != 0 {
-                    self.find()?;
+                    self.find(0)?;
                     true
                 } else if hard < 4 && modifiers & COMMAND != 0 {
                     self.hard_button(hard as u8)?

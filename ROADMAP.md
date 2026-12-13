@@ -503,9 +503,17 @@ word only where one begins, after anything but a letter or a digit as
 `GetCharAttr` classes them; `FindDrawHeader`, `FindSaveMatch` and
 `FindGetLineBounds`. Each program is searched from its first record:
 Memo Pad still finds its record 0 after the probe saved a match of its
-record 3. Not yet: a page of results filled (Find More), a search with
-nothing found, a match tapped (`sysAppLaunchCmdGoTo`), and the word kept
-for the next Find. `addrnote` and
+record 3. `findgoto` taps the probe's own match: the probe, which
+called Find, is launched with `sysAppLaunchCmdGoTo` as a subcall, given
+the word's length and the match as saved; Find writes the same into the
+block it was given; and the events left after are the results'
+`winExitEvent` and the tap's `penUpEvent`, Find's own loop having taken
+the rest. Tapping Memo Pad's match, when the probe has launched Memo Pad
+itself, ends on the device in a Fatal Exception, so a match in a ROM's
+program is not probed that way. Not yet: a match of a program other
+than the one that called Find, a page of results filled (Find More), a
+search with nothing found, and the word kept for the next Find.
+`addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written
 and deleted, and an address deleted, after which the list it goes back
 to is drawn with the row the program selected before drawing it.

@@ -1,0 +1,3 @@
+about = "A match tapped in Find's results: the probe launched with sysAppLaunchCmdGoTo, the block Find fills, the events after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
