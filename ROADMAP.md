@@ -368,7 +368,10 @@ point where it went down. Its record view's Font draws the view again
 on `frmUpdateEvent`, setting the category's label on the form drawn:
 `labeldrawn` measures `FrmSetCategoryLabel` there erasing the old
 label's text and drawing the new, ending at the form's right, any
-label, not only one there.
+label, not only one there. `addrviewpage` pages the ROM's first
+address in its record view with the scroll button, on through its note
+to the next address and back; it agreed from the first. Taps on the
+view's own arrows did nothing on either ROM; why is not found.
 
 `todofont` opens To Do's menu: Phone Lookup's alert, then Font..., the
 bold font and OK. It wanted only a popup trigger erased without the

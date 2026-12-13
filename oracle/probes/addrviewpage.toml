@@ -1,0 +1,3 @@
+about = "The Address Book's record view paged with the scroll button, on to the next address and back"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
