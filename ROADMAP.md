@@ -136,9 +136,19 @@ the reference as it stands: a stroke the host draws over the display, of
 one second or of three, reaches a program only once it is over, as one
 `penDownEvent` near where it began and its `penUpEvent` at once, with no
 `penMoveEvent` between, the last point's y differing between the ROMs
-(112 and 115). A real Palm gives the moves as the pen goes; the
-emulator's digitizer, or the host's way of moving its pen, does not, and
-wants looking into in retroracle before a drag is measured.
+(112 and 115). A real Palm gives the moves as the pen goes. A trace of
+the reference shows why it does not: while the pen is down the program,
+dozing in `EvtGetEvent`, gets no time at all, not even its timeout's nil
+events. The OS samples the pen from the timer's interrupt, about every
+4 to 5 ticks (`PenGetRawPen`, `HwrDelay`, `KeyHandleInterrupt`); samples
+taken while x changes are thrown away, and those queued
+(`EvtEnqueuePenPoint`, which signals the event group) do not wake the
+program, which runs again only when `TimHandleInterrupt` does, once,
+after the pen is lifted. `HwrDelay` itself is right (100 of 100 us take
+a tick). So MAME 0.264's DragonBall, its doze or its interrupts while
+the pen is down, is not a Palm III's here; a fix, in MAME or worked
+around in retroracle's host, changes the reference's timing of every
+tap, and wants every recording made again.
 
 ## Phase 6 -- the first real program
 
