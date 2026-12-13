@@ -13,9 +13,11 @@ const RESULTS_FORM: u16 = 10600;
 const RESULTS_TABLE: u16 = 10603;
 const RESULTS_LABEL: u16 = 10602;
 const CANCEL: u16 = 10605;
+const FIND_MORE: u16 = 10606;
 const STOP: u16 = 10607;
-/// `tSTR` "Matches for ".
+/// `tSTR` "Matches for " and "No matches for ".
 const MATCHES_FOR: u16 = 10608;
+const NO_MATCHES_FOR: u16 = 10609;
 
 /// `sysAppLaunchCmdFind`, `sysAppLaunchCmdGoTo` and
 /// `sysAppLaunchCmdSaveData`.
@@ -31,6 +33,7 @@ const AS_TYPED: u32 = 5;
 const TO_FIND: u32 = 22;
 const NUM_MATCHES: u32 = 40;
 const LINE_NUMBER: u32 = 42;
+const CONTINUATION: u32 = 44;
 const SEARCHED_CALLER: u32 = 45;
 const CALLER_DB: u32 = 46;
 const APP_DB: u32 = 52;
@@ -58,11 +61,11 @@ impl Engine {
     /// [measured: case:findcalls, case:findmemo#results]; the search's
     /// parameters what each is given [measured: case:findcalls#given]:
     /// what was typed, and it in the caseless order's values
-    /// (`StrCaselessCompare`'s). Then "Matches for" what was typed, in
-    /// bold where the label is, and Cancel in Stop's place; Cancel puts
-    /// back what was under the results [measured: case:findmemo#cancelled].
-    /// A page of results filled, a search with no match, and a match
-    /// tapped are not measured.
+    /// (`StrCaselessCompare`'s). Then "Matches for" what was typed, or "No
+    /// matches for" [measured: case:findnothing#results], in bold where
+    /// the label is, and Cancel in Stop's place, Find More beside it when
+    /// a page is full [measured: case:findmore#full]; Cancel puts back what
+    /// was under the results [measured: case:findmemo#cancelled].
     pub(super) fn find_search(&mut self, typed: &[u8], go_to: u32) -> Answer {
         if typed.is_empty() || typed.len() > MAX_FIND_LENGTH {
             return fault("Find's OK with nothing typed, or more than it keeps: not measured");
@@ -80,57 +83,36 @@ impl Engine {
         self.leave_for_dialog()?;
         self.set_active_form(form);
         self.draw_form(form)?;
-
-        let Some(params) = self.new_chunk(super::memory::DYNAMIC, PARAMS_SIZE, None) else {
-            return fault("no room for Find's parameters");
-        };
-        self.write(params, &vec![0; PARAMS_SIZE as usize])?;
-        self.write16(params + ACCESS_MODE, ACCESS)?;
-        self.write(params + AS_TYPED, typed)?;
-        let to_find: Vec<u8> = typed
-            .iter()
-            .map(|&c| crate::collation::CASELESS[usize::from(c)])
-            .collect();
-        self.write(params + TO_FIND, &to_find)?;
-        self.write(params + NEW_SEARCH, &[1])?;
-        self.write32(params + CALLER_DB, caller)?;
-
+        let params = self.find_params(typed, caller)?;
         let others = self
             .search_order()
             .into_iter()
             .filter(|&(id, kind, _)| kind == APPLICATION && id != caller)
             .map(|(id, ..)| id);
-        for (searched, db) in std::iter::once(caller).chain(others).enumerate() {
-            self.write(params + SEARCHED_CALLER, &[u8::from(searched > 0)])?;
-            self.write32(params + APP_DB, db)?;
-            self.write16(params + APP_CARD, 0)?;
-            // Each program searched from its first record: Memo Pad, after
-            // the probe saved a match of its record 3, still finds its
-            // record 0 [measured: case:findcalls#results].
-            self.write16(params + RECORD_NUM, 0)?;
-            self.launch_now(db, FIND, params)?;
-            if self.byte(params + MORE)? != 0 {
-                return fault("Find's results a page full: not measured");
-            }
-        }
-        if self.read16(params + NUM_MATCHES)? == 0 {
-            return fault("Find with nothing found: not measured");
-        }
-
-        // Stop hidden, Cancel shown where it was.
-        let stop = self.object_index(form, STOP)?;
-        self.set_object_usable(form, stop, false)?;
-        let cancel = self.object_index(form, CANCEL)?;
-        self.set_object_usable(form, cancel, true)?;
-        let (_, at) = self.object(form, cancel)?;
-        self.draw_object(form, CONTROL, at)?;
-        self.draw_matches_for(form, typed)?;
+        let programs: Vec<u32> = std::iter::once(caller).chain(others).collect();
 
         let index = self.object_index(form, RESULTS_TABLE)?;
         let lines = self.object_bounds(form, index)?;
-        let chosen = match self.dialog_wait(form, Some(lines))? {
-            Waited::Button(_) => None,
-            Waited::Within((_, y)) => Some(self.match_at(table, params, y)?),
+        let mut from = (0, false);
+        let chosen = loop {
+            let full = self.search_programs(&programs, params, from)?;
+            let found = self.read16(params + NUM_MATCHES)? != 0 || full.is_some();
+            self.results_buttons(form, false, full.is_some())?;
+            if from == (0, false) {
+                let words = if found { MATCHES_FOR } else { NO_MATCHES_FOR };
+                self.draw_matches_for(form, words, typed)?;
+            }
+            match self.dialog_wait(form, Some(lines))? {
+                Waited::Button(FIND_MORE) => {
+                    let Some(at) = full else {
+                        return fault("Find More with no page full");
+                    };
+                    self.next_page(form, table, lines, params)?;
+                    from = (at, true);
+                }
+                Waited::Button(_) => break None,
+                Waited::Within((_, y)) => break Some(self.match_at(table, params, y)?),
+            }
         };
         // Find's own loop has taken the window events of its forms; the
         // results' leaving is left [measured: case:findgoto#event, a
@@ -147,6 +129,81 @@ impl Engine {
             self.go_to_match(found, typed.len() as u16, go_to)?;
         }
         self.free(params, "MemPtrFree")
+    }
+
+    /// The search's parameters, made: what was typed, as typed and in the
+    /// caseless order's values, a new search, read only with secret
+    /// records shown, the program that called Find.
+    fn find_params(&mut self, typed: &[u8], caller: u32) -> Result<u32, Stop> {
+        let Some(params) = self.new_chunk(super::memory::DYNAMIC, PARAMS_SIZE, None) else {
+            return fault("no room for Find's parameters");
+        };
+        self.write(params, &vec![0; PARAMS_SIZE as usize])?;
+        self.write16(params + ACCESS_MODE, ACCESS)?;
+        self.write(params + AS_TYPED, typed)?;
+        let to_find: Vec<u8> = typed
+            .iter()
+            .map(|&c| crate::collation::CASELESS[usize::from(c)])
+            .collect();
+        self.write(params + TO_FIND, &to_find)?;
+        self.write(params + NEW_SEARCH, &[1])?;
+        self.write32(params + CALLER_DB, caller)?;
+        Ok(params)
+    }
+
+    /// The programs searched in turn from the one given, it continuing
+    /// its search or not, until one fills the page: that one, or none.
+    /// Each other program searched from its first record: Memo Pad, after
+    /// the probe saved a match of its record 3, still finds its record 0
+    /// [measured: case:findcalls#results]; the one continuing from the
+    /// record that did not fit, as the program that called Find again
+    /// [measured: case:findmore#more, the probe's search given it]. None
+    /// is searched after a page is full [measured: case:findmore#full].
+    fn search_programs(&mut self, programs: &[u32], params: u32, (from, continuing): (usize, bool)) -> Result<Option<usize>, Stop> {
+        for (index, &db) in programs.iter().enumerate().skip(from) {
+            let continues = continuing && index == from;
+            self.write(params + SEARCHED_CALLER, &[u8::from(index > 0)])?;
+            self.write(params + CONTINUATION, &[u8::from(continues)])?;
+            self.write32(params + APP_DB, db)?;
+            self.write16(params + APP_CARD, 0)?;
+            if !continues {
+                self.write16(params + RECORD_NUM, 0)?;
+            }
+            self.launch_now(db, FIND, params)?;
+            if self.byte(params + MORE)? != 0 {
+                return Ok(Some(index));
+            }
+        }
+        Ok(None)
+    }
+
+    /// The results' buttons: Stop while searching; after, Cancel in its
+    /// place, and Find More when a page is full.
+    fn results_buttons(&mut self, form: u32, searching: bool, more: bool) -> Answer {
+        for (id, usable) in [(STOP, searching), (CANCEL, !searching), (FIND_MORE, !searching && more)] {
+            let index = self.object_index(form, id)?;
+            self.set_object_usable(form, index, usable)?;
+            if usable {
+                let (_, at) = self.object(form, index)?;
+                self.draw_object(form, CONTROL, at)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Find More: the lines erased and made unusable, Stop shown, and the
+    /// page counted afresh, the record that did not fit kept [measured:
+    /// case:findmore#more, the probe's search given no matches, line
+    /// nought and its record 108].
+    fn next_page(&mut self, form: u32, table: u32, lines: [i32; 4], params: u32) -> Answer {
+        self.rectangle_in_draw(lines, 0, Mode::Erase)?;
+        for row in 0..MAX_FINDS {
+            self.set_row_usable(table, row, false, false)?;
+        }
+        self.results_buttons(form, true, false)?;
+        self.write16(params + NUM_MATCHES, 0)?;
+        self.write16(params + LINE_NUMBER, 0)?;
+        self.write(params + MORE, &[0])
     }
 
     /// The match on the results' line at a height in their window, where
@@ -199,9 +256,10 @@ impl Engine {
 
     /// "Matches for", and what was typed in curved quotes two pixels past
     /// those words' width, in bold where the results' label is [measured:
-    /// case:findcalls#results, case:findmemo#results].
-    fn draw_matches_for(&mut self, form: u32, typed: &[u8]) -> Answer {
-        let Some(mut words) = self.any_resource(*b"tSTR", MATCHES_FOR) else {
+    /// case:findcalls#results, case:findmemo#results]; "No matches for"
+    /// the same [measured: case:findnothing#results].
+    fn draw_matches_for(&mut self, form: u32, string: u16, typed: &[u8]) -> Answer {
+        let Some(mut words) = self.any_resource(*b"tSTR", string) else {
             return fault("no tSTR of Find's results");
         };
         if words.last() == Some(&0) {
@@ -279,8 +337,8 @@ impl Engine {
         let params = self.arg32(0)?;
         let title = self.string(self.arg32(4)?)?;
         let line = self.read16(params + LINE_NUMBER)?;
-        if line + 1 >= MAX_FINDS {
-            return fault("FindDrawHeader on the page's last line: not measured");
+        if line + 1 >= MAX_FINDS || self.byte(params + CONTINUATION)? != 0 {
+            return fault("FindDrawHeader on the page's last line, or continuing: not measured");
         }
         let table = self.results_table(self.forms.active)?;
         let [x, y, wide, _] = self.row_rectangle(table, line)?;
@@ -308,8 +366,15 @@ impl Engine {
         let (custom, card, db) = (self.arg32(10)?, self.arg16(14)?, self.arg32(16)?);
         let count = self.read16(params + NUM_MATCHES)?;
         let line = self.read16(params + LINE_NUMBER)?;
-        if count >= MAX_FINDS || line >= MAX_FINDS {
-            return fault("FindSaveMatch with the page full: not measured");
+        // The page full: more to find, the record kept to go on from, the
+        // match neither kept nor counted [measured: case:findmore#saved].
+        if line >= MAX_FINDS {
+            self.write(params + MORE, &[1])?;
+            self.write16(params + RECORD_NUM, record)?;
+            return self.answer_number(1);
+        }
+        if count >= MAX_FINDS {
+            return fault("FindSaveMatch with every match kept: not measured");
         }
         let at = params + MATCHES + u32::from(count) * MATCH_SIZE;
         self.write16(at, self.read16(params + APP_CARD)?)?;

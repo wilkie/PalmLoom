@@ -1,0 +1,3 @@
+about = "Find with nothing found: No matches for, each heading, Cancel"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

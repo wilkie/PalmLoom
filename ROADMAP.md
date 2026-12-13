@@ -510,9 +510,16 @@ block it was given; and the events left after are the results'
 `winExitEvent` and the tap's `penUpEvent`, Find's own loop having taken
 the rest. Tapping Memo Pad's match, when the probe has launched Memo Pad
 itself, ends on the device in a Fatal Exception, so a match in a ROM's
-program is not probed that way. Not yet: a match of a program other
-than the one that called Find, a page of results filled (Find More), a
-search with nothing found, and the word kept for the next Find.
+program is not probed that way. `findnothing` finds nothing: "No
+matches for" the word, every program's heading, and Cancel.
+`findmore` fills a page: on the line after the last, `FindSaveMatch`
+answers true, sets `more` and keeps the record to go on from, without
+counting the match; no other program is searched; Find More shows
+beside Cancel. Find More erases the lines and launches the same program
+again, continuing, given the record kept, no matches and line nought,
+as the program that called Find. Not yet: a match of a program other
+than the one that called Find, a heading drawn on a continued page or
+on the page's last line, and the word kept for the next Find.
 `addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written
 and deleted, and an address deleted, after which the list it goes back

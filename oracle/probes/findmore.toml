@@ -1,0 +1,3 @@
+about = "Find's results a page full: FindSaveMatch answering so, Find More, the search continued"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
