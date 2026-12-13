@@ -1,6 +1,6 @@
 {
   "case": "addrshow",
-  "caseHash": "sha256:cf582687d35cc019e50c687440fc7432d4aa05f9d470e394362aa76ce154aac3",
+  "caseHash": "sha256:c4b9bec79703577629682b9f92d3b87953d40a8754a58856f096c1d978fc7f78",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -46,7 +46,7 @@
         {
           "args": "edit",
           "function": "picture",
-          "result": "4000",
+          "result": "4300",
           "section": "launch"
         },
         {
@@ -243,14 +243,8 @@
         },
         {
           "args": "record 1",
-          "function": "hash",
-          "result": "-266344984",
-          "section": "launch"
-        },
-        {
-          "args": "record 1",
           "function": "bytes",
-          "result": "001432100000001900536D697468003535350037373700",
+          "result": "1432100000001900536D697468003535350037373700",
           "section": "launch"
         },
         {

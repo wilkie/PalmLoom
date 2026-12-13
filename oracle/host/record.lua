@@ -32,6 +32,9 @@
 --                      screen, as "12,14.5"
 --   PALMLOOM_TRACE     for looking: a file to write every system call to,
 --                      by its trap number, between the probe's records
+--   PALMLOOM_INSTRUCTIONS for looking: "FILE FROM TO", every instruction
+--                      the processor runs from FROM to TO emulated seconds,
+--                      written to FILE by MAME's debugger (mame.sh)
 --
 -- A probe may ask for the pen: a record "pen <TAB> tap X Y <TAB> MS" has it
 -- put down at X,Y of the screen as the record is written, and lifted MS
@@ -390,6 +393,38 @@ local function picture(name, rows)
   end
   return table.concat(lines)
 end
+-- MAME 0.264's DragonBall raises the processor's interrupt for a source
+-- pending though masked when another of its level is not masked
+-- (mc68328_base_device::update_ipr_state tests the level's mask, not the
+-- source's). The OS reads the pen over the SPI master with its interrupt
+-- enabled and masked, polling SPIMIRQ: as the exchange ends, level 4 is
+-- taken over and over, its handler finding nothing, the poll going on an
+-- instruction at a time; while the pen is down a program waiting is never
+-- run. A Palm III takes no such interrupt. So as SPIMIRQ is read set, the
+-- reading is given it, and it is cleared at once, which lowers the line.
+local SPIMCONT = 0xFFF802
+local clearing = false
+keep.spim = mem:install_read_tap(SPIMCONT, SPIMCONT + 1, "SPIMCONT", function(offset, data, mask)
+  if not clearing and data & 0x0080 ~= 0 then
+    clearing = true
+    mem:write_u16(SPIMCONT, data & ~0x0180)
+    clearing = false
+  end
+  return data
+end)
+
+-- Every instruction the processor runs between two emulated times, for
+-- looking: PALMLOOM_INSTRUCTIONS, "FILE FROM TO", with MAME run with its
+-- debugger (mame.sh), which stops at the start until told to go.
+local instructions = nil
+do
+  local file, from, to = (os.getenv("PALMLOOM_INSTRUCTIONS") or ""):match("^(%S+) ([%d.]+) ([%d.]+)$")
+  if file then
+    instructions = { file = file, from = tonumber(from), to = tonumber(to), on = false }
+    machine.debugger:command("go")
+  end
+end
+
 -- For looking, every system call: TRAP #15's vector read, the selector
 -- the word after the instruction, whose address the exception has stacked.
 local trace = os.getenv("PALMLOOM_TRACE")
@@ -460,6 +495,17 @@ end)
 
 keep.frame = emu.register_frame_done(function()
   local now = machine.time:as_double()
+  if instructions then
+    if not instructions.on and now >= instructions.from and now < instructions.to then
+      machine.debugger:command("trace " .. instructions.file .. ",:maincpu,noloop")
+      instructions.on = true
+      log("instructions: traced from %.3fs", now)
+    elseif instructions.on and now >= instructions.to then
+      machine.debugger:command("trace off,:maincpu")
+      instructions.on = false
+      log("instructions: no longer, at %.3fs", now)
+    end
+  end
   if #pending > 0 and #line == 0 then
     out:write(table.concat(pending))
     out:flush()

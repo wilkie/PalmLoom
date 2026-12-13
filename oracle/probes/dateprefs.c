@@ -130,7 +130,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     ask(150, 50, 8500);
     pictureLater("end down", 10000);
     ask(9, 74, 10500);
-    pictureLater("alarm", 12250);
+    pictureLater("alarm", 12450);
     ask(115, 90, 13000);
     pictureLater("sound", 14500);
     ask(110, 108, 15000);

@@ -32,8 +32,16 @@ PALMLOOM_STIMULUS=$stimulus
 PALMLOOM_OUTPUT=$output
 PALMLOOM_NAME=$(basename "$stimulus" .prc)
 export PALMLOOM_STIMULUS PALMLOOM_OUTPUT PALMLOOM_NAME PALMLOOM_LAUNCH
+# For looking: PALMLOOM_INSTRUCTIONS, "FILE FROM TO", has every instruction
+# the processor runs from FROM to TO emulated seconds written to FILE, by
+# MAME's debugger, run with no window of its own (record.lua).
+debug=
+if [ -n "${PALMLOOM_INSTRUCTIONS:-}" ]; then
+    debug="-debug -debugger none"
+fi
 cd "$run"
-exec mame "$driver" -bios "$bios" -ramsize "$ramsize" -rompath roms \
+# shellcheck disable=SC2086
+exec mame "$driver" -bios "$bios" -ramsize "$ramsize" -rompath roms $debug \
     -video none -sound none -nothrottle -skip_gameinfo \
     -noreadconfig -nonvram_save \
     -cfg_directory cfg -nvram_directory nvram -snapshot_directory snap \

@@ -67,7 +67,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     ask(15, 152, 3600);
     pictureLater("back", 4400);
     ask(120, 110, 4800);
-    pictureLater("phone", 5650);
+    pictureLater("phone", 5900);
     ask(90, 146, 6000);
     pictureLater("cancelled", 6800);
     ask(146, 175, 7200);

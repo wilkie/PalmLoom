@@ -1,6 +1,6 @@
 {
   "case": "memoundo2",
-  "caseHash": "sha256:dd73a7dc1dee86fe066ba2bd6e7804ec8e02649029d63720234c611ac7ada611",
+  "caseHash": "sha256:d854cd568c9cd8781cb0a5928f853e4a872032d09df384d61e3ee4dfc31de80d",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -118,7 +118,7 @@
         {
           "args": "pasted",
           "function": "picture",
-          "result": "12000",
+          "result": "12250",
           "section": "launch"
         },
         {

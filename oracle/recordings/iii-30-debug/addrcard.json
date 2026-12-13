@@ -1,6 +1,6 @@
 {
   "case": "addrcard",
-  "caseHash": "sha256:d04cf3843fdb689eb298e6b0a0cfafbce484188de14ccff1ab734bc7950cb0e7",
+  "caseHash": "sha256:9010ed01890e33344b48789f192fb7de87d538b36b3e109461d8903dcce987ad",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -201,14 +201,8 @@
         },
         {
           "args": "record 1",
-          "function": "hash",
-          "result": "983722485",
-          "section": "launch"
-        },
-        {
-          "args": "record 1",
           "function": "bytes",
-          "result": "000432100000000100536D69746800",
+          "result": "0432100000000100536D69746800",
           "section": "launch"
         },
         {

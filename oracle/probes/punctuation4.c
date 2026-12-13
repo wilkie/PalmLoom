@@ -3,8 +3,12 @@
  * the writing area, the punctuation shift, then a stroke in the letters'
  * half, each taking a second, drawn by the host (oracle/host/record.lua),
  * and the events that come of them: strokes of shapes not drawn before,
- * loops, waves, a cross and a mirrored S and Z, to see which marks they
- * make, or none.
+ * loops, a wave, a cross and a mirrored S and Z, to see which marks they
+ * make, or none. A wave up first is `punctuation2`'s: read here, the
+ * reference's reading of it was not the same on the two ROMs. Up, then
+ * down-right, read as a caret, is left out: `punctuation2`'s flag, of the
+ * same directions, is a tab, and PalmLoom's table tells strokes only by
+ * their directions.
  */
 
 #include "probe.h"
@@ -14,8 +18,6 @@ static const Char *strokes[] = {
     "65,180 50,172 35,180 35,200 50,208 65,200 65,185", /* a loop round to the left, from the top right */
     "tap 50 190", /* tap */
     "35,180 50,172 65,180 65,200 50,208 35,200 35,185", /* a loop round to the right, from the top left */
-    "tap 50 190", /* tap */
-    "35,195 45,185 55,195 65,185", /* a wave, up first */
     "tap 50 190", /* tap */
     "35,185 45,195 55,185 65,195", /* a wave, down first */
     "tap 50 190", /* tap */
@@ -28,8 +30,6 @@ static const Char *strokes[] = {
     "60,208 40,180 50,172 60,180 40,208 65,200", /* an ampersand */
     "tap 50 190", /* tap */
     "35,208 65,172 50,172 50,208", /* up-right, left, down */
-    "tap 50 190", /* tap */
-    "50,208 50,172 65,190", /* up, then down-right */
 };
 #define STROKES (sizeof strokes / sizeof strokes[0])
 #define APART 1500

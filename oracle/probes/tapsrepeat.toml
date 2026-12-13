@@ -1,0 +1,3 @@
+about = "A repeating button held: its repeats, their times, and the pen lifted between"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

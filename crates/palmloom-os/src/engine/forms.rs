@@ -116,6 +116,26 @@ const KEY_DOWN_EVENT: u16 = 4;
 const CTL_ENTER: u16 = 7;
 const CTL_EXIT: u16 = 8;
 const CTL_SELECT: u16 = 9;
+const CTL_REPEAT: u16 = 10;
+/// A repeating button's first repeat is queued this many ticks ahead; each
+/// is followed this many after its time, while the pen is down [measured:
+/// case:tapsrepeat].
+const REPEAT_FIRST: u32 = 22;
+const REPEAT_NEXT: u32 = 9;
+/// The pen asked held is found down ten ticks after it is put down and up
+/// five after it is lifted: held five ticks less [measured:
+/// case:tapsrepeat, its holds of 1,020, 2,460 and 300 ms; case:dategoto#year,
+/// of 600].
+pub(super) const PEN_SHORT: u32 = 5;
+
+/// How many repeats a repeating button gives, the pen held on it so many
+/// ticks: the first at once, the next `REPEAT_FIRST` and `REPEAT_NEXT`
+/// after it, then every `REPEAT_NEXT`, while the pen is down.
+pub(super) fn repeats(held: u32) -> u32 {
+    let held = held.saturating_sub(PEN_SHORT);
+    let first = REPEAT_FIRST + REPEAT_NEXT;
+    1 + if held > first { (held - first - 1) / REPEAT_NEXT + 1 } else { 0 }
+}
 const LST_ENTER: u16 = 11;
 const LST_SELECT: u16 = 12;
 const LST_EXIT: u16 = 13;
@@ -966,8 +986,11 @@ impl Engine {
             }
             PEN_DOWN_EVENT => self.pen_down_on(form, event),
             CTL_ENTER => self.control_entered(form, event),
+            CTL_REPEAT => self.control_repeated(event),
             CTL_SELECT => self.control_selected(form, event),
             LST_ENTER => self.list_entered(event),
+            super::scroll::SCL_ENTER => self.scroll_bar_entered(event),
+            super::scroll::SCL_REPEAT => self.scroll_bar_repeated(event),
             TBL_ENTER => self.table_entered(form, event),
             super::fields::FLD_ENTER => {
                 let field = self.read32(event + 10)?;
@@ -1048,6 +1071,15 @@ impl Engine {
                     self.enqueue_made_of(event, LST_ENTER, true, &data)?;
                     return Ok(true);
                 }
+                // A scroll bar showing [measured: case:scrollpen].
+                SCROLL_BAR if self.scroll_bar_shown(at)?
+                    && Self::contains(self.rect_at(at)?, point) =>
+                {
+                    let mut data = self.read16(at + 8)?.to_be_bytes().to_vec();
+                    data.extend_from_slice(&at.to_be_bytes());
+                    self.enqueue_made_of(event, super::scroll::SCL_ENTER, true, &data)?;
+                    return Ok(true);
+                }
                 // The table's item under the pen, after its id and
                 // pointer [measured: case:tables].
                 TABLE => {
@@ -1083,8 +1115,18 @@ impl Engine {
     fn control_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         let control = self.read32(event + 10)?;
         let style = self.byte(control + CONTROL_STYLE)?;
+        // A repeating button: a repeat queued at once, timed ahead
+        // [measured: case:tapsrepeat#repeat].
         if style == REPEATING_BUTTON {
-            return Ok(false);
+            self.read_pen_requests();
+            if !self.pen_down_now() {
+                return fault("CtlHandleEvent: a repeating button the pen has left: not measured");
+            }
+            let mut data = self.read16(control)?.to_be_bytes().to_vec();
+            data.extend_from_slice(&control.to_be_bytes());
+            data.extend_from_slice(&(self.events.ticks + REPEAT_FIRST).to_be_bytes());
+            self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
+            return Ok(true);
         }
         let point = self.lifted()?;
         let id = self.read16(control)?;
@@ -1127,6 +1169,26 @@ impl Engine {
         let on = self.control_attr(control)? & ON != 0;
         data.extend_from_slice(&[u8::from(on), 0]);
         self.enqueue_made_of(event, CTL_SELECT, false, &data)?;
+        Ok(true)
+    }
+
+    /// A repeating button's repeat: the pen waited on to its time and
+    /// nine ticks after, and another repeat queued, timed then; the pen
+    /// lifted meanwhile, nothing, and not handled [measured:
+    /// case:tapsrepeat#repeat, #long, #short].
+    fn control_repeated(&mut self, event: u32) -> Result<bool, Stop> {
+        let control = self.read32(event + 10)?;
+        let due = self.read32(event + 14)? + REPEAT_NEXT;
+        self.read_pen_requests();
+        if self.pen_up_by(due + PEN_SHORT) {
+            self.track_pen();
+            return Ok(false);
+        }
+        self.events.ticks = self.events.ticks.max(due);
+        let mut data = self.read16(control)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&control.to_be_bytes());
+        data.extend_from_slice(&self.events.ticks.to_be_bytes());
+        self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
         Ok(true)
     }
 

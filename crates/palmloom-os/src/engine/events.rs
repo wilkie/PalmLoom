@@ -70,6 +70,9 @@ pub(super) struct Events {
     /// the tick it is lifted at; whether an event has said it is down, and
     /// where it went down; how much of what the probe has written is read.
     touch: Option<(i16, i16, u32)>,
+    /// Every time the pen has been put down, the tick it went down and
+    /// the tick it was lifted, for the emulator's battery.
+    pub(super) presses: Vec<(u32, u32)>,
     said_down: bool,
     /// Whether the window under the pen has been made active for it.
     entered_for_pen: bool,
@@ -155,6 +158,7 @@ impl Default for Events {
             exited: 0,
             changes: VecDeque::new(),
             touch: None,
+            presses: Vec::new(),
             said_down: false,
             entered_for_pen: false,
             start: (0, 0),
@@ -379,6 +383,7 @@ impl Engine {
         }
         if let Some((x, y, ms)) = found {
             self.events.touch = Some((x, y, self.events.ticks + ms / 10));
+            self.events.presses.push((self.events.ticks, self.events.ticks + ms / 10));
             self.events.pen = (x, y, true);
         }
     }
@@ -393,6 +398,7 @@ impl Engine {
         let (x, y) = points[0];
         let y = digitized(i32::from(y)) as i16;
         self.events.ticks = self.events.ticks.max(at) + ms / 10;
+        self.events.presses.push((self.events.ticks - ms / 10, self.events.ticks));
         self.events.touch = Some((x, y, u32::MAX));
         self.events.pen = (x, y, true);
         self.events.said_down = false;
@@ -424,6 +430,7 @@ impl Engine {
         };
         self.events.ticks = self.events.ticks.max(at);
         self.events.touch = Some((x, y, self.events.ticks + ticks));
+                self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
         self.events.pen = (x, y, true);
         self.events.said_down = true;
         self.events.entered_for_pen = false;
@@ -444,10 +451,22 @@ impl Engine {
         self.events.last = point;
     }
 
-    fn pen_down_now(&self) -> bool {
+    pub(super) fn pen_down_now(&self) -> bool {
         self.events
             .touch
             .is_some_and(|(_, _, until)| self.events.ticks < until)
+    }
+
+    /// How many ticks from now the pen is held.
+    pub(super) fn held_ticks(&self) -> u32 {
+        self.events
+            .touch
+            .map_or(0, |(_, _, until)| until.saturating_sub(self.events.ticks))
+    }
+
+    /// Whether the pen is lifted by this tick.
+    pub(super) fn pen_up_by(&self, tick: u32) -> bool {
+        self.events.touch.is_none_or(|(_, _, until)| until <= tick)
     }
 
     /// The pen followed until it is lifted, and its lifting taken by a
@@ -768,6 +787,7 @@ impl Engine {
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.events.ticks = self.events.ticks.max(at);
                 self.events.touch = Some((x, y, self.events.ticks + ticks));
+                self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;
@@ -840,6 +860,7 @@ impl Engine {
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.events.ticks = self.events.ticks.max(at);
                 self.events.touch = Some((x, y, self.events.ticks + ticks));
+                self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;

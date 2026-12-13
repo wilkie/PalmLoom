@@ -106,25 +106,25 @@
         {
           "args": "next",
           "function": "drawn",
-          "result": "0A324C77 4171 0 0 159 159",
+          "result": "BC18B134 4067 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "day",
           "function": "drawn",
-          "result": "C84B9259 3126 0 0 159 159",
+          "result": "3224CF26 3125 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "week",
           "function": "drawn",
-          "result": "6B61B2E6 3093 0 0 159 159",
+          "result": "18D81883 3097 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "nextweek",
           "function": "drawn",
-          "result": "6B61B2E6 3093 0 0 159 159",
+          "result": "7807CD8F 3057 0 0 159 159",
           "section": "launch"
         },
         {

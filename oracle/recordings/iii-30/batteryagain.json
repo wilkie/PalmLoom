@@ -1,6 +1,6 @@
 {
   "case": "batteryagain",
-  "caseHash": "sha256:c75cdf96b58cc003c0cf60b8c35ddb7470fb49d1e39b76f75a5e42ddff901804",
+  "caseHash": "sha256:3b0abb00daca82094a97f620d8ec56bd75cd7a61e1b6f9fb0644b2bb7d0df267",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -8,22 +8,22 @@
       "storage": "full",
       "value": [
         {
-          "args": "1100",
+          "args": "300",
           "function": "volts",
           "result": "224"
         },
         {
-          "args": "1100",
+          "args": "300",
           "function": "percent",
           "result": "19"
         },
         {
-          "args": "1160",
+          "args": "700",
           "function": "volts",
           "result": "327"
         },
         {
-          "args": "1160",
+          "args": "700",
           "function": "percent",
           "result": "100"
         },

@@ -11,7 +11,9 @@
  *
  * Each section is a target: `button`, `checkbox`, `push button`,
  * `selector`, `repeat`, `list`, `title`, `label`, `nothing`, and `held`, the
- * button held a second.
+ * button held a second. The repeating button is held 1,020 milliseconds,
+ * its lifting between two repeats, where the ticks the pen takes to be
+ * found down do not change how many come (`tapsrepeat`).
  */
 
 #define ALLOW_ACCESS_TO_INTERNALS_OF_WINDOWS
@@ -200,7 +202,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     tap("push button", 40, 66, 200);
     tap("push button again", 40, 66, 200);
     tap("selector", 80, 26, 200);
-    tap("repeat", 76, 46, 1000);
+    tap("repeat", 76, 46, 1020);
     tap("list", 110, 93, 200);
     tap("title", 10, 6, 200);
     tap("label", 15, 104, 200);

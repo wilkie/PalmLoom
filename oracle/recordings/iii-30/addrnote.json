@@ -1,6 +1,6 @@
 {
   "case": "addrnote",
-  "caseHash": "sha256:e10b8c5b46d0aba57a87b4533aab0764a0d4f558729dd67a236b78f006033c4a",
+  "caseHash": "sha256:b220dd8b0b98870812d1697ced4a3cc8c2815e3b45dfe1441f3392b2605c3909",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -219,14 +219,8 @@
         },
         {
           "args": "record 1",
-          "function": "hash",
-          "result": "983722485",
-          "section": "launch"
-        },
-        {
-          "args": "record 1",
           "function": "bytes",
-          "result": "000432100000000100536D69746800",
+          "result": "0432100000000100536D69746800",
           "section": "launch"
         },
         {

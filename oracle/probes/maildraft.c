@@ -110,7 +110,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     probe("key", "type Hi after 4500", "0");
     ask(100, 57, 5500);
     probe("key", "type See you after 6000", "0");
-    pictureLater("typed", 7230);
+    pictureLater("typed", 6930);
     ask(20, 23, 8000);
     pictureLater("tolabel", 9000);
     ask(78, 152, 9500);

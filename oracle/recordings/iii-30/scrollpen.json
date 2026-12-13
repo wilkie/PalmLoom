@@ -1,0 +1,934 @@
+{
+  "case": "scrollpen",
+  "caseHash": "sha256:4607673aa9e30c7f2d691f3f3a911b3fa896b1443fc7f9205ba20078038a97d6",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1900",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1900",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "C1208AC8 241 153 20 159 136",
+          "section": "open"
+        },
+        {
+          "args": "tap 156 134",
+          "function": "pen",
+          "result": "200",
+          "section": "down"
+        },
+        {
+          "args": "down 0",
+          "function": "event",
+          "result": "1 1 156 133 170",
+          "section": "down"
+        },
+        {
+          "args": "down 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down"
+        },
+        {
+          "args": "down 1",
+          "function": "event",
+          "result": "32 1 156 133 1901 its object",
+          "section": "down"
+        },
+        {
+          "args": "down 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down"
+        },
+        {
+          "args": "down 2",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 5 6",
+          "section": "down"
+        },
+        {
+          "args": "down 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down"
+        },
+        {
+          "args": "down 3",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 6 7",
+          "section": "down"
+        },
+        {
+          "args": "down 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down"
+        },
+        {
+          "args": "down 4",
+          "function": "event",
+          "result": "33 0 156 133 1901 its object 7 7",
+          "section": "down"
+        },
+        {
+          "args": "down 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "down"
+        },
+        {
+          "args": "down 5",
+          "function": "event",
+          "result": "2 0 156 133 156 133 156 133",
+          "section": "down"
+        },
+        {
+          "args": "down 5",
+          "function": "dispatched",
+          "result": "0",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "events",
+          "result": "6",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "drawn",
+          "result": "57676F46 242 153 20 159 136",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "bar",
+          "result": "7 0 20 10",
+          "section": "down"
+        },
+        {
+          "args": "tap 156 22",
+          "function": "pen",
+          "result": "200",
+          "section": "up"
+        },
+        {
+          "args": "up 0",
+          "function": "event",
+          "result": "1 1 156 22 170",
+          "section": "up"
+        },
+        {
+          "args": "up 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "up"
+        },
+        {
+          "args": "up 1",
+          "function": "event",
+          "result": "32 1 156 22 1901 its object",
+          "section": "up"
+        },
+        {
+          "args": "up 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "up"
+        },
+        {
+          "args": "up 2",
+          "function": "event",
+          "result": "34 1 156 22 1901 its object 7 6",
+          "section": "up"
+        },
+        {
+          "args": "up 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "up"
+        },
+        {
+          "args": "up 3",
+          "function": "event",
+          "result": "34 1 156 22 1901 its object 6 5",
+          "section": "up"
+        },
+        {
+          "args": "up 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "up"
+        },
+        {
+          "args": "up 4",
+          "function": "event",
+          "result": "33 0 156 22 1901 its object 5 5",
+          "section": "up"
+        },
+        {
+          "args": "up 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "up"
+        },
+        {
+          "args": "up 5",
+          "function": "event",
+          "result": "2 0 156 22 156 22 156 22",
+          "section": "up"
+        },
+        {
+          "args": "up 5",
+          "function": "dispatched",
+          "result": "0",
+          "section": "up"
+        },
+        {
+          "args": "up",
+          "function": "events",
+          "result": "6",
+          "section": "up"
+        },
+        {
+          "args": "up",
+          "function": "drawn",
+          "result": "C1208AC8 241 153 20 159 136",
+          "section": "up"
+        },
+        {
+          "args": "up",
+          "function": "bar",
+          "result": "5 0 20 10",
+          "section": "up"
+        },
+        {
+          "args": "tap 156 134",
+          "function": "pen",
+          "result": "1020",
+          "section": "down held"
+        },
+        {
+          "args": "down held 0",
+          "function": "event",
+          "result": "1 1 156 133 170",
+          "section": "down held"
+        },
+        {
+          "args": "down held 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 1",
+          "function": "event",
+          "result": "32 1 156 133 1901 its object",
+          "section": "down held"
+        },
+        {
+          "args": "down held 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 2",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 5 6",
+          "section": "down held"
+        },
+        {
+          "args": "down held 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 3",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 6 7",
+          "section": "down held"
+        },
+        {
+          "args": "down held 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 4",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 7 8",
+          "section": "down held"
+        },
+        {
+          "args": "down held 4",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 5",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 8 9",
+          "section": "down held"
+        },
+        {
+          "args": "down held 5",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 6",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 9 10",
+          "section": "down held"
+        },
+        {
+          "args": "down held 6",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 7",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 10 11",
+          "section": "down held"
+        },
+        {
+          "args": "down held 7",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 8",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 11 12",
+          "section": "down held"
+        },
+        {
+          "args": "down held 8",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 9",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 12 13",
+          "section": "down held"
+        },
+        {
+          "args": "down held 9",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 10",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 13 14",
+          "section": "down held"
+        },
+        {
+          "args": "down held 10",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 11",
+          "function": "event",
+          "result": "34 1 156 133 1901 its object 14 15",
+          "section": "down held"
+        },
+        {
+          "args": "down held 11",
+          "function": "dispatched",
+          "result": "1",
+          "section": "down held"
+        },
+        {
+          "args": "down held 12",
+          "function": "event",
+          "result": "33 0 156 133 1901 its object 15 15",
+          "section": "down held"
+        },
+        {
+          "args": "down held 12",
+          "function": "dispatched",
+          "result": "0",
+          "section": "down held"
+        },
+        {
+          "args": "down held 13",
+          "function": "event",
+          "result": "2 0 156 133 156 133 156 133",
+          "section": "down held"
+        },
+        {
+          "args": "down held 13",
+          "function": "dispatched",
+          "result": "0",
+          "section": "down held"
+        },
+        {
+          "args": "down held",
+          "function": "events",
+          "result": "14",
+          "section": "down held"
+        },
+        {
+          "args": "down held",
+          "function": "drawn",
+          "result": "BAAF8B92 241 153 20 159 136",
+          "section": "down held"
+        },
+        {
+          "args": "down held",
+          "function": "bar",
+          "result": "15 0 20 10",
+          "section": "down held"
+        },
+        {
+          "args": "tap 156 40",
+          "function": "pen",
+          "result": "200",
+          "section": "page up"
+        },
+        {
+          "args": "page up 0",
+          "function": "event",
+          "result": "1 1 156 40 170",
+          "section": "page up"
+        },
+        {
+          "args": "page up 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up"
+        },
+        {
+          "args": "page up 1",
+          "function": "event",
+          "result": "32 1 156 40 1901 its object",
+          "section": "page up"
+        },
+        {
+          "args": "page up 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up"
+        },
+        {
+          "args": "page up 2",
+          "function": "event",
+          "result": "34 1 156 40 1901 its object 15 5",
+          "section": "page up"
+        },
+        {
+          "args": "page up 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up"
+        },
+        {
+          "args": "page up 3",
+          "function": "event",
+          "result": "34 1 156 40 1901 its object 5 0",
+          "section": "page up"
+        },
+        {
+          "args": "page up 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up"
+        },
+        {
+          "args": "page up 4",
+          "function": "event",
+          "result": "33 0 156 40 1901 its object 0 0",
+          "section": "page up"
+        },
+        {
+          "args": "page up 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "page up"
+        },
+        {
+          "args": "page up 5",
+          "function": "event",
+          "result": "2 0 156 40 156 40 156 40",
+          "section": "page up"
+        },
+        {
+          "args": "page up 5",
+          "function": "dispatched",
+          "result": "0",
+          "section": "page up"
+        },
+        {
+          "args": "page up",
+          "function": "events",
+          "result": "6",
+          "section": "page up"
+        },
+        {
+          "args": "page up",
+          "function": "drawn",
+          "result": "D22DF4DD 243 153 20 159 136",
+          "section": "page up"
+        },
+        {
+          "args": "page up",
+          "function": "bar",
+          "result": "0 0 20 10",
+          "section": "page up"
+        },
+        {
+          "args": "tap 156 110",
+          "function": "pen",
+          "result": "200",
+          "section": "page down"
+        },
+        {
+          "args": "page down 0",
+          "function": "event",
+          "result": "1 1 156 110 170",
+          "section": "page down"
+        },
+        {
+          "args": "page down 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page down"
+        },
+        {
+          "args": "page down 1",
+          "function": "event",
+          "result": "32 1 156 110 1901 its object",
+          "section": "page down"
+        },
+        {
+          "args": "page down 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page down"
+        },
+        {
+          "args": "page down 2",
+          "function": "event",
+          "result": "34 1 156 110 1901 its object 0 10",
+          "section": "page down"
+        },
+        {
+          "args": "page down 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page down"
+        },
+        {
+          "args": "page down 3",
+          "function": "event",
+          "result": "34 1 156 110 1901 its object 10 20",
+          "section": "page down"
+        },
+        {
+          "args": "page down 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page down"
+        },
+        {
+          "args": "page down 4",
+          "function": "event",
+          "result": "33 0 156 110 1901 its object 20 20",
+          "section": "page down"
+        },
+        {
+          "args": "page down 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "page down"
+        },
+        {
+          "args": "page down 5",
+          "function": "event",
+          "result": "2 0 156 110 156 110 156 110",
+          "section": "page down"
+        },
+        {
+          "args": "page down 5",
+          "function": "dispatched",
+          "result": "0",
+          "section": "page down"
+        },
+        {
+          "args": "page down",
+          "function": "events",
+          "result": "6",
+          "section": "page down"
+        },
+        {
+          "args": "page down",
+          "function": "drawn",
+          "result": "FC993E1D 243 153 20 159 136",
+          "section": "page down"
+        },
+        {
+          "args": "page down",
+          "function": "bar",
+          "result": "20 0 20 10",
+          "section": "page down"
+        },
+        {
+          "args": "tap 156 40",
+          "function": "pen",
+          "result": "1020",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 0",
+          "function": "event",
+          "result": "1 1 156 40 170",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 1",
+          "function": "event",
+          "result": "32 1 156 40 1901 its object",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 2",
+          "function": "event",
+          "result": "34 1 156 40 1901 its object 20 10",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 3",
+          "function": "event",
+          "result": "34 1 156 40 1901 its object 10 0",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 4",
+          "function": "event",
+          "result": "33 0 156 40 1901 its object 0 0",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 4",
+          "function": "dispatched",
+          "result": "0",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 5",
+          "function": "event",
+          "result": "2 0 156 40 156 40 156 40",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held 5",
+          "function": "dispatched",
+          "result": "0",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held",
+          "function": "events",
+          "result": "6",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held",
+          "function": "drawn",
+          "result": "D22DF4DD 243 153 20 159 136",
+          "section": "page up held"
+        },
+        {
+          "args": "page up held",
+          "function": "bar",
+          "result": "0 0 20 10",
+          "section": "page up held"
+        },
+        {
+          "args": "tap 156 22",
+          "function": "pen",
+          "result": "200",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 0",
+          "function": "event",
+          "result": "1 1 156 22 170",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 1",
+          "function": "event",
+          "result": "32 1 156 22 1901 its object",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 2",
+          "function": "event",
+          "result": "33 0 156 22 1901 its object 0 0",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 3",
+          "function": "event",
+          "result": "2 0 156 22 156 22 156 22",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top",
+          "function": "events",
+          "result": "4",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top",
+          "function": "drawn",
+          "result": "D22DF4DD 243 153 20 159 136",
+          "section": "up at the top"
+        },
+        {
+          "args": "up at the top",
+          "function": "bar",
+          "result": "0 0 20 10",
+          "section": "up at the top"
+        },
+        {
+          "args": "tap 156 30",
+          "function": "pen",
+          "result": "200",
+          "section": "car"
+        },
+        {
+          "args": "car 0",
+          "function": "event",
+          "result": "1 1 156 29 170",
+          "section": "car"
+        },
+        {
+          "args": "car 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car"
+        },
+        {
+          "args": "car 1",
+          "function": "event",
+          "result": "32 1 156 29 1901 its object",
+          "section": "car"
+        },
+        {
+          "args": "car 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car"
+        },
+        {
+          "args": "car 2",
+          "function": "event",
+          "result": "33 0 156 29 1901 its object 0 0",
+          "section": "car"
+        },
+        {
+          "args": "car 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car"
+        },
+        {
+          "args": "car 3",
+          "function": "event",
+          "result": "2 0 156 29 156 29 156 29",
+          "section": "car"
+        },
+        {
+          "args": "car 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car"
+        },
+        {
+          "args": "car",
+          "function": "events",
+          "result": "4",
+          "section": "car"
+        },
+        {
+          "args": "car",
+          "function": "drawn",
+          "result": "D22DF4DD 243 153 20 159 136",
+          "section": "car"
+        },
+        {
+          "args": "car",
+          "function": "bar",
+          "result": "0 0 20 10",
+          "section": "car"
+        },
+        {
+          "args": "tap 140 22",
+          "function": "pen",
+          "result": "200",
+          "section": "beside"
+        },
+        {
+          "args": "beside 0",
+          "function": "event",
+          "result": "1 1 140 22 170",
+          "section": "beside"
+        },
+        {
+          "args": "beside 0",
+          "function": "dispatched",
+          "result": "0",
+          "section": "beside"
+        },
+        {
+          "args": "beside 1",
+          "function": "event",
+          "result": "2 0 140 22 140 22 140 22",
+          "section": "beside"
+        },
+        {
+          "args": "beside 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "events",
+          "result": "2",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "drawn",
+          "result": "D22DF4DD 243 153 20 159 136",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "bar",
+          "result": "0 0 20 10",
+          "section": "beside"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

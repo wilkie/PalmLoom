@@ -1,0 +1,706 @@
+{
+  "case": "tapsrepeat",
+  "caseHash": "sha256:7eb8d9404cfcc70bf20ce2ce802b822fc0f4ef8f01f692dfd78e6a9d37e55c54",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1200",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1200",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "A373EF4C 1732 0 0 159 113",
+          "section": "open"
+        },
+        {
+          "args": "tap 76 46",
+          "function": "pen",
+          "result": "1020",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 0",
+          "function": "event",
+          "result": "1 1 76 45 170",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 1",
+          "function": "event",
+          "result": "7 1 76 45 170 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 2",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 22",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 3",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 31",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 4",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 40",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 4",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 5",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 49",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 5",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 6",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 58",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 6",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 7",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 67",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 7",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 8",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 76",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 8",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 9",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 85",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 9",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 10",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 94",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 10",
+          "function": "dispatched",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 11",
+          "function": "event",
+          "result": "2 0 76 45 76 45 76 45",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 11",
+          "function": "dispatched",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "events",
+          "result": "12",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "drawn",
+          "result": "A373EF4C 1732 0 0 159 113",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "checkbox",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "group",
+          "result": "255",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat",
+          "function": "list",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "tap 76 46",
+          "function": "pen",
+          "result": "2460",
+          "section": "long"
+        },
+        {
+          "args": "long 0",
+          "function": "event",
+          "result": "1 1 76 45 170",
+          "section": "long"
+        },
+        {
+          "args": "long 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 1",
+          "function": "event",
+          "result": "7 1 76 45 170 1206 its object",
+          "section": "long"
+        },
+        {
+          "args": "long 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 2",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 22",
+          "section": "long"
+        },
+        {
+          "args": "long 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 3",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 31",
+          "section": "long"
+        },
+        {
+          "args": "long 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 4",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 40",
+          "section": "long"
+        },
+        {
+          "args": "long 4",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 5",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 49",
+          "section": "long"
+        },
+        {
+          "args": "long 5",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 6",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 58",
+          "section": "long"
+        },
+        {
+          "args": "long 6",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 7",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 67",
+          "section": "long"
+        },
+        {
+          "args": "long 7",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 8",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 76",
+          "section": "long"
+        },
+        {
+          "args": "long 8",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 9",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 85",
+          "section": "long"
+        },
+        {
+          "args": "long 9",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 10",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 94",
+          "section": "long"
+        },
+        {
+          "args": "long 10",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 11",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 103",
+          "section": "long"
+        },
+        {
+          "args": "long 11",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 12",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 112",
+          "section": "long"
+        },
+        {
+          "args": "long 12",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 13",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 121",
+          "section": "long"
+        },
+        {
+          "args": "long 13",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 14",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 130",
+          "section": "long"
+        },
+        {
+          "args": "long 14",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 15",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 139",
+          "section": "long"
+        },
+        {
+          "args": "long 15",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 16",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 148",
+          "section": "long"
+        },
+        {
+          "args": "long 16",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 17",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 157",
+          "section": "long"
+        },
+        {
+          "args": "long 17",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 18",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 166",
+          "section": "long"
+        },
+        {
+          "args": "long 18",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 19",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 175",
+          "section": "long"
+        },
+        {
+          "args": "long 19",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 20",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 184",
+          "section": "long"
+        },
+        {
+          "args": "long 20",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 21",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 193",
+          "section": "long"
+        },
+        {
+          "args": "long 21",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 22",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 202",
+          "section": "long"
+        },
+        {
+          "args": "long 22",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 23",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 211",
+          "section": "long"
+        },
+        {
+          "args": "long 23",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 24",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 220",
+          "section": "long"
+        },
+        {
+          "args": "long 24",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 25",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 229",
+          "section": "long"
+        },
+        {
+          "args": "long 25",
+          "function": "dispatched",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long 26",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 238",
+          "section": "long"
+        },
+        {
+          "args": "long 26",
+          "function": "dispatched",
+          "result": "0",
+          "section": "long"
+        },
+        {
+          "args": "long 27",
+          "function": "event",
+          "result": "2 0 76 45 76 45 76 45",
+          "section": "long"
+        },
+        {
+          "args": "long 27",
+          "function": "dispatched",
+          "result": "0",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "events",
+          "result": "28",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "drawn",
+          "result": "A373EF4C 1732 0 0 159 113",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "checkbox",
+          "result": "0",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "group",
+          "result": "255",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "list",
+          "result": "0",
+          "section": "long"
+        },
+        {
+          "args": "tap 76 46",
+          "function": "pen",
+          "result": "300",
+          "section": "short"
+        },
+        {
+          "args": "short 0",
+          "function": "event",
+          "result": "1 1 76 45 170",
+          "section": "short"
+        },
+        {
+          "args": "short 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "short"
+        },
+        {
+          "args": "short 1",
+          "function": "event",
+          "result": "7 1 76 45 170 1206 its object",
+          "section": "short"
+        },
+        {
+          "args": "short 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "short"
+        },
+        {
+          "args": "short 2",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object 22",
+          "section": "short"
+        },
+        {
+          "args": "short 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "short"
+        },
+        {
+          "args": "short 3",
+          "function": "event",
+          "result": "2 0 76 45 76 45 76 45",
+          "section": "short"
+        },
+        {
+          "args": "short 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "short"
+        },
+        {
+          "args": "short",
+          "function": "events",
+          "result": "4",
+          "section": "short"
+        },
+        {
+          "args": "short",
+          "function": "drawn",
+          "result": "A373EF4C 1732 0 0 159 113",
+          "section": "short"
+        },
+        {
+          "args": "short",
+          "function": "checkbox",
+          "result": "0",
+          "section": "short"
+        },
+        {
+          "args": "short",
+          "function": "group",
+          "result": "255",
+          "section": "short"
+        },
+        {
+          "args": "short",
+          "function": "list",
+          "result": "0",
+          "section": "short"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

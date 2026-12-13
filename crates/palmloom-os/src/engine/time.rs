@@ -192,13 +192,10 @@ impl Engine {
     /// `UInt16 SysBatteryInfo(Boolean set, UInt16 *warnThresholdP, UInt16
     /// *criticalThresholdP, Int16 *maxTicksP, SysBatteryKind *kindP,
     /// Boolean *pluggedIn, UInt8 *percentP)`, and `SysBatteryInfoV20`
-    /// without the percent: 3.26 volts and full until the emulator's
-    /// battery is first read (`BATTERY_READ`), then 2.24 and 19 percent;
-    /// warning at 2.00, critical at 0.79, alkaline, plugged in [measured:
-    /// case:battery]; from its second read, a thousand ticks on, 3.27 and
-    /// full, as late as was asked [measured: case:batteryagain, to the
-    /// probe's tick 6,000]. Max ticks the
-    /// release ROM's, 5036; the debug ROM's are 5028. Set, not measured.
+    /// without the percent: what the emulator's battery read last
+    /// (`battery_full`); warning at 2.00, critical at 0.79, alkaline,
+    /// plugged in [measured: case:battery]. Max ticks the release ROM's,
+    /// 5036; the debug ROM's are 5028. Set, not measured.
     pub(super) fn sys_battery_info(&mut self, percent: bool) -> Answer {
         if self.byte(self.cpu.registers.sp())? != 0 {
             return fault("SysBatteryInfo set: not measured");
@@ -209,13 +206,10 @@ impl Engine {
                 self.write16(pointer, value)?;
             }
         }
-        let ticks = self.events.ticks;
-        let (volts, full) = if ticks >= BATTERY_READ + BATTERY_AGAIN {
-            (327, 100)
-        } else if ticks >= BATTERY_READ {
-            (224, 19)
-        } else {
-            (326, 100)
+        let (volts, full) = match self.battery_full() {
+            None => (326, 100),
+            Some(false) => (224, 19),
+            Some(true) => (327, 100),
         };
         let mut bytes = vec![(14, 0u8), (18, 1)];
         if percent {
@@ -231,6 +225,47 @@ impl Engine {
         Ok(())
     }
 
+    /// What the emulator's battery read last: nothing yet, 2.24 volts and
+    /// 19 percent, or 3.27 and full. The emulator has no battery: a read
+    /// is answered with what the pen's last reading left, low after the
+    /// pen and full after a read with none since. The first read is at
+    /// `BATTERY_READ`, or five ticks after the pen is first lifted if that
+    /// is sooner, and low; each read after is `BATTERY_AGAIN` after the
+    /// last, or `BATTERY_AFTER_PEN` after the pen is lifted if it was down
+    /// before then; low if the pen was down since the last read, else
+    /// full [measured: case:battery, case:batteryagain, case:batterypen].
+    fn battery_full(&self) -> Option<bool> {
+        let now = self.events.ticks;
+        let presses = &self.events.presses;
+        let mut read = presses
+            .first()
+            .map_or(BATTERY_READ, |&(_, lift)| BATTERY_READ.min(lift + 5));
+        if now < read {
+            return None;
+        }
+        let mut full = false;
+        loop {
+            let mut next = read + BATTERY_AGAIN;
+            let mut touched = false;
+            loop {
+                let later = presses
+                    .iter()
+                    .filter(|&&(down, lift)| down < next && lift > read)
+                    .map(|&(_, lift)| lift + BATTERY_AFTER_PEN)
+                    .max();
+                match later {
+                    Some(later) if later > next => (next, touched) = (later, true),
+                    Some(_) => break touched = true,
+                    None => break,
+                }
+            }
+            if now < next {
+                return Some(full);
+            }
+            (read, full) = (next, !touched);
+        }
+    }
+
     /// `UInt16 SysTicksPerSecond(void)`.
     pub(super) fn sys_ticks_per_second(&mut self) -> Answer {
         self.cpu.registers.d[0] = 100;
@@ -239,15 +274,18 @@ impl Engine {
 }
 
 /// The tick, of the probe's, at which the emulator's battery is first
-/// read, and `SysBatteryInfo` answers what it reads: 130 ticks after the
-/// probe starts on the release ROM, 121 on the debug ROM, the reference's
-/// tick 1,094 on both [measured: case:battery, first recorded].
-const BATTERY_READ: u32 = 125;
+/// read, and `SysBatteryInfo` answers what it reads: 140 ticks after the
+/// probe starts on the release ROM, 132 on the debug ROM [measured:
+/// case:battery, sampled by a tick].
+const BATTERY_READ: u32 = 136;
 
-/// The ticks from the battery's first read to its second, the
-/// reference's tick 2,094 on both ROMs [measured: case:batteryagain,
-/// first recorded].
-const BATTERY_AGAIN: u32 = 1_000;
+/// The ticks from one of the battery's reads to the next, 500 on both
+/// ROMs [measured: case:batteryagain, sampled by a tick].
+const BATTERY_AGAIN: u32 = 500;
+
+/// The ticks from the pen lifted to the battery's next read, 501 on both
+/// ROMs [measured: case:batterypen, sampled by a tick].
+const BATTERY_AFTER_PEN: u32 = 501;
 
 /// The seconds from 1904 to 1998, the year both references' clocks are in
 /// after their cold boot.

@@ -26,6 +26,8 @@ struct Chosen {
     day: i16,
     year: i16,
     shown: (i16, i16),
+    /// How long the pen is held, in ticks, on the tap being taken.
+    held: u32,
 }
 
 impl Engine {
@@ -45,6 +47,7 @@ impl Engine {
             day: self.read16(day_at)? as i16,
             year: self.read16(year_at)? as i16,
             shown: (0, 0),
+            held: 0,
         };
         let mut chosen = Chosen {
             shown: (chosen.year, chosen.month),
@@ -102,6 +105,7 @@ impl Engine {
         let (answer, point) = loop {
             self.pictures_later()?;
             let (x, y) = self.tap_later()?;
+            chosen.held = self.held_ticks();
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
             if super::super::system::on_applications(x, y) {
@@ -188,10 +192,16 @@ impl Engine {
                 (chosen.year, chosen.month, chosen.day) = (year as i16, month as i16, day as i16);
                 Ok(Some(true))
             }
-            // The later year's arrow: its tap comes to nothing, the year
-            // and the days as they were [measured: case:dategoto#year,
-            // the pen held on it 600 ms].
-            LATER => Ok(None),
+            // The later year's arrow, a repeating button: a year later for
+            // each repeat, the year's label and the days drawn again
+            // [measured: case:dategoto#year, the pen held on it 600 ms:
+            // 1998 to 2002].
+            LATER => {
+                chosen.shown.0 += super::repeats(chosen.held) as i16;
+                self.set_year_label(form, chosen.shown.0)?;
+                self.redraw_days(form, chosen)?;
+                Ok(None)
+            }
             EARLIER => fault("SelectDay: the earlier year's arrow: not measured"),
             1..=12 if self.byte(at + CONTROL_GROUP)? == MONTHS => {
                 self.dialog_control_at(form, (x, y))?;
@@ -201,6 +211,27 @@ impl Engine {
             }
             _ => fault(format!("SelectDay: control {id} tapped: not measured")),
         }
+    }
+
+    /// The year's label set to a year and drawn over, as `FrmCopyLabel`
+    /// draws.
+    fn set_year_label(&mut self, form: u32, year: i16) -> Answer {
+        for index in 0..self.object_count(form)? {
+            if let (LABEL, at) = self.object(form, index)?
+                && self.read16(at)? == YEAR
+            {
+                let text = year.to_string();
+                let to = self.read32(at + 10)?;
+                self.write(to, text.as_bytes())?;
+                self.write(to + text.len() as u32, &[0])?;
+                let was = self.draw;
+                self.draw = form;
+                let done = self.draw_object(form, LABEL, at);
+                self.draw = was;
+                return done;
+            }
+        }
+        Ok(())
     }
 
     /// The days erased and drawn again, for another month.

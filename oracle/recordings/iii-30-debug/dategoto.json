@@ -424,13 +424,13 @@
         {
           "args": "year",
           "function": "drawn",
-          "result": "6C240B9A 5445 0 0 159 159",
+          "result": "3BA97BE3 5455 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "chosen",
           "function": "drawn",
-          "result": "2559AD8F 3007 0 0 159 159",
+          "result": "6E8DD082 3013 0 0 159 159",
           "section": "launch"
         },
         {

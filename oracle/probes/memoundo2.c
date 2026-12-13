@@ -152,7 +152,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     ask(1, 24, 9000);
     ask(14, 206, 10000);
     ask(60, 53, 11000);
-    pictureLater("pasted", 12000);
+    pictureLater("pasted", 12250);
     ask(14, 206, 13000);
     ask(60, 20, 14000);
     pictureLater("unpasted", 15000);

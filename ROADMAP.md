@@ -130,32 +130,40 @@ while it waits inside the call; `alerts` replays: each type of alert,
 tapped, after a tap on none or not; `tables` replays: a table's items of
 five styles drawn, one by the program's own routine, called from inside the
 drawing, the table traps' answers, rows drawn again and hidden, and the pen
-on each kind of item. Not yet: dragging, selecting with the pen, repeating
-buttons, time items, the alert's help button. Dragging is out of reach of
-the reference as it stands: a stroke the host draws over the display, of
-one second or of three, reaches a program only once it is over, as one
-`penDownEvent` near where it began and its `penUpEvent` at once, with no
-`penMoveEvent` between, the last point's y differing between the ROMs
-(112 and 115). A real Palm gives the moves as the pen goes. A trace of
-the reference shows why it does not: while the pen is down the program,
-dozing in `EvtGetEvent`, gets no time at all, not even its timeout's nil
-events. The OS samples the pen from the timer's interrupt, about every
-4 to 5 ticks (`PenGetRawPen`, `HwrDelay`, `KeyHandleInterrupt`); samples
-taken while x changes are thrown away, and those queued
-(`EvtEnqueuePenPoint`, which signals the event group) do not wake the
-program, which runs again only when `TimHandleInterrupt` does, once,
-after the pen is lifted. `HwrDelay` itself is right (100 of 100 us take
-a tick). Read further in the ROM: the pen is sampled by the kernel
-timer `PrvSystemTimerProc`, every few ticks, from timer 2's 10 ms tick
-(`HwrIRQ4Handler`), which goes on while the pen is down; it leaves out
-`TimHandleInterrupt` while the pen is down by design, the same on a
-device. `HwrDelay` counts timer 1's compares, a heartbeat of some 16 us
-with no interrupt. MAME 0.264's DragonBall timers differ from the chip
-(their counters do not count; a write to a timer's compare or control
-restarts it), but nothing found ties those to the program not running.
-What is left is the kernel's switch to the program woken from inside
-an interrupt, which wants MAME's debugger or a trace by instruction to
-find, and a fix changes the reference's timing of every tap.
+on each kind of item. `tapsrepeat` holds a repeating button: a
+`ctlRepeatEvent` at once, timed 22 ticks on, then one nine ticks after
+each's time while the pen is down, the pen held five ticks less than
+asked; `scrollpen` taps and holds each part of a scroll bar: its arrows
+move the value one, its track a page, its car nothing, a
+`sclRepeatEvent` of the value before and after each move, one every ten
+ticks while the pen is down and the value moves, then `sclExitEvent`;
+PalmLoom does both. Not yet: dragging, selecting with the pen, time
+items, the alert's help button.
+
+Until now the reference itself could not drag, nor repeat, nor scroll by
+a bar: while the pen was down, a program waiting in `EvtGetEvent` got no
+time at all, and a stroke reached it only once it was over, as one
+`penDownEvent` and its `penUpEvent`. A trace by instruction
+(`PALMLOOM_INSTRUCTIONS`, `host/record.lua`, MAME's debugger) found
+why: the OS reads the pen's ADC over the SPI master, setting its
+interrupt enable and polling its interrupt bit with interrupts on, and
+MAME 0.264's `mc68328_base_device::update_ipr_state` raises a level's
+interrupt when any source of that level is unmasked, not the one that
+changed: the SPI master's, masked, raised level 4 with timer 2's, and
+the handler, finding nothing of its own, returned to it again and again
+for as long as the pen was down. The host now clears the SPI master's
+interrupt bit as the OS reads it (`host/record.lua`), and every probe
+was recorded again. The reference now gives the pen's moves as it goes,
+a repeating button's repeats and a scroll bar's, and it reads its
+battery as MAME has it, from what the pen's ADC left (`batterypen`,
+below). Recorded again, some screens moved: the blinking insertion point
+timed again in the Address Book's edit view (`addrtype`, `addrlabel`,
+`addrshow`), the Date Book's alarm (`dateprefs`), HotSync's log
+(`hotsynclog`), Mail's draft (`maildraft`) and Memo Pad's paste
+(`memoundo2`); the Address Book's record leaves out its first byte,
+whatever was in its memory, as `findtable`'s did; some of Graffiti's
+odd strokes read otherwise, `punctuation4` keeping those the two ROMs
+read alike.
 
 ## Phase 6 -- the first real program
 
@@ -395,7 +403,8 @@ label's text and drawing the new, ending at the form's right, any
 label, not only one there. `addrviewpage` pages the ROM's first
 address in its record view with the scroll button, on through its note
 to the next address and back; it agreed from the first. Taps on the
-view's own arrows did nothing on either ROM; why is not found.
+view's own arrows did nothing on either ROM, before the host's fix of
+the pen (Phase 5).
 `addrviewnote` opens that address's note from the record view's menu,
 pages it with the scroll button, and deletes it with Delete Note...;
 it agreed from the first, its pictures timed for the note's blinking
@@ -845,16 +854,18 @@ them so. Where the reference puts each chunk, and so its largest free
 run once a program makes one, PalmLoom does not model; and with the
 records' database deleted before the resources' one made before it, the
 reference has 4 bytes fewer free until that one goes too (`oracle/gaps.toml`). The Info
-list's scroll bar takes no tap on the reference, its arrows nor its
-track; the scroll button pages it (`launcherscroll`). Paged to the
+list's scroll bar took no tap on the reference, before the host's fix
+of the pen (Phase 5); the scroll button pages it (`launcherscroll`). Paged to the
 probe's own row, which has no version resource, the Launcher reads the
 version from the database's header, its ID locked by
-`MemLocalIDToLockedPtr`: the header, open, its version 1 (`dbheader`). The emulator's
-battery is read a second time a thousand ticks after its first, the
-reference's tick 2,094 on both ROMs, and `SysBatteryInfo` answers 3.27
-volts and full from then on, as late as the probe's tick 6,000
-(`batteryagain`, waiting in `SysTaskDelay`, which PalmLoom now passes);
-the Launcher's gauge, a fifth full before, is full after
+`MemLocalIDToLockedPtr`: the header, open, its version 1 (`dbheader`). The emulator
+has no battery: a read of it is answered with what the pen's ADC left,
+2.24 volts and 19 percent after the pen, 3.27 and full after a read with
+no pen since. It is read first some 136 ticks after the start, or just
+after the pen is first lifted, then 500 ticks after each read, or 501
+after the pen is lifted if it was down before then (`batteryagain`,
+waiting in `SysTaskDelay`, which PalmLoom now passes; `batterypen`); the
+Launcher's gauge, a fifth full before, is full after
 (`launcherbattery`), as PalmLoom's now is. `launcherprefs` goes on through the Launcher's categories, its
 Preferences and its list view, all of which agree with two changes: the
 Applications button is the Launcher's own key while it runs, its next

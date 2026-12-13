@@ -1,0 +1,3 @@
+about = "Scroll bars under the pen: each part tapped and held, the events and the value"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

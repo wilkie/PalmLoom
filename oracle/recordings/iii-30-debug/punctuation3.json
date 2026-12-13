@@ -330,7 +330,7 @@
         {
           "args": "event 34",
           "function": "event",
-          "result": "4 0 41 0 0"
+          "result": "4 0 36 0 0"
         },
         {
           "args": "event 35",
@@ -516,11 +516,6 @@
           "args": "event 71",
           "function": "event",
           "result": "2 1"
-        },
-        {
-          "args": "event 72",
-          "function": "event",
-          "result": "4 0 96 0 0"
         }
       ]
     }

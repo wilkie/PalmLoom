@@ -1,6 +1,6 @@
 {
   "case": "hotsynclog",
-  "caseHash": "sha256:62e251fbb578d6a2f08c9cc089f6788d64460f98194f3a8cf33be17689c823e4",
+  "caseHash": "sha256:39a98b1afe84de9c1f1aadd4e423be47506d6f3e970de75553729ceb71c60f7b",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -56,7 +56,7 @@
         {
           "args": "phone",
           "function": "picture",
-          "result": "5650",
+          "result": "5900",
           "section": "launch"
         },
         {

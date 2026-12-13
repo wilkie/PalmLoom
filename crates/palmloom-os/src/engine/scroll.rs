@@ -12,8 +12,19 @@
 //! than ten rows; as far down the rest of the track as the value is
 //! through the range, rounded down.
 
+use super::forms::PEN_SHORT;
 use super::window::Mode;
-use super::{Answer, Engine};
+use super::{Answer, Engine, Stop};
+
+/// The events of a scroll bar under the pen.
+pub(super) const SCL_ENTER: u16 = 32;
+const SCL_EXIT: u16 = 33;
+pub(super) const SCL_REPEAT: u16 = 34;
+/// The ticks from a repeat to the next, the pen held [measured:
+/// case:scrollpen#down held: ten repeats the pen held 1,020 ms, two held
+/// 200; a scout of their times, 1, 11, ... 91 ticks after the enter event
+/// was taken].
+const SCROLL_REPEAT: u32 = 10;
 
 const ATTR: u32 = 10;
 const VALUE: u32 = 12;
@@ -61,6 +72,104 @@ impl Engine {
             self.write16(self.arg32(4 + index as u32 * 4)?, word)?;
         }
         Ok(())
+    }
+
+    /// Whether a scroll bar shows, drawn with something to scroll.
+    pub(super) fn scroll_bar_shown(&mut self, bar: u32) -> Result<bool, Stop> {
+        Ok(self.read16(bar + ATTR)? & (VISIBLE | SHOWN) == VISIBLE | SHOWN)
+    }
+
+    /// How far the pen at a point of the active window moves a bar's
+    /// value: an arrow one, the track above or below the car a page, the
+    /// car nothing [measured: case:scrollpen]. The arrows are taken to
+    /// reach to the track, which is not measured.
+    fn scroll_step(&mut self, bar: u32, (_, y): (i32, i32)) -> Result<i32, Stop> {
+        let [_, top, _, height] = self.rect_at(bar)?;
+        let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
+            .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
+        let (value, min, max, page) = (value?, min?, max?, page?);
+        let track_top = top + 6;
+        let track = height - 12;
+        let car = (track * page / (max - min + page)).max(LEAST_CAR);
+        let car_top = track_top + (track - car) * (value - min) / (max - min);
+        Ok(if y < track_top {
+            -1
+        } else if y >= track_top + track {
+            1
+        } else if y < car_top {
+            -page
+        } else if y >= car_top + car {
+            page
+        } else {
+            0
+        })
+    }
+
+    /// `sclEnterEvent`: the bar's value moved as the pen says, drawn, and
+    /// a repeat queued, timed now, of the value before and after; nothing
+    /// to move, the pen waited on to be lifted and the exit queued
+    /// [measured: case:scrollpen].
+    pub(super) fn scroll_bar_entered(&mut self, event: u32) -> Result<bool, Stop> {
+        let bar = self.read32(event + 10)?;
+        self.read_pen_requests();
+        let time = self.events.ticks;
+        self.scroll_bar_move(event, bar, time)
+    }
+
+    /// `sclRepeatEvent`: the pen held to ten ticks after the repeat's
+    /// time, the value moved again and another repeat queued, timed then;
+    /// lifted before, the exit queued. Handled either way [measured:
+    /// case:scrollpen; the pen held five ticks less than asked, as a
+    /// repeating button's].
+    pub(super) fn scroll_bar_repeated(&mut self, event: u32) -> Result<bool, Stop> {
+        let bar = self.read32(event + 10)?;
+        let due = self.read32(event + 18)? + SCROLL_REPEAT;
+        self.read_pen_requests();
+        if self.pen_up_by(due + PEN_SHORT) {
+            return self.scroll_bar_exit(event, bar);
+        }
+        self.events.ticks = self.events.ticks.max(due);
+        self.scroll_bar_move(event, bar, due)
+    }
+
+    fn scroll_bar_move(&mut self, event: u32, bar: u32, time: u32) -> Result<bool, Stop> {
+        let point = (
+            i32::from(self.read16(event + 4)? as i16),
+            i32::from(self.read16(event + 6)? as i16),
+        );
+        let step = self.scroll_step(bar, point)?;
+        let value = self.read16(bar + VALUE)? as i16;
+        let [min, max] = [MIN, MAX].map(|field| self.read16(bar + field).map(|word| word as i16));
+        let moved = (i32::from(value) + step).clamp(i32::from(min?), i32::from(max?)) as i16;
+        if moved == value {
+            return self.scroll_bar_exit(event, bar);
+        }
+        self.write16(bar + VALUE, moved as u16)?;
+        let was = self.draw;
+        self.draw = self.forms.active;
+        let drawn = self.draw_scroll_bar(bar);
+        self.draw = was;
+        drawn?;
+        let mut data = self.read16(bar + 8)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&bar.to_be_bytes());
+        data.extend_from_slice(&value.to_be_bytes());
+        data.extend_from_slice(&moved.to_be_bytes());
+        data.extend_from_slice(&time.to_be_bytes());
+        self.enqueue_made_of(event, SCL_REPEAT, true, &data)?;
+        Ok(true)
+    }
+
+    /// The pen waited on to be lifted, and the exit queued, of the value
+    /// as it is, twice.
+    fn scroll_bar_exit(&mut self, event: u32, bar: u32) -> Result<bool, Stop> {
+        self.track_pen();
+        let value = self.read16(bar + VALUE)?;
+        let mut data = self.read16(bar + 8)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&bar.to_be_bytes());
+        data.extend_from_slice(&value.to_be_bytes());
+        data.extend_from_slice(&value.to_be_bytes());
+        self.enqueue_made_of(event, SCL_EXIT, false, &data)?;
+        Ok(true)
     }
 
     /// A scroll bar drawn in the draw window: erased, and then as above.

@@ -66,6 +66,12 @@
           "section": "launch"
         },
         {
+          "args": "modem",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
           "args": "after",
           "function": "drawn",
           "result": "CB7B98A6 0",

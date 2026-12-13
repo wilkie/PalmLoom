@@ -194,7 +194,11 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 39] = [
     (&[SouthEast, SouthWest], Some(b')')),
     (&[NorthEast, SouthEast, SouthWest, South], Some(b'?')),
     (&[South, North, South], Some(b'#')),
-    (&[NorthEast, SouthEast, NorthEast], Some(b'"')),
+    // A wave, up first: nothing [measured: case:punctuation2]; a scout
+    // of `punctuation4` had it a hyphen on the release ROM and nothing on
+    // the debug one, the reference's reading of it hanging on where the
+    // pen's samples fall.
+    (&[NorthEast, SouthEast, NorthEast], None),
     (&[East, SouthWest, East], Some(b'=')),
     (&[South, North], Some(b':')),
     (&[East, West], Some(b'_')),
@@ -227,7 +231,7 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 39] = [
     ),
     (
         &[NorthEast, SouthEast, South, SouthWest, NorthWest, North],
-        Some(b'&'),
+        Some(b'$'),
     ),
     (&[SouthEast, NorthEast, SouthEast], Some(b'-')),
     (&[South, NorthWest, East], Some(b'&')),

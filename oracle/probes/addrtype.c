@@ -78,14 +78,17 @@ static void records(const Char *name)
         size = MemHandleSize(h);
         bytes = MemHandleLock(h);
         number("size", args, (Int32)size);
-        number("hash", args, (Int32)crc32(bytes, (UInt16)size));
+        if (size >= 60)
+            number("hash", args, (Int32)crc32(bytes, (UInt16)size));
         /* The Address Book's own two, the ROM's, are hundreds of bytes,
            and only their size and hash are recorded; the typed one's
            bytes are the probe's. */
         if (size < 60) {
             Char *p = probeResult;
             UInt32 k;
-            for (k = 0; k < size; k++) {
+            /* But the first, the reserved byte of the address's options:
+               whatever was in the Address Book's memory. */
+            for (k = 1; k < size; k++) {
                 *p++ = "0123456789ABCDEF"[bytes[k] >> 4];
                 *p++ = "0123456789ABCDEF"[bytes[k] & 15];
             }
@@ -120,7 +123,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     probeNote("launch");
     ask(108, 152, 2000);
     probe("key", "type Smith after 3000", "0");
-    pictureLater("typed", 4000);
+    pictureLater("typed", 4300);
     ask(14, 175, 5000);
     err = SysAppLaunch(0, address, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);

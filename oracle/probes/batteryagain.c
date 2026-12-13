@@ -1,10 +1,10 @@
 /*
- * SysBatteryInfo read again: the volts and the percent 1,100 ticks after
- * the probe starts, waiting in SysTaskDelay, then 1,160, 3,000 and 6,000.
- * The emulator's battery is read first some 125 ticks after the start
- * (`battery`), and again a thousand ticks after that: 2.24 volts and 19
- * percent between, 3.27 and full after, by every second tick, at the
- * reference's tick 2094 on both ROMs.
+ * SysBatteryInfo read again: the volts and the percent 300 ticks after
+ * the probe starts, waiting in SysTaskDelay, then 700, 3,000 and 6,000.
+ * The emulator's battery is read first some 136 ticks after the start
+ * (`battery`), and again 500 ticks after that: 2.24 volts and 19 percent
+ * between, 3.27 and full after, by every tick, at the reference's ticks
+ * 640 and 630, the pen not put down (`batterypen`).
  */
 
 #include "probe.h"
@@ -33,10 +33,10 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     if (!probeOpen())
         return 0;
     start = TimGetTicks();
-    SysTaskDelay(1100);
-    read("1100");
-    SysTaskDelay(start + 1160 - TimGetTicks());
-    read("1160");
+    SysTaskDelay(300);
+    read("300");
+    SysTaskDelay(start + 700 - TimGetTicks());
+    read("700");
     SysTaskDelay(start + 3000 - TimGetTicks());
     read("3000");
     SysTaskDelay(start + 6000 - TimGetTicks());

@@ -82,14 +82,17 @@ static void records(const Char *name)
         size = MemHandleSize(h);
         bytes = MemHandleLock(h);
         number("size", args, (Int32)size);
-        number("hash", args, (Int32)crc32(bytes, (UInt16)size));
+        if (size >= 60)
+            number("hash", args, (Int32)crc32(bytes, (UInt16)size));
         /* The Address Book's own two, the ROM's, are hundreds of bytes,
            and only their size and hash are recorded; the typed one's
            bytes are the probe's. */
         if (size < 60) {
             Char *p = probeResult;
             UInt32 k;
-            for (k = 0; k < size; k++) {
+            /* But the first, the reserved byte of the address's options:
+               whatever was in the Address Book's memory. */
+            for (k = 1; k < size; k++) {
                 *p++ = "0123456789ABCDEF"[bytes[k] >> 4];
                 *p++ = "0123456789ABCDEF"[bytes[k] & 15];
             }

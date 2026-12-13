@@ -1,10 +1,10 @@
 /*
  * The Launcher, the ROM's, run as a program, as `launcher` runs it, the
- * clock set and the battery read before, left alone: pictured at 9,000
- * and 14,000 emulated milliseconds, either side of the emulator's
- * battery being read the second time (`batteryagain`), its gauge a fifth
- * full, then full; the Calculator's button, which stops it. Screens by
- * hash only.
+ * clock set and the battery read before, left alone: pictured at 2,000,
+ * 4,000 and 9,000 emulated milliseconds, after the emulator's battery is
+ * first read and either side of its second read (`batteryagain`), its
+ * gauge a fifth full, then full; the Calculator's button, which stops
+ * it. Screens by hash only.
  */
 
 #define PICTURE_LATER
@@ -63,8 +63,8 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     TimSetSeconds(0xB0D08D00UL + 36000UL);
     probeNote("launch");
     pictureLater("launch", 2000);
-    pictureLater("first read", 9000);
-    pictureLater("second read", 14000);
+    pictureLater("first read", 4000);
+    pictureLater("second read", 9000);
     ask(146, 175, 15000);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);

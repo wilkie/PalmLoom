@@ -1,6 +1,6 @@
 {
   "case": "launcherbattery",
-  "caseHash": "sha256:8815907a2fdf3ef5f0054e4d1152689af3871912350fa499aaace090fae5cab2",
+  "caseHash": "sha256:ec1f440dd9f9ab99431149882407cfce47fe657ecabe6eb12bc80a3927cc80f7",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -26,13 +26,13 @@
         {
           "args": "first read",
           "function": "picture",
-          "result": "9000",
+          "result": "4000",
           "section": "launch"
         },
         {
           "args": "second read",
           "function": "picture",
-          "result": "14000",
+          "result": "9000",
           "section": "launch"
         },
         {

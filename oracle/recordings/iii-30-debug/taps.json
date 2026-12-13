@@ -1,6 +1,6 @@
 {
   "case": "taps",
-  "caseHash": "sha256:35c4126cc96dd1f97708ac0de1d7e0cfeb6afd2815755ffcbabd706c1ae462b3",
+  "caseHash": "sha256:af2de69bebea2e3274e4a94f897e1197098e2094e13d815d73723194dee440a5",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -466,7 +466,7 @@
         {
           "args": "tap 76 46",
           "function": "pen",
-          "result": "1000",
+          "result": "1020",
           "section": "repeat"
         },
         {
@@ -490,17 +490,125 @@
         {
           "args": "repeat 1",
           "function": "dispatched",
-          "result": "0",
+          "result": "1",
           "section": "repeat"
         },
         {
           "args": "repeat 2",
           "function": "event",
-          "result": "2 0 76 45 76 45 76 45",
+          "result": "10 1 76 45 1206 its object",
           "section": "repeat"
         },
         {
           "args": "repeat 2",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 3",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 3",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 4",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 4",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 5",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 5",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 6",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 6",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 7",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 7",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 8",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 8",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 9",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 9",
+          "function": "dispatched",
+          "result": "1",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 10",
+          "function": "event",
+          "result": "10 1 76 45 1206 its object",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 10",
+          "function": "dispatched",
+          "result": "0",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 11",
+          "function": "event",
+          "result": "2 0 76 45 76 45 76 45",
+          "section": "repeat"
+        },
+        {
+          "args": "repeat 11",
           "function": "dispatched",
           "result": "0",
           "section": "repeat"
@@ -508,7 +616,7 @@
         {
           "args": "repeat",
           "function": "events",
-          "result": "3",
+          "result": "12",
           "section": "repeat"
         },
         {

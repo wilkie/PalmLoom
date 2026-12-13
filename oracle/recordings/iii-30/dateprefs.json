@@ -1,6 +1,6 @@
 {
   "case": "dateprefs",
-  "caseHash": "sha256:822ca1cf57e59969f272b587e22960a673f86078dda3ebd31816534a871c7d72",
+  "caseHash": "sha256:1525a8ce5ff58993e88524c7e6526094dd048c5c98f2f15d5a1211c98019de6c",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -88,7 +88,7 @@
         {
           "args": "alarm",
           "function": "picture",
-          "result": "12250",
+          "result": "12450",
           "section": "launch"
         },
         {
@@ -166,43 +166,43 @@
         {
           "args": "start up",
           "function": "drawn",
-          "result": "92308E91 5192 0 0 159 159",
+          "result": "B899604D 5188 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "end down",
           "function": "drawn",
-          "result": "92308E91 5192 0 0 159 159",
+          "result": "481BA94E 5188 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "alarm",
           "function": "drawn",
-          "result": "C94D38FC 5331 0 0 159 159",
+          "result": "13661F23 5327 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "sound",
           "function": "drawn",
-          "result": "71C5AA9B 6073 0 0 159 159",
+          "result": "ABEE8D44 6069 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "chosen",
           "function": "drawn",
-          "result": "5426D658 5316 0 0 159 159",
+          "result": "8E0DF187 5312 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "ok",
           "function": "drawn",
-          "result": "209370D7 3079 0 0 159 159",
+          "result": "972B7439 2859 0 0 159 159",
           "section": "launch"
         },
         {
           "args": "again",
           "function": "drawn",
-          "result": "5426D658 5316 0 0 159 159",
+          "result": "8E0DF187 5312 0 0 159 159",
           "section": "launch"
         },
         {
