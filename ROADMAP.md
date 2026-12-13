@@ -485,7 +485,9 @@ measures one by one; About takes the database's name where a program has
 no `tAIN`. `todonote` attaches a note to a new to-do and writes it: the
 form's closing lets the table's editing go first, its text compacted, as
 the reference does, or the record keeps the room the typing took.
-`tododelete` deletes a to-do without its backup copy. `addrnote` and
+`tododelete` deletes a to-do without its backup copy, and
+`tododeletenote` its note, from the Record menu's Delete Note...; it
+agreed from the first. `addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written
 and deleted, and an address deleted, after which the list it goes back
 to is drawn with the row the program selected before drawing it.

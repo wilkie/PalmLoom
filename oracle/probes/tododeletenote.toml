@@ -1,0 +1,3 @@
+about = "The To Do List's Delete Note: a to-do's note deleted from the Record menu"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
