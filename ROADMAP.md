@@ -522,10 +522,14 @@ around three Finds: after each search the word is kept there as `psys`
 2, 17 bytes, added the first time and written over after, a change
 counted each time; a dialog cancelled keeps nothing. The probe, with no
 form, is not given it back; `findmemo` opens Find again over Memo
-Pad's list, and the dialog shows the word, chosen. Not yet: a match of
-a program other than the one that called Find, a heading drawn on a
-continued page or on the page's last line, and Find over a form with a
-focus, whose field's selection the device may take.
+Pad's list, and the dialog shows the word, chosen. `findselected` opens
+Find over a memo being edited: with nothing chosen, the word kept;
+with the memo all chosen (Edit, Select All), as much of it as Find
+keeps, "Entering text in". Searching that, the results' label cuts the
+word to fit the window, three full stops after it: "Entering tex...".
+Not yet: a match of a program other than the one that called Find, a
+heading drawn on a continued page or on the page's last line, and Find
+over a form whose focus is not a field's, such as a table's.
 `addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written
 and deleted, and an address deleted, after which the list it goes back

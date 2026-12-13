@@ -55,6 +55,13 @@ const ACCESS: u16 = 0x0011;
 /// case:findsaved#first].
 const SAVED_WORD: (u32, u16) = (u32::from_be_bytes(*b"psys"), 2);
 
+/// The quotes and the ellipsis of the results' label, three full stops
+/// [measured: case:findselected#results2]; the results' width.
+const OPEN_QUOTE: u8 = 0x93;
+const CLOSE_QUOTE: u8 = 0x94;
+const ELLIPSIS: &[u8] = b"...";
+const WINDOW_WIDTH: i32 = 156;
+
 /// `'appl'`.
 const APPLICATION: u32 = u32::from_be_bytes(*b"appl");
 
@@ -277,9 +284,7 @@ impl Engine {
         if words.last() == Some(&0) {
             words.pop();
         }
-        let mut quoted = vec![0x93];
-        quoted.extend_from_slice(typed);
-        quoted.push(0x94);
+        let past: i32 = words.iter().map(|&c| width(1, c)).sum();
         let index = self.object_index(form, RESULTS_LABEL)?;
         let (kind, at) = self.object(form, index)?;
         if kind != LABEL {
@@ -289,27 +294,63 @@ impl Engine {
             i32::from(self.read16(at + 2)? as i16),
             i32::from(self.read16(at + 4)? as i16),
         );
+        // Too wide for the window, the word cut where it and an ellipsis
+        // and the quote fit [measured: case:findselected#results2,
+        // "Entering tex" of "Entering text in"; where between 155 and 160
+        // the edge is, the window's width taken].
+        let from = x + past + 2;
+        let wide = |text: &[u8]| -> i32 { text.iter().map(|&c| width(1, c)).sum() };
+        let room = WINDOW_WIDTH - from - width(1, OPEN_QUOTE) - width(1, CLOSE_QUOTE);
+        let mut quoted = vec![OPEN_QUOTE];
+        if wide(typed) <= room {
+            quoted.extend_from_slice(typed);
+        } else {
+            let mut kept = typed.len();
+            while kept > 0 && wide(&typed[..kept]) + wide(ELLIPSIS) > room {
+                kept -= 1;
+            }
+            quoted.extend_from_slice(&typed[..kept]);
+            quoted.extend_from_slice(ELLIPSIS);
+        }
+        quoted.push(CLOSE_QUOTE);
         self.draw_text(1, &words, (x, y), Ink::Paint)?;
-        let past: i32 = words.iter().map(|&c| width(1, c)).sum();
-        self.draw_text(1, &quoted, (x + past + 2, y), Ink::Paint)
+        self.draw_text(1, &quoted, (from, y), Ink::Paint)
     }
 
-    /// The word last sought, if there is one, given the Find form's field
-    /// where a form with no focus is active, chosen [measured:
-    /// case:findsaved, the probe's own Find with no form given none;
-    /// case:findmemo#again, Memo Pad's list]. A form with a focus, whose
-    /// field's selection the device may take, is not measured.
+    /// What the Find form's field is given, chosen: where the form active
+    /// has a field with the focus and text chosen in it, as much of that
+    /// as Find keeps [measured: case:findselected#find2, "Entering text
+    /// in" of a memo all chosen]; else the word last sought, if there is
+    /// one [measured: case:findmemo#again, Memo Pad's list;
+    /// case:findselected#find1, a memo with the focus and nothing chosen].
+    /// With no form active, nothing [measured: case:findsaved, the probe's
+    /// own Find]. A focus not a field's is not measured.
     pub(super) fn find_word_kept(&mut self, before: u32, field: u32) -> Answer {
         if before == 0 {
             return Ok(());
         }
-        if self.read16(before + super::forms::FOCUS)? != super::forms::NO_ID {
-            return fault("Find over a form with a focus: not measured");
+        let focus = self.read16(before + super::forms::FOCUS)?;
+        let mut word = None;
+        if focus != super::forms::NO_ID {
+            let (kind, focused) = self.object(before, focus)?;
+            if kind != super::forms::FIELD {
+                return fault("Find over a form whose focus is not a field: not measured");
+            }
+            let (first, last) = self.selection(focused)?;
+            if first < last {
+                let text = self.field_text(focused)?;
+                let chosen = text.get(usize::from(first)..usize::from(last)).unwrap_or_default();
+                word = Some(chosen.iter().copied().take(MAX_FIND_LENGTH).collect::<Vec<u8>>());
+            }
         }
-        let Some(kept) = self.app_preference(true, SAVED_WORD.0, SAVED_WORD.1)? else {
+        if word.is_none()
+            && let Some(kept) = self.app_preference(true, SAVED_WORD.0, SAVED_WORD.1)?
+        {
+            word = Some(kept.into_iter().take_while(|&c| c != 0).collect());
+        }
+        let Some(word) = word else {
             return Ok(());
         };
-        let word: Vec<u8> = kept.into_iter().take_while(|&c| c != 0).collect();
         self.set_field_text(field, &word, false)?;
         self.set_field_selection(field, (0, word.len() as u16))
     }

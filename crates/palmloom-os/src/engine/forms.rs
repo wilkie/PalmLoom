@@ -46,7 +46,7 @@ const VISIBLE: u16 = 0x2000;
 const SAVE_BEHIND: u16 = 0x0800;
 
 // The objects' types.
-const FIELD: u8 = 0;
+pub(super) const FIELD: u8 = 0;
 pub(super) const CONTROL: u8 = 1;
 /// The symbol font's arrow a list shows where it has items below.
 const LIST_DOWN_ARROW: u8 = 7;

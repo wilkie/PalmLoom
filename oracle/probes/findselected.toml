@@ -1,0 +1,3 @@
+about = "Find over a memo being edited: the word kept, or what is chosen in the memo; the word cut to fit the results"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
