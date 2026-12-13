@@ -1,6 +1,6 @@
 {
   "case": "findmemo",
-  "caseHash": "sha256:a2001e107343c6235232d43ca12946c03b1f6fd47d46b3fedf8e3ce8a1027258",
+  "caseHash": "sha256:81a8277cd041a1926572498f081042f37b397996ad36ffe6b7d825357d6b548f",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -104,7 +104,31 @@
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 12000",
+          "args": "tap 146 206 after 11500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "again",
+          "function": "picture",
+          "result": "13000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 68 146 after 14000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "closed",
+          "function": "picture",
+          "result": "15000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 16000",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -129,6 +153,18 @@
         },
         {
           "args": "cancelled",
+          "function": "drawn",
+          "result": "D1CC1A99 1484 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "again",
+          "function": "drawn",
+          "result": "F1D5F140 4640 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "closed",
           "function": "drawn",
           "result": "D1CC1A99 1484 0 0 159 159",
           "section": "launch"

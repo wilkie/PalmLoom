@@ -4,8 +4,9 @@
  * Memo Pad is searched first, then the Address Book, the To Do List and
  * Mail; the results pictured: "Matches for", the word in quotes, each
  * program's heading, Memo Pad's "Palm III Basics", and Cancel. Cancel,
- * Memo Pad's list pictured as it was; and Applications, which stops Memo
- * Pad. The dialog's pictures are taken when its insertion point is off on
+ * Memo Pad's list pictured as it was; Find again, the dialog given the
+ * word kept, chosen, pictured; Cancel, pictured; and Applications, which
+ * stops Memo Pad. The dialog's pictures are taken when its insertion point is off on
  * both ROMs. MemoDB after. Screens by hash only.
  */
 
@@ -81,7 +82,11 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("results", 9000);
     ask(25, 147, 9500);
     pictureLater("cancelled", 11000);
-    ask(14, 175, 12000);
+    ask(146, 206, 11500);
+    pictureLater("again", 13000);
+    ask(68, 146, 14000);
+    pictureLater("closed", 15000);
+    ask(14, 175, 16000);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

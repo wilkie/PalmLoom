@@ -50,6 +50,11 @@ const PARAMS_SIZE: u32 = MATCHES + MATCH_SIZE * MAX_FINDS as u32;
 /// [measured: case:findcalls#given].
 const ACCESS: u16 = 0x0011;
 
+/// Where the word last sought is kept: Saved Preferences' `psys` 2, as
+/// long as the longest word kept and its end [measured:
+/// case:findsaved#first].
+const SAVED_WORD: (u32, u16) = (u32::from_be_bytes(*b"psys"), 2);
+
 /// `'appl'`.
 const APPLICATION: u32 = u32::from_be_bytes(*b"appl");
 
@@ -125,6 +130,13 @@ impl Engine {
         } else {
             self.set_active_form(before);
         }
+        // The word kept for the next Find, after the results, where it was
+        // or added; a change counted each time [measured:
+        // case:findsaved#first, case:findsaved#second]. What follows its
+        // end there on the device is whatever was in Find's own buffer.
+        let mut kept = typed.to_vec();
+        kept.resize(MAX_FIND_LENGTH + 1, 0);
+        self.set_app_preference(true, SAVED_WORD.0, SAVED_WORD.1, &kept)?;
         if let Some(found) = chosen {
             self.go_to_match(found, typed.len() as u16, go_to)?;
         }
@@ -280,6 +292,26 @@ impl Engine {
         self.draw_text(1, &words, (x, y), Ink::Paint)?;
         let past: i32 = words.iter().map(|&c| width(1, c)).sum();
         self.draw_text(1, &quoted, (x + past + 2, y), Ink::Paint)
+    }
+
+    /// The word last sought, if there is one, given the Find form's field
+    /// where a form with no focus is active, chosen [measured:
+    /// case:findsaved, the probe's own Find with no form given none;
+    /// case:findmemo#again, Memo Pad's list]. A form with a focus, whose
+    /// field's selection the device may take, is not measured.
+    pub(super) fn find_word_kept(&mut self, before: u32, field: u32) -> Answer {
+        if before == 0 {
+            return Ok(());
+        }
+        if self.read16(before + super::forms::FOCUS)? != super::forms::NO_ID {
+            return fault("Find over a form with a focus: not measured");
+        }
+        let Some(kept) = self.app_preference(true, SAVED_WORD.0, SAVED_WORD.1)? else {
+            return Ok(());
+        };
+        let word: Vec<u8> = kept.into_iter().take_while(|&c| c != 0).collect();
+        self.set_field_text(field, &word, false)?;
+        self.set_field_selection(field, (0, word.len() as u16))
     }
 
     /// The table of the results form, the form active.

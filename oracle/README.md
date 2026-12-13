@@ -335,9 +335,10 @@ In the order that builds an engine:
 | `datedeletenote` | The Date Book's "Lunch"; Menu, Attach Note, "Bo", Done; Menu, Delete Note..., Yes |
 | `find` | Memo Pad; the silkscreen's Find, "Memo" typed, Cancel |
 | `findcalls` | The probe calls Find; "memo" typed, OK; the probe's own search: its parameters, `FindStrInStr`, `FindDrawHeader`, `FindSaveMatch`, `FindGetLineBounds`; the results, Cancel |
-| `findmemo` | Memo Pad; Find, "Memo" typed, OK; the results, Cancel |
+| `findmemo` | Memo Pad; Find, "Memo" typed, OK; the results, Cancel; Find again, Cancel |
 | `findnothing` | The probe calls Find; "zqzq" typed, OK; the probe's heading and no match; the results, Cancel |
 | `findmore` | The probe calls Find; "memo", OK; matches saved until the page is full; the results; Find More, the search continued until full again; Cancel |
+| `findsaved` | Saved Preferences listed; the probe calls Find with "memo", OK, Cancel; listed; "ab", OK, Cancel; listed; "xyz", the dialog cancelled; listed |
 | `findgoto` | The probe calls Find with a block; "memo", OK; its own match saved; the match tapped; its launch, the block, the events after |
 | `labeldrawn` | A form drawn with a label at its right, "Unfiled"; `FrmSetCategoryLabel` of "Business", "QA", and of another label "Elsewhere"; the form drawn again |
 | `addrnote` | The Address Book's Attach Note: a note typed and Done; then Delete Note, and Yes |
@@ -576,8 +577,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `findcalls` | The probe is launched to save its data (10) and then to search (1), each a subcall (flags 16). Its parameters: mode 17, record 0, no matches, line 0, a new search; the word as typed and in `StrCaselessCompare`'s values (C1 A0 C1 C7). `FindStrInStr` finds the word where a word begins, after anything but a letter or a digit, and leaves the position alone otherwise. `FindDrawHeader` counts the line and answers false; `FindSaveMatch` keeps the match and the record, counts the match and not the line; `FindGetLineBounds` gives (3, 42, 150, 11) for line 1. The Find dialog's insertion point is off at 3.8 seconds on both ROMs |
 | `findnothing` | Screens by hash. "No matches for “zqzq”", every program's heading, Cancel |
 | `findmore` | `FindSaveMatch` on line 9 answers true, sets `more` and the record (108), and counts no match; no other program is searched; Cancel and Find More shown. Find More launches the probe again: record 108, no matches, line 0, continuing, not yet searched the caller; nine lines this time, the tenth full |
+| `findsaved` | After a search Saved Preferences holds `psys` 2, 17 bytes, the word and its end first; the next search writes over it in place; each counts a change (3, 4, 5); a cancelled dialog changes nothing. The bytes after the word's end are leftovers and are not recorded |
 | `findgoto` | The probe is launched with `sysAppLaunchCmdGoTo` (2), a subcall (flags 16), its block the word's length (4), the card, the database, the record (3), position (5), field (2) and custom value (0x1234) as saved; Find's block filled the same. The events after: `winExitEvent`, then `penUpEvent` |
-| `findmemo` | Screens by hash. Memo Pad's results: "Matches for “Memo”", Memos with "Palm III Basics", then Addresses, To Do Items and Mail Messages, and Cancel; Cancel puts back Memo Pad's list |
+| `findmemo` | Screens by hash. Memo Pad's results: "Matches for “Memo”", Memos with "Palm III Basics", then Addresses, To Do Items and Mail Messages, and Cancel; Cancel puts back Memo Pad's list. Find again: "Memo" in the field, chosen, and no shift arrow |
 | `labeldrawn` | Screens by hash. The old text's place erased and the new drawn, the label moved to end at the form's right: 131, 126, 148; "Elsewhere", at 40 before, at 120. Drawing the form again changes nothing |
 | `addrnote` | Screens by hash; the ROM's own records by size and hash. The note view's empty field given the focus sets Graffiti's shift, already up, and its indicator draws it. As it stops, the Address Book saves the last name unchanged and calls `FldFreeMemory` on a text it set at the start of a chunk it fills: freed (`MemHandleFree`) |
 | `addrdelete` | Screens by hash; the ROM's own records by size and hash. `TblSelectItem` before the list's form is drawn: the table drawn with the item inverted |

@@ -34,7 +34,7 @@ pub(super) const FORM_ID: u32 = 0x28;
 const ATTR: u32 = 0x2A;
 const BITS_BEHIND: u32 = 0x2E;
 const HANDLER: u32 = 0x32;
-const FOCUS: u32 = 0x36;
+pub(super) const FOCUS: u32 = 0x36;
 const DEFAULT_BUTTON: u32 = 0x38;
 const HELP: u32 = 0x3A;
 const OBJECT_COUNT: u32 = 0x3E;
@@ -122,7 +122,7 @@ const LST_EXIT: u16 = 13;
 const POP_SELECT: u16 = 14;
 
 /// What an id is where an object has none.
-const NO_ID: u16 = 0xFFFF;
+pub(super) const NO_ID: u16 = 0xFFFF;
 
 /// A trap waiting on a program's own code it called.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -1633,11 +1633,12 @@ impl Engine {
             return fault("the Find form with no field");
         };
         let before = self.forms.active;
+        let (_, field) = self.object(form, field_index)?;
+        self.find_word_kept(before, field)?;
         self.write16(form + FOCUS, field_index)?;
         self.do_dialog(form)?;
         self.set_upper_shift(false)?;
         let searched = self.cpu.registers.d[0] == u32::from(ok);
-        let (_, field) = self.object(form, field_index)?;
         let text = self.field_text(field)?;
         self.delete_form(form)?;
         if before != 0 {

@@ -1,0 +1,3 @@
+about = "The word Find keeps for the next: Saved Preferences psys 2, written after each search"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
