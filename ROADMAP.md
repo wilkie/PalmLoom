@@ -534,8 +534,10 @@ All. The Address Book saves its data with `FrmSaveAllForms`, calling
 its list's handler from inside Find's launch, which ours now finishes
 there. The new address's first byte, the reserved byte of its options,
 is whatever was in the program's memory, and the probe leaves it out.
-Not yet: a match of a program other than the one that called Find, a
-heading drawn on a continued page or on the page's last line, and Find
+`findcont` draws a heading on a page's last line, drawn as any and
+answering not full, and one on a continued page: the title and
+" (cont.)", "Probe (cont.)". Not yet: a match of a program other than
+the one that called Find, a heading past the page's last line, and Find
 over a form whose focus is neither a field's nor a table's.
 `addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written

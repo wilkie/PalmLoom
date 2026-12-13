@@ -1,0 +1,529 @@
+{
+  "case": "findcont",
+  "caseHash": "sha256:fb075c5645c94cafc5b08119fe99afa4e77252dee17cb53b668639d2ee083c49",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "type memo after 2000",
+          "function": "key",
+          "result": "0"
+        },
+        {
+          "args": "tap 25 146 after 4000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "full",
+          "function": "picture",
+          "result": "7000"
+        },
+        {
+          "args": "tap 70 147 after 7500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "more",
+          "function": "picture",
+          "result": "10500"
+        },
+        {
+          "args": "tap 25 147 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "after cancel",
+          "function": "picture",
+          "result": "12000"
+        },
+        {
+          "args": "other",
+          "function": "launched",
+          "result": "10"
+        },
+        {
+          "args": "find",
+          "function": "launched",
+          "result": "16"
+        },
+        {
+          "args": "given",
+          "function": "params",
+          "result": "17 0 0 0 0 0 0 1"
+        },
+        {
+          "args": "given",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "given",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "Probe",
+          "function": "header",
+          "result": "0"
+        },
+        {
+          "args": "header",
+          "function": "params",
+          "result": "17 0 0 0 1 0 0 1"
+        },
+        {
+          "args": "header",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "header",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 100 0 1 1 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 101 0 2 2 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 102 0 3 3 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 103 0 4 4 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 104 0 5 5 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 105 0 6 6 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 106 0 7 7 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "Last",
+          "function": "header",
+          "result": "0"
+        },
+        {
+          "args": "last",
+          "function": "params",
+          "result": "17 106 0 7 9 0 0 1"
+        },
+        {
+          "args": "last",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "last",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 107 1 7 9 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "full",
+          "function": "drawn",
+          "result": "7273E059 4551 0 0 159 159"
+        },
+        {
+          "args": "find",
+          "function": "launched",
+          "result": "16"
+        },
+        {
+          "args": "given",
+          "function": "params",
+          "result": "17 107 0 0 0 1 0 1"
+        },
+        {
+          "args": "given",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "given",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "Probe",
+          "function": "header",
+          "result": "0"
+        },
+        {
+          "args": "header",
+          "function": "params",
+          "result": "17 107 0 0 1 1 0 1"
+        },
+        {
+          "args": "header",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "header",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 100 0 1 1 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 101 0 2 2 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 102 0 3 3 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 103 0 4 4 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 104 0 5 5 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 105 0 6 6 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 106 0 7 7 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 107 0 8 8 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 108 1 8 9 1 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "more",
+          "function": "drawn",
+          "result": "31B80612 4479 0 0 159 159"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

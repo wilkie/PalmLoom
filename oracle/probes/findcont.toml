@@ -1,0 +1,3 @@
+about = "Find's headings on a page's last line and on a continued page"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

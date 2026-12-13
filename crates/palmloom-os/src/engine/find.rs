@@ -18,6 +18,8 @@ const STOP: u16 = 10607;
 /// `tSTR` "Matches for " and "No matches for ".
 const MATCHES_FOR: u16 = 10608;
 const NO_MATCHES_FOR: u16 = 10609;
+/// `tSTR` " (cont.)".
+const CONTINUED: u16 = 10610;
 
 /// `sysAppLaunchCmdFind`, `sysAppLaunchCmdGoTo` and
 /// `sysAppLaunchCmdSaveData`.
@@ -414,14 +416,26 @@ impl Engine {
     /// case:findcalls#results, the probe's own, Addresses', Memos' and the
     /// others']. Its place fitted to them: the text at the table's left
     /// and half its width less three and the text's; the lines five below
-    /// the row's top, to three before the text and from three after it. A
-    /// title on the page's last line is not measured.
+    /// the row's top, to three before the text and from three after it;
+    /// on the page's last line as on any [measured: case:findcont#full].
+    /// One past it is not measured.
     pub(super) fn find_draw_header(&mut self) -> Answer {
         let params = self.arg32(0)?;
-        let title = self.string(self.arg32(4)?)?;
+        let mut title = self.string(self.arg32(4)?)?;
         let line = self.read16(params + LINE_NUMBER)?;
-        if line + 1 >= MAX_FINDS || self.byte(params + CONTINUATION)? != 0 {
-            return fault("FindDrawHeader on the page's last line, or continuing: not measured");
+        if line >= MAX_FINDS {
+            return fault("FindDrawHeader past the page's last line: not measured");
+        }
+        // Continuing, " (cont.)" after the title [measured:
+        // case:findcont#more].
+        if self.byte(params + CONTINUATION)? != 0 {
+            let Some(mut more) = self.any_resource(*b"tSTR", CONTINUED) else {
+                return fault("no tSTR of Find's continued headings");
+            };
+            if more.last() == Some(&0) {
+                more.pop();
+            }
+            title.extend_from_slice(&more);
         }
         let table = self.results_table(self.forms.active)?;
         let [x, y, wide, _] = self.row_rectangle(table, line)?;

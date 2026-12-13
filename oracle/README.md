@@ -341,6 +341,7 @@ In the order that builds an engine:
 | `findsaved` | Saved Preferences listed; the probe calls Find with "memo", OK, Cancel; listed; "ab", OK, Cancel; listed; "xyz", the dialog cancelled; listed |
 | `findselected` | Memo Pad; a search to keep "Memo"; the first memo opened, Find, Cancel; Edit, Select All, Find, OK, the results, Cancel |
 | `findtable` | The Address Book; a search to keep "Memo"; New, "Smith", Find, Cancel; Edit, Select All, Find, Cancel |
+| `findcont` | The probe calls Find; "memo", OK; its heading, matches, a heading on the last line, a match that fills the page; the results; Find More, its heading again, matches until full; Cancel |
 | `findgoto` | The probe calls Find with a block; "memo", OK; its own match saved; the match tapped; its launch, the block, the events after |
 | `labeldrawn` | A form drawn with a label at its right, "Unfiled"; `FrmSetCategoryLabel` of "Business", "QA", and of another label "Elsewhere"; the form drawn again |
 | `addrnote` | The Address Book's Attach Note: a note typed and Done; then Delete Note, and Yes |
@@ -582,6 +583,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `findsaved` | After a search Saved Preferences holds `psys` 2, 17 bytes, the word and its end first; the next search writes over it in place; each counts a change (3, 4, 5); a cancelled dialog changes nothing. The bytes after the word's end are leftovers and are not recorded |
 | `findselected` | Screens by hash. Over a memo with the focus and nothing chosen, the dialog is given the word kept; with the memo all chosen, its first 16 characters, chosen. The results' label cuts the word with three full stops to fit the window: "Matches for “Entering tex...”". The word kept after: "Entering text in" |
 | `findtable` | Screens by hash. Over the edit view's table with nothing chosen, the dialog is given the word kept; with "Smith" chosen, "Smith". The new address's bytes but its first, the reserved byte of its options |
+| `findcont` | A heading on line 8, the last, is drawn and answers false, the line counted to 9; the save after it fills the page. Continuing, the probe's heading reads "Probe (cont.)" |
 | `findgoto` | The probe is launched with `sysAppLaunchCmdGoTo` (2), a subcall (flags 16), its block the word's length (4), the card, the database, the record (3), position (5), field (2) and custom value (0x1234) as saved; Find's block filled the same. The events after: `winExitEvent`, then `penUpEvent` |
 | `findmemo` | Screens by hash. Memo Pad's results: "Matches for “Memo”", Memos with "Palm III Basics", then Addresses, To Do Items and Mail Messages, and Cancel; Cancel puts back Memo Pad's list. Find again: "Memo" in the field, chosen, and no shift arrow |
 | `labeldrawn` | Screens by hash. The old text's place erased and the new drawn, the label moved to end at the form's right: 131, 126, 148; "Elsewhere", at 40 before, at 120. Drawing the form again changes nothing |
