@@ -1660,6 +1660,23 @@ impl Engine {
                 header.kind.0 == kind.to_be_bytes() && header.creator.0 == creator.to_be_bytes()
             })?;
         }
+        let all = self.search_order();
+        let found =
+            all.iter().enumerate().skip(from).find(|(_, (_, k, c))| {
+                (kind == 0 || *k == kind) && (creator == 0 || *c == creator)
+            });
+        let Some((index, &(id, _, _))) = found else {
+            return self.dm_error(ERR_CANT_FIND);
+        };
+        self.write32(state, index as u32 + 1)?;
+        self.out16(card, 0)?;
+        self.out32(id_at, id)?;
+        self.dm_error(0)
+    }
+
+    /// Every database, as `DmGetNextDatabaseByTypeCreator` goes through
+    /// them: each one's ID, type and creator.
+    pub(super) fn search_order(&self) -> Vec<(u32, u32, u32)> {
         let made = self
             .dm
             .databases
@@ -1681,18 +1698,7 @@ impl Engine {
             u32::from_be_bytes(self.own.0.kind.0),
             u32::from_be_bytes(self.own.0.creator.0),
         );
-        let all: Vec<_> = std::iter::once(own).chain(made).chain(rom).collect();
-        let found =
-            all.iter().enumerate().skip(from).find(|(_, (_, k, c))| {
-                (kind == 0 || *k == kind) && (creator == 0 || *c == creator)
-            });
-        let Some((index, &(id, _, _))) = found else {
-            return self.dm_error(ERR_CANT_FIND);
-        };
-        self.write32(state, index as u32 + 1)?;
-        self.out16(card, 0)?;
-        self.out32(id_at, id)?;
-        self.dm_error(0)
+        std::iter::once(own).chain(made).chain(rom).collect()
     }
 
     /// `Err DmSetDatabaseInfo(UInt16 cardNo, LocalID dbID, const Char

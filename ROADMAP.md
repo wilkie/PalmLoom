@@ -491,12 +491,21 @@ agreed from the first, and so did `datedeletenote`, the Date Book's.
 
 `find` taps the silkscreen's Find in Memo Pad: the System's Find form,
 10500, as a dialog, its field focused, a word typed, and Cancel, the
-list under it as it was. Not yet: OK's search. The device's trace
-shows it keeps the word in the preferences, launches the program
-running to save its data, opens the results form, 10600, and launches
-each program with `sysAppLaunchCmdFind`, which draws its own header and
-lines with `FindDrawHeader`, `FindStrInStr`, `FindSaveMatch` and
-`FindGetLineBounds`. `addrnote` and
+list under it as it was. `findmemo` taps OK instead: the program
+running is launched to save its data and the results form, 10600,
+drawn; Memo Pad searched first, as a subcall, then every other program,
+without globals, in `DmGetNextDatabaseByTypeCreator`'s order, each
+drawing its heading and its matches; "Matches for" the word in quotes,
+Cancel in Stop's place, and Cancel puts back the list. `findcalls` has
+the probe call Find and search itself: the parameters it is given, the
+word in `StrCaselessCompare`'s values; `FindStrInStr`, which finds the
+word only where one begins, after anything but a letter or a digit as
+`GetCharAttr` classes them; `FindDrawHeader`, `FindSaveMatch` and
+`FindGetLineBounds`. Each program is searched from its first record:
+Memo Pad still finds its record 0 after the probe saved a match of its
+record 3. Not yet: a page of results filled (Find More), a search with
+nothing found, a match tapped (`sysAppLaunchCmdGoTo`), and the word kept
+for the next Find. `addrnote` and
 `addrdelete` do the Address Book's Record menu: a note attached, written
 and deleted, and an address deleted, after which the list it goes back
 to is drawn with the row the program selected before drawing it.

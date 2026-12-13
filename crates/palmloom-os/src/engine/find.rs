@@ -1,0 +1,289 @@
+//! Find: the System's search of every program for what was typed into
+//! its dialog, each program launched to search its own records and draw
+//! its matches into the results; and the four calls the programs make.
+
+use super::font::{Ink, width};
+use super::forms::{CONTROL, FORM_ID, LABEL};
+use super::launched::SELF;
+use super::window::Mode;
+use super::{Answer, Engine, Stop, fault};
+
+/// The System's results form, its table, label and buttons.
+const RESULTS_FORM: u16 = 10600;
+const RESULTS_TABLE: u16 = 10603;
+const RESULTS_LABEL: u16 = 10602;
+const CANCEL: u16 = 10605;
+const STOP: u16 = 10607;
+/// `tSTR` "Matches for ".
+const MATCHES_FOR: u16 = 10608;
+
+/// `sysAppLaunchCmdFind` and `sysAppLaunchCmdSaveData`.
+const FIND: u16 = 1;
+const SAVE_DATA: u16 = 10;
+
+/// `FindParamsType`'s fields, as the SDK's `Find.h` places them.
+const ACCESS_MODE: u32 = 0;
+const RECORD_NUM: u32 = 2;
+const MORE: u32 = 4;
+const AS_TYPED: u32 = 5;
+const TO_FIND: u32 = 22;
+const NUM_MATCHES: u32 = 40;
+const LINE_NUMBER: u32 = 42;
+const SEARCHED_CALLER: u32 = 45;
+const CALLER_DB: u32 = 46;
+const APP_DB: u32 = 52;
+const APP_CARD: u32 = 56;
+const NEW_SEARCH: u32 = 58;
+const MATCHES: u32 = 92;
+const MATCH_SIZE: u32 = 24;
+/// `maxFinds`, and so the results' lines; `maxFindStrLen`.
+const MAX_FINDS: u16 = 9;
+const MAX_FIND_LENGTH: usize = 16;
+const PARAMS_SIZE: u32 = MATCHES + MATCH_SIZE * MAX_FINDS as u32;
+
+/// Read only, secret records shown: the mode each program is given
+/// [measured: case:findcalls#given].
+const ACCESS: u16 = 0x0011;
+
+/// `'appl'`.
+const APPLICATION: u32 = u32::from_be_bytes(*b"appl");
+
+impl Engine {
+    /// Find's OK: the program running saves its data, a subcall
+    /// [measured: case:findcalls#launched other]; the results drawn; the
+    /// program running searched first, with its globals, then every other
+    /// program, in `DmGetNextDatabaseByTypeCreator`'s order, without
+    /// [measured: case:findcalls, case:findmemo#results]; the search's
+    /// parameters what each is given [measured: case:findcalls#given]:
+    /// what was typed, and it in the caseless order's values
+    /// (`StrCaselessCompare`'s). Then "Matches for" what was typed, in
+    /// bold where the label is, and Cancel in Stop's place; Cancel puts
+    /// back what was under the results [measured: case:findmemo#cancelled].
+    /// A page of results filled, a search with no match, and a match
+    /// tapped are not measured.
+    pub(super) fn find_search(&mut self, typed: &[u8]) -> Answer {
+        if typed.is_empty() || typed.len() > MAX_FIND_LENGTH {
+            return fault("Find's OK with nothing typed, or more than it keeps: not measured");
+        }
+        let caller = self.running.unwrap_or(SELF);
+        self.launch_now(caller, SAVE_DATA, 0)?;
+
+        let before = self.forms.active;
+        self.init_form(RESULTS_FORM)?;
+        let form = self.cpu.registers.a[0];
+        let table = self.results_table(form)?;
+        for row in 0..MAX_FINDS {
+            self.set_row_usable(table, row, false, false)?;
+        }
+        self.leave_for_dialog()?;
+        self.set_active_form(form);
+        self.draw_form(form)?;
+
+        let Some(params) = self.new_chunk(super::memory::DYNAMIC, PARAMS_SIZE, None) else {
+            return fault("no room for Find's parameters");
+        };
+        self.write(params, &vec![0; PARAMS_SIZE as usize])?;
+        self.write16(params + ACCESS_MODE, ACCESS)?;
+        self.write(params + AS_TYPED, typed)?;
+        let to_find: Vec<u8> = typed
+            .iter()
+            .map(|&c| crate::collation::CASELESS[usize::from(c)])
+            .collect();
+        self.write(params + TO_FIND, &to_find)?;
+        self.write(params + NEW_SEARCH, &[1])?;
+        self.write32(params + CALLER_DB, caller)?;
+
+        let others = self
+            .search_order()
+            .into_iter()
+            .filter(|&(id, kind, _)| kind == APPLICATION && id != caller)
+            .map(|(id, ..)| id);
+        for (searched, db) in std::iter::once(caller).chain(others).enumerate() {
+            self.write(params + SEARCHED_CALLER, &[u8::from(searched > 0)])?;
+            self.write32(params + APP_DB, db)?;
+            self.write16(params + APP_CARD, 0)?;
+            // Each program searched from its first record: Memo Pad, after
+            // the probe saved a match of its record 3, still finds its
+            // record 0 [measured: case:findcalls#results].
+            self.write16(params + RECORD_NUM, 0)?;
+            self.launch_now(db, FIND, params)?;
+            if self.byte(params + MORE)? != 0 {
+                return fault("Find's results a page full: not measured");
+            }
+        }
+        if self.read16(params + NUM_MATCHES)? == 0 {
+            return fault("Find with nothing found: not measured");
+        }
+
+        // Stop hidden, Cancel shown where it was.
+        let stop = self.object_index(form, STOP)?;
+        self.set_object_usable(form, stop, false)?;
+        let cancel = self.object_index(form, CANCEL)?;
+        self.set_object_usable(form, cancel, true)?;
+        let (_, at) = self.object(form, cancel)?;
+        self.draw_object(form, CONTROL, at)?;
+        self.draw_matches_for(form, typed)?;
+
+        let index = self.object_index(form, RESULTS_TABLE)?;
+        let lines = self.object_bounds(form, index)?;
+        self.dialog_wait(form, Some(lines))?;
+        self.erase_form(form)?;
+        self.delete_form(form)?;
+        if before != 0 {
+            self.set_active_form(before);
+        }
+        self.free(params, "MemPtrFree")
+    }
+
+    /// "Matches for", and what was typed in curved quotes two pixels past
+    /// those words' width, in bold where the results' label is [measured:
+    /// case:findcalls#results, case:findmemo#results].
+    fn draw_matches_for(&mut self, form: u32, typed: &[u8]) -> Answer {
+        let Some(mut words) = self.any_resource(*b"tSTR", MATCHES_FOR) else {
+            return fault("no tSTR of Find's results");
+        };
+        if words.last() == Some(&0) {
+            words.pop();
+        }
+        let mut quoted = vec![0x93];
+        quoted.extend_from_slice(typed);
+        quoted.push(0x94);
+        let index = self.object_index(form, RESULTS_LABEL)?;
+        let (kind, at) = self.object(form, index)?;
+        if kind != LABEL {
+            return fault("Find's results with no label");
+        }
+        let (x, y) = (
+            i32::from(self.read16(at + 2)? as i16),
+            i32::from(self.read16(at + 4)? as i16),
+        );
+        self.draw_text(1, &words, (x, y), Ink::Paint)?;
+        let past: i32 = words.iter().map(|&c| width(1, c)).sum();
+        self.draw_text(1, &quoted, (x + past + 2, y), Ink::Paint)
+    }
+
+    /// The table of the results form, the form active.
+    fn results_table(&self, form: u32) -> Result<u32, Stop> {
+        if form == 0 || self.read16(form + FORM_ID)? != RESULTS_FORM {
+            return fault("a Find call with no results drawn: not measured");
+        }
+        let index = self.object_index(form, RESULTS_TABLE)?;
+        Ok(self.object(form, index)?.1)
+    }
+
+    /// `void Find(GoToParamsPtr goToP)`: Find's dialog, as the silkscreen's
+    /// button opens it [measured: case:findcalls]. A match to go to is not
+    /// measured.
+    pub(super) fn find_trap(&mut self) -> Answer {
+        if self.arg32(0)? != 0 {
+            return fault("Find with a match to go to: not measured");
+        }
+        self.find()
+    }
+
+    /// `Boolean FindStrInStr(Char const *strToSearch, Char const
+    /// *strToFind, UInt16 *posP)`: the text in the caseless order's values
+    /// sought for those given, where a word begins: at the start, or after
+    /// a character that is neither a letter nor a digit, as `GetCharAttr`
+    /// classes them; the first such place. Not found, the position left as
+    /// it was [measured: case:findcalls#found].
+    pub(super) fn find_str_in_str(&mut self) -> Answer {
+        let text = self.string(self.arg32(0)?)?;
+        let sought = self.string(self.arg32(4)?)?;
+        if sought.is_empty() {
+            return fault("FindStrInStr of nothing: not measured");
+        }
+        let mapped: Vec<u8> = text
+            .iter()
+            .map(|&c| crate::collation::CASELESS[usize::from(c)])
+            .collect();
+        let found = (0..mapped.len()).find(|&start| {
+            (start == 0 || !super::chars::alphanumeric(text[start - 1]))
+                && mapped[start..].starts_with(&sought)
+        });
+        if let Some(start) = found {
+            self.write16(self.arg32(8)?, start as u16)?;
+        }
+        self.answer_number(i32::from(found.is_some()))
+    }
+
+    /// `Boolean FindDrawHeader(FindParamsPtr findParams, Char const
+    /// *title)`: the title on the next line, centred, a line either side
+    /// of it, and the line counted; not full [measured:
+    /// case:findcalls#results, the probe's own, Addresses', Memos' and the
+    /// others']. Its place fitted to them: the text at the table's left
+    /// and half its width less three and the text's; the lines five below
+    /// the row's top, to three before the text and from three after it. A
+    /// title on the page's last line is not measured.
+    pub(super) fn find_draw_header(&mut self) -> Answer {
+        let params = self.arg32(0)?;
+        let title = self.string(self.arg32(4)?)?;
+        let line = self.read16(params + LINE_NUMBER)?;
+        if line + 1 >= MAX_FINDS {
+            return fault("FindDrawHeader on the page's last line: not measured");
+        }
+        let table = self.results_table(self.forms.active)?;
+        let [x, y, wide, _] = self.row_rectangle(table, line)?;
+        let text: i32 = title.iter().map(|&c| width(0, c)).sum();
+        let left = x + (wide - 3 - text) / 2;
+        self.draw_text(0, &title, (left, y), Ink::Paint)?;
+        self.rectangle_in_draw([x, y + 5, left - 3 - x, 1], 0, Mode::Draw)?;
+        let right = left + text + 3;
+        self.rectangle_in_draw([right, y + 5, x + wide - right, 1], 0, Mode::Draw)?;
+        self.set_row_usable(table, line, true, false)?;
+        self.write16(params + LINE_NUMBER, line + 1)?;
+        self.answer_number(0)
+    }
+
+    /// `Boolean FindSaveMatch(FindParamsPtr findParams, UInt16 recordNum,
+    /// UInt16 pos, UInt16 fieldNum, UInt32 appCustom, UInt16 dbCardNo,
+    /// LocalID dbID)`: the match kept, the program's card and whether it
+    /// is the one that called Find with it; the record kept as the last
+    /// matched, the matches counted, the line not; not full [measured:
+    /// case:findcalls#saved, case:findcalls#match]. A page full is not
+    /// measured.
+    pub(super) fn find_save_match(&mut self) -> Answer {
+        let params = self.arg32(0)?;
+        let (record, position, field) = (self.arg16(4)?, self.arg16(6)?, self.arg16(8)?);
+        let (custom, card, db) = (self.arg32(10)?, self.arg16(14)?, self.arg32(16)?);
+        let count = self.read16(params + NUM_MATCHES)?;
+        let line = self.read16(params + LINE_NUMBER)?;
+        if count >= MAX_FINDS || line >= MAX_FINDS {
+            return fault("FindSaveMatch with the page full: not measured");
+        }
+        let at = params + MATCHES + u32::from(count) * MATCH_SIZE;
+        self.write16(at, self.read16(params + APP_CARD)?)?;
+        self.write32(at + 2, self.read32(params + APP_DB)?)?;
+        let in_caller = self.byte(params + SEARCHED_CALLER)? == 0;
+        self.write(at + 6, &[u8::from(in_caller), 0])?;
+        self.write16(at + 8, card)?;
+        self.write32(at + 10, db)?;
+        self.write16(at + 14, record)?;
+        self.write16(at + 16, position)?;
+        self.write16(at + 18, field)?;
+        self.write32(at + 20, custom)?;
+        self.write16(params + RECORD_NUM, record)?;
+        self.write16(params + NUM_MATCHES, count + 1)?;
+        let table = self.results_table(self.forms.active)?;
+        self.set_row_usable(table, line, true, true)?;
+        self.answer_number(0)
+    }
+
+    /// `void FindGetLineBounds(const FindParamsType *findParams,
+    /// RectanglePtr r)`: the next line's row, a pixel in from either side
+    /// [measured: case:findcalls#bounds].
+    pub(super) fn find_get_line_bounds(&mut self) -> Answer {
+        let params = self.arg32(0)?;
+        let line = self.read16(params + LINE_NUMBER)?;
+        if line >= MAX_FINDS {
+            return fault("FindGetLineBounds past the page: not measured");
+        }
+        let table = self.results_table(self.forms.active)?;
+        let [x, y, wide, tall] = self.row_rectangle(table, line)?;
+        let at = self.arg32(4)?;
+        for (offset, value) in [(0, x + 1), (2, y), (4, wide - 2), (6, tall)] {
+            self.write16(at + offset, value as i16 as u16)?;
+        }
+        Ok(())
+    }
+}

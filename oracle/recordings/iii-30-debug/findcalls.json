@@ -1,0 +1,314 @@
+{
+  "case": "findcalls",
+  "caseHash": "sha256:a0b77b5111cae661354bca69913db5a4e6c42ceef7aa9484ac2882ddcb3bf959",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "type memo after 2000",
+          "function": "key",
+          "result": "0"
+        },
+        {
+          "args": "typed",
+          "function": "picture",
+          "result": "3800"
+        },
+        {
+          "args": "tap 25 146 after 4000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "results",
+          "function": "picture",
+          "result": "7000"
+        },
+        {
+          "args": "tap 25 147 after 7500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "F5AEF7AE 3172 0 96 159 159"
+        },
+        {
+          "args": "other",
+          "function": "launched",
+          "result": "10"
+        },
+        {
+          "args": "other",
+          "function": "flags",
+          "result": "16"
+        },
+        {
+          "args": "find",
+          "function": "launched",
+          "result": "16"
+        },
+        {
+          "args": "given",
+          "function": "params",
+          "result": "17 0 0 0 0 0 0 1"
+        },
+        {
+          "args": "given",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "given",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "6D656D6F20706164",
+          "function": "found",
+          "result": "1 0"
+        },
+        {
+          "args": "4D656D6F20506164",
+          "function": "found",
+          "result": "1 0"
+        },
+        {
+          "args": "746865206D656D6F20706164",
+          "function": "found",
+          "result": "1 4"
+        },
+        {
+          "args": "72656D656D6F",
+          "function": "found",
+          "result": "0 65535"
+        },
+        {
+          "args": "72652D6D656D6F",
+          "function": "found",
+          "result": "1 3"
+        },
+        {
+          "args": "72652E6D656D6F",
+          "function": "found",
+          "result": "1 3"
+        },
+        {
+          "args": "6D656D6F73",
+          "function": "found",
+          "result": "1 0"
+        },
+        {
+          "args": "6D656D",
+          "function": "found",
+          "result": "0 65535"
+        },
+        {
+          "args": "4D454D4F",
+          "function": "found",
+          "result": "1 0"
+        },
+        {
+          "args": "61206D656D6F206D656D6F",
+          "function": "found",
+          "result": "1 2"
+        },
+        {
+          "args": "6D65206D6F",
+          "function": "found",
+          "result": "0 65535"
+        },
+        {
+          "args": "6D656D6F",
+          "function": "found",
+          "result": "1 0"
+        },
+        {
+          "args": "78206D656D6F",
+          "function": "found",
+          "result": "1 2"
+        },
+        {
+          "args": "78286D656D6F",
+          "function": "found",
+          "result": "1 2"
+        },
+        {
+          "args": "78276D656D6F",
+          "function": "found",
+          "result": "1 2"
+        },
+        {
+          "args": "",
+          "function": "found",
+          "result": "0 65535"
+        },
+        {
+          "args": "316D656D6F",
+          "function": "found",
+          "result": "0 65535"
+        },
+        {
+          "args": "5F6D656D6F",
+          "function": "found",
+          "result": "1 1"
+        },
+        {
+          "args": "E96D656D6F",
+          "function": "found",
+          "result": "0 65535"
+        },
+        {
+          "args": "A06D656D6F",
+          "function": "found",
+          "result": "1 1"
+        },
+        {
+          "args": "78096D656D6F",
+          "function": "found",
+          "result": "1 2"
+        },
+        {
+          "args": "783A6D656D6F",
+          "function": "found",
+          "result": "1 2"
+        },
+        {
+          "args": "6D65",
+          "function": "found",
+          "result": "0 65535"
+        },
+        {
+          "args": "786D656D6F206D656D6F",
+          "function": "found",
+          "result": "1 6"
+        },
+        {
+          "args": "Probe",
+          "function": "width",
+          "result": "24"
+        },
+        {
+          "args": "Addresses",
+          "function": "width",
+          "result": "41"
+        },
+        {
+          "args": "Memos",
+          "function": "width",
+          "result": "30"
+        },
+        {
+          "args": "To Do Items",
+          "function": "width",
+          "result": "49"
+        },
+        {
+          "args": "Mail Messages",
+          "function": "width",
+          "result": "59"
+        },
+        {
+          "args": "Probe",
+          "function": "header",
+          "result": "0"
+        },
+        {
+          "args": "header",
+          "function": "params",
+          "result": "17 0 0 0 1 0 0 1"
+        },
+        {
+          "args": "header",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "header",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "3 5 2",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 3 0 1 1 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "0",
+          "function": "match",
+          "result": "0 1 0 1 3 5 2 4660"
+        },
+        {
+          "args": "line",
+          "function": "bounds",
+          "result": "3 42 150 11"
+        },
+        {
+          "args": "drawn",
+          "function": "params",
+          "result": "17 3 0 1 2 0 0 1"
+        },
+        {
+          "args": "drawn",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "drawn",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "results",
+          "function": "drawn",
+          "result": "299841CE 4724 0 0 159 159"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

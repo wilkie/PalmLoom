@@ -24,6 +24,7 @@ mod datamgr;
 mod library;
 mod events;
 mod features;
+mod find;
 mod fields;
 mod float;
 mod font;
@@ -151,6 +152,8 @@ pub struct Engine {
     alarms: alarms::Alarms,
     /// Where the running program's code begins, its `PilotMain`'s caller.
     own_entry: u32,
+    /// Where the probe's own code begins, whatever program runs.
+    probe_entry: u32,
     /// The ROM's size and its heap's, from a person's ROM.
     rom_sizes: (u32, u32),
     prefs: prefs::Prefs,
@@ -250,6 +253,7 @@ impl Engine {
             semaphores: Vec::new(),
             alarms: alarms::Alarms::default(),
             own_entry: 0,
+            probe_entry: 0,
             libraries: library::Libraries::new(),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
@@ -283,6 +287,7 @@ impl Engine {
         let entry = engine.chunk(code.len() as u32)?;
         engine.write(entry, &code)?;
         engine.own_entry = entry;
+        engine.probe_entry = entry;
 
         // `pref` 0: the priority, the stack's size, the heap's least.
         let stack = match engine.resource(*b"pref", 0) {
@@ -672,6 +677,11 @@ impl Engine {
             0xA0A0 => self.sys_task_delay(),
             0xA325 => self.sys_ui_busy(),
             0xA125 => self.evt_flush_pen_queue(),
+            0xA269 => self.find_trap(),
+            0xA26A => self.find_str_in_str(),
+            0xA26B => self.find_save_match(),
+            0xA26C => self.find_get_line_bounds(),
+            0xA26D => self.find_draw_header(),
             0xA271 => self.pen_calibrate(),
             0xA274 => self.pen_reset_calibration(),
             0xA2E0 => self.pref_open_preference_db(),
@@ -1411,6 +1421,52 @@ impl Engine {
         self.write(entry, &code)?;
         self.own_entry = entry;
         Ok((program, entry))
+    }
+
+    /// The probe's own program made the one running, as another runs, its
+    /// launch the one given and no globals of its own.
+    fn enter_own(&mut self, launch: (u16, u32, u16)) -> Program {
+        let (header, resources) = (*self.own).clone();
+        Program {
+            resources: std::mem::replace(&mut self.resources, resources),
+            header: std::mem::replace(&mut self.header, header),
+            got: std::mem::take(&mut self.got),
+            launch: std::mem::replace(&mut self.launch, launch),
+            running: self.running.take(),
+            a5: self.cpu.registers.a[5],
+            entry: std::mem::replace(&mut self.own_entry, self.probe_entry),
+        }
+    }
+
+    /// A program launched on the spot and run to its end, its command and
+    /// block those given: the one running as a subcall, with its globals;
+    /// another, the ROM's or the probe's own, without globals of its own,
+    /// its flags nought. What it answers.
+    pub(super) fn launch_now(&mut self, db: u32, command: u16, block: u32) -> Result<u32, Stop> {
+        let running = match self.running {
+            Some(id) => id == db,
+            None => db == launched::SELF,
+        };
+        let flags = if running { alarms::SUB_CALL } else { 0 };
+        let mut arguments = command.to_be_bytes().to_vec();
+        arguments.extend_from_slice(&block.to_be_bytes());
+        arguments.extend_from_slice(&flags.to_be_bytes());
+        if running {
+            // The start-up code reads its launch from `SysAppStartup`.
+            let was = std::mem::replace(&mut self.launch, (command, block, flags));
+            let called = self.call_now(self.own_entry, &arguments);
+            self.launch = was;
+            return called;
+        }
+        let program = if db == launched::SELF {
+            self.enter_own((command, block, flags))
+        } else {
+            self.enter_program(db, (command, block, flags))?.0
+        };
+        let entry = self.own_entry;
+        let called = self.call_now(entry, &arguments);
+        self.leave_program(program);
+        called
     }
 
     /// The program put aside the one running again.

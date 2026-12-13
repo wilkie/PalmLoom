@@ -217,6 +217,23 @@ impl Engine {
     /// The rows drawn, from the top row, the usable ones, each under the
     /// last, while they fit [measured: case:tables#hidden]: each with its
     /// top and height.
+    /// A row's rectangle, whether rows above it are usable or not: the
+    /// table's left and width, the rows' heights from the top added.
+    pub(super) fn row_rectangle(&self, table: u32, row: u16) -> Result<[i32; 4], Stop> {
+        let [left, mut top, width, _] = self.rect_at_table(table)?;
+        for above in 0..row {
+            top += i32::from(self.read16(self.row_at(table, above)? + ROW_HEIGHT)? as i16);
+        }
+        let tall = i32::from(self.read16(self.row_at(table, row)? + ROW_HEIGHT)? as i16);
+        Ok([left, top, width, tall])
+    }
+
+    /// A row made usable, or not, and selectable, or not.
+    pub(super) fn set_row_usable(&mut self, table: u32, row: u16, usable: bool, selectable: bool) -> Answer {
+        self.set_row_flag(table, row, ROW_USABLE, usable)?;
+        self.set_row_flag(table, row, ROW_SELECTABLE, selectable)
+    }
+
     fn placed_rows(&self, table: u32) -> Result<Vec<(u16, i32, i32)>, Stop> {
         let [_, top, _, height] = self.rect_at_table(table)?;
         let mut placed = Vec::new();

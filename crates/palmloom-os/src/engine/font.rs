@@ -19,7 +19,7 @@ const TAB: u8 = b'\t';
 const SPACE: u8 = b' ';
 const NEWLINE: u8 = b'\n';
 
-fn width(font: usize, c: u8) -> i32 {
+pub(super) fn width(font: usize, c: u8) -> i32 {
     i32::from(WIDTH[font][usize::from(c)])
 }
 

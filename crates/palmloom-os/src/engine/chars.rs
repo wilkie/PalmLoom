@@ -43,6 +43,14 @@ const ATTRIBUTES: [u16; 256] = [
     0x0210, 0x0210, 0x0210, 0x0210, 0x0210, 0x0210, 0x0210, 0x0210, // F8
 ];
 
+/// Whether a character is a letter or a digit: of `_XA`, `_UP`, `_LO` or
+/// `_DI` [measured: case:findcalls#found, a word's start after "1", "e"
+/// acute and "x" and not after "_", a non-breaking space, a tab and the
+/// punctuation tried].
+pub(super) fn alphanumeric(c: u8) -> bool {
+    ATTRIBUTES[usize::from(c)] & 0x0232 != 0
+}
+
 impl Engine {
     /// `const UInt16 *GetCharAttr(void)`: the table, made in memory the
     /// first time it is asked for, so that no other program's memory is

@@ -30,7 +30,7 @@ use super::{Answer, Engine, Stop, fault};
 // A `FormType`'s fields, past its `WindowType`.
 const WINDOW_FLAGS: u32 = 8;
 const MODAL: u16 = 0x2000;
-const FORM_ID: u32 = 0x28;
+pub(super) const FORM_ID: u32 = 0x28;
 const ATTR: u32 = 0x2A;
 const BITS_BEHIND: u32 = 0x2E;
 const HANDLER: u32 = 0x32;
@@ -47,7 +47,7 @@ const SAVE_BEHIND: u16 = 0x0800;
 
 // The objects' types.
 const FIELD: u8 = 0;
-const CONTROL: u8 = 1;
+pub(super) const CONTROL: u8 = 1;
 /// The symbol font's arrow a list shows where it has items below.
 const LIST_DOWN_ARROW: u8 = 7;
 const LIST_UP_ARROW: u8 = 8;
@@ -56,7 +56,7 @@ const BITMAP: u8 = 4;
 const LINE: u8 = 5;
 const FRAME: u8 = 6;
 const RECTANGLE: u8 = 7;
-const LABEL: u8 = 8;
+pub(super) const LABEL: u8 = 8;
 const TITLE: u8 = 9;
 const POPUP: u8 = 10;
 const GRAFFITI_STATE: u8 = 11;
@@ -194,7 +194,7 @@ impl Engine {
     }
 
     /// An object's type and where it is.
-    fn object(&self, form: u32, index: u16) -> Result<(u8, u32), Stop> {
+    pub(super) fn object(&self, form: u32, index: u16) -> Result<(u8, u32), Stop> {
         if index >= self.object_count(form)? {
             return fault(format!("object {index} of a form of fewer"));
         }
@@ -217,7 +217,7 @@ impl Engine {
         }
     }
 
-    fn object_index(&self, form: u32, id: u16) -> Result<u16, Stop> {
+    pub(super) fn object_index(&self, form: u32, id: u16) -> Result<u16, Stop> {
         for index in 0..self.object_count(form)? {
             if self.object_id(form, index)? == id {
                 return Ok(index);
@@ -245,7 +245,7 @@ impl Engine {
     }
 
     /// A form made from its `tFRM`, the program's or the System's.
-    fn init_form(&mut self, id: u16) -> Answer {
+    pub(super) fn init_form(&mut self, id: u16) -> Answer {
         let Some(resource) = self.any_resource(*b"tFRM", id) else {
             return fault(format!("tFRM {id}: none"));
         };
@@ -359,7 +359,7 @@ impl Engine {
         self.draw_form(form)
     }
 
-    fn draw_form(&mut self, form: u32) -> Answer {
+    pub(super) fn draw_form(&mut self, form: u32) -> Answer {
         let attr = self.read16(form + ATTR)?;
         let (_, framed) = self.window_rectangles(form)?;
         if attr & SAVE_BEHIND != 0 && self.read32(form + BITS_BEHIND)? == 0 {
@@ -676,7 +676,7 @@ impl Engine {
         Ok(())
     }
 
-    fn set_active_form(&mut self, form: u32) {
+    pub(super) fn set_active_form(&mut self, form: u32) {
         self.forms.active = form;
         self.draw = form;
         self.set_active_window(form);
@@ -1610,8 +1610,8 @@ impl Engine {
     /// field focused [measured: case:find#find, its trace: `Find`,
     /// `FrmInitForm`, `FldSetTextHandle`, `FrmSetFocus`,
     /// `FldSetSelection`, `FrmDoDialog`]; Cancel closes it, the form
-    /// under it as it was [measured: case:find#cancelled]. The text kept
-    /// from a search before, and OK's search, are not measured.
+    /// under it as it was [measured: case:find#cancelled]; OK searches
+    /// (`find_search`). The text kept from a search before is not measured.
     pub(super) fn find(&mut self) -> Answer {
         self.init_form(Self::FIND_FORM)?;
         let form = self.cpu.registers.a[0];
@@ -1629,12 +1629,15 @@ impl Engine {
         self.write16(form + FOCUS, field_index)?;
         self.do_dialog(form)?;
         self.set_upper_shift(false)?;
-        if self.cpu.registers.d[0] == u32::from(ok) {
-            return fault("Find's OK, its search: not measured");
-        }
+        let searched = self.cpu.registers.d[0] == u32::from(ok);
+        let (_, field) = self.object(form, field_index)?;
+        let text = self.field_text(field)?;
         self.delete_form(form)?;
         if before != 0 {
             self.set_active_form(before);
+        }
+        if searched {
+            return self.find_search(&text);
         }
         Ok(())
     }
@@ -2204,7 +2207,7 @@ impl Engine {
         self.write16(at + offset + 2, y)
     }
 
-    fn object_bounds(&self, form: u32, index: u16) -> Result<[i32; 4], Stop> {
+    pub(super) fn object_bounds(&self, form: u32, index: u16) -> Result<[i32; 4], Stop> {
         let (kind, at) = self.object(form, index)?;
         let point = |engine: &Self, offset: u32| -> Result<(i32, i32), Stop> {
             Ok((
@@ -2213,7 +2216,7 @@ impl Engine {
             ))
         };
         Ok(match kind {
-            FIELD | CONTROL | LIST => {
+            FIELD | CONTROL | LIST | TABLE => {
                 let (l, t, w, h) = self.plain_rectangle(at + 2)?;
                 [l, t, w, h]
             }
@@ -2515,7 +2518,7 @@ impl Engine {
         self.set_object_usable(form, index, usable)
     }
 
-    fn set_object_usable(&mut self, form: u32, index: u16, usable: bool) -> Answer {
+    pub(super) fn set_object_usable(&mut self, form: u32, index: u16, usable: bool) -> Answer {
         let (kind, at) = self.object(form, index)?;
         if kind == CONTROL && !usable && self.control_attr(at)? & DRAWN != 0 {
             // A control hidden is erased; a list is not
@@ -2687,6 +2690,22 @@ impl Engine {
             self.set_focus(form, focus)?;
             self.shift_if_empty(field)?;
         }
+        let chosen = self.dialog_wait(form, None)?;
+        // The dialog erased, the bits behind it put back, before the form
+        // before is made active again [measured: case:memofont#launch,
+        // its trace: FrmEraseForm, WinRestoreBits, FrmSetActiveForm].
+        self.erase_form(form)?;
+        if was != 0 {
+            self.set_active_form(was);
+        }
+        self.cpu.registers.d[0] = u32::from(chosen);
+        Ok(())
+    }
+
+    /// A dialog drawn waited on until one of its buttons is tapped, keys
+    /// typed into its field with the focus: the button. A tap in the
+    /// rectangle given is not measured.
+    pub(super) fn dialog_wait(&mut self, form: u32, unmeasured: Option<[i32; 4]>) -> Result<u16, Stop> {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
             self.pictures_later()?;
@@ -2711,20 +2730,18 @@ impl Engine {
                 self.enqueue_app_stop()?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);
             }
+            if let Some([l, t, w, h]) = unmeasured
+                && (l..l + w).contains(&point.0)
+                && (t..t + h).contains(&point.1)
+            {
+                return fault("a tap on a match in Find's results: not measured");
+            }
             if let Some(chosen) = self.dialog_control_at(form, point)? {
                 break (chosen, point);
             }
         };
         self.set_last_point((point.0 as i16, point.1 as i16));
-        // The dialog erased, the bits behind it put back, before the form
-        // before is made active again [measured: case:memofont#launch,
-        // its trace: FrmEraseForm, WinRestoreBits, FrmSetActiveForm].
-        self.erase_form(form)?;
-        if was != 0 {
-            self.set_active_form(was);
-        }
-        self.cpu.registers.d[0] = u32::from(chosen);
-        Ok(())
+        Ok(chosen)
     }
 
     /// The button of a dialog under a point in its window, by its id; a

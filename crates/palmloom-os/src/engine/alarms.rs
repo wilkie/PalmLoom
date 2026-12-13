@@ -9,7 +9,7 @@ const ALARM_TRIGGERED: u16 = 6;
 const DISPLAY_ALARM: u16 = 7;
 /// The flags of an alarm's launches: `sysAppLaunchFlagSubCall`
 /// [measured: case:alarmoff].
-const SUB_CALL: u16 = 0x0010;
+pub(super) const SUB_CALL: u16 = 0x0010;
 /// The key an alarm gone off queues, `vchrAlarm`, with `commandKeyMask`
 /// [measured: case:alarmoff].
 pub(super) const ALARM_KEY: u16 = 0x010D;
@@ -140,28 +140,13 @@ impl Engine {
         if !running && self.rom_database(db).is_none() {
             return fault("an alarm going off for a program not running, not the ROM's: not measured");
         }
-        let flags = if running { SUB_CALL } else { 0 };
         let sp = self.cpu.registers.sp();
         let block = (sp - 16) & !1;
         self.write32(block, reference)?;
         self.write32(block + 4, at)?;
         self.write16(block + 8, 0)?;
         self.cpu.registers.set_sp(block);
-        let mut arguments = command.to_be_bytes().to_vec();
-        arguments.extend_from_slice(&block.to_be_bytes());
-        arguments.extend_from_slice(&flags.to_be_bytes());
-        let called = if running {
-            // The start-up code reads its launch from `SysAppStartup`.
-            let was = std::mem::replace(&mut self.launch, (command, block, flags));
-            let called = self.call_now(self.own_entry, &arguments);
-            self.launch = was;
-            called
-        } else {
-            let (program, entry) = self.enter_program(db, (command, block, flags))?;
-            let called = self.call_now(entry, &arguments);
-            self.leave_program(program);
-            called
-        };
+        let called = self.launch_now(db, command, block);
         self.cpu.registers.set_sp(sp);
         called?;
         Ok(self.byte(block + 8)? != 0)

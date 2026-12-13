@@ -1,0 +1,3 @@
+about = "Find started by the probe: its launches, the search parameters, FindStrInStr, FindDrawHeader, FindSaveMatch, FindGetLineBounds, and the results"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
