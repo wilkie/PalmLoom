@@ -1262,21 +1262,9 @@ impl Engine {
     /// boundary nearest it, on the line under it, and the selection
     /// emptied there [measured: case:fields#tap]; Graffiti's shift down
     /// within a line.
-    pub(super) fn field_tapped(&mut self, field: u32, (x, y): (i32, i32)) -> Answer {
+    pub(super) fn field_tapped(&mut self, field: u32, point: (i32, i32)) -> Answer {
         let shape = self.shape(field)?;
-        let [left, top, _, _] = shape.bounds;
-        let row = ((y - top) / shape.line).max(0) as usize;
-        let line = (self.top_line(field) + row).min(shape.starts.len().saturating_sub(1));
-        let mut at = shape.starts.get(line).copied().unwrap_or(0);
-        let mut edge = left;
-        for &c in shape.line_text(line) {
-            let (wide, _) = Self::measured(shape.font, &[c])?;
-            if x < edge + wide / 2 {
-                break;
-            }
-            edge += wide;
-            at += 1;
-        }
+        let at = self.offset_at(field, point)?;
         self.set_selection(field, (at as u16, at as u16))?;
         self.set_insertion(field, at as u16)?;
         // In a field that shifts by itself, within a line: Graffiti's
@@ -1289,6 +1277,51 @@ impl Engine {
             self.set_upper_shift(false)?;
         }
         self.place_insertion_point(field)
+    }
+
+    /// The offset of the text the pen at a point of the window is at: the
+    /// nearer edge of the character under it, in the line of its row; a
+    /// row past the text's last line, the text's end [measured:
+    /// case:fieldselect#across, #below].
+    fn offset_at(&mut self, field: u32, (x, y): (i32, i32)) -> Result<usize, Stop> {
+        let shape = self.shape(field)?;
+        let [left, top, _, _] = shape.bounds;
+        let row = ((y - top) / shape.line).max(0) as usize;
+        let line = self.top_line(field) + row;
+        if line >= shape.starts.len() {
+            return Ok(shape.text.len());
+        }
+        let mut at = shape.starts.get(line).copied().unwrap_or(0);
+        let mut edge = left;
+        for &c in shape.line_text(line) {
+            let (wide, _) = Self::measured(shape.font, &[c])?;
+            if x < edge + wide / 2 {
+                break;
+            }
+            edge += wide;
+            at += 1;
+        }
+        Ok(at)
+    }
+
+    /// The pen put down in a field at a point and lifted at another: the
+    /// text between their offsets selected, the insertion point where it
+    /// was lifted, and the field drawn again; at the same offset, a tap
+    /// there, a selection before taken away [measured: case:fieldselect].
+    pub(super) fn field_dragged(&mut self, field: u32, down: (i32, i32), up: (i32, i32)) -> Answer {
+        let (first, last) = self.selection(field)?;
+        let anchor = self.offset_at(field, down)?;
+        let end = self.offset_at(field, up)?;
+        if anchor == end {
+            if first != last {
+                self.set_selection(field, (first, first))?;
+                self.redraw_field(field)?;
+            }
+            return self.field_tapped(field, down);
+        }
+        self.set_selection(field, (anchor.min(end) as u16, anchor.max(end) as u16))?;
+        self.set_insertion(field, end as u16)?;
+        self.redraw_field(field)
     }
 
     pub(super) fn field_usable_at(&self, field: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
@@ -1455,7 +1488,8 @@ impl Engine {
     pub(super) fn fld_handle_event(&mut self) -> Answer {
         let (field, event) = (self.field_arg()?, self.arg32(4)?);
         // A `fldEnterEvent`: the focus taken, the pen followed and the
-        // insertion point where it went down, handled [measured:
+        // insertion point where it went down, or the text dragged over
+        // selected, as the form's handling does, handled [measured:
         // case:expenseamount, Expense's amount, a table's field Expense
         // edits itself, given the event by it].
         if self.read16(event)? == FLD_ENTER {
@@ -1467,8 +1501,8 @@ impl Engine {
                 i32::from(self.read16(event + 4)? as i16),
                 i32::from(self.read16(event + 6)? as i16),
             );
-            self.track_pen();
-            self.field_tapped(field, point)?;
+            let up = self.lifted()?;
+            self.field_dragged(field, point, up)?;
             self.cpu.registers.d[0] = 1;
             return Ok(());
         }

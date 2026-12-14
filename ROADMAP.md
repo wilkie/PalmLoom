@@ -146,8 +146,13 @@ the moves between fall. `scrolldrag` drags a scroll bar's car: its value
 is where the pen puts the car's top, less how far down the car the pen
 took it, through the track as the value through the range, rounded
 down; off the bar, the value it was taken at; a repeat for each change,
-then the exit. PalmLoom does both. Not yet: selecting with the pen,
-dragging the Date Book's events, time items, the alert's help button.
+then the exit. PalmLoom does both. `fieldselect` drags over a field's
+text: the field takes the pen itself, no moves reaching the program,
+and selects from the nearer edge of the character where the pen went
+down to that where it is lifted, the insertion point at the end that
+moved; a row past the text's last line is its end. PalmLoom does it.
+Not yet: dragging the Date Book's events, time items, the alert's help
+button.
 
 Until now the reference itself could not drag, nor repeat, nor scroll by
 a bar: while the pen was down, a program waiting in `EvtGetEvent` got no

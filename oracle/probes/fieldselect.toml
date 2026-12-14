@@ -1,0 +1,3 @@
+about = "Text selected with the pen: a field dragged over"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1006,8 +1006,8 @@ impl Engine {
                         self.set_focus(form, index)?;
                     }
                 }
-                self.track_pen();
-                self.field_tapped(field, point)?;
+                let up = self.lifted()?;
+                self.field_dragged(field, point, up)?;
                 Ok(true)
             }
             MENU_EVENT => match self.focused_field(form)? {
@@ -1109,7 +1109,7 @@ impl Engine {
     }
 
     /// Where the pen was lifted, in the active window.
-    fn lifted(&mut self) -> Result<(i32, i32), Stop> {
+    pub(super) fn lifted(&mut self) -> Result<(i32, i32), Stop> {
         let (x, y) = self.track_pen();
         let (left, top) = self.active_origin()?;
         Ok((i32::from(x - left), i32::from(y - top)))
