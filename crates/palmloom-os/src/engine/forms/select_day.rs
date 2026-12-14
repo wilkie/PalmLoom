@@ -143,15 +143,19 @@ impl Engine {
             // place of the 11th gives the 7th [measured:
             // case:dategoto#chosen]. Before the first is the month
             // before's last [measured: case:dategoto#d3].
+            // The weekdays' initials: nothing [measured:
+            // case:dategotomore#initials].
             if y - top < WEEK_HIGH {
-                return fault("SelectDay: a tap on the weekdays' initials: not measured");
+                return Ok(None);
             }
             let cell = i64::from((y - top) / WEEK_HIGH - 1) * 7 + i64::from((x - left) / DAY_WIDE);
             let day = cell
                 - first_column(i64::from(chosen.year), i64::from(chosen.month), self.week_start());
             let (year, month) = (i64::from(chosen.shown.0), i64::from(chosen.shown.1));
+            // Past the month's last day: nothing [measured:
+            // case:dategotomore#past, the row below its last week].
             if day >= days_in(month, year) {
-                return fault("SelectDay: a tap past the month's last day: not measured");
+                return Ok(None);
             }
             let mut days = days_to(year, month, 1) + day;
             // Choosing a week, the day of it on the weekday of the date
@@ -182,8 +186,10 @@ impl Engine {
                 tapped = Some((id, at));
             }
         }
+        // On none of its controls: nothing [measured:
+        // case:dategotomore#nothing, right of Today].
         let Some((id, at)) = tapped else {
-            return fault("SelectDay: a tap on none of its controls: not measured");
+            return Ok(None);
         };
         match id {
             CANCEL => Ok(Some(false)),
@@ -202,7 +208,15 @@ impl Engine {
                 self.redraw_days(form, chosen)?;
                 Ok(None)
             }
-            EARLIER => fault("SelectDay: the earlier year's arrow: not measured"),
+            // The earlier year's arrow, as the later's: a year earlier,
+            // the day chosen not shown in it [measured:
+            // case:dategotomore#earlier, 1998 to 1997].
+            EARLIER => {
+                chosen.shown.0 -= super::repeats(chosen.held) as i16;
+                self.set_year_label(form, chosen.shown.0)?;
+                self.redraw_days(form, chosen)?;
+                Ok(None)
+            }
             1..=12 if self.byte(at + CONTROL_GROUP)? == MONTHS => {
                 self.dialog_control_at(form, (x, y))?;
                 chosen.shown.1 = id as i16;

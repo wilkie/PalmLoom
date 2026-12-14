@@ -510,6 +510,10 @@ in the month the date chosen is in, not the month shown, and choosing a
 week keeps the weekday of the date before. The later year's arrow comes
 to nothing. It also wanted `FrmCopyTitle` and `FrmCopyLabel` on a form
 drawn, and controls set to what they were drawing nothing.
+`dategotomore` taps where it does nothing: the weekdays' initials, the
+row below the month's last week, and right of Today; and its earlier
+year's arrow, a year back, the day chosen not shown in it. PalmLoom
+does them all.
 
 `datemenus` taps the Date Book's menus: the open pull-down's title,
 which closes it and leaves the bar, so that the menu opens again on the

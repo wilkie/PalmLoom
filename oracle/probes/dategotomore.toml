@@ -1,0 +1,3 @@
+about = "The Date Book's Go To: taps on its initials, past its last day and on nothing, and the earlier year's arrow"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 900
