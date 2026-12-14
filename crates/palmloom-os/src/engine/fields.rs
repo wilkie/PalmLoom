@@ -1238,6 +1238,17 @@ impl Engine {
                     self.fields.undo = Some((field, Undo::Backspace(at - 1, text)));
                     self.take_out(field, usize::from(at - 1), usize::from(at))?;
                 }
+                // Emptied, in a field that shifts by itself, with no key
+                // waiting, it begins a sentence: Graffiti's shift up
+                // [measured: case:memocatmerge#cleared, a category's name
+                // backspaced away; #typed, keys still to come, none; its
+                // trace: `EvtKeyQueueEmpty`, `GrfSetState`].
+                if self.field_attr(field)? & AUTO_SHIFT != 0
+                    && self.field_text(field)?.is_empty()
+                    && self.key_queue_empty()
+                {
+                    self.set_upper_shift(true)?;
+                }
             }
             LEFT_ARROW => self.set_insertion(field, at.saturating_sub(1))?,
             RIGHT_ARROW => self.set_insertion(field, at + 1)?,

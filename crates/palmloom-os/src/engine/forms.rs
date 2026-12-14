@@ -1514,16 +1514,20 @@ impl Engine {
             {
                 let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
                 let row = (point.1 - list_top) / line + i32::from(self.read16(list + 20)?);
+                // Past its items, nothing [measured: case:memocatmerge#past,
+                // #past selected].
                 if row >= sorted.len() as i32 {
-                    return fault("a tap in Edit Categories' list past its items: not measured");
+                    self.take_pen_up();
+                    continue;
                 }
                 self.take_pen_up();
                 self.write16(list + 18, row as u16)?;
                 self.redraw_list(list)?;
                 continue;
             }
+            // On nothing, nothing [measured: case:memocatmerge#nothing].
             let Some(button) = self.dialog_control_at(form, point)? else {
-                return fault("a tap in Edit Categories but on a button or its list: not measured");
+                continue;
             };
             if button == ok {
                 break;
@@ -1609,8 +1613,22 @@ impl Engine {
                 return Ok(Edited::Unchanged);
             };
             let names = self.category_names(reference)?;
-            if name.is_empty() || names.contains(&name) {
-                return fault("a category renamed empty, as it was, or as another: not measured");
+            // Empty, or as it was: all left as it was, the category still
+            // selected [measured: case:memocatmerge#empty, #same].
+            if name.is_empty() || name == had {
+                return Ok(Edited::Unchanged);
+            }
+            // As another: asked whether to merge them, with the System's
+            // alert; its Yes puts the category's records in the other, it
+            // gone, the other selected after [measured:
+            // case:memocatmerge#merging, #merged]. Its No, not measured.
+            if let Some(into) = names.iter().position(|other| *other == name) {
+                self.alert(Self::MERGE_CATEGORY_ALERT, [0; 3])?;
+                if self.cpu.registers.d[0] != 0 {
+                    return fault("Edit Categories' merge answered No: not measured");
+                }
+                self.merge_category(reference, usize::from(index), into)?;
+                return Ok(Edited::Named(into));
             }
             self.set_category(reference, usize::from(index), &name, 1)?;
             Ok(Edited::Named(usize::from(index)))
@@ -1737,6 +1755,10 @@ impl Engine {
     /// The System's alert asking whether to delete a category with
     /// records in it.
     const REMOVE_CATEGORY_ALERT: u16 = 10015;
+
+    /// The System's alert asking whether to merge a category renamed as
+    /// another.
+    const MERGE_CATEGORY_ALERT: u16 = 10005;
 
     /// The System's string for the categories' editing item.
     const DEFAULT_EDITING_STRING: u16 = 10005;
@@ -2792,8 +2814,14 @@ impl Engine {
                 let Some(field) = self.focused_field(form)? else {
                     return fault("keys typed into a dialog with no field: not measured");
                 };
+                // Queued, then taken one by one: a key handled sees the
+                // rest still waiting [measured: case:memocatmerge#typed,
+                // its trace: `EvtKeyQueueEmpty`].
                 for byte in text {
-                    self.field_key(field, u16::from(byte))?;
+                    self.enqueue_key([u16::from(byte), 0, 0]);
+                }
+                while let Some([key, _, _]) = self.dequeue_key() {
+                    self.field_key(field, key)?;
                 }
                 continue;
             }

@@ -629,6 +629,13 @@ changes nothing. `memocaterrors` takes the ways it refuses: Rename or
 Delete with none selected (the System's alert 10000), Rename's Cancel,
 Remove Category's No, a new name had already (alert 10012, the name in
 it), and a new name of nothing, each leaving all as it was.
+`memocatmerge` renames: Rename's OK on the name as it was, or on none,
+leaves all as it was; on another category's name, the System's alert
+10005 asks whether to merge them, and its Yes moves the category's
+memos into the other, it gone, the other selected. Taps past the list's
+items, or on nothing, do nothing. A backspace that empties the name
+turns Graffiti's shift on, but only where no key waits after it
+(`EvtKeyQueueEmpty`, in the trace); PalmLoom does it all.
 `todocategory` takes the To Do List through the same System code:
 Business chosen, Home added in Edit Categories and chosen. It found that
 Edit Categories opens with the current category selected.

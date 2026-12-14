@@ -1161,11 +1161,18 @@ impl Engine {
     /// case:memocatdelete#after; their traces: `DmSeekRecordInCategory`,
     /// `DmMoveCategory`, `CategorySetName`].
     pub(super) fn delete_category(&mut self, reference: u32, index: usize) -> Answer {
+        self.merge_category(reference, index, 0)
+    }
+
+    /// A category's records put in another, dirty, and it then without a
+    /// name, as `delete_category` does with Unfiled [measured:
+    /// case:memocatmerge#merged, Edit Categories' Rename to a name had].
+    pub(super) fn merge_category(&mut self, reference: u32, index: usize, into: usize) -> Answer {
         let (database, _) = self.opened(reference)?;
         database.modification += 1;
         for record in &mut database.records {
             if usize::from(record.attributes & CATEGORY) == index {
-                record.attributes = (record.attributes & !CATEGORY) | DIRTY;
+                record.attributes = (record.attributes & !CATEGORY) | into as u8 | DIRTY;
             }
         }
         let Some(app_info) = database.app_info else {

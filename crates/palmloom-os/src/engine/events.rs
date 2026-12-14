@@ -1038,6 +1038,16 @@ impl Engine {
         self.events.keys.push_back(key);
     }
 
+    /// The next key queued, taken.
+    pub(super) fn dequeue_key(&mut self) -> Option<[u16; 3]> {
+        self.events.keys.pop_front()
+    }
+
+    /// Whether no key is queued, as `EvtKeyQueueEmpty` says.
+    pub(super) fn key_queue_empty(&self) -> bool {
+        self.events.keys.is_empty()
+    }
+
     /// `void EvtAddEventToQueue(const EventType *event)`: copied whole.
     pub(super) fn evt_add_event_to_queue(&mut self) -> Answer {
         let event = self.read_event(self.arg32(0)?)?;
