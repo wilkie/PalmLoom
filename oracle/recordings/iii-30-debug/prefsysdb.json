@@ -1,0 +1,994 @@
+{
+  "case": "prefsysdb",
+  "caseHash": "sha256:0883a61251e5487eb4125ac48e2d5946d370d19de1f1aa6f7e621eee41b95084",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Unsaved Preferences start",
+          "function": "modifications",
+          "result": "7",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E1000100000000FEFEFEFEFEFEFEFEFEFEFEFEFEFEFE0026465834003400FEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFE00",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences start",
+          "function": "modifications",
+          "result": "3",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000100020000000000000000000000000004740100010F6461746561646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences time format",
+          "function": "modifications",
+          "result": "7",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E1000100000000FEFEFEFEFEFEFEFEFEFEFEFEFEFEFE0026465834003400FEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFE00",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences time format",
+          "function": "modifications",
+          "result": "3",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000200020000000000000000000000000004740100010F6461746561646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "time format"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "time format"
+        },
+        {
+          "args": "Unsaved Preferences week start",
+          "function": "modifications",
+          "result": "7",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E1000100000000FEFEFEFEFEFEFEFEFEFEFEFEFEFEFE0026465834003400FEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFE00",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences week start",
+          "function": "modifications",
+          "result": "3",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007010200020000000000000000000000000004740100010F6461746561646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "week start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "week start"
+        },
+        {
+          "args": "Unsaved Preferences hidden",
+          "function": "modifications",
+          "result": "7",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E1000100000000FEFEFEFEFEFEFEFEFEFEFEFEFEFEFE0026465834003400FEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFE00",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "hidden"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences hidden",
+          "function": "modifications",
+          "result": "3",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007010200020000000100000000000000000004740100010F6461746561646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "hidden"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "hidden"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

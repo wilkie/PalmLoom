@@ -874,9 +874,14 @@ open; Net Prefs, empty; and, after `NetworkDB`, System MIDI Sounds,
 version one and fifteen changes. PalmLoom makes them all so, with
 `DmNumResources`, `DmResourceInfo` and `DmGetResourceIndex` of a database
 of resources in RAM, and `DmDatabaseSize` of one, as `dbsize` measured
-the probe's own. The preferences' databases are as the reset leaves
-them: PalmLoom keeps what programs set elsewhere, so one opened after a
-preference is set stops, not measured. `ramheaps` measures the storage
+the probe's own. `prefsysdb` sets the system's preferences: each change
+is written at once over Saved Preferences' `psys` 0, whose first
+eighteen bytes are those `PrefGetPreferences` gives, in place, no change
+counted; Unsaved Preferences is left. PalmLoom does that too. The
+password, the volumes, the time before turning off and the hard
+buttons' creators PalmLoom keeps elsewhere, their places in the
+databases not measured, so a preferences' database opened after one of
+them is set still stops. `ramheaps` measures the storage
 heap's free bytes as a probe starts, the same on both ROMs: PalmLoom's
 chunks, less the probe's own database by its size, one for one as a
 copy of the probe a thousand bytes bigger shows, less 1,120 bytes of the

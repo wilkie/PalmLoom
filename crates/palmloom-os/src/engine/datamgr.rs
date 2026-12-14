@@ -2036,6 +2036,24 @@ impl Engine {
         Ok(true)
     }
 
+    /// The system's preferences written over the first bytes of Saved
+    /// Preferences' `psys` 0, in place, no change counted, as
+    /// `set_system` says; nothing where there is none.
+    pub(super) fn write_saved_system(&mut self, system: &[u8]) -> Answer {
+        let Some(database) = self.preferences_database(true) else {
+            return Ok(());
+        };
+        let Some(resource) = database
+            .resources
+            .iter()
+            .find(|resource| resource.kind == u32::from_be_bytes(*b"psys") && resource.id == 0)
+        else {
+            return Ok(());
+        };
+        let (at, _) = self.handle_chunk(resource.handle)?;
+        self.write(at, system)
+    }
+
     fn preferences_database(&self, saved: bool) -> Option<&Database> {
         let name = if saved { SAVED_PREFERENCES } else { UNSAVED_PREFERENCES };
         self.dm.databases.iter().find(|database| database.name == name)

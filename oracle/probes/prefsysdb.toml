@@ -1,0 +1,3 @@
+about = "The preferences' databases as the system's preferences are set"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

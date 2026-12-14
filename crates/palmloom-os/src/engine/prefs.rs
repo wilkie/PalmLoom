@@ -68,13 +68,17 @@ const AUTO_OFF_SECONDS: u16 = 120;
 const CHANGED: [(u8, usize); 6] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7)];
 
 impl Engine {
-    /// Whether a program has set any preference, which the preferences'
-    /// databases the reset made do not follow.
+    /// Whether a program has set any preference that the preferences'
+    /// databases do not follow: the system's eighteen bytes they do
+    /// (`set_system`); the password, the volumes, the time before turning
+    /// off and the choices past those bytes, not measured, they do not.
     pub(super) fn preferences_set(&self) -> bool {
         let prefs = &self.prefs;
         prefs.password.is_some()
-            || prefs.system.is_some()
-            || !prefs.choices.is_empty()
+            || prefs
+                .choices
+                .keys()
+                .any(|choice| !CHANGED.iter().any(|(changed, _)| changed == choice))
             || prefs.auto_off.is_some()
             || prefs.volumes.is_some()
     }
@@ -119,8 +123,16 @@ impl Engine {
         if system[..12] != current[..12] {
             return super::fault("PrefSetPreferences changing the formats: not measured");
         }
+        self.set_system(system)
+    }
+
+    /// The system's preferences kept, and written over the first eighteen
+    /// bytes of Saved Preferences' `psys` 0, in place, no change counted
+    /// [measured: case:prefsysdb, the time format, the week's start and
+    /// private records hidden].
+    fn set_system(&mut self, system: [u8; 18]) -> Answer {
         self.prefs.system = Some(system);
-        Ok(())
+        self.write_saved_system(&system)
     }
 
     /// `Int16 PrefGetAppPreferences(UInt32 creator, UInt16 id, void
@@ -306,8 +318,7 @@ impl Engine {
             self.prefs.choices.insert(8 + index as u8, u32::from(level));
             let mut system = self.system_preferences();
             system[9 + index] = level;
-            self.prefs.system = Some(system);
-            return Ok(());
+            return self.set_system(system);
         }
         let Ok(byte) = u8::try_from(value) else {
             return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
@@ -318,8 +329,7 @@ impl Engine {
         self.prefs.choices.insert(choice, value);
         let mut system = self.system_preferences();
         system[at] = byte;
-        self.prefs.system = Some(system);
-        Ok(())
+        self.set_system(system)
     }
 
     /// `void SndSetDefaultVolume(UInt16 *alarmAmpP, UInt16 *sysAmpP,
