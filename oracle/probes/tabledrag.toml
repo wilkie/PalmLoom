@@ -1,0 +1,3 @@
+about = "Tables under a dragged pen: items left before the pen is lifted"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

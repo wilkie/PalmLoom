@@ -1,0 +1,814 @@
+{
+  "case": "tabledrag",
+  "caseHash": "sha256:22ed90ad2cb21b73c00a1df0e75474cff7daf8a59dcae063b82a4becabd7c519",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1800",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1800",
+          "section": "open"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "draw",
+          "result": "116 18 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 0 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "draw",
+          "result": "116 29 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 1 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "draw",
+          "result": "116 40 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 2 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "draw",
+          "result": "116 51 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 3 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 4 4",
+          "function": "draw",
+          "result": "116 62 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 4 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "draw",
+          "result": "116 73 30 11",
+          "section": "open"
+        },
+        {
+          "args": "custom 5 4",
+          "function": "font",
+          "result": "1",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "open"
+        },
+        {
+          "args": "stroke 30,45 30,100 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "label below"
+        },
+        {
+          "args": "label below 0",
+          "function": "event",
+          "result": "1 1 30 44 170",
+          "section": "label below"
+        },
+        {
+          "args": "label below 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "label below"
+        },
+        {
+          "args": "label below 1",
+          "function": "event",
+          "result": "18 1 30 44 1801 its object 2 1",
+          "section": "label below"
+        },
+        {
+          "args": "label below 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label below"
+        },
+        {
+          "args": "label below 2",
+          "function": "event",
+          "result": "31 0 0 0 1801 its object 2 1",
+          "section": "label below"
+        },
+        {
+          "args": "label below 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label below"
+        },
+        {
+          "args": "label below 3",
+          "function": "event",
+          "result": "2 0 30 99 30 44 30 99",
+          "section": "label below"
+        },
+        {
+          "args": "label below 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label below"
+        },
+        {
+          "args": "label below",
+          "function": "events",
+          "result": "4",
+          "section": "label below"
+        },
+        {
+          "args": "label below",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "label below"
+        },
+        {
+          "args": "label below",
+          "function": "selected",
+          "result": "0",
+          "section": "label below"
+        },
+        {
+          "args": "label below 0 0",
+          "function": "selection",
+          "result": "0",
+          "section": "label below"
+        },
+        {
+          "args": "label below",
+          "function": "checked",
+          "result": "0",
+          "section": "label below"
+        },
+        {
+          "args": "stroke 30,45 30,67 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "label down"
+        },
+        {
+          "args": "label down 0",
+          "function": "event",
+          "result": "1 1 30 44 170",
+          "section": "label down"
+        },
+        {
+          "args": "label down 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "label down"
+        },
+        {
+          "args": "label down 1",
+          "function": "event",
+          "result": "18 1 30 44 1801 its object 2 1",
+          "section": "label down"
+        },
+        {
+          "args": "label down 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label down"
+        },
+        {
+          "args": "label down 2",
+          "function": "event",
+          "result": "31 0 0 0 1801 its object 2 1",
+          "section": "label down"
+        },
+        {
+          "args": "label down 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label down"
+        },
+        {
+          "args": "label down 3",
+          "function": "event",
+          "result": "2 0 30 66 30 44 30 66",
+          "section": "label down"
+        },
+        {
+          "args": "label down 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label down"
+        },
+        {
+          "args": "label down",
+          "function": "events",
+          "result": "4",
+          "section": "label down"
+        },
+        {
+          "args": "label down",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "label down"
+        },
+        {
+          "args": "label down",
+          "function": "selected",
+          "result": "0",
+          "section": "label down"
+        },
+        {
+          "args": "label down 0 0",
+          "function": "selection",
+          "result": "0",
+          "section": "label down"
+        },
+        {
+          "args": "label down",
+          "function": "checked",
+          "result": "0",
+          "section": "label down"
+        },
+        {
+          "args": "stroke 30,45 30,100 30,46 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 0",
+          "function": "event",
+          "result": "1 1 30 44 170",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 1",
+          "function": "event",
+          "result": "18 1 30 44 1801 its object 2 1",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 2",
+          "function": "event",
+          "result": "19 1801 its object 2 1",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 3",
+          "function": "event",
+          "result": "2 0 30 45 30 44 30 45",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back",
+          "function": "events",
+          "result": "4",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back",
+          "function": "drawn",
+          "result": "C49FD7F4 2184 0 0 159 82",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back",
+          "function": "selected",
+          "result": "1",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back 2 1",
+          "function": "selection",
+          "result": "0",
+          "section": "label off and back"
+        },
+        {
+          "args": "label off and back",
+          "function": "checked",
+          "result": "0",
+          "section": "label off and back"
+        },
+        {
+          "args": "stroke 5,23 60,100 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 0",
+          "function": "event",
+          "result": "1 1 5 22 170",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 1",
+          "function": "event",
+          "result": "18 1 5 22 1801 its object 0 0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 2",
+          "function": "event",
+          "result": "31 0 0 0 1801 its object 0 0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 3",
+          "function": "event",
+          "result": "2 0 60 99 5 22 60 99",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off",
+          "function": "events",
+          "result": "4",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off",
+          "function": "selected",
+          "result": "0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off 2 1",
+          "function": "selection",
+          "result": "0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "checkbox off",
+          "function": "checked",
+          "result": "0",
+          "section": "checkbox off"
+        },
+        {
+          "args": "stroke 60,56 60,120 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "number off"
+        },
+        {
+          "args": "number off 0",
+          "function": "event",
+          "result": "1 1 60 55 170",
+          "section": "number off"
+        },
+        {
+          "args": "number off 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "number off"
+        },
+        {
+          "args": "number off 1",
+          "function": "event",
+          "result": "18 1 60 55 1801 its object 3 2",
+          "section": "number off"
+        },
+        {
+          "args": "number off 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "number off"
+        },
+        {
+          "args": "number off 2",
+          "function": "event",
+          "result": "31 0 0 0 1801 its object 3 2",
+          "section": "number off"
+        },
+        {
+          "args": "number off 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "number off"
+        },
+        {
+          "args": "number off 3",
+          "function": "event",
+          "result": "2 0 60 119 60 55 60 119",
+          "section": "number off"
+        },
+        {
+          "args": "number off 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "number off"
+        },
+        {
+          "args": "number off",
+          "function": "events",
+          "result": "4",
+          "section": "number off"
+        },
+        {
+          "args": "number off",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "number off"
+        },
+        {
+          "args": "number off",
+          "function": "selected",
+          "result": "0",
+          "section": "number off"
+        },
+        {
+          "args": "number off 2 1",
+          "function": "selection",
+          "result": "0",
+          "section": "number off"
+        },
+        {
+          "args": "number off",
+          "function": "checked",
+          "result": "0",
+          "section": "number off"
+        },
+        {
+          "args": "stroke 140,23 140,120 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 0",
+          "function": "event",
+          "result": "1 1 140 22 170",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 1",
+          "function": "event",
+          "result": "18 1 140 22 1801 its object 0 4",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 2",
+          "function": "event",
+          "result": "31 0 0 0 1801 its object 0 4",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 3",
+          "function": "event",
+          "result": "2 0 140 119 140 22 140 119",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off",
+          "function": "events",
+          "result": "4",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off",
+          "function": "selected",
+          "result": "0",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off 2 1",
+          "function": "selection",
+          "result": "0",
+          "section": "custom off"
+        },
+        {
+          "args": "custom off",
+          "function": "checked",
+          "result": "0",
+          "section": "custom off"
+        },
+        {
+          "args": "tap 30 45",
+          "function": "pen",
+          "result": "200",
+          "section": "label"
+        },
+        {
+          "args": "label 0",
+          "function": "event",
+          "result": "1 1 30 44 170",
+          "section": "label"
+        },
+        {
+          "args": "label 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label 1",
+          "function": "event",
+          "result": "18 1 30 44 1801 its object 2 1",
+          "section": "label"
+        },
+        {
+          "args": "label 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label 2",
+          "function": "event",
+          "result": "19 1801 its object 2 1",
+          "section": "label"
+        },
+        {
+          "args": "label 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label 3",
+          "function": "event",
+          "result": "2 0 30 44 30 44 30 44",
+          "section": "label"
+        },
+        {
+          "args": "label 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "events",
+          "result": "4",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "drawn",
+          "result": "C49FD7F4 2184 0 0 159 82",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "selected",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label 2 1",
+          "function": "selection",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "checked",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "stroke 30,34 100,120 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 0",
+          "function": "event",
+          "result": "1 1 30 33 170",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 1",
+          "function": "event",
+          "result": "18 1 30 33 1801 its object 1 1",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 2",
+          "function": "event",
+          "result": "31 0 0 0 1801 its object 1 1",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 3",
+          "function": "event",
+          "result": "2 0 100 119 30 33 100 119",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off",
+          "function": "events",
+          "result": "4",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off",
+          "function": "drawn",
+          "result": "FE7BC893 1902 0 0 159 82",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off",
+          "function": "selected",
+          "result": "0",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off 2 1",
+          "function": "selection",
+          "result": "0",
+          "section": "label then off"
+        },
+        {
+          "args": "label then off",
+          "function": "checked",
+          "result": "0",
+          "section": "label then off"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

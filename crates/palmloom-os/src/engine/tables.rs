@@ -22,6 +22,7 @@ use super::{Answer, Engine, Stop, fault};
 pub(super) const TABLE: u8 = 3;
 pub(super) const TBL_ENTER: u16 = 18;
 pub(super) const TBL_SELECT: u16 = 19;
+const TBL_EXIT: u16 = 31;
 
 // A `TableType`'s fields.
 const BOUNDS: u32 = 2;
@@ -1068,11 +1069,13 @@ impl Engine {
     /// A `tblEnterEvent`: the pen followed until it is lifted, and the item
     /// turned over, a checkbox, or else selected, inverted, and the one
     /// selected before put back; then a `tblSelectEvent` queued, and the
-    /// event said not handled [measured: case:tables].
+    /// event said not handled [measured: case:tables]. The pen lifted off
+    /// the item, of all but text and popups, the table's exit instead
+    /// [measured: case:tabledrag].
     pub(super) fn table_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         let table = self.read32(event + 10)?;
         let (row, column) = (self.read16(event + 14)?, self.read16(event + 16)?);
-        self.track_pen();
+        let up = self.lifted()?;
         let Some(bounds) = self.item_bounds(table, row, column)? else {
             return Ok(false);
         };
@@ -1100,6 +1103,11 @@ impl Engine {
         if style == POPUP_ITEM {
             return self.popup_entered(form, item, bounds, event, &data);
         }
+        if !(bounds[0]..bounds[0] + bounds[2]).contains(&up.0)
+            || !(bounds[1]..bounds[1] + bounds[3]).contains(&up.1)
+        {
+            return self.table_exited(form, table, event, &data);
+        }
         let was = self.draw;
         self.draw = form;
         if style == CHECKBOX_ITEM {
@@ -1112,6 +1120,27 @@ impl Engine {
         }
         self.draw = was;
         self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
+        Ok(false)
+    }
+
+    /// The pen lifted off the item it went down on: a checkbox as it was,
+    /// nothing selected, the item selected before put back, its row and
+    /// column kept, and a `tblExitEvent` queued; not handled [measured:
+    /// case:tabledrag, #label then off the label selected before].
+    fn table_exited(&mut self, form: u32, table: u32, event: u32, data: &[u8]) -> Result<bool, Stop> {
+        let attr = self.read16(table + ATTR)?;
+        if attr & SELECTED != 0 {
+            let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
+            if let Some(before) = self.item_bounds(table, row, column)? {
+                let was = self.draw;
+                self.draw = form;
+                let inverted = self.rectangle_in_draw(before, 0, Mode::Invert);
+                self.draw = was;
+                inverted?;
+            }
+            self.write16(table + ATTR, attr & !SELECTED)?;
+        }
+        self.enqueue_made_of(event, TBL_EXIT, false, data)?;
         Ok(false)
     }
 

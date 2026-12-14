@@ -151,8 +151,13 @@ text: the field takes the pen itself, no moves reaching the program,
 and selects from the nearer edge of the character where the pen went
 down to that where it is lifted, the insertion point at the end that
 moved; a row past the text's last line is its end. PalmLoom does it.
-Not yet: dragging the Date Book's events, time items, the alert's help
-button.
+`tabledrag` lifts the pen off a table's item it went down on: a
+`tblExitEvent` instead of the select, nothing left selected, a selection
+before taken away too, a checkbox as it was; back on the item before it
+is lifted, the select as a tap gives. `datedrag` drags in the Date
+Book's day view: Palm OS 3.0's moves no appointment, its time dragged
+off is the table's exit, no Set Time. PalmLoom does both. Not yet: time
+items, the alert's help button.
 
 Until now the reference itself could not drag, nor repeat, nor scroll by
 a bar: while the pen was down, a program waiting in `EvtGetEvent` got no
