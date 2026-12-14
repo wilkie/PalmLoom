@@ -84,6 +84,9 @@ const LIST_DRAWN: u16 = 0x2000;
 /// `ListType`'s `drawItemsCallback`, the program's own drawing of its
 /// items [documented: `List.h`].
 const LIST_DRAW_FUNCTION: u32 = 28;
+
+/// The scroll button's lower half, as a key.
+const PAGE_DOWN_KEY: u16 = 0x000C;
 const BUTTON: u8 = 0;
 const PUSH_BUTTON: u8 = 1;
 const CHECKBOX: u8 = 2;
@@ -629,7 +632,6 @@ impl Engine {
         let current = self.read16(at + 18)?;
         let first = self.read16(at + 20)?;
         let table = self.read32(at + 12)?;
-        self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         // Drawn the first time, its current item's row is inverted; drawn
         // again with its form, the item's text alone is drawn inverted
@@ -661,6 +663,22 @@ impl Engine {
             y += line;
             item += 1;
         }
+        // Items past those shown: the arrows a popup list draws, placed so
+        // in it [measured: case:memocatfull#opened, Edit Categories' list
+        // at its last page, its arrow up].
+        if first > 0 {
+            let (wide, _) = Self::measured(SYMBOL_FONT, &[LIST_UP_ARROW])?;
+            let at = (left + width - wide + 1, top + 1);
+            self.draw_text(SYMBOL_FONT, &[LIST_UP_ARROW], at, Ink::Paint)?;
+        }
+        if item < items {
+            let (wide, high) = Self::measured(SYMBOL_FONT, &[LIST_DOWN_ARROW])?;
+            let at = (left + width - wide + 1, top + height - high);
+            self.draw_text(SYMBOL_FONT, &[LIST_DOWN_ARROW], at, Ink::Paint)?;
+        }
+        // Its frame after, over an arrow's blank column past it
+        // [measured: case:memocatfull#opened].
+        self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
         let attr = self.read16(at + 10)?;
         self.write16(at + 10, attr | LIST_DRAWN)
     }
@@ -1286,14 +1304,63 @@ impl Engine {
         let window = self.new_window(bounds, POPUP_FRAME)?;
         self.erase_on_display(framed)?;
         self.draw_frame_of(window)?;
+        let was_draw = self.draw;
+        self.draw = window;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let items = self.read16(list + 16)?;
+        let mut first = self.read16(list + 20)?;
+        self.draw_popup_items(list, [width, height], first)?;
+        let was_active = self.events.active;
+        self.events.active = window;
+        // The scroll button pages it, to its end at most [measured:
+        // case:memocatfull#paged, 4 of 18 items down, none then
+        // selected shown]; a page of all its lines, or one less, not
+        // told apart; up, not measured.
+        let visible = (height / line) as u16;
+        let (x, y) = loop {
+            self.pictures_later()?;
+            let Some(key) = self.button_next() else {
+                break self.tap_later()?;
+            };
+            if key != PAGE_DOWN_KEY {
+                return fault(format!("a popup list given key {key:#x}: not measured"));
+            }
+            let end = items.saturating_sub(visible);
+            let to = |page: u16| (first + page).min(end);
+            if to(visible) != to(visible - 1) {
+                return fault("a popup list paged where a page is not told apart: not measured");
+            }
+            first = to(visible);
+            self.write16(list + 20, first)?;
+            self.rectangle_in_draw([0, 0, width, height], 0, Mode::Erase)?;
+            self.draw_popup_items(list, [width, height], first)?;
+        };
+        let (x, y) = (i32::from(x) - left, i32::from(y) - top);
+        self.set_last_point((x as i16, y as i16));
+        let chosen = if (0..width).contains(&x) && (0..height).contains(&y) {
+            let item = i32::from(first) + y / line;
+            (item < i32::from(items)).then_some(item as u16)
+        } else {
+            None
+        };
+        self.forget_window(window)?;
+        self.restore_bits(saved, (framed[0], framed[1]))?;
+        self.draw = was_draw;
+        self.set_active_window(was_active);
+        if let Some(item) = chosen {
+            self.write16(list + 18, item)?;
+        }
+        Ok(chosen)
+    }
+
+    /// A popup list's items drawn from the first given, its arrows, and
+    /// the current item's row inverted where it shows.
+    fn draw_popup_items(&mut self, list: u32, [width, height]: [i32; 2], first: u16) -> Answer {
         let font = self.byte(list + 22)?;
         let (_, line) = Self::measured(font, b"")?;
         let items = self.read16(list + 16)?;
         let current = self.read16(list + 18)?;
-        let first = self.read16(list + 20)?;
         let table = self.read32(list + 12)?;
-        let was_draw = self.draw;
-        self.draw = window;
         // A list with a drawing function of its program's has each item
         // drawn by it, given the item, its row and the list's texts, and
         // the current item's row inverted after [measured: case:dateprefs,
@@ -1340,26 +1407,7 @@ impl Engine {
         if let Some(y) = current_row {
             self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert)?;
         }
-        let was_active = self.events.active;
-        self.events.active = window;
-        self.pictures_later()?;
-        let (x, y) = self.tap_later()?;
-        let (x, y) = (i32::from(x) - left, i32::from(y) - top);
-        self.set_last_point((x as i16, y as i16));
-        let chosen = if (0..width).contains(&x) && (0..height).contains(&y) {
-            let item = i32::from(first) + y / line;
-            (item < i32::from(items)).then_some(item as u16)
-        } else {
-            None
-        };
-        self.forget_window(window)?;
-        self.restore_bits(saved, (framed[0], framed[1]))?;
-        self.draw = was_draw;
-        self.set_active_window(was_active);
-        if let Some(item) = chosen {
-            self.write16(list + 18, item)?;
-        }
-        Ok(chosen)
+        Ok(())
     }
 
     /// `void ListDrawDataFuncType(Int16 itemNum, RectangleType *bounds,
@@ -1496,7 +1544,11 @@ impl Engine {
         // [measured: case:todocategory#edit, Business; case:memocatedit#edit,
         // All].
         let selected = sorted.iter().position(|(_, at)| *at == current);
-        self.write16(list + 18, selected.map_or(0xFFFF, |at| at as u16))?;
+        let selected = selected.map_or(0xFFFF, |at| at as u16);
+        self.write16(list + 18, selected)?;
+        // It made shown, none its last page [measured:
+        // case:memocatfull#opened, fifteen categories, none selected].
+        self.make_item_visible(list, selected)?;
         let mut sorted = sorted;
         self.redraw_list(list)?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
@@ -1548,7 +1600,11 @@ impl Engine {
             let selected = index.and_then(|index| {
                 sorted.iter().position(|(_, at)| usize::from(*at) == index)
             });
-            self.write16(list + 18, selected.map_or(0xFFFF, |at| at as u16))?;
+            let selected = selected.map_or(0xFFFF, |at| at as u16);
+            self.write16(list + 18, selected)?;
+            if sorted.len() > 9 {
+                return fault("Edit Categories' list made again past a page: not measured");
+            }
             self.redraw_list(list)?;
         }
         self.write32(list + 12, 0)?;
@@ -1585,10 +1641,17 @@ impl Engine {
             // case:memocaterrors#empty]; a name had already is said so,
             // with the System's alert, and all left as it was too
             // [measured: case:memocaterrors#had].
+            // None free: said so with the System's alert, before any name
+            // is asked for, and all left as it was [measured:
+            // case:memocatfull#full].
+            let names = self.category_names(reference)?;
+            let Some(index) = (uneditable..16).find(|&index| names[index].is_empty()) else {
+                self.alert(Self::CATEGORIES_FULL_ALERT, [0; 3])?;
+                return Ok(Edited::Unchanged);
+            };
             let Some(name) = self.ask_category_name(b"")? else {
                 return Ok(Edited::Unchanged);
             };
-            let names = self.category_names(reference)?;
             if name.is_empty() {
                 return Ok(Edited::Unchanged);
             }
@@ -1596,9 +1659,6 @@ impl Engine {
                 self.say_category_had(&name)?;
                 return Ok(Edited::Unchanged);
             }
-            let Some(index) = (uneditable..16).find(|&index| names[index].is_empty()) else {
-                return fault("a new category with none free: not measured");
-            };
             self.set_category(reference, index, &name, 2)?;
             Ok(Edited::Named(index))
         } else if button == rename {
@@ -1621,11 +1681,13 @@ impl Engine {
             // As another: asked whether to merge them, with the System's
             // alert; its Yes puts the category's records in the other, it
             // gone, the other selected after [measured:
-            // case:memocatmerge#merging, #merged]. Its No, not measured.
+            // case:memocatmerge#merging, #merged]; its No leaves all as it
+            // was, the category still selected [measured:
+            // case:memocatfull#not merged].
             if let Some(into) = names.iter().position(|other| *other == name) {
                 self.alert(Self::MERGE_CATEGORY_ALERT, [0; 3])?;
                 if self.cpu.registers.d[0] != 0 {
-                    return fault("Edit Categories' merge answered No: not measured");
+                    return Ok(Edited::Unchanged);
                 }
                 self.merge_category(reference, usize::from(index), into)?;
                 return Ok(Edited::Named(into));
@@ -1760,6 +1822,9 @@ impl Engine {
     /// another.
     const MERGE_CATEGORY_ALERT: u16 = 10005;
 
+    /// The System's alert saying all the categories are used.
+    const CATEGORIES_FULL_ALERT: u16 = 10014;
+
     /// The System's string for the categories' editing item.
     const DEFAULT_EDITING_STRING: u16 = 10005;
 
@@ -1804,7 +1869,21 @@ impl Engine {
         self.write32(list + 12, chunk)?;
         self.write16(list + 16, count as u16)?;
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        self.write16(list + 8, (count as i32 * line) as u16)?;
+        // As many lines as there are items; where they do not fit on the
+        // screen, as many as fit below 2, the list put there [measured:
+        // case:memocatfull#popup, 14 of 18 shown, at 2; its trace:
+        // `LstSetHeight` after `WinGetDisplayExtent`]. Its rule, of the
+        // one sample, not measured further.
+        let [_, top, _, _] = self.rect_at(list + 2)?;
+        let (_, origin_y) = self.active_origin()?;
+        let screen = super::window::SCREEN;
+        if i32::from(origin_y) + top + count as i32 * line > screen {
+            let fit = (screen - 2 - 2) / line;
+            self.write16(list + 4, (2 - i32::from(origin_y)) as u16)?;
+            self.write16(list + 8, (fit * line) as u16)?;
+        } else {
+            self.write16(list + 8, (count as i32 * line) as u16)?;
+        }
         let selected = items
             .iter()
             .position(|(_, category)| *category == Some(current))
@@ -3306,6 +3385,12 @@ impl Engine {
     pub(super) fn lst_make_item_visible(&mut self) -> Answer {
         let list = self.arg32(0)?;
         let item = self.arg16(4)?;
+        self.make_item_visible(list, item)
+    }
+
+    /// A list's item among those shown, as `LstMakeItemVisible` makes it:
+    /// none, 0xFFFF, its last page.
+    fn make_item_visible(&mut self, list: u32, item: u16) -> Answer {
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
         let [_, _, _, height] = self.rect_at(list + 2)?;
         let shown = (height / line).max(1) as u16;

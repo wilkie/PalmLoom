@@ -636,6 +636,14 @@ memos into the other, it gone, the other selected. Taps past the list's
 items, or on nothing, do nothing. A backspace that empties the name
 turns Graffiti's shift on, but only where no key waits after it
 (`EvtKeyQueueEmpty`, in the trace); PalmLoom does it all.
+`memocatfull` names every free category before Memo Pad starts. Its
+popup then shows 14 of 18 items, `CategorySelect` having put its list
+at 2 from the top (`LstSetHeight` after `WinGetDisplayExtent`, in the
+trace), and the scroll button pages it to its end. Edit Categories opens on its list's last
+page, none selected, with an arrow up, its frame drawn over the arrow's
+blank column. New says at once that all categories are used (the
+System's alert 10014), and a merge answered No leaves all as it was.
+PalmLoom does it all.
 `todocategory` takes the To Do List through the same System code:
 Business chosen, Home added in Edit Categories and chosen. It found that
 Edit Categories opens with the current category selected.
