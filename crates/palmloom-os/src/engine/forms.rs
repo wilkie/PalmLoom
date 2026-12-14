@@ -193,6 +193,9 @@ pub(super) struct Forms {
     /// made is where the first was [measured: case:forms#again].
     free: Vec<(u32, u32)>,
     pub(super) waiting: Vec<Waiting>,
+    /// A scroll bar's car the pen has taken: the bar, how far down the car
+    /// the pen took it, and the value to go back to off the bar.
+    pub(super) car: Option<(u32, i32, i16)>,
 }
 
 /// An item of a category list: its text, and its category, none for the

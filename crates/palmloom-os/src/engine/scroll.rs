@@ -112,8 +112,93 @@ impl Engine {
     pub(super) fn scroll_bar_entered(&mut self, event: u32) -> Result<bool, Stop> {
         let bar = self.read32(event + 10)?;
         self.read_pen_requests();
+        let point = (
+            i32::from(self.read16(event + 4)? as i16),
+            i32::from(self.read16(event + 6)? as i16),
+        );
+        if self.scroll_step(bar, point)? == 0 {
+            let car_top = self.car_top(bar)?;
+            self.forms.car = Some((bar, point.1 - car_top, 0));
+            let value = self.car_value(bar, point)?;
+            self.forms.car = Some((bar, point.1 - car_top, value));
+            return self.car_moved(event, bar, value);
+        }
         let time = self.events.ticks;
         self.scroll_bar_move(event, bar, time)
+    }
+
+    /// Where a bar's car's top is, drawn, in the active window.
+    fn car_top(&mut self, bar: u32) -> Result<i32, Stop> {
+        let [_, top, _, height] = self.rect_at(bar)?;
+        let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
+            .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
+        let (value, min, max, page) = (value?, min?, max?, page?);
+        let track = height - 12;
+        let car = (track * page / (max - min + page)).max(LEAST_CAR);
+        Ok(top + 6 + (track - car) * (value - min) / (max - min))
+    }
+
+    /// The value the car taken gives, the pen at a point of the active
+    /// window: its top where the pen is, less how far down it the pen took
+    /// it, through the track as the value through the range, rounded down,
+    /// kept to the range; the pen off the bar, more than ten rows below its
+    /// end, the value it was taken at [measured: case:scrolldrag; a scout
+    /// of its edge, 147 rows in, 148 off, the bar's end at 138]. How far
+    /// off its sides and top is off, not measured: ten taken.
+    fn car_value(&mut self, bar: u32, (x, y): (i32, i32)) -> Result<i16, Stop> {
+        let Some((_, taken, save)) = self.forms.car else {
+            return Ok(self.read16(bar + VALUE)? as i16);
+        };
+        let [left, top, wide, height] = self.rect_at(bar)?;
+        if x < left - 10 || x >= left + wide + 10 || y < top - 10 || y >= top + height + 10 {
+            return Ok(save);
+        }
+        let [min, max, page] =
+            [MIN, MAX, PAGE].map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
+        let (min, max, page) = (min?, max?, page?);
+        let track = height - 12;
+        let car = (track * page / (max - min + page)).max(LEAST_CAR);
+        let value = ((y - taken - (top + 6)) * (max - min)).div_euclid(track - car) + min;
+        Ok(value.clamp(min, max) as i16)
+    }
+
+    /// The car taken: its value set to what the pen gives, if not what it
+    /// is, drawn, and a repeat queued, its point not the pen's, which no
+    /// probe records; else the pen
+    /// followed, each sample of it, until it gives another or is lifted,
+    /// and then the exit [measured: case:scrolldrag].
+    fn car_moved(&mut self, event: u32, bar: u32, value: i16) -> Result<bool, Stop> {
+        let mut value = value;
+        loop {
+            let now = self.read16(bar + VALUE)? as i16;
+            if value != now {
+                return self.car_repeat(event, bar, now, value);
+            }
+            if !self.pen_down_now() {
+                self.forms.car = None;
+                return self.scroll_bar_exit(event, bar);
+            }
+            self.events.ticks += 2;
+            let (x, y) = self.pen_point();
+            let (left, top) = self.active_origin()?;
+            value = self.car_value(bar, (i32::from(x - left), i32::from(y - top)))?;
+        }
+    }
+
+    fn car_repeat(&mut self, event: u32, bar: u32, was: i16, value: i16) -> Result<bool, Stop> {
+        self.write16(bar + VALUE, value as u16)?;
+        let saved = self.draw;
+        self.draw = self.forms.active;
+        let drawn = self.draw_scroll_bar(bar);
+        self.draw = saved;
+        drawn?;
+        let mut data = self.read16(bar + 8)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&bar.to_be_bytes());
+        data.extend_from_slice(&was.to_be_bytes());
+        data.extend_from_slice(&value.to_be_bytes());
+        data.extend_from_slice(&self.events.ticks.to_be_bytes());
+        self.enqueue_made_of(event, SCL_REPEAT, true, &data)?;
+        Ok(true)
     }
 
     /// `sclRepeatEvent`: the pen held to ten ticks after the repeat's
@@ -123,6 +208,10 @@ impl Engine {
     /// repeating button's].
     pub(super) fn scroll_bar_repeated(&mut self, event: u32) -> Result<bool, Stop> {
         let bar = self.read32(event + 10)?;
+        if self.forms.car.is_some_and(|(taken, _, _)| taken == bar) {
+            let value = self.read16(bar + VALUE)? as i16;
+            return self.car_moved(event, bar, value);
+        }
         let due = self.read32(event + 18)? + SCROLL_REPEAT;
         self.read_pen_requests();
         if self.pen_up_by(due + PEN_SHORT) {

@@ -47,7 +47,11 @@
 -- stroke X,Y X,Y ... after D <TAB> MS" has it put down at the first point D
 -- milliseconds later, moved along the points at an even speed, a step each
 -- frame, and lifted at the last MS milliseconds after it went down: for
--- Graffiti, in the silkscreen's writing area, y to 220.
+-- Graffiti, in the silkscreen's writing area, y to 220. A stroke over the
+-- display, its first point's y under 160, a drag, is held at its first
+-- point 100 milliseconds before it moves and at its last 300 after, so
+-- that the OS's samples, and a program slow to look, find where it
+-- begins and ends.
 --
 -- A probe may ask for a hard button likewise: a record "button <TAB> press
 -- N after D <TAB> MS" has button N, 1 to 4 from the left (the machine's
@@ -525,10 +529,10 @@ keep.frame = emu.register_frame_done(function()
     if fraction >= 1 then
       local last = stroking.points[#stroking.points]
       press(last[1], last[2])
-      lift = now
+      lift = now + stroking.dwell * 3
       stroking = nil
     else
-      press(along(stroking.points, fraction))
+      press(along(stroking.points, math.max(fraction, 0)))
     end
   end
   while timeline[1] and now >= timeline[1].at do
@@ -549,7 +553,8 @@ keep.frame = emu.register_frame_done(function()
     elseif step.stroke then
       assert(not stroking, "a stroke asked for while another is drawn")
       press(step.stroke[1][1], step.stroke[1][2])
-      stroking = { points = step.stroke, began = now, duration = step.duration }
+      local dwell = step.stroke[1][2] < 160 and 0.1 or 0
+      stroking = { points = step.stroke, began = now + dwell, duration = step.duration, dwell = dwell }
     elseif step.keys then
       type_keys(step.keys)
     elseif step.snap then

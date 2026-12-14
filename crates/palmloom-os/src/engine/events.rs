@@ -19,6 +19,14 @@ const KEY_QUEUE: u32 = 64;
 const PEN_QUEUE: u32 = 256;
 const PEN_DOWN: u16 = 1;
 const PEN_UP: u16 = 2;
+const PEN_MOVE: u16 = 3;
+/// The ticks from one of a drag's `penMoveEvent`s to the next [measured:
+/// case:pendrag, a scout of its times: every second tick].
+const MOVE_TICKS: u32 = 2;
+/// The ticks the host holds a drag at its first point before it moves,
+/// and at its last before it lifts it (`oracle/host/record.lua`).
+const DWELL: u32 = 10;
+const DWELL_END: u32 = 30;
 const KEY_DOWN: u16 = 4;
 const WIN_ENTER: u16 = 5;
 const WIN_EXIT: u16 = 6;
@@ -85,6 +93,9 @@ pub(super) struct Events {
     /// A Graffiti stroke the pen is drawing: its points on the digitizer,
     /// and how long it takes, in milliseconds.
     pub(super) stroke: Option<(Vec<(i16, i16)>, u32)>,
+    /// A stroke over the display being drawn: its points, the tick it
+    /// began, the ticks it takes, and the tick of its next move.
+    drag: Option<Drag>,
     /// What Graffiti keeps between strokes.
     pub(super) graffiti: GraffitiInput,
     /// The key of the hard button pressed last, if any has been.
@@ -100,6 +111,45 @@ const PAGE_UP: u16 = 0x000B;
 const PAGE_DOWN: u16 = 0x000C;
 const COMMAND: u16 = 0x0008;
 const AUTO_REPEAT: u16 = 0x0080;
+
+/// A stroke over the display, a drag, being drawn.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Drag {
+    points: Vec<(i16, i16)>,
+    began: u32,
+    ticks: u32,
+    next: u32,
+}
+
+impl Drag {
+    /// Where the pen is at a tick, on the display: as far along the
+    /// stroke's points as the time is through it, at an even speed, as the
+    /// host moves it, y found as the digitizer finds it.
+    fn at(&self, tick: u32) -> (i16, i16) {
+        let fraction = if self.ticks == 0 {
+            1.0
+        } else {
+            f64::from(tick.saturating_sub(self.began).min(self.ticks)) / f64::from(self.ticks)
+        };
+        let length = |a: (i16, i16), b: (i16, i16)| {
+            f64::from(b.0 - a.0).hypot(f64::from(b.1 - a.1))
+        };
+        let total: f64 = self.points.windows(2).map(|w| length(w[0], w[1])).sum();
+        let mut left = fraction * total;
+        let mut found = self.points[self.points.len() - 1];
+        for w in self.points.windows(2) {
+            let part = length(w[0], w[1]);
+            if left <= part {
+                let along = if part > 0.0 { left / part } else { 1.0 };
+                let step = |a: i16, b: i16| (f64::from(a) + f64::from(b - a) * along).round() as i16;
+                found = (step(w[0].0, w[1].0), step(w[0].1, w[1].1));
+                break;
+            }
+            left -= part;
+        }
+        (found.0, digitized(i32::from(found.1)) as i16)
+    }
+}
 
 /// A probe's request for later (`oracle/host/record.lua`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -165,6 +215,7 @@ impl Default for Events {
             read: 0,
             later: VecDeque::new(),
             stroke: None,
+            drag: None,
             graffiti: GraffitiInput::default(),
             last_button: None,
         }
@@ -396,6 +447,27 @@ impl Engine {
     /// `SysHandleEvent`.
     fn stroke_now(&mut self, points: Vec<(i16, i16)>, at: u32, ms: u32) {
         let (x, y) = points[0];
+        // Over the display, a drag: the pen down at its start, held there
+        // `DWELL`, moved, held at its end `DWELL_END` and lifted, as the host
+        // draws it [measured: case:pendrag].
+        if y < 160 {
+            let down = self.events.ticks.max(at);
+            let until = down + DWELL + ms / 10 + DWELL_END;
+            let drag = Drag {
+                points,
+                began: down + DWELL,
+                ticks: ms / 10,
+                next: down + MOVE_TICKS,
+            };
+            self.events.ticks = down;
+            self.events.presses.push((down, until));
+            self.events.touch = Some((x, digitized(i32::from(y)) as i16, until));
+            self.events.pen = (x, digitized(i32::from(y)) as i16, true);
+            self.events.said_down = false;
+            self.events.entered_for_pen = false;
+            self.events.drag = Some(drag);
+            return;
+        }
         let y = digitized(i32::from(y)) as i16;
         self.events.ticks = self.events.ticks.max(at) + ms / 10;
         self.events.presses.push((self.events.ticks - ms / 10, self.events.ticks));
@@ -451,6 +523,25 @@ impl Engine {
         self.events.last = point;
     }
 
+    /// Where the pen is now, on the display, a drag's moved to it.
+    pub(super) fn pen_point(&mut self) -> (i16, i16) {
+        self.pen_dragged();
+        let (x, y, _) = self.events.pen;
+        (x, y)
+    }
+
+    /// The pen moved to where a drag has it now, to its end once lifted.
+    fn pen_dragged(&mut self) {
+        if let Some(drag) = &self.events.drag {
+            let tick = self.events.ticks.min(drag.began + drag.ticks);
+            let (x, y) = drag.at(tick);
+            self.events.pen = (x, y, self.events.pen.2);
+            if let Some((_, _, until)) = self.events.touch {
+                self.events.touch = Some((x, y, until));
+            }
+        }
+    }
+
     pub(super) fn pen_down_now(&self) -> bool {
         self.events
             .touch
@@ -483,6 +574,7 @@ impl Engine {
         if let Some((_, _, until)) = self.events.touch {
             self.events.ticks = self.events.ticks.max(until);
         }
+        self.pen_dragged();
         let (x, y, _) = self.events.pen;
         self.events.pen = (x, y, false);
         (x, y)
@@ -521,6 +613,7 @@ impl Engine {
         self.read_pen_requests();
         self.pictures_due()?;
         self.keys_due();
+        self.pen_dragged();
         let down = self.pen_down_now();
         if down && !self.events.said_down && !self.events.entered_for_pen {
             let (x, y, _) = self.events.pen;
@@ -546,6 +639,9 @@ impl Engine {
             self.write16(at + 4, point.0 as u16)?;
             return self.write16(at + 6, point.1 as u16);
         }
+        if down && self.events.said_down && self.pen_moved(at, timeout, (left, top))? {
+            return Ok(());
+        }
         if !down && self.events.said_down {
             // Up: where it went down and where it came up.
             let (x, y, _) = self.events.pen;
@@ -553,6 +649,7 @@ impl Engine {
             self.events.last = point;
             self.events.said_down = false;
             self.events.touch = None;
+            self.events.drag = None;
             self.events.pen.2 = false;
             self.write_pen_event(at, PEN_UP, point)?;
             let (sx, sy) = self.events.start;
@@ -594,6 +691,35 @@ impl Engine {
         }
         let point = self.pen_here()?;
         self.write_pen_event(at, 0, point)
+    }
+
+    /// Dragged: a move every second tick, at the point the pen has
+    /// reached, while it is down, waited for within the timeout; whether
+    /// one is written [measured: case:pendrag].
+    fn pen_moved(&mut self, at: u32, timeout: i32, (left, top): (i16, i16)) -> Result<bool, super::Stop> {
+        let Some(drag) = &self.events.drag else {
+            return Ok(false);
+        };
+        let Some((_, _, until)) = self.events.touch else {
+            return Ok(false);
+        };
+        let next = drag.next;
+        if next >= until || (timeout >= 0 && next > self.events.ticks.wrapping_add(timeout as u32)) {
+            return Ok(false);
+        }
+        self.events.ticks = self.events.ticks.max(next);
+        if let Some(drag) = &mut self.events.drag {
+            drag.next = self.events.ticks + MOVE_TICKS;
+        }
+        self.pen_dragged();
+        let (x, y, _) = self.events.pen;
+        let point = (x - left, y - top);
+        self.events.last = point;
+        self.write16(at, PEN_MOVE)?;
+        self.write(at + 2, &[1])?;
+        self.write16(at + 4, point.0 as u16)?;
+        self.write16(at + 6, point.1 as u16)?;
+        Ok(true)
     }
 
     /// Waiting a while: until the time is out, the pen is lifted, a tap
@@ -1022,6 +1148,7 @@ impl Engine {
     /// [measured: case:memodelete#launch].
     pub(super) fn evt_get_pen(&mut self) -> Answer {
         self.read_pen_requests();
+        self.pen_dragged();
         let (x, y, _) = self.events.pen;
         let down = self.pen_down_now();
         if down {

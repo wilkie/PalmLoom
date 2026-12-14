@@ -1,0 +1,466 @@
+{
+  "case": "scrolldrag",
+  "caseHash": "sha256:ea109cbca98319be8c9c853d83e1325fe42d0a8195ba2828685a12625900c241",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1900",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1900",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "repeated",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "open"
+        },
+        {
+          "args": "stroke 156,42 156,102 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "car down"
+        },
+        {
+          "args": "car down 0",
+          "function": "event",
+          "result": "1 1 156 41 170",
+          "section": "car down"
+        },
+        {
+          "args": "car down 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car down"
+        },
+        {
+          "args": "car down 1",
+          "function": "event",
+          "result": "32 1 156 41 1901 its object",
+          "section": "car down"
+        },
+        {
+          "args": "car down 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car down"
+        },
+        {
+          "args": "car down 2",
+          "function": "exit",
+          "result": "16 16",
+          "section": "car down"
+        },
+        {
+          "args": "car down 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car down"
+        },
+        {
+          "args": "car down 3",
+          "function": "event",
+          "result": "2 0 156 101 156 41 156 101",
+          "section": "car down"
+        },
+        {
+          "args": "car down 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car down"
+        },
+        {
+          "args": "car down",
+          "function": "events",
+          "result": "4",
+          "section": "car down"
+        },
+        {
+          "args": "car down",
+          "function": "repeated",
+          "result": "1",
+          "section": "car down"
+        },
+        {
+          "args": "car down",
+          "function": "drawn",
+          "result": "51161A30 242 153 20 159 136",
+          "section": "car down"
+        },
+        {
+          "args": "car down",
+          "function": "bar",
+          "result": "16 0 20 10",
+          "section": "car down"
+        },
+        {
+          "args": "stroke 156,102 156,62 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "car up"
+        },
+        {
+          "args": "car up 0",
+          "function": "event",
+          "result": "1 1 156 101 170",
+          "section": "car up"
+        },
+        {
+          "args": "car up 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car up"
+        },
+        {
+          "args": "car up 1",
+          "function": "event",
+          "result": "32 1 156 101 1901 its object",
+          "section": "car up"
+        },
+        {
+          "args": "car up 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car up"
+        },
+        {
+          "args": "car up 2",
+          "function": "exit",
+          "result": "5 5",
+          "section": "car up"
+        },
+        {
+          "args": "car up 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car up"
+        },
+        {
+          "args": "car up 3",
+          "function": "event",
+          "result": "2 0 156 62 156 101 156 62",
+          "section": "car up"
+        },
+        {
+          "args": "car up 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car up"
+        },
+        {
+          "args": "car up",
+          "function": "events",
+          "result": "4",
+          "section": "car up"
+        },
+        {
+          "args": "car up",
+          "function": "repeated",
+          "result": "1",
+          "section": "car up"
+        },
+        {
+          "args": "car up",
+          "function": "drawn",
+          "result": "C1208AC8 241 153 20 159 136",
+          "section": "car up"
+        },
+        {
+          "args": "car up",
+          "function": "bar",
+          "result": "5 0 20 10",
+          "section": "car up"
+        },
+        {
+          "args": "stroke 156,62 120,62 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "car off"
+        },
+        {
+          "args": "car off 0",
+          "function": "event",
+          "result": "1 1 156 62 170",
+          "section": "car off"
+        },
+        {
+          "args": "car off 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car off"
+        },
+        {
+          "args": "car off 1",
+          "function": "event",
+          "result": "32 1 156 62 1901 its object",
+          "section": "car off"
+        },
+        {
+          "args": "car off 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car off"
+        },
+        {
+          "args": "car off 2",
+          "function": "exit",
+          "result": "5 5",
+          "section": "car off"
+        },
+        {
+          "args": "car off 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car off"
+        },
+        {
+          "args": "car off 3",
+          "function": "event",
+          "result": "2 0 120 62 156 62 120 62",
+          "section": "car off"
+        },
+        {
+          "args": "car off 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car off"
+        },
+        {
+          "args": "car off",
+          "function": "events",
+          "result": "4",
+          "section": "car off"
+        },
+        {
+          "args": "car off",
+          "function": "repeated",
+          "result": "0",
+          "section": "car off"
+        },
+        {
+          "args": "car off",
+          "function": "drawn",
+          "result": "C1208AC8 241 153 20 159 136",
+          "section": "car off"
+        },
+        {
+          "args": "car off",
+          "function": "bar",
+          "result": "5 0 20 10",
+          "section": "car off"
+        },
+        {
+          "args": "stroke 156,62 156,158 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "car past"
+        },
+        {
+          "args": "car past 0",
+          "function": "event",
+          "result": "1 1 156 62 170",
+          "section": "car past"
+        },
+        {
+          "args": "car past 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car past"
+        },
+        {
+          "args": "car past 1",
+          "function": "event",
+          "result": "32 1 156 62 1901 its object",
+          "section": "car past"
+        },
+        {
+          "args": "car past 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car past"
+        },
+        {
+          "args": "car past 2",
+          "function": "exit",
+          "result": "5 5",
+          "section": "car past"
+        },
+        {
+          "args": "car past 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car past"
+        },
+        {
+          "args": "car past 3",
+          "function": "event",
+          "result": "2 0 156 156 156 62 156 156",
+          "section": "car past"
+        },
+        {
+          "args": "car past 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car past"
+        },
+        {
+          "args": "car past",
+          "function": "events",
+          "result": "4",
+          "section": "car past"
+        },
+        {
+          "args": "car past",
+          "function": "repeated",
+          "result": "1",
+          "section": "car past"
+        },
+        {
+          "args": "car past",
+          "function": "drawn",
+          "result": "C1208AC8 241 153 20 159 136",
+          "section": "car past"
+        },
+        {
+          "args": "car past",
+          "function": "bar",
+          "result": "5 0 20 10",
+          "section": "car past"
+        },
+        {
+          "args": "stroke 156,62 156,142 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 0",
+          "function": "event",
+          "result": "1 1 156 62 170",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 1",
+          "function": "event",
+          "result": "32 1 156 62 1901 its object",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 2",
+          "function": "exit",
+          "result": "20 20",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 3",
+          "function": "event",
+          "result": "2 0 156 141 156 62 156 141",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past",
+          "function": "events",
+          "result": "4",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past",
+          "function": "repeated",
+          "result": "1",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past",
+          "function": "drawn",
+          "result": "FC993E1D 243 153 20 159 136",
+          "section": "car just past"
+        },
+        {
+          "args": "car just past",
+          "function": "bar",
+          "result": "20 0 20 10",
+          "section": "car just past"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

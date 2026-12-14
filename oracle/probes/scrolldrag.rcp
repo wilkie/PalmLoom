@@ -1,0 +1,8 @@
+// The form the scrollpen and scrolldrag probes works in: a scroll bar where Memo Pad's
+// edit view has one.
+
+FORM ID 1900 AT (0 0 160 160)
+USABLE
+BEGIN
+    SCROLLBAR ID 1901 AT (153 19 7 119) VALUE 0 MIN 0 MAX 0 PAGESIZE 10
+END

@@ -137,8 +137,17 @@ asked; `scrollpen` taps and holds each part of a scroll bar: its arrows
 move the value one, its track a page, its car nothing, a
 `sclRepeatEvent` of the value before and after each move, one every ten
 ticks while the pen is down and the value moves, then `sclExitEvent`;
-PalmLoom does both. Not yet: dragging, selecting with the pen, time
-items, the alert's help button.
+PalmLoom does both. `pendrag` drags the pen over the display: a
+`penMoveEvent` every second tick, each further along the stroke, the
+`penUpEvent` where it ends; the host holds a drag at its first point
+100 ms and at its last 300, so that where it begins and ends is found
+whatever the frames, and the probes record what does not hang on where
+the moves between fall. `scrolldrag` drags a scroll bar's car: its value
+is where the pen puts the car's top, less how far down the car the pen
+took it, through the track as the value through the range, rounded
+down; off the bar, the value it was taken at; a repeat for each change,
+then the exit. PalmLoom does both. Not yet: selecting with the pen,
+dragging the Date Book's events, time items, the alert's help button.
 
 Until now the reference itself could not drag, nor repeat, nor scroll by
 a bar: while the pen was down, a program waiting in `EvtGetEvent` got no

@@ -1,0 +1,3 @@
+about = "The pen dragged over the display: its moves, and where it is lifted"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
