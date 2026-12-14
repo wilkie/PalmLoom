@@ -1,0 +1,3 @@
+about = "Help: an alert's and a dialog's i, the Tips dialog, paged"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

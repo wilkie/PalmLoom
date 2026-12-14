@@ -1121,6 +1121,17 @@ impl Engine {
         let field = self.field_arg()?;
         let lines = self.arg16(4)?;
         let down = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        self.scroll_field(field, lines, down)
+    }
+
+    /// A field's top line, the lines it shows, and the lines of its text.
+    pub(super) fn field_lines(&self, field: u32) -> Result<(usize, usize, usize), Stop> {
+        let shape = self.shape(field)?;
+        Ok((self.top_line(field), shape.visible(), shape.starts.len()))
+    }
+
+    /// A field scrolled as `FldScrollField` scrolls it, and drawn again.
+    pub(super) fn scroll_field(&mut self, field: u32, lines: u16, down: bool) -> Answer {
         let (at, top) = self.kept(field);
         let top = if down {
             let shape = self.shape(field)?;
@@ -1337,6 +1348,14 @@ impl Engine {
     pub(super) fn ins_pt_enabled(&mut self) -> Answer {
         self.cpu.registers.d[0] = u32::from(self.fields.enabled);
         Ok(())
+    }
+
+    pub(super) fn fields_insertion_enabled(&self) -> bool {
+        self.fields.enabled
+    }
+
+    pub(super) fn set_insertion_enabled(&mut self, on: bool) {
+        self.fields.enabled = on;
     }
 
     /// `void InsPtEnable(Boolean enableIt)`.

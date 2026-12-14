@@ -701,6 +701,7 @@ impl Engine {
             0xA154 => self.fld_compact_text(),
             0xA17E => self.frm_get_form_ptr(),
             0xA193 => self.frm_do_dialog(),
+            0xA195 => self.frm_help(),
             0xA320 => self.font_select(),
             0xA18E => self.frm_get_label(),
             0xA2D0 => self.select_day(),

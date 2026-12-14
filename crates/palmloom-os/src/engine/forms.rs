@@ -16,6 +16,8 @@
 // The traps answer alike, some never failing.
 #![allow(clippy::unnecessary_wraps)]
 
+mod help;
+pub(super) use help::on_help;
 mod select_day;
 mod select_time;
 
@@ -2811,6 +2813,13 @@ impl Engine {
             {
                 return Ok(Waited::Within(point));
             }
+            // The title's "i", where the form has help: its Tips
+            // [measured: case:formhelp#long tips].
+            let help = self.read16(form + HELP)?;
+            if help != 0 && on_help(self.window_rectangles(form)?.0[2], point) {
+                self.help(help)?;
+                continue;
+            }
             if let Some(chosen) = self.dialog_control_at(form, point)? {
                 break (chosen, point);
             }
@@ -3059,7 +3068,12 @@ impl Engine {
         let form = self.form_arg()?;
         let (up, down) = (self.arg16(4)?, self.arg16(6)?);
         let sp = self.cpu.registers.sp();
-        let (up_on, down_on) = (self.byte(sp + 8)? != 0, self.byte(sp + 10)? != 0);
+        let on = (self.byte(sp + 8)? != 0, self.byte(sp + 10)? != 0);
+        self.update_scrollers(form, (up, down), on)
+    }
+
+    /// A form's arrows set as `FrmUpdateScrollers` sets them.
+    fn update_scrollers(&mut self, form: u32, (up, down): (u16, u16), (up_on, down_on): (bool, bool)) -> Answer {
         if !up_on && !down_on {
             self.set_object_usable(form, up, false)?;
             return self.set_object_usable(form, down, false);

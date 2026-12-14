@@ -597,8 +597,11 @@ impl Engine {
             let (left, top) = self.draw_origin()?;
             let (x, y) = self.events.last;
             self.write_pen_event(at, kind, point.unwrap_or((x - left, y - top)))?;
-            // Whether the pen is down now [measured: case:menus#Cut].
-            self.write(at + 2, &[u8::from(self.pen_down_now())])?;
+            // Whether the pen is down now [measured: case:menus#Cut], or
+            // the last pen event said so, its lifting's still to come, a
+            // dialog having followed it up [measured: case:formhelp#dialog].
+            let down = self.pen_down_now() || self.events.said_down;
+            self.write(at + 2, &[u8::from(down)])?;
             self.write32(at + 8, entered)?;
             return self.write32(at + 12, exited);
         }
@@ -876,6 +879,24 @@ impl Engine {
             Some(Later::Keys { text, at }) => {
                 self.events.ticks = self.events.ticks.max(at);
                 Some(text)
+            }
+            _ => None,
+        }
+    }
+
+    /// The hard button asked for, where it comes before any tap: taken, the
+    /// time passing to it, for a dialog that waits inside a call; its key
+    /// as it is let go is the dialog's too.
+    pub(super) fn button_next(&mut self) -> Option<u16> {
+        self.read_pen_requests();
+        let (index, _) = self.next_coming()?;
+        if !matches!(self.events.later.get(index), Some(Later::Button { .. })) {
+            return None;
+        }
+        match self.events.later.remove(index) {
+            Some(Later::Button { character, at, held }) => {
+                self.events.ticks = self.events.ticks.max(at + held);
+                Some(character)
             }
             _ => None,
         }

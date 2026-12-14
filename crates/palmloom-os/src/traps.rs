@@ -301,6 +301,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA192, "FrmAlert", 2),
     kept_trap(0xA193, "FrmDoDialog", 4),
     kept_trap(0xA194, "FrmCustomAlert", 14),
+    kept_trap(0xA195, "FrmHelp", 2),
     kept_trap(0xA196, "FrmUpdateScrollers", 12),
     kept_trap(0xA197, "FrmGetFirstForm", 0),
     kept_trap(0xA198, "FrmVisible", 4),

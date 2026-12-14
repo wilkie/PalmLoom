@@ -1,0 +1,29 @@
+// The forms, alert and strings the formhelp probe works with.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Alerts"
+    LABEL "Under the alert" AUTOID AT (10 120)
+END
+
+ALERT ID 1705
+HELPID 1710
+INFORMATION
+BEGIN
+    TITLE "Note"
+    MESSAGE "Something happened."
+    BUTTONS "OK"
+END
+
+FORM ID 1706 AT (2 60 156 98)
+MODAL
+HELPID 1711
+DEFAULTBTNID 1707
+BEGIN
+    TITLE "Dialog"
+    BUTTON "OK" ID 1707 AT (5 80 36 12)
+END
+
+STRING ID 1710 "A short tip."
+STRING ID 1711 "A long tip, long enough that it runs past what the Tips dialog shows at once: one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty."

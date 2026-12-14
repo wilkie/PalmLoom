@@ -6,7 +6,7 @@
 
 use super::font::{self, Ink};
 use super::window::Mode;
-use super::{Answer, Engine, fault};
+use super::{Answer, Engine, Stop, fault};
 use crate::fonts::HEADER;
 
 /// `dialogFrame`: corners of three, two wide.
@@ -200,24 +200,7 @@ impl Engine {
             let y = MESSAGE_AT.1 + index as i32 * line;
             self.draw_text(BOLD, text, (MESSAGE_AT.0, y), Ink::Paint)?;
         }
-        let (_, button_line) = Self::measured(STANDARD, b"")?;
-        let mut places = Vec::new();
-        let mut button_left = BUTTON_LEFT;
-        for label in &buttons {
-            let (wide, _) = Self::measured(STANDARD, label)?;
-            let place @ [x, y, w, h] = [
-                button_left,
-                height - BELOW_BUTTONS - BUTTON_HEIGHT,
-                BUTTON_WIDTH.max(wide + BUTTON_MARGIN),
-                BUTTON_HEIGHT,
-            ];
-            button_left += w + BUTTON_GAP;
-            self.rectangle_in_draw(place, 0, Mode::Erase)?;
-            self.frame_in_draw(ROUND_FRAME, place, Mode::Draw)?;
-            let at = (x + (w - wide + 1) / 2, y + (h - button_line) / 2);
-            self.draw_text(STANDARD, label, at, Ink::Paint)?;
-            places.push(place);
-        }
+        let places = self.draw_alert_buttons(&buttons, height)?;
         let was_active = self.events.active;
         self.events.active = window;
         let (chosen, point) = loop {
@@ -238,6 +221,13 @@ impl Engine {
                 break (usize::from(default), (x - left as i16, y - top as i16));
             }
             let (x, y) = (i32::from(x) - left, i32::from(y) - top);
+            // The title's "i", where the alert has help: its Tips, and the
+            // alert as it was after [measured: case:formhelp#tips, #back].
+            if help != 0 && super::forms::on_help(width, (x, y)) {
+                self.track_pen();
+                self.help(help)?;
+                continue;
+            }
             let on = places
                 .iter()
                 .position(|&[l, t, w, h]| (l..l + w).contains(&x) && (t..t + h).contains(&y));
@@ -252,6 +242,30 @@ impl Engine {
         self.set_active_window(was_active);
         self.cpu.registers.d[0] = chosen as u32;
         Ok(())
+    }
+
+    /// An alert's buttons drawn along its bottom, in the draw window: where
+    /// each is.
+    fn draw_alert_buttons(&mut self, buttons: &[Vec<u8>], height: i32) -> Result<Vec<[i32; 4]>, Stop> {
+        let (_, button_line) = Self::measured(STANDARD, b"")?;
+        let mut places = Vec::new();
+        let mut button_left = BUTTON_LEFT;
+        for label in buttons {
+            let (wide, _) = Self::measured(STANDARD, label)?;
+            let place @ [x, y, w, h] = [
+                button_left,
+                height - BELOW_BUTTONS - BUTTON_HEIGHT,
+                BUTTON_WIDTH.max(wide + BUTTON_MARGIN),
+                BUTTON_HEIGHT,
+            ];
+            button_left += w + BUTTON_GAP;
+            self.rectangle_in_draw(place, 0, Mode::Erase)?;
+            self.frame_in_draw(ROUND_FRAME, place, Mode::Draw)?;
+            let at = (x + (w - wide + 1) / 2, y + (h - button_line) / 2);
+            self.draw_text(STANDARD, label, at, Ink::Paint)?;
+            places.push(place);
+        }
+        Ok(places)
     }
 
     /// An alert type's icon, painted in the draw window.
