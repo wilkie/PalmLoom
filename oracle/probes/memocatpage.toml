@@ -1,0 +1,3 @@
+about = "Memo Pad's Edit Categories past a page: a category deleted, its list paged by its arrows"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

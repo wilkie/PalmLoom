@@ -1506,21 +1506,7 @@ impl Engine {
         let before = self.forms.active;
         self.init_form(Self::EDIT_CATEGORIES_FORM)?;
         let form = self.cpu.registers.a[0];
-        // Its title the editing item's text [measured:
-        // case:memocatedit#edit, the title with its ellipsis; its trace:
-        // `StrCopy`, `StrStr`, `FrmSetTitle`].
-        let Some(title_at) = self.new_chunk(super::memory::DYNAMIC, title.len() as u32 + 1, None) else {
-            return fault("no room for Edit Categories' title");
-        };
-        self.write(title_at, title)?;
-        self.write(title_at + title.len() as u32, &[0])?;
-        let titled = (0..self.object_count(form)?)
-            .map(|index| self.object(form, index))
-            .find(|object| matches!(object, Ok((TITLE, _))));
-        let Some(Ok((_, title_object))) = titled else {
-            return fault("an Edit Categories form with no title");
-        };
-        self.write32(title_object + 8, title_at)?;
+        let title_at = self.category_edit_title(form, title)?;
         let buttons = self.buttons_from_left(form)?;
         let [Some(&ok), Some(&new), Some(&rename), Some(&delete)] =
             [0, 1, 2, 3].map(|index| buttons.get(index))
@@ -1564,6 +1550,12 @@ impl Engine {
             if (list_left..list_left + list_width).contains(&point.0)
                 && (list_top..list_top + list_height).contains(&point.1)
             {
+                // Its arrows page it, to its top or its end at most
+                // [measured: case:memocatpage#up, #down, #top].
+                if self.list_arrow_paged(list, point)? {
+                    self.take_pen_up();
+                    continue;
+                }
                 let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
                 let row = (point.1 - list_top) / line + i32::from(self.read16(list + 20)?);
                 // Past its items, nothing [measured: case:memocatmerge#past,
@@ -1602,9 +1594,9 @@ impl Engine {
             });
             let selected = selected.map_or(0xFFFF, |at| at as u16);
             self.write16(list + 18, selected)?;
-            if sorted.len() > 9 {
-                return fault("Edit Categories' list made again past a page: not measured");
-            }
+            // Made shown, none its last page [measured:
+            // case:memocatpage#deleted].
+            self.make_item_visible(list, selected)?;
             self.redraw_list(list)?;
         }
         self.write32(list + 12, 0)?;
@@ -1616,6 +1608,25 @@ impl Engine {
             self.set_active_form(before);
         }
         Ok(())
+    }
+
+    /// Edit Categories' title the editing item's text, in a chunk of its
+    /// own; the chunk [measured: case:memocatedit#edit, the title with its
+    /// ellipsis; its trace: `StrCopy`, `StrStr`, `FrmSetTitle`].
+    fn category_edit_title(&mut self, form: u32, title: &[u8]) -> Result<u32, Stop> {
+        let Some(title_at) = self.new_chunk(super::memory::DYNAMIC, title.len() as u32 + 1, None) else {
+            return fault("no room for Edit Categories' title");
+        };
+        self.write(title_at, title)?;
+        self.write(title_at + title.len() as u32, &[0])?;
+        let titled = (0..self.object_count(form)?)
+            .map(|index| self.object(form, index))
+            .find(|object| matches!(object, Ok((TITLE, _))));
+        let Some(Ok((_, title_object))) = titled else {
+            return fault("an Edit Categories form with no title");
+        };
+        self.write32(title_object + 8, title_at)?;
+        Ok(title_at)
     }
 
     /// Edit Categories' New, Rename or Delete done, as `category_edit`
@@ -3386,6 +3397,43 @@ impl Engine {
         let list = self.arg32(0)?;
         let item = self.arg16(4)?;
         self.make_item_visible(list, item)
+    }
+
+    /// A tap on a shown list's arrow, where it shows one: the list paged
+    /// that way and drawn again; whether it was one. A page of all its
+    /// lines, or one less, not told apart. Where the arrow up would be,
+    /// at its top, the tap taken, nothing done [measured:
+    /// case:memocatpage#top]; the arrow down's at its end, not measured.
+    fn list_arrow_paged(&mut self, list: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
+        let [left, top, width, height] = self.rect_at(list + 2)?;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let shown = (height / line).max(1) as u16;
+        let items = self.read16(list + 16)?;
+        let first = self.read16(list + 20)?;
+        let (wide, high) = Self::measured(SYMBOL_FONT, &[LIST_UP_ARROW])?;
+        let across = (left + width - wide + 1..left + width + 1).contains(&x);
+        let end = items.saturating_sub(shown);
+        let up = across && (top + 1..top + 1 + high).contains(&y);
+        let down = across && (top + height - high..top + height).contains(&y);
+        if up && first == 0 && items > shown {
+            return Ok(true);
+        }
+        if down && first == end && items > shown {
+            return fault("a tap where a list's arrow down would be, at its end: not measured");
+        }
+        let to = if up && first > 0 {
+            [shown, shown - 1].map(|page| first.saturating_sub(page))
+        } else if down && first < end {
+            [shown, shown - 1].map(|page| (first + page).min(end))
+        } else {
+            return Ok(false);
+        };
+        if to[0] != to[1] {
+            return fault("a list paged by its arrow where a page is not told apart: not measured");
+        }
+        self.write16(list + 20, to[0])?;
+        self.redraw_list(list)?;
+        Ok(true)
     }
 
     /// A list's item among those shown, as `LstMakeItemVisible` makes it:

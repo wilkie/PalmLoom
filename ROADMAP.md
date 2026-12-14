@@ -643,7 +643,10 @@ trace), and the scroll button pages it to its end. Edit Categories opens on its 
 page, none selected, with an arrow up, its frame drawn over the arrow's
 blank column. New says at once that all categories are used (the
 System's alert 10014), and a merge answered No leaves all as it was.
-PalmLoom does it all.
+PalmLoom does it all. `memocatpage` deletes one of them, the list made
+again on its last page with none selected, then pages it with its
+arrows: up to its top, down to its end, and a tap where the arrow up
+would be, at its top, doing nothing. PalmLoom does that too.
 `todocategory` takes the To Do List through the same System code:
 Business chosen, Home added in Edit Categories and chosen. It found that
 Edit Categories opens with the current category selected.
