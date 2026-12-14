@@ -1,0 +1,3 @@
+about = "The Address Book's edit view, its last name dragged over, then the first name tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

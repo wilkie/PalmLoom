@@ -169,7 +169,8 @@ it. The Tips' own arrows page as its scroll button does, a gray one
 doing nothing (`formhelp`); PalmLoom does that too. `tododrag` drags
 over a To Do description, a table's field: its text selected as a
 field's own; another row tapped, the selection let go of, the row drawn
-without it. PalmLoom does it.
+without it. PalmLoom does it, and so for the Address Book's edit view
+(`addrdrag`) and Memo Pad's memo (`memodrag`).
 
 Until now the reference itself could not drag, nor repeat, nor scroll by
 a bar: while the pen was down, a program waiting in `EvtGetEvent` got no
