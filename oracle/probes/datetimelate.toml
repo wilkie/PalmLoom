@@ -1,0 +1,3 @@
+about = "The Date Book's Set Time: a tap on nothing, 11 pm an hour long, the up arrow at the top"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

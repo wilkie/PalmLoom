@@ -207,11 +207,10 @@ impl Engine {
                     self.draw_time_lists(form, times)?;
                     return Ok(None);
                 }
-                if row == rows - 1 {
+                // So the first row's, the list at its top [measured:
+                // case:datetimelate#up3].
+                if row == 0 || row == rows - 1 {
                     return Ok(None);
-                }
-                if row == 0 {
-                    return fault("SelectTimeV33: the first row's arrow place, at the top: not measured");
                 }
             }
             // An hour or a minute: the time the lists show set to it, the
@@ -245,10 +244,9 @@ impl Engine {
             } else {
                 hour * 60 + row * 5
             };
-            times.end = times.start + length;
-            if times.end >= 24 * 60 {
-                return fault("SelectTimeV33: an end past midnight: not measured");
-            }
+            // An end past midnight the day's last, 11:55 pm [measured:
+            // case:datetimelate#eleven, a start of 11:00 pm an hour long].
+            times.end = (times.start + length).min(24 * 60 - 5);
             times.untimed = false;
             self.time_labels(form, times, true)?;
             self.draw_time_lists(form, times)?;
@@ -292,7 +290,9 @@ impl Engine {
                 _ => fault(format!("SelectTimeV33: control {id} tapped: not measured")),
             };
         }
-        fault("SelectTimeV33: a tap on none of its controls: not measured")
+        // On none of its controls: nothing [measured:
+        // case:datetimelate#nothing, below the end's label].
+        Ok(None)
     }
 
     /// No Time tapped with a time: none, neither push button on.

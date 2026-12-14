@@ -536,6 +536,10 @@ neither button on, nothing chosen, and OK makes the event untimed.
 before the start for the end, which becomes the start. `datetimeup24`
 does the same in 24 hours: midnight is "0", and an end of 8:45 given the
 hour 7, before the 8:00 start, becomes the start, minutes and all.
+`datetimelate` starts a new event at 11 pm: its end, an hour after,
+stops at 11:55 pm. A tap on none of the dialog's controls, and one
+where the up arrow was with the hours at midnight, do nothing.
+PalmLoom does it all.
 
 `midilist` measures the System's MIDI sounds, which the Date Book's
 Preferences lists for its alarm: the database the system makes when the
