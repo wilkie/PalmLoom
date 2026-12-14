@@ -1257,7 +1257,12 @@ impl Engine {
         self.enqueue_made_of(event, TBL_SELECT, false, data)?;
         self.focus_object_at(form, table)?;
         let field = table + TABLE_FIELD;
-        self.field_tapped(field, point)?;
+        // The pen followed already: dragged, the text it went over
+        // selected, as a field's own [measured: case:tododrag#selected].
+        let (x, y) = self.pen_point();
+        let (left, top) = self.active_origin()?;
+        let up = (i32::from(x - left), i32::from(y - top));
+        self.field_dragged(field, point, up)?;
         self.shift_if_empty(field)
     }
 
@@ -1476,6 +1481,15 @@ impl Engine {
         // after gives the field].
         if !Self::is_text(self.byte(self.item_at(table, row, column)?)?) {
             return self.run_steps(then.into());
+        }
+        // Its text selected: the selection let go of, drawn without it
+        // [measured: case:tododrag#other row, To Do's description dragged
+        // over, then another row tapped]. Where it is kept, not measured:
+        // its end taken.
+        let (first, last) = self.selection(field)?;
+        if first != last {
+            self.set_selection(field, (last, last))?;
+            self.redraw_field(field)?;
         }
         self.compact_field(field)?;
         let routine = self.read32(self.column_at(table, column)? + COLUMN_SAVE)?;

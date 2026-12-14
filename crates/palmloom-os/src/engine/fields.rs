@@ -429,7 +429,7 @@ impl Engine {
         self.set_selection(field, range)
     }
 
-    fn set_selection(&mut self, field: u32, (first, last): (u16, u16)) -> Answer {
+    pub(super) fn set_selection(&mut self, field: u32, (first, last): (u16, u16)) -> Answer {
         self.write16(field + SELECTION_FIRST, first)?;
         self.write16(field + SELECTION_LAST, last)
     }
@@ -556,7 +556,7 @@ impl Engine {
     }
 
     /// A field drawn again where it is shown, in the active form's window.
-    fn redraw_field(&mut self, field: u32) -> Answer {
+    pub(super) fn redraw_field(&mut self, field: u32) -> Answer {
         if self.field_attr(field)? & VISIBLE == 0 || self.forms.active == 0 {
             return Ok(());
         }

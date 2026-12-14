@@ -166,7 +166,10 @@ under it, the alert or dialog waiting on as before. PalmLoom does it.
 them, whatever the time and its format; tapped, one takes away the
 selection and queues nothing after its `tblEnterEvent`. PalmLoom does
 it. The Tips' own arrows page as its scroll button does, a gray one
-doing nothing (`formhelp`); PalmLoom does that too.
+doing nothing (`formhelp`); PalmLoom does that too. `tododrag` drags
+over a To Do description, a table's field: its text selected as a
+field's own; another row tapped, the selection let go of, the row drawn
+without it. PalmLoom does it.
 
 Until now the reference itself could not drag, nor repeat, nor scroll by
 a bar: while the pen was down, a program waiting in `EvtGetEvent` got no

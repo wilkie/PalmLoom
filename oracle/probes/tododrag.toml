@@ -1,0 +1,3 @@
+about = "To Do's description dragged over: its text selected, then another row tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
