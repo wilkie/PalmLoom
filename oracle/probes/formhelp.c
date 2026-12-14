@@ -5,8 +5,9 @@
  * host beforehand for its pictures, taps and presses
  * (oracle/host/record.lua), as alerts.c does: the alert's "i", its short
  * tip pictured, Done, the alert again pictured, OK; the dialog's "i", its
- * long tip pictured, the scroll button's lower half, pictured, Done, the
- * dialog again pictured, OK. Then every event that comes after each, and
+ * long tip pictured; its lower arrow tapped, pictured, and again, gray
+ * now, pictured; its upper arrow, pictured; the lower arrow held 1.5
+ * seconds, pictured; Done, the dialog again pictured, OK. Then every event that comes after each, and
  * the screen. The forms, alert and strings are in formhelp.rcp.
  */
 
@@ -222,11 +223,17 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     probeNote("dialog");
     ask(150, 65, 1000);
     pictureLater("long tips", 2000);
-    probe("button", "press down after 2500", "200");
-    pictureLater("scrolled", 3500);
-    ask(20, 147, 4000);
-    pictureLater("back to dialog", 5000);
-    ask(20, 146, 5500);
+    ask(148, 153, 2500);
+    pictureLater("arrow down", 3500);
+    ask(148, 153, 4000);
+    pictureLater("arrow down 2", 5000);
+    ask(148, 147, 5500);
+    pictureLater("arrow up", 6500);
+    probe("pen", "tap 148 153 after 7000", "1500");
+    pictureLater("held down", 9000);
+    ask(20, 147, 9500);
+    pictureLater("back to dialog", 10500);
+    ask(20, 146, 11000);
     number("dialog", "", FrmDoDialog(FrmInitForm(1706)));
     events("dialog");
     picture("after dialog");

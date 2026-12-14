@@ -1,8 +1,8 @@
 //! `FrmHelp`, the System's Tips dialog, which a form's or an alert's
 //! "i" opens.
 
-use super::super::{Answer, Engine, fault};
-use super::{BUTTON, CONTROL, CONTROL_STYLE, FIELD, REPEATING_BUTTON, USABLE};
+use super::super::{Answer, Engine, Stop, fault};
+use super::{BUTTON, CONTROL, CONTROL_STYLE, ENABLED, FIELD, REPEATING_BUTTON, USABLE};
 
 /// The System's Tips form.
 const FORM: u16 = 10400;
@@ -33,9 +33,9 @@ impl Engine {
     /// shows less one or of them all, which come to the same there
     /// [measured: case:formhelp#scrolled, to the last page]; Done ends it,
     /// all put back as it was, the form and window active before active
-    /// again. Its arrows tapped, the scroll button's upper half, a tap on
-    /// nothing, and a page down the two ways would scroll apart are not
-    /// measured.
+    /// again; its arrows page as the button does. The scroll button's upper
+    /// half, a tap on nothing, and a page the two ways would scroll apart
+    /// are not measured.
     pub(in super::super) fn help(&mut self, id: u16) -> Answer {
         let Some(text) = self.any_resource(*b"tSTR", id) else {
             return fault(format!("FrmHelp of string {id}, which is not had"));
@@ -74,28 +74,33 @@ impl Engine {
         loop {
             self.pictures_later()?;
             if let Some(key) = self.button_next() {
-                let (top, visible, total) = self.field_lines(field)?;
-                let last_page = total.saturating_sub(visible);
-                match key {
-                    PAGE_DOWN if (top + visible - 1).min(last_page) == (top + visible).min(last_page) => {
-                        self.scroll_field(field, (visible - 1) as u16, true)?;
-                        self.help_scrollers(form, field, (up, down))?;
-                        for index in [up, down] {
-                            let (_, at) = self.object(form, index)?;
-                            if self.control_attr(at)? & USABLE != 0 {
-                                self.redraw_control(at, true)?;
-                            }
-                        }
-                    }
-                    PAGE_DOWN => return fault("the Tips paged down where a page is not told apart: not measured"),
-                    _ => return fault(format!("the Tips given key {key:#x}: not measured")),
+                if key != PAGE_DOWN {
+                    return fault(format!("the Tips given key {key:#x}: not measured"));
                 }
+                self.help_page(form, field, (up, down), true)?;
                 continue;
             }
             let (x, y) = self.tap_later()?;
             let ([left, top, _, _], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
+            // An arrow, enabled: a page its way, as the scroll button's;
+            // held, it repeats, which pages no further where a page took
+            // it to the end [measured: case:formhelp#arrow down, #arrow
+            // up, #held down]. Held where it could go on is not measured.
+            if let Some((index, enabled)) = self.help_arrow_at(form, (up, down), point)? {
+                if !enabled {
+                    continue;
+                }
+                let way_down = index == down;
+                self.help_page(form, field, (up, down), way_down)?;
+                let (top, visible, total) = self.field_lines(field)?;
+                let more = if way_down { top + visible < total } else { top > 0 };
+                if more && self.held_ticks() > super::REPEAT_FIRST {
+                    return fault("the Tips' arrow held where it pages on: not measured");
+                }
+                continue;
+            }
             match self.dialog_control_at(form, point)? {
                 Some(button) if button == done => break,
                 _ => return fault("the Tips tapped elsewhere than its Done: not measured"),
@@ -111,6 +116,50 @@ impl Engine {
         self.set_insertion_enabled(insertion);
         self.events_taken_by_dialog();
         Ok(())
+    }
+
+    /// The Tips paged a way: `FldScrollField` of the lines it shows less
+    /// one, or of them all, which must come to the same, and its arrows
+    /// set again and drawn.
+    fn help_page(&mut self, form: u32, field: u32, (up, down): (u16, u16), way_down: bool) -> Answer {
+        let (top, visible, total) = self.field_lines(field)?;
+        let ends = |lines: usize| {
+            if way_down {
+                (top + lines).min(total.saturating_sub(visible))
+            } else {
+                top.saturating_sub(lines)
+            }
+        };
+        if ends(visible - 1) != ends(visible) {
+            return fault("the Tips paged where a page is not told apart: not measured");
+        }
+        self.scroll_field(field, (visible - 1) as u16, way_down)?;
+        self.help_scrollers(form, field, (up, down))?;
+        for index in [up, down] {
+            let (_, at) = self.object(form, index)?;
+            if self.control_attr(at)? & USABLE != 0 {
+                self.redraw_control(at, true)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The Tips' arrow under a point of its window, shown, and whether it
+    /// is enabled; one disabled, gray, is taken and does nothing [measured:
+    /// case:formhelp#arrow down 2, the lower one at the end].
+    fn help_arrow_at(&mut self, form: u32, (up, down): (u16, u16), (x, y): (i32, i32)) -> Result<Option<(u16, bool)>, Stop> {
+        for index in [up, down] {
+            let (_, at) = self.object(form, index)?;
+            let [left, top, width, height] = self.rect_at(at + 2)?;
+            if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
+                let attr = self.control_attr(at)?;
+                if attr & USABLE == 0 {
+                    return fault("the Tips' arrow tapped, hidden: not measured");
+                }
+                return Ok(Some((index, attr & ENABLED != 0)));
+            }
+        }
+        Ok(None)
     }
 
     /// The Tips' arrows as `FrmUpdateScrollers` sets them, of where its

@@ -1,6 +1,6 @@
 {
   "case": "formhelp",
-  "caseHash": "sha256:3c16b7585e440ed228a55f6dc8a2804ddad950e6380e5306e6876f782d123be0",
+  "caseHash": "sha256:271db10d58bb2dd298b92245b09da735c067ad4c182a72571868a00a8c1f71b5",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -152,19 +152,55 @@
           "section": "dialog"
         },
         {
-          "args": "press down after 2500",
-          "function": "button",
+          "args": "tap 148 153 after 2500",
+          "function": "pen",
           "result": "200",
           "section": "dialog"
         },
         {
-          "args": "scrolled",
+          "args": "arrow down",
           "function": "picture",
           "result": "3500",
           "section": "dialog"
         },
         {
-          "args": "tap 20 147 after 4000",
+          "args": "tap 148 153 after 4000",
+          "function": "pen",
+          "result": "200",
+          "section": "dialog"
+        },
+        {
+          "args": "arrow down 2",
+          "function": "picture",
+          "result": "5000",
+          "section": "dialog"
+        },
+        {
+          "args": "tap 148 147 after 5500",
+          "function": "pen",
+          "result": "200",
+          "section": "dialog"
+        },
+        {
+          "args": "arrow up",
+          "function": "picture",
+          "result": "6500",
+          "section": "dialog"
+        },
+        {
+          "args": "tap 148 153 after 7000",
+          "function": "pen",
+          "result": "1500",
+          "section": "dialog"
+        },
+        {
+          "args": "held down",
+          "function": "picture",
+          "result": "9000",
+          "section": "dialog"
+        },
+        {
+          "args": "tap 20 147 after 9500",
           "function": "pen",
           "result": "200",
           "section": "dialog"
@@ -172,11 +208,11 @@
         {
           "args": "back to dialog",
           "function": "picture",
-          "result": "5000",
+          "result": "10500",
           "section": "dialog"
         },
         {
-          "args": "tap 20 146 after 5500",
+          "args": "tap 20 146 after 11000",
           "function": "pen",
           "result": "200",
           "section": "dialog"
@@ -188,7 +224,25 @@
           "section": "dialog"
         },
         {
-          "args": "scrolled",
+          "args": "arrow down",
+          "function": "drawn",
+          "result": "FD03E5B2 6831 0 0 159 159",
+          "section": "dialog"
+        },
+        {
+          "args": "arrow down 2",
+          "function": "drawn",
+          "result": "FD03E5B2 6831 0 0 159 159",
+          "section": "dialog"
+        },
+        {
+          "args": "arrow up",
+          "function": "drawn",
+          "result": "0465B2A3 7080 0 0 159 159",
+          "section": "dialog"
+        },
+        {
+          "args": "held down",
           "function": "drawn",
           "result": "FD03E5B2 6831 0 0 159 159",
           "section": "dialog"
