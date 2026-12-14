@@ -1,0 +1,3 @@
+about = "Time items in a table: drawn in both time formats, and tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

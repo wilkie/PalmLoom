@@ -78,6 +78,7 @@ const NUMERIC_ITEM: u8 = 4;
 const POPUP_ITEM: u8 = 5;
 const TEXT_ITEM: u8 = 6;
 const TEXT_NOTE_ITEM: u8 = 7;
+const TIME_ITEM: u8 = 8;
 const NARROW_TEXT_ITEM: u8 = 9;
 
 /// The table's own field, after its pointers.
@@ -619,7 +620,8 @@ impl Engine {
     /// already [measured: case:tables#open]: a checkbox's glyph; a label's
     /// text and a colon, to the right; a number in bold, centered; a date
     /// as month and day, three in from the right, or a line where it is
-    /// none.
+    /// none. A time, nothing, in Palm OS 3.0, whatever its value and the
+    /// time's format [measured: case:tabletime#open, #24 hours].
     fn draw_item(&mut self, item: u32, [x, y, wide, _]: [i32; 4]) -> Answer {
         let value = self.read16(item + ITEM_INT)? as i16;
         match self.byte(item)? {
@@ -673,6 +675,7 @@ impl Engine {
                 }
                 self.draw_text(font, &text, (left, y), Ink::Paint)
             }
+            TIME_ITEM => Ok(()),
             style => fault(format!("a table item of style {style}: not measured")),
         }
     }
@@ -1103,10 +1106,12 @@ impl Engine {
         if style == POPUP_ITEM {
             return self.popup_entered(form, item, bounds, event, &data);
         }
-        if !(bounds[0]..bounds[0] + bounds[2]).contains(&up.0)
-            || !(bounds[1]..bounds[1] + bounds[3]).contains(&up.1)
-        {
-            return self.table_exited(form, table, event, &data);
+        let off = !(bounds[0]..bounds[0] + bounds[2]).contains(&up.0)
+            || !(bounds[1]..bounds[1] + bounds[3]).contains(&up.1);
+        // A time item tapped: a selection before taken away, nothing
+        // selected, and nothing queued [measured: case:tabletime#time].
+        if off || style == TIME_ITEM {
+            return self.table_exited(form, table, event, &data, off);
         }
         let was = self.draw;
         self.draw = form;
@@ -1127,7 +1132,7 @@ impl Engine {
     /// nothing selected, the item selected before put back, its row and
     /// column kept, and a `tblExitEvent` queued; not handled [measured:
     /// case:tabledrag, #label then off the label selected before].
-    fn table_exited(&mut self, form: u32, table: u32, event: u32, data: &[u8]) -> Result<bool, Stop> {
+    fn table_exited(&mut self, form: u32, table: u32, event: u32, data: &[u8], exit: bool) -> Result<bool, Stop> {
         let attr = self.read16(table + ATTR)?;
         if attr & SELECTED != 0 {
             let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
@@ -1140,7 +1145,9 @@ impl Engine {
             }
             self.write16(table + ATTR, attr & !SELECTED)?;
         }
-        self.enqueue_made_of(event, TBL_EXIT, false, data)?;
+        if exit {
+            self.enqueue_made_of(event, TBL_EXIT, false, data)?;
+        }
         Ok(false)
     }
 

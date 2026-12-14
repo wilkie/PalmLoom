@@ -162,7 +162,10 @@ form, 10400, its field given the help string, drawn, then its arrows set,
 hidden where there is nothing to scroll; its own loop takes the window
 events waiting; the scroll button pages it, Done puts back what was
 under it, the alert or dialog waiting on as before. PalmLoom does it.
-Not yet: time items; the Tips' own arrows.
+`tabletime` gives a table time items: Palm OS 3.0 draws nothing for
+them, whatever the time and its format; tapped, one takes away the
+selection and queues nothing after its `tblEnterEvent`. PalmLoom does
+it. Not yet: the Tips' own arrows.
 
 Until now the reference itself could not drag, nor repeat, nor scroll by
 a bar: while the pen was down, a program waiting in `EvtGetEvent` got no
