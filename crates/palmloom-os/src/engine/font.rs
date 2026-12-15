@@ -85,12 +85,73 @@ pub(super) fn starts(font: usize, text: &[u8], max: i32) -> Option<Vec<usize>> {
 }
 
 impl Engine {
-    fn font(&self) -> usize {
-        usize::from(self.font)
+    /// The font text is measured in, one of the eight: measuring in a font
+    /// a program defined is not measured but where `fontdefine` does.
+    pub(super) fn font(&self) -> Result<usize, Stop> {
+        let font = usize::from(self.font);
+        if font >= FONTS {
+            return fault(format!("text measured in font {font}, defined: not measured"));
+        }
+        Ok(font)
     }
 
-    fn header(&self) -> [i16; 13] {
-        HEADER[self.font()]
+    /// Where a font a program defined is, if the font is one.
+    fn defined(&self, font: u8) -> Option<u32> {
+        self.defined_fonts
+            .iter()
+            .find(|(id, _)| *id == font)
+            .map(|&(_, at)| at)
+    }
+
+    /// The font's `FontType`, a defined font's as its program made it.
+    fn header(&self) -> Result<[i16; 13], Stop> {
+        if let Some(at) = self.defined(self.font) {
+            let mut header = [0; 13];
+            for (index, field) in header.iter_mut().enumerate() {
+                *field = self.read16(at + index as u32 * 2)? as i16;
+            }
+            return Ok(header);
+        }
+        Ok(HEADER[self.font()?])
+    }
+
+    /// A character's width in the font: a defined font's from its own
+    /// table, as a missing glyph's where it has not the character, -1
+    /// where that is the table's end [measured: case:fontdefine].
+    fn char_width(&self, c: u8) -> Result<i32, Stop> {
+        match self.defined(self.font) {
+            Some(at) => Ok(self.defined_glyphs(at)?.table_width(c)),
+            None => Ok(width(self.font()?, c)),
+        }
+    }
+
+    /// A defined font's glyphs, read where its program keeps them.
+    fn defined_glyphs(&self, at: u32) -> Result<Glyphs, Stop> {
+        let header = (0..13)
+            .map(|index| Ok(self.read16(at + index * 2)? as i16))
+            .collect::<Result<Vec<_>, Stop>>()?;
+        let (first, last, ow) = (i32::from(header[1]), i32::from(header[2]), i32::from(header[8]));
+        if last < first || ow <= 0 {
+            return fault("a font defined with no characters: not measured");
+        }
+        let end = 16 + ow as u32 * 2 + (last - first + 3) as u32 * 2;
+        let bytes = (0..end).map(|offset| self.byte(at + offset)).collect::<Result<_, Stop>>()?;
+        Ok(Glyphs { bytes })
+    }
+
+    /// `Err FntDefineFont(FontID font, FontPtr fontP)`: the font kept where
+    /// its program made it, for its id from 128; again, and it is replaced
+    /// [measured: case:fontdefine].
+    pub(super) fn fnt_define_font(&mut self) -> Answer {
+        let font = self.byte_arg(0)?;
+        let at = self.arg32(2)?;
+        if font < 128 {
+            return fault(format!("FntDefineFont of font {font}: not measured"));
+        }
+        self.defined_glyphs(at)?;
+        self.defined_fonts.retain(|(id, _)| *id != font);
+        self.defined_fonts.push((font, at));
+        self.answer_number(0)
     }
 
     /// Text's width in a font, and the font's line height.
@@ -126,7 +187,7 @@ impl Engine {
     /// eight is not measured.
     pub(super) fn fnt_set_font(&mut self) -> Answer {
         let font = self.byte_arg(0)?;
-        if usize::from(font) >= FONTS {
+        if usize::from(font) >= FONTS && self.defined(font).is_none() {
             return fault(format!("font {font}: none measured"));
         }
         self.cpu.registers.d[0] = u32::from(self.font);
@@ -135,8 +196,13 @@ impl Engine {
     }
 
     /// `FontPtr FntGetFontPtr(void)`: the font's header, and nothing after
-    /// it here: its glyphs are the ROM's.
+    /// it here: its glyphs are the ROM's. A font defined, where its
+    /// program made it [measured: case:fontdefine].
     pub(super) fn fnt_get_font_ptr(&mut self) -> Answer {
+        if let Some(at) = self.defined(self.font) {
+            self.cpu.registers.a[0] = at;
+            return Ok(());
+        }
         if self.font_headers == 0 {
             self.font_headers = self.chunk(HEADER_BYTES * FONTS as u32)?;
             for (font, header) in HEADER.iter().enumerate() {
@@ -146,7 +212,7 @@ impl Engine {
                 }
             }
         }
-        self.cpu.registers.a[0] = self.font_headers + self.font() as u32 * HEADER_BYTES;
+        self.cpu.registers.a[0] = self.font_headers + self.font()? as u32 * HEADER_BYTES;
         Ok(())
     }
 
@@ -155,41 +221,45 @@ impl Engine {
     /// `FntAverageCharWidth`, the font rectangle's width;
     /// `FntDescenderHeight`, the descent [measured: case:text#font].
     pub(super) fn fnt_base_line(&mut self) -> Answer {
-        self.answer_number(i32::from(self.header()[9]))
+        self.answer_number(i32::from(self.header()?[9]))
     }
     pub(super) fn fnt_char_height(&mut self) -> Answer {
-        self.answer_number(i32::from(self.header()[7]))
+        self.answer_number(i32::from(self.header()?[7]))
     }
     pub(super) fn fnt_line_height(&mut self) -> Answer {
-        let header = self.header();
+        let header = self.header()?;
         self.answer_number(i32::from(header[7]) + i32::from(header[11]))
     }
     pub(super) fn fnt_average_char_width(&mut self) -> Answer {
-        self.answer_number(i32::from(self.header()[6]))
+        self.answer_number(i32::from(self.header()?[6]))
     }
     pub(super) fn fnt_descender_height(&mut self) -> Answer {
-        self.answer_number(i32::from(self.header()[10]))
+        self.answer_number(i32::from(self.header()?[10]))
     }
 
     /// `Int16 FntCharWidth(Char ch)`.
     pub(super) fn fnt_char_width(&mut self) -> Answer {
         let c = self.byte_arg(0)?;
-        self.answer_number(width(self.font(), c))
+        let wide = self.char_width(c)?;
+        self.answer_number(wide)
     }
 
     /// `Int16 FntCharsWidth(Char const *chars, Int16 len)`: the widths
     /// added, a tab and a newline as wide as their glyphs.
     pub(super) fn fnt_chars_width(&mut self) -> Answer {
         let text = self.text(self.arg32(0)?, Some(u32::from(self.arg16(4)?)))?;
-        let font = self.font();
-        self.answer_number(text.iter().map(|&c| width(font, c)).sum())
+        let mut wide = 0;
+        for &c in &text {
+            wide += self.char_width(c)?;
+        }
+        self.answer_number(wide)
     }
 
     /// `Int16 FntLineWidth(Char const *pChars, UInt16 length)`: the same,
     /// a tab to its stop.
     pub(super) fn fnt_line_width(&mut self) -> Answer {
         let text = self.text(self.arg32(0)?, Some(u32::from(self.arg16(4)?)))?;
-        let font = self.font();
+        let font = self.font()?;
         let line = text.iter().fold(
             0,
             |x, &c| if c == TAB { tab(x) } else { x + width(font, c) },
@@ -218,7 +288,7 @@ impl Engine {
         if let Some(end) = text.iter().position(|&c| c == 0) {
             text.truncate(end);
         }
-        let font = self.font();
+        let font = self.font()?;
         let (mut x, mut count) = (0, 0);
         for &c in &text {
             if c == NEWLINE || x + width(font, c) > max {
@@ -241,11 +311,11 @@ impl Engine {
     pub(super) fn fnt_word_wrap(&mut self) -> Answer {
         let text = self.text(self.arg32(0)?, None)?;
         let max = i32::from(self.arg16(4)?);
-        self.answer_number(wrap(self.font(), &text, max) as i32)
+        self.answer_number(wrap(self.font()?, &text, max) as i32)
     }
 
     fn lines(&self, text: &[u8], max: i32) -> Result<Vec<usize>, Stop> {
-        starts(self.font(), text, max).map_or_else(
+        starts(self.font()?, text, max).map_or_else(
             || {
                 fault(format!(
                     "{max} pixels: narrower than a character, and the reference does not come back"
@@ -354,24 +424,36 @@ impl Glyphs {
     /// character 16 is 10 in the one and 8 in the other
     /// [measured: case:glyphs#font 3 from 16].
     fn glyph(&self, c: u8) -> (i32, i32, i32) {
-        let (first, last) = (self.field(1), self.field(2));
-        let (height, ow, row_words) = (self.field(7), self.field(8), self.field(12));
-        let missing = last - first + 1;
+        let index = self.index(c);
+        let (height, row_words) = (self.field(7), self.field(12));
         let word = |at: usize| u16::from_be_bytes([self.bytes[at], self.bytes[at + 1]]);
-        let ow_at = |index: i32| 16 + ow as usize * 2 + index as usize * 2;
-        let c = i32::from(c);
-        let mut index = if (first..=last).contains(&c) {
-            c - first
-        } else {
-            missing
-        };
-        if word(ow_at(index)) == 0xFFFF {
-            index = missing;
-        }
         let locations = 26 + (row_words * 2 * height) as usize;
         let start = i32::from(word(locations + index as usize * 2));
         let end = i32::from(word(locations + index as usize * 2 + 2));
         (start, end - start, end - start)
+    }
+
+    /// Where a character is in the font's tables: its own place, or the
+    /// missing glyph's where the font has it not or marks it none.
+    fn index(&self, c: u8) -> i32 {
+        let (first, last, ow) = (self.field(1), self.field(2), self.field(8));
+        let missing = last - first + 1;
+        let word = |at: usize| u16::from_be_bytes([self.bytes[at], self.bytes[at + 1]]);
+        let ow_at = |index: i32| 16 + ow as usize * 2 + index as usize * 2;
+        let c = i32::from(c);
+        let index = if (first..=last).contains(&c) {
+            c - first
+        } else {
+            missing
+        };
+        if word(ow_at(index)) == 0xFFFF { missing } else { index }
+    }
+
+    /// A character's width as the font's table says, its low byte, with
+    /// its sign.
+    fn table_width(&self, c: u8) -> i32 {
+        let at = 16 + self.field(8) as usize * 2 + self.index(c) as usize * 2;
+        i32::from(self.bytes[at + 1] as i8)
     }
 
     fn bit(&self, column: i32, row: i32) -> bool {
@@ -439,16 +521,29 @@ impl Engine {
         (mut pen, top): (i32, i32),
         ink: Ink,
     ) -> Answer {
-        let Some(glyphs) = self
-            .glyphs
-            .as_ref()
-            .and_then(|all| all.get(usize::from(font)))
-            .cloned()
-        else {
-            return fault("text drawn, and no ROM's fonts to draw it with");
+        let defined = self.defined(font);
+        let glyphs = match defined {
+            Some(at) => self.defined_glyphs(at)?,
+            None => match self.glyphs.as_ref().and_then(|all| all.get(usize::from(font))) {
+                Some(glyphs) => glyphs.clone(),
+                None => return fault("text drawn, and no ROM's fonts to draw it with"),
+            },
         };
         let height = glyphs.field(7);
-        let wide: i32 = text.iter().map(|&c| width(usize::from(font), c)).sum();
+        // A defined font's widths are its own table's; the rectangle is as
+        // wide as they say or as the glyphs are, the less: a table width
+        // wider than its glyph leaves the inverted ground short
+        // [measured: case:fontdefine#drawn], narrower cuts the glyph
+        // [measured: case:glyphs#font 3 from 16].
+        let table: i32 = text
+            .iter()
+            .map(|&c| match defined {
+                Some(_) => glyphs.table_width(c),
+                None => width(usize::from(font), c),
+            })
+            .sum();
+        let drawn: i32 = text.iter().map(|&c| glyphs.glyph(c).2).sum();
+        let wide = table.min(drawn);
         let window = self.drawn_in()?;
         let clip = window::Bounds {
             left: window.clip.left.max(pen),

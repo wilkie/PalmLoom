@@ -35,6 +35,7 @@ mod lookup;
 mod memory;
 mod menus;
 mod prefs;
+mod printf;
 mod reset;
 mod rom;
 mod scroll;
@@ -178,6 +179,9 @@ pub struct Engine {
     /// once a program has asked.
     font: u8,
     font_headers: u32,
+    /// The fonts programs defined, by id, where each program keeps its
+    /// own.
+    defined_fonts: Vec<(u8, u32)>,
     /// The fonts' glyphs, from a person's ROM, and the underline mode.
     glyphs: Option<Vec<font::Glyphs>>,
     /// The alert icons, from a person's ROM.
@@ -233,6 +237,7 @@ impl Engine {
             screen: 0,
             font: 0,
             font_headers: 0,
+            defined_fonts: Vec::new(),
             glyphs: None,
             icons: None,
             midi: sounds::Midi::default(),
@@ -794,6 +799,9 @@ impl Engine {
             0xA22C => self.pref_get_preferences(),
             0xA2D3 => self.pref_get_app_preferences(),
             0xA0C2 => self.sys_random(),
+            0xA321 => self.fnt_define_font(),
+            0xA2DE => self.str_printf(),
+            0xA2DF => self.str_v_printf(),
             0xA2A4 => self.key_rates(),
             0xA22E => self.pref_get_app_preferences_v10(),
             0xA22F => self.pref_set_app_preferences_v10(),

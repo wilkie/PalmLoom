@@ -1,0 +1,344 @@
+{
+  "case": "strprintf",
+  "caseHash": "sha256:40c07075e211274bd2e9d9c82cd13f14eb3befef3040a64f2b1fd8b9397b20b3",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "plain",
+          "function": "StrVPrintF",
+          "result": "5 [plain]"
+        },
+        {
+          "args": "%%",
+          "function": "StrVPrintF",
+          "result": "1 [%]"
+        },
+        {
+          "args": "%d",
+          "function": "StrVPrintF",
+          "result": "1 [5]"
+        },
+        {
+          "args": "%d",
+          "function": "StrVPrintF",
+          "result": "2 [-5]"
+        },
+        {
+          "args": "%d",
+          "function": "StrVPrintF",
+          "result": "5 [32767]"
+        },
+        {
+          "args": "%d",
+          "function": "StrVPrintF",
+          "result": "6 [-32768]"
+        },
+        {
+          "args": "%d",
+          "function": "StrVPrintF",
+          "result": "1 [0]"
+        },
+        {
+          "args": "%u",
+          "function": "StrVPrintF",
+          "result": "5 [65535]"
+        },
+        {
+          "args": "%u",
+          "function": "StrVPrintF",
+          "result": "5 [32768]"
+        },
+        {
+          "args": "%i",
+          "function": "StrVPrintF",
+          "result": "2 [-1]"
+        },
+        {
+          "args": "%x",
+          "function": "StrVPrintF",
+          "result": "8 [FFFFBEEF]"
+        },
+        {
+          "args": "%X",
+          "function": "StrVPrintF",
+          "result": "8 [FFFFBEEF]"
+        },
+        {
+          "args": "%x",
+          "function": "StrVPrintF",
+          "result": "8 [000000AB]"
+        },
+        {
+          "args": "%x",
+          "function": "StrVPrintF",
+          "result": "8 [00007FFF]"
+        },
+        {
+          "args": "%x",
+          "function": "StrVPrintF",
+          "result": "8 [00000000]"
+        },
+        {
+          "args": "%ld",
+          "function": "StrVPrintF",
+          "result": "9 [123456789]"
+        },
+        {
+          "args": "%ld",
+          "function": "StrVPrintF",
+          "result": "10 [-123456789]"
+        },
+        {
+          "args": "%lu",
+          "function": "StrVPrintF",
+          "result": "2 [-1]"
+        },
+        {
+          "args": "%lu",
+          "function": "StrVPrintF",
+          "result": "2 [-(]"
+        },
+        {
+          "args": "%lx",
+          "function": "StrVPrintF",
+          "result": "8 [DEADBEEF]"
+        },
+        {
+          "args": "%lX",
+          "function": "StrVPrintF",
+          "result": "8 [DEADBEEF]"
+        },
+        {
+          "args": "%lx",
+          "function": "StrVPrintF",
+          "result": "8 [000000AB]"
+        },
+        {
+          "args": "%li",
+          "function": "StrVPrintF",
+          "result": "9 [305419896]"
+        },
+        {
+          "args": "%hd",
+          "function": "StrVPrintF",
+          "result": "2 [42]"
+        },
+        {
+          "args": "%c",
+          "function": "StrVPrintF",
+          "result": "1 [A]"
+        },
+        {
+          "args": "[%c]",
+          "function": "StrVPrintF",
+          "result": "3 [[A]]"
+        },
+        {
+          "args": "%c",
+          "function": "StrVPrintF",
+          "result": "1 [A]"
+        },
+        {
+          "args": "%s",
+          "function": "StrVPrintF",
+          "result": "5 [hello]"
+        },
+        {
+          "args": "%s!",
+          "function": "StrVPrintF",
+          "result": "1 [!]"
+        },
+        {
+          "args": "%8s|",
+          "function": "StrVPrintF",
+          "result": "9 [   hello|]"
+        },
+        {
+          "args": "%-8s|",
+          "function": "StrVPrintF",
+          "result": "9 [hello   |]"
+        },
+        {
+          "args": "%3s|",
+          "function": "StrVPrintF",
+          "result": "6 [hello|]"
+        },
+        {
+          "args": "%5d|",
+          "function": "StrVPrintF",
+          "result": "6 [   42|]"
+        },
+        {
+          "args": "%-5d|",
+          "function": "StrVPrintF",
+          "result": "6 [42   |]"
+        },
+        {
+          "args": "%05d|",
+          "function": "StrVPrintF",
+          "result": "6 [00042|]"
+        },
+        {
+          "args": "%05d|",
+          "function": "StrVPrintF",
+          "result": "6 [00-42|]"
+        },
+        {
+          "args": "%5d|",
+          "function": "StrVPrintF",
+          "result": "6 [  -42|]"
+        },
+        {
+          "args": "%-5d|",
+          "function": "StrVPrintF",
+          "result": "6 [-42  |]"
+        },
+        {
+          "args": "%-05d|",
+          "function": "StrVPrintF",
+          "result": "6 [42   |]"
+        },
+        {
+          "args": "%+d",
+          "function": "StrVPrintF",
+          "result": "3 [+42]"
+        },
+        {
+          "args": "%+d",
+          "function": "StrVPrintF",
+          "result": "3 [-42]"
+        },
+        {
+          "args": "%+5d|",
+          "function": "StrVPrintF",
+          "result": "6 [  +42|]"
+        },
+        {
+          "args": "% d",
+          "function": "StrVPrintF",
+          "result": "3 [ 42]"
+        },
+        {
+          "args": "% 5d|",
+          "function": "StrVPrintF",
+          "result": "6 [   42|]"
+        },
+        {
+          "args": "%2d",
+          "function": "StrVPrintF",
+          "result": "2 [42]"
+        },
+        {
+          "args": "%2d",
+          "function": "StrVPrintF",
+          "result": "5 [12345]"
+        },
+        {
+          "args": "%04x",
+          "function": "StrVPrintF",
+          "result": "8 [000000AB]"
+        },
+        {
+          "args": "%10x|",
+          "function": "StrVPrintF",
+          "result": "11 [  000000AB|]"
+        },
+        {
+          "args": "%-10x|",
+          "function": "StrVPrintF",
+          "result": "11 [000000AB  |]"
+        },
+        {
+          "args": "%010x|",
+          "function": "StrVPrintF",
+          "result": "11 [00000000AB|]"
+        },
+        {
+          "args": "%04lx",
+          "function": "StrVPrintF",
+          "result": "8 [000000AB]"
+        },
+        {
+          "args": "%8ld|",
+          "function": "StrVPrintF",
+          "result": "9 [      42|]"
+        },
+        {
+          "args": "%08ld|",
+          "function": "StrVPrintF",
+          "result": "9 [00000042|]"
+        },
+        {
+          "args": "%*d|",
+          "function": "StrVPrintF",
+          "result": "6 [   42|]"
+        },
+        {
+          "args": "%*s|",
+          "function": "StrVPrintF",
+          "result": "6 [hello|]"
+        },
+        {
+          "args": "%d and %d",
+          "function": "StrVPrintF",
+          "result": "7 [7 and 8]"
+        },
+        {
+          "args": "%s=%d",
+          "function": "StrVPrintF",
+          "result": "7 [hello=3]"
+        },
+        {
+          "args": "%5c|",
+          "function": "StrVPrintF",
+          "result": "6 [    A|]"
+        },
+        {
+          "args": "%s %lu",
+          "function": "StrVPrintF",
+          "result": "7 [hello 9]"
+        },
+        {
+          "args": "%12d|",
+          "function": "StrVPrintF",
+          "result": "13 [          42|]"
+        },
+        {
+          "args": "%15ld|",
+          "function": "StrVPrintF",
+          "result": "16 [     1234567890|]"
+        },
+        {
+          "args": "%s:%ld",
+          "function": "StrPrintF",
+          "result": "8 hello:77"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

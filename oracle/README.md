@@ -498,6 +498,9 @@ In the order that builds an engine:
 | `quicksort` | DmQuickSort by a comparator of the probe's: its calls, and the order after |
 | `copyclip` | WinCopyRectangle from rectangles past their window's edges, before them, from a source clipped smaller, and a strip 176 wide onto the display, each onto stripes |
 | `buttontop` | Buttons with rounded frames on a titled form's first rows, as Reversi's New Game |
+| `strprintf` | StrVPrintF of each conversion, flag and width, the arguments laid out byte by byte, and StrPrintF once |
+| `strprintfodd` | StrVPrintF of what is not listed: precisions, `#`, letters that are no conversion, a `%` at the end; on the retail ROM only |
+| `fontdefine` | FntDefineFont of a font made by the probe: measured by each Font Manager call, drawn, defined again |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
 | `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
 | `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
@@ -771,6 +774,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `quicksort` | Ten records, keys 3 1 2 1 3 0 5 2 4 1. No quicksort: `DmInsertionSort`'s calls, its ties taken otherwise. A record not above the one before stays; one found equal to the middle of the search goes before it, the search ended; one equal to the record where the search ends goes before it. Records equal do not keep their order: keys 1 end j d b. Attributes and IDs unchanged |
 | `copyclip` | Only what is within the source window's clip is copied, each pixel to its place; past it, before it or outside a smaller clip, the destination is left as it was |
 | `buttontop` | A button's label is kept within its bounds: in a button 10 high, the standard font's label begins a row above and the frame's top line above it stays |
+| `strprintf` | `%d` and `%i` a word widened with its sign, `%u` without, longs with `l`, all printed signed; `%x` eight capital digits at least; `%c` a word's low byte; `-`, `0`, `+`, space and widths, `*` too; zeros before a sign; the length answered |
+| `strprintfodd` | A letter that is no conversion is itself, width not kept, no argument taken; a `%` at the end ends the text; `%c` of nought ends the length answered |
+| `fontdefine` | Defined from 128 and again, 0 answered; widths from the font's own table, the missing glyph's where it has not the character; metrics from its header; text as wide as the table or the glyphs, the less |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
 | `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
 | `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |

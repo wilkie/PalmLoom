@@ -1,0 +1,99 @@
+{
+  "case": "strprintfodd",
+  "caseHash": "sha256:572640444d4995d990632bb926f8adb5d7840292f8c341b2ec49b49a4a8fb296",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "%o",
+          "function": "StrVPrintF",
+          "result": "1 [o]"
+        },
+        {
+          "args": "%.3s",
+          "function": "StrVPrintF",
+          "result": "3 [.3s]"
+        },
+        {
+          "args": "%.4d",
+          "function": "StrVPrintF",
+          "result": "3 [.4d]"
+        },
+        {
+          "args": "%#x",
+          "function": "StrVPrintF",
+          "result": "2 [#x]"
+        },
+        {
+          "args": "%q",
+          "function": "StrVPrintF",
+          "result": "1 [q]"
+        },
+        {
+          "args": "%",
+          "function": "StrVPrintF",
+          "result": "0 []"
+        },
+        {
+          "args": "ends %",
+          "function": "StrVPrintF",
+          "result": "5 [ends ]"
+        },
+        {
+          "args": "%z|",
+          "function": "StrVPrintF",
+          "result": "2 [z|]"
+        },
+        {
+          "args": "a%qb%dc",
+          "function": "StrVPrintF",
+          "result": "6 [aqb42c]"
+        },
+        {
+          "args": "%5.2d|",
+          "function": "StrVPrintF",
+          "result": "4 [.2d|]"
+        },
+        {
+          "args": "a%lcb",
+          "function": "StrVPrintF",
+          "result": "3 [aBb]"
+        },
+        {
+          "args": "%lc",
+          "function": "StrVPrintF",
+          "result": "0 []"
+        },
+        {
+          "args": "a%lqb",
+          "function": "StrVPrintF",
+          "result": "3 [aqb]"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

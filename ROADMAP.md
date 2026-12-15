@@ -1045,6 +1045,24 @@ and PalmLoom's ticks pass only while a program waits, so none have, and
 the division by nought sends it to address 0. It waits on the clock
 that counts the device's time spent running.
 
+`strprintf` measures `StrPrintF` and `StrVPrintF`, the arguments laid
+out by the probe byte by byte: `%d` and `%i` widen a word with its sign,
+`%u` without, and all print with a sign, so `%lu` of 0x80000000 is `-(`
+as `StrIToA` has it; `%x` is eight capital digits at least, a word
+widened with its sign; `%c` a word's low byte, `l` or not; flags `-`,
+`0`, `+` and space and widths, `*` among them, but no precision; zeros
+go before a sign, -42 in five being `00-42`. `strprintfodd`, on the
+retail ROM alone since the debug ROM stops at them, has a letter that is
+no conversion be itself, its width not kept and no argument taken, and a
+`%` at the end end the text. SFCave then draws as the reference does.
+`fontdefine` defines a font of the probe's own: its widths are its own
+table's, a character it has not its missing glyph's, its metrics its
+header's, `FntGetFontPtr` the program's pointer, and text drawn in it is
+as wide as its table says or its glyphs are, the less. iRogue then plays:
+its first message is bold on the reference only because the font it
+draws in is a stack byte it never set, when the default font's feature,
+Palm OS 3.5's, is not found.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

@@ -1,0 +1,3 @@
+about = "StrPrintF and StrVPrintF: each conversion, its flags, widths and precisions, and unlisted ones"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

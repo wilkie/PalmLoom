@@ -1,0 +1,3 @@
+about = "FntDefineFont with a font of the probe's own: measured, drawn, defined again"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

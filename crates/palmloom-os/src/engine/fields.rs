@@ -1154,7 +1154,7 @@ impl Engine {
     pub(super) fn fld_word_wrap(&mut self) -> Answer {
         let text = self.string(self.arg32(0)?)?;
         let width = i32::from(self.arg16(4)? as i16);
-        self.cpu.registers.d[0] = font::wrap(usize::from(self.font), &text, width) as u32;
+        self.cpu.registers.d[0] = font::wrap(self.font()?, &text, width) as u32;
         Ok(())
     }
 
@@ -1164,7 +1164,7 @@ impl Engine {
         let text = self.string(self.arg32(0)?)?;
         let width = i32::from(self.arg16(4)?);
         let lines =
-            font::starts(usize::from(self.font), &text, width).map_or(1, |s| s.len().max(1));
+            font::starts(self.font()?, &text, width).map_or(1, |s| s.len().max(1));
         self.cpu.registers.d[0] = lines as u32;
         Ok(())
     }

@@ -1,0 +1,3 @@
+about = "StrVPrintF given what Palm OS does not list: precisions, #, letters that are no conversion, a % at the end"
+configurations = ["iii-30"]
+timeout = 300

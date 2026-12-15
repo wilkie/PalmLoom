@@ -1,0 +1,129 @@
+{
+  "case": "fontdefine",
+  "caseHash": "sha256:78dcac17a9cfa0f3fae158c63c809ff988637c887644dd228aff6d4c61c0e983",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "128",
+          "function": "FntDefineFont",
+          "result": "0"
+        },
+        {
+          "args": "128 answers",
+          "function": "FntSetFont",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "FntGetFont",
+          "result": "128"
+        },
+        {
+          "args": "is the font",
+          "function": "FntGetFontPtr",
+          "result": "1"
+        },
+        {
+          "args": "A",
+          "function": "FntCharWidth",
+          "result": "5"
+        },
+        {
+          "args": "B",
+          "function": "FntCharWidth",
+          "result": "6"
+        },
+        {
+          "args": "D",
+          "function": "FntCharWidth",
+          "result": "5"
+        },
+        {
+          "args": "z",
+          "function": "FntCharWidth",
+          "result": "5"
+        },
+        {
+          "args": "ABCDz",
+          "function": "FntCharsWidth",
+          "result": "24"
+        },
+        {
+          "args": "",
+          "function": "FntLineHeight",
+          "result": "7"
+        },
+        {
+          "args": "",
+          "function": "FntCharHeight",
+          "result": "7"
+        },
+        {
+          "args": "",
+          "function": "FntBaseLine",
+          "result": "6"
+        },
+        {
+          "args": "",
+          "function": "FntDescenderHeight",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "FntAverageCharWidth",
+          "result": "6"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "DCFCD840 130 10 20 36 46"
+        },
+        {
+          "args": "128 again",
+          "function": "FntDefineFont",
+          "result": "0"
+        },
+        {
+          "args": "129",
+          "function": "FntDefineFont",
+          "result": "0"
+        },
+        {
+          "args": "129 answers",
+          "function": "FntSetFont",
+          "result": "128"
+        },
+        {
+          "args": "standard answers",
+          "function": "FntSetFont",
+          "result": "129"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

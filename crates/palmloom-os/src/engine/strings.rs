@@ -194,20 +194,7 @@ impl Engine {
     /// and is `-(` [measured: case:strings#itoa/-2147483648].
     pub(super) fn str_i_to_a(&mut self) -> Answer {
         let to = self.arg32(0)?;
-        let mut rest = self.arg32(4)? as i32;
-        let mut text = Vec::new();
-        if rest < 0 {
-            text.push(b'-');
-            rest = rest.wrapping_neg();
-        }
-        let digits = text.len();
-        loop {
-            text.insert(digits, (i32::from(b'0') + rest % 10) as u8);
-            rest /= 10;
-            if rest <= 0 {
-                break;
-            }
-        }
+        let text = super::printf::decimal(self.arg32(4)? as i32);
         self.set_string(to, &text)?;
         self.answer_pointer(to)
     }
