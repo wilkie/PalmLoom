@@ -69,18 +69,21 @@ const CHANGED: [(u8, usize); 6] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7
 
 impl Engine {
     /// Whether a program has set any preference that the preferences'
-    /// databases do not follow: the system's eighteen bytes they do
-    /// (`set_system`); the password, the volumes, the time before turning
-    /// off and the choices past those bytes, not measured, they do not.
+    /// databases do not follow. The system's eighteen bytes, the hard
+    /// buttons' applications and the volumes' choices they do
+    /// (`set_system`, `pref_set_preference`); the default volumes and the
+    /// time before turning off are not in them [measured:
+    /// case:prefsysdb2, `SndSetDefaultVolume` and `SysSetAutoOffTime`
+    /// changing nothing there]. The password, a resource of Unsaved
+    /// Preferences' made of it, not measured, they do not.
     pub(super) fn preferences_set(&self) -> bool {
-        let prefs = &self.prefs;
-        prefs.password.is_some()
-            || prefs
-                .choices
-                .keys()
-                .any(|choice| !CHANGED.iter().any(|(changed, _)| changed == choice))
-            || prefs.auto_off.is_some()
-            || prefs.volumes.is_some()
+        let followed = |choice: &u8| {
+            CHANGED.iter().any(|(changed, _)| changed == choice)
+                || CREATOR_CHOICES.contains(choice)
+                || VOLUME_CHOICES.contains(choice)
+                || (8..=10).contains(choice)
+        };
+        self.prefs.password.is_some() || !self.prefs.choices.keys().all(followed)
     }
 
     /// `void PrefGetPreferences(SystemPreferencesPtr p)`.
@@ -132,7 +135,7 @@ impl Engine {
     /// private records hidden].
     fn set_system(&mut self, system: [u8; 18]) -> Answer {
         self.prefs.system = Some(system);
-        self.write_saved_system(&system)
+        self.write_saved_system(0, &system)
     }
 
     /// `Int16 PrefGetAppPreferences(UInt32 creator, UInt16 id, void
@@ -308,14 +311,26 @@ impl Engine {
         if self.choice(choice) == Some(value) {
             return Ok(());
         }
+        // A hard button's application, written over its four bytes of
+        // Saved Preferences' `psys` 0, from 28 [measured: case:prefsysdb2,
+        // the first's; the others', the slots after it, where the reset's
+        // creators lie in its bytes].
         if CREATOR_CHOICES.contains(&choice) {
             self.prefs.choices.insert(choice, value);
-            return Ok(());
+            let at = 28 + 4 * u32::from(choice - CREATOR_CHOICES.start());
+            return self.write_saved_system(at, &value.to_be_bytes());
         }
+        // A volume, written over its two bytes, from 62 [measured:
+        // case:prefsysdb2, the system's; the game's and the alarm's, the
+        // slots after it, where the reset's lie], and its level.
         if let Some(index) = VOLUME_CHOICES.iter().position(|&volume| volume == choice) {
+            let Ok(amplitude) = u16::try_from(value) else {
+                return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
+            };
             self.prefs.choices.insert(choice, value);
             let level = u8::from(value == 0);
             self.prefs.choices.insert(8 + index as u8, u32::from(level));
+            self.write_saved_system(62 + 2 * index as u32, &amplitude.to_be_bytes())?;
             let mut system = self.system_preferences();
             system[9 + index] = level;
             return self.set_system(system);

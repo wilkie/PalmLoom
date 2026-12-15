@@ -1,0 +1,1234 @@
+{
+  "case": "prefsysdb2",
+  "caseHash": "sha256:985ee47508c0c32fafa6da128e0d9080f339d1cdb025dc0c5278a5f0dfc98abb",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Unsaved Preferences start",
+          "function": "modifications",
+          "result": "7",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences start",
+          "function": "modifications",
+          "result": "3",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000100020000000000000000000000000004740100010F6461746561646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "start"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "start"
+        },
+        {
+          "args": "Unsaved Preferences button",
+          "function": "modifications",
+          "result": "7",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences button",
+          "function": "modifications",
+          "result": "3",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000100020000000000000000000000000004740100010F6D656D6F61646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "button"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "button"
+        },
+        {
+          "args": "Unsaved Preferences system volume",
+          "function": "modifications",
+          "result": "7",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences system volume",
+          "function": "modifications",
+          "result": "3",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000100020100000000000000000000000004740100010F6D656D6F61646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000000004000400100271075333238",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "system volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "system volume"
+        },
+        {
+          "args": "Unsaved Preferences alarm volume",
+          "function": "modifications",
+          "result": "7",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences alarm volume",
+          "function": "modifications",
+          "result": "3",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000100020100000000000000000000000004740100010F6D656D6F61646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000000004000400100271075333238",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "alarm volume"
+        },
+        {
+          "args": "Unsaved Preferences auto off",
+          "function": "modifications",
+          "result": "7",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "resources",
+          "result": "7",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource type",
+          "result": "addr",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "resource id",
+          "result": "65533",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "size",
+          "result": "6",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 0",
+          "function": "bytes",
+          "result": "000076636600",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource type",
+          "result": "date",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "resource id",
+          "result": "65533",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "size",
+          "result": "6",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 1",
+          "function": "bytes",
+          "result": "000076637300",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource type",
+          "result": "lnch",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "resource id",
+          "result": "65533",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "size",
+          "result": "10",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 2",
+          "function": "bytes",
+          "result": "00007072630970646200",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource type",
+          "result": "memo",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "resource id",
+          "result": "65533",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "size",
+          "result": "6",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 3",
+          "function": "bytes",
+          "result": "000074787400",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource type",
+          "result": "psys",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "resource id",
+          "result": "7",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "size",
+          "result": "108",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 4",
+          "function": "bytes",
+          "result": "00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource type",
+          "result": "psys",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "resource id",
+          "result": "3",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "size",
+          "result": "8",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 5",
+          "function": "bytes",
+          "result": "0100015F00010001",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource type",
+          "result": "pref",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "resource id",
+          "result": "1",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "size",
+          "result": "6",
+          "section": "auto off"
+        },
+        {
+          "args": "Unsaved Preferences 6",
+          "function": "bytes",
+          "result": "0001676E726C",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences auto off",
+          "function": "modifications",
+          "result": "3",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "resources",
+          "result": "2",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource type",
+          "result": "psys",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "resource id",
+          "result": "0",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "size",
+          "result": "76",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 0",
+          "function": "bytes",
+          "result": "0004170007000100020100000000000000000000000004740100010F6D656D6F61646472746F646F6D656D6F63616C6373796E636C6E636873796E6301000000004000400100271075333238",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource type",
+          "result": "irda",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "resource id",
+          "result": "0",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "size",
+          "result": "4",
+          "section": "auto off"
+        },
+        {
+          "args": "Saved Preferences 1",
+          "function": "bytes",
+          "result": "00008000",
+          "section": "auto off"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

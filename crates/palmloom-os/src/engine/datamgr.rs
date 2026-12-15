@@ -2036,10 +2036,10 @@ impl Engine {
         Ok(true)
     }
 
-    /// The system's preferences written over the first bytes of Saved
-    /// Preferences' `psys` 0, in place, no change counted, as
+    /// Bytes of the system's preferences written over Saved Preferences'
+    /// `psys` 0 from an offset, in place, no change counted, as
     /// `set_system` says; nothing where there is none.
-    pub(super) fn write_saved_system(&mut self, system: &[u8]) -> Answer {
+    pub(super) fn write_saved_system(&mut self, offset: u32, bytes: &[u8]) -> Answer {
         let Some(database) = self.preferences_database(true) else {
             return Ok(());
         };
@@ -2051,7 +2051,7 @@ impl Engine {
             return Ok(());
         };
         let (at, _) = self.handle_chunk(resource.handle)?;
-        self.write(at, system)
+        self.write(at + offset, bytes)
     }
 
     fn preferences_database(&self, saved: bool) -> Option<&Database> {
