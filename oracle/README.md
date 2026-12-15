@@ -496,6 +496,7 @@ In the order that builds an engine:
 | `addrmenu` | The Address Book's Edit menu, Undo of its empty Look Up, Options and About |
 | `addrprefs` | The Address Book's Font, Preferences (sorted again) and Rename Custom Fields dialogs |
 | `quicksort` | DmQuickSort by a comparator of the probe's: its calls, and the order after |
+| `quicksort2` | DmQuickSort of 11 to 93 records, keys with ties, equal, rising and falling: its calls, the changes counted and the order after |
 | `sortmod` | DmInsertionSort and DmQuickSort of records in order, one moved, two moved and none: the modification number before and after |
 | `expensesort` | Expense's New Taxi and Lunch; Show..., Sort by Type, Distance Kilometers, OK |
 | `dateoptions` | The Date Book's Font, Display Options and Phone Lookup, from its day view |
@@ -760,6 +761,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrmenu` | Screens by hash. Undo of a field never changed, the empty Look Up, does nothing. The Look Up's insertion point, which PalmLoom does not draw, is off between 0.8 and 1.2 seconds after a tap here, and on at 0.6 and 1.4: the pictures after Undo and OK are taken at 1 second |
 | `addrprefs` | Screens by hash. The Preferences' OK sorts AddressDB again with `DmQuickSort`; the rest needs nothing new |
 | `quicksort` | Ten records, keys 3 1 2 1 3 0 5 2 4 1. No quicksort: `DmInsertionSort`'s calls, its ties taken otherwise. A record not above the one before stays; one found equal to the middle of the search goes before it, the search ended; one equal to the record where the search ends goes before it. Records equal do not keep their order: keys 1 end j d b. Attributes and IDs unchanged |
+| `quicksort2` | Up to twelve records, the insertion sort of `quicksort`. Past twelve, a quicksort: the median of three, `n / 2` past the first and `(n / 16) \| 1` apart, by three comparisons, exchanged with the first; searches up while less than the pivot and down while the pivot is less, exchanging until they cross; the pivot exchanged with the last found below where more than a quarter were exchanged or it came from there, else moved to just before it; the smaller part first. Every exchange and move counts a change. The same on both ROMs |
 | `sortmod` | Both sorts put the modification number up by one for each record moved: 0 for 1 2 3, 1 for 2 1 3, 2 for 3 2 1, 0 for no records |
 | `expensesort` | Screens by hash. Show Options' Sort by and Distance popups; OK with Type sorts Lunch before Taxi, ExpenseDB's modification number up by one for the record moved |
 | `dateoptions` | Screens by hash. Nothing new: with no appointment, Phone Lookup is an alert |

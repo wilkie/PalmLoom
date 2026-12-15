@@ -1,0 +1,434 @@
+{
+  "case": "quicksort2",
+  "caseHash": "sha256:b646591267aeab000daebae071e0a1e2936bc5d3c8cb3ac21c2cd82b3713b9f2",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "11 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "11 0",
+          "function": "calls",
+          "result": "!\" \"! !# #\" #! !$ $% %# %\" $& &# &! $' '# '\" $( (# $) )* *# *\" *% )+ +( +! "
+        },
+        {
+          "args": "11 0",
+          "function": "modifications",
+          "result": "8"
+        },
+        {
+          "args": "11 0",
+          "function": "order",
+          "result": "'\"*%(#&+!$)"
+        },
+        {
+          "args": "12 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "12 0",
+          "function": "calls",
+          "result": "!\" \"! !# #\" #! !$ $% %# %\" $& &# &! $' '# '\" $( (# $) )* *# *\" *% )+ +( +! ), ,# ,* ,' "
+        },
+        {
+          "args": "12 0",
+          "function": "modifications",
+          "result": "9"
+        },
+        {
+          "args": "12 0",
+          "function": "order",
+          "result": ",'\"*%(#&+!$)"
+        },
+        {
+          "args": "13 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "13 0",
+          "function": "calls",
+          "result": "&' &( '( \"( #( (- $( (, %( &( (+ (* '( !( () (! (' !) )& &! )+ +! )$ $# #! #& #& \"- -, ,\" -% %\" %- -* *\" *% -( (' '* ', "
+        },
+        {
+          "args": "13 0",
+          "function": "modifications",
+          "result": "12"
+        },
+        {
+          "args": "13 0",
+          "function": "order",
+          "result": "',\"*%-(#&+!)$"
+        },
+        {
+          "args": "14 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "14 0",
+          "function": "calls",
+          "result": "'( () '( \"( #( (. (- $( (, %( &( (+ (* '( !( () (! (' \"- -, ,\" -% %\" %- -* *\" *% -( (' '* ', !) )& &! )+ +! )$ $# #! #& #& $. "
+        },
+        {
+          "args": "14 0",
+          "function": "modifications",
+          "result": "12"
+        },
+        {
+          "args": "14 0",
+          "function": "order",
+          "result": "',\"*%-(#&+!)$."
+        },
+        {
+          "args": "20 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "20 0",
+          "function": "calls",
+          "result": "*+ +, *, \"* #* *4 $* *3 *2 *1 %* *0 */ &* *. *- *, '* (* *+ *! *) *( *' \"4 41 1\" 4/ /, ,\" /* *' '\" -. .% -% )- -# !- -3 -2 +- -$ -0 -% &- -. -( &- -( (# #2 2% %# %( 2- &. .+ +& .0 0& .$ $! !& $3 3) "
+        },
+        {
+          "args": "20 0",
+          "function": "modifications",
+          "result": "19"
+        },
+        {
+          "args": "20 0",
+          "function": "order",
+          "result": "1,'\"4/*%(#2-+0!&.$3)"
+        },
+        {
+          "args": "26 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "26 0",
+          "function": "calls",
+          "result": "-. ./ -/ \"- #- -: -9 $- -8 -7 %- &- -6 '- (- -5 -4 )- -3 -2 *- +- -1 ,- !- -0 -/ .- -. -/ 6' '4 6' \"' '- ', 9' '1 7' '* '2 '4 '/ '6 %' '% '6 ,1 1' '6 %7 7/ /% 74 4% 72 2* *% 29 9* 2\" \"* \"4 \"/ 2- 3( 35 (5 !5 5: 05 5# +5 58 5$ 5& )5 5. 5( 35 53 5( (: :# #( :& &5 3) ). .+ +) +3 .$ $8 80 0) 0+ 8! !) !+ "
+        },
+        {
+          "args": "26 0",
+          "function": "modifications",
+          "result": "29"
+        },
+        {
+          "args": "26 0",
+          "function": "order",
+          "result": ",1'6\"/49*%72-#(:&50!+3).$8"
+        },
+        {
+          "args": "27 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "27 0",
+          "function": "calls",
+          "result": "-. ./ -/ \"- #- -; $- -: -9 %- &- -8 -7 '- (- -6 )- -5 -4 *- +- -3 -2 ,- !- -1 .- -0 -/ .- -/ )5 )( 5( 05 5# !5 5: +5 5$ 58 5& 35 5( )5 5. 5) 5( (# #: :& &5 ). .3 3+ +. +) 38 8$ $! !. !+ $0 0. 0+ '6 64 '6 \"6 6- 61 ;6 6, 96 62 6* 64 6/ 6' %6 67 6% 6' 1, ,6 6' %7 79 9% 7/ /% 74 4/ 7* */ 72 2; ;/ ;4 ;9 2\" \"* \"9 \"; 2- "
+        },
+        {
+          "args": "27 0",
+          "function": "modifications",
+          "result": "30"
+        },
+        {
+          "args": "27 0",
+          "function": "order",
+          "result": "1,6'\";94*/%72-(#:&5!0+).38$"
+        },
+        {
+          "args": "38 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "38 0",
+          "function": "calls",
+          "result": "14 47 14 \"4 #4 4F 4E $4 4D 4C %4 4B 4A 4@ &4 4? 4> '4 (4 4= 4< 4; )4 4: 49 *4 48 47 46 +4 45 4! 43 42 41 ,4 -4 40 4/ .4 4. 4/ '; ;9 '; E; ;/ ;4 ;, C; ;1 @; ;6 >; ;9 ;\" '; ;' >; ;\" \", ,1 16 6; >9 9@ @> @> 9C CE E> E@ C4 4/ ): )( :( -: 0: :F +: :# 2: 3: :D !: :$ :B :A 5: :% *: 7: 8: :? ): :& .: := :< (: .: :( .= =) )8 85 5= 5. 8! != !5 8B B$ $3 3+ +) +5 30 0= 0+ A% A* %* -* *: *< *& *? *7 *( *% F* *A *D *2 *# *F *% *% F# #2 2D DA A# D- -# D( (- D7 7- D? ?& &< <- &: "
+        },
+        {
+          "args": "38 0",
+          "function": "modifications",
+          "result": "42"
+        },
+        {
+          "args": "38 0",
+          "function": "order",
+          "result": "\",16;'E@>9C4/*%FA(7<-#2D?&:!0+5.=)8B$3"
+        },
+        {
+          "args": "39 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "39 0",
+          "function": "calls",
+          "result": "14 47 14 \"4 #4 4G 4F 4E $4 4D 4C %4 4B 4A 4@ &4 4? 4> '4 (4 4= 4< 4; )4 4: 49 *4 48 47 46 +4 45 4! 43 42 41 ,4 -4 40 4/ .4 4. 4/ '; ;9 '; E; ;/ ;4 ;, C; ;1 @; ;6 >; ;9 ;\" '; ;' >; ;\" \", ,1 16 6; >9 9@ @> @> 9C CE E> E@ C4 4/ :( :< (< -< <G <F 0< <# +< <D <$ <B <A 2< <% 3< <? <& <= <. <( !< <: <) <8 <7 5< <* 5< <* *F F# #A A% %F %* A( (7 7< &? ?2 &2 !& &G &- 8& &0 )& &D :& &$ &B &+ 3& &2 .& &? =& &5 =& &5 5- -5 50 0D D+ +2 20 2- +? ?& =. .3 3: :. := 3B B$ $) )8 8! !3 != !: 8G "
+        },
+        {
+          "args": "39 0",
+          "function": "modifications",
+          "result": "43"
+        },
+        {
+          "args": "39 0",
+          "function": "order",
+          "result": "\",16;'E@>9C4/%*F#A(7<2-50D+?&!:=.3B$)8G"
+        },
+        {
+          "args": "40 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "40 0",
+          "function": "calls",
+          "result": "25 58 25 \"5 #5 $5 5H %5 &5 5G 5F '5 (5 )5 5E *5 +5 5D ,5 -5 .5 5C /5 05 5B 5A 15 25 35 5@ 45 !5 5? 65 75 85 5> 95 :5 5= 5< ;5 :5 5; 0B B. 0B =B B$ 8B BG !B 3B B& 0B :B .B B) +B .B B+ .3 38 8= +$ $G G! !$ !+ G& &+ G0 0+ G: :0 G) )B C/ /A C/ #/ /; H/ /5 /< /9 %/ /> F/ /7 /6 '/ (/ /? /4 E/ */ /@ D/ /2 /1 ,/ -/ /A /\" C/ /C -/ /\" \"; ;9 9> >6 6; >' '; >4 4E E; 4@ @E 41 1E 4, ,1 4/ ?F ?7 F7 A7 7# D7 75 7< 27 7H *7 (7 7% ?7 7- F7 7F ?7 7- ?( (? ?2 2( ?D D5 5A A? A2 -# #< <H H# H- <* *- *H <% %- %* <7 "
+        },
+        {
+          "args": "40 0",
+          "function": "modifications",
+          "result": "53"
+        },
+        {
+          "args": "40 0",
+          "function": "order",
+          "result": "\"6'@,1E;9>4/C%*H-#<7FA2(?D5!&:0+$G)B.38="
+        },
+        {
+          "args": "41 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "41 0",
+          "function": "calls",
+          "result": "25 58 25 \"5 #5 $5 5I %5 &5 5H '5 (5 )5 5G 5F *5 +5 5E ,5 -5 .5 5D /5 05 5C 15 25 35 5B 5A 45 !5 5@ 65 75 85 5? 95 :5 5> ;5 <5 =5 5= 5< B0 B. 0B :B 8B B$ !B 3B B& =B BG 0B .B B) +B .B B+ .= =3 38 +: :$ $! !: $& &! $G G0 0! G) )B /C C1 /1 #/ /< /5 /; I/ /> %/ /9 H/ /? /7 /6 '/ (/ /@ F/ /4 */ /A /2 /1 E/ ,/ -/ /C D/ /\" D/ /\" '@ @4 '@ ;@ @/ @C @, >@ @E 9@ @1 6@ @4 @\" '@ @' 6@ @\" \", ,E E1 1@ 64 49 9> >; ;4 ;6 >C C/ (H (7 H( -( (< *( 2( (5 (# A( (I (% F( (? (7 D( (H D( (H H< <* *H <# #% %H #7 7( DF FD D? ?A AD AF ?I I2 2D 2A I5 5- -D -A "
+        },
+        {
+          "args": "41 0",
+          "function": "modifications",
+          "result": "53"
+        },
+        {
+          "args": "41 0",
+          "function": "order",
+          "result": "\",E1@';649>C/*%H<#7(2-AFD?I5+&0!:$G)B.=38"
+        },
+        {
+          "args": "52 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "52 0",
+          "function": "calls",
+          "result": "8; 8> ;> \"> #> >T $> >S >R %> >Q >P >O &> >N >M '> (> >L >K >J )> >I >H *> >G >F >E +> >D >C ,> -> >B >A >@ .> >? >! >= >< >; /> >: >9 0> >8 >7 >6 1> 2> >5 >4 3> >3 >4 EC C, E, T, ,4 ,> ,1 R, ,6 O, ,9 ,; M, ,@ ', ,\" J, ,C ,E H, ,H ,E E1 16 6; ;@ @\" \", HJ JH HC C' 'H 'J CM MO OH O' M9 9R RT TH T' R> >4 AD DG AD 2D 5D D# 0D DS 7D 8D D$ DQ DP /D :D D% .D DN <D =D D& !D DL DK ?D D( -D AD BD DI +D D) DG DF 3D D* 3D D* L= =. L= += G= =5 )= =0 B= =$ ?= != L= =Q 3= =8 .= =: .= =: .3 3L LB B) )G :+ +5 50 0$ $? ?5 $! !? $Q Q8 8= N< N& <N 2N #N SN ND 7N PN /N %N *N <N &N NF KN (N -N AN IN NI &N NA &S %* *< %* #* *A *N *- *( *K *F *< *2 *% D* */ 7* *P *7 */ %* */ 7P PD D# #P D2 2# D< <# DF F< DK K< D( (K D- -K DN NA AK "
+        },
+        {
+          "args": "52 0",
+          "function": "modifications",
+          "result": "67"
+        },
+        {
+          "args": "52 0",
+          "function": "order",
+          "result": "E16;@\",OT'JHCM9R>4%*/72F(-AK<#PDNI&S:+!?50$Q8=.3LB)G"
+        },
+        {
+          "args": "64 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "64 0",
+          "function": "calls",
+          "result": "<A AF <A \"A #A A` A_ $A A^ %A &A A] A\\ 'A (A A[ AZ )A AY *A +A AX AW ,A -A AV AU .A AT /A 0A AS AR 1A 2A AQ AP 3A AO 4A 5A AN AM 6A 7A AL AK 8A AJ 9A :A AI AH ;A <A AG AF =A AE >A ?A AD AC @A !A AB A! A@ T1 14 T1 \"1 1A 1C 1> 1E _1 1F 1; ^1 1H 19 1J %1 1K 16 \\1 1M 14 1O '1 1P 1@ Z1 1R 1/ 1T Y1 1U 1, *1 1W 1* 1, E; ;J J6 6O O@ @T T1 1, 4M M% 4M WM MA MC YM UM M> ZM M\" /M MF M_ MH RM M9 'M PM M^ \\M MK M% 4M M* 4M M* *C CY Y* Y* C> >\" \"* \"Y >H H9 9' 'C 'Y 9^ ^* ^' 9% %M 4\\ \\K KP PR R\\ P/ /\\ P_ _F FZ ZU UW WK WR UA NQ Q. NQ BQ Q` ?Q DQ =Q Q# <Q GQ Q$ :Q IQ 8Q Q] 7Q LQ Q& 5Q NQ 3Q Q[ 2Q !Q 0Q SQ .Q Q( -Q VQ Q) +Q XQ VQ QX V. .3 3L L8 8G G= =B 5N N[ 5N ?N NX DN NQ N+ #N <N $N N) N- :N N( IN NS ]N N0 7N &N N! 5N N2 `N N[ N` N2 2X X+ +# #X #2 +< <2 +- -2 +( (- +S S0 07 72 0! !N `[ [5 5` 5` [& &` &5 [] ]5 [I I5 [: :I [$ $) )D D5 )Q Q? ?5 "
+        },
+        {
+          "args": "64 0",
+          "function": "modifications",
+          "result": "79"
+        },
+        {
+          "args": "64 0",
+          "function": "order",
+          "result": "E;J6O@T1,\"^'Y*C>H9%M4WR/\\KP_FZUA#<(-72X+S0!N&]:ID?5`[$)QV.3L8G=B"
+        },
+        {
+          "args": "80 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "80 0",
+          "function": "calls",
+          "result": "DI IN DI \"I #I $I Ip %I &I Io In 'I (I )I Im *I +I Il ,I -I .I Ik /I 0I Ij Ii 1I 2I 3I Ih 4I 5I Ig 6I 7I 8I If 9I :I Ie Id ;I <I =I Ic >I ?I Ib @I AI BI Ia CI DI I` I_ EI FI GI I^ HI !I I] JI KI LI I\\ MI NI I[ IZ OI PI QI IY RI SI IX TI UI VI IW VI IW =: =e := S= Q= =$ N= [= =o L= =& != G= =) D= `= =+ B= =. ?= V= =j := e= =0 8= =3 5= 8= =5 8e eV VB B` `G GL L[ [Q )D )+ D+ S+ += +3 +0 $+ +: N+ +j +? o+ +. +5 &+ +D !+ +) +! )+ +D D0 0: :? ?5 5+ )& &) )o o. .N N) N& .j j$ $S So S& $3 3= 9< <b 9< \"< #< <I <U p< %< n< <T '< (< <X <R m< *< l< <Y ,< -< <P k< /< i< <O 1< 2< <Z h< 4< g< <M 6< 7< <\\ f< 9< d< <K ;< W< c< >< b< <J @< A< <] <H a< C< _< <^ E< F< <F _< <E 2i i- 2i Ai iI i# ]i in bi iX i( di il i- 7i i_ gi i2 gi i2 2# #n n( (- -_ _i g7 7g gd d7 gl lb bX X] ]A Al A7 ]I Oh h6 Oh \"h h< h^ Uh hC ha hH h@ ph hJ %h h> hc Th hW h; 'h hK h9 hf h\\ h6 Rh hM h4 hE mh hZ h1 *h hO Yh h/ hk hP h, Yh h, ,^ ^@ @J Jc c; ;6 6E E1 1O Oh f9 9K f9 P9 9< 9\" k9 9C /9 9a *9 9H m9 Z9 9U 9p R9 9> 49 9% M9 9W '9 \\9 9T f9 9K 9Y f9 9Y mp p> mp \"p Cp p9 ap pT Hp p' mp Yp >p pW %p p% >p pW >H Ha aC W\" \"W W9 9T TW T\" 9' '\" 9m m\" 9Y Ym 9p RZ ZU RZ KZ Z< \\Z MZ 4Z RZ fZ UZ ZP *Z /Z kZ UZ Zk UK <\\ \\< <M M\\ <4 4\\ <R R4 <f f4 <P P* *4 P/ /* PZ Zk k* "
+        },
+        {
+          "args": "80 0",
+          "function": "modifications",
+          "result": "120"
+        },
+        {
+          "args": "80 0",
+          "function": "order",
+          "result": ",^@Jc;6E1OhT'Ym\"W9p%>HaCMRf/k*4\\<PZUKF2#n(-_idA7glbX]ID0:?5+!NS&)o.j$3=8eVB`GL[Q"
+        },
+        {
+          "args": "93 0",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "93 0",
+          "function": "calls",
+          "result": "JO OT JO \"O O} O| #O O{ Oz Oy Ox Ow $O Ov Ou Ot Os Or %O Oq Op Oo On Om &O Ol Ok Oj Oi Oh 'O Og Of Oe Od Oc (O Ob Oa O` O_ O^ )O O] O\\ O[ OZ OY *O OX OW OV OU OT +O OS OR OQ OP O! ON OM OL OK OJ ,O OI OH OG OF OE -O OD OC OB OA O@ .O O? O> O= O< O; /O O: O9 O8 O7 O6 0O O5 O4 O3 O2 O1 0O O1 YT TJ YT wT T1 rT TO mT T6 hT T; cT T@ ^T TE YT TJ |T T| YT TJ Y^ ^c ch hm mr rw J1 1O O6 6; ;@ @E ET RW W\\ RW 2W W} W\" 3W W{ Wz 4W Wy Wx W# Wv Wu 5W Wt Ws W$ Wq Wp /W Wo Wn W% 7W Wl Wk 8W Wj Wi W& Wg Wf 9W We Wd W' :W Wb Wa .W W` W_ W( W] W\\ <W W[ WZ W) WX W0 WV WU W* =W WS WR >W WQ WP W! WN WM ?W WL WK W+ WI WH -W WG WF W, AW WD WC BW WB WC 'a a\\ 'a za aC ua aW pa a, %a aH ka aM fa aR 'a \"a \\a a* \\a a* \\f fk k% %p pu uz *C CW W, ,C ,* WH HM MR R' 'W '* ', R\" \"C \", Ra ]` `9 ]9 A] D] ]} -] F] G] ]2 ?] ]{ I] ]3 ]y ]x +] ]# K] L] ]v >] N] ]4 !] ]t ]s P] Q] ]$ ]q =] ]5 S] ]o ]n <] U] V] ]/ 0] ]l X] ]7 )] ]j ]i Z] [] ]& .] ]g B] ]8 ]e ]d (] _] `] ]9 :] ]b :] ]b o= =Q o= `= =D B= =G e= =? 8= =3 .= =y [= =I )= =+ j= =L X= 0= V= =N S= o= =t := Q= =! $= =$ Q= =! Qo oV Vj j) )[ [. .8 8e eB B` +L LX +X DX X= X: GX Xt XS ?X XN 3X X0 yX X! IX XL X+ IX X+ +: :S SN N0 0! !X IL Ly y3 3? ?L ?I 3G Gt tD Dy DI t= s5 5U sU AU U] U9 }U U_ -U U( FU Ud 2U Ug U& UZ {U Ui xU U7 #U Ul U/ KU Ub U< vU Un >U 4U sU U5 Uq UP sU UP i7 7/ i/ 9i _i iU (i i4 di i> Zi in Pi i< 7i i/ 7i i/ 7P PZ Zd d( (_ /9 9U U4 49 U> >4 Un n< <i x{ {2 x2 q2 2] 2A 52 2} v2 2- K2 2F b2 2g 2& 2s #2 2{ 2x l2 2l 2x xA A} }- -F Fs s2 l# #l l{ {b b& &g gK K{ K# gv v5 5q q] "
+        },
+        {
+          "args": "93 0",
+          "function": "modifications",
+          "result": "136"
+        },
+        {
+          "args": "93 0",
+          "function": "order",
+          "result": "J1O6;@ET|Y^chmrw'\",*CWHMRa\\fk%puz/>49Un<i7PZd(_xA}-Fs2K#l{b&gv5q]+:SN0!X?DILy3Gt=$QoVj)[.8eB`"
+        },
+        {
+          "args": "40 1",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "40 1",
+          "function": "calls",
+          "result": "25 58 25 \"5 5H #5 5G $5 5F %5 5E &5 5D '5 5C (5 5B )5 5A *5 5@ +5 5? ,5 5> -5 5= .5 5< /5 5; 05 5: 15 59 25 58 35 57 45 56 !5 5! 45 56 ,+ +* ,+ 3+ +\" 2+ +# 1+ +$ 0+ +% /+ +& .+ +' -+ +( ,+ +) 4+ +* 4+ +* 4, ,- -. ./ /0 01 12 23 *\" \"# #$ $% %& &' '( () )+ @? ?> @? H? ?5 G? ?7 F? ?8 E? ?9 D? ?: C? ?; B? ?< A? ?= @? ?> 6? ?6 @? ?> @A AB BC CD DE EF FG GH >5 57 78 89 9: :; ;< <= =? "
+        },
+        {
+          "args": "40 1",
+          "function": "modifications",
+          "result": "45"
+        },
+        {
+          "args": "40 1",
+          "function": "order",
+          "result": ">5789:;<=?6@ABCDEFGH!*\"#$%&'()+4,-./0123"
+        },
+        {
+          "args": "40 2",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "40 2",
+          "function": "calls",
+          "result": "25 58 25 \"5 #5 $5 %5 &5 '5 (5 )5 *5 +5 ,5 -5 .5 /5 05 15 25 35 45 !5 65 5H 5G 5F 5E 5D 5C 5B 5A 5@ 5? 5> 5= 5< 5; 5: 59 58 57 56 5! >? ?@ >? 7? 8? 9? :? ;? <? =? >? 6? @? ?H ?G ?F ?E ?D ?C ?B ?A ?@ ?6 @A AB BC CD DE EF FG GH 67 78 89 9: :; ;< <= => >? *+ +, *+ \"+ #+ $+ %+ &+ '+ (+ )+ *+ !+ ,+ +5 +4 +3 +2 +1 +0 +/ +. +- +, +! ,- -. ./ /0 01 12 23 34 45 !\" \"# #$ $% %& &' '( () )* *+ "
+        },
+        {
+          "args": "40 2",
+          "function": "modifications",
+          "result": "6"
+        },
+        {
+          "args": "40 2",
+          "function": "order",
+          "result": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGH"
+        },
+        {
+          "args": "40 3",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "40 3",
+          "function": "calls",
+          "result": "25 28 58 \"5 5H #5 5G $5 5F %5 5E &5 5D '5 5C (5 5B )5 5A *5 5@ +5 5? ,5 5> -5 5= .5 5< /5 5; 05 5: 15 59 25 58 35 57 45 56 !5 5! 56 @? ?> @? H? G? F? E? D? C? B? A? @? 6? ?5 ?7 ?8 ?9 ?: ?; ?< ?= ?> ?6 ?@ HG GF FE ED DC CB BA A? ?@ @D @B @A @? 6> >6 6= => =6 6< <= <6 6; ;= ;< ;6 6: :< :; :6 69 9< 9: 96 68 8; 89 86 67 7; 79 78 76 65 ,+ +* ,+ 4+ 3+ 2+ 1+ 0+ /+ .+ -+ ,+ !+ +\" +# +$ +% +& +' +( +) +* +! +, 43 32 21 10 0/ /. .- -+ +, ,0 ,. ,- ,+ !* *! !) )* )! !( () (! !' ') '( '! !& &( &' &! !% %( %& %! !$ $' $% $! !# #' #% #$ #! !\" \"& \"$ \"# \"! "
+        },
+        {
+          "args": "40 3",
+          "function": "modifications",
+          "result": "44"
+        },
+        {
+          "args": "40 3",
+          "function": "order",
+          "result": "HGFEDCBA@?>=<;:9876543210/.-,+*)('&%$#\"!"
+        },
+        {
+          "args": "64 4",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "64 4",
+          "function": "calls",
+          "result": "<A <F AF \"A A` A_ A^ A] A\\ #A A[ $A %A &A AZ AY AX AW 'A AV (A AU AT AS AR AQ )A AP *A +A AO AN AM AL ,A AK -A AJ AI AH AG AF .A AE /A 0A 1A AD AC AB A! A@ 2A A? A> A= A< A; 3A A: 4A A9 A8 A7 A6 5A 4A A5 LK LF KF [F $F %F F5 WF FA F6 F: VF QF F; PF *F LF F@ KF \\F F0 EF /F \\F F/ \\L LQ Q\\ LW W6 6A A% %L %Q P* *@ P* $* 5* */ :* V* *F *E ;* *0 *K P* [* @* *@ ;* *[ ;0 0V V; V; 0F F5 5; 5V [$ $/ /: :E EK KP P/ K* H, HN ,H 7H 8H H` H_ H^ 9H H] 3H H\" H# HZ HY HX 2H H& <H =H H' >H HU HT HS ?H HR 1H !H BH CH H( H) HO HN HM DH H+ .H H, -H HJ HI H4 HG -H HG 'S SR 'R 7' ^' 'H ]' X' &' <' G' S' ', R' 1' !' B' M' +' S' '+ S^ G, ,R GR HR R+ ]R R' RM RB R! R1 XR R7 R, RG &R R< &R R< <+ +< <1 1G GR &X X, ,7 7] ]X ]& 7! !B BM M' 'H >T TU >T 4T T` T_ IT T8 JT T9 T\" .T T# TZ TY DT T3 CT NT OT T2 )T T= (T TU T- ?T T> ?T T> >_ _8 8> 8> _\" \"> \"8 _Y Y8 _3 3C C8 3N N8 32 2N 2Y 2\" 3= =N =\" =2 3- -C 3T .Z Z# .Z (Z UZ Z` Z4 ZI )Z Z9 OZ ZJ Z# DZ Z? Z. DZ Z. .( (. .I I( .9 9# #Z D? ?O OD ?J J) )U U4 4` "
+        },
+        {
+          "args": "64 4",
+          "function": "modifications",
+          "result": "87"
+        },
+        {
+          "args": "64 4",
+          "function": "order",
+          "result": "[$P/:EK*@5V;0F%Q\\LW6A+<1GR]&X,7!BM'HS^=2\"Y-CN8>_3TI(.9#ZOD?J)U4`"
+        },
+        {
+          "args": "93 4",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "93 4",
+          "function": "calls",
+          "result": "JO JT OT \"O #O O} $O %O &O 'O (O )O O| *O +O ,O -O .O O{ /O 0O 1O 2O 3O 4O Oz 5O 6O 7O 8O 9O Oy :O ;O <O =O >O ?O Ox @O AO BO CO DO Ow EO FO GO HO IO JO Ov Ou KO LO MO NO !O PO QO RO SO TO UO Ot VO WO XO YO ZO Os [O \\O ]O ^O _O `O Or aO bO cO dO eO Oq fO gO hO iO jO kO Op lO mO nO oO kO Oo vD v? Dv ev `v v# Zv Uv v) Jv v. kv v4 Dv ?v v9 ?v v9 ?k kJ JU U` 9e e# #Z Z) ). .# )4 4D D# 4v wI IN wN }N $N %N &N 'N (N No |N *N +N ,N -N NO Nn {N Nm /N 0N 1N 2N 3N Nl zN Np Nj Ni 5N 6N 7N 8N Nh yN :N ;N <N =N >N Ng xN @N AN BN CN Nf wN EN FN GN HN IN Nq uN Nd KN LN MN \"N Nc !N PN QN RN SN TN Nb tN VN WN XN YN Na sN [N \\N ]N ^N _N Nr _N Nr >8 >z 8z Yz z( zO z- Tz z{ z3 zp zj z_ z8 \"z z> zC uz zI zu zC -8 8z zC _j jp _j Ij j( \"j >j jO jY Tj j{ j3 _j jp ju _j ju u( (\" \"u \"u (Y Yu Y\" (3 3j _p pT T_ p{ {> >_ {O OI I_ xB BE xE $x %x &x xr 'x xN x^ x] x\\ ox x[ |x *x +x xs xa ,x xX xW nx xV mx xt xb /x 0x 1x xS xR xQ 2x xP lx ix x! xc xM xL 5x 6x xK 7x xd xq hx xH xG xF yx xE :x ;x <x xw =x xf gx }x @x Ax xB xA Bx x@ QP Ql Pl $l %l lx l} lg lf rl lw \\l l; l: [l |l *l lE al lF lq Wl lK Vl l5 bl lL l@ /l 0l lP Ql lQ lP |E Eq |E $E El E/ fE E@ E5 EK Eq wE EP :E E| [E E[ :E E| |/ /q qP PE :w wf f: wK K5 5@ @$ $w $f @l F* F\\ *F 0F Fx F} bF Fg LF F% VF WF Fr aF QF F; *F \\F F\\ QF F* QW WL Lb b0 0W 0Q bx *} }g g% %V V} V* %r ra a} aV r; ;F 21 2R 1R =R R& <R RN R^ R] yR R' Ro Rs hR R+ GR RX R, Rn Rt Rm HR RS RB R1 7R R2 R! Rc RM Ri R6 dR Rd R6 &] ]s s+ +] +& sm m& m+ s1 1R R6 6] 6+ Gt tn Gn 7n n= nN n^ n< in n' no ny Mn nh cn nX !n n, 2n nd nt nG Hn nS nB Hn nB B< <B By yh hB h< yX X, ,G GB Gh ,n cM Mi cM SM M= MN M^ M7 2M M' Mo Mi MH Mc tM M! dM Md M! 7c cM M! dt td d2 2t dH Ht di iH do o' 'H oS SH o^ ^S oN N= =S "
+        },
+        {
+          "args": "93 4",
+          "function": "modifications",
+          "result": "143"
+        },
+        {
+          "args": "93 4",
+          "function": "order",
+          "result": "|/qPE[$f:wK5@laV*}g%r;F\\0QWLbxAm6+&]s1RGh<ByX,n7cM!2i'^=SHtdoN-8zCY\"u(3jT>I_p{O9e.D#Z)4v?kJU`"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

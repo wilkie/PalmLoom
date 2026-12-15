@@ -46,6 +46,20 @@ const NAME: usize = 32;
 /// and the debug ROM [measured: case:datamgr#records/the first ID].
 const FIRST_ID: u32 = 0x0000_1001;
 
+/// The most records `DmQuickSort` sorts by insertion, a whole database or
+/// a part of one [measured: case:quicksort2, of twelve and of thirteen].
+const INSERTION_MOST: usize = 12;
+
+/// A sort's comparator, its `other`, the app info, whether `DmQuickSort`'s
+/// and the changes counted.
+struct Sorting {
+    compare: u32,
+    other: u16,
+    app_info: u32,
+    quick: bool,
+    changes: u32,
+}
+
 #[derive(Debug, Clone)]
 struct Record {
     attributes: u8,
@@ -1489,15 +1503,17 @@ impl Engine {
     }
 
     /// `Err DmQuickSort(DmOpenRef dbR, DmComparF *compar, Int16 other)`:
-    /// on Palm OS 3.0, for ten records, no quicksort but the insertion
-    /// sort of `DmInsertionSort`, its ties taken otherwise, so that
-    /// records equal do not keep their order: a record equal to the one
-    /// before stays; one found equal to the middle of the search goes
-    /// before it, the search ended; one equal to the record where the
-    /// search ends goes before it. The calls in their order and the order
-    /// after are the reference's [measured: case:quicksort]; more records,
-    /// not measured, may be sorted otherwise. The Address Book sorts again
-    /// so when its Preferences change [measured: case:addrprefs].
+    /// of twelve records or fewer, no quicksort but the insertion sort of
+    /// `DmInsertionSort`, its ties taken otherwise, so that records equal
+    /// do not keep their order: a record equal to the one before stays;
+    /// one found equal to the middle of the search goes before it, the
+    /// search ended; one equal to the record where the search ends goes
+    /// before it [measured: case:quicksort, ten; case:quicksort2, eleven
+    /// and twelve]. Of more, the quicksort of `quick_sort`. The calls in
+    /// their order and the order after are the reference's; each exchange
+    /// or move of a record counts a change [measured: case:quicksort2]. The
+    /// Address Book sorts again so when its Preferences change [measured:
+    /// case:addrprefs].
     pub(super) fn dm_quick_sort(&mut self) -> Answer {
         self.sort_records(true)
     }
@@ -1515,20 +1531,36 @@ impl Engine {
         {
             return fault("a sort of deleted records: not measured");
         }
-        if quick && records.len() > 10 {
-            return fault("DmQuickSort of more than ten records: not measured");
+        let mut sort = Sorting { compare, other, app_info, quick, changes: 0 };
+        let count = records.len();
+        if quick && count > INSERTION_MOST {
+            self.quick_sort(&mut sort, &mut records, 0, count - 1)?;
+        } else {
+            self.insertion_sort(&mut sort, &mut records, 0, count)?;
         }
-        let mut moved = 0;
-        for next in 1..records.len() {
-            if self.compare_records(compare, &records[next - 1], &records[next], other, app_info)? <= 0 {
+        // The modification number up by one for each record moved, none
+        // where none is [measured: case:sortmod; case:quicksort2].
+        let (database, _) = self.opened(reference)?;
+        database.records = records;
+        database.modification += sort.changes;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// The insertion sort of records `start` to before `end`, as
+    /// `DmInsertionSort` and `DmQuickSort` say.
+    fn insertion_sort(&mut self, sort: &mut Sorting, records: &mut [Record], start: usize, end: usize) -> Answer {
+        let quick = sort.quick;
+        for next in start + 1..end {
+            if self.compare_sorted(sort, &records[next - 1], &records[next])? <= 0 {
                 continue;
             }
             let record = records[next].clone();
-            let (mut low, mut high) = (0_i32, next as i32 - 1);
+            let (mut low, mut high) = (start as i32, next as i32 - 1);
             let mut found = None;
             while low < high {
                 let middle = i32::midpoint(low, high);
-                let order = self.compare_records(compare, &record, &records[middle as usize], other, app_info)?;
+                let order = self.compare_sorted(sort, &record, &records[middle as usize])?;
                 if quick && order == 0 {
                     found = Some(middle as usize);
                     break;
@@ -1543,20 +1575,93 @@ impl Engine {
                 place
             } else {
                 let place = low as usize;
-                let order = self.compare_records(compare, &record, &records[place], other, app_info)?;
+                let order = self.compare_sorted(sort, &record, &records[place])?;
                 if order < 0 || (quick && order == 0) { place } else { place + 1 }
             };
-            records.remove(next);
-            records.insert(place, record);
-            moved += 1;
+            records[place..=next].rotate_right(1);
+            sort.changes += 1;
         }
-        // The modification number up by one for each record moved, none
-        // where none is [measured: case:sortmod].
-        let (database, _) = self.opened(reference)?;
-        database.records = records;
-        database.modification += moved;
-        self.cpu.registers.d[0] = 0;
         Ok(())
+    }
+
+    /// `DmQuickSort`'s quicksort of records `low` to `high`, more than
+    /// twelve [measured: case:quicksort2, of 13 to 93 records, keys with
+    /// ties, all equal, rising and falling, every call in order; and 120
+    /// of thirteen, the order seen from the comparator at each call]. The
+    /// pivot is the median of three, about the middle, `n / 2` past the
+    /// first, `(n / 16) | 1` apart, by a network of three comparisons
+    /// that exchanges the first two where greater, then the last two, then
+    /// the first two; it is exchanged with the first. Then from the second
+    /// up while less than the pivot, and from the last down while the
+    /// pivot is less, the two found exchanged and passed, until they
+    /// cross. The pivot is then exchanged with the last found below, where
+    /// more than a quarter of the records were exchanged or that is where
+    /// the pivot was; else it is moved to just before that one. The part
+    /// from the first to that one and the part from the last found above
+    /// are each sorted so, the smaller first, twelve or fewer by insertion.
+    fn quick_sort(&mut self, sort: &mut Sorting, records: &mut [Record], mut low: usize, mut high: usize) -> Answer {
+        loop {
+            let count = high - low + 1;
+            if count <= INSERTION_MOST {
+                return self.insertion_sort(sort, records, low, high + 1);
+            }
+            let middle = low + count / 2;
+            let apart = (count >> 4) | 1;
+            let (mut first, mut pivot_at, mut last) = (middle - apart, middle, middle + apart);
+            if self.compare_sorted(sort, &records[first], &records[pivot_at])? > 0 {
+                std::mem::swap(&mut first, &mut pivot_at);
+            }
+            if self.compare_sorted(sort, &records[pivot_at], &records[last])? > 0 {
+                std::mem::swap(&mut pivot_at, &mut last);
+            }
+            if self.compare_sorted(sort, &records[first], &records[pivot_at])? > 0 {
+                pivot_at = first;
+            }
+            records.swap(low, pivot_at);
+            sort.changes += 1;
+            let pivot = records[low].clone();
+            let (mut up, mut down, mut exchanged) = (low + 1, high, 0);
+            loop {
+                while up <= high && self.compare_sorted(sort, &records[up], &pivot)? < 0 {
+                    up += 1;
+                }
+                while down > low && self.compare_sorted(sort, &pivot, &records[down])? < 0 {
+                    down -= 1;
+                }
+                if up > down {
+                    break;
+                }
+                records.swap(up, down);
+                sort.changes += 1;
+                exchanged += 1;
+                up += 1;
+                down -= 1;
+            }
+            // A part of every record, or of none below the pivot, cannot
+            // be: a sample not less than the pivot stops the first search,
+            // and one not more stops the second.
+            if down <= low || down >= high {
+                return fault("DmQuickSort of a part at an end: not measured");
+            }
+            if 4 * exchanged > count || down == pivot_at {
+                records.swap(low, down);
+            } else {
+                records[low..down].rotate_left(1);
+            }
+            sort.changes += 1;
+            if down - low < high + 1 - up {
+                self.quick_sort(sort, records, low, down)?;
+                low = up;
+            } else {
+                self.quick_sort(sort, records, up, high)?;
+                high = down;
+            }
+        }
+    }
+
+    /// The program's comparator of two records being sorted.
+    fn compare_sorted(&mut self, sort: &Sorting, one: &Record, two: &Record) -> Result<i16, Stop> {
+        self.compare_records(sort.compare, one, two, sort.other, sort.app_info)
     }
 
     /// The program's comparator of two records, run to its answer.

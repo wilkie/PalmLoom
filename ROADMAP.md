@@ -997,6 +997,17 @@ which on Palm OS 3.0 is, `quicksort` measures, the insertion sort with
 its ties taken otherwise. `expensesort` sorts Expense's list by type
 from its Show Options: the sort puts the modification number up by one
 for each record it moves, as `sortmod` measures for both sorts.
+`quicksort2` sorts 11 to 93 records: up to twelve the insertion sort
+again, past twelve a true quicksort. Its pivot is the median of three
+records about the middle, `(n / 16) | 1` apart, exchanged with the
+first; two searches from the ends exchange records until they cross.
+The pivot then goes to the last record found below either by an
+exchange, where more than a quarter of the records were exchanged or
+that is where it came from, or by a move to just before it, the
+records between shifting up one; which of the two it does took 120
+sorts of thirteen, each watched from inside the comparator, to settle.
+The smaller part is sorted first, and every exchange or move counts a
+change, the median's own exchange included.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
