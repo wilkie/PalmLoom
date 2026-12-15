@@ -1,0 +1,3 @@
+about = "CtlShowControl and CtlHideControl, before and after the form is drawn"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

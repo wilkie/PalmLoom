@@ -1,0 +1,3 @@
+about = "MenuInit: a menu of a program's own handed to MenuHandleEvent, opened, chosen from, disposed"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

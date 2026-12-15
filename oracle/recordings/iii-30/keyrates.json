@@ -1,6 +1,6 @@
 {
   "case": "keyrates",
-  "caseHash": "sha256:07e4a70bd6f40af9c8b7e02f667613d86c18ad8eb265ba9bb804e68c3311574f",
+  "caseHash": "sha256:fdd0c8a2c7c0c772e8112ceba56b9f925e316d0182c9d26f15c2f6b4aeb219dd",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -21,6 +21,16 @@
           "args": "set 0 0 0 0",
           "function": "rates",
           "result": "0 0 0 0 0 0"
+        },
+        {
+          "args": "read, no queue ahead asked",
+          "function": "rates",
+          "result": "0 0 0 0"
+        },
+        {
+          "args": "set 50 7 30, no queue ahead given",
+          "function": "rates",
+          "result": "0 0 50 7 30 0"
         }
       ]
     }

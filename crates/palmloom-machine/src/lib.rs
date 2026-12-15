@@ -84,13 +84,18 @@ pub const ADDRESS_MASK: u32 = 0x00FF_FFFF;
 /// the UART").
 pub const UTX_DATA: u32 = 0xFF_F907;
 
+/// The display controller's screen start address register, LSSA: a long,
+/// read by programs that find the screen's bits themselves.
+pub const LSSA: u32 = 0xFF_FA00;
+
 /// Where the engine's own few words of code are, as the ROM's are on the
 /// bus: what the processor is sent to when only the engine can answer.
 pub const ENGINE_BASE: u32 = 0xC0_0000;
 
 /// What the processor's bus reaches: RAM, the engine's own words where the
-/// ROM would be, and the one register kept. Anything else is the host's to
-/// answer, and nothing answers it yet, so the run stops there.
+/// ROM would be, the UART's register written and LSSA read. Anything else
+/// is the host's to answer, and nothing answers it yet, so the run stops
+/// there.
 #[derive(Debug, Clone)]
 pub struct Machine {
     pub memory: Memory,
@@ -98,6 +103,8 @@ pub struct Machine {
     pub engine: Vec<u16>,
     /// Every byte written to the UART, in order.
     pub sent: Vec<u8>,
+    /// Where the screen's bits are, as LSSA says.
+    pub screen_start: u32,
 }
 
 impl Machine {
@@ -106,6 +113,7 @@ impl Machine {
             memory: Memory::new(ram),
             engine,
             sent: Vec::new(),
+            screen_start: 0,
         }
     }
 }
@@ -114,6 +122,9 @@ impl macloom_m68k::Bus for Machine {
     fn read_byte(&mut self, address: u32) -> Result<u8, macloom_m68k::Host> {
         if let Some(byte) = self.memory.read8(address) {
             return Ok(byte);
+        }
+        if let Some(offset) = address.checked_sub(LSSA).filter(|&offset| offset < 4) {
+            return Ok(self.screen_start.to_be_bytes()[offset as usize]);
         }
         let word = address.checked_sub(ENGINE_BASE).and_then(|offset| {
             self.engine

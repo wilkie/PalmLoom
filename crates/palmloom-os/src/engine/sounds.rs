@@ -111,6 +111,29 @@ impl Engine {
         Ok(Some(id))
     }
 
+    /// `Err SndDoCmd(void *channelP, SndCommandPtr cmdP, Boolean
+    /// noWait)`: a tone, `sndCmdFreqDurationAmp`, holds the program as
+    /// long as it sounds, in ticks rounded up, waited for or not; one of
+    /// no pitch, no length or of loudness below 2 does not sound and takes
+    /// none. `sndCmdQuiet` takes none. Each answers nought [measured:
+    /// case:snddocmd]. The tone itself is not heard: PalmLoom has no sound.
+    pub(super) fn snd_do_cmd(&mut self) -> Answer {
+        const FREQ_DURATION_AMP: u8 = 1;
+        const QUIET: u8 = 4;
+        let at = self.arg32(4)?;
+        let command = self.byte(at)?;
+        let (freq, ms, amp) = (self.read32(at + 2)? as i32, self.read16(at + 6)?, self.read16(at + 8)?);
+        match command {
+            FREQ_DURATION_AMP if freq > 0 && amp >= 2 => {
+                self.events.ticks += u32::from(ms).div_ceil(10);
+            }
+            FREQ_DURATION_AMP | QUIET => {}
+            other => return fault(format!("SndDoCmd's command {other}: not measured")),
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
     /// `Boolean SndCreateMidiList(UInt32 creator, Boolean multipleDBs,
     /// UInt16 *wCountP, MemHandle *entHP)`: the MIDI records of the `smfr`
     /// databases of the creator, or of any for nought, each its name, its

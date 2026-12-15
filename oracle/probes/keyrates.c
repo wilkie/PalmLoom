@@ -1,6 +1,7 @@
 /*
  * KeyRates: the rates the reset leaves, then rates set, the error, and
- * what is read back; and a key held is not asked for here.
+ * what is read back; read and set without the queue-ahead flag, its
+ * pointer nil, as PAC asks; and a key held is not asked for here.
  */
 
 #include "probe.h"
@@ -41,6 +42,25 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     doubleTap = 0;
     ahead = false;
     show("set 0 0 0 0", KeyRates(true, &initial, &period, &doubleTap, &ahead));
+    initial = 0xAAAA;
+    period = 0xAAAA;
+    doubleTap = 0xAAAA;
+    {
+        Err err = KeyRates(false, &initial, &period, &doubleTap, 0);
+        Char *p = probeNumber(probeResult, err);
+
+        *p++ = ' ';
+        p = probeNumber(p, initial);
+        *p++ = ' ';
+        p = probeNumber(p, period);
+        *p++ = ' ';
+        probeNumber(p, doubleTap);
+        probe("rates", "read, no queue ahead asked", probeResult);
+    }
+    initial = 50;
+    period = 7;
+    doubleTap = 30;
+    show("set 50 7 30, no queue ahead given", KeyRates(true, &initial, &period, &doubleTap, 0));
     probeEnd();
     return 0;
 }

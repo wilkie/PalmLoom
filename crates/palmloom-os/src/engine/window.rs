@@ -377,6 +377,9 @@ impl Engine {
         // Room for the display at two bits a pixel, its bits where they
         // were at one [measured: case:gray#mode].
         self.screen = self.chunk((ROW_BYTES * 2 * SCREEN) as u32)?;
+        // The display controller is pointed at them [measured:
+        // case:lcdaddress].
+        self.machine.screen_start = self.screen;
         self.display = self.chunk(WINDOW)?;
         let display = Window {
             handle: self.display,

@@ -225,19 +225,27 @@ impl Engine {
     pub(super) fn key_rates(&mut self) -> Answer {
         let set = self.byte(self.cpu.registers.sp())? != 0;
         let pointers = [self.arg32(2)?, self.arg32(6)?, self.arg32(10)?, self.arg32(14)?];
-        if pointers.contains(&0) {
-            return fault("KeyRates with a null pointer: not measured");
+        // The queue-ahead flag's nil is passed over, read or set, the
+        // rates kept to [measured: case:keyrates#set 50 7 30, no queue
+        // ahead given, as PAC asks]; another's nil is not measured.
+        if pointers[..3].contains(&0) {
+            return fault("KeyRates with a rate's pointer nil: not measured");
         }
+        let (rates, ahead) = self.prefs.key_rates.unwrap_or(KEY_RATES);
         if set {
             let rates = [self.read16(pointers[0])?, self.read16(pointers[1])?, self.read16(pointers[2])?];
-            let ahead = self.byte(pointers[3])? != 0;
+            let ahead = match pointers[3] {
+                0 => ahead,
+                at => self.byte(at)? != 0,
+            };
             self.prefs.key_rates = Some((rates, ahead));
         } else {
-            let (rates, ahead) = self.prefs.key_rates.unwrap_or(KEY_RATES);
             for (pointer, rate) in pointers.iter().zip(rates) {
                 self.write16(*pointer, rate)?;
             }
-            self.write(pointers[3], &[u8::from(ahead)])?;
+            if pointers[3] != 0 {
+                self.write(pointers[3], &[u8::from(ahead)])?;
+            }
         }
         self.cpu.registers.d[0] = 0;
         Ok(())

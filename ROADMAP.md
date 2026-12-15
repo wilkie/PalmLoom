@@ -1063,6 +1063,26 @@ its first message is bold on the reference only because the font it
 draws in is a stack byte it never set, when the default font's feature,
 Palm OS 3.5's, is not found.
 
+`memsemaphore` has `MemSemaphoreReserve` and `MemSemaphoreRelease`
+answer nought, nested or not, and a record written directly while
+reserved keep what was written, no modification counted. `lcdaddress`
+reads the display controller's screen start address, LSSA, which is the
+display's bits; PalmLoom's bus answers it. MineSweeper reads the
+controller's other registers after it, to change the screen's depth,
+which PalmLoom does not model. `snddocmd` has a tone hold its program as
+long as it sounds, in ticks rounded up, waited for or not, and one of no
+pitch, no length or loudness below 2 take no time; Invaders then plays.
+`menuinit` has `MenuInit` load a menu as a form's is, not made active,
+and `MenuHandleEvent` handle a menu given it; Daleks keeps its own so.
+`ctlshow` has `CtlShowControl` and `CtlHideControl` draw and erase at
+once, drawn form or not, and `CtlSetUsable` set the usable bit alone, a
+form drawn passing over a control not usable; Patience hides its Cancel
+so. `keyrates` reads and sets the rates without the queue-ahead flag, its
+pointer nil, as PAC does: the flag is passed over. `handlernil` has
+`FrmSetEventHandler` given a nil form write the handler where a form's
+field would be from nought, on the retail ROM, which Patience does before
+its New Game dialog. PAC and Patience then draw as the reference does.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

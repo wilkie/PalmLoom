@@ -19,7 +19,7 @@
 use super::events::EVENT;
 use super::font::Ink;
 use super::window::Mode;
-use super::{Answer, Engine, Stop};
+use super::{Answer, Engine, Stop, fault};
 
 // `MenuBarType`.
 const BAR_WIN: u32 = 0;
@@ -119,6 +119,16 @@ impl Engine {
             return Ok(None);
         }
         let id = self.read16(form + FORM_MENU)?;
+        let bar = self.load_menu(id)?;
+        if let Some(bar) = bar {
+            self.menus.bar = bar;
+        }
+        Ok(bar)
+    }
+
+    /// A menu bar loaded from its resource, made a structure in memory:
+    /// none where there is no such resource.
+    fn load_menu(&mut self, id: u16) -> Result<Option<u32>, Stop> {
         let Some(resource) = self.any_resource(*b"MBAR", id) else {
             return Ok(None);
         };
@@ -138,8 +148,34 @@ impl Engine {
                 self.write32(at + 4, bar + self.read32(at + 4)?)?;
             }
         }
-        self.menus.bar = bar;
         Ok(Some(bar))
+    }
+
+    /// `MenuBarType *MenuInit(UInt16 resourceId)`: the menu loaded as a
+    /// form's is, none current, not showing, and not made the active menu
+    /// [measured: case:menuinit].
+    pub(super) fn menu_init(&mut self) -> Answer {
+        let id = self.arg16(0)?;
+        let Some(bar) = self.load_menu(id)? else {
+            return fault(format!("MenuInit of menu {id}, none such: not measured"));
+        };
+        self.cpu.registers.a[0] = bar;
+        Ok(())
+    }
+
+    /// `void MenuDispose(MenuBarType *menuP)`: the active menu let go of as
+    /// a form's is; another, not showing, left; its memory kept. No menu
+    /// is active after [measured: case:menuinit]; one showing, not the
+    /// active one, is not measured.
+    pub(super) fn menu_dispose(&mut self) -> Answer {
+        let bar = self.arg32(0)?;
+        if bar == self.menus.bar {
+            return self.dispose_menu();
+        }
+        if bar != 0 && self.bar_attr(bar)? & VISIBLE != 0 {
+            return fault("MenuDispose of a menu showing, not the active one: not measured");
+        }
+        Ok(())
     }
 
     /// The active form's menu let go of, as `FrmDeleteForm` lets go of it
@@ -451,9 +487,9 @@ impl Engine {
     ///   and makes the bar active again; on an item, chooses it, closing
     ///   the menu and queueing its `menuEvent`; elsewhere, closes it.
     pub(super) fn menu_handle_event(&mut self) -> Answer {
-        let event = self.arg32(4)?;
+        let (given, event) = (self.arg32(0)?, self.arg32(4)?);
         let error = self.arg32(8)?;
-        let handled = self.menu_event(event)?;
+        let handled = self.menu_event(given, event)?;
         if handled && error != 0 {
             self.write16(error, 0)?;
         }
@@ -461,14 +497,19 @@ impl Engine {
         Ok(())
     }
 
-    fn menu_event(&mut self, event: u32) -> Result<bool, Stop> {
+    /// A menu given is the one handled, though it is not made the active
+    /// menu [measured: case:menuinit]; none given, the form's.
+    fn menu_event(&mut self, given: u32, event: u32) -> Result<bool, Stop> {
+        let bar_or_form = |engine: &mut Self| -> Result<Option<u32>, Stop> {
+            if given != 0 { Ok(Some(given)) } else { engine.menu_bar() }
+        };
         match self.read16(event)? {
             KEY_DOWN => {
                 let chr = self.read16(event + 8)?;
                 let modifiers = self.read16(event + 12)?;
                 let command = modifiers & COMMAND_KEY_MASK != 0;
                 if command && chr == VCHR_MENU {
-                    let Some(bar) = self.menu_bar()? else {
+                    let Some(bar) = bar_or_form(self)? else {
                         return Ok(false);
                     };
                     if self.bar_attr(bar)? & VISIBLE == 0 {
@@ -477,14 +518,14 @@ impl Engine {
                     return Ok(true);
                 }
                 if command && chr == VCHR_COMMAND {
-                    let Some(bar) = self.menu_bar()? else {
+                    let Some(bar) = bar_or_form(self)? else {
                         return Ok(false);
                     };
                     self.set_bar_attr(bar, COMMAND_PENDING, true)?;
                     self.show_status(COMMAND_TEXT)?;
                     return Ok(true);
                 }
-                let bar = self.menus.bar;
+                let bar = if given != 0 { given } else { self.menus.bar };
                 if bar == 0 || self.bar_attr(bar)? & COMMAND_PENDING == 0 {
                     return Ok(false);
                 }
@@ -500,7 +541,7 @@ impl Engine {
                 Ok(true)
             }
             PEN_DOWN => {
-                let bar = self.menus.bar;
+                let bar = if given != 0 { given } else { self.menus.bar };
                 if bar == 0 || self.bar_attr(bar)? & VISIBLE == 0 {
                     return Ok(false);
                 }

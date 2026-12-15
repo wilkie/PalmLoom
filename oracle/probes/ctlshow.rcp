@@ -1,0 +1,11 @@
+// The form the ctlshow probe shows and hides controls on: a button and a
+// checkbox not usable, and a button usable.
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Probe"
+    BUTTON "Hidden" ID 1001 AT (10 30 50 12) NONUSABLE
+    CHECKBOX "Box" ID 1002 AT (10 60 50 12) NONUSABLE
+    BUTTON "Shown" ID 1003 AT (80 30 50 12)
+END

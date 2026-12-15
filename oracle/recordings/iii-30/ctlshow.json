@@ -1,0 +1,174 @@
+{
+  "case": "ctlshow",
+  "caseHash": "sha256:76c58c85cce4e5e75d5dd6ff0b1630a9bdc9d991dcfa5a894a8f727cc0050f4e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "checkbox shown before the form is drawn",
+          "function": "usable visible",
+          "result": "0 0 1 1 1 0"
+        },
+        {
+          "args": "checkbox shown before the form is drawn",
+          "function": "drawn",
+          "result": "25E2B822 64 12 62 41 69"
+        },
+        {
+          "args": "form drawn",
+          "function": "usable visible",
+          "result": "0 0 1 1 1 1"
+        },
+        {
+          "args": "form drawn",
+          "function": "drawn",
+          "result": "C4091BBE 919 0 0 159 69"
+        },
+        {
+          "args": "button shown",
+          "function": "usable visible",
+          "result": "1 1 1 1 1 1"
+        },
+        {
+          "args": "button shown",
+          "function": "drawn",
+          "result": "FB07468B 1113 0 0 159 69"
+        },
+        {
+          "args": "other button hidden",
+          "function": "usable visible",
+          "result": "1 1 1 1 0 0"
+        },
+        {
+          "args": "other button hidden",
+          "function": "drawn",
+          "result": "6B26171B 934 0 0 159 69"
+        },
+        {
+          "args": "other button shown again",
+          "function": "usable visible",
+          "result": "1 1 1 1 1 1"
+        },
+        {
+          "args": "other button shown again",
+          "function": "drawn",
+          "result": "FB07468B 1113 0 0 159 69"
+        },
+        {
+          "args": "shown once more",
+          "function": "usable visible",
+          "result": "1 1 1 1 1 1"
+        },
+        {
+          "args": "shown once more",
+          "function": "drawn",
+          "result": "FB07468B 1113 0 0 159 69"
+        },
+        {
+          "args": "checkbox hidden",
+          "function": "usable visible",
+          "result": "1 1 0 0 1 1"
+        },
+        {
+          "args": "checkbox hidden",
+          "function": "drawn",
+          "result": "159E660F 1049 0 0 159 42"
+        },
+        {
+          "args": "form drawn again",
+          "function": "usable visible",
+          "result": "1 1 0 0 1 1"
+        },
+        {
+          "args": "form drawn again",
+          "function": "drawn",
+          "result": "159E660F 1049 0 0 159 42"
+        },
+        {
+          "args": "other button not usable before the form is drawn",
+          "function": "usable visible",
+          "result": "0 0 0 0 0 0"
+        },
+        {
+          "args": "other button not usable before the form is drawn",
+          "function": "drawn",
+          "result": "159E660F 1049 0 0 159 42"
+        },
+        {
+          "args": "second form drawn",
+          "function": "usable visible",
+          "result": "0 0 0 0 0 0"
+        },
+        {
+          "args": "second form drawn",
+          "function": "drawn",
+          "result": "BAB16AAA 676 0 0 159 14"
+        },
+        {
+          "args": "other button usable again, drawn form",
+          "function": "usable visible",
+          "result": "0 0 0 0 1 0"
+        },
+        {
+          "args": "other button usable again, drawn form",
+          "function": "drawn",
+          "result": "BAB16AAA 676 0 0 159 14"
+        },
+        {
+          "args": "second form drawn again",
+          "function": "usable visible",
+          "result": "0 0 0 0 1 1"
+        },
+        {
+          "args": "second form drawn again",
+          "function": "drawn",
+          "result": "2A903B3A 855 0 0 159 42"
+        },
+        {
+          "args": "other button not usable, drawn form",
+          "function": "usable visible",
+          "result": "0 0 0 0 0 1"
+        },
+        {
+          "args": "other button not usable, drawn form",
+          "function": "drawn",
+          "result": "2A903B3A 855 0 0 159 42"
+        },
+        {
+          "args": "second form drawn a third time",
+          "function": "usable visible",
+          "result": "0 0 0 0 0 1"
+        },
+        {
+          "args": "second form drawn a third time",
+          "function": "drawn",
+          "result": "2A903B3A 855 0 0 159 42"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

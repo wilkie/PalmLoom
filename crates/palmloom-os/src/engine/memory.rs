@@ -477,6 +477,18 @@ impl Engine {
 
     // --- heaps -----------------------------------------------------------
 
+    /// `Err MemSemaphoreReserve(Boolean writeAccess)` and `Err
+    /// MemSemaphoreRelease(Boolean writeAccess)`: nothing refused, for
+    /// writing or reading, nested; a record written directly while
+    /// reserved keeps what was written, and no modification is counted
+    /// [measured: case:memsemaphore]. Nothing here keeps a program from
+    /// writing a database's memory, reserved or not.
+    #[allow(clippy::unnecessary_wraps)]
+    pub(super) fn mem_semaphore(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
     /// `UInt16 MemNumCards(void)`.
     #[allow(clippy::unnecessary_wraps)]
     pub(super) fn mem_num_cards(&mut self) -> Answer {

@@ -1,0 +1,3 @@
+about = "FrmSetEventHandler given a nil form, as Patience gives it"
+configurations = ["iii-30"]
+timeout = 300

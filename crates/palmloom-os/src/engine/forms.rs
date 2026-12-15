@@ -880,6 +880,12 @@ impl Engine {
     /// `void FrmSetEventHandler(FormType *formP, FormEventHandlerType
     /// *handler)`.
     pub(super) fn frm_set_event_handler(&mut self) -> Answer {
+        // A nil form: the handler written where its field would be, from
+        // nought, and nothing else [measured: case:handlernil, on the
+        // retail ROM; the debug ROM stops there]. Patience does this.
+        if self.arg32(0)? == 0 {
+            return self.write32(HANDLER, self.arg32(4)?);
+        }
         let form = self.form_arg()?;
         self.write32(form + HANDLER, self.arg32(4)?)
     }
@@ -2668,6 +2674,27 @@ impl Engine {
         Ok(())
     }
 
+    /// `void CtlShowControl(ControlType *controlP)`: usable, and drawn in
+    /// the active form at once, drawn or not, as `CtlDrawControl` draws
+    /// it; shown again, drawn again [measured: case:ctlshow].
+    pub(super) fn ctl_show_control(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        self.set_control_attr(control, USABLE, true)?;
+        self.ctl_draw_control()
+    }
+
+    /// `void CtlHideControl(ControlType *controlP)`: not usable, and
+    /// erased where it was drawn, as `CtlEraseControl` erases it
+    /// [measured: case:ctlshow].
+    pub(super) fn ctl_hide_control(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        self.set_control_attr(control, USABLE, false)?;
+        if self.control_attr(control)? & DRAWN != 0 {
+            return self.ctl_erase_control();
+        }
+        Ok(())
+    }
+
     /// `Boolean CtlEnabled(const ControlType *controlP)`.
     pub(super) fn ctl_enabled(&mut self) -> Answer {
         let enabled = self.control_attr(self.arg32(0)?)? & ENABLED != 0;
@@ -2683,17 +2710,17 @@ impl Engine {
         self.set_control_attr(control, ENABLED, on)
     }
 
-    /// `void CtlSetUsable(ControlType *controlP, Boolean usable)`: made
-    /// usable, a control hidden is drawn with its form [measured:
-    /// case:hotsync#launch, HotSync's "Enter phone #"]; made not usable,
-    /// it is not erased, and its form drawn again draws it all the same
-    /// [measured: case:forms#shown], so nothing is done.
+    /// `void CtlSetUsable(ControlType *controlP, Boolean usable)`: the
+    /// usable bit alone, nothing drawn or erased. Made usable, a control
+    /// hidden is drawn with its form [measured: case:hotsync#launch,
+    /// HotSync's "Enter phone #"]; made not usable, its form drawn passes
+    /// it over, so one drawn stays as it was [measured: case:forms#shown,
+    /// case:ctlshow#second form drawn, Patience's New Game without its
+    /// Cancel].
     pub(super) fn ctl_set_usable(&mut self) -> Answer {
         let control = self.arg32(0)?;
-        if self.byte(self.cpu.registers.sp() + 4)? == 0 {
-            return Ok(());
-        }
-        self.set_control_attr(control, USABLE, true)
+        let usable = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        self.set_control_attr(control, USABLE, usable)
     }
 
     /// `void FrmHideObject(FormType *formP, UInt16 objIndex)`: not usable.

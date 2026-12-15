@@ -1,0 +1,3 @@
+about = "MemSemaphoreReserve and Release, and a record written directly while reserved"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -501,6 +501,12 @@ In the order that builds an engine:
 | `strprintf` | StrVPrintF of each conversion, flag and width, the arguments laid out byte by byte, and StrPrintF once |
 | `strprintfodd` | StrVPrintF of what is not listed: precisions, `#`, letters that are no conversion, a `%` at the end; on the retail ROM only |
 | `fontdefine` | FntDefineFont of a font made by the probe: measured by each Font Manager call, drawn, defined again |
+| `memsemaphore` | MemSemaphoreReserve and Release, nested and for reading, and a record written directly while reserved |
+| `lcdaddress` | The display controller's screen start address register, read as a long and as two words |
+| `snddocmd` | SndDoCmd: tones of each loudness, length and pitch, waited for and not, and sndCmdQuiet; answers and ticks taken |
+| `menuinit` | MenuInit on a form without a menu, the menu handed to MenuHandleEvent, opened, an item chosen, disposed |
+| `ctlshow` | CtlShowControl and CtlHideControl before and after the form is drawn, and CtlSetUsable on a form drawn and not |
+| `handlernil` | FrmSetEventHandler given a nil form, as Patience gives it; on the retail ROM only |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
 | `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
 | `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
@@ -777,6 +783,12 @@ in the documentation; all of it is what an engine has to do to agree.
 | `strprintf` | `%d` and `%i` a word widened with its sign, `%u` without, longs with `l`, all printed signed; `%x` eight capital digits at least; `%c` a word's low byte; `-`, `0`, `+`, space and widths, `*` too; zeros before a sign; the length answered |
 | `strprintfodd` | A letter that is no conversion is itself, width not kept, no argument taken; a `%` at the end ends the text; `%c` of nought ends the length answered |
 | `fontdefine` | Defined from 128 and again, 0 answered; widths from the font's own table, the missing glyph's where it has not the character; metrics from its header; text as wide as the table or the glyphs, the less |
+| `memsemaphore` | Nought answered each time; the record keeps what was written directly; no modification counted |
+| `lcdaddress` | LSSA is the display window's bits |
+| `snddocmd` | A tone takes its length in ticks rounded up, waited for or not; no pitch, no length or loudness below 2 takes none; nought answered |
+| `menuinit` | The menu loaded, none current, not showing and not made active; the menu key opens a menu given, and its item is chosen |
+| `ctlshow` | Show and hide draw and erase at once, setting usable and visible; CtlSetUsable sets the usable bit alone, and a form drawn passes over a control not usable |
+| `handlernil` | The handler written at 0x32, where the field would be from nought |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
 | `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
 | `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |

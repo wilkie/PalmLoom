@@ -1,0 +1,3 @@
+about = "SndDoCmd: tones of each loudness, waited for and not, quiet; answers and ticks"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
