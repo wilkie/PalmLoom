@@ -1,0 +1,3 @@
+about = "DmInsertionSort and DmQuickSort with deleted and archived records at the start, the middle and the end: the comparisons, the changes counted and the order after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

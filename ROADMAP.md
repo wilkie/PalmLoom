@@ -1007,7 +1007,12 @@ that is where it came from, or by a move to just before it, the
 records between shifting up one; which of the two it does took 120
 sorts of thirteen, each watched from inside the comparator, to settle.
 The smaller part is sorted first, and every exchange or move counts a
-change, the median's own exchange included.
+change, the median's own exchange included. `sortgone` sorts both ways
+with records deleted and archived at the start, the middle and the end:
+any record marked deleted is, to both sorts, greater than every other
+and equal to another so marked, the comparator never called for it, so
+the sorts carry such records to the end as their own steps move them,
+in whatever order those leave them.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

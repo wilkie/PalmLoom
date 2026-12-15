@@ -1496,8 +1496,8 @@ impl Engine {
     /// order, are the reference's [measured: case:insertsort#calls]. The
     /// comparator is given the record put in place first, then the other,
     /// `other`, their attributes and IDs, and the app info, as
-    /// `DmFindSortPosition` gives them [measured: case:insertsort]. A
-    /// deleted record is not measured.
+    /// `DmFindSortPosition` gives them [measured: case:insertsort]. Records
+    /// deleted are greater than the rest, as `compare_sorted` says.
     pub(super) fn dm_insertion_sort(&mut self) -> Answer {
         self.sort_records(false)
     }
@@ -1525,11 +1525,8 @@ impl Engine {
         let (database, _) = self.opened(reference)?;
         let app_info = database.app_info.unwrap_or(0);
         let mut records = database.records.clone();
-        if records
-            .iter()
-            .any(|record| record.attributes & DELETE != 0 || record.handle.is_none())
-        {
-            return fault("a sort of deleted records: not measured");
+        if records.iter().any(|record| record.attributes & DELETE == 0 && record.handle.is_none()) {
+            return fault("a sort of a record with no data that is not deleted: not measured");
         }
         let mut sort = Sorting { compare, other, app_info, quick, changes: 0 };
         let count = records.len();
@@ -1659,8 +1656,17 @@ impl Engine {
         }
     }
 
-    /// The program's comparator of two records being sorted.
+    /// The program's comparator of two records being sorted. A record
+    /// marked deleted, archived or not, is greater than any other and
+    /// equal to another so marked, the comparator not called: both sorts
+    /// put such records after the rest, as their algorithms move them
+    /// [measured: case:sortgone, deleted and archived records at the
+    /// start, the middle and the end, of six and of twenty].
     fn compare_sorted(&mut self, sort: &Sorting, one: &Record, two: &Record) -> Result<i16, Stop> {
+        let (one_gone, two_gone) = (one.attributes & DELETE != 0, two.attributes & DELETE != 0);
+        if one_gone || two_gone {
+            return Ok(i16::from(one_gone) - i16::from(two_gone));
+        }
         self.compare_records(sort.compare, one, two, sort.other, sort.app_info)
     }
 

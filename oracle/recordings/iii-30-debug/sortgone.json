@@ -1,0 +1,314 @@
+{
+  "case": "sortgone",
+  "caseHash": "sha256:de470ee56427045670f91d87317833f2eca20f279f3bd1a719b08046b1cb3a81",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "insertion end",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "insertion end",
+          "function": "calls",
+          "result": "AB BA AC CD DA DB "
+        },
+        {
+          "args": "insertion end",
+          "function": "modifications",
+          "result": "2"
+        },
+        {
+          "args": "insertion end",
+          "function": "order",
+          "result": "B D A C Ed Fd "
+        },
+        {
+          "args": "insertion middle",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "insertion middle",
+          "function": "calls",
+          "result": "AB BA DA DB ED EA FA FB FD "
+        },
+        {
+          "args": "insertion middle",
+          "function": "modifications",
+          "result": "4"
+        },
+        {
+          "args": "insertion middle",
+          "function": "order",
+          "result": "B D F A E Cd "
+        },
+        {
+          "args": "insertion start",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "insertion start",
+          "function": "calls",
+          "result": "CB DC DB ED EC FC FB FD "
+        },
+        {
+          "args": "insertion start",
+          "function": "modifications",
+          "result": "5"
+        },
+        {
+          "args": "insertion start",
+          "function": "order",
+          "result": "B D F C E Ad "
+        },
+        {
+          "args": "insertion archived",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "insertion archived",
+          "function": "calls",
+          "result": "CA DC DA FC FD FA "
+        },
+        {
+          "args": "insertion archived",
+          "function": "modifications",
+          "result": "3"
+        },
+        {
+          "args": "insertion archived",
+          "function": "order",
+          "result": "D F A C Bd Ed "
+        },
+        {
+          "args": "insertion mixed",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "insertion mixed",
+          "function": "calls",
+          "result": "DB FB FD "
+        },
+        {
+          "args": "insertion mixed",
+          "function": "modifications",
+          "result": "3"
+        },
+        {
+          "args": "insertion mixed",
+          "function": "order",
+          "result": "B D F Ad Cd Ed "
+        },
+        {
+          "args": "insertion 20 end",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "insertion 20 end",
+          "function": "calls",
+          "result": "AB BA AC CD DA DB CE EF FG GA GB GD FH HA HE HF FI IA IE IH IH FJ JC JD JG JA FK KJ KI KH KH FL LC LK LH LF FM MN NE NH NF NL MO OP PI PA PC PJ OQ QE QA QD QG OR RE RQ RJ RP RC "
+        },
+        {
+          "args": "insertion 20 end",
+          "function": "modifications",
+          "result": "12"
+        },
+        {
+          "args": "insertion 20 end",
+          "function": "order",
+          "result": "B D G Q A J P R C E I K H N L F M O Sd Td "
+        },
+        {
+          "args": "insertion 20 among",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "insertion 20 among",
+          "function": "calls",
+          "result": "AB BA AC EA EC FC FE GC GB GA HC HF HE JE JG JA JC KC KF KE KH LE LF LK LH ME ML MF NK NF NH NL PH PJ PE PC QK QJ QG QA RK RA RP RC RC SE SF SH SN SL "
+        },
+        {
+          "args": "insertion 20 among",
+          "function": "modifications",
+          "result": "14"
+        },
+        {
+          "args": "insertion 20 among",
+          "function": "order",
+          "result": "B G Q A J P R C E K H N L S F M Dd Id Od Td "
+        },
+        {
+          "args": "quick end",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "quick end",
+          "function": "calls",
+          "result": "AB BA AC CD DA DB "
+        },
+        {
+          "args": "quick end",
+          "function": "modifications",
+          "result": "2"
+        },
+        {
+          "args": "quick end",
+          "function": "order",
+          "result": "D B A C Ed Fd "
+        },
+        {
+          "args": "quick middle",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "quick middle",
+          "function": "calls",
+          "result": "AB BA DA DB EB EA FA FD FB "
+        },
+        {
+          "args": "quick middle",
+          "function": "modifications",
+          "result": "4"
+        },
+        {
+          "args": "quick middle",
+          "function": "order",
+          "result": "D B F A E Cd "
+        },
+        {
+          "args": "quick start",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "quick start",
+          "function": "calls",
+          "result": "CB DC DB EB EC FC FD FB "
+        },
+        {
+          "args": "quick start",
+          "function": "modifications",
+          "result": "5"
+        },
+        {
+          "args": "quick start",
+          "function": "order",
+          "result": "D B F C E Ad "
+        },
+        {
+          "args": "quick archived",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "quick archived",
+          "function": "calls",
+          "result": "CA DC DA FC FD FA "
+        },
+        {
+          "args": "quick archived",
+          "function": "modifications",
+          "result": "3"
+        },
+        {
+          "args": "quick archived",
+          "function": "order",
+          "result": "D F A C Bd Ed "
+        },
+        {
+          "args": "quick mixed",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "quick mixed",
+          "function": "calls",
+          "result": "DB FD FB "
+        },
+        {
+          "args": "quick mixed",
+          "function": "modifications",
+          "result": "3"
+        },
+        {
+          "args": "quick mixed",
+          "function": "order",
+          "result": "D B F Ad Cd Ed "
+        },
+        {
+          "args": "quick 20 end",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "quick 20 end",
+          "function": "calls",
+          "result": "JK KL JK BK CK DK EK KR FK KQ GK HK KP IK KO KN KM KL KA JK IK KJ BC CD DB CR RB RC CQ QB QR QR CG GQ CP PG PR CA AQ AR CK KJ JP IL LM MN NL NI MO OH HL HI HN OF FE EL EH EI "
+        },
+        {
+          "args": "quick 20 end",
+          "function": "modifications",
+          "result": "16"
+        },
+        {
+          "args": "quick 20 end",
+          "function": "order",
+          "result": "D B G Q J P A R C K E I H N L M O F Sd Td "
+        },
+        {
+          "args": "quick 20 among",
+          "function": "sorted",
+          "result": "0"
+        },
+        {
+          "args": "quick 20 among",
+          "function": "calls",
+          "result": "JK KL JK BK CK KS KR EK KQ FK KP GK HK KN KM KL KA KJ KJ BC CR RB RC CQ QR QB CP PQ PR CG GP GB GQ CA AQ AR CK KJ JP LH ML NL NH FL FM EF EN EH SF SH SN SL "
+        },
+        {
+          "args": "quick 20 among",
+          "function": "modifications",
+          "result": "20"
+        },
+        {
+          "args": "quick 20 among",
+          "function": "order",
+          "result": "B G Q J P A R C K E H N S L F M Id Od Dd Td "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
