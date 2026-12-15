@@ -1,0 +1,3 @@
+about = "DmFindSortPosition with deleted records after a run of equal records, and after the record below a deleted middle with live records beyond"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

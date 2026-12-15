@@ -1382,8 +1382,8 @@ impl Engine {
     /// equal, the records after it are asked in turn until one is not, and
     /// that is the place. A deleted record in the middle is passed over
     /// for the nearest before it that is not [measured: case:sorting#search,
-    /// case:sorting#deleted]; none, the first is the place [measured:
-    /// case:sortdeleted]. The comparator is given the new record and
+    /// case:sorting#deleted]; none down to the low, the low is the place
+    /// [measured: case:sortdeleted, case:sortdeleted2]. The comparator is given the new record and
     /// its information, the other's and its own -- its attributes and ID
     /// -- the number asked, and the app info's handle.
     pub(super) fn dm_find_sort_position(&mut self) -> Answer {
@@ -1419,10 +1419,11 @@ impl Engine {
             if search.probe >= count {
                 return self.search_done(&search, search.probe);
             }
+            // A deleted record ends a run of equal ones: the place is it,
+            // nothing more asked [measured: case:sortdeleted2, "abbD",
+            // "abbDb", "bDb"].
             if self.is_deleted(search.reference, search.probe)? {
-                return fault(
-                    "DmFindSortPosition past an equal record to a deleted one: not measured",
-                );
+                return self.search_done(&search, search.probe);
             }
             return self.compare_with(search);
         }
@@ -1432,12 +1433,11 @@ impl Engine {
         let middle = u16::midpoint(search.low, search.high);
         let mut probe = middle;
         while self.is_deleted(search.reference, probe)? {
-            // None but deleted from the middle to the first: the search
-            // ends, the place the first, nothing more asked [measured:
-            // case:sortdeleted]. Only so while the search's low is the
-            // first: a record below a low moved up was compared, so is
-            // not deleted.
-            if probe == 0 {
+            // None but deleted from the middle to the search's low: the
+            // search ends, the place the low, nothing more asked
+            // [measured: case:sortdeleted, the low the first;
+            // case:sortdeleted2, "abbDe", the low moved up].
+            if probe <= search.low {
                 return self.search_done(&search, search.low);
             }
             probe -= 1;
@@ -1713,16 +1713,11 @@ impl Engine {
             }
             return self.search_on(search);
         }
-        // Greater than a record below a deleted middle, with none but
-        // deleted records after it to the high: the place just past it,
-        // nothing more asked [measured: case:sortdeleted, "bDF"]. A record
-        // not deleted among those is not measured.
+        // Greater than a record below a deleted middle: the place just
+        // past it, nothing more asked, whatever is after it [measured:
+        // case:sortdeleted, "bDF"; case:sortdeleted2, "aCe", "acDe",
+        // "aCDe", records not deleted after].
         if search.moved && result > 0 {
-            for index in search.probe + 1..search.high {
-                if !self.is_deleted(search.reference, index)? {
-                    return fault("DmFindSortPosition after a record below a deleted one: not measured");
-                }
-            }
             return self.search_done(&search, search.probe + 1);
         }
         match result.cmp(&0) {

@@ -1,0 +1,254 @@
+{
+  "case": "sortdeleted2",
+  "caseHash": "sha256:1ac5c5932ee42576c23d585c959d6b87867f4fd2ec512cacdcdc5cbfc7ed4c6e",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "abbD find b",
+          "function": "position",
+          "result": "3"
+        },
+        {
+          "args": "abbD find b",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "bbD find b",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "bbD find b",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "abbDe find b",
+          "function": "position",
+          "result": "3"
+        },
+        {
+          "args": "abbDe find b",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "abbDe find c",
+          "function": "position",
+          "result": "3"
+        },
+        {
+          "args": "abbDe find c",
+          "function": "asked",
+          "result": "b e "
+        },
+        {
+          "args": "abbDb find b",
+          "function": "position",
+          "result": "3"
+        },
+        {
+          "args": "abbDb find b",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "bDb find a",
+          "function": "position",
+          "result": "0"
+        },
+        {
+          "args": "bDb find a",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "bDb find b",
+          "function": "position",
+          "result": "1"
+        },
+        {
+          "args": "bDb find b",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "bDbc find b",
+          "function": "position",
+          "result": "3"
+        },
+        {
+          "args": "bDbc find b",
+          "function": "asked",
+          "result": "b c "
+        },
+        {
+          "args": "aCe find b",
+          "function": "position",
+          "result": "1"
+        },
+        {
+          "args": "aCe find b",
+          "function": "asked",
+          "result": "a "
+        },
+        {
+          "args": "aCe find d",
+          "function": "position",
+          "result": "1"
+        },
+        {
+          "args": "aCe find d",
+          "function": "asked",
+          "result": "a "
+        },
+        {
+          "args": "aCe find f",
+          "function": "position",
+          "result": "1"
+        },
+        {
+          "args": "aCe find f",
+          "function": "asked",
+          "result": "a "
+        },
+        {
+          "args": "acDe find b",
+          "function": "position",
+          "result": "1"
+        },
+        {
+          "args": "acDe find b",
+          "function": "asked",
+          "result": "c a "
+        },
+        {
+          "args": "acDe find d",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "acDe find d",
+          "function": "asked",
+          "result": "c "
+        },
+        {
+          "args": "acDe find f",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "acDe find f",
+          "function": "asked",
+          "result": "c "
+        },
+        {
+          "args": "acDDe find d",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "acDDe find d",
+          "function": "asked",
+          "result": "c "
+        },
+        {
+          "args": "acDDe find f",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "acDDe find f",
+          "function": "asked",
+          "result": "c "
+        },
+        {
+          "args": "aCDe find d",
+          "function": "position",
+          "result": "1"
+        },
+        {
+          "args": "aCDe find d",
+          "function": "asked",
+          "result": "a "
+        },
+        {
+          "args": "aCDe find f",
+          "function": "position",
+          "result": "1"
+        },
+        {
+          "args": "aCDe find f",
+          "function": "asked",
+          "result": "a "
+        },
+        {
+          "args": "abCde find c",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "abCde find c",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "abCde find f",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "abCde find f",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "abCDe find c",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "abCDe find c",
+          "function": "asked",
+          "result": "b "
+        },
+        {
+          "args": "abCDe find f",
+          "function": "position",
+          "result": "2"
+        },
+        {
+          "args": "abCDe find f",
+          "function": "asked",
+          "result": "b "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

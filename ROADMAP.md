@@ -1012,7 +1012,12 @@ with records deleted and archived at the start, the middle and the end:
 any record marked deleted is, to both sorts, greater than every other
 and equal to another so marked, the comparator never called for it, so
 the sorts carry such records to the end as their own steps move them,
-in whatever order those leave them.
+in whatever order those leave them. `sortdeleted2` finishes
+`DmFindSortPosition` among deleted records: a deleted record ends a run
+of records equal to the one sought, and is the place; greater than the
+record below a deleted middle, the place is just past it whatever is
+after; and the walk down from a deleted middle never goes below the
+search's low, ending there with nothing asked.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
