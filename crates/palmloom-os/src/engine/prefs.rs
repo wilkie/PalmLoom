@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use super::{Answer, Engine};
+use super::{Answer, Engine, fault};
 
 /// What `PrefGetPreferences` writes after a reset: version 4, the United
 /// States, and the formats and settings of a new device; eighteen bytes,
@@ -39,7 +39,21 @@ pub(super) struct Prefs {
     /// The default volumes, alarm, system and master, where a program has
     /// set them.
     volumes: Option<[u16; 3]>,
+    /// `SysRandom`'s seed, where a call has moved it.
+    random: Option<u32>,
+    /// `KeyRates`' initial delay, period and double-tap delay in ticks,
+    /// and whether keys queue ahead, where a program has set them.
+    key_rates: Option<([u16; 3], bool)>,
 }
+
+/// `SysRandom`'s seed as the reset leaves it on the retail ROM: the one
+/// its first nine numbers in the probe can come of. The debug ROM's
+/// differs [measured: case:sysrandom, "as the reset leaves it"].
+const RANDOM_AT_RESET: u32 = 0x6E64_08E2;
+
+/// `KeyRates`' rates as the reset leaves them: 50, 12 and 200 ticks, keys
+/// not queued ahead [measured: case:keyrates].
+const KEY_RATES: ([u16; 3], bool) = ([50, 12, 200], false);
 
 /// The default volumes after the reset, alarm, system and master
 /// [measured: case:prefset].
@@ -124,7 +138,7 @@ impl Engine {
         }
         let current = self.prefs.system.unwrap_or(SYSTEM);
         if system[..12] != current[..12] {
-            return super::fault("PrefSetPreferences changing the formats: not measured");
+            return fault("PrefSetPreferences changing the formats: not measured");
         }
         self.set_system(system)
     }
@@ -188,6 +202,71 @@ impl Engine {
         kept.extend_from_slice(&bytes);
         if !self.set_app_preference(saved, creator, id, &kept)? {
             self.prefs.set.insert((creator, id, saved), (version, bytes));
+        }
+        Ok(())
+    }
+
+    /// `Int16 SysRandom(Int32 newSeed)`: the seed, `newSeed` where it is
+    /// not 0, times 0x015A4E35 plus 1, kept; its bits 16 to 30 the number
+    /// [measured: case:sysrandom, seeds of 1, 12345, -1 and 0x7FFFFFFF].
+    pub(super) fn sys_random(&mut self) -> Answer {
+        let seed = self.arg32(0)?;
+        let seed = if seed == 0 { self.prefs.random.unwrap_or(RANDOM_AT_RESET) } else { seed };
+        let next = seed.wrapping_mul(0x015A_4E35).wrapping_add(1);
+        self.prefs.random = Some(next);
+        self.cpu.registers.d[0] = (next >> 16) & 0x7FFF;
+        Ok(())
+    }
+
+    /// `Err KeyRates(Boolean set, UInt16 *initDelayP, UInt16 *periodP,
+    /// UInt16 *doubleTapDelayP, Boolean *queueAheadP)`: set, the four kept;
+    /// else written; 0 either way [measured: case:keyrates]. How they
+    /// change a key held is not measured, nor a null pointer.
+    pub(super) fn key_rates(&mut self) -> Answer {
+        let set = self.byte(self.cpu.registers.sp())? != 0;
+        let pointers = [self.arg32(2)?, self.arg32(6)?, self.arg32(10)?, self.arg32(14)?];
+        if pointers.contains(&0) {
+            return fault("KeyRates with a null pointer: not measured");
+        }
+        if set {
+            let rates = [self.read16(pointers[0])?, self.read16(pointers[1])?, self.read16(pointers[2])?];
+            let ahead = self.byte(pointers[3])? != 0;
+            self.prefs.key_rates = Some((rates, ahead));
+        } else {
+            let (rates, ahead) = self.prefs.key_rates.unwrap_or(KEY_RATES);
+            for (pointer, rate) in pointers.iter().zip(rates) {
+                self.write16(*pointer, rate)?;
+            }
+            self.write(pointers[3], &[u8::from(ahead)])?;
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Boolean PrefGetAppPreferencesV10(UInt32 type, Int16 version, void
+    /// *prefs, UInt16 prefsSize)`: on Palm OS 3.0, false, nothing written,
+    /// whatever is set: none, set by `PrefSetAppPreferencesV10` at its
+    /// version or another, or by `PrefSetAppPreferences` saved or not
+    /// [measured: case:prefv10].
+    pub(super) fn pref_get_app_preferences_v10(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `void PrefSetAppPreferencesV10(UInt32 creator, Int16 version, void
+    /// *prefs, UInt16 prefsSize)`: as `PrefSetAppPreferences` of ID 0,
+    /// saved: the version and the bytes, resource `creator` 0 of the
+    /// saved preferences, set again in place [measured: case:prefv10].
+    pub(super) fn pref_set_app_preferences_v10(&mut self) -> Answer {
+        let (creator, version) = (self.arg32(0)?, self.arg16(4)?);
+        let (prefs, size) = (self.arg32(6)?, self.arg16(10)?);
+        let bytes = (0..u32::from(size))
+            .map(|index| self.byte(prefs + index))
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut kept = version.to_be_bytes().to_vec();
+        kept.extend_from_slice(&bytes);
+        if !self.set_app_preference(true, creator, 0, &kept)? {
+            self.prefs.set.insert((creator, 0, true), (version, bytes));
         }
         Ok(())
     }
@@ -269,7 +348,7 @@ impl Engine {
         let given = if old == 0 { None } else { Some(self.string(old)?) };
         let new = if new == 0 { Vec::new() } else { self.string(new)? };
         match (&self.prefs.password, given) {
-            (Some(_), None) => super::fault("PwdSet over a password with no old one: not measured"),
+            (Some(_), None) => fault("PwdSet over a password with no old one: not measured"),
             (Some(password), Some(given)) => {
                 if *password == given {
                     self.prefs.password = (!new.is_empty()).then_some(new);
@@ -278,7 +357,7 @@ impl Engine {
             }
             (None, given) => {
                 if given.is_some_and(|given| !given.is_empty()) || new.is_empty() {
-                    return super::fault("PwdSet with an old password, or none new: not measured");
+                    return fault("PwdSet with an old password, or none new: not measured");
                 }
                 self.prefs.password = Some(new);
                 Ok(())
@@ -325,7 +404,7 @@ impl Engine {
         // slots after it, where the reset's lie], and its level.
         if let Some(index) = VOLUME_CHOICES.iter().position(|&volume| volume == choice) {
             let Ok(amplitude) = u16::try_from(value) else {
-                return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
+                return fault(format!("PrefSetPreference({choice}, {value}): not measured"));
             };
             self.prefs.choices.insert(choice, value);
             let level = u8::from(value == 0);
@@ -336,10 +415,10 @@ impl Engine {
             return self.set_system(system);
         }
         let Ok(byte) = u8::try_from(value) else {
-            return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
+            return fault(format!("PrefSetPreference({choice}, {value}): not measured"));
         };
         let Some(&(_, at)) = CHANGED.iter().find(|(changed, _)| *changed == choice) else {
-            return super::fault(format!("PrefSetPreference({choice}, {value}): not measured"));
+            return fault(format!("PrefSetPreference({choice}, {value}): not measured"));
         };
         self.prefs.choices.insert(choice, value);
         let mut system = self.system_preferences();
@@ -399,7 +478,7 @@ impl Engine {
         // An enumeration of a byte, pushed as a word's first.
         let choice = self.byte(self.cpu.registers.sp())?;
         let Some(value) = self.choice(choice) else {
-            return super::fault(format!(
+            return fault(format!(
                 "PrefGetPreference of choice {choice}: not measured"
             ));
         };
@@ -412,7 +491,7 @@ impl Engine {
     pub(super) fn loc_get_number_separators(&mut self) -> Answer {
         let format = self.byte(self.cpu.registers.sp())?;
         let Some(&[thousands, decimal]) = SEPARATORS.get(usize::from(format)) else {
-            return super::fault(format!("number format {format}: not measured"));
+            return fault(format!("number format {format}: not measured"));
         };
         let (to_thousands, to_decimal) = (self.arg32(2)?, self.arg32(6)?);
         self.write(to_thousands, &[thousands])?;

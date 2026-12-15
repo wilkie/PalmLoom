@@ -1168,6 +1168,13 @@ impl Engine {
         Ok(None)
     }
 
+    /// The display's bits, one a pixel, twenty bytes a row, the first row
+    /// first: what a program run alone has drawn, to be held to the
+    /// reference's screen.
+    pub fn display_bits(&self) -> Result<Vec<u8>, Stop> {
+        (0..ROW_BYTES as u32 * SCREEN as u32).map(|index| self.byte(self.screen + index)).collect()
+    }
+
     /// The records `picture.h` writes of the display, as the host writes
     /// them for a picture asked for later: `drawn` with the CRC-32 of its
     /// bits, how many pixels are black and the box they are in, and, if

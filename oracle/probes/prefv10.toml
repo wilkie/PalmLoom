@@ -1,0 +1,3 @@
+about = "PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any, set, read back at other versions and sizes, and seen by the later calls and in the preferences databases"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

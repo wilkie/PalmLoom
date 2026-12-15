@@ -496,6 +496,10 @@ In the order that builds an engine:
 | `addrmenu` | The Address Book's Edit menu, Undo of its empty Look Up, Options and About |
 | `addrprefs` | The Address Book's Font, Preferences (sorted again) and Rename Custom Fields dialogs |
 | `quicksort` | DmQuickSort by a comparator of the probe's: its calls, and the order after |
+| `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
+| `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
+| `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
+| `gotoregs` | What FrmGotoForm leaves in D0, set beforehand to values of the probe's |
 | `sortdeleted2` | DmFindSortPosition among one-letter records, some deleted: after a run of equal records, and after the record below a deleted middle with records not deleted beyond |
 | `sortgone` | DmInsertionSort and DmQuickSort of 6 and 20 records, some deleted or archived at the start, the middle and the end: the calls, the changes counted and the order after |
 | `quicksort2` | DmQuickSort of 11 to 93 records, keys with ties, equal, rising and falling: its calls, the changes counted and the order after |
@@ -763,6 +767,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrmenu` | Screens by hash. Undo of a field never changed, the empty Look Up, does nothing. The Look Up's insertion point, which PalmLoom does not draw, is off between 0.8 and 1.2 seconds after a tap here, and on at 0.6 and 1.4: the pictures after Undo and OK are taken at 1 second |
 | `addrprefs` | Screens by hash. The Preferences' OK sorts AddressDB again with `DmQuickSort`; the rest needs nothing new |
 | `quicksort` | Ten records, keys 3 1 2 1 3 0 5 2 4 1. No quicksort: `DmInsertionSort`'s calls, its ties taken otherwise. A record not above the one before stays; one found equal to the middle of the search goes before it, the search ended; one equal to the record where the search ends goes before it. Records equal do not keep their order: keys 1 end j d b. Attributes and IDs unchanged |
+| `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
+| `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
+| `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |
+| `gotoregs` | 0 in D0, whatever was there |
 | `sortdeleted2` | A deleted record ends a run of equal ones and is the place ("abbD" find b: 3, "abbDb": 3). Greater than the record below a deleted middle: just past it, though records after are not deleted ("aCe" find f: 1). A deleted middle with nothing but deleted records down to a low moved up: the low, nothing asked ("abbDe" find c: b e asked, 3). The same on both ROMs |
 | `sortgone` | A record marked deleted, archived or not, is never given to the comparator: to both sorts it is greater than every live record and equal to another so marked, so it ends after the rest, those of 20 records by quicksort in no order of their own (I O D T). The same on both ROMs |
 | `quicksort2` | Up to twelve records, the insertion sort of `quicksort`. Past twelve, a quicksort: the median of three, `n / 2` past the first and `(n / 16) \| 1` apart, by three comparisons, exchanged with the first; searches up while less than the pivot and down while the pivot is less, exchanging until they cross; the pivot exchanged with the last found below where more than a quarter were exchanged or it came from there, else moved to just before it; the smaller part first. Every exchange and move counts a change. The same on both ROMs |

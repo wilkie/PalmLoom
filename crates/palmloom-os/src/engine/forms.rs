@@ -771,7 +771,11 @@ impl Engine {
             self.enqueue_form_event(FRM_CLOSE, active)?;
         }
         self.enqueue_form_event(FRM_LOAD, id)?;
-        self.enqueue_form_event(FRM_OPEN, id)
+        self.enqueue_form_event(FRM_OPEN, id)?;
+        // D0 left 0, though nothing is answered: some programs take it
+        // for their own answer [measured: case:gotoregs].
+        self.cpu.registers.d[0] = 0;
+        Ok(())
     }
 
     /// `void FrmPopupForm(UInt16 formId)`: a `frmLoadEvent` and a

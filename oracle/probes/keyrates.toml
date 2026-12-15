@@ -1,0 +1,3 @@
+about = "KeyRates: the rates the reset leaves, rates set and read back"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

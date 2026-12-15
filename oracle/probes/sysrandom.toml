@@ -1,0 +1,3 @@
+about = "SysRandom: the numbers from the seed the reset leaves, and after seeds"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

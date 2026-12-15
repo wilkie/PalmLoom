@@ -1019,6 +1019,19 @@ record below a deleted middle, the place is just past it whatever is
 after; and the walk down from a deleted middle never goes below the
 search's low, ending there with nothing asked.
 
+Programs of others' were first tried here: nineteen freeware games of
+the day that draw in black and white on Palm OS 3.0, installed on the
+reference resource by resource and launched, and each run on PalmLoom
+alone. Their first stops were calls no probe had asked: `sysrandom`
+measures `SysRandom`, the old generator of seed times 0x015A4E35 plus
+one, its bits 16 to 30 the number; `keyrates` the key rates the reset
+leaves, 50, 12 and 200 ticks; `prefv10` Palm OS 1.0's preferences calls,
+whose getter finds nothing on 3.0 whatever is set and whose setter keeps
+them as the later call keeps saved ones; `gotoregs` what `FrmGotoForm`
+leaves in D0, which Tank! takes for its own answer: 0. After them
+JStones, Pikoban and Pilot Go draw their first screens as the reference
+does, pixel for pixel.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

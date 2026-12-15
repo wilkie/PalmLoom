@@ -1,0 +1,3 @@
+about = "What FrmGotoForm leaves in D0, set beforehand to values of the probe's"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
