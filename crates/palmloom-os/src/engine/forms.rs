@@ -555,7 +555,10 @@ impl Engine {
                     self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                     self.frame_in_draw(ROUND_FRAME, bounds, Mode::Draw)?;
                 }
-                self.draw_text(font, &text, centered, Ink::Paint)
+                // Its label kept within it: in a button a row lower than its
+                // font, the frame's top above it is left [measured:
+                // case:buttontop#drawn, Reversi's New Game].
+                self.draw_text_within(bounds, font, &text, centered, Ink::Paint)
             }
             PUSH_BUTTON => {
                 // Its frame and label, and on, its bounds inverted after.

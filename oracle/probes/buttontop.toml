@@ -1,0 +1,3 @@
+about = "Buttons with rounded frames on a titled form's first rows, as Reversi's New Game"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -496,6 +496,8 @@ In the order that builds an engine:
 | `addrmenu` | The Address Book's Edit menu, Undo of its empty Look Up, Options and About |
 | `addrprefs` | The Address Book's Font, Preferences (sorted again) and Rename Custom Fields dialogs |
 | `quicksort` | DmQuickSort by a comparator of the probe's: its calls, and the order after |
+| `copyclip` | WinCopyRectangle from rectangles past their window's edges, before them, from a source clipped smaller, and a strip 176 wide onto the display, each onto stripes |
+| `buttontop` | Buttons with rounded frames on a titled form's first rows, as Reversi's New Game |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
 | `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
 | `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
@@ -767,6 +769,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrmenu` | Screens by hash. Undo of a field never changed, the empty Look Up, does nothing. The Look Up's insertion point, which PalmLoom does not draw, is off between 0.8 and 1.2 seconds after a tap here, and on at 0.6 and 1.4: the pictures after Undo and OK are taken at 1 second |
 | `addrprefs` | Screens by hash. The Preferences' OK sorts AddressDB again with `DmQuickSort`; the rest needs nothing new |
 | `quicksort` | Ten records, keys 3 1 2 1 3 0 5 2 4 1. No quicksort: `DmInsertionSort`'s calls, its ties taken otherwise. A record not above the one before stays; one found equal to the middle of the search goes before it, the search ended; one equal to the record where the search ends goes before it. Records equal do not keep their order: keys 1 end j d b. Attributes and IDs unchanged |
+| `copyclip` | Only what is within the source window's clip is copied, each pixel to its place; past it, before it or outside a smaller clip, the destination is left as it was |
+| `buttontop` | A button's label is kept within its bounds: in a button 10 high, the standard font's label begins a row above and the frame's top line above it stays |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
 | `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
 | `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |

@@ -981,7 +981,10 @@ impl Engine {
 
     /// Copies a rectangle of one window to a point of another: every
     /// source pixel read before any is written, the destination's clip
-    /// kept to.
+    /// kept to. Of the source, only what is within its own clip is copied,
+    /// each pixel to its place; past it, before it, or outside a clip set
+    /// smaller, the destination is left as it was [measured:
+    /// case:copyclip].
     fn copy(
         &mut self,
         from: Window,
@@ -993,21 +996,28 @@ impl Engine {
         if from.depth != to.depth {
             return fault("a copy between depths: not measured");
         }
+        let within = |clip: &Bounds, x: i32, y: i32| {
+            x >= clip.left && x < clip.right && y >= clip.top && y < clip.bottom
+        };
         let mut source = Vec::new();
         for y in 0..height {
             for x in 0..width {
-                source.push(self.pixel(&from, left + x, top + y)?);
+                let (sx, sy) = (left + x, top + y);
+                source.push(if within(&from.clip, sx, sy) { Some(self.pixel(&from, sx, sy)?) } else { None });
             }
         }
         let clip = to.clip;
         for y in 0..height {
             for x in 0..width {
                 let (dx, dy) = (at.0 + x, at.1 + y);
-                if dx < clip.left || dx >= clip.right || dy < clip.top || dy >= clip.bottom {
+                let Some(pixel) = source[(y * width + x) as usize] else {
+                    continue;
+                };
+                if !within(&clip, dx, dy) {
                     continue;
                 }
                 let was = self.pixel(&to, dx, dy)?;
-                let now = combine(mode, source[(y * width + x) as usize], was, to.black())?;
+                let now = combine(mode, pixel, was, to.black())?;
                 self.set_pixel(&to, dx, dy, now)?;
             }
         }

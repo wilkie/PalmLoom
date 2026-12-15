@@ -1,0 +1,11 @@
+// The form the buttontop probe draws: a title, and buttons on its bar as
+// Reversi has its New Game, one with its top on the form's first row.
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Probe"
+    BUTTON "New Game" ID 1001 AT (95 1 50 10)
+    BUTTON "Top" ID 1002 AT (60 0 30 10)
+    BUTTON "Low" ID 1003 AT (60 40 30 12)
+END

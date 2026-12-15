@@ -1032,6 +1032,19 @@ leaves in D0, which Tank! takes for its own answer: 0. After them
 JStones, Pikoban and Pilot Go draw their first screens as the reference
 does, pixel for pixel.
 
+`copyclip` copies from rectangles past their window's edges, before
+them and from a source whose clip is set smaller: only what is within
+the source's clip is copied, each pixel to its place, and the rest of
+the destination is left as it was. `buttontop` draws buttons on a
+titled form's first rows, as Reversi has its New Game: a button's label
+is kept within it, so a font a row taller than the button leaves the
+frame's top above it. Reversi then draws as the reference does.
+
+Tank! does not yet: it divides by the ticks passed between its frames,
+and PalmLoom's ticks pass only while a program waits, so none have, and
+the division by nought sends it to address 0. It waits on the clock
+that counts the device's time spent running.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one
