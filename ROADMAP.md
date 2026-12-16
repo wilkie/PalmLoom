@@ -1100,6 +1100,18 @@ a game pad's driver not found, by name or loaded by type and creator, as
 Lode Runner asks; it then reaches its welcome. The reference shows it
 doubled, which is not understood yet.
 
+`cpuspeed` times loops of known clocks against the ticks: 164,700 of the
+68000's clocks are a tick of the program's own time (from 164,306 to
+164,776 fit; the processor's 16.58 MHz less the tick interrupt's own
+time), RAM and ROM read with no wait. PalmLoom's ticks now pass as the
+program's clocks are spent, and still jump while it waits; the system's
+calls take no clocks here, which they do on the reference. Only `taps`
+moved: its repeating button was lifted on the very tick a repeat was due,
+and is held 40 ms longer, midway. Tank! then plays. Galax, with
+`MemHandleSize` of a resource's handle its bytes (`dmsearch`), draws its
+title and reads timer 2's counter, a register of the DragonBall's, which
+PalmLoom does not model.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

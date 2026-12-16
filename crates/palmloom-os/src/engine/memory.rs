@@ -390,9 +390,18 @@ impl Engine {
         self.free(at, "MemHandleFree")
     }
 
-    /// `UInt32 MemHandleSize(MemHandle h)`.
+    /// `UInt32 MemHandleSize(MemHandle h)`: a chunk's size as asked for;
+    /// a resource's that `DmGetResource` gave, its bytes [measured:
+    /// case:dmsearch, as Galax asks].
     pub(super) fn mem_handle_size(&mut self) -> Answer {
-        self.cpu.registers.d[0] = self.handle_size(self.arg32(0)?)?;
+        let handle = self.arg32(0)?;
+        if self.got.contains_key(&handle)
+            && let Some(size) = self.resource_size_at(self.read32(handle)?)?
+        {
+            self.cpu.registers.d[0] = size;
+            return Ok(());
+        }
+        self.cpu.registers.d[0] = self.handle_size(handle)?;
         Ok(())
     }
 

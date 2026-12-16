@@ -4,7 +4,8 @@
  * the system's; and by type and ID. The index answered, and the open
  * database given back: nil, or the first or second given (own by handle
  * first). That the first is the program's own and the second another
- * was seen by DmOpenDatabaseInfo's ID in a scout.
+ * was seen by DmOpenDatabaseInfo's ID in a scout. Then MemHandleSize of
+ * the resources' handles, as Galax asks it.
  */
 
 #include "probe.h"
@@ -51,6 +52,11 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     searched("own by type and ID", 'code', 1, 0);
     searched("system by type and ID", 'tSTR', 10000, 0);
     searched("none by type and ID", 'zzzz', 1, 0);
+    probeNumber(probeResult, (Int32)MemHandleSize(system));
+    probe("MemHandleSize", "system tSTR 10000", probeResult);
+    probe("MemHandleSize", "own code 1, as its pointer's size",
+          MemHandleSize(own) == MemPtrSize(MemHandleLock(own)) ? "same" : "not");
+    MemHandleUnlock(own);
     DmReleaseResource(own);
     DmReleaseResource(system);
     probeEnd();

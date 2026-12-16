@@ -1,6 +1,6 @@
 {
   "case": "dmsearch",
-  "caseHash": "sha256:571ee9fcaaa01bfecac4b1c458740363f1a6ceb8b06150afea2dbe3fb1d9502c",
+  "caseHash": "sha256:8be43d35b652ee8bbb2d57c92de05784a5e1ecb365229cee3ead1e7244a98e2d",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -36,6 +36,16 @@
           "args": "none by type and ID",
           "function": "DmSearchResource",
           "result": "-1 nil"
+        },
+        {
+          "args": "system tSTR 10000",
+          "function": "MemHandleSize",
+          "result": "29"
+        },
+        {
+          "args": "own code 1, as its pointer's size",
+          "function": "MemHandleSize",
+          "result": "same"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "case": "taps",
-  "caseHash": "sha256:af2de69bebea2e3274e4a94f897e1197098e2094e13d815d73723194dee440a5",
+  "caseHash": "sha256:0f2d8afe8338f21b5858438b9f00ee48304c05890557af2ec179aed45aebe7f0",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -466,7 +466,7 @@
         {
           "args": "tap 76 46",
           "function": "pen",
-          "result": "1020",
+          "result": "1060",
           "section": "repeat"
         },
         {

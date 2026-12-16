@@ -156,6 +156,8 @@ pub struct Engine {
     /// The open references `DmSearchResource` gives the program's own
     /// database and the system's, made when first given.
     search_refs: [u32; 2],
+    /// The processor's clocks already turned into ticks (`spent`).
+    cycles_counted: u64,
     /// The program's stack's size, from its `pref` 0.
     stack_size: u32,
     /// What a program's start leaves: its globals' size, and the dynamic
@@ -268,6 +270,7 @@ impl Engine {
             alarms: alarms::Alarms::default(),
             own_entry: 0,
             stack_size: 0,
+            cycles_counted: 0,
             search_refs: [0; 2],
             started: None,
             probe_entry: 0,
@@ -334,7 +337,9 @@ impl Engine {
         let until = self.cpu.instructions + budget;
         while self.cpu.instructions < until {
             let pc = self.cpu.registers.pc;
-            match self.cpu.run(&mut self.machine, SLICE) {
+            let exit = self.cpu.run(&mut self.machine, SLICE);
+            self.spent();
+            match exit {
                 Exit::Budget => {}
                 Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => {
                     if let Err(stop) = self.trap() {
@@ -364,6 +369,21 @@ impl Engine {
         Stop::Budget
     }
 
+    /// The program's own clocks pass as ticks: 164,700 of the 68000's a
+    /// tick, the system's tick interrupt's time taken from them, its RAM
+    /// and ROM read with no wait [measured: case:cpuspeed, loops of 26.2
+    /// and 57.7 million clocks 159 and 350 ticks: from 164,306 to 164,776
+    /// a tick]. The system's calls
+    /// take no clocks here, though they take them on the reference.
+    fn spent(&mut self) {
+        const CYCLES_PER_TICK: u64 = 164_700;
+        let ticks = (self.cpu.cycles - self.cycles_counted) / CYCLES_PER_TICK;
+        if ticks > 0 {
+            self.cycles_counted += ticks * CYCLES_PER_TICK;
+            self.events.ticks += ticks as u32;
+        }
+    }
+
     /// A routine called at its address, the table's or one
     /// `SysGetTrapAddress` gave: it returns as any does.
     fn routine_called(&mut self, selector: u16) -> Answer {
@@ -389,7 +409,9 @@ impl Engine {
         self.cpu.registers.pc = function;
         let until = self.cpu.instructions + BUDGET;
         loop {
-            match self.cpu.run(&mut self.machine, SLICE) {
+            let exit = self.cpu.run(&mut self.machine, SLICE);
+            self.spent();
+            match exit {
                 Exit::Budget => {}
                 Exit::ALine(_) if self.cpu.registers.pc == NESTED => break,
                 Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => self.trap()?,
