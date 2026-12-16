@@ -171,6 +171,11 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     probeNote("nil");
     for (i = 0; i < 3; i++) {
         static const Int32 timeouts[] = {0, 1, 5};
+        /* From a tick's start, so that the probe's own time does not
+         * cross into the next as it falls. */
+        before = TimGetTicks();
+        while (TimGetTicks() == before)
+            ;
         before = TimGetTicks();
         StrCopy(args, "timeout ");
         probeNumber(args + StrLen(args), timeouts[i]);

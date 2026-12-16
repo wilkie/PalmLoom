@@ -1,0 +1,57 @@
+//! What the system's calls cost in the processor's clocks: charged to the
+//! program's time as the device would spend it, so that its ticks pass as
+//! the device's do (`Engine::spent`). Each call's cost is a part of its
+//! own and a part a unit -- a byte, a character, a row -- fitted to how
+//! many ticks many calls of it take at two sizes or more, a third size
+//! checking the fit [measured: case:trapcost, case:trapcost2, the loop's
+//! own clocks taken away]. A call not measured costs nothing here, as
+//! every call did before.
+
+use super::{Answer, Engine};
+
+impl Engine {
+    /// Charges a call of the system's its clocks, before it is answered:
+    /// its arguments as the program gave them.
+    pub(super) fn charge(&mut self, selector: u16) -> Answer {
+        let clocks: f64 = match selector {
+            // TimGetTicks, SysRandom.
+            0xA0F7 => 250.0,
+            0xA0C2 => 669.0,
+            // StrLen: 264 and 22 a character (0, 7 and 70 measured).
+            0xA0C7 => 264.0 + 22.0 * self.string_length(self.arg32(0)?)?,
+            // StrCopy: 380.7 and 30.09 a character copied (7 and 70).
+            0xA0C5 => 380.7 + 30.09 * self.string_length(self.arg32(4)?)?,
+            // MemSet: 773.1 and 7.572 a byte (16 and 160).
+            0xA027 => 773.1 + 7.572 * f64::from(self.arg32(4)?),
+            // MemMove: 538.9 and 16.035 a byte (16 and 160).
+            0xA026 => 538.9 + 16.035 * f64::from(self.arg32(8)?),
+            // FntCharsWidth: 497 and 188.2 a character (1, 7 and 70), in
+            // the standard font.
+            0xA16B => 497.0 + 188.2 * f64::from(self.arg16(4)?),
+            // WinDrawChars: 3,748, and 5,443 a character, a little less the
+            // more there are (1, 7 and 28, in the standard font: a line
+            // fits none of them).
+            0xA220 => {
+                let characters = f64::from(self.arg16(4)?);
+                3_747.7 + characters * (5_443.2 - 0.811 * characters)
+            }
+            // WinEraseRectangle: 5,436, and a row 175.65 and 1.0638 a
+            // column (40 by 20, 40 by 80 and 160 by 20).
+            0xA219 => {
+                let rectangle = self.arg32(0)?;
+                let width = f64::from(self.read16(rectangle + 4)? as i16).max(0.0);
+                let height = f64::from(self.read16(rectangle + 6)? as i16).max(0.0);
+                5_436.0 + height * (175.65 + 1.0638 * width)
+            }
+            _ => return Ok(()),
+        };
+        self.cpu.cycles += clocks as u64;
+        Ok(())
+    }
+
+    /// A string's characters, as a cost counts them.
+    fn string_length(&self, at: u32) -> Result<f64, super::Stop> {
+        let length = u32::try_from(self.string(at)?.len()).unwrap_or(u32::MAX);
+        Ok(f64::from(length))
+    }
+}

@@ -511,6 +511,8 @@ In the order that builds an engine:
 | `dynheap2` | As dynheap, with 8000 bytes more of globals |
 | `dmsearch` | DmSearchResource by handle and by type and ID, of the program's own resource, the system's and none; MemHandleSize of their handles |
 | `cpuspeed` | TimGetTicks about loops of DBRA, and of a long read of RAM or of the ROM with DBRA, each 2,621,440 passes |
+| `trapcost` | TimGetTicks about 100,000 or 20,000 calls of TimGetTicks, SysRandom, StrLen, StrCopy, MemSet, MemMove and FntCharsWidth, at two or three sizes; retail ROM only |
+| `trapcost2` | As trapcost, of WinDrawChars of 1, 7 and 28 characters and WinEraseRectangle of 40 by 20, 40 by 80 and 160 by 20; retail ROM only |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
 | `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
 | `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
@@ -797,6 +799,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dynheap2` | 8,000 bytes more of globals take 8,000 from the free bytes and 8,000 from the largest run |
 | `dmsearch` | Own resource at its index in the program's database, the system's at its own, each with one and the same open database; -1 and nil for none. A resource's handle's size is its bytes: the system's tSTR 10000 29 |
 | `cpuspeed` | 159 ticks for 26.2 million clocks, 350 for 57.7 million, RAM and ROM alike: 164,306 to 164,776 clocks a tick, no wait states |
+| `trapcost` | Each call's clocks, the loop's taken away: TimGetTicks 250, SysRandom 669, StrLen 264 and 22 a character, StrCopy 381 and 30, MemSet 773 and 7.6 a byte, MemMove 539 and 16, FntCharsWidth 497 and 188 a character |
+| `trapcost2` | WinDrawChars 9,190, 41,834 and 155,477 clocks for 1, 7 and 28 characters; WinEraseRectangle 9,800, 22,893 and 12,353: 5,436 and a row 175.65 and 1.0638 a column |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
 | `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
 | `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |

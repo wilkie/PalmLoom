@@ -1112,6 +1112,18 @@ and is held 40 ms longer, midway. Tank! then plays. Galax, with
 title and reads timer 2's counter, a register of the DragonBall's, which
 PalmLoom does not model.
 
+`trapcost` and `trapcost2` time many calls of the system's against the
+ticks, at two sizes or three, and PalmLoom now charges those calls their
+clocks (`engine/cost.rs`): `TimGetTicks` 250, `SysRandom` 669, `StrLen`
+264 and 22 a character, `StrCopy` 381 and 30 a character, `MemSet` 773
+and 7.6 a byte, `MemMove` 539 and 16 a byte, `FntCharsWidth` 497 and 188
+a character, `WinDrawChars` 3,748 and some 5,440 a character (a little
+less the more), `WinEraseRectangle` 5,436 and a row 176 and 1.06 a
+column. A draw of seven characters takes a quarter of a tick. The other
+calls still cost nothing. Only `events` moved: its nil event of no
+timeout took no tick or one as the probe's own time fell, and it now
+starts on a tick's edge.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

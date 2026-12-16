@@ -36,6 +36,7 @@ mod memory;
 mod menus;
 mod prefs;
 mod printf;
+mod cost;
 mod reset;
 mod rom;
 mod scroll;
@@ -512,6 +513,7 @@ impl Engine {
             let name = traps::kept(selector).map_or("?", |kept| kept.name);
             eprintln!("trap {selector:04X} {name} from {from:08x}");
         }
+        self.charge(selector)?;
         if selector == SYS_UNIMPLEMENTED {
             return fault(format!(
                 "a trap the reference does not implement, called from {from:08x}"
