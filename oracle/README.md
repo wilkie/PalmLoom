@@ -515,6 +515,7 @@ In the order that builds an engine:
 | `trapcost2` | As trapcost, of WinDrawChars of 1, 7 and 28 characters and WinEraseRectangle of 40 by 20, 40 by 80 and 160 by 20; retail ROM only |
 | `trapcost3` | As trapcost, of WinCopyRectangle, WinFillRectangle, WinDrawLine, WinDrawBitmap at three sizes or slopes, a handle locked and unlocked, and MemPtrNew with MemPtrFree; retail ROM only |
 | `trapcost4` | As trapcost, of EvtGetPen, an event queued and taken back, EvtEventAvail, FrmGetActiveForm, FrmGetObjectIndex, FrmGetObjectPtr and KeyCurrentState; retail ROM only |
+| `trapcost5` | As trapcost, of FrmDrawForm of a title and two buttons and of a title alone, DmNumRecords, DmQueryRecord, DmWrite of 16 and 160 bytes, DmGetRecord with DmReleaseRecord, and DmGetResource of the system's with DmReleaseResource; retail ROM only |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
 | `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
 | `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
@@ -805,6 +806,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost2` | WinDrawChars 9,190, 41,834 and 155,477 clocks for 1, 7 and 28 characters; WinEraseRectangle 9,800, 22,893 and 12,353: 5,436 and a row 175.65 and 1.0638 a column |
 | `trapcost3` | WinCopyRectangle 13,917 for 32 by 32 and 24,211 a pixel off; WinFillRectangle 17,458 for 40 by 20; WinDrawLine 4,612 a dot, 4,875 across 100, 9,058 down, 94,208 aslant; WinDrawBitmap 18,117 of 16 square; a lock and unlock 9,553; MemPtrNew and MemPtrFree 13,670 |
 | `trapcost4` | EvtGetPen 44,411 with the pen up; EvtAddEventToQueue with EvtGetEvent 6,423; EvtEventAvail 296; FrmGetActiveForm 239; FrmGetObjectIndex of the second object 3,566; FrmGetObjectPtr 568; KeyCurrentState 288 |
+| `trapcost5` | FrmDrawForm 258,579 for a title and two buttons and 72,468 for a title alone; DmNumRecords 264; DmQueryRecord 2,026; DmWrite 5,847 of 16 bytes and 8,153 of 160; DmGetRecord with DmReleaseRecord 10,211; DmGetResource with DmReleaseResource 30,140 |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
 | `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
 | `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |

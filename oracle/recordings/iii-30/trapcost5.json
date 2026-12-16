@@ -1,0 +1,74 @@
+{
+  "case": "trapcost5",
+  "caseHash": "sha256:1e962a071162745556708a4241b557cd9237618f8854a8d13060d4a846c09746",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "FrmDrawForm of a title and two buttons, 200",
+          "function": "ticks",
+          "result": "314"
+        },
+        {
+          "args": "FrmDrawForm of a title alone, 200",
+          "function": "ticks",
+          "result": "88"
+        },
+        {
+          "args": "DmNumRecords, 20,000",
+          "function": "ticks",
+          "result": "47"
+        },
+        {
+          "args": "DmQueryRecord, 20,000",
+          "function": "ticks",
+          "result": "262"
+        },
+        {
+          "args": "DmWrite of 16, 2,000",
+          "function": "ticks",
+          "result": "72"
+        },
+        {
+          "args": "DmWrite of 160, 2,000",
+          "function": "ticks",
+          "result": "100"
+        },
+        {
+          "args": "DmGetRecord and DmReleaseRecord, 2,000",
+          "function": "ticks",
+          "result": "126"
+        },
+        {
+          "args": "DmGetResource of the system's and DmReleaseResource, 2,000",
+          "function": "ticks",
+          "result": "367"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

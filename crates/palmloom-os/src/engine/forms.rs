@@ -224,7 +224,7 @@ impl Engine {
         }
     }
 
-    fn object_count(&self, form: u32) -> Result<u16, Stop> {
+    pub(super) fn object_count(&self, form: u32) -> Result<u16, Stop> {
         self.read16(form + OBJECT_COUNT)
     }
 

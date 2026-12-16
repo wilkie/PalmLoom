@@ -4,7 +4,8 @@
 //! own and a part a unit -- a byte, a character, a row -- fitted to how
 //! many ticks many calls of it take at two sizes or more, a third size
 //! checking the fit [measured: case:trapcost, case:trapcost2,
-//! case:trapcost3, case:trapcost4, the loop's own clocks taken away]. A call not measured
+//! case:trapcost3, case:trapcost4, case:trapcost5, the loop's own clocks
+//! taken away]. A call not measured
 //! costs nothing here, as every call did before.
 
 use super::{Answer, Engine};
@@ -65,6 +66,16 @@ impl Engine {
             0xA180 => 3_566.0,
             0xA183 => 568.0,
             0xA2A2 => 288.0,
+            0xA171 => self.form_cost()?,
+            0xA04F => 264.0,
+            0xA05B => 2_026.0,
+            // DmWrite: 5,591 and 16.01 a byte (16 and 160).
+            0xA076 => 5_591.0 + 16.01 * f64::from(self.arg32(12)?),
+            // DmGetRecord with DmReleaseRecord 10,211, and DmGetResource of
+            // the system's with DmReleaseResource 30,140: halved, how each
+            // pair is split not measured.
+            0xA05C | 0xA05E => 5_106.0,
+            0xA05F | 0xA061 => 15_070.0,
             _ => return Ok(()),
         };
         self.cpu.cycles += clocks as u64;
@@ -116,6 +127,20 @@ impl Engine {
         let height = f64::from(self.read16(bitmap + 2)? as i16).max(0.0);
         let row_bytes = f64::from(self.read16(bitmap + 4)?);
         Ok(12_242.0 + height * (265.1 + 51.04 * row_bytes))
+    }
+
+    /// `FrmDrawForm`: 72,468 for a form of a title alone, and 93,056 a
+    /// button more (two measured). Other objects are charged nothing, not
+    /// measured.
+    fn form_cost(&self) -> Result<f64, super::Stop> {
+        let form = self.arg32(0)?;
+        let mut buttons = 0.0;
+        for index in 0..self.object_count(form)? {
+            if self.object(form, index)?.0 == super::forms::CONTROL {
+                buttons += 1.0;
+            }
+        }
+        Ok(72_468.0 + 93_056.0 * buttons)
     }
 
     /// A rectangle's width and height, none below nothing.
