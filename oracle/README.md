@@ -507,6 +507,9 @@ In the order that builds an engine:
 | `lcdgray` | The LCD controller's registers after WinScreenMode sets two bits deep and then one |
 | `timer2` | The DragonBall's two timers' registers, and timer 2's counter read 200 times across a loop, as Galax reads it |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
+| `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
+| `launchticks2` | As launchticks, the program 30 KB longer |
+| `launchticks3` | As launchticks, the program 15 KB longer; release ROM only |
 | `snddocmd` | SndDoCmd: tones of each loudness, length and pitch, waited for and not, and sndCmdQuiet; answers and ticks taken |
 | `menuinit` | MenuInit on a form without a menu, the menu handed to MenuHandleEvent, opened, an item chosen, disposed |
 | `ctlshow` | CtlShowControl and CtlHideControl before and after the form is drawn, and CtlSetUsable on a form drawn and not |
@@ -802,6 +805,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `lcdgray` | Two bits: LVPW 20, LPICF's gray bit, LLBAR 19; one: 10, not, 9; LGPMR 0x0073 after; LSSA does not move |
 | `timer2` | Timer 1 the tick (control 3, compare 249); timer 2 running (control 0x33, prescaler 2, compare 55,268); both counters 0 and never moving on the reference, which does not count them between expiries |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
+| `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
+| `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |
 | `snddocmd` | A tone takes its length in ticks rounded up, waited for or not; no pitch, no length or loudness below 2 takes none; nought answered |
 | `menuinit` | The menu loaded, none current, not showing and not made active; the menu key opens a menu given, and its item is chosen |
 | `ctlshow` | Show and hide draw and erase at once, setting usable and visible; CtlSetUsable sets the usable bit alone, and a form drawn passes over a control not usable |

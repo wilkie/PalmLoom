@@ -273,11 +273,12 @@ impl Engine {
     }
 }
 
-/// The tick, of the probe's, at which the emulator's battery is first
-/// read, and `SysBatteryInfo` answers what it reads: 140 ticks after the
-/// probe starts on the release ROM, 132 on the debug ROM [measured:
-/// case:battery, sampled by a tick].
-const BATTERY_READ: u32 = 136;
+/// The tick at which the emulator's battery is first read, and
+/// `SysBatteryInfo` answers what it reads: the same on both ROMs, counted
+/// from the system's start, 140 ticks after the release ROM's probe is
+/// launched at 968 and 132 after the debug ROM's at 976 [measured:
+/// case:battery, sampled by a tick; case:launchticks].
+const BATTERY_READ: u32 = 1_108;
 
 /// The ticks from one of the battery's reads to the next, 500 on both
 /// ROMs [measured: case:batteryagain, sampled by a tick].
@@ -291,12 +292,31 @@ const BATTERY_AFTER_PEN: u32 = 501;
 /// after their cold boot.
 const CLOCK_START: u32 = 0xB0D0_8D00;
 
+/// The tick a program is launched at on the reference: the system's ticks
+/// since it started, the host's time to install the program counted, a
+/// tick each 10,013 bytes, 16.4 clocks a byte, as `MemMove` copies them:
+/// 968 for a program of 1,598 bytes, 969 of 16,638, 971 of 31,638. Where
+/// in its tick the smallest lands is fitted to those (12,409 to 88,234
+/// clocks in, the middle taken). The release ROM's: the debug ROM's are eight later
+/// [measured: case:launchticks, case:launchticks2, case:launchticks3].
+pub(super) fn launch_ticks(bytes: usize) -> u32 {
+    // In thousandths of a clock.
+    let bytes = i64::try_from(bytes).unwrap_or(i64::MAX / 32_000);
+    let past = (50_322_000 + 16_035 * (bytes - 1_598)).max(0);
+    968 + u32::try_from(past / 164_700_000).unwrap_or(0)
+}
+
+/// The clock's seconds into 1998 as a program is launched on the release
+/// ROM: 2:02:21 am, the same whatever the program's size [measured:
+/// case:launchticks, case:launchticks2].
+pub(super) const LAUNCH_SECONDS: u32 = 7_341;
+
 impl Engine {
-    /// `UInt32 TimGetSeconds(void)`: the first of 1998, midnight, and the
-    /// ticks gone since, a hundred a second. Each reference's clock is the
-    /// same run to run but its own, 1998-01-01 at 02:02:21 on the one and
-    /// 15:11:07 on the other when a probe asks, so no probe records it: this
-    /// is PalmLoom's choice.
+    /// `UInt32 TimGetSeconds(void)`: the first of 1998, 2:02:21 am as the
+    /// program is launched, and the ticks gone since, a hundred a second.
+    /// Each reference's clock is the same run to run but its own, 15:11:07
+    /// on the debug ROM; this is the release ROM's [measured:
+    /// case:launchticks].
     pub(super) fn tim_get_seconds(&mut self) -> Answer {
         self.cpu.registers.d[0] = self.seconds_now();
         Ok(())

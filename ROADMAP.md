@@ -1151,7 +1151,19 @@ MineSweeper and Lode Runner's welcome then draw as the reference does.
 MAME shows a two-bit screen as one bit a pixel, twice as wide: Lode
 Runner's "doubled" welcome was that. Programs cannot see it, so PalmLoom
 does not do it; a game's screen is held to the reference's as MAME shows
-it. Only `events` moved: its nil event of no
+it.
+
+`launchticks` reads the ticks and seconds a program sees first thing: on
+the release ROM tick 968 and 2:02:21 am on 1998's first day, the debug
+ROM's eight ticks later. `launchticks2` and `launchticks3` show the host's
+installing the program counted in them, a tick each 10,013 bytes (16
+clocks a byte, as `MemMove` copies). PalmLoom now launches a program at
+that tick and that time, where it had started both at nothing; the
+battery's first read is then the same tick on both ROMs, 1,108, where it
+had been two apart. Bridge and Daleks seed their deals from the ticks
+partway through their start-up and still deal otherwise: they were
+installed on the reference by a scratch installer, not as a probe is,
+which a corpus of games will need first. Only `events` moved: its nil event of no
 timeout took no tick or one as the probe's own time fell, and it now
 starts on a tick's edge.
 

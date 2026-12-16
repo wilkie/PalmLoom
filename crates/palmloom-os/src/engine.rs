@@ -284,6 +284,8 @@ impl Engine {
             graffiti: [false; 3],
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
+        engine.events.ticks = time::launch_ticks(prc.len());
+        engine.events.clock = time::LAUNCH_SECONDS.wrapping_sub(engine.events.ticks / 100);
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
         engine.make_display()?;
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
