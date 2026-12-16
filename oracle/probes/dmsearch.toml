@@ -1,0 +1,3 @@
+about = "DmSearchResource by handle and by type and ID, as Galax asks it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

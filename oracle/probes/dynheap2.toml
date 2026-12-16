@@ -1,0 +1,3 @@
+about = "As dynheap, with 8000 bytes more of globals"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

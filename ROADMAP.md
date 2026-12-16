@@ -1083,6 +1083,23 @@ pointer nil, as PAC does: the flag is passed over. `handlernil` has
 field would be from nought, on the retail ROM, which Patience does before
 its New Game dialog. PAC and Patience then draw as the reference does.
 
+`dynheap` and `dynheap2` measure the dynamic heap as a program finds it
+first thing, as Pocket Life asks: its free bytes are 73,474 less its
+globals' chunk, eight bytes more than they; its largest run 69,670,
+less the chunk where it does not fit a run before it (between 2,308 and
+4,308 bytes). Later, the heap is not modelled. `MemHeapCompact` answers
+nought for each heap; the reference moves an unlocked handle, which
+PalmLoom does not, its addresses never the reference's. Pocket Life then
+draws as the reference does. Galax's globals are packed with the four
+patterns of eight bytes, unpacked as prc-tools documents them, since
+prc-tools never packs so and no probe can; `dmsearch` has
+`DmSearchResource` find a resource by handle or by type and ID, the
+program's first, then the system's. Galax then waits on `TimGetTicks`,
+for the running clock Tank! wants. `syslib` has Sony's two libraries and
+a game pad's driver not found, by name or loaded by type and creator, as
+Lode Runner asks; it then reaches its welcome. The reference shows it
+doubled, which is not understood yet.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

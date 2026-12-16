@@ -115,6 +115,41 @@ impl Engine {
         self.get_resource(true)
     }
 
+    /// `Int16 DmSearchResource(DmResType resType, DmResID resID, MemHandle
+    /// resH, DmOpenRef *dbPP)`: by a handle `DmGetResource` gave, or by
+    /// type and ID, the program's own first, then the system's: the
+    /// index in its database, and that database's open reference, one
+    /// and the same each time; else -1 and nil [measured: case:dmsearch,
+    /// as Galax asks]. The references are PalmLoom's own, for telling
+    /// apart only: one handed to another call is not measured.
+    pub(super) fn dm_search_resource(&mut self) -> Answer {
+        let (mut kind, mut id) = (self.arg32(0)?.to_be_bytes(), self.arg16(4)?);
+        let handle = self.arg32(6)?;
+        if handle != 0 {
+            match self.got.get(&handle) {
+                Some(&(of, at, 0)) => (kind, id) = (of, at),
+                _ => return fault("DmSearchResource of a handle not got from the program's or the system's: not measured"),
+            }
+        }
+        let own = self.resources.iter().position(|(k, i, _)| k.0 == kind && *i == id);
+        let found = match own {
+            Some(index) => Some((0, index)),
+            None => self.system_resource_index(kind, id).map(|index| (1, index)),
+        };
+        let (index, reference) = match found {
+            Some((which, index)) => {
+                if self.search_refs[which] == 0 {
+                    self.search_refs[which] = self.chunk(8)?;
+                }
+                (index as u32, self.search_refs[which])
+            }
+            None => (0xFFFF, 0),
+        };
+        self.out32(self.arg32(10)?, reference)?;
+        self.cpu.registers.d[0] = index;
+        Ok(())
+    }
+
     fn get_resource(&mut self, system_too: bool) -> Answer {
         let kind = self.arg32(0)?.to_be_bytes();
         let id = self.arg16(4)?;

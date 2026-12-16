@@ -506,11 +506,12 @@ impl Engine {
         Ok(())
     }
 
-    /// `Boolean MemHeapDynamic(UInt16 heapID)`.
+    /// `Boolean MemHeapDynamic(UInt16 heapID)`: the first heap's only of
+    /// the three [measured: case:dynheap].
     pub(super) fn mem_heap_dynamic(&mut self) -> Answer {
         match self.arg16(0)? {
             0 => self.cpu.registers.d[0] = 1,
-            1 => self.cpu.registers.d[0] = 0,
+            1 | 2 => self.cpu.registers.d[0] = 0,
             heap => return fault(format!("MemHeapDynamic of heap {heap}: not measured")),
         }
         Ok(())
@@ -551,6 +552,9 @@ impl Engine {
     /// deleted is not measured. The other heaps': not measured.
     pub(super) fn mem_heap_free_bytes(&mut self) -> Answer {
         let heap = self.arg16(0)?;
+        if heap == 0 {
+            return self.dynamic_free_bytes();
+        }
         if heap != 1 {
             return fault(format!("MemHeapFreeBytes of heap {heap}: not measured"));
         }
@@ -569,6 +573,53 @@ impl Engine {
             .unwrap_or(more);
         self.out32(self.arg32(2)?, free)?;
         self.out32(self.arg32(6)?, largest)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// The dynamic heap's chunks, by count and bytes.
+    pub(super) fn dynamic_made(&self) -> (usize, u32) {
+        let chunks = &self.heaps[DYNAMIC].chunks;
+        (chunks.len(), chunks.values().map(|chunk| chunk.size).sum())
+    }
+
+    /// `MemHeapFreeBytes` of the dynamic heap, asked first thing, as
+    /// Pocket Life asks: nothing made since the program's start, its
+    /// stack of 4096 bytes. Its globals' chunk, eight bytes more than
+    /// they, is taken from the free bytes, 73,474 without; and from the
+    /// largest run, 69,670, where it does not fit a run before it, of
+    /// 2,308 bytes or more and less than 4,308: one of 308 bytes, 1,308
+    /// or 2,308 does, one of 4,308 or 8,308 does not [measured:
+    /// case:dynheap, case:dynheap2, and scouts of 1,300 and 2,300 bytes
+    /// and 4,300]. Asked later, or globals between, not measured.
+    fn dynamic_free_bytes(&mut self) -> Answer {
+        let Some((globals, made)) = self.started else {
+            return fault("MemHeapFreeBytes of heap 0 without a program started: not measured");
+        };
+        if made != self.dynamic_made() || self.stack_size != 4096 {
+            return fault("MemHeapFreeBytes of heap 0 but first thing: not measured");
+        }
+        let chunk = globals + 8;
+        let largest = match chunk {
+            ..=2_308 => 69_670,
+            4_308.. => 69_670u32.saturating_sub(chunk),
+            _ => return fault("MemHeapFreeBytes of heap 0, globals of that size: not measured"),
+        };
+        self.out32(self.arg32(2)?, 73_474u32.saturating_sub(chunk))?;
+        self.out32(self.arg32(6)?, largest)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Err MemHeapCompact(UInt16 heapID)`: nought, each heap [measured:
+    /// case:dynheap]. The reference moves an unlocked handle down past a
+    /// chunk freed before it (a scout); PalmLoom moves nothing, its
+    /// addresses never the reference's.
+    pub(super) fn mem_heap_compact(&mut self) -> Answer {
+        let heap = self.arg16(0)?;
+        if heap > 2 {
+            return fault(format!("MemHeapCompact of heap {heap}: not measured"));
+        }
         self.cpu.registers.d[0] = 0;
         Ok(())
     }

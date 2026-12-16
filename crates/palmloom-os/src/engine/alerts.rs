@@ -348,6 +348,21 @@ impl Engine {
             .map(|resource| resource.data.to_vec())
     }
 
+    /// Where the system's database holds a resource, by its index.
+    pub(super) fn system_resource_index(&self, kind: [u8; 4], id: u16) -> Option<usize> {
+        let system = self
+            .rom_databases
+            .iter()
+            .find(|database| database.name == b"System")?;
+        let parsed = palmloom_pdb::Database::parse(&system.file).ok()?;
+        let palmloom_pdb::Entries::Resources(resources) = parsed.entries else {
+            return None;
+        };
+        resources
+            .iter()
+            .position(|resource| resource.kind.0 == kind && resource.id == id)
+    }
+
     pub(super) fn any_resource(&self, kind: [u8; 4], id: u16) -> Option<Vec<u8>> {
         if let Some(found) = self.resource(kind, id) {
             return Some(found.to_vec());

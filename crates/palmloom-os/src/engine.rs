@@ -153,6 +153,15 @@ pub struct Engine {
     alarms: alarms::Alarms,
     /// Where the running program's code begins, its `PilotMain`'s caller.
     own_entry: u32,
+    /// The open references `DmSearchResource` gives the program's own
+    /// database and the system's, made when first given.
+    search_refs: [u32; 2],
+    /// The program's stack's size, from its `pref` 0.
+    stack_size: u32,
+    /// What a program's start leaves: its globals' size, and the dynamic
+    /// heap's chunks as they were, by count and bytes, to tell that
+    /// nothing was made since (`MemHeapFreeBytes`).
+    started: Option<(u32, (usize, u32))>,
     /// Where the probe's own code begins, whatever program runs.
     probe_entry: u32,
     /// The ROM's size and its heap's, from a person's ROM.
@@ -258,6 +267,9 @@ impl Engine {
             semaphores: Vec::new(),
             alarms: alarms::Alarms::default(),
             own_entry: 0,
+            stack_size: 0,
+            search_refs: [0; 2],
+            started: None,
             probe_entry: 0,
             libraries: library::Libraries::new(),
             prefs: prefs::Prefs::default(),
@@ -302,6 +314,7 @@ impl Engine {
             _ => DEFAULT_STACK,
         };
         let top = engine.chunk(stack)? + stack;
+        engine.stack_size = stack;
 
         // Palm OS runs programs in supervisor mode [measured: SR is $2000
         // inside an application's call of EvtGetEvent, oracle/README.md].
@@ -491,6 +504,8 @@ impl Engine {
             0xA008 => self.mem_num_ram_heaps(),
             0xA009 => self.mem_heap_id_of(),
             0xA00B => self.mem_heap_free_bytes(),
+            0xA00E => self.mem_heap_compact(),
+            0xA066 => self.dm_search_resource(),
             0xA00C => self.mem_heap_size(),
             0xA00D => self.mem_heap_flags(),
             0xA012 => self.mem_chunk_free(),
@@ -1073,6 +1088,7 @@ impl Engine {
         self.write32(info_out, info)?;
         self.write32(previous_out, previous)?;
         self.write32(globals_out, globals)?;
+        self.started = Some((below + above, self.dynamic_made()));
         self.cpu.registers.a[5] = a5;
         self.cpu.registers.d[0] = 0;
         Ok(())
@@ -1108,11 +1124,29 @@ impl Engine {
                     0x40..=0x7F => (u32::from(op & 0x3F) + 1, 0),
                     0x20..=0x3F => (u32::from(op & 0x1F) + 2, next(&mut at)?),
                     0x10..=0x1F => (u32::from(op & 0x0F) + 1, 0xFF),
-                    // The four patterns of 1 to 4 are not read out yet.
+                    // Four patterns of eight bytes, some taken from the
+                    // data [documented: the format as prc-tools' obj-res
+                    // describes it]. Not measured: prc-tools never packs
+                    // so, so a probe cannot; Galax's globals are packed
+                    // so, and it starts.
+                    1..=4 => {
+                        let (pattern, taken): (&[u8], &[usize]) = match op {
+                            1 => (&[0, 0, 0, 0, 0xFF, 0xFF, 0, 0], &[6, 7]),
+                            2 => (&[0, 0, 0, 0, 0xFF, 0, 0, 0], &[5, 6, 7]),
+                            3 => (&[0xA9, 0xF0, 0, 0, 0, 0, 0, 0], &[4, 5, 7]),
+                            _ => (&[0xA9, 0xF0, 0, 0, 0, 0, 0, 0], &[3, 4, 5, 7]),
+                        };
+                        let mut bytes = [0; 8];
+                        bytes.copy_from_slice(pattern);
+                        for &index in taken {
+                            bytes[index] = next(&mut at)?;
+                        }
+                        self.write(to, &bytes)?;
+                        to += 8;
+                        continue;
+                    }
                     _ => {
-                        return fault(format!(
-                            "data 0 is packed with {op:#04x}, which is not unpacked yet"
-                        ));
+                        return fault(format!("data 0 is packed with {op:#04x}, which is no op"));
                     }
                 };
                 for _ in 0..count {
@@ -1290,7 +1324,9 @@ impl Engine {
     /// `Err SysLibFind(const Char *nameP, UInt16 *refNumP)`: the IR
     /// library, `"IrDA Library"`, loaded, its reference 2; the Net
     /// library, `"Net.lib"`, its reference 3 [measured: case:netopen]; "PalmLoom None",
-    /// none, the error `sysErrLibNotFound` and the reference -1 [measured: case:syslib].
+    /// none, the error `sysErrLibNotFound` and the reference -1, as Sony's
+    /// two and a game pad's driver, which Lode Runner asks for [measured:
+    /// case:syslib].
     /// Any other name is not measured.
     fn sys_lib_find(&mut self) -> Answer {
         let (name, reference) = (self.string(self.arg32(0)?)?, self.arg32(4)?);
@@ -1298,7 +1334,11 @@ impl Engine {
             b"IrDA Library" => (0, 2),
             b"Net.lib" => (0, NET_LIBRARY),
             // Not its database's name, loaded or not [measured: case:htal].
-            b"PalmLoom None" | b"PADHTAL Library" => (0x050A, 0xFFFF),
+            b"PalmLoom None"
+            | b"PADHTAL Library"
+            | b"Sony HR Library"
+            | b"Sony Silk Library"
+            | b"GamePadDriver" => (0x050A, 0xFFFF),
             _ => {
                 return fault(format!(
                     "SysLibFind({:?}): not measured",

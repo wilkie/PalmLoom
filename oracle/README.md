@@ -367,7 +367,7 @@ In the order that builds an engine:
 | `maildetails` | Mail's Message Details: High priority, BCC checked, OK, the message to bob sent; MailDB after |
 | `mailmenus` | Mail's menus: Options opened, then closed by the bar past its titles; Font, bold, OK; MailDB after |
 | `mailsync` | Mail's Preferences, a signature typed, OK; HotSync Options, Filter, Truncate; MailDB after |
-| `syslib` | `SysLibFind` of "IrDA Library" and of a name there is none of; `ExgLibControl` of the IrDA Library, `irGetScanningMode` |
+| `syslib` | `SysLibFind` of "IrDA Library", of a name there is none of, and of the libraries Lode Runner asks for, found and loaded by type and creator; `ExgLibControl` of the IrDA Library, `irGetScanningMode` |
 | `panellist` | `SysCreatePanelList`: the count, the handle's size, each entry's name, creator, type, version, ID, card and icon |
 | `prefgeneral` | The clock set to midnight; the General panel launched, its list of panels, Auto-off after; Applications |
 | `prefformats` | The clock set to midnight; the Formats panel launched, its list of panels, Week starts; Applications |
@@ -507,6 +507,9 @@ In the order that builds an engine:
 | `menuinit` | MenuInit on a form without a menu, the menu handed to MenuHandleEvent, opened, an item chosen, disposed |
 | `ctlshow` | CtlShowControl and CtlHideControl before and after the form is drawn, and CtlSetUsable on a form drawn and not |
 | `handlernil` | FrmSetEventHandler given a nil form, as Patience gives it; on the retail ROM only |
+| `dynheap` | MemHeapFreeBytes of the dynamic heap first thing, MemNumHeaps, MemHeapDynamic and MemHeapCompact of each heap |
+| `dynheap2` | As dynheap, with 8000 bytes more of globals |
+| `dmsearch` | DmSearchResource by handle and by type and ID, of the program's own resource, the system's and none |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
 | `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
 | `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
@@ -652,7 +655,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `maildetails` | Screens by hash; MailDB as in `mail`. Nothing new |
 | `mailmenus` | Screens by hash; MailDB as in `mail`. The pen down on the menu bar past its titles closes the pull-down open and leaves the bar, no title chosen, as the pen on that pull-down's own title does |
 | `mailsync` | Screens by hash; MailDB as in `mail`. Filter chosen, Mail hides the label explaining All with `FrmHideObject`, which erases the rectangle of its lines (as wide as the widest), and shows the filter's objects with `FrmShowObject`, each drawn |
-| `syslib` | "IrDA Library" is found, reference 2; a library there is none of answers 1290 (`sysErrLibNotFound`) and the reference -1. `irGetScanningMode` answers no error, its byte 0 (Beam Receive off), the length left as given |
+| `syslib` | "IrDA Library" is found, reference 2; a library there is none of answers 1290 (`sysErrLibNotFound`) and the reference -1, as do Sony's two and a game pad's driver, found or loaded. `irGetScanningMode` answers no error, its byte 0 (Beam Receive off), the length left as given |
 | `panellist` | Eight panels, Buttons to ShortCuts in name order, 416 bytes: each a whole 52-byte `SysDBListItemType`, version 1, card 0, no icon, its ID the one `DmFindDatabase` finds |
 | `prefgeneral` | Screens by hash. The panel launches Preferences (flags 0, its own command), so the system is not reached otherwise; it waits with a timeout to keep its clock. `TimSetSeconds` read back at once is two seconds on, so the time is not recorded but pictured |
 | `prefformats` | Screens by hash. The Formats panel sizes a resource with `MemPtrSize` and shows its country with `LstMakeItemVisible`; the list of panels, near the screen's right, is moved left so its frame and shadow stay on the screen |
@@ -789,6 +792,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `menuinit` | The menu loaded, none current, not showing and not made active; the menu key opens a menu given, and its item is chosen |
 | `ctlshow` | Show and hide draw and erase at once, setting usable and visible; CtlSetUsable sets the usable bit alone, and a form drawn passes over a control not usable |
 | `handlernil` | The handler written at 0x32, where the field would be from nought |
+| `dynheap` | Free bytes 73,166 and largest run 69,670 with 300 bytes of globals; three heaps, the first only dynamic; nought compacting each |
+| `dynheap2` | 8,000 bytes more of globals take 8,000 from the free bytes and 8,000 from the largest run |
+| `dmsearch` | Own resource at its index in the program's database, the system's at its own, each with one and the same open database; -1 and nil for none |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
 | `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
 | `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |

@@ -1,6 +1,6 @@
 {
   "case": "syslib",
-  "caseHash": "sha256:7536fcef82cbdfb7402d9de4aba725c9cc0f582b47f7bf71d14602f986bd6696",
+  "caseHash": "sha256:b144e6072b3f9ad6edc7532ed4a0cec6143aaf70cfffd9545a2e718cd4be164b",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -25,6 +25,66 @@
         {
           "args": "PalmLoom None",
           "function": "reference",
+          "result": "65535"
+        },
+        {
+          "args": "Sony HR Library",
+          "function": "error",
+          "result": "1290"
+        },
+        {
+          "args": "Sony HR Library",
+          "function": "reference",
+          "result": "65535"
+        },
+        {
+          "args": "libr SlHr",
+          "function": "load error",
+          "result": "1290"
+        },
+        {
+          "args": "libr SlHr",
+          "function": "load reference",
+          "result": "65535"
+        },
+        {
+          "args": "Sony Silk Library",
+          "function": "error",
+          "result": "1290"
+        },
+        {
+          "args": "Sony Silk Library",
+          "function": "reference",
+          "result": "65535"
+        },
+        {
+          "args": "libr SeSi",
+          "function": "load error",
+          "result": "1290"
+        },
+        {
+          "args": "libr SeSi",
+          "function": "load reference",
+          "result": "65535"
+        },
+        {
+          "args": "GamePadDriver",
+          "function": "error",
+          "result": "1290"
+        },
+        {
+          "args": "GamePadDriver",
+          "function": "reference",
+          "result": "65535"
+        },
+        {
+          "args": "libr WwWA",
+          "function": "load error",
+          "result": "1290"
+        },
+        {
+          "args": "libr WwWA",
+          "function": "load reference",
           "result": "65535"
         },
         {

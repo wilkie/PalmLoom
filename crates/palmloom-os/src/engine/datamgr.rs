@@ -141,6 +141,14 @@ pub(super) struct DataManager {
 }
 
 impl Engine {
+    /// Whether a database in RAM is of that type and creator.
+    pub(super) fn ram_database_of(&self, kind: u32, creator: u32) -> bool {
+        self.dm
+            .databases
+            .iter()
+            .any(|database| database.kind == kind && database.creator == creator)
+    }
+
     /// The ROM's database a reference opened, if one of them.
     pub(super) fn rom_opened(&self, reference: u32) -> Option<u32> {
         self.dm.rom_open.get(&reference).copied()

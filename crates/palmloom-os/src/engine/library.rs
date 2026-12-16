@@ -30,8 +30,10 @@ impl Engine {
     /// `Err SysLibLoad(UInt32 libType, UInt32 libCreator, UInt16
     /// *refNumP)` of a library of the ROM: its code, `libr` 0, installed,
     /// the reference 4 written and no error; its install entry sets no
-    /// globals [measured: case:htal]. A second library loaded, and one not
-    /// the ROM's, are not measured.
+    /// globals [measured: case:htal]. One there is no database of, the
+    /// error `sysErrLibNotFound` and the reference -1, as Sony's, which
+    /// Lode Runner loads [measured: case:syslib]. A second library
+    /// loaded, and one in RAM, are not measured.
     pub(super) fn sys_lib_load(&mut self) -> Answer {
         let (kind, creator, reference_at) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
         let database = self.rom_databases.iter().find(|database| {
@@ -39,7 +41,12 @@ impl Engine {
             header(60) == Some(kind) && header(64) == Some(creator)
         });
         let Some(database) = database.map(|database| database.id) else {
-            return fault(format!("SysLibLoad of {kind:08x} {creator:08x}, not the ROM's: not measured"));
+            if self.ram_database_of(kind, creator) {
+                return fault(format!("SysLibLoad of {kind:08x} {creator:08x}, in RAM: not measured"));
+            }
+            self.write16(reference_at, 0xFFFF)?;
+            self.cpu.registers.d[0] = 0x050A;
+            return Ok(());
         };
         if !self.libraries.is_empty() {
             return fault("SysLibLoad of a second library: not measured");
