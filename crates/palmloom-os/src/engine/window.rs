@@ -1188,6 +1188,31 @@ impl Engine {
         (0..ROW_BYTES as u32 * SCREEN as u32).map(|index| self.byte(self.screen + index)).collect()
     }
 
+    /// The screen as the LCD controller shows it: each pixel's code, the
+    /// first row first, read from where LSSA says, a line LVPW words long,
+    /// two bits a pixel where LPICF's gray bit is set and one where it is
+    /// not [documented: the MC68328's manual]. Codes, not shades: how the
+    /// gray palette (LGPMR) maps them is not measured. A pan offset (LPOSR)
+    /// is not modelled.
+    pub fn display_codes(&self) -> Result<Vec<u8>, Stop> {
+        let lcd = &self.machine.lcd;
+        let gray = lcd[0x20] & 1 != 0;
+        let line = u32::from(lcd[0x05]) * 2;
+        let start = self.machine.screen_start;
+        let mut codes = Vec::with_capacity(160 * 160);
+        for y in 0..160 {
+            for x in 0..160u32 {
+                let code = if gray {
+                    self.byte(start + y * line + x / 4)? >> (6 - 2 * (x % 4)) & 3
+                } else {
+                    self.byte(start + y * line + x / 8)? >> (7 - x % 8) & 1
+                };
+                codes.push(code);
+            }
+        }
+        Ok(codes)
+    }
+
     /// The records `picture.h` writes of the display, as the host writes
     /// them for a picture asked for later: `drawn` with the CRC-32 of its
     /// bits, how many pixels are black and the box they are in, and, if
@@ -1398,8 +1423,19 @@ impl Engine {
         Ok(())
     }
 
+    /// The screen set so many bits deep, and the LCD controller told:
+    /// LVPW 20 and LLBAR 19 and LPICF's gray bit at two bits, 10 and 9 and
+    /// not at one, LGPMR 0x0073, LSSA where it was [measured: case:lcdgray,
+    /// two bits then one].
     fn set_depth(&mut self, depth: i32) -> Answer {
         self.depth = depth;
+        let lcd = &mut self.machine.lcd;
+        let gray = depth == 2;
+        lcd[0x05] = if gray { 20 } else { 10 };
+        lcd[0x29] = if gray { 19 } else { 9 };
+        lcd[0x20] = lcd[0x20] & !1 | u8::from(gray);
+        lcd[0x32] = 0;
+        lcd[0x33] = 0x73;
         for window in &mut self.windows {
             if !window.offscreen {
                 window.depth = depth;

@@ -1,0 +1,99 @@
+{
+  "case": "timer2",
+  "caseHash": "sha256:e09db7f15a6827f0b937c5e696d7dd068294f558b8512734c506a112358bf243",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "timer 1 control",
+          "function": "register",
+          "result": "3"
+        },
+        {
+          "args": "timer 1 prescaler",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "timer 1 compare",
+          "function": "register",
+          "result": "249"
+        },
+        {
+          "args": "timer 1 capture",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "timer 1 counter",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "timer 1 status",
+          "function": "register",
+          "result": "1"
+        },
+        {
+          "args": "timer 2 control",
+          "function": "register",
+          "result": "51"
+        },
+        {
+          "args": "timer 2 prescaler",
+          "function": "register",
+          "result": "2"
+        },
+        {
+          "args": "timer 2 compare",
+          "function": "register",
+          "result": "55268"
+        },
+        {
+          "args": "timer 2 capture",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "timer 2 counter",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "timer 2 status",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "of 200 reads",
+          "function": "timer 2 counter changes",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

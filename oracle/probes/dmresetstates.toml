@@ -1,0 +1,3 @@
+about = "DmResetRecordStates: records' attributes before and after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

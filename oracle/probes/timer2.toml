@@ -1,0 +1,3 @@
+about = "The DragonBall's timers as a program reads them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

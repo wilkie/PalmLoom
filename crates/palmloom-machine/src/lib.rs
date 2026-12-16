@@ -88,12 +88,44 @@ pub const UTX_DATA: u32 = 0xFF_F907;
 /// read by programs that find the screen's bits themselves.
 pub const LSSA: u32 = 0xFF_FA00;
 
+/// The LCD controller's registers after LSSA, to 0xFFFFFA33: the bytes
+/// the reference's are read as, as Palm OS 3.0 leaves them, by their
+/// offset from LSSA; a byte not listed is not measured [measured:
+/// case:lcdregs, both ROMs: LVPW 10, LXMAX and LYMAX 159, LCWCH 0x0101,
+/// LBLKC 127, LPICF 4, LCKCON 216, LLBAR 9, LOTCR 63, LFRCM 185, LGPMR
+/// 0x1073, the others 0].
+const LCD_BYTES: [(u8, u8); 22] = [
+    (0x05, 10), (0x08, 0), (0x09, 159), (0x0A, 0), (0x0B, 159),
+    (0x18, 0), (0x19, 0), (0x1A, 0), (0x1B, 0), (0x1C, 1), (0x1D, 1),
+    (0x1F, 127), (0x20, 4), (0x21, 0), (0x23, 0), (0x25, 0), (0x27, 216),
+    (0x29, 9), (0x2B, 63), (0x2D, 0), (0x31, 185), (0x32, 0x10),
+];
+
+/// The LCD controller's registers a program may write, each read back as
+/// written: LVPW, LPICF, LCKCON (its top bit turns the display off and
+/// on), LLBAR, LPOSR and LFRCM, and LGPMR's low byte; its high byte,
+/// written, reads 0 after [measured: case:lcdregs].
+const LCD_WRITTEN: [u8; 7] = [0x05, 0x20, 0x27, 0x29, 0x2D, 0x31, 0x33];
+
+/// The two timers' registers, the MC68328's manual's order: each timer's
+/// control, prescaler, compare, capture, counter and status, timer 1's at
+/// 0xFFFFF600 and timer 2's at 0xFFFFF60C.
+pub const TIMERS: u32 = 0xFF_F600;
+
+/// The timers' registers as a program reads them on the reference, which
+/// does not count its timers' counters between their expiries: Palm OS
+/// 3.0's tick on timer 1 (its control 3, its compare 249), timer 2 set
+/// running (control 0x33, prescaler 2, compare 55,268), and both counters
+/// 0 however long the program waits [measured: case:timer2, both ROMs].
+const TIMER_WORDS: [u16; 12] = [3, 0, 249, 0, 0, 1, 0x33, 2, 55_268, 0, 0, 0];
+
 /// Where the engine's own few words of code are, as the ROM's are on the
 /// bus: what the processor is sent to when only the engine can answer.
 pub const ENGINE_BASE: u32 = 0xC0_0000;
 
 /// What the processor's bus reaches: RAM, the engine's own words where the
-/// ROM would be, the UART's register written and LSSA read. Anything else
+/// ROM would be, the UART's register written, and LSSA and the timers'
+/// registers read. Anything else
 /// is the host's to answer, and nothing answers it yet, so the run stops
 /// there.
 #[derive(Debug, Clone)]
@@ -105,6 +137,8 @@ pub struct Machine {
     pub sent: Vec<u8>,
     /// Where the screen's bits are, as LSSA says.
     pub screen_start: u32,
+    /// The LCD controller's registers after LSSA, by their offset from it.
+    pub lcd: [u8; 0x34],
 }
 
 impl Machine {
@@ -114,6 +148,14 @@ impl Machine {
             engine,
             sent: Vec::new(),
             screen_start: 0,
+            lcd: {
+                let mut lcd = [0; 0x34];
+                for (offset, value) in LCD_BYTES {
+                    lcd[usize::from(offset)] = value;
+                }
+                lcd[0x33] = 0x73;
+                lcd
+            },
         }
     }
 }
@@ -125,6 +167,15 @@ impl macloom_m68k::Bus for Machine {
         }
         if let Some(offset) = address.checked_sub(LSSA).filter(|&offset| offset < 4) {
             return Ok(self.screen_start.to_be_bytes()[offset as usize]);
+        }
+        if let Some(offset) = address.checked_sub(LSSA).filter(|&offset| offset < 0x34)
+            && (LCD_BYTES.iter().any(|&(at, _)| u32::from(at) == offset) || offset == 0x33)
+        {
+            return Ok(self.lcd[offset as usize]);
+        }
+        if let Some(offset) = address.checked_sub(TIMERS).filter(|&offset| offset < 24) {
+            let word = TIMER_WORDS[offset as usize / 2].to_be_bytes();
+            return Ok(word[offset as usize % 2]);
         }
         let word = address.checked_sub(ENGINE_BASE).and_then(|offset| {
             self.engine
@@ -141,6 +192,24 @@ impl macloom_m68k::Bus for Machine {
         if address == UTX_DATA {
             self.sent.push(value);
             return Ok(());
+        }
+        // LSSA, a long written: where the screen is [measured:
+        // case:lcdregs#LSSA].
+        if let Some(offset) = address.checked_sub(LSSA).filter(|&offset| offset < 4) {
+            let mut bytes = self.screen_start.to_be_bytes();
+            bytes[offset as usize] = value;
+            self.screen_start = u32::from_be_bytes(bytes);
+            return Ok(());
+        }
+        if let Some(offset) = address.checked_sub(LSSA).filter(|&offset| offset < 0x34) {
+            if LCD_WRITTEN.contains(&(offset as u8)) {
+                self.lcd[offset as usize] = value;
+                return Ok(());
+            }
+            if offset == 0x32 {
+                self.lcd[0x32] = 0;
+                return Ok(());
+            }
         }
         self.memory
             .write8(address, value)

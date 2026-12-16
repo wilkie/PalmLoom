@@ -572,6 +572,7 @@ impl Engine {
             0xA04A => self.dm_close_database(),
             0xA04C => self.dm_open_database_info(),
             0xA04E => self.dm_get_last_err(),
+            0xA04D => self.dm_reset_record_states(),
             0xA04F => self.dm_num_records(),
             0xA050 => self.dm_record_info(),
             0xA051 => self.dm_set_record_info(),

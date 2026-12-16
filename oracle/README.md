@@ -503,6 +503,10 @@ In the order that builds an engine:
 | `fontdefine` | FntDefineFont of a font made by the probe: measured by each Font Manager call, drawn, defined again |
 | `memsemaphore` | MemSemaphoreReserve and Release, nested and for reading, and a record written directly while reserved |
 | `lcdaddress` | The display controller's screen start address register, read as a long and as two words |
+| `lcdregs` | The LCD controller's other registers as Palm OS 3.0 leaves them, and those MineSweeper writes written and read back |
+| `lcdgray` | The LCD controller's registers after WinScreenMode sets two bits deep and then one |
+| `timer2` | The DragonBall's two timers' registers, and timer 2's counter read 200 times across a loop, as Galax reads it |
+| `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `snddocmd` | SndDoCmd: tones of each loudness, length and pitch, waited for and not, and sndCmdQuiet; answers and ticks taken |
 | `menuinit` | MenuInit on a form without a menu, the menu handed to MenuHandleEvent, opened, an item chosen, disposed |
 | `ctlshow` | CtlShowControl and CtlHideControl before and after the form is drawn, and CtlSetUsable on a form drawn and not |
@@ -794,6 +798,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `fontdefine` | Defined from 128 and again, 0 answered; widths from the font's own table, the missing glyph's where it has not the character; metrics from its header; text as wide as the table or the glyphs, the less |
 | `memsemaphore` | Nought answered each time; the record keeps what was written directly; no modification counted |
 | `lcdaddress` | LSSA is the display window's bits |
+| `lcdregs` | LVPW 10, LXMAX and LYMAX 159, LCWCH 0x0101, LBLKC 127, LPICF 4, LCKCON 216, LLBAR 9, LOTCR 63, LFRCM 185, LGPMR 0x1073, the rest 0; written, each reads back, but LGPMR's high byte, which reads 0; LSSA written moves the screen |
+| `lcdgray` | Two bits: LVPW 20, LPICF's gray bit, LLBAR 19; one: 10, not, 9; LGPMR 0x0073 after; LSSA does not move |
+| `timer2` | Timer 1 the tick (control 3, compare 249); timer 2 running (control 0x33, prescaler 2, compare 55,268); both counters 0 and never moving on the reference, which does not count them between expiries |
+| `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `snddocmd` | A tone takes its length in ticks rounded up, waited for or not; no pitch, no length or loudness below 2 takes none; nought answered |
 | `menuinit` | The menu loaded, none current, not showing and not made active; the menu key opens a menu given, and its item is chosen |
 | `ctlshow` | Show and hide draw and erase at once, setting usable and visible; CtlSetUsable sets the usable bit alone, and a form drawn passes over a control not usable |

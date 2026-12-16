@@ -1,0 +1,3 @@
+about = "The LCD controller's registers as Palm OS 3.0 leaves them, and written"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

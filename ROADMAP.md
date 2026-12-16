@@ -1138,7 +1138,20 @@ repeats from the first. `trapcost5` adds `FrmDrawForm` (72,468 for a
 form of a title alone, 93,056 a button more: other objects not measured),
 `DmNumRecords` 264, `DmQueryRecord` 2,026, `DmWrite` 5,591 and 16 a byte,
 a record got and released 10,211, and a resource of the system's got and
-released 30,140. The other calls still cost nothing. Only `events` moved: its nil event of no
+released 30,140. The other calls still cost nothing.
+
+Galax reads timer 2's counter, and MineSweeper sets the LCD controller to
+two bits a pixel itself. `timer2` reads the timers' registers: on the
+reference both counters read 0 and never move, which is MAME's (it does
+not count them between expiries), and PalmLoom answers the same.
+`lcdregs` and `lcdgray` read the LCD controller's registers, as Palm OS
+leaves them, as written and as `ScrDisplayMode` sets them, and PalmLoom
+keeps them so. With `DmResetRecordStates` (`dmresetstates`), Galax,
+MineSweeper and Lode Runner's welcome then draw as the reference does.
+MAME shows a two-bit screen as one bit a pixel, twice as wide: Lode
+Runner's "doubled" welcome was that. Programs cannot see it, so PalmLoom
+does not do it; a game's screen is held to the reference's as MAME shows
+it. Only `events` moved: its nil event of no
 timeout took no tick or one as the probe's own time fell, and it now
 starts on a tick's edge.
 

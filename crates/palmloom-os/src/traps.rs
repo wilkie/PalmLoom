@@ -113,6 +113,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA049, "DmOpenDatabase", 8),
     kept_trap(0xA04A, "DmCloseDatabase", 4),
     kept_trap(0xA04C, "DmOpenDatabaseInfo", 24),
+    kept_trap(0xA04D, "DmResetRecordStates", 4),
     kept_trap(0xA04E, "DmGetLastErr", 0),
     kept_trap(0xA04F, "DmNumRecords", 4),
     kept_trap(0xA050, "DmRecordInfo", 18),

@@ -405,6 +405,16 @@ impl Engine {
     // --- records ---------------------------------------------------------
 
     /// `UInt16 DmNumRecords(DmOpenRef dbP)`: deleted records counted.
+    /// `Err DmResetRecordStates(DmOpenRef dbP)`: every record not busy, its
+    /// other attributes as they were, and 0 answered; a record got then
+    /// released as any other [measured: case:dmresetstates, both ROMs].
+    pub(super) fn dm_reset_record_states(&mut self) -> Answer {
+        for record in &mut self.opened(self.arg32(0)?)?.0.records {
+            record.attributes &= !BUSY;
+        }
+        self.dm_error(0)
+    }
+
     pub(super) fn dm_num_records(&mut self) -> Answer {
         let count = self.opened(self.arg32(0)?)?.0.records.len();
         self.cpu.registers.d[0] = count as u32;

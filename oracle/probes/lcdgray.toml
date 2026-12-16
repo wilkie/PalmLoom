@@ -1,0 +1,3 @@
+about = "The LCD controller's registers as ScrDisplayMode sets two bits and one"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

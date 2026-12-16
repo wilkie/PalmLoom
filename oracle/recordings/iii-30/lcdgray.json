@@ -1,0 +1,124 @@
+{
+  "case": "lcdgray",
+  "caseHash": "sha256:1ea138388445d8e71912db4e43bef57af8d47c79f9817473e1bb94660e500f31",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "two",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "two LVPW",
+          "function": "register",
+          "result": "20"
+        },
+        {
+          "args": "two LPICF",
+          "function": "register",
+          "result": "5"
+        },
+        {
+          "args": "two LCKCON",
+          "function": "register",
+          "result": "216"
+        },
+        {
+          "args": "two LLBAR",
+          "function": "register",
+          "result": "19"
+        },
+        {
+          "args": "two LPOSR",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "two LFRCM",
+          "function": "register",
+          "result": "185"
+        },
+        {
+          "args": "two LGPMR",
+          "function": "register",
+          "result": "115"
+        },
+        {
+          "args": "two LSSA moved",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "one",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "one LVPW",
+          "function": "register",
+          "result": "10"
+        },
+        {
+          "args": "one LPICF",
+          "function": "register",
+          "result": "4"
+        },
+        {
+          "args": "one LCKCON",
+          "function": "register",
+          "result": "216"
+        },
+        {
+          "args": "one LLBAR",
+          "function": "register",
+          "result": "9"
+        },
+        {
+          "args": "one LPOSR",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "one LFRCM",
+          "function": "register",
+          "result": "185"
+        },
+        {
+          "args": "one LGPMR",
+          "function": "register",
+          "result": "115"
+        },
+        {
+          "args": "one LSSA moved",
+          "function": "register",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
