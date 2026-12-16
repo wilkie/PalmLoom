@@ -1,9 +1,12 @@
 /*
  * A repeating button held: the pen put down on it and lifted 1,020, 2,460
  * and 300 milliseconds later, and every event that comes of it, each
- * dispatched as a program dispatches it; a repeat's time by the ticks
- * after its ctlEnterEvent was taken, which do not depend on when the pen
- * was found down. The holds lift the pen between two repeats. The
+ * dispatched as a program dispatches it. The first repeat's time is
+ * stamped as the penDownEvent is handled and its ctlEnterEvent made,
+ * partway through, which no reading of the ticks from outside can tell to
+ * better than a tick: it is recorded as 22 where it is 21 to 23 ticks
+ * after that penDownEvent is dispatched. Each later repeat's time is
+ * recorded from the first's. The holds lift the pen between two repeats. The
  * screen after each, by its hash (picture.h). The form is `taps`'s.
  */
 
@@ -60,13 +63,11 @@ static Char *window(Char *p, WinHandle w)
  * not say are left as they were on the system's stack, which differs
  * between the ROMs, and are not recorded. */
 static UInt32 entered;
+static UInt32 first;
 
 static void describe(const EventType *e)
 {
     Char *p = probeNumber(probeResult, e->eType);
-
-    if (e->eType == ctlEnterEvent)
-        entered = TimGetTicks();
 
     p = field(p, e->penDown);
     p = field(p, e->screenX);
@@ -95,7 +96,14 @@ static void describe(const EventType *e)
     case ctlRepeatEvent:
         p = field(p, e->data.ctlRepeat.controlID);
         p = pointer(p, e->data.ctlRepeat.controlID, e->data.ctlRepeat.pControl);
-        p = field(p, (Int32)(e->data.ctlRepeat.time - entered));
+        if (!first) {
+            Int32 after = (Int32)(e->data.ctlRepeat.time - entered);
+
+            first = e->data.ctlRepeat.time;
+            p = field(p, after >= 21 && after <= 23 ? 22 : after);
+        } else {
+            p = field(p, (Int32)(e->data.ctlRepeat.time - first));
+        }
         break;
     case lstEnterEvent:
         p = field(p, e->tapCount);
@@ -155,7 +163,14 @@ static void events(const Char *name)
         } else if (e.eType == frmOpenEvent) {
             FrmDrawForm(FrmGetActiveForm());
         } else {
-            number("dispatched", args, FrmDispatchEvent(&e));
+            Boolean handled;
+
+            if (e.eType == penDownEvent) {
+                entered = TimGetTicks();
+                first = 0;
+            }
+            handled = FrmDispatchEvent(&e);
+            number("dispatched", args, handled);
         }
     }
     number("events", name, n);

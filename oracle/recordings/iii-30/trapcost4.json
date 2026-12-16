@@ -1,0 +1,69 @@
+{
+  "case": "trapcost4",
+  "caseHash": "sha256:f4bb86860e068cc7bd999761a599d76db0827aa70be2b44066f7f3e04e163933",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "EvtGetPen, the pen up, 20,000",
+          "function": "ticks",
+          "result": "5407"
+        },
+        {
+          "args": "EvtAddEventToQueue and EvtGetEvent, 2,000",
+          "function": "ticks",
+          "result": "79"
+        },
+        {
+          "args": "EvtEventAvail, 20,000",
+          "function": "ticks",
+          "result": "49"
+        },
+        {
+          "args": "FrmGetActiveForm, 20,000",
+          "function": "ticks",
+          "result": "41"
+        },
+        {
+          "args": "FrmGetObjectIndex of the second of two, 20,000",
+          "function": "ticks",
+          "result": "450"
+        },
+        {
+          "args": "FrmGetObjectPtr, 20,000",
+          "function": "ticks",
+          "result": "85"
+        },
+        {
+          "args": "KeyCurrentState, 20,000",
+          "function": "ticks",
+          "result": "47"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

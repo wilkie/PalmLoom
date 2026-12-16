@@ -1,0 +1,3 @@
+about = "What games' drawing and memory calls cost in the processor's time"
+configurations = ["iii-30"]
+timeout = 1200

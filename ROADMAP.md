@@ -1119,8 +1119,22 @@ clocks (`engine/cost.rs`): `TimGetTicks` 250, `SysRandom` 669, `StrLen`
 and 7.6 a byte, `MemMove` 539 and 16 a byte, `FntCharsWidth` 497 and 188
 a character, `WinDrawChars` 3,748 and some 5,440 a character (a little
 less the more), `WinEraseRectangle` 5,436 and a row 176 and 1.06 a
-column. A draw of seven characters takes a quarter of a tick. The other
-calls still cost nothing. Only `events` moved: its nil event of no
+column. A draw of seven characters takes a quarter of a tick.
+`trapcost3` adds `WinCopyRectangle` (8,564, a row 118 and 12.4 a byte, a
+shifted copy 322 a row more), `WinFillRectangle` (6,752, a row 486 and
+1.24 a column), `WinDrawLine` (4,612, a pixel 2.6 across, 44 down, 896
+aslant), `WinDrawBitmap` (12,242, a row 265 and 51 a byte), a handle
+locked and unlocked (9,553) and 64 bytes taken and freed (13,670);
+`trapcost4` the event loop's: `EvtGetPen` 44,411, for it reads the
+digitizer, an event queued and taken back 6,423, `FrmGetObjectIndex`
+3,566 and a few of some hundreds. `EvtGetPen` had passed a whole tick
+each time it was asked with the pen down, standing for time that then
+did not pass; it now costs what it does. A repeating button's first
+repeat is timed from when its enter event is made, as the pen going down
+is handled: `tapsrepeat` read it from the enter event's dispatch, and
+the probe's own recording between the two crossed a tick on the device
+in one hold and not another; it now reads it to a tick, and the later
+repeats from the first. The other calls still cost nothing. Only `events` moved: its nil event of no
 timeout took no tick or one as the probe's own time fell, and it now
 starts on a tick's edge.
 

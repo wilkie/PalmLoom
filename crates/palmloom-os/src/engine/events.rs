@@ -61,8 +61,12 @@ pub(super) struct Events {
     /// Where the pen last was, and whether it is down. At launch it is
     /// at (80, 59) and up [measured: case:events#start].
     pen: (i16, i16, bool),
-    /// Ticks since the engine started: they pass only as nil events wait.
+    /// Ticks since the engine started: they pass as the program's clocks
+    /// are spent and as nil events wait.
     pub(super) ticks: u32,
+    /// The ticks when a control's enter event was last made, from which a
+    /// repeating button's first repeat is timed.
+    pub(super) entered: u32,
     /// Seconds the clock has been set on by, from where it starts.
     pub(super) clock: u32,
     /// The point the last nil or key event gave, in the window it was given
@@ -203,6 +207,7 @@ impl Default for Events {
             keys: VecDeque::new(),
             pen: (80, 59, false),
             ticks: 0,
+            entered: 0,
             last: (0, 0),
             active: 0,
             exited: 0,
@@ -1173,18 +1178,21 @@ impl Engine {
         Ok(())
     }
 
-    /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`. Asked while
-    /// the pen is down, a tick passes: a program following the pen itself
-    /// asks until it is lifted, as Memo Pad's list does a row tapped
-    /// [measured: case:memodelete#launch].
+    /// Whether `EvtGetEvent` would give an event of the queue's at once, no
+    /// window's change before it.
+    pub(super) fn event_waiting(&self) -> bool {
+        self.events.changes.is_empty() && !self.events.queue.is_empty()
+    }
+
+    /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`. It takes a
+    /// quarter of a tick (`cost`), so that a program following the pen
+    /// itself, as Memo Pad's list does a row tapped, sees it lifted in
+    /// time [measured: case:memodelete#launch, case:trapcost4].
     pub(super) fn evt_get_pen(&mut self) -> Answer {
         self.read_pen_requests();
         self.pen_dragged();
         let (x, y, _) = self.events.pen;
         let down = self.pen_down_now();
-        if down {
-            self.events.ticks += 1;
-        }
         self.write16(self.arg32(0)?, x as u16)?;
         self.write16(self.arg32(4)?, y as u16)?;
         self.write(self.arg32(8)?, &[u8::from(down)])

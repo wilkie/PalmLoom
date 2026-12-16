@@ -1081,6 +1081,7 @@ impl Engine {
                         && Self::contains(self.rect_at(at + 2)?, point) =>
                 {
                     self.enqueue_made_of(event, CTL_ENTER, true, &data)?;
+                    self.events.entered = self.events.ticks;
                     // A table editing lets its focus go first, its save
                     // routine called [measured: case:tododetails, To Do's
                     // Details tapped while its description is edited].
@@ -1151,8 +1152,12 @@ impl Engine {
     fn control_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         let control = self.read32(event + 10)?;
         let style = self.byte(control + CONTROL_STYLE)?;
-        // A repeating button: a repeat queued at once, timed ahead
-        // [measured: case:tapsrepeat#repeat].
+        // A repeating button: a repeat queued at once, timed ahead of when
+        // its enter event was made, on the pen going down, not of now: the
+        // program's time between the two does not count [measured:
+        // case:tapsrepeat#repeat, its first repeat 21 ticks after the enter
+        // event is dispatched where the probe's own recording crossed a
+        // tick, and 22 where it did not].
         if style == REPEATING_BUTTON {
             self.read_pen_requests();
             if !self.pen_down_now() {
@@ -1160,7 +1165,7 @@ impl Engine {
             }
             let mut data = self.read16(control)?.to_be_bytes().to_vec();
             data.extend_from_slice(&control.to_be_bytes());
-            data.extend_from_slice(&(self.events.ticks + REPEAT_FIRST).to_be_bytes());
+            data.extend_from_slice(&(self.events.entered + REPEAT_FIRST).to_be_bytes());
             self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
             return Ok(true);
         }
