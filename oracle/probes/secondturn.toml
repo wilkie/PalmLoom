@@ -1,0 +1,3 @@
+about = "The ticks at which TimGetSeconds turns, three times"
+configurations = ["iii-30", "iii-30-debug", "iii-30-install"]
+timeout = 300

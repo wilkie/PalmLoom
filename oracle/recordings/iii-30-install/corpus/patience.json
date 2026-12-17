@@ -1,6 +1,6 @@
 {
   "case": "corpus/patience",
-  "caseHash": "sha256:926c860778bd83ad18bb52beea4febb2918ddebf081340b9c1d8d9908c4979ad",
+  "caseHash": "sha256:2902d9d654fe5890fa0ea7c82d6989f70fb9357ba8a59f63dcfbf94f7c63979e",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -16,6 +16,11 @@
           "args": "first",
           "function": "drawn",
           "result": "3D5A2791 4924 0 0 159 159"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "629A89A6 4854 1 0 159 158"
         }
       ]
     }
@@ -45,6 +50,17 @@
     {
       "at": 10,
       "picture": "first"
+    },
+    {
+      "at": 11,
+      "tap": [
+        23,
+        147
+      ]
+    },
+    {
+      "at": 14,
+      "picture": "after"
     }
   ]
 }

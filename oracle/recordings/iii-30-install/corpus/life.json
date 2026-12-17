@@ -1,6 +1,6 @@
 {
   "case": "corpus/life",
-  "caseHash": "sha256:7259c213341c8ad499d53ba22493f2dfb9aec31afdf53f12cb68d6205a0ca2c9",
+  "caseHash": "sha256:7456054521cbdc0c82dc34dad2b2b0b33ad0d757c55251f0bdacb19661f46555",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -14,6 +14,11 @@
         },
         {
           "args": "first",
+          "function": "drawn",
+          "result": "1D5F3493 1081 0 0 159 159"
+        },
+        {
+          "args": "after",
           "function": "drawn",
           "result": "1D5F3493 1081 0 0 159 159"
         }
@@ -45,6 +50,38 @@
     {
       "at": 10,
       "picture": "first"
+    },
+    {
+      "at": 11,
+      "tap": [
+        70,
+        70
+      ]
+    },
+    {
+      "at": 11.6,
+      "tap": [
+        75,
+        70
+      ]
+    },
+    {
+      "at": 12.2,
+      "tap": [
+        80,
+        70
+      ]
+    },
+    {
+      "at": 13,
+      "tap": [
+        82,
+        154
+      ]
+    },
+    {
+      "at": 15,
+      "picture": "after"
     }
   ]
 }

@@ -569,6 +569,7 @@ In the order that builds an engine:
 | `trapcost12` | As trapcost, of WinCopyRectangle of 17 by 16 from a window off the screen to the display, at shifts of 0, 1, 3, 5 and 7 within the byte and the other way |
 | `trapcost13` | As trapcost, of WinCopyRectangle 16 rows high from off the screen to the display at widths 8 to 40, aligned, not shifted with parts of bytes, and shifted each way |
 | `trapcost14` | As trapcost, of WinCopyRectangle of 16 by 16 from windows 16, 32 and 64 across, from rows 0 and 48, to the display's rows 0 and 40 |
+| `secondturn` | The ticks at which TimGetSeconds turns, three times |
 | `randomcreate` | SysRandom first thing and after DmCreateDatabase, a database deleted and made again and a second made; and the ticks 30 made and deleted take, in turn and in a run |
 | `graylines` | WinDrawGrayLine's black pixels along columns at even and odd x and rows at even and odd y, drawn from either end |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
@@ -878,6 +879,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost12` | A copy's shift within the byte costs nearly the same whatever it is; an unshifted copy with a part of a byte at its edges 51 a row more |
 | `trapcost13` | A copy's cost follows the 16-bit words its destination spans: one, two and three 64, 68 and 70 to 71 ticks a thousand not shifted, about 81, 93 to 95 and 102 to 103 shifted, shifted left a tick more than right |
 | `trapcost14` | The source window's width does not count; a copy to or from a row other than 0 takes about 330 clocks more |
+| `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |
 | `randomcreate` | Each DmCreateDatabase draws one of SysRandom's numbers, as a call of 0 would; DmDeleteDatabase none. Thirty made and deleted in turn take 62 ticks, thirty made in a run 41 |
 | `graylines` | A gray row's black on even columns, whatever its row and its ends; a gray column's where x and y add to an even number, whatever its ends (Daleks' column at x 159 is black on odd rows) |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |

@@ -395,3 +395,10 @@ case = "trapcost13"
 where = { function = "ticks", args = "40 across, from 3 to 0" }
 kind = "gap"
 reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "corpus/jstones"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "after" }
+kind = "gap"
+reason = "JStones seeds SysRandom from the clock as the reference does, and draws the same numbers, but fills a table of six on its stack with numbers 0 to 5 each unlike those already in it, comparing against words of the table it never set (its code: the first table set to -1, the second not). They hold what earlier calls left on the stack, which the reference's OS and PalmLoom leave differently, so after the ninth number it draws more on the reference than in PalmLoom, and lays the board out otherwise."

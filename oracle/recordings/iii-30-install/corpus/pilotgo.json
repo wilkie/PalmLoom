@@ -1,6 +1,6 @@
 {
   "case": "corpus/pilotgo",
-  "caseHash": "sha256:4b1e0fb8fb1f525d23c7be7f2a32d02e861b50880a915611b29f1073be40dd19",
+  "caseHash": "sha256:27f8596dcc0c4fad054f8d6e69ef49e20e1378f3d4dbcefce758bcbe78f2351d",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -16,6 +16,11 @@
           "args": "first",
           "function": "drawn",
           "result": "2FA534A4 5185 8 8 152 152"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "81C0C8B4 6081 0 8 159 159"
         }
       ]
     }
@@ -45,6 +50,17 @@
     {
       "at": 10,
       "picture": "first"
+    },
+    {
+      "at": 11,
+      "tap": [
+        80,
+        80
+      ]
+    },
+    {
+      "at": 15,
+      "picture": "after"
     }
   ]
 }

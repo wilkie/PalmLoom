@@ -1250,6 +1250,17 @@ copies before, and these probes' disagreements are gaps; a copy's cost
 to the clock is the kind of question a cycle-exact processor answers
 (`MACHINERY_PALM_SPEC.md`) better than fitting does.
 
+Six of the games now go a step past their first screen: a tap on a
+dialog's button, a stone, a move, cells and Step, and a picture after.
+Pikoban, Pilot Go, Reversi, Pocket Life and Patience agree. Patience
+seeds its deal from the ticks its dialog closes at, which showed that
+the device takes a tap's first point 9.27 ticks after the host presses
+and its lifting 5 or 6 after the host lifts (traced in four games);
+JStones from the clock, which showed the clock turns 27 ticks before
+the hundreds (`secondturn`). JStones then compares its numbers with a
+table it never set, on its stack, and lays its board out otherwise: a
+gap, like iRogue's.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

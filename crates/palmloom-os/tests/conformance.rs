@@ -101,7 +101,13 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
             let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
             let x = point[0].as_i64().ok_or("a tap with no x")? as i16;
             let y = point[1].as_i64().ok_or("a tap with no y")? as i16;
-            engine.play(Step::Tap { x, y, at: tick, held });
+            // The host's pen is down at the step's time and up its hold
+            // after; the device takes its first point 9.27 ticks later
+            // (0.0927 s, traced in four programs' taps eleven seconds after
+            // their launch) and its lifting 5 or 6 ticks after the host
+            // lifts it (Patience's dialog, a tap held 0.3 s, ends 35.65
+            // ticks after the step's time: traced).
+            engine.play(Step::Tap { x, y, at: tick + 9, held: held.saturating_sub(4) });
         } else {
             return Err(format!("a step of the timeline the engine does not play: {step}"));
         }

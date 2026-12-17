@@ -361,7 +361,7 @@ impl Engine {
     /// seconds on from what was set, which no probe records.
     pub(super) fn tim_set_seconds(&mut self) -> Answer {
         let seconds = self.arg32(0)?;
-        let now = CLOCK_START.wrapping_add(self.events.ticks / 100);
+        let now = CLOCK_START.wrapping_add(seconds_of(self.events.ticks));
         self.events.clock = seconds.wrapping_sub(now);
         Ok(())
     }
@@ -370,8 +370,15 @@ impl Engine {
     pub(super) fn seconds_now(&self) -> u32 {
         CLOCK_START
             .wrapping_add(self.events.clock)
-            .wrapping_add(self.events.ticks / 100)
+            .wrapping_add(seconds_of(self.events.ticks))
     }
+}
+
+/// The seconds the ticks have counted, as the release ROM's clock turns:
+/// at ticks 973, 1073 and 1173, 27 a hundred before the hundreds (the
+/// debug ROM's at 1072, 1172 and 1272) [measured: case:secondturn].
+fn seconds_of(ticks: u32) -> u32 {
+    (ticks + 27) / 100
 }
 
 const MONTHS: [&str; 12] = [

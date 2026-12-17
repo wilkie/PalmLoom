@@ -1,4 +1,4 @@
-about = "Pocket Life: its first screen, ten seconds after it is launched"
+about = "Pocket Life: its first screen, ten seconds after it is launched; three cells and Step, then the board"
 program = "game-life"
 with = []
 configurations = ["iii-30-install"]
@@ -7,3 +7,23 @@ timeout = 300
 [[timeline]]
 at = 10
 picture = "first"
+
+[[timeline]]
+at = 11
+tap = [70, 70]
+
+[[timeline]]
+at = 11.6
+tap = [75, 70]
+
+[[timeline]]
+at = 12.2
+tap = [80, 70]
+
+[[timeline]]
+at = 13
+tap = [82, 154]
+
+[[timeline]]
+at = 15
+picture = "after"
