@@ -1215,6 +1215,21 @@ the same arguments and the same seed, and deals the same cards, but
 another player deals: from no call either side traces, likely memory it
 never sets.
 
+Invaders and Tank! were lined up the same way. `EvtGetEvent`'s timeout
+ends on a tick's edge, counted from the tick it reads some 13,700 clocks
+into the call, so a call in a tick's last twelfth waits a tick more; and
+the program goes on 5,800 clocks past the edge (Invaders' 321 waits,
+traced): PalmLoom had ended each wait the timeout's ticks after the
+call. `trapcost9` found that `WinCopyRectangle` pays only for what lies
+within its source window, Tank! copying 176 square from windows of 16,
+and charges `FtrGet`, `PrefGetPreference`, `PrefSetAppPreferencesV10`
+and opening a database; `trapcost10` that a bitmap at column 0 costs
+half what it does elsewhere, and `DmReleaseResource` nothing. Invaders'
+calls now each take the reference's time, but its launch starts it 0.12
+of a tick late: the OS's launch before `SysAppStartup` differs from
+program to program in a way neither its size, its resources nor its code
+explain, and that much puts its first wait the other side of a tick.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

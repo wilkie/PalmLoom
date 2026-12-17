@@ -1,0 +1,3 @@
+about = "WinDrawBitmap to the display and off the screen, and DmGetResource and DmReleaseResource of its own, timed"
+configurations = ["iii-30"]
+timeout = 300

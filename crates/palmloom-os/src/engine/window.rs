@@ -1028,6 +1028,47 @@ impl Engine {
         Ok(())
     }
 
+    /// What `WinCopyRectangle` copies, for what it costs: the rectangle
+    /// within the source's clip and, where it lands, the destination's:
+    /// its width, height, the column it lands at, the column it is taken
+    /// from, and whether the source is off the screen. None where nothing
+    /// is copied.
+    pub(super) fn copied(&self) -> Result<Option<Copied>, Stop> {
+        let (from, to) = (self.window(self.arg32(0)?)?, self.window(self.arg32(4)?)?);
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(8)?)?;
+        let (at_x, at_y) = (self.coord(12)?, self.coord(14)?);
+        let (kept_left, kept_top) = (left.max(from.clip.left), top.max(from.clip.top));
+        let kept_right = (left + width).min(from.clip.right);
+        let kept_bottom = (top + height).min(from.clip.bottom);
+        let (lands_x, lands_y) = (at_x + kept_left - left, at_y + kept_top - top);
+        let (into_left, into_top) = (lands_x.max(to.clip.left), lands_y.max(to.clip.top));
+        let into_right = (lands_x + kept_right - kept_left).min(to.clip.right);
+        let into_bottom = (lands_y + kept_bottom - kept_top).min(to.clip.bottom);
+        if into_right <= into_left || into_bottom <= into_top {
+            return Ok(None);
+        }
+        Ok(Some(Copied {
+            width: into_right - into_left,
+            height: into_bottom - into_top,
+            to: into_left,
+            from: kept_left + into_left - lands_x,
+            offscreen: from.offscreen,
+        }))
+    }
+
+    /// Whether the draw window is off the screen, for what drawing costs.
+    pub(super) fn drawing_offscreen(&self) -> Result<bool, Stop> {
+        Ok(self.window(0)?.offscreen)
+    }
+
+    /// Whether `WinCopyRectangle`'s rectangle reaches past what it copies.
+    pub(super) fn copy_clipped(&self) -> Result<bool, Stop> {
+        let (_, _, width, height) = self.plain_rectangle(self.arg32(8)?)?;
+        Ok(self
+            .copied()?
+            .is_none_or(|copied| copied.width != width || copied.height != height))
+    }
+
     /// `void WinCopyRectangle(WinHandle srcWin, WinHandle dstWin, const
     /// RectangleType *srcRect, Coord destX, Coord destY, WinDrawOperation
     /// mode)`: a nil window is the draw window [measured: case:copy#copies].
@@ -1447,4 +1488,15 @@ impl Engine {
         }
         self.write(self.screen, &vec![0; (ROW_BYTES * 2 * SCREEN) as usize])
     }
+}
+
+/// What `WinCopyRectangle` copies: its width and height, the column it
+/// lands at, the column it is taken from, and whether its source is off the
+/// screen.
+pub(super) struct Copied {
+    pub(super) width: i32,
+    pub(super) height: i32,
+    pub(super) to: i32,
+    pub(super) from: i32,
+    pub(super) offscreen: bool,
 }

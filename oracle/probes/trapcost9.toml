@@ -1,0 +1,3 @@
+about = "FtrGet, PrefGetPreference, PrefSetAppPreferencesV10, DmOpenDatabaseByTypeCreator and WinCopyRectangle of a rectangle larger than its window, timed"
+configurations = ["iii-30"]
+timeout = 300

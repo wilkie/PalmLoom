@@ -112,13 +112,6 @@ kind = "gap"
 reason = "Bridge deals the same cards on PalmLoom, seeded with the same tick, and makes the same calls with the same arguments as on the reference; but another player deals, West where the reference's is North, and so the auction differs. The dealer comes from no call either side traces: likely a value Bridge never sets, as iRogue's font, left in memory that differs."
 
 [[gap]]
-case = "corpus/invaders"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "Invaders is animating ten seconds in, and its invaders are where its own time puts them: PalmLoom's start-up and frames take other ticks while most system calls are not charged their clocks."
-
-[[gap]]
 case = "corpus/tank"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
@@ -137,3 +130,16 @@ case = "trapcost7"
 where = { function = "ticks", args = "WinCreateOffscreenWindow 64 square, 50 in a run" }
 kind = "gap"
 reason = "Fifty off-screen windows of 64 square made in a run take 14 ticks on the reference, where a hundred of 16 square take 32 and one made and deleted in turn costs the same at 16 and at 160 square. No cost of a part and a part for each window made before fits both runs; PalmLoom's, fitted to the hundred, takes 11. What a larger window costs once many are made is not found."
+
+[[gap]]
+case = "corpus/invaders"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Invaders makes the reference's calls, each now taking the reference's time to within a few hundredths of a tick, but PalmLoom starts it 0.12 of a tick later: the OS's launch before SysAppStartup takes 8.33 ticks for Invaders on the reference, 8.45 for FreeCell, 8.69 for Bridge and 8.39 to 8.40 for the probes, following neither the program's size, its resources nor its code's (traced), and PalmLoom takes the probes'. Its first two-tick wait then falls the other side of the tick EvtGetEvent reads, and the frames after it a tick apart from the reference's."
+
+[[gap]]
+case = "trapcost9"
+where = { function = "ticks", args = "176 square of 16, at 150 150, 1,000" }
+kind = "gap"
+reason = "A copy cut by the display's edge as well as its window's, shifted within the byte, takes 72 ticks for a thousand on the reference; the copy's cost, fitted to the other six copies of trapcost9 and trapcost3's four, gives 73. What a copy cut at the destination costs past what lands is not found."

@@ -713,7 +713,7 @@ impl Engine {
             && let Some((_, _, until)) = self.events.touch
             && self.events.ticks < until
         {
-            self.events.ticks = until;
+            self.woken_at(until);
             return self.evt_get_event();
         }
         // Waiting for ever, the screen is as it will be until the pen: the
@@ -764,8 +764,15 @@ impl Engine {
     /// asked for comes or an alarm goes off; whether an event is to be
     /// had now.
     fn wait_timed(&mut self, timeout: u32) -> Result<bool, super::Stop> {
+        // The time is out `timeout` ticks after the tick it reads, some
+        // 13,700 clocks into the call: one called in a tick's last twelfth
+        // reads the next (Invaders' waits of two ticks, 321 of them: called
+        // 0.9065 of a tick in, they end on the second edge after, 0.9275
+        // in, the third; traced).
+        let read = self.events.ticks
+            + u32::from(self.cpu.cycles - self.cycles_counted + 13_700 >= 164_700);
         // An alarm due before the time is out goes off then.
-        let mut until = self.events.ticks.wrapping_add(timeout);
+        let mut until = read.wrapping_add(timeout);
         until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));
         // The pen lifted before the time is out comes then.
         if let Some((_, _, lifted)) = self.events.touch
@@ -785,8 +792,20 @@ impl Engine {
             self.tap_now();
             return Ok(true);
         }
-        self.events.ticks = until;
+        self.woken_at(until);
         self.alarms_due()
+    }
+
+    /// The processor woken by the tick `tick`: what was spent into the
+    /// tick it slept in gone with the waiting, and the program going on
+    /// 5,800 clocks past the tick's edge (Invaders' two-tick waits end 2.1
+    /// to 2.8 ticks after they begin, its next call 0.028 to 0.038 of a
+    /// tick past the edge, 321 of them: traced).
+    pub(super) fn woken_at(&mut self, tick: u32) {
+        if tick != self.events.ticks {
+            self.events.ticks = tick;
+            self.cycles_counted = self.cpu.cycles.saturating_sub(5_800);
+        }
     }
 
     /// `UInt16 SysUIBusy(Boolean set, Boolean value)`: the flag, clear

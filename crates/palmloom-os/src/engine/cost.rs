@@ -105,6 +105,19 @@ impl Engine {
             // 2,000 in 2,994 ticks from a probe of 4 resources, and a
             // search through the program's own, as `DmGetResource`'s.
             0xA22E => 246_475.0 + self.own_search(4),
+            // FtrGet of the system's version (1,000 in 128 ticks),
+            // PrefGetPreference of the time format (100 in 129),
+            // PrefSetAppPreferencesV10 of 8 bytes (50 in 70), and
+            // DmOpenDatabaseByTypeCreator with DmCloseDatabase of one of
+            // the program's own (100 in 114): as Tank! calls them,
+            // case:trapcost9. The pair
+            // split as Tank!'s open took 0.93 ticks (traced); other
+            // features, preferences and databases not measured.
+            0xA27B => 21_000.0,
+            0xA2D1 => 213_200.0,
+            0xA22F => 232_200.0,
+            0xA075 => 153_300.0,
+            0xA04A => 35_300.0,
             // EvtGetPen reads the digitizer: 44,411 with the pen up, and as
             // much taken with it down, not measured.
             0xA11E => 44_411.0,
@@ -125,25 +138,26 @@ impl Engine {
             0xA05B => 2_026.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
             0xA076 => 5_591.0 + 16.01 * f64::from(self.arg32(12)?),
-            // DmGetRecord with DmReleaseRecord 10,211, and DmGetResource of
-            // the system's with DmReleaseResource 30,140, from a probe of 6
-            // resources: halved, how each pair is split not measured. A
-            // resource the program's own database does not hold is looked
-            // for through all of it first, 390 a resource it holds (traced:
-            // the searches of a program of 81 resources and one of 4). One
-            // it holds is charged as the system's, what it costs not
-            // measured.
+            // DmGetRecord with DmReleaseRecord 10,211: halved, how the pair
+            // is split not measured. DmGetResource of the program's own
+            // `code` 1 8,650 and DmReleaseResource next to nothing, 200 in
+            // no tick (case:trapcost10); of the system's with
+            // DmReleaseResource 30,140 from a probe of 6 resources
+            // (case:trapcost5): a resource the program's own database does
+            // not hold is looked for through all of it first, 390 a
+            // resource it holds (traced: the searches of a program of 81
+            // resources and one of 4).
             0xA05C | 0xA05E => 5_106.0,
             0xA05F => {
                 let kind = self.arg32(0)?.to_be_bytes();
                 let id = self.arg16(4)?;
                 if self.resource(kind, id).is_some() {
-                    15_070.0
+                    8_650.0
                 } else {
-                    15_070.0 + self.own_search(6)
+                    29_840.0 + self.own_search(6)
                 }
             }
-            0xA061 => 15_070.0,
+            0xA061 => 300.0,
             // DmCreateDatabase and DmDeleteDatabase: a part, and a part for
             // each database the program has made and not deleted, fitted
             // to 30 made and deleted in turn (62 ticks), 30 made in a run
@@ -164,21 +178,34 @@ impl Engine {
         Ok(6_752.0 + height * (485.9 + 1.236 * width))
     }
 
-    /// `WinCopyRectangle` of the display to itself: 8,564, and a row 117.6
-    /// and 12.43 a byte it spans (32 by 32, 32 by 64 and 128 by 32, to a
-    /// place a byte's whole width off). A copy shifted within the byte
-    /// costs 321.7 more a row: measured only at a pixel off and 32 wide.
+    /// `WinCopyRectangle`: what lies within the source's clip and lands
+    /// within the destination's, as the device copies no more: 176 square
+    /// from a window of 16 costs as 16 square does (case:trapcost9). Of the
+    /// display to itself 8,520, and a row 117.5 (32 by 32, 32 by 64 and 128
+    /// by 32, case:trapcost3); from a window off the screen 7,490 and a row
+    /// 140 (16 and 32 square, case:trapcost9), and 20 more where the
+    /// rectangle reaches past what is copied; and a row 12.44 a byte its
+    /// destination spans; shifted within the byte, a row 254 from the
+    /// display and 258 from off it, and 1.75 a pixel across (10, 16 and 32
+    /// across): constants found together, within every run's tick.
     fn copy_cost(&self) -> Result<f64, super::Stop> {
-        let rectangle = self.arg32(8)?;
-        let (width, height) = self.extent(rectangle)?;
-        let from = self.read16(rectangle)? as i16;
-        let to = self.arg16(12)? as i16;
-        let shift = if (i32::from(from) - i32::from(to)).rem_euclid(8) == 0 {
+        let Some(super::window::Copied { width, height, to, from, offscreen }) = self.copied()? else {
+            return Ok(8_520.0);
+        };
+        let bytes = f64::from((to + width - 1).div_euclid(8) - to.div_euclid(8) + 1);
+        let (part, row, shifted) = if offscreen {
+            (7_640.0, 132.0, 258.0)
+        } else {
+            (8_520.0, 117.5, 254.0)
+        };
+        let shift = if (from - to).rem_euclid(8) == 0 {
             0.0
         } else {
-            321.7
+            shifted + 1.75 * f64::from(width)
         };
-        Ok(8_564.0 + height * (117.6 + shift + 12.43 * (width / 8.0).ceil()))
+        // A rectangle reaching past what is copied, 20 more.
+        let clipped = if self.copy_clipped()? { 4.0 * f64::from(height) } else { 0.0 };
+        Ok(part + clipped + f64::from(height) * (row + shift + 12.44 * bytes))
     }
 
     /// `WinDrawLine`: 4,612 for a dot, and a pixel more 2.63 across, 44.46
@@ -215,7 +242,22 @@ impl Engine {
             return Ok(11_970.0 + height * (968.0 + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
         }
         let row_bytes = f64::from(row_bytes);
-        Ok(12_300.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes)
+        let offscreen = self.drawing_offscreen()?;
+        // At a column a multiple of 16, about half: 64 by 32 at column 0,
+        // 17,705 to the display and 17,376 off the screen; elsewhere off
+        // the screen 118.4 a row less (at column 3; case:trapcost10, one
+        // size, and only column 0 measured of the multiples).
+        if self.arg16(4)? % 16 == 0 {
+            let part = if offscreen { 11_800.0 } else { 12_130.0 };
+            return Ok(part + height * 21.1 * row_bytes);
+        }
+        let mut less = if offscreen { 118.4 * height } else { 0.0 };
+        // At column 3, 330 less than at 8, to either (only those two of
+        // the columns not a multiple of 16 measured).
+        if self.arg16(4)? % 8 != 0 {
+            less += 330.0;
+        }
+        Ok(12_300.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
     }
 
     /// `FrmDrawForm`: 72,468 for a form of a title alone, and 93,056 a

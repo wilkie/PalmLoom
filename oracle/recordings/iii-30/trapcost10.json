@@ -1,0 +1,69 @@
+{
+  "case": "trapcost10",
+  "caseHash": "sha256:a7d51161876c197c6f6818f64b95a6aad039030cceaef3fdc0b1e3d5800ffc01",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "to the display at 0 0, 1,000",
+          "function": "ticks",
+          "result": "107"
+        },
+        {
+          "args": "to the display at 8 8, 1,000",
+          "function": "ticks",
+          "result": "204"
+        },
+        {
+          "args": "to the display at 3 8, 1,000",
+          "function": "ticks",
+          "result": "202"
+        },
+        {
+          "args": "off the screen at 0 0, 1,000",
+          "function": "ticks",
+          "result": "105"
+        },
+        {
+          "args": "off the screen at 3 0, 1,000",
+          "function": "ticks",
+          "result": "179"
+        },
+        {
+          "args": "DmGetResource of its own code 1, 200",
+          "function": "ticks",
+          "result": "10"
+        },
+        {
+          "args": "DmReleaseResource of it, 200",
+          "function": "ticks",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
