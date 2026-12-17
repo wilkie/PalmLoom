@@ -1,6 +1,6 @@
 {
   "case": "corpus/sfcave",
-  "caseHash": "sha256:0ca8fd0829dd1ba00c4d71d7f76041888e7fcc3edd30f1c96b14f5bdb58226df",
+  "caseHash": "sha256:67c44ee9c57ba5c70bdd00a215e8576840ce7fe893849eb88aaf0f2bbb50d798",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -14,6 +14,11 @@
         },
         {
           "args": "first",
+          "function": "drawn",
+          "result": "5C1FDB92 4480 0 0 159 159"
+        },
+        {
+          "args": "after",
           "function": "drawn",
           "result": "5C1FDB92 4480 0 0 159 159"
         }
@@ -45,6 +50,17 @@
     {
       "at": 10,
       "picture": "first"
+    },
+    {
+      "at": 11,
+      "tap": [
+        80,
+        100
+      ]
+    },
+    {
+      "at": 13,
+      "picture": "after"
     }
   ]
 }

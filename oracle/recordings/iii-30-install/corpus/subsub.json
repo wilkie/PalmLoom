@@ -1,6 +1,6 @@
 {
   "case": "corpus/subsub",
-  "caseHash": "sha256:9e567bb95751a9cf5c1e541d65a506abb9c13353290816e464db897a5299acb8",
+  "caseHash": "sha256:ae25f1487ed40e0d3cd6870b86e24825cc4e3aeca2558f5ec887d7b916414518",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -16,6 +16,11 @@
           "args": "first",
           "function": "drawn",
           "result": "5E4AAE6E 3042 0 0 159 157"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "854FBCA1 3162 0 0 159 157"
         }
       ]
     }
@@ -45,6 +50,17 @@
     {
       "at": 10,
       "picture": "first"
+    },
+    {
+      "at": 11,
+      "tap": [
+        105,
+        151
+      ]
+    },
+    {
+      "at": 14,
+      "picture": "after"
     }
   ]
 }

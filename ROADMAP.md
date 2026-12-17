@@ -1261,6 +1261,19 @@ the hundreds (`secondturn`). JStones then compares its numbers with a
 table it never set, on its stack, and lays its board out otherwise: a
 gap, like iRogue's.
 
+Seven more games tap: Daleks, Free Cell, SubSub and SFCave agree after.
+PAC spins in a loop of nil events, which showed what those calls cost
+(`trapcost15`), that a nil SysHandleEvent costs five times as much from
+tick 1,583 until the pen first goes down (traced in PAC, and a scout),
+and what small bitmaps cost (`trapcost16`); its loop keeps the device's
+pace to within a tick and a half over eleven seconds, but its game is
+pictured some ticks apart, a gap. A wait that the pen's lifting ends now
+gives the pen-up, not a nil event, and a tap whose time has come is down
+for a program that reads the pen itself, as Galax does with
+PenGetRawPen (`penraw`). Galax then takes an interrupt vector and reads
+the DragonBall's registers itself, and MineSweeper's top-right counter
+differs by a few pixels with every call alike: gaps.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

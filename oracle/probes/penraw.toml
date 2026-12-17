@@ -1,0 +1,3 @@
+about = "PenGetRawPen with the pen up and held at two points, and PenRawToScreen of what it gives"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

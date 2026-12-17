@@ -1,4 +1,4 @@
-about = "FreeCell 1.0: its first screen, ten seconds after it is launched"
+about = "FreeCell 1.0: its first screen, ten seconds after it is launched; a card and a free cell, then the deal"
 program = "game-freecell"
 with = []
 configurations = ["iii-30-install"]
@@ -7,3 +7,15 @@ timeout = 300
 [[timeline]]
 at = 10
 picture = "first"
+
+[[timeline]]
+at = 11
+tap = [8, 113]
+
+[[timeline]]
+at = 12
+tap = [10, 10]
+
+[[timeline]]
+at = 15
+picture = "after"

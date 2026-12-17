@@ -941,6 +941,9 @@ impl Engine {
             } => {
                 self.cpu.registers.pc = resume;
                 let handled = self.cpu.registers.d[0] & 0xFF != 0;
+                if !handled && self.read16(event)? == 0 {
+                    self.cpu.cycles += super::cost::NIL_HANDLED as u64;
+                }
                 let handled = handled || self.handle_event(form, event)?;
                 self.cpu.registers.d[0] = u32::from(handled);
                 Ok(())

@@ -1,6 +1,6 @@
 {
   "case": "corpus/freecell",
-  "caseHash": "sha256:d3b0a638dbe8866d4350178efe07838f508b78b725fc872361aba043f79ecf4f",
+  "caseHash": "sha256:e76d86c07f65fb1f9cff96087d9d0cfb936488a0c6775f9dc6a7e04e9bd6d77a",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -16,6 +16,11 @@
           "args": "first",
           "function": "drawn",
           "result": "F877E399 5084 0 0 159 153"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "2AA8C14B 5059 0 0 159 118"
         }
       ]
     }
@@ -45,6 +50,24 @@
     {
       "at": 10,
       "picture": "first"
+    },
+    {
+      "at": 11,
+      "tap": [
+        8,
+        113
+      ]
+    },
+    {
+      "at": 12,
+      "tap": [
+        10,
+        10
+      ]
+    },
+    {
+      "at": 15,
+      "picture": "after"
     }
   ]
 }

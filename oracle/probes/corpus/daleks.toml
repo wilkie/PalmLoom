@@ -1,4 +1,4 @@
-about = "Daleks: its first screen, ten seconds after it is launched"
+about = "Daleks: its first screen, ten seconds after it is launched; the move left, then the board"
 program = "game-daleks"
 with = []
 configurations = ["iii-30-install"]
@@ -7,3 +7,11 @@ timeout = 300
 [[timeline]]
 at = 10
 picture = "first"
+
+[[timeline]]
+at = 11
+tap = [96, 145]
+
+[[timeline]]
+at = 14
+picture = "after"

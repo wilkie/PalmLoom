@@ -1,4 +1,4 @@
-about = "SFCave: its first screen, ten seconds after it is launched"
+about = "SFCave: its first screen, ten seconds after it is launched; a tap on the screen, then the cave"
 program = "game-sfcave"
 with = []
 configurations = ["iii-30-install"]
@@ -7,3 +7,11 @@ timeout = 300
 [[timeline]]
 at = 10
 picture = "first"
+
+[[timeline]]
+at = 11
+tap = [80, 100]
+
+[[timeline]]
+at = 13
+picture = "after"

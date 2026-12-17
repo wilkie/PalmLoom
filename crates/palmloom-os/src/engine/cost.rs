@@ -12,6 +12,11 @@
 
 use super::{Answer, Engine};
 
+/// What `FrmHandleEvent` of a nil event costs, `FrmDispatchEvent`'s form's
+/// handler not handling it, in clocks: the 741 trapcost15 measured, less
+/// the loop's own.
+pub(super) const NIL_HANDLED: f64 = 660.0;
+
 impl Engine {
     /// Charges a call of the system's its clocks, before it is answered:
     /// its arguments as the program gave them.
@@ -130,6 +135,20 @@ impl Engine {
             // EvtGetEvent of other events charged nothing.
             0xA11B => 3_211.0,
             0xA11D if self.event_waiting() => 3_211.0,
+            // A game's loop of nil events, each 2,000 times (trapcost15):
+            // EvtGetEvent with no wait and nothing to give 7,412 a call,
+            // a pen or key event it gives then charged the same, not
+            // measured; SysHandleEvent of the nil event 494, MenuHandleEvent
+            // 576, FrmHandleEvent 741 and FrmDispatchEvent, its form's
+            // handler handling nothing, 1,318; less the loop's own clocks,
+            // which ours counts. FrmDispatchEvent's is its own and, the
+            // handler not handling it, FrmHandleEvent's (`NIL_HANDLED`).
+            // Of other events, they are charged nothing.
+            0xA11D if self.arg32(4)? == 0 && self.no_change_waiting() => 7_330.0,
+            0xA0A9 if self.nil_event(0)? => self.nil_handled_cost(),
+            0xA1BF if self.nil_event(4)? => 495.0,
+            0xA17A if self.nil_event(4)? => 660.0,
+            0xA1A0 if self.nil_event(0)? => 1_235.0 - NIL_HANDLED,
             0xA2CC => 296.0,
             0xA173 => 239.0,
             // FrmGetObjectIndex of the second of two objects, the only one
@@ -287,13 +306,37 @@ impl Engine {
         }
         let row_bytes = f64::from(row_bytes);
         let offscreen = self.drawing_offscreen()?;
-        // At a column a multiple of 16, about half: 64 by 32 at column 0,
-        // 17,705 to the display and 17,376 off the screen; elsewhere off
-        // the screen 118.4 a row less (at column 3; case:trapcost10, one
-        // size, and only column 0 measured of the multiples).
-        if self.arg16(4)? % 16 == 0 {
-            let part = if offscreen { 11_800.0 } else { 12_130.0 };
-            return Ok(part + height * 21.1 * row_bytes);
+        let x = self.arg16(4)? as i16;
+        let below_top = if self.arg16(6)? as i16 == 0 { 0.0 } else { 330.0 };
+        // At a column a multiple of 16, about half: 10,620 and a row 91.75
+        // and 15.9 a byte (8 by 8, 16 by 8 and 8 by 16 at column 0, row 0,
+        // case:trapcost16; 64 by 32, 17,705, case:trapcost10); off the
+        // screen 417 less (64 by 32 alone); at a row other than 0 not
+        // measured.
+        if x % 16 == 0 {
+            let part = if offscreen { 10_203.0 } else { 10_620.0 };
+            return Ok(part + height * (91.75 + 15.9 * row_bytes));
+        }
+        // A bitmap a word across, to the display, by the words of the
+        // display a row of it spans: one, 11,529 and 247 a row (8 by 8 and
+        // 8 by 16 at column 3), 494 less shifted by a whole byte (8 by 8 at
+        // column 8, the rows' cost not measured apart); two, 10,700 and
+        // 442.5 a row for 16 across (16 by 8 at column 3, case:trapcost16,
+        // and 16 square at 8 8, case:trapcost3), 329 more for 8 across (at
+        // 75 and 76), its rows not measured apart; 330 more at a row other
+        // than 0 (8 by 8 at 68, 72, 75 and 76, rows 0 and 68). Off the
+        // screen, not measured.
+        if row_bytes <= 2.0 && !offscreen {
+            let width = self.read16(bitmap)? as i16;
+            let last = x + width.max(1) - 1;
+            let words = last.div_euclid(16) - x.div_euclid(16) + 1;
+            let (part, row) = match (words, x % 8 == 0, width > 8) {
+                (1, true, _) => (11_035.0, 247.0),
+                (1, false, _) => (11_529.0, 247.0),
+                (_, _, false) => (11_029.0, 442.5),
+                (_, _, true) => (10_700.0, 442.5),
+            };
+            return Ok(part + row * height + below_top);
         }
         let mut less = if offscreen { 118.4 * height } else { 0.0 };
         // At column 3, 330 less than at 8, to either (only those two of
@@ -360,5 +403,26 @@ impl Engine {
     fn string_length(&self, at: u32) -> Result<f64, super::Stop> {
         let length = u32::try_from(self.string(at)?.len()).unwrap_or(u32::MAX);
         Ok(f64::from(length))
+    }
+
+    /// What `SysHandleEvent` of a nil event costs: 494 a call, less the
+    /// loop's own clocks; from tick 1,583 until the pen first goes down,
+    /// 3,130, 3,091 less them, within 41 of what 2,000 calls' 38 ticks
+    /// say and what PAC's 6,000 turns of its loop from tick 1,583 to 2,004
+    /// take (200 calls at ticks 1,568 and 1,588 of a probe's, 0 ticks and
+    /// 3; PAC's loop dearer from its call at 1,583 to its tap: traced).
+    /// Why, and whether it comes again after the pen, is not measured.
+    fn nil_handled_cost(&self) -> f64 {
+        if self.events.ticks >= 1_583 && self.pen_never_down() {
+            3_007.0
+        } else {
+            410.0
+        }
+    }
+
+    /// Whether the event the call's argument at `offset` points to is a
+    /// nil event.
+    fn nil_event(&self, offset: u32) -> Result<bool, super::Stop> {
+        Ok(self.read16(self.arg32(offset)?)? == 0)
     }
 }

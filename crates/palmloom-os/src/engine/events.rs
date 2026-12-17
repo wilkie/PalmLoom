@@ -774,12 +774,17 @@ impl Engine {
         // An alarm due before the time is out goes off then.
         let mut until = read.wrapping_add(timeout);
         until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));
-        // The pen lifted before the time is out comes then.
+        // The pen lifted before the time is out comes then, its event
+        // the wait's, not a nil event (MineSweeper's square, a tap held
+        // 0.3 s within a wait of a second: traced).
+        let mut lifting = false;
         if let Some((_, _, lifted)) = self.events.touch
             && self.events.said_down
             && lifted > self.events.ticks
+            && lifted <= until
         {
-            until = until.min(lifted);
+            until = lifted;
+            lifting = true;
         }
         // A tap asked for before the time is out comes then, as the
         // Launcher, waiting a second at a time, has the pen [measured:
@@ -793,7 +798,7 @@ impl Engine {
             return Ok(true);
         }
         self.woken_at(until);
-        self.alarms_due()
+        Ok(self.alarms_due()? || lifting)
     }
 
     /// The processor woken by the tick `tick`: what was spent into the
@@ -953,6 +958,18 @@ impl Engine {
                 Some(character)
             }
             _ => None,
+        }
+    }
+
+    /// The taps whose time has come down, for a program that reads the
+    /// pen without waiting for an event: the pen is on the screen then,
+    /// whatever the program is doing (case:penraw).
+    fn taps_due(&mut self) {
+        while let Some((index, at)) = self.next_coming() {
+            if at > self.events.ticks || !matches!(self.events.later[index], Later::Tap { .. }) {
+                break;
+            }
+            self.tap_now();
         }
     }
 
@@ -1233,18 +1250,57 @@ impl Engine {
         self.events.changes.is_empty() && !self.events.queue.is_empty()
     }
 
+    /// Whether no tap has put the pen down yet.
+    pub(super) fn pen_never_down(&self) -> bool {
+        self.events.presses.is_empty()
+    }
+
+    /// Whether no window's change is waiting for `EvtGetEvent` to give.
+    pub(super) fn no_change_waiting(&self) -> bool {
+        self.events.changes.is_empty()
+    }
+
     /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`. It takes a
     /// quarter of a tick (`cost`), so that a program following the pen
     /// itself, as Memo Pad's list does a row tapped, sees it lifted in
     /// time [measured: case:memodelete#launch, case:trapcost4].
     pub(super) fn evt_get_pen(&mut self) -> Answer {
         self.read_pen_requests();
+        self.taps_due();
         self.pen_dragged();
         let (x, y, _) = self.events.pen;
         let down = self.pen_down_now();
         self.write16(self.arg32(0)?, x as u16)?;
         self.write16(self.arg32(4)?, y as u16)?;
         self.write(self.arg32(8)?, &[u8::from(down)])
+    }
+
+    /// `Err PenGetRawPen(PointType *penP)`: the pen up, 0xFFF6 and the
+    /// point left; down, 0 and the digitizer's point: x 255 less the
+    /// screen's, y 255 less the digitizer's step (the pen held at five
+    /// points, case:penraw).
+    pub(super) fn pen_get_raw_pen(&mut self) -> Answer {
+        self.read_pen_requests();
+        self.taps_due();
+        self.pen_dragged();
+        if !self.pen_down_now() {
+            return self.answer_number(0xFFF6);
+        }
+        let (x, y, _) = self.events.pen;
+        let at = self.arg32(0)?;
+        self.write16(at, (255 - i32::from(x)) as u16)?;
+        self.write16(at + 2, (255 - step_of(i32::from(y))) as u16)?;
+        self.answer_number(0)
+    }
+
+    /// `Err PenRawToScreen(PointType *penP)`: x 255 less the digitizer's;
+    /// y its step calibrated, as the pen's events give it (case:penraw); 0.
+    pub(super) fn pen_raw_to_screen(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let (x, y) = (i32::from(self.read16(at)? as i16), i32::from(self.read16(at + 2)? as i16));
+        self.write16(at, (255 - x) as u16)?;
+        self.write16(at + 2, calibrated(255 - y) as u16)?;
+        self.answer_number(0)
     }
 
     /// `UInt32 TimGetTicks(void)`: they pass only as nil events wait out
@@ -1260,9 +1316,18 @@ impl Engine {
 /// in 160 steps of 220 rows, scaled to 1,024 a screen, calibrated
 /// (`read_pen_requests`).
 fn digitized(y: i32) -> i32 {
-    let steps = y * 160 / 220;
+    calibrated(y * 160 / 220)
+}
+
+/// The digitizer's step `steps`, scaled and calibrated to a row.
+fn calibrated(steps: i32) -> i32 {
     let scaled = steps * 1024 / 160;
     ((scaled + 3) * 2141).div_euclid(10000)
+}
+
+/// The digitizer's step a row was found at: each step a row of its own.
+fn step_of(row: i32) -> i32 {
+    (0..=255).find(|&steps| calibrated(steps) >= row).unwrap_or(255)
 }
 
 /// A hard button the host presses, asked for at a tick: `button`, `press

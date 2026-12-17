@@ -849,6 +849,8 @@ impl Engine {
             0xA020 => self.mem_handle_to_local_id(),
             0xA266 => self.date_to_ascii(),
             0xA268 => self.time_to_ascii(),
+            0xA270 => self.pen_get_raw_pen(),
+            0xA272 => self.pen_raw_to_screen(),
             0xA191 => self.frm_set_title(),
             0xA2D8 => self.tbl_set_column_edit_indicator(),
             0xA18F => self.frm_set_category_label(),
