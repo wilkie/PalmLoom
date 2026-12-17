@@ -765,12 +765,12 @@ impl Engine {
     /// had now.
     fn wait_timed(&mut self, timeout: u32) -> Result<bool, super::Stop> {
         // The time is out `timeout` ticks after the tick it reads, some
-        // 13,700 clocks into the call: one called in a tick's last twelfth
-        // reads the next (Invaders' waits of two ticks, 321 of them: called
-        // 0.9065 of a tick in, they end on the second edge after, 0.9275
-        // in, the third; traced).
+        // 8,150 clocks into the call: one called in a tick's last twentieth
+        // reads the next (Invaders' waits of three ticks, 321 of them:
+        // called 0.940 of a tick in or before, they end on the third edge
+        // after, 0.961 in or after, the fourth; traced, the middle taken).
         let read = self.events.ticks
-            + u32::from(self.cpu.cycles - self.cycles_counted + 13_700 >= 164_700);
+            + u32::from(self.cpu.cycles - self.cycles_counted + 8_150 >= 164_700);
         // An alarm due before the time is out goes off then.
         let mut until = read.wrapping_add(timeout);
         until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));

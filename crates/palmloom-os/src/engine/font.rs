@@ -118,7 +118,7 @@ impl Engine {
     /// A character's width in the font: a defined font's from its own
     /// table, as a missing glyph's where it has not the character, -1
     /// where that is the table's end [measured: case:fontdefine].
-    fn char_width(&self, c: u8) -> Result<i32, Stop> {
+    pub(super) fn char_width(&self, c: u8) -> Result<i32, Stop> {
         match self.defined(self.font) {
             Some(at) => Ok(self.defined_glyphs(at)?.table_width(c)),
             None => Ok(width(self.font()?, c)),
@@ -169,7 +169,7 @@ impl Engine {
 
     /// A string of a length, or to its terminator where the length is
     /// none.
-    fn text(&self, at: u32, length: Option<u32>) -> Result<Vec<u8>, Stop> {
+    pub(super) fn text(&self, at: u32, length: Option<u32>) -> Result<Vec<u8>, Stop> {
         match length {
             Some(length) => (0..length).map(|index| self.byte(at + index)).collect(),
             None => self.string(at),
@@ -226,6 +226,12 @@ impl Engine {
     pub(super) fn fnt_char_height(&mut self) -> Answer {
         self.answer_number(i32::from(self.header()?[7]))
     }
+    /// The font's line height, as `FntLineHeight` answers.
+    pub(super) fn line_height(&self) -> Result<i32, Stop> {
+        let header = self.header()?;
+        Ok(i32::from(header[7]) + i32::from(header[11]))
+    }
+
     pub(super) fn fnt_line_height(&mut self) -> Answer {
         let header = self.header()?;
         self.answer_number(i32::from(header[7]) + i32::from(header[11]))

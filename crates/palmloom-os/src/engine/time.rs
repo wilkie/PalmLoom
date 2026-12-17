@@ -302,18 +302,31 @@ const CLOCK_START: u32 = 0xB0D0_8D00;
 /// The tick a program put on the device by the host's installer
 /// (`oracle/host/install.lua`) is launched at: the tick the installer
 /// tells, at whose edge it calls `SysUIAppSwitch`, and 1,829,083 clocks
-/// and 823 a resource of the program's later, as the OS launches it. Of
-/// 4 to 404 resources, its first tick is 11 later to 154 of them, 12
-/// from 204 to 354, and 13 at 404, and 11 of 4 with 30 KB in one: the
-/// clocks fitted to those [measured: case:launchinstall,
-/// case:launchinstall2, case:launchinstall3].
-pub(super) fn installed_launch_ticks(installed: u32, resources: usize) -> (u32, u64) {
-    let resources = u64::try_from(resources).unwrap_or(u64::MAX / 1_000);
-    let clocks = 1_829_083 + 823 * resources;
+/// and 1,775,000 clocks later and the clocks of the launch's two looks
+/// into the program (`launch_lookups`), as the OS launches it: fitted
+/// to the probe's and Invaders' first calls, traced 11.06 and 11.05 ticks
+/// after [measured: case:launchinstall],
+/// what `SysAppStartup` then costs charged as it is called.
+pub(super) fn installed_launch_ticks(installed: u32, looked: u64) -> (u32, u64) {
+    let clocks = 1_775_000 + looked;
     (
         installed + u32::try_from(clocks / 164_700).unwrap_or(0),
         clocks % 164_700,
     )
+}
+
+/// The launch's looks into a program for its `pref` 0 and its `code` 1:
+/// the first 27,268 clocks and 391 a resource before it, or where the
+/// program holds none 14,746 and 391 a resource it holds; the second
+/// 18,240 and 391 a resource before it (traced: Invaders, Free Cell,
+/// Bridge and launchinstall, of 10, 22, 81 and 4 resources, within 60
+/// clocks of each). `held` is whether the program holds a `pref` 0,
+/// `passed` the resources a search for it passes.
+pub(super) fn launch_lookups(held: bool, passed: f64, code: f64) -> u64 {
+    let preference = if held { 27_268.0 } else { 14_746.0 } + 391.0 * passed;
+    let clocks = preference + 18_240.0 + 391.0 * code;
+    // Whole clocks, of a count of resources a program can hold.
+    clocks.round().clamp(0.0, 1e12) as u64
 }
 
 pub(super) fn launch_ticks(bytes: usize) -> u32 {

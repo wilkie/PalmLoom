@@ -1,0 +1,79 @@
+{
+  "case": "trapcost11",
+  "caseHash": "sha256:cae6d5ddc02ce3eed671e93c38e618f5da3c3808577694324fa0e252157e6bdd",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "WinDrawRectangle 40 by 20, 500",
+          "function": "ticks",
+          "result": "26"
+        },
+        {
+          "args": "WinDrawRectangle 40 by 80, 500",
+          "function": "ticks",
+          "result": "62"
+        },
+        {
+          "args": "WinDrawRectangle 160 by 20, 500",
+          "function": "ticks",
+          "result": "35"
+        },
+        {
+          "args": "WinSetClip and WinResetClip, 2,000",
+          "function": "ticks",
+          "result": "35"
+        },
+        {
+          "args": "WinDrawChars of 10, clip around all, 500",
+          "function": "ticks",
+          "result": "182"
+        },
+        {
+          "args": "WinDrawChars of 10, clip the first half, 500",
+          "function": "ticks",
+          "result": "111"
+        },
+        {
+          "args": "WinDrawChars of 10, clip none of them, 500",
+          "function": "ticks",
+          "result": "11"
+        },
+        {
+          "args": "WinDrawChars of the 10 at column 10, 500",
+          "function": "ticks",
+          "result": "184"
+        },
+        {
+          "args": "WinDrawChars of Palm OS Pa at column 0, 500",
+          "function": "ticks",
+          "result": "180"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

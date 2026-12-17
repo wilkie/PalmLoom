@@ -1230,6 +1230,17 @@ of a tick late: the OS's launch before `SysAppStartup` differs from
 program to program in a way neither its size, its resources nor its code
 explain, and that much puts its first wait the other side of a tick.
 
+The launch's time is two looks into the program, traced in four: for
+its `pref` 0 and then its `code` 1, each walking its resources at 391
+clocks apiece, through all of them where it holds no `pref` 0; and
+`SysAppStartup` walks them all once more, with `code` 0 and `data` 0.
+PalmLoom had spread a fitted 823 a resource over the launch. Invaders now
+starts within 0.008 of a tick of the reference, and `EvtGetEvent`'s
+reading of the ticks, from 321 waits, is 8,150 clocks into the call, not
+13,700. It keeps in step for 500 frames, then parts where its shifted
+copies cost a little less than the reference's: `trapcost12` finds no
+cost of a few terms that fits every copy measured.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

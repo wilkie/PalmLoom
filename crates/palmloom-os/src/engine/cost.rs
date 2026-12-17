@@ -34,10 +34,17 @@ impl Engine {
             // WinDrawChars: 3,748, and 5,443 a character, a little less the
             // more there are (1, 7 and 28, in the standard font: a line
             // fits none of them).
-            0xA220 => {
-                let characters = f64::from(self.arg16(4)?);
-                3_747.7 + characters * (5_443.2 - 0.811 * characters)
+            0xA220 => self.chars_cost()?,
+            // WinDrawRectangle, square-cornered: 4,700, and a row 148.4 and
+            // 1.235 a column (40 by 20, 40 by 80 and 160 by 20,
+            // case:trapcost11; round corners not measured).
+            0xA218 => {
+                let (width, height) = self.extent(self.arg32(0)?)?;
+                4_700.0 + height * (148.4 + 1.235 * width)
             }
+            // WinSetClip and WinResetClip: 2,000 of each in turn, 35 ticks
+            // (case:trapcost11), halved.
+            0xA210 | 0xA211 => 1_400.0,
             // WinEraseRectangle: 5,436, and a row 175.65 and 1.0638 a
             // column (40 by 20, 40 by 80 and 160 by 20).
             0xA219 => {
@@ -87,19 +94,16 @@ impl Engine {
             // and cleared, past what the launch's own clocks hold
             // (time::installed_launch_ticks): 30,000 bytes more take 1.36
             // ticks more (traced, launchinstall and launchinstall4); and
-            // three searches of the program's resources for `code` 0 and 1
-            // and `data` 0, 390 a resource passed before each is found,
-            // past where the probes the launch was fitted to hold them,
-            // first: a program holding them 78th to 80th of 81 takes
-            // 91,600 clocks more (traced).
+            // 391 a resource passed in searches of the program's own: for
+            // `code` 0 and `data` 0, and one through all of them, past the
+            // 6 of the probe the launch was fitted to. 200 resources more
+            // take 0.475 ticks more, 400 0.958 (launchinstall2 and 3), and
+            // Bridge, holding them 80th and 81st of 81, 0.60 (traced).
             0xA08F => {
-                let at = |kind: &[u8; 4], id| {
-                    self.resources
-                        .iter()
-                        .position(|(k, i, _)| k.0 == *kind && *i == id)
-                        .map_or(0.0, |at| f64::from(u32::try_from(at).unwrap_or(u32::MAX)))
-                };
-                self.globals_cost() + 390.0 * (at(b"code", 0) + at(b"code", 1) + at(b"data", 0) - 3.0)
+                let passed = self.own_position(*b"code", 0)
+                    + self.own_position(*b"data", 0)
+                    + f64::from(u32::try_from(self.resources.len()).unwrap_or(u32::MAX));
+                self.globals_cost() + 391.0 * (passed - 6.0)
             }
             // PrefGetAppPreferencesV10, which finds nothing (prefv10):
             // 2,000 in 2,994 ticks from a probe of 4 resources, and a
@@ -148,6 +152,15 @@ impl Engine {
             // resource it holds (traced: the searches of a program of 81
             // resources and one of 4).
             0xA05C | 0xA05E => 5_106.0,
+            // DmGet1Resource of a resource the program does not hold: 6,500
+            // and 391 a resource it holds, through all of them: of 4 and of
+            // 204 resources, 0.049 and 0.531 ticks (traced, launchinstall
+            // and launchinstall2). One it holds charged as passed to, what
+            // that costs not measured.
+            0xA060 => {
+                let kind = self.arg32(0)?.to_be_bytes();
+                6_500.0 + 391.0 * self.own_position(kind, self.arg16(4)?)
+            }
             0xA05F => {
                 let kind = self.arg32(0)?.to_be_bytes();
                 let id = self.arg16(4)?;
@@ -169,6 +182,33 @@ impl Engine {
         };
         self.cpu.cycles += clocks as u64;
         Ok(())
+    }
+
+    /// `WinDrawChars`, of characters the draw window's clip shows: of ten
+    /// the clip shows none of, 3,623; of the first five of them, 4,677
+    /// a character less than of all ten (case:trapcost11).
+    fn chars_cost(&self) -> Result<f64, super::Stop> {
+        let count = self.arg16(4)?;
+        let characters = f64::from(count);
+        let text = self.text(self.arg32(0)?, Some(u32::from(count)))?;
+        let (mut x, y) = (self.coord(6)?, self.coord(8)?);
+        let clip = self.drawing_clip()?;
+        let tall = self.line_height()?;
+        if y >= clip.bottom || y + tall <= clip.top {
+            return Ok(3_623.0);
+        }
+        let mut hidden = 0.0;
+        for &c in &text {
+            let wide = self.char_width(c)?;
+            if x + wide <= clip.left || x >= clip.right {
+                hidden += 1.0;
+            }
+            x += wide;
+        }
+        if hidden >= characters {
+            return Ok(3_623.0);
+        }
+        Ok(3_747.7 + characters * (5_443.2 - 0.811 * characters) - 4_677.0 * hidden)
     }
 
     /// `WinFillRectangle`: 6,752, and a row 485.9 and 1.236 a column (40
@@ -198,10 +238,14 @@ impl Engine {
         } else {
             (8_520.0, 117.5, 254.0)
         };
-        let shift = if (from - to).rem_euclid(8) == 0 {
-            0.0
-        } else {
+        let shift = if (from - to).rem_euclid(8) != 0 {
             shifted + 1.75 * f64::from(width)
+        } else if to.rem_euclid(8) != 0 || (to + width).rem_euclid(8) != 0 {
+            // Not shifted, with a part of a byte at an edge: 17 across at
+            // column 47, 51 a row more (case:trapcost12).
+            51.0
+        } else {
+            0.0
         };
         // A rectangle reaching past what is copied, 20 more.
         let clipped = if self.copy_clipped()? { 4.0 * f64::from(height) } else { 0.0 };
@@ -285,6 +329,17 @@ impl Engine {
                     .saturating_add(u32::from_be_bytes([code[4], code[5], code[6], code[7]]))
             });
         7.47 * (f64::from(bytes) - 300.0)
+    }
+
+    /// The resources of the program's own a search passes to find one: all
+    /// of them where it holds none.
+    pub(super) fn own_position(&self, kind: [u8; 4], id: u16) -> f64 {
+        let at = self
+            .resources
+            .iter()
+            .position(|(k, i, _)| k.0 == kind && *i == id)
+            .unwrap_or(self.resources.len());
+        f64::from(u32::try_from(at).unwrap_or(u32::MAX))
     }
 
     /// A search through all the program's own resources, past the

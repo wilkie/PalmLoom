@@ -1,0 +1,3 @@
+about = "WinDrawRectangle, WinSetClip with WinResetClip, and clipped WinDrawChars, timed"
+configurations = ["iii-30"]
+timeout = 300

@@ -345,7 +345,13 @@ impl Engine {
     /// The program launched as the host's installer launches it, at the
     /// tick it told (`oracle/host/install.lua`), not as a probe injected.
     pub fn launched_installed(&mut self, installed: u32) {
-        let (ticks, past) = time::installed_launch_ticks(installed, self.resources.len());
+        let held = self.resource(*b"pref", 0).is_some();
+        let looked = time::launch_lookups(
+            held,
+            self.own_position(*b"pref", 0),
+            self.own_position(*b"code", 1),
+        );
+        let (ticks, past) = time::installed_launch_ticks(installed, looked);
         self.events.ticks = ticks;
         // The clocks into that tick already spent, so the program's own
         // calls reach the next tick when the device's do.

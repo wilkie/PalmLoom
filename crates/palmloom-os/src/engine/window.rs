@@ -1056,6 +1056,11 @@ impl Engine {
         }))
     }
 
+    /// The draw window's clip, for what drawing costs.
+    pub(super) fn drawing_clip(&self) -> Result<Bounds, Stop> {
+        Ok(self.window(0)?.clip)
+    }
+
     /// Whether the draw window is off the screen, for what drawing costs.
     pub(super) fn drawing_offscreen(&self) -> Result<bool, Stop> {
         Ok(self.window(0)?.offscreen)

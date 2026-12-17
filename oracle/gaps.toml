@@ -136,10 +136,64 @@ case = "corpus/invaders"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
-reason = "Invaders makes the reference's calls, each now taking the reference's time to within a few hundredths of a tick, but PalmLoom starts it 0.12 of a tick later: the OS's launch before SysAppStartup takes 8.33 ticks for Invaders on the reference, 8.45 for FreeCell, 8.69 for Bridge and 8.39 to 8.40 for the probes, following neither the program's size, its resources nor its code's (traced), and PalmLoom takes the probes'. Its first two-tick wait then falls the other side of the tick EvtGetEvent reads, and the frames after it a tick apart from the reference's."
+reason = "Invaders makes the reference's calls, launched at the reference's moment to within 0.008 of a tick (traced), and its frames keep in step for 500 of them; at the 509th its EvtGetEvent is called 0.021 of a tick earlier than the reference's, its copies of 17 by 16 shifted within the byte costing less in PalmLoom than on the reference (trapcost12), falls the other side of the tick it reads, and the frames after it a tick apart from the reference's."
 
 [[gap]]
 case = "trapcost9"
 where = { function = "ticks", args = "176 square of 16, at 150 150, 1,000" }
 kind = "gap"
 reason = "A copy cut by the display's edge as well as its window's, shifted within the byte, takes 72 ticks for a thousand on the reference; the copy's cost, fitted to the other six copies of trapcost9 and trapcost3's four, gives 73. What a copy cut at the destination costs past what lands is not found."
+
+[[gap]]
+case = "trapcost11"
+where = { function = "ticks", args = "WinDrawChars of 10, clip around all, 500" }
+kind = "gap"
+reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
+
+[[gap]]
+case = "trapcost11"
+where = { function = "ticks", args = "WinDrawChars of 10, clip the first half, 500" }
+kind = "gap"
+reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
+
+[[gap]]
+case = "trapcost11"
+where = { function = "ticks", args = "WinDrawChars of the 10 at column 10, 500" }
+kind = "gap"
+reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
+
+[[gap]]
+case = "trapcost11"
+where = { function = "ticks", args = "WinDrawChars of Palm OS Pa at column 0, 500" }
+kind = "gap"
+reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
+
+[[gap]]
+case = "trapcost12"
+where = { function = "ticks", args = "from 47 to 46, 1,000" }
+kind = "gap"
+reason = "A copy of 17 by 16 shifted within the byte takes 93 to 95 ticks a thousand on the reference, 91 in PalmLoom: no cost of a few terms fits these with trapcost9's copies of 10, 16 and 32 across, each within its tick; what a shifted copy's cost follows past its width and the bytes it spans is not found."
+
+[[gap]]
+case = "trapcost12"
+where = { function = "ticks", args = "from 47 to 44, 1,000" }
+kind = "gap"
+reason = "A copy of 17 by 16 shifted within the byte takes 93 to 95 ticks a thousand on the reference, 91 in PalmLoom: no cost of a few terms fits these with trapcost9's copies of 10, 16 and 32 across, each within its tick; what a shifted copy's cost follows past its width and the bytes it spans is not found."
+
+[[gap]]
+case = "trapcost12"
+where = { function = "ticks", args = "from 47 to 42, 1,000" }
+kind = "gap"
+reason = "A copy of 17 by 16 shifted within the byte takes 93 to 95 ticks a thousand on the reference, 91 in PalmLoom: no cost of a few terms fits these with trapcost9's copies of 10, 16 and 32 across, each within its tick; what a shifted copy's cost follows past its width and the bytes it spans is not found."
+
+[[gap]]
+case = "trapcost12"
+where = { function = "ticks", args = "from 47 to 40, 1,000" }
+kind = "gap"
+reason = "A copy of 17 by 16 shifted within the byte takes 93 to 95 ticks a thousand on the reference, 91 in PalmLoom: no cost of a few terms fits these with trapcost9's copies of 10, 16 and 32 across, each within its tick; what a shifted copy's cost follows past its width and the bytes it spans is not found."
+
+[[gap]]
+case = "trapcost12"
+where = { function = "ticks", args = "from 40 to 45, 1,000" }
+kind = "gap"
+reason = "A copy of 17 by 16 shifted within the byte takes 93 to 95 ticks a thousand on the reference, 91 in PalmLoom: no cost of a few terms fits these with trapcost9's copies of 10, 16 and 32 across, each within its tick; what a shifted copy's cost follows past its width and the bytes it spans is not found."
