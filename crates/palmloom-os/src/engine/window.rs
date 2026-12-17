@@ -64,10 +64,11 @@ pub(super) enum Mode {
     /// `WinDrawGrayLine`'s: black and white dots over what was there: the
     /// Date Book's week view draws its hours' lines over its days', which
     /// are broken where the gray is white [measured: case:dateviews#week].
-    /// A row's black on even columns and a column's on even rows, whatever
-    /// the other [measured: case:draw#gray, case:expensepage#launch, rows
-    /// 39 and 50]; a slope's where column and row add to an even number
-    /// [measured: case:draw#gray].
+    /// A row's black on even columns, whatever its row and its ends
+    /// [measured: case:draw#gray, case:expensepage#launch, rows 39 and 50,
+    /// case:graylines]; a column's, and a slope's, where column and row add
+    /// to an even number, whatever its ends [measured: case:graylines,
+    /// case:draw#gray].
     GrayLine {
         /// Its slope: a row, a column, or neither.
         slope: Slope,
@@ -516,7 +517,7 @@ impl Engine {
             Mode::GrayLine { slope } => {
                 let even = match slope {
                     Slope::Row => x % 2 == 0,
-                    Slope::Column => y % 2 == 0,
+                    Slope::Column => (x + y).rem_euclid(2) == 0,
                     Slope::Other => (x + y) % 2 == 0,
                 };
                 Some(if even { black } else { 0 })

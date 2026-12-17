@@ -586,7 +586,9 @@ do
 end
 
 -- For looking, every system call: TRAP #15's vector read, the selector
--- the word after the instruction, whose address the exception has stacked.
+-- the word after the instruction, whose address the exception has stacked,
+-- the emulated seconds it was called at, and the long its arguments start
+-- with.
 local trace = os.getenv("PALMLOOM_TRACE")
 trace = trace and assert(io.open(trace, "w"))
 if trace then
@@ -594,7 +596,8 @@ if trace then
     if offset ~= 0xBC then return end
     local sp = cpu.state["SP"].value
     local pc = mem:read_u32(sp + 2) & BUS
-    trace:write(string.format("trap\t%04X\t%06X\n", mem:read_u16(pc), pc))
+    trace:write(string.format("trap\t%04X\t%06X\t%.7f\t%08X\n", mem:read_u16(pc), pc,
+      machine.time:as_double(), mem:read_u32(sp + 6)))
   end)
 end
 

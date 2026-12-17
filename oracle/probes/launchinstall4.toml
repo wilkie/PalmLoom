@@ -1,0 +1,3 @@
+about = "The ticks a program sees first thing, installed a resource at a time, with 30,000 bytes of globals"
+configurations = ["iii-30-install"]
+timeout = 300

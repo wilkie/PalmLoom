@@ -307,10 +307,13 @@ const CLOCK_START: u32 = 0xB0D0_8D00;
 /// from 204 to 354, and 13 at 404, and 11 of 4 with 30 KB in one: the
 /// clocks fitted to those [measured: case:launchinstall,
 /// case:launchinstall2, case:launchinstall3].
-pub(super) fn installed_launch_ticks(installed: u32, resources: usize) -> u32 {
+pub(super) fn installed_launch_ticks(installed: u32, resources: usize) -> (u32, u64) {
     let resources = u64::try_from(resources).unwrap_or(u64::MAX / 1_000);
     let clocks = 1_829_083 + 823 * resources;
-    installed + u32::try_from(clocks / 164_700).unwrap_or(0)
+    (
+        installed + u32::try_from(clocks / 164_700).unwrap_or(0),
+        clocks % 164_700,
+    )
 }
 
 pub(super) fn launch_ticks(bytes: usize) -> u32 {

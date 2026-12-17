@@ -1,0 +1,89 @@
+{
+  "case": "graylines",
+  "caseHash": "sha256:8053b9d6e6a29561e1f6ee6139917e25fe95d72dc205d956538d92994c9e07d7",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "column x 2, rows 10 to 17",
+          "function": "dots",
+          "result": "10101010"
+        },
+        {
+          "args": "column x 3, rows 10 to 17",
+          "function": "dots",
+          "result": "01010101"
+        },
+        {
+          "args": "column x 3, rows 11 to 18",
+          "function": "dots",
+          "result": "10101010"
+        },
+        {
+          "args": "column x 4, rows 11 to 18",
+          "function": "dots",
+          "result": "01010101"
+        },
+        {
+          "args": "column x 3, rows 17 up to 10",
+          "function": "dots",
+          "result": "01010101"
+        },
+        {
+          "args": "column x 159, rows 0 to 7",
+          "function": "dots",
+          "result": "01010101"
+        },
+        {
+          "args": "column x 159, rows 159 up to 150",
+          "function": "dots",
+          "result": "0101010101"
+        },
+        {
+          "args": "row y 3, columns 10 to 17",
+          "function": "dots",
+          "result": "10101010"
+        },
+        {
+          "args": "row y 3, columns 11 to 18",
+          "function": "dots",
+          "result": "01010101"
+        },
+        {
+          "args": "row y 4, columns 11 to 18",
+          "function": "dots",
+          "result": "01010101"
+        },
+        {
+          "args": "row y 3, columns 17 back to 10",
+          "function": "dots",
+          "result": "10101010"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

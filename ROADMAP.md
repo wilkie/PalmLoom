@@ -1193,6 +1193,28 @@ other ticks while most of the system's calls cost no clocks here; iRogue
 deals its dungeon otherwise and takes its font from a stack word it never
 sets. Each is a gap that says so.
 
+Then the start-up's calls were lined up, call by call, with the
+reference's: the host's trace now tells each call's emulated time and
+its first argument, and PalmLoom's its tick. `trapcost6` charges
+`MemPtrNew` more for each chunk not yet freed, as a game's start-up
+makes dozens; `trapcost7` off-screen windows; `trapcost8` bitmaps
+compressed by rows, twice a plain one's cost, which FreeCell draws as it
+starts. The trace showed what no loop had: a search of the program's
+own resources costs 390 clocks a resource passed, so `DmGetResource` of
+the system's, `PrefGetAppPreferencesV10` and `SysAppStartup`'s three
+searches for `code` and `data` cost more in a program of 81 resources
+(Bridge) than in a probe of 4; and `SysAppStartup` 7.47 clocks a byte of
+globals (`launchinstall4`). A launch's clocks into its tick are now kept,
+not dropped. FreeCell's deal is the reference's. `randomcreate` found
+that `DmCreateDatabase` draws one of `SysRandom`'s numbers, as Daleks
+draws its own; `graylines` that a gray column's dots are where x and y
+add to an even number, not on even rows: Daleks' border at x 159 had
+them on the wrong rows, and is now the reference's. Fifteen of nineteen
+first screens agree. Bridge makes every call the reference makes, with
+the same arguments and the same seed, and deals the same cards, but
+another player deals: from no call either side traces, likely memory it
+never sets.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

@@ -160,6 +160,12 @@ pub struct Engine {
     search_refs: [u32; 2],
     /// The processor's clocks already turned into ticks (`spent`).
     cycles_counted: u64,
+    /// The chunks `MemPtrNew` has made and `MemChunkFree` not freed, for
+    /// what the next costs (`cost.rs`).
+    live_chunks: u32,
+    /// The windows `WinCreateOffscreenWindow` has made and
+    /// `WinDeleteWindow` not deleted, likewise.
+    live_windows: u32,
     /// The program's stack's size, from its `pref` 0.
     stack_size: u32,
     /// What a program's start leaves: its globals' size, and the dynamic
@@ -273,6 +279,8 @@ impl Engine {
             own_entry: 0,
             stack_size: 0,
             cycles_counted: 0,
+            live_chunks: 0,
+            live_windows: 0,
             search_refs: [0; 2],
             started: None,
             probe_entry: 0,
@@ -337,7 +345,12 @@ impl Engine {
     /// The program launched as the host's installer launches it, at the
     /// tick it told (`oracle/host/install.lua`), not as a probe injected.
     pub fn launched_installed(&mut self, installed: u32) {
-        self.events.ticks = time::installed_launch_ticks(installed, self.resources.len());
+        let (ticks, past) = time::installed_launch_ticks(installed, self.resources.len());
+        self.events.ticks = ticks;
+        // The clocks into that tick already spent, so the program's own
+        // calls reach the next tick when the device's do.
+        self.cycles_counted = self.cpu.cycles;
+        self.cpu.cycles += past;
     }
 
     /// A step of a program case's timeline, played as the host plays it.
@@ -536,7 +549,11 @@ impl Engine {
     fn answer(&mut self, selector: u16, from: u32) -> Answer {
         if self.trace {
             let name = traps::kept(selector).map_or("?", |kept| kept.name);
-            eprintln!("trap {selector:04X} {name} from {from:08x}");
+            let ticks = f64::from(self.events.ticks)
+                + f64::from(u32::try_from(self.cpu.cycles - self.cycles_counted).unwrap_or(u32::MAX))
+                    / 164_700.0;
+            let first = self.machine.memory.read32(self.cpu.registers.sp()).unwrap_or(0);
+            eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.3}");
         }
         self.charge(selector)?;
         if selector == SYS_UNIMPLEMENTED {

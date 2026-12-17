@@ -1,0 +1,3 @@
+about = "WinDrawGrayLine: which of a row's and a column's pixels are black"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 200

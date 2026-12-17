@@ -1,0 +1,3 @@
+about = "WinDrawBitmap of bitmaps compressed by rows, timed"
+configurations = ["iii-30"]
+timeout = 300

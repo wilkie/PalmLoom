@@ -546,6 +546,7 @@ In the order that builds an engine:
 | `launchticks3` | As launchticks, the program 15 KB longer; release ROM only |
 | `launchinstall` | As launchticks, the program installed a resource at a time (`iii-30-install`) |
 | `launchinstall2`, `launchinstall3` | As launchinstall, with 200 and 400 string resources more |
+| `launchinstall4` | As launchinstall, with 30,000 bytes of globals more |
 | `snddocmd` | SndDoCmd: tones of each loudness, length and pitch, waited for and not, and sndCmdQuiet; answers and ticks taken |
 | `menuinit` | MenuInit on a form without a menu, the menu handed to MenuHandleEvent, opened, an item chosen, disposed |
 | `ctlshow` | CtlShowControl and CtlHideControl before and after the form is drawn, and CtlSetUsable on a form drawn and not |
@@ -559,6 +560,11 @@ In the order that builds an engine:
 | `trapcost3` | As trapcost, of WinCopyRectangle, WinFillRectangle, WinDrawLine, WinDrawBitmap at three sizes or slopes, a handle locked and unlocked, and MemPtrNew with MemPtrFree; retail ROM only |
 | `trapcost4` | As trapcost, of EvtGetPen, an event queued and taken back, EvtEventAvail, FrmGetActiveForm, FrmGetObjectIndex, FrmGetObjectPtr and KeyCurrentState; retail ROM only |
 | `trapcost5` | As trapcost, of FrmDrawForm of a title and two buttons and of a title alone, DmNumRecords, DmQueryRecord, DmWrite of 16 and 160 bytes, DmGetRecord with DmReleaseRecord, and DmGetResource of the system's with DmReleaseResource; retail ROM only |
+| `trapcost6` | As trapcost, of MemPtrNew and MemChunkFree apart, 200, 400 and 800 chunks made in a run and then freed, and PrefGetAppPreferencesV10 |
+| `trapcost7` | As trapcost, of WinCreateOffscreenWindow and WinDeleteWindow apart, in a run and in turn, WinSetDrawWindow, WinGetDrawWindow and MemPtrUnlock |
+| `trapcost8` | As trapcost, of WinDrawBitmap of bitmaps compressed by rows, 64 and 128 across and 16 and 64 down, every byte differing from the row above or none, and the same not compressed |
+| `randomcreate` | SysRandom first thing and after DmCreateDatabase, a database deleted and made again and a second made; and the ticks 30 made and deleted take, in turn and in a run |
+| `graylines` | WinDrawGrayLine's black pixels along columns at even and odd x and rows at even and odd y, drawn from either end |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
 | `keyrates` | KeyRates: the rates the reset leaves, rates set and read back |
 | `prefv10` | PrefGetAppPreferencesV10 and PrefSetAppPreferencesV10: before any are set, set, read back at other versions and sizes, and as the later calls and the preferences databases see them |
@@ -843,7 +849,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |
-| `launchinstall`, `launchinstall2`, `launchinstall3` | 11, 12 and 13 ticks after the installer's tick, with 4, 204 and 404 resources; the clock's second turning as the ticks reach a hundred, 2:02:21 to 2:02:23 |
+| `launchinstall`, `launchinstall2`, `launchinstall3`, `launchinstall4` | 11, 12 and 13 ticks after the installer's tick, with 4, 204 and 404 resources, and 12 with 30,000 bytes more of globals, which `SysAppStartup` takes 7.47 clocks a byte to make (traced); the clock's second turning as the ticks reach a hundred, 2:02:21 to 2:02:23 |
 | `snddocmd` | A tone takes its length in ticks rounded up, waited for or not; no pitch, no length or loudness below 2 takes none; nought answered |
 | `menuinit` | The menu loaded, none current, not showing and not made active; the menu key opens a menu given, and its item is chosen |
 | `ctlshow` | Show and hide draw and erase at once, setting usable and visible; CtlSetUsable sets the usable bit alone, and a form drawn passes over a control not usable |
@@ -857,6 +863,11 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost3` | WinCopyRectangle 13,917 for 32 by 32 and 24,211 a pixel off; WinFillRectangle 17,458 for 40 by 20; WinDrawLine 4,612 a dot, 4,875 across 100, 9,058 down, 94,208 aslant; WinDrawBitmap 18,117 of 16 square; a lock and unlock 9,553; MemPtrNew and MemPtrFree 13,670 |
 | `trapcost4` | EvtGetPen 44,411 with the pen up; EvtAddEventToQueue with EvtGetEvent 6,423; EvtEventAvail 296; FrmGetActiveForm 239; FrmGetObjectIndex of the second object 3,566; FrmGetObjectPtr 568; KeyCurrentState 288 |
 | `trapcost5` | FrmDrawForm 258,579 for a title and two buttons and 72,468 for a title alone; DmNumRecords 264; DmQueryRecord 2,026; DmWrite 5,847 of 16 bytes and 8,153 of 160; DmGetRecord with DmReleaseRecord 10,211; DmGetResource with DmReleaseResource 30,140 |
+| `trapcost6` | MemPtrNew 8,400 and 70.5 for each chunk made and not freed before it (18, 55 and 178 ticks for 200, 400 and 800 in a run); MemChunkFree 5,150; PrefGetAppPreferencesV10 about 1.5 ticks, and more the more resources the program holds |
+| `trapcost7` | WinCreateOffscreenWindow 23,500 and 600 for each not yet deleted, the same at 16 and 160 square made and deleted in turn; WinDeleteWindow 13,900; fifty of 64 square in a run take 14 ticks, which no such cost fits (a gap) |
+| `trapcost8` | A bitmap compressed by rows costs about twice a plain one: 11,970, a row 968 and 115.9 a byte, and 11.8 a byte differing from the row above |
+| `randomcreate` | Each DmCreateDatabase draws one of SysRandom's numbers, as a call of 0 would; DmDeleteDatabase none. Thirty made and deleted in turn take 62 ticks, thirty made in a run 41 |
+| `graylines` | A gray row's black on even columns, whatever its row and its ends; a gray column's where x and y add to an even number, whatever its ends (Daleks' column at x 159 is black on odd rows) |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |
 | `keyrates` | 50, 12 and 200 ticks, not queued ahead, after the reset; set, read back as set; 0 answered |
 | `prefv10` | The getter answers false and writes nothing, whatever is set. The setter writes resource `creator` 0 of Saved Preferences, the version first, as `PrefSetAppPreferences` saved does, and again in place |

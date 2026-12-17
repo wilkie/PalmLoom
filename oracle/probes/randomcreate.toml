@@ -1,0 +1,3 @@
+about = "SysRandom around DmCreateDatabase"
+configurations = ["iii-30", "iii-30-debug", "iii-30-install"]
+timeout = 300

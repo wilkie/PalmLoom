@@ -109,21 +109,7 @@ case = "corpus/bridge"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
-reason = "Bridge deals from SysRandom seeded with the ticks partway through its start-up. PalmLoom launches it at the reference's tick, but its start-up takes another number of ticks there: most of the system's calls are not yet charged their clocks (engine/cost.rs). The deal, and so the screen, is another."
-
-[[gap]]
-case = "corpus/daleks"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "Daleks places the Daleks from SysRandom seeded with the ticks partway through its start-up, as Bridge deals: the same number of pixels, the Daleks elsewhere, its start-up taking another number of ticks on PalmLoom while most system calls are not charged their clocks."
-
-[[gap]]
-case = "corpus/freecell"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "FreeCell's deal is random, seeded as it starts; drawn the same, dealt otherwise, its start-up taking another number of ticks on PalmLoom while most system calls are not charged their clocks."
+reason = "Bridge deals the same cards on PalmLoom, seeded with the same tick, and makes the same calls with the same arguments as on the reference; but another player deals, West where the reference's is North, and so the auction differs. The dealer comes from no call either side traces: likely a value Bridge never sets, as iRogue's font, left in memory that differs."
 
 [[gap]]
 case = "corpus/invaders"
@@ -145,3 +131,9 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
 reason = "iRogue's dungeon is random, seeded as it starts; and its opening message's font comes from a stack word it never sets, as Palm OS 3.0 has not the 3.5 font setting it asks for: bold on the reference, plain on PalmLoom. Neither is a thing to copy."
+
+[[gap]]
+case = "trapcost7"
+where = { function = "ticks", args = "WinCreateOffscreenWindow 64 square, 50 in a run" }
+kind = "gap"
+reason = "Fifty off-screen windows of 64 square made in a run take 14 ticks on the reference, where a hundred of 16 square take 32 and one made and deleted in turn costs the same at 16 and at 160 square. No cost of a part and a part for each window made before fits both runs; PalmLoom's, fitted to the hundred, takes 11. What a larger window costs once many are made is not found."

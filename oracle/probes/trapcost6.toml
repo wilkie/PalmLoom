@@ -1,0 +1,3 @@
+about = "MemPtrNew and MemChunkFree timed apart, and PrefGetAppPreferencesV10"
+configurations = ["iii-30"]
+timeout = 300

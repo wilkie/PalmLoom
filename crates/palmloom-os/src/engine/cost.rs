@@ -4,7 +4,9 @@
 //! own and a part a unit -- a byte, a character, a row -- fitted to how
 //! many ticks many calls of it take at two sizes or more, a third size
 //! checking the fit [measured: case:trapcost, case:trapcost2,
-//! case:trapcost3, case:trapcost4, case:trapcost5, the loop's own clocks
+//! case:trapcost3, case:trapcost4, case:trapcost5, case:trapcost6,
+//! case:trapcost7, case:trapcost8, the
+//! loop's own clocks
 //! taken away]. A call not measured
 //! costs nothing here, as every call did before.
 
@@ -46,11 +48,63 @@ impl Engine {
             0xA209 => self.copy_cost()?,
             0xA213 => self.line_cost()?,
             0xA226 => self.bitmap_cost()?,
-            // MemHandleLock with MemHandleUnlock 9,553, and MemPtrNew of 64
-            // bytes with MemPtrFree 13,670: halved between the two, how
-            // each pair is split not measured.
+            // MemHandleLock with MemHandleUnlock 9,553: halved between the
+            // two, how the pair is split not measured.
             0xA021 | 0xA022 => 4_776.0,
-            0xA013 | 0xA012 => 6_835.0,
+            // MemPtrNew: 8,606, and 70.5 for each chunk made before it and
+            // not yet freed, as a game's start-up makes many; MemChunkFree
+            // 5,250 (200, 400 and 800 chunks of 16 bytes in a run, 18, 55
+            // and 178 ticks to make, 6, 12 and 25 to free, and 60 in 3).
+            0xA013 => {
+                self.live_chunks += 1;
+                8_400.0 + 70.5 * f64::from(self.live_chunks - 1)
+            }
+            0xA012 => {
+                self.live_chunks = self.live_chunks.saturating_sub(1);
+                5_150.0
+            }
+            // WinCreateOffscreenWindow: 23,500 and 600 for each made before
+            // it and not deleted, whatever its size; WinDeleteWindow
+            // 13,900 (16 square, 100 in a run, 32 ticks to make and 8 to
+            // delete; made and deleted in turn, 16 and 160 square, 45
+            // ticks for 200). Fifty of 64 square in a run take 14 ticks,
+            // which this does not fit (a gap).
+            0xA1F7 => {
+                self.live_windows += 1;
+                23_500.0 + 600.0 * f64::from(self.live_windows - 1)
+            }
+            0xA1F8 => {
+                self.live_windows = self.live_windows.saturating_sub(1);
+                13_900.0
+            }
+            // WinSetDrawWindow and WinGetDrawWindow (5,000 each, 11 and 8
+            // ticks), and MemPtrUnlock (with MemHandleLock, 2,000 in 116
+            // ticks): the probe's loop around each its own.
+            0xA1FD => 312.0,
+            0xA1FE => 214.0,
+            0xA035 => 4_650.0,
+            // SysAppStartup: 7.47 a byte of the program's globals, made
+            // and cleared, past what the launch's own clocks hold
+            // (time::installed_launch_ticks): 30,000 bytes more take 1.36
+            // ticks more (traced, launchinstall and launchinstall4); and
+            // three searches of the program's resources for `code` 0 and 1
+            // and `data` 0, 390 a resource passed before each is found,
+            // past where the probes the launch was fitted to hold them,
+            // first: a program holding them 78th to 80th of 81 takes
+            // 91,600 clocks more (traced).
+            0xA08F => {
+                let at = |kind: &[u8; 4], id| {
+                    self.resources
+                        .iter()
+                        .position(|(k, i, _)| k.0 == *kind && *i == id)
+                        .map_or(0.0, |at| f64::from(u32::try_from(at).unwrap_or(u32::MAX)))
+                };
+                self.globals_cost() + 390.0 * (at(b"code", 0) + at(b"code", 1) + at(b"data", 0) - 3.0)
+            }
+            // PrefGetAppPreferencesV10, which finds nothing (prefv10):
+            // 2,000 in 2,994 ticks from a probe of 4 resources, and a
+            // search through the program's own, as `DmGetResource`'s.
+            0xA22E => 246_475.0 + self.own_search(4),
             // EvtGetPen reads the digitizer: 44,411 with the pen up, and as
             // much taken with it down, not measured.
             0xA11E => 44_411.0,
@@ -72,10 +126,31 @@ impl Engine {
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
             0xA076 => 5_591.0 + 16.01 * f64::from(self.arg32(12)?),
             // DmGetRecord with DmReleaseRecord 10,211, and DmGetResource of
-            // the system's with DmReleaseResource 30,140: halved, how each
-            // pair is split not measured.
+            // the system's with DmReleaseResource 30,140, from a probe of 6
+            // resources: halved, how each pair is split not measured. A
+            // resource the program's own database does not hold is looked
+            // for through all of it first, 390 a resource it holds (traced:
+            // the searches of a program of 81 resources and one of 4). One
+            // it holds is charged as the system's, what it costs not
+            // measured.
             0xA05C | 0xA05E => 5_106.0,
-            0xA05F | 0xA061 => 15_070.0,
+            0xA05F => {
+                let kind = self.arg32(0)?.to_be_bytes();
+                let id = self.arg16(4)?;
+                if self.resource(kind, id).is_some() {
+                    15_070.0
+                } else {
+                    15_070.0 + self.own_search(6)
+                }
+            }
+            0xA061 => 15_070.0,
+            // DmCreateDatabase and DmDeleteDatabase: a part, and a part for
+            // each database the program has made and not deleted, fitted
+            // to 30 made and deleted in turn (62 ticks), 30 made in a run
+            // (41) and those found and deleted (43): how either grows with
+            // the databases there are is not found, this fits the three.
+            0xA041 => 183_000.0 + 3_000.0 * self.made_databases(),
+            0xA042 => 154_600.0 + 5_440.0 * self.made_databases(),
             _ => return Ok(()),
         };
         self.cpu.cycles += clocks as u64;
@@ -120,13 +195,27 @@ impl Engine {
         Ok(4_612.0 + per * f64::from(across.max(down)))
     }
 
-    /// `WinDrawBitmap` of an uncompressed bitmap: 12,242, and a row 265.1
-    /// and 51.04 a byte of it (16, 32 and 64 square, drawn at x 8).
+    /// `WinDrawBitmap` of an uncompressed bitmap: 12,300, a row 271.07 and
+    /// 51.254 a byte of it, less 58.33 a byte of a row -- fitted exactly to
+    /// four sizes, 16, 32 and 64 square and 64 by 16, drawn at x 8, which
+    /// a cost of a part and a part a row fits none of; not a rule found.
     fn bitmap_cost(&self) -> Result<f64, super::Stop> {
         let bitmap = self.arg32(0)?;
         let height = f64::from(self.read16(bitmap + 2)? as i16).max(0.0);
-        let row_bytes = f64::from(self.read16(bitmap + 4)?);
-        Ok(12_242.0 + height * (265.1 + 51.04 * row_bytes))
+        let row_bytes = self.read16(bitmap + 4)?;
+        if self.read16(bitmap + 6)? & 0x8000 != 0 {
+            // Compressed by rows: 11,970, and a row 968 and 115.9 a byte,
+            // and 11.8 a byte that differs from the row above, which is
+            // what the packed bytes hold past a flag byte for each eight
+            // (64 and 128 across, 16 and 64 down, every byte differing
+            // and none past the first row: case:trapcost8).
+            let groups = f64::from(row_bytes.div_ceil(8));
+            let packed = f64::from(self.read16(bitmap + 16)?);
+            let differing = (packed - 2.0 - height * groups).max(0.0);
+            return Ok(11_970.0 + height * (968.0 + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
+        }
+        let row_bytes = f64::from(row_bytes);
+        Ok(12_300.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes)
     }
 
     /// `FrmDrawForm`: 72,468 for a form of a title alone, and 93,056 a
@@ -141,6 +230,26 @@ impl Engine {
             }
         }
         Ok(72_468.0 + 93_056.0 * buttons)
+    }
+
+    /// What `SysAppStartup` costs past the 300 bytes of globals of the
+    /// programs the launch was fitted to.
+    fn globals_cost(&self) -> f64 {
+        let bytes = self
+            .resource(*b"code", 0)
+            .filter(|code| code.len() >= 8)
+            .map_or(0, |code| {
+                u32::from_be_bytes([code[0], code[1], code[2], code[3]])
+                    .saturating_add(u32::from_be_bytes([code[4], code[5], code[6], code[7]]))
+            });
+        7.47 * (f64::from(bytes) - 300.0)
+    }
+
+    /// A search through all the program's own resources, past the
+    /// `measured` the probe it was measured in held: 390 a resource.
+    fn own_search(&self, measured: u32) -> f64 {
+        let held = u32::try_from(self.resources.len()).unwrap_or(u32::MAX);
+        390.0 * (f64::from(held) - f64::from(measured))
     }
 
     /// A rectangle's width and height, none below nothing.

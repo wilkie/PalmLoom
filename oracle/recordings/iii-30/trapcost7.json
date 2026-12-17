@@ -1,0 +1,79 @@
+{
+  "case": "trapcost7",
+  "caseHash": "sha256:1f85dc3bfd62fa6a0230d88eea40a52caead5d7ba0a0c4f71cb24ac0d443efc7",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "WinCreateOffscreenWindow 16 square, 100 in a run",
+          "function": "ticks",
+          "result": "32"
+        },
+        {
+          "args": "WinDeleteWindow 16 square, 100 in a run",
+          "function": "ticks",
+          "result": "8"
+        },
+        {
+          "args": "WinCreateOffscreenWindow 64 square, 50 in a run",
+          "function": "ticks",
+          "result": "14"
+        },
+        {
+          "args": "WinDeleteWindow 64 square, 50 in a run",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "made and deleted, 16 square, 200",
+          "function": "ticks",
+          "result": "45"
+        },
+        {
+          "args": "made and deleted, 160 square, 200",
+          "function": "ticks",
+          "result": "45"
+        },
+        {
+          "args": "WinSetDrawWindow, 5,000",
+          "function": "ticks",
+          "result": "11"
+        },
+        {
+          "args": "WinGetDrawWindow, 5,000",
+          "function": "ticks",
+          "result": "8"
+        },
+        {
+          "args": "MemHandleLock and MemPtrUnlock, 2,000",
+          "function": "ticks",
+          "result": "116"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

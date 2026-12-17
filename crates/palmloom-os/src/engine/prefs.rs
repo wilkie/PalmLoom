@@ -211,11 +211,17 @@ impl Engine {
     /// [measured: case:sysrandom, seeds of 1, 12345, -1 and 0x7FFFFFFF].
     pub(super) fn sys_random(&mut self) -> Answer {
         let seed = self.arg32(0)?;
+        self.cpu.registers.d[0] = self.random_drawn(seed);
+        Ok(())
+    }
+
+    /// The next of `SysRandom`'s numbers, from `seed`, or from the last
+    /// where it is nought.
+    pub(super) fn random_drawn(&mut self, seed: u32) -> u32 {
         let seed = if seed == 0 { self.prefs.random.unwrap_or(RANDOM_AT_RESET) } else { seed };
         let next = seed.wrapping_mul(0x015A_4E35).wrapping_add(1);
         self.prefs.random = Some(next);
-        self.cpu.registers.d[0] = (next >> 16) & 0x7FFF;
-        Ok(())
+        (next >> 16) & 0x7FFF
     }
 
     /// `Err KeyRates(Boolean set, UInt16 *initDelayP, UInt16 *periodP,

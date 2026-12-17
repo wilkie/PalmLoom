@@ -1,0 +1,3 @@
+about = "WinCreateOffscreenWindow and WinDeleteWindow timed apart, WinSetDrawWindow, WinGetDrawWindow, MemPtrUnlock"
+configurations = ["iii-30"]
+timeout = 300

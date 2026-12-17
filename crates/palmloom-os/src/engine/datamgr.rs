@@ -195,6 +195,13 @@ impl Engine {
 
     // --- databases -------------------------------------------------------
 
+    /// The databases the program has made and not deleted, for what making
+    /// and deleting one costs (`cost.rs`).
+    pub(super) fn made_databases(&self) -> f64 {
+        let made = self.dm.databases.iter().filter(|database| database.program_made).count();
+        f64::from(u32::try_from(made).unwrap_or(u32::MAX))
+    }
+
     /// `Err DmCreateDatabase(UInt16 cardNo, const Char *nameP, UInt32
     /// creator, UInt32 type, Boolean resDB)`.
     pub(super) fn dm_create_database(&mut self) -> Answer {
@@ -214,6 +221,10 @@ impl Engine {
         {
             return self.dm_error(ERR_ALREADY_EXISTS);
         }
+        // A number of SysRandom's is drawn for each made, a call of 0's,
+        // what it is for not measured [measured: case:randomcreate]. Where
+        // the name or the creator is refused, not measured.
+        self.random_drawn(0);
         self.dm.made += 1;
         let id = self.dm.made * 2;
         let database = Database {
