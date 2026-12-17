@@ -1,0 +1,9 @@
+about = "iRogue 1.1.0: its first screen, ten seconds after it is launched"
+program = "game-irogue"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

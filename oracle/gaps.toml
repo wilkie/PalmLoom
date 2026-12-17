@@ -103,3 +103,45 @@ case = "netsettings"
 where = { function = "data bytes", args = "after" }
 kind = "gap"
 reason = "The reference's Net library keeps its settings in Net Prefs, a record added the first time each group of them is set: after NetLibSettingSet of 9, NetLibIFSettingSet of the PPP interface's 0x10, its NetLibIFAttach, and its 0x0C and 0x0D. What the records hold does not read through the Memory Manager (the debug ROM stops: an invalid handle), so PalmLoom keeps nothing of them."
+
+[[gap]]
+case = "corpus/bridge"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Bridge deals from SysRandom seeded with the ticks partway through its start-up. PalmLoom launches it at the reference's tick, but its start-up takes another number of ticks there: most of the system's calls are not yet charged their clocks (engine/cost.rs). The deal, and so the screen, is another."
+
+[[gap]]
+case = "corpus/daleks"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Daleks places the Daleks from SysRandom seeded with the ticks partway through its start-up, as Bridge deals: the same number of pixels, the Daleks elsewhere, its start-up taking another number of ticks on PalmLoom while most system calls are not charged their clocks."
+
+[[gap]]
+case = "corpus/freecell"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "FreeCell's deal is random, seeded as it starts; drawn the same, dealt otherwise, its start-up taking another number of ticks on PalmLoom while most system calls are not charged their clocks."
+
+[[gap]]
+case = "corpus/invaders"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Invaders is animating ten seconds in, and its invaders are where its own time puts them: PalmLoom's start-up and frames take other ticks while most system calls are not charged their clocks."
+
+[[gap]]
+case = "corpus/tank"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Tank! is animating ten seconds in, timing its frames by the ticks: PalmLoom's frames take other ticks while most system calls are not charged their clocks."
+
+[[gap]]
+case = "corpus/irogue"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "iRogue's dungeon is random, seeded as it starts; and its opening message's font comes from a stack word it never sets, as Palm OS 3.0 has not the 3.5 font setting it asks for: bold on the reference, plain on PalmLoom. Neither is a thing to copy."

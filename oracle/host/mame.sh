@@ -3,11 +3,12 @@
 # as PalmLoom's host (oracle.toml, [host.mame]).
 #
 #     mame.sh -version
-#     mame.sh RUN STIMULUS OUTPUT DRIVER BIOS RAMSIZE ROM ROMFILE LAUNCH
+#     mame.sh RUN STIMULUS OUTPUT DRIVER BIOS RAMSIZE ROM ROMFILE LAUNCH WITH TIMELINE
 #
 # RUN is the run's own directory: MAME's ROM path is laid out in it, with
 # ROMFILE under the name MAME knows it by (ROM), and nothing of MAME's own
-# settings is read or kept. record.lua does the rest.
+# settings is read or kept. WITH and TIMELINE are a program case's own
+# files and its timeline (record.lua). record.lua does the rest.
 
 set -eu
 
@@ -22,8 +23,10 @@ if [ "${1:-}" = -version ]; then
 fi
 
 run=$1 stimulus=$2 output=$3 driver=$4 bios=$5 ramsize=$6 rom=$7 romfile=$8
-PALMLOOM_LAUNCH=$9
+PALMLOOM_LAUNCH=$9 PALMLOOM_WITH=${10:-} PALMLOOM_TIMELINE=${11:-[]}
 here=$(cd "$(dirname "$0")" && pwd)
+PALMLOOM_HOST=$here
+export PALMLOOM_WITH PALMLOOM_TIMELINE PALMLOOM_HOST
 
 mkdir -p "$run/roms/$driver"
 ln -sf "$romfile" "$run/roms/$driver/$rom"

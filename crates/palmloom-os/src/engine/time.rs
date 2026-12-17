@@ -299,6 +299,20 @@ const CLOCK_START: u32 = 0xB0D0_8D00;
 /// in its tick the smallest lands is fitted to those (12,409 to 88,234
 /// clocks in, the middle taken). The release ROM's: the debug ROM's are eight later
 /// [measured: case:launchticks, case:launchticks2, case:launchticks3].
+/// The tick a program put on the device by the host's installer
+/// (`oracle/host/install.lua`) is launched at: the tick the installer
+/// tells, at whose edge it calls `SysUIAppSwitch`, and 1,829,083 clocks
+/// and 823 a resource of the program's later, as the OS launches it. Of
+/// 4 to 404 resources, its first tick is 11 later to 154 of them, 12
+/// from 204 to 354, and 13 at 404, and 11 of 4 with 30 KB in one: the
+/// clocks fitted to those [measured: case:launchinstall,
+/// case:launchinstall2, case:launchinstall3].
+pub(super) fn installed_launch_ticks(installed: u32, resources: usize) -> u32 {
+    let resources = u64::try_from(resources).unwrap_or(u64::MAX / 1_000);
+    let clocks = 1_829_083 + 823 * resources;
+    installed + u32::try_from(clocks / 164_700).unwrap_or(0)
+}
+
 pub(super) fn launch_ticks(bytes: usize) -> u32 {
     // In thousandths of a clock.
     let bytes = i64::try_from(bytes).unwrap_or(i64::MAX / 32_000);
@@ -306,10 +320,13 @@ pub(super) fn launch_ticks(bytes: usize) -> u32 {
     968 + u32::try_from(past / 164_700_000).unwrap_or(0)
 }
 
-/// The clock's seconds into 1998 as a program is launched on the release
-/// ROM: 2:02:21 am, the same whatever the program's size [measured:
-/// case:launchticks, case:launchticks2].
-pub(super) const LAUNCH_SECONDS: u32 = 7_341;
+/// The clock's seconds into 1998 on the release ROM, its ticks taken from
+/// them: a second turns as the ticks reach a hundred, 2:02:21 am at ticks
+/// 968 to 971, 2:02:22 at 1047, 2:02:23 at 1159. The clock was set as
+/// the system started, and goes on as a program is launched later
+/// [measured: case:launchticks, case:launchticks2, case:launchinstall,
+/// case:launchinstall2, case:launchinstall3].
+pub(super) const BOOT_SECONDS: u32 = 7_332;
 
 impl Engine {
     /// `UInt32 TimGetSeconds(void)`: the first of 1998, 2:02:21 am as the

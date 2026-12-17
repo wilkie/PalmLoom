@@ -831,6 +831,92 @@ impl Engine {
         self.database_from_image(&image).map(Some)
     }
 
+    /// A database the host's installer put on the device after the
+    /// program (`oracle/host/install.lua`): each resource, or each record
+    /// with its attributes, the busy bit off, and unique ID, and its
+    /// application information block, its attributes but open, and its
+    /// version. Its dates are made now and its modification number left
+    /// nought, its ID seed the system's: what the installer's calls leave
+    /// of those is not measured. A sort information block is not.
+    pub(super) fn installed_database(&mut self, image: &[u8]) -> Result<u32, Stop> {
+        let Ok(parsed) = palmloom_pdb::Database::parse(image) else {
+            return fault("an installed database that does not read");
+        };
+        if parsed.header.sort_info != 0 {
+            return fault("an installed database's sort information: not measured");
+        }
+        let mut starts: Vec<usize> = vec![image.len()];
+        let offset = |data: &[u8]| data.as_ptr() as usize - image.as_ptr() as usize;
+        let mut records = Vec::new();
+        let mut resources = Vec::new();
+        match &parsed.entries {
+            palmloom_pdb::Entries::Records(found) => {
+                for record in found {
+                    starts.push(offset(record.data));
+                    let handle = self.installed_chunk(record.data)?;
+                    records.push(Record {
+                        attributes: record.attributes & !BUSY,
+                        unique: record.unique_id,
+                        handle: Some(handle),
+                    });
+                }
+            }
+            palmloom_pdb::Entries::Resources(found) => {
+                for resource in found {
+                    starts.push(offset(resource.data));
+                    let handle = self.installed_chunk(resource.data)?;
+                    resources.push(Resource {
+                        kind: u32::from_be_bytes(resource.kind.0),
+                        id: resource.id,
+                        handle,
+                    });
+                }
+            }
+        }
+        let app_info = match parsed.header.app_info as usize {
+            0 => None,
+            start => {
+                let end = starts.iter().copied().filter(|&at| at > start).min();
+                let bytes = &image[start..end.unwrap_or(image.len())];
+                Some(self.installed_chunk(bytes)?)
+            }
+        };
+        self.dm.made += 1;
+        let id = self.dm.made * 2;
+        let now = self.seconds_now();
+        self.dm.databases.push(Database {
+            id,
+            name: parsed.header.name.clone(),
+            creator: u32::from_be_bytes(parsed.header.creator.0),
+            kind: u32::from_be_bytes(parsed.header.kind.0),
+            modification: 0,
+            records,
+            opens: 0,
+            next_id: FIRST_ID,
+            app_info,
+            attributes: parsed.header.attributes & !OPEN,
+            version: parsed.header.version,
+            dates: [now, now, 0],
+            resources,
+            program_made: true,
+            baseline: 0,
+        });
+        Ok(id)
+    }
+
+    /// A chunk of the storage heap's holding these bytes.
+    fn installed_chunk(&mut self, bytes: &[u8]) -> Result<u32, Stop> {
+        if bytes.is_empty() {
+            return fault("an installed entry of no bytes, which the installer leaves out");
+        }
+        let Some(handle) = self.new_handle(STORAGE_HEAP, bytes.len() as u32)? else {
+            return fault("no room for an installed database");
+        };
+        let (at, _) = self.handle_chunk(handle)?;
+        self.write(at, bytes)?;
+        Ok(handle)
+    }
+
     pub(super) fn database_from_image(&mut self, image: &[u8]) -> Result<u32, Stop> {
         let Ok(parsed) = palmloom_pdb::Database::parse(image) else {
             return fault("a default image that does not read");

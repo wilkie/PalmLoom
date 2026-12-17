@@ -5,6 +5,14 @@
 //! what it writes to the UART is compared with what the reference wrote,
 //! record by record.
 //!
+//! So is every recording of `iii-30-install`, where the host's installer
+//! put the program on the device a resource at a time with its own files
+//! (`oracle/host/install.lua`): its first record, the host's, is the tick
+//! it launched the program at, and the engine launches it then and
+//! installs the files. A program case's (`oracle/probes/corpus`) records
+//! are all the host's, its pictures as its timeline asks: the engine
+//! plays the timeline and takes them.
+//!
 //! Every case must run to its end, and every record agree or be a gap named
 //! in `oracle/gaps.toml`; a gap that has come to agree fails too, so the
 //! list only shrinks. A case a gap covers whole, a program not yet run to
@@ -19,15 +27,18 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use palmloom_os::engine::{Engine, Stop};
+use palmloom_os::engine::{Engine, Step, Stop};
 use palmloom_os::traps;
+use retroracle::case::Case;
 use retroracle::compare;
 use retroracle::gaps::{Gaps, Where};
-use retroracle::hash::CaseHash;
 use retroracle::recording::{Observation, Recording};
+use retroracle::record::Recorder;
 use retroracle::wire::{self, Encoding};
 
 const CONFIGURATION: &str = "iii-30";
+/// The configuration whose host installs the program and its files.
+const INSTALLED: &str = "iii-30-install";
 const BUDGET: u64 = 500_000_000;
 
 fn oracle() -> PathBuf {
@@ -40,47 +51,140 @@ fn recording(case: &str) -> Option<Recording> {
     Some(Recording::from_json(&text).expect("a recording reads"))
 }
 
+/// The tick the host's installer launched the program at: its first
+/// record.
+fn installed(recording: &Recording) -> Option<u32> {
+    let records = recording.observations["records"].as_records()?;
+    let first = records.first().filter(|record| record.function == "installed")?;
+    first.result.parse().ok()
+}
+
+/// A case run on the engine, as on a configuration: how it stopped, and
+/// what it wrote, the host's records with it.
+fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Stop, Vec<u8>), String> {
+    let prc = fs::read(&case.stimulus).map_err(|e| format!("{}: {e}", case.stimulus.display()))?;
+    let mut engine = match Engine::launch(&prc) {
+        Ok(engine) => engine,
+        Err(stop) => return Ok((stop, Vec::new())),
+    };
+    let installed = match recording.configuration.as_str() {
+        INSTALLED => Some(installed(recording).ok_or("no tick the program was installed at")?),
+        _ => None,
+    };
+    if let Some(installed) = installed {
+        engine.launched_installed(installed);
+    }
+    if let Some(rom) = rom {
+        engine.read_fonts(rom);
+    }
+    for path in &case.with {
+        let image = fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        if let Err(stop) = engine.install(&image) {
+            return Ok((stop, Vec::new()));
+        }
+    }
+    let mut host = installed.map_or_else(String::new, |at| format!("installed\t\t{at}\n"));
+    if !case.is_program() {
+        let stop = engine.run(BUDGET);
+        return Ok((stop, [host.into_bytes(), engine.machine.sent].concat()));
+    }
+    // A program case: its timeline played from the tick it was launched
+    // at, as the host plays it, and its end once its pictures are taken.
+    let at = installed.ok_or("a program case not installed")?;
+    let mut pictures = 0;
+    for step in &recording.timeline {
+        let tick = at + (step["at"].as_f64().ok_or("a step with no time")? * 100.0).round() as u32;
+        if let Some(name) = step["picture"].as_str() {
+            engine.play(Step::Picture { name: name.to_string(), at: tick });
+            pictures += 1;
+        } else if let Some(point) = step["tap"].as_array() {
+            let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
+            let x = point[0].as_i64().ok_or("a tap with no x")? as i16;
+            let y = point[1].as_i64().ok_or("a tap with no y")? as i16;
+            engine.play(Step::Tap { x, y, at: tick, held });
+        } else {
+            return Err(format!("a step of the timeline the engine does not play: {step}"));
+        }
+    }
+    let mut spent = 0;
+    let stop = loop {
+        let stop = engine.run(1_000_000);
+        spent += 1_000_000;
+        let taken = engine.machine.sent.windows(6).filter(|window| window == b"drawn\t").count();
+        if taken >= pictures {
+            host.push_str(&String::from_utf8_lossy(&engine.machine.sent));
+            host.push_str(&wire::end());
+            break Stop::Ended;
+        }
+        if stop != Stop::Budget || spent >= BUDGET {
+            host.push_str(&String::from_utf8_lossy(&engine.machine.sent));
+            break stop;
+        }
+    };
+    Ok((stop, host.into_bytes()))
+}
+
+/// Every case's recordings on the configurations replayed, or the one
+/// `PALMLOOM_CASE` names.
+fn trials() -> Vec<(Case, Recording)> {
+    let recorder = Recorder::open(&oracle()).expect("oracle.toml reads");
+    let mut trials: Vec<(Case, Recording)> = Vec::new();
+    for case in recorder.cases().expect("the cases are there") {
+        for configuration in [CONFIGURATION, INSTALLED] {
+            let path = recorder.recording_path(&case.id, configuration);
+            if let Ok(text) = fs::read_to_string(&path) {
+                let recording = Recording::from_json(&text).expect("a recording reads");
+                trials.push((case.clone(), recording));
+            }
+        }
+    }
+    if let Ok(only) = std::env::var("PALMLOOM_CASE") {
+        trials.retain(|(case, _)| case.id == only);
+    }
+    trials
+}
+
 #[test]
 fn recordings_replay() {
-    let directory = oracle().join(format!("recordings/{CONFIGURATION}"));
-    let mut cases: Vec<String> = fs::read_dir(&directory)
-        .expect("the recordings are there")
-        .filter_map(|entry| Some(entry.ok()?.path().file_stem()?.to_str()?.to_string()))
-        .collect();
-    cases.sort();
-    // PALMLOOM_CASE=<name> replays that case alone.
-    if let Ok(only) = std::env::var("PALMLOOM_CASE") {
-        cases.retain(|case| *case == only);
-    }
+    let trials = trials();
     let gaps = fs::read_to_string(oracle().join("gaps.toml")).expect("gaps.toml is there");
     let gaps = Gaps::parse(&gaps).expect("gaps.toml reads");
     let mut failures = Vec::new();
     // Text is drawn with the ROM's own glyphs, where the ROM is here.
     let rom = fs::read(oracle().join(format!(".cache/media/rom-{CONFIGURATION}"))).ok();
 
-    for case in &cases {
-        let recording = recording(case).expect("a recording listed is there");
-        let Ok(prc) = fs::read(oracle().join(format!("build/cases/{case}.prc"))) else {
-            println!("{case}: not built (pnpm oracle:build); skipped");
-            continue;
+    for (case, recording) in &trials {
+        let case_id = &case.id;
+        let name = match recording.configuration.as_str() {
+            CONFIGURATION => case_id.clone(),
+            other => format!("{case_id} on {other}"),
         };
-        if CaseHash::new().part("stimulus", &prc).finish() != recording.case_hash {
-            println!("{case}: built, and not the build that was recorded; skipped");
-            continue;
+        match case.hash() {
+            Err(_) if case.is_program() => {
+                println!("{name}: not fetched (pnpm retroracle build {case_id}); skipped");
+                continue;
+            }
+            Err(_) => {
+                println!("{name}: not built (pnpm oracle:build); skipped");
+                continue;
+            }
+            Ok(hash) if hash != recording.case_hash => {
+                println!("{name}: built, and not the build that was recorded; skipped");
+                continue;
+            }
+            Ok(_) => {}
         }
 
-        let (stop, sent) = match Engine::launch(&prc) {
-            Ok(mut engine) => {
-                if let Some(rom) = &rom {
-                    engine.read_fonts(rom);
-                }
-                (engine.run(BUDGET), engine.machine.sent)
+        let (stop, sent) = match replay(case, recording, rom.as_deref()) {
+            Ok(ran) => ran,
+            Err(why) => {
+                failures.push(format!("{name}: {why}"));
+                continue;
             }
-            Err(stop) => (stop, Vec::new()),
         };
         if rom.is_none() && matches!(&stop, Stop::Fault(what) if what.contains("no ROM's fonts")) {
             println!(
-                "{case}: draws text, and the ROM is not here (pnpm retroracle media --fetch); skipped"
+                "{name}: draws text, and the ROM is not here (pnpm retroracle media --fetch); skipped"
             );
             continue;
         }
@@ -99,7 +203,7 @@ fn recordings_replay() {
             })
             .unwrap_or_default();
         let subject = BTreeMap::from([("records".to_string(), Observation::records(&records))]);
-        let comparison = compare::compare(&recording, &subject);
+        let comparison = compare::compare(recording, &subject);
         let agreed: usize = comparison
             .observations
             .iter()
@@ -115,18 +219,18 @@ fn recordings_replay() {
             }
             other => format!("{other:?}"),
         };
-        println!("{case}: {agreed} of {total} records agree; {stopped}");
+        println!("{name}: {agreed} of {total} records agree; {stopped}");
         // A case a gap covers whole may stop short: its gap says why, and
         // its count of what agrees still holds it.
         let covered_whole = gaps
             .gaps
             .iter()
-            .any(|gap| gap.case == *case && gap.covers == Where::default());
+            .any(|gap| gap.case == *case_id && gap.covers == Where::default());
         if stop != Stop::Ended && !covered_whole {
-            failures.push(format!("{case}: {stopped}"));
+            failures.push(format!("{name}: {stopped}"));
         }
         for problem in gaps.judge(&comparison) {
-            failures.push(format!("{case}: {problem}"));
+            failures.push(format!("{name}: {problem}"));
         }
         // PALMLOOM_SHOW=all shows every difference, not the first ten.
         let shown = if std::env::var("PALMLOOM_SHOW").is_ok_and(|show| show == "all") {

@@ -155,6 +155,16 @@ impl Drag {
     }
 }
 
+/// A step of a program case's timeline, at a tick.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Step {
+    /// A picture taken.
+    Picture { name: String, at: u32 },
+    /// The pen put down at a point of the screen, and lifted so many ticks
+    /// later.
+    Tap { x: i16, y: i16, at: u32, held: u32 },
+}
+
 /// A probe's request for later (`oracle/host/record.lua`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Later {
@@ -442,6 +452,26 @@ impl Engine {
             self.events.presses.push((self.events.ticks, self.events.ticks + ms / 10));
             self.events.pen = (x, y, true);
         }
+    }
+
+    /// A step of a program case's timeline, as the host plays it
+    /// (`oracle/host/record.lua`): a picture taken, or a tap, at a tick,
+    /// held so many.
+    pub(super) fn timeline_step(&mut self, step: Step) {
+        let later = match step {
+            Step::Picture { name, at } => Later::Picture {
+                name,
+                rows: false,
+                at,
+            },
+            Step::Tap { x, y, at, held } => Later::Tap {
+                x,
+                y: digitized(i32::from(y)) as i16,
+                at,
+                ticks: held,
+            },
+        };
+        self.events.later.push_back(later);
     }
 
     /// A stroke drawn, its time passed: the pen down at its start, as the

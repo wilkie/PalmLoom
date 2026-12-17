@@ -1217,12 +1217,14 @@ impl Engine {
     /// them for a picture asked for later: `drawn` with the CRC-32 of its
     /// bits, how many pixels are black and the box they are in, and, if
     /// asked, each row that has any, never to be committed. One bit a
-    /// pixel, as the host takes it.
+    /// pixel, where the LCD controller's start address says, as the host
+    /// takes it: a program that moves the screen itself, as the corpus's
+    /// minesweeper does, is pictured where it moved it.
     pub(super) fn picture_records(&self, name: &str, rows: bool) -> Result<String, Stop> {
         let row_bytes = ROW_BYTES as u32;
         let mut bytes = Vec::new();
         for index in 0..row_bytes * SCREEN as u32 {
-            bytes.push(self.byte(self.screen + index)?);
+            bytes.push(self.byte(self.machine.screen_start + index)?);
         }
         let mut crc = 0xFFFF_FFFFu32;
         for &byte in &bytes {

@@ -51,6 +51,8 @@ args = [
     "{option.rom}",
     "{media.{option.media}}",
     "{option.launch}",
+    "{with}",
+    "{timeline}",
 ]
 version_args = ["-version"]
 version = "0.264"
@@ -77,3 +79,136 @@ options = { bios = "3.0ed", rom = "palmos30-en-dbg.rom", media = "rom-iii-30-deb
 extends = "iii-30"
 label = "Palm III, 2 MB, Palm OS 3.0 (English), the probe launched by a tap on its icon"
 options = { launch = "tap:133:68" }
+
+# The reference again, with the program put on the device a resource or a
+# record at a time, its own files after it, as a HotSync would put them
+# (host/install.lua): for programs over the 64 KB DmCreateDatabaseFromImage
+# takes, the corpus's (corpus/README.md).
+[configuration.iii-30-install]
+extends = "iii-30"
+label = "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time"
+options = { launch = "install" }
+
+# The corpus (corpus/README.md): programs of the day, each a program case
+# in probes/corpus, fetched from the Internet Archive's copies and held to
+# their SHA-256. Nothing of theirs is committed.
+
+# SFCave
+[media.game-sfcave]
+source = "fetch"
+url = "https://archive.org/download/palm3_sfcave/sfcave.prc"
+sha256 = "8330080359f5e465bb00eb8f7fe668be780000e5098381f56f9c8d23cfaa5a17"
+
+# Reversi
+[media.game-reversi]
+source = "fetch"
+url = "https://archive.org/download/palm_reversi/reversi.prc"
+sha256 = "e71d28561e843c7647320d38b4995c0226078191beebb0d215bf4f45d1b79727"
+
+# MineSweeper
+[media.game-minesweeper]
+source = "fetch"
+url = "https://archive.org/download/palm_minesweeper/minesweeper.prc"
+sha256 = "9b9e59956b502bdf32f423e70fd2077bd2a9c9f4a92c39184e8b0a33df44dd33"
+
+# Galax
+[media.game-galax]
+source = "fetch"
+url = "https://archive.org/download/palm3_galax/galax.prc"
+sha256 = "539c44d7d1c79f407be498397df7bf75d3c8771a07fcdff9f7b9f8b2e835d83e"
+
+# iRogue 1.1.0
+[media.game-irogue]
+source = "fetch"
+url = "https://archive.org/download/irpalmos/iRogue-1.1.0.zip/iRogue-1.1.0%2FiRogue.prc"
+sha256 = "757dbb0325d4c7740e9c8d0741627ab129b1e98333a4c91dd82077c683bf3abc"
+
+# iLarn 0.25
+[media.game-ilarn]
+source = "fetch"
+url = "https://archive.org/download/il025palmos/iLarn-0.25.zip/iLarn-025%2FiLarn.prc"
+sha256 = "a4fa8577514cbb01573504b0efa385f1199411b272e66e0faccc974fd14adf1d"
+
+# iLarn 0.25's database
+[media.game-ilarn-data]
+source = "fetch"
+url = "https://archive.org/download/il025palmos/iLarn-0.25.zip/iLarn-025%2FiLarnDB.pdb"
+sha256 = "1e6c978bc2bffa01d41dbf7ee6142a9520a0631d5aa1be514f3efbad6e008c0a"
+
+# FreeCell 1.0
+[media.game-freecell]
+source = "fetch"
+url = "https://archive.org/download/palm3_fcell10u/fcell10u.prc"
+sha256 = "56dbf8d877c91ac505e71c26b406fb120098e9e2064497e7eb4f1c3e7b452d0e"
+
+# Patience
+[media.game-patience]
+source = "fetch"
+url = "https://archive.org/download/palm3_patience/patience.prc"
+sha256 = "0c8acdd59b6a86a39480d5e93b254c753c3af8462da9c4a227a4d3e9270c8262"
+
+# Lode Runner
+[media.game-loderunner]
+source = "fetch"
+url = "https://archive.org/download/palm3_loderunner/loderunner.prc"
+sha256 = "fa612b61e0d5ee3b04475999bae4d270eedd84973981ba489bd6faf5e08ae25c"
+
+# Invaders
+[media.game-invaders]
+source = "fetch"
+url = "https://archive.org/download/palm3_invaders/invaders.prc"
+sha256 = "fd5008a28b2970fdf64242a6ee6b646e858b23097418efbdea2139107554489e"
+
+# PAC
+[media.game-pac]
+source = "fetch"
+url = "https://archive.org/download/palm_pac/pac.prc"
+sha256 = "23c4aa4570f0ab4068c2b55f63b1c687aaab78d533a45390b7a7a20530d0376c"
+
+# Daleks
+[media.game-daleks]
+source = "fetch"
+url = "https://archive.org/download/palm3_daleks/daleks.prc"
+sha256 = "a7ac91f0ae7edffe41326e8836190b569a0aa8b31dbf2405b0929ceeaeed0140"
+
+# Pilot Go
+[media.game-pilotgo]
+source = "fetch"
+url = "https://archive.org/download/palm3_pilotgo/pilotgo.prc"
+sha256 = "f695e5b7a253465471fe1967a8a6c99598be2a6033e72e15302255abca4c26c6"
+
+# SubSub
+[media.game-subsub]
+source = "fetch"
+url = "https://archive.org/download/palm3_subsub/subsub.prc"
+sha256 = "2351de6ccc9cf3acc871e354436915ebcd25e42ac54e3d4d9c1d6c5496394279"
+
+# Tank!
+[media.game-tank]
+source = "fetch"
+url = "https://archive.org/download/palm_tank/tank.prc"
+sha256 = "7d4463ecdbd16b668efb0b4b020969a22759cfe984787bd0e67b4e0294b4a6d5"
+
+# Bridge
+[media.game-bridge]
+source = "fetch"
+url = "https://archive.org/download/palm3_bridge/bridge.prc"
+sha256 = "63a7d6c3bd27c5c2e9b66340a5a1aa4c16a3f4c68acc4de79742cde7bf686d26"
+
+# Pocket Life
+[media.game-life]
+source = "fetch"
+url = "https://archive.org/download/palm_life/life.prc"
+sha256 = "cf5871f2d5a9dac335566df6825e63ebe013b9680805f5b301d2766bf0b34209"
+
+# JStones
+[media.game-jstones]
+source = "fetch"
+url = "https://archive.org/download/palm_jstones/jstones.prc"
+sha256 = "74877effb0bf1701889af42754b8d75a535dd0cfdc59264760063bba2d8e20ed"
+
+# Pikoban
+[media.game-pikoban]
+source = "fetch"
+url = "https://archive.org/download/palm_pikoban/pikoban.prc"
+sha256 = "fde97f818d56cc1719afd54789e12aa39d5c55e84a441425d9fe678698a5fbc0"

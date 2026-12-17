@@ -23,6 +23,7 @@ mod chars;
 mod datamgr;
 mod library;
 mod events;
+pub use events::Step;
 mod features;
 mod find;
 mod fields;
@@ -285,7 +286,7 @@ impl Engine {
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
         engine.events.ticks = time::launch_ticks(prc.len());
-        engine.events.clock = time::LAUNCH_SECONDS.wrapping_sub(engine.events.ticks / 100);
+        engine.events.clock = time::BOOT_SECONDS;
         engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
         engine.make_display()?;
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
@@ -331,6 +332,28 @@ impl Engine {
         engine.write32(top - 4, RETURNED)?;
         engine.cpu.registers.pc = entry;
         Ok(engine)
+    }
+
+    /// The program launched as the host's installer launches it, at the
+    /// tick it told (`oracle/host/install.lua`), not as a probe injected.
+    pub fn launched_installed(&mut self, installed: u32) {
+        self.events.ticks = time::installed_launch_ticks(installed, self.resources.len());
+    }
+
+    /// A step of a program case's timeline, played as the host plays it.
+    pub fn play(&mut self, step: Step) {
+        self.timeline_step(step);
+    }
+
+    /// The tick the program was launched at.
+    pub fn ticks(&self) -> u32 {
+        self.events.ticks
+    }
+
+    /// A database of the program's own, put on the device after it by the
+    /// host's installer: after the reset's, so after `read_fonts`.
+    pub fn install(&mut self, image: &[u8]) -> Result<(), Stop> {
+        self.installed_database(image).map(|_| ())
     }
 
     /// Runs until the probe ends, the program returns, something is not

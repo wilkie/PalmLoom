@@ -109,6 +109,7 @@ as much.
 | --- | --- | --- | --- |
 | `iii-30` | Palm III, 2 MB | 3.0, English | The reference |
 | `iii-30-debug` | Palm III, 2 MB | 3.0, English, the debug ROM | Checking the probes |
+| `iii-30-install` | Palm III, 2 MB | 3.0, English | The corpus: the program installed a resource at a time, with its own files |
 | `iii-33`, `iii-20`, `iii-10` | Palm III | 3.3, 2.0, 1.0 | Widening |
 | `iiic-40` | Palm IIIc, 8 MB | 4.0, English | Colour |
 
@@ -246,6 +247,39 @@ resources) for when there is something to hold that to.
 Refused: adding the probe to the ROM's image (a ROM so changed is not the
 ROM), and building the storage heap on the host (the oracle would then rest
 on our own understanding of the heap).
+
+### Installing a program a resource at a time
+
+`DmCreateDatabaseFromImage` takes the image in one chunk, and a chunk holds
+less than 64 KB: Lode Runner is 90 KB, iRogue 117, and iLarn comes with a
+database of its own. On `iii-30-install` the injected code is
+`host/install.lua`'s instead, which puts each database on the device as a
+HotSync would, through the ROM's own calls: `DmCreateDatabase`,
+`DmOpenDatabase`; for each resource `DmNewResource`, and for each record
+`DmNewRecord` and `DmSetRecordInfo`, each written with `DmWrite` from bytes
+shown at an address nothing is mapped to; an application information block
+by `DmNewHandle`; `DmSetDatabaseInfo` with the image's attributes and
+version; `DmCloseDatabase`. Then it waits for a tick's edge, reports
+`TimGetTicks`, and launches the first with `SysUIAppSwitch`, as the
+injection does. Nothing is written to the device's memory by the host at
+all.
+
+How long that takes depends on what is installed: 100 resources more add
+34 ticks, 400 add 190, each more than the last, and a record costs about
+as a resource does. PalmLoom does not install as the reference's installer
+does, so the host tells it: the reported tick is a recording's first
+record, `installed`, and a replay launches the program from it. What
+follows is the OS launching the program, measured, and PalmLoom's own to
+answer: 11 ticks later to 154 resources, 12 from 204 to 354, 13 at 404
+(`launchinstall`, `launchinstall2`, `launchinstall3`).
+
+A **program case** (retroracle's `SPEC.md`, 6.5) is a sidecar in
+`probes/corpus` that names its program, media in `oracle.toml` fetched
+and held to its SHA-256, the files it comes `with`, and a timeline: its
+pictures, its taps. The program writes no records; the host's are its
+records, its pictures as the timeline asks them and taken by checksum
+alone (a picture's rows would be the program's own art, and are not
+committed), and its end once the last step is past.
 
 ### Input
 
@@ -510,6 +544,8 @@ In the order that builds an engine:
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
 | `launchticks3` | As launchticks, the program 15 KB longer; release ROM only |
+| `launchinstall` | As launchticks, the program installed a resource at a time (`iii-30-install`) |
+| `launchinstall2`, `launchinstall3` | As launchinstall, with 200 and 400 string resources more |
 | `snddocmd` | SndDoCmd: tones of each loudness, length and pitch, waited for and not, and sndCmdQuiet; answers and ticks taken |
 | `menuinit` | MenuInit on a form without a menu, the menu handed to MenuHandleEvent, opened, an item chosen, disposed |
 | `ctlshow` | CtlShowControl and CtlHideControl before and after the form is drawn, and CtlSetUsable on a form drawn and not |
@@ -807,6 +843,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |
+| `launchinstall`, `launchinstall2`, `launchinstall3` | 11, 12 and 13 ticks after the installer's tick, with 4, 204 and 404 resources; the clock's second turning as the ticks reach a hundred, 2:02:21 to 2:02:23 |
 | `snddocmd` | A tone takes its length in ticks rounded up, waited for or not; no pitch, no length or loudness below 2 takes none; nought answered |
 | `menuinit` | The menu loaded, none current, not showing and not made active; the menu key opens a menu given, and its item is chosen |
 | `ctlshow` | Show and hide draw and erase at once, setting usable and visible; CtlSetUsable sets the usable bit alone, and a form drawn passes over a control not usable |

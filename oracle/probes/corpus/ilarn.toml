@@ -1,0 +1,9 @@
+about = "iLarn 0.25: its first screen, ten seconds after it is launched"
+program = "game-ilarn"
+with = ["game-ilarn-data"]
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

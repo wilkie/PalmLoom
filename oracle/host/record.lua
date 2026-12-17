@@ -26,8 +26,23 @@
 --   PALMLOOM_NAME      the database's name, as build-probe.sh gave it
 --   PALMLOOM_LAUNCH    how the probe is launched once it is a database:
 --                      "inject", by SysUIAppSwitch from the injected code;
+--                      "install", the same, the probe and PALMLOOM_WITH
+--                      put on the device a resource or a record at a time
+--                      by install.lua in place of DmCreateDatabaseFromImage;
 --                      or "tap:X:Y", by a tap of the pen on Applications
 --                      and then on its icon, at X,Y of the screen
+--   PALMLOOM_WITH      the files put on the device after it, a program's
+--                      own, their paths joined by ":"; only with "install"
+--   PALMLOOM_TIMELINE  a program case's timeline, as JSON: where it has
+--                      steps, the stimulus is a program that writes no
+--                      records, and the host's are its records. Each step
+--                      is at AT seconds after the program is launched:
+--                      {"at", "picture"} has a picture taken, as a probe's
+--                      "picture" asks; {"at", "tap": [X, Y], "hold"} the
+--                      pen put down and lifted HOLD seconds later, 0.3 if
+--                      none is said; {"at", "button", "hold"} a button
+--                      held; {"at", "keys"} keys typed. The end marker
+--                      follows the last step.
 --   PALMLOOM_SNAP      for looking: emulated seconds at which to take a
 --                      screen, as "12,14.5"
 --   PALMLOOM_TRACE     for looking: a file to write every system call to,
@@ -88,7 +103,84 @@ local name = env("PALMLOOM_NAME")
 local out = assert(io.open(env("PALMLOOM_OUTPUT"), "wb"))
 local launch = os.getenv("PALMLOOM_LAUNCH") or "inject"
 local icon_x, icon_y = launch:match("^tap:(%d+):(%d+)$")
-assert(launch == "inject" or icon_x, "PALMLOOM_LAUNCH is " .. launch)
+assert(launch == "inject" or launch == "install" or icon_x, "PALMLOOM_LAUNCH is " .. launch)
+local with = {}
+for path in (os.getenv("PALMLOOM_WITH") or ""):gmatch("[^:]+") do
+  with[#with + 1] = assert(io.open(path, "rb")):read("a")
+end
+assert(#with == 0 or launch == "install", "files to put on the device with the probe need \"install\"")
+
+-- JSON, as much as a timeline is: objects, arrays, strings, numbers.
+local function decode(text)
+  local at = 1
+  local value
+  local function space() at = text:find("[^ \t\r\n]", at) or #text + 1 end
+  local function string_()
+    local out = {}
+    at = at + 1
+    while true do
+      local c = text:sub(at, at)
+      assert(c ~= "", "a string in the timeline is not closed")
+      if c == '"' then at = at + 1; return table.concat(out) end
+      if c == "\\" then
+        local e = text:sub(at + 1, at + 1)
+        out[#out + 1] = ({ n = "\n", t = "\t", ['"'] = '"', ["\\"] = "\\", ["/"] = "/" })[e]
+          or error("the timeline's string has \\" .. e)
+        at = at + 2
+      else
+        out[#out + 1] = c
+        at = at + 1
+      end
+    end
+  end
+  function value()
+    space()
+    local c = text:sub(at, at)
+    if c == "{" then
+      local object = {}
+      at = at + 1
+      space()
+      if text:sub(at, at) == "}" then at = at + 1; return object end
+      while true do
+        space()
+        local key = string_()
+        space()
+        assert(text:sub(at, at) == ":", "the timeline's object wants a colon")
+        at = at + 1
+        object[key] = value()
+        space()
+        local next = text:sub(at, at)
+        at = at + 1
+        if next == "}" then return object end
+        assert(next == ",", "the timeline's object wants a comma")
+      end
+    elseif c == "[" then
+      local array = {}
+      at = at + 1
+      space()
+      if text:sub(at, at) == "]" then at = at + 1; return array end
+      while true do
+        array[#array + 1] = value()
+        space()
+        local next = text:sub(at, at)
+        at = at + 1
+        if next == "]" then return array end
+        assert(next == ",", "the timeline's array wants a comma")
+      end
+    elseif c == '"' then
+      return string_()
+    else
+      local number = text:match("^-?[%d.eE+-]+", at)
+      assert(number, "the timeline has what is not JSON at " .. at)
+      at = at + #number
+      return tonumber(number)
+    end
+  end
+  return value()
+end
+local program_steps = decode(os.getenv("PALMLOOM_TIMELINE") or "[]")
+-- A program case: its records are the host's, and the UART is not read.
+local program = #program_steps > 0
 local snaps = {}
 for at in (os.getenv("PALMLOOM_SNAP") or ""):gmatch("[%d.]+") do snaps[#snaps + 1] = tonumber(at) end
 local function log(...)
@@ -105,12 +197,15 @@ local ROW_BYTES, ROWS = 20, 160
 -- Where nothing is mapped: the injected code, and what it reports to.
 local CODE = 0x800000
 local NAME = 0x800080
-local REPORT = { chunk = 0x800100, created = 0x800104, found = 0x800108, switched = 0x80010C }
+local REPORT = { chunk = 0x800100, created = 0x800104, found = 0x800108, switched = 0x80010C,
+  ticks = 0x800110 }
 -- Each typing's place, its own: its code, one copy for each routine it may
 -- be entered from, and what it reports to when it begins.
 local TYPING, TYPING_SIZE = 0x801000, 0x1000
 local TYPING_AT = { EvtGetEvent = 0x000, InsPtCheckBlink = 0x400 }
 local TYPED_AT = 0x800
+-- install.lua's code, and what it copies.
+local INSTALL, SERVED = 0x840000, 0x900000
 
 -- System traps, by their selectors (Palm's SDK 3.5, CoreTraps.h).
 local TRAP = {
@@ -151,6 +246,8 @@ end
 table.sort(timeline, function(a, b) return a.at < b.at end)
 
 local keep = {} -- taps are removed when nothing holds them
+-- The records the host writes, waiting for the probe to be between lines.
+local pending = {}
 local phantom = {} -- address -> word, for the unmapped region
 
 local function hi(x) return (x >> 16) & 0xFFFF end
@@ -163,6 +260,22 @@ local function assemble(entry)
     for _, word in ipairs({ ... }) do code[#code + 1] = word end
   end
   local function trap(selector) emit(0x4E4F, selector) end
+
+  if launch == "install" then
+    -- install.lua has put them on the device, and found the first: d0.
+    emit(0x4A80)                              -- tst.l d0
+    emit(0x6700, 0)                           -- beq.w done
+    local branch = #code
+    emit(0x42A7, 0x4267, 0x2F00, 0x4267)      -- as below
+    trap(TRAP.SysUIAppSwitch)
+    emit(0x4FEF, 0x000C)
+    emit(0x33C0, hi(REPORT.switched), lo(REPORT.switched))
+    local done = #code
+    emit(0x4EF9, hi(entry), lo(entry))
+    code[branch] = (done - branch + 1) * 2
+    for index, word in ipairs(code) do phantom[CODE + (index - 1) * 2] = word end
+    return
+  end
 
   emit(0x2F3C, hi(#prc), lo(#prc))            -- move.l #size,-(sp)
   trap(TRAP.MemPtrNew)                        -- a0 = the chunk
@@ -215,19 +328,39 @@ local function inject()
     return phantom[offset] or 0x4E71
   end)
 
+  local start = CODE
+  if launch == "install" then
+    local here = env("PALMLOOM_HOST")
+    local images = { prc }
+    for _, image in ipairs(with) do images[#images + 1] = image end
+    local made = dofile(here .. "/install.lua")(images, INSTALL, SERVED, REPORT, CODE, log)
+    local code, served = made.code, made.served
+    log("install: %d words of code, %d bytes served", #code, #served)
+    keep.install = mem:install_read_tap(INSTALL, INSTALL + #code * 2 + 1, "installer", function(offset)
+      return code[(offset - INSTALL) // 2 + 1] or 0x4E71
+    end)
+    keep.served = mem:install_read_tap(SERVED, SERVED + #served + #served % 2 + 1, "served", function(offset)
+      local i = (offset & ~1) - SERVED + 1
+      return ((served:byte(i) or 0) << 8) | (served:byte(i + 1) or 0)
+    end)
+    start = INSTALL
+  end
+
   local at = entry & BUS
-  local jump = { [at] = 0x4EF9, [at + 2] = hi(CODE), [at + 4] = lo(CODE) }
+  local jump = { [at] = 0x4EF9, [at + 2] = hi(start), [at + 4] = lo(start) }
   keep.entry = mem:install_read_tap(at, at + 5, "EvtGetEvent's entry", function(offset)
     return jump[offset]
   end)
 
-  keep.report = mem:install_write_tap(REPORT.chunk, REPORT.switched + 1, "reports", function(offset, data)
+  keep.report = mem:install_write_tap(REPORT.chunk, REPORT.ticks + 3, "reports", function(offset, data)
     if offset == REPORT.chunk then
       -- The code has begun: EvtGetEvent is itself again.
       keep.entry:remove()
       local chunk = cpu.state["A0"].value
       log("inject: MemPtrNew answered %08x", chunk)
-      for index = 1, #prc do mem:write_u8((chunk & BUS) + index - 1, prc:byte(index)) end
+      if launch ~= "install" then
+        for index = 1, #prc do mem:write_u8((chunk & BUS) + index - 1, prc:byte(index)) end
+      end
     elseif offset == REPORT.created then
       log("inject: DmCreateDatabaseFromImage answered %04x", data)
     elseif offset == REPORT.found then
@@ -239,8 +372,33 @@ local function inject()
         schedule({ at = now + 0.5, tap = APPLICATIONS })
         schedule({ at = now + 2.5, tap = { tonumber(icon_x), tonumber(icon_y) } })
       end
+    elseif offset == REPORT.ticks then
+      local ticks = cpu.state["D0"].value
+      log("install: TimGetTicks answered %d, at %.3fs", ticks, machine.time:as_double())
+      -- The first record: what a replay launches it by. A probe's come
+      -- after it, as it is launched after.
+      pending[#pending + 1] = string.format("installed\t\t%d\n", ticks)
     elseif offset == REPORT.switched then
-      log("inject: SysUIAppSwitch answered %04x at %.3fs", data, machine.time:as_double())
+      local now = machine.time:as_double()
+      log("inject: SysUIAppSwitch answered %04x at %.3fs", data, now)
+      -- A program case's timeline, from now.
+      local last = now
+      for _, step in ipairs(program_steps) do
+        local at = now + assert(tonumber(step.at), "a step of the timeline has no time")
+        last = math.max(last, at)
+        if step.picture then
+          schedule({ at = at, picture = step.picture })
+        elseif step.tap then
+          schedule({ at = at, tap = { step.tap[1], step.tap[2] }, hold = step.hold })
+        elseif step.button then
+          schedule({ at = at, button = step.button, hold = step.hold or 0.3 })
+        elseif step.keys then
+          schedule({ at = at, keys = step.keys })
+        else
+          error("a step of the timeline that does nothing this host knows")
+        end
+      end
+      if program then schedule({ at = last + 0.05, finish = true }) end
     end
   end)
 end
@@ -342,8 +500,6 @@ local function along(points, fraction)
   end
   return points[1][1], points[1][2]
 end
--- The records the host writes, waiting for the probe to be between lines.
-local pending = {}
 
 local function crc32(bytes)
   local crc = 0xFFFFFFFF
@@ -445,7 +601,7 @@ end
 -- The records, a byte at a time, as they are written.
 local line = {}
 keep.utx = mem:install_write_tap(UTX, UTX + 1, "UTX", function(offset, data, mask)
-  if mask & 0x00FF == 0 then return end
+  if mask & 0x00FF == 0 or program then return end
   local byte = data & 0xFF
   out:write(string.char(byte))
   if byte == 0x0A then
@@ -559,6 +715,14 @@ keep.frame = emu.register_frame_done(function()
       type_keys(step.keys)
     elseif step.snap then
       machine.video:snapshot()
+    elseif step.finish then
+      out:write(table.concat(pending))
+      pending = {}
+      out:write("#end\t\tok\n")
+      out:close()
+      if trace then trace:close() end
+      log("the timeline's end, at %.3fs", now)
+      machine:exit()
     end
   end
 end)

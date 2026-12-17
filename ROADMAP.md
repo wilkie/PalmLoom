@@ -1167,6 +1167,32 @@ which a corpus of games will need first. Only `events` moved: its nil event of n
 timeout took no tick or one as the probe's own time fell, and it now
 starts on a tick's edge.
 
+**The corpus begins.** Nineteen games of the Internet Archive's Palm
+collection that run on Palm OS 3.0 in black and white are program cases
+(`oracle/probes/corpus`, `corpus/README.md`): each fetched from its
+published copy and held to its SHA-256, its first screen pictured ten
+seconds after it is launched. retroracle gained program cases for them:
+a program as media, the files it comes with, a timeline the host plays.
+`DmCreateDatabaseFromImage` takes no program over 64 KB, so on
+`iii-30-install` the host installs each a resource or a record at a time
+through the ROM's own calls (`host/install.lua`), and tells the tick it
+launches it at: installing takes as long as what is installed, each
+resource more than the last, which the host's installer, not the OS, is
+to blame for, so a replay launches from that tick. `launchinstall`,
+`launchinstall2` and `launchinstall3` measure what follows, the OS's
+launch, 11 ticks to 154 resources, 12 to 354, 13 at 404; and that the
+clock was set as the system started and goes on with the ticks, where
+PalmLoom had given every program 2:02:21. PalmLoom installs the files,
+plays the timeline and pictures the screen where the LCD controller's
+start address says, as the host does (MineSweeper moves it). Thirteen of
+the nineteen first screens are the reference's: Galax, iLarn, JStones,
+Pocket Life, Lode Runner, MineSweeper, PAC, Patience, Pikoban, Pilot Go,
+Reversi, SFCave and SubSub. Bridge, Daleks and FreeCell deal otherwise,
+Invaders and Tank! animate otherwise, their start-up and frames taking
+other ticks while most of the system's calls cost no clocks here; iRogue
+deals its dungeon otherwise and takes its font from a stack word it never
+sets. Each is a gap that says so.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one
