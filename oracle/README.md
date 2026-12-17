@@ -567,6 +567,8 @@ In the order that builds an engine:
 | `trapcost10` | As trapcost, of WinDrawBitmap of 64 by 32 to the display at 0 0, 8 8 and 3 8 and off the screen at 0 0 and 3 0, and DmGetResource and DmReleaseResource of the probe's own code, timed apart |
 | `trapcost11` | As trapcost, of WinDrawRectangle at three sizes, WinSetClip with WinResetClip, and WinDrawChars of ten characters clipped around all, half and none, and unclipped at columns 0 and 10 |
 | `trapcost12` | As trapcost, of WinCopyRectangle of 17 by 16 from a window off the screen to the display, at shifts of 0, 1, 3, 5 and 7 within the byte and the other way |
+| `trapcost13` | As trapcost, of WinCopyRectangle 16 rows high from off the screen to the display at widths 8 to 40, aligned, not shifted with parts of bytes, and shifted each way |
+| `trapcost14` | As trapcost, of WinCopyRectangle of 16 by 16 from windows 16, 32 and 64 across, from rows 0 and 48, to the display's rows 0 and 40 |
 | `randomcreate` | SysRandom first thing and after DmCreateDatabase, a database deleted and made again and a second made; and the ticks 30 made and deleted take, in turn and in a run |
 | `graylines` | WinDrawGrayLine's black pixels along columns at even and odd x and rows at even and odd y, drawn from either end |
 | `sysrandom` | SysRandom from the seed the reset leaves, and after seeds of 1, 12345, -1 and 0x7FFFFFFF |
@@ -874,6 +876,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost10` | A bitmap drawn at column 0 costs about half what it does at 8 or 3, to the display or off it; DmGetResource of the program's own 8,650, DmReleaseResource next to nothing |
 | `trapcost11` | WinDrawRectangle 4,700 and a row 148.4 and 1.235 a column, less than a fill; WinSetClip and WinResetClip 1,400 each; characters the clip hides cost about 955 each, not 5,633, and text it hides whole 3,623 |
 | `trapcost12` | A copy's shift within the byte costs nearly the same whatever it is; an unshifted copy with a part of a byte at its edges 51 a row more |
+| `trapcost13` | A copy's cost follows the 16-bit words its destination spans: one, two and three 64, 68 and 70 to 71 ticks a thousand not shifted, about 81, 93 to 95 and 102 to 103 shifted, shifted left a tick more than right |
+| `trapcost14` | The source window's width does not count; a copy to or from a row other than 0 takes about 330 clocks more |
 | `randomcreate` | Each DmCreateDatabase draws one of SysRandom's numbers, as a call of 0 would; DmDeleteDatabase none. Thirty made and deleted in turn take 62 ticks, thirty made in a run 41 |
 | `graylines` | A gray row's black on even columns, whatever its row and its ends; a gray column's where x and y add to an even number, whatever its ends (Daleks' column at x 159 is black on odd rows) |
 | `sysrandom` | The seed times 0x015A4E35 plus 1, kept; the number its bits 16 to 30: seed 1 gives 346 130 10982. Seeds of -1 and 0x7FFFFFFF give the same numbers. The seed the reset leaves differs between the ROMs |

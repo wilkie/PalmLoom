@@ -1,0 +1,69 @@
+{
+  "case": "trapcost14",
+  "caseHash": "sha256:b4c4af81fcbde84ed4904082f6767a28aaa9a3daf9b528abee37d841c42cc1a0",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "of 16 across to row 0, 1,000",
+          "function": "ticks",
+          "result": "62"
+        },
+        {
+          "args": "of 16 across to row 40, 1,000",
+          "function": "ticks",
+          "result": "64"
+        },
+        {
+          "args": "of 32 across to row 0, 1,000",
+          "function": "ticks",
+          "result": "62"
+        },
+        {
+          "args": "of 64 across to row 0, 1,000",
+          "function": "ticks",
+          "result": "62"
+        },
+        {
+          "args": "of 64 across to row 40, 1,000",
+          "function": "ticks",
+          "result": "64"
+        },
+        {
+          "args": "of 16 by 64 from row 0, 1,000",
+          "function": "ticks",
+          "result": "62"
+        },
+        {
+          "args": "of 16 by 64 from row 48, 1,000",
+          "function": "ticks",
+          "result": "64"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

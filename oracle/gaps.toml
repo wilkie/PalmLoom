@@ -197,3 +197,201 @@ case = "trapcost12"
 where = { function = "ticks", args = "from 40 to 45, 1,000" }
 kind = "gap"
 reason = "A copy of 17 by 16 shifted within the byte takes 93 to 95 ticks a thousand on the reference, 91 in PalmLoom: no cost of a few terms fits these with trapcost9's copies of 10, 16 and 32 across, each within its tick; what a shifted copy's cost follows past its width and the bytes it spans is not found."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "8 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "8 across, from 3 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "8 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "8 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "9 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "9 across, from 3 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "9 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "9 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "15 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "15 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost14"
+where = { function = "ticks", args = "of 16 across to row 40, 1,000" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost14"
+where = { function = "ticks", args = "of 64 across to row 40, 1,000" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost14"
+where = { function = "ticks", args = "of 16 by 64 from row 48, 1,000" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "15 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "16 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "16 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "16 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "17 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "17 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "24 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "24 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "24 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "25 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "25 across, from 3 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "25 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "25 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "32 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "32 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "32 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "40 across, from 0 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "40 across, from 3 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "40 across, from 0 to 3" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."
+
+[[gap]]
+case = "trapcost13"
+where = { function = "ticks", args = "40 across, from 3 to 0" }
+kind = "gap"
+reason = "On the reference a copy's cost follows the 16-bit words its destination spans, one, two or three of them 64, 68 and 70 to 71 ticks a thousand not shifted, 79 to 83, 93 to 95 and 102 to 103 shifted, and a copy to or from a row other than 0 takes about 330 clocks more (trapcost13, trapcost14). PalmLoom's cost follows the bytes the destination spans, fitted to trapcost3's and trapcost9's copies; no cost of the words fits all 56 copies measured within their ticks, a shifted copy's part a row not the same at 16 rows and 32."

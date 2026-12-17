@@ -1241,6 +1241,15 @@ reading of the ticks, from 321 waits, is 8,150 clocks into the call, not
 copies cost a little less than the reference's: `trapcost12` finds no
 cost of a few terms that fits every copy measured.
 
+`trapcost13` and `trapcost14` show why: the device's copy goes by the
+16-bit words its destination spans, not the bytes PalmLoom counts, and
+costs more to or from any row but 0. No cost of the words fits all 56
+copies measured within their ticks either: a shifted copy's part a row
+is not the same at 16 rows as at 32. PalmLoom keeps its fit to the
+copies before, and these probes' disagreements are gaps; a copy's cost
+to the clock is the kind of question a cycle-exact processor answers
+(`MACHINERY_PALM_SPEC.md`) better than fitting does.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one
