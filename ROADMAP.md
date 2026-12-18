@@ -1280,6 +1280,9 @@ over a line, 13) as a memo's writing turns them on, and erases them as
 they go (`memoshift`). Under the shift, a digit is typed as it is and
 the shift goes, and a tap trades the shift for the punctuation shift
 (`memoshift2`); under caps lock, the punctuation shift is not measured.
+The writing area's halves meet between x 89 and 90, and after the
+punctuation shift a stroke in the numbers' half is a number, the shift
+gone (`graffitimiddle`).
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

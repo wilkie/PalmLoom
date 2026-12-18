@@ -74,6 +74,22 @@ impl Engine {
                 match self.take_stroke() {
                     // After a tap, the punctuation shift, a stroke is a
                     // mark [measured: case:punctuation].
+                    // In the numbers' half, a number: the punctuation
+                    // shift goes [measured: case:graffitimiddle, a 1 and
+                    // no period after].
+                    Some((points, ms))
+                        if self.events.graffiti.punctuation
+                            && points
+                                .first()
+                                .is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x)) =>
+                    {
+                        self.events.graffiti.punctuation = false;
+                        self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
+                        let pending = &mut self.events.graffiti.first_stroke;
+                        if let Some(character) = super::graffiti::recognize(&points, ms, pending)? {
+                            self.graffiti_key(character)?;
+                        }
+                    }
                     Some((points, ms)) if self.events.graffiti.punctuation => {
                         self.events.graffiti.punctuation = false;
                         self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;

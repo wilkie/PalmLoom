@@ -26,9 +26,11 @@ enum Way {
 use Way::{East, North, NorthEast, NorthWest, South, SouthEast, SouthWest, West};
 
 /// The letters' half of the writing area, and the numbers', on the
-/// digitizer, by where a stroke begins: between them is not measured.
-const LETTERS: std::ops::Range<i16> = 27..76;
-const NUMBERS: std::ops::Range<i16> = 95..133;
+/// digitizer, by where a stroke begins: they meet between x 89 and 90 (a
+/// line down begun at 76 to 89 an i, at 90 to 94 a 1 [measured:
+/// case:graffitimiddle]).
+const LETTERS: std::ops::Range<i16> = 27..90;
+pub(super) const NUMBERS: std::ops::Range<i16> = 90..133;
 
 /// The strokes recognized, in the letters' half and in the numbers', and
 /// the character each makes [measured: case:graffiti, case:alphabet,
@@ -251,7 +253,7 @@ pub(super) const PERIOD: u16 = b'.' as u16;
 pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<Option<u16>, Stop> {
     let ways = shape(points, ms)?;
     if !points.first().is_some_and(|&(x, _)| LETTERS.contains(&x)) {
-        return fault("a punctuation stroke outside the letters' half: not measured");
+        return fault("a punctuation stroke outside the writing area's halves: not measured");
     }
     match PUNCTUATION_STROKES
         .iter()

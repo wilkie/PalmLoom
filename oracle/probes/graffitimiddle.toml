@@ -1,0 +1,3 @@
+about = "Graffiti strokes begun between the letters' half of the writing area and the numbers', and punctuation strokes outside the letters'"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
