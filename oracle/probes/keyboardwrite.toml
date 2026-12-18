@@ -1,0 +1,3 @@
+about = "Graffiti written while the keyboard is open, and Applications then"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

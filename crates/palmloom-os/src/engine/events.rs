@@ -545,6 +545,44 @@ impl Engine {
         Ok((x, y))
     }
 
+    /// The next step of the pen a dialog waits for, where it is a stroke or
+    /// a tap in the writing area: taken as `SysHandleEvent` takes it, the
+    /// keys it makes queued, where `read` says, or let pass; and whether it
+    /// was.
+    pub(super) fn writing_later(&mut self, read: bool) -> Result<bool, super::Stop> {
+        self.read_pen_requests();
+        let writing = |x: i16, y: i16| y >= 160 && (27..133).contains(&x);
+        let Some(index) = self
+            .events
+            .later
+            .iter()
+            .position(|later| matches!(later, Later::Tap { .. } | Later::Stroke { .. }))
+        else {
+            return Ok(false);
+        };
+        match self.events.later.get(index) {
+            Some(Later::Stroke { points, .. }) if points.first().is_some_and(|&(x, y)| writing(x, y)) => {}
+            Some(Later::Tap { x, y, .. }) if writing(*x, *y) => {}
+            _ => return Ok(false),
+        }
+        match self.events.later.remove(index) {
+            Some(Later::Stroke { points, at, ms }) => {
+                self.events.ticks = self.events.ticks.max(at) + ms / 10;
+                if read {
+                    self.graffiti_stroke(&points, ms)?;
+                }
+            }
+            Some(Later::Tap { x, y, at, ticks }) => {
+                self.events.ticks = self.events.ticks.max(at) + ticks;
+                if read {
+                    self.graffiti_tap(x, y)?;
+                }
+            }
+            _ => {}
+        }
+        Ok(true)
+    }
+
     /// The pictures a probe asked for later, taken now, as the host takes
     /// them, those due before the next tap: written as the probe's records
     /// are. A dialog that waits for the pen takes them.

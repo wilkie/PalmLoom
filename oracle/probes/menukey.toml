@@ -1,0 +1,3 @@
+about = "A letter written with Memo Pad's menu open"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

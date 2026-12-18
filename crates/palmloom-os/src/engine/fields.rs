@@ -786,9 +786,18 @@ impl Engine {
     /// `MemHandle ClipboardGetItem(const ClipboardFormatType format,
     /// UInt16 *length)`: the chunk `ClipboardAddItem` made, and the
     /// text's length [measured: case:calcmenu, the Calculator's Paste].
+    /// A format nothing was added in, ink and bitmaps always here, none and
+    /// a length of 0 [measured: case:clipboardempty].
     pub(super) fn clipboard_get_item(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let (format, length) = (self.byte(sp)?, self.arg32(2)?);
+        if format != 0 || self.fields.clipboard_handle.is_none() && self.fields.clipboard.is_empty() {
+            if length != 0 {
+                self.write16(length, 0)?;
+            }
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        }
         let Some(handle) = self.fields.clipboard_handle.filter(|_| format == 0) else {
             return super::fault("ClipboardGetItem but of a program's text: not measured");
         };

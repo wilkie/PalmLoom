@@ -1,0 +1,3 @@
+about = "A category's name written with Graffiti in Edit Categories"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

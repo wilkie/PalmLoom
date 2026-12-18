@@ -2942,6 +2942,19 @@ impl Engine {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
             self.pictures_later()?;
+            // Graffiti written, into the field with the focus, as
+            // `SysHandleEvent` takes it [measured: case:memocatwrite#named,
+            // Ni written, its N a capital].
+            if self.writing_later(true)? {
+                let field = self.focused_field(form)?;
+                while let Some([key, _, modifiers]) = self.dequeue_key() {
+                    let Some(field) = field.filter(|_| modifiers == 0) else {
+                        return fault("Graffiti written in a dialog with no field, or a command: not measured");
+                    };
+                    self.field_key(field, key)?;
+                }
+                continue;
+            }
             // Keys the host types, into the field with the focus
             // [measured: case:memocatedit#named, a category's name].
             if let Some(text) = self.keys_next() {

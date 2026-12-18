@@ -183,7 +183,7 @@ fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
 /// mirrored S as an equals sign; and down, up and down is a number sign
 /// apart and an apostrophe on one line, which this table cannot tell
 /// apart, and has as the first.
-const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 39] = [
+const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 40] = [
     (&[South], Some(b'\'')),
     (&[SouthWest], Some(b',')),
     (&[East], Some(b'-')),
@@ -206,6 +206,8 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 39] = [
     (&[East, West], Some(b'_')),
     (&[NorthEast, SouthEast, NorthWest, East], Some(b'^')),
     (&[North, SouthEast], Some(b'\t')),
+    // N's stroke: a double quote [measured: case:punctuationkeys#quoted].
+    (&[North, SouthEast, North], Some(b'"')),
     (&[SouthWest, East], Some(b'(')),
     (&[East, SouthWest, SouthEast, West], Some(b'}')),
     (&[West, South, East], Some(b'(')),

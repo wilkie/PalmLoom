@@ -526,6 +526,18 @@ impl Engine {
                     return Ok(true);
                 }
                 let bar = if given != 0 { given } else { self.menus.bar };
+                // A letter written with the menu open: the menu closed, the
+                // bits behind it back, and the key left to the program
+                // [measured: case:menukey, Memo Pad's list's i making a new
+                // memo; its trace: `WinRestoreBits` in `MenuHandleEvent`].
+                // Other keys so, not measured.
+                if bar != 0 && !command && self.bar_attr(bar)? & VISIBLE != 0 {
+                    if !(0x20..0x100).contains(&chr) {
+                        return fault("a key but a character with the menu open: not measured");
+                    }
+                    self.close_menu(bar)?;
+                    return Ok(false);
+                }
                 if bar == 0 || self.bar_attr(bar)? & COMMAND_PENDING == 0 {
                     return Ok(false);
                 }

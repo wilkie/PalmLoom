@@ -80,22 +80,7 @@ impl Engine {
         self.set_insertion_enabled(false);
         self.init_form(FORM)?;
         let form = self.cpu.registers.a[0];
-        let (mut field, mut done, mut buttons, mut arrows) = (None, None, Vec::new(), Vec::new());
-        for index in 0..self.object_count(form)? {
-            match self.object(form, index)? {
-                (FIELD, at) => field = Some((index, at)),
-                (CONTROL, at) => match self.byte(at + CONTROL_STYLE)? {
-                    BUTTON => done = Some(self.read16(at)?),
-                    PUSH_BUTTON => buttons.push((self.read16(at)?, at)),
-                    REPEATING_BUTTON => arrows.push(index),
-                    _ => {}
-                },
-                _ => {}
-            }
-        }
-        let (Some((focus, field)), Some(done), 3, &[up, down]) =
-            (field, done, buttons.len(), arrows.as_slice())
-        else {
+        let Some((focus, field, done, buttons, (up, down))) = self.keyboard_objects(form)? else {
             return fault("the keyboard's form not a field, Done, push buttons and two arrows");
         };
         let at = self.insertion(original);
@@ -122,6 +107,11 @@ impl Engine {
         // Its own loop, until Done.
         loop {
             self.pictures_later()?;
+            // Graffiti written does nothing [measured: case:keyboardwrite,
+            // a tap, a stroke and N's after the keyboard opened].
+            if self.writing_later(false)? {
+                continue;
+            }
             if let Some(key) = self.button_next() {
                 return fault(format!("the keyboard given key {key:#x}: not measured"));
             }
@@ -134,6 +124,15 @@ impl Engine {
             }
             if self.keyboard_field_tapped(field, point, (left, top))? {
                 continue;
+            }
+            // Applications, or the Calculator's button: the keyboard closed
+            // as by Done, the program asked to stop [measured:
+            // case:keyboardwrite#end].
+            if super::super::system::on_applications(x, y) || super::super::system::on_calculator(x, y) {
+                self.track_pen();
+                self.take_pen_up();
+                self.enqueue_app_stop()?;
+                break;
             }
             self.track_pen();
             let pushed = self.push_button_at(&buttons, point)?;
@@ -242,6 +241,34 @@ impl Engine {
             self.draw_key_label(layouts, &key, state)?;
         }
         self.invert_modifier(layouts, board, state)
+    }
+
+    /// The keyboard's form's objects: its field's index and the field, Done's
+    /// id, its push buttons' ids and controls, and its arrows' indexes.
+    #[allow(clippy::type_complexity)]
+    fn keyboard_objects(
+        &self,
+        form: u32,
+    ) -> Result<Option<(u16, u32, u16, Vec<(u16, u32)>, (u16, u16))>, super::super::Stop> {
+        let (mut field, mut done, mut buttons, mut arrows) = (None, None, Vec::new(), Vec::new());
+        for index in 0..self.object_count(form)? {
+            match self.object(form, index)? {
+                (FIELD, at) => field = Some((index, at)),
+                (CONTROL, at) => match self.byte(at + CONTROL_STYLE)? {
+                    BUTTON => done = Some(self.read16(at)?),
+                    PUSH_BUTTON => buttons.push((self.read16(at)?, at)),
+                    REPEATING_BUTTON => arrows.push(index),
+                    _ => {}
+                },
+                _ => {}
+            }
+        }
+        let (Some((focus, field)), Some(done), 3, &[up, down]) =
+            (field, done, buttons.len(), arrows.as_slice())
+        else {
+            return Ok(None);
+        };
+        Ok(Some((focus, field, done, buttons, (up, down))))
     }
 
     /// Its field tapped or dragged over as any field is, if the pen came

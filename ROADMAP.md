@@ -1304,9 +1304,17 @@ panic where the Calculator shortens its display's text itself under a
 selection (`calcrandom`, recorded on the device). A stroke needs about a
 second and a half before the next step, or the host's pen runs on from
 the writing area into the screen, which the device takes as asking for
-Graffiti's help. Still found and not measured: a punctuation stroke
-North, SouthEast, North; "abc" under the punctuation shift; ExgPut;
-PwdSet with an old password; ClipboardGetItem of a program's text.
+Graffiti's help. Of what they found, these are now measured: N's stroke
+under the punctuation shift, "abc" under it, ClipboardGetItem with the
+clipboard empty, PwdSet's other cases (`punctuationkeys`,
+`clipboardempty`, `pwdset2`); a letter written with a menu open
+(`menukey`); Graffiti written in a dialog, into its field
+(`memocatwrite`), and while the keyboard is open, which does nothing
+(`keyboardwrite`). Still found and not measured: ExgPut and its
+neighbour 0xA301, beaming; the keyboard's help; its own push button
+again, and switching under the shift or cap; FrmDoDialog with a control
+not a button tapped; a table's pen down while it edits with a
+selection; the Tips tapped elsewhere than Done.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

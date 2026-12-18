@@ -355,14 +355,14 @@ impl Engine {
     /// set, the new one set [measured: case:security#assigned]; over one,
     /// with the old given rightly, the new one set, or none where it is
     /// empty or NULL; with the old wrong, nothing changed [measured:
-    /// case:pwdset]. Over one with the old NULL, or none set with an old
-    /// given or none new, is not measured.
+    /// case:pwdset]. Over one with the old NULL, and none set with an old
+    /// given or none new, nothing changed [measured: case:pwdset2].
     pub(super) fn pwd_set(&mut self) -> Answer {
         let (old, new) = (self.arg32(0)?, self.arg32(4)?);
         let given = if old == 0 { None } else { Some(self.string(old)?) };
         let new = if new == 0 { Vec::new() } else { self.string(new)? };
         match (&self.prefs.password, given) {
-            (Some(_), None) => fault("PwdSet over a password with no old one: not measured"),
+            (Some(_), None) => Ok(()),
             (Some(password), Some(given)) => {
                 if *password == given {
                     self.prefs.password = (!new.is_empty()).then_some(new);
@@ -371,7 +371,7 @@ impl Engine {
             }
             (None, given) => {
                 if given.is_some_and(|given| !given.is_empty()) || new.is_empty() {
-                    return fault("PwdSet with an old password, or none new: not measured");
+                    return Ok(());
                 }
                 self.prefs.password = Some(new);
                 Ok(())

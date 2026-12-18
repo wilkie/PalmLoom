@@ -91,37 +91,7 @@ impl Engine {
                 // any [measured: case:memoshift, its N begun at 40,208];
                 // only a tap is the button's.
                 match self.take_stroke() {
-                    // After a tap, the punctuation shift, a stroke is a
-                    // mark [measured: case:punctuation].
-                    // In the numbers' half, a number: the punctuation
-                    // shift goes [measured: case:graffitimiddle, a 1 and
-                    // no period after].
-                    Some((points, ms))
-                        if self.events.graffiti.punctuation
-                            && points
-                                .first()
-                                .is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x)) =>
-                    {
-                        self.events.graffiti.punctuation = false;
-                        self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-                        let pending = &mut self.events.graffiti.first_stroke;
-                        if let Some(character) = super::graffiti::recognize(&points, ms, pending)? {
-                            self.graffiti_key(character)?;
-                        }
-                    }
-                    Some((points, ms)) if self.events.graffiti.punctuation => {
-                        self.events.graffiti.punctuation = false;
-                        self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-                        if let Some(character) = super::graffiti::punctuation(&points, ms)? {
-                            self.enqueue_key([character, 0, 0]);
-                        }
-                    }
-                    Some((points, ms)) => {
-                        let pending = &mut self.events.graffiti.first_stroke;
-                        if let Some(character) = super::graffiti::recognize(&points, ms, pending)? {
-                            self.graffiti_key(character)?;
-                        }
-                    }
+                    Some((points, ms)) => self.graffiti_stroke(&points, ms)?,
                     // A tap, read when the pen is lifted.
                     None => self.events.graffiti.tapping = true,
                 }
@@ -132,32 +102,7 @@ impl Engine {
             // case:punctuation].
             PEN_UP if self.events.graffiti.tapping => {
                 self.events.graffiti.tapping = false;
-                // On a keyboard button, its key, and the punctuation shift
-                // off [measured: case:silkbuttons, the key under the shift
-                // and the shift gone after]; the shift's dot on a form's
-                // indicator then is not measured.
-                if let Some(key) = keyboard_button(x, y) {
-                    if self.events.graffiti.punctuation && self.graffiti_state_at()?.is_some() {
-                        return fault("a keyboard button under the punctuation shift shown: not measured");
-                    }
-                    self.events.graffiti.punctuation = false;
-                    self.enqueue_key([key, 0, COMMAND]);
-                } else if self.events.graffiti.punctuation {
-                    self.events.graffiti.punctuation = false;
-                    self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-                    self.enqueue_key([super::graffiti::PERIOD, 0, 0]);
-                } else {
-                    // Under the upper shift, the shift goes, and the dot
-                    // shows in its arrow's place [measured: case:memoshift2,
-                    // the letter after the period small].
-                    let was = if self.graffiti[2] { Some(UPPER_SHIFT) } else { None };
-                    if self.graffiti[0] && self.graffiti_state_at()?.is_some() {
-                        return fault("the punctuation shift under caps lock: not measured");
-                    }
-                    self.graffiti[2] = false;
-                    self.events.graffiti.punctuation = true;
-                    self.show_graffiti_state(was, Some(PUNCTUATION_SHIFT))?;
-                }
+                self.graffiti_tap(x, y)?;
                 true
             }
             PEN_DOWN => on_silkscreen,
@@ -211,6 +156,64 @@ impl Engine {
 }
 
 impl Engine {
+    /// A stroke in the writing area, as `SysHandleEvent` takes it: the key
+    /// it makes queued, or the shift it changes.
+    pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
+        let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
+        if self.events.graffiti.punctuation {
+            // After a tap, the punctuation shift, a stroke is a mark
+            // [measured: case:punctuation]. In the numbers' half, a
+            // number: the punctuation shift goes [measured:
+            // case:graffitimiddle, a 1 and no period after].
+            self.events.graffiti.punctuation = false;
+            self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
+            if !numbers {
+                if let Some(character) = super::graffiti::punctuation(points, ms)? {
+                    self.enqueue_key([character, 0, 0]);
+                }
+                return Ok(());
+            }
+        }
+        let pending = &mut self.events.graffiti.first_stroke;
+        if let Some(character) = super::graffiti::recognize(points, ms, pending)? {
+            self.graffiti_key(character)?;
+        }
+        Ok(())
+    }
+
+    /// A tap in the writing area, as `SysHandleEvent` takes it when the pen
+    /// is lifted.
+    pub(super) fn graffiti_tap(&mut self, x: i16, y: i16) -> Answer {
+        // On a keyboard button, its key, and the punctuation shift
+        // off [measured: case:silkbuttons, the key under the shift
+        // and the shift gone after]; the shift's dot on a form's
+        // indicator erased, gone when the keyboard closes
+        // [measured: case:punctuationkeys#done].
+        if let Some(key) = keyboard_button(x, y) {
+            if self.events.graffiti.punctuation {
+                self.events.graffiti.punctuation = false;
+                self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
+            }
+            self.enqueue_key([key, 0, COMMAND]);
+        } else if self.events.graffiti.punctuation {
+            self.events.graffiti.punctuation = false;
+            self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
+            self.enqueue_key([super::graffiti::PERIOD, 0, 0]);
+        } else {
+            // Under the upper shift, the shift goes, and the dot
+            // shows in its arrow's place [measured: case:memoshift2,
+            // the letter after the period small].
+            let was = if self.graffiti[2] { Some(UPPER_SHIFT) } else { None };
+            if self.graffiti[0] && self.graffiti_state_at()?.is_some() {
+                return fault("the punctuation shift under caps lock: not measured");
+            }
+            self.graffiti[2] = false;
+            self.events.graffiti.punctuation = true;
+            self.show_graffiti_state(was, Some(PUNCTUATION_SHIFT))?;
+        }
+        Ok(())
+    }
+
     /// A hard button's key, as it goes down and as it is let go: the
     /// program asked to stop, unless the button's preference (choices 20
     /// to 23) names the one running, whose the key is [measured:

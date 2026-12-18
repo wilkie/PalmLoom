@@ -892,6 +892,12 @@ in the documentation; all of it is what an engine has to do to agree.
 | `keyboardnumbers` | "123" below the screen opens the keyboard on its numbers' layout, its push button on; "abc" with no field focused does nothing to the screen (the trace: a sound) |
 | `keyboardtaps` | Taps on the keyboard's own field, which place the insertion point there as in any field, and on its title and the space between its controls, which do nothing |
 | `calcrandom` | The Calculator given a seeded run of 45 random taps and strokes: its display's text changed by the Calculator itself while keys still reach its field, which made ours index past the text |
+| `punctuationkeys` | Under the punctuation shift, N's stroke a double quote; "abc" with the shift's dot shown, the dot gone when the keyboard closes |
+| `clipboardempty` | ClipboardGetItem before anything was added, of text, ink and bitmaps: none and a length of 0; ink none after text was added |
+| `pwdset2` | PwdSet with no password set and an empty new one or an old one given, and over one with the old NULL: nothing changed |
+| `menukey` | A letter written with Memo Pad's menu open: the menu closed, the bits behind it back, and the key Memo Pad's, a new memo made |
+| `keyboardwrite` | Graffiti written while the keyboard is open does nothing; Applications closes it and asks the program to stop |
+| `memocatwrite` | A category's name written with Graffiti in Edit Categories' name dialog, its first letter a capital |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |
 | `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |

@@ -1,0 +1,3 @@
+about = "PwdSet with no password set and an old one given or an empty new one, and over one with the old NULL"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120
