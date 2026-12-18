@@ -102,11 +102,16 @@ impl Engine {
                     self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
                     self.enqueue_key([super::graffiti::PERIOD, 0, 0]);
                 } else {
-                    if self.graffiti.iter().any(|&on| on) && self.graffiti_state_at()?.is_some() {
-                        return fault("the punctuation shift under another shown: not measured");
+                    // Under the upper shift, the shift goes, and the dot
+                    // shows in its arrow's place [measured: case:memoshift2,
+                    // the letter after the period small].
+                    let was = if self.graffiti[2] { Some(UPPER_SHIFT) } else { None };
+                    if self.graffiti[0] && self.graffiti_state_at()?.is_some() {
+                        return fault("the punctuation shift under caps lock: not measured");
                     }
+                    self.graffiti[2] = false;
                     self.events.graffiti.punctuation = true;
-                    self.show_graffiti_state(None, Some(PUNCTUATION_SHIFT))?;
+                    self.show_graffiti_state(was, Some(PUNCTUATION_SHIFT))?;
                 }
                 true
             }
@@ -196,8 +201,10 @@ impl Engine {
             if shift {
                 self.set_upper_shift(false)?;
             }
-        } else if shift && !letter {
-            return fault("a Graffiti key not a letter under the shift: not measured");
+        } else if shift {
+            // Not a letter: as it is, and the shift goes [measured:
+            // case:memoshift2, a 7].
+            self.set_upper_shift(false)?;
         }
         self.enqueue_key([key, 0, 0]);
         Ok(())

@@ -1277,8 +1277,9 @@ differs by a few pixels with every call alike: gaps.
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as
-they go (`memoshift`). The punctuation shift under another shift shown
-is not measured.
+they go (`memoshift`). Under the shift, a digit is typed as it is and
+the shift goes, and a tap trades the shift for the punctuation shift
+(`memoshift2`); under caps lock, the punctuation shift is not measured.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

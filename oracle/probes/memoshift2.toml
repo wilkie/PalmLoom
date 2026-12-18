@@ -1,0 +1,3 @@
+about = "Graffiti's shift before a digit and before the punctuation shift, in a memo"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
