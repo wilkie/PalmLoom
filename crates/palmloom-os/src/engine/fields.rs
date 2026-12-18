@@ -846,7 +846,7 @@ impl Engine {
         Ok(())
     }
 
-    fn queue_field_changed(&mut self, field: u32) -> Answer {
+    pub(super) fn queue_field_changed(&mut self, field: u32) -> Answer {
         let id = self.read16(field)?;
         let mut event = [0; EVENT];
         event[..2].copy_from_slice(&FLD_CHANGED.to_be_bytes());

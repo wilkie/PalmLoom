@@ -1,0 +1,3 @@
+about = "The keyboard's arrows, a line each"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

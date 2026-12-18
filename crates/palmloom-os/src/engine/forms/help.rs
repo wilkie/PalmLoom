@@ -83,7 +83,7 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             let ([left, top, _, _], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
-            self.track_pen();
+            let (ux, uy) = self.track_pen();
             // An arrow, enabled: a page its way, as the scroll button's;
             // held, it repeats, which pages no further where a page took
             // it to the end [measured: case:formhelp#arrow down, #arrow
@@ -101,9 +101,18 @@ impl Engine {
                 }
                 continue;
             }
-            match self.dialog_control_at(form, point)? {
-                Some(button) if button == done => break,
-                _ => return fault("the Tips tapped elsewhere than its Done: not measured"),
+            // Its text, a field's: tapped or dragged over, a selection made
+            // as in any field [measured: case:tipstaps#text, #dragged, from
+            // the pen's point to its line's end]. Its title and the space
+            // by its Done do nothing [measured: case:tipstaps#title,
+            // #blank].
+            let [fx, fy, fw, fh] = self.rect_at(field + 2)?;
+            if (fx..fx + fw).contains(&point.0) && (fy..fy + fh).contains(&point.1) {
+                self.field_dragged(field, point, (i32::from(ux) - left, i32::from(uy) - top))?;
+                continue;
+            }
+            if self.dialog_control_at(form, point)? == Some(done) {
+                break;
             }
         }
         self.erase_form(form)?;
@@ -147,14 +156,14 @@ impl Engine {
     /// The Tips' arrow under a point of its window, shown, and whether it
     /// is enabled; one disabled, gray, is taken and does nothing [measured:
     /// case:formhelp#arrow down 2, the lower one at the end].
-    fn help_arrow_at(&mut self, form: u32, (up, down): (u16, u16), (x, y): (i32, i32)) -> Result<Option<(u16, bool)>, Stop> {
+    pub(super) fn help_arrow_at(&mut self, form: u32, (up, down): (u16, u16), (x, y): (i32, i32)) -> Result<Option<(u16, bool)>, Stop> {
         for index in [up, down] {
             let (_, at) = self.object(form, index)?;
             let [left, top, width, height] = self.rect_at(at + 2)?;
             if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
                 let attr = self.control_attr(at)?;
                 if attr & USABLE == 0 {
-                    return fault("the Tips' arrow tapped, hidden: not measured");
+                    return fault("a dialog's arrow tapped, hidden: not measured");
                 }
                 return Ok(Some((index, attr & ENABLED != 0)));
             }

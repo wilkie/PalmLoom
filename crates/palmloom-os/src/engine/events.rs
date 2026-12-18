@@ -528,12 +528,25 @@ impl Engine {
             .events
             .later
             .iter()
-            .position(|later| matches!(later, Later::Tap { .. }))
+            .position(|later| match later {
+                Later::Tap { .. } => true,
+                Later::Stroke { points, .. } => points.first().is_some_and(|&(_, y)| y < 160),
+                _ => false,
+            })
         else {
             return fault("a dialog waits for the pen, and no tap is asked for");
         };
-        let Some(Later::Tap { x, y, at, ticks }) = self.events.later.remove(index) else {
-            return fault("a tap asked for, and not one");
+        // A drag over the display, its pen down at its start, followed as
+        // the dialog follows the pen [measured: case:tipstaps#dragged].
+        let (x, y, at, ticks) = match self.events.later.remove(index) {
+            Some(Later::Tap { x, y, at, ticks }) => (x, y, at, ticks),
+            Some(Later::Stroke { points, at, ms }) => {
+                self.stroke_now(points, at, ms);
+                self.events.said_down = true;
+                let (x, y, _) = self.events.pen;
+                return Ok((x, y));
+            }
+            _ => return fault("a tap asked for, and not one"),
         };
         self.events.ticks = self.events.ticks.max(at);
         self.events.touch = Some((x, y, self.events.ticks + ticks));

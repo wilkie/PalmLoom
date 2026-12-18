@@ -134,7 +134,9 @@ impl Engine {
                 self.enqueue_app_stop()?;
                 break;
             }
-            self.track_pen();
+            if self.keyboard_arrow(form, field, (up, down), point)? {
+                continue;
+            }
             let pushed = self.push_button_at(&buttons, point)?;
             let tapped = if pushed.is_some() { None } else { self.dialog_control_at(form, point)? };
             if tapped == Some(done) {
@@ -148,17 +150,10 @@ impl Engine {
             // anything: the rest of its title, and the space between its
             // controls [measured: case:keyboardtaps#blank, #title].
             let Some(next) = pushed else {
-                let help = self.read16(form + super::HELP)?;
-                if tapped.is_none() && help != 0 && super::on_help(self.window_rectangles(form)?.0[2], point) {
-                    self.help(help)?;
-                    continue;
-                }
-                if tapped.is_none() && point.1 < 11 && point.0 >= 147 {
-                    return fault("the keyboard's title tapped by its help: not measured");
-                }
                 if tapped.is_some() {
                     return fault("the keyboard's control tapped: not measured");
                 }
+                self.keyboard_help(form, point)?;
                 continue;
             };
             // Its own does nothing [measured: case:keyboardswitch#own];
@@ -183,6 +178,10 @@ impl Engine {
         self.set_field_dirty(original, dirty)?;
         self.set_insertion(original, at)?;
         self.redraw_field(original)?;
+        // Its change told, a `fldChangedEvent` queued [measured:
+        // case:keyboardscroll#done, its trace: `FldSendChangeNotification`
+        // after `FldDrawField`, Memo Pad's scroll bar set by it].
+        self.queue_field_changed(original)?;
         self.focus_field(Some(original), None)?;
         self.set_insertion_enabled(true);
         self.events_taken_by_dialog();
@@ -280,6 +279,43 @@ impl Engine {
             return Ok(None);
         };
         Ok(Some((focus, field, done, buttons, (up, down))))
+    }
+
+    /// Its title's "i" tapped, its Tips; near it, not measured.
+    fn keyboard_help(&mut self, form: u32, point: (i32, i32)) -> Answer {
+        let help = self.read16(form + super::HELP)?;
+        if help != 0 && super::on_help(self.window_rectangles(form)?.0[2], point) {
+            return self.help(help);
+        }
+        if point.1 < 11 && point.0 >= 147 {
+            return fault("the keyboard's title tapped by its help: not measured");
+        }
+        Ok(())
+    }
+
+    /// Its field's arrows: a line its way, the arrows set again [measured:
+    /// case:keyboardscroll#up, #up2, #down, one line each]; the pen
+    /// followed up, and whether one was tapped. One gray, or one held to
+    /// repeat, not measured.
+    fn keyboard_arrow(
+        &mut self,
+        form: u32,
+        field: u32,
+        (up, down): (u16, u16),
+        point: (i32, i32),
+    ) -> Result<bool, super::super::Stop> {
+        let held_for = self.held_ticks();
+        self.track_pen();
+        let Some((index, enabled)) = self.help_arrow_at(form, (up, down), point)? else {
+            return Ok(false);
+        };
+        if !enabled || held_for > super::REPEAT_FIRST {
+            return fault("the keyboard's arrow gray or held: not measured");
+        }
+        self.scroll_field(field, 1, index == down)?;
+        let (top, visible, total) = self.field_lines(field)?;
+        self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
+        Ok(true)
     }
 
     /// Its field tapped or dragged over as any field is, if the pen came

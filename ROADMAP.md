@@ -1311,10 +1311,12 @@ clipboard empty, PwdSet's other cases (`punctuationkeys`,
 (`menukey`); Graffiti written in a dialog, into its field
 (`memocatwrite`), and while the keyboard is open, which does nothing
 (`keyboardwrite`). The keyboard's help and its push buttons are measured too
-(`keyboardhelp`, `keyboardswitch`). Still found and not measured: ExgPut and its
-neighbour 0xA301, beaming; FrmDoDialog with a control
-not a button tapped; a table's pen down while it edits with a
-selection; the Tips tapped elsewhere than Done.
+(`keyboardhelp`, `keyboardswitch`); the Tips tapped and dragged over
+elsewhere than Done (`tipstaps`), a drag in a dialog now followed as
+one; and the keyboard's arrows, which the "control not a button" stop
+was (`keyboardscroll`). Still found and not measured: ExgPut and its
+neighbour 0xA301, beaming; a table's pen down while it edits with a
+selection.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
