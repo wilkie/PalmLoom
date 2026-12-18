@@ -1284,7 +1284,11 @@ The writing area's halves meet between x 89 and 90, and after the
 punctuation shift a stroke in the numbers' half is a number, the shift
 gone (`graffitimiddle`). A match of another program tapped in Find's
 results asks the program that called Find to stop (`findother`); the
-other program going to its match after is not measured.
+other program going to its match after is not measured. The writing
+area's "abc" and "123" make their keys (`silkbuttons`), and "abc" opens
+the System's keyboard, its letters drawn from the ROM's layouts and Done
+closing it (`keyboard`); its keys, push buttons, the numbers' and the
+international layouts are not yet measured.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

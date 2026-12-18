@@ -1,0 +1,3 @@
+about = "The System's keyboard over a memo: abc opens it, the memo's text in its field, its keys drawn; Done closes it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

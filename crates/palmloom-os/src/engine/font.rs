@@ -104,7 +104,7 @@ impl Engine {
     }
 
     /// The font's `FontType`, a defined font's as its program made it.
-    fn header(&self) -> Result<[i16; 13], Stop> {
+    pub(super) fn header(&self) -> Result<[i16; 13], Stop> {
         if let Some(at) = self.defined(self.font) {
             let mut header = [0; 13];
             for (index, field) in header.iter_mut().enumerate() {

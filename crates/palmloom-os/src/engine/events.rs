@@ -1314,10 +1314,14 @@ impl Engine {
 
 /// Where the system finds a point's y on the digitizer, given the host's:
 /// in 160 steps of 220 rows, scaled to 1,024 a screen, calibrated
-/// (`read_pen_requests`).
+/// (`read_pen_requests`); no lower than row 215, though the pen's steps go
+/// on [measured: case:silkbuttons, rows 216 to 219 asked for, each 215].
 fn digitized(y: i32) -> i32 {
-    calibrated(y * 160 / 220)
+    calibrated(y * 160 / 220).min(BOTTOM_ROW)
 }
+
+/// The lowest row the system finds the pen on.
+const BOTTOM_ROW: i32 = 215;
 
 /// The digitizer's step `steps`, scaled and calibrated to a row.
 fn calibrated(steps: i32) -> i32 {

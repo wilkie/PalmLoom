@@ -332,6 +332,45 @@ impl Engine {
         Ok(())
     }
 
+    /// A field's text handed to another as it is, its chunk, the offset in
+    /// it and its block, the first left with none, as the keyboard hands
+    /// its field's text over and back.
+    pub(super) fn hand_field_text(&mut self, from: u32, to: u32) -> Answer {
+        let handle = self.read32(from + HANDLE)?;
+        let offset = self.fields.offsets.get(&from).copied().unwrap_or(0);
+        let block = self.read16(from + BLOCK)?;
+        self.release_field_text(from)?;
+        if handle == 0 {
+            return self.release_field_text(to);
+        }
+        self.set_field_text_at(to, handle, offset, block)
+    }
+
+    /// Whether a field is dirty.
+    pub(super) fn field_dirty(&self, field: u32) -> Result<bool, Stop> {
+        Ok(self.field_attr(field)? & DIRTY != 0)
+    }
+
+    /// A field made dirty, or not.
+    pub(super) fn set_field_dirty(&mut self, field: u32, dirty: bool) -> Answer {
+        self.set_field_attr(field, DIRTY, dirty)
+    }
+
+    /// A field's most characters.
+    pub(super) fn field_max_chars(&self, field: u32) -> Result<u16, Stop> {
+        self.read16(field + MAX_CHARS)
+    }
+
+    /// A field's font.
+    pub(super) fn field_font(&self, field: u32) -> Result<u8, Stop> {
+        self.byte(field + FONT)
+    }
+
+    /// A field's font set, not drawn.
+    pub(super) fn set_field_font(&mut self, field: u32, font: u8) -> Answer {
+        self.write(field + FONT, &[font])
+    }
+
     /// A field's text let go, not freed: its handle unlocked, and none.
     pub(super) fn release_field_text(&mut self, field: u32) -> Answer {
         let was = self.read32(field + HANDLE)?;

@@ -1,0 +1,3 @@
+about = "Where the writing area's keyboard buttons are: taps along rows and columns through its lower corners, and the keys they make"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

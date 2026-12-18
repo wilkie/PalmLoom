@@ -628,6 +628,12 @@ impl Engine {
         self.plot_all(pixels, mode)
     }
 
+    /// A line drawn in the draw window, between its ends, within its clip.
+    pub(super) fn line_in_draw(&mut self, ends: [i32; 4], mode: Mode) -> Answer {
+        let pixels = line(self.drawn_in()?.clip, ends);
+        self.plot_all(pixels, mode)
+    }
+
     /// A rectangle drawn in the draw window, rounded.
     pub(super) fn rectangle_in_draw(
         &mut self,

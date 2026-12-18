@@ -18,6 +18,8 @@
 
 mod help;
 pub(super) use help::on_help;
+mod keyboard;
+pub(super) use keyboard::opens as keyboard_opens;
 mod select_day;
 mod select_time;
 

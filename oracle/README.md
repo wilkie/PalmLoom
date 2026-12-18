@@ -886,6 +886,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `memoshift2` | Under the shift, a 7 is typed as it is and the shift goes; a tap shows the punctuation shift's dot in the arrow's place, the shift gone |
 | `graffitimiddle` | The writing area's halves meet between x 89 and 90; after the punctuation shift, a stroke in the numbers' half is a number, the shift gone |
 | `findother` | Another program's match tapped in Find: nothing written or launched, the caller's appStopEvent queued between the window's exit and the pen's lifting |
+| `silkbuttons` | The writing area's "abc" (x 27 to 44) and "123" (116 to 132) from y 207: a tap's key, 0x0110 or 0x0111 with the command modifier, the punctuation shift gone; strokes begun there Graffiti's; the pen's y no lower than 215 |
+| `keyboard` | The System's keyboard over a memo: "abc" opens form 10300, the memo's text handed to its field, the letters' keys drawn from the layouts' resource; Done hands it back |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |
 | `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |
 | `randomcreate` | Each DmCreateDatabase draws one of SysRandom's numbers, as a call of 0 would; DmDeleteDatabase none. Thirty made and deleted in turn take 62 ticks, thirty made in a run 41 |

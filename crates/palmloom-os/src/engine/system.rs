@@ -27,6 +27,22 @@ const WRITING_LEFT: i16 = 27;
 const WRITING_RIGHT: i16 = 133;
 /// The Find button's key, `vchrFind`.
 const FIND: u16 = 0x010A;
+/// The writing area's keyboard buttons, in its lower corners: each one's
+/// columns and first row, to the writing area's foot, and its key,
+/// `vchrKeyboardAlpha` and `vchrKeyboardNumeric`, with the command
+/// modifier [measured: case:silkbuttons, "abc" x 27 to 44 and "123" 116
+/// to 132, from y 207].
+const KEYBOARD_BUTTONS: [(std::ops::Range<i16>, i16, u16); 2] =
+    [(27..45, 207, 0x0110), (116..133, 207, 0x0111)];
+
+/// The key of the keyboard button at a point of the writing area, if one
+/// is there.
+fn keyboard_button(x: i16, y: i16) -> Option<u16> {
+    KEYBOARD_BUTTONS
+        .iter()
+        .find(|(columns, top, _)| columns.contains(&x) && y >= *top)
+        .map(|&(_, _, key)| key)
+}
 /// The silkscreen's buttons, as `EvtGetPenBtnList` gives them: each one's
 /// rectangle, and its key's character, key code and modifiers -- Menu,
 /// Applications, Calculator and Find [measured: case:silkscreen].
@@ -71,6 +87,9 @@ impl Engine {
             // the key it makes queued [measured: case:graffiti, the
             // reference's GrfProcessStroke from here].
             PEN_DOWN if on_silkscreen && (WRITING_LEFT..WRITING_RIGHT).contains(&x) => {
+                // A stroke begun on a keyboard button is Graffiti's, as
+                // any [measured: case:memoshift, its N begun at 40,208];
+                // only a tap is the button's.
                 match self.take_stroke() {
                     // After a tap, the punctuation shift, a stroke is a
                     // mark [measured: case:punctuation].
@@ -113,7 +132,17 @@ impl Engine {
             // case:punctuation].
             PEN_UP if self.events.graffiti.tapping => {
                 self.events.graffiti.tapping = false;
-                if self.events.graffiti.punctuation {
+                // On a keyboard button, its key, and the punctuation shift
+                // off [measured: case:silkbuttons, the key under the shift
+                // and the shift gone after]; the shift's dot on a form's
+                // indicator then is not measured.
+                if let Some(key) = keyboard_button(x, y) {
+                    if self.events.graffiti.punctuation && self.graffiti_state_at()?.is_some() {
+                        return fault("a keyboard button under the punctuation shift shown: not measured");
+                    }
+                    self.events.graffiti.punctuation = false;
+                    self.enqueue_key([key, 0, COMMAND]);
+                } else if self.events.graffiti.punctuation {
                     self.events.graffiti.punctuation = false;
                     self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
                     self.enqueue_key([super::graffiti::PERIOD, 0, 0]);
@@ -165,6 +194,11 @@ impl Engine {
                     true
                 } else if hard < 4 && modifiers & COMMAND != 0 {
                     self.hard_button(hard as u8)?
+                } else if let Some(numbers) = super::forms::keyboard_opens(key)
+                    && modifiers & COMMAND != 0
+                {
+                    self.keyboard(numbers)?;
+                    true
                 } else {
                     launch
                 }
