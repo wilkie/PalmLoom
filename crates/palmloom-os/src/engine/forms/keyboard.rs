@@ -61,17 +61,17 @@ impl Engine {
     /// System's form 10300's field, its insertion point there, the
     /// arrows hidden, "abc" on; the form drawn and the keys after; its own
     /// loop; Done the text handed back, the form erased and deleted, the
-    /// field drawn again with its insertion point where it was left]. The
-    /// numbers', the international's, the keys and the push buttons are
-    /// not measured, nor a keyboard with no field focused.
+    /// field drawn again with its insertion point where it was left]; its
+    /// keys and push buttons [measured: case:keyboardtype,
+    /// case:keyboardlayouts].
     pub(in super::super) fn keyboard(&mut self, numbers: bool) -> Answer {
-        if numbers {
-            return fault("the numbers' keyboard: not measured");
-        }
         let active = self.forms.active;
         let original = if active == 0 { None } else { self.focused_field(active)? };
+        // No field focused, nothing but a sound, which ours does not make
+        // [measured: case:keyboardnumbers#nofield, Memo Pad's list, its
+        // trace: `FrmGetFocus`, `SndPlaySystemSound`].
         let Some(original) = original else {
-            return fault("the keyboard with no field focused: not measured");
+            return Ok(());
         };
         let Some(layouts) = self.any_resource(*b"tkbd", LAYOUTS) else {
             return fault("no tkbd of the keyboard's layouts");
@@ -105,7 +105,9 @@ impl Engine {
         self.hand_field_text(original, field)?;
         self.set_insertion(field, at)?;
         self.set_field_dirty(field, dirty)?;
-        let mut board = 0;
+        // "123" below the screen opens it on the numbers' layout, its push
+        // button on [measured: case:keyboardnumbers#numbers].
+        let mut board = usize::from(numbers);
         self.set_control_value(buttons[board].1, true)?;
         let (top, visible, total) = self.field_lines(field)?;
         self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;

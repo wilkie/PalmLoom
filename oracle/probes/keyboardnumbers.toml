@@ -1,0 +1,3 @@
+about = "The keyboard opened by \"123\" on its numbers, and \"abc\" with no field focused"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

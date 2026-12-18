@@ -1292,8 +1292,10 @@ the System's keyboard, its letters drawn from the ROM's layouts and Done
 closing it (`keyboard`); its letters, shift, cap, backspace and space
 type as the device's (`keyboardtype`), as do its tab and return keys and
 its "123" and "Int'l" layouts (`keyboardlayouts`); a field draws a tab to
-its stop. The "123" button below the screen, a layout's own push button
-again, and switching under the shift or cap are not yet measured.
+its stop. "123" below the screen opens it on the numbers, and "abc" with
+no field focused does nothing (`keyboardnumbers`). A layout's own push
+button again, and switching under the shift or cap, are not yet
+measured.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
