@@ -178,6 +178,12 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether the active menu is showing.
+    pub(super) fn menu_showing(&self) -> Result<bool, Stop> {
+        let bar = self.menus.bar;
+        Ok(bar != 0 && self.bar_attr(bar)? & VISIBLE != 0)
+    }
+
     /// The active form's menu let go of, as `FrmDeleteForm` lets go of it
     /// with `MenuDispose`: showing, its pull-down's bits put back and then
     /// the bar's, over whatever the form's erasing left [measured:
@@ -529,10 +535,11 @@ impl Engine {
                 // A letter written with the menu open: the menu closed, the
                 // bits behind it back, and the key left to the program
                 // [measured: case:menukey, Memo Pad's list's i making a new
-                // memo; its trace: `WinRestoreBits` in `MenuHandleEvent`].
-                // Other keys so, not measured.
+                // memo; its trace: `WinRestoreBits` in `MenuHandleEvent`];
+                // a backspace so [measured: case:menuback#erased, the memo's
+                // N erased]. Other keys so, not measured.
                 if bar != 0 && !command && self.bar_attr(bar)? & VISIBLE != 0 {
-                    if !(0x20..0x100).contains(&chr) {
+                    if !(0x20..0x100).contains(&chr) && chr != 0x08 {
                         return fault("a key but a character with the menu open: not measured");
                     }
                     self.close_menu(bar)?;

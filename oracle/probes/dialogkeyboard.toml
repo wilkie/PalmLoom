@@ -1,0 +1,3 @@
+about = "The keyboard opened from a dialog, with Graffiti's shift on"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

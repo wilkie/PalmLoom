@@ -142,7 +142,11 @@ impl Engine {
                 } else if let Some(numbers) = super::forms::keyboard_opens(key)
                     && modifiers & COMMAND != 0
                 {
-                    self.keyboard(numbers)?;
+                    // With a menu showing, nothing: the menu left open
+                    // [measured: case:menuback#abc].
+                    if !self.menu_showing()? {
+                        self.keyboard(numbers)?;
+                    }
                     true
                 } else {
                     launch

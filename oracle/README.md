@@ -902,6 +902,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `keyboardswitch` | The keyboard's own push button does nothing; another, with the shift or cap on, puts it off, the layouts drawn plain |
 | `tipstaps` | The Tips' text tapped and dragged over, a selection made as in a field; its title and the space by Done doing nothing |
 | `keyboardscroll` | The keyboard's arrows on a long memo, a line each; after Done, a `fldChangedEvent` for the memo's field, Memo Pad's scroll bar set by it |
+| `keyboardedges` | The keyboard tapped above and below its window and on its hidden arrows: nothing |
+| `menuback` | A backspace written with Memo Pad's menu open closes it and erases; "abc" with the menu open leaves it open |
+| `dialogkeyboard` | "abc" and "123" in a dialog open the keyboard over it, one line for a single-line field, shifted with Graffiti's shift, which it keeps |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |
 | `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |

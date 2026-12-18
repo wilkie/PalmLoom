@@ -83,13 +83,7 @@ impl Engine {
         let Some((focus, field, done, buttons, (up, down))) = self.keyboard_objects(form)? else {
             return fault("the keyboard's form not a field, Done, push buttons and two arrows");
         };
-        let at = self.insertion(original);
-        let dirty = self.field_dirty(original)?;
-        self.set_field_max_chars(field, self.field_max_chars(original)?)?;
-        self.set_field_font(field, self.field_font(original)?)?;
-        self.hand_field_text(original, field)?;
-        self.set_insertion(field, at)?;
-        self.set_field_dirty(field, dirty)?;
+        self.keyboard_field_from(original, field)?;
         // "123" below the screen opens it on the numbers' layout, its push
         // button on [measured: case:keyboardnumbers#numbers].
         let mut board = usize::from(numbers);
@@ -100,8 +94,12 @@ impl Engine {
         self.set_active_form(form);
         self.write16(form + super::FOCUS, focus)?;
         self.draw_form(form)?;
-        let mut state = Modifier::None;
+        // Graffiti's shift on, the keyboard's: its labels shifted
+        // [measured: case:dialogkeyboard#keyboard, a name's field empty].
+        let shifted = self.graffiti[2];
+        let mut state = if shifted { Modifier::Shift } else { Modifier::None };
         self.draw_board(&layouts, board, state)?;
+        self.invert_modifier(&layouts, board, state)?;
         self.focus_field(Some(field), None)?;
         self.set_insertion_enabled(true);
         // Its own loop, until Done.
@@ -116,8 +114,11 @@ impl Engine {
                 return fault(format!("the keyboard given key {key:#x}: not measured"));
             }
             let (x, y) = self.tap_later()?;
-            let ([left, top, _, _], _) = self.window_rectangles(form)?;
+            let ([left, top, width, height], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
+            if self.keyboard_outside((x, y), point, (width, height))? {
+                continue;
+            }
             if let Some(key) = key_at(&layouts, board, point) {
                 state = self.key_tapped(&layouts, board, form, field, (up, down), key, state)?;
                 continue;
@@ -183,6 +184,9 @@ impl Engine {
         // after `FldDrawField`, Memo Pad's scroll bar set by it].
         self.queue_field_changed(original)?;
         self.focus_field(Some(original), None)?;
+        // Graffiti's shift as it was, its arrow not drawn again [measured:
+        // case:dialogkeyboard#back, no arrow; #written, i a capital].
+        self.graffiti[2] = shifted;
         self.set_insertion_enabled(true);
         self.events_taken_by_dialog();
         Ok(())
@@ -281,6 +285,46 @@ impl Engine {
         Ok(Some((focus, field, done, buttons, (up, down))))
     }
 
+    /// Its field given the text of the one it was opened for, and its
+    /// insertion point, dirtiness, longest text and font.
+    fn keyboard_field_from(&mut self, original: u32, field: u32) -> Answer {
+        let at = self.insertion(original);
+        let dirty = self.field_dirty(original)?;
+        self.set_field_max_chars(field, self.field_max_chars(original)?)?;
+        self.set_field_font(field, self.field_font(original)?)?;
+        // A single line's, its one line [measured:
+        // case:dialogkeyboard#keyboard, a category's name].
+        let single = self.field_attr(original)? & super::super::fields::SINGLE_LINE != 0;
+        self.set_field_attr(field, super::super::fields::SINGLE_LINE, single)?;
+        self.hand_field_text(original, field)?;
+        self.set_insertion(field, at)?;
+        self.set_field_dirty(field, dirty)?;
+        Ok(())
+    }
+
+    /// A tap above or below its window, nothing [measured:
+    /// case:keyboardedges#above, #below], and whether it was; left or right
+    /// of it, not measured: a tap at the display's x 1 typed a key.
+    fn keyboard_outside(
+        &mut self,
+        (x, y): (i16, i16),
+        point: (i32, i32),
+        (width, height): (i32, i32),
+    ) -> Result<bool, super::super::Stop> {
+        if !(0..width).contains(&point.0) {
+            return fault("the keyboard tapped beside its window: not measured");
+        }
+        if !(0..height).contains(&point.1)
+            && !super::super::system::on_applications(x, y)
+            && !super::super::system::on_calculator(x, y)
+            && y < 160
+        {
+            self.track_pen();
+            return Ok(true);
+        }
+        Ok(false)
+    }
+
     /// Its title's "i" tapped, its Tips; near it, not measured.
     fn keyboard_help(&mut self, form: u32, point: (i32, i32)) -> Answer {
         let help = self.read16(form + super::HELP)?;
@@ -306,6 +350,18 @@ impl Engine {
     ) -> Result<bool, super::super::Stop> {
         let held_for = self.held_ticks();
         self.track_pen();
+        // Hidden, where there is nothing to scroll, nothing [measured:
+        // case:keyboardedges#arrow, #arrow2].
+        for index in [up, down] {
+            let (_, at) = self.object(form, index)?;
+            let [left, top, width, height] = self.rect_at(at + 2)?;
+            if (left..left + width).contains(&point.0)
+                && (top..top + height).contains(&point.1)
+                && self.control_attr(at)? & super::USABLE == 0
+            {
+                return Ok(true);
+            }
+        }
         let Some((index, enabled)) = self.help_arrow_at(form, (up, down), point)? else {
             return Ok(false);
         };

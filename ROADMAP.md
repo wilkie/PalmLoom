@@ -1314,9 +1314,14 @@ clipboard empty, PwdSet's other cases (`punctuationkeys`,
 (`keyboardhelp`, `keyboardswitch`); the Tips tapped and dragged over
 elsewhere than Done (`tipstaps`), a drag in a dialog now followed as
 one; and the keyboard's arrows, which the "control not a button" stop
-was (`keyboardscroll`). Still found and not measured: ExgPut and its
-neighbour 0xA301, beaming; a table's pen down while it edits with a
-selection.
+was (`keyboardscroll`). A third batch of 216 runs, 187 to their end,
+found the keyboard tapped outside its window and on its hidden arrows
+(`keyboardedges`), a backspace and "abc" with a menu open (`menuback`),
+and "abc" and "123" in a dialog (`dialogkeyboard`). Still found and not
+measured: ExgPut and its neighbour 0xA301, beaming; a table's pen down
+while it edits with a selection; the shift and cap keys together; the
+keyboard tapped at the display's left edge, which typed a key; and
+dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

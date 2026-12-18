@@ -37,7 +37,7 @@ const FONT: u32 = 38;
 const USABLE: u16 = 0x8000;
 const VISIBLE: u16 = 0x4000;
 const EDITABLE: u16 = 0x2000;
-const SINGLE_LINE: u16 = 0x1000;
+pub(super) const SINGLE_LINE: u16 = 0x1000;
 pub(super) const HAS_FOCUS: u16 = 0x0800;
 const DYNAMIC_SIZE: u16 = 0x0400;
 const DIRTY: u16 = 0x0100;
@@ -181,7 +181,7 @@ impl Engine {
         self.read16(field + ATTR)
     }
 
-    fn set_field_attr(&mut self, field: u32, bit: u16, on: bool) -> Answer {
+    pub(super) fn set_field_attr(&mut self, field: u32, bit: u16, on: bool) -> Answer {
         let attr = self.field_attr(field)?;
         self.write16(field + ATTR, if on { attr | bit } else { attr & !bit })
     }
@@ -543,9 +543,11 @@ impl Engine {
         let mut index = first;
         // A single line drawn though its font be taller than the field,
         // clipped to it: the Calculator's display, 18 high, in the LED
-        // font's 19 rows [measured: case:calculator#first].
+        // font's 19 rows [measured: case:calculator#first]; and only that
+        // though the field be taller [measured: case:dialogkeyboard#keyboard,
+        // the keyboard's field of a category's name, one line underlined].
         let single = attr & SINGLE_LINE != 0;
-        while y + shape.line <= top + height || single && index == first {
+        while if single { index == first } else { y + shape.line <= top + height } {
             if index < shape.starts.len() {
                 let text = shape.line_text(index).to_vec();
                 // Right-justified, it ends at the field's right

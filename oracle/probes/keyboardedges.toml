@@ -1,0 +1,3 @@
+about = "The keyboard tapped above and below its window, and on its hidden arrows"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

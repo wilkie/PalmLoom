@@ -2948,6 +2948,15 @@ impl Engine {
             if self.writing_later(true)? {
                 let field = self.focused_field(form)?;
                 while let Some([key, _, modifiers]) = self.dequeue_key() {
+                    // "abc" or "123": the keyboard, over the dialog
+                    // [measured: case:dialogkeyboard#keyboard, #numbers].
+                    if let Some(numbers) = keyboard_opens(key)
+                        && modifiers == 0x0008
+                        && field.is_some()
+                    {
+                        self.keyboard(numbers)?;
+                        continue;
+                    }
                     let Some(field) = field.filter(|_| modifiers == 0) else {
                         return fault("Graffiti written in a dialog with no field, or a command: not measured");
                     };
