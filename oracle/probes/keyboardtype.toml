@@ -1,0 +1,3 @@
+about = "Typing on the System's keyboard: letters, shift, cap, backspace and space into a memo"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400
