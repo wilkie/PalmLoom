@@ -501,7 +501,7 @@ impl Engine {
         let at = usize::from(self.insertion(field));
         let line = shape.line_of(at);
         let start = shape.starts.get(line).copied().unwrap_or(0);
-        let (before, _) = Self::measured(shape.font, &shape.text[start..at])?;
+        let before = font::line_width(usize::from(shape.font), &shape.text[start..at]);
         let row = line as i32 - self.top_line(field) as i32;
         let [left, top, _, _] = shape.bounds;
         self.fields.at = ((left + before - 1) as i16, (top + row * shape.line) as i16);
@@ -552,10 +552,19 @@ impl Engine {
                 // [measured: case:calculator#first]; centered, not measured.
                 let x = match attr & JUSTIFICATION {
                     0 => left,
-                    RIGHT_ALIGN => left + width - Self::measured(shape.font, &text)?.0,
+                    RIGHT_ALIGN => left + width - font::line_width(usize::from(shape.font), &text),
                     _ => return super::fault("a field centered: not measured"),
                 };
-                self.draw_text_within(shape.bounds, shape.font, &text, (x, y), Ink::Paint)?;
+                // A tab's run to its stop from the line's start, the text
+                // after it drawn from there [measured:
+                // case:keyboardlayouts#numbers].
+                let mut run = 0;
+                for part in text.split(|&c| c == b'\t') {
+                    if !part.is_empty() {
+                        self.draw_text_within(shape.bounds, shape.font, part, (x + run, y), Ink::Paint)?;
+                    }
+                    run = font::tab(run + font::line_width(usize::from(shape.font), part));
+                }
             }
             if attr & UNDERLINED != 0 {
                 self.rectangle_in_draw(
@@ -583,8 +592,8 @@ impl Engine {
                     .unwrap_or(shape.text.len());
                 let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
                 if from < to {
-                    let (x0, _) = Self::measured(shape.font, &shape.text[start..from])?;
-                    let (x1, _) = Self::measured(shape.font, &shape.text[start..to])?;
+                    let x0 = font::line_width(usize::from(shape.font), &shape.text[start..from]);
+                    let x1 = font::line_width(usize::from(shape.font), &shape.text[start..to]);
                     self.rectangle_in_draw([left + x0, y, x1 - x0, shape.line], 0, Mode::Invert)?;
                 }
             }
@@ -1243,7 +1252,7 @@ impl Engine {
         // case:keylimit].
         let (first, last) = self.selection(field)?;
         let keeps = last - first <= UNDO_KEPT;
-        if !keeps && (key == BACKSPACE || (0x20..0x100).contains(&key)) {
+        if !keeps && (key == BACKSPACE || typed(key)) {
             self.alert(UNDO_ALERT, [0; 3])?;
             if self.cpu.registers.d[0] != 0 {
                 return Ok(true);
@@ -1291,7 +1300,7 @@ impl Engine {
             }
             LEFT_ARROW => self.set_insertion(field, at.saturating_sub(1))?,
             RIGHT_ARROW => self.set_insertion(field, at + 1)?,
-            key if (0x20..0x100).contains(&key) => {
+            key if typed(key) => {
                 // Keys typed leave nothing to undo [measured:
                 // case:memoundo#undone, its trace: FldUndo sounds], but
                 // for one over a selection, which Undo puts back
@@ -1355,7 +1364,13 @@ impl Engine {
         let mut at = shape.starts.get(line).copied().unwrap_or(0);
         let mut edge = left;
         for &c in shape.line_text(line) {
-            let (wide, _) = Self::measured(shape.font, &[c])?;
+            // A tab as wide as its run to its stop, as it is drawn; a tap
+            // within one is not measured.
+            let wide = if c == b'\t' {
+                left + font::tab(edge - left) - edge
+            } else {
+                Self::measured(shape.font, &[c])?.0
+            };
             if x < edge + wide / 2 {
                 break;
             }
@@ -1829,4 +1844,11 @@ impl Engine {
         }
         self.set_field_text_at(field, handle, u32::from(offset), size)
     }
+}
+
+/// A key a field puts in its text as a character: a printing one, a tab or
+/// a linefeed [measured: case:keyboardlayouts, the keyboard's return and
+/// tab, in the memo as 0A and 09].
+fn typed(key: u16) -> bool {
+    key == 0x09 || key == 0x0A || (0x20..0x100).contains(&key)
 }

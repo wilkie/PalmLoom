@@ -1213,7 +1213,9 @@ them on the wrong rows, and is now the reference's. Fifteen of nineteen
 first screens agree. Bridge makes every call the reference makes, with
 the same arguments and the same seed, and deals the same cards, but
 another player deals: from no call either side traces, likely memory it
-never sets.
+never sets. (Later found otherwise: the dealer's line has a tab in it,
+which ours drew 2 pixels wide where a field's runs to its stop; with
+`keyboardlayouts`' tab stops Bridge's first screen agrees.)
 
 Invaders and Tank! were lined up the same way. `EvtGetEvent`'s timeout
 ends on a tick's edge, counted from the tick it reads some 13,700 clocks
@@ -1288,9 +1290,10 @@ other program going to its match after is not measured. The writing
 area's "abc" and "123" make their keys (`silkbuttons`), and "abc" opens
 the System's keyboard, its letters drawn from the ROM's layouts and Done
 closing it (`keyboard`); its letters, shift, cap, backspace and space
-type as the device's (`keyboardtype`); its tab and return keys, push
-buttons, and the numbers' and international layouts are not yet
-measured.
+type as the device's (`keyboardtype`), as do its tab and return keys and
+its "123" and "Int'l" layouts (`keyboardlayouts`); a field draws a tab to
+its stop. The "123" button below the screen, a layout's own push button
+again, and switching under the shift or cap are not yet measured.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

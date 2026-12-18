@@ -14,8 +14,10 @@ const FORM: u16 = 10300;
 /// case:keyboard#keyboard, drawn as they say].
 const LAYOUTS: u16 = 10000;
 
-/// The font the keys' labels are in.
-const LABELS: u8 = 0;
+/// The layouts each push button shows, its headers': "abc" the letters',
+/// "123" the numbers' three blocks, "Int'l" the international's
+/// [measured: case:keyboardlayouts, each drawn as its headers say].
+const BOARDS: [&[usize]; 3] = [&[0], &[20, 40, 60], &[80]];
 
 /// The System's bitmaps of the keys that show one: backspace, tab and
 /// return.
@@ -26,7 +28,9 @@ struct Layout {
     left: i32,
     top: i32,
     width: i32,
+    height: i32,
     row_height: i32,
+    font: u8,
     keys: usize,
     rows: [u8; 4],
 }
@@ -41,7 +45,9 @@ impl Layout {
             left: word(0)?,
             top: word(2)?,
             width: word(4)?,
+            height: word(6)?,
             row_height: i32::from(*layouts.get(header + 8)?),
+            font: *layouts.get(header + 9)?,
             keys: word(10)? as u16 as usize,
             rows: layouts.get(header + 12..header + 16)?.try_into().ok()?,
         })
@@ -74,21 +80,21 @@ impl Engine {
         self.set_insertion_enabled(false);
         self.init_form(FORM)?;
         let form = self.cpu.registers.a[0];
-        let (mut field, mut done, mut abc, mut arrows) = (None, None, None, Vec::new());
+        let (mut field, mut done, mut buttons, mut arrows) = (None, None, Vec::new(), Vec::new());
         for index in 0..self.object_count(form)? {
             match self.object(form, index)? {
                 (FIELD, at) => field = Some((index, at)),
                 (CONTROL, at) => match self.byte(at + CONTROL_STYLE)? {
                     BUTTON => done = Some(self.read16(at)?),
-                    PUSH_BUTTON if abc.is_none() => abc = Some(at),
+                    PUSH_BUTTON => buttons.push((self.read16(at)?, at)),
                     REPEATING_BUTTON => arrows.push(index),
                     _ => {}
                 },
                 _ => {}
             }
         }
-        let (Some((focus, field)), Some(done), Some(abc), &[up, down]) =
-            (field, done, abc, arrows.as_slice())
+        let (Some((focus, field)), Some(done), 3, &[up, down]) =
+            (field, done, buttons.len(), arrows.as_slice())
         else {
             return fault("the keyboard's form not a field, Done, push buttons and two arrows");
         };
@@ -99,7 +105,8 @@ impl Engine {
         self.hand_field_text(original, field)?;
         self.set_insertion(field, at)?;
         self.set_field_dirty(field, dirty)?;
-        self.set_control_value(abc, true)?;
+        let mut board = 0;
+        self.set_control_value(buttons[board].1, true)?;
         let (top, visible, total) = self.field_lines(field)?;
         self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
         self.events_taken_by_dialog();
@@ -107,7 +114,7 @@ impl Engine {
         self.write16(form + super::FOCUS, focus)?;
         self.draw_form(form)?;
         let mut state = Modifier::None;
-        self.draw_keys(&layouts, 0, state)?;
+        self.draw_board(&layouts, board, state)?;
         self.focus_field(Some(field), None)?;
         self.set_insertion_enabled(true);
         // Its own loop, until Done.
@@ -119,15 +126,28 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             let ([left, top, _, _], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
-            if let Some(key) = key_at(&layouts, 0, point) {
-                state = self.key_tapped(&layouts, form, field, (up, down), key, state)?;
+            if let Some(key) = key_at(&layouts, board, point) {
+                state = self.key_tapped(&layouts, board, form, field, (up, down), key, state)?;
                 continue;
             }
             self.track_pen();
-            if self.dialog_control_at(form, point)? != Some(done) {
-                return fault("the keyboard tapped elsewhere than its keys and Done: not measured");
+            let pushed = self.push_button_at(&buttons, point)?;
+            let tapped = if pushed.is_some() { None } else { self.dialog_control_at(form, point)? };
+            if tapped == Some(done) {
+                break;
             }
-            break;
+            // A push button, another layout's: it on and the one before
+            // off, the layout before erased, block by block, and its drawn
+            // [measured: case:keyboardlayouts, "123", "Int'l" and "abc"].
+            // Its own again, and with the shift or cap on, not measured.
+            let Some(next) = pushed else {
+                return fault("the keyboard tapped elsewhere than its keys, push buttons and Done: not measured");
+            };
+            if next == board || state != Modifier::None {
+                return fault("the keyboard's own push button, or another under the shift or cap: not measured");
+            }
+            self.switch_board(&layouts, (buttons[board].1, buttons[next].1), board, next)?;
+            board = next;
         }
         let (at, dirty) = (self.insertion(field), self.field_dirty(field)?);
         self.hand_field_text(field, original)?;
@@ -151,11 +171,14 @@ impl Engine {
     /// given to the field as a key, the shift going off after, every label
     /// drawn plain again first; the shift or cap key on, every label drawn
     /// again as it says, the key left inverted; cap again, off. The arrows
-    /// set after a key. Lifted off the key, the shift under cap and cap
-    /// under the shift, and the tab and return keys are not measured.
+    /// set after a key. Tab and return given as the keys they are, as in
+    /// the field [measured: case:keyboardlayouts]. Lifted off the key, and
+    /// the shift under cap and cap under the shift, are not measured.
+    #[allow(clippy::too_many_arguments)]
     fn key_tapped(
         &mut self,
         layouts: &[u8],
+        board: usize,
         form: u32,
         field: u32,
         (up, down): (u16, u16),
@@ -166,7 +189,7 @@ impl Engine {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (x, y) = self.track_pen();
         let lifted = (i32::from(x) - left, i32::from(y) - top);
-        if key_at(layouts, 0, lifted).map(|on| on.offset) != Some(key.offset) {
+        if key_at(layouts, board, lifted).map(|on| on.offset) != Some(key.offset) {
             return fault("a keyboard key lifted off: not measured");
         }
         let [shifted, capital, plain] = [key.bytes[0], key.bytes[1], key.bytes[2]];
@@ -175,7 +198,6 @@ impl Engine {
             (CAP_KEY, Modifier::None) => Modifier::Cap,
             (CAP_KEY, Modifier::Cap) => Modifier::None,
             (SHIFT_KEY | CAP_KEY, _) => return fault("the shift and cap keys together: not measured"),
-            (0x09 | 0x0A, _) => return fault("the keyboard's tab or return key: not measured"),
             _ => {
                 self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
                 let character = match state {
@@ -185,7 +207,7 @@ impl Engine {
                 };
                 let after = if state == Modifier::Shift { Modifier::None } else { state };
                 if after != state {
-                    self.draw_labels(layouts, 0, after)?;
+                    self.draw_labels(layouts, board, after)?;
                 }
                 self.field_key(field, u16::from(character))?;
                 let (top, visible, total) = self.field_lines(field)?;
@@ -193,78 +215,107 @@ impl Engine {
                 return Ok(after);
             }
         };
-        self.draw_labels(layouts, 0, after)?;
+        self.draw_labels(layouts, board, after)?;
         Ok(after)
     }
 
     /// Every key's label drawn again as the shift or cap says, each key's
     /// inside erased first, the lines left; the shift or cap key, on,
     /// inverted after.
-    fn draw_labels(&mut self, layouts: &[u8], header: usize, state: Modifier) -> Answer {
-        for key in keys(layouts, header) {
+    fn draw_labels(&mut self, layouts: &[u8], board: usize, state: Modifier) -> Answer {
+        for key in board_keys(layouts, board) {
             self.rectangle_in_draw(key.inside, 0, Mode::Erase)?;
-            self.draw_key_label(layouts, &key.bytes, key.inside, state)?;
+            self.draw_key_label(layouts, &key, state)?;
         }
-        self.invert_modifier(layouts, header, state)
+        self.invert_modifier(layouts, board, state)
+    }
+
+    /// Which of the keyboard's push buttons is under a point, if one is.
+    fn push_button_at(
+        &self,
+        buttons: &[(u16, u32)],
+        (x, y): (i32, i32),
+    ) -> Result<Option<usize>, super::super::Stop> {
+        for (index, &(_, at)) in buttons.iter().enumerate() {
+            let [left, top, width, height] = self.rect_at(at + 2)?;
+            if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
+                return Ok(Some(index));
+            }
+        }
+        Ok(None)
+    }
+
+    /// Another push button's layout: the one on before off, the other
+    /// on, the layout before erased block by block, the other's drawn.
+    fn switch_board(&mut self, layouts: &[u8], (off, on): (u32, u32), board: usize, next: usize) -> Answer {
+        self.set_control_value(off, false)?;
+        self.set_control_value(on, true)?;
+        for &header in BOARDS[board] {
+            if let Some(layout) = Layout::at(layouts, header) {
+                self.rectangle_in_draw([layout.left, layout.top, layout.width, layout.height], 0, Mode::Erase)?;
+            }
+        }
+        self.draw_board(layouts, next, Modifier::None)
+    }
+
+    /// A push button's layouts drawn, block by block.
+    fn draw_board(&mut self, layouts: &[u8], board: usize, state: Modifier) -> Answer {
+        for &header in BOARDS[board] {
+            self.draw_keys(layouts, header, state)?;
+        }
+        Ok(())
     }
 
     /// The shift or cap key inverted, whichever is on.
-    fn invert_modifier(&mut self, layouts: &[u8], header: usize, state: Modifier) -> Answer {
+    fn invert_modifier(&mut self, layouts: &[u8], board: usize, state: Modifier) -> Answer {
         let on = match state {
             Modifier::None => return Ok(()),
             Modifier::Shift => SHIFT_KEY,
             Modifier::Cap => CAP_KEY,
         };
-        if let Some(key) = keys(layouts, header).into_iter().find(|key| key.bytes[2] == on) {
+        if let Some(key) = board_keys(layouts, board).into_iter().find(|key| key.bytes[2] == on) {
             self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
         }
         Ok(())
     }
 
-    /// A layout's keys drawn in the draw window: all of it erased; each
-    /// row a line along its top, each key a line at its right edge, its
-    /// inside erased and its label, its character, string or bitmap,
-    /// in its middle; a line along the last row's foot.
+    /// A layout's keys drawn in the draw window [measured:
+    /// case:keyboardlayouts, its trace]: all of it erased; each row a line
+    /// along its top, each key a line at its right edge, its inside erased
+    /// and its label, its character, string or bitmap, in its middle; a
+    /// line along the last row's foot and one down its left edge, and its
+    /// top right corner's pixel erased.
     fn draw_keys(&mut self, layouts: &[u8], header: usize, state: Modifier) -> Answer {
         let Some(layout) = Layout::at(layouts, header) else {
             return fault("a keyboard's layout cut short");
         };
-        let rows: i32 = layout.rows.iter().map(|&count| i32::from(u8::from(count > 0))).sum();
-        let height = rows * layout.row_height;
-        self.rectangle_in_draw([layout.left, layout.top, layout.width, height], 0, Mode::Erase)?;
-        let mut key = layout.keys;
-        let right = layout.left + layout.width;
+        let (left, width, rh) = (layout.left, layout.width, layout.row_height);
+        self.rectangle_in_draw([left, layout.top, width, layout.height], 0, Mode::Erase)?;
+        let all = keys(layouts, header);
+        let mut index = 0;
         for (row, &count) in layout.rows.iter().enumerate() {
-            let top = layout.top + row as i32 * layout.row_height;
-            self.line_in_draw([layout.left + 1, top, right, top], Mode::Draw)?;
-            let mut x = layout.left;
-            for _ in 0..count {
-                let Some(bytes) = layouts.get(key..key + 6) else {
-                    return fault("a keyboard's key cut short");
-                };
-                key += 6;
-                let width = i32::from(bytes[3]);
-                let left = x + 1;
-                x += width;
-                self.line_in_draw([x, top, x, top + layout.row_height], Mode::Draw)?;
-                let inside = [left, top + 1, width - 1, layout.row_height - 1];
-                self.rectangle_in_draw(inside, 0, Mode::Erase)?;
-                self.draw_key_label(layouts, bytes, inside, state)?;
+            let top = layout.top + row as i32 * rh;
+            self.line_in_draw([left + 1, top, left + width - 2, top], Mode::Draw)?;
+            for key in all.iter().skip(index).take(usize::from(count)) {
+                let right = key.inside[0] + key.inside[2];
+                self.line_in_draw([right, top, right, top + rh - 1], Mode::Draw)?;
+                self.rectangle_in_draw(key.inside, 0, Mode::Erase)?;
+                self.draw_key_label(layouts, key, state)?;
             }
+            index += usize::from(count);
         }
-        let foot = layout.top + height;
-        self.line_in_draw([layout.left + 1, foot, right, foot], Mode::Draw)
+        let foot = layout.top + 4 * rh;
+        self.line_in_draw([left + 1, foot, left + width - 2, foot], Mode::Draw)?;
+        self.line_in_draw([left, layout.top + 1, left, foot - 1], Mode::Draw)?;
+        let corner = left + width - 1;
+        self.line_in_draw([corner, layout.top, corner, layout.top], Mode::Erase)
     }
 
     /// A key's label in the middle of its inside: its plain character, the
     /// string its label's offset names, or the System's bitmap of its key.
-    fn draw_key_label(
-        &mut self,
-        layouts: &[u8],
-        key: &[u8],
-        [left, top, width, height]: [i32; 4],
-        state: Modifier,
-    ) -> Answer {
+    fn draw_key_label(&mut self, layouts: &[u8], key: &Key, state: Modifier) -> Answer {
+        let [left, top, width, height] = key.inside;
+        let (font, key) = (key.font, &key.bytes);
         let label = usize::from(u16::from_be_bytes([key[4], key[5]]));
         let text: Vec<u8> = match label {
             0 => vec![key[state as usize]],
@@ -284,9 +335,9 @@ impl Engine {
             }
             _ => layouts.get(label..).unwrap_or_default().iter().take_while(|&&c| c != 0).copied().collect(),
         };
-        let w: i32 = text.iter().map(|&c| super::super::font::width(usize::from(LABELS), c)).sum();
+        let w: i32 = text.iter().map(|&c| super::super::font::width(usize::from(font), c)).sum();
         let was = self.font;
-        self.font = LABELS;
+        self.font = font;
         let h = i32::from(self.header()?[7]);
         self.font = was;
         let ink = super::super::font::Ink::Paint;
@@ -294,7 +345,7 @@ impl Engine {
         // [measured: case:keyboard#keyboard, every letter, "cap", "shift"
         // and "space"].
         let x = left + (width - w) / 2 + i32::from(label == 0);
-        self.draw_text(LABELS, &text, (x, top + (height - h) / 2), ink)
+        self.draw_text(font, &text, (x, top + (height - h) / 2), ink)
     }
 }
 
@@ -317,6 +368,7 @@ struct Key {
     offset: usize,
     bytes: [u8; 6],
     inside: [i32; 4],
+    font: u8,
 }
 
 /// A layout's keys, row by row.
@@ -334,7 +386,8 @@ fn keys(layouts: &[u8], header: usize) -> Vec<Key> {
                 return all;
             };
             let width = i32::from(bytes[3]);
-            all.push(Key { offset, bytes, inside: [x + 1, top + 1, width - 1, layout.row_height - 1] });
+            let inside = [x + 1, top + 1, width - 1, layout.row_height - 1];
+            all.push(Key { offset, bytes, inside, font: layout.font });
             x += width;
             offset += 6;
         }
@@ -342,10 +395,15 @@ fn keys(layouts: &[u8], header: usize) -> Vec<Key> {
     all
 }
 
+/// A push button's layouts' keys.
+fn board_keys(layouts: &[u8], board: usize) -> Vec<Key> {
+    BOARDS[board].iter().flat_map(|&header| keys(layouts, header)).collect()
+}
+
 /// The key under a point of the keyboard's window: its inside and the
 /// line at its right edge.
-fn key_at(layouts: &[u8], header: usize, (x, y): (i32, i32)) -> Option<Key> {
-    keys(layouts, header).into_iter().find(|key| {
+fn key_at(layouts: &[u8], board: usize, (x, y): (i32, i32)) -> Option<Key> {
+    board_keys(layouts, board).into_iter().find(|key| {
         let [left, top, width, height] = key.inside;
         (left..=left + width).contains(&x) && (top..top + height).contains(&y)
     })

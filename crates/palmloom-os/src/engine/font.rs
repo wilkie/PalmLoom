@@ -23,8 +23,15 @@ pub(super) fn width(font: usize, c: u8) -> i32 {
     i32::from(WIDTH[font][usize::from(c)])
 }
 
+/// A line's width, a tab to its stop from the line's start, as a field
+/// draws it [measured: case:keyboardlayouts#numbers, a tab at a line's
+/// start 20 wide in the keyboard's field].
+pub(super) fn line_width(font: usize, text: &[u8]) -> i32 {
+    text.iter().fold(0, |x, &c| if c == TAB { tab(x) } else { x + width(font, c) })
+}
+
 /// Where a tab starting at `x` ends: the next stop.
-fn tab(x: i32) -> i32 {
+pub(super) fn tab(x: i32) -> i32 {
     (x / TAB_STOP + 1) * TAB_STOP
 }
 
@@ -266,11 +273,7 @@ impl Engine {
     pub(super) fn fnt_line_width(&mut self) -> Answer {
         let text = self.text(self.arg32(0)?, Some(u32::from(self.arg16(4)?)))?;
         let font = self.font()?;
-        let line = text.iter().fold(
-            0,
-            |x, &c| if c == TAB { tab(x) } else { x + width(font, c) },
-        );
-        self.answer_number(line)
+        self.answer_number(line_width(font, &text))
     }
 
     /// `void FntCharsInWidth(Char const *string, Int16 *stringWidthP,

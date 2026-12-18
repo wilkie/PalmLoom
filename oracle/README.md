@@ -888,6 +888,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `findother` | Another program's match tapped in Find: nothing written or launched, the caller's appStopEvent queued between the window's exit and the pen's lifting |
 | `silkbuttons` | The writing area's "abc" (x 27 to 44) and "123" (116 to 132) from y 207: a tap's key, 0x0110 or 0x0111 with the command modifier, the punctuation shift gone; strokes begun there Graffiti's; the pen's y no lower than 215 |
 | `keyboard` | The System's keyboard over a memo: "abc" opens form 10300, the memo's text handed to its field, the letters' keys drawn from the layouts' resource; Done hands it back |
+| `keyboardlayouts` | The keyboard's return and tab keys, given to the field as its keys; "123" and "Int'l": the push buttons switched, the layout before erased block by block and the other drawn, a key typed on each; a tab in a field drawn to its stop 20 pixels from the line's start |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |
 | `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |
