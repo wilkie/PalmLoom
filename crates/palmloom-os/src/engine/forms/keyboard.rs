@@ -143,24 +143,35 @@ impl Engine {
             // A push button, another layout's: it on and the one before
             // off, the layout before erased, block by block, and its drawn
             // [measured: case:keyboardlayouts, "123", "Int'l" and "abc"].
-            // Its own again, and with the shift or cap on, not measured.
-            // Nothing else does anything: its title, but for its help, and
-            // the space between its controls [measured:
-            // case:keyboardtaps#blank, #title].
+            // Its title's "i": its Tips, then back to the keyboard as it was
+            // [measured: case:keyboardhelp#tips, #back]. Nothing else does
+            // anything: the rest of its title, and the space between its
+            // controls [measured: case:keyboardtaps#blank, #title].
             let Some(next) = pushed else {
+                let help = self.read16(form + super::HELP)?;
+                if tapped.is_none() && help != 0 && super::on_help(self.window_rectangles(form)?.0[2], point) {
+                    self.help(help)?;
+                    continue;
+                }
                 if tapped.is_none() && point.1 < 11 && point.0 >= 147 {
-                    return fault("the keyboard's help: not measured");
+                    return fault("the keyboard's title tapped by its help: not measured");
                 }
                 if tapped.is_some() {
                     return fault("the keyboard's control tapped: not measured");
                 }
                 continue;
             };
-            if next == board || state != Modifier::None {
-                return fault("the keyboard's own push button, or another under the shift or cap: not measured");
+            // Its own does nothing [measured: case:keyboardswitch#own];
+            // another, with the shift or cap on, puts it off, its layout
+            // drawn plain and plain when it is back [measured:
+            // case:keyboardswitch#numbers, #letters, #typed, a lower-case
+            // q; #cap numbers, #cap typed].
+            if next == board {
+                continue;
             }
             self.switch_board(&layouts, (buttons[board].1, buttons[next].1), board, next)?;
             board = next;
+            state = Modifier::None;
         }
         let (at, dirty) = (self.insertion(field), self.field_dirty(field)?);
         self.hand_field_text(field, original)?;

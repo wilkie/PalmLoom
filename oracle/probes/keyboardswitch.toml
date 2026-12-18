@@ -1,0 +1,3 @@
+about = "The keyboard's own push button, and another under the shift or cap"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -898,6 +898,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `menukey` | A letter written with Memo Pad's menu open: the menu closed, the bits behind it back, and the key Memo Pad's, a new memo made |
 | `keyboardwrite` | Graffiti written while the keyboard is open does nothing; Applications closes it and asks the program to stop |
 | `memocatwrite` | A category's name written with Graffiti in Edit Categories' name dialog, its first letter a capital |
+| `keyboardhelp` | The keyboard's title's "i": its Tips, and Done there back to the keyboard as it was |
+| `keyboardswitch` | The keyboard's own push button does nothing; another, with the shift or cap on, puts it off, the layouts drawn plain |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |
 | `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |

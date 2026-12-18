@@ -1310,9 +1310,9 @@ clipboard empty, PwdSet's other cases (`punctuationkeys`,
 `clipboardempty`, `pwdset2`); a letter written with a menu open
 (`menukey`); Graffiti written in a dialog, into its field
 (`memocatwrite`), and while the keyboard is open, which does nothing
-(`keyboardwrite`). Still found and not measured: ExgPut and its
-neighbour 0xA301, beaming; the keyboard's help; its own push button
-again, and switching under the shift or cap; FrmDoDialog with a control
+(`keyboardwrite`). The keyboard's help and its push buttons are measured too
+(`keyboardhelp`, `keyboardswitch`). Still found and not measured: ExgPut and its
+neighbour 0xA301, beaming; FrmDoDialog with a control
 not a button tapped; a table's pen down while it edits with a
 selection; the Tips tapped elsewhere than Done.
 
