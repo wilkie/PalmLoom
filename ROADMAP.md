@@ -1274,6 +1274,12 @@ PenGetRawPen (`penraw`). Galax then takes an interrupt vector and reads
 the DragonBall's registers itself, and MineSweeper's top-right counter
 differs by a few pixels with every call alike: gaps.
 
+Back to the ROM's programs: Graffiti's state indicator now shows the
+punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
+over a line, 13) as a memo's writing turns them on, and erases them as
+they go (`memoshift`). The punctuation shift under another shift shown
+is not measured.
+
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
 launches the Address Book inside the Date Book, with no globals, as one

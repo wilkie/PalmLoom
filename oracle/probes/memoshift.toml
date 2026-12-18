@@ -1,0 +1,3 @@
+about = "Graffiti's state indicator in a memo: the punctuation shift's dot, caps lock's arrow, each as it comes and goes"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

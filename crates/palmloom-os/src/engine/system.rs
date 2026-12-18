@@ -7,6 +7,7 @@
 //! program asked to stop. Everything else is the program's, the menu key
 //! too, which `MenuHandleEvent` takes.
 
+use super::forms::{CAPS_LOCK, PUNCTUATION_SHIFT, UPPER_SHIFT};
 use super::{Answer, Engine, fault};
 
 const PEN_DOWN: u16 = 1;
@@ -75,6 +76,7 @@ impl Engine {
                     // mark [measured: case:punctuation].
                     Some((points, ms)) if self.events.graffiti.punctuation => {
                         self.events.graffiti.punctuation = false;
+                        self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
                         if let Some(character) = super::graffiti::punctuation(&points, ms)? {
                             self.enqueue_key([character, 0, 0]);
                         }
@@ -97,14 +99,14 @@ impl Engine {
                 self.events.graffiti.tapping = false;
                 if self.events.graffiti.punctuation {
                     self.events.graffiti.punctuation = false;
+                    self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
                     self.enqueue_key([super::graffiti::PERIOD, 0, 0]);
                 } else {
-                    if self.graffiti_state_at()?.is_some() {
-                        return fault(
-                            "the punctuation shift shown by a Graffiti state indicator: not measured",
-                        );
+                    if self.graffiti.iter().any(|&on| on) && self.graffiti_state_at()?.is_some() {
+                        return fault("the punctuation shift under another shown: not measured");
                     }
                     self.events.graffiti.punctuation = true;
+                    self.show_graffiti_state(None, Some(PUNCTUATION_SHIFT))?;
                 }
                 true
             }
@@ -177,12 +179,11 @@ impl Engine {
         if character == super::graffiti::SHIFT {
             if caps_lock {
                 self.graffiti[0] = false;
+                self.show_graffiti_state(Some(CAPS_LOCK), None)?;
             } else if shift {
-                if self.graffiti_state_at()?.is_some() {
-                    return fault("caps lock shown by a Graffiti state indicator: not measured");
-                }
-                self.set_upper_shift(false)?;
+                self.graffiti[2] = false;
                 self.graffiti[0] = true;
+                self.show_graffiti_state(Some(UPPER_SHIFT), Some(CAPS_LOCK))?;
             } else {
                 self.set_upper_shift(true)?;
             }

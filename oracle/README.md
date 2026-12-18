@@ -882,6 +882,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost15` | A game's loop of nil events: EvtGetEvent with no wait 7,412 clocks, SysHandleEvent 494, MenuHandleEvent 576, FrmHandleEvent 741, FrmDispatchEvent 1,318 |
 | `trapcost16` | WinDrawBitmap of 8 and 16 across: by the display's words a row spans and the shift, 330 more below row 0 |
 | `penraw` | PenGetRawPen: 0xFFF6 with the pen up; down, x 255 less the screen's and y 255 less the digitizer's step; PenRawToScreen back |
+| `memoshift` | Graffiti's indicator in a memo: the punctuation shift a dot, caps lock an arrow over a line, each erased as it goes |
 | `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |
 | `randomcreate` | Each DmCreateDatabase draws one of SysRandom's numbers, as a call of 0 would; DmDeleteDatabase none. Thirty made and deleted in turn take 62 ticks, thirty made in a run 41 |
 | `graylines` | A gray row's black on even columns, whatever its row and its ends; a gray column's where x and y add to an even number, whatever its ends (Daleks' column at x 159 is black on odd rows) |

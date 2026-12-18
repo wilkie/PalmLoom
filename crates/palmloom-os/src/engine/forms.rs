@@ -3171,7 +3171,11 @@ const ABOUT_VERSION: u16 = 1;
 
 /// The symbol font, and its character the upper shift shows.
 const SHIFT_FONT: u8 = 3;
-const UPPER_SHIFT: u8 = 15;
+pub(super) const UPPER_SHIFT: u8 = 15;
+/// The symbol font's caps lock, an arrow up over a line, and punctuation
+/// shift, a dot, as the indicator shows them [measured: case:memoshift].
+pub(super) const CAPS_LOCK: u8 = 13;
+pub(super) const PUNCTUATION_SHIFT: u8 = 16;
 
 impl Engine {
     /// Where the active form's Graffiti state indicator is, in its window.
@@ -3216,6 +3220,29 @@ impl Engine {
 }
 
 impl Engine {
+    /// The active form's Graffiti state indicator, where it has one,
+    /// showing `now`, a glyph of the symbol font, or nothing, in place of
+    /// `was`: the punctuation shift's dot and caps lock's arrow, each drawn
+    /// as a stroke or a tap turns it on, and erased as it goes [measured:
+    /// case:memoshift].
+    pub(super) fn show_graffiti_state(&mut self, was: Option<u8>, now: Option<u8>) -> Answer {
+        let Some(at) = self.graffiti_state_at()? else {
+            return Ok(());
+        };
+        let draw = self.draw;
+        self.draw = self.forms.active;
+        let mut shown = Ok(());
+        if let Some(glyph) = was {
+            let (wide, high) = Self::measured(SHIFT_FONT, &[glyph])?;
+            shown = self.rectangle_in_draw([at.0, at.1, wide, high], 0, Mode::Erase);
+        }
+        if let (Ok(()), Some(glyph)) = (&shown, now) {
+            shown = self.draw_text(SHIFT_FONT, &[glyph], at, Ink::Paint);
+        }
+        self.draw = draw;
+        shown
+    }
+
     /// `void FrmUpdateScrollers(FormType *formP, UInt16 upIndex, UInt16
     /// downIndex, Boolean scrollableUp, Boolean scrollableDown)`: with
     /// nothing to scroll either way, both hidden [measured:
