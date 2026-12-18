@@ -1,0 +1,3 @@
+about = "A match of another program tapped in Find's results: the program that called Find asked to stop"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1282,7 +1282,9 @@ the shift goes, and a tap trades the shift for the punctuation shift
 (`memoshift2`); under caps lock, the punctuation shift is not measured.
 The writing area's halves meet between x 89 and 90, and after the
 punctuation shift a stroke in the numbers' half is a number, the shift
-gone (`graffitimiddle`).
+gone (`graffitimiddle`). A match of another program tapped in Find's
+results asks the program that called Find to stop (`findother`); the
+other program going to its match after is not measured.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

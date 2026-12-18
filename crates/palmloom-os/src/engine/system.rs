@@ -13,7 +13,7 @@ use super::{Answer, Engine, fault};
 const PEN_DOWN: u16 = 1;
 const PEN_UP: u16 = 2;
 const KEY_DOWN: u16 = 4;
-const APP_STOP: u16 = 22;
+pub(super) const APP_STOP: u16 = 22;
 /// `launchChr`, and the modifier a command key has.
 const LAUNCH: u16 = 0x0108;
 const COMMAND: u16 = 0x0008;

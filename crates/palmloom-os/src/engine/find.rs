@@ -248,13 +248,18 @@ impl Engine {
     /// `sysAppLaunchCmdGoTo`, a subcall, the length of what was typed and
     /// where the match is; and the same written where Find was told
     /// [measured: case:findgoto#given, case:findgoto#after]. A match of
-    /// another program, and one with nowhere to write it, are not measured.
+    /// another program: nothing launched and nothing written, but the
+    /// program that called Find asked to stop, its `appStopEvent` queued
+    /// after the results' window is left and before the pen's lifting
+    /// [measured: case:findother]; where the system goes next, the other
+    /// program to go to its match, is not measured: the case stays. One
+    /// with nowhere to write it is not measured.
     fn go_to_match(&mut self, found: u32, length: u16, go_to: u32) -> Answer {
+        if self.byte(found + 6)? == 0 {
+            return self.enqueue_form_event(super::system::APP_STOP, 0);
+        }
         if go_to == 0 {
             return fault("a match tapped, Find told nowhere to keep it: not measured");
-        }
-        if self.byte(found + 6)? == 0 {
-            return fault("a match of a program but the one that called Find tapped: not measured");
         }
         let mut block = length.to_be_bytes().to_vec();
         block.extend_from_slice(&self.read16(found + 8)?.to_be_bytes());
