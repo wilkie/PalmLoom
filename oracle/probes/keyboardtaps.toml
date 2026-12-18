@@ -1,0 +1,3 @@
+about = "Taps on the keyboard's field, its title and the space between its controls"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

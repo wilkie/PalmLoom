@@ -1699,7 +1699,7 @@ impl Engine {
             // The name dialog given the category's name, all of it
             // selected [measured: case:memocatrename#renaming].
             let Some((had, index)) = selected else {
-                return fault("Rename with no category selected: not measured");
+                return fault("Rename with no category selected, which is answered before");
             };
             // Its Cancel leaves all as it was [measured:
             // case:memocaterrors#kept].
@@ -1734,7 +1734,7 @@ impl Engine {
             // with records asks first with the System's alert, whose Yes
             // goes on [measured: case:memocatdelete#asking].
             let Some((_, index)) = selected else {
-                return fault("Delete with no category selected: not measured");
+                return fault("Delete with no category selected, which is answered before");
             };
             // Its No leaves all as it was [measured:
             // case:memocaterrors#refused].

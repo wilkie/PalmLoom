@@ -132,6 +132,9 @@ impl Engine {
                 state = self.key_tapped(&layouts, board, form, field, (up, down), key, state)?;
                 continue;
             }
+            if self.keyboard_field_tapped(field, point, (left, top))? {
+                continue;
+            }
             self.track_pen();
             let pushed = self.push_button_at(&buttons, point)?;
             let tapped = if pushed.is_some() { None } else { self.dialog_control_at(form, point)? };
@@ -142,8 +145,17 @@ impl Engine {
             // off, the layout before erased, block by block, and its drawn
             // [measured: case:keyboardlayouts, "123", "Int'l" and "abc"].
             // Its own again, and with the shift or cap on, not measured.
+            // Nothing else does anything: its title, but for its help, and
+            // the space between its controls [measured:
+            // case:keyboardtaps#blank, #title].
             let Some(next) = pushed else {
-                return fault("the keyboard tapped elsewhere than its keys, push buttons and Done: not measured");
+                if tapped.is_none() && point.1 < 11 && point.0 >= 147 {
+                    return fault("the keyboard's help: not measured");
+                }
+                if tapped.is_some() {
+                    return fault("the keyboard's control tapped: not measured");
+                }
+                continue;
             };
             if next == board || state != Modifier::None {
                 return fault("the keyboard's own push button, or another under the shift or cap: not measured");
@@ -230,6 +242,23 @@ impl Engine {
             self.draw_key_label(layouts, &key, state)?;
         }
         self.invert_modifier(layouts, board, state)
+    }
+
+    /// Its field tapped or dragged over as any field is, if the pen came
+    /// down in it [measured: case:keyboardtaps#field, #typed].
+    fn keyboard_field_tapped(
+        &mut self,
+        field: u32,
+        point: (i32, i32),
+        (left, top): (i32, i32),
+    ) -> Result<bool, super::super::Stop> {
+        let [x, y, width, height] = self.rect_at(field + 2)?;
+        if !((x..x + width).contains(&point.0) && (y..y + height).contains(&point.1)) {
+            return Ok(false);
+        }
+        let (ux, uy) = self.track_pen();
+        self.field_dragged(field, point, (i32::from(ux) - left, i32::from(uy) - top))?;
+        Ok(true)
     }
 
     /// Which of the keyboard's push buttons is under a point, if one is.

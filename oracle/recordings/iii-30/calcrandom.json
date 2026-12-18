@@ -1,0 +1,284 @@
+{
+  "case": "calcrandom",
+  "caseHash": "sha256:19b5f75f1748d23bd26df0024315414c841444143d125c0730299f10e179f8e7",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 27 116 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 144 96 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 33 214 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 141 104 after 3900",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 66 55 after 4800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 109 116 after 5200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 143 80 after 5600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 81 92 after 6200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 84 8 after 7100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 113 70 after 8000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 137 128 after 8900",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 9 132 after 9800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 86 111 after 10200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 40 140 after 10800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 50 19 after 11700",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 55 114 after 12300",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 30,190 70,190 after 12900",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 14800",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 70 47 after 16900",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 55 155 after 17800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 119 after 18400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 123 57 after 19000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 200 after 19600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 89 128 after 20200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 150 135 after 20800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 40,208 40,170 70,208 70,170 after 21400",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 27 151 after 23800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 4 140 after 24400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 24 101 after 24800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 40,208 40,170 70,208 70,170 after 25700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 94 135 after 27600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 40,208 40,170 70,208 70,170 after 28000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 50 30 after 30400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 78 146 after 31300",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 100,172 100,208 after 31900",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 102 54 after 34300",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 108 53 after 34900",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 11 110 after 35300",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 147 86 after 36200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 70,190 30,190 after 37100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 70,190 30,190 after 39200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 40,208 40,170 70,208 70,170 after 41100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 70 147 after 43000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 100,172 100,208 after 43600",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 50 190 after 46000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 175 after 47500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "mid",
+          "function": "picture",
+          "result": "9500"
+        },
+        {
+          "args": "mid",
+          "function": "drawn",
+          "result": "36E838B4 11253 1 0 158 158"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0"
+        },
+        {
+          "args": "end",
+          "function": "drawn",
+          "result": "5CDBE2C4 11182 1 0 158 158"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

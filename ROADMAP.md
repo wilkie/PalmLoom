@@ -1295,7 +1295,18 @@ its "123" and "Int'l" layouts (`keyboardlayouts`); a field draws a tab to
 its stop. "123" below the screen opens it on the numbers, and "abc" with
 no field focused does nothing (`keyboardnumbers`). A layout's own push
 button again, and switching under the shift or cap, are not yet
-measured.
+measured; taps on its field, title and empty space are
+(`keyboardtaps`).
+
+Seeded random runs of taps and strokes through the ROM's programs, on
+ours alone, find stops a user can reach: the keyboard's field, and a
+panic where the Calculator shortens its display's text itself under a
+selection (`calcrandom`, recorded on the device). A stroke needs about a
+second and a half before the next step, or the host's pen runs on from
+the writing area into the screen, which the device takes as asking for
+Graffiti's help. Still found and not measured: a punctuation stroke
+North, SouthEast, North; "abc" under the punctuation shift; ExgPut;
+PwdSet with an old password; ClipboardGetItem of a program's text.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

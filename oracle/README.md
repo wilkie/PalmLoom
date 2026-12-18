@@ -890,6 +890,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `keyboard` | The System's keyboard over a memo: "abc" opens form 10300, the memo's text handed to its field, the letters' keys drawn from the layouts' resource; Done hands it back |
 | `keyboardlayouts` | The keyboard's return and tab keys, given to the field as its keys; "123" and "Int'l": the push buttons switched, the layout before erased block by block and the other drawn, a key typed on each; a tab in a field drawn to its stop 20 pixels from the line's start |
 | `keyboardnumbers` | "123" below the screen opens the keyboard on its numbers' layout, its push button on; "abc" with no field focused does nothing to the screen (the trace: a sound) |
+| `keyboardtaps` | Taps on the keyboard's own field, which place the insertion point there as in any field, and on its title and the space between its controls, which do nothing |
+| `calcrandom` | The Calculator given a seeded run of 45 random taps and strokes: its display's text changed by the Calculator itself while keys still reach its field, which made ours index past the text |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |
 | `secondturn` | The release ROM's clock turns at ticks 973, 1073 and 1173, the debug ROM's at 1072, 1172 and 1272, not on the hundreds |

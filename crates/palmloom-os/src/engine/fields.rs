@@ -1263,8 +1263,10 @@ impl Engine {
                 if first < last {
                     // Undo puts back what it took [measured:
                     // case:keylimit, over 50].
-                    let replaced = self.field_text(field)?
-                        [usize::from(first)..usize::from(last)]
+                    let replaced = self
+                        .field_text(field)?
+                        .get(usize::from(first)..usize::from(last))
+                        .unwrap_or_default()
                         .to_vec();
                     self.fields.undo =
                         keeps.then_some((field, Undo::Replaced(first, 0, replaced)));
@@ -1305,8 +1307,12 @@ impl Engine {
                 // case:memoundo#undone, its trace: FldUndo sounds], but
                 // for one over a selection, which Undo puts back
                 // [measured: case:memoundo3#untyped, its trace].
-                let replaced = self.field_text(field)?
-                    [usize::from(first)..usize::from(last)]
+                // A selection past the text, left by a program that
+                // changed the text itself, Calculator's display's, none.
+                let replaced = self
+                    .field_text(field)?
+                    .get(usize::from(first)..usize::from(last))
+                    .unwrap_or_default()
                     .to_vec();
                 self.fields.undo = None;
                 if self.field_attr(field)? & EDITABLE != 0
@@ -1653,7 +1659,7 @@ impl Engine {
     pub(super) fn field_edit_command(&mut self, field: u32, command: u16) -> Result<bool, Stop> {
         let (first, last) = self.selection(field)?;
         let selected = |engine: &Self| -> Result<Vec<u8>, Stop> {
-            Ok(engine.field_text(field)?[usize::from(first)..usize::from(last)].to_vec())
+            Ok(engine.field_text(field)?.get(usize::from(first)..usize::from(last)).unwrap_or_default().to_vec())
         };
         match command {
             EDIT_SELECT_ALL => {
