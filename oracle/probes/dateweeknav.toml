@@ -1,0 +1,3 @@
+about = "Moving about the Date Book's week and month views: the weeks' arrows, a day's letter, a day of the month"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400
