@@ -1,0 +1,3 @@
+about = "The keyboard's title tapped beside its help"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

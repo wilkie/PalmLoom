@@ -1340,20 +1340,31 @@ impl Engine {
         // selected shown]; a page of all its lines, or one less, not
         // told apart; up, not measured.
         let visible = (height / line) as u16;
-        let (x, y) = loop {
+        let lifted = loop {
             self.pictures_later()?;
             // The pen in the writing area, Graffiti, the list left open,
-            // and what is written dropped [measured: case:popupwrite].
+            // and what is written dropped [measured: case:popupwrite#written];
+            // "abc" closes it, nothing chosen, and is dropped too, no
+            // keyboard opened [measured: case:popupwrite#abc]. Another
+            // command, not measured.
             if self.writing_later(true)? {
-                while let Some([_, _, modifiers]) = self.dequeue_key() {
-                    if modifiers != 0 {
+                let mut closed = false;
+                while let Some([key, _, modifiers]) = self.dequeue_key() {
+                    if modifiers == 0 {
+                        continue;
+                    }
+                    if keyboard_opens(key) != Some(false) || modifiers != 0x0008 {
                         return fault("a command written in a popup list: not measured");
                     }
+                    closed = true;
+                }
+                if closed {
+                    break None;
                 }
                 continue;
             }
             let Some(key) = self.button_next() else {
-                break self.tap_later()?;
+                break Some(self.tap_later()?);
             };
             if key != PAGE_DOWN_KEY {
                 return fault(format!("a popup list given key {key:#x}: not measured"));
@@ -1368,14 +1379,13 @@ impl Engine {
             self.rectangle_in_draw([0, 0, width, height], 0, Mode::Erase)?;
             self.draw_popup_items(list, [width, height], first)?;
         };
-        let (x, y) = (i32::from(x) - left, i32::from(y) - top);
-        self.set_last_point((x as i16, y as i16));
-        let chosen = if (0..width).contains(&x) && (0..height).contains(&y) {
+        let chosen = lifted.and_then(|(x, y)| {
+            let (x, y) = (i32::from(x) - left, i32::from(y) - top);
+            self.set_last_point((x as i16, y as i16));
             let item = i32::from(first) + y / line;
-            (item < i32::from(items)).then_some(item as u16)
-        } else {
-            None
-        };
+            ((0..width).contains(&x) && (0..height).contains(&y) && item < i32::from(items))
+                .then_some(item as u16)
+        });
         self.forget_window(window)?;
         self.restore_bits(saved, (framed[0], framed[1]))?;
         self.draw = was_draw;

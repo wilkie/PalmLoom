@@ -1,10 +1,11 @@
 /*
  * Graffiti written while a popup list waits for the pen: in a new memo, N
  * in it, the host taps the category's trigger, writes i in the letters'
- * half, which leaves the list open, and taps beside the list, which
- * closes it, the category as it was; the memo still "N", nothing written
- * reaching it. Pictured after each, while the blinking insertion point is
- * off. MemoDB before and after, and Memo Pad's preferences.
+ * half, which leaves the list open, and taps "abc", which closes it, the
+ * category as it was, and opens no keyboard; then "123", the list gone,
+ * which opens the keyboard, and its Done. The memo still "N", nothing
+ * written reaching it. Pictured after each, while the blinking insertion
+ * point is off. MemoDB before and after, and Memo Pad's preferences.
  */
 
 #define PICTURE_LATER
@@ -156,9 +157,13 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("popup", 4900);
     stroke("50,172 50,208", 5500);
     pictureLater("written", 7300);
-    ask(20, 120, 7500);
-    pictureLater("closed", 8600);
-    ask(14, 175, 10000);
+    ask(33, 214, 7500);
+    pictureLater("abc", 8700);
+    ask(124, 214, 9000);
+    pictureLater("123", 10200);
+    ask(17, 147, 10500);
+    pictureLater("done", 12400);
+    ask(14, 175, 13000);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

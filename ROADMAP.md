@@ -1339,8 +1339,12 @@ ExgDisconnect's asking whether to turn receiving on (`exgput`,
 "123" written in a dialog with no field, dropped (`memodetailswrite`);
 and, followed on the device, a popup list left open as the pen writes,
 what is written dropped (`popupwrite`), and a table's item tapped below
-its highlight ignored, the selection before kept (`tablelabeltap`). Still found and
-not measured: dialogs waiting for a tap no step gives.
+its highlight ignored, the selection before kept (`tablelabeltap`). A
+sixth batch of 216, 201 to their end, found "abc" written over a popup
+list, which closes it (`popupwrite`), and the keyboard's title tapped
+beside its "i", whose place answers a row deeper than a form's
+(`keyboardhelpedge`). Still found and not measured: dialogs waiting for
+a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

@@ -1,6 +1,6 @@
 {
   "case": "popupwrite",
-  "caseHash": "sha256:32a280d6bf437d574fb8e1eb2ad03423b12adb8364e6dbe6b861f9b02ad69622",
+  "caseHash": "sha256:14ac49ac293fd8cd5047f6b8df831b47412ab1c33a8544e22777a6a4a3c18691",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -92,19 +92,43 @@
           "section": "launch"
         },
         {
-          "args": "tap 20 120 after 7500",
+          "args": "tap 33 214 after 7500",
           "function": "pen",
           "result": "200",
           "section": "launch"
         },
         {
-          "args": "closed",
+          "args": "abc",
           "function": "picture",
-          "result": "8600",
+          "result": "8700",
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 10000",
+          "args": "tap 124 214 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "123",
+          "function": "picture",
+          "result": "10200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 17 147 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "done",
+          "function": "picture",
+          "result": "12400",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 13000",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -122,7 +146,19 @@
           "section": "launch"
         },
         {
-          "args": "closed",
+          "args": "abc",
+          "function": "drawn",
+          "result": "BAC55192 2234 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "123",
+          "function": "drawn",
+          "result": "282511A4 6498 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "done",
           "function": "drawn",
           "result": "BAC55192 2234 0 0 159 159",
           "section": "launch"

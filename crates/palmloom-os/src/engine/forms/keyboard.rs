@@ -337,14 +337,17 @@ impl Engine {
         Ok(false)
     }
 
-    /// Its title's "i" tapped, its Tips; near it, not measured.
-    fn keyboard_help(&mut self, form: u32, point: (i32, i32)) -> Answer {
+    /// Its title's "i" tapped, its Tips [measured: case:keyboardhelp]:
+    /// ten columns from twelve left of the window's right, as a form's,
+    /// but eleven rows deep, a row more [measured:
+    /// case:keyboardhelpedge#below10, #below11]; beside it, at its right
+    /// and left, nothing [measured: case:keyboardhelpedge#right2,
+    /// #right1, #left].
+    fn keyboard_help(&mut self, form: u32, (x, y): (i32, i32)) -> Answer {
         let help = self.read16(form + super::HELP)?;
-        if help != 0 && super::on_help(self.window_rectangles(form)?.0[2], point) {
+        let width = self.window_rectangles(form)?.0[2];
+        if help != 0 && (width - 12..width - 2).contains(&x) && (0..11).contains(&y) {
             return self.help(help);
-        }
-        if point.1 < 11 && point.0 >= 147 {
-            return fault("the keyboard's title tapped by its help: not measured");
         }
         Ok(())
     }
