@@ -1325,9 +1325,9 @@ on it, which was the stop "a table's pen down while it edits with a
 selection" (`addrlabeltap`); and a selection's highlight the standard
 font's height from its row's top, whatever the row's height
 (`tabletall`); and the keyboard's shift and cap keys together
-(`keyboardshiftcap`). Still found and not measured: ExgPut and its
-neighbour 0xA301, beaming; the
-keyboard tapped at the display's left edge, which typed a key; and
+(`keyboardshiftcap`); and the keyboard tapped at the display's sides, a
+pixel left of its window its row's first key (`keyboardsides`). Still
+found and not measured: ExgPut and its neighbour 0xA301, beaming; and
 dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone

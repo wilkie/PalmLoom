@@ -1,0 +1,3 @@
+about = "The keyboard tapped at the display's sides: a pixel left of a row of keys its first key, the rest nothing"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

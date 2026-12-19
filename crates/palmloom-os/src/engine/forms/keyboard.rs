@@ -116,11 +116,16 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             let ([left, top, width, height], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
-            if self.keyboard_outside((x, y), point, (width, height))? {
+            // A pixel left of its window, its row's first key; further
+            // left, or right of it, nothing [measured:
+            // case:keyboardsides, q, tab, cap and shift at x 1; nothing at
+            // x 0, 158 and 159].
+            let at = if point.0 == -1 { (0, point.1) } else { point };
+            if let Some(key) = key_at(&layouts, board, at).filter(|_| point.0 < width) {
+                state = self.key_tapped(&layouts, board, form, field, (up, down), key, state)?;
                 continue;
             }
-            if let Some(key) = key_at(&layouts, board, point) {
-                state = self.key_tapped(&layouts, board, form, field, (up, down), key, state)?;
+            if self.keyboard_outside((x, y), point, (width, height))? {
                 continue;
             }
             if self.keyboard_field_tapped(field, point, (left, top))? {
@@ -216,6 +221,9 @@ impl Engine {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (x, y) = self.track_pen();
         let lifted = (i32::from(x) - left, i32::from(y) - top);
+        // A pixel left of the window, as on its first key [measured:
+        // case:keyboardsides].
+        let lifted = if lifted.0 == -1 { (0, lifted.1) } else { lifted };
         if key_at(layouts, board, lifted).map(|on| on.offset) != Some(key.offset) {
             return fault("a keyboard key lifted off: not measured");
         }
@@ -310,18 +318,19 @@ impl Engine {
     }
 
     /// A tap above or below its window, nothing [measured:
-    /// case:keyboardedges#above, #below], and whether it was; left or right
-    /// of it, not measured: a tap at the display's x 1 typed a key.
+    /// case:keyboardedges#above, #below], or left or right of it
+    /// [measured: case:keyboardsides], and whether it was; by a corner,
+    /// not measured.
     fn keyboard_outside(
         &mut self,
         (x, y): (i16, i16),
         point: (i32, i32),
         (width, height): (i32, i32),
     ) -> Result<bool, super::super::Stop> {
-        if !(0..width).contains(&point.0) {
-            return fault("the keyboard tapped beside its window: not measured");
+        if !(0..height).contains(&point.1) && !(0..width).contains(&point.0) && y < 160 {
+            return fault("the keyboard tapped beside its window's corner: not measured");
         }
-        if !(0..height).contains(&point.1)
+        if (!(0..height).contains(&point.1) || !(0..width).contains(&point.0))
             && !super::super::system::on_applications(x, y)
             && !super::super::system::on_calculator(x, y)
             && y < 160
