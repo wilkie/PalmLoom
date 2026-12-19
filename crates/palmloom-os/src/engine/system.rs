@@ -254,6 +254,21 @@ impl Engine {
             }
             return Ok(());
         }
+        // The command stroke: the command character, with the command
+        // key's modifier, and the upper shift let go of [measured:
+        // case:graffiticommand#command, #command2, its trace:
+        // `EvtEnqueueKey` of 0x106, `GsiSetShiftState` of 0 after the new
+        // memo's shift]. Under caps lock, not measured.
+        if character == super::graffiti::COMMAND {
+            if caps_lock {
+                return fault("the command stroke under caps lock: not measured");
+            }
+            if shift {
+                self.set_upper_shift(false)?;
+            }
+            self.enqueue_key([0x0106, 0, COMMAND]);
+            return Ok(());
+        }
         let letter = (u16::from(b'a')..=u16::from(b'z')).contains(&character);
         let mut key = character;
         if letter && (caps_lock || shift) {

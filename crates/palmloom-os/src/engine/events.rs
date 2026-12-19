@@ -776,6 +776,16 @@ impl Engine {
             if self.alarm_before_tap()? {
                 return self.evt_get_event();
             }
+            // The menu's status going before the tap: gone then
+            // [measured: case:graffiticommand#new].
+            if let (Some(until), Some((_, tap))) = (self.status_until(), self.next_coming())
+                && until < tap
+            {
+                self.pictures_until(Some(until.saturating_sub(1)))?;
+                self.woken_at(until);
+                self.status_timed_out()?;
+                return self.evt_get_event();
+            }
             self.pictures_before_tap()?;
             self.tap_now();
             return self.evt_get_event();
@@ -965,10 +975,15 @@ impl Engine {
     /// will be until then.
     pub(super) fn pictures_before_tap(&mut self) -> Answer {
         let tap = self.next_coming().map(|(_, at)| at);
+        self.pictures_until(tap)
+    }
+
+    /// The pictures asked for by a time, or all of them.
+    fn pictures_until(&mut self, until: Option<u32>) -> Answer {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
-                Later::Picture { name, rows, at } if tap.is_none_or(|tap| at <= tap) => {
+                Later::Picture { name, rows, at } if until.is_none_or(|until| at <= until) => {
                     let records = self.picture_records(&name, rows)?;
                     self.machine.sent.extend_from_slice(records.as_bytes());
                 }

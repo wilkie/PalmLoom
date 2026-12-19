@@ -71,16 +71,25 @@ const COMMAND_STROKE: u8 = 0x9D;
 const COMMAND_TEXT: &[u8] = b"Command:";
 const STATUS_AT: (i32, i32) = (1, 147);
 
-/// What the engine keeps of menus. The status a command shows stays until
-/// the next command; the reference's goes after a while, which is not
-/// measured.
+/// What the engine keeps of menus.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct Menus {
     /// The active menu bar's structure, once loaded.
     bar: u32,
     /// The bits behind the status shown, and where they go back.
     status: Option<(u32, (i32, i32))>,
+    /// The tick the status goes at, waited for.
+    status_until: Option<u32>,
 }
+
+/// How long the status shows, waited for with nothing else coming:
+/// "Command:" a second and a half, a shortcut's item 0.9 [measured:
+/// case:graffiticommand, its traces: `WinRestoreBits` in `MenuHandleEvent`
+/// 1.49 and 1.50 seconds after "Command:" was drawn, 0.89 after New Memo].
+/// Its time out by a stroke begun before it, not measured; the stroke is
+/// taken.
+const COMMAND_TICKS: u32 = 150;
+const ITEM_TICKS: u32 = 90;
 
 impl Engine {
     fn bar_attr(&self, bar: u32) -> Result<u16, Stop> {
@@ -432,10 +441,15 @@ impl Engine {
         let (wide, _) = Self::measured(BOLD, text)?;
         let (left, top) = STATUS_AT;
         let bounds = [left, top, wide + 3, 13];
-        let saved = self.save_bits(bounds)?;
-        self.menus.status = Some((saved, (left, top)));
+        // Erased first from the column left of it and the row above it, as
+        // wide as it is, and saved two columns wider [measured: case:graffiticommand#command, the
+        // buttons' tops under it erased; its trace: `WinSaveBits` of 55 by
+        // 14 for "Command:", 59 for New Memo, then `WinEraseRectangle`].
+        let saved = self.save_bits([left - 1, top - 1, wide + 5, 14])?;
+        self.menus.status = Some((saved, (left - 1, top - 1)));
         let was = self.draw;
         self.draw = self.display;
+        self.rectangle_in_draw([left - 1, top - 1, wide + 3, 14], 0, Mode::Erase)?;
         self.rectangle_in_draw(bounds, 3, Mode::Draw)?;
         self.draw_text(BOLD, text, (left + 2, top + 1), Ink::PaintInverted)?;
         self.draw = was;
@@ -443,10 +457,26 @@ impl Engine {
     }
 
     fn erase_status(&mut self) -> Answer {
+        self.menus.status_until = None;
         if let Some((saved, at)) = self.menus.status.take() {
             self.restore_bits(saved, at)?;
         }
         Ok(())
+    }
+
+    /// The tick the status shown goes at, if one is shown.
+    pub(super) fn status_until(&self) -> Option<u32> {
+        self.menus.status_until
+    }
+
+    /// The status's time out: taken away, and a command waited for no
+    /// longer.
+    pub(super) fn status_timed_out(&mut self) -> Answer {
+        let bar = self.menus.bar;
+        if bar != 0 {
+            self.set_bar_attr(bar, COMMAND_PENDING, false)?;
+        }
+        self.erase_status()
     }
 
     // --- events -------------------------------------------------------
@@ -529,6 +559,7 @@ impl Engine {
                     };
                     self.set_bar_attr(bar, COMMAND_PENDING, true)?;
                     self.show_status(COMMAND_TEXT)?;
+                    self.menus.status_until = Some(self.events.ticks + COMMAND_TICKS);
                     return Ok(true);
                 }
                 let bar = if given != 0 { given } else { self.menus.bar };
@@ -553,6 +584,7 @@ impl Engine {
                     Some((_, _, item)) => {
                         let text = self.string(self.read32(item + 4)?)?;
                         self.show_status(&text)?;
+                        self.menus.status_until = Some(self.events.ticks + ITEM_TICKS);
                         self.queue_menu_event(self.read16(item)?)?;
                     }
                     None => self.erase_status()?,
@@ -561,6 +593,15 @@ impl Engine {
             }
             PEN_DOWN => {
                 let bar = if given != 0 { given } else { self.menus.bar };
+                // The pen down after the command stroke: "Command:" taken
+                // away, and the pen left to the form [measured:
+                // case:graffiticommand#tapped, its trace: `WinRestoreBits`
+                // in `MenuHandleEvent`, then the field's].
+                if bar != 0 && self.bar_attr(bar)? & COMMAND_PENDING != 0 {
+                    self.set_bar_attr(bar, COMMAND_PENDING, false)?;
+                    self.erase_status()?;
+                    return Ok(false);
+                }
                 if bar == 0 || self.bar_attr(bar)? & VISIBLE == 0 {
                     return Ok(false);
                 }

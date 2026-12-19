@@ -1,0 +1,3 @@
+about = "Graffiti's command stroke"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

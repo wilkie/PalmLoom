@@ -40,7 +40,7 @@ pub(super) const NUMBERS: std::ops::Range<i16> = 90..133;
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
 /// is a "c". Q is an O with a line off to the right at its top. X is two
 /// strokes, below.
-const LETTER_STROKES: [(&[Way], u16); 33] = [
+const LETTER_STROKES: [(&[Way], u16); 34] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
@@ -92,10 +92,15 @@ const LETTER_STROKES: [(&[Way], u16); 33] = [
     (&[East, West, South], b't' as u16),
     (&[SouthWest, East], b'e' as u16),
     (&[North], SHIFT),
+    (&[NorthEast], COMMAND),
 ];
 /// What the shift stroke, a line up in the letters' half, is answered
 /// as: no character, but the shift's turn [measured: case:capitals].
 pub(super) const SHIFT: u16 = 0xFFFF;
+/// What the command stroke, a line up and right in the letters' half, is
+/// answered as: the command character to come [measured:
+/// case:graffiticommand, its trace: `EvtEnqueueKey` of 0x106].
+pub(super) const COMMAND: u16 = 0xFFFE;
 
 /// The letters of two strokes, in the letters' half: the first, which
 /// makes nothing, and the second, which alone is something else, and the
