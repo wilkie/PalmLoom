@@ -2,7 +2,8 @@
  * Graffiti written in a dialog with no field: in a new memo, N in it, the
  * host taps Details..., then writes i in the letters' half and 1 in the
  * numbers', neither of which does anything, nor reaches the memo after;
- * taps "abc" and "123", which open no keyboard; then Cancel. Pictured
+ * taps "abc" and "123", which open no keyboard; writes the command
+ * stroke and an i, neither of which does anything; then Cancel. Pictured
  * after each, while the blinking insertion point is off. MemoDB before and after, and Memo Pad's preferences.
  */
 
@@ -161,9 +162,13 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("abc", 10700);
     ask(124, 214, 11000);
     pictureLater("123", 12200);
-    ask(60, 148, 12500);
-    pictureLater("closed", 13600);
-    ask(14, 175, 15000);
+    stroke("40,205 70,175", 12500);
+    pictureLater("command", 14200);
+    stroke("50,172 50,208", 14500);
+    pictureLater("commandi", 16200);
+    ask(60, 148, 16500);
+    pictureLater("closed", 17600);
+    ask(14, 175, 19000);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

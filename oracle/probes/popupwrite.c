@@ -4,7 +4,8 @@
  * half, which leaves the list open, and taps "abc", which closes it, the
  * category as it was, and opens no keyboard; then "123", the list gone,
  * which opens the keyboard, and its Done; then the trigger again, and
- * "123" written over the list. The memo still "N", nothing
+ * "123" written over the list; again, and the command stroke over it,
+ * which leaves it open, and a tap beside it. The memo still "N", nothing
  * written reaching it. Pictured after each, while the blinking insertion
  * point is off. MemoDB before and after, and Memo Pad's preferences.
  */
@@ -168,7 +169,12 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("again", 14200);
     ask(124, 214, 14500);
     pictureLater("numbers", 15700);
-    ask(14, 175, 17000);
+    ask(140, 6, 17000);
+    stroke("40,205 70,175", 17500);
+    pictureLater("command", 19200);
+    ask(20, 120, 19500);
+    pictureLater("closed", 20300);
+    ask(14, 175, 22000);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

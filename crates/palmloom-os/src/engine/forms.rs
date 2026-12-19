@@ -1350,7 +1350,9 @@ impl Engine {
             if self.writing_later(true)? {
                 let mut closed = false;
                 while let Some([key, _, modifiers]) = self.dequeue_key() {
-                    if modifiers == 0 {
+                    // A character, or the command stroke, dropped, the list
+                    // left open [measured: case:popupwrite#command].
+                    if modifiers == 0 || (key == 0x0106 && modifiers == 0x0008) {
                         continue;
                     }
                     if keyboard_opens(key).is_none() || modifiers != 0x0008 {
@@ -2981,6 +2983,12 @@ impl Engine {
                     // opened, then or after [measured:
                     // case:memodetailswrite#abc, #123, #closed].
                     if keyboard_opens(key).is_some() && modifiers == 0x0008 {
+                        continue;
+                    }
+                    // The command stroke with no field, dropped, nothing
+                    // shown, and the letter after it dropped as any is
+                    // [measured: case:memodetailswrite#command, #commandi].
+                    if key == 0x0106 && modifiers == 0x0008 && field.is_none() {
                         continue;
                     }
                     if modifiers != 0 {

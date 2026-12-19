@@ -1,6 +1,6 @@
 {
   "case": "memodetailswrite",
-  "caseHash": "sha256:19cb4c2fc6b6e0285c2dd5209fc54377426442375bb0f0de803affb77d0e12e3",
+  "caseHash": "sha256:d3257bb47e0d95a877ac7113bcb5b5fe3276f939f618f77ef5a89f14848ab7fb",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -128,7 +128,31 @@
           "section": "launch"
         },
         {
-          "args": "tap 60 148 after 12500",
+          "args": "stroke 40,205 70,175 after 12500",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "command",
+          "function": "picture",
+          "result": "14200",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 14500",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "commandi",
+          "function": "picture",
+          "result": "16200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 148 after 16500",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -136,11 +160,11 @@
         {
           "args": "closed",
           "function": "picture",
-          "result": "13600",
+          "result": "17600",
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 15000",
+          "args": "tap 14 175 after 19000",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -171,6 +195,18 @@
         },
         {
           "args": "123",
+          "function": "drawn",
+          "result": "7F676933 4893 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "command",
+          "function": "drawn",
+          "result": "7F676933 4893 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "commandi",
           "function": "drawn",
           "result": "7F676933 4893 0 0 159 159",
           "section": "launch"
