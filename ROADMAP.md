@@ -1335,8 +1335,12 @@ found items of other fonts and rows past a table's foot (`tablefonts`,
 (`memodetailswrite`), the keyboard tapped by its corners, and Memo Pad's
 Beam Memo: with no infrared hardware, ExgPut's alert and 0x1502, and
 ExgDisconnect's asking whether to turn receiving on (`exgput`,
-`memobeam`). Still found and not measured: CategorySetName (0xA301);
-and dialogs waiting for a tap no step gives.
+`memobeam`). A fifth batch of 216, 199 to their end, found "abc" and
+"123" written in a dialog with no field, dropped (`memodetailswrite`);
+and, followed on the device, a popup list left open as the pen writes,
+what is written dropped (`popupwrite`), and a table's item tapped below
+its highlight ignored, the selection before kept (`tablelabeltap`). Still found and
+not measured: dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

@@ -1,6 +1,6 @@
 {
   "case": "memodetailswrite",
-  "caseHash": "sha256:7571fc4286eb04300805f01d4dc2f84533b57abcfe1b474522d19c5d51d4a4a7",
+  "caseHash": "sha256:19cb4c2fc6b6e0285c2dd5209fc54377426442375bb0f0de803affb77d0e12e3",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -104,7 +104,31 @@
           "section": "launch"
         },
         {
-          "args": "tap 60 148 after 9500",
+          "args": "tap 33 214 after 9500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "abc",
+          "function": "picture",
+          "result": "10700",
+          "section": "launch"
+        },
+        {
+          "args": "tap 124 214 after 11000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "123",
+          "function": "picture",
+          "result": "12200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 148 after 12500",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -112,11 +136,11 @@
         {
           "args": "closed",
           "function": "picture",
-          "result": "10600",
+          "result": "13600",
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 12000",
+          "args": "tap 14 175 after 15000",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -135,6 +159,18 @@
         },
         {
           "args": "number",
+          "function": "drawn",
+          "result": "7F676933 4893 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "abc",
+          "function": "drawn",
+          "result": "7F676933 4893 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "123",
           "function": "drawn",
           "result": "7F676933 4893 0 0 159 159",
           "section": "launch"

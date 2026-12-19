@@ -2,8 +2,8 @@
  * Graffiti written in a dialog with no field: in a new memo, N in it, the
  * host taps Details..., then writes i in the letters' half and 1 in the
  * numbers', neither of which does anything, nor reaches the memo after;
- * then Cancel. Pictured after each, while the blinking insertion point is
- * off. MemoDB before and after, and Memo Pad's preferences.
+ * taps "abc" and "123", which open no keyboard; then Cancel. Pictured
+ * after each, while the blinking insertion point is off. MemoDB before and after, and Memo Pad's preferences.
  */
 
 #define PICTURE_LATER
@@ -157,9 +157,13 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("letter", 7300);
     stroke("110,172 110,208", 7500);
     pictureLater("number", 9300);
-    ask(60, 148, 9500);
-    pictureLater("closed", 10600);
-    ask(14, 175, 12000);
+    ask(33, 214, 9500);
+    pictureLater("abc", 10700);
+    ask(124, 214, 11000);
+    pictureLater("123", 12200);
+    ask(60, 148, 12500);
+    pictureLater("closed", 13600);
+    ask(14, 175, 15000);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

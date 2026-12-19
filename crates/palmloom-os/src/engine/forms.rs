@@ -1342,6 +1342,16 @@ impl Engine {
         let visible = (height / line) as u16;
         let (x, y) = loop {
             self.pictures_later()?;
+            // The pen in the writing area, Graffiti, the list left open,
+            // and what is written dropped [measured: case:popupwrite].
+            if self.writing_later(true)? {
+                while let Some([_, _, modifiers]) = self.dequeue_key() {
+                    if modifiers != 0 {
+                        return fault("a command written in a popup list: not measured");
+                    }
+                }
+                continue;
+            }
             let Some(key) = self.button_next() else {
                 break self.tap_later()?;
             };
@@ -2955,6 +2965,12 @@ impl Engine {
                         && field.is_some()
                     {
                         self.keyboard(numbers)?;
+                        continue;
+                    }
+                    // "abc" or "123" with no field, dropped, no keyboard
+                    // opened, then or after [measured:
+                    // case:memodetailswrite#abc, #123, #closed].
+                    if keyboard_opens(key).is_some() && modifiers == 0x0008 {
                         continue;
                     }
                     if modifiers != 0 {

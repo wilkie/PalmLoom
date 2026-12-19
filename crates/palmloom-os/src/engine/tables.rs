@@ -1088,7 +1088,25 @@ impl Engine {
         if self.read16(table + ATTR)? & VISIBLE == 0 {
             return Ok(None);
         }
-        self.item_under(table, point)
+        let Some((row, column)) = self.item_under(table, point)? else {
+            return Ok(None);
+        };
+        // Below its highlight, in its row, a label, a number or a popup:
+        // not on it, nothing selected or popped up, nothing queued, and
+        // the selection before kept [measured: case:tablelabeltap#11,
+        // #16, #20, #number, #popup, #kept]. A checkbox's, not measured,
+        // taken as on it.
+        let item = self.item_at(table, row, column)?;
+        let style = self.byte(item)?;
+        if !Self::is_text(style) && style != CHECKBOX_ITEM
+            && let Some([_, top, _, _]) = self.item_bounds(table, row, column)?
+        {
+            let (_, tall) = Self::measured(self.byte(item + ITEM_FONT)?, b"")?;
+            if point.1 >= top + tall {
+                return Ok(None);
+            }
+        }
+        Ok(Some((row, column)))
     }
 
     /// A `tblEnterEvent`: the pen followed until it is lifted, and the item

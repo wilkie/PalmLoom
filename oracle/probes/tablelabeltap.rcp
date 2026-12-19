@@ -1,0 +1,9 @@
+// The form the tablelabeltap probe works with.
+
+FORM ID 1800 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Tables"
+    TABLE ID 1801 AT (0 18 160 90) ROWS 5 COLUMNS 2 COLUMNWIDTHS 50 40
+    LIST "Work" "Home" ID 1803 AT (0 0 40 AUTO) NONUSABLE VISIBLEITEMS 2
+END

@@ -1,0 +1,3 @@
+about = "Graffiti written while a popup list waits for the pen"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500
