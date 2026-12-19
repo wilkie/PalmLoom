@@ -116,16 +116,28 @@ impl Engine {
                 let words = if found { MATCHES_FOR } else { NO_MATCHES_FOR };
                 self.draw_matches_for(form, words, typed)?;
             }
-            match self.dialog_wait(form, Some(lines))? {
-                Waited::Button(FIND_MORE) => {
+            // A line of no match, a heading or one empty, tapped: nothing
+            // [measured: case:findheading#heading, #empty].
+            let waited = loop {
+                match self.dialog_wait(form, Some(lines))? {
+                    Waited::Within((_, y)) => {
+                        if let Some(chosen) = self.match_at(table, params, y)? {
+                            break Ok(chosen);
+                        }
+                    }
+                    Waited::Button(button) => break Err(button),
+                }
+            };
+            match waited {
+                Err(FIND_MORE) => {
                     let Some(at) = full else {
                         return fault("Find More with no page full");
                     };
                     self.next_page(form, table, lines, params)?;
                     from = (at, true);
                 }
-                Waited::Button(_) => break None,
-                Waited::Within((_, y)) => break Some(self.match_at(table, params, y)?),
+                Err(_) => break None,
+                Ok(chosen) => break Some(chosen),
             }
         };
         // Find's own loop has taken the window events of its forms; the
@@ -228,8 +240,8 @@ impl Engine {
     }
 
     /// The match on the results' line at a height in their window, where
-    /// it is kept in the parameters. A line of no match is not measured.
-    fn match_at(&mut self, table: u32, params: u32, y: i32) -> Result<u32, Stop> {
+    /// it is kept in the parameters, if it is a match's.
+    fn match_at(&mut self, table: u32, params: u32, y: i32) -> Result<Option<u32>, Stop> {
         for row in 0..MAX_FINDS {
             let [_, top, _, tall] = self.row_rectangle(table, row)?;
             if !(top..top + tall).contains(&y) {
@@ -239,9 +251,9 @@ impl Engine {
                 break;
             }
             let index = self.item_number(table, row)?;
-            return Ok(params + MATCHES + u32::from(index) * MATCH_SIZE);
+            return Ok(Some(params + MATCHES + u32::from(index) * MATCH_SIZE));
         }
-        fault("a line of Find's results with no match tapped: not measured")
+        Ok(None)
     }
 
     /// A match tapped: the program that called Find launched with

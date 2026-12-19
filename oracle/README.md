@@ -922,6 +922,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `findcommand` | The command stroke in Find, a dialog with a field: "Command:" shown, the upper shift's arrow gone, and N after it dropped, the dialog having no menu; left alone, it goes; an i after typed; OK with nothing typed closes Find, nothing searched |
 | `findcommand2` | After the command stroke in Find: a tap in the field takes "Command:" away and is a tap as any; a backspace after it is dropped; Cancel after it closes Find |
 | `addrcommandmenu` | The silkscreen's Menu after the command stroke, in the Address Book's view: the menu opened, "Command:" still under it; a tap outside the menu before it times out closes both and is taken, the view left as it was; a tap after opens the record's edit view |
+| `findheading` | Find's results tapped on a program's heading and on an empty line below the headings: nothing, the results left as they were; Cancel closes them |
 | `keyboardarrows` | The keyboard's down arrow tapped where it is gray, nothing; the up arrow held a second and a half, a line each repeat, as a repeating button's |
 | `keyboardhelpedge` | The keyboard's title tapped beside its "i": right of it and left of it, nothing; at its columns 11 rows down, nothing, and 10 down, the Tips, a row deeper than a form's |
 | `exgput` | ExgPut with no infrared hardware: its alert, the socket's library 2, 0x1502; ExgDisconnect after, which asks whether to turn beam receiving on, No, 0x1502. The debug ROM stops an ExgSend after a failed ExgPut |

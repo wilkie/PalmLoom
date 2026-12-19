@@ -1356,8 +1356,9 @@ dialog having no menu to take a letter after it, and Find's OK with
 nothing typed closes it (`findcommand`, `findcommand2`); a tap outside
 a menu opened after the command stroke closes both (`addrcommandmenu`);
 a tap where a short tip's hidden arrow would be does nothing
-(`formhelp`). Still found and not measured: `TblRemoveRow`, once, in
-Mail; a line of Find's results with no match tapped, in Mail; and
+(`formhelp`); a heading or an empty line of Find's results tapped
+does nothing (`findheading`). A batch of 144 runs after found no more.
+Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone

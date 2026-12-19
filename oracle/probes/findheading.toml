@@ -1,0 +1,3 @@
+about = "Find's results tapped on a heading and an empty line"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
