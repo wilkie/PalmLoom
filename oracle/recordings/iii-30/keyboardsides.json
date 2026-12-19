@@ -1,6 +1,6 @@
 {
   "case": "keyboardsides",
-  "caseHash": "sha256:2e550ae1411917cc58d88a1c18336ff5756de228faf5b20fc12a9cd5f436c1f8",
+  "caseHash": "sha256:6d5cf368ad8683d280b8f98e6f6abe7fc08df966a03371808fc78852e29dc415",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -176,7 +176,31 @@
           "section": "launch"
         },
         {
-          "args": "tap 8 86 after 20600",
+          "args": "tap 0 5 after 20600",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 159 5 after 21800",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 1 159 after 23000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 158 158 after 24200",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 8 86 after 25400",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -184,11 +208,11 @@
         {
           "args": "end",
           "function": "picture",
-          "result": "21600",
+          "result": "26400",
           "section": "launch"
         },
         {
-          "args": "tap 17 147 after 21800",
+          "args": "tap 17 147 after 26600",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -196,11 +220,11 @@
         {
           "args": "done",
           "function": "picture",
-          "result": "22900",
+          "result": "27700",
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 23800",
+          "args": "tap 14 175 after 28600",
           "function": "pen",
           "result": "200",
           "section": "launch"

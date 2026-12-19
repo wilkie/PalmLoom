@@ -1328,8 +1328,11 @@ font's height from its row's top, whatever the row's height
 the standard font all the same (`tablefonts`), with every usable row
 drawn, past the table's foot too (`tablepartial`); and the keyboard's shift and cap keys together
 (`keyboardshiftcap`); and the keyboard tapped at the display's sides, a
-pixel left of its window its row's first key (`keyboardsides`). Still
-found and not measured: ExgPut and its neighbour 0xA301, beaming; and
+pixel left of its window its row's first key (`keyboardsides`). A
+fourth batch of 216, 184 to their end, found items of other fonts and
+rows past a table's foot (`tablefonts`, `tablepartial`), Graffiti in a
+dialog with no field, dropped (`memodetailswrite`), and the keyboard
+tapped by its corners. Still found and not measured: ExgPut and its neighbour 0xA301, beaming; and
 dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone

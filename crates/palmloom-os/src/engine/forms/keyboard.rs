@@ -318,18 +318,14 @@ impl Engine {
     }
 
     /// A tap above or below its window, nothing [measured:
-    /// case:keyboardedges#above, #below], or left or right of it
-    /// [measured: case:keyboardsides], and whether it was; by a corner,
-    /// not measured.
+    /// case:keyboardedges#above, #below], or left or right of it, or by
+    /// its corners [measured: case:keyboardsides], and whether it was.
     fn keyboard_outside(
         &mut self,
         (x, y): (i16, i16),
         point: (i32, i32),
         (width, height): (i32, i32),
     ) -> Result<bool, super::super::Stop> {
-        if !(0..height).contains(&point.1) && !(0..width).contains(&point.0) && y < 160 {
-            return fault("the keyboard tapped beside its window's corner: not measured");
-        }
         if (!(0..height).contains(&point.1) || !(0..width).contains(&point.0))
             && !super::super::system::on_applications(x, y)
             && !super::super::system::on_calculator(x, y)

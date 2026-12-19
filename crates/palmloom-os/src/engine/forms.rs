@@ -2957,10 +2957,15 @@ impl Engine {
                         self.keyboard(numbers)?;
                         continue;
                     }
-                    let Some(field) = field.filter(|_| modifiers == 0) else {
-                        return fault("Graffiti written in a dialog with no field, or a command: not measured");
-                    };
-                    self.field_key(field, key)?;
+                    if modifiers != 0 {
+                        return fault("a command written in a dialog: not measured");
+                    }
+                    // With no field, a character dropped, nor given to the
+                    // form after [measured: case:memodetailswrite, i and 1
+                    // in Memo Pad's Details].
+                    if let Some(field) = field {
+                        self.field_key(field, key)?;
+                    }
                 }
                 continue;
             }

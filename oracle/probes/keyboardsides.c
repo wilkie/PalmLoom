@@ -3,8 +3,9 @@
  * in it, the host taps "abc", then a pixel left of its window on each row
  * of keys, which taps the row's first key, q, tab, cap and shift; two
  * pixels left, and beside its Done and its field, and right of its window
- * on every row, none of which does anything; then q, under both shift
- * and cap, lower case, cap kept; then Done: "Nq", a tab and q. Pictured
+ * on every row, and by its window's four corners, none of which does
+ * anything; then q, under both shift and cap, lower case, cap kept; then
+ * Done: "Nq", a tab and q. Pictured
  * under cap, under both, and at the end, while the blinking insertion
  * point is off. MemoDB before and after, and Memo Pad's preferences.
  */
@@ -172,11 +173,15 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     ask(159, 128, 17000);
     ask(159, 147, 18200);
     ask(159, 60, 19400);
-    ask(8, 86, 20600);
-    pictureLater("end", 21600);
-    ask(17, 147, 21800);
-    pictureLater("done", 22900);
-    ask(14, 175, 23800);
+    ask(0, 5, 20600);
+    ask(159, 5, 21800);
+    ask(1, 159, 23000);
+    ask(158, 158, 24200);
+    ask(8, 86, 25400);
+    pictureLater("end", 26400);
+    ask(17, 147, 26600);
+    pictureLater("done", 27700);
+    ask(14, 175, 28600);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);
