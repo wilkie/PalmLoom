@@ -2,7 +2,8 @@
  * The keyboard's shift and cap keys together: as keyboardtype, the
  * keyboard over a new memo, N in it; the host taps shift twice, then q;
  * cap, then shift, then w; shift again, then e; cap, then r; shift, then
- * cap, then t; cap, then y; then Done. Pictured after each pair, while
+ * cap, then t; cap, then y; cap and shift, then shift again, then u;
+ * shift, then cap again, then i; then Done. Pictured after each pair, while
  * the blinking insertion point is off and well after the pen's lifting.
  * MemoDB before and after, and Memo Pad's preferences.
  */
@@ -179,9 +180,22 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     ask(12, 114, 20600);
     ask(72, 86, 21800);
     pictureLater("y", 22800);
-    ask(17, 147, 23000);
-    pictureLater("done", 24100);
-    ask(14, 175, 24800);
+    ask(12, 114, 23000);
+    ask(16, 128, 24200);
+    pictureLater("both", 24900);
+    ask(16, 128, 25400);
+    pictureLater("bothshift", 26100);
+    ask(85, 86, 26600);
+    pictureLater("u", 27600);
+    ask(16, 128, 28800);
+    pictureLater("both2", 29700);
+    ask(12, 114, 30200);
+    pictureLater("bothcap", 30900);
+    ask(98, 86, 31400);
+    pictureLater("i", 32400);
+    ask(17, 147, 32600);
+    pictureLater("done", 33700);
+    ask(14, 175, 34400);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

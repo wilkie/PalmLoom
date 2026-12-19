@@ -228,16 +228,14 @@ impl Engine {
             return fault("a keyboard key lifted off: not measured");
         }
         // The shift again, off; the shift under cap, both; cap under the
-        // shift, cap alone [measured: case:keyboardshiftcap#twice,
-        // #capshift, #shiftcap]. Either under both, not measured.
+        // shift, cap alone; the shift under both, cap alone; cap under
+        // both, neither [measured: case:keyboardshiftcap#twice, #capshift,
+        // #shiftcap, #bothshift, #bothcap].
         let after = match (key.bytes[2], state) {
             (SHIFT_KEY, Modifier::None) => Modifier::Shift,
             (SHIFT_KEY, Modifier::Cap) => Modifier::CapShift,
-            (CAP_KEY, Modifier::None | Modifier::Shift) => Modifier::Cap,
-            (SHIFT_KEY, Modifier::Shift) | (CAP_KEY, Modifier::Cap) => Modifier::None,
-            (SHIFT_KEY | CAP_KEY, _) => {
-                return fault("the shift or cap key under both: not measured");
-            }
+            (CAP_KEY, Modifier::None | Modifier::Shift) | (SHIFT_KEY, Modifier::CapShift) => Modifier::Cap,
+            (SHIFT_KEY, Modifier::Shift) | (CAP_KEY, Modifier::Cap | Modifier::CapShift) => Modifier::None,
             _ => {
                 self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
                 let character = state.character(key.bytes);

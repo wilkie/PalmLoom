@@ -1,6 +1,6 @@
 {
   "case": "keyboardshiftcap",
-  "caseHash": "sha256:ad5609b93708024467f08c6c125706fda4fc79c0eb7079dae08aeb0220699699",
+  "caseHash": "sha256:c3e33b515dcef4f0698ee39187a70af019be1abd67588cf3f1350867db3b46bf",
   "configuration": "iii-30-debug",
   "observations": {
     "records": {
@@ -230,7 +230,85 @@
           "section": "launch"
         },
         {
-          "args": "tap 17 147 after 23000",
+          "args": "tap 12 114 after 23000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 16 128 after 24200",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "both",
+          "function": "picture",
+          "result": "24900",
+          "section": "launch"
+        },
+        {
+          "args": "tap 16 128 after 25400",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "bothshift",
+          "function": "picture",
+          "result": "26100",
+          "section": "launch"
+        },
+        {
+          "args": "tap 85 86 after 26600",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "u",
+          "function": "picture",
+          "result": "27600",
+          "section": "launch"
+        },
+        {
+          "args": "tap 16 128 after 28800",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "both2",
+          "function": "picture",
+          "result": "29700",
+          "section": "launch"
+        },
+        {
+          "args": "tap 12 114 after 30200",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "bothcap",
+          "function": "picture",
+          "result": "30900",
+          "section": "launch"
+        },
+        {
+          "args": "tap 98 86 after 31400",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "i",
+          "function": "picture",
+          "result": "32400",
+          "section": "launch"
+        },
+        {
+          "args": "tap 17 147 after 32600",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -238,11 +316,11 @@
         {
           "args": "done",
           "function": "picture",
-          "result": "24100",
+          "result": "33700",
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 24800",
+          "args": "tap 14 175 after 34400",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -314,9 +392,45 @@
           "section": "launch"
         },
         {
+          "args": "both",
+          "function": "drawn",
+          "result": "0FBF5AA2 6788 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "bothshift",
+          "function": "drawn",
+          "result": "5C0A1FA7 6569 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "u",
+          "function": "drawn",
+          "result": "8306AF43 6584 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "both2",
+          "function": "drawn",
+          "result": "D0B3EA46 6803 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "bothcap",
+          "function": "drawn",
+          "result": "A1AA9F55 6303 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "i",
+          "function": "drawn",
+          "result": "CB0C98C2 6309 0 0 159 159",
+          "section": "launch"
+        },
+        {
           "args": "done",
           "function": "drawn",
-          "result": "157B34E3 2300 0 0 159 159",
+          "result": "1BDEE0BD 2321 0 0 159 159",
           "section": "launch"
         },
         {
@@ -388,7 +502,7 @@
         {
           "args": "record 1",
           "function": "bytes",
-          "result": "4E71776572547900",
+          "result": "4E717765725479556900",
           "section": "after"
         },
         {

@@ -911,7 +911,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `tablepartial` | Rows past a table's foot drawn and tapped, one under another; `TblGetItemBounds` of a row across the foot cut at it, of one under it whole |
 | `addrtitle` | The Address Book's edit view: the label of an empty field tapped, the view drawn again around it, then another field, Last name selected |
 | `tabletall` | A table's selection in rows of 11, 17, 24 and 8: the standard font's height from the row's top, whatever the row's |
-| `keyboardshiftcap` | The keyboard's shift twice, off; shift under cap, both on, a letter plain and other keys shifted, cap kept after a key; cap under the shift, cap alone |
+| `keyboardshiftcap` | The keyboard's shift twice, off; shift under cap, both on, a letter plain and other keys shifted, cap kept after a key; cap under the shift, cap alone; under both, the shift leaves cap alone and cap leaves neither |
 | `keyboardsides` | The keyboard tapped a pixel left of its window: the row's first key, q, tab, cap or shift; two pixels left, right of the window, or by its corners, nothing |
 | `memodetailswrite` | Graffiti written in Memo Pad's Details, a dialog with no field: i and 1 dropped, "abc" and "123" opening no keyboard, the memo still "N" after Cancel |
 | `popupwrite` | Graffiti written while Memo Pad's category list waits for the pen: the list left open, the i dropped; "abc" closes it, nothing chosen, and opens no keyboard; "123" after, the keyboard; "123" over the list opened again, closing it as "abc" does; the memo still "N" |
