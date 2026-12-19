@@ -4,7 +4,7 @@
  * and the dialog wait for the pen inside the call, so the probe asks the
  * host beforehand for its pictures, taps and presses
  * (oracle/host/record.lua), as alerts.c does: the alert's "i", its short
- * tip pictured, Done, the alert again pictured, OK; the dialog's "i", its
+ * tip pictured, where its arrows would be, hidden, tapped and pictured, Done, the alert again pictured, OK; the dialog's "i", its
  * long tip pictured; its lower arrow tapped, pictured, and again, gray
  * now, pictured; its upper arrow, pictured; the lower arrow held 1.5
  * seconds, pictured; Done, the dialog again pictured, OK. Then every event that comes after each, and
@@ -213,9 +213,12 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     probeNote("help alert");
     ask(150, 94, 1000);
     pictureLater("tips", 2000);
-    ask(20, 147, 2500);
-    pictureLater("back", 3500);
-    ask(12, 148, 4000);
+    ask(148, 153, 2200);
+    ask(148, 147, 2600);
+    pictureLater("hidden arrows", 3500);
+    ask(20, 147, 4000);
+    pictureLater("back", 5000);
+    ask(12, 148, 5500);
     number("answer", "help alert", FrmAlert(1705));
     events("help alert");
     picture("after alert");

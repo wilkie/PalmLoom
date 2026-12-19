@@ -155,7 +155,9 @@ impl Engine {
 
     /// The Tips' arrow under a point of its window, shown, and whether it
     /// is enabled; one disabled, gray, is taken and does nothing [measured:
-    /// case:formhelp#arrow down 2, the lower one at the end].
+    /// case:formhelp#arrow down 2, the lower one at the end]; one hidden is
+    /// not there, and a tap on its place does nothing [measured:
+    /// case:formhelp#hidden arrows, a short tip's].
     pub(super) fn help_arrow_at(&mut self, form: u32, (up, down): (u16, u16), (x, y): (i32, i32)) -> Result<Option<(u16, bool)>, Stop> {
         for index in [up, down] {
             let (_, at) = self.object(form, index)?;
@@ -163,7 +165,7 @@ impl Engine {
             if (left..left + width).contains(&x) && (top..top + height).contains(&y) {
                 let attr = self.control_attr(at)?;
                 if attr & USABLE == 0 {
-                    return fault("a dialog's arrow tapped, hidden: not measured");
+                    continue;
                 }
                 return Ok(Some((index, attr & ENABLED != 0)));
             }

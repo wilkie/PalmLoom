@@ -1,6 +1,6 @@
 {
   "case": "formhelp",
-  "caseHash": "sha256:271db10d58bb2dd298b92245b09da735c067ad4c182a72571868a00a8c1f71b5",
+  "caseHash": "sha256:0142a5cbaa9f5743c8c11c8b7c9fa3765444981dfab315bf490e9fcca8e71275",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -56,7 +56,25 @@
           "section": "help alert"
         },
         {
-          "args": "tap 20 147 after 2500",
+          "args": "tap 148 153 after 2200",
+          "function": "pen",
+          "result": "200",
+          "section": "help alert"
+        },
+        {
+          "args": "tap 148 147 after 2600",
+          "function": "pen",
+          "result": "200",
+          "section": "help alert"
+        },
+        {
+          "args": "hidden arrows",
+          "function": "picture",
+          "result": "3500",
+          "section": "help alert"
+        },
+        {
+          "args": "tap 20 147 after 4000",
           "function": "pen",
           "result": "200",
           "section": "help alert"
@@ -64,17 +82,23 @@
         {
           "args": "back",
           "function": "picture",
-          "result": "3500",
+          "result": "5000",
           "section": "help alert"
         },
         {
-          "args": "tap 12 148 after 4000",
+          "args": "tap 12 148 after 5500",
           "function": "pen",
           "result": "200",
           "section": "help alert"
         },
         {
           "args": "tips",
+          "function": "drawn",
+          "result": "FFF80741 3369 0 0 159 159",
+          "section": "help alert"
+        },
+        {
+          "args": "hidden arrows",
           "function": "drawn",
           "result": "FFF80741 3369 0 0 159 159",
           "section": "help alert"
