@@ -909,6 +909,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `addrlabeltap` | The Address Book's edit view: a label tapped, selected; a field tapped, the label let go of as the pen goes down; another label, the field let go of |
 | `addrtitle` | The Address Book's edit view: the label of an empty field tapped, the view drawn again around it, then another field, Last name selected |
 | `tabletall` | A table's selection in rows of 11, 17, 24 and 8: the standard font's height from the row's top, whatever the row's |
+| `keyboardshiftcap` | The keyboard's shift twice, off; shift under cap, both on, a letter plain and other keys shifted, cap kept after a key; cap under the shift, cap alone |
 | `dialogkeyboard` | "abc" and "123" in a dialog open the keyboard over it, one line for a single-line field, shifted with Graffiti's shift, which it keeps |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |

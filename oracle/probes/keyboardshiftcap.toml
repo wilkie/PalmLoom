@@ -1,0 +1,3 @@
+about = "The keyboard's shift and cap keys together, in each order"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

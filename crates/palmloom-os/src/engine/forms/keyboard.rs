@@ -199,8 +199,8 @@ impl Engine {
     /// drawn plain again first; the shift or cap key on, every label drawn
     /// again as it says, the key left inverted; cap again, off. The arrows
     /// set after a key. Tab and return given as the keys they are, as in
-    /// the field [measured: case:keyboardlayouts]. Lifted off the key, and
-    /// the shift under cap and cap under the shift, are not measured.
+    /// the field [measured: case:keyboardlayouts]. Lifted off the key, not
+    /// measured.
     #[allow(clippy::too_many_arguments)]
     fn key_tapped(
         &mut self,
@@ -219,20 +219,27 @@ impl Engine {
         if key_at(layouts, board, lifted).map(|on| on.offset) != Some(key.offset) {
             return fault("a keyboard key lifted off: not measured");
         }
-        let [shifted, capital, plain] = [key.bytes[0], key.bytes[1], key.bytes[2]];
-        let after = match (plain, state) {
+        // The shift again, off; the shift under cap, both; cap under the
+        // shift, cap alone [measured: case:keyboardshiftcap#twice,
+        // #capshift, #shiftcap]. Either under both, not measured.
+        let after = match (key.bytes[2], state) {
             (SHIFT_KEY, Modifier::None) => Modifier::Shift,
-            (CAP_KEY, Modifier::None) => Modifier::Cap,
-            (CAP_KEY, Modifier::Cap) => Modifier::None,
-            (SHIFT_KEY | CAP_KEY, _) => return fault("the shift and cap keys together: not measured"),
+            (SHIFT_KEY, Modifier::Cap) => Modifier::CapShift,
+            (CAP_KEY, Modifier::None | Modifier::Shift) => Modifier::Cap,
+            (SHIFT_KEY, Modifier::Shift) | (CAP_KEY, Modifier::Cap) => Modifier::None,
+            (SHIFT_KEY | CAP_KEY, _) => {
+                return fault("the shift or cap key under both: not measured");
+            }
             _ => {
                 self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
-                let character = match state {
-                    Modifier::Shift => shifted,
-                    Modifier::Cap => capital,
-                    Modifier::None => plain,
+                let character = state.character(key.bytes);
+                // A key under both, cap kept [measured:
+                // case:keyboardshiftcap#w].
+                let after = match state {
+                    Modifier::Shift => Modifier::None,
+                    Modifier::CapShift => Modifier::Cap,
+                    _ => state,
                 };
-                let after = if state == Modifier::Shift { Modifier::None } else { state };
                 if after != state {
                     self.draw_labels(layouts, board, after)?;
                 }
@@ -429,13 +436,17 @@ impl Engine {
 
     /// The shift or cap key inverted, whichever is on.
     fn invert_modifier(&mut self, layouts: &[u8], board: usize, state: Modifier) -> Answer {
-        let on = match state {
+        // Both on, both inverted [measured: case:keyboardshiftcap#capshift].
+        let on: &[u8] = match state {
             Modifier::None => return Ok(()),
-            Modifier::Shift => SHIFT_KEY,
-            Modifier::Cap => CAP_KEY,
+            Modifier::Shift => &[SHIFT_KEY],
+            Modifier::Cap => &[CAP_KEY],
+            Modifier::CapShift => &[CAP_KEY, SHIFT_KEY],
         };
-        if let Some(key) = board_keys(layouts, board).into_iter().find(|key| key.bytes[2] == on) {
-            self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
+        for key in board_keys(layouts, board) {
+            if on.contains(&key.bytes[2]) {
+                self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
+            }
         }
         Ok(())
     }
@@ -479,7 +490,7 @@ impl Engine {
         let (font, key) = (key.font, &key.bytes);
         let label = usize::from(u16::from_be_bytes([key[4], key[5]]));
         let text: Vec<u8> = match label {
-            0 => vec![key[state as usize]],
+            0 => vec![state.character(*key)],
             1..=0xFF => {
                 let Some(&(_, id)) = BITMAPS.iter().find(|&&(c, _)| usize::from(c) == label) else {
                     return fault(format!("a keyboard key's label {label}: not measured"));
@@ -515,12 +526,28 @@ impl Engine {
 const SHIFT_KEY: u8 = 2;
 const CAP_KEY: u8 = 1;
 
-/// The shift or cap on, or neither: the index of a key's character for it.
+/// The shift or cap on, both, or neither.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Modifier {
-    Shift = 0,
-    Cap = 1,
-    None = 2,
+    Shift,
+    Cap,
+    None,
+    CapShift,
+}
+
+impl Modifier {
+    /// A key's character under it, of its shifted, capital and plain
+    /// ones. Both on, a letter's plain one, another key's shifted one
+    /// [measured: case:keyboardshiftcap#capshift, its labels, and #w, w
+    /// typed].
+    fn character(self, [shifted, capital, plain, ..]: [u8; 6]) -> u8 {
+        match self {
+            Self::Cap => capital,
+            Self::None => plain,
+            Self::CapShift if capital != plain => plain,
+            Self::Shift | Self::CapShift => shifted,
+        }
+    }
 }
 
 /// A key of a layout: where its bytes are, them, and its inside.
