@@ -1324,7 +1324,9 @@ half, and dropped as a field takes the focus (`graffitihalves`,
 on it, which was the stop "a table's pen down while it edits with a
 selection" (`addrlabeltap`); and a selection's highlight the standard
 font's height from its row's top, whatever the row's height
-(`tabletall`); and the keyboard's shift and cap keys together
+(`tabletall`), or of its item's font when it has one, a label drawn in
+the standard font all the same (`tablefonts`), with every usable row
+drawn, past the table's foot too (`tablepartial`); and the keyboard's shift and cap keys together
 (`keyboardshiftcap`); and the keyboard tapped at the display's sides, a
 pixel left of its window its row's first key (`keyboardsides`). Still
 found and not measured: ExgPut and its neighbour 0xA301, beaming; and

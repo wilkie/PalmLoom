@@ -907,6 +907,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `graffitihalves` | The punctuation shift in the numbers' half: a tap there turns it on, and a stroke there under it is punctuation; N in the letters' half an n, the shift gone; a letters'-half tap and a numbers'-half line down, a 1 |
 | `addrpunct` | The punctuation shift dropped as the Address Book's edit view gives its field the focus: a tap after turns it on again, no period |
 | `addrlabeltap` | The Address Book's edit view: a label tapped, selected; a field tapped, the label let go of as the pen goes down; another label, the field let go of |
+| `tablefonts` | A table's items in the bold, large and large bold fonts: labels drawn in the standard font whatever theirs, a selection its item's font's height |
+| `tablepartial` | Rows past a table's foot drawn and tapped, one under another; `TblGetItemBounds` of a row across the foot cut at it, of one under it whole |
 | `addrtitle` | The Address Book's edit view: the label of an empty field tapped, the view drawn again around it, then another field, Last name selected |
 | `tabletall` | A table's selection in rows of 11, 17, 24 and 8: the standard font's height from the row's top, whatever the row's |
 | `keyboardshiftcap` | The keyboard's shift twice, off; shift under cap, both on, a letter plain and other keys shifted, cap kept after a key; cap under the shift, cap alone |

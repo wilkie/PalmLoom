@@ -1,0 +1,8 @@
+// The form the tablefonts probe works with.
+
+FORM ID 1800 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Tables"
+    TABLE ID 1801 AT (0 18 160 80) ROWS 4 COLUMNS 2 COLUMNWIDTHS 50 40
+END

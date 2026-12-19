@@ -1,0 +1,3 @@
+about = "Rows past a table's foot: drawn, answered of, selected and tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

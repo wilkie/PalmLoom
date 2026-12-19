@@ -255,17 +255,17 @@ impl Engine {
     }
 
     fn placed_rows(&self, table: u32) -> Result<Vec<(u16, i32, i32)>, Stop> {
-        let [_, top, _, height] = self.rect_at_table(table)?;
+        let [_, top, ..] = self.rect_at_table(table)?;
         let mut placed = Vec::new();
         let mut y = top;
         for row in self.read16(table + TOP_ROW)?..self.read16(table + ROWS)? {
             if !self.row_flag(table, row, ROW_USABLE)? {
                 continue;
             }
+            // Every usable row, one under another, past the table's foot
+            // too [measured: case:tablepartial#open, a row across the
+            // foot and one under it drawn, and tapped].
             let tall = i32::from(self.read16(self.row_at(table, row)? + ROW_HEIGHT)? as i16);
-            if y + tall > top + height {
-                break;
-            }
             placed.push((row, y, tall));
             y += tall;
         }
@@ -363,7 +363,9 @@ impl Engine {
             }
             steps.push_back(Step::Valid { table, row });
         }
-        steps.push_back(Step::Erase([left, bottom, width, top + height - bottom]));
+        if bottom < top + height {
+            steps.push_back(Step::Erase([left, bottom, width, top + height - bottom]));
+        }
         steps.push_back(Step::Font(self.font));
         let attr = self.read16(table + ATTR)?;
         self.write16(table + ATTR, attr | VISIBLE)?;
@@ -629,8 +631,11 @@ impl Engine {
             CHECKBOX_ITEM => {
                 self.draw_text(CHECK_FONT, &[u8::from(value != 0)], (x, y), Ink::Paint)
             }
+            // A label in the standard font, whatever the item's own
+            // [measured: case:tablefonts#open, labels bold, large and
+            // large bold].
             LABEL_ITEM => {
-                let font = self.byte(item + ITEM_FONT)?;
+                let font = 0;
                 let mut text = self.string(self.read32(item + ITEM_PTR)?)?;
                 text.push(b':');
                 let (width, _) = Self::measured(font, &text)?;
@@ -948,11 +953,17 @@ impl Engine {
     /// RectangleType *rP)`: where it is drawn.
     pub(super) fn tbl_get_item_bounds(&mut self) -> Answer {
         let (table, row, column) = (self.table_arg()?, self.row_arg(4)?, self.arg16(6)?);
-        let Some(bounds) = self.item_bounds(table, row, column)? else {
+        let Some(mut bounds) = self.item_bounds(table, row, column)? else {
             return fault(format!(
                 "TblGetItemBounds of row {row}, column {column}: not placed"
             ));
         };
+        // A row across the table's foot, cut at it; one under it, whole
+        // [measured: case:tablepartial, rows 5 and 6].
+        let [_, top, _, height] = self.rect_at_table(table)?;
+        if bounds[1] < top + height {
+            bounds[3] = bounds[3].min(top + height - bounds[1]);
+        }
         self.write_rectangle(self.arg32(8)?, bounds)
     }
 
@@ -1578,16 +1589,17 @@ impl Engine {
     /// An item made the one selected, inverted, and the one selected before
     /// put back, in the window drawn in.
     /// What of an item its selection inverts: its width, and from its
-    /// row's top the standard font's height, whatever the row's height,
+    /// row's top its own font's line's height, whatever the row's height,
     /// taller or shorter [measured: case:tabletall, rows of 11, 17, 24 and
     /// 8, a label and a number; case:addrlabeltap#label, the Address
-    /// Book's rows of 17].
-    /// An item of another font, not measured.
-    fn highlight(&self, table: u32, row: u16, column: u16, [x, y, wide, _]: [i32; 4]) -> Result<[i32; 4], Stop> {
-        if self.byte(self.item_at(table, row, column)? + ITEM_FONT)? != 0 {
-            return fault("a table's selection of an item in another font: not measured");
-        }
-        Ok([x, y, wide, 11])
+    /// Book's rows of 17; case:tablefonts, bold 11, large 14, large bold
+    /// 15].
+    fn highlight(&mut self, table: u32, row: u16, column: u16, [x, y, wide, _]: [i32; 4]) -> Result<[i32; 4], Stop> {
+        let was = self.font;
+        self.font = self.byte(self.item_at(table, row, column)? + ITEM_FONT)?;
+        let tall = self.line_height();
+        self.font = was;
+        Ok([x, y, wide, tall?])
     }
 
     fn select_item(&mut self, table: u32, row: u16, column: u16, bounds: [i32; 4]) -> Answer {
