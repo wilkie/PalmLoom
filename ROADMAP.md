@@ -1317,9 +1317,15 @@ one; and the keyboard's arrows, which the "control not a button" stop
 was (`keyboardscroll`). A third batch of 216 runs, 187 to their end,
 found the keyboard tapped outside its window and on its hidden arrows
 (`keyboardedges`), a backspace and "abc" with a menu open (`menuback`),
-and "abc" and "123" in a dialog (`dialogkeyboard`). Still found and not
-measured: ExgPut and its neighbour 0xA301, beaming; a table's pen down
-while it edits with a selection; the shift and cap keys together; the
+and "abc" and "123" in a dialog (`dialogkeyboard`). Following one of
+them on the device found more: the punctuation shift in the numbers'
+half, and dropped as a field takes the focus (`graffitihalves`,
+`addrpunct`); a table's selection let go of whenever the pen goes down
+on it, which was the stop "a table's pen down while it edits with a
+selection" (`addrlabeltap`); and a selection's highlight the standard
+font's height from its row's top, whatever the row's height
+(`tabletall`). Still found and not measured: ExgPut and its neighbour
+0xA301, beaming; the shift and cap keys together; the
 keyboard tapped at the display's left edge, which typed a key; and
 dialogs waiting for a tap no step gives.
 

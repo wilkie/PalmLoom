@@ -45,6 +45,8 @@ pub(super) struct GraffitiInput {
     pub(super) first_stroke: Option<usize>,
     /// The punctuation shift, a tap in the writing area.
     pub(super) punctuation: bool,
+    /// Whether that tap was in the numbers' half.
+    pub(super) punctuation_numbers: bool,
     /// The pen down in the writing area for no stroke: a tap, read when it
     /// is lifted.
     pub(super) tapping: bool,

@@ -165,13 +165,15 @@ impl Engine {
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
         let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
         if self.events.graffiti.punctuation {
-            // After a tap, the punctuation shift, a stroke is a mark
-            // [measured: case:punctuation]. In the numbers' half, a
-            // number: the punctuation shift goes [measured:
-            // case:graffitimiddle, a 1 and no period after].
+            // After a tap, the punctuation shift, a stroke in the tap's
+            // half is a mark [measured: case:punctuation; case:graffitihalves,
+            // the numbers' half's ' ( and -]. In the other half, its letter
+            // or number: the punctuation shift goes [measured:
+            // case:graffitimiddle, a 1 and no period after;
+            // case:graffitihalves#soon, an n].
             self.events.graffiti.punctuation = false;
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-            if !numbers {
+            if numbers == self.events.graffiti.punctuation_numbers {
                 if let Some(character) = super::graffiti::punctuation(points, ms)? {
                     self.enqueue_key([character, 0, 0]);
                 }
@@ -213,6 +215,7 @@ impl Engine {
             }
             self.graffiti[2] = false;
             self.events.graffiti.punctuation = true;
+            self.events.graffiti.punctuation_numbers = super::graffiti::NUMBERS.contains(&x);
             self.show_graffiti_state(was, Some(PUNCTUATION_SHIFT))?;
         }
         Ok(())

@@ -254,7 +254,9 @@ pub(super) const PERIOD: u16 = b'.' as u16;
 /// The character a stroke makes after the punctuation shift, or none.
 pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<Option<u16>, Stop> {
     let ways = shape(points, ms)?;
-    if !points.first().is_some_and(|&(x, _)| LETTERS.contains(&x)) {
+    // In the numbers' half as in the letters' [measured:
+    // case:graffitihalves#one, #cee, #dash, its ' ( and -].
+    if !points.first().is_some_and(|&(x, _)| LETTERS.contains(&x) || NUMBERS.contains(&x)) {
         return fault("a punctuation stroke outside the writing area's halves: not measured");
     }
     match PUNCTUATION_STROKES

@@ -357,7 +357,8 @@ impl Engine {
             {
                 let current = self.read16(table + CURRENT_COLUMN)?;
                 if let Some(&(_, x, wide)) = columns.iter().find(|&&(column, _, _)| column == current) {
-                    steps.push_back(Step::Invert([x, y, wide, tall]));
+                    let shown = self.highlight(table, row, current, [x, y, wide, tall])?;
+                    steps.push_back(Step::Invert(shown));
                 }
             }
             steps.push_back(Step::Valid { table, row });
@@ -1021,12 +1022,19 @@ impl Engine {
     /// the Launcher's Category, a program's trigger chosen].
     pub(super) fn tbl_unhighlight_selection(&mut self) -> Answer {
         let table = self.table_arg()?;
+        self.unhighlight_selection(table)
+    }
+
+    /// A table's selection inverted again and let go of, as
+    /// `TblUnhighlightSelection` does.
+    fn unhighlight_selection(&mut self, table: u32) -> Answer {
         let attr = self.read16(table + ATTR)?;
         if attr & SELECTED == 0 {
             return Ok(());
         }
         let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
         if let Some(bounds) = self.item_bounds(table, row, column)? {
+            let bounds = self.highlight(table, row, column, bounds)?;
             let was = self.draw;
             self.draw = self.forms.active;
             let inverted = self.rectangle_in_draw(bounds, 0, Mode::Invert);
@@ -1045,14 +1053,17 @@ impl Engine {
     /// its trace: `TblHandleEvent`, `TblUnhighlightSelection`, the save
     /// routine, the field's focus let go, the event queued].
     pub(super) fn table_pen_down(&mut self, table: u32, row: u16, column: u16) -> Answer {
+        // A selection let go of first, editing or not [measured:
+        // case:addrlabeltap#company, the Address Book's label Last name
+        // selected, then the company's field tapped; its trace:
+        // `TblUnhighlightSelection` from within `TblHandleEvent`, before
+        // the `tblEnterEvent` is queued and before `TblReleaseFocus`].
+        self.unhighlight_selection(table)?;
         if self.read16(table + ATTR)? & EDITING == 0
             || (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?)
                 == (row, column)
         {
             return Ok(());
-        }
-        if self.read16(table + ATTR)? & SELECTED != 0 {
-            return fault("the pen down on a table editing with a selection: not measured");
         }
         self.release_table_focus(table, vec![Step::Answer(1)])
     }
@@ -1137,6 +1148,7 @@ impl Engine {
         if attr & SELECTED != 0 {
             let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
             if let Some(before) = self.item_bounds(table, row, column)? {
+                let before = self.highlight(table, row, column, before)?;
                 let was = self.draw;
                 self.draw = form;
                 let inverted = self.rectangle_in_draw(before, 0, Mode::Invert);
@@ -1565,6 +1577,19 @@ impl Engine {
 impl Engine {
     /// An item made the one selected, inverted, and the one selected before
     /// put back, in the window drawn in.
+    /// What of an item its selection inverts: its width, and from its
+    /// row's top the standard font's height, whatever the row's height,
+    /// taller or shorter [measured: case:tabletall, rows of 11, 17, 24 and
+    /// 8, a label and a number; case:addrlabeltap#label, the Address
+    /// Book's rows of 17].
+    /// An item of another font, not measured.
+    fn highlight(&self, table: u32, row: u16, column: u16, [x, y, wide, _]: [i32; 4]) -> Result<[i32; 4], Stop> {
+        if self.byte(self.item_at(table, row, column)? + ITEM_FONT)? != 0 {
+            return fault("a table's selection of an item in another font: not measured");
+        }
+        Ok([x, y, wide, 11])
+    }
+
     fn select_item(&mut self, table: u32, row: u16, column: u16, bounds: [i32; 4]) -> Answer {
         let attr = self.read16(table + ATTR)?;
         if attr & SELECTED != 0 {
@@ -1573,10 +1598,12 @@ impl Engine {
                 self.read16(table + CURRENT_COLUMN)?,
             );
             if let Some(before) = self.item_bounds(table, before_row, before_column)? {
+                let before = self.highlight(table, before_row, before_column, before)?;
                 self.rectangle_in_draw(before, 0, Mode::Invert)?;
             }
         }
-        self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
+        let shown = self.highlight(table, row, column, bounds)?;
+        self.rectangle_in_draw(shown, 0, Mode::Invert)?;
         self.write16(table + CURRENT_ROW, row)?;
         self.write16(table + CURRENT_COLUMN, column)?;
         self.write16(table + ATTR, attr | SELECTED)

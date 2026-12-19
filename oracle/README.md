@@ -904,6 +904,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `keyboardscroll` | The keyboard's arrows on a long memo, a line each; after Done, a `fldChangedEvent` for the memo's field, Memo Pad's scroll bar set by it |
 | `keyboardedges` | The keyboard tapped above and below its window and on its hidden arrows: nothing |
 | `menuback` | A backspace written with Memo Pad's menu open closes it and erases; "abc" with the menu open leaves it open |
+| `graffitihalves` | The punctuation shift in the numbers' half: a tap there turns it on, and a stroke there under it is punctuation; N in the letters' half an n, the shift gone; a letters'-half tap and a numbers'-half line down, a 1 |
+| `addrpunct` | The punctuation shift dropped as the Address Book's edit view gives its field the focus: a tap after turns it on again, no period |
+| `addrlabeltap` | The Address Book's edit view: a label tapped, selected; a field tapped, the label let go of as the pen goes down; another label, the field let go of |
+| `tabletall` | A table's selection in rows of 11, 17, 24 and 8: the standard font's height from the row's top, whatever the row's |
 | `dialogkeyboard` | "abc" and "123" in a dialog open the keyboard over it, one line for a single-line field, shifted with Graffiti's shift, which it keeps |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |

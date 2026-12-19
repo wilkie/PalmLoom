@@ -1,0 +1,96 @@
+{
+  "case": "tabletall",
+  "caseHash": "sha256:d31ca844a5f903fc357bad814c663f8e4027dd04d71ecabaedf734873c73db19",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "4DE4EE9B 977 0 0 159 77"
+        },
+        {
+          "args": "r00",
+          "function": "drawn",
+          "result": "ACBA58F7 1449 0 0 159 77"
+        },
+        {
+          "args": "r01",
+          "function": "drawn",
+          "result": "BF5BF3C3 1365 0 0 159 77"
+        },
+        {
+          "args": "r10",
+          "function": "drawn",
+          "result": "5090250F 1455 0 0 159 77"
+        },
+        {
+          "args": "r11",
+          "function": "drawn",
+          "result": "C1169EF7 1383 0 0 159 77"
+        },
+        {
+          "args": "r20",
+          "function": "drawn",
+          "result": "0E1B0929 1413 0 0 159 77"
+        },
+        {
+          "args": "r21",
+          "function": "drawn",
+          "result": "7CE03ED7 1343 0 0 159 77"
+        },
+        {
+          "args": "r30",
+          "function": "drawn",
+          "result": "3322FD10 1461 0 0 159 80"
+        },
+        {
+          "args": "r31",
+          "function": "drawn",
+          "result": "A6462D61 1361 0 0 159 80"
+        },
+        {
+          "args": "none",
+          "function": "drawn",
+          "result": "4DE4EE9B 977 0 0 159 77"
+        },
+        {
+          "args": "tap 20 38",
+          "function": "pen",
+          "result": "200",
+          "section": "tap"
+        },
+        {
+          "args": "tapped",
+          "function": "drawn",
+          "result": "5090250F 1455 0 0 159 77",
+          "section": "tap"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

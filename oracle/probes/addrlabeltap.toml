@@ -1,0 +1,3 @@
+about = "The Address Book's edit view: a label selected, then let go of as the pen goes down"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1246,6 +1246,10 @@ impl Engine {
             self.set_field_attr(field, HAS_FOCUS, true)?;
             self.place_insertion_point(field)?;
             self.fields.enabled = true;
+            // The punctuation shift goes as a field takes the focus
+            // [measured: case:addrpunct#edit, a tap in the Address View, then
+            // the edit view: the next tap the shift again, no period].
+            self.events.graffiti.punctuation = false;
         }
         Ok(())
     }
