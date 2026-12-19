@@ -1821,7 +1821,8 @@ impl Engine {
     /// `FrmInitForm`, `FldSetTextHandle`, `FrmSetFocus`,
     /// `FldSetSelection`, `FrmDoDialog`]; Cancel closes it, the form
     /// under it as it was [measured: case:find#cancelled]; OK searches
-    /// (`find_search`). The text kept from a search before is not measured.
+    /// (`find_search`), with something typed. The text kept from a search
+    /// before is not measured.
     pub(super) fn find(&mut self, go_to: u32) -> Answer {
         self.init_form(Self::FIND_FORM)?;
         let form = self.cpu.registers.a[0];
@@ -1847,7 +1848,9 @@ impl Engine {
         if before != 0 {
             self.set_active_form(before);
         }
-        if searched {
+        // OK with nothing typed: closed, nothing searched [measured:
+        // case:findcommand#ok].
+        if searched && !text.is_empty() {
             return self.find_search(&text, go_to);
         }
         Ok(())
@@ -2963,7 +2966,37 @@ impl Engine {
     pub(super) fn dialog_wait(&mut self, form: u32, within: Option<[i32; 4]>) -> Result<Waited, Stop> {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
+            // "Command:" going before what comes next, the pictures due
+            // before it taken first [measured: case:findcommand#timeout].
+            self.read_pen_requests();
+            if let (Some(until), Some((_, next))) = (self.status_until(), self.next_coming())
+                && until < next
+            {
+                self.pictures_until(Some(until.saturating_sub(1)))?;
+                self.woken_at(until);
+                self.take_status()?;
+                continue;
+            }
             self.pictures_later()?;
+            // Keys the host types, into the field with the focus, when
+            // they come before what is written [measured:
+            // case:findcommand2#typed; case:memocatedit#named, a
+            // category's name].
+            if let Some(text) = self.keys_next() {
+                let Some(field) = self.focused_field(form)? else {
+                    return fault("keys typed into a dialog with no field: not measured");
+                };
+                // Queued, then taken one by one: a key handled sees the
+                // rest still waiting [measured: case:memocatmerge#typed,
+                // its trace: `EvtKeyQueueEmpty`].
+                for byte in text {
+                    self.enqueue_key([u16::from(byte), 0, 0]);
+                }
+                while let Some([key, _, _]) = self.dequeue_key() {
+                    self.field_key(field, key)?;
+                }
+                continue;
+            }
             // Graffiti written, into the field with the focus, as
             // `SysHandleEvent` takes it [measured: case:memocatwrite#named,
             // Ni written, its N a capital].
@@ -2991,8 +3024,24 @@ impl Engine {
                     if key == 0x0106 && modifiers == 0x0008 && field.is_none() {
                         continue;
                     }
+                    // The command stroke with a field: "Command:" shown,
+                    // and the letter or backspace after it, the dialog
+                    // having no menu, taking it away, dropped [measured:
+                    // case:findcommand#command, #commandn,
+                    // case:findcommand2#back].
+                    if key == 0x0106 && modifiers == 0x0008 {
+                        self.show_command()?;
+                        continue;
+                    }
                     if modifiers != 0 {
                         return fault("a command written in a dialog: not measured");
+                    }
+                    if self.status_shown() {
+                        if !(0x20..0x100).contains(&key) && key != 0x08 {
+                            return fault("a key but a letter or backspace in a dialog after the command stroke: not measured");
+                        }
+                        self.take_status()?;
+                        continue;
                     }
                     // With no field, a character dropped, nor given to the
                     // form after [measured: case:memodetailswrite, i and 1
@@ -3003,24 +3052,13 @@ impl Engine {
                 }
                 continue;
             }
-            // Keys the host types, into the field with the focus
-            // [measured: case:memocatedit#named, a category's name].
-            if let Some(text) = self.keys_next() {
-                let Some(field) = self.focused_field(form)? else {
-                    return fault("keys typed into a dialog with no field: not measured");
-                };
-                // Queued, then taken one by one: a key handled sees the
-                // rest still waiting [measured: case:memocatmerge#typed,
-                // its trace: `EvtKeyQueueEmpty`].
-                for byte in text {
-                    self.enqueue_key([u16::from(byte), 0, 0]);
-                }
-                while let Some([key, _, _]) = self.dequeue_key() {
-                    self.field_key(field, key)?;
-                }
-                continue;
-            }
             let (x, y) = self.tap_later()?;
+            // A tap after the command stroke: "Command:" taken away, and
+            // the tap taken as any is [measured: case:findcommand2#tapped,
+            // #cancel].
+            if self.status_shown() {
+                self.take_status()?;
+            }
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
             // The Calculator's button as well [measured: case:hotsyncabout,

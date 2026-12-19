@@ -1,0 +1,3 @@
+about = "The menu opened after the command stroke, a tap outside it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

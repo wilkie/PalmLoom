@@ -1,0 +1,3 @@
+about = "After the command stroke in Find: a tap, a backspace, Cancel"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

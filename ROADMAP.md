@@ -1351,7 +1351,13 @@ on the device, shows "Command:" over the form's foot, erased about it,
 and both it and a shortcut's name go after a while (`graffiticommand`).
 A tap outside a modal form, followed in Mail, leaves it active and is
 its own (`mailreplyoutside`); ours had changed windows as for a menu.
-Still found and not measured: `TblRemoveRow`, once, in Mail; and
+The command stroke in a dialog with a field shows "Command:" too, the
+dialog having no menu to take a letter after it, and Find's OK with
+nothing typed closes it (`findcommand`, `findcommand2`); a tap outside
+a menu opened after the command stroke closes both (`addrcommandmenu`);
+a tap where a short tip's hidden arrow would be does nothing
+(`formhelp`). Still found and not measured: `TblRemoveRow`, once, in
+Mail; a line of Find's results with no match tapped, in Mail; and
 dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone

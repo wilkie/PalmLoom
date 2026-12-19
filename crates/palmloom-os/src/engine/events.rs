@@ -983,7 +983,7 @@ impl Engine {
     }
 
     /// The pictures asked for by a time, or all of them.
-    fn pictures_until(&mut self, until: Option<u32>) -> Answer {
+    pub(super) fn pictures_until(&mut self, until: Option<u32>) -> Answer {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
