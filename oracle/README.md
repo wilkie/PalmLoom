@@ -914,6 +914,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `keyboardshiftcap` | The keyboard's shift twice, off; shift under cap, both on, a letter plain and other keys shifted, cap kept after a key; cap under the shift, cap alone |
 | `keyboardsides` | The keyboard tapped a pixel left of its window: the row's first key, q, tab, cap or shift; two pixels left, right of the window, or by its corners, nothing |
 | `memodetailswrite` | Graffiti written in Memo Pad's Details, a dialog with no field: i and 1 dropped, the memo still "N" after Cancel |
+| `exgput` | ExgPut with no infrared hardware: its alert, the socket's library 2, 0x1502; ExgDisconnect after, which asks whether to turn beam receiving on, No, 0x1502. The debug ROM stops an ExgSend after a failed ExgPut |
+| `memobeam` | Memo Pad's Beam Memo with no infrared hardware: ExgPut's alert, OK, and the memo, with no question of receiving |
 | `dialogkeyboard` | "abc" and "123" in a dialog open the keyboard over it, one line for a single-line field, shifted with Graffiti's shift, which it keeps |
 | `keyboardtype` | Typing on the keyboard: a key inverted while the pen is down and its character given to the field on lifting; shift for one letter and cap until tapped again, each key inverted and every label drawn again; backspace and space |
 | `dateweeknav` | The Date Book's weeks' arrows, a day's letter and a day of the month, each to its view |

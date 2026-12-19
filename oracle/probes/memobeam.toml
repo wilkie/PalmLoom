@@ -1,0 +1,3 @@
+about = "Memo Pad's Beam Memo on a Palm III with no infrared hardware: its two alerts"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

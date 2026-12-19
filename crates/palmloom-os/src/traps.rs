@@ -533,6 +533,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA303, "FrmSetObjectBounds", 10),
     kept_trap(0xA305, "FlpDispatch", 0),
     kept_trap(0xA306, "FlpEmDispatch", 0),
+    kept_trap(0xA309, "ExgPut", 4),
+    kept_trap(0xA30C, "ExgDisconnect", 6),
     kept_trap(0xA30F, "ExgRegisterData", 10),
     kept_trap(0xA31E, "TblGetItemFont", 8),
     kept_trap(0xA31F, "TblSetItemFont", 10),

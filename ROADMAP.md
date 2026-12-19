@@ -1326,14 +1326,17 @@ selection" (`addrlabeltap`); and a selection's highlight the standard
 font's height from its row's top, whatever the row's height
 (`tabletall`), or of its item's font when it has one, a label drawn in
 the standard font all the same (`tablefonts`), with every usable row
-drawn, past the table's foot too (`tablepartial`); and the keyboard's shift and cap keys together
-(`keyboardshiftcap`); and the keyboard tapped at the display's sides, a
-pixel left of its window its row's first key (`keyboardsides`). A
-fourth batch of 216, 184 to their end, found items of other fonts and
-rows past a table's foot (`tablefonts`, `tablepartial`), Graffiti in a
-dialog with no field, dropped (`memodetailswrite`), and the keyboard
-tapped by its corners. Still found and not measured: ExgPut and its neighbour 0xA301, beaming; and
-dialogs waiting for a tap no step gives.
+drawn, past the table's foot too (`tablepartial`); and the keyboard's
+shift and cap keys together (`keyboardshiftcap`); and the keyboard
+tapped at the display's sides, a pixel left of its window its row's
+first key (`keyboardsides`). A fourth batch of 216, 184 to their end,
+found items of other fonts and rows past a table's foot (`tablefonts`,
+`tablepartial`), Graffiti in a dialog with no field, dropped
+(`memodetailswrite`), the keyboard tapped by its corners, and Memo Pad's
+Beam Memo: with no infrared hardware, ExgPut's alert and 0x1502, and
+ExgDisconnect's asking whether to turn receiving on (`exgput`,
+`memobeam`). Still found and not measured: CategorySetName (0xA301);
+and dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
