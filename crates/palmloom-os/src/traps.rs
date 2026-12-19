@@ -529,6 +529,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA2F6, "EvtAddUniqueEventToQueue", 10),
     kept_trap(0xA2F9, "LocGetNumberSeparators", 10),
     kept_trap(0xA2FC, "CategoryInitialize", 6),
+    kept_trap(0xA301, "CategorySetName", 10),
     kept_trap(0xA302, "FldSetInsertionPoint", 6),
     kept_trap(0xA303, "FrmSetObjectBounds", 10),
     kept_trap(0xA305, "FlpDispatch", 0),

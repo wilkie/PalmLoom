@@ -3,7 +3,8 @@
  * in it, the host taps the category's trigger, writes i in the letters'
  * half, which leaves the list open, and taps "abc", which closes it, the
  * category as it was, and opens no keyboard; then "123", the list gone,
- * which opens the keyboard, and its Done. The memo still "N", nothing
+ * which opens the keyboard, and its Done; then the trigger again, and
+ * "123" written over the list. The memo still "N", nothing
  * written reaching it. Pictured after each, while the blinking insertion
  * point is off. MemoDB before and after, and Memo Pad's preferences.
  */
@@ -163,7 +164,11 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     pictureLater("123", 10200);
     ask(17, 147, 10500);
     pictureLater("done", 12400);
-    ask(14, 175, 13000);
+    ask(140, 6, 13000);
+    pictureLater("again", 14200);
+    ask(124, 214, 14500);
+    pictureLater("numbers", 15700);
+    ask(14, 175, 17000);
     err = SysAppLaunch(0, memo, sysAppLaunchFlagNewGlobals,
                        sysAppLaunchCmdNormalLaunch, 0, &result);
     number("launched", "", err);

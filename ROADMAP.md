@@ -1343,8 +1343,12 @@ its highlight ignored, the selection before kept (`tablelabeltap`). A
 sixth batch of 216, 201 to their end, found "abc" written over a popup
 list, which closes it (`popupwrite`), and the keyboard's title tapped
 beside its "i", whose place answers a row deeper than a form's
-(`keyboardhelpedge`). Still found and not measured: dialogs waiting for
-a tap no step gives.
+(`keyboardhelpedge`). Runs of 120 steps, with more strokes, found a t
+and an e drawn otherwise (`graffitistrokes`), "123" over a popup list
+(`popupwrite`), CategorySetName (`categorysetname`), and the keyboard's
+arrows gray and held (`keyboardarrows`). Still found and not measured:
+the command stroke, which shows "Command:" over the form's foot; and
+dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`

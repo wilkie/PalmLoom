@@ -905,6 +905,7 @@ impl Engine {
             0xA309 => self.exg_put(),
             0xA30C => self.exg_disconnect(),
             0xA30F => self.exg_register_data(),
+            0xA301 => self.category_set_name(),
             0xA075 => self.dm_open_database_by_type_creator(),
             0xA036 => self.mem_local_id_to_locked_ptr(),
             0xA070 => self.dm_query_next_in_category(),

@@ -914,7 +914,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `keyboardshiftcap` | The keyboard's shift twice, off; shift under cap, both on, a letter plain and other keys shifted, cap kept after a key; cap under the shift, cap alone |
 | `keyboardsides` | The keyboard tapped a pixel left of its window: the row's first key, q, tab, cap or shift; two pixels left, right of the window, or by its corners, nothing |
 | `memodetailswrite` | Graffiti written in Memo Pad's Details, a dialog with no field: i and 1 dropped, "abc" and "123" opening no keyboard, the memo still "N" after Cancel |
-| `popupwrite` | Graffiti written while Memo Pad's category list waits for the pen: the list left open, the i dropped; "abc" closes it, nothing chosen, and opens no keyboard; "123" after, the keyboard; the memo still "N" |
+| `popupwrite` | Graffiti written while Memo Pad's category list waits for the pen: the list left open, the i dropped; "abc" closes it, nothing chosen, and opens no keyboard; "123" after, the keyboard; "123" over the list opened again, closing it as "abc" does; the memo still "N" |
+| `graffitistrokes` | Strokes others do not draw: across, back halfway and down, a t, and after the punctuation shift a ?; down and left then across, an e |
+| `categorysetname` | CategorySetName in a standard app info: a name copied in and its renamed bit set, a category with no name before given a new unique id; an empty name its first byte 0; NULL its first byte 0 and the bit cleared |
+| `keyboardarrows` | The keyboard's down arrow tapped where it is gray, nothing; the up arrow held a second and a half, a line each repeat, as a repeating button's |
 | `keyboardhelpedge` | The keyboard's title tapped beside its "i": right of it and left of it, nothing; at its columns 11 rows down, nothing, and 10 down, the Tips, a row deeper than a form's |
 | `exgput` | ExgPut with no infrared hardware: its alert, the socket's library 2, 0x1502; ExgDisconnect after, which asks whether to turn beam receiving on, No, 0x1502. The debug ROM stops an ExgSend after a failed ExgPut |
 | `tablelabeltap` | A table's label, number or popup item tapped in its row but below its highlight, the item's font's height from the row's top: nothing selected or popped up, nothing queued, and a selection before kept |

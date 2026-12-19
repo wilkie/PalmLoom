@@ -380,10 +380,17 @@ impl Engine {
         let Some((index, enabled)) = self.help_arrow_at(form, (up, down), point)? else {
             return Ok(false);
         };
-        if !enabled || held_for > super::REPEAT_FIRST {
-            return fault("the keyboard's arrow gray or held: not measured");
+        // Gray, nothing [measured: case:keyboardarrows#gray]; the up one
+        // held, a line each repeat, as a repeating button's [measured:
+        // case:keyboardarrows#held]; the down one held, not measured.
+        if !enabled {
+            return Ok(true);
         }
-        self.scroll_field(field, 1, index == down)?;
+        let lines = u16::try_from(super::repeats(held_for)).unwrap_or(u16::MAX);
+        if lines > 1 && index == down {
+            return fault("the keyboard's down arrow held: not measured");
+        }
+        self.scroll_field(field, lines, index == down)?;
         let (top, visible, total) = self.field_lines(field)?;
         self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
         Ok(true)

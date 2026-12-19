@@ -40,7 +40,7 @@ pub(super) const NUMBERS: std::ops::Range<i16> = 90..133;
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
 /// is a "c". Q is an O with a line off to the right at its top. X is two
 /// strokes, below.
-const LETTER_STROKES: [(&[Way], u16); 31] = [
+const LETTER_STROKES: [(&[Way], u16); 33] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
@@ -87,6 +87,10 @@ const LETTER_STROKES: [(&[Way], u16); 31] = [
         ],
         b'q' as u16,
     ),
+    // A line across, back halfway, and down, a t; a line down and left,
+    // then across, an e [measured: case:graffitistrokes#t, #e].
+    (&[East, West, South], b't' as u16),
+    (&[SouthWest, East], b'e' as u16),
     (&[North], SHIFT),
 ];
 /// What the shift stroke, a line up in the letters' half, is answered
@@ -183,7 +187,7 @@ fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
 /// mirrored S as an equals sign; and down, up and down is a number sign
 /// apart and an apostrophe on one line, which this table cannot tell
 /// apart, and has as the first.
-const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 40] = [
+const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 41] = [
     (&[South], Some(b'\'')),
     (&[SouthWest], Some(b',')),
     (&[East], Some(b'-')),
@@ -246,6 +250,10 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 40] = [
     ),
     (&[NorthWest, NorthEast, SouthEast, SouthWest, East], None),
     (&[NorthEast, West, South], None),
+    // The t of case:graffitistrokes, after the shift: a ? [measured:
+    // case:graffitistrokes#pt]. Its e, down and left then across, is a {
+    // there, but the table has those directions as the ( above.
+    (&[East, West, South], Some(b'?')),
 ];
 
 /// What a tap in the writing area makes when the punctuation shift is on.

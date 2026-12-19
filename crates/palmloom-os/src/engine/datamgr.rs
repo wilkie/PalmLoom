@@ -1196,6 +1196,48 @@ impl Engine {
 }
 
 impl Engine {
+    /// `void CategorySetName(DmOpenRef db, UInt16 index, const Char
+    /// *nameP)`, in the standard app info [measured: case:categorysetname]:
+    /// a name copied in, and its category's renamed bit set; a category
+    /// that had no name, its first byte 0, given a new unique id too, one
+    /// past the last, which it becomes (#delta, #again, #five), and one
+    /// that had a name keeping its id (#renamed). An empty name makes the
+    /// first byte 0 and keeps the bit (#empty); NULL makes it 0 and clears
+    /// the bit (#none, #none0). A name of more than 15, not measured.
+    pub(super) fn category_set_name(&mut self) -> Answer {
+        let (reference, index, name) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
+        if index > 15 {
+            return fault("CategorySetName of a category past 15: not measured");
+        }
+        let (database, _) = self.opened(reference)?;
+        let Some(app_info) = database.app_info else {
+            return fault("CategorySetName of a database with no app info: not measured");
+        };
+        let (at, _) = self.handle_chunk(app_info)?;
+        let label = at + 2 + u32::from(index) * 16;
+        let bit = 1u16 << index;
+        let renamed = self.read16(at)?;
+        if name == 0 {
+            self.write(label, &[0])?;
+            return self.write16(at, renamed & !bit);
+        }
+        let text = self.string(name)?;
+        if text.len() > 15 {
+            return fault("CategorySetName of a name of more than 15: not measured");
+        }
+        if !text.is_empty() && self.byte(label)? == 0 {
+            let unique = self.byte(at + 274)?.wrapping_add(1);
+            self.write(at + 258 + u32::from(index), &[unique])?;
+            self.write(at + 274, &[unique])?;
+        }
+        self.write(label, &text)?;
+        self.write(label + text.len() as u32, &[0])?;
+        if !text.is_empty() {
+            self.write16(at, renamed | bit)?;
+        }
+        Ok(())
+    }
+
     /// A database's sixteen category names, from its app info as the
     /// standard app info has them.
     pub(super) fn category_names(&mut self, reference: u32) -> Result<Vec<Vec<u8>>, Stop> {

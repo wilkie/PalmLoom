@@ -1,0 +1,3 @@
+about = "Graffiti strokes of t, return and command"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 500

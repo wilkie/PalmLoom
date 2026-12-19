@@ -1344,16 +1344,16 @@ impl Engine {
             self.pictures_later()?;
             // The pen in the writing area, Graffiti, the list left open,
             // and what is written dropped [measured: case:popupwrite#written];
-            // "abc" closes it, nothing chosen, and is dropped too, no
-            // keyboard opened [measured: case:popupwrite#abc]. Another
-            // command, not measured.
+            // "abc" or "123" closes it, nothing chosen, and is dropped
+            // too, no keyboard opened [measured: case:popupwrite#abc,
+            // #numbers]. Another command, not measured.
             if self.writing_later(true)? {
                 let mut closed = false;
                 while let Some([key, _, modifiers]) = self.dequeue_key() {
                     if modifiers == 0 {
                         continue;
                     }
-                    if keyboard_opens(key) != Some(false) || modifiers != 0x0008 {
+                    if keyboard_opens(key).is_none() || modifiers != 0x0008 {
                         return fault("a command written in a popup list: not measured");
                     }
                     closed = true;

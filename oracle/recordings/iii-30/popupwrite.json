@@ -1,6 +1,6 @@
 {
   "case": "popupwrite",
-  "caseHash": "sha256:14ac49ac293fd8cd5047f6b8df831b47412ab1c33a8544e22777a6a4a3c18691",
+  "caseHash": "sha256:be8dd51c4f4fb5bb0adcd25151736dac99505db825e0982d2ffecf3fed5e80ae",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -128,7 +128,31 @@
           "section": "launch"
         },
         {
-          "args": "tap 14 175 after 13000",
+          "args": "tap 140 6 after 13000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "again",
+          "function": "picture",
+          "result": "14200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 124 214 after 14500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "numbers",
+          "function": "picture",
+          "result": "15700",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 17000",
           "function": "pen",
           "result": "200",
           "section": "launch"
@@ -159,6 +183,18 @@
         },
         {
           "args": "done",
+          "function": "drawn",
+          "result": "BAC55192 2234 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "again",
+          "function": "drawn",
+          "result": "731E93C4 3280 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "numbers",
           "function": "drawn",
           "result": "BAC55192 2234 0 0 159 159",
           "section": "launch"
