@@ -1212,6 +1212,11 @@ impl Engine {
         Ok((bounds, Self::frames_rectangle(window.frame, bounds)))
     }
 
+    /// Whether a window is modal, by its `windowFlags`.
+    pub(super) fn window_modal(&self, handle: u32) -> Result<bool, Stop> {
+        Ok(self.read16(handle + 8)? & MODAL != 0)
+    }
+
     /// The latest window on the display, other than the display, that a
     /// test finds a point in: its bounds given to the test.
     pub(super) fn window_under(

@@ -1,0 +1,3 @@
+about = "A tap outside a modal form, Mail's Reply Options: nothing done"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

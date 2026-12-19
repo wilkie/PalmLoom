@@ -331,7 +331,11 @@ impl Engine {
             x >= left && x < left + width && y >= top && y < top + height
         };
         let (bounds, _) = self.window_rectangles(active)?;
-        if inside(bounds) {
+        // A modal window stays active, and the pen's events are its, its
+        // point outside it [measured: case:mailreplyoutside#above, Mail's
+        // Reply Options; its trace: `EvtGetEvent`'s `RctPtInRectangle` of
+        // the active window, and no window events].
+        if inside(bounds) || self.window_modal(active)? {
             return Ok(());
         }
         let Some(under) = self.window_under(inside)? else {

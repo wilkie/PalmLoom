@@ -918,6 +918,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `graffitistrokes` | Strokes others do not draw: across, back halfway and down, a t, and after the punctuation shift a ?; down and left then across, an e |
 | `categorysetname` | CategorySetName in a standard app info: a name copied in and its renamed bit set, a category with no name before given a new unique id; an empty name its first byte 0; NULL its first byte 0 and the bit cleared |
 | `graffiticommand` | The command stroke, a line up and right: the command key, "Command:" over the form's foot, erased about it first; N after it Memo Pad's New Memo, its name shown 0.9 seconds; an i after it, nothing; a tap after it, the status gone and the tap the form's; left alone, gone after 1.5 seconds |
+| `mailreplyoutside` | A tap outside a modal form: Mail's Reply Options left open by taps on its title bar and above it, no window events, then closed by Cancel |
 | `keyboardarrows` | The keyboard's down arrow tapped where it is gray, nothing; the up arrow held a second and a half, a line each repeat, as a repeating button's |
 | `keyboardhelpedge` | The keyboard's title tapped beside its "i": right of it and left of it, nothing; at its columns 11 rows down, nothing, and 10 down, the Tips, a row deeper than a form's |
 | `exgput` | ExgPut with no infrared hardware: its alert, the socket's library 2, 0x1502; ExgDisconnect after, which asks whether to turn beam receiving on, No, 0x1502. The debug ROM stops an ExgSend after a failed ExgPut |

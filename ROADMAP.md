@@ -1349,7 +1349,10 @@ and an e drawn otherwise (`graffitistrokes`), "123" over a popup list
 arrows gray and held (`keyboardarrows`). The command stroke, followed
 on the device, shows "Command:" over the form's foot, erased about it,
 and both it and a shortcut's name go after a while (`graffiticommand`).
-Still found and not measured: dialogs waiting for a tap no step gives.
+A tap outside a modal form, followed in Mail, leaves it active and is
+its own (`mailreplyoutside`); ours had changed windows as for a menu.
+Still found and not measured: `TblRemoveRow`, once, in Mail; and
+dialogs waiting for a tap no step gives.
 
 `dateoptions` opens the Date Book's Font, Display Options and Phone
 Lookup; `datelookup` looks up an appointment's word: `PhoneNumberLookup`
