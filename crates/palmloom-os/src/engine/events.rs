@@ -38,16 +38,14 @@ const WIN_EXIT: u16 = 6;
 type Change = (u16, u32, u32, Option<(i16, i16)>);
 
 /// What a stroke before leaves waiting for the next.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(super) enum Waiting {
     #[default]
     Nothing,
     /// The extended shift, a line down and right in the letters' half,
     /// waiting for the stroke it changes.
     Extended,
-    /// The shortcut stroke, `graffiti::SHORTCUT`, and the letters of a
-    /// shortcut's name written after it.
-    Shortcut(Vec<u8>),
+
 }
 
 /// What Graffiti keeps between strokes.
@@ -55,6 +53,9 @@ pub(super) enum Waiting {
 pub(super) struct GraffitiInput {
     /// What a stroke before leaves waiting.
     pub(super) waiting: Waiting,
+    /// After the shortcut stroke, `graffiti::SHORTCUT`, the letters of a
+    /// shortcut's name written since.
+    pub(super) shortcut: Option<Vec<u8>>,
     /// The punctuation shift, a tap in the writing area.
     pub(super) punctuation: bool,
     /// Whether that tap was in the numbers' half.

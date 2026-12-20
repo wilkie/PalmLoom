@@ -423,7 +423,7 @@ pub(super) fn time_text(hours: u8, minutes: u8, format: u8) -> Option<String> {
 /// A date as text in a `DateFormatType` [measured: case:timetext]: the
 /// short formats' year two digits, the long ones' four; the months' names
 /// English, of three letters but in format 10.
-fn date_text(month: u8, day: u8, year: u16, format: u8) -> Option<String> {
+pub(super) fn date_text(month: u8, day: u8, year: u16, format: u8) -> Option<String> {
     let name = MONTHS.get(usize::from(month).checked_sub(1)?)?;
     let short = &name[..3];
     let yy = year % 100;

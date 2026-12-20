@@ -1376,7 +1376,10 @@ marks' strokes in the letters' half with no shift
 (`graffitiplain1` to `graffitiplain4`). A line across and back up left
 and down is the shortcut stroke, 0x9e: letters after it that begin a
 shortcut's name are kept, and one that begins none is taken back with
-them and the stroke, a backspace each; a whole name written is not
+them and the stroke, a backspace each; a whole name is taken back so
+and its expansion typed, the date for ds (`graffitishortcut`,
+`graffitishortcut2`). The stamps but the date, and the shortcuts whose
+expansions are keys, .t's 0x115 handled by `SysHandleEvent`, are not
 measured.
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.

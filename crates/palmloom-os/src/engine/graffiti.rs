@@ -554,7 +554,7 @@ pub(super) fn recognize(
 }
 
 /// A shortcut: its name and its expansion.
-type Shortcut = (Vec<u8>, Vec<u8>);
+pub(super) type Shortcut = (Vec<u8>, Vec<u8>);
 
 /// The shortcuts the reset gives: the System's default image of Graffiti
 /// `ShortCuts`, `dflt` 10000, its `macr` 10000. That resource is a word,
@@ -650,12 +650,8 @@ pub(super) fn reset_shortcuts(table: &[u8]) -> Option<Vec<u8>> {
 const MACRO_NOT_FOUND: u32 = 0x1006;
 
 impl super::Engine {
-    /// The shortcuts' names, as the reset left them.
-    pub(super) fn shortcut_names(&self) -> Result<Vec<Vec<u8>>, Stop> {
-        Ok(self.macros()?.into_iter().map(|(name, _)| name).collect())
-    }
-
-    fn macros(&self) -> Result<Vec<Shortcut>, Stop> {
+    /// The shortcuts, their names and expansions, as the reset left them.
+    pub(super) fn macros(&self) -> Result<Vec<Shortcut>, Stop> {
         let Some(image) = self.any_resource(*b"dflt", 10000) else {
             return fault("no default image of the shortcuts");
         };

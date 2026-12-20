@@ -174,69 +174,101 @@ impl Engine {
             // case:graffitihalves#soon, an n].
             self.events.graffiti.punctuation = false;
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-            if matches!(self.events.graffiti.waiting, Waiting::Shortcut(_)) {
-                return fault("the punctuation shift in a shortcut: not measured");
-            }
             if numbers == self.events.graffiti.punctuation_numbers {
                 if let Some(character) = super::graffiti::punctuation(points, ms)? {
-                    self.enqueue_key([character, 0, 0]);
+                    self.graffiti_enqueue([character, 0, 0])?;
                 }
                 return Ok(());
             }
         }
-        let waiting = std::mem::take(&mut self.events.graffiti.waiting);
-        let mut extended = waiting == Waiting::Extended;
+        let mut extended = self.events.graffiti.waiting == Waiting::Extended;
         let recognized = super::graffiti::recognize(points, ms, &mut extended)?;
-        if let Waiting::Shortcut(name) = waiting {
-            if extended {
-                return fault("the extended shift in a shortcut: not measured");
-            }
-            return self.shortcut_stroke(name, recognized);
-        }
-        if extended {
-            self.events.graffiti.waiting = Waiting::Extended;
-        }
-        let Some(character) = recognized else {
-            return Ok(());
+        self.events.graffiti.waiting = if extended {
+            Waiting::Extended
+        } else {
+            Waiting::Nothing
         };
-        self.graffiti_key(character)?;
-        if character == super::graffiti::SHORTCUT {
-            self.events.graffiti.waiting = Waiting::Shortcut(Vec::new());
+        if let Some(character) = recognized {
+            self.graffiti_key(character)?;
         }
         Ok(())
     }
 
-    /// A stroke after the shortcut stroke, its name so far `name`: a
-    /// letter that begins a shortcut's name still, as it is; one that
+    /// A key Graffiti makes, queued; after the shortcut stroke, a letter of
+    /// a shortcut's name: one that begins a name still, as it is; one that
     /// begins none, as it is, then a backspace for each of the name's
-    /// letters and the shortcut stroke's character [measured:
-    /// case:graffitiswap2, a 1 then two; case:graffitiplain2, an m and
-    /// then an a, three]. A whole name written, and a stroke of no key
-    /// but one making nothing, are not measured.
-    fn shortcut_stroke(&mut self, mut name: Vec<u8>, recognized: Option<u16>) -> Answer {
-        let Some(character) = recognized.filter(|&c| c != super::graffiti::NOTHING) else {
-            self.events.graffiti.waiting = Waiting::Shortcut(name);
+    /// letters and the shortcut stroke's character; one that ends a name,
+    /// as it is, the backspaces, then the name's expansion. The shift, the
+    /// punctuation shift and the extended shift make a name's letters as
+    /// they make keys [measured: case:graffitiswap2, a 1, two backspaces;
+    /// case:graffitiplain2, an m then an a, three; case:graffitishortcut,
+    /// lu, br, me and ds, and an M; case:graffitishortcut2, a ?, an x, a
+    /// space, and a period then an m]. A key with a modifier, and a name
+    /// that ends one and begins another, are not measured.
+    fn graffiti_enqueue(&mut self, key: [u16; 3]) -> Answer {
+        let Some(mut name) = self.events.graffiti.shortcut.take() else {
+            self.enqueue_key(key);
+            if key == [super::graffiti::SHORTCUT, 0, 0] {
+                self.events.graffiti.shortcut = Some(Vec::new());
+            }
             return Ok(());
         };
-        let [caps_lock, _, shift] = self.graffiti;
-        let Ok(byte) = u8::try_from(character) else {
-            return fault(format!("{character:#x} in a shortcut: not measured"));
+        let byte = u8::try_from(key[0]).ok().filter(|_| key[1..] == [0, 0]);
+        let Some(byte) = byte.filter(|&b| u16::from(b) != super::graffiti::SHORTCUT) else {
+            return fault(format!("the key {:#x} in a shortcut: not measured", key[0]));
         };
-        if caps_lock || shift || character == super::graffiti::SHORTCUT {
-            return fault(format!("{character:#x} in a shortcut: not measured"));
-        }
         name.push(byte);
-        let names = self.shortcut_names()?;
-        if names.contains(&name) {
-            return fault("a shortcut's whole name written: not measured");
-        }
-        self.enqueue_key([character, 0, 0]);
-        if names.iter().any(|found| found.starts_with(&name)) {
-            self.events.graffiti.waiting = Waiting::Shortcut(name);
-        } else {
-            for _ in 0..=name.len() {
-                self.enqueue_key([0x08, 0, 0]);
+        self.enqueue_key(key);
+        let macros = self.macros()?;
+        let whole = macros.iter().find(|(found, _)| *found == name);
+        let longer = macros
+            .iter()
+            .any(|(found, _)| found.len() > name.len() && found.starts_with(&name));
+        if longer {
+            if whole.is_some() {
+                return fault("a shortcut's name that begins another's: not measured");
             }
+            self.events.graffiti.shortcut = Some(name);
+            return Ok(());
+        }
+        let expansion = whole.map(|(_, expansion)| expansion.clone());
+        for _ in 0..=name.len() {
+            self.enqueue_key([0x08, 0, 0]);
+        }
+        if let Some(expansion) = expansion {
+            self.expand_shortcut(&expansion)?;
+        }
+        Ok(())
+    }
+
+    /// A shortcut's expansion, typed: @DS, the date in the short
+    /// format the preferences choose [measured: case:graffitishortcut, ds's
+    /// 1/1/98]; any other but one beginning with @, a stamp of the time,
+    /// or with 1, a key in hexadecimal, its characters [measured:
+    /// case:graffitishortcut, lu, br and me]. The other stamps and the keys, the
+    /// .1 to .7, .x, .t, .i and .s, are not measured.
+    fn expand_shortcut(&mut self, expansion: &[u8]) -> Answer {
+        if expansion == b"@DS" {
+            let days = i64::from(self.seconds_now() / 86_400);
+            let (year, month, day) = super::time::date_of(days);
+            let format = self.system_preferences()[3];
+            let text = super::time::date_text(month as u8, day as u8, year as u16, format);
+            let Some(text) = text else {
+                return fault(format!("the date stamp in format {format}: not measured"));
+            };
+            for byte in text.bytes() {
+                self.enqueue_key([u16::from(byte), 0, 0]);
+            }
+            return Ok(());
+        }
+        if matches!(expansion.first(), Some(&0x01 | &b'@')) {
+            return fault(format!(
+                "a shortcut's expansion {:?}: not measured",
+                String::from_utf8_lossy(expansion)
+            ));
+        }
+        for &byte in expansion {
+            self.enqueue_key([u16::from(byte), 0, 0]);
         }
         Ok(())
     }
@@ -254,11 +286,14 @@ impl Engine {
                 self.events.graffiti.punctuation = false;
                 self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
             }
+            if self.events.graffiti.shortcut.is_some() {
+                return fault("a keyboard button in a shortcut: not measured");
+            }
             self.enqueue_key([key, 0, COMMAND]);
         } else if self.events.graffiti.punctuation {
             self.events.graffiti.punctuation = false;
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-            self.enqueue_key([super::graffiti::PERIOD, 0, 0]);
+            self.graffiti_enqueue([super::graffiti::PERIOD, 0, 0])?;
         } else {
             // Under the upper shift, the shift goes, and the dot
             // shows in its arrow's place [measured: case:memoshift2,
@@ -320,7 +355,7 @@ impl Engine {
             if shift {
                 self.set_upper_shift(false)?;
             }
-            self.enqueue_key([0x0106, 0, COMMAND]);
+            self.graffiti_enqueue([0x0106, 0, COMMAND])?;
             return Ok(());
         }
         // A stroke that makes nothing, and a virtual key, the next
@@ -334,7 +369,7 @@ impl Engine {
                 ));
             }
             if character != super::graffiti::NOTHING {
-                self.enqueue_key([character, 0, COMMAND]);
+                self.graffiti_enqueue([character, 0, COMMAND])?;
             }
             return Ok(());
         }
@@ -350,8 +385,7 @@ impl Engine {
             // case:memoshift2, a 7].
             self.set_upper_shift(false)?;
         }
-        self.enqueue_key([key, 0, 0]);
-        Ok(())
+        self.graffiti_enqueue([key, 0, 0])
     }
 
     /// `void GrfSetState(Boolean capsLock, Boolean numLock, Boolean
