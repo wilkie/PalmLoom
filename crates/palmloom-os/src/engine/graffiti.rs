@@ -38,9 +38,9 @@ pub(super) const NUMBERS: std::ops::Range<i16> = 90..133;
 /// shapes are those the probes drew; the reference's own are rounder, and
 /// another stroke of the same directions may be read otherwise by it. K
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
-/// is a "c". Q is an O with a line off to the right at its top. X is two
-/// strokes, below.
-const LETTER_STROKES: [(&[Way], u16); 34] = [
+/// is a "c". Q is an O with a line off to the right at its top. X is a
+/// line down and left after the extended shift, below.
+const LETTER_STROKES: [(&[Way], u16); 41] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
@@ -93,6 +93,15 @@ const LETTER_STROKES: [(&[Way], u16); 34] = [
     (&[SouthWest, East], b'e' as u16),
     (&[North], SHIFT),
     (&[NorthEast], COMMAND),
+    // The numbers' strokes in the letters' half [measured:
+    // case:graffitiswap1 to case:graffitiswap4].
+    (&[East, SouthWest], b't' as u16),
+    (&[East, SouthWest, SouthEast, South, SouthWest, West], b'b' as u16),
+    (&[NorthEast, East, SouthEast, South, SouthWest, East], b'z' as u16),
+    (&[SouthWest, SouthEast, East, NorthEast, NorthWest, West], b'g' as u16),
+    (&[West, South, East, SouthEast, SouthWest, West], b's' as u16),
+    (&[West, South, SouthEast, South, West, North, NorthEast, North, NorthWest], b'y' as u16),
+    (&[NorthWest, West, SouthWest, SouthEast, East, South], b's' as u16),
 ];
 /// What the shift stroke, a line up in the letters' half, is answered
 /// as: no character, but the shift's turn [measured: case:capitals].
@@ -101,14 +110,92 @@ pub(super) const SHIFT: u16 = 0xFFFF;
 /// answered as: the command character to come [measured:
 /// case:graffiticommand, its trace: `EvtEnqueueKey` of 0x106].
 pub(super) const COMMAND: u16 = 0xFFFE;
+/// What a stroke that makes no key is answered as [measured:
+/// case:graffitiswap1, a line up in the numbers' half]; what it does to
+/// the shift's indicator is not pictured.
+pub(super) const NOTHING: u16 = 0xFFFD;
+/// The key a stroke across and back up left and down makes in the
+/// numbers' half; the next key a stroke makes after it is followed by two
+/// backspaces, whatever strokes making nothing come between [measured:
+/// case:graffitiswap2, an A's 1 and a Z's 2 so, and a D's 9].
+pub(super) const TWO_BACK: u16 = 0x9E;
 
-/// The letters of two strokes, in the letters' half: the first, which
-/// makes nothing, and the second, which alone is something else, and the
-/// character the two make [measured: case:alphabet, X: a line down and
-/// right, then a return's line down and left].
-const LETTER_PAIRS: [(&[Way], &[Way], u16); 1] = [(&[SouthEast], &[SouthWest], b'x' as u16)];
+/// The strokes after the extended shift, a line down and right in the
+/// letters' half, which alone makes nothing, there, and the character
+/// each makes, or none [measured: case:graffitiafterx1 to
+/// case:graffitiafterx6]. X is its line down and left; so are a line
+/// down, a line up and right, and an A's bar's shape. Two strokes, a
+/// backquote's shape and a loop, the references read otherwise.
+const EXTENDED_STROKES: [(&[Way], Option<u16>); 66] = [
+    (&[East, SouthWest], None),
+    (&[East, SouthWest, SouthEast, South, SouthWest, West], Some(0xDF)),
+    (&[NorthEast, East, SouthEast, South, SouthWest, East], Some(b'=' as u16)),
+    (&[South, East], Some(0xA3)),
+    (&[West, SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West], None),
+    (&[SouthWest, SouthEast, East, NorthEast, NorthWest, West], None),
+    (&[West, South, East, SouthEast, SouthWest, West], Some(0x83)),
+    (&[West, South, SouthEast, South, West, North, NorthEast, North, NorthWest], None),
+    (&[NorthWest, West, SouthWest, SouthEast, East, South], None),
+    (&[South, North, South, North], None),
+    (&[East, South], None),
+    (&[SouthEast, SouthWest], None),
+    (&[SouthEast], None),
+    (&[SouthEast, West], None),
+    (&[SouthEast, North, SouthWest], Some(b'x' as u16)),
+    (&[East, SouthWest, East], Some(b'=' as u16)),
+    (&[East, West, South], None),
+    (&[NorthEast, SouthEast, SouthWest, SouthEast, NorthEast], Some(b'=' as u16)),
+    (&[NorthEast, SouthEast, South, SouthWest, NorthWest, North], Some(0x83)),
+    (&[SouthEast, NorthEast, SouthEast], Some(b'-' as u16)),
+    (&[NorthEast, SouthEast], None),
+    (&[East], Some(b'-' as u16)),
+    (&[East, West], None),
+    (&[East, NorthWest, South], None),
+    (&[NorthEast, SouthEast, NorthEast], None),
+    (&[North, SouthEast, NorthEast, South], Some(0x99)),
+    (&[NorthEast, SouthEast, NorthWest, East], None),
+    (&[NorthEast], Some(b'x' as u16)),
+    (&[NorthEast, West], None),
+    (&[NorthEast, West, South], None),
+    (&[East, NorthWest, SouthWest], None),
+    (&[SouthEast, SouthWest, NorthWest, NorthEast], Some(0xA5)),
+    (&[South, East, North], None),
+    (&[South, North, East, SouthWest, SouthEast, West], Some(0xDF)),
+    (&[South, North, SouthEast, South, SouthWest], None),
+    (&[South, North, East, South], None),
+    (&[NorthEast, SouthEast, SouthWest, South], None),
+    (&[North, East, SouthWest], None),
+    (&[North, East, SouthWest, SouthEast], Some(0xAE)),
+    (&[South, North, South], None),
+    (&[East, South, West], None),
+    (&[East, SouthWest, SouthEast, West], Some(0xDF)),
+    (&[North, SouthEast, North], Some(0x93)),
+    (&[SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West, East], None),
+    (&[South], Some(b'x' as u16)),
+    (&[South, NorthWest, East], None),
+    (&[South, North], None),
+    (&[North], Some(0xA1)),
+    (&[North, SouthEast], Some(0x91)),
+    (&[South, West, North], None),
+    (&[SouthWest], Some(b'x' as u16)),
+    (&[West, South, East], Some(0xA9)),
+    (&[West, SouthEast, SouthWest, East], None),
+    (&[SouthWest, SouthEast], Some(0xA9)),
+    (&[West, South, East, South, West], Some(0x83)),
+    (&[West, SouthEast, West], Some(0x83)),
+    (&[SouthWest, East], Some(0xA3)),
+    (&[West, South], None),
+    (&[West, South, East, North, West], None),
+    (&[West, SouthWest, SouthEast, East], Some(0xA9)),
+    (&[NorthWest, SouthWest, South, SouthEast, NorthEast, North], None),
+    (&[NorthWest, SouthWest, SouthEast, SouthWest, NorthWest], Some(0x83)),
+    (&[West], None),
+    (&[NorthWest, East], Some(0xA2)),
+    (&[SouthWest, West, NorthWest, NorthEast, East, SouthEast], Some(b'+' as u16)),
+    (&[SouthWest, NorthWest], None),
+];
 
-const NUMBER_STROKES: [(&[Way], u16); 10] = [
+const NUMBER_STROKES: [(&[Way], u16); 64] = [
     (&[South], b'1' as u16),
     (
         &[
@@ -144,6 +231,63 @@ const NUMBER_STROKES: [(&[Way], u16); 10] = [
         &[NorthWest, West, SouthWest, SouthEast, East, South],
         b'9' as u16,
     ),
+    // The letters' and the marks' strokes in the numbers' half, some
+    // making nothing, a line down and up the next field's key [measured:
+    // case:graffitiswap1 to case:graffitiswap4].
+    (&[South, North, South, North], NOTHING),
+    (&[East, South], b'7' as u16),
+    (&[SouthEast, SouthWest], b'7' as u16),
+    (&[SouthEast], NOTHING),
+    (&[SouthEast, West], NOTHING),
+    (&[SouthEast, North, SouthWest], b'6' as u16),
+    (&[East, SouthWest, East], b'2' as u16),
+    (&[East, West, South], b'7' as u16),
+    (&[NorthEast, SouthEast, SouthWest, SouthEast, NorthEast], b'2' as u16),
+    (&[NorthEast, SouthEast, South, SouthWest, NorthWest, North], b'5' as u16),
+    (&[SouthEast, NorthEast, SouthEast], b' ' as u16),
+    (&[NorthEast, SouthEast], b'1' as u16),
+    (&[East], b' ' as u16),
+    (&[East, West], 0x1D),
+    (&[East, NorthWest, South], 0x9E),
+    (&[NorthEast, SouthEast, NorthWest, East], b'1' as u16),
+    (&[NorthEast, West], NOTHING),
+    (&[NorthEast, West, South], 0x9E),
+    (&[South, East, North], NOTHING),
+    (&[South, North, East, SouthWest, SouthEast, West], NOTHING),
+    (&[South, North, East, South], b'9' as u16),
+    (&[NorthEast, SouthEast, SouthWest, South], b'7' as u16),
+    (&[North, East, SouthWest], NOTHING),
+    (&[North, East, SouthWest, SouthEast], NOTHING),
+    (&[South, North, South], b'9' as u16),
+    (&[East, South, West], b'7' as u16),
+    (&[East, SouthWest, SouthEast, West], b'3' as u16),
+    (&[North, SouthEast, North], NOTHING),
+    (&[SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West, East], NOTHING),
+    (&[South, NorthWest, East], b'8' as u16),
+    (&[South, North], 0x0103),
+    (&[North], NOTHING),
+    (&[North, SouthEast], NOTHING),
+    (&[South, West, North], NOTHING),
+    (&[SouthWest], 0x0A),
+    (&[West, South, East], b'4' as u16),
+    (&[West, SouthEast, SouthWest, East], b'9' as u16),
+    (&[SouthWest, SouthEast], b'4' as u16),
+    (&[SouthWest, NorthWest, North, NorthEast, SouthEast, South, SouthEast], NOTHING),
+    (&[NorthWest, NorthEast, SouthEast, SouthWest, East], NOTHING),
+    (&[West, South, East, South, West], b'5' as u16),
+    (&[West, SouthEast, West], b'5' as u16),
+    (&[West, South], NOTHING),
+    (&[West, South, East, North, West], b'6' as u16),
+    (&[West, SouthWest, SouthEast, East], b'4' as u16),
+    (&[NorthWest, SouthWest, South, SouthEast, NorthEast, North], b'9' as u16),
+    (&[NorthWest, SouthWest, SouthEast, SouthWest, NorthWest], b'5' as u16),
+    (&[West], 0x08),
+    (&[NorthWest, East], NOTHING),
+    (&[SouthWest, West, NorthWest, NorthEast, East, SouthEast], NOTHING),
+    (&[SouthWest, NorthWest], b'0' as u16),
+    (&[North, SouthEast, NorthEast, South], NOTHING),
+    (&[South, North, SouthEast, South, SouthWest], NOTHING),
+    (&[East, NorthWest, SouthWest], NOTHING),
 ];
 
 /// The shortest time a stroke has taken that was recognized, in
@@ -192,7 +336,7 @@ fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
 /// mirrored S as an equals sign; and down, up and down is a number sign
 /// apart and an apostrophe on one line, which this table cannot tell
 /// apart, and has as the first.
-const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 41] = [
+const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 60] = [
     (&[South], Some(b'\'')),
     (&[SouthWest], Some(b',')),
     (&[East], Some(b'-')),
@@ -259,6 +403,61 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 41] = [
     // case:graffitistrokes#pt]. Its e, down and left then across, is a {
     // there, but the table has those directions as the ( above.
     (&[East, West, South], Some(b'?')),
+    // The strokes of the other probes after the shift [measured:
+    // case:graffitipunct1 to case:graffitipunct6]: B's a sharp s, R's
+    // still an r, O's an at sign, K's a plus.
+    (&[South, North, South, North], None),
+    (&[East, South], Some(b'?')),
+    (&[North, SouthEast, NorthEast, South], None),
+    (&[SouthEast, SouthWest, NorthWest, NorthEast], Some(b'&')),
+    (&[South, East, North], None),
+    (
+        &[South, North, East, SouthWest, SouthEast, West],
+        Some(0xDF),
+    ),
+    (&[South, North, SouthEast, South, SouthWest], None),
+    (&[South, North, East, South], Some(b'#')),
+    (&[North, East, SouthWest], None),
+    (&[North, East, SouthWest, SouthEast], Some(b'r')),
+    (
+        &[
+            SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West, East,
+        ],
+        None,
+    ),
+    (
+        &[
+            West, SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West,
+        ],
+        Some(b'@'),
+    ),
+    (&[South, West, North], Some(b',')),
+    (&[West, South, East, South, West], Some(b'$')),
+    (&[West, South], None),
+    (&[West, South, East, North, West], None),
+    (&[West, SouthWest, SouthEast, East], Some(b'(')),
+    (
+        &[SouthWest, West, NorthWest, NorthEast, East, SouthEast],
+        Some(b'+'),
+    ),
+    (&[SouthWest, NorthWest], None),
+];
+
+/// The strokes after the punctuation shift in the numbers' half that
+/// make there otherwise than in the letters', or that only there were
+/// drawn: R's nothing, the numbers' marks [measured:
+/// case:graffitipunctnum1 to case:graffitipunctnum6].
+const NUMBER_PUNCTUATION: [(&[Way], Option<u8>); 10] = [
+    (&[North, East, SouthWest, SouthEast], None),
+    (&[East, SouthWest], Some(b'?')),
+    (&[East, SouthWest, SouthEast, South, SouthWest, West], Some(b'}')),
+    (&[NorthEast, East, SouthEast, South, SouthWest, East], Some(b'=')),
+    (&[South, East], Some(b'(')),
+    (&[SouthWest, SouthEast, East, NorthEast, NorthWest, West], None),
+    (&[West, South, East, SouthEast, SouthWest, West], Some(b'$')),
+    (&[West, South, SouthEast, South, West, North, NorthEast, North, NorthWest], Some(b'&')),
+    (&[NorthWest, West, SouthWest, SouthEast, East, South], None),
+    (&[East, NorthWest, South], None),
 ];
 
 /// What a tap in the writing area makes when the punctuation shift is on.
@@ -272,8 +471,11 @@ pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<Option<u16>,
     if !points.first().is_some_and(|&(x, _)| LETTERS.contains(&x) || NUMBERS.contains(&x)) {
         return fault("a punctuation stroke outside the writing area's halves: not measured");
     }
-    match PUNCTUATION_STROKES
+    let numbers = points.first().is_some_and(|&(x, _)| NUMBERS.contains(&x));
+    let extra: &[(&[Way], Option<u8>)] = if numbers { &NUMBER_PUNCTUATION } else { &[] };
+    match extra
         .iter()
+        .chain(PUNCTUATION_STROKES.iter())
         .find(|(shape, _)| *shape == ways.as_slice())
     {
         Some(&(_, character)) => Ok(character.map(u16::from)),
@@ -282,12 +484,12 @@ pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<Option<u16>,
 }
 
 /// The character a stroke through these points makes, on the digitizer,
-/// drawn in this many milliseconds; none where it begins a letter of two,
-/// which `pending` then keeps for the next.
+/// drawn in this many milliseconds; none where it is the extended shift,
+/// which `extended` then keeps for the next.
 pub(super) fn recognize(
     points: &[(i16, i16)],
     ms: u32,
-    pending: &mut Option<usize>,
+    extended: &mut bool,
 ) -> Result<Option<u16>, Stop> {
     let ways = shape(points, ms)?;
     let Some(&(x, _)) = points.first() else {
@@ -301,21 +503,22 @@ pub(super) fn recognize(
         return fault(format!("a Graffiti stroke begun at x {x}: not measured"));
     };
     let letters = LETTERS.contains(&x);
-    if let Some(first) = pending.take() {
-        let (_, second, character) = LETTER_PAIRS[first];
-        if letters && second == ways.as_slice() {
-            return Ok(Some(character));
+    if std::mem::take(extended) {
+        if !letters {
+            return fault("a stroke in the numbers' half after the extended shift: not measured");
         }
-        return fault(format!(
-            "a Graffiti stroke {ways:?} after the first of a letter of two: not measured"
-        ));
-    }
-    if letters
-        && let Some(first) = LETTER_PAIRS
+        return match EXTENDED_STROKES
             .iter()
-            .position(|(shape, _, _)| *shape == ways.as_slice())
-    {
-        *pending = Some(first);
+            .find(|(shape, _)| *shape == ways.as_slice())
+        {
+            Some(&(_, character)) => Ok(Some(character.unwrap_or(NOTHING))),
+            None => fault(format!(
+                "a Graffiti stroke {ways:?} after the extended shift: not measured"
+            )),
+        };
+    }
+    if letters && ways == [SouthEast] {
+        *extended = true;
         return Ok(None);
     }
     match table.iter().find(|(shape, _)| *shape == ways.as_slice()) {

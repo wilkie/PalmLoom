@@ -7,6 +7,7 @@
 //! program asked to stop. Everything else is the program's, the menu key
 //! too, which `MenuHandleEvent` takes.
 
+use super::events::Waiting;
 use super::forms::{CAPS_LOCK, PUNCTUATION_SHIFT, UPPER_SHIFT};
 use super::{Answer, Engine, fault};
 
@@ -173,6 +174,9 @@ impl Engine {
             // case:graffitihalves#soon, an n].
             self.events.graffiti.punctuation = false;
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
+            if self.events.graffiti.waiting == Waiting::TwoBack {
+                return fault("the punctuation shift after 0x9e: not measured");
+            }
             if numbers == self.events.graffiti.punctuation_numbers {
                 if let Some(character) = super::graffiti::punctuation(points, ms)? {
                     self.enqueue_key([character, 0, 0]);
@@ -180,9 +184,39 @@ impl Engine {
                 return Ok(());
             }
         }
-        let pending = &mut self.events.graffiti.first_stroke;
-        if let Some(character) = super::graffiti::recognize(points, ms, pending)? {
+        let two_back = self.events.graffiti.waiting == Waiting::TwoBack;
+        let mut extended = self.events.graffiti.waiting == Waiting::Extended;
+        let recognized = super::graffiti::recognize(points, ms, &mut extended)?;
+        if extended {
+            if two_back {
+                return fault("the extended shift after 0x9e: not measured");
+            }
+            self.events.graffiti.waiting = Waiting::Extended;
+        } else if !two_back {
+            self.events.graffiti.waiting = Waiting::Nothing;
+        }
+        let Some(character) = recognized else {
+            return Ok(());
+        };
+        let makes_key = ![
+            super::graffiti::NOTHING,
+            super::graffiti::SHIFT,
+            super::graffiti::COMMAND,
+        ]
+        .contains(&character);
+        if two_back && makes_key {
+            if !numbers || character == super::graffiti::TWO_BACK {
+                return fault("a key after 0x9e but a stroke's in the numbers' half: not measured");
+            }
+            self.events.graffiti.waiting = Waiting::Nothing;
             self.graffiti_key(character)?;
+            self.enqueue_key([0x08, 0, 0]);
+            self.enqueue_key([0x08, 0, 0]);
+            return Ok(());
+        }
+        self.graffiti_key(character)?;
+        if numbers && character == super::graffiti::TWO_BACK {
+            self.events.graffiti.waiting = Waiting::TwoBack;
         }
         Ok(())
     }
@@ -267,6 +301,21 @@ impl Engine {
                 self.set_upper_shift(false)?;
             }
             self.enqueue_key([0x0106, 0, COMMAND]);
+            return Ok(());
+        }
+        // A stroke that makes nothing, and a virtual key, the next
+        // field's, with the command key's modifier [measured:
+        // case:graffitiswap1 to case:graffitiswap4]; under a shift, not
+        // measured.
+        if character == super::graffiti::NOTHING || character >= 0x100 {
+            if caps_lock || shift {
+                return fault(format!(
+                    "the Graffiti stroke making {character:#x} under a shift: not measured"
+                ));
+            }
+            if character != super::graffiti::NOTHING {
+                self.enqueue_key([character, 0, COMMAND]);
+            }
             return Ok(());
         }
         let letter = (u16::from(b'a')..=u16::from(b'z')).contains(&character);

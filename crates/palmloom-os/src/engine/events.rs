@@ -37,12 +37,24 @@ const WIN_EXIT: u16 = 6;
 /// where a menu is open [measured: case:menus].
 type Change = (u16, u32, u32, Option<(i16, i16)>);
 
+/// What a stroke before leaves waiting for the next.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub(super) enum Waiting {
+    #[default]
+    Nothing,
+    /// The extended shift, a line down and right in the letters' half,
+    /// waiting for the stroke it changes.
+    Extended,
+    /// A stroke has made `graffiti::TWO_BACK`: the next key a stroke
+    /// makes is followed by two backspaces.
+    TwoBack,
+}
+
 /// What Graffiti keeps between strokes.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct GraffitiInput {
-    /// A stroke that begins a letter of two, waiting for the second: its
-    /// index among the pairs.
-    pub(super) first_stroke: Option<usize>,
+    /// What a stroke before leaves waiting.
+    pub(super) waiting: Waiting,
     /// The punctuation shift, a tap in the writing area.
     pub(super) punctuation: bool,
     /// Whether that tap was in the numbers' half.

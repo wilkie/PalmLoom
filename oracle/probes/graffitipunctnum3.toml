@@ -1,0 +1,3 @@
+about = "Graffiti strokes after the punctuation shift in the numbers' half"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

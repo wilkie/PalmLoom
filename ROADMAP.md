@@ -1365,7 +1365,15 @@ loop, the match its own). 216 runs of 300 steps found a dialog's popup
 trigger, FrmDoDialog's, in the Date Book's Purge, its list chosen from
 and labelling it (`datepurgepopup`), and the pen down in a menu opened
 after the command stroke, which takes "Command:" away and is the
-menu's as ever (`addrcommandmenu2`).
+menu's as ever (`addrcommandmenu2`). 216 runs of 200 steps, their
+strokes taken from every Graffiti probe, found strokes in the other
+half, after the punctuation shift in either half, and after a line down
+and right, which is not the first of an X but the extended shift, its X
+a line down and left after it (`graffitiswap1` to `graffitiswap4`,
+`graffitipunct1` to `graffitipunct6`, `graffitipunctnum1` to
+`graffitipunctnum6`, `graffitiafterx1` to `graffitiafterx6`). In the
+numbers' half a line across and back up left and down makes 0x9e, and
+the next key a stroke makes after it is followed by two backspaces.
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 
