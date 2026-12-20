@@ -1361,7 +1361,11 @@ does nothing (`findheading`). A batch of 144 runs after found no more;
 one of 216 runs of 200 steps found a match tapped in Find's results
 opened by the silkscreen, which launches the program as Find called with
 a block does, writing nothing (`findsilk`, a probe with its own event
-loop, the match its own).
+loop, the match its own). 216 runs of 300 steps found a dialog's popup
+trigger, FrmDoDialog's, in the Date Book's Purge, its list chosen from
+and labelling it (`datepurgepopup`), and the pen down in a menu opened
+after the command stroke, which takes "Command:" away and is the
+menu's as ever (`addrcommandmenu2`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

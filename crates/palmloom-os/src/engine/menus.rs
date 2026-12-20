@@ -626,20 +626,12 @@ impl Engine {
                         self.erase_status()?;
                         return Ok(false);
                     }
-                    // The menu opened after it, the pen down outside the
-                    // menu: the menu closed, "Command:" gone too, and the
-                    // pen taken [measured: case:addrcommandmenu#after].
-                    let (left, top) = self.active_origin()?;
-                    let point = (
-                        i32::from(self.read16(event + 4)? as i16) + i32::from(left),
-                        i32::from(self.read16(event + 6)? as i16) + i32::from(top),
-                    );
-                    if self.menu_holds(bar, point)? {
-                        return fault("the pen down in a menu opened after the command stroke: not measured");
-                    }
-                    self.close_menu(bar)?;
+                    // The menu opened after it: "Command:" gone, and the
+                    // pen the menu's as ever, outside it closing it, on
+                    // the bar or an item as it does [measured:
+                    // case:addrcommandmenu#after, case:addrcommandmenu2#options,
+                    // #item].
                     self.erase_status()?;
-                    return Ok(true);
                 }
                 if bar == 0 || self.bar_attr(bar)? & VISIBLE == 0 {
                     return Ok(false);
@@ -654,20 +646,6 @@ impl Engine {
             }
             _ => Ok(false),
         }
-    }
-
-    /// Whether a point is on the menu's bar or its pull-down open.
-    fn menu_holds(&mut self, bar: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
-        let inside = |[left, top, width, height]: [i32; 4]| x >= left && x < left + width && y >= top && y < top + height;
-        if inside(BAR_BOUNDS) {
-            return Ok(true);
-        }
-        let current = self.read16(bar + CUR_MENU)?;
-        if current == NO_MENU {
-            return Ok(false);
-        }
-        let pull_down = self.pull_down(bar, current)?;
-        Ok(inside(self.rect(pull_down + BOUNDS)?))
     }
 
     fn menu_pen(&mut self, bar: u32, (x, y): (i32, i32)) -> Answer {

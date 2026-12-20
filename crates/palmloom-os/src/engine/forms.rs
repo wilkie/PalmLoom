@@ -1268,18 +1268,9 @@ impl Engine {
             return Ok(false);
         }
         let id = self.read16(control)?;
-        let mut list_id = None;
-        for index in 0..self.object_count(form)? {
-            if let (POPUP, at) = self.object(form, index)?
-                && self.read16(at)? == id
-            {
-                list_id = Some(self.read16(at + 2)?);
-            }
-        }
-        let Some(list_id) = list_id else {
+        let Some((list_id, list)) = self.trigger_list(form, control)? else {
             return Ok(false);
         };
-        let (_, list) = self.object(form, self.object_index(form, list_id)?)?;
         let prior = self.read16(list + 18)?;
         let Some(item) = self.popup_list(list)? else {
             return Ok(false);
@@ -1296,6 +1287,25 @@ impl Engine {
         popped[22..24].copy_from_slice(&prior.to_be_bytes());
         self.enqueue(popped)?;
         Ok(false)
+    }
+
+    /// A popup trigger's list, by its id and where it is, as the form's
+    /// popup object pairs them.
+    fn trigger_list(&mut self, form: u32, control: u32) -> Result<Option<(u16, u32)>, Stop> {
+        let id = self.read16(control)?;
+        let mut list_id = None;
+        for index in 0..self.object_count(form)? {
+            if let (POPUP, at) = self.object(form, index)?
+                && self.read16(at)? == id
+            {
+                list_id = Some(self.read16(at + 2)?);
+            }
+        }
+        let Some(list_id) = list_id else {
+            return Ok(None);
+        };
+        let (_, list) = self.object(form, self.object_index(form, list_id)?)?;
+        Ok(Some((list_id, list)))
     }
 
     /// A list popped up and waiting inside the call for the pen
@@ -3124,6 +3134,19 @@ impl Engine {
                     let on = self.control_attr(at)? & ON != 0;
                     self.set_control_attr(at, ON, !on)?;
                     self.redraw_control(at, false)?;
+                    return Ok(None);
+                }
+                // A popup trigger: its list, and the item chosen its
+                // label, the dialog not ended [measured:
+                // case:datepurgepopup#list, #chosen, the Date Book's Purge].
+                POPUP_TRIGGER => {
+                    let Some((_, list)) = self.trigger_list(form, at)? else {
+                        return fault("FrmDoDialog: a popup trigger with no list");
+                    };
+                    if let Some(item) = self.popup_list(list)? {
+                        let table = self.read32(list + 12)?;
+                        self.set_label(at, self.read32(table + u32::from(item) * 4)?)?;
+                    }
                     return Ok(None);
                 }
                 _ => return fault("FrmDoDialog: a control not a button tapped: not measured"),

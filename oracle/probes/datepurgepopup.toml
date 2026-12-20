@@ -1,0 +1,3 @@
+about = "The Date Book's Purge: its popup trigger's list, a choice, Cancel"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
