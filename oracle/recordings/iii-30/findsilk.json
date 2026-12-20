@@ -1,0 +1,209 @@
+{
+  "case": "findsilk",
+  "caseHash": "sha256:be6e922a024194ae8571ae3e9526b6b1c44f572016602307c10057b318538989",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 146 206 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "type memo after 2500",
+          "function": "key",
+          "result": "0"
+        },
+        {
+          "args": "tap 25 146 after 4000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "results",
+          "function": "picture",
+          "result": "7000"
+        },
+        {
+          "args": "tap 30 49 after 7500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tapped",
+          "function": "picture",
+          "result": "8500"
+        },
+        {
+          "args": "type",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "chr",
+          "function": "event",
+          "result": "266"
+        },
+        {
+          "args": "modifiers",
+          "function": "event",
+          "result": "8"
+        },
+        {
+          "args": "other",
+          "function": "launched",
+          "result": "10"
+        },
+        {
+          "args": "other",
+          "function": "flags",
+          "result": "16"
+        },
+        {
+          "args": "find",
+          "function": "launched",
+          "result": "16"
+        },
+        {
+          "args": "given",
+          "function": "params",
+          "result": "17 0 0 0 0 0 0 1"
+        },
+        {
+          "args": "given",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "given",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "Probe",
+          "function": "header",
+          "result": "0"
+        },
+        {
+          "args": "header",
+          "function": "params",
+          "result": "17 0 0 0 1 0 0 1"
+        },
+        {
+          "args": "header",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "header",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "3 5 2",
+          "function": "saved",
+          "result": "0"
+        },
+        {
+          "args": "saved",
+          "function": "params",
+          "result": "17 3 0 1 1 0 0 1"
+        },
+        {
+          "args": "saved",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "saved",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "0",
+          "function": "match",
+          "result": "0 1 0 1 3 5 2 4660"
+        },
+        {
+          "args": "line",
+          "function": "bounds",
+          "result": "3 42 150 11"
+        },
+        {
+          "args": "drawn",
+          "function": "params",
+          "result": "17 3 0 1 2 0 0 1"
+        },
+        {
+          "args": "drawn",
+          "function": "typed",
+          "result": "memo"
+        },
+        {
+          "args": "drawn",
+          "function": "to find",
+          "result": "C1A0C1C7"
+        },
+        {
+          "args": "results",
+          "function": "drawn",
+          "result": "299841CE 4724 0 0 159 159"
+        },
+        {
+          "args": "goto",
+          "function": "launched",
+          "result": "16"
+        },
+        {
+          "args": "given",
+          "function": "goto",
+          "result": "4 0 1 3 5 2 4660"
+        },
+        {
+          "args": "type",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "tapped",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "ended",
+          "function": "loop",
+          "result": "1200"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

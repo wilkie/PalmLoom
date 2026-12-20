@@ -1,0 +1,3 @@
+about = "A match tapped in Find's results, Find opened by the silkscreen in a program's own loop"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

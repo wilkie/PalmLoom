@@ -1357,7 +1357,11 @@ nothing typed closes it (`findcommand`, `findcommand2`); a tap outside
 a menu opened after the command stroke closes both (`addrcommandmenu`);
 a tap where a short tip's hidden arrow would be does nothing
 (`formhelp`); a heading or an empty line of Find's results tapped
-does nothing (`findheading`). A batch of 144 runs after found no more.
+does nothing (`findheading`). A batch of 144 runs after found no more;
+one of 216 runs of 200 steps found a match tapped in Find's results
+opened by the silkscreen, which launches the program as Find called with
+a block does, writing nothing (`findsilk`, a probe with its own event
+loop, the match its own).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

@@ -264,14 +264,10 @@ impl Engine {
     /// program that called Find asked to stop, its `appStopEvent` queued
     /// after the results' window is left and before the pen's lifting
     /// [measured: case:findother]; where the system goes next, the other
-    /// program to go to its match, is not measured: the case stays. One
-    /// with nowhere to write it is not measured.
+    /// program to go to its match, is not measured: the case stays.
     fn go_to_match(&mut self, found: u32, length: u16, go_to: u32) -> Answer {
         if self.byte(found + 6)? == 0 {
             return self.enqueue_form_event(super::system::APP_STOP, 0);
-        }
-        if go_to == 0 {
-            return fault("a match tapped, Find told nowhere to keep it: not measured");
         }
         let mut block = length.to_be_bytes().to_vec();
         block.extend_from_slice(&self.read16(found + 8)?.to_be_bytes());
@@ -281,7 +277,11 @@ impl Engine {
                 block.push(self.byte(found + offset + at)?);
             }
         }
-        self.write(go_to, &block)?;
+        // Find told nowhere, opened by the silkscreen's button: the program
+        // launched the same, nothing written [measured: case:findsilk, the probe given its match].
+        if go_to != 0 {
+            self.write(go_to, &block)?;
+        }
         let program = self.read32(found + 2)?;
         let sp = self.cpu.registers.sp();
         let at = (sp - block.len() as u32) & !1;
