@@ -1371,9 +1371,13 @@ half, after the punctuation shift in either half, and after a line down
 and right, which is not the first of an X but the extended shift, its X
 a line down and left after it (`graffitiswap1` to `graffitiswap4`,
 `graffitipunct1` to `graffitipunct6`, `graffitipunctnum1` to
-`graffitipunctnum6`, `graffitiafterx1` to `graffitiafterx6`). In the
-numbers' half a line across and back up left and down makes 0x9e, and
-the next key a stroke makes after it is followed by two backspaces.
+`graffitipunctnum6`, `graffitiafterx1` to `graffitiafterx6`), and the
+marks' strokes in the letters' half with no shift
+(`graffitiplain1` to `graffitiplain4`). A line across and back up left
+and down is the shortcut stroke, 0x9e: letters after it that begin a
+shortcut's name are kept, and one that begins none is taken back with
+them and the stroke, a backspace each; a whole name written is not
+measured.
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

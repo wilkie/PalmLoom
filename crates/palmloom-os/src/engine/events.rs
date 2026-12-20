@@ -38,16 +38,16 @@ const WIN_EXIT: u16 = 6;
 type Change = (u16, u32, u32, Option<(i16, i16)>);
 
 /// What a stroke before leaves waiting for the next.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) enum Waiting {
     #[default]
     Nothing,
     /// The extended shift, a line down and right in the letters' half,
     /// waiting for the stroke it changes.
     Extended,
-    /// A stroke has made `graffiti::TWO_BACK`: the next key a stroke
-    /// makes is followed by two backspaces.
-    TwoBack,
+    /// The shortcut stroke, `graffiti::SHORTCUT`, and the letters of a
+    /// shortcut's name written after it.
+    Shortcut(Vec<u8>),
 }
 
 /// What Graffiti keeps between strokes.

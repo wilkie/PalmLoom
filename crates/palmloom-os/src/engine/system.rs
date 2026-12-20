@@ -174,8 +174,8 @@ impl Engine {
             // case:graffitihalves#soon, an n].
             self.events.graffiti.punctuation = false;
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-            if self.events.graffiti.waiting == Waiting::TwoBack {
-                return fault("the punctuation shift after 0x9e: not measured");
+            if matches!(self.events.graffiti.waiting, Waiting::Shortcut(_)) {
+                return fault("the punctuation shift in a shortcut: not measured");
             }
             if numbers == self.events.graffiti.punctuation_numbers {
                 if let Some(character) = super::graffiti::punctuation(points, ms)? {
@@ -184,39 +184,59 @@ impl Engine {
                 return Ok(());
             }
         }
-        let two_back = self.events.graffiti.waiting == Waiting::TwoBack;
-        let mut extended = self.events.graffiti.waiting == Waiting::Extended;
+        let waiting = std::mem::take(&mut self.events.graffiti.waiting);
+        let mut extended = waiting == Waiting::Extended;
         let recognized = super::graffiti::recognize(points, ms, &mut extended)?;
-        if extended {
-            if two_back {
-                return fault("the extended shift after 0x9e: not measured");
+        if let Waiting::Shortcut(name) = waiting {
+            if extended {
+                return fault("the extended shift in a shortcut: not measured");
             }
+            return self.shortcut_stroke(name, recognized);
+        }
+        if extended {
             self.events.graffiti.waiting = Waiting::Extended;
-        } else if !two_back {
-            self.events.graffiti.waiting = Waiting::Nothing;
         }
         let Some(character) = recognized else {
             return Ok(());
         };
-        let makes_key = ![
-            super::graffiti::NOTHING,
-            super::graffiti::SHIFT,
-            super::graffiti::COMMAND,
-        ]
-        .contains(&character);
-        if two_back && makes_key {
-            if !numbers || character == super::graffiti::TWO_BACK {
-                return fault("a key after 0x9e but a stroke's in the numbers' half: not measured");
-            }
-            self.events.graffiti.waiting = Waiting::Nothing;
-            self.graffiti_key(character)?;
-            self.enqueue_key([0x08, 0, 0]);
-            self.enqueue_key([0x08, 0, 0]);
-            return Ok(());
-        }
         self.graffiti_key(character)?;
-        if numbers && character == super::graffiti::TWO_BACK {
-            self.events.graffiti.waiting = Waiting::TwoBack;
+        if character == super::graffiti::SHORTCUT {
+            self.events.graffiti.waiting = Waiting::Shortcut(Vec::new());
+        }
+        Ok(())
+    }
+
+    /// A stroke after the shortcut stroke, its name so far `name`: a
+    /// letter that begins a shortcut's name still, as it is; one that
+    /// begins none, as it is, then a backspace for each of the name's
+    /// letters and the shortcut stroke's character [measured:
+    /// case:graffitiswap2, a 1 then two; case:graffitiplain2, an m and
+    /// then an a, three]. A whole name written, and a stroke of no key
+    /// but one making nothing, are not measured.
+    fn shortcut_stroke(&mut self, mut name: Vec<u8>, recognized: Option<u16>) -> Answer {
+        let Some(character) = recognized.filter(|&c| c != super::graffiti::NOTHING) else {
+            self.events.graffiti.waiting = Waiting::Shortcut(name);
+            return Ok(());
+        };
+        let [caps_lock, _, shift] = self.graffiti;
+        let Ok(byte) = u8::try_from(character) else {
+            return fault(format!("{character:#x} in a shortcut: not measured"));
+        };
+        if caps_lock || shift || character == super::graffiti::SHORTCUT {
+            return fault(format!("{character:#x} in a shortcut: not measured"));
+        }
+        name.push(byte);
+        let names = self.shortcut_names()?;
+        if names.contains(&name) {
+            return fault("a shortcut's whole name written: not measured");
+        }
+        self.enqueue_key([character, 0, 0]);
+        if names.iter().any(|found| found.starts_with(&name)) {
+            self.events.graffiti.waiting = Waiting::Shortcut(name);
+        } else {
+            for _ in 0..=name.len() {
+                self.enqueue_key([0x08, 0, 0]);
+            }
         }
         Ok(())
     }

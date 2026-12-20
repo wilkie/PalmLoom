@@ -40,7 +40,7 @@ pub(super) const NUMBERS: std::ops::Range<i16> = 90..133;
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
 /// is a "c". Q is an O with a line off to the right at its top. X is a
 /// line down and left after the extended shift, below.
-const LETTER_STROKES: [(&[Way], u16); 41] = [
+const LETTER_STROKES: [(&[Way], u16); 64] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
@@ -102,6 +102,33 @@ const LETTER_STROKES: [(&[Way], u16); 41] = [
     (&[West, South, East, SouthEast, SouthWest, West], b's' as u16),
     (&[West, South, SouthEast, South, West, North, NorthEast, North, NorthWest], b'y' as u16),
     (&[NorthWest, West, SouthWest, SouthEast, East, South], b's' as u16),
+    // The marks' strokes in the letters' half, with no shift before
+    // [measured: case:graffitiplain1 to case:graffitiplain4]; a down and
+    // right then down and left a t, where after the extended shift's
+    // line it is an x.
+    (&[SouthEast, SouthWest], b't' as u16),
+    (&[SouthEast, North, SouthWest], b'x' as u16),
+    (&[NorthEast, SouthEast, SouthWest, SouthEast, NorthEast], b'z' as u16),
+    (&[NorthEast, SouthEast, South, SouthWest, NorthWest, North], b's' as u16),
+    (&[SouthEast, NorthEast, SouthEast], b' ' as u16),
+    (&[East, West], 0x1D),
+    (&[East, NorthWest, South], SHORTCUT),
+    (&[NorthEast, SouthEast, NorthWest, East], b'a' as u16),
+    (&[NorthEast, West], NOTHING),
+    (&[NorthEast, West, South], SHORTCUT),
+    (&[East, NorthWest, SouthWest], NOTHING),
+    (&[NorthEast, SouthEast, SouthWest, South], b't' as u16),
+    (&[South, North, South], b'h' as u16),
+    (&[East, South, West], b't' as u16),
+    (&[East, SouthWest, SouthEast, West], b'b' as u16),
+    (&[South, NorthWest, East], b'y' as u16),
+    (&[North, SouthEast], b'f' as u16),
+    (&[West, South, East], b'c' as u16),
+    (&[NorthWest, NorthEast, SouthEast, SouthWest, East], b'q' as u16),
+    (&[West, SouthEast, West], b's' as u16),
+    (&[NorthWest, SouthWest, South, SouthEast, NorthEast, North], b'e' as u16),
+    (&[NorthWest, SouthWest, SouthEast, SouthWest, NorthWest], b's' as u16),
+    (&[NorthWest, East], 0xE7),
 ];
 /// What the shift stroke, a line up in the letters' half, is answered
 /// as: no character, but the shift's turn [measured: case:capitals].
@@ -114,11 +141,10 @@ pub(super) const COMMAND: u16 = 0xFFFE;
 /// case:graffitiswap1, a line up in the numbers' half]; what it does to
 /// the shift's indicator is not pictured.
 pub(super) const NOTHING: u16 = 0xFFFD;
-/// The key a stroke across and back up left and down makes in the
-/// numbers' half; the next key a stroke makes after it is followed by two
-/// backspaces, whatever strokes making nothing come between [measured:
-/// case:graffitiswap2, an A's 1 and a Z's 2 so, and a D's 9].
-pub(super) const TWO_BACK: u16 = 0x9E;
+/// The shortcut stroke's character, which a stroke across and back up
+/// left and down makes, in either half: the letters written after it a
+/// shortcut's name [measured: case:graffitiswap2, case:graffitiplain2].
+pub(super) const SHORTCUT: u16 = 0x9E;
 
 /// The strokes after the extended shift, a line down and right in the
 /// letters' half, which alone makes nothing, there, and the character
@@ -624,6 +650,11 @@ pub(super) fn reset_shortcuts(table: &[u8]) -> Option<Vec<u8>> {
 const MACRO_NOT_FOUND: u32 = 0x1006;
 
 impl super::Engine {
+    /// The shortcuts' names, as the reset left them.
+    pub(super) fn shortcut_names(&self) -> Result<Vec<Vec<u8>>, Stop> {
+        Ok(self.macros()?.into_iter().map(|(name, _)| name).collect())
+    }
+
     fn macros(&self) -> Result<Vec<Shortcut>, Stop> {
         let Some(image) = self.any_resource(*b"dflt", 10000) else {
             return fault("no default image of the shortcuts");
