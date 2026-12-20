@@ -126,8 +126,8 @@ pub(super) struct Events {
 /// a hard button's key has, a command key's and auto-repeat's [measured:
 /// case:buttonpress].
 pub(super) const HARD_KEYS: u16 = 0x0204;
-const PAGE_UP: u16 = 0x000B;
-const PAGE_DOWN: u16 = 0x000C;
+pub(super) const PAGE_UP: u16 = 0x000B;
+pub(super) const PAGE_DOWN: u16 = 0x000C;
 const COMMAND: u16 = 0x0008;
 const AUTO_REPEAT: u16 = 0x0080;
 

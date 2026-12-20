@@ -1380,7 +1380,8 @@ them and the stroke, a backspace each; a whole name is taken back so
 and its expansion typed, the date for ds (`graffitishortcut`,
 `graffitishortcut2`). The stamps but the date, and the shortcuts whose
 expansions are keys, .t's 0x115 handled by `SysHandleEvent`, are not
-measured.
+measured. The next batch, 192 of 216 to their end, found the hard
+buttons' up and down under the keyboard, six lines each (`keyboardpage`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

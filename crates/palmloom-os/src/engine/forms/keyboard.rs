@@ -111,7 +111,8 @@ impl Engine {
                 continue;
             }
             if let Some(key) = self.button_next() {
-                return fault(format!("the keyboard given key {key:#x}: not measured"));
+                self.keyboard_page(form, field, (up, down), key)?;
+                continue;
             }
             let (x, y) = self.tap_later()?;
             let ([left, top, width, height], _) = self.window_rectangles(form)?;
@@ -348,6 +349,26 @@ impl Engine {
             return self.help(help);
         }
         Ok(())
+    }
+
+    /// The hard buttons' up and down, the page keys: six lines each, the
+    /// field showing four [measured: case:keyboardpage, up twice and down,
+    /// from a field's fifteenth line]; where fewer than six are that way,
+    /// and any other key, not measured.
+    fn keyboard_page(&mut self, form: u32, field: u32, arrows: (u16, u16), key: u16) -> Answer {
+        use super::super::events::{PAGE_DOWN, PAGE_UP};
+        const LINES: usize = 6;
+        if key != PAGE_UP && key != PAGE_DOWN {
+            return fault(format!("the keyboard given key {key:#x}: not measured"));
+        }
+        let (top, visible, total) = self.field_lines(field)?;
+        let downward = key == PAGE_DOWN;
+        if (downward && top + visible + LINES > total) || (!downward && top < LINES) {
+            return fault("a page key under the keyboard with fewer than six lines that way: not measured");
+        }
+        self.scroll_field(field, LINES as u16, downward)?;
+        let (top, visible, total) = self.field_lines(field)?;
+        self.update_scrollers(form, arrows, (top > 0, top + visible < total))
     }
 
     /// Its field's arrows: a line its way, the arrows set again [measured:
