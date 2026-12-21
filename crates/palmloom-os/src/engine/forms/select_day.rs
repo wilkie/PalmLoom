@@ -217,6 +217,19 @@ impl Engine {
                 self.redraw_days(form, chosen)?;
                 Ok(None)
             }
+            // Choosing a month, a month's push button chooses it, in the
+            // year shown, and the dialog is done [measured:
+            // case:datemonthgoto#chosen, February's month view]; the day
+            // kept, which the month view does not show, not measured where
+            // the month has no such day.
+            1..=12 if chosen.by == 2 && self.byte(at + CONTROL_GROUP)? == MONTHS => {
+                let month = id as i16;
+                if i64::from(chosen.day) > days_in(i64::from(month), i64::from(chosen.shown.0)) {
+                    return fault("SelectDay by month to a month without its day: not measured");
+                }
+                (chosen.year, chosen.month) = (chosen.shown.0, month);
+                Ok(Some(true))
+            }
             1..=12 if self.byte(at + CONTROL_GROUP)? == MONTHS => {
                 self.dialog_control_at(form, (x, y))?;
                 chosen.shown.1 = id as i16;
@@ -341,6 +354,9 @@ impl Engine {
             // day its place, a week the gadget's width [measured:
             // case:dategoto#goto, #dgoto].
             0 | 1 if chosen.shown != (chosen.year, chosen.month) => {}
+            // A month: nothing inverted, today's marks only [measured:
+            // case:datemonthgoto#goto, #feb].
+            2 => {}
             0 => {
                 let (x, y) = place(i64::from(chosen.day));
                 self.rectangle_in_draw(

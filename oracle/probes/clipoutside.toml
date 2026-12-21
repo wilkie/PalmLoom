@@ -1,0 +1,3 @@
+about = "WinClipRectangle of rectangles wholly outside the clip"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

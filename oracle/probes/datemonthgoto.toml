@@ -1,0 +1,3 @@
+about = "The Date Book's Go To from its month view, SelectDay by month"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

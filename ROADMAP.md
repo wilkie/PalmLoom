@@ -1394,7 +1394,10 @@ keyboard, and goes on to launch Date Book (`memocatbutton`,
 set by itself; the shift stroke then only takes the mark away, and any
 key Graffiti makes clears it (`grfstate`, `grfstate2`, `memoshift3`,
 `memoautoshift`). Keys not characters close a menu as letters do
-(`menukeys`).
+(`menukeys`). A keyboard button's key in a shortcut goes as ever, the
+shortcut going on (`graffitishortcut4`, `graffitishortcut5`); SelectDay
+by month chooses a month by its push button (`datemonthgoto`); and
+WinClipRectangle of one outside the clip is measured (`clipoutside`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

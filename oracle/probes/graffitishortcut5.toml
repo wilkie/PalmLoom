@@ -1,0 +1,3 @@
+about = "Graffiti's keyboard buttons in a shortcut begun on a name"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

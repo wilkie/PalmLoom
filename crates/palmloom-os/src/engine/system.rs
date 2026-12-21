@@ -335,9 +335,10 @@ impl Engine {
                 self.events.graffiti.punctuation = false;
                 self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
             }
-            if self.events.graffiti.shortcut.is_some() {
-                return fault("a keyboard button in a shortcut: not measured");
-            }
+            // In a shortcut, its key as ever, the shortcut going on, the
+            // key not of its name [measured: case:graffitishortcut4, "abc"
+            // after the stroke; case:graffitishortcut5, "123" after l; lu
+            // after each Lunch, three backspaces].
             self.enqueue_key([key, 0, COMMAND]);
         } else if self.events.graffiti.punctuation {
             self.events.graffiti.punctuation = false;

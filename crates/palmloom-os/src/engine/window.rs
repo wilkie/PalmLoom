@@ -770,20 +770,44 @@ impl Engine {
     /// `void WinClipRectangle(RectangleType *rP)`: the rectangle made what
     /// of it is inside the draw window's clip, in the window's coordinates
     /// [measured: case:expensenew, Expense's rows drawn by its own
-    /// routine]. One wholly outside it is not measured.
+    /// routine]. One wholly outside it, or touching it from outside: across,
+    /// cut at the clip's left, then at its right, a size cut below nothing
+    /// none, and its left at most the clip's last column; down, cut at the
+    /// clip's top, its top at most the clip's last row, then cut at its
+    /// bottom, so one below the clip is its last row, one high, and of no
+    /// width [measured:
+    /// case:clipoutside, each side, the corners and the edges]. A size of
+    /// nothing kept, and a negative one where nothing is cut [measured:
+    /// case:clipoutside, a width of -5]; a negative one cut, not measured.
     pub(super) fn win_clip_rectangle(&mut self) -> Answer {
         let clip = self.drawn_in()?.clip;
         let at = self.arg32(0)?;
-        let [left, top, width, height] = self.rect_at(at)?;
-        let (from_x, from_y) = (left.max(clip.left), top.max(clip.top));
-        let (to_x, to_y) = (
-            (left + width).min(clip.right),
-            (top + height).min(clip.bottom),
-        );
-        if to_x <= from_x || to_y <= from_y {
-            return fault("WinClipRectangle of one outside the clip: not measured");
+        let [mut x, mut y, mut width, mut height] = self.rect_at(at)?;
+        let cut = x < clip.left || x + width > clip.right || y < clip.top || y + height > clip.bottom;
+        if cut && (width < 0 || height < 0) {
+            return fault("WinClipRectangle of a negative size, cut: not measured");
         }
-        self.write_rectangle(at, [from_x, from_y, to_x - from_x, to_y - from_y])
+        if x < clip.left {
+            width = (width - (clip.left - x)).max(0);
+            x = clip.left;
+        }
+        if x + width > clip.right {
+            width = (clip.right - x).max(0);
+        }
+        x = x.min(clip.right - 1);
+        if y < clip.top {
+            height = (height - (clip.top - y)).max(0);
+            y = clip.top;
+        }
+        // Below the clip, its width none as well, as the device has it.
+        if y >= clip.bottom {
+            width = 0;
+        }
+        y = y.min(clip.bottom - 1);
+        if y + height > clip.bottom {
+            height = (clip.bottom - y).max(0);
+        }
+        self.write_rectangle(at, [x, y, width, height])
     }
 
     /// Where a window is on the display: its corner, or none off it.
