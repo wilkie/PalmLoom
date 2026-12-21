@@ -576,7 +576,9 @@ impl Engine {
                     }
                     return Ok(true);
                 }
-                if command && chr == VCHR_COMMAND {
+                // The command character, as the command stroke makes it,
+                // with no modifier [measured: case:graffitishifts].
+                if chr == VCHR_COMMAND {
                     let Some(bar) = bar_or_form(self)? else {
                         return Ok(false);
                     };

@@ -1362,7 +1362,7 @@ impl Engine {
                 while let Some([key, _, modifiers]) = self.dequeue_key() {
                     // A character, or the command stroke, dropped, the list
                     // left open [measured: case:popupwrite#command].
-                    if modifiers == 0 || (key == 0x0106 && modifiers == 0x0008) {
+                    if modifiers == 0 {
                         continue;
                     }
                     if keyboard_opens(key).is_none() || modifiers != 0x0008 {
@@ -3031,7 +3031,7 @@ impl Engine {
                     // The command stroke with no field, dropped, nothing
                     // shown, and the letter after it dropped as any is
                     // [measured: case:memodetailswrite#command, #commandi].
-                    if key == 0x0106 && modifiers == 0x0008 && field.is_none() {
+                    if key == 0x0106 && modifiers == 0 && field.is_none() {
                         continue;
                     }
                     // The command stroke with a field: "Command:" shown,
@@ -3039,7 +3039,7 @@ impl Engine {
                     // having no menu, taking it away, dropped [measured:
                     // case:findcommand#command, #commandn,
                     // case:findcommand2#back].
-                    if key == 0x0106 && modifiers == 0x0008 {
+                    if key == 0x0106 && modifiers == 0 {
                         self.show_command()?;
                         continue;
                     }

@@ -529,10 +529,9 @@ pub(super) fn recognize(
         return fault(format!("a Graffiti stroke begun at x {x}: not measured"));
     };
     let letters = LETTERS.contains(&x);
-    if std::mem::take(extended) {
-        if !letters {
-            return fault("a stroke in the numbers' half after the extended shift: not measured");
-        }
+    // After the extended shift, a stroke in the numbers' half is as ever,
+    // the shift gone [measured: case:graffitishifts, a 1 and an A's 1].
+    if std::mem::take(extended) && letters {
         return match EXTENDED_STROKES
             .iter()
             .find(|(shape, _)| *shape == ways.as_slice())

@@ -11,6 +11,9 @@ use super::events::Waiting;
 use super::forms::{CAPS_LOCK, PUNCTUATION_SHIFT, UPPER_SHIFT};
 use super::{Answer, Engine, fault};
 
+/// The command character the command stroke makes.
+const COMMAND_KEY: u16 = 0x0106;
+
 const PEN_DOWN: u16 = 1;
 const PEN_UP: u16 = 2;
 const KEY_DOWN: u16 = 4;
@@ -213,8 +216,24 @@ impl Engine {
             }
             return Ok(());
         };
+        // The shortcut stroke again, a shortcut begun again; the command
+        // stroke, a backspace for the stroke, then its key [measured:
+        // case:graffitishifts, each just after the stroke]; after a name's
+        // letters, not measured.
+        if key == [super::graffiti::SHORTCUT, 0, 0] || key == [COMMAND_KEY, 0, 0] {
+            if !name.is_empty() {
+                return fault(format!("the key {:#x} in a shortcut's name: not measured", key[0]));
+            }
+            if key[0] == COMMAND_KEY {
+                self.enqueue_key([0x08, 0, 0]);
+            } else {
+                self.events.graffiti.shortcut = Some(name);
+            }
+            self.enqueue_key(key);
+            return Ok(());
+        }
         let byte = u8::try_from(key[0]).ok().filter(|_| key[1..] == [0, 0]);
-        let Some(byte) = byte.filter(|&b| u16::from(b) != super::graffiti::SHORTCUT) else {
+        let Some(byte) = byte else {
             return fault(format!("the key {:#x} in a shortcut: not measured", key[0]));
         };
         name.push(byte);
@@ -343,11 +362,12 @@ impl Engine {
             }
             return Ok(());
         }
-        // The command stroke: the command character, with the command
-        // key's modifier, and the upper shift let go of [measured:
+        // The command stroke: the command character, with no modifier,
+        // and the upper shift let go of [measured:
         // case:graffiticommand#command, #command2, its trace:
         // `EvtEnqueueKey` of 0x106, `GsiSetShiftState` of 0 after the new
-        // memo's shift]. Under caps lock, not measured.
+        // memo's shift; case:graffitishifts, its modifiers none]. Under caps
+        // lock, not measured.
         if character == super::graffiti::COMMAND {
             if caps_lock {
                 return fault("the command stroke under caps lock: not measured");
@@ -355,22 +375,28 @@ impl Engine {
             if shift {
                 self.set_upper_shift(false)?;
             }
-            self.graffiti_enqueue([0x0106, 0, COMMAND])?;
+            self.graffiti_enqueue([COMMAND_KEY, 0, 0])?;
             return Ok(());
         }
         // A stroke that makes nothing, and a virtual key, the next
         // field's, with the command key's modifier [measured:
         // case:graffitiswap1 to case:graffitiswap4]; under a shift, not
         // measured.
-        if character == super::graffiti::NOTHING || character >= 0x100 {
+        // A stroke making nothing lets the upper shift go, caps lock kept
+        // [measured: case:graffitishifts, an a after, and an A].
+        if character == super::graffiti::NOTHING {
+            if shift {
+                self.set_upper_shift(false)?;
+            }
+            return Ok(());
+        }
+        if character >= 0x100 {
             if caps_lock || shift {
                 return fault(format!(
                     "the Graffiti stroke making {character:#x} under a shift: not measured"
                 ));
             }
-            if character != super::graffiti::NOTHING {
-                self.graffiti_enqueue([character, 0, COMMAND])?;
-            }
+            self.graffiti_enqueue([character, 0, COMMAND])?;
             return Ok(());
         }
         let letter = (u16::from(b'a')..=u16::from(b'z')).contains(&character);

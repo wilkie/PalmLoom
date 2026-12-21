@@ -1381,7 +1381,10 @@ and its expansion typed, the date for ds (`graffitishortcut`,
 `graffitishortcut2`). The stamps but the date, and the shortcuts whose
 expansions are keys, .t's 0x115 handled by `SysHandleEvent`, are not
 measured. The next batch, 192 of 216 to their end, found the hard
-buttons' up and down under the keyboard, six lines each (`keyboardpage`).
+buttons' up and down under the keyboard, six lines each (`keyboardpage`). The one after, 192 too, found strokes after Graffiti's shifts: one
+making nothing lets the shift go, the numbers' half is as ever after the
+extended shift, and the command character the command stroke makes has
+no modifier (`graffitishifts`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 
