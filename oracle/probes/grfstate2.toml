@@ -1,0 +1,3 @@
+about = "Graffiti's state as GrfSetState after GrfSetState leaves it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

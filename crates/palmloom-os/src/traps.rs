@@ -472,6 +472,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA27B, "FtrGet", 10),
     kept_trap(0xA27C, "FtrSet", 10),
     kept_trap(0xA27D, "FtrGetByIndex", 16),
+    kept_trap(0xA280, "GrfGetState", 16),
     kept_trap(0xA281, "GrfSetState", 6),
     kept_trap(0xA287, "GrfGetMacro", 12),
     kept_trap(0xA28E, "GrfGetMacroName", 6),

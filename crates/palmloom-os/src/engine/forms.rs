@@ -3357,6 +3357,11 @@ impl Engine {
     /// focus, its form new]. Its going is not measured: its glyph's place
     /// erased.
     pub(super) fn set_upper_shift(&mut self, on: bool) -> Answer {
+        // As by `GrfSetState`: marked as set by itself [measured:
+        // case:grfstate].
+        if on {
+            self.graffiti_auto = true;
+        }
         self.graffiti[2] = on;
         let Some(at) = self.graffiti_state_at()? else {
             return Ok(());

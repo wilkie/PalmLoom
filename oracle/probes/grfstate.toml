@@ -1,0 +1,3 @@
+about = "Graffiti's state as GrfSetState leaves it, and the shift stroke after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

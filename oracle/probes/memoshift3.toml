@@ -1,0 +1,3 @@
+about = "Graffiti's shift in a new memo, as Memo Pad leaves it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

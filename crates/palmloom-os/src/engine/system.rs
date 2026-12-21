@@ -209,6 +209,11 @@ impl Engine {
     /// space, and a period then an m]. A key with a modifier, and a name
     /// that ends one and begins another, are not measured.
     fn graffiti_enqueue(&mut self, key: [u16; 3]) -> Answer {
+        // A key made clears the shift's mark of being set by itself
+        // [measured: case:memoautoshift, Memo Pad's new memo's i, then a
+        // line up the shift; case:memoshift, a period, then two lines up
+        // caps lock].
+        self.graffiti_auto = false;
         let Some(mut name) = self.events.graffiti.shortcut.take() else {
             self.enqueue_key(key);
             if key == [super::graffiti::SHORTCUT, 0, 0] {
@@ -374,6 +379,15 @@ impl Engine {
     /// every letter is [measured: case:capitals].
     fn graffiti_key(&mut self, character: u16) -> Answer {
         let [caps_lock, _, shift] = self.graffiti;
+        // The shift stroke where the shift was set by `GrfSetState`, or
+        // the mark of it is left: the mark gone, the shift and caps lock
+        // as they were [measured: case:grfstate, the upper shift kept;
+        // case:grfstate2, nothing and caps lock kept; case:memoshift3,
+        // Memo Pad's new memo, its first line up doing nothing].
+        if character == super::graffiti::SHIFT && self.graffiti_auto {
+            self.graffiti_auto = false;
+            return Ok(());
+        }
         if character == super::graffiti::SHIFT {
             if caps_lock {
                 self.graffiti[0] = false;
@@ -384,6 +398,7 @@ impl Engine {
                 self.show_graffiti_state(Some(UPPER_SHIFT), Some(CAPS_LOCK))?;
             } else {
                 self.set_upper_shift(true)?;
+                self.graffiti_auto = false;
             }
             return Ok(());
         }
@@ -398,7 +413,7 @@ impl Engine {
                 return fault("the command stroke under caps lock: not measured");
             }
             if shift {
-                self.set_upper_shift(false)?;
+                self.shift_used()?;
             }
             self.graffiti_enqueue([COMMAND_KEY, 0, 0])?;
             return Ok(());
@@ -411,7 +426,7 @@ impl Engine {
         // [measured: case:graffitishifts, an a after, and an A].
         if character == super::graffiti::NOTHING {
             if shift {
-                self.set_upper_shift(false)?;
+                self.shift_used()?;
             }
             return Ok(());
         }
@@ -429,25 +444,58 @@ impl Engine {
         if letter && (caps_lock || shift) {
             key = character - 0x20;
             if shift {
-                self.set_upper_shift(false)?;
+                self.shift_used()?;
             }
         } else if shift {
             // Not a letter: as it is, and the shift goes [measured:
             // case:memoshift2, a 7].
-            self.set_upper_shift(false)?;
+            self.shift_used()?;
         }
+
         self.graffiti_enqueue([key, 0, 0])
     }
 
     /// `void GrfSetState(Boolean capsLock, Boolean numLock, Boolean
-    /// upperShift)`: kept for Graffiti, which PalmLoom has none of yet.
-    /// Memo Pad sets the shift for a new memo; the reference's screen
-    /// shows nothing of it after keys [measured: case:memoedit#launch].
+    /// upperShift)`: caps lock and the shift as given, the upper shift
+    /// marked as set by itself, and the mark kept where it is not set
+    /// [measured: case:grfstate, case:grfstate2, as `GrfGetState` reads
+    /// them]. Memo Pad sets the shift for a new memo; the reference's
+    /// screen shows nothing of it after keys [measured:
+    /// case:memoedit#launch].
     pub(super) fn grf_set_state(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
         self.graffiti = state.map(|flag| flag != 0);
+        if self.graffiti[2] {
+            self.graffiti_auto = true;
+        }
         Ok(())
+    }
+
+    /// `Err GrfGetState(Boolean *capsLockP, Boolean *numLockP, UInt16
+    /// *tempShiftP, Boolean *autoShiftedP)`: caps lock, num lock, the
+    /// temporary shift, 3 the upper, and whether it was set by itself
+    /// [measured: case:grfstate, case:grfstate2]. The punctuation and the
+    /// extended shifts, not measured.
+    pub(super) fn grf_get_state(&mut self) -> Answer {
+        if self.events.graffiti.punctuation || self.events.graffiti.waiting != Waiting::Nothing {
+            return fault("GrfGetState under the punctuation or the extended shift: not measured");
+        }
+        let [caps, num, shift] = self.graffiti;
+        self.write(self.arg32(0)?, &[u8::from(caps)])?;
+        self.write(self.arg32(4)?, &[u8::from(num)])?;
+        self.write16(self.arg32(8)?, if shift { 3 } else { 0 })?;
+        self.write(self.arg32(12)?, &[u8::from(self.graffiti_auto)])?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// The upper shift used up by what Graffiti made, and its mark of
+    /// being set by itself gone with it [measured: case:grfstate, an I
+    /// under the shift `GrfSetState` set].
+    fn shift_used(&mut self) -> Answer {
+        self.graffiti_auto = false;
+        self.set_upper_shift(false)
     }
 }
 

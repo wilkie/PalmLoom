@@ -187,6 +187,9 @@ pub struct Engine {
     key_mask: u32,
     /// Graffiti's caps lock, num lock and upper shift.
     graffiti: [bool; 3],
+    /// Whether Graffiti's shift was set by `GrfSetState`, or a field,
+    /// and not by its own stroke since (`GrfGetState`'s `autoShifted`).
+    graffiti_auto: bool,
     /// For looking: each trap answered written to standard error, where
     /// `PALMLOOM_TRAPS` is set.
     trace: bool,
@@ -291,6 +294,7 @@ impl Engine {
             pen_buttons: None,
             key_mask: u32::MAX,
             graffiti: [false; 3],
+            graffiti_auto: false,
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
         engine.events.ticks = time::launch_ticks(prc.len());
@@ -882,6 +886,7 @@ impl Engine {
             0xA122 => self.evt_get_pen_btn_list(),
             0xA058 => self.dm_archive_record(),
             0xA19A => self.frm_copy_title(),
+            0xA280 => self.grf_get_state(),
             0xA281 => self.grf_set_state(),
             0xA023 => self.mem_local_id_to_global(),
             0xA052 => self.dm_attach_record(),

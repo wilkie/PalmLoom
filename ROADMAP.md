@@ -1390,7 +1390,11 @@ no modifier (`graffitishifts`). Near the field's ends the page keys move as far 
 shortcuts ts and dts stamp the time, and the date and the time
 (`graffitishortcut3`). Date Book's hard button closes a popup list, a dialog and the
 keyboard, and goes on to launch Date Book (`memocatbutton`,
-`findbutton`, `keyboardbutton`).
+`findbutton`, `keyboardbutton`). A shift set by `GrfSetState`, or a field, is marked as
+set by itself; the shift stroke then only takes the mark away, and any
+key Graffiti makes clears it (`grfstate`, `grfstate2`, `memoshift3`,
+`memoautoshift`). Keys not characters close a menu as letters do
+(`menukeys`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

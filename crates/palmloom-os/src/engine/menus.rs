@@ -593,10 +593,12 @@ impl Engine {
                 // [measured: case:menukey, Memo Pad's list's i making a new
                 // memo; its trace: `WinRestoreBits` in `MenuHandleEvent`];
                 // a backspace so [measured: case:menuback#erased, the memo's
-                // N erased]. Other keys so, not measured.
+                // N erased]; the linefeed and 0x1D so [measured:
+                // case:menukeys#linefeed, #right, Memo Pad's list as it
+                // was]. Other keys so, not measured.
                 if bar != 0 && !command && self.bar_attr(bar)? & VISIBLE != 0 {
-                    if !(0x20..0x100).contains(&chr) && chr != 0x08 {
-                        return fault("a key but a character with the menu open: not measured");
+                    if !(0x20..0x100).contains(&chr) && ![0x08, 0x0A, 0x1D].contains(&chr) {
+                        return fault(format!("the key {chr:#x}, not a character, with the menu open: not measured"));
                     }
                     self.close_menu(bar)?;
                     return Ok(false);
