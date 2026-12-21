@@ -111,7 +111,9 @@ impl Engine {
                 continue;
             }
             if let Some(key) = self.button_next() {
-                self.keyboard_page(form, field, (up, down), key)?;
+                if self.keyboard_page(form, field, (up, down), key)? {
+                    break;
+                }
                 continue;
             }
             let (x, y) = self.tap_later()?;
@@ -355,11 +357,17 @@ impl Engine {
     /// field showing four [measured: case:keyboardpage, up twice and down,
     /// from a field's fifteenth line]; where fewer are that way, as many
     /// as there are, and none, nothing [measured: case:keyboardpage2, down
-    /// at the end, up from the third line and at the top]. Any other key,
-    /// not measured.
-    fn keyboard_page(&mut self, form: u32, field: u32, arrows: (u16, u16), key: u16) -> Answer {
-        use super::super::events::{PAGE_DOWN, PAGE_UP};
+    /// at the end, up from the third line and at the top]. Date Book's,
+    /// the keyboard closed as by Done, the key going on to launch Date
+    /// Book [measured: case:keyboardbutton, Memo Pad stopped]: true. Any
+    /// other key, not measured.
+    fn keyboard_page(&mut self, form: u32, field: u32, arrows: (u16, u16), key: u16) -> Result<bool, super::super::Stop> {
+        use super::super::events::{HARD_KEYS, PAGE_DOWN, PAGE_UP};
         const LINES: usize = 6;
+        if key == HARD_KEYS {
+            self.enqueue_key([key, 0, 0x0008]);
+            return Ok(true);
+        }
         if key != PAGE_UP && key != PAGE_DOWN {
             return fault(format!("the keyboard given key {key:#x}: not measured"));
         }
@@ -367,11 +375,12 @@ impl Engine {
         let downward = key == PAGE_DOWN;
         let room = if downward { total.saturating_sub(top + visible) } else { top };
         if room == 0 {
-            return Ok(());
+            return Ok(false);
         }
         self.scroll_field(field, room.min(LINES) as u16, downward)?;
         let (top, visible, total) = self.field_lines(field)?;
-        self.update_scrollers(form, arrows, (top > 0, top + visible < total))
+        self.update_scrollers(form, arrows, (top > 0, top + visible < total))?;
+        Ok(false)
     }
 
     /// Its field's arrows: a line its way, the arrows set again [measured:

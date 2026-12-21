@@ -1388,7 +1388,9 @@ no modifier (`graffitishifts`). Near the field's ends the page keys move as far 
 (`keyboardpage2`). A popup list takes page up as it does down, to its top at most
 (`memocatpage2`); a dialog drops both page keys (`findpage`); and the
 shortcuts ts and dts stamp the time, and the date and the time
-(`graffitishortcut3`).
+(`graffitishortcut3`). Date Book's hard button closes a popup list, a dialog and the
+keyboard, and goes on to launch Date Book (`memocatbutton`,
+`findbutton`, `keyboardbutton`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

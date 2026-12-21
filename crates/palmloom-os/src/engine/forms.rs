@@ -1380,6 +1380,13 @@ impl Engine {
             let Some(key) = self.button_next() else {
                 break Some(self.tap_later()?);
             };
+            // Date Book's hard button closes it, nothing chosen, and
+            // goes on as a key, to launch Date Book [measured:
+            // case:memocatbutton, Memo Pad stopped].
+            if key == super::events::HARD_KEYS {
+                self.enqueue_key([key, 0, 0x0008]);
+                break None;
+            }
             // Up pages it back, to its top at most, and at its top does
             // nothing [measured: case:memocatpage2#up, #top].
             if key != PAGE_DOWN_KEY && key != PAGE_UP_KEY {
@@ -3017,8 +3024,15 @@ impl Engine {
                 continue;
             }
             // The hard buttons' up and down, the page keys, dropped
-            // [measured: case:findpage#up, #down]; another, not measured.
+            // [measured: case:findpage#up, #down]; Date Book's, the
+            // dialog ended as by its default button, the key going on to
+            // launch Date Book [measured: case:findbutton, Memo Pad
+            // stopped, nothing searched]; another, not measured.
             if let Some(key) = self.button_next() {
+                if key == super::events::HARD_KEYS {
+                    self.enqueue_key([key, 0, 0x0008]);
+                    return Ok(Waited::Button(self.read16(form + DEFAULT_BUTTON)?));
+                }
                 if key != PAGE_UP_KEY && key != PAGE_DOWN_KEY {
                     return fault(format!("a dialog given the key {key:#x}: not measured"));
                 }
