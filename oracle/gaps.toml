@@ -416,3 +416,76 @@ configuration = "iii-30-install"
 kind = "gap"
 agree = "2/3"
 reason = "Started, Galax takes the processor's level-4 interrupt vector for its own and reads the DragonBall's registers itself (its interrupt mask at 0xFFFFF304, and 0xFFFFF404), which PalmLoom does not model: it stops there. The machinery spec's DragonBall devices would answer them."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "MemPtrNew" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "MemPtrNew again" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "MemHandleNew" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "MemHandleLock" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "MemHandleNew again" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "MemHandleLock again" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "FrmInitForm" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "globals" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "stack" }
+kind = "gap"
+reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "code 1's handle" }
+kind = "gap"
+reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
+
+[[gap]]
+case = "heapplace"
+where = { function = "place", args = "code 1" }
+kind = "gap"
+reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
+
+[[gap]]
+case = "corpus/solitaire"
+configuration = "iii-30-install"
+kind = "gap"
+agree = "1/2"
+reason = "Solitaire, its jump table relocated, sets the active window with WinSetActiveWindow before it draws its first screen, which PalmLoom has not measured and so stops at."

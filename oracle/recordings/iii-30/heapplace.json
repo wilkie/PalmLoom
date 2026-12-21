@@ -1,0 +1,104 @@
+{
+  "case": "heapplace",
+  "caseHash": "sha256:b012caafb387c7fa2c762813db52badca914d1cb868727dd3de471daa76dcfee",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "heap 0",
+          "function": "place",
+          "result": "00001480"
+        },
+        {
+          "args": "heap 1",
+          "function": "place",
+          "result": "1001810E"
+        },
+        {
+          "args": "heap 2",
+          "function": "place",
+          "result": "10C08212"
+        },
+        {
+          "args": "MemPtrNew",
+          "function": "place",
+          "result": "0001514C 0"
+        },
+        {
+          "args": "MemPtrNew again",
+          "function": "place",
+          "result": "000137B0"
+        },
+        {
+          "args": "MemHandleNew",
+          "function": "place",
+          "result": "8000149C 0"
+        },
+        {
+          "args": "MemHandleLock",
+          "function": "place",
+          "result": "00001A12"
+        },
+        {
+          "args": "MemHandleNew again",
+          "function": "place",
+          "result": "800014A0"
+        },
+        {
+          "args": "MemHandleLock again",
+          "function": "place",
+          "result": "00001A2A"
+        },
+        {
+          "args": "FrmInitForm",
+          "function": "place",
+          "result": "00001A42 0"
+        },
+        {
+          "args": "globals",
+          "function": "place",
+          "result": "00013A88"
+        },
+        {
+          "args": "stack",
+          "function": "place",
+          "result": "00014A7A"
+        },
+        {
+          "args": "code 1's handle",
+          "function": "place",
+          "result": "900181EA 1"
+        },
+        {
+          "args": "code 1",
+          "function": "place",
+          "result": "1001A91A"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

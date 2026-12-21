@@ -212,3 +212,15 @@ sha256 = "74877effb0bf1701889af42754b8d75a535dd0cfdc59264760063bba2d8e20ed"
 source = "fetch"
 url = "https://archive.org/download/palm_pikoban/pikoban.prc"
 sha256 = "fde97f818d56cc1719afd54789e12aa39d5c55e84a441425d9fe678698a5fbc0"
+
+# Solitaire
+[media.game-solitair]
+source = "fetch"
+url = "https://archive.org/download/palm3_solitair/solitair.prc"
+sha256 = "2f2beb5b2d68ae290bce3ecdd21f64f824062991feeb855bd2c2a10299d7c6b7"
+
+# Decider
+[media.game-decider]
+source = "fetch"
+url = "https://archive.org/download/palm3_decider/decider.prc"
+sha256 = "ac9e044f92cda511c4f1a62ee58fe5503a839b4e17863c07591de1538d9ebe4d"

@@ -1276,6 +1276,25 @@ PenGetRawPen (`penraw`). Galax then takes an interrupt vector and reads
 the DragonBall's registers itself, and MineSweeper's top-right counter
 differs by a few pixels with every call alike: gaps.
 
+More games, and memory laid out as the device's: Decider keeps its form's
+pointer in sixteen bits, which works only because the device's dynamic
+heap is low. `heapplace` measures where things are: the dynamic heap at
+0x1480, after the trap table, to 0x18000; the storage heap at 0x1001810E,
+in the card's addresses, its RAM the rest of the two megabytes; the ROM's
+heap at 0x10C08212; handles with their top bit set; a program's forms
+among its chunks by handle, from the heap's bottom; its globals and stack
+fixed chunks from the top. PalmLoom now lays its heaps out so, `MemHeapPtr`
+answering, its own workings' chunks in the card's addresses past the
+storage heap it models; where each chunk falls is not the device's, as
+the device's heap holds the system's own chunks: a gap. Decider now draws
+as the device does (`corpus/decider`). A form's bitmap and gadget have
+bounds (`objbounds`), as Plumb asks; a program's resources count their
+locks (`reslocks`), as Solitaire's start-up asks before it relocates its
+jump table. The system relocates a program's `data` 0 as it unpacks it,
+by A5 and by code 1, as Solitaire's start-up leaves it to: its calls into
+its first code segment now land; it next sets the active window, not yet
+measured.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

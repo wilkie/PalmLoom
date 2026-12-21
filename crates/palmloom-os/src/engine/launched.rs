@@ -191,7 +191,9 @@ impl Engine {
         } else {
             let at = self.chunk(data.len() as u32)?;
             self.write(at, &data)?;
-            let handle = self.chunk(4)?;
+            // Its top bit set, as a handle's is [measured:
+            // case:heapplace#code 1's handle, the program's own].
+            let handle = self.chunk(4)? | super::memory::HANDLE_BIT;
             self.write32(handle, at)?;
             self.got.insert(handle, key);
             handle
@@ -255,6 +257,13 @@ impl Engine {
         self.resource_locks.insert(handle, locks);
     }
 
+    /// Whether a resource's handle is of the program's own resources.
+    pub(super) fn is_own_resource(&self, handle: u32) -> bool {
+        self.got.get(&handle).is_some_and(|&(kind, id, database)| {
+            database == 0 && self.resource(kind, id).is_some()
+        })
+    }
+
     /// The handle a resource got is held by, by where it is.
     pub(super) fn resource_handle_at(&self, at: u32) -> Option<u32> {
         self.got.keys().copied().find(|&handle| self.read32(handle).ok() == Some(at))
@@ -293,7 +302,7 @@ impl Engine {
         }
         let at = self.chunk(bytes.len() as u32)?;
         self.write(at, &bytes)?;
-        let handle = self.chunk(4)?;
+        let handle = self.chunk(4)? | super::memory::HANDLE_BIT;
         self.write32(handle, at)?;
         self.got.insert(handle, key);
         Ok(at)

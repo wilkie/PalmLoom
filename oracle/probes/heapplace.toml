@@ -1,0 +1,3 @@
+about = "Where the chunks, form, globals, stack and code a program is given are"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

@@ -1,0 +1,9 @@
+about = "Solitaire: its first screen, ten seconds after it is launched, its calls into its first code segment through the jump table its data 0 relocates"
+program = "game-solitair"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

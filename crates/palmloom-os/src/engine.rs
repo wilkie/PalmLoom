@@ -50,10 +50,16 @@ mod window;
 
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
+/// Where the card's RAM is in the 32 bits of an address, its storage heap's
+/// chunks and the ROM's addressed in it [measured: case:heapplace, heap 1,
+/// heap 2 and code 1]; the bus sees 24, so RAM's start as well.
+const CARD: u32 = 0x1000_0000;
 /// Where the engine's own chunks are handed out from -- the program's code,
-/// its stack, its globals: past the dynamic heap (`memory`). On the
-/// reference the code is in a storage heap and the rest in the dynamic one.
-const FIRST_CHUNK: u32 = 0x0003_0000;
+/// its stack, its globals: in the card's addresses, past as much of the
+/// storage heap as is modelled (`memory`). On the reference the code is
+/// in the storage heap [measured: case:heapplace#code 1] and the rest in
+/// the dynamic one.
+const FIRST_CHUNK: u32 = CARD | 0x000A_0000;
 /// The ROM's place in the 32 bits of an address; the bus sees 24.
 const ROM: u32 = 0x10C0_0000;
 /// The engine's words at `ENGINE_BASE`: where `TRAP #15` arrives, and where
@@ -178,7 +184,7 @@ pub struct Engine {
     /// Where the probe's own code begins, whatever program runs.
     probe_entry: u32,
     /// The ROM's size and its heap's, from a person's ROM.
-    rom_sizes: (u32, u32),
+    rom_sizes: (u32, u32, u32),
     prefs: prefs::Prefs,
     /// Where the character attributes are, once asked for.
     char_attributes: Option<u32>,
@@ -280,7 +286,7 @@ impl Engine {
             resources,
             launch: (0, 0, LAUNCH_FLAGS),
             rom_databases: Vec::new(),
-            rom_sizes: (0, 0),
+            rom_sizes: (0, 0, 0),
             semaphores: Vec::new(),
             alarms: alarms::Alarms::default(),
             own_entry: 0,
@@ -336,7 +342,7 @@ impl Engine {
             }
             _ => DEFAULT_STACK,
         };
-        let top = engine.chunk(stack)? + stack;
+        let top = engine.new_stack(stack)?;
         engine.stack_size = stack;
 
         // Palm OS runs programs in supervisor mode [measured: SR is $2000
@@ -566,7 +572,7 @@ impl Engine {
             let ticks = f64::from(self.events.ticks)
                 + f64::from(u32::try_from(self.cpu.cycles - self.cycles_counted).unwrap_or(u32::MAX))
                     / 164_700.0;
-            let first = self.machine.memory.read32(self.cpu.registers.sp()).unwrap_or(0);
+            let first = self.read32(self.cpu.registers.sp()).unwrap_or(0);
             eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.3}");
         }
         self.charge(selector)?;
@@ -583,6 +589,7 @@ impl Engine {
             0xA004 => self.mem_card_info(),
             0xA008 => self.mem_num_ram_heaps(),
             0xA009 => self.mem_heap_id_of(),
+            0xA00A => self.mem_heap_ptr(),
             0xA00B => self.mem_heap_free_bytes(),
             0xA00E => self.mem_heap_compact(),
             0xA066 => self.dm_search_resource(),
@@ -1102,7 +1109,7 @@ impl Engine {
         let at = self.next;
         let after = at.checked_add(size.next_multiple_of(2));
         match after {
-            Some(after) if after as usize <= RAM => {
+            Some(after) if (after & ADDRESS_MASK) as usize <= RAM => {
                 self.next = after;
                 Ok(at)
             }
@@ -1158,7 +1165,12 @@ impl Engine {
         };
         let above = u32::from_be_bytes([sizes[0], sizes[1], sizes[2], sizes[3]]);
         let below = u32::from_be_bytes([sizes[4], sizes[5], sizes[6], sizes[7]]);
-        let globals = self.chunk(below + above)?;
+        // A chunk of the dynamic heap by pointer, from the top [measured:
+        // case:heapplace#globals; case:dynheap, its chunk eight bytes more
+        // than they].
+        let Some(globals) = self.new_chunk(memory::DYNAMIC, below + above, None) else {
+            return fault(format!("globals of {} bytes: no room in the dynamic heap", below + above));
+        };
         let a5 = globals + below;
         if let Some(data) = self.resource(*b"data", 0).map(<[u8]>::to_vec) {
             self.unpack_data(&data, a5)?;
@@ -1182,8 +1194,54 @@ impl Engine {
     }
 
     /// `data` 0: a long (where `code` 1's relocations begin), then three
-    /// runs of packed bytes, each for an offset from A5.
+    /// runs of packed bytes, each for an offset from A5; then its
+    /// relocations, as `relocate` makes them.
     fn unpack_data(&mut self, data: &[u8], a5: u32) -> Answer {
+        let at = self.unpack_runs(data, a5)?;
+        let at = self.relocate(data, at, a5, a5)?;
+        self.relocate(data, at, a5, self.own_entry).map(|_| ())
+    }
+
+    /// A table of `data` 0's relocations, at an offset: a long, how many;
+    /// then for each the long at an offset from A5 that has a base added,
+    /// the offset as the previous one's and a difference of seven bits or
+    /// fourteen, or a new one of thirty, each in units of two, as the
+    /// prc-tools start-up code reads them. The first table's base is A5,
+    /// the second's `code` 1's [documented: Solitaire's start-up code,
+    /// which relocates only where the launch says the system has not; the
+    /// system does, case:corpus/solitaire]. Where the next table is.
+    fn relocate(&mut self, data: &[u8], mut at: usize, a5: u32, base: u32) -> Result<usize, Stop> {
+        let mut next = || {
+            let byte = data.get(at).copied();
+            at += 1;
+            byte.ok_or_else(|| Stop::Fault("data 0 ends inside its relocations".into()))
+        };
+        let Some(count) = (0..4).try_fold(0u32, |count, _| next().map(|byte| count << 8 | u32::from(byte))).ok() else {
+            // None: data 0 ends after its runs, as some do.
+            return Ok(data.len());
+        };
+        let mut offset = 0i32;
+        for _ in 0..count {
+            let byte = next()?;
+            if byte & 0x80 != 0 {
+                offset += i32::from((byte << 1) as i8);
+            } else if byte & 0x40 != 0 {
+                let word = u16::from_be_bytes([byte, next()?]);
+                offset += i32::from(((word << 2) as i16) >> 1);
+            } else {
+                let long = u32::from_be_bytes([byte, next()?, next()?, next()?]);
+                offset = ((long << 2) as i32) >> 1;
+            }
+            let to = a5.wrapping_add_signed(offset);
+            let value = self.read32(to)?;
+            self.write32(to, value.wrapping_add(base))?;
+        }
+        Ok(at)
+    }
+
+    /// `data` 0's three runs of packed bytes, each for an offset from A5,
+    /// unpacked: where they end.
+    fn unpack_runs(&mut self, data: &[u8], a5: u32) -> Result<usize, Stop> {
         let mut at = 4;
         let next = |at: &mut usize| {
             let byte = data.get(*at).copied();
@@ -1242,7 +1300,7 @@ impl Engine {
                 }
             }
         }
-        Ok(())
+        Ok(at)
     }
 
     /// `Err SysAppExit(SysAppInfoPtr appInfoP, MemPtr prevGlobalsP, MemPtr

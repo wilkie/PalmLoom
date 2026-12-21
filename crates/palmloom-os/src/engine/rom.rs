@@ -67,13 +67,14 @@ const HEAP_LIST: usize = STORAGE + 0x30;
 
 /// The ROM's size as `MemCardInfo` answers it, four bytes fewer than the
 /// card header's `checksumBytes`, and its heap's, as its header says
-/// [measured: case:dbdirectory, both ROMs].
-pub fn sizes_in(rom: &[u8]) -> Option<(u32, u32)> {
+/// [measured: case:dbdirectory, both ROMs]; and where its heap is, as its
+/// heap list says [measured: case:heapplace#heap 2].
+pub fn sizes_in(rom: &[u8]) -> Option<(u32, u32, u32)> {
     let base = long(rom, BIG_ROM_OFFSET)? as usize;
     let list = long(rom, HEAP_LIST)? as usize;
-    let heap = long(rom, list.checked_sub(base)? + 2)? as usize;
-    let heap_size = long(rom, heap.checked_sub(base)? + 2)?;
-    Some((long(rom, CHECKSUM_BYTES)?.checked_sub(4)?, heap_size))
+    let heap = long(rom, list.checked_sub(base)? + 2)?;
+    let heap_size = long(rom, (heap as usize).checked_sub(base)? + 2)?;
+    Some((long(rom, CHECKSUM_BYTES)?.checked_sub(4)?, heap_size, heap))
 }
 
 /// A chunk's bytes, by its local ID: its size from its header, less the

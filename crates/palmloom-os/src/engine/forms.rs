@@ -200,9 +200,6 @@ pub(super) struct Forms {
     /// The forms there are, the latest first, and each one's size.
     open: Vec<(u32, u32)>,
     pub(super) active: u32,
-    /// Chunks forms were in, to be had again: a form deleted and another
-    /// made is where the first was [measured: case:forms#again].
-    free: Vec<(u32, u32)>,
     pub(super) waiting: Vec<Waiting>,
     /// A scroll bar's car the pen has taken: the bar, how far down the car
     /// the pen took it, and the value to go back to off the bar.
@@ -291,19 +288,14 @@ impl Engine {
             return fault(format!("tFRM {id}: none"));
         };
         let size = resource.len() as u32;
-        // The free chunk lowest in memory that it fits.
-        let fits = self
-            .forms
-            .free
-            .iter()
-            .enumerate()
-            .filter(|(_, (_, room))| *room >= size)
-            .min_by_key(|(_, (at, _))| *at)
-            .map(|(index, _)| index);
-        let form = match fits {
-            Some(index) => self.forms.free.remove(index).0,
-            None => self.chunk(size)?,
+        // A chunk of the dynamic heap by handle, locked: from the bottom,
+        // where the program's own are [measured: case:heapplace#FrmInitForm];
+        // a form deleted and another made is where the first was
+        // [measured: case:forms#again].
+        let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
+            return fault(format!("tFRM {id}: no room in the dynamic heap"));
         };
+        let form = self.lock_handle(handle)?;
         self.write(form, &resource)?;
         // The list of objects follows the form's fields, whatever its
         // pointer says: nil from pilrc, and in the ROM's forms an address
@@ -386,8 +378,8 @@ impl Engine {
             self.set_active_window(0);
         }
         if let Some(index) = self.forms.open.iter().position(|&(at, _)| at == form) {
-            let kept = self.forms.open.remove(index);
-            self.forms.free.push(kept);
+            self.forms.open.remove(index);
+            self.free_form_chunk(form)?;
         }
         Ok(())
     }

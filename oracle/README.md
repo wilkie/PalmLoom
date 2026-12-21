@@ -553,6 +553,7 @@ In the order that builds an engine:
 | `menuinit` | MenuInit on a form without a menu, the menu handed to MenuHandleEvent, opened, an item chosen, disposed |
 | `ctlshow` | CtlShowControl and CtlHideControl before and after the form is drawn, and CtlSetUsable on a form drawn and not |
 | `handlernil` | FrmSetEventHandler given a nil form, as Patience gives it; on the retail ROM only |
+| `heapplace` | Where things a program is given are: each heap's start, chunks by pointer and by handle, a handle's top bit, a form, the globals, the stack, its code 1 and its handle |
 | `dynheap` | MemHeapFreeBytes of the dynamic heap first thing, MemNumHeaps, MemHeapDynamic and MemHeapCompact of each heap |
 | `dynheap2` | As dynheap, with 8000 bytes more of globals |
 | `dmsearch` | DmSearchResource by handle and by type and ID, of the program's own resource, the system's and none; MemHandleSize of their handles |

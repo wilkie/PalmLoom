@@ -13,14 +13,17 @@ use std::collections::BTreeMap;
 
 use super::{Answer, Engine, Stop, fault};
 
-/// Where the dynamic heap is, and its size as `MemHeapSize` answers
-/// [measured: case:memory#heap/heap 0's size]. Where the reference's is has
-/// not been measured.
-const HEAP: u32 = 0x0001_0000;
+/// Where the dynamic heap is, as `MemHeapPtr` answers [measured:
+/// case:heapplace#heap 0, after the trap table], and its size as
+/// `MemHeapSize` answers [measured: case:memory#heap/heap 0's size]: it
+/// ends at 0x18000.
+const HEAP: u32 = 0x0000_1480;
 const HEAP_SIZE: u32 = 93_056;
-/// The storage heap the Data Manager's records are in: heap 1. Where it
-/// is and its size are not measured.
-const STORAGE: u32 = 0x0010_0000;
+/// The storage heap the Data Manager's records are in: heap 1, where
+/// `MemHeapPtr` says, in the card's addresses, its RAM just after the
+/// dynamic heap's [measured: case:heapplace#heap 1]. As much of it as is
+/// modelled: the reference's is the rest of the RAM.
+const STORAGE: u32 = super::CARD | 0x0001_810E;
 const STORAGE_SIZE: u32 = 0x0008_0000;
 /// The reference's storage heap's size, as `MemHeapSize` answers
 /// [measured: case:dbdirectory].
@@ -32,9 +35,18 @@ const UNHELD: u32 = 1_120 + HOLE;
 /// A free run in the reference's storage heap apart from its last, as a
 /// probe starts: free, but not the largest [measured: case:ramheaps].
 const HOLE: u32 = 366;
-/// The handles' pointers, at a heap's start: four bytes each
+/// The handles' pointers, after a heap's header: four bytes each
 /// [measured: case:memory#handle apart, the handles].
 const HANDLES: u32 = 256;
+/// The dynamic heap's header before its handles' pointers, as Palm OS
+/// documents it: its flags, size, first free chunk, and the pointers'
+/// count and next table. Not measured. The storage heap's is not
+/// modelled: its free bytes are the reference's without one.
+const HEAP_HEADER: u32 = 16;
+/// What a handle is besides its pointer's address: its top bit
+/// [measured: case:heapplace#MemHandleNew, case:heapplace#code 1's
+/// handle]. The bus sees 24 bits, so the handle reads as its pointer.
+pub(super) const HANDLE_BIT: u32 = 0x8000_0000;
 /// What is before each chunk.
 const HEADER: u32 = 8;
 
@@ -63,19 +75,22 @@ impl Chunk {
 pub(super) struct Heap {
     id: u16,
     base: u32,
+    /// The bytes before its handles' pointers.
+    header: u32,
     size: u32,
     chunks: BTreeMap<u32, Chunk>,
 }
 
 /// The dynamic heap and the storage heap, by their IDs.
 pub(super) fn heaps() -> [Heap; 2] {
-    let heap = |id, base, size| Heap {
+    let heap = |id, base, header, size| Heap {
         id,
         base,
+        header,
         size,
         chunks: BTreeMap::new(),
     };
-    [heap(0, HEAP, HEAP_SIZE), heap(1, STORAGE, STORAGE_SIZE)]
+    [heap(0, HEAP, HEAP_HEADER, HEAP_SIZE), heap(1, STORAGE, 0, STORAGE_SIZE)]
 }
 
 /// The heap a program's own chunks are in, and the Data Manager's.
@@ -83,8 +98,13 @@ pub(super) const DYNAMIC: usize = 0;
 pub(super) const STORAGE_HEAP: usize = 1;
 
 impl Heap {
+    /// Where its handles' pointers begin.
+    fn handles(&self) -> u32 {
+        self.base + self.header
+    }
+
     fn first(&self) -> u32 {
-        self.base + HANDLES * 4
+        self.handles() + HANDLES * 4
     }
 
     fn after(&self) -> u32 {
@@ -95,8 +115,11 @@ impl Heap {
         (self.base..self.after()).contains(&address)
     }
 
-    fn is_handle(&self, address: u32) -> bool {
-        (self.base..self.first()).contains(&address) && address.is_multiple_of(4)
+    fn is_handle(&self, handle: u32) -> bool {
+        let pointer = handle & !HANDLE_BIT;
+        handle & HANDLE_BIT != 0
+            && (self.handles()..self.first()).contains(&pointer)
+            && (pointer - self.handles()).is_multiple_of(4)
     }
 
     /// The free runs of the heap, lowest first: where each begins and ends.
@@ -199,7 +222,7 @@ impl Engine {
         let Some(bytes) = self
             .machine
             .memory
-            .bytes(at, chunk.size as usize)
+            .bytes(at & palmloom_machine::ADDRESS_MASK, chunk.size as usize)
             .map(<[u8]>::to_vec)
         else {
             return fault("a chunk that is not in RAM");
@@ -328,9 +351,19 @@ impl Engine {
     }
 
     /// `UInt16 MemPtrHeapID(MemPtr p)` and `MemHandleHeapID`: the dynamic
-    /// heap is heap 0 [measured: case:memory#ptr/heap id]. That the
-    /// storage heap is 1 is not measured.
+    /// heap is heap 0 [measured: case:memory#ptr/heap id], and its
+    /// forms' [measured: case:heapplace#FrmInitForm]; the program's own
+    /// resource's handle is the storage heap's, 1 [measured:
+    /// case:heapplace#code 1's handle]. Another's, not measured.
     pub(super) fn mem_heap_id(&mut self, of_handle: bool) -> Answer {
+        let asked = self.arg32(0)?;
+        if of_handle && self.resource_pointer(asked).is_some() {
+            if !self.is_own_resource(asked) {
+                return fault("the heap ID of a resource not the program's own: not measured");
+            }
+            self.cpu.registers.d[0] = 1;
+            return Ok(());
+        }
         let id = self
             .heap_asked(self.arg32(0)?, of_handle, "the heap ID")?
             .id;
@@ -357,7 +390,7 @@ impl Engine {
     /// A chunk by handle in a heap: the handle, or none where there is no
     /// room.
     pub(super) fn new_handle(&mut self, heap: usize, size: u32) -> Result<Option<u32>, Stop> {
-        let base = self.heaps[heap].base;
+        let base = self.heaps[heap].handles() | HANDLE_BIT;
         let mut free = (0..HANDLES).map(|index| base + index * 4);
         let Some(handle) = free.find(|handle| self.read32(*handle) == Ok(0)) else {
             return fault("more handles than there are pointers for");
@@ -367,6 +400,24 @@ impl Engine {
             self.write32(handle, at)?;
         }
         Ok(at.map(|_| handle))
+    }
+
+    /// Frees a form's chunk, by where it is, and its handle.
+    pub(super) fn free_form_chunk(&mut self, at: u32) -> Answer {
+        let Some(handle) = self.chunk_at(at, "a form deleted")?.handle else {
+            return fault(format!("a form at {at:08x} with no handle"));
+        };
+        self.free_handle(handle)
+    }
+
+    /// A program's stack, by its size: a chunk of the dynamic heap by
+    /// pointer, from the top, as the reference's stack is in the dynamic
+    /// heap [measured: case:heapplace#stack]. Where it ends.
+    pub(super) fn new_stack(&mut self, size: u32) -> Result<u32, Stop> {
+        let Some(bottom) = self.new_chunk(DYNAMIC, size, None) else {
+            return fault(format!("a stack of {size} bytes: no room in the dynamic heap"));
+        };
+        Ok(bottom + size)
     }
 
     /// Frees a chunk by its handle, answering nothing.
@@ -642,6 +693,17 @@ impl Engine {
             return fault(format!("MemHeapCompact of heap {heap}: not measured"));
         }
         self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `MemPtr MemHeapPtr(UInt16 heapID)`: where each heap begins, the
+    /// ROM's as its card's heap list has it [measured: case:heapplace].
+    pub(super) fn mem_heap_ptr(&mut self) -> Answer {
+        self.cpu.registers.a[0] = match self.arg16(0)? {
+            heap @ 0..=1 => self.heaps[usize::from(heap)].base,
+            2 => super::CARD | self.rom_sizes.2,
+            heap => return fault(format!("MemHeapPtr of heap {heap}: no such heap")),
+        };
         Ok(())
     }
 

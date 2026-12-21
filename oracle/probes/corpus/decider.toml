@@ -1,0 +1,9 @@
+about = "Decider: its first screen, ten seconds after it is launched, its form's pointer kept in sixteen bits"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"
