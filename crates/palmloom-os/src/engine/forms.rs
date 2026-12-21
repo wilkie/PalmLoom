@@ -91,6 +91,8 @@ const LIST_DRAW_FUNCTION: u32 = 28;
 const PAGE_DOWN_KEY: u16 = 0x000C;
 /// The scroll button's upper half, as a key.
 const PAGE_UP_KEY: u16 = 0x000B;
+/// The silkscreen's Find, as a key.
+const FIND_KEY: u16 = 0x010A;
 const BUTTON: u8 = 0;
 const PUSH_BUTTON: u8 = 1;
 const CHECKBOX: u8 = 2;
@@ -3065,8 +3067,9 @@ impl Engine {
                         self.show_command()?;
                         continue;
                     }
-                    // A hard button's key, queued: as the button is taken.
-                    if modifiers & 0x0008 != 0 && [PAGE_UP_KEY, PAGE_DOWN_KEY, super::events::HARD_KEYS].contains(&key) {
+                    // A hard button's key, queued: as the button is taken;
+                    // and the silkscreen's Find.
+                    if modifiers & 0x0008 != 0 && [PAGE_UP_KEY, PAGE_DOWN_KEY, FIND_KEY, super::events::HARD_KEYS].contains(&key) {
                         if let Some(waited) = self.dialog_button(form, key)? {
                             return Ok(waited);
                         }
@@ -3131,9 +3134,14 @@ impl Engine {
     /// A hard button in a dialog: the page keys dropped [measured:
     /// case:findpage#up, #down]; Date Book's, the dialog ended as by its
     /// default button, the key going on to launch Date Book [measured:
-    /// case:findbutton, Memo Pad stopped, nothing searched]; another, not
-    /// measured.
+    /// case:findbutton, Memo Pad stopped, nothing searched]; the
+    /// silkscreen's Find's key, nothing, the dialog left as it is
+    /// [measured: case:datepurgefind#find, the Date Book's Purge];
+    /// another, not measured.
     fn dialog_button(&mut self, form: u32, key: u16) -> Result<Option<Waited>, Stop> {
+        if key == FIND_KEY {
+            return Ok(None);
+        }
         if key == super::events::HARD_KEYS {
             self.enqueue_key([key, 0, 0x0008]);
             return Ok(Some(Waited::Button(self.read16(form + DEFAULT_BUTTON)?)));

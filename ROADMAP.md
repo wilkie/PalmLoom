@@ -1397,7 +1397,8 @@ key Graffiti makes clears it (`grfstate`, `grfstate2`, `memoshift3`,
 (`menukeys`). A keyboard button's key in a shortcut goes as ever, the
 shortcut going on (`graffitishortcut4`, `graffitishortcut5`); SelectDay
 by month chooses a month by its push button (`datemonthgoto`); and
-WinClipRectangle of one outside the clip is measured (`clipoutside`).
+WinClipRectangle of one outside the clip is measured (`clipoutside`). Find
+tapped over a dialog does nothing (`datepurgefind`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 
