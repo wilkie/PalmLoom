@@ -589,19 +589,22 @@ impl Engine {
             POPUP_TRIGGER => {
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                 // A triangle pointing down, of rows 8, 6, 4 and 2 wide, not
-                // a glyph [measured: case:forms#goto]; it and the label as
-                // low as the text is centered: one in Memo Pad's trigger,
-                // a row taller than the text and one [measured:
-                // case:memopad#launch].
-                let y = centered.1;
+                // a glyph [measured: case:forms#goto]; the label as low as
+                // the text is centered: one in Memo Pad's trigger, a row
+                // taller than the text and one [measured:
+                // case:memopad#launch]. The triangle centered in the
+                // bounds, of any font, rounded up: (height - 3) / 2 below
+                // their top, of heights 9 to 22 [measured:
+                // case:popuparrow#drawn].
+                let arrow = top + (height - 3).div_euclid(2);
                 for row in 0..4 {
                     self.rectangle_in_draw(
-                        [left + 3 + row, y + 4 + row, 8 - 2 * row, 1],
+                        [left + 3 + row, arrow + row, 8 - 2 * row, 1],
                         0,
                         Mode::Draw,
                     )?;
                 }
-                self.draw_text(font, &text, (left + 15, y), Ink::Paint)
+                self.draw_text(font, &text, (left + 15, centered.1), Ink::Paint)
             }
             SELECTOR_TRIGGER => {
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;

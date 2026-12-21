@@ -32,6 +32,7 @@ them (`mame -listxml`; `oracle/media/roms.json` holds the working ones'):
 | Driver | Device | Processor, as MAME has it | Palm OS ROMs | MAME's status |
 | --- | --- | --- | --- | --- |
 | `pilot1k`, `pilot5k` | Pilot 1000, 5000 | MC68328 | 1.0 to 3.3 | good |
+| `popuparrow` | Where a popup trigger draws its arrow: in each text font, in bounds of the font's height, shorter and taller |
 | `palmpers`, `palmpro` | PalmPilot | MC68328 | 1.0 to 3.3 | good |
 | `palmiii` | Palm III | MC68328 | 1.0, 2.0, 3.0, 3.3 | good; save states |
 | `palmiiic` | Palm IIIc | MC68EZ328 | 3.5 (a beta, and Chinese), 4.0 | good; save states |

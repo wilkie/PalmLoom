@@ -1,0 +1,3 @@
+about = "Where a popup trigger draws its arrow, by font and height"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

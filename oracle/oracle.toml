@@ -224,3 +224,129 @@ sha256 = "2f2beb5b2d68ae290bce3ecdd21f64f824062991feeb855bd2c2a10299d7c6b7"
 source = "fetch"
 url = "https://archive.org/download/palm3_decider/decider.prc"
 sha256 = "ac9e044f92cda511c4f1a62ee58fe5503a839b4e17863c07591de1538d9ebe4d"
+
+# Checkers
+[media.game-checkers]
+source = "fetch"
+url = "https://archive.org/download/palm3_checkers/checkers.prc"
+sha256 = "b353b1e786df259ab6f5f89b84234fcb2cc308975914e7f44727be0658e48300"
+
+# Dots
+[media.game-dots]
+source = "fetch"
+url = "https://archive.org/download/palm3_dots/dots.prc"
+sha256 = "5a6e91ec6434b795f965018a73b3f004b9ab9cf18b77439bc20a5b4488cf45b4"
+
+# Plumb
+[media.game-plumb]
+source = "fetch"
+url = "https://archive.org/download/palm3_plumb/plumb.prc"
+sha256 = "ed91c2047a01360f502365564e9c94f56de69ce5bc287e90f9013a934d21fb61"
+
+# PipeLine
+[media.game-pipe]
+source = "fetch"
+url = "https://archive.org/download/palm3_pipe/pipe.prc"
+sha256 = "938a106a70f93103324700393c9ad3de876f0b81d96b4947e82a9b973bd69e55"
+
+# Fours
+[media.game-fours]
+source = "fetch"
+url = "https://archive.org/download/palm3_fours/fours.prc"
+sha256 = "3e772adf48c74c8e5607a7db05d38f61c58bf0f58d49ba39cf7627421c3e020d"
+
+# BlockParty
+[media.game-blockpar]
+source = "fetch"
+url = "https://archive.org/download/palm3_blockpar/blockpar.prc"
+sha256 = "404a9a15fc18f474d9e22effa9d04625dc975be495e3e8802b77a6b313ec69b2"
+
+# Mind Master
+[media.game-mindmast]
+source = "fetch"
+url = "https://archive.org/download/palm3_mindmast/mindmast.prc"
+sha256 = "de83a7c8945371c591f3f7d9ee391b50df0c6683076fd1c02957999ae17ea0e0"
+
+# Sokoban
+[media.game-soko09b]
+source = "fetch"
+url = "https://archive.org/download/palm3_soko09b/soko09b.prc"
+sha256 = "85b0414296dd7aa27735b9cc310b4f2e31fe88129e8ed4a70ab585ccd4675176"
+
+# OXO
+[media.game-oxo]
+source = "fetch"
+url = "https://archive.org/download/palm3_oxo/oxo.prc"
+sha256 = "d50db0ffa01b3796e832a219552922a18a58367ca1d3edc44d7bc1a0ed724ac0"
+
+# FlipIt
+[media.game-flipit]
+source = "fetch"
+url = "https://archive.org/download/palm3_flipit/flipit.prc"
+sha256 = "0ca30a2321fefac25f795539aaebc6769bba1770306b023b075d5b1bc98a9b47"
+
+# PalmGolf
+[media.game-palmgolf]
+source = "fetch"
+url = "https://archive.org/download/palm3_palmgolf/palmgolf.prc"
+sha256 = "1b16efb0b61cfc1f4cd1e60834bcfce410ea75d718cfcd9f0dc64a96b0f053fb"
+
+# Dotty
+[media.game-dotty]
+source = "fetch"
+url = "https://archive.org/download/palm3_dotty/dotty.prc"
+sha256 = "a1af82a6b746f00794598da5469efb1aa723e9d1298a76335d9201bed459a037"
+
+# Lotto
+[media.game-lotto]
+source = "fetch"
+url = "https://archive.org/download/palm3_lotto/lotto.prc"
+sha256 = "7c8ea2836aba770a8b546d4f1d32e43485e87394eceaa60e0856dc0360986385"
+
+# RollEm
+[media.game-rollem]
+source = "fetch"
+url = "https://archive.org/download/palm3_rollem/rollem.prc"
+sha256 = "0e87b73b55236775d223392387593763f3afafb24c0a2666f652314edbfa2220"
+
+# DopeWars
+[media.game-dopewars246]
+source = "fetch"
+url = "https://archive.org/download/palm3_DopeWars2.4.6/DopeWars2.4.6.prc"
+sha256 = "e10933662602fd6c54cc903cae04986533eeb2054a6d9403d4b2950c92775013"
+
+# MathCars
+[media.game-mathcars]
+source = "fetch"
+url = "https://archive.org/download/palm3_mathcars/mathcars.prc"
+sha256 = "aed5f777ef7439aa9b7a0ed54cad738f0eeca97c7789559cdb7fd41a5b9a5270"
+
+# Plonk
+[media.game-plonk]
+source = "fetch"
+url = "https://archive.org/download/palm3_plonk/plonk.prc"
+sha256 = "4afa2639164ad4042b8f8db70bf1915994ce1177882beb7bfb3abdad30c641ea"
+
+# Go To Jail!
+[media.game-jail12]
+source = "fetch"
+url = "https://archive.org/download/palm3_jail_12/jail_12.prc"
+sha256 = "558c79082eafd147a949a27f990eb91262caee5510a7ea29cbbf29156e6c2e54"
+
+# 5x5
+[media.game-5x5]
+source = "fetch"
+url = "https://archive.org/download/palm3_5x5/5x5.prc"
+sha256 = "8b00693112b36ab691ef2cd9e0a64ea8958792b1b425e5106e2af57e245ccb28"
+
+# DotDash
+[media.game-dotdash]
+source = "fetch"
+url = "https://archive.org/download/palm3_dotdash/dotdash.prc"
+sha256 = "7da6e2a8609eb24a3cb2da32d9e6dfa992c45739071e69566d7399950f52e119"
+
+# Blackout
+[media.game-blackout]
+source = "fetch"
+url = "https://archive.org/download/palm3_blackout/blackout.prc"
+sha256 = "27a8b85a8f13b90c3aee758a0303154f3830c83d446af1f490fd63e3daac2e8f"

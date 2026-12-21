@@ -1298,6 +1298,15 @@ window active and the one drawn in; the window already active, an enter
 alone (`winactive`). Solitaire then draws as the device does
 (`corpus/solitaire`).
 
+Twenty-one more games from the same collection, their first screens
+recorded: twenty were the device's at once. RollEm's differed in its
+popup triggers alone, of the large font, their arrows two rows high: a
+trigger's arrow is centered in its bounds, (height - 3) / 2 below their
+top, whatever its font, as `popuparrow` measures of the four text fonts
+in heights 9 to 22; the label's centering was right. Cannon, not among
+them, calls the Palm OS 1.0 floating point calls, `FplInit` and the
+rest, not yet kept.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as
