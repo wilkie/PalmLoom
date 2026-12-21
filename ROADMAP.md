@@ -1385,7 +1385,10 @@ buttons' up and down under the keyboard, six lines each (`keyboardpage`). The on
 making nothing lets the shift go, the numbers' half is as ever after the
 extended shift, and the command character the command stroke makes has
 no modifier (`graffitishifts`). Near the field's ends the page keys move as far as there is
-(`keyboardpage2`).
+(`keyboardpage2`). A popup list takes page up as it does down, to its top at most
+(`memocatpage2`); a dialog drops both page keys (`findpage`); and the
+shortcuts ts and dts stamp the time, and the date and the time
+(`graffitishortcut3`).
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

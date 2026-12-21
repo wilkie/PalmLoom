@@ -1,0 +1,139 @@
+{
+  "case": "findpage",
+  "caseHash": "sha256:a170f91e1d5ff808ac630bdbb4ee0ab3154e92e41b9c4408e460f5e9400729da",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "MemoDB",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "tap 146 206 after 2000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "type ab after 2500",
+          "function": "key",
+          "result": "0"
+        },
+        {
+          "args": "typed",
+          "function": "picture",
+          "result": "3450"
+        },
+        {
+          "args": "press up after 3500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "up",
+          "function": "picture",
+          "result": "4750"
+        },
+        {
+          "args": "press down after 5500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "down",
+          "function": "picture",
+          "result": "6750"
+        },
+        {
+          "args": "tap 68 146 after 7000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "cancel",
+          "function": "picture",
+          "result": "8000"
+        },
+        {
+          "args": "tap 68 146 after 8500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "cancel2",
+          "function": "picture",
+          "result": "9500"
+        },
+        {
+          "args": "tap 14 175 after 10000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "5F742BD9 4511 0 0 159 159"
+        },
+        {
+          "args": "up",
+          "function": "drawn",
+          "result": "5F742BD9 4511 0 0 159 159"
+        },
+        {
+          "args": "down",
+          "function": "drawn",
+          "result": "5F742BD9 4511 0 0 159 159"
+        },
+        {
+          "args": "cancel",
+          "function": "drawn",
+          "result": "D1CC1A99 1484 0 0 159 159"
+        },
+        {
+          "args": "cancel2",
+          "function": "drawn",
+          "result": "D1CC1A99 1484 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "MemoDB",
+          "function": "records",
+          "result": "2"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

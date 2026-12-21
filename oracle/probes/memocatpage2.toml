@@ -1,0 +1,3 @@
+about = "Memo Pad's category popup past a page, given the page keys"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

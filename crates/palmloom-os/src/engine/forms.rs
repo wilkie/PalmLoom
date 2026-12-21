@@ -89,6 +89,8 @@ const LIST_DRAW_FUNCTION: u32 = 28;
 
 /// The scroll button's lower half, as a key.
 const PAGE_DOWN_KEY: u16 = 0x000C;
+/// The scroll button's upper half, as a key.
+const PAGE_UP_KEY: u16 = 0x000B;
 const BUTTON: u8 = 0;
 const PUSH_BUTTON: u8 = 1;
 const CHECKBOX: u8 = 2;
@@ -1378,13 +1380,20 @@ impl Engine {
             let Some(key) = self.button_next() else {
                 break Some(self.tap_later()?);
             };
-            if key != PAGE_DOWN_KEY {
+            // Up pages it back, to its top at most, and at its top does
+            // nothing [measured: case:memocatpage2#up, #top].
+            if key != PAGE_DOWN_KEY && key != PAGE_UP_KEY {
                 return fault(format!("a popup list given key {key:#x}: not measured"));
             }
             let end = items.saturating_sub(visible);
-            let to = |page: u16| (first + page).min(end);
+            let to = |page: u16| {
+                if key == PAGE_UP_KEY { first.saturating_sub(page) } else { (first + page).min(end) }
+            };
             if to(visible) != to(visible - 1) {
                 return fault("a popup list paged where a page is not told apart: not measured");
+            }
+            if to(visible) == first {
+                continue;
             }
             first = to(visible);
             self.write16(list + 20, first)?;
@@ -3007,6 +3016,14 @@ impl Engine {
                 }
                 continue;
             }
+            // The hard buttons' up and down, the page keys, dropped
+            // [measured: case:findpage#up, #down]; another, not measured.
+            if let Some(key) = self.button_next() {
+                if key != PAGE_UP_KEY && key != PAGE_DOWN_KEY {
+                    return fault(format!("a dialog given the key {key:#x}: not measured"));
+                }
+                continue;
+            }
             // Graffiti written, into the field with the focus, as
             // `SysHandleEvent` takes it [measured: case:memocatwrite#named,
             // Ni written, its N a capital].
@@ -3044,7 +3061,7 @@ impl Engine {
                         continue;
                     }
                     if modifiers != 0 {
-                        return fault("a command written in a dialog: not measured");
+                        return fault(format!("a command, {key:#x}, written in a dialog: not measured"));
                     }
                     if self.status_shown() {
                         if !(0x20..0x100).contains(&key) && key != 0x08 {

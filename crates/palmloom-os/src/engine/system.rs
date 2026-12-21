@@ -260,21 +260,46 @@ impl Engine {
         Ok(())
     }
 
+    /// The date, the time, or both a space apart, now, in the formats the
+    /// preferences choose.
+    fn date_time_stamp(&self, date: bool, time: bool) -> Result<String, super::Stop> {
+        let seconds = self.seconds_now();
+        let prefs = self.system_preferences();
+        let mut parts = Vec::new();
+        if date {
+            let (year, month, day) = super::time::date_of(i64::from(seconds / 86_400));
+            let text = super::time::date_text(month as u8, day as u8, year as u16, prefs[3]);
+            let Some(text) = text else {
+                return fault(format!("the date stamp in format {}: not measured", prefs[3]));
+            };
+            parts.push(text);
+        }
+        if time {
+            let (hours, minutes) = ((seconds / 3600 % 24) as u8, (seconds / 60 % 60) as u8);
+            let Some(text) = super::time::time_text(hours, minutes, prefs[6]) else {
+                return fault(format!("the time stamp in format {}: not measured", prefs[6]));
+            };
+            parts.push(text);
+        }
+        Ok(parts.join(" "))
+    }
+
     /// A shortcut's expansion, typed: @DS, the date in the short
     /// format the preferences choose [measured: case:graffitishortcut, ds's
-    /// 1/1/98]; any other but one beginning with @, a stamp of the time,
-    /// or with 1, a key in hexadecimal, its characters [measured:
-    /// case:graffitishortcut, lu, br and me]. The other stamps and the keys, the
-    /// .1 to .7, .x, .t, .i and .s, are not measured.
+    /// 1/1/98]; @TS, the time in theirs, and @DTS, the date, a space and the
+    /// time [measured: case:graffitishortcut3, 2:02 am]; any other but one
+    /// beginning with @ or with 1, a key in hexadecimal, its characters
+    /// [measured: case:graffitishortcut, lu, br and me]. The keys, the .1 to
+    /// .7, .x, .t, .i and .s, are not measured.
     fn expand_shortcut(&mut self, expansion: &[u8]) -> Answer {
-        if expansion == b"@DS" {
-            let days = i64::from(self.seconds_now() / 86_400);
-            let (year, month, day) = super::time::date_of(days);
-            let format = self.system_preferences()[3];
-            let text = super::time::date_text(month as u8, day as u8, year as u16, format);
-            let Some(text) = text else {
-                return fault(format!("the date stamp in format {format}: not measured"));
-            };
+        let stamp = match expansion {
+            b"@DS" => Some((true, false)),
+            b"@TS" => Some((false, true)),
+            b"@DTS" => Some((true, true)),
+            _ => None,
+        };
+        if let Some((date, time)) = stamp {
+            let text = self.date_time_stamp(date, time)?;
             for byte in text.bytes() {
                 self.enqueue_key([u16::from(byte), 0, 0]);
             }
