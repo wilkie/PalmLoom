@@ -303,7 +303,12 @@ impl Engine {
 
     /// `Err MemPtrUnlock(MemPtr p)`.
     pub(super) fn mem_ptr_unlock(&mut self) -> Answer {
-        // A resource's chunk: its locks are not counted yet.
+        // A resource's chunk: its locks counted [measured: case:reslocks].
+        if let Some(handle) = self.resource_handle_at(self.arg32(0)?) {
+            self.lock_resource(handle, false);
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
         if self.is_resource_data(self.arg32(0)?) {
             self.cpu.registers.d[0] = 0;
             return Ok(());
@@ -410,8 +415,13 @@ impl Engine {
         Ok(self.handle(handle, "MemHandleSize")?.1.size)
     }
 
-    /// `UInt16 MemHandleLockCount(MemHandle h)`.
+    /// `UInt16 MemHandleLockCount(MemHandle h)`: a resource's too, as
+    /// `Engine::resource_locks` counts them [measured: case:reslocks].
     pub(super) fn mem_handle_lock_count(&mut self) -> Answer {
+        if self.resource_pointer(self.arg32(0)?).is_some() {
+            self.cpu.registers.d[0] = self.resource_locks(self.arg32(0)?);
+            return Ok(());
+        }
         self.cpu.registers.d[0] = self.handle(self.arg32(0)?, "MemHandleLockCount")?.1.locks;
         Ok(())
     }
@@ -420,9 +430,10 @@ impl Engine {
     /// is not measured: the documentation says 14, and more is refused
     /// here.
     pub(super) fn mem_handle_lock(&mut self) -> Answer {
-        // A resource's handle: its chunk is not the dynamic heap's, and
-        // its locks are not counted yet.
+        // A resource's handle: its chunk is not the dynamic heap's; its
+        // locks counted [measured: case:reslocks].
         if let Some(at) = self.resource_pointer(self.arg32(0)?) {
+            self.lock_resource(self.arg32(0)?, true);
             self.cpu.registers.a[0] = at;
             return Ok(());
         }
@@ -445,6 +456,7 @@ impl Engine {
     /// `Err MemHandleUnlock(MemHandle h)`.
     pub(super) fn mem_handle_unlock(&mut self) -> Answer {
         if self.resource_pointer(self.arg32(0)?).is_some() {
+            self.lock_resource(self.arg32(0)?, false);
             self.cpu.registers.d[0] = 0;
             return Ok(());
         }

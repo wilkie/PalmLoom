@@ -235,6 +235,31 @@ impl Engine {
             .flatten()
     }
 
+    /// A resource's locks, by its handle: as locked and unlocked; one
+    /// never locked, none but the running program's code 1, which is
+    /// locked once [measured: case:reslocks].
+    pub(super) fn resource_locks(&self, handle: u32) -> u32 {
+        if let Some(&locks) = self.resource_locks.get(&handle) {
+            return locks;
+        }
+        u32::from(self.got.get(&handle) == Some(&(*b"code", 1, 0)))
+    }
+
+    /// A resource locked once more, or unlocked once, by its handle
+    /// [measured: case:reslocks]. One unlocked with no lock counted, as
+    /// those PalmLoom's own workings lock are, is kept at nought: not
+    /// measured.
+    pub(super) fn lock_resource(&mut self, handle: u32, lock: bool) {
+        let locks = self.resource_locks(handle);
+        let locks = if lock { locks + 1 } else { locks.saturating_sub(1) };
+        self.resource_locks.insert(handle, locks);
+    }
+
+    /// The handle a resource got is held by, by where it is.
+    pub(super) fn resource_handle_at(&self, at: u32) -> Option<u32> {
+        self.got.keys().copied().find(|&handle| self.read32(handle).ok() == Some(at))
+    }
+
     /// Whether an address is where a resource got is.
     /// The probe's database's header, a chunk of its own made the first
     /// time it is asked for: its name, its attributes open, its version,

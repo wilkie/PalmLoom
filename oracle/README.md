@@ -420,6 +420,7 @@ In the order that builds an engine:
 | `copystring` | `SysCopyStringResource` of a string of the probe's own |
 | `appprefsdb` | `PrefSetAppPreferences` as the preferences' databases keep it, and `PrefGetAppPreferences` |
 | `resedit` | `DmNewResource` and `DmRemoveResource` in a database of resources the probe makes |
+| `reslocks` | The lock counts of a program's own resources: its code 1 locked once as it runs, the others none, each lock and unlock counted |
 | `prefshortcuts` | The ShortCuts panel launched; di chosen; Edit, its dialog; Cancel; Applications |
 | `prefclock` | The General panel: Set Time, the hour's arrow up, OK; Set Date, the 15th; Applications |
 | `prefset` | Auto-off read, set to 3, read, set back; the system preferences' 18 bytes each time; `SysSetAutoOffTime` of 180, then 120; the week's first day set to Monday and back; the four formats set as the Formats panel sets them, and back; the three volumes set and back; the default volumes set and read; each volume set to 0 and back, the levels after; the hard buttons' applications, choices 20 to 26, set to 'sync' and back |

@@ -1399,7 +1399,9 @@ shortcut going on (`graffitishortcut4`, `graffitishortcut5`); SelectDay
 by month chooses a month by its push button (`datemonthgoto`); and
 WinClipRectangle of one outside the clip is measured (`clipoutside`). Find
 tapped over a dialog does nothing (`datepurgefind`). A form
-bitmap's bounds are its picture's size (`objbounds`).
+bitmap's bounds are its picture's size (`objbounds`). A program's
+resources have their locks counted, its code 1 locked once (`reslocks`), as
+Solitaire asks.
 Still found and not measured: `TblRemoveRow`, once, in Mail; and
 dialogs waiting for a tap no step gives.
 

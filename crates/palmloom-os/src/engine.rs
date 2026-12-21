@@ -139,6 +139,9 @@ pub struct Engine {
     /// with the ROM's database it is of, or nought for the program's or
     /// the system's.
     got: std::collections::BTreeMap<u32, ([u8; 4], u16, u32)>,
+    /// The locks of resources got and since locked or unlocked, by
+    /// handle; one never locked has those `Engine::resource_locks` gives.
+    resource_locks: std::collections::BTreeMap<u32, u32>,
     /// The command, parameter block and flags the running program was
     /// launched with, as `SysAppStartup` gives them.
     launch: (u16, u32, u16),
@@ -254,6 +257,7 @@ impl Engine {
             header: database.header.clone(),
             own: Box::new((database.header.clone(), resources.clone())),
             got: std::collections::BTreeMap::new(),
+            resource_locks: std::collections::BTreeMap::new(),
             running: None,
             display: 0,
             screen: 0,
