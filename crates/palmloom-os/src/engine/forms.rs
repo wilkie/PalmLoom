@@ -3023,18 +3023,9 @@ impl Engine {
                 }
                 continue;
             }
-            // The hard buttons' up and down, the page keys, dropped
-            // [measured: case:findpage#up, #down]; Date Book's, the
-            // dialog ended as by its default button, the key going on to
-            // launch Date Book [measured: case:findbutton, Memo Pad
-            // stopped, nothing searched]; another, not measured.
             if let Some(key) = self.button_next() {
-                if key == super::events::HARD_KEYS {
-                    self.enqueue_key([key, 0, 0x0008]);
-                    return Ok(Waited::Button(self.read16(form + DEFAULT_BUTTON)?));
-                }
-                if key != PAGE_UP_KEY && key != PAGE_DOWN_KEY {
-                    return fault(format!("a dialog given the key {key:#x}: not measured"));
+                if let Some(waited) = self.dialog_button(form, key)? {
+                    return Ok(waited);
                 }
                 continue;
             }
@@ -3072,6 +3063,13 @@ impl Engine {
                     // case:findcommand2#back].
                     if key == 0x0106 && modifiers == 0 {
                         self.show_command()?;
+                        continue;
+                    }
+                    // A hard button's key, queued: as the button is taken.
+                    if modifiers & 0x0008 != 0 && [PAGE_UP_KEY, PAGE_DOWN_KEY, super::events::HARD_KEYS].contains(&key) {
+                        if let Some(waited) = self.dialog_button(form, key)? {
+                            return Ok(waited);
+                        }
                         continue;
                     }
                     if modifiers != 0 {
@@ -3128,6 +3126,22 @@ impl Engine {
         };
         self.set_last_point((point.0 as i16, point.1 as i16));
         Ok(Waited::Button(chosen))
+    }
+
+    /// A hard button in a dialog: the page keys dropped [measured:
+    /// case:findpage#up, #down]; Date Book's, the dialog ended as by its
+    /// default button, the key going on to launch Date Book [measured:
+    /// case:findbutton, Memo Pad stopped, nothing searched]; another, not
+    /// measured.
+    fn dialog_button(&mut self, form: u32, key: u16) -> Result<Option<Waited>, Stop> {
+        if key == super::events::HARD_KEYS {
+            self.enqueue_key([key, 0, 0x0008]);
+            return Ok(Some(Waited::Button(self.read16(form + DEFAULT_BUTTON)?)));
+        }
+        if key != PAGE_UP_KEY && key != PAGE_DOWN_KEY {
+            return fault(format!("a dialog given the key {key:#x}: not measured"));
+        }
+        Ok(None)
     }
 
     /// The button of a dialog under a point in its window, by its id; a
