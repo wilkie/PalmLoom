@@ -504,6 +504,7 @@ In the order that builds an engine:
 | `graffiti` | Graffiti strokes drawn by the host, and the keys the system makes of them |
 | `alphabet` | A Graffiti stroke for each letter, and the keys the reference makes of them |
 | `numbers` | A Graffiti stroke for each digit, and the keys the reference makes of them |
+| `objbounds` | FrmGetObjectBounds and FrmSetObjectBounds of a form's bitmap and its gadget: a bitmap's size is its picture's, and setting its bounds moves it only |
 | `capitals` | Graffiti's shift and caps lock, and the keys the reference makes of letters under them |
 | `punctuation` | Graffiti's punctuation shift, and the keys the reference makes of taps and strokes after it |
 | `punctuation2` | Graffiti's punctuation: more strokes after the punctuation shift, and what each makes |

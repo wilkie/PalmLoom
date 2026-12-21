@@ -1,0 +1,3 @@
+about = "FrmGetObjectBounds and FrmSetObjectBounds of a bitmap and a gadget"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

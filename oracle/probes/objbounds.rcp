@@ -1,0 +1,10 @@
+// The form the objbounds probe reads: a bitmap, the ROM's alert icon
+// 10004, and a gadget.
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Bounds"
+    FORMBITMAP AT (20 30) BITMAP 10004
+    GADGET ID 1011 AT (120 90 20 24)
+END

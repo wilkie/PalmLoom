@@ -2437,7 +2437,8 @@ impl Engine {
 
     /// `void FrmSetObjectBounds(FormType *formP, UInt16 objIndex, const
     /// RectangleType *bounds)`: a field's, a control's, a list's, a
-    /// title's or a scroll bar's rectangle set, nothing drawn [measured:
+    /// title's, a scroll bar's or a gadget's rectangle set, a bitmap's
+    /// place, nothing drawn [measured: case:objbounds;
     /// case:datelookup, the Address Book's lookup sizing its title;
     /// case:launcherdelete, the Launcher's Delete its scroll bar].
     /// Another's, not measured.
@@ -2449,6 +2450,13 @@ impl Engine {
         match kind {
             FIELD | CONTROL | LIST => self.write_rectangle(at + 2, [l, t, w, h]),
             TITLE | SCROLL_BAR => self.write_rectangle(at, [l, t, w, h]),
+            // A gadget's rectangle; a bitmap's place only, its size its
+            // picture's [measured: case:objbounds].
+            GADGET => self.write_rectangle(at + 4, [l, t, w, h]),
+            BITMAP => {
+                self.write16(at + 2, l as u16)?;
+                self.write16(at + 4, t as u16)
+            }
             kind => fault(format!("FrmSetObjectBounds of an object of type {kind}: not measured")),
         }
     }
@@ -2507,6 +2515,17 @@ impl Engine {
                 [x, y, width, height]
             }
             POPUP => [0, 0, 0, 0],
+            // A bitmap's: where it is, and its picture's size [measured:
+            // case:objbounds, the ROM's alert icon, 16 by 16].
+            BITMAP => {
+                let (x, y) = point(self, 2)?;
+                let id = self.read16(at + 6)?;
+                let Some(bitmap) = self.any_resource(*b"Tbmp", id) else {
+                    return fault(format!("the bounds of a bitmap of no Tbmp {id}: not measured"));
+                };
+                let size = |at: usize| bitmap.get(at..at + 2).map_or(0, |b| i32::from(i16::from_be_bytes([b[0], b[1]])));
+                [x, y, size(0), size(2)]
+            }
             GRAFFITI_STATE => {
                 let (x, y) = point(self, 0)?;
                 [x, y, 19, 10]
