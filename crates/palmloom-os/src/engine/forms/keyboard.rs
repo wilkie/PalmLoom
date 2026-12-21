@@ -353,8 +353,10 @@ impl Engine {
 
     /// The hard buttons' up and down, the page keys: six lines each, the
     /// field showing four [measured: case:keyboardpage, up twice and down,
-    /// from a field's fifteenth line]; where fewer than six are that way,
-    /// and any other key, not measured.
+    /// from a field's fifteenth line]; where fewer are that way, as many
+    /// as there are, and none, nothing [measured: case:keyboardpage2, down
+    /// at the end, up from the third line and at the top]. Any other key,
+    /// not measured.
     fn keyboard_page(&mut self, form: u32, field: u32, arrows: (u16, u16), key: u16) -> Answer {
         use super::super::events::{PAGE_DOWN, PAGE_UP};
         const LINES: usize = 6;
@@ -363,10 +365,11 @@ impl Engine {
         }
         let (top, visible, total) = self.field_lines(field)?;
         let downward = key == PAGE_DOWN;
-        if (downward && top + visible + LINES > total) || (!downward && top < LINES) {
-            return fault("a page key under the keyboard with fewer than six lines that way: not measured");
+        let room = if downward { total.saturating_sub(top + visible) } else { top };
+        if room == 0 {
+            return Ok(());
         }
-        self.scroll_field(field, LINES as u16, downward)?;
+        self.scroll_field(field, room.min(LINES) as u16, downward)?;
         let (top, visible, total) = self.field_lines(field)?;
         self.update_scrollers(form, arrows, (top > 0, top + visible < total))
     }
