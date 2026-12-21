@@ -1292,8 +1292,11 @@ bounds (`objbounds`), as Plumb asks; a program's resources count their
 locks (`reslocks`), as Solitaire's start-up asks before it relocates its
 jump table. The system relocates a program's `data` 0 as it unpacks it,
 by A5 and by code 1, as Solitaire's start-up leaves it to: its calls into
-its first code segment now land; it next sets the active window, not yet
-measured.
+its first code segment now land. `WinSetActiveWindow` changes nothing
+until the next events, a window exit and enter, the enter making the
+window active and the one drawn in; the window already active, an enter
+alone (`winactive`). Solitaire then draws as the device does
+(`corpus/solitaire`).
 
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow

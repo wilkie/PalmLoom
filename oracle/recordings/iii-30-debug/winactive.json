@@ -1,0 +1,119 @@
+{
+  "case": "winactive",
+  "caseHash": "sha256:d3c1088f99a274368cce23a183c01a54d2fddbf82d35e1a82695ab4df7b4764e",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "event",
+          "result": "5 form nil"
+        },
+        {
+          "args": "drawn",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "windows",
+          "result": "form form"
+        },
+        {
+          "args": "offscreen set",
+          "function": "windows",
+          "result": "form form"
+        },
+        {
+          "args": "offscreen set",
+          "function": "event",
+          "result": "6 offscreen form"
+        },
+        {
+          "args": "offscreen set",
+          "function": "event",
+          "result": "5 offscreen form"
+        },
+        {
+          "args": "offscreen set",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "offscreen set",
+          "function": "windows",
+          "result": "offscreen offscreen"
+        },
+        {
+          "args": "form set",
+          "function": "windows",
+          "result": "offscreen offscreen"
+        },
+        {
+          "args": "form set",
+          "function": "event",
+          "result": "6 form offscreen"
+        },
+        {
+          "args": "form set",
+          "function": "event",
+          "result": "5 form offscreen"
+        },
+        {
+          "args": "form set",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "form set",
+          "function": "windows",
+          "result": "form form"
+        },
+        {
+          "args": "form set again",
+          "function": "windows",
+          "result": "form form"
+        },
+        {
+          "args": "form set again",
+          "function": "event",
+          "result": "5 form nil"
+        },
+        {
+          "args": "form set again",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "form set again",
+          "function": "windows",
+          "result": "form form"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

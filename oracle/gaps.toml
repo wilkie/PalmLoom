@@ -482,10 +482,3 @@ case = "heapplace"
 where = { function = "place", args = "code 1" }
 kind = "gap"
 reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
-
-[[gap]]
-case = "corpus/solitaire"
-configuration = "iii-30-install"
-kind = "gap"
-agree = "1/2"
-reason = "Solitaire, its jump table relocated, sets the active window with WinSetActiveWindow before it draws its first screen, which PalmLoom has not measured and so stops at."

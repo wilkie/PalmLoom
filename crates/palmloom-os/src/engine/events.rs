@@ -91,6 +91,9 @@ pub(super) struct Events {
     /// of changing it: the type, the window entered and the one exited.
     pub(super) active: u32,
     exited: u32,
+    /// The window `WinSetActiveWindow` was given, made active and drawn
+    /// in when its enter event is got.
+    activating: Option<u32>,
     /// Each with the point it says, where that is not the last one's.
     changes: VecDeque<Change>,
     /// The pen on the glass, where a probe has asked for it: where, and
@@ -236,6 +239,7 @@ impl Default for Events {
             last: (0, 0),
             active: 0,
             exited: 0,
+            activating: None,
             changes: VecDeque::new(),
             touch: None,
             presses: Vec::new(),
@@ -307,6 +311,25 @@ impl Engine {
             return;
         }
         self.change_window(was, window, None);
+    }
+
+    /// `void WinSetActiveWindow(WinHandle winHandle)`: nothing changed
+    /// yet; the next `EvtGetEvent` gives a `winExitEvent` and a
+    /// `winEnterEvent`, each with the window and the one before, and the
+    /// enter makes the window the active one and the one drawn in. The
+    /// window already active, an enter alone, from nil [measured:
+    /// case:winactive, an off-screen window and a form's].
+    pub(super) fn win_set_active_window(&mut self) -> Answer {
+        let window = self.window_handle(self.arg32(0)?)?;
+        let was = self.events.active;
+        if window == was {
+            self.events.changes.push_back((WIN_ENTER, window, 0, None));
+        } else {
+            self.change_window(was, window, None);
+            self.events.active = was;
+        }
+        self.events.activating = Some(window);
+        Ok(())
     }
 
     /// The window events of a change, made whether or not the window is
@@ -685,6 +708,26 @@ impl Engine {
         (x, y)
     }
 
+    /// A window event of a change, given: the window `WinSetActiveWindow`
+    /// was given made active and drawn in as its enter is.
+    fn give_change(&mut self, at: u32, (kind, entered, exited, point): Change) -> Answer {
+        if kind == WIN_ENTER && self.events.activating == Some(entered) {
+            self.events.activating = None;
+            self.events.active = entered;
+            self.draw = entered;
+        }
+        let (left, top) = self.draw_origin()?;
+        let (x, y) = self.events.last;
+        self.write_pen_event(at, kind, point.unwrap_or((x - left, y - top)))?;
+        // Whether the pen is down now [measured: case:menus#Cut], or the
+        // last pen event said so, its lifting's still to come, a dialog
+        // having followed it up [measured: case:formhelp#dialog].
+        let down = self.pen_down_now() || self.events.said_down;
+        self.write(at + 2, &[u8::from(down)])?;
+        self.write32(at + 8, entered)?;
+        self.write32(at + 12, exited)
+    }
+
     /// `void EvtGetEvent(EventType *event, Int32 timeout)`: a window event
     /// first, if the active window has changed; else the queue's first,
     /// whole but for its point, made the active window's; else a key, as
@@ -698,17 +741,8 @@ impl Engine {
     pub(super) fn evt_get_event(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let timeout = self.arg32(4)? as i32;
-        if let Some((kind, entered, exited, point)) = self.events.changes.pop_front() {
-            let (left, top) = self.draw_origin()?;
-            let (x, y) = self.events.last;
-            self.write_pen_event(at, kind, point.unwrap_or((x - left, y - top)))?;
-            // Whether the pen is down now [measured: case:menus#Cut], or
-            // the last pen event said so, its lifting's still to come, a
-            // dialog having followed it up [measured: case:formhelp#dialog].
-            let down = self.pen_down_now() || self.events.said_down;
-            self.write(at + 2, &[u8::from(down)])?;
-            self.write32(at + 8, entered)?;
-            return self.write32(at + 12, exited);
+        if let Some(change) = self.events.changes.pop_front() {
+            return self.give_change(at, change);
         }
         let (left, top) = self.active_origin()?;
         if let Some(mut event) = self.events.queue.pop_front() {

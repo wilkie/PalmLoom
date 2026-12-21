@@ -1018,6 +1018,7 @@ impl Engine {
             0xA1F6 => self.win_create_window(),
             0xA1F7 => self.win_create_offscreen_window(),
             0xA1F8 => self.win_delete_window(),
+            0xA1FC => self.win_set_active_window(),
             0xA1FD => self.win_set_draw_window(),
             0xA204 => self.win_get_window_frame_rect(),
             0xA205 => self.win_draw_window_frame(),

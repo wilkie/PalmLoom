@@ -397,6 +397,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA1F6, "WinCreateWindow", 14),
     kept_trap(0xA1F7, "WinCreateOffscreenWindow", 10),
     kept_trap(0xA1F8, "WinDeleteWindow", 6),
+    kept_trap(0xA1FC, "WinSetActiveWindow", 4),
     kept_trap(0xA1FD, "WinSetDrawWindow", 4),
     kept_trap(0xA1FE, "WinGetDrawWindow", 0),
     kept_trap(0xA1FF, "WinGetActiveWindow", 0),

@@ -419,6 +419,11 @@ impl Engine {
         self.set_clip(at, window.clip)
     }
 
+    /// A window's handle, checked to be one.
+    pub(super) fn window_handle(&self, handle: u32) -> Result<u32, Stop> {
+        Ok(self.window(handle)?.handle)
+    }
+
     fn window(&self, handle: u32) -> Result<Window, Stop> {
         let handle = if handle == 0 { self.draw } else { handle };
         self.windows
