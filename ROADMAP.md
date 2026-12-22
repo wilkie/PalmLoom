@@ -1355,6 +1355,13 @@ costs 2,273 clocks (`trapcost19`). The Mad Balloon and Dali Clock still
 differ, their own instructions spending a little less in PalmLoom than on
 the device, frame after frame (`oracle/gaps.toml`).
 
+PocketChess calls `EvtResetAutoOffTimer`, which answers nought
+(`autooffreset`). Puzzle takes `DmNewHandle`'s handle from D0, where the
+device leaves it as well as in A0 (`newhandle`), and enables its form's
+window: `winenable` reads `windowFlags` as `WinEnableWindow` and
+`WinDisableWindow` set and clear its bit 0x0800, and as making a form
+active sets it. Both first screens are the device's.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

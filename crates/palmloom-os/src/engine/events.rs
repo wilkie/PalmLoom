@@ -1347,6 +1347,14 @@ impl Engine {
         Ok(())
     }
 
+    /// `Err EvtResetAutoOffTimer(void)`: nought, on both ROMs [measured:
+    /// case:autooffreset]. PalmLoom does not turn the device off for want
+    /// of use, so there is nothing to put off.
+    pub(super) fn evt_reset_auto_off_timer(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
     /// `Boolean EvtKeyQueueEmpty(void)`.
     pub(super) fn evt_key_queue_empty(&mut self) -> Answer {
         self.cpu.registers.d[0] = u32::from(self.events.keys.is_empty());

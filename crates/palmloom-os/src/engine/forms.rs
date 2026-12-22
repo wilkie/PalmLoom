@@ -726,14 +726,21 @@ impl Engine {
         if form != self.forms.active {
             self.dispose_menu()?;
         }
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         Ok(())
     }
 
-    pub(super) fn set_active_form(&mut self, form: u32) {
+    pub(super) fn set_active_form(&mut self, form: u32) -> Answer {
         self.forms.active = form;
         self.draw = form;
         self.set_active_window(form);
+        // Its window enabled, as `WinEnableWindow` enables it [measured:
+        // case:winenable#a modal form, drawn; Patience's trace:
+        // FrmSetActiveForm, WinSetActiveWindow, WinEnableWindow].
+        if form != 0 {
+            self.enable_window(form, true)?;
+        }
+        Ok(())
     }
 
     /// `FormType *FrmGetActiveForm(void)`.
@@ -815,7 +822,7 @@ impl Engine {
         if to == 0 {
             return fault(format!("FrmReturnToForm({id}): no such form"));
         }
-        self.set_active_form(to);
+        self.set_active_form(to)?;
         // Its field with the focus given it again, and Graffiti's shift set
         // for it [measured: case:expensewho#attended, Expense's Details
         // after its Attendees, the shift's arrow; its trace:
@@ -860,7 +867,7 @@ impl Engine {
         bytes[8..10].copy_from_slice(&self.read16(form + FORM_ID)?.to_be_bytes());
         self.write(event, &bytes)?;
         self.cpu.registers.set_sp(event);
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         self.forms
             .waiting
             .push(Waiting::Closing { resume, sp, form });
@@ -1588,7 +1595,7 @@ impl Engine {
             return fault("an Edit Categories form with no list");
         };
         self.dispose_menu()?;
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         self.draw_form(form)?;
         let names = self.category_names(reference)?;
         let sorted = Self::sorted_editable(&names, uneditable);
@@ -1673,7 +1680,7 @@ impl Engine {
         self.delete_form(form)?;
         self.free(title_at, "MemPtrFree")?;
         if before != 0 {
-            self.set_active_form(before);
+            self.set_active_form(before)?;
         }
         Ok(())
     }
@@ -1831,7 +1838,7 @@ impl Engine {
         };
         self.delete_form(form)?;
         if before != 0 {
-            self.set_active_form(before);
+            self.set_active_form(before)?;
         }
         Ok(name)
     }
@@ -1869,7 +1876,7 @@ impl Engine {
         let text = self.field_text(field)?;
         self.delete_form(form)?;
         if before != 0 {
-            self.set_active_form(before);
+            self.set_active_form(before)?;
         }
         // OK with nothing typed: closed, nothing searched [measured:
         // case:findcommand#ok].
@@ -2972,7 +2979,7 @@ impl Engine {
         // The menu let go of, to be loaded again for the form after
         // [measured: case:memofont#launch, its trace].
         self.leave_for_dialog()?;
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         let waiting = self.forms.waiting.len();
         self.draw_form(form)?;
         if self.forms.waiting.len() != waiting {
@@ -2996,7 +3003,7 @@ impl Engine {
         // its trace: FrmEraseForm, WinRestoreBits, FrmSetActiveForm].
         self.erase_form(form)?;
         if was != 0 {
-            self.set_active_form(was);
+            self.set_active_form(was)?;
         }
         self.cpu.registers.d[0] = u32::from(chosen);
         Ok(())
@@ -3496,7 +3503,7 @@ impl Engine {
     fn save_next_form(&mut self, resume: u32, sp: u32, mut forms: Vec<u32>, was: u32) -> Answer {
         if forms.is_empty() {
             if was != 0 && self.forms.open.iter().any(|&(at, _)| at == was) {
-                self.set_active_form(was);
+                self.set_active_form(was)?;
             }
             self.cpu.registers.pc = resume;
             self.cpu.registers.set_sp(sp);
@@ -3513,7 +3520,7 @@ impl Engine {
         bytes[8..10].copy_from_slice(&self.read16(form + FORM_ID)?.to_be_bytes());
         self.write(event, &bytes)?;
         self.cpu.registers.set_sp(event);
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         self.forms.waiting.push(Waiting::Saving {
             resume,
             sp,

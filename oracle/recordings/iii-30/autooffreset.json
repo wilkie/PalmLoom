@@ -1,0 +1,49 @@
+{
+  "case": "autooffreset",
+  "caseHash": "sha256:98560430feb0b3a590d89c2a3672cc072544649ec8b3090a257b1616b494435c",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "first",
+          "function": "EvtResetAutoOffTimer",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "EvtResetAutoOffTimer",
+          "result": "0"
+        },
+        {
+          "args": "EvtResetAutoOffTimer, 2,000",
+          "function": "ticks",
+          "result": "4"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

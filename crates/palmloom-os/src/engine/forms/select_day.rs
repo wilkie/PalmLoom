@@ -98,7 +98,7 @@ impl Engine {
     fn select_day_dialog(&mut self, form: u32, chosen: &mut Chosen) -> Result<bool, Stop> {
         let was = self.forms.active;
         self.dispose_menu()?;
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         self.draw_form(form)?;
         self.draw_days(form, chosen)?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
@@ -120,7 +120,7 @@ impl Engine {
         self.set_last_point((point.0 as i16, point.1 as i16));
         self.erase_form(form)?;
         if was != 0 {
-            self.set_active_form(was);
+            self.set_active_form(was)?;
         }
         Ok(answer)
     }

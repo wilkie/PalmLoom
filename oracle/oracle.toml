@@ -452,3 +452,13 @@ sha256 = "0b9f9c12d4294eaea54a7d3e1459452e715877176764bb8afb85ba859e9c5bb2"
 source = "fetch"
 url = "https://archive.org/download/palm3_pong/pong.prc"
 sha256 = "5e3fd8204eebd7f29c25cd787975594fc0eba344f6f54b9fd26dc884637465e9"
+
+[media.game-pocketch]
+source = "fetch"
+url = "https://archive.org/download/palm3_pocketch/pocketch.prc"
+sha256 = "353401867995684964ff5a597106a183042e75d94cda6c11fd3e605e8381cb36"
+
+[media.game-puzzle]
+source = "fetch"
+url = "https://archive.org/download/palm3_puzzle/puzzle.prc"
+sha256 = "ee23086ec37b1ac05a08bd597eef659310cf371457912f93b638eced5a5cc2e3"

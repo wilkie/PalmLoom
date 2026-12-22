@@ -1,0 +1,124 @@
+{
+  "case": "winenable",
+  "caseHash": "sha256:3e45bc45c8927a5886b54ae94215b27bd4b73e1fea684e0437313b1344b298f2",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "off the screen, made",
+          "function": "windowFlags",
+          "result": "16384"
+        },
+        {
+          "args": "off the screen, enabled",
+          "function": "windowFlags",
+          "result": "18432"
+        },
+        {
+          "args": "off the screen, enabled again",
+          "function": "windowFlags",
+          "result": "18432"
+        },
+        {
+          "args": "off the screen, disabled",
+          "function": "windowFlags",
+          "result": "16384"
+        },
+        {
+          "args": "the display",
+          "function": "windowFlags",
+          "result": "0"
+        },
+        {
+          "args": "the display, disabled",
+          "function": "windowFlags",
+          "result": "0"
+        },
+        {
+          "args": "the display, enabled",
+          "function": "windowFlags",
+          "result": "0"
+        },
+        {
+          "args": "a form, made",
+          "function": "windowFlags",
+          "result": "4608"
+        },
+        {
+          "args": "a form, enabled",
+          "function": "windowFlags",
+          "result": "6656"
+        },
+        {
+          "args": "a form, active",
+          "function": "windowFlags",
+          "result": "6656"
+        },
+        {
+          "args": "a form, drawn",
+          "function": "windowFlags",
+          "result": "6656"
+        },
+        {
+          "args": "a form, disabled",
+          "function": "windowFlags",
+          "result": "4608"
+        },
+        {
+          "args": "a form, enabled again",
+          "function": "windowFlags",
+          "result": "6656"
+        },
+        {
+          "args": "a modal form, made",
+          "function": "windowFlags",
+          "result": "12800"
+        },
+        {
+          "args": "a modal form, drawn",
+          "function": "windowFlags",
+          "result": "14848"
+        },
+        {
+          "args": "a modal form, enabled",
+          "function": "windowFlags",
+          "result": "14848"
+        },
+        {
+          "args": "a form, after the modal form",
+          "function": "windowFlags",
+          "result": "6656"
+        },
+        {
+          "args": "a form, active again",
+          "function": "windowFlags",
+          "result": "6656"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

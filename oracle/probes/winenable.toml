@@ -1,0 +1,3 @@
+about = "WinEnableWindow and WinDisableWindow: a window's flags after each"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

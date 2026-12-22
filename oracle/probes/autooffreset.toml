@@ -1,0 +1,3 @@
+about = "EvtResetAutoOffTimer: what it answers and what it costs"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

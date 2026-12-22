@@ -1,0 +1,3 @@
+about = "DmNewHandle of a few sizes, as Puzzle calls it: its handle, D0 and the error"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

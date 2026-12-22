@@ -65,7 +65,7 @@ impl Engine {
         // [measured: case:formhelp, after the alert only its closing's].
         self.events_taken_by_dialog();
         self.set_field_text(field, &text, false)?;
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         self.draw_form(form)?;
         // Its arrows set after it is drawn: with nothing to scroll, hidden,
         // their places erased [measured: case:formhelp#tips, the frame's
@@ -118,7 +118,7 @@ impl Engine {
         self.erase_form(form)?;
         self.delete_form(form)?;
         if active != 0 {
-            self.set_active_form(active);
+            self.set_active_form(active)?;
         }
         self.draw = draw;
         self.set_active_window(window);

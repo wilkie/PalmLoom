@@ -28,6 +28,8 @@ pub(super) const WINDOW: u32 = 40;
 const OFFSCREEN: u16 = 0x4000;
 const MODAL: u16 = 0x2000;
 const FOCUSABLE: u16 = 0x1000;
+/// `windowFlags`' enabled bit [measured: case:winenable].
+const ENABLED: u16 = 0x0800;
 /// The pattern a program first finds: gray [measured: case:draw#window].
 pub(super) const GRAY: [u8; 8] = [0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55];
 
@@ -417,6 +419,25 @@ impl Engine {
         self.windows.retain(|kept| kept.handle != at);
         self.windows.push(window);
         self.set_clip(at, window.clip)
+    }
+
+    /// `void WinEnableWindow(WinHandle winHandle)` and `void
+    /// WinDisableWindow(WinHandle winHandle)`.
+    pub(super) fn win_enable_window(&mut self, enabled: bool) -> Answer {
+        let window = self.window_handle(self.arg32(0)?)?;
+        self.enable_window(window, enabled)
+    }
+
+    /// A window's `windowFlags` with its enabled bit set or clear: a
+    /// form's or one off the screen; the display's left nought, either
+    /// way [measured: case:winenable].
+    pub(super) fn enable_window(&mut self, window: u32, enabled: bool) -> Answer {
+        if window == self.display {
+            return Ok(());
+        }
+        let flags = self.read16(window + 8)?;
+        let flags = if enabled { flags | ENABLED } else { flags & !ENABLED };
+        self.write16(window + 8, flags)
     }
 
     /// A window's handle, checked to be one.

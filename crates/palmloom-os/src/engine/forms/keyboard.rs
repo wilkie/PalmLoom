@@ -91,7 +91,7 @@ impl Engine {
         let (top, visible, total) = self.field_lines(field)?;
         self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
         self.events_taken_by_dialog();
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         self.write16(form + super::FOCUS, focus)?;
         self.draw_form(form)?;
         // Graffiti's shift on, the keyboard's: its labels shifted
@@ -181,7 +181,7 @@ impl Engine {
         self.hand_field_text(field, original)?;
         self.erase_form(form)?;
         self.delete_form(form)?;
-        self.set_active_form(active);
+        self.set_active_form(active)?;
         self.draw = draw;
         self.set_active_window(window);
         self.set_field_dirty(original, dirty)?;

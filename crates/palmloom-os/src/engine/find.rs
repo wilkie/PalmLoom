@@ -95,7 +95,7 @@ impl Engine {
             self.set_row_usable(table, row, false, false)?;
         }
         self.leave_for_dialog()?;
-        self.set_active_form(form);
+        self.set_active_form(form)?;
         self.draw_form(form)?;
         let params = self.find_params(typed, caller)?;
         let others = self
@@ -149,7 +149,7 @@ impl Engine {
         if before == 0 {
             self.set_active_window(0);
         } else {
-            self.set_active_form(before);
+            self.set_active_form(before)?;
         }
         // The word kept for the next Find, after the results, where it was
         // or added; a change counted each time [measured:

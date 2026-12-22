@@ -24,6 +24,9 @@ impl Engine {
         let clocks: f64 = match selector {
             // TimGetTicks, SysRandom.
             0xA0F7 => 250.0,
+            // EvtResetAutoOffTimer: about 310, the loop's own taken away
+            // (2,000 in 4 ticks; case:autooffreset).
+            0xA130 => 310.0,
             // TimGetSeconds: 2,273, the loop's own taken away (5,000 in 72
             // ticks; case:trapcost19).
             0xA0F5 => 2_273.0,

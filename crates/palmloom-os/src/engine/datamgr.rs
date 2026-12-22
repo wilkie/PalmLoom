@@ -1466,7 +1466,9 @@ impl Engine {
     }
 
     /// `MemHandle DmNewHandle(DmOpenRef dbP, UInt32 size)`: a chunk of the
-    /// storage heap, of no record yet.
+    /// storage heap, of no record yet; in D0 as well as A0, as Puzzle takes
+    /// it, and nought in both where it cannot be made, `DmGetLastErr` left
+    /// as it was [measured: case:newhandle, 100 to 2,000,000 bytes].
     pub(super) fn dm_new_handle(&mut self) -> Answer {
         let size = self.arg32(4)?;
         let handle = self.new_handle(STORAGE_HEAP, size)?.unwrap_or(0);
@@ -1474,6 +1476,7 @@ impl Engine {
             self.dm.loose.push(handle);
         }
         self.cpu.registers.a[0] = handle;
+        self.cpu.registers.d[0] = handle;
         Ok(())
     }
 
