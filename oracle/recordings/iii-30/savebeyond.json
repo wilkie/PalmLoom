@@ -1,0 +1,429 @@
+{
+  "case": "savebeyond",
+  "caseHash": "sha256:ff6e155af0fbfb2e6e87b97ba6ba15fc50c51b7c78c772faaaffa26fb177a3f6",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "the screen",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "the screen",
+          "function": "width",
+          "result": "160"
+        },
+        {
+          "args": "the screen",
+          "function": "height",
+          "result": "160"
+        },
+        {
+          "args": "the screen",
+          "function": "bounds",
+          "result": "0 0 160 160"
+        },
+        {
+          "args": "the screen",
+          "function": "saved and restored, 25",
+          "result": "200"
+        },
+        {
+          "args": "the screen",
+          "function": "saved and deleted, 25",
+          "result": "121"
+        },
+        {
+          "args": "the screen",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "161 by 161",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "161 by 161",
+          "function": "width",
+          "result": "161"
+        },
+        {
+          "args": "161 by 161",
+          "function": "height",
+          "result": "161"
+        },
+        {
+          "args": "161 by 161",
+          "function": "bounds",
+          "result": "0 0 161 161"
+        },
+        {
+          "args": "161 by 161",
+          "function": "saved and restored, 25",
+          "result": "209"
+        },
+        {
+          "args": "161 by 161",
+          "function": "saved and deleted, 25",
+          "result": "127"
+        },
+        {
+          "args": "161 by 161",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "its frame of two",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "its frame of two",
+          "function": "width",
+          "result": "165"
+        },
+        {
+          "args": "its frame of two",
+          "function": "height",
+          "result": "165"
+        },
+        {
+          "args": "its frame of two",
+          "function": "bounds",
+          "result": "0 0 165 165"
+        },
+        {
+          "args": "its frame of two",
+          "function": "saved and restored, 25",
+          "result": "68"
+        },
+        {
+          "args": "its frame of two",
+          "function": "saved and deleted, 25",
+          "result": "37"
+        },
+        {
+          "args": "its frame of two",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "80 by 80 at 100,100",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "80 by 80 at 100,100",
+          "function": "width",
+          "result": "80"
+        },
+        {
+          "args": "80 by 80 at 100,100",
+          "function": "height",
+          "result": "80"
+        },
+        {
+          "args": "80 by 80 at 100,100",
+          "function": "bounds",
+          "result": "0 0 80 80"
+        },
+        {
+          "args": "80 by 80 at 100,100",
+          "function": "saved and restored, 25",
+          "result": "53"
+        },
+        {
+          "args": "80 by 80 at 100,100",
+          "function": "saved and deleted, 25",
+          "result": "33"
+        },
+        {
+          "args": "80 by 80 at 100,100",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "100 by 40 at -1,0",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "100 by 40 at -1,0",
+          "function": "width",
+          "result": "100"
+        },
+        {
+          "args": "100 by 40 at -1,0",
+          "function": "height",
+          "result": "40"
+        },
+        {
+          "args": "100 by 40 at -1,0",
+          "function": "bounds",
+          "result": "0 0 100 40"
+        },
+        {
+          "args": "100 by 40 at -1,0",
+          "function": "saved and restored, 25",
+          "result": "19"
+        },
+        {
+          "args": "100 by 40 at -1,0",
+          "function": "saved and deleted, 25",
+          "result": "12"
+        },
+        {
+          "args": "100 by 40 at -1,0",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "100 by 40 at 0,-1",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "100 by 40 at 0,-1",
+          "function": "width",
+          "result": "100"
+        },
+        {
+          "args": "100 by 40 at 0,-1",
+          "function": "height",
+          "result": "40"
+        },
+        {
+          "args": "100 by 40 at 0,-1",
+          "function": "bounds",
+          "result": "0 0 100 40"
+        },
+        {
+          "args": "100 by 40 at 0,-1",
+          "function": "saved and restored, 25",
+          "result": "11"
+        },
+        {
+          "args": "100 by 40 at 0,-1",
+          "function": "saved and deleted, 25",
+          "result": "8"
+        },
+        {
+          "args": "100 by 40 at 0,-1",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "100 by 40 at 0,130",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "100 by 40 at 0,130",
+          "function": "width",
+          "result": "100"
+        },
+        {
+          "args": "100 by 40 at 0,130",
+          "function": "height",
+          "result": "40"
+        },
+        {
+          "args": "100 by 40 at 0,130",
+          "function": "bounds",
+          "result": "0 0 100 40"
+        },
+        {
+          "args": "100 by 40 at 0,130",
+          "function": "saved and restored, 25",
+          "result": "37"
+        },
+        {
+          "args": "100 by 40 at 0,130",
+          "function": "saved and deleted, 25",
+          "result": "24"
+        },
+        {
+          "args": "100 by 40 at 0,130",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "40 by 100 at 130,0",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "40 by 100 at 130,0",
+          "function": "width",
+          "result": "40"
+        },
+        {
+          "args": "40 by 100 at 130,0",
+          "function": "height",
+          "result": "100"
+        },
+        {
+          "args": "40 by 100 at 130,0",
+          "function": "bounds",
+          "result": "0 0 40 100"
+        },
+        {
+          "args": "40 by 100 at 130,0",
+          "function": "saved and restored, 25",
+          "result": "62"
+        },
+        {
+          "args": "40 by 100 at 130,0",
+          "function": "saved and deleted, 25",
+          "result": "38"
+        },
+        {
+          "args": "40 by 100 at 130,0",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "160 by 40 at 0,-1",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "160 by 40 at 0,-1",
+          "function": "width",
+          "result": "160"
+        },
+        {
+          "args": "160 by 40 at 0,-1",
+          "function": "height",
+          "result": "40"
+        },
+        {
+          "args": "160 by 40 at 0,-1",
+          "function": "bounds",
+          "result": "0 0 160 40"
+        },
+        {
+          "args": "160 by 40 at 0,-1",
+          "function": "saved and restored, 25",
+          "result": "12"
+        },
+        {
+          "args": "160 by 40 at 0,-1",
+          "function": "saved and deleted, 25",
+          "result": "9"
+        },
+        {
+          "args": "160 by 40 at 0,-1",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "100 by 40 at -8,0",
+          "function": "saved",
+          "result": "1"
+        },
+        {
+          "args": "100 by 40 at -8,0",
+          "function": "width",
+          "result": "100"
+        },
+        {
+          "args": "100 by 40 at -8,0",
+          "function": "height",
+          "result": "40"
+        },
+        {
+          "args": "100 by 40 at -8,0",
+          "function": "bounds",
+          "result": "0 0 100 40"
+        },
+        {
+          "args": "100 by 40 at -8,0",
+          "function": "saved and restored, 25",
+          "result": "18"
+        },
+        {
+          "args": "100 by 40 at -8,0",
+          "function": "saved and deleted, 25",
+          "result": "12"
+        },
+        {
+          "args": "100 by 40 at -8,0",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "161 by 161",
+          "function": "behind, width",
+          "result": "160"
+        },
+        {
+          "args": "161 by 161",
+          "function": "behind, height",
+          "result": "160"
+        },
+        {
+          "args": "161 by 161",
+          "function": "FrmDrawForm, 10",
+          "result": "50"
+        },
+        {
+          "args": "2,2 156 by 156",
+          "function": "behind, width",
+          "result": "160"
+        },
+        {
+          "args": "2,2 156 by 156",
+          "function": "behind, height",
+          "result": "160"
+        },
+        {
+          "args": "2,2 156 by 156",
+          "function": "FrmDrawForm, 10",
+          "result": "60"
+        },
+        {
+          "args": "100 by 30",
+          "function": "behind, width",
+          "result": "104"
+        },
+        {
+          "args": "100 by 30",
+          "function": "behind, height",
+          "result": "34"
+        },
+        {
+          "args": "100 by 30",
+          "function": "FrmDrawForm, 10",
+          "result": "10"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

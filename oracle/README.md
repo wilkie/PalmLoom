@@ -557,6 +557,7 @@ In the order that builds an engine:
 | `alerttrail` | An alert's height by how its message ends, as BattleShip's ends with a newline: none, one, two, ten lines and one, fourteen lines |
 | `tablecustom` | The font and the clip a table's custom items are drawn with, after each other kind of item, and whether they are erased first, as PocketRace draws its scores |
 | `resrecover` | MemPtrRecoverHandle of a resource's data locked, as Flytrap asks it of its song |
+| `savebeyond` | WinSaveBits of rectangles reaching beyond the screen, and FrmDrawForm of forms saving behind that do |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
@@ -895,6 +896,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `alerttrail` | No line after a newline that ends an alert's message; an alert no higher than the screen, ten lines of the standard bold shown at most |
 | `tablecustom` | A custom item drawn with the font the item before left, the first with the font as set; each other item leaves it bold, and TblDrawTable leaves it so; the clip the whole screen; a custom item's bounds not erased first |
 | `resrecover` | MemPtrRecoverHandle of a resource of the program's own, locked: the handle DmGetResource gave; of one of the ROM's, a fatal error, Not a Handle |
+| `savebeyond` | WinSaveBits of rectangles reaching beyond the screen: the window as asked, the lines on the screen compressed, none from above or left of it; FrmDrawForm's save clipped to the screen; its parts' costs |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |

@@ -1391,11 +1391,20 @@ Flytrap asks `MemPtrRecoverHandle` of its song's resource locked, which
 answers the resource's handle (`resrecover`); Knight runs to its first
 screen and faults hours later. Both first screens are the device's.
 Ultima I's bitmaps are Palm OS 3.5's, of eight bits, and the device ends
-in a fatal exception: it is left out. Maze Madness's `FrmDrawForm`, of a
-title alone over a full screen, is 6.3 ticks on the device and 5.7 here,
-nearly all of it in the ROM compressing the screen behind: what that
-costs by the screen's bytes, beyond `trapcost18`'s patterns, is the next
-to measure.
+in a fatal exception: it is left out.
+
+Maze Madness's first screen is the device's now. Its `FrmDrawForm` of a
+form of 161 by 161 saves the screen behind it clipped to the screen,
+160 by 160 (`savebeyond`), and the device's time in it is a sum of parts
+a trace of the reference times one by one: the save, the erase of the
+frame's rectangle, the frame's lines and corners, the title's bar and
+characters, the help's "i", a label's characters. Saving bits, the ROM
+compresses a line at a time only the lines on the screen, from whole
+words of the display's bits, and gives up where two lines more could not
+fit in the bits' own size, keeping them as they are; from above the
+screen or left of it, it compresses none. Each save's and restore's
+clocks, read from the traces, fitted the cost to within 4,800 a call;
+`FrmInitForm` is 37,000; deleting a saved window 11,990.
 
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow

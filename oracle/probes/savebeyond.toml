@@ -1,0 +1,3 @@
+about = "WinSaveBits of rectangles reaching beyond the screen, and FrmDrawForm of forms saving behind that do"
+configurations = ["iii-30"]
+timeout = 900

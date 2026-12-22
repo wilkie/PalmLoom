@@ -149,6 +149,10 @@ pub struct Engine {
     /// The locks of resources got and since locked or unlocked, by
     /// handle; one never locked has those `Engine::resource_locks` gives.
     resource_locks: std::collections::BTreeMap<u32, u32>,
+    /// The windows `save_bits` made and not yet deleted, by handle, with,
+    /// where the device keeps their bits compressed, how many of their
+    /// lines, and the bytes of those that differ from the line above.
+    saved: std::collections::BTreeMap<u32, Option<(i32, i32)>>,
     /// The command, parameter block and flags the running program was
     /// launched with, as `SysAppStartup` gives them.
     launch: (u16, u32, u16),
@@ -267,6 +271,7 @@ impl Engine {
             own: Box::new((database.header.clone(), resources.clone())),
             got: std::collections::BTreeMap::new(),
             resource_locks: std::collections::BTreeMap::new(),
+            saved: std::collections::BTreeMap::new(),
             running: None,
             display: 0,
             screen: 0,
@@ -318,11 +323,7 @@ impl Engine {
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
         for index in 0..TRAPS {
             let selector = traps::SYSTEM_BASE + index;
-            let is = if UNIMPLEMENTED.contains(&selector) {
-                SYS_UNIMPLEMENTED
-            } else {
-                selector
-            };
+            let is = if UNIMPLEMENTED.contains(&selector) { SYS_UNIMPLEMENTED } else { selector };
             engine.write32(TRAP_TABLE + u32::from(index) * 4, routine(is))?;
         }
         // What follows the table is not the table, and SysGetTrapAddress

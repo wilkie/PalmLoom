@@ -100,9 +100,11 @@ impl Engine {
                 self.live_windows += 1;
                 23_500.0 + 600.0 * f64::from(self.live_windows - 1)
             }
+            // One `WinSaveBits` made, 11,990 (the median of 710 in traces
+            // of the reference, case:trapcost18, case:savebeyond).
             0xA1F8 => {
                 self.live_windows = self.live_windows.saturating_sub(1);
-                13_900.0
+                if self.saved.contains_key(&self.arg32(0)?) { 11_990.0 } else { 13_900.0 }
             }
             // WinSetDrawWindow and WinGetDrawWindow (5,000 each, 11 and 8
             // ticks), and MemPtrUnlock (with MemHandleLock, 2,000 in 116
@@ -172,6 +174,11 @@ impl Engine {
             0xA183 => 568.0,
             0xA2A2 => 288.0,
             0xA171 => self.form_cost()?,
+            // FrmInitForm: 37,000, the device loading the form's resource,
+            // copying it and making its window (36,140 to 38,882 in six
+            // traces of the reference, forms of 104 to 133 bytes;
+            // case:savebeyond, case:corpus/mazemad).
+            0xA16F => 37_000.0,
             0xA04F => 264.0,
             0xA05B => 2_026.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
@@ -371,12 +378,15 @@ impl Engine {
         Ok(3_920.0 + 1.0453 * height * (175.65 + 1.0638 * width))
     }
 
-    /// `FrmDrawForm`: 68,494 for a form of a title alone, and 93,056 a
-    /// button more (two measured: 200 draws of each, the first saving
-    /// the screen behind it, which `saved_cost` charges apart, case:trapcost18).
-    /// Other objects are charged nothing, not measured.
+    /// `FrmDrawForm`: a modal form's as `modal_draw_cost`; another's
+    /// 68,494 for a form of a title alone, and 93,056 a button more (two
+    /// measured: 200 draws of each, case:trapcost5). Other objects are
+    /// charged nothing, not measured.
     fn form_cost(&self) -> Result<f64, super::Stop> {
         let form = self.arg32(0)?;
+        if let Some(clocks) = self.modal_draw_cost(form)? {
+            return Ok(clocks);
+        }
         let mut buttons = 0.0;
         for index in 0..self.object_count(form)? {
             if self.object(form, index)?.0 == super::forms::CONTROL {

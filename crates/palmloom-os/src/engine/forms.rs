@@ -396,7 +396,9 @@ impl Engine {
         let attr = self.read16(form + ATTR)?;
         let (_, framed) = self.window_rectangles(form)?;
         if attr & SAVE_BEHIND != 0 && self.read32(form + BITS_BEHIND)? == 0 {
-            let saved = self.save_bits(framed)?;
+            // What the screen shows of it: a form of 161 by 161 at 0,0
+            // keeps 160 by 160 [measured: case:savebeyond].
+            let saved = self.save_bits(Self::on_screen(framed))?;
             self.write32(form + BITS_BEHIND, saved)?;
         }
         // A form that saves what is behind it: its frame's rectangle erased
@@ -424,6 +426,78 @@ impl Engine {
         steps.push_back(Step::Draw(self.draw));
         steps.push_back(Step::Visible(form));
         self.run_steps(steps)
+    }
+
+    /// What `FrmDrawForm` of a modal form costs the device in clocks, past
+    /// saving the screen behind it (`save_cost`); of another, none here.
+    /// 10,900 before it saves; its frame's rectangle erased, where it
+    /// saves what is behind it and is not shown, as `WinEraseRectangle`
+    /// of what the screen shows of it; its frame (`dialog_frame_cost`);
+    /// its title, 22,450 and 5,267 a character, and 37,970 more where it
+    /// has help; a label, 3,600 and `WinDrawChars` of its text; and 93,056
+    /// a button, as another form's. Fitted to traces of the reference
+    /// drawing forms of a title alone, 161 by 161 at 0,0, 156 by 156 at
+    /// 2,2 and 100 by 30 at 30,50 (case:savebeyond), and Maze Madness's
+    /// of a title of 17 characters with help, and of 10 with a label of 14
+    /// (case:corpus/mazemad), each to within 2,500.
+    pub(super) fn modal_draw_cost(&self, form: u32) -> Result<Option<f64>, Stop> {
+        if self.read16(form + WINDOW_FLAGS)? & MODAL == 0 {
+            return Ok(None);
+        }
+        let attr = self.read16(form + ATTR)?;
+        let (bounds, framed) = self.window_rectangles(form)?;
+        let mut clocks = 10_900.0;
+        if attr & SAVE_BEHIND != 0 && attr & VISIBLE == 0 {
+            let [_, _, width, height] = Self::on_screen(framed);
+            clocks += 5_436.0 + f64::from(height) * (175.65 + 1.0638 * f64::from(width));
+        }
+        if bounds[0] - framed[0] == 2 {
+            clocks += Self::dialog_frame_cost(bounds);
+        }
+        for index in 0..self.object_count(form)? {
+            match self.object(form, index)? {
+                (TITLE, at) => {
+                    let characters = self.string(self.read32(at + 8)?)?.len();
+                    clocks += 22_450.0 + 5_267.0 * f64::from(u32::try_from(characters).unwrap_or(u32::MAX));
+                    if self.read16(form + HELP)? != 0 {
+                        clocks += 37_970.0;
+                    }
+                }
+                (CONTROL, _) => clocks += 93_056.0,
+                (LABEL, at) => {
+                    let characters = f64::from(u32::try_from(self.string(self.read32(at + 10)?)?.len()).unwrap_or(u32::MAX));
+                    clocks += 7_350.0 + characters * (5_443.2 - 0.811 * characters);
+                }
+                _ => {}
+            }
+        }
+        Ok(Some(clocks))
+    }
+
+    /// What a modal form's frame of two costs the device to draw about
+    /// bounds on the screen: 3,600, and its four lines across 4,700 each,
+    /// its four down 3,590 and 51.6 a row the screen shows, and its eight
+    /// corners 5,260 each; each the screen shows none of, 1,720
+    /// (case:savebeyond: 111,013 about 156 by 156 at 2,2, 85,262 about 100
+    /// by 30 at 30,50, 31,137 about 161 by 161 at 0,0, all of whose frame
+    /// is beyond the screen).
+    fn dialog_frame_cost([left, top, width, height]: [i32; 4]) -> f64 {
+        let screen = super::window::SCREEN;
+        let within = |at: i32| (0..screen).contains(&at);
+        let rows = f64::from((top + height).min(screen) - top.max(0)).max(0.0);
+        let shown_across = left < screen && left + width > 0;
+        let shown_down = top < screen && top + height > 0;
+        let mut clocks = 3_600.0;
+        for y in [top - 2, top - 1, top + height, top + height + 1] {
+            clocks += if shown_across && within(y) { 4_700.0 } else { 1_720.0 };
+        }
+        for x in [left - 2, left - 1, left + width, left + width + 1] {
+            clocks += if shown_down && within(x) { 3_590.0 + 51.6 * rows } else { 1_720.0 };
+        }
+        for (x, y) in [(left - 1, top - 1), (left + width, top - 1), (left - 1, top + height), (left + width, top + height)] {
+            clocks += 2.0 * if within(x) && within(y) { 5_260.0 } else { 1_720.0 };
+        }
+        clocks
     }
 
     pub(super) fn set_visible(&mut self, form: u32) -> Answer {
@@ -698,6 +772,14 @@ impl Engine {
     /// A form not drawn, or erased already, is left as it is: the Date
     /// Book erases its Details dialog, then `FrmReturnToForm` erases it
     /// again, and what was behind it stays [measured: case:datedetails].
+    /// What of a rectangle the screen shows.
+    fn on_screen([left, top, width, height]: [i32; 4]) -> [i32; 4] {
+        let screen = super::window::SCREEN;
+        let (l, t) = (left.max(0), top.max(0));
+        let (r, b) = ((left + width).min(screen), (top + height).min(screen));
+        [l, t, (r - l).max(0), (b - t).max(0)]
+    }
+
     pub(super) fn erase_form(&mut self, form: u32) -> Answer {
         if self.read16(form + ATTR)? & VISIBLE == 0 {
             return Ok(());
@@ -707,7 +789,8 @@ impl Engine {
         if behind == 0 {
             self.erase_on_display(framed)?;
         } else {
-            self.restore_bits(behind, (framed[0], framed[1]))?;
+            let [left, top, _, _] = Self::on_screen(framed);
+            self.restore_bits(behind, (left, top))?;
             self.write32(form + BITS_BEHIND, 0)?;
         }
         let attr = self.read16(form + ATTR)?;
