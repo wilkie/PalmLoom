@@ -1,0 +1,9 @@
+about = "Think About It!: its first screen, ten seconds after it is launched, after it sets the PWM, its sound, and the LCD's registers itself"
+program = "game-think"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

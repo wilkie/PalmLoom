@@ -1333,6 +1333,14 @@ probe sets the clock first, and `TimSetSeconds` launches every program
 to tell it the time has changed, 58.9 ticks to the time it is and 59.0
 to another (`trapcost17`), which ours had charged nothing.
 
+Think About It! sets the DragonBall's PWM, its sound, itself, and clears
+the UART's enable bit, already clear. `pwmregs` reads the PWM's registers
+as Palm OS 3.0 leaves them and as Think writes them: its control reads
+back as written, with bit 7 set after the PWM is enabled, the first time
+it is read on the release ROM and again on the slower debug ROM, whose
+PWM period has come round. PalmLoom keeps them so, and Think's first
+screen is the device's (`corpus/think`).
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

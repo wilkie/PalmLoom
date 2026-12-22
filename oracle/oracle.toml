@@ -362,3 +362,8 @@ sha256 = "42cec7d4caf1364bbea3dc0398df109a1e46850c38ca68af22332e1323ed843b"
 source = "fetch"
 url = "https://archive.org/download/palm3_neko/neko.prc"
 sha256 = "b2b80343362bcb204be4c13dbd4ade03b81bc249291a0092d3fa02c3453f9799"
+
+[media.game-think]
+source = "fetch"
+url = "https://archive.org/download/palm3_think/think.prc"
+sha256 = "eb616c017a14e4861ddcd7f7a2e90e96c3b8d1e1ea9b06fb96df04799ed92f2b"

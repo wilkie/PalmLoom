@@ -1,0 +1,3 @@
+about = "The PWM, the sound, and the UART control register, as Think drives them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

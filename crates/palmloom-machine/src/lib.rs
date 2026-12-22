@@ -119,13 +119,29 @@ pub const TIMERS: u32 = 0xFF_F600;
 /// 0 however long the program waits [measured: case:timer2, both ROMs].
 const TIMER_WORDS: [u16; 12] = [3, 0, 249, 0, 0, 1, 0x33, 2, 55_268, 0, 0, 0];
 
+/// The PWM's registers, the sound: PWMC, PWMP, PWMW and PWMCNT, words, as
+/// the MC68328's manual places them.
+pub const PWM: u32 = 0xFF_F500;
+
+/// The UART's control register, USTCNT.
+pub const USTCNT: u32 = 0xFF_F900;
+
+/// PWMC, PWMP and PWMW as Palm OS 3.0 leaves them, and PWMCNT, which reads
+/// nought, the PWM enabled too [measured: case:pwmregs, both ROMs].
+const PWM_WORDS: [u16; 3] = [0x8081, 10_362, 5_181];
+
+/// The PWM's control written with its enable bit is read once with its
+/// bit 7 set too [measured: case:pwmregs#PWMC 0x10].
+const PWM_ENABLE: u16 = 0x10;
+const PWM_IRQ: u16 = 0x80;
+
 /// Where the engine's own few words of code are, as the ROM's are on the
 /// bus: what the processor is sent to when only the engine can answer.
 pub const ENGINE_BASE: u32 = 0xC0_0000;
 
 /// What the processor's bus reaches: RAM, the engine's own words where the
-/// ROM would be, the UART's register written, and LSSA and the timers'
-/// registers read. Anything else
+/// ROM would be, the UART's register written, LSSA, the LCD controller's
+/// and the PWM's registers, and the timers' read. Anything else
 /// is the host's to answer, and nothing answers it yet, so the run stops
 /// there.
 #[derive(Debug, Clone)]
@@ -139,6 +155,10 @@ pub struct Machine {
     pub screen_start: u32,
     /// The LCD controller's registers after LSSA, by their offset from it.
     pub lcd: [u8; 0x34],
+    /// PWMC as written, and whether its next read has bit 7 set.
+    pub pwm_control: (u16, bool),
+    /// PWMP and PWMW, as written.
+    pub pwm_period: [u16; 2],
 }
 
 impl Machine {
@@ -156,6 +176,8 @@ impl Machine {
                 lcd[0x33] = 0x73;
                 lcd
             },
+            pwm_control: (PWM_WORDS[0], false),
+            pwm_period: [PWM_WORDS[1], PWM_WORDS[2]],
         }
     }
 }
@@ -176,6 +198,15 @@ impl macloom_m68k::Bus for Machine {
         if let Some(offset) = address.checked_sub(TIMERS).filter(|&offset| offset < 24) {
             let word = TIMER_WORDS[offset as usize / 2].to_be_bytes();
             return Ok(word[offset as usize % 2]);
+        }
+        if let Some(offset) = address.checked_sub(PWM).filter(|&offset| offset < 8) {
+            return Ok(self.read_pwm(offset));
+        }
+        // USTCNT reads nought: Palm OS 3.0 leaves the UART so, and the
+        // emulator's records go out through it regardless [measured:
+        // case:pwmregs#USTCNT].
+        if address == USTCNT || address == USTCNT + 1 {
+            return Ok(0);
         }
         let word = address.checked_sub(ENGINE_BASE).and_then(|offset| {
             self.engine
@@ -211,9 +242,58 @@ impl macloom_m68k::Bus for Machine {
                 return Ok(());
             }
         }
+        if let Some(offset) = address.checked_sub(PWM).filter(|&offset| offset < 6) {
+            self.write_pwm(offset, value);
+            return Ok(());
+        }
+        // USTCNT written with what it holds, as Think clears its enable
+        // bit, which is clear: nothing changes. Anything else, not
+        // measured.
+        if (address == USTCNT || address == USTCNT + 1) && value == 0 {
+            return Ok(());
+        }
         self.memory
             .write8(address, value)
             .ok_or(macloom_m68k::Host(address))
+    }
+}
+
+impl Machine {
+    /// PWMC read: as written, bit 7 set the first time where the PWM is
+    /// enabled, and not again on the release ROM; on the debug ROM, slower,
+    /// the PWM's period comes round again before the second read, and it
+    /// is set again, which is not modelled [measured: case:pwmregs, PWMC
+    /// read again].
+    fn read_pwm(&mut self, offset: u32) -> u8 {
+        let word = match offset / 2 {
+            0 => {
+                let (control, irq) = self.pwm_control;
+                // The read is its low byte's.
+                if offset == 1 {
+                    self.pwm_control.1 = false;
+                }
+                if irq { control | PWM_IRQ } else { control }
+            }
+            1 | 2 => self.pwm_period[offset as usize / 2 - 1],
+            _ => 0,
+        };
+        word.to_be_bytes()[offset as usize % 2]
+    }
+
+    /// PWMC, PWMP and PWMW written [measured: case:pwmregs].
+    fn write_pwm(&mut self, offset: u32, value: u8) {
+        let index = offset as usize % 2;
+        if offset < 2 {
+            let mut bytes = self.pwm_control.0.to_be_bytes();
+            bytes[index] = value;
+            let control = u16::from_be_bytes(bytes) & !PWM_IRQ;
+            self.pwm_control = (control, control & PWM_ENABLE != 0);
+            return;
+        }
+        let register = &mut self.pwm_period[offset as usize / 2 - 1];
+        let mut bytes = register.to_be_bytes();
+        bytes[index] = value;
+        *register = u16::from_be_bytes(bytes);
     }
 }
 

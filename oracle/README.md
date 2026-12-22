@@ -545,6 +545,7 @@ In the order that builds an engine:
 | `lcdregs` | The LCD controller's other registers as Palm OS 3.0 leaves them, and those MineSweeper writes written and read back |
 | `lcdgray` | The LCD controller's registers after WinScreenMode sets two bits deep and then one |
 | `timer2` | The DragonBall's two timers' registers, and timer 2's counter read 200 times across a loop, as Galax reads it |
+| `pwmregs` | The PWM's registers, the sound, and the UART's control register as Palm OS 3.0 leaves them, and the PWM written and read as Think does it |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
@@ -575,6 +576,9 @@ In the order that builds an engine:
 | `trapcost12` | As trapcost, of WinCopyRectangle of 17 by 16 from a window off the screen to the display, at shifts of 0, 1, 3, 5 and 7 within the byte and the other way |
 | `trapcost13` | As trapcost, of WinCopyRectangle 16 rows high from off the screen to the display at widths 8 to 40, aligned, not shifted with parts of bytes, and shifted each way |
 | `trapcost14` | As trapcost, of WinCopyRectangle of 16 by 16 from windows 16, 32 and 64 across, from rows 0 and 48, to the display's rows 0 and 40 |
+| `trapcost15` | As trapcost, of a game's loop of nil events: EvtGetEvent with no wait, SysHandleEvent, MenuHandleEvent and FrmDispatchEvent, each 2,000 times |
+| `trapcost16` | As trapcost, of WinDrawBitmap of 8 by 8, 16 by 8 and 8 by 16 to the display at columns within and across the display's words, at rows 0 and 68 |
+| `trapcost17` | As trapcost, of TimSetSeconds of the time it is, and of a day later and back |
 | `secondturn` | The ticks at which TimGetSeconds turns, three times |
 | `randomcreate` | SysRandom first thing and after DmCreateDatabase, a database deleted and made again and a second made; and the ticks 30 made and deleted take, in turn and in a run |
 | `graylines` | WinDrawGrayLine's black pixels along columns at even and odd x and rows at even and odd y, drawn from either end |
@@ -866,6 +870,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `lcdregs` | LVPW 10, LXMAX and LYMAX 159, LCWCH 0x0101, LBLKC 127, LPICF 4, LCKCON 216, LLBAR 9, LOTCR 63, LFRCM 185, LGPMR 0x1073, the rest 0; written, each reads back, but LGPMR's high byte, which reads 0; LSSA written moves the screen |
 | `lcdgray` | Two bits: LVPW 20, LPICF's gray bit, LLBAR 19; one: 10, not, 9; LGPMR 0x0073 after; LSSA does not move |
 | `timer2` | Timer 1 the tick (control 3, compare 249); timer 2 running (control 0x33, prescaler 2, compare 55,268); both counters 0 and never moving on the reference, which does not count them between expiries |
+| `pwmregs` | PWMC 0x8081, PWMP 10,362, PWMW 5,181, PWMCNT and USTCNT 0; PWMP and PWMW read back; PWMC written with its enable bit reads bit 7 too, once on the release ROM, again on the debug ROM |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |
@@ -894,6 +899,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost14` | The source window's width does not count; a copy to or from a row other than 0 takes about 330 clocks more |
 | `trapcost15` | A game's loop of nil events: EvtGetEvent with no wait 7,412 clocks, SysHandleEvent 494, MenuHandleEvent 576, FrmHandleEvent 741, FrmDispatchEvent 1,318 |
 | `trapcost16` | WinDrawBitmap of 8 and 16 across: by the display's words a row spans and the shift, 330 more below row 0 |
+| `trapcost17` | TimSetSeconds 58.9 ticks to the time it is, 59.0 to another: the system launches each program to tell it of the change |
 | `penraw` | PenGetRawPen: 0xFFF6 with the pen up; down, x 255 less the screen's and y 255 less the digitizer's step; PenRawToScreen back |
 | `memoshift` | Graffiti's indicator in a memo: the punctuation shift a dot, caps lock an arrow over a line, each erased as it goes |
 | `memoshift2` | Under the shift, a 7 is typed as it is and the shift goes; a tap shows the punctuation shift's dot in the arrow's place, the shift gone |

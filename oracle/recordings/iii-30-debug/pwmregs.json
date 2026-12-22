@@ -1,0 +1,109 @@
+{
+  "case": "pwmregs",
+  "caseHash": "sha256:656516cd41f1d8e684e986ebb669cb1433a1dbd77feecfbd9d3a91ddf22f054b",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "PWMC",
+          "function": "register",
+          "result": "32897"
+        },
+        {
+          "args": "PWMP",
+          "function": "register",
+          "result": "10362"
+        },
+        {
+          "args": "PWMW",
+          "function": "register",
+          "result": "5181"
+        },
+        {
+          "args": "PWMCNT",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "USTCNT",
+          "function": "register",
+          "result": "0"
+        },
+        {
+          "args": "PWMC 0",
+          "function": "written and read",
+          "result": "0"
+        },
+        {
+          "args": "PWMP 0x1234",
+          "function": "written and read",
+          "result": "4660"
+        },
+        {
+          "args": "PWMW 0x0567",
+          "function": "written and read",
+          "result": "1383"
+        },
+        {
+          "args": "PWMC 0x10",
+          "function": "written and read",
+          "result": "144"
+        },
+        {
+          "args": "first",
+          "function": "counter",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "counter",
+          "result": "0"
+        },
+        {
+          "args": "PWMC",
+          "function": "read again",
+          "result": "144"
+        },
+        {
+          "args": "PWMC 0 again",
+          "function": "written and read",
+          "result": "0"
+        },
+        {
+          "args": "PWMP",
+          "function": "read again",
+          "result": "4660"
+        },
+        {
+          "args": "PWMW",
+          "function": "read again",
+          "result": "1383"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
