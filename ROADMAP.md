@@ -1362,6 +1362,14 @@ window: `winenable` reads `windowFlags` as `WinEnableWindow` and
 `WinDisableWindow` set and clear its bit 0x0800, and as making a form
 active sets it. Both first screens are the device's.
 
+Where a program goes on after it waits is measured now (`waitwake`):
+`TimGetTicks` called until the tick turns says how far into the tick it
+is. After `EvtGetEvent`'s time out the device goes on 7,056 clocks past
+the tick's edge, after `SysTaskDelay` 4,600 to 5,822; PalmLoom went on
+at 5,800 after either, and after `SysTaskDelay` at what it had spent
+before. Dali Clock's frames keep within 0.04 of a tick of the device's
+now, and still cross a tick's edge the other side at one frame.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

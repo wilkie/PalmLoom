@@ -1,0 +1,3 @@
+about = "Where in the tick a program goes on after EvtGetEvent and SysTaskDelay wait"
+configurations = ["iii-30"]
+timeout = 300

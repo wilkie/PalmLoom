@@ -1,6 +1,6 @@
 /*
  * As trapcost, of TimGetSeconds, which Dali Clock calls as it waits for
- * the second to turn: 5,000 times, and 5,000 of TimGetTicks for the
+ * the second to turn: 40,000 times, and 40,000 of TimGetTicks for the
  * loop's own measure.
  */
 
@@ -33,13 +33,13 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
         return 0;
 
     start();
-    for (i = 0; i < 5000; i++)
+    for (i = 0; i < 40000; i++)
         sink += TimGetSeconds();
-    report("TimGetSeconds, 5,000");
+    report("TimGetSeconds, 40,000");
     start();
-    for (i = 0; i < 5000; i++)
+    for (i = 0; i < 40000; i++)
         sink += TimGetTicks();
-    report("TimGetTicks, 5,000");
+    report("TimGetTicks, 40,000");
 
     probeEnd();
     return 0;

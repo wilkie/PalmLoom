@@ -920,7 +920,11 @@ impl Engine {
         // not as the next turn of its loop draws it (Neko's cat, a frame
         // each 48 ticks, pictured between two: traced).
         self.pictures_until(Some(until.saturating_sub(1)))?;
-        self.woken_at(until);
+        // `EvtGetEvent`'s time out, the program going on 7,056 clocks past
+        // the tick's edge, wherever its wait of 1 to 12 ticks began
+        // [measured: case:waitwake, TimGetTicks called 511 times before
+        // the next tick turns].
+        self.woken_past(until, 7_056);
         Ok(self.alarms_due()? || lifting)
     }
 
@@ -930,9 +934,15 @@ impl Engine {
     /// to 2.8 ticks after they begin, its next call 0.028 to 0.038 of a
     /// tick past the edge, 321 of them: traced).
     pub(super) fn woken_at(&mut self, tick: u32) {
+        self.woken_past(tick, 5_800);
+    }
+
+    /// The processor woken by the tick `tick`, going on `past` clocks past
+    /// its edge.
+    fn woken_past(&mut self, tick: u32, past: u64) {
         if tick != self.events.ticks {
             self.events.ticks = tick;
-            self.cycles_counted = self.cpu.cycles.saturating_sub(5_800);
+            self.cycles_counted = self.cpu.cycles.saturating_sub(past);
         }
     }
 
@@ -1004,7 +1014,10 @@ impl Engine {
         {
             return fault("SysTaskDelay with an alarm or a tap meanwhile: not measured");
         }
-        self.events.ticks = until;
+        // The program going on 5,822 clocks past the tick's edge after a
+        // tick's delay, and 4,600 after 2 to 12 [measured: case:waitwake,
+        // TimGetTicks called 515 and 519 times before the next tick turns].
+        self.woken_past(until, if delay == 1 { 5_822 } else { 4_600 });
         self.pictures_due()?;
         self.cpu.registers.d[0] = 0;
         Ok(())

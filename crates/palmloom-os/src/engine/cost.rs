@@ -27,8 +27,8 @@ impl Engine {
             // EvtResetAutoOffTimer: about 310, the loop's own taken away
             // (2,000 in 4 ticks; case:autooffreset).
             0xA130 => 310.0,
-            // TimGetSeconds: 2,273, the loop's own taken away (5,000 in 72
-            // ticks; case:trapcost19).
+            // TimGetSeconds: 2,273, the loop's own taken away (40,000 in
+            // 577 ticks; case:trapcost19).
             0xA0F5 => 2_273.0,
             // TimSetSeconds: the system launching each program to tell
             // it the time has changed: 58.9 ticks to the time it is, 59.0

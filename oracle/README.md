@@ -549,6 +549,7 @@ In the order that builds an engine:
 | `autooffreset` | EvtResetAutoOffTimer, as PocketChess calls it: its answer, and 2,000 calls timed |
 | `newhandle` | DmNewHandle, as Puzzle calls it, of four sizes: its handle, D0 and the error |
 | `winenable` | WinEnableWindow and WinDisableWindow: a window's flags after each, off the screen, the display's, a form's and a modal form's |
+| `waitwake` | Where in the tick a program goes on after EvtGetEvent and SysTaskDelay wait 1 to 12 ticks: TimGetTicks counted to the next tick |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
@@ -879,6 +880,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `autooffreset` | EvtResetAutoOffTimer answers nought, about 310 clocks a call |
 | `newhandle` | DmNewHandle of 100 to 64,000 bytes made, its handle in D0 as well as A0; of 2,000,000 nought in both, DmGetLastErr nought |
 | `winenable` | windowFlags' bit 0x0800 set by WinEnableWindow and a form made active, cleared by WinDisableWindow; the display's flags nought whatever is done |
+| `waitwake` | After EvtGetEvent's time out the program goes on 7,056 clocks past the tick's edge; after SysTaskDelay 5,822 for a tick, 4,600 for 2 to 12 |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |
@@ -909,7 +911,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost16` | WinDrawBitmap of 8 and 16 across: by the display's words a row spans and the shift, 330 more below row 0 |
 | `trapcost17` | TimSetSeconds 58.9 ticks to the time it is, 59.0 to another: the system launches each program to tell it of the change |
 | `trapcost18` | A save of the screen 4.84 ticks across 160, compressed or not; restored, 3.16 compressed and 0.40 kept as it is: by its lines and their bytes, fitted (`saved_cost`) |
-| `trapcost19` | TimGetSeconds 2,273 clocks, the loop's own taken away |
+| `trapcost19` | TimGetSeconds 2,272 clocks, the loop's own taken away (40,000 in 577 ticks) |
 | `penraw` | PenGetRawPen: 0xFFF6 with the pen up; down, x 255 less the screen's and y 255 less the digitizer's step; PenRawToScreen back |
 | `memoshift` | Graffiti's indicator in a memo: the punctuation shift a dot, caps lock an arrow over a line, each erased as it goes |
 | `memoshift2` | Under the shift, a 7 is typed as it is and the shift goes; a tap shows the punctuation shift's dot in the arrow's place, the shift gone |

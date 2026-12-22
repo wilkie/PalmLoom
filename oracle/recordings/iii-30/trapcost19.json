@@ -1,6 +1,6 @@
 {
   "case": "trapcost19",
-  "caseHash": "sha256:6b7c2077f7ebed183b99255e70f14667f0524c1d9a61c2183ac4a04f4df6fb97",
+  "caseHash": "sha256:68e9fb1e924aa43776d2fb752092664d40a2b3fe6d28007895bfebb3e37400e9",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -8,14 +8,14 @@
       "storage": "full",
       "value": [
         {
-          "args": "TimGetSeconds, 5,000",
+          "args": "TimGetSeconds, 40,000",
           "function": "ticks",
-          "result": "72"
+          "result": "577"
         },
         {
-          "args": "TimGetTicks, 5,000",
+          "args": "TimGetTicks, 40,000",
           "function": "ticks",
-          "result": "10"
+          "result": "86"
         }
       ]
     }
