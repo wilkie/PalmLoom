@@ -307,6 +307,16 @@ impl Engine {
     /// handle it is a fatal error on the reference, "Not a Handle".
     pub(super) fn mem_ptr_recover_handle(&mut self) -> Answer {
         let at = self.arg32(0)?;
+        // A resource of the program's own, locked: the handle
+        // `DmGetResource` gave [measured: case:resrecover]. One of the
+        // ROM's is no chunk, and fatal on the reference, "Not a Handle".
+        if let Some(handle) = self.resource_handle_at(at) {
+            if !self.own_resource_handle(handle) {
+                return fault(format!("MemPtrRecoverHandle of {at:08x}, a ROM's resource: Not a Handle, fatal on the reference"));
+            }
+            self.cpu.registers.a[0] = handle;
+            return Ok(());
+        }
         match self.chunk_at(at, "MemPtrRecoverHandle")?.handle {
             Some(handle) => {
                 self.cpu.registers.a[0] = handle;

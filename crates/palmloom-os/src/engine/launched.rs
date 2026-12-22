@@ -279,6 +279,14 @@ impl Engine {
         self.got.keys().copied().find(|&handle| self.read32(handle).ok() == Some(at))
     }
 
+    /// Whether a handle `DmGetResource` gave is of one of the program's
+    /// own resources, in RAM, not one of the ROM's.
+    pub(super) fn own_resource_handle(&self, handle: u32) -> bool {
+        self.got
+            .get(&handle)
+            .is_some_and(|&(kind, id, source)| source == 0 && self.resource(kind, id).is_some())
+    }
+
     /// Whether an address is where a resource got is.
     /// The probe's database's header, a chunk of its own made the first
     /// time it is asked for: its name, its attributes open, its version,

@@ -652,3 +652,13 @@ sha256 = "338b813756a9e8f9a16d8fd47651f075ea31e5d98d2a838ebaf4295fb88606ea"
 source = "fetch"
 url = "https://archive.org/download/palm3_SpaceTrader/SpaceTrader.prc"
 sha256 = "edd79b0d12f112b11c3123c140968862e60e61b75d0178a364670d13094bcf76"
+
+[media.game-flytrap]
+source = "fetch"
+url = "https://archive.org/download/palm3_flytrap/flytrap.prc"
+sha256 = "1264d1b1938528461d4909fc0c035e146de73f1f2a807cbb035a7babecef6da6"
+
+[media.game-knight]
+source = "fetch"
+url = "https://archive.org/download/palm3_knight/knight.prc"
+sha256 = "f81e4adf214f5e0b216e30dd60e7239b405bb490eca470b69f8b577a1766724a"

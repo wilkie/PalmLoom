@@ -1387,6 +1387,16 @@ Maze Madness seeds its maze some ticks sooner than the device: what
 MazeWars writes into the Data Manager's own structures of its database
 open, which PalmLoom does not make, and is left out.
 
+Flytrap asks `MemPtrRecoverHandle` of its song's resource locked, which
+answers the resource's handle (`resrecover`); Knight runs to its first
+screen and faults hours later. Both first screens are the device's.
+Ultima I's bitmaps are Palm OS 3.5's, of eight bits, and the device ends
+in a fatal exception: it is left out. Maze Madness's `FrmDrawForm`, of a
+title alone over a full screen, is 6.3 ticks on the device and 5.7 here,
+nearly all of it in the ROM compressing the screen behind: what that
+costs by the screen's bytes, beyond `trapcost18`'s patterns, is the next
+to measure.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as
