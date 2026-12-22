@@ -1,0 +1,9 @@
+about = "Cannon: its first screen, ten seconds after it is launched, its hills and its shots of the Palm OS 1.0 floating point calls"
+program = "game-cannon"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

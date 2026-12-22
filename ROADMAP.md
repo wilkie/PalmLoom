@@ -1303,9 +1303,24 @@ recorded: twenty were the device's at once. RollEm's differed in its
 popup triggers alone, of the large font, their arrows two rows high: a
 trigger's arrow is centered in its bounds, (height - 3) / 2 below their
 top, whatever its font, as `popuparrow` measures of the four text fonts
-in heights 9 to 22; the label's centering was right. Cannon, not among
-them, calls the Palm OS 1.0 floating point calls, `FplInit` and the
-rest, not yet kept.
+in heights 9 to 22; the label's centering was right.
+
+Cannon calls the Palm OS 1.0 floating point calls, `FplInit` and the
+rest, kept in 3.0 for old programs. Their rounding is their own, and
+measuring alone did not find it: a product of 16-bit partial products,
+each rounded, begun again with halved mantissas when its middle
+overflows; operands aligned by truncating; a quotient of halved
+mantissas; a float made a long rounded only within 16 bits of the
+point, all normalized mantissas rounding up at 16, through a mask made
+in 16 bits and widened with its sign. So the routines were read out of
+the ROM (+$1598A to +$16630), and `fpl` confirms the reading in every
+one of its 708 records, of 48 pairs of operands and the edges: two
+negatives' quotient negative, a difference with a subtrahend more than
+31 places greater the subtrahend unturned. `FplInit` allocates its
+table of powers of ten again each time. Cannon then retitles its form
+once drawn: `FrmSetTitle` erases the old tab and draws the new, as the
+form would be drawn with it (`settitle`), and its first screen is the
+device's (`corpus/cannon`).
 
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow

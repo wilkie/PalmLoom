@@ -350,3 +350,9 @@ sha256 = "7da6e2a8609eb24a3cb2da32d9e6dfa992c45739071e69566d7399950f52e119"
 source = "fetch"
 url = "https://archive.org/download/palm3_blackout/blackout.prc"
 sha256 = "27a8b85a8f13b90c3aee758a0303154f3830c83d446af1f490fd63e3daac2e8f"
+
+# Cannon
+[media.game-cannon]
+source = "fetch"
+url = "https://archive.org/download/palm3_cannon/cannon.prc"
+sha256 = "42cec7d4caf1364bbea3dc0398df109a1e46850c38ca68af22332e1323ed843b"

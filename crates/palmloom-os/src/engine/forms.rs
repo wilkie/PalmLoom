@@ -3567,20 +3567,40 @@ impl Engine {
 impl Engine {
     /// `void FrmSetTitle(FormType *formP, Char *newTitle)`: the title the
     /// pointer given. Before the form is drawn, as the Date Book sets its
-    /// date [measured: case:datebook#first]; drawn again on a form drawn,
-    /// not measured.
+    /// date [measured: case:datebook#first]. On a form drawn, the old
+    /// title's tab erased and the new drawn, as the form would be drawn
+    /// with it, shorter or longer; a modal form's bar drawn again
+    /// [measured: case:settitle].
     pub(super) fn frm_set_title(&mut self) -> Answer {
         let form = self.form_arg()?;
-        if self.read16(form + ATTR)? & VISIBLE != 0 {
-            return fault("FrmSetTitle on a form drawn: not measured");
-        }
         let title = self.arg32(4)?;
         for index in 0..self.object_count(form)? {
             if let (TITLE, at) = self.object(form, index)? {
-                return self.write32(at + 8, title);
+                if self.read16(form + ATTR)? & VISIBLE == 0 {
+                    return self.write32(at + 8, title);
+                }
+                let was = self.draw;
+                self.draw = form;
+                let done = self.retitle(form, at, title);
+                self.draw = was;
+                return done;
             }
         }
         fault("FrmSetTitle of a form without a title")
+    }
+
+    fn retitle(&mut self, form: u32, at: u32, title: u32) -> Answer {
+        let modal = self.read16(form + WINDOW_FLAGS)? & MODAL != 0;
+        let (_, _, bar, _) = self.plain_rectangle(at)?;
+        if !modal && bar <= 0 {
+            let old = self.string(self.read32(at + 8)?)?;
+            let (wide, _) = Self::measured(TITLE_FONT, &old)?;
+            self.rectangle_in_draw([0, 0, wide + 5, 13], 0, Mode::Erase)?;
+        } else if !modal {
+            return fault("FrmSetTitle on a drawn title given bounds: not measured");
+        }
+        self.write32(at + 8, title)?;
+        self.draw_title(form, at)
     }
 }
 

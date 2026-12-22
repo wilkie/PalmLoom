@@ -1,0 +1,84 @@
+{
+  "case": "settitle",
+  "caseHash": "sha256:60d9479646b60182d0f85c523d69f71f36c98255d9fbf0348896634856d7ff4c",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "6378E5CB 1250 0 0 159 38"
+        },
+        {
+          "args": "shorter",
+          "function": "drawn",
+          "result": "E8BC8C62 801 0 0 159 38"
+        },
+        {
+          "args": "shorter",
+          "function": "FrmGetTitle",
+          "result": "Short"
+        },
+        {
+          "args": "longer",
+          "function": "drawn",
+          "result": "0E0F4AC6 1772 0 0 159 38"
+        },
+        {
+          "args": "longer",
+          "function": "FrmGetTitle",
+          "result": "A title longer than either"
+        },
+        {
+          "args": "dialog",
+          "function": "drawn",
+          "result": "6A2EE07F 4388 0 0 159 121"
+        },
+        {
+          "args": "dialog shorter",
+          "function": "drawn",
+          "result": "43C1A9A9 4534 0 0 159 121"
+        },
+        {
+          "args": "dialog shorter",
+          "function": "FrmGetTitle",
+          "result": "Short"
+        },
+        {
+          "args": "dialog longer",
+          "function": "drawn",
+          "result": "819DCE98 4231 0 0 159 121"
+        },
+        {
+          "args": "dialog longer",
+          "function": "FrmGetTitle",
+          "result": "A title longer than either"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

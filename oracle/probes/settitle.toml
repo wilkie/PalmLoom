@@ -1,0 +1,3 @@
+about = "FrmSetTitle on a form drawn, and on a modal form drawn"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

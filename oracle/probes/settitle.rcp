@@ -1,0 +1,15 @@
+// The form the settitle probe draws and retitles.
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "A middling title"
+    LABEL "Under the title" AUTOID AT (10 30)
+END
+
+FORM ID 1100 AT (2 40 156 80)
+USABLE MODAL
+BEGIN
+    TITLE "A dialog's title"
+    LABEL "Inside" AUTOID AT (10 30)
+END

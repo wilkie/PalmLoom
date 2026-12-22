@@ -321,6 +321,7 @@ In the order that builds an engine:
 | `copy` | Windows made on and off the screen, copies between them in each mode, scrolling, saved bits, bitmaps |
 | `text` | Widths, line heights, word wrap, text drawn |
 | `forms` | A form of every kind of object, drawn: whole screens |
+| `fpl` | The Palm OS 1.0 floating point calls: longs made floats, the four operations, floats made longs and unsigned longs, of 48 pairs and the edges -- infinity, exponents far apart, the rounding about 16 bits from the point; FplInit twice, FplFree twice |
 | `events` | The order of events for each action of the pen and keys |
 | `fields` | Typing, selecting, scrolling, the insertion point |
 | `menus`, `lists`, `tables`, `alerts` | Each drawn, and each used by an enqueued pen |
@@ -478,6 +479,7 @@ In the order that builds an engine:
 | `datealarm` | The Date Book's Details..., Alarm, the units' popup, Hours, OK |
 | `htal` | `SysLibFind`, `SysLibLoad`, `SysLibTblEntry` and `SysLibRemove` of the PADHTAL Library; `DlkControl`'s LAN sync and filter table; `DlkGetSyncInfo`, every pointer given |
 | `semaphore` | Two resource semaphores made, one reserved and released, both deleted; one with a tag |
+| `settitle` | FrmSetTitle on a form drawn and on a modal form drawn, shorter and longer |
 | `memzero` | `MemHandleNew(0)` and `MemPtrNew(0)` |
 | `dbdirectory` | Card 0's databases by `DmGetDatabase`, the ROM's: each one's name, attributes, type, creator, version and sizes; how many, and where those in RAM begin. `MemCardInfo`'s sizes; how many cards and RAM heaps; each heap's ID, flags and size |
 | `dbsize` | `DmDatabaseSize` of a database made, empty, after records of 1, 2, 3, 4 and 10 bytes, an app info and a record removed; of the probe's own |

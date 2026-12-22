@@ -28,6 +28,7 @@ mod features;
 mod find;
 mod fields;
 mod float;
+mod fpl;
 mod font;
 mod forms;
 mod graffiti;
@@ -879,6 +880,15 @@ impl Engine {
             0xA196 => self.frm_update_scrollers(),
             0xA1A2 => self.frm_save_all_forms(),
             0xA0F5 => self.tim_get_seconds(),
+            0xA0DF => self.fpl_init(),
+            0xA0E0 => self.fpl_free(),
+            0xA0E4 => self.fpl_long_to_float(),
+            0xA0E5 => self.fpl_float_to_long(),
+            0xA0E6 => self.fpl_float_to_ulong(),
+            0xA0E7 => self.fpl_mul(),
+            0xA0E8 => self.fpl_add(),
+            0xA0E9 => self.fpl_sub(),
+            0xA0EA => self.fpl_div(),
             // `SndPlaySystemSound`: PalmLoom has no sound yet; the
             // Calculator's key click is heard, not seen. `MenuEraseStatus`:
             // the status a command stroke shows, which PalmLoom never
