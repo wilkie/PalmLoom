@@ -181,25 +181,35 @@ impl Engine {
                 None => None,
             },
         };
+        // `DmGetResource`'s last error: nought where found, else
+        // `dmErrResourceNotFound`, whatever it was before [measured:
+        // case:lasterr].
+        if system_too {
+            let error = if found.is_some() { 0 } else { super::datamgr::ERR_RESOURCE_NOT_FOUND };
+            self.set_last_error(error);
+        }
         let Some(data) = found else {
             return self.nil();
         };
         let source = opened.filter(|&database| self.rom_resource(database, kind, id).is_some());
-        let key = (kind, id, source.unwrap_or(0));
-        let handle = if let Some((handle, _)) = self.got.iter().find(|(_, of)| **of == key) {
-            *handle
-        } else {
-            let at = self.chunk(data.len() as u32)?;
-            self.write(at, &data)?;
-            // Its top bit set, as a handle's is [measured:
-            // case:heapplace#code 1's handle, the program's own].
-            let handle = self.chunk(4)? | super::memory::HANDLE_BIT;
-            self.write32(handle, at)?;
-            self.got.insert(handle, key);
-            handle
-        };
+        let handle = self.resource_handle((kind, id, source.unwrap_or(0)), &data)?;
         self.cpu.registers.a[0] = handle;
         Ok(())
+    }
+
+    /// A resource's handle, the one given before, or one made of its data.
+    pub(super) fn resource_handle(&mut self, key: ([u8; 4], u16, u32), data: &[u8]) -> Result<u32, Stop> {
+        if let Some((handle, _)) = self.got.iter().find(|(_, of)| **of == key) {
+            return Ok(*handle);
+        }
+        let at = self.chunk(data.len() as u32)?;
+        self.write(at, data)?;
+        // Its top bit set, as a handle's is [measured:
+        // case:heapplace#code 1's handle, the program's own].
+        let handle = self.chunk(4)? | super::memory::HANDLE_BIT;
+        self.write32(handle, at)?;
+        self.got.insert(handle, key);
+        Ok(handle)
     }
 
     /// The size of the resource whose data is at that address, where a

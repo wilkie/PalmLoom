@@ -171,10 +171,22 @@ impl Engine {
             };
             message = replace(&message, &[b'^', b'1' + index as u8], &with);
         }
-        let Some(starts) = font::starts(usize::from(BOLD), &message, MESSAGE_WIDTH) else {
+        let Some(mut starts) = font::starts(usize::from(BOLD), &message, MESSAGE_WIDTH) else {
             return fault("an alert's message that does not wrap");
         };
         let (_, line) = Self::measured(BOLD, b"")?;
+        // No line after a newline that ends the message, as BattleShip's
+        // ends [measured: case:alerttrail#ten, ten lines and a newline as
+        // high as ten]; and no more lines than the screen holds, the alert
+        // standing on the screen's bottom and reaching its top, the rest
+        // of the message not shown [measured: case:alerttrail#tall,
+        // fourteen lines, ten shown].
+        if starts.len() > 1 && starts.last() == Some(&message.len()) {
+            starts.pop();
+        }
+        let most = (160 - 2 * LEFT - MESSAGE_AT.1 - ABOVE_BUTTONS - BUTTON_HEIGHT - BELOW_BUTTONS) / line;
+        let ends: Vec<usize> = starts.iter().skip(1).copied().chain([message.len()]).collect();
+        starts.truncate(most as usize);
         let lines = starts.len() as i32;
         let height = MESSAGE_AT.1
             + (lines * line).max(MESSAGE_LEAST)
@@ -194,8 +206,7 @@ impl Engine {
         self.draw_alert_title(&title, width, help != 0)?;
         self.draw_icon(kind, ICON_AT)?;
         for (index, &start) in starts.iter().enumerate() {
-            let end = starts.get(index + 1).copied().unwrap_or(message.len());
-            let text = &message[start..end];
+            let text = &message[start..ends[index]];
             let text = text.strip_suffix(b"\n").unwrap_or(text);
             let y = MESSAGE_AT.1 + index as i32 * line;
             self.draw_text(BOLD, text, (MESSAGE_AT.0, y), Ink::Paint)?;

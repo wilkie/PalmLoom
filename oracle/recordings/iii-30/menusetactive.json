@@ -1,0 +1,124 @@
+{
+  "case": "menusetactive",
+  "caseHash": "sha256:2e2216c1161c6d1ab1530152b119821213e0618a02955a9cbb8da3ea0b47f162",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "active menu",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "drawn",
+          "result": "7B38F6BD 1196 0 0 159 38"
+        },
+        {
+          "args": "tap 20 18 after 100",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "first",
+          "function": "menu event",
+          "result": "1501"
+        },
+        {
+          "args": "after the first",
+          "function": "active menu",
+          "result": "1"
+        },
+        {
+          "args": "answer",
+          "function": "MenuSetActiveMenu nil",
+          "result": "1"
+        },
+        {
+          "args": "active after",
+          "function": "MenuSetActiveMenu nil",
+          "result": "0"
+        },
+        {
+          "args": "after nil",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38"
+        },
+        {
+          "args": "tap 20 18 after 100",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "after the key, after nil",
+          "function": "active menu",
+          "result": "0"
+        },
+        {
+          "args": "answer",
+          "function": "MenuSetActiveMenu own",
+          "result": "0"
+        },
+        {
+          "args": "active after",
+          "function": "MenuSetActiveMenu own",
+          "result": "2"
+        },
+        {
+          "args": "after own",
+          "function": "drawn",
+          "result": "80E861F1 1170 0 0 159 38"
+        },
+        {
+          "args": "tap 20 18 after 100",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "after own",
+          "function": "menu event",
+          "result": "1511"
+        },
+        {
+          "args": "after the key, after own",
+          "function": "active menu",
+          "result": "2"
+        },
+        {
+          "args": "answer",
+          "function": "MenuSetActiveMenu nil again",
+          "result": "2"
+        },
+        {
+          "args": "active after",
+          "function": "MenuSetActiveMenu nil again",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

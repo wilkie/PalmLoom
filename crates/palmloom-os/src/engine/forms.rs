@@ -731,6 +731,9 @@ impl Engine {
     }
 
     pub(super) fn set_active_form(&mut self, form: u32) -> Answer {
+        if form != self.forms.active {
+            self.form_menu_due();
+        }
         self.forms.active = form;
         self.draw = form;
         self.set_active_window(form);

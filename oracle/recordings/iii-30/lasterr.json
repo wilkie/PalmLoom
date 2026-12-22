@@ -1,0 +1,154 @@
+{
+  "case": "lasterr",
+  "caseHash": "sha256:d246a299f622b36e6e21476aa59ff7c4a54bf03a5bb338a63470bec71e99e9a0",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "DmOpenDatabaseByTypeCreator of none",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmCreateDatabase",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmCreateDatabase",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmOpenDatabaseByTypeCreator",
+          "function": "answer",
+          "result": "1"
+        },
+        {
+          "args": "DmOpenDatabaseByTypeCreator",
+          "function": "last error",
+          "result": "0"
+        },
+        {
+          "args": "DmOpenDatabaseInfo",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmOpenDatabaseInfo",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmDatabaseInfo",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmDatabaseInfo",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmNewHandle",
+          "function": "answer",
+          "result": "1"
+        },
+        {
+          "args": "DmNewHandle",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmSetDatabaseInfo",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmSetDatabaseInfo",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmWrite",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmWrite",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmGetResource there is",
+          "function": "answer",
+          "result": "1"
+        },
+        {
+          "args": "DmGetResource there is",
+          "function": "last error",
+          "result": "0"
+        },
+        {
+          "args": "DmGetResource there is not",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmGetResource there is not",
+          "function": "last error",
+          "result": "528"
+        },
+        {
+          "args": "DmGetResource there is, after one there is not",
+          "function": "last error",
+          "result": "0"
+        },
+        {
+          "args": "DmNumRecords",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmNumRecords",
+          "function": "last error",
+          "result": "519"
+        },
+        {
+          "args": "DmCloseDatabase",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "DmCloseDatabase",
+          "function": "last error",
+          "result": "519"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1370,6 +1370,23 @@ at 5,800 after either, and after `SysTaskDelay` at what it had spent
 before. Dali Clock's frames keep within 0.04 of a tick of the device's
 now, and still cross a tick's edge the other side at one frame.
 
+Thirty-eight more games are in the corpus, and thirty-seven of their first
+screens are the device's. DicePro sets no menu active with
+`MenuSetActiveMenu` (`menusetactive`). PocketRace throws when
+`DmGetLastErr` is not nought after a `DmGetResource` that finds, which
+leaves it nought, as a `DmOpenDatabaseByTypeCreator` that finds does
+(`lasterr`); and draws its scores in a table's custom items, which are
+drawn with the font the item before left and are not erased first
+(`tablecustom`). Space Trader loads its code segments from
+`SysAppStartup`'s `codeH` (`appinfo`). BattleShip's alert ends with a
+newline, which adds no line, and an alert is no higher than the screen
+(`alerttrail`). Klondike seeds its deal after erasing two windows off the
+screen, `WinEraseWindow` costing as `WinEraseRectangle` (`trapcost20`).
+Maze Madness seeds its maze some ticks sooner than the device: what
+`FrmInitForm` and `FrmDrawForm` cost by their objects is not measured.
+MazeWars writes into the Data Manager's own structures of its database
+open, which PalmLoom does not make, and is left out.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

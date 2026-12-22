@@ -70,6 +70,7 @@ impl Engine {
                 let (width, height) = self.extent(self.arg32(0)?)?;
                 5_436.0 + height * (175.65 + 1.0638 * width)
             }
+            0xA206 => self.erase_window_cost()?,
             0xA229 => self.fill_cost()?,
             0xA209 => self.copy_cost()?,
             0xA213 => self.line_cost()?,
@@ -359,6 +360,15 @@ impl Engine {
             less += 330.0;
         }
         Ok(12_300.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
+    }
+
+    /// `WinEraseWindow`: 3,920, and 1.0453 times `WinEraseRectangle`'s rows
+    /// of the draw window's width and height (200 of 160 by 160 in 75
+    /// ticks, of 80 by 40 in 18, of the display in 75; case:trapcost20).
+    fn erase_window_cost(&self) -> Result<f64, super::Stop> {
+        let width = f64::from(self.read16(self.draw)?);
+        let height = f64::from(self.read16(self.draw + 2)?);
+        Ok(3_920.0 + 1.0453 * height * (175.65 + 1.0638 * width))
     }
 
     /// `FrmDrawForm`: 68,494 for a form of a title alone, and 93,056 a

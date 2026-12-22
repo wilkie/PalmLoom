@@ -17,6 +17,8 @@ use super::{Answer, Engine, Stop, fault};
 /// The Data Manager's errors [measured: case:datamgr].
 const ERR_DATABASE_OPEN: u32 = 0x0205;
 const ERR_CANT_FIND: u32 = 0x0207;
+/// `dmErrResourceNotFound`.
+pub(super) const ERR_RESOURCE_NOT_FOUND: u32 = 0x0210;
 const ERR_UNIQUE_ID_NOT_FOUND: u32 = 0x0218;
 const ERR_ALREADY_EXISTS: u32 = 0x0219;
 const ERR_INVALID_NAME: u32 = 0x021A;
@@ -1026,7 +1028,14 @@ impl Engine {
             self.cpu.registers.a[0] = 0;
             return Ok(());
         };
+        // Found, the last error nought [measured: case:lasterr].
+        self.dm.last_error = 0;
         self.open_made(id, mode)
+    }
+
+    /// What `DmGetLastErr` answers next.
+    pub(super) fn set_last_error(&mut self, error: u32) {
+        self.dm.last_error = error;
     }
 
     fn open_made(&mut self, id: u32, mode: u16) -> Answer {

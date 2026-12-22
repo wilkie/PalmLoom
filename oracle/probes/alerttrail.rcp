@@ -1,0 +1,48 @@
+// The alerts the alerttrail probe shows: the same message with no newline
+// at its end, one and two; and one of more lines than the screen holds.
+
+FORM ID 1800 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Alerts"
+END
+
+ALERT ID 1801
+INFORMATION
+BEGIN
+    TITLE "Plain"
+    MESSAGE "One line"
+    BUTTONS "OK"
+END
+
+ALERT ID 1802
+INFORMATION
+BEGIN
+    TITLE "Newline"
+    MESSAGE "One line\n"
+    BUTTONS "OK"
+END
+
+ALERT ID 1803
+INFORMATION
+BEGIN
+    TITLE "Two"
+    MESSAGE "One line\n\n"
+    BUTTONS "OK"
+END
+
+ALERT ID 1804
+INFORMATION
+BEGIN
+    TITLE "Tall"
+    MESSAGE "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14"
+    BUTTONS "OK"
+END
+
+ALERT ID 1805
+INFORMATION
+BEGIN
+    TITLE "Ten"
+    MESSAGE "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n"
+    BUTTONS "OK"
+END

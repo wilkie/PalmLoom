@@ -550,6 +550,12 @@ In the order that builds an engine:
 | `newhandle` | DmNewHandle, as Puzzle calls it, of four sizes: its handle, D0 and the error |
 | `winenable` | WinEnableWindow and WinDisableWindow: a window's flags after each, off the screen, the display's, a form's and a modal form's |
 | `waitwake` | Where in the tick a program goes on after EvtGetEvent and SysTaskDelay wait 1 to 12 ticks: TimGetTicks counted to the next tick |
+| `trapcost20` | WinEraseWindow, as Klondike calls it: windows off the screen of 160 by 160 and 80 by 40, and the display |
+| `menusetactive` | MenuSetActiveMenu, as DicePro calls it with nil: what it answers, and the menu the menu key opens after |
+| `lasterr` | DmGetLastErr after each Data Manager call PocketRace makes, a failed DmOpenDatabaseByTypeCreator first |
+| `appinfo` | SysAppStartup's SysAppInfoType, as Space Trader reads it to load its code: each field, and how it stands to the program's code, stack and globals |
+| `alerttrail` | An alert's height by how its message ends, as BattleShip's ends with a newline: none, one, two, ten lines and one, fourteen lines |
+| `tablecustom` | The font and the clip a table's custom items are drawn with, after each other kind of item, and whether they are erased first, as PocketRace draws its scores |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
@@ -881,6 +887,12 @@ in the documentation; all of it is what an engine has to do to agree.
 | `newhandle` | DmNewHandle of 100 to 64,000 bytes made, its handle in D0 as well as A0; of 2,000,000 nought in both, DmGetLastErr nought |
 | `winenable` | windowFlags' bit 0x0800 set by WinEnableWindow and a form made active, cleared by WinDisableWindow; the display's flags nought whatever is done |
 | `waitwake` | After EvtGetEvent's time out the program goes on 7,056 clocks past the tick's edge; after SysTaskDelay 5,822 for a tick, 4,600 for 2 to 12 |
+| `trapcost20` | WinEraseWindow 3,920 clocks and 1.0453 times WinEraseRectangle's rows of the window's size: 200 of 160 by 160 in 75 ticks, of 80 by 40 in 18 |
+| `menusetactive` | MenuSetActiveMenu answers the menu active before; nil set, the menu key opens nothing, the form's menu not loaded again; a menu set, the key opens it |
+| `lasterr` | DmGetLastErr: left by a failed DmOpenDatabaseByTypeCreator, kept by DmCreateDatabase, DmOpenDatabaseInfo, DmDatabaseInfo, DmNewHandle, DmSetDatabaseInfo, DmWrite, DmNumRecords and DmCloseDatabase; nought after a DmOpenDatabaseByTypeCreator or DmGetResource that finds, dmErrResourceNotFound after a DmGetResource that does not |
+| `appinfo` | SysAppStartup's SysAppInfoType: codeH code 1's handle, stackP and stackEndP the stack's first and last bytes, globalsChunkP the globals' chunk, a5Ptr A5, globalEndP the globals' last byte, memOwnerID 2; a long more on the stack under PilotMain's frame than its return |
+| `alerttrail` | No line after a newline that ends an alert's message; an alert no higher than the screen, ten lines of the standard bold shown at most |
+| `tablecustom` | A custom item drawn with the font the item before left, the first with the font as set; each other item leaves it bold, and TblDrawTable leaves it so; the clip the whole screen; a custom item's bounds not erased first |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |

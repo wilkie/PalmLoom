@@ -110,6 +110,8 @@ pub(super) enum Step {
         row: u16,
         column: u16,
         bounds: [i32; 4],
+        /// Whether a custom item is erased before its routine draws it.
+        erased: bool,
     },
     /// A table's row drawn, so valid.
     Valid { table: u32, row: u16 },
@@ -329,13 +331,10 @@ impl Engine {
 
     /// The steps that draw a table: every row placed, or the invalid ones
     /// only; and below the last, to the table's bottom, erased.
-    fn table_steps(&mut self, table: u32, invalid_only: bool) -> Result<VecDeque<Step>, Stop> {
+    fn table_steps(&mut self, table: u32, invalid_only: bool, restore: bool) -> Result<VecDeque<Step>, Stop> {
         let [left, top, width, height] = self.rect_at_table(table)?;
         let columns = self.placed_columns(table)?;
-        // The font bold while a table draws, a column's routine called
-        // with it, and as it was after [measured: case:tables#open, the
-        // fonts].
-        let mut steps = VecDeque::from([Step::Font(BOLD)]);
+        let mut steps = VecDeque::new();
         let mut bottom = top;
         for (row, y, tall) in self.placed_rows(table)? {
             bottom = y + tall;
@@ -343,11 +342,19 @@ impl Engine {
                 continue;
             }
             for &(column, x, wide) in &columns {
+                // Each item but a custom one leaves the font bold, a
+                // column's routine called with the font as the item before
+                // left it, the first with the font as it was [measured:
+                // case:tablecustom; case:tables#open, the fonts].
+                if self.byte(self.item_at(table, row, column)?)? != CUSTOM_ITEM {
+                    steps.push_back(Step::Font(BOLD));
+                }
                 steps.push_back(Step::Item {
                     table,
                     row,
                     column,
                     bounds: [x, y, wide, tall],
+                    erased: restore,
                 });
             }
             // The item selected, drawn so [measured: case:addrdelete#listed,
@@ -366,7 +373,12 @@ impl Engine {
         if bottom < top + height {
             steps.push_back(Step::Erase([left, bottom, width, top + height - bottom]));
         }
-        steps.push_back(Step::Font(self.font));
+        // The font as it was after, where a form draws the table
+        // [measured: case:tables#open]; `TblDrawTable` leaves it as the
+        // last item did [measured: case:tablecustom, after].
+        if restore {
+            steps.push_back(Step::Font(self.font));
+        }
         let attr = self.read16(table + ATTR)?;
         self.write16(table + ATTR, attr | VISIBLE)?;
         Ok(steps)
@@ -378,7 +390,7 @@ impl Engine {
         while let Some(step) = steps.pop_front() {
             match step {
                 Step::Object { kind, at, .. } if kind == TABLE => {
-                    let mut more = self.table_steps(at, false)?;
+                    let mut more = self.table_steps(at, false, true)?;
                     more.extend(steps);
                     steps = more;
                 }
@@ -437,9 +449,18 @@ impl Engine {
                     row,
                     column,
                     bounds,
+                    erased,
                 } => {
-                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                    // Erased first; but drawn by `TblDrawTable`, a custom
+                    // item is left to its routine to draw it all, what was
+                    // there staying where it does not [measured:
+                    // case:tablecustom#below]. A form's table and one
+                    // redrawn, erased [measured: case:memopage,
+                    // case:datedetails].
                     let item = self.item_at(table, row, column)?;
+                    if erased || self.byte(item)? != CUSTOM_ITEM {
+                        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                    }
                     if Self::is_text(self.byte(item)?) {
                         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
                         if routine == 0 {
@@ -690,7 +711,7 @@ impl Engine {
     fn draw_table_steps(&mut self, table: u32, invalid_only: bool) -> Answer {
         let was = self.draw;
         let mut steps = VecDeque::from([Step::Draw(self.forms.active)]);
-        steps.extend(self.table_steps(table, invalid_only)?);
+        steps.extend(self.table_steps(table, invalid_only, invalid_only)?);
         steps.push_back(Step::Draw(was));
         self.run_steps(steps)
     }

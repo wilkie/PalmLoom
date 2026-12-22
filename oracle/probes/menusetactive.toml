@@ -1,0 +1,3 @@
+about = "MenuSetActiveMenu: nil and a menu of the program's own set on a form with a menu, what it answers, and the menu the menu key opens after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

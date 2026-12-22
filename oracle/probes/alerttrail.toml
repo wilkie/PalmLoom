@@ -1,0 +1,3 @@
+about = "An alert's height by how its message ends: no newline, one and two after a line, ten lines and a newline, fourteen lines"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

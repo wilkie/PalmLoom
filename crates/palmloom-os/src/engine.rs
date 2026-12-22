@@ -178,6 +178,8 @@ pub struct Engine {
     live_windows: u32,
     /// The program's stack's size, from its `pref` 0.
     stack_size: u32,
+    /// The program's stack's end, past its last byte.
+    stack_top: u32,
     /// What a program's start leaves: its globals' size, and the dynamic
     /// heap's chunks as they were, by count and bytes, to tell that
     /// nothing was made since (`MemHeapFreeBytes`).
@@ -292,6 +294,7 @@ impl Engine {
             alarms: alarms::Alarms::default(),
             own_entry: 0,
             stack_size: 0,
+            stack_top: 0,
             cycles_counted: 0,
             live_chunks: 0,
             live_windows: 0,
@@ -327,9 +330,8 @@ impl Engine {
         // in ROM or RAM [measured: case:trapsurv#end/table]; here, all ones.
         engine.write32(TRAP_TABLE + u32::from(TRAPS) * 4, 0xFFFF_FFFF)?;
 
-        let code = match engine.resource(*b"code", 1) {
-            Some(code) => code.to_vec(),
-            None => return fault("no code 1"),
+        let Some(code) = engine.resource(*b"code", 1).map(<[u8]>::to_vec) else {
+            return fault("no code 1");
         };
         let entry = engine.chunk(code.len() as u32)?;
         engine.write(entry, &code)?;
@@ -344,15 +346,18 @@ impl Engine {
             _ => DEFAULT_STACK,
         };
         let top = engine.new_stack(stack)?;
-        engine.stack_size = stack;
+        (engine.stack_size, engine.stack_top) = (stack, top);
 
         // Palm OS runs programs in supervisor mode [measured: SR is $2000
         // inside an application's call of EvtGetEvent, oracle/README.md].
         engine.cpu.address_mask = ADDRESS_MASK;
         engine.cpu.line_a_exits = true;
         engine.cpu.registers.sr = Registers::SUPERVISOR;
-        engine.cpu.registers.set_sp(top - 4);
-        engine.write32(top - 4, RETURNED)?;
+        // A long more on it than the return, as the reference has
+        // [measured: case:appinfo, a local's place between the stack's
+        // ends].
+        engine.cpu.registers.set_sp(top - 8);
+        engine.write32(top - 8, RETURNED)?;
         engine.cpu.registers.pc = entry;
         Ok(engine)
     }
@@ -1031,6 +1036,7 @@ impl Engine {
             0xA1F8 => self.win_delete_window(),
             0xA202 => self.win_enable_window(true),
             0xA203 => self.win_enable_window(false),
+            0xA1C3 => self.menu_set_active_menu(),
             0xA1FC => self.win_set_active_window(),
             0xA1FD => self.win_set_draw_window(),
             0xA204 => self.win_get_window_frame_rect(),
@@ -1191,11 +1197,27 @@ impl Engine {
         }
 
         // The SysAppInfoType a program reads its launch from: the command,
-        // the parameter block, the flags, as the start-up code reads them.
+        // the parameter block, the flags, as the start-up code reads them;
+        // code 1's handle, as `DmGet1Resource` gives it, its stack's start
+        // and end, its owner, its globals' chunk, A5 and its globals' end,
+        // as Space Trader's start-up code reads them to load the rest of
+        // its code [measured: case:appinfo]. The task, the database open
+        // and the root, not modelled: nought.
         let info = self.chunk(64)?;
         self.write16(info, command)?;
         self.write32(info + 2, block)?;
         self.write16(info + 6, flags)?;
+        if let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) {
+            let handle = self.resource_handle((*b"code", 1, 0), &code)?;
+            self.write32(info + 12, handle)?;
+        }
+        self.write32(info + 20, self.stack_top - self.stack_size)?;
+        self.write16(info + 28, 2)?;
+        self.write32(info + 24, globals)?;
+        self.write32(info + 40, a5)?;
+        // The stack's end and the globals', each its last byte.
+        self.write32(info + 44, self.stack_top - 1)?;
+        self.write32(info + 48, a5 + above - 1)?;
 
         let previous = self.cpu.registers.a[5];
         self.write32(info_out, info)?;

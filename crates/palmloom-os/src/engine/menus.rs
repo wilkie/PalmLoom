@@ -80,6 +80,9 @@ pub(super) struct Menus {
     status: Option<(u32, (i32, i32))>,
     /// The tick the status goes at, waited for.
     status_until: Option<u32>,
+    /// Whether `MenuSetActiveMenu` made no menu the active one: the form's
+    /// not loaded then when next asked for.
+    none_set: bool,
 }
 
 /// How long the status shows, waited for with nothing else coming:
@@ -124,7 +127,7 @@ impl Engine {
             return Ok(Some(self.menus.bar));
         }
         let form = self.forms.active;
-        if form == 0 {
+        if form == 0 || self.menus.none_set {
             return Ok(None);
         }
         let id = self.read16(form + FORM_MENU)?;
@@ -215,8 +218,34 @@ impl Engine {
         self.write16(form + FORM_MENU, id)?;
         if form == self.forms.active {
             self.dispose_menu()?;
+            self.form_menu_due();
         }
         Ok(())
+    }
+
+    /// `MenuBarType *MenuSetActiveMenu(MenuBarType *menuP)`: the menu
+    /// given made the active one, and the one active before answered. Nil
+    /// given, no menu is active, and the menu key opens none, the active
+    /// form's menu not loaded again [measured: case:menusetactive#after
+    /// nil]; a menu given, the key opens it [measured:
+    /// case:menusetactive#after own]. Another menu set while the active
+    /// one shows is not measured.
+    pub(super) fn menu_set_active_menu(&mut self) -> Answer {
+        let menu = self.arg32(0)?;
+        let was = self.menus.bar;
+        if was != 0 && was != menu && self.bar_attr(was)? & VISIBLE != 0 {
+            return fault("MenuSetActiveMenu while the active menu shows: not measured");
+        }
+        self.menus.bar = menu;
+        self.menus.none_set = menu == 0;
+        self.cpu.registers.a[0] = was;
+        Ok(())
+    }
+
+    /// A form made active, its menu loaded when next asked for, whatever
+    /// `MenuSetActiveMenu` set before.
+    pub(super) fn form_menu_due(&mut self) {
+        self.menus.none_set = false;
     }
 
     /// `MenuBarType *MenuGetActiveMenu(void)`: nil until a form's menu is

@@ -1,0 +1,3 @@
+about = "WinEraseWindow's cost, as Klondike calls it: windows off the screen of two sizes and the display"
+configurations = ["iii-30"]
+timeout = 300

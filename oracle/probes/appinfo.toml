@@ -1,0 +1,3 @@
+about = "SysAppStartup's SysAppInfoType, as Space Trader reads it: each field, and how it stands to the program's code, database, stack and globals"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

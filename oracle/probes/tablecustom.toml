@@ -1,0 +1,3 @@
+about = "The font and the clip a table's custom items are drawn with, after each other kind of item, as PocketRace draws its scores"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

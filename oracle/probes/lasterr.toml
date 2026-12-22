@@ -1,0 +1,3 @@
+about = "DmGetLastErr after each Data Manager call PocketRace makes, a failed DmOpenDatabaseByTypeCreator first"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

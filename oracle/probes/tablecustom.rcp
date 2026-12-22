@@ -1,0 +1,9 @@
+// The form the tablecustom probe works with: a table of one row, a custom
+// item between each of the other kinds.
+
+FORM ID 1900 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Custom"
+    TABLE ID 1901 AT (0 20 160 24) ROWS 2 COLUMNS 9 COLUMNWIDTHS 16 18 16 20 16 32 16 12 14
+END

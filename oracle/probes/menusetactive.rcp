@@ -1,0 +1,26 @@
+// The form and menus the menusetactive probe works in: the form has a
+// menu of its own, 1500, and the probe makes another, 1510, with MenuInit.
+
+MENU ID 1500
+BEGIN
+    PULLDOWN "Form"
+    BEGIN
+        MENUITEM "Form item" ID 1501
+    END
+END
+
+MENU ID 1510
+BEGIN
+    PULLDOWN "Own"
+    BEGIN
+        MENUITEM "Own item" ID 1511
+    END
+END
+
+FORM ID 1500 AT (0 0 160 160)
+USABLE
+MENUID 1500
+BEGIN
+    TITLE "Menus"
+    LABEL "Under the menu" AUTOID AT (10 30)
+END

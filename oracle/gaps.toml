@@ -579,3 +579,35 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
 reason = "Dali Clock reads the reference's seconds at the reference's moments (traced, TimSecondsToDateTime of each), and its frames keep within 0.04 of a tick of the reference's for 414, each wait ending where the reference's does (waitwake); but PalmLoom's frames gain about 66 clocks each on the reference's, and at the 415th its TimGetTicks falls 0.039 of a tick before a tick's edge where the reference's falls 0.004 after it. Its EvtGetEvent then waits a tick the longer, twice more after, and its digits are pictured mid-change three ticks behind. Where the 66 clocks are, not found: TimGetSeconds costs what the reference spends to within 4 (trapcost19)."
+
+[[gap]]
+case = "appinfo"
+where = { function = "field", args = "codeH" }
+kind = "gap"
+reason = "The SysAppInfoType's codeH: code 1's handle is the one DmGet1Resource gives in both (agreeing), but PalmLoom's heaps do not hold the system's own chunks, so the handle is not where the reference's is (as heapplace's)."
+
+[[gap]]
+case = "appinfo"
+where = { function = "field", args = "dbP" }
+kind = "gap"
+reason = "The SysAppInfoType's dbP: the program's database open is the reference's own structure, which PalmLoom does not make: nought."
+
+[[gap]]
+case = "appinfo"
+where = { function = "field", args = "taskID" }
+kind = "gap"
+reason = "The SysAppInfoType's taskID: the reference's task, which PalmLoom does not model: nought."
+
+[[gap]]
+case = "appinfo"
+where = { function = "field", args = "dmAccessP" }
+kind = "gap"
+reason = "The SysAppInfoType's dmAccessP: the reference's own structure of the program's database open, which PalmLoom does not make: nought."
+
+[[gap]]
+case = "corpus/mazemad"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Maze Madness seeds SysRandom with TimGetTicks, and reads it some ticks sooner than the reference (983, PalmLoom 980): its calls are the reference's, in the reference's order (traced), but FrmInitForm costs PalmLoom nothing where the reference spends 0.23 of a tick a form, and FrmDrawForm is charged by its buttons only, where the reference spends more on its other objects. Its maze is another. What forms cost by their objects, not measured."
+

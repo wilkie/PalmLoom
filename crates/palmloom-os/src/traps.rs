@@ -356,6 +356,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA1BF, "MenuHandleEvent", 12),
     kept_trap(0xA1C1, "MenuEraseStatus", 4),
     kept_trap(0xA1C2, "MenuGetActiveMenu", 0),
+    kept_trap(0xA1C3, "MenuSetActiveMenu", 4),
     kept_trap(0xA1C4, "RctSetRectangle", 12),
     kept_trap(0xA1C5, "RctCopyRectangle", 8),
     kept_trap(0xA1C6, "RctInsetRectangle", 6),

@@ -1,0 +1,119 @@
+{
+  "case": "appinfo",
+  "caseHash": "sha256:c4f27dc343aee7455ad1d3aa6b73a99e5f9fcc3d9558b57f14de3ec6d717e87f",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "info",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "is DmGet1Resource of code 1",
+          "function": "codeH",
+          "result": "1"
+        },
+        {
+          "args": "codeH",
+          "function": "field",
+          "result": "900181EA"
+        },
+        {
+          "args": "dbP",
+          "function": "field",
+          "result": "0001524C"
+        },
+        {
+          "args": "below a local by",
+          "function": "stackP",
+          "result": "4035"
+        },
+        {
+          "args": "below A5 by",
+          "function": "globalsChunkP",
+          "result": "260"
+        },
+        {
+          "args": "is A5",
+          "function": "a5Ptr",
+          "result": "1"
+        },
+        {
+          "args": "above a local by",
+          "function": "stackEndP",
+          "result": "60"
+        },
+        {
+          "args": "above A5 by",
+          "function": "globalEndP",
+          "result": "39"
+        },
+        {
+          "args": "is the info",
+          "function": "rootP",
+          "result": "0"
+        },
+        {
+          "args": "taskID",
+          "function": "field",
+          "result": "00017900"
+        },
+        {
+          "args": "memOwnerID",
+          "function": "field",
+          "result": "00000002"
+        },
+        {
+          "args": "dmAccessP",
+          "function": "field",
+          "result": "0001524C"
+        },
+        {
+          "args": "dmLastErr",
+          "function": "field",
+          "result": "00000000"
+        },
+        {
+          "args": "errExceptionP",
+          "function": "field",
+          "result": "00000000"
+        },
+        {
+          "args": "extraP",
+          "function": "field",
+          "result": "00000000"
+        },
+        {
+          "args": "launchFlags",
+          "function": "field",
+          "result": "0000008E"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
