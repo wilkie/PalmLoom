@@ -579,6 +579,8 @@ In the order that builds an engine:
 | `trapcost15` | As trapcost, of a game's loop of nil events: EvtGetEvent with no wait, SysHandleEvent, MenuHandleEvent and FrmDispatchEvent, each 2,000 times |
 | `trapcost16` | As trapcost, of WinDrawBitmap of 8 by 8, 16 by 8 and 8 by 16 to the display at columns within and across the display's words, at rows 0 and 68 |
 | `trapcost17` | As trapcost, of TimSetSeconds of the time it is, and of a day later and back |
+| `trapcost18` | As trapcost, of WinSaveBits and WinRestoreBits of screens that compress and that do not, across 16 to 160 and 20 to 160 lines high |
+| `trapcost19` | As trapcost, of TimGetSeconds, as Dali Clock waits for the second to turn |
 | `secondturn` | The ticks at which TimGetSeconds turns, three times |
 | `randomcreate` | SysRandom first thing and after DmCreateDatabase, a database deleted and made again and a second made; and the ticks 30 made and deleted take, in turn and in a run |
 | `graylines` | WinDrawGrayLine's black pixels along columns at even and odd x and rows at even and odd y, drawn from either end |
@@ -900,6 +902,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost15` | A game's loop of nil events: EvtGetEvent with no wait 7,412 clocks, SysHandleEvent 494, MenuHandleEvent 576, FrmHandleEvent 741, FrmDispatchEvent 1,318 |
 | `trapcost16` | WinDrawBitmap of 8 and 16 across: by the display's words a row spans and the shift, 330 more below row 0 |
 | `trapcost17` | TimSetSeconds 58.9 ticks to the time it is, 59.0 to another: the system launches each program to tell it of the change |
+| `trapcost18` | A save of the screen 4.84 ticks across 160, compressed or not; restored, 3.16 compressed and 0.40 kept as it is: by its lines and their bytes, fitted (`saved_cost`) |
+| `trapcost19` | TimGetSeconds 2,273 clocks, the loop's own taken away |
 | `penraw` | PenGetRawPen: 0xFFF6 with the pen up; down, x 255 less the screen's and y 255 less the digitizer's step; PenRawToScreen back |
 | `memoshift` | Graffiti's indicator in a memo: the punctuation shift a dot, caps lock an arrow over a line, each erased as it goes |
 | `memoshift2` | Under the shift, a 7 is typed as it is and the shift goes; a tap shows the punctuation shift's dot in the arrow's place, the shift gone |

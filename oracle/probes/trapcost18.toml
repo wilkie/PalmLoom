@@ -1,0 +1,3 @@
+about = "What WinSaveBits and WinRestoreBits of the screen cost in the processor's time, by what is on it"
+configurations = ["iii-30"]
+timeout = 1200

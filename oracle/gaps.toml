@@ -475,3 +475,107 @@ case = "heapplace"
 where = { function = "place", args = "code 1" }
 kind = "gap"
 reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "blank, 80" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 128, PalmLoom 127, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "blank, 40" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 99, PalmLoom 98, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and deleted, 25", args = "blank, 40" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 60, PalmLoom 59, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "blank, 16" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 67, PalmLoom 69, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and deleted, 25", args = "blank, 16" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 41, PalmLoom 42, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "blank, 80 lines" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 104, PalmLoom 105, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "every byte differing" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 130, PalmLoom 131, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and deleted, 25", args = "every byte differing" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 119, PalmLoom 120, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "every byte differing, 40" }
+kind = "gap"
+reason = "A save kept as the bits are, 40 or 16 across, takes 63 ticks for 25 on the reference, PalmLoom 60: the cost of such saves, fitted to 2 to 20 bytes a line, is not straight in the bytes (16 and 40 across cost less and more than the line through 80 and 160 gives). What it follows is not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and deleted, 25", args = "every byte differing, 40" }
+kind = "gap"
+reason = "A save kept as the bits are, 40 or 16 across, takes 57 ticks for 25 on the reference, PalmLoom 54: the cost of such saves, fitted to 2 to 20 bytes a line, is not straight in the bytes (16 and 40 across cost less and more than the line through 80 and 160 gives). What it follows is not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "every byte differing, 16" }
+kind = "gap"
+reason = "A save kept as the bits are, 40 or 16 across, takes 36 ticks for 25 on the reference, PalmLoom 39: the cost of such saves, fitted to 2 to 20 bytes a line, is not straight in the bytes (16 and 40 across cost less and more than the line through 80 and 160 gives). What it follows is not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and deleted, 25", args = "every byte differing, 16" }
+kind = "gap"
+reason = "A save kept as the bits are, 40 or 16 across, takes 32 ticks for 25 on the reference, PalmLoom 35: the cost of such saves, fitted to 2 to 20 bytes a line, is not straight in the bytes (16 and 40 across cost less and more than the line through 80 and 160 gives). What it follows is not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and restored, 25", args = "every byte differing, 80 lines" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 68, PalmLoom 69, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and deleted, 25", args = "every byte differing, 80 lines" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 62, PalmLoom 63, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "trapcost18"
+where = { function = "saved and deleted, 25", args = "a quarter differing" }
+kind = "gap"
+reason = "Within a tick of 25 calls: the reference takes 122, PalmLoom 123, the cost fitted to all of trapcost18's saves and restores by least squares (its fixed part, a part a line and a part a byte of each line) falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "corpus/balloon"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "The Mad Balloon's title, which it draws itself two bits a pixel and moves, is pictured two pixels from where the reference has it. It makes the reference's calls in the reference's order (traced); past FrmDrawForm, its save behind charged (trapcost18), it is 3.7 ticks the sooner, DmFindDatabase and DmNewRecord costing it nothing and DmCreateDatabase more than the reference spends, none of them measured here; and its frames, its own instructions drawing, come 0.024 of a tick a frame sooner than the reference's, 15 ticks over 260. Where its own instructions spend less than the reference's, not found."
+
+[[gap]]
+case = "corpus/daliclock"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Dali Clock reads the reference's seconds at the reference's moments (traced, TimSecondsToDateTime of each) and its frames keep within a third of a tick of the reference's for 400, PalmLoom's the sooner; then at three frames its TimGetTicks reads the tick before the reference's, its EvtGetEvent waits a tick the longer, and its digits are pictured mid-change two ticks behind. Where its own instructions spend less than the reference's, not found."

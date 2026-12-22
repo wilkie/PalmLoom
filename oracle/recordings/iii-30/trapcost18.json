@@ -1,0 +1,304 @@
+{
+  "case": "trapcost18",
+  "caseHash": "sha256:095d2ee55f6573a5e52f7157d0cd514f574706c7425c6a3cdc20bccbe353912c",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "blank",
+          "function": "saved and restored, 25",
+          "result": "200"
+        },
+        {
+          "args": "blank",
+          "function": "saved and deleted, 25",
+          "result": "121"
+        },
+        {
+          "args": "blank",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "blank, 80",
+          "function": "saved and restored, 25",
+          "result": "128"
+        },
+        {
+          "args": "blank, 80",
+          "function": "saved and deleted, 25",
+          "result": "77"
+        },
+        {
+          "args": "blank, 80",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "blank, 40",
+          "function": "saved and restored, 25",
+          "result": "99"
+        },
+        {
+          "args": "blank, 40",
+          "function": "saved and deleted, 25",
+          "result": "60"
+        },
+        {
+          "args": "blank, 40",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "blank, 16",
+          "function": "saved and restored, 25",
+          "result": "67"
+        },
+        {
+          "args": "blank, 16",
+          "function": "saved and deleted, 25",
+          "result": "41"
+        },
+        {
+          "args": "blank, 16",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "blank, 40 at 60",
+          "function": "saved and restored, 25",
+          "result": "102"
+        },
+        {
+          "args": "blank, 40 at 60",
+          "function": "saved and deleted, 25",
+          "result": "59"
+        },
+        {
+          "args": "blank, 40 at 60",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "blank, 80 lines",
+          "function": "saved and restored, 25",
+          "result": "104"
+        },
+        {
+          "args": "blank, 80 lines",
+          "function": "saved and deleted, 25",
+          "result": "64"
+        },
+        {
+          "args": "blank, 80 lines",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "blank, 20 lines",
+          "function": "saved and restored, 25",
+          "result": "33"
+        },
+        {
+          "args": "blank, 20 lines",
+          "function": "saved and deleted, 25",
+          "result": "22"
+        },
+        {
+          "args": "blank, 20 lines",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "blank, 16 by 20 lines",
+          "function": "saved and restored, 25",
+          "result": "16"
+        },
+        {
+          "args": "blank, 16 by 20 lines",
+          "function": "saved and deleted, 25",
+          "result": "12"
+        },
+        {
+          "args": "blank, 16 by 20 lines",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "black",
+          "function": "saved and restored, 25",
+          "result": "200"
+        },
+        {
+          "args": "black",
+          "function": "saved and deleted, 25",
+          "result": "121"
+        },
+        {
+          "args": "black",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "every byte differing",
+          "function": "saved and restored, 25",
+          "result": "130"
+        },
+        {
+          "args": "every byte differing",
+          "function": "saved and deleted, 25",
+          "result": "119"
+        },
+        {
+          "args": "every byte differing",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "every byte differing, 80",
+          "function": "saved and restored, 25",
+          "result": "80"
+        },
+        {
+          "args": "every byte differing, 80",
+          "function": "saved and deleted, 25",
+          "result": "73"
+        },
+        {
+          "args": "every byte differing, 80",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "every byte differing, 40",
+          "function": "saved and restored, 25",
+          "result": "63"
+        },
+        {
+          "args": "every byte differing, 40",
+          "function": "saved and deleted, 25",
+          "result": "57"
+        },
+        {
+          "args": "every byte differing, 40",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "every byte differing, 16",
+          "function": "saved and restored, 25",
+          "result": "36"
+        },
+        {
+          "args": "every byte differing, 16",
+          "function": "saved and deleted, 25",
+          "result": "32"
+        },
+        {
+          "args": "every byte differing, 16",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "every byte differing, 40 at 60",
+          "function": "saved and restored, 25",
+          "result": "80"
+        },
+        {
+          "args": "every byte differing, 40 at 60",
+          "function": "saved and deleted, 25",
+          "result": "64"
+        },
+        {
+          "args": "every byte differing, 40 at 60",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "every byte differing, 80 lines",
+          "function": "saved and restored, 25",
+          "result": "68"
+        },
+        {
+          "args": "every byte differing, 80 lines",
+          "function": "saved and deleted, 25",
+          "result": "62"
+        },
+        {
+          "args": "every byte differing, 80 lines",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "every byte differing, 20 lines",
+          "function": "saved and restored, 25",
+          "result": "22"
+        },
+        {
+          "args": "every byte differing, 20 lines",
+          "function": "saved and deleted, 25",
+          "result": "20"
+        },
+        {
+          "args": "every byte differing, 20 lines",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "half the bytes differing",
+          "function": "saved and restored, 25",
+          "result": "206"
+        },
+        {
+          "args": "half the bytes differing",
+          "function": "saved and deleted, 25",
+          "result": "124"
+        },
+        {
+          "args": "half the bytes differing",
+          "function": "failed",
+          "result": "0"
+        },
+        {
+          "args": "a quarter differing",
+          "function": "saved and restored, 25",
+          "result": "203"
+        },
+        {
+          "args": "a quarter differing",
+          "function": "saved and deleted, 25",
+          "result": "122"
+        },
+        {
+          "args": "a quarter differing",
+          "function": "failed",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

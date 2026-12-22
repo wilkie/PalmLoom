@@ -590,7 +590,12 @@ impl Engine {
             }
             _ => return fault("a tap asked for, and not one"),
         };
-        self.events.ticks = self.events.ticks.max(at);
+        // Waited for: what was spent before it gone with the waiting
+        // (Patience's dialog, its drawing charged, ends as the device's
+        // does after its tap: traced).
+        if at > self.events.ticks {
+            self.woken_at(at);
+        }
         self.events.touch = Some((x, y, self.events.ticks + ticks));
                 self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
         self.events.pen = (x, y, true);

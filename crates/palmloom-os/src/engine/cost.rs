@@ -5,7 +5,7 @@
 //! many ticks many calls of it take at two sizes or more, a third size
 //! checking the fit [measured: case:trapcost, case:trapcost2,
 //! case:trapcost3, case:trapcost4, case:trapcost5, case:trapcost6,
-//! case:trapcost7, case:trapcost8, case:trapcost17, the
+//! case:trapcost7, case:trapcost8, case:trapcost17, case:trapcost19, the
 //! loop's own clocks
 //! taken away]. A call not measured
 //! costs nothing here, as every call did before.
@@ -24,6 +24,9 @@ impl Engine {
         let clocks: f64 = match selector {
             // TimGetTicks, SysRandom.
             0xA0F7 => 250.0,
+            // TimGetSeconds: 2,273, the loop's own taken away (5,000 in 72
+            // ticks; case:trapcost19).
+            0xA0F5 => 2_273.0,
             // TimSetSeconds: the system launching each program to tell
             // it the time has changed: 58.9 ticks to the time it is, 59.0
             // to another (case:trapcost17; ten of the time it is, 589
@@ -355,9 +358,10 @@ impl Engine {
         Ok(12_300.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
     }
 
-    /// `FrmDrawForm`: 72,468 for a form of a title alone, and 93,056 a
-    /// button more (two measured). Other objects are charged nothing, not
-    /// measured.
+    /// `FrmDrawForm`: 68,494 for a form of a title alone, and 93,056 a
+    /// button more (two measured: 200 draws of each, the first saving
+    /// the screen behind it, which `saved_cost` charges apart, case:trapcost18).
+    /// Other objects are charged nothing, not measured.
     fn form_cost(&self) -> Result<f64, super::Stop> {
         let form = self.arg32(0)?;
         let mut buttons = 0.0;
@@ -366,7 +370,7 @@ impl Engine {
                 buttons += 1.0;
             }
         }
-        Ok(72_468.0 + 93_056.0 * buttons)
+        Ok(68_494.0 + 93_056.0 * buttons)
     }
 
     /// What `SysAppStartup` costs past the 300 bytes of globals of the

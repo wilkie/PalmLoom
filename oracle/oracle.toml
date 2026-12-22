@@ -367,3 +367,88 @@ sha256 = "b2b80343362bcb204be4c13dbd4ade03b81bc249291a0092d3fa02c3453f9799"
 source = "fetch"
 url = "https://archive.org/download/palm3_think/think.prc"
 sha256 = "eb616c017a14e4861ddcd7f7a2e90e96c3b8d1e1ea9b06fb96df04799ed92f2b"
+
+[media.game-gomoku]
+source = "fetch"
+url = "https://archive.org/download/palm3_gomoku/gomoku.prc"
+sha256 = "00a06347b542b51dd2a66004a654e53f487da0784831d0cd6ccc01b6ecc1b2d0"
+
+[media.game-cuarenta]
+source = "fetch"
+url = "https://archive.org/download/palm3_cuarenta/cuarenta.prc"
+sha256 = "fd3525c9fff53ff25343c89caed8fef1d190da4d05f6264c2b46deba4a54ab41"
+
+[media.game-cubicle]
+source = "fetch"
+url = "https://archive.org/download/palm3_cubicle/cubicle.prc"
+sha256 = "564d9fa1743372a81ecdafb496179ca662cf14c685f9a6a45fc0cf15cfc347f2"
+
+[media.game-whackem]
+source = "fetch"
+url = "https://archive.org/download/palm3_whackem/whackem.prc"
+sha256 = "1c61b1100a90fc322e870acdfa9f1afcff80262337689b61e340392dea41d192"
+
+[media.game-match12]
+source = "fetch"
+url = "https://archive.org/download/palm3_match12/match12.prc"
+sha256 = "4fd7d41461961c01d07a7dead45109f194d902c3142fd4ffc3ff6eadcdd5162f"
+
+[media.game-dsdemona]
+source = "fetch"
+url = "https://archive.org/download/palm3_dsdemona/dsdemona.prc"
+sha256 = "df42c4b8bd0a882a71537df70c821f8d286686131341e30ae08ec24e1a9e9e9b"
+
+[media.game-balloon]
+source = "fetch"
+url = "https://archive.org/download/palm3_balloon/balloon.prc"
+sha256 = "8500dae6a9d7b6b3bbc36da947423a3ec42ab2e16accae361cf4db07ba2c0210"
+
+[media.game-cribbage]
+source = "fetch"
+url = "https://archive.org/download/palm3_cribbage/cribbage.prc"
+sha256 = "ea7fd72fb46920068c76cf322067f719191194cca4acc00d08c32cfbcd13c410"
+
+[media.game-erace11]
+source = "fetch"
+url = "https://archive.org/download/palm3_erace11/erace11.prc"
+sha256 = "c10c8495a7fc53ec5348cb616e8cba07241f136f0dff57f4d5f3270c0e57965f"
+
+[media.game-fifteen]
+source = "fetch"
+url = "https://archive.org/download/palm3_fifteen/fifteen.prc"
+sha256 = "7399d983df3d033b9c1917194a27ef827086123b3fb8a5a7d89ca0bc0246a04f"
+
+[media.game-guessme]
+source = "fetch"
+url = "https://archive.org/download/palm3_guessme/guessme.prc"
+sha256 = "91fa70f80c265c45f875f819ade66c333479654d1bfbf0f07ed30b57e973ce0c"
+
+[media.game-irbattle]
+source = "fetch"
+url = "https://archive.org/download/palm3_irbattle/irbattle.prc"
+sha256 = "0372d8698c8090cbf1edc8941457e90f094419e1ad6392a336a9a7a3d6a15934"
+
+[media.game-xwords]
+source = "fetch"
+url = "https://archive.org/download/palm3_xwords/xwords.prc"
+sha256 = "f6fa89250b69a42287293710e6d8b0e183c7e81b7bc1d9c272576b5d0f7be323"
+
+[media.game-fiveches]
+source = "fetch"
+url = "https://archive.org/download/palm3_fiveches/fiveches.prc"
+sha256 = "196557cec494dca85a7399e5406d36ff205b1278b711e7ef83a1ac16df1b18c2"
+
+[media.game-daliclock]
+source = "fetch"
+url = "https://archive.org/download/palm3_daliclock-232/daliclock-232.prc"
+sha256 = "29ad47620ac2a30091b80595bf08fea2af1edb897f7c8f2438b269d46f796d9e"
+
+[media.game-kniffel]
+source = "fetch"
+url = "https://archive.org/download/palm3_kniffel/kniffel.prc"
+sha256 = "0b9f9c12d4294eaea54a7d3e1459452e715877176764bb8afb85ba859e9c5bb2"
+
+[media.game-pong]
+source = "fetch"
+url = "https://archive.org/download/palm3_pong/pong.prc"
+sha256 = "5e3fd8204eebd7f29c25cd787975594fc0eba344f6f54b9fd26dc884637465e9"

@@ -1162,20 +1162,72 @@ impl Engine {
         self.copy(window, window, from, to, 0)
     }
 
-    /// The display's bits in a rectangle, kept in a window off the screen.
+    /// The display's bits in a rectangle, kept in a window off the screen,
+    /// and the processor's time the device spends compressing them, a line
+    /// at a time, charged (`saved_cost`).
     pub(super) fn save_bits(&mut self, [left, top, width, height]: [i32; 4]) -> Result<u32, Stop> {
         let saved = self.offscreen(width, height)?;
         let display = self.window(self.display)?;
         self.copy(display, saved, [left, top, width, height], (0, 0), 0)?;
+        let clocks = self.saved_cost(&saved, true, left)?;
+        self.cpu.cycles += clocks as u64;
         Ok(saved.handle)
     }
 
-    /// Saved bits back on the display at a point, and their window gone.
+    /// Saved bits back on the display at a point, and their window gone,
+    /// the processor's time charged (`saved_cost`).
     pub(super) fn restore_bits(&mut self, handle: u32, at: (i32, i32)) -> Answer {
         let saved = self.window(handle)?;
+        let clocks = self.saved_cost(&saved, false, at.0)?;
+        self.cpu.cycles += clocks as u64;
         let display = self.window(self.display)?;
         self.copy(saved, display, [0, 0, saved.width, saved.height], at, 0)?;
         self.delete_window(saved, false)
+    }
+
+    /// What saving bits costs the device in clocks, or restoring them to
+    /// `x`. It compresses each line as a bitmap's rows are: a byte of
+    /// flags for each eight of its bytes and those bytes that differ from
+    /// the line above; where that is no smaller than the bits, it keeps
+    /// them as they are. Saved, 51,770 and 998.7 a line and 183.0 a byte
+    /// of each line, and 12.35 a byte differing, where it keeps them
+    /// compressed; 32,900, 713 and 199 where it does not. Restored,
+    /// 7,080, 794.8 and 120.3, and 12.35 a byte differing, from compressed
+    /// bits; 13,180, 54 and 13.7 from bits as they are, and 412 a line
+    /// more to a column within a byte. Fitted to screens blank, black and
+    /// of lines differing from the line above in a quarter, a half and
+    /// every byte, 2 to 20 bytes across and 20 to 160 lines, saved and
+    /// restored and saved and deleted (deleting the window charged
+    /// nothing apart) [measured: case:trapcost18]. Which bits the device
+    /// keeps compressed is inferred: those blank, black, a half and a
+    /// quarter differing were restored as compressed bits are, and those
+    /// every byte differing as bits that are not.
+    fn saved_cost(&self, saved: &Window, saving: bool, x: i32) -> Result<f64, Stop> {
+        let row_bytes = saved.row_bytes;
+        let mut above = vec![0u8; usize::try_from(row_bytes).unwrap_or(0)];
+        let mut differing = 0i32;
+        for y in 0..saved.height {
+            for (index, before) in above.iter_mut().enumerate() {
+                let byte = self.byte(saved.bits + (y * row_bytes) as u32 + index as u32)?;
+                differing += i32::from(byte != *before);
+                *before = byte;
+            }
+        }
+        let compressed = saved.height * ((row_bytes + 7) / 8) + differing < saved.height * row_bytes;
+        let (lines, bytes, differing) = (
+            f64::from(saved.height),
+            f64::from(row_bytes),
+            f64::from(differing),
+        );
+        let shifted = if x % 8 == 0 { 0.0 } else { lines };
+        Ok(match (saving, compressed) {
+            (true, true) => 40_946.0 + lines * (1_030.6 + 181.53 * bytes) + 11.92 * differing,
+            (true, false) => 25_663.0 + lines * (823.4 + 194.15 * bytes) + 424.6 * shifted,
+            (false, true) => {
+                20_171.0 + lines * (826.0 + 119.97 * bytes) + 11.74 * differing + 185.5 * shifted
+            }
+            (false, false) => 19_009.0 + lines * (107.2 + 15.74 * bytes) + 425.2 * shifted,
+        })
     }
 
     /// A window's frame drawn about it, on the display.

@@ -1341,6 +1341,20 @@ it is read on the release ROM and again on the slower debug ROM, whose
 PWM period has come round. PalmLoom keeps them so, and Think's first
 screen is the device's (`corpus/think`).
 
+Seventeen more games of the Internet Archive's join the corpus, fifteen
+of their first screens the device's at once. The Mad Balloon showed that
+a form saved behind costs the device its screen compressed a line at a
+time, 4.8 ticks for the whole screen, and PalmLoom had charged nothing:
+`trapcost18` measures `WinSaveBits` and `WinRestoreBits` across widths
+and heights of screens that compress and that do not, and PalmLoom now
+charges a save and a restore their lines and bytes, `FrmDrawForm`'s own
+cost taken from it again. Patience showed the other side: a dialog's
+drawing, charged, was counted again after the tap it waited for, and a
+tap waited for now ends the waiting as a timed wait does. `TimGetSeconds`
+costs 2,273 clocks (`trapcost19`). The Mad Balloon and Dali Clock still
+differ, their own instructions spending a little less in PalmLoom than on
+the device, frame after frame (`oracle/gaps.toml`).
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as
