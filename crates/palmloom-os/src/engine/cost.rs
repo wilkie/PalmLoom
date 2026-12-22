@@ -5,7 +5,7 @@
 //! many ticks many calls of it take at two sizes or more, a third size
 //! checking the fit [measured: case:trapcost, case:trapcost2,
 //! case:trapcost3, case:trapcost4, case:trapcost5, case:trapcost6,
-//! case:trapcost7, case:trapcost8, the
+//! case:trapcost7, case:trapcost8, case:trapcost17, the
 //! loop's own clocks
 //! taken away]. A call not measured
 //! costs nothing here, as every call did before.
@@ -24,6 +24,14 @@ impl Engine {
         let clocks: f64 = match selector {
             // TimGetTicks, SysRandom.
             0xA0F7 => 250.0,
+            // TimSetSeconds: the system launching each program to tell
+            // it the time has changed: 58.9 ticks to the time it is, 59.0
+            // to another (case:trapcost17; ten of the time it is, 589
+            // ticks, and twenty of a day later and back, 1,180).
+            0xA0F6 => {
+                let same = self.arg32(0)? == self.seconds_now();
+                if same { 58.9 * 164_700.0 } else { 59.0 * 164_700.0 }
+            }
             0xA0C2 => 669.0,
             // StrLen: 264 and 22 a character (0, 7 and 70 measured).
             0xA0C7 => 264.0 + 22.0 * self.string_length(self.arg32(0)?)?,

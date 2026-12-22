@@ -356,3 +356,9 @@ sha256 = "27a8b85a8f13b90c3aee758a0303154f3830c83d446af1f490fd63e3daac2e8f"
 source = "fetch"
 url = "https://archive.org/download/palm3_cannon/cannon.prc"
 sha256 = "42cec7d4caf1364bbea3dc0398df109a1e46850c38ca68af22332e1323ed843b"
+
+# Neko
+[media.game-neko]
+source = "fetch"
+url = "https://archive.org/download/palm3_neko/neko.prc"
+sha256 = "b2b80343362bcb204be4c13dbd4ade03b81bc249291a0092d3fa02c3453f9799"

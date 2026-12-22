@@ -911,6 +911,10 @@ impl Engine {
             self.tap_now();
             return Ok(true);
         }
+        // The pictures due while it waits are of the screen as it waits,
+        // not as the next turn of its loop draws it (Neko's cat, a frame
+        // each 48 ticks, pictured between two: traced).
+        self.pictures_until(Some(until.saturating_sub(1)))?;
         self.woken_at(until);
         Ok(self.alarms_due()? || lifting)
     }

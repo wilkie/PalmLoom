@@ -404,13 +404,6 @@ kind = "gap"
 reason = "PAC spins in a loop of nil events until the pen goes down, and its game, started by the tap, moves on by the ticks. PalmLoom's loop keeps the device's pace to within a tick and a half over eleven seconds (trapcost15, trapcost16 and the dearer SysHandleEvent from tick 1,583), but the tap comes on a different turn of it and the game is a few ticks on or behind when it is pictured, as Invaders is. Matching it needs timing to a fiftieth of a tick: the cycle-exact processor the machinery spec asks for."
 
 [[gap]]
-case = "corpus/minesweeper"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "after" }
-kind = "gap"
-reason = "After the tap, every system call MineSweeper makes, and when it makes it, is the same in PalmLoom as on the reference, its random numbers too; yet a few pixels of the counter at the top right of its 2-bit screen, which it writes itself, differ (rows 15 and 16, x 100 to 102). Not its seconds: moving PalmLoom's clock by up to a second does not change them. Not found."
-
-[[gap]]
 case = "corpus/galax"
 configuration = "iii-30-install"
 kind = "gap"

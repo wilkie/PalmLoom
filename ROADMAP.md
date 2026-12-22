@@ -1322,6 +1322,17 @@ once drawn: `FrmSetTitle` erases the old tab and draws the new, as the
 form would be drawn with it (`settitle`), and its first screen is the
 device's (`corpus/cannon`).
 
+Neko draws its cat a frame each 48 ticks, waiting in `EvtGetEvent` for
+the rest. Its picture was a frame late: a picture whose time came while
+a program waited was taken at its next call, after the next frame was
+drawn. It is taken in the wait now, of the screen as it waits
+(`corpus/neko`). So too MineSweeper's counter after its tap, a gap whose
+cause was not found, is the device's now. And the Launcher run by
+`launcherprefs`, pictured in its wait, showed ours 59 ticks early: the
+probe sets the clock first, and `TimSetSeconds` launches every program
+to tell it the time has changed, 58.9 ticks to the time it is and 59.0
+to another (`trapcost17`), which ours had charged nothing.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as
