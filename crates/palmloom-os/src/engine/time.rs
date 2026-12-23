@@ -164,9 +164,25 @@ impl Engine {
         Ok(())
     }
 
-    /// `UInt32 DateToDays(DateType date)`.
+    /// `UInt32 DateToDays(DateType date)`. Past its twelve months, each
+    /// month's start read from beyond the table of them: the thirteenth's
+    /// a year, the fifteenth's 426 days, month nought's 1,998,816, a day
+    /// more of each in a leap year [measured: case:datetodays, To Do PLUS's
+    /// 0xFFFF of a to-do with no date]. The fourteenth's, not measured.
     pub(super) fn date_to_days(&mut self) -> Answer {
-        self.cpu.registers.d[0] = Self::date(self.arg16(0)?) as u32;
+        let word = self.arg16(0)?;
+        let (year, month, day) = (1904 + i64::from(word >> 9), word >> 5 & 15, i64::from(word & 31));
+        let start = match month {
+            1..=13 => None,
+            15 => Some(426),
+            0 => Some(1_998_816),
+            _ => return fault(format!("DateToDays of month {month}: not measured")),
+        };
+        let days = match start {
+            None => Self::date(word),
+            Some(start) => days_to(year, 1, 1) + start + i64::from(leap(year)) + day - 1,
+        };
+        self.cpu.registers.d[0] = days as u32;
         Ok(())
     }
 

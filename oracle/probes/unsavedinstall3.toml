@@ -1,0 +1,3 @@
+about = "DmDatabaseSize of each database in RAM, a program installed a resource at a time"
+configurations = ["iii-30-install"]
+timeout = 300

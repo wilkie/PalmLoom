@@ -1,0 +1,3 @@
+about = "A table's custom items after a check box, redrawn before its form, then the form drawn"
+configurations = ["iii-30"]
+timeout = 300

@@ -456,6 +456,99 @@ impl Engine {
         self.graffiti_enqueue([key, 0, 0])
     }
 
+    /// `UInt16 Crc16CalcBlock(const void *bufP, UInt16 count, UInt16 crc)`:
+    /// CRC-CCITT, its polynomial 0x1021, the high bit first, from the seed
+    /// given [measured: case:traps36, "123456789" 0x31C3 from nought].
+    pub(super) fn crc16_calc_block(&mut self) -> Answer {
+        let (at, count) = (self.arg32(0)?, self.arg16(4)?);
+        let mut crc = self.arg16(6)?;
+        for index in 0..u32::from(count) {
+            crc ^= u16::from(self.byte(at + index)?) << 8;
+            for _ in 0..8 {
+                crc = if crc & 0x8000 != 0 { crc << 1 ^ 0x1021 } else { crc << 1 };
+            }
+        }
+        self.cpu.registers.d[0] = u32::from(crc);
+        Ok(())
+    }
+
+    /// `MemPtr *ErrExceptionList(void)`: where the head of the list of
+    /// `ErrTry`'s handlers is kept, the same each time, nil first
+    /// [measured: case:traps36].
+    pub(super) fn err_exception_list(&mut self) -> Answer {
+        if self.exceptions == 0 {
+            self.exceptions = self.chunk(4)?;
+            self.write32(self.exceptions, 0)?;
+        }
+        self.cpu.registers.a[0] = self.exceptions;
+        Ok(())
+    }
+
+    /// `Int16 ErrSetJump(ErrJumpBuf buf)`: D3 to D7, where it returns to,
+    /// A2 to A6, and the stack pointer as the trap has it, its argument on
+    /// it, kept in the buffer's twelve longs; nought answered [measured:
+    /// case:errjump].
+    pub(super) fn err_set_jump(&mut self) -> Answer {
+        let buffer = self.arg32(0)?;
+        let r = &self.cpu.registers;
+        let longs = [r.d[3], r.d[4], r.d[5], r.d[6], r.d[7], r.pc, r.a[2], r.a[3], r.a[4], r.a[5], r.a[6], r.sp()];
+        for (index, long) in (0u32..).zip(longs) {
+            self.write32(buffer + index * 4, long)?;
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `void ErrLongJump(ErrJumpBuf buf, Int16 result)`: the registers
+    /// `ErrSetJump` kept put back, and it returns again, answering the
+    /// result [measured: case:errjump, by `ErrThrow`]. Out of code the
+    /// system called back, not measured.
+    pub(super) fn err_long_jump(&mut self) -> Answer {
+        let (buffer, result) = (self.arg32(0)?, self.arg16(4)?);
+        self.long_jump(buffer, result)
+    }
+
+    fn long_jump(&mut self, buffer: u32, result: u16) -> Answer {
+        let mut longs = [0u32; 12];
+        for (index, long) in (0u32..).zip(longs.iter_mut()) {
+            *long = self.read32(buffer + index * 4)?;
+        }
+        let target = longs[11];
+        let mut at = self.cpu.registers.sp();
+        while at < target {
+            if matches!(self.read32(at)?, super::NESTED | super::CALLED_BACK) {
+                return fault("ErrLongJump out of code the system called: not measured");
+            }
+            at += 2;
+        }
+        let r = &mut self.cpu.registers;
+        [r.d[3], r.d[4], r.d[5], r.d[6], r.d[7]] = [longs[0], longs[1], longs[2], longs[3], longs[4]];
+        [r.a[2], r.a[3], r.a[4], r.a[5], r.a[6]] = [longs[6], longs[7], longs[8], longs[9], longs[10]];
+        r.pc = longs[5];
+        r.set_sp(target);
+        r.d[0] = u32::from(result);
+        Ok(())
+    }
+
+    /// `void ErrThrow(Int32 err)`: the latest `ErrTry` taken off the list
+    /// `ErrExceptionList` keeps, its error set, and jumped back to, where
+    /// `ErrCatch` has the error [measured: case:errjump]. Thrown with no
+    /// `ErrTry`, not measured; the value its `ErrSetJump` answers, not
+    /// nought, not measured either.
+    pub(super) fn err_throw(&mut self) -> Answer {
+        let error = self.arg32(0)?;
+        let head = if self.exceptions == 0 { 0 } else { self.read32(self.exceptions)? };
+        if head == 0 {
+            return fault("ErrThrow with no ErrTry: not measured");
+        }
+        let next = self.read32(head)?;
+        self.write32(self.exceptions, next)?;
+        // `ErrExceptionType`: the next, the jump buffer's twelve longs,
+        // the error.
+        self.write32(head + 52, error)?;
+        self.long_jump(head + 4, 1)
+    }
+
     /// `void GrfSetState(Boolean capsLock, Boolean numLock, Boolean
     /// upperShift)`: caps lock and the shift as given, the upper shift
     /// marked as set by itself, and the mark kept where it is not set

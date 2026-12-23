@@ -1,0 +1,9 @@
+about = "HandFaxUS Demo: its first screen, ten seconds after it is launched"
+program = "game-hf104-de"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

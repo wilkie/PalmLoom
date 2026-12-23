@@ -156,6 +156,16 @@ impl Shape {
 }
 
 impl Engine {
+    /// `void FldSetUsable(FieldType *fldP, Boolean usable)`: its usable bit,
+    /// and nothing drawn or erased, the field drawn as it was [measured:
+    /// case:traps36].
+    pub(super) fn fld_set_usable(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        let usable = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let attr = self.field_attr(field)?;
+        self.write16(field + 10, if usable { attr | USABLE } else { attr & !USABLE })
+    }
+
     fn field_arg(&self) -> Result<u32, Stop> {
         self.arg32(0)
     }

@@ -1,0 +1,3 @@
+about = "DateToDays of dates out of range, and DateDaysToDate of each answer"
+configurations = ["iii-30"]
+timeout = 300

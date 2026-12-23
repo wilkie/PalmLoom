@@ -108,6 +108,8 @@ pub(super) const HELP_SYMBOL: u8 = 10;
 pub(super) const HELP_CORNER: u16 = 4;
 const SIMPLE_FRAME: u16 = 0x0001;
 const ROUND_FRAME: u16 = 0x0401;
+/// `boldRoundFrame`: corners of seven, two wide, a bold button's.
+const BOLD_ROUND_FRAME: u16 = 0x0702;
 /// `popupFrame`: corners of two, a shadow of one, one wide.
 const POPUP_FRAME: u16 = 0x0205;
 
@@ -621,6 +623,8 @@ impl Engine {
         self.set_control_attr(at, DRAWN, true)?;
         match self.byte(at + CONTROL_STYLE)? {
             BUTTON | REPEATING_BUTTON => {
+                // Its frame by its kind: round, bold, a rectangle's
+                // [measured: case:buttonframes#drawn].
                 // Without a frame, nothing under it erased: the Calculator's
                 // buttons over its bitmaps [measured: case:calculator#first];
                 // with one, drawn the first time, nothing either, its
@@ -629,7 +633,13 @@ impl Engine {
                     if redrawn {
                         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                     }
-                    self.frame_in_draw(ROUND_FRAME, bounds, Mode::Draw)?;
+                    let kind = match frame {
+                        1 => ROUND_FRAME,
+                        2 => BOLD_ROUND_FRAME,
+                        3 => SIMPLE_FRAME,
+                        _ => return fault(format!("a button of frame {frame}: not measured")),
+                    };
+                    self.frame_in_draw(kind, bounds, Mode::Draw)?;
                 }
                 // Its label kept within it: in a button a row lower than its
                 // font, the frame's top above it is left [measured:
@@ -668,9 +678,17 @@ impl Engine {
                 // bounds: the Date Book's alarm checkbox, without text,
                 // leaves the label it is drawn over [measured:
                 // case:dateprefs].
-                let y = centered.1;
-                self.draw_text(CHECK_FONT, &[u8::from(on)], (left, y), Ink::Paint)?;
-                self.draw_text(font, &text, (left + 17, y), Ink::Paint)
+                // The box placed by its own font's line, the half divided
+                // toward nought; it and its label kept within the bounds'
+                // rows, its label within their columns too, past them not
+                // drawn, its mark not [measured: case:checkshort#drawn, 8 to
+                // 12 high; Palmtration's of 10 wide, its mark past them].
+                let mark = [u8::from(on)];
+                let (box_wide, box_line) = Self::measured(CHECK_FONT, &mark)?;
+                let glyph = (left, top + (height - box_line) / 2);
+                let rows = [left, top, width.max(box_wide), height];
+                self.draw_text_within(rows, CHECK_FONT, &mark, glyph, Ink::Paint)?;
+                self.draw_text_within(bounds, font, &text, (left + 17, centered.1), Ink::Paint)
             }
             POPUP_TRIGGER => {
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
@@ -704,6 +722,14 @@ impl Engine {
         }
     }
 
+    /// `void LstEraseList(ListType *listP)`: its bounds and its frame about
+    /// them erased [measured: case:traps36]. What it does to the list's
+    /// attributes, not measured.
+    pub(super) fn lst_erase_list(&mut self) -> Answer {
+        let [left, top, width, height] = self.rect_at(self.arg32(0)? + 2)?;
+        self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
+    }
+
     /// A list: framed, its visible items, the current one inverted.
     fn draw_list(&mut self, at: u32) -> Answer {
         let again = self.read16(at + 10)? & LIST_DRAWN != 0;
@@ -722,6 +748,12 @@ impl Engine {
         let current = self.read16(at + 18)?;
         let first = self.read16(at + 20)?;
         let table = self.read32(at + 12)?;
+        // Of no items and no rows high, nothing drawn [measured:
+        // case:listzero#drawn, LookAtMe's of no records].
+        if items == 0 && height == 0 {
+            let attr = self.read16(at + 10)?;
+            return self.write16(at + 10, attr | LIST_DRAWN);
+        }
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         // Drawn the first time, its current item's row is inverted; drawn
         // again with its form, the item's text alone is drawn inverted
@@ -769,6 +801,13 @@ impl Engine {
         // Its frame after, over an arrow's blank column past it
         // [measured: case:memocatfull#opened].
         self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
+        // No rows high, its current item's row inverted below it all the
+        // same, each time it is drawn [measured: case:listzero#drawn,
+        // case:listzero#drawn again]. Its text, not drawn.
+        if height == 0 && current >= first && current < items && function == 0 {
+            let y = top + i32::from(current - first) * line;
+            self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
+        }
         let attr = self.read16(at + 10)?;
         self.write16(at + 10, attr | LIST_DRAWN)
     }
@@ -3752,10 +3791,18 @@ impl Engine {
     /// numItems)`: the items, not drawn [measured: case:addredit, the
     /// Address Book's edit view]. What it does to the selection and the
     /// first shown is not measured: kept.
+    /// `void LstSetListChoices(ListType *listP, Char **itemsText, Int16
+    /// numItems)`: the texts and their count; of none, no item selected
+    /// [measured: case:listzero2]. Of some, the selection kept; not
+    /// measured.
     pub(super) fn lst_set_list_choices(&mut self) -> Answer {
         let list = self.arg32(0)?;
+        let items = self.arg16(8)?;
         self.write32(list + 12, self.arg32(4)?)?;
-        self.write16(list + 16, self.arg16(8)?)
+        if items == 0 {
+            self.write16(list + 18, 0xFFFF)?;
+        }
+        self.write16(list + 16, items)
     }
 
     /// `void LstSetHeight(ListType *listP, Int16 visibleItems)`: as tall
@@ -3886,14 +3933,16 @@ impl Engine {
     }
 
     /// `Char *LstGetSelectionText(const ListType *listP, Int16 itemNum)`:
-    /// the item's text [measured: case:tododetails]. A list drawn by its
-    /// own routine, not measured.
+    /// the item's text [measured: case:tododetails]; nil past its items, or
+    /// of a list with no texts, as Z-DOC asks [measured: case:traps37]. A
+    /// list drawn by its own routine, not measured.
     pub(super) fn lst_get_selection_text(&mut self) -> Answer {
         let list = self.arg32(0)?;
         let item = self.arg16(4)?;
         let texts = self.read32(list + 12)?;
         if texts == 0 || item >= self.read16(list + 16)? {
-            return fault(format!("LstGetSelectionText of item {item}: not measured"));
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
         }
         self.cpu.registers.a[0] = self.read32(texts + 4 * u32::from(item))?;
         Ok(())

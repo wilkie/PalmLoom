@@ -1,0 +1,94 @@
+{
+  "case": "traps37",
+  "caseHash": "sha256:48f0af303aa3b315da96a4ca927e3b4b999016d35092bc7e81e00c0d6c12e67f",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "empty, item 0",
+          "function": "LstGetSelectionText",
+          "result": "00000000"
+        },
+        {
+          "args": "0",
+          "function": "long at",
+          "result": "FFFFFFFF"
+        },
+        {
+          "args": "empty, item 0, is the long at 0",
+          "function": "LstGetSelectionText",
+          "result": "0"
+        },
+        {
+          "args": "three, item 5, is the long after",
+          "function": "LstGetSelectionText",
+          "result": "0"
+        },
+        {
+          "args": "three, item 5",
+          "function": "LstGetSelectionText",
+          "result": "00000000"
+        },
+        {
+          "args": "three, item -1",
+          "function": "LstGetSelectionText",
+          "result": "00000000"
+        },
+        {
+          "args": "three, item 2, is its text",
+          "function": "LstGetSelectionText",
+          "result": "1"
+        },
+        {
+          "args": "row 1 first",
+          "function": "TblRowSelectable",
+          "result": "1"
+        },
+        {
+          "args": "row 1 not",
+          "function": "TblRowSelectable",
+          "result": "0"
+        },
+        {
+          "args": "row 1 again",
+          "function": "TblRowSelectable",
+          "result": "1"
+        },
+        {
+          "args": "row 2 not",
+          "function": "TblRowSelectable",
+          "result": "0"
+        },
+        {
+          "args": "row 0 kept",
+          "function": "TblRowSelectable",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

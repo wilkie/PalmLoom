@@ -1,0 +1,164 @@
+{
+  "case": "dlkprefs",
+  "caseHash": "sha256:6ff0e8744df4066c2078371a44f00cb14840bc2189bdb2a1e39a6740d3018d34",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "modification",
+          "result": "7"
+        },
+        {
+          "args": "before 0",
+          "function": "resource",
+          "result": "addr -3 6 000076636600"
+        },
+        {
+          "args": "before 1",
+          "function": "resource",
+          "result": "date -3 6 000076637300"
+        },
+        {
+          "args": "before 2",
+          "function": "resource",
+          "result": "lnch -3 10 00007072630970646200"
+        },
+        {
+          "args": "before 3",
+          "function": "resource",
+          "result": "memo -3 6 000074787400"
+        },
+        {
+          "args": "before 4",
+          "function": "resource",
+          "result": "psys 7 108 00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "args": "before 5",
+          "function": "resource",
+          "result": "psys 3 8 0100015F00010001"
+        },
+        {
+          "args": "before 6",
+          "function": "resource",
+          "result": "pref 1 6 0001676E726C"
+        },
+        {
+          "args": "after",
+          "function": "modification",
+          "result": "8"
+        },
+        {
+          "args": "after 0",
+          "function": "resource",
+          "result": "addr -3 6 000076636600"
+        },
+        {
+          "args": "after 1",
+          "function": "resource",
+          "result": "date -3 6 000076637300"
+        },
+        {
+          "args": "after 2",
+          "function": "resource",
+          "result": "lnch -3 10 00007072630970646200"
+        },
+        {
+          "args": "after 3",
+          "function": "resource",
+          "result": "memo -3 6 000074787400"
+        },
+        {
+          "args": "after 4",
+          "function": "resource",
+          "result": "psys 7 108 00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "args": "after 5",
+          "function": "resource",
+          "result": "psys 3 8 0100015F00010001"
+        },
+        {
+          "args": "after 6",
+          "function": "resource",
+          "result": "pref 1 6 0001676E726C"
+        },
+        {
+          "args": "after 7",
+          "function": "resource",
+          "result": "psys 4 44 0102000000000000000000000000000000000000000000000000000000000000000000000000010000010000"
+        },
+        {
+          "args": "again",
+          "function": "modification",
+          "result": "8"
+        },
+        {
+          "args": "again 0",
+          "function": "resource",
+          "result": "addr -3 6 000076636600"
+        },
+        {
+          "args": "again 1",
+          "function": "resource",
+          "result": "date -3 6 000076637300"
+        },
+        {
+          "args": "again 2",
+          "function": "resource",
+          "result": "lnch -3 10 00007072630970646200"
+        },
+        {
+          "args": "again 3",
+          "function": "resource",
+          "result": "memo -3 6 000074787400"
+        },
+        {
+          "args": "again 4",
+          "function": "resource",
+          "result": "psys 7 108 00020000E100010000000000000000000000000000000000000000264658340034000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "args": "again 5",
+          "function": "resource",
+          "result": "psys 3 8 0100015F00010001"
+        },
+        {
+          "args": "again 6",
+          "function": "resource",
+          "result": "pref 1 6 0001676E726C"
+        },
+        {
+          "args": "again 7",
+          "function": "resource",
+          "result": "psys 4 44 0102000000000000000000000000000000000000000000000000000000000000000000000000010000010000"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,3 @@
+about = "What DlkGetSyncInfo leaves in the Unsaved Preferences"
+configurations = ["iii-30"]
+timeout = 300

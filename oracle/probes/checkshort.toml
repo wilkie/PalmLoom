@@ -1,0 +1,3 @@
+about = "Check boxes shorter than their font's line and narrower than their label"
+configurations = ["iii-30"]
+timeout = 300

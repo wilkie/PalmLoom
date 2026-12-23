@@ -1,0 +1,9 @@
+about = "applpicq: its first screen, ten seconds after it is launched"
+program = "game-icq"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

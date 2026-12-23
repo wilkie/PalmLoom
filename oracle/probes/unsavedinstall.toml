@@ -1,0 +1,3 @@
+about = "The preferences' databases of a program installed a resource at a time"
+configurations = ["iii-30-install"]
+timeout = 300

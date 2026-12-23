@@ -1,0 +1,3 @@
+about = "Buttons by their frames: bold, a rectangle's, plain"
+configurations = ["iii-30"]
+timeout = 300

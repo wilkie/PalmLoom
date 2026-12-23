@@ -1,0 +1,3 @@
+about = "LstGetSelectionText of a list with no texts, and TblSetRowSelectable"
+configurations = ["iii-30"]
+timeout = 300

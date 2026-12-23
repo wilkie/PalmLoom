@@ -956,3 +956,411 @@ sha256 = "7c6ab02679e6cc8bf4d09399034a61fe8f480d2c258a7c0ba42809fb8e056a4b"
 source = "fetch"
 url = "https://archive.org/download/palm3_psnk/psnk.prc"
 sha256 = "6b28618a4e8188899f403e4927f9fa2b8542ef869debd6ad2c371433adfeebb4"
+
+# ANGLE
+[media.game-pa-v10]
+source = "fetch"
+url = "https://archive.org/download/palm3_pa-v10/pa-v10.prc"
+sha256 = "dad3566426d2e2407809928b6f368886321598bf32b5fbffecfe07275df9ab31"
+
+# dinkypad
+[media.game-dinkypad]
+source = "fetch"
+url = "https://archive.org/download/palm3_dinkypad/dinkypad.prc"
+sha256 = "081f24f25c3ed44efb09b1efa9b5cb66de05f53fd543274a35ab16d674567867"
+
+# LookAtMe
+[media.game-look]
+source = "fetch"
+url = "https://archive.org/download/palm3_look/look.prc"
+sha256 = "958fdf5ef154b38d90a0791853f3715d78e3b044e64896a58a4ce6edef0a804b"
+
+# OffsetTool
+[media.game-offsetto]
+source = "fetch"
+url = "https://archive.org/download/palm3_offsetto/offsetto.prc"
+sha256 = "3801966f4614394e135e22f8902c8177364032ff42a65aa16e61bc37cb48950f"
+
+# SnailMailer
+[media.game-snail]
+source = "fetch"
+url = "https://archive.org/download/palm3_snail/snail.prc"
+sha256 = "3bc244d20044317f97f2a4dcf6a061c522ebc197ce57a02aa91d1c7cf2828027"
+
+# AddAssist
+[media.game-addassis]
+source = "fetch"
+url = "https://archive.org/download/palm3_addassis/addassis.prc"
+sha256 = "e002039837b78090b0c6db421d731bab9c32ef5b796568c4be9cbe45d619cf09"
+
+# AlCalc
+[media.game-alcalc]
+source = "fetch"
+url = "https://archive.org/download/palm3_alcalc/alcalc.prc"
+sha256 = "f57f7c3498ce5ad2c4575c7a92ecb7b80207b228eafef4ffc248ace9d9bfba0a"
+
+# Finger
+[media.game-directli]
+source = "fetch"
+url = "https://archive.org/download/palm3_directli/directli.prc"
+sha256 = "beccf97b5d12a13c961b1b781b1b4c662b6069b83ad28db4a82d7a19d1693b89"
+
+# Dietlog
+[media.game-dietlog]
+source = "fetch"
+url = "https://archive.org/download/palm3_dietlog/dietlog.prc"
+sha256 = "df9ae87d86d1576418f32f86f92c9fdf5a3836a4d2d8f2efcd4c84b65f33d775"
+
+# eetoolki
+[media.game-eetoolki]
+source = "fetch"
+url = "https://archive.org/download/palm3_eetoolki/eetoolki.prc"
+sha256 = "29f25a8d7c3e3c521040530fc6e4df484437968a57bfb6a373520657308d8261"
+
+# Alog
+[media.game-alog]
+source = "fetch"
+url = "https://archive.org/download/palm3_alog/alog.prc"
+sha256 = "d3a6103b87c5420b3af0ac4b9ea2e5367170d3d430258731cfba8f9976b518eb"
+
+# BMIc
+[media.game-bmic]
+source = "fetch"
+url = "https://archive.org/download/palm3_bmic/bmic.prc"
+sha256 = "079d131eb622302b66c274aa1b973ac7afb60d54eab0a084120df5b6d828153f"
+
+# HandW
+[media.game-handw]
+source = "fetch"
+url = "https://archive.org/download/palm3_handw/handw.prc"
+sha256 = "111e569e4d75933163e5c18ebf1f9eb77fb0c69a737984e2844546a6133cd447"
+
+# applLIDV
+[media.game-lid]
+source = "fetch"
+url = "https://archive.org/download/palm3_lid/lid.prc"
+sha256 = "da9b1a3c84354dafda3df34469646f7002f40ce7b146a9256bfbd8141c40ab6f"
+
+# Cross St.
+[media.game-mcsl]
+source = "fetch"
+url = "https://archive.org/download/palm3_mcsl/mcsl.prc"
+sha256 = "78020361eac84b408ebc7cfa72d5c9b3ad7877e5c30b76ca7150468165d76be4"
+
+# EasyCoach
+[media.game-mtchstat]
+source = "fetch"
+url = "https://archive.org/download/palm3_mtchstat/mtchstat.prc"
+sha256 = "89679bf010d9bb907ff461e5af3a5034aba888066a5f5d660c29f6656177f026"
+
+# applSG00
+[media.game-nap]
+source = "fetch"
+url = "https://archive.org/download/palm3_nap/nap.prc"
+sha256 = "e237e8880c479663c5c4747aaa39e6553810e7b095348e94c275fcf5723e50fc"
+
+# ontap
+[media.game-ontap]
+source = "fetch"
+url = "https://archive.org/download/palm3_ontap/ontap.prc"
+sha256 = "9107aa46c46d4160df2219cb0d301ba3abab6b8c0a4578e0d8c895897ca93e75"
+
+# P_Note
+[media.game-p-note]
+source = "fetch"
+url = "https://archive.org/download/palm3_p_note/p_note.prc"
+sha256 = "0e40b34ade13c1aa11f1889bfceb652b192dc0e07137ec048e73e8b3094fd889"
+
+# PbCigar
+[media.game-pbcigar]
+source = "fetch"
+url = "https://archive.org/download/palm3_pbcigar/pbcigar.prc"
+sha256 = "72310cced2121672d5b1ccf4a46eccca653a1ff28b0839584e5cf697949c7299"
+
+# PilotHack
+[media.game-pilhack]
+source = "fetch"
+url = "https://archive.org/download/palm3_pilhack/pilhack.prc"
+sha256 = "73883d5c34fc2604e6b3fa0440c4afb989cd039bff4c36cf43122c72be987425"
+
+# VCRplus
+[media.game-pilvcrus]
+source = "fetch"
+url = "https://archive.org/download/palm3_pilvcrus/pilvcrus.prc"
+sha256 = "7b3b031559137270eba242b951663a87c495a242b08bd9a8bab1c4ff7738d0e1"
+
+# 5 Effects
+[media.game-tj]
+source = "fetch"
+url = "https://archive.org/download/palm3_tj/tj.prc"
+sha256 = "9782239c690e58d08e47db9e2080bb29248a3ab93ca18f8a658ab25741b06db8"
+
+# Sample App
+[media.game-sample]
+source = "fetch"
+url = "https://archive.org/download/palm3_sample/sample.prc"
+sha256 = "5850b27985863367c0dabd316204de75fcdbf923fed828c953646a48d4c89863"
+
+# ScratchPad
+[media.game-scratchp]
+source = "fetch"
+url = "https://archive.org/download/palm3_scratchp/scratchp.prc"
+sha256 = "c21dc80703dfaa110cb4e413bb5268a02f1a993d516e3ce8a12c292772f34ac5"
+
+# TimePAL
+[media.game-timepalm]
+source = "fetch"
+url = "https://archive.org/download/palm3_timepalm/timepalm.prc"
+sha256 = "e53f097f90ff38ee64cc9a1ed682bd1daf11cb79a80218b1634886b639e40e4c"
+
+# Babel
+[media.game-babeli]
+source = "fetch"
+url = "https://archive.org/download/palm3_babeli/babeli.prc"
+sha256 = "e7ae4328f51be5d4c28464072ac58777c70ce7e3f379a1bbb18f84641e6922d1"
+
+# CalConvert
+[media.game-calconve]
+source = "fetch"
+url = "https://archive.org/download/palm3_calconve/calconve.prc"
+sha256 = "75c8377a0f17f71fdb033b298568436c608968afe28b81515e56f526e170b25c"
+
+# Call Tracker
+[media.game-ct1-4b2]
+source = "fetch"
+url = "https://archive.org/download/palm3_ct1_4b2/ct1_4b2.prc"
+sha256 = "f486b7800a3fe559ed4f5ba0671d9aaf324e2d4e134665cdb0d532c5caa6d6f4"
+
+# Starter
+[media.game-database]
+source = "fetch"
+url = "https://archive.org/download/palm3_database/database.prc"
+sha256 = "22ab1a569571a0a77cae081861277f40af8b715166594a370133017e0b734733"
+
+# dates
+[media.game-dates]
+source = "fetch"
+url = "https://archive.org/download/palm3_dates/dates.prc"
+sha256 = "81b05000b2b8c74a1b524e00aaef28ae233e1275eda8bf1d6b6cb614177515ed"
+
+# HexCalc
+[media.game-hexc]
+source = "fetch"
+url = "https://archive.org/download/palm3_hexc/hexc.prc"
+sha256 = "a63b22eb8e77546a448bd2106aa1ca6b8f178ca02bb172c63195d87a3859c33c"
+
+# HandFaxUS Demo
+[media.game-hf104-de]
+source = "fetch"
+url = "https://archive.org/download/palm3_hf104-de/hf104-de.prc"
+sha256 = "3d4bde7e82e056ebf2d3c4baec798b984dbff7a6adeb4a036d43f3038ca5b8ee"
+
+# Hit Point
+[media.game-hitpt]
+source = "fetch"
+url = "https://archive.org/download/palm3_hitpt/hitpt.prc"
+sha256 = "f443819e420f2146adde97ee9b1ba790b51341604cd7c02507054f5a95e87b91"
+
+# applpicq
+[media.game-icq]
+source = "fetch"
+url = "https://archive.org/download/palm3_icq/icq.prc"
+sha256 = "b5a72837d0f777733d91900a0afb508776022a7e35e6018395cb4bc57cdc8242"
+
+# inComing
+[media.game-incoming]
+source = "fetch"
+url = "https://archive.org/download/palm3_incoming/incoming.prc"
+sha256 = "0421ad6f24fe14a50dc01e814b3f533144de214102c6d85db61e4a5a012875b0"
+
+# MassTransit
+[media.game-masstran]
+source = "fetch"
+url = "https://archive.org/download/palm3_masstran/masstran.prc"
+sha256 = "7f55c61a358fc7fcc0a1db3807f4d481cf74c9675b975289efd9dd5c652891e9"
+
+# Money
+[media.game-money92]
+source = "fetch"
+url = "https://archive.org/download/palm3_money92/money92.prc"
+sha256 = "ce50299cc28c0f08298e83e6eb622472652eb70201954492987c32a9922f51eb"
+
+# NotaBene
+[media.game-notabene]
+source = "fetch"
+url = "https://archive.org/download/palm3_notabene/notabene.prc"
+sha256 = "f904f2eef262870c03eac0108d6e47128b3c86b733e1f2b30d961aa000613232"
+
+# PregCalc
+[media.game-pregcalc]
+source = "fetch"
+url = "https://archive.org/download/palm3_pregcalc/pregcalc.prc"
+sha256 = "8d0ae28e800a4962ec2434b32e2bf5e7f42ca247d86854c56a57c0e01142576a"
+
+# Palmtration
+[media.game-ptunreg]
+source = "fetch"
+url = "https://archive.org/download/palm3_ptunreg/ptunreg.prc"
+sha256 = "d1d8a94a348ab7058753a25d2500210d48b4955335c2494bc51c8aaad8f50dc2"
+
+# RevMaster
+[media.game-revmaste]
+source = "fetch"
+url = "https://archive.org/download/palm3_revmaste/revmaste.prc"
+sha256 = "5f82f51280f09634925d2e39f8a8e1d496d9cd4ed52b48822af4ad69ba6f9037"
+
+# Magic Rulings
+[media.game-rulings]
+source = "fetch"
+url = "https://archive.org/download/palm3_rulings/rulings.prc"
+sha256 = "3d13ef089d3ea2f071c9439c8ea31e44d3d82d56b4126a9f2d736ba85bbeb0ac"
+
+# TapTest
+[media.game-taptest]
+source = "fetch"
+url = "https://archive.org/download/palm3_taptest/taptest.prc"
+sha256 = "422f2e9837ab5bcf2c01a00a8c9e4f633816a99fcb25b314f398c2dc18d15e24"
+
+# Tarea PLUS
+[media.game-tareapls]
+source = "fetch"
+url = "https://archive.org/download/palm3_tareapls/tareapls.prc"
+sha256 = "90c7abc4f572ed41aeb35d5278bb0d4b4e3e032f8323687dff87a8ffd961e748"
+
+# ToDo PLUS
+[media.game-todoplus]
+source = "fetch"
+url = "https://archive.org/download/palm3_todoplus/todoplus.prc"
+sha256 = "5d4858d94bfe7a3545deee9fc465acfaab17815467a2b757d69256ca6f482463"
+
+# Image Viewer
+[media.game-viewer]
+source = "fetch"
+url = "https://archive.org/download/palm3_viewer/viewer.prc"
+sha256 = "3c65f43cc094a6a2b61452c292ae703a9f9f2cd3d497cba219ce9e5450fe8983"
+
+# vt100
+[media.game-vt100]
+source = "fetch"
+url = "https://archive.org/download/palm3_vt100/vt100.prc"
+sha256 = "bd2f5120b57759f3de2dcbeb584aeac025601867b0fcd0d47b2e281ce4ff934c"
+
+# appldbfa(
+[media.game-fax014a]
+source = "fetch"
+url = "https://archive.org/download/palm3_fax014a/fax014a.prc"
+sha256 = "bad9d494f8dd1e1a8673659c36b73ac17721adc9614138848279e6e085cc8a62"
+
+# Assets Mgr
+[media.game-assets]
+source = "fetch"
+url = "https://archive.org/download/palm3_assets/assets.prc"
+sha256 = "0b0d383a833d3b3ab265c395229c15a8b1caa9b7e65d61cd21d33171cb1c53eb"
+
+# WeightLog
+[media.game-weightlo]
+source = "fetch"
+url = "https://archive.org/download/palm3_weightlo/weightlo.prc"
+sha256 = "da1411c052c132861112442ad24d547c0e470ad324ba7628793fa031220bc3aa"
+
+# applwpmd(
+[media.game-wpm]
+source = "fetch"
+url = "https://archive.org/download/palm3_wpm/wpm.prc"
+sha256 = "7caf9ff30703b378af86d779c944f0c77731c71f6b2fcbe62c7049449755802c"
+
+# EEToolkit
+[media.game-eetoolkit]
+source = "fetch"
+url = "https://archive.org/download/palm3_EEToolkit/EEToolkit.prc"
+sha256 = "c57c7d4b6e1258355fef687dce09bde934d13bfa980f93b14a43be3b3e06eaea"
+
+# bigclip
+[media.game-bigclip]
+source = "fetch"
+url = "https://archive.org/download/palm3_bigclip/bigclip.prc"
+sha256 = "4f21c61921741851dc9de1fcf69ef68438d34993c1d225ec3b51fd562d140482"
+
+# Date Dif
+[media.game-datedif]
+source = "fetch"
+url = "https://archive.org/download/palm3_datedif/datedif.prc"
+sha256 = "13dc91705889cd1a6f569103870513bed0ff21a0f9a98b1bac6476fa0f1bceff"
+
+# IPcalc
+[media.game-ipcalc]
+source = "fetch"
+url = "https://archive.org/download/palm3_ipcalc/ipcalc.prc"
+sha256 = "f82bc86fb05cb4bb3ec588c0de440ed4a6375d6068dee4501fff79d94364a7d2"
+
+# JFile
+[media.game-jfile]
+source = "fetch"
+url = "https://archive.org/download/palm3_jfile/jfile.prc"
+sha256 = "0758fe694ccb6da0ddc7c3470f388fb536ff1fef28fd6263efa72d330aac9a0a"
+
+# learn
+[media.game-learn]
+source = "fetch"
+url = "https://archive.org/download/palm3_learn/learn.prc"
+sha256 = "0283fad3eec5ee618a678e85a441fcc9c5aa2f35169ecc6cd634524ebbd01907"
+
+# List
+[media.game-list]
+source = "fetch"
+url = "https://archive.org/download/palm3_list/list.prc"
+sha256 = "90f81b73aa84fdf12f09e4c5cb7f3f7f4a7f23c0d21be893b84a1adc1092b57e"
+
+# Rot13 Code
+[media.game-rot13c]
+source = "fetch"
+url = "https://archive.org/download/palm3_rot13c/rot13c.prc"
+sha256 = "7e897a5ee1879548f00267e2e82fa945a4ae0ac4ef29d142c6d7931c534a739e"
+
+# ShopList
+[media.game-shoplist]
+source = "fetch"
+url = "https://archive.org/download/palm3_shoplist/shoplist.prc"
+sha256 = "9e6ee36a12be5d02db3c913657a491a78aa2368f4129abf938cc5c9a870544e8"
+
+# Sort
+[media.game-sort]
+source = "fetch"
+url = "https://archive.org/download/palm3_sort/sort.prc"
+sha256 = "ded90514adff8ed4731d99e36269ae50a7e1ad51e4885988834a9b673529ac42"
+
+# Speaker
+[media.game-spkr]
+source = "fetch"
+url = "https://archive.org/download/palm3_spkr/spkr.prc"
+sha256 = "eee1e780281daa28bacd3135de739f2289a5c24dabc2b95bc27e3b5f42a09c29"
+
+# xpad
+[media.game-xpad]
+source = "fetch"
+url = "https://archive.org/download/palm3_xpad/xpad.prc"
+sha256 = "eaca931df01d5f70faff735e9bb9925542f2bbc5d8163fd6493ff3455dcaf040"
+
+# ypfile
+[media.game-ypfile]
+source = "fetch"
+url = "https://archive.org/download/palm3_ypfile/ypfile.prc"
+sha256 = "af1cce88313289afb9ea471d11d38dbe8962bda9fa5b07a34a388dfca8c57bc7"
+
+# Z-DOC
+[media.game-zdoc]
+source = "fetch"
+url = "https://archive.org/download/palm3_zdoc/zdoc.prc"
+sha256 = "21ec939892bf5e560cc2e159c60c44ba31d8e69daf7921906b344c27e22a2d46"
+
+# BPM2Delay
+[media.game-bpm2dly]
+source = "fetch"
+url = "https://archive.org/download/palm3_bpm2dly/bpm2dly.prc"
+sha256 = "5c985a9af6d7b3cc964b9b3c3896b9684d9df4a222b8246928a66a9544f31acf"
+
+# cap
+[media.game-cap]
+source = "fetch"
+url = "https://archive.org/download/palm3_cap/cap.prc"
+sha256 = "003bd6f86eb391874239159d926b6d3d42a3b3e580546131698dbb4fd660c41b"

@@ -144,8 +144,18 @@ impl Engine {
     /// DlkSyncStateType *syncStateP, Char *nameBufP, Char *logBufP, Int32
     /// *logLenP)` of a device never synced: no dates, the state nought, no
     /// user name, no log and its length nought, and no error [measured:
-    /// case:htal]. Each given or not.
+    /// case:htal]. Each given or not. The first time, the Desktop Link's
+    /// preferences, `psys` 4, put in the Unsaved Preferences after the
+    /// others, a change counted; not again [measured: case:dlkprefs].
     pub(super) fn dlk_get_sync_info(&mut self) -> Answer {
+        const SYSTEM: u32 = u32::from_be_bytes(*b"psys");
+        if self.app_preference(false, SYSTEM, 4)?.is_none() {
+            let mut prefs = [0u8; 44];
+            prefs[..2].copy_from_slice(&[1, 2]);
+            prefs[38] = 1;
+            prefs[41] = 1;
+            self.set_app_preference(false, SYSTEM, 4, &prefs)?;
+        }
         self.out32(self.arg32(0)?, 0)?;
         self.out32(self.arg32(4)?, 0)?;
         for at in [8, 12, 16] {

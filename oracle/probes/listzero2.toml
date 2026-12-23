@@ -1,0 +1,3 @@
+about = "Lists of no rows and of no items: their fields"
+configurations = ["iii-30"]
+timeout = 300

@@ -1,0 +1,99 @@
+{
+  "case": "unsavedinstall3",
+  "caseHash": "sha256:8b98538f59f2a518427df8e92cecd3fb80f3ae10cc33e2ace7d8ac71fd1cc65f",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "958"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "DmDatabaseSize",
+          "result": "7 388 150"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "DmDatabaseSize",
+          "result": "2 208 80"
+        },
+        {
+          "args": "Graffiti ShortCuts",
+          "function": "DmDatabaseSize",
+          "result": "1 430 324"
+        },
+        {
+          "args": "Net Prefs",
+          "function": "DmDatabaseSize",
+          "result": "0 84 0"
+        },
+        {
+          "args": "AddressDB",
+          "function": "DmDatabaseSize",
+          "result": "2 1042 918"
+        },
+        {
+          "args": "LauncherDB",
+          "function": "DmDatabaseSize",
+          "result": "1 204 100"
+        },
+        {
+          "args": "MemoDB",
+          "function": "DmDatabaseSize",
+          "result": "2 1076 952"
+        },
+        {
+          "args": "ToDoDB",
+          "function": "DmDatabaseSize",
+          "result": "1 498 394"
+        },
+        {
+          "args": "MailDB",
+          "function": "DmDatabaseSize",
+          "result": "1 1033 929"
+        },
+        {
+          "args": "NetworkDB",
+          "function": "DmDatabaseSize",
+          "result": "9 986 722"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "DmDatabaseSize",
+          "result": "7 1066 842"
+        },
+        {
+          "args": "unsavedinstall3",
+          "function": "DmDatabaseSize",
+          "result": "4 1754 1582"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,3 @@
+about = "Traps programs of the day call: Crc16CalcBlock, DmDeleteCategory, PrefOpenPreferenceDBV10, LstEraseList, FldSetUsable, ErrExceptionList"
+configurations = ["iii-30"]
+timeout = 300

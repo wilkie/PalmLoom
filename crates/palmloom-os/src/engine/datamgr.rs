@@ -205,7 +205,8 @@ impl Engine {
     }
 
     /// `Err DmCreateDatabase(UInt16 cardNo, const Char *nameP, UInt32
-    /// creator, UInt32 type, Boolean resDB)`.
+    /// creator, UInt32 type, Boolean resDB)`: created and modified now,
+    /// never backed up [measured: case:createdates, Alog's own read so].
     pub(super) fn dm_create_database(&mut self) -> Answer {
         let name = self.string(self.arg32(2)?)?;
         let (creator, kind) = (self.arg32(6)?, self.arg32(10)?);
@@ -229,6 +230,7 @@ impl Engine {
         self.random_drawn(0);
         self.dm.made += 1;
         let id = self.dm.made * 2;
+        let now = self.seconds_now();
         let database = Database {
             id,
             name,
@@ -241,7 +243,7 @@ impl Engine {
             app_info: None,
             attributes: if resources { RESOURCE_DATABASE } else { 0 },
             version: 0,
-            dates: [0; 3],
+            dates: [now, now, 0],
             resources: Vec::new(),
             program_made: true,
             baseline: 0,
@@ -640,6 +642,29 @@ impl Engine {
         let handle = record.handle.take();
         database.modification += 1;
         if let Some(handle) = handle {
+            self.free_handle(handle)?;
+        }
+        self.dm_error(0)
+    }
+
+    /// `Err DmDeleteCategory(DmOpenRef dbR, UInt16 categoryNum)`: each
+    /// record of the category deleted as `DmDeleteRecord` deletes it, its
+    /// chunk gone, kept where it is, marked deleted and dirty, its
+    /// category kept; nought answered [measured: case:traps36, two of six].
+    /// What it does to the modification number, not measured: one a record
+    /// here.
+    pub(super) fn dm_delete_category(&mut self) -> Answer {
+        let (reference, category) = (self.arg32(0)?, self.arg16(4)?);
+        let (database, _) = self.opened(reference)?;
+        let mut freed = Vec::new();
+        for record in &mut database.records {
+            if u16::from(record.attributes & CATEGORY) == category && record.attributes & DELETE == 0 {
+                record.attributes |= DELETE | DIRTY;
+                freed.extend(record.handle.take());
+                database.modification += 1;
+            }
+        }
+        for handle in freed {
             self.free_handle(handle)?;
         }
         self.dm_error(0)
@@ -1959,11 +1984,13 @@ impl Engine {
     /// Every database, as `DmGetNextDatabaseByTypeCreator` goes through
     /// them: each one's ID, type and creator.
     pub(super) fn search_order(&self) -> Vec<(u32, u32, u32)> {
-        let made = self
-            .dm
-            .databases
-            .iter()
-            .map(|database| (database.id, database.kind, database.creator));
+        let made = |by_program: bool| {
+            self.dm
+                .databases
+                .iter()
+                .filter(move |database| database.program_made == by_program)
+                .map(|database| (database.id, database.kind, database.creator))
+        };
         let rom = self.rom_databases.iter().map(|database| {
             let long = |at: usize| {
                 database
@@ -1974,13 +2001,16 @@ impl Engine {
             (database.id, long(60), long(64))
         });
         // The program's own, in RAM as the others made are [measured:
-        // case:launcher, the probe among the Launcher's programs].
+        // case:launcher, the probe among the Launcher's programs]: after
+        // the reset's, installed after them, and before those installed
+        // with it or made since [measured: the corpus's Database, its
+        // list "Sort by Default"].
         let own = (
             super::launched::SELF,
             u32::from_be_bytes(self.own.0.kind.0),
             u32::from_be_bytes(self.own.0.creator.0),
         );
-        std::iter::once(own).chain(made).chain(rom).collect()
+        made(false).chain([own]).chain(made(true)).chain(rom).collect()
     }
 
     /// `Err DmSetDatabaseInfo(UInt16 cardNo, LocalID dbID, const Char
@@ -2221,6 +2251,17 @@ impl Engine {
     /// once stops the debug ROM; not measured.
     pub(super) fn pref_open_preference_db(&mut self) -> Answer {
         let saved = self.byte(self.cpu.registers.sp())? != 0;
+        self.open_preferences(saved)
+    }
+
+    /// `DmOpenRef PrefOpenPreferenceDBV10(void)`: the Unsaved
+    /// Preferences, as `PrefOpenPreferenceDB(false)` opens them [measured:
+    /// case:traps36, its name, closed after].
+    pub(super) fn pref_open_preference_db_v10(&mut self) -> Answer {
+        self.open_preferences(false)
+    }
+
+    fn open_preferences(&mut self, saved: bool) -> Answer {
         let name = if saved { SAVED_PREFERENCES } else { UNSAVED_PREFERENCES };
         if self.preferences_set() {
             return fault("the preferences' database after a preference set: not measured");

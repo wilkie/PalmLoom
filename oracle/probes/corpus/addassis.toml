@@ -1,0 +1,9 @@
+about = "AddAssist: its first screen, ten seconds after it is launched"
+program = "game-addassis"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

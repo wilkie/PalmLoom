@@ -609,3 +609,45 @@ case = "savebeyond"
 where = { function = "saved and restored, 25", args = "100 by 40 at -8,0" }
 kind = "gap"
 reason = "Within a tick of 25 calls: the reference takes 18, PalmLoom 19, the cost of a save left of the screen fitted to three such, falling the other side of a tick here. Nearer, not found."
+
+[[gap]]
+case = "corpus/viewer"
+configuration = "iii-30-install"
+kind = "gap"
+agree = "1/2"
+reason = "Image Viewer patches WinAddWindow with SysSetTrapAddress, a routine the system calls itself as it makes windows. PalmLoom's routines do not call through the trap table, so it stops at SysSetTrapAddress rather than let the patch go unheeded."
+
+[[gap]]
+case = "corpus/pilhack"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "PilHack shows memory from address 0: the reference's exception vectors and system globals, which PalmLoom, a reimplementation that keeps none of them where the ROM does, does not have."
+
+[[gap]]
+case = "corpus/list"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "List sets its check box from preferences PrefGetAppPreferencesV10 does not find, so from whatever its buffer held before: memory the ROM's routines left, which PalmLoom's are not, and the box is checked on the reference, not here."
+
+[[gap]]
+case = "corpus/bpm2dly"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "BPM2Delay counts down eleven seconds by TimGetSeconds before it lets you go on; ten seconds after its launch the reference still waits two seconds, PalmLoom has done. Where PalmLoom's seconds turn over against its ticks is not the reference's."
+
+[[gap]]
+case = "corpus/dietlog"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "DietLog's registration field has the insertion point, which blinks: on in the reference's picture ten seconds in, which PalmLoom, not drawing it, cannot show. Its screen without it is the reference's, every pixel."
+
+[[gap]]
+case = "corpus/sort"
+configuration = "iii-30-install"
+kind = "gap"
+agree = "1/2"
+reason = "Sort sorts the Memo Pad's memos and switches to the Memo Pad with SysUIAppSwitch, which on the reference launches it; PalmLoom ends the program's case there, launching nothing."

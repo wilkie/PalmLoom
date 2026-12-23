@@ -1,0 +1,9 @@
+about = "Call Tracker: its first screen, ten seconds after it is launched"
+program = "game-ct1-4b2"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

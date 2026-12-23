@@ -1428,6 +1428,37 @@ button; `GrfSetState` draws the state indicator (`grfdraw`, Flip Five);
 and a drawn bitmap hidden is erased and left usable (`hidebitmap`,
 Salvo).
 
+Sixty-eight programs more are in the corpus, games and the shareware of
+the day beside them, and sixty-two of their first screens are the
+device's. On the way: `Crc16CalcBlock` is CRC-CCITT from the seed given;
+`DmDeleteCategory` deletes each record of a category as `DmDeleteRecord`
+would; `PrefOpenPreferenceDBV10` opens the Unsaved Preferences;
+`LstEraseList` erases a list and its frame; `FldSetUsable` sets the bit
+alone; `ErrExceptionList` answers where `ErrTry`'s list is kept (all
+`traps36`); `ErrSetJump` keeps twelve longs, D3 to D7, its return, A2 to
+A6 and the stack, and `ErrLongJump` and `ErrThrow` go back to them
+(`errjump`), as P_Note's, ScratchPad's and the ToDo programs' `ErrTry`
+does. `LstGetSelectionText` answers nil past a list's items, address 0
+holds all ones, and `TblSetRowSelectable` sets a row's flag (`traps37`).
+Buttons have bold and rectangle frames (`buttonframes`, DietLog's and
+WeightLog's Register!); the program's own database comes after the
+reset's in `DmGetNextDatabaseByTypeCreator`'s order (Database's list);
+the first `DlkGetSyncInfo` adds the Desktop Link's `psys` 4 to the Unsaved
+Preferences (`dlkprefs`, the `unsavedinstall` cases). A list of no items
+no rows high draws nothing, of no rows its current row is inverted below
+its frame, and `LstSetListChoices` of none selects none (`listzero`,
+`listzero2`, LookAtMe and Learn Alpha). `TblRedrawTable` of a table not
+shown draws nothing, and a check box item leaves the font as it was
+(`tablecheck`, Mass Transit). A check box's mark is placed by its own
+font's line, its label kept within its bounds (`checkshort`,
+Palmtration). `DateToDays` past December reads months' starts from past
+its table, as To Do PLUS's of no date does (`datetodays`), and
+`DmCreateDatabase` dates the database now (`createdates`, Alog's check
+of its own). Image Viewer patches `WinAddWindow`, which the system calls
+itself, and stops; PilHack's dump of low memory, List's check box from a
+buffer never set, BPM2Delay's countdown, DietLog's blinking insertion
+point and Sort's switch to the Memo Pad are gaps.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

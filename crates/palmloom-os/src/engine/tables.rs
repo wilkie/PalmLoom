@@ -342,11 +342,13 @@ impl Engine {
                 continue;
             }
             for &(column, x, wide) in &columns {
-                // Each item but a custom one leaves the font bold, a
-                // column's routine called with the font as the item before
-                // left it, the first with the font as it was [measured:
-                // case:tablecustom; case:tables#open, the fonts].
-                if self.byte(self.item_at(table, row, column)?)? != CUSTOM_ITEM {
+                // Each item but a custom one or a check box leaves the font
+                // bold, a column's routine called with the font as the item
+                // before left it, the first with the font as it was
+                // [measured: case:tablecustom; case:tables#open, the fonts];
+                // a check box, as it was [measured: case:tablecheck, Mass
+                // Transit's names after theirs].
+                if !matches!(self.byte(self.item_at(table, row, column)?)?, CUSTOM_ITEM | CHECKBOX_ITEM) {
                     steps.push_back(Step::Font(BOLD));
                 }
                 steps.push_back(Step::Item {
@@ -729,9 +731,14 @@ impl Engine {
     }
 
     /// `void TblRedrawTable(TableType *tableP)`: its invalid rows
-    /// [measured: case:tables#redrawn].
+    /// [measured: case:tables#redrawn]; of a table not yet shown, nothing,
+    /// none of its routines called [measured: case:tablecheck, Mass
+    /// Transit's before its form is drawn].
     pub(super) fn tbl_redraw_table(&mut self) -> Answer {
         let table = self.table_arg()?;
+        if self.read16(table + ATTR)? & VISIBLE == 0 {
+            return Ok(());
+        }
         self.draw_table_steps(table, true)
     }
 
@@ -804,6 +811,14 @@ impl Engine {
     pub(super) fn tbl_row_usable(&mut self) -> Answer {
         let on = self.row_flag(self.table_arg()?, self.row_arg(4)?, ROW_USABLE)?;
         self.answer_number(i32::from(on))
+    }
+
+    /// `void TblSetRowSelectable(TableType *tableP, Int16 row, Boolean
+    /// selectable)`: the row's flag, as `TblRowSelectable` reads it, the
+    /// other rows' kept [measured: case:traps37].
+    pub(super) fn tbl_set_row_selectable(&mut self) -> Answer {
+        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_SELECTABLE, on)
     }
 
     pub(super) fn tbl_row_selectable(&mut self) -> Answer {

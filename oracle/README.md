@@ -567,6 +567,23 @@ In the order that builds an engine:
 | `drawover2` | Push buttons with labels and a button drawn the first time over black, as Star Battle's Easy, Med and Hard |
 | `grfdraw` | What GrfSetState draws of Graffiti's state indicator, as Flip Five sets caps lock |
 | `hidebitmap` | A form's bitmap hidden once drawn, as Salvo hides its ships': the picture, its usable bit, the form drawn again |
+| `traps36` | Crc16CalcBlock, DmDeleteCategory, PrefOpenPreferenceDBV10, LstEraseList, FldSetUsable and ErrExceptionList, as programs of the day call them |
+| `errjump` | ErrSetJump's buffer, each long named by the register it holds; ErrTry with ErrThrow inside and without |
+| `traps37` | LstGetSelectionText of a list with no texts and past its items, the long at address 0; TblSetRowSelectable |
+| `buttonframes` | Buttons with bold, rectangle and plain frames, drawn |
+| `unsavedinstall` | The preferences' databases' resources for a program installed a resource at a time |
+| `unsavedinstall2` | The same after three seconds of events and a PrefSetAppPreferencesV10 |
+| `unsavedinstall3` | DmDatabaseSize of each database in RAM for a program installed a resource at a time |
+| `unsavedinstall4` | The preferences' counts after each of the calls the corpus's Database makes |
+| `dlkprefs` | The Unsaved Preferences' resources and modification number before DlkGetSyncInfo and after it, twice |
+| `listzero` | Lists of no rows, of no items, and of neither, drawn with their form and again |
+| `listzero2` | The same lists' attributes, current and top items and counts as they are set up and drawn |
+| `tablecheck` | A table of a check box and a custom item in each row, redrawn before its form is drawn, then drawn with it and again: each call's font |
+| `checkshort` | Check boxes 8 to 12 high, one narrower than its label, in the standard, bold and large fonts |
+| `todoreset` | The reset's ToDoDB: its record's attributes, unique ID and bytes, its application information |
+| `prefv10b` | PrefGetAppPreferencesV10 of a creator with none: its buffer after |
+| `datetodays` | DateToDays of months 0, 13 and 15, day 0 and the 31st of February, and DateDaysToDate of each answer |
+| `createdates` | The dates DmCreateDatabase gives a database, beside TimGetSeconds, after a record and after it is closed |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
@@ -915,6 +932,23 @@ in the documentation; all of it is what an engine has to do to agree.
 | `drawover2` | A label's cells painted and nothing else erased, first time; a push button on with a label black and its label inverted |
 | `grfdraw` | Caps lock's arrow, or the shift's; both set, or neither, nothing |
 | `hidebitmap` | Hidden, erased, its usable bit left set: drawn again with the form |
+| `traps36` | CRC-CCITT from the seed; the category's records deleted in place, their chunks gone; the Unsaved Preferences opened; a list's bounds and frame erased; the usable bit alone; a pointer to nil, the same each time |
+| `errjump` | D3 to D7, the return, A2 to A6 and the stack pointer, the argument on it; the error caught, the code after the throw not run, the list empty after |
+| `traps37` | Nil past the items and with no texts; all ones at address 0; the row's flag set and cleared, the others kept |
+| `buttonframes` | Bold: corners of seven, two wide; a rectangle's: square, one wide |
+| `unsavedinstall` | Seven unsaved and two saved, as the reset made them |
+| `unsavedinstall2` | No more for the events; the preference set in the Saved Preferences |
+| `unsavedinstall3` | Each database's records and bytes as the reset made them |
+| `unsavedinstall4` | DlkGetSyncInfo adds one to the Unsaved Preferences, nothing else does |
+| `dlkprefs` | psys 4, 44 bytes, added after the others the first time, the modification number up by one; not again |
+| `listzero` | Of neither, nothing; of no rows, the frame and the current row inverted below it, again each time; of no items, the frame |
+| `listzero2` | LstSetListChoices of none selects none; the others as set |
+| `tablecheck` | Nothing redrawn before the form is; the custom items after a check box in the font as it was |
+| `checkshort` | The box by its own font's line, the half divided toward nought; the label within the bounds |
+| `todoreset` | One record, its due date 0xFFFF, none |
+| `prefv10b` | Nothing written |
+| `datetodays` | Month 13 a year in, month 15 426 days, month 0 1,998,816, a leap year's a day more |
+| `createdates` | Created and modified now, never backed up; the same after a record and closed |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |

@@ -1,0 +1,3 @@
+about = "The reset's ToDoDB: its records and application information"
+configurations = ["iii-30"]
+timeout = 300

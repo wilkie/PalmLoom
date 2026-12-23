@@ -191,6 +191,9 @@ pub struct Engine {
     /// What the program has done to the dynamic heap by its traps since it
     /// started (`memory::HeapStep`).
     heap_steps: Vec<memory::HeapStep>,
+    /// Where `ErrExceptionList` keeps the head of `ErrTry`'s list, made the
+    /// first time it is asked.
+    exceptions: u32,
     /// The program's `SysAppInfoType`, as `SysAppStartup` made it.
     app_info: u32,
     /// The colours `WinSetColors` keeps, foreground and background, each
@@ -314,7 +317,7 @@ impl Engine {
             search_refs: [0; 2],
             started: None,
             heap_steps: Vec::new(),
-            app_info: 0,
+            app_info: 0, exceptions: 0,
             colors: window::DEFAULT_COLORS,
             probe_entry: 0,
             libraries: library::Libraries::new(),
@@ -329,7 +332,7 @@ impl Engine {
         };
         engine.events.ticks = time::launch_ticks(prc.len());
         engine.events.clock = time::BOOT_SECONDS;
-        engine.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
+        engine.low_memory()?;
         engine.make_display()?;
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
         for index in 0..TRAPS {
@@ -409,6 +412,13 @@ impl Engine {
 
     /// Runs until the probe ends, the program returns, something is not
     /// modelled, or `budget` instructions are spent.
+    /// Low memory as a program finds it: all ones at address 0 [measured:
+    /// case:traps37], and TRAP #15's vector the dispatcher.
+    fn low_memory(&mut self) -> Answer {
+        self.write32(0, 0xFFFF_FFFF)?;
+        self.write32(VECTOR_TRAP_15, TRAP_ENTRY)
+    }
+
     pub fn run(&mut self, budget: u64) -> Stop {
         const SLICE: u64 = 20_000;
         let until = self.cpu.instructions + budget;
@@ -733,6 +743,16 @@ impl Engine {
             0xA324 => self.sys_battery_info(true),
             0xA0B6 => self.sys_battery_info(false),
             0xA304 => self.win_set_colors(),
+            0xA259 => self.crc16_calc_block(),
+            0xA2C7 => self.dm_delete_category(),
+            0xA22B => self.pref_open_preference_db_v10(),
+            0xA1B2 => self.lst_erase_list(),
+            0xA15C => self.fld_set_usable(),
+            0xA088 => self.err_exception_list(),
+            0xA1D6 => self.tbl_set_row_selectable(),
+            0xA085 => self.err_set_jump(),
+            0xA086 => self.err_long_jump(),
+            0xA087 => self.err_throw(),
             0xA33C => self.sys_get_app_info(),
             0xA305 => self.flp_dispatch(),
             0xA306 => self.flp_em_dispatch(),
