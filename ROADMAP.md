@@ -1459,6 +1459,32 @@ itself, and stops; PilHack's dump of low memory, List's check box from a
 buffer never set, BPM2Delay's countdown, DietLog's blinking insertion
 point and Sort's switch to the Memo Pad are gaps.
 
+Sixty-seven programs more are in the corpus, and sixty-three of their
+first screens are the device's. On the way, from the ROM and probes:
+`SysSetTrapAddress` of `WinAddWindow`, which the system's own windows
+then call (`trappatch`, Image Viewer), and of `SysUIAppSwitch` and
+`SysAppLauncherDialog`; `MemSetDebugMode`, `DmGetAppInfoID`,
+`DmFindSortPositionV10`, `LstSetTopItem` and `FplAToF` (`traps38`);
+`FplFToA`, `FplBase10Info` and `WinInitializeWindow` (`traps39`); the
+local IDs of handles, records and pointers (`traps40`); and a heap's
+table of handles grown by fifty when its pointers are all held, a chunk
+of 206 bytes (`handletable`, Power Converter Pro). Read out of the ROM
+and seen in the programs' screens: a single line's underline clipped to
+its field (HMaki); a scroll bar's arrows and car sized by its width
+(Diapason); a field's gray dots on the display's even columns, not the
+window's (Palm Error); a popup trigger labelled when `FrmHandleEvent`
+gets its `popSelectEvent`, as Morse Code queues its own; a control's
+label centred by its font's ascent and descent, rounded toward nought
+(TIPU); a field drawn the first time erasing nothing (PintCalc); a
+control erased by its frame, and relabelled with only its bounds erased
+(PIMC, Power Converter Pro); the form's window left the draw window by
+`FrmDrawForm` (QMate); a list drawn over without erasing, and
+`LstSetListChoices` erasing it; and a line clipped to its window before
+it is drawn, as the ROM's Cohen-Sutherland does, dividing toward nought
+(Memo Search). ExerLog's and Memo Search's blinking insertion points,
+Sigma's dice a tick early, and Alarm Bee's switch to Preferences are
+gaps.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

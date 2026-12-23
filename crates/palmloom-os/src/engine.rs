@@ -91,6 +91,13 @@ const UNIMPLEMENTED: [u16; 10] = [
     0xA029, 0xA10B, 0xA18D, 0xA1A5, 0xA2AB, 0xA328, 0xA346, 0xA347, 0xA348, 0xA349,
 ];
 
+/// Traps a program may patch, the system's own calls of them followed.
+const WIN_ADD_WINDOW: u16 = 0xA1FA;
+pub(super) const SYS_UI_APP_SWITCH: u16 = 0xA0A7;
+/// `SysAppLauncherDialog`, which nothing PalmLoom does calls: patched, as
+/// Kids Pilot patches it, nothing follows.
+const SYS_APP_LAUNCHER_DIALOG: u16 = 0xA0B4;
+
 /// The address the table has for a trap that is the system's own.
 fn routine(selector: u16) -> u32 {
     ROUTINES + u32::from(selector - traps::SYSTEM_BASE) * 2
@@ -333,7 +340,6 @@ impl Engine {
         engine.events.ticks = time::launch_ticks(prc.len());
         engine.events.clock = time::BOOT_SECONDS;
         engine.low_memory()?;
-        engine.make_display()?;
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
         for index in 0..TRAPS {
             let selector = traps::SYSTEM_BASE + index;
@@ -344,6 +350,7 @@ impl Engine {
         // answers with it all the same. On the reference it is no address
         // in ROM or RAM [measured: case:trapsurv#end/table]; here, all ones.
         engine.write32(TRAP_TABLE + u32::from(TRAPS) * 4, 0xFFFF_FFFF)?;
+        engine.make_display()?;
 
         let Some(code) = engine.resource(*b"code", 1).map(<[u8]>::to_vec) else {
             return fault("no code 1");
@@ -439,8 +446,10 @@ impl Engine {
                         return stop;
                     }
                 }
-                Exit::ALine(selector) if self.cpu.registers.pc == routine(selector) => {
-                    if let Err(stop) = self.routine_called(selector) {
+                // A routine's word is its selector and two, the engine's
+                // first two words before them.
+                Exit::ALine(word) if self.cpu.registers.pc == routine(word.wrapping_sub(2)) => {
+                    if let Err(stop) = self.routine_called(word.wrapping_sub(2)) {
                         return stop;
                     }
                 }
@@ -505,8 +514,8 @@ impl Engine {
                 // A trap that called the program back, as `FrmSaveAllForms`
                 // calls each form's handler, finished as at the top.
                 Exit::ALine(_) if self.cpu.registers.pc == CALLED_BACK => self.returned_to_engine()?,
-                Exit::ALine(selector) if self.cpu.registers.pc == routine(selector) => {
-                    self.routine_called(selector)?;
+                Exit::ALine(word) if self.cpu.registers.pc == routine(word.wrapping_sub(2)) => {
+                    self.routine_called(word.wrapping_sub(2))?;
                 }
                 exit => {
                     let at = self.cpu.registers.pc;
@@ -559,13 +568,17 @@ impl Engine {
         let frame = self.cpu.registers.sp();
         let status = self.read16(frame)?;
         let at = self.read32(frame + 2)?;
-        let selector = self.read16(at)?;
+        // The word after the trap, its low twelve bits alone: a library's
+        // where bit 11 is set, else the table's; the top four not looked
+        // at, so 0x0306 is 0xA306, as Micro Trek calls it [read out: Palm
+        // III ROM 3.0 +$88A, `TrapDispatcher`].
+        let selector = 0xA000 | (self.read16(at)? & 0x0FFF);
         self.cpu.registers.set_sp(frame + 6);
         self.cpu.registers.sr = status;
         self.cpu.registers.pc = at + 2;
 
         // The routine is the table's, which a program may have changed
-        // (`SysSetTrapAddress`, to come).
+        // (`SysSetTrapAddress`).
         if selector >= LIBRARY_BASE {
             return self.library_trap(selector, at - 2);
         }
@@ -922,6 +935,9 @@ impl Engine {
             0xA0F5 => self.tim_get_seconds(),
             0xA0DF => self.fpl_init(),
             0xA0E0 => self.fpl_free(),
+            0xA0E1 => self.fpl_f_to_a(),
+            0xA0E2 => self.fpl_a_to_f(),
+            0xA0E3 => self.fpl_base10_info(),
             0xA0E4 => self.fpl_long_to_float(),
             0xA0E5 => self.fpl_float_to_long(),
             0xA0E6 => self.fpl_float_to_ulong(),
@@ -950,6 +966,8 @@ impl Engine {
             0xA280 => self.grf_get_state(),
             0xA281 => self.grf_set_state(),
             0xA023 => self.mem_local_id_to_global(),
+            0xA025 => self.mem_local_id_to_ptr(),
+            0xA01A => self.mem_ptr_to_local_id(),
             0xA052 => self.dm_attach_record(),
             0xA053 => self.dm_detach_record(),
             0xA2F2 => self.dm_find_sort_position(),
@@ -1089,6 +1107,7 @@ impl Engine {
             0xA20C => self.win_get_window_extent(),
             0xA210 => self.win_set_clip(),
             0xA211 => self.win_reset_clip(),
+            0xA1F9 => self.win_initialize_window(),
             0xA213 => self.win_draw_line(),
             0xA214 => self.win_draw_gray_line(),
             0xA215 => self.win_erase_line(),
@@ -1124,6 +1143,12 @@ impl Engine {
             0xA2EE => self.str_compare(&collation::CASELESS, Some(8)),
             0xA090 => self.sys_app_exit(),
             0xA093 => self.sys_get_trap_address(),
+            0xA092 => self.sys_set_trap_address(),
+            0xA037 => self.mem_set_debug_mode(),
+            0xA07C => self.dm_get_app_info_id(),
+            0xA07D => self.dm_find_sort_position_v10(),
+            0xA2B5 => self.lst_set_top_item(),
+            WIN_ADD_WINDOW => self.win_add_window(),
             0xA1C4 => self.rct_set_rectangle(),
             0xA1C5 => self.rct_copy_rectangle(),
             0xA1C6 => self.rct_inset_rectangle(),
@@ -1409,6 +1434,43 @@ impl Engine {
     /// `void *SysGetTrapAddress(UInt16 trapNum)`: the table's long for the
     /// trap. A trap past the table's end is refused nothing: what follows
     /// the table is answered [measured: case:trapsurv#end/table].
+    /// `Err SysSetTrapAddress(UInt16 trapNum, void *procP)`: the table's
+    /// entry the routine given, `SysGetTrapAddress` answering it, nought
+    /// answered [measured: case:trappatch]. The system's own calls go to
+    /// it as the program's do: `WinAddWindow`'s as each window is made
+    /// (`patched_window`); its switching programs by `SysUIAppSwitch`
+    /// patched, not measured (`system_switch`). Of other traps, not
+    /// measured.
+    fn sys_set_trap_address(&mut self) -> Answer {
+        let (selector, routine) = (self.arg16(0)?, self.arg32(2)?);
+        if !matches!(selector, WIN_ADD_WINDOW | SYS_UI_APP_SWITCH | SYS_APP_LAUNCHER_DIALOG) {
+            return fault(format!("SysSetTrapAddress of {selector:04X}: not measured"));
+        }
+        let index = selector.wrapping_sub(traps::SYSTEM_BASE);
+        self.write32(TRAP_TABLE + u32::from(index) * 4, routine)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// The routine the trap table has for a trap a program has patched,
+    /// none where it is the system's own.
+    pub(super) fn patched(&self, selector: u16) -> Result<Option<u32>, Stop> {
+        let index = selector.wrapping_sub(traps::SYSTEM_BASE);
+        let address = self.read32(TRAP_TABLE + u32::from(index) * 4)?;
+        Ok((address != routine(selector)).then_some(address))
+    }
+
+    /// A window made: a patch of `WinAddWindow` called with it, as the
+    /// system adds every window it makes, the form's, one made or one
+    /// off the screen, and the bits a form saves [measured:
+    /// case:trappatch, once each].
+    pub(super) fn patched_window(&mut self, window: u32) -> Answer {
+        if let Some(patch) = self.patched(WIN_ADD_WINDOW)? {
+            self.call_now(patch, &window.to_be_bytes())?;
+        }
+        Ok(())
+    }
+
     fn sys_get_trap_address(&mut self) -> Answer {
         let index = self.arg16(0)?.wrapping_sub(traps::SYSTEM_BASE);
         self.cpu.registers.a[0] = self.read32(TRAP_TABLE + u32::from(index) * 4)?;

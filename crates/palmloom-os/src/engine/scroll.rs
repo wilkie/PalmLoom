@@ -37,6 +37,15 @@ const SHOWN: u16 = 0x1000;
 /// The fewest rows a car has.
 const LEAST_CAR: i32 = 10;
 
+/// Where a scroll bar's parts are, in rows of the window.
+struct BarParts {
+    arrow: i32,
+    track_top: i32,
+    track: i32,
+    car: i32,
+    car_top: i32,
+}
+
 impl Engine {
     /// `void SclSetScrollBar(ScrollBarPtr bar, Int16 value, Int16 min,
     /// Int16 max, Int16 pageSize)`: the value kept to the range, and the
@@ -79,19 +88,34 @@ impl Engine {
         Ok(self.read16(bar + ATTR)? & (VISIBLE | SHOWN) == VISIBLE | SHOWN)
     }
 
+    /// A vertical bar's parts, as the ROM sizes them [read out: Palm III
+    /// ROM 3.0 +$4FA36 to +$4FC10, its `GetArrowLen`, `GetDragLen`,
+    /// `GetCarLen` and `GetCarPos`]: each arrow half its width and three
+    /// rows, the track the rest; the car the page's share of the track, ten
+    /// rows at least, and where it is the value's share of what is left.
+    /// One wider than it is high is not measured.
+    fn bar_parts(&mut self, bar: u32) -> Result<BarParts, Stop> {
+        let [_, top, wide, height] = self.rect_at(bar)?;
+        if wide > height {
+            return super::fault("a scroll bar wider than it is high: not measured");
+        }
+        let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
+            .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
+        let (value, min, max, page) = (value?, min?, max?, page?);
+        let arrow = wide / 2 + 3;
+        let track = height - 2 * arrow;
+        let car = (track * page / (max - min + page)).max(LEAST_CAR);
+        let along = if max == min { 0 } else { (track - car) * (value - min) / (max - min) };
+        Ok(BarParts { arrow, track_top: top + arrow, track, car, car_top: top + arrow + along })
+    }
+
     /// How far the pen at a point of the active window moves a bar's
     /// value: an arrow one, the track above or below the car a page, the
     /// car nothing [measured: case:scrollpen]. The arrows are taken to
     /// reach to the track, which is not measured.
     fn scroll_step(&mut self, bar: u32, (_, y): (i32, i32)) -> Result<i32, Stop> {
-        let [_, top, _, height] = self.rect_at(bar)?;
-        let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
-            .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
-        let (value, min, max, page) = (value?, min?, max?, page?);
-        let track_top = top + 6;
-        let track = height - 12;
-        let car = (track * page / (max - min + page)).max(LEAST_CAR);
-        let car_top = track_top + (track - car) * (value - min) / (max - min);
+        let BarParts { track_top, track, car, car_top, .. } = self.bar_parts(bar)?;
+        let page = i32::from(self.read16(bar + PAGE)? as i16);
         Ok(if y < track_top {
             -1
         } else if y >= track_top + track {
@@ -129,13 +153,7 @@ impl Engine {
 
     /// Where a bar's car's top is, drawn, in the active window.
     fn car_top(&mut self, bar: u32) -> Result<i32, Stop> {
-        let [_, top, _, height] = self.rect_at(bar)?;
-        let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
-            .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
-        let (value, min, max, page) = (value?, min?, max?, page?);
-        let track = height - 12;
-        let car = (track * page / (max - min + page)).max(LEAST_CAR);
-        Ok(top + 6 + (track - car) * (value - min) / (max - min))
+        Ok(self.bar_parts(bar)?.car_top)
     }
 
     /// The value the car taken gives, the pen at a point of the active
@@ -153,12 +171,10 @@ impl Engine {
         if x < left - 10 || x >= left + wide + 10 || y < top - 10 || y >= top + height + 10 {
             return Ok(save);
         }
-        let [min, max, page] =
-            [MIN, MAX, PAGE].map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
-        let (min, max, page) = (min?, max?, page?);
-        let track = height - 12;
-        let car = (track * page / (max - min + page)).max(LEAST_CAR);
-        let value = ((y - taken - (top + 6)) * (max - min)).div_euclid(track - car) + min;
+        let [min, max] = [MIN, MAX].map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
+        let (min, max) = (min?, max?);
+        let BarParts { track_top, track, car, .. } = self.bar_parts(bar)?;
+        let value = ((y - taken - track_top) * (max - min)).div_euclid(track - car) + min;
         Ok(value.clamp(min, max) as i16)
     }
 
@@ -263,11 +279,10 @@ impl Engine {
 
     /// A scroll bar drawn in the draw window: erased, and then as above.
     pub(super) fn draw_scroll_bar(&mut self, bar: u32) -> Answer {
-        let bounds @ [left, top, _, height] = self.rect_at(bar)?;
+        let bounds @ [left, top, wide, height] = self.rect_at(bar)?;
         let attr = self.read16(bar + ATTR)?;
-        let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
-            .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
-        let (value, min, max, page) = (value?, min?, max?, page?);
+        let [min, max] = [MIN, MAX].map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
+        let (min, max) = (min?, max?);
         // Nothing to scroll: it erased where it showed, else what is
         // there left [measured: case:mail#launch, Mail's list drawn
         // under its scroll bar before the bar is].
@@ -279,9 +294,15 @@ impl Engine {
         }
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         self.write16(bar + ATTR, attr | VISIBLE | SHOWN)?;
-        let middle = left + 3;
+        // Each arrow lines widening a column each side a row, from the
+        // middle column, as many as its rows less two [read out: Palm III
+        // ROM 3.0 +$4FD2E, `DrawArrow`]; the track, the car's columns, in
+        // gray, and the car black, the rows by it erased [read out:
+        // +$4FE5E and +$4FE9C, `DrawPageScrollRegion` and `DrawScrollCar`].
+        let BarParts { arrow, track_top, track, car, car_top } = self.bar_parts(bar)?;
+        let middle = left + wide / 2;
         let bottom = top + height - 1;
-        for row in 0..4 {
+        for row in 0..arrow - 2 {
             self.rectangle_in_draw([middle - row, top + 1 + row, 2 * row + 1, 1], 0, Mode::Draw)?;
             self.rectangle_in_draw(
                 [middle - row, bottom - 1 - row, 2 * row + 1, 1],
@@ -289,16 +310,12 @@ impl Engine {
                 Mode::Draw,
             )?;
         }
-        let track_top = top + 6;
-        let track = height - 12;
         self.rectangle_in_draw(
-            [left + 2, track_top, 3, track],
+            [left + 2, track_top, wide - 4, track],
             0,
             Mode::Gray { from: (0, 1) },
         )?;
-        let car = (track * page / (max - min + page)).max(LEAST_CAR);
-        let car_top = track_top + (track - car) * (value - min) / (max - min);
-        self.rectangle_in_draw([left + 2, car_top - 1, 3, car + 2], 0, Mode::Erase)?;
-        self.rectangle_in_draw([left + 2, car_top, 3, car], 0, Mode::Draw)
+        self.rectangle_in_draw([left + 2, car_top - 1, wide - 4, car + 2], 0, Mode::Erase)?;
+        self.rectangle_in_draw([left + 2, car_top, wide - 4, car], 0, Mode::Draw)
     }
 }

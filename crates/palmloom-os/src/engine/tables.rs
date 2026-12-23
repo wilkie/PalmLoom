@@ -312,6 +312,35 @@ impl Engine {
         Ok(found)
     }
 
+    /// Where an item not placed would be, as `TblGetItemBounds` reckons
+    /// it of any: below the usable rows from the top one to it, right of
+    /// the usable columns before it and their spaces; its column's width,
+    /// and its row's height for text, else its font's line [read out:
+    /// Palm III ROM 3.0 +$4E2C4, `TblGetItemBounds`]. Handy Shopper asks
+    /// of a column not usable.
+    fn unplaced_item_bounds(&self, table: u32, row: u16, column: u16) -> Result<[i32; 4], Stop> {
+        let [mut x, mut y, ..] = self.rect_at_table(table)?;
+        for above in self.read16(table + TOP_ROW)?..row {
+            if self.row_flag(table, above, ROW_USABLE)? {
+                y += i32::from(self.read16(self.row_at(table, above)? + ROW_HEIGHT)? as i16);
+            }
+        }
+        for before in 0..column {
+            let at = self.column_at(table, before)?;
+            if self.read16(at + COLUMN_FLAGS)? & COLUMN_USABLE != 0 {
+                x += i32::from(self.read16(at)? as i16) + i32::from(self.read16(at + COLUMN_SPACING)? as i16);
+            }
+        }
+        let wide = i32::from(self.read16(self.column_at(table, column)?)? as i16);
+        let item = self.item_at(table, row, column)?;
+        let tall = if matches!(self.byte(item)?, TEXT_ITEM | TEXT_NOTE_ITEM | NARROW_TEXT_ITEM) {
+            i32::from(self.read16(self.row_at(table, row)? + ROW_HEIGHT)? as i16)
+        } else {
+            Self::measured(self.byte(item + ITEM_FONT)?, b"")?.1
+        };
+        Ok([x, y, wide, tall])
+    }
+
     /// The item under a point, if any.
     fn item_under(&self, table: u32, (x, y): (i32, i32)) -> Result<Option<(u16, u16)>, Stop> {
         let row = self
@@ -990,9 +1019,8 @@ impl Engine {
     pub(super) fn tbl_get_item_bounds(&mut self) -> Answer {
         let (table, row, column) = (self.table_arg()?, self.row_arg(4)?, self.arg16(6)?);
         let Some(mut bounds) = self.item_bounds(table, row, column)? else {
-            return fault(format!(
-                "TblGetItemBounds of row {row}, column {column}: not placed"
-            ));
+            let bounds = self.unplaced_item_bounds(table, row, column)?;
+            return self.write_rectangle(self.arg32(8)?, bounds);
         };
         // A row across the table's foot, cut at it; one under it, whole
         // [measured: case:tablepartial, rows 5 and 6].

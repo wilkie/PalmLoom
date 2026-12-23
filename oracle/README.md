@@ -584,6 +584,11 @@ In the order that builds an engine:
 | `prefv10b` | PrefGetAppPreferencesV10 of a creator with none: its buffer after |
 | `datetodays` | DateToDays of months 0, 13 and 15, day 0 and the 31st of February, and DateDaysToDate of each answer |
 | `createdates` | The dates DmCreateDatabase gives a database, beside TimGetSeconds, after a record and after it is closed |
+| `trappatch` | SysSetTrapAddress of WinAddWindow, and the calls of the patch as forms, dialogs and windows on and off the screen are made |
+| `traps38` | MemSetDebugMode; DmGetAppInfoID; DmFindSortPositionV10 and its comparator's calls; LstSetTopItem, and LstDrawList after; FplAToF of 44 texts |
+| `traps39` | FplFToA and FplBase10Info of 37 floats, past the table of powers too; WinInitializeWindow of a form's window, its clip narrowed |
+| `traps40` | The local IDs of a new handle, a record and a pointer, and what each is made again; DmSetDatabaseInfo of the dates |
+| `handletable` | The storage heap's handles and free bytes as 400 records are made, past its table of pointers |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
@@ -949,6 +954,11 @@ in the documentation; all of it is what an engine has to do to agree.
 | `prefv10b` | Nothing written |
 | `datetodays` | Month 13 a year in, month 15 426 days, month 0 1,998,816, a leap year's a day more |
 | `createdates` | Created and modified now, never backed up; the same after a record and closed |
+| `trappatch` | Nought answered and the patch the table's; it called once for each window made, the form's at FrmInitForm and FrmDrawForm, and put back |
+| `traps38` | Nought; the app info's ID; the same search as DmFindSortPosition's; the top item no further than the last page, not drawn, and LstDrawList drawing over what was shown; the digits a long that wraps, `e` small only, two exponent digits, one `-` |
+| `traps39` | Eight digits, a point after the first, `e` and two digits; out of range past 10^98 or below 10^-92, nothing written; the clip the whole window again |
+| `traps40` | A handle's odd, a pointer's even; a record's chunk ID its handle's; the modification date made now where none is given |
+| `handletable` | 144 pointers free, then a table of fifty made each time, a chunk of 206 bytes, 214 below the last |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |

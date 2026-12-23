@@ -22,6 +22,8 @@ use super::{Answer, Engine, Stop, fault};
 
 /// `kExpInf`: the exponent of infinity.
 const INFINITY: i16 = 16000;
+/// `fplErrOutOfRange`.
+const OUT_OF_RANGE: u32 = 0x0601;
 /// The low-memory global the table of powers of ten is kept in.
 const TABLE: u32 = 0x168;
 /// The table's size: 200 floats, `10^-99` to `10^99` and one unused.
@@ -350,6 +352,165 @@ impl Engine {
             self.write_fpl(table + index * 8, Answered::Made(power))?;
             power = made(div(power, ten));
         }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `FloatType FplAToF(char *s)`: the number written, read from its
+    /// start: a `-`, once; digits, made a long that wraps past 32 bits and
+    /// is taken without a sign; a point, after which digits are counted,
+    /// the count begun again at each point; an `e`, a small one only, and
+    /// its exponent, a `-` and at most two digits. Anything else ends it:
+    /// a space before, a `+`, a capital `E`. The long made a float
+    /// multiplied by the table's power of ten, the exponent less the
+    /// digits counted, and the sign made the `-`'s [measured:
+    /// case:traps38]. Past the table, or with none, not measured.
+    pub(super) fn fpl_a_to_f(&mut self) -> Answer {
+        let (to, mut at) = (self.arg32(0)?, self.arg32(4)?);
+        let negative = self.byte(at)? == b'-';
+        at += u32::from(negative);
+        let (mut long, mut counted, mut point) = (0u32, 0i32, false);
+        loop {
+            match self.byte(at)? {
+                digit @ b'0'..=b'9' => {
+                    long = long.wrapping_mul(10).wrapping_add(u32::from(digit - b'0'));
+                    counted += i32::from(point);
+                }
+                b'.' => (point, counted) = (true, 0),
+                _ => break,
+            }
+            at += 1;
+        }
+        let mut exponent = 0i32;
+        if self.byte(at)? == b'e' {
+            at += 1;
+            let down = self.byte(at)? == b'-';
+            at += u32::from(down);
+            for _ in 0..2 {
+                let digit = self.byte(at)?;
+                if !digit.is_ascii_digit() {
+                    break;
+                }
+                exponent = exponent * 10 + i32::from(digit - b'0');
+                at += 1;
+            }
+            if down {
+                exponent = -exponent;
+            }
+        }
+        let power = exponent - counted;
+        let table = self.read32(TABLE)?;
+        if table == 0 || !(-99..=99).contains(&power) {
+            return fault(format!("FplAToF of 10^{power}, past its table: not measured"));
+        }
+        let ten = self.fpl_at(table + (99 + power) as u32 * 8)?;
+        let mut f = made(mul(Fpl::of(long, 0, 1).normalized(), ten));
+        if negative {
+            f.sign = -1;
+        }
+        self.write_fpl(to, Answered::Made(f))
+    }
+
+    /// `FConvert`: a float's place among the table's powers of ten, from
+    /// `10^99` down: where its exponent is the power's and their mantissas
+    /// are within 160, that power; else the first that divides it, both
+    /// mantissas' last four bits cleared, into a quotient not nought made
+    /// a long. A quotient past ten, or a place below `10^-92` or past
+    /// `10^98`, is out of range. Then its eight digits, it divided by the
+    /// power seven places below and made a long, and the sign of that
+    /// [read out: Palm III ROM 3.0 +$16402; measured: case:traps39].
+    fn f_convert(&self, f: Fpl) -> Result<Option<(i32, u32, i8)>, Stop> {
+        let table = self.read32(TABLE)?;
+        if table == 0 {
+            return fault("a float made decimal with no table of powers: not measured");
+        }
+        let power = |engine: &Self, k: i32| engine.fpl_at(table + (99 + k) as u32 * 8);
+        let cleared = Fpl { man: f.man & !0xF, ..f };
+        let (mut k, mut quotient) = (99, 0);
+        while k >= -99 {
+            let mut ten = power(self, k)?;
+            if ten.exp == f.exp && f.man.abs_diff(ten.man) < 160 {
+                quotient = 1;
+                break;
+            }
+            ten.man &= !0xF;
+            quotient = to_long(made(div(cleared, ten)), 1);
+            if quotient != 0 {
+                break;
+            }
+            k -= 1;
+        }
+        if quotient > 10 || !(-92..=98).contains(&k) {
+            return Ok(None);
+        }
+        let digits = made(div(f, power(self, k - 7)?));
+        if digits.exp == INFINITY {
+            return Ok(None);
+        }
+        Ok(Some((k, to_long(digits, 1), digits.sign)))
+    }
+
+    /// `Err FplFToA(FloatType a, char *s)`: nought, "0"; else its eight
+    /// digits, a point after the first, its sign before, then `e` and its
+    /// exponent, a `-` where it is below nought and two digits; nought
+    /// answered. Out of range, `fplErrOutOfRange` and nothing written
+    /// [read out: Palm III ROM 3.0 +$15B08; measured: case:traps39].
+    pub(super) fn fpl_f_to_a(&mut self) -> Answer {
+        let f = self.fpl_at(self.cpu.registers.sp())?;
+        let to = self.arg32(8)?;
+        if f.man == 0 {
+            self.cpu.registers.d[0] = 0;
+            return self.write(to, b"0\0");
+        }
+        let Some((k, mut digits, sign)) = self.f_convert(f)? else {
+            self.cpu.registers.d[0] = OUT_OF_RANGE;
+            return Ok(());
+        };
+        let mut text = Vec::new();
+        loop {
+            if digits < 10 {
+                text.push(b'.');
+            }
+            text.push(b'0' + (digits % 10) as u8);
+            digits /= 10;
+            if digits == 0 {
+                break;
+            }
+        }
+        if sign < 0 {
+            text.push(b'-');
+        }
+        text.reverse();
+        text.push(b'e');
+        if k < 0 {
+            text.push(b'-');
+        }
+        let k = k.unsigned_abs();
+        text.extend([b'0' + (k / 10) as u8, b'0' + (k % 10) as u8, 0]);
+        self.cpu.registers.d[0] = 0;
+        self.write(to, &text)
+    }
+
+    /// `Err FplBase10Info(FloatType a, ULong *mantissaP, Int *exponentP,
+    /// Int *signP)`: its eight digits, the exponent of their last and its
+    /// own sign; nought, nought, 1 and 1. Out of range,
+    /// `fplErrOutOfRange` and nothing written [read out: Palm III ROM 3.0
+    /// +$15C08; measured: case:traps39].
+    pub(super) fn fpl_base10_info(&mut self) -> Answer {
+        let f = self.fpl_at(self.cpu.registers.sp())?;
+        let (mantissa, exponent, sign) = (self.arg32(8)?, self.arg32(12)?, self.arg32(16)?);
+        let (digits, power) = if f.man == 0 {
+            (0, 1)
+        } else if let Some((k, digits, _)) = self.f_convert(f)? {
+            (digits, k - 7)
+        } else {
+            self.cpu.registers.d[0] = OUT_OF_RANGE;
+            return Ok(());
+        };
+        let sign_of = if f.man == 0 { 1 } else { i16::from(f.sign) };
+        self.write32(mantissa, digits)?;
+        self.write16(exponent, power as u16)?;
+        self.write16(sign, sign_of as u16)?;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }

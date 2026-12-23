@@ -611,13 +611,6 @@ kind = "gap"
 reason = "Within a tick of 25 calls: the reference takes 18, PalmLoom 19, the cost of a save left of the screen fitted to three such, falling the other side of a tick here. Nearer, not found."
 
 [[gap]]
-case = "corpus/viewer"
-configuration = "iii-30-install"
-kind = "gap"
-agree = "1/2"
-reason = "Image Viewer patches WinAddWindow with SysSetTrapAddress, a routine the system calls itself as it makes windows. PalmLoom's routines do not call through the trap table, so it stops at SysSetTrapAddress rather than let the patch go unheeded."
-
-[[gap]]
 case = "corpus/pilhack"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
@@ -651,3 +644,133 @@ configuration = "iii-30-install"
 kind = "gap"
 agree = "1/2"
 reason = "Sort sorts the Memo Pad's memos and switches to the Memo Pad with SysUIAppSwitch, which on the reference launches it; PalmLoom ends the program's case there, launching nothing."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 0" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 1" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 9" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 31" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 63" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 99" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 127" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 143" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 144" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 194" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 244" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 294" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 344" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after record 394" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "after" }
+kind = "gap"
+reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
+
+[[gap]]
+case = "handletable"
+where = { function = "handle apart", args = "record 144" }
+kind = "gap"
+reason = "The first table of handles' pointers made goes high in the storage heap in both, but PalmLoom models 512K of it where the reference's is the rest of the RAM, so it is nearer: the tables after it, 214 bytes apart in both, agree."
+
+[[gap]]
+case = "handletable"
+where = { function = "MemHeapFreeBytes", args = "deleted" }
+kind = "gap"
+reason = "The database deleted, the reference has 4 bytes fewer free than PalmLoom, as in dbheap: what holds them is not found."
+
+[[gap]]
+case = "corpus/exerlog"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "ExerLog's registration field has the insertion point, which blinks: on in the reference's picture ten seconds in, which PalmLoom, not drawing it, cannot show. Its screen without it is the reference's, every pixel."
+
+[[gap]]
+case = "corpus/ms-v15"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Memo Search's search field has the insertion point, which blinks: on in the reference's picture ten seconds in, which PalmLoom, not drawing it, cannot show. Its screen without it is the reference's, every pixel."
+
+[[gap]]
+case = "corpus/sigma"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Sigma seeds SysRandom with TimGetTicks as its form is drawn: the reference's tick is 995, PalmLoom's 994, the launch's cost a tick short here, and its dice are another throw. Seeded one more, PalmLoom's screen is the reference's, every pixel."
+
+[[gap]]
+case = "corpus/alarmbee"
+configuration = "iii-30-install"
+kind = "gap"
+agree = "1/2"
+reason = "Alarm Bee, launched normally, plays a sound and switches to the Preferences program with SysUIAppSwitch, which shows its General panel. PalmLoom runs one program to its end: what the system launches after it is not modelled, and the case ends there."

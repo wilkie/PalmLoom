@@ -132,6 +132,7 @@ impl Engine {
                 let launch =
                     (key == LAUNCH || key == CALCULATOR) && modifiers & COMMAND != 0 && !launcher;
                 if launch {
+                    self.system_switch()?;
                     self.enqueue_form_event(APP_STOP, 0)?;
                 }
                 let hard = key.wrapping_sub(super::events::HARD_KEYS);
@@ -370,8 +371,18 @@ impl Engine {
         if creator == Some(u32::from_be_bytes(self.header.creator.0)) {
             return Ok(false);
         }
+        self.system_switch()?;
         self.enqueue_form_event(APP_STOP, 0)?;
         Ok(true)
+    }
+
+    /// The system switching programs itself, by `SysUIAppSwitch`: with it
+    /// patched, as Kids Pilot patches it, not measured.
+    fn system_switch(&mut self) -> Answer {
+        if self.patched(super::SYS_UI_APP_SWITCH)?.is_some() {
+            return fault("the system switching programs, SysUIAppSwitch patched: not measured");
+        }
+        Ok(())
     }
 
     /// A Graffiti stroke's character: the shift stroke turns the shift

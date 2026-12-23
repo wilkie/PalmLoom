@@ -525,15 +525,19 @@ impl Engine {
     /// erased, its lines shown, each underlined, gray, where it says so,
     /// and its selection inverted.
     pub(super) fn draw_field(&mut self, field: u32) -> Answer {
-        self.draw_field_erasing(field, false)
+        self.draw_field_erasing(field)
     }
 
-    /// A field drawn, its rectangle erased whole, or, drawn again after
-    /// an edit, only as many rows as its whole lines take: what is below
-    /// them in it is left [measured: case:security#again, the Security
-    /// program's password verified, a field twenty high of one line of
-    /// eleven over its label].
-    fn draw_field_erasing(&mut self, field: u32, whole: bool) -> Answer {
+    /// A field drawn. Shown already, drawn again, as many rows as its
+    /// whole lines take are erased first: what is below them in it is left
+    /// [measured: case:security#again, the Security program's password
+    /// verified, a field twenty high of one line of eleven over its
+    /// label]. Not shown, nothing is: its lines are drawn over what is
+    /// there, as the ROM erases a line only where the field is visible
+    /// [read out: Palm III ROM 3.0 +$36220, `FldDrawField`, and +$3347A;
+    /// measured: case:corpus/pintcalc#first, the calculator's field at 0,0 over
+    /// its modal frame's corner].
+    fn draw_field_erasing(&mut self, field: u32) -> Answer {
         self.fields.handed.remove(&field);
         let attr = self.field_attr(field)?;
         if attr & USABLE == 0 {
@@ -541,12 +545,14 @@ impl Engine {
         }
         let shape = self.shape(field)?;
         let [left, top, width, height] = shape.bounds;
-        let erased = if whole || height < shape.line {
-            height
-        } else {
-            height / shape.line * shape.line
-        };
-        self.rectangle_in_draw([left, top, width, erased], 0, Mode::Erase)?;
+        if attr & VISIBLE != 0 {
+            let erased = if height < shape.line {
+                height
+            } else {
+                height / shape.line * shape.line
+            };
+            self.rectangle_in_draw([left, top, width, erased], 0, Mode::Erase)?;
+        }
         let first = self.top_line(field);
         let (from, to) = self.selection(field)?;
         let mut y = top;
@@ -578,16 +584,24 @@ impl Engine {
                     run = font::tab(run + font::line_width(usize::from(shape.font), part));
                 }
             }
-            if attr & UNDERLINED != 0 {
+            // A single line's underline clipped to the field too, as the
+            // ROM's drawing of a line clips a single line's to its bounds
+            // [read out: Palm III ROM 3.0 +$334DE]: none, where the
+            // field is shorter than its font's line [measured:
+            // case:corpus/hmaki#first, HMaki's score, 10 high].
+            let row = y + shape.line - 1;
+            if attr & UNDERLINED != 0 && (!single || row < top + height) {
                 self.rectangle_in_draw(
                     [left, y + shape.line - 1, width, 1],
                     0,
-                    // Its dots on the window's even columns, whatever the
+                    // Its dots on the display's even columns, whatever the
                     // row [measured: case:fields#empty, where the fields'
                     // lefts are even, and case:todo#first, where To Do's
-                    // is 25 and its dots begin at 26].
+                    // is 25 and its dots begin at 26; and
+                    // case:corpus/palmerro#first, Palm Error's dialog at
+                    // 5, its field's dots on the display's even columns].
                     Mode::Gray {
-                        from: (0, y + shape.line - 1),
+                        from: (-i32::from(self.draw_origin()?.0), y + shape.line - 1),
                     },
                 )?;
             }
@@ -622,7 +636,7 @@ impl Engine {
         }
         let was = self.draw;
         self.draw = self.forms.active;
-        self.draw_field_erasing(field, false)?;
+        self.draw_field_erasing(field)?;
         self.draw = was;
         Ok(())
     }

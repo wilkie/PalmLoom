@@ -1,0 +1,3 @@
+about = "FplFToA, FplBase10Info and WinInitializeWindow"
+configurations = ["iii-30"]
+timeout = 300

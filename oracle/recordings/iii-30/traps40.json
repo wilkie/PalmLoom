@@ -1,0 +1,124 @@
+{
+  "case": "traps40",
+  "caseHash": "sha256:ef76fed272bad609907e49a75ec0d82feac1dc63e5bf4038835332e35dde2142",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "a new handle, odd",
+          "function": "MemHandleToLocalID",
+          "result": "1"
+        },
+        {
+          "args": "a new handle's",
+          "function": "MemLocalIDKind",
+          "result": "1"
+        },
+        {
+          "args": "a new handle's, the handle",
+          "function": "MemLocalIDToGlobal",
+          "result": "1"
+        },
+        {
+          "args": "a new handle's, locked",
+          "function": "MemLocalIDToLockedPtr",
+          "result": "1"
+        },
+        {
+          "args": "a new handle's, MemHandleLock's",
+          "function": "MemLocalIDToLockedPtr",
+          "result": "1"
+        },
+        {
+          "args": "a new handle's, MemHandleLock's",
+          "function": "MemLocalIDToPtr",
+          "result": "1"
+        },
+        {
+          "args": "after both unlocked",
+          "function": "MemHandleLockCount",
+          "result": "0"
+        },
+        {
+          "args": "its chunk ID, odd",
+          "function": "DmRecordInfo",
+          "result": "1"
+        },
+        {
+          "args": "its chunk ID, the handle's",
+          "function": "DmRecordInfo",
+          "result": "1"
+        },
+        {
+          "args": "a record's chunk ID's",
+          "function": "MemLocalIDKind",
+          "result": "1"
+        },
+        {
+          "args": "a record's chunk ID's, the handle",
+          "function": "MemLocalIDToGlobal",
+          "result": "1"
+        },
+        {
+          "args": "a pointer's, odd",
+          "function": "MemPtrToLocalID",
+          "result": "0"
+        },
+        {
+          "args": "a pointer's",
+          "function": "MemLocalIDKind",
+          "result": "0"
+        },
+        {
+          "args": "a pointer's, the pointer",
+          "function": "MemLocalIDToGlobal",
+          "result": "1"
+        },
+        {
+          "args": "the dates, answer",
+          "function": "DmSetDatabaseInfo",
+          "result": "0"
+        },
+        {
+          "args": "dates after",
+          "function": "DmDatabaseInfo",
+          "result": "1000 2000 3000"
+        },
+        {
+          "args": "modification number, more than before",
+          "function": "DmDatabaseInfo",
+          "result": "1"
+        },
+        {
+          "args": "the creation date alone set",
+          "function": "DmDatabaseInfo",
+          "result": "5 -1328502355 3000"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

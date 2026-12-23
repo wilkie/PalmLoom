@@ -286,7 +286,7 @@ impl Engine {
 
     /// Where the draw window is on the display: window events' points are
     /// given in its coordinates [measured: case:menus, the bar's].
-    fn draw_origin(&self) -> Result<(i16, i16), super::Stop> {
+    pub(super) fn draw_origin(&self) -> Result<(i16, i16), super::Stop> {
         let ([x, y, _, _], _) = self.window_rectangles(self.draw)?;
         Ok((x as i16, y as i16))
     }

@@ -93,6 +93,8 @@ const PAGE_DOWN_KEY: u16 = 0x000C;
 const PAGE_UP_KEY: u16 = 0x000B;
 /// The silkscreen's Find, as a key.
 const FIND_KEY: u16 = 0x010A;
+/// A control's attributes' frame bits.
+const FRAME_BITS: u16 = 0x0700;
 const BUTTON: u8 = 0;
 const PUSH_BUTTON: u8 = 1;
 const CHECKBOX: u8 = 2;
@@ -419,13 +421,16 @@ impl Engine {
         }
         self.draw_frame_of(form)?;
         // In steps, for a table's column may call the program's own code
-        // (`tables.rs`).
+        // (`tables.rs`). The form's window is left the draw window
+        // [read out: Palm III ROM 3.0 +$3D1EC, `FrmDrawForm`; measured:
+        // case:corpus/qmt142gd#first, QMate's own text after it, in its
+        // Info form at 1,2].
         let mut steps = VecDeque::from([Step::Draw(form)]);
         for index in 0..self.object_count(form)? {
             let (kind, at) = self.object(form, index)?;
             steps.push_back(Step::Object { form, kind, at });
         }
-        steps.push_back(Step::Draw(self.draw));
+        steps.push_back(Step::Draw(form));
         steps.push_back(Step::Visible(form));
         self.run_steps(steps)
     }
@@ -609,15 +614,18 @@ impl Engine {
         let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
         let font = self.byte(at + 17)?;
         let text = self.string(self.read32(at + CONTROL_TEXT)?)?;
-        let (wide, line) = Self::measured(font, &text)?;
+        let (wide, _) = Self::measured(font, &text)?;
         let frame = attr >> 8 & 7;
-        // Rounded down, a font taller than the control too: the large bold
-        // font's 15 rows in a push button 14 high begin a row above it
-        // [measured: case:memofont#launch, FontSelect's form].
-        let centered = (
-            left + (width - wide + 1) / 2,
-            top + (height - line).div_euclid(2),
-        );
+        // Its ascent less its descent centred, rounded toward nought, and
+        // its descent above that [read out: Palm III ROM 3.0 +$38C2C]: the
+        // large bold font's 15 rows in a push button 14 high begin a row
+        // above it [measured: case:memofont#launch, FontSelect's form],
+        // and TIPU's arrows, of 8 rows in buttons of 7, at the top
+        // [measured: case:corpus/tipu#first].
+        let header = self.header_of(font)?;
+        let (ascent, descent) = (i32::from(header[9]), i32::from(header[10]));
+        let spare = height - ascent + descent;
+        let centered = (left + (width - wide + 1) / 2, top + spare / 2 - descent);
         let on = attr & ON != 0;
         let redrawn = attr & DRAWN != 0;
         self.set_control_attr(at, DRAWN, true)?;
@@ -730,13 +738,19 @@ impl Engine {
         self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
     }
 
-    /// A list: framed, its visible items, the current one inverted.
+    /// A list, as `LstDrawList` draws it, alone or with its form: framed,
+    /// its visible items' texts drawn over what it shows, nothing erased
+    /// first, then its current item's row inverted where it shows; so a
+    /// row inverted already is left with its text alone inverted [read
+    /// out: Palm III ROM 3.0 +$416D0, `LstDrawList`, and +$40D44,
+    /// `DrawItem`; measured: case:traps38#drawn again, "Six" over "Two",
+    /// its "o" left; case:forms#goto, case:forms#shown].
     fn draw_list(&mut self, at: u32) -> Answer {
-        let again = self.read16(at + 10)? & LIST_DRAWN != 0;
-        self.draw_list_inverting(at, !again)
+        self.draw_list_inverting(at, false)
     }
 
-    fn draw_list_inverting(&mut self, at: u32, whole_row: bool) -> Answer {
+    /// A list drawn, erased first where `erased`, as it is paged.
+    fn draw_list_inverting(&mut self, at: u32, erased: bool) -> Answer {
         if self.read16(at + 10)? & USABLE == 0 {
             return Ok(());
         }
@@ -754,12 +768,9 @@ impl Engine {
             let attr = self.read16(at + 10)?;
             return self.write16(at + 10, attr | LIST_DRAWN);
         }
-        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
-        // Drawn the first time, its current item's row is inverted; drawn
-        // again with its form, the item's text alone is drawn inverted
-        // [measured: case:forms#goto, case:forms#shown]; an item chosen by
-        // the pen, its row [measured: case:taps#list].
-        let again = !whole_row;
+        if erased {
+            self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        }
         let mut y = top;
         let mut item = first;
         while item < items && y + line <= top + height {
@@ -772,31 +783,29 @@ impl Engine {
                 self.draw_item_by_function(function, item, [left + 2, y, width - 2, line], table)?;
             } else {
                 let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
-                let ink = if selected && again {
-                    Ink::PaintInverted
-                } else {
-                    Ink::Paint
-                };
-                self.draw_text(font, &text, (left + 2, y), ink)?;
+                self.draw_text(font, &text, (left + 2, y), Ink::Paint)?;
             }
-            if selected && (!again || function != 0) {
+            if selected {
                 self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
             }
             y += line;
             item += 1;
         }
-        // Items past those shown: the arrows a popup list draws, placed so
-        // in it [measured: case:memocatfull#opened, Edit Categories' list
-        // at its last page, its arrow up].
+        // Items past those shown: an arrow, a box of nine erased at the
+        // list's right and its glyph inverted over it, a column to its
+        // left [read out: Palm III ROM 3.0 +$40E6A and +$40F0E,
+        // `InvertScrollUpIndicator` and `InvertScrollDownIndicator`;
+        // measured: case:memocatfull#opened, Edit Categories' list at its
+        // last page, its arrow up; case:traps38#drawn again].
+        let right = left + width - 10;
         if first > 0 {
-            let (wide, _) = Self::measured(SYMBOL_FONT, &[LIST_UP_ARROW])?;
-            let at = (left + width - wide + 1, top + 1);
-            self.draw_text(SYMBOL_FONT, &[LIST_UP_ARROW], at, Ink::Paint)?;
+            self.rectangle_in_draw([right + 1, top + 1, 9, 9], 0, Mode::Erase)?;
+            self.draw_text(SYMBOL_FONT, &[LIST_UP_ARROW], (right, top + 1), Ink::Invert)?;
         }
         if item < items {
-            let (wide, high) = Self::measured(SYMBOL_FONT, &[LIST_DOWN_ARROW])?;
-            let at = (left + width - wide + 1, top + height - high);
-            self.draw_text(SYMBOL_FONT, &[LIST_DOWN_ARROW], at, Ink::Paint)?;
+            let y = top + height - 10;
+            self.rectangle_in_draw([right + 1, y, 9, 9], 0, Mode::Erase)?;
+            self.draw_text(SYMBOL_FONT, &[LIST_DOWN_ARROW], (right, y), Ink::Invert)?;
         }
         // Its frame after, over an arrow's blank column past it
         // [measured: case:memocatfull#opened].
@@ -1128,8 +1137,18 @@ impl Engine {
         }
     }
 
-    /// `Boolean FrmHandleEvent(FormType *formP, EventType *eventP)`.
+    /// `Boolean FrmHandleEvent(FormType *formP, EventType *eventP)`. An
+    /// event of a kind it does nothing with is not handled, its form not
+    /// looked at, so a nil one too, as the Diddle Sync demo passes before it
+    /// has a form [read out: Palm III ROM 3.0 +$40494, `FrmHandleEvent`:
+    /// sixteen kinds handled, any other answered false].
     pub(super) fn frm_handle_event(&mut self) -> Answer {
+        const HANDLED: [u16; 16] = [1, 4, 7, 9, 10, 11, 14, 15, 16, 18, 21, 26, 28, 29, 32, 34];
+        let kind = self.read16(self.arg32(4)?)?;
+        if self.arg32(0)? == 0 && !HANDLED.contains(&kind) {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
         let form = self.form_arg()?;
         let handled = self.handle_event(form, self.arg32(4)?)?;
         self.cpu.registers.d[0] = u32::from(handled);
@@ -1148,6 +1167,7 @@ impl Engine {
     ///   `ctlSelectEvent` saying whether the control is on: a checkbox
     ///   turned over, a push button on and its group's others off. A
     ///   repeating button's is not handled, and nothing comes of it.
+    /// - `popSelectEvent` labels its trigger with the item chosen.
     /// - `lstEnterEvent` follows the pen, makes the item under it the
     ///   list's, and queues a `lstSelectEvent`.
     /// - `penDownEvent` on a table's item queues a `tblEnterEvent`; that
@@ -1187,6 +1207,18 @@ impl Engine {
             CTL_ENTER => self.control_entered(form, event),
             CTL_REPEAT => self.control_repeated(event),
             CTL_SELECT => self.control_selected(form, event),
+            // The trigger labelled with the item chosen, erased and drawn,
+            // and said not handled [read out: Palm III ROM 3.0 +$40784], as
+            // Morse Code's own `popSelectEvent` labels its speed's.
+            POP_SELECT => {
+                let control = self.read32(event + 10)?;
+                let text = self.selection_text(self.read32(event + 16)?, self.read16(event + 20)?)?;
+                if text == 0 {
+                    return fault("a trigger labelled with no text: not measured");
+                }
+                self.set_label(control, text)?;
+                Ok(false)
+            }
             LST_ENTER => self.list_entered(event),
             super::scroll::SCL_ENTER => self.scroll_bar_entered(event),
             super::scroll::SCL_REPEAT => self.scroll_bar_repeated(event),
@@ -1417,9 +1449,9 @@ impl Engine {
     }
 
     /// A popup trigger's `ctlSelectEvent`: its list popped up, and, an item
-    /// chosen, the trigger labelled with it and a `popSelectEvent` queued;
-    /// said not handled all the same [measured: case:popups#pick,
-    /// case:popups#away].
+    /// chosen, a `popSelectEvent` queued; said not handled all the same
+    /// [measured: case:popups#pick, case:popups#away; read out: Palm III
+    /// ROM 3.0 +$3E11E].
     fn control_selected(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         let control = self.read32(event + 10)?;
         if self.byte(control + CONTROL_STYLE)? != POPUP_TRIGGER {
@@ -1433,8 +1465,6 @@ impl Engine {
         let Some(item) = self.popup_list(list)? else {
             return Ok(false);
         };
-        let table = self.read32(list + 12)?;
-        self.set_label(control, self.read32(table + u32::from(item) * 4)?)?;
         let mut popped = [0; super::events::EVENT];
         popped[..2].copy_from_slice(&POP_SELECT.to_be_bytes());
         popped[8..10].copy_from_slice(&id.to_be_bytes());
@@ -2724,16 +2754,40 @@ impl Engine {
         Ok(())
     }
 
-    /// A control's bounds and the pixel about them erased.
-    /// A control's rectangle erased and a pixel round it, where its frame
-    /// is; a popup trigger, which has none, only its own: To Do's category
-    /// trigger leaves the title's line under it [measured: case:todofont].
+    /// A control's rectangle erased, and its frame's, round as the frame
+    /// is, where it has one: a checkbox, and any but a selector trigger
+    /// whose frame is none, only its own rectangle [read out: Palm III ROM
+    /// 3.0 +$38CB6, `CtlEraseControl`]. To Do's category trigger leaves
+    /// the title's line under it [measured: case:todofont]; the
+    /// spreadsheet's corner button of no frame, its neighbours' lines
+    /// [measured: case:corpus/pimc#first].
     fn erase_control(&mut self, control: u32) -> Answer {
-        let [left, top, width, height] = self.rect_at(control + 2)?;
-        if self.byte(control + CONTROL_STYLE)? == POPUP_TRIGGER {
-            return self.rectangle_in_draw([left, top, width, height], 0, Mode::Erase);
+        let bounds = self.rect_at(control + 2)?;
+        let style = self.byte(control + CONTROL_STYLE)?;
+        let none = self.control_attr(control)? & FRAME_BITS == 0;
+        if style == CHECKBOX || none && style != SELECTOR_TRIGGER {
+            return self.rectangle_in_draw(bounds, 0, Mode::Erase);
         }
-        self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
+        let frame = self.control_frame(control)?;
+        let framed = Self::frames_rectangle(frame, bounds);
+        self.rectangle_in_draw(framed, frame >> 8, Mode::Erase)
+    }
+
+    /// The frame a control is drawn in: a button's or a repeating
+    /// button's, round of 4, bold, round of 7 two wide, or a rectangle, as
+    /// its frame says; a push button's and a selector trigger's a
+    /// rectangle; others', none [read out: Palm III ROM 3.0 +$394D2].
+    fn control_frame(&self, control: u32) -> Result<u16, Stop> {
+        Ok(match self.byte(control + CONTROL_STYLE)? {
+            BUTTON | REPEATING_BUTTON => match (self.control_attr(control)? & FRAME_BITS) >> 8 {
+                1 => 0x0401,
+                2 => 0x0702,
+                3 => 1,
+                _ => 0,
+            },
+            PUSH_BUTTON | SELECTOR_TRIGGER => 1,
+            _ => 0,
+        })
     }
 
     fn control_attr(&self, control: u32) -> Result<u16, Stop> {
@@ -2877,8 +2931,22 @@ impl Engine {
                 }
                 self.write16(control + 6, wide as u16)?;
             }
+            return self.redraw_control(control, true);
         }
-        self.redraw_control(control, true)
+        // Another's bounds alone erased, square, its frame left, and it
+        // drawn [read out: Palm III ROM 3.0 +$38FA2, `CtlSetLabel`]: Power
+        // Converter Pro's buttons relabelled keep the title's line by
+        // their frames' corners [measured: case:corpus/pconvpro#first].
+        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+            return Ok(());
+        }
+        let was = self.draw;
+        self.draw = self.forms.active;
+        let bounds = self.rect_at(control + 2)?;
+        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        self.draw_control(control)?;
+        self.draw = was;
+        Ok(())
     }
 
     fn erase_drawn_control(&mut self, control: u32) -> Answer {
@@ -3787,22 +3855,34 @@ enum Edited {
 }
 
 impl Engine {
-    /// `void LstSetListChoices(ListType *listP, Char **itemsText, UInt16
-    /// numItems)`: the items, not drawn [measured: case:addredit, the
-    /// Address Book's edit view]. What it does to the selection and the
-    /// first shown is not measured: kept.
     /// `void LstSetListChoices(ListType *listP, Char **itemsText, Int16
-    /// numItems)`: the texts and their count; of none, no item selected
-    /// [measured: case:listzero2]. Of some, the selection kept; not
-    /// measured.
+    /// numItems)`: the texts and their count; the item selected past
+    /// them made the last, none of none; the first shown made the last
+    /// page's where it is past it; and the list, where it shows, erased
+    /// inside its frame and no longer drawn [read out: Palm III ROM 3.0
+    /// +$41B5A, and +$40DA8, `EraseInsideListBounds`; measured:
+    /// case:listzero2, case:addredit, case:expensemenus#purged].
     pub(super) fn lst_set_list_choices(&mut self) -> Answer {
         let list = self.arg32(0)?;
         let items = self.arg16(8)?;
         self.write32(list + 12, self.arg32(4)?)?;
-        if items == 0 {
-            self.write16(list + 18, 0xFFFF)?;
+        self.write16(list + 16, items)?;
+        let current = self.read16(list + 18)?;
+        if current != 0xFFFF && current >= items {
+            self.write16(list + 18, items.wrapping_sub(1))?;
         }
-        self.write16(list + 16, items)
+        let height = self.rect_at(list + 2)?[3];
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let shown = ((height / line).max(0) as u16).min(items);
+        if items - shown < self.read16(list + 20)? {
+            self.write16(list + 20, items - shown)?;
+        }
+        let attr = self.read16(list + 10)?;
+        if attr & USABLE != 0 && attr & LIST_DRAWN != 0 {
+            let bounds = self.rect_at(list + 2)?;
+            self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        }
+        self.write16(list + 10, attr & !LIST_DRAWN)
     }
 
     /// `void LstSetHeight(ListType *listP, Int16 visibleItems)`: as tall
@@ -3862,6 +3942,20 @@ impl Engine {
         let list = self.arg32(0)?;
         let item = self.arg16(4)?;
         self.make_item_visible(list, item)
+    }
+
+    /// `void LstSetTopItem(ListType *listP, UInt16 itemNum)`: the item
+    /// the first shown, as far as the list's last page allows, not drawn
+    /// [measured: case:traps38, of eight items three shown: 4 and 7 made
+    /// 5; case:traps38#set].
+    pub(super) fn lst_set_top_item(&mut self) -> Answer {
+        let list = self.arg32(0)?;
+        let item = self.arg16(4)?;
+        let height = self.rect_at(list + 2)?[3];
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let shown = (height / line).max(1) as u16;
+        let items = self.read16(list + 16)?;
+        self.write16(list + 20, item.min(items.saturating_sub(shown)))
     }
 
     /// A tap on a shown list's arrow, where it shows one: the list paged
@@ -3937,15 +4031,18 @@ impl Engine {
     /// of a list with no texts, as Z-DOC asks [measured: case:traps37]. A
     /// list drawn by its own routine, not measured.
     pub(super) fn lst_get_selection_text(&mut self) -> Answer {
-        let list = self.arg32(0)?;
-        let item = self.arg16(4)?;
+        let (list, item) = (self.arg32(0)?, self.arg16(4)?);
+        self.cpu.registers.a[0] = self.selection_text(list, item)?;
+        Ok(())
+    }
+
+    /// A list's item's text, nil past its items or with no texts.
+    fn selection_text(&mut self, list: u32, item: u16) -> Result<u32, Stop> {
         let texts = self.read32(list + 12)?;
         if texts == 0 || item >= self.read16(list + 16)? {
-            self.cpu.registers.a[0] = 0;
-            return Ok(());
+            return Ok(0);
         }
-        self.cpu.registers.a[0] = self.read32(texts + 4 * u32::from(item))?;
-        Ok(())
+        self.read32(texts + 4 * u32::from(item))
     }
 }
 

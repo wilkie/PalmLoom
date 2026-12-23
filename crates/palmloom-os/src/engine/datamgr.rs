@@ -412,6 +412,15 @@ impl Engine {
     }
 
     /// `Err DmGetLastErr(void)`.
+    /// `LocalID DmGetAppInfoID(DmOpenRef dbP)`: the application
+    /// information's ID, as `DmDatabaseInfo` gives it; none, nought
+    /// [measured: case:traps38].
+    pub(super) fn dm_get_app_info_id(&mut self) -> Answer {
+        let (database, _) = self.opened(self.arg32(0)?)?;
+        self.cpu.registers.d[0] = database.app_info.map_or(0, local_id);
+        Ok(())
+    }
+
     pub(super) fn dm_get_last_err(&mut self) -> Answer {
         self.cpu.registers.d[0] = self.dm.last_error;
         Ok(())
@@ -546,7 +555,9 @@ impl Engine {
         let record = database.records[index].clone();
         self.out16(self.arg32(6)?, u16::from(record.attributes))?;
         self.out32(self.arg32(10)?, record.unique)?;
-        self.out32(self.arg32(14)?, record.handle.unwrap_or(0))?;
+        // Its chunk's ID, its handle's (`local_id`) [measured:
+        // case:traps40].
+        self.out32(self.arg32(14)?, record.handle.map_or(0, local_id))?;
         self.dm_error(0)
     }
 
@@ -725,6 +736,15 @@ impl Engine {
             .find_map(|handle| {
                 let (at, size) = self.handle_chunk(handle).ok()?;
                 (at == pointer).then_some(size)
+            })
+            // The program's own resources too, its database in RAM as the
+            // others installed are, as Alarm Clock writes its strings.
+            .or_else(|| {
+                let handle = self.resource_handle_at(pointer)?;
+                if !self.is_own_resource(handle) {
+                    return None;
+                }
+                self.resource_size_at(pointer).ok().flatten()
             });
         match inside {
             Some(size) if offset.checked_add(count).is_some_and(|end| end <= size) => {
@@ -1075,8 +1095,8 @@ impl Engine {
         Ok(())
     }
 
-    /// `MemPtr MemLocalIDToLockedPtr(LocalID local, UInt16 cardNo)`: of an
-    /// app info's local ID, its chunk locked; of the probe's database's ID,
+    /// `MemPtr MemLocalIDToLockedPtr(LocalID local, UInt16 cardNo)`: of a
+    /// handle's local ID, its chunk locked; of the probe's database's ID,
     /// its header, as the Launcher reads a program's version without a
     /// version resource [measured: case:dbheader].
     pub(super) fn mem_local_id_to_locked_ptr(&mut self) -> Answer {
@@ -1085,17 +1105,14 @@ impl Engine {
             self.cpu.registers.a[0] = self.own_header_chunk()?;
             return Ok(());
         }
-        let known = self
-            .dm
-            .databases
-            .iter()
-            .any(|database| database.app_info.map(local_id) == Some(local));
-        if !known {
-            return fault(format!(
-                "MemLocalIDToLockedPtr of {local:08x}: not an app info's"
-            ));
-        }
-        let at = self.lock_handle(local & !1)?;
+        // Of a handle, as MAM locks one before it is its app info, its
+        // chunk locked, as `MemHandleLock` would; of a pointer, itself
+        // [measured: case:traps40].
+        let at = match self.local_named(local) {
+            Some((true, handle)) => self.lock_handle(handle)?,
+            Some((false, pointer)) => pointer,
+            None => return fault(format!("MemLocalIDToLockedPtr of {local:08x}: no chunk's")),
+        };
         self.cpu.registers.a[0] = at;
         Ok(())
     }
@@ -1473,24 +1490,46 @@ pub(super) struct Search {
     app_info: u32,
     resume: u32,
     sp: u32,
+    /// `DmFindSortPositionV10`'s: the comparator given the two records
+    /// and the number asked, nothing more.
+    v10: bool,
 }
 
 impl Engine {
-    /// `MemPtr MemLocalIDToGlobal(LocalID local, UInt16 cardNo)`: of an app
-    /// info's local ID, its handle.
+    /// `MemPtr MemLocalIDToGlobal(LocalID local, UInt16 cardNo)`: of a
+    /// handle's local ID, the handle, a record's as PIMC reads it; of a
+    /// pointer's, the pointer [measured: case:traps40].
     pub(super) fn mem_local_id_to_global(&mut self) -> Answer {
         let local = self.arg32(0)?;
-        let known = self
-            .dm
-            .databases
-            .iter()
-            .any(|database| database.app_info.map(local_id) == Some(local));
-        if !known {
-            return fault(format!(
-                "MemLocalIDToGlobal of {local:08x}: not an app info's"
-            ));
+        let Some((_, global)) = self.local_named(local) else {
+            return fault(format!("MemLocalIDToGlobal of {local:08x}: no chunk's"));
+        };
+        self.cpu.registers.a[0] = global;
+        Ok(())
+    }
+
+    /// `MemPtr MemLocalIDToPtr(LocalID local, UInt16 cardNo)`: of a
+    /// handle's local ID, its chunk, not locked; of a pointer's, the
+    /// pointer [measured: case:traps40].
+    pub(super) fn mem_local_id_to_ptr(&mut self) -> Answer {
+        let local = self.arg32(0)?;
+        let at = match self.local_named(local) {
+            Some((true, handle)) => self.handle_chunk(handle)?.0,
+            Some((false, pointer)) => pointer,
+            None => return fault(format!("MemLocalIDToPtr of {local:08x}: no chunk's")),
+        };
+        self.cpu.registers.a[0] = at;
+        Ok(())
+    }
+
+    /// `LocalID MemPtrToLocalID(MemPtr p)`: of a chunk of no handle, the
+    /// pointer, even [measured: case:traps40].
+    pub(super) fn mem_ptr_to_local_id(&mut self) -> Answer {
+        let pointer = self.arg32(0)?;
+        if self.local_named(pointer) != Some((false, pointer)) {
+            return fault(format!("MemPtrToLocalID of {pointer:08x}: not measured"));
         }
-        self.cpu.registers.a[0] = local & !1;
+        self.cpu.registers.d[0] = pointer;
         Ok(())
     }
 
@@ -1584,6 +1623,28 @@ impl Engine {
         let reference = self.arg32(0)?;
         let (new_record, new_info, compare) = (self.arg32(4)?, self.arg32(8)?, self.arg32(12)?);
         let other = self.arg16(16)?;
+        self.find_sort_position(reference, [new_record, new_info, compare], other, false)
+    }
+
+    /// `UInt16 DmFindSortPositionV10(DmOpenRef dbP, void *newRecord,
+    /// DmComparF *compar, Int16 other)`, Palm OS 1.0's: searched as
+    /// `DmFindSortPosition` searches, the same records compared in the same
+    /// order, the comparator given the new record, the other and the
+    /// number asked [measured: case:traps38].
+    pub(super) fn dm_find_sort_position_v10(&mut self) -> Answer {
+        let reference = self.arg32(0)?;
+        let (new_record, compare) = (self.arg32(4)?, self.arg32(8)?);
+        let other = self.arg16(12)?;
+        self.find_sort_position(reference, [new_record, 0, compare], other, true)
+    }
+
+    fn find_sort_position(
+        &mut self,
+        reference: u32,
+        [new_record, new_info, compare]: [u32; 3],
+        other: u16,
+        v10: bool,
+    ) -> Answer {
         let (database, _) = self.opened(reference)?;
         let high = database.records.len() as u16;
         let app_info = database.app_info.unwrap_or(0);
@@ -1601,6 +1662,7 @@ impl Engine {
             app_info,
             resume: self.cpu.registers.pc,
             sp: self.cpu.registers.sp(),
+            v10,
         };
         self.search_on(search)
     }
@@ -1653,6 +1715,20 @@ impl Engine {
             return fault("DmFindSortPosition of a record with no chunk");
         };
         let (at, _) = self.handle_chunk(handle)?;
+        if search.v10 {
+            let mut sp = search.sp - 2;
+            self.write16(sp, search.other)?;
+            sp -= 4;
+            self.write32(sp, at)?;
+            sp -= 4;
+            self.write32(sp, search.new_record)?;
+            sp -= 4;
+            self.write32(sp, super::CALLED_BACK)?;
+            self.cpu.registers.set_sp(sp);
+            self.cpu.registers.pc = search.compare;
+            self.forms.waiting.push(super::forms::Waiting::Sorting(Box::new(search)));
+            return Ok(());
+        }
         // Its information under the stack, then the arguments.
         let info = search.sp - 4;
         let unique = record.unique.to_be_bytes();
@@ -2018,20 +2094,13 @@ impl Engine {
     /// UInt32 *modDateP, UInt32 *bckUpDateP, UInt32 *modNumP, LocalID
     /// *appInfoIDP, LocalID *sortInfoIDP, UInt32 *typeP, UInt32
     /// *creatorP)`: of a database made, what is given, and its
-    /// modification number up by one. Its dates and sort info are not
-    /// kept, and not measured.
+    /// modification number up by one. Its sort info is not kept, and not
+    /// measured.
     pub(super) fn dm_set_database_info(&mut self) -> Answer {
         let id = self.arg32(2)?;
         let pointer = |engine: &Self, offset: u32| engine.arg32(offset);
-        for (offset, what) in [
-            (18, "a date"),
-            (22, "a date"),
-            (26, "a date"),
-            (38, "sort info"),
-        ] {
-            if pointer(self, offset)? != 0 {
-                return fault(format!("DmSetDatabaseInfo of {what}: not measured"));
-            }
+        if pointer(self, 38)? != 0 {
+            return fault("DmSetDatabaseInfo of sort info: not measured");
         }
         let name = match pointer(self, 6)? {
             0 => None,
@@ -2052,6 +2121,8 @@ impl Engine {
         let (attributes, version) = (word(self, 10)?, word(self, 14)?);
         let (modification, app_info) = (long(self, 30)?, long(self, 34)?);
         let (kind, creator) = (long(self, 42)?, long(self, 46)?);
+        let dates = [long(self, 18)?, long(self, 22)?, long(self, 26)?];
+        let now = self.seconds_now();
         if let Some(local) = app_info
             && local != 0
             && !self.dm.loose.contains(&(local & !1))
@@ -2081,6 +2152,17 @@ impl Engine {
             return fault("DmSetDatabaseInfo of a modification number: not measured");
         }
         database.modification += 1;
+        // The dates given kept; the modification date, where none is
+        // given, made now [measured: case:traps40, the creation date alone
+        // set].
+        for (index, date) in dates.into_iter().enumerate() {
+            if let Some(date) = date {
+                database.dates[index] = date;
+            }
+        }
+        if dates[1].is_none() {
+            database.dates[1] = now;
+        }
         if let Some(local) = app_info {
             database.app_info = (local != 0).then_some(local & !1);
         }
@@ -2093,12 +2175,13 @@ impl Engine {
         self.dm_error(0)
     }
 
-    /// `LocalID MemHandleToLocalID(MemHandle h)`: a chunk of the storage
-    /// heap's, as an app info's is given (`local_id`).
+    /// `LocalID MemHandleToLocalID(MemHandle h)`: odd (`local_id`), of a
+    /// handle not yet a database's, as an app info's is given, and of a
+    /// record's [measured: case:traps40].
     pub(super) fn mem_handle_to_local_id(&mut self) -> Answer {
         let handle = self.arg32(0)?;
-        if !self.dm.loose.contains(&handle) {
-            return fault(format!("MemHandleToLocalID of {handle:08x}: not measured"));
+        if self.local_named(local_id(handle)).is_none() {
+            return fault(format!("MemHandleToLocalID of {handle:08x}: no handle"));
         }
         self.cpu.registers.d[0] = local_id(handle);
         Ok(())

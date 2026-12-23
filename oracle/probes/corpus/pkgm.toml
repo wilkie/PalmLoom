@@ -1,0 +1,9 @@
+about = "pkgm: its first screen, ten seconds after it is launched"
+program = "game-pkgm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

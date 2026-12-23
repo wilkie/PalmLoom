@@ -1,0 +1,3 @@
+about = "SysSetTrapAddress of WinAddWindow, and the calls of the patch as forms and windows are made"
+configurations = ["iii-30"]
+timeout = 300

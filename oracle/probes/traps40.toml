@@ -1,0 +1,3 @@
+about = "Local IDs of a new handle, a record and a pointer, and DmSetDatabaseInfo of the dates"
+configurations = ["iii-30"]
+timeout = 300

@@ -112,14 +112,22 @@ impl Engine {
 
     /// The font's `FontType`, a defined font's as its program made it.
     pub(super) fn header(&self) -> Result<[i16; 13], Stop> {
-        if let Some(at) = self.defined(self.font) {
+        self.header_of(self.font)
+    }
+
+    /// A font's `FontType`, by its number.
+    pub(super) fn header_of(&self, font: u8) -> Result<[i16; 13], Stop> {
+        if let Some(at) = self.defined(font) {
             let mut header = [0; 13];
             for (index, field) in header.iter_mut().enumerate() {
                 *field = self.read16(at + index as u32 * 2)? as i16;
             }
             return Ok(header);
         }
-        Ok(HEADER[self.font()?])
+        match HEADER.get(usize::from(font)) {
+            Some(header) => Ok(*header),
+            None => fault(format!("text measured in font {font}, defined: not measured")),
+        }
     }
 
     /// A character's width in the font: a defined font's from its own

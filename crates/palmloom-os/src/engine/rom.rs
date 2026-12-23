@@ -353,6 +353,10 @@ impl Engine {
             0
         } else if self.directory().contains(&local) {
             1
+        } else if let Some((handle, _)) = self.local_named(local) {
+            // A chunk's: a handle's, odd, or a pointer's [measured:
+            // case:traps40].
+            u32::from(handle)
         } else {
             return fault(format!("MemLocalIDKind of {local:08x}, not a database's: not measured"));
         };

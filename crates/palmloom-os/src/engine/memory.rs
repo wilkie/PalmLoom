@@ -36,8 +36,13 @@ const UNHELD: u32 = 1_120 + HOLE;
 /// probe starts: free, but not the largest [measured: case:ramheaps].
 const HOLE: u32 = 366;
 /// The handles' pointers, after a heap's header: four bytes each
-/// [measured: case:memory#handle apart, the handles].
+/// [measured: case:memory#handle apart, the handles], 256 of them in the
+/// span they are kept in. The storage heap's table is the span's last
+/// 182, 144 of them free as a probe starts, as the reference's are
+/// [measured: case:handletable, its 144th record's handle the first of
+/// a table made].
 const HANDLES: u32 = 256;
+const STORAGE_HANDLES: u32 = 182;
 /// The dynamic heap's header before its handles' pointers, as Palm OS
 /// documents it: its flags, size, first free chunk, and the pointers'
 /// count and next table. Not measured. The storage heap's is not
@@ -78,19 +83,38 @@ pub(super) struct Heap {
     /// The bytes before its handles' pointers.
     header: u32,
     size: u32,
+    /// The pointers of its first table.
+    count: u32,
     chunks: BTreeMap<u32, Chunk>,
+    /// The tables of handles' pointers made as its first filled: where
+    /// each's first pointer is.
+    tables: Vec<u32>,
 }
+
+/// A table of handles' pointers made where a heap's are all held: a
+/// chunk not to move, a header of six bytes and fifty pointers, the
+/// first made high in the heap and each after it below the last
+/// [measured: case:handletable, the storage heap's after its 144th
+/// record, then every fiftieth, 214 bytes apart].
+const TABLE_HANDLES: u32 = 50;
+const TABLE_HEADER: u32 = 6;
 
 /// The dynamic heap and the storage heap, by their IDs.
 pub(super) fn heaps() -> [Heap; 2] {
-    let heap = |id, base, header, size| Heap {
+    let heap = |id, base, header, size, count| Heap {
         id,
         base,
         header,
         size,
+        count,
         chunks: BTreeMap::new(),
+        tables: Vec::new(),
     };
-    [heap(0, HEAP, HEAP_HEADER, HEAP_SIZE), heap(1, STORAGE, 0, STORAGE_SIZE)]
+    let unused = (HANDLES - STORAGE_HANDLES) * 4;
+    [
+        heap(0, HEAP, HEAP_HEADER, HEAP_SIZE, HANDLES),
+        heap(1, STORAGE, unused, STORAGE_SIZE, STORAGE_HANDLES),
+    ]
 }
 
 /// A run of the dynamic heap as the reference's allocator has it, its
@@ -125,7 +149,7 @@ impl Heap {
     }
 
     fn first(&self) -> u32 {
-        self.handles() + HANDLES * 4
+        self.handles() + self.count * 4
     }
 
     fn after(&self) -> u32 {
@@ -138,9 +162,12 @@ impl Heap {
 
     fn is_handle(&self, handle: u32) -> bool {
         let pointer = handle & !HANDLE_BIT;
+        let within = |first: u32, count: u32| {
+            (first..first + count * 4).contains(&pointer) && (pointer - first).is_multiple_of(4)
+        };
         handle & HANDLE_BIT != 0
-            && (self.handles()..self.first()).contains(&pointer)
-            && (pointer - self.handles()).is_multiple_of(4)
+            && (within(self.handles(), self.count)
+                || self.tables.iter().any(|&first| within(first, TABLE_HANDLES)))
     }
 
     /// The free runs of the heap, lowest first: where each begins and ends.
@@ -199,6 +226,18 @@ impl Engine {
         let heap = self.heap_of(at).map(|index| &self.heaps[index]);
         let found = heap.and_then(|heap| heap.chunks.get(&at).copied());
         found.ok_or_else(|| Stop::Fault(format!("{asked} of {at:08x}, which is no chunk")))
+    }
+
+    /// What a local ID names: a handle, where it is odd, and a chunk's
+    /// pointer, where it is even and the chunk is of no handle; whether it
+    /// is a handle, and the handle or pointer [measured: case:traps40].
+    pub(super) fn local_named(&self, local: u32) -> Option<(bool, u32)> {
+        if local & 1 != 0 {
+            let handle = local & !1;
+            return self.handle(handle, "").is_ok().then_some((true, handle));
+        }
+        let chunk = self.chunk_at(local, "").ok()?;
+        chunk.handle.is_none().then_some((false, local))
     }
 
     /// The chunk a handle is of: where it is, and what it is.
@@ -434,9 +473,22 @@ impl Engine {
     /// room.
     pub(super) fn new_handle(&mut self, heap: usize, size: u32) -> Result<Option<u32>, Stop> {
         let base = self.heaps[heap].handles() | HANDLE_BIT;
-        let mut free = (0..HANDLES).map(|index| base + index * 4);
-        let Some(handle) = free.find(|handle| self.read32(*handle) == Ok(0)) else {
-            return fault("more handles than there are pointers for");
+        let tables = self.heaps[heap].tables.clone();
+        let count = self.heaps[heap].count;
+        let mut free = (0..count).map(|index| base + index * 4).chain(
+            tables
+                .iter()
+                .flat_map(|&first| (0..TABLE_HANDLES).map(move |index| (first + index * 4) | HANDLE_BIT)),
+        );
+        let handle = if let Some(handle) = free.find(|handle| self.read32(*handle) == Ok(0)) {
+            handle
+        } else {
+            let Some(table) = self.new_chunk(heap, TABLE_HEADER + TABLE_HANDLES * 4, None) else {
+                return Ok(None);
+            };
+            self.write(table, &[0; (TABLE_HEADER + TABLE_HANDLES * 4) as usize])?;
+            self.heaps[heap].tables.push(table + TABLE_HEADER);
+            (table + TABLE_HEADER) | HANDLE_BIT
         };
         let at = self.new_chunk(heap, size, Some(handle));
         if let Some(at) = at {
@@ -655,6 +707,17 @@ impl Engine {
             0 => self.cpu.registers.d[0] = 2,
             card => return fault(format!("MemNumRAMHeaps of card {card}: there is one card")),
         }
+        Ok(())
+    }
+
+    /// `Err MemSetDebugMode(UInt16 flags)`: none set, nought answered
+    /// [measured: case:traps38]. Flags set, not measured.
+    pub(super) fn mem_set_debug_mode(&mut self) -> Answer {
+        let flags = self.arg16(0)?;
+        if flags != 0 {
+            return fault(format!("MemSetDebugMode of {flags:04X}: not measured"));
+        }
+        self.cpu.registers.d[0] = 0;
         Ok(())
     }
 

@@ -266,43 +266,64 @@ fn line(clip: Bounds, ends: [i32; 4]) -> Vec<(i32, i32)> {
     pixels
 }
 
-/// Brings a line's ends inside the clip, or `None` where none of it is.
-/// Measured only past the left and right; above and below are done alike.
+/// Brings a line's ends inside the clip, or `None` where none of it is,
+/// as the ROM does [read out: Palm III ROM 3.0 +$4B47A, `DrawLine`, and
+/// +$4B42E, `GetClipCode`]: an end outside, the other taken first where
+/// it is the inside one, brought to the left edge, else the right, else
+/// the top, else the bottom, each the other way along the line by the
+/// part of it, divided toward nought; and again until both are in, or
+/// both are past one edge. Brought to the bottom, it is moved along by
+/// the top's part: the ROM's own. Memo Search's lines to x 160 and -1
+/// [measured: case:corpus/ms-v15#first].
 fn clipped(clip: Bounds, [x0, y0, x1, y1]: [i32; 4]) -> Option<[i32; 4]> {
-    let along = |from: i32, to: i32, a0: i32, a1: i32, at: i32| -> i32 {
-        let t = f64::from(at - from) * f64::from(a1 - a0) / f64::from(to - from);
-        a0 + t.round() as i32
+    let (left, top, right, bottom) = (clip.left, clip.top, clip.right - 1, clip.bottom - 1);
+    let code = |x: i32, y: i32| {
+        let across = if x < left {
+            1
+        } else if x > right {
+            2
+        } else {
+            0
+        };
+        across
+            | if y < top {
+                4
+            } else if y > bottom {
+                8
+            } else {
+                0
+            }
     };
-    let mut ends = [[x0, y0], [x1, y1]];
-    for _ in 0..2 {
-        for end in 0..2 {
-            let [ox, oy] = ends[1 - end];
-            let [mut x, mut y] = ends[end];
-            for (edge, past) in [
-                (clip.left, x < clip.left),
-                (clip.right - 1, x > clip.right - 1),
-            ] {
-                if past && ox != x {
-                    y = along(x, ox, y, oy, edge);
-                    x = edge;
-                }
-            }
-            for (edge, past) in [
-                (clip.top, y < clip.top),
-                (clip.bottom - 1, y > clip.bottom - 1),
-            ] {
-                if past && oy != y {
-                    x = along(y, oy, x, ox, edge);
-                    y = edge;
-                }
-            }
-            ends[end] = [x, y];
+    let word = |value: i32| i32::from(value as i16);
+    let ([mut ax, mut ay], [mut bx, mut by]) = ([x0, y0], [x1, y1]);
+    let mut other = code(bx, by);
+    for _ in 0..32 {
+        let mut this = code(ax, ay);
+        if this & other != 0 {
+            return None;
+        }
+        if this | other == 0 {
+            return Some([ax, ay, bx, by]);
+        }
+        if this == 0 {
+            ([ax, ay], [bx, by]) = ([bx, by], [ax, ay]);
+            (this, other) = (other, 0);
+        }
+        if this & 1 != 0 {
+            ay = word(ay + (by - ay) * (left - ax) / (bx - ax));
+            ax = left;
+        } else if this & 2 != 0 {
+            ay = word(ay + (by - ay) * (right - ax) / (bx - ax));
+            ax = right;
+        } else if this & 4 != 0 {
+            ax = word(ax + (bx - ax) * (top - ay) / (by - ay));
+            ay = top;
+        } else {
+            ax = word(ax + (bx - ax) * (top - ay) / (by - ay));
+            ay = bottom;
         }
     }
-    let inside =
-        |[x, y]: [i32; 2]| x >= clip.left && x < clip.right && y >= clip.top && y < clip.bottom;
-    let [[x0, y0], [x1, y1]] = ends;
-    (inside(ends[0]) && inside(ends[1])).then_some([x0, y0, x1, y1])
+    None
 }
 
 /// A window, as the engine keeps it beside its structure.
@@ -421,7 +442,18 @@ impl Engine {
         self.write16(at + 30, window.frame)?;
         self.windows.retain(|kept| kept.handle != at);
         self.windows.push(window);
-        self.set_clip(at, window.clip)
+        self.set_clip(at, window.clip)?;
+        self.patched_window(at)
+    }
+
+    /// `void WinAddWindow(WinHandle winHandle)`, as a patch calls the
+    /// routine it replaced: the window kept already, nothing to do.
+    pub(super) fn win_add_window(&mut self) -> Answer {
+        let window = self.arg32(0)?;
+        if !self.windows.iter().any(|kept| kept.handle == window) {
+            return fault("WinAddWindow of a window not made: not measured");
+        }
+        Ok(())
     }
 
     /// `void WinEnableWindow(WinHandle winHandle)` and `void
@@ -776,6 +808,22 @@ impl Engine {
             bottom: (top + height).min(window.height),
         };
         self.set_clip(window.handle, clip)
+    }
+
+    /// `void WinInitializeWindow(WinHandle winHandle)`: the window's
+    /// display the screen's, and its clip the whole window again [read
+    /// out: Palm III ROM 3.0 +$4A832; measured: case:traps39, a form's
+    /// window, its first ten bytes as they were]. Of a window off the
+    /// screen, not measured.
+    pub(super) fn win_initialize_window(&mut self) -> Answer {
+        let window = self.window(self.arg32(0)?)?;
+        if window.offscreen {
+            return fault("WinInitializeWindow of a window off the screen: not measured");
+        }
+        self.write16(window.handle, SCREEN as u16)?;
+        self.write16(window.handle + 2, SCREEN as u16)?;
+        self.write32(window.handle + 4, self.screen)?;
+        self.set_clip(window.handle, window.extent())
     }
 
     /// `void WinResetClip(void)`: the whole window again.
