@@ -1,0 +1,3 @@
+about = "What GrfSetState draws of the state indicator"
+configurations = ["iii-30"]
+timeout = 300

@@ -321,15 +321,23 @@ impl Engine {
     /// case:winactive, an off-screen window and a form's].
     pub(super) fn win_set_active_window(&mut self) -> Answer {
         let window = self.window_handle(self.arg32(0)?)?;
-        let was = self.events.active;
-        if window == was {
+        if window == self.events.active {
             self.events.changes.push_back((WIN_ENTER, window, 0, None));
+            self.events.activating = Some(window);
         } else {
-            self.change_window(was, window, None);
-            self.events.active = was;
+            self.activate_later(window);
         }
-        self.events.activating = Some(window);
         Ok(())
+    }
+
+    /// A window made the active one by the enter the next `EvtGetEvent`
+    /// gives: its exit and enter to come, the active one as it was until
+    /// then.
+    pub(super) fn activate_later(&mut self, window: u32) {
+        let was = self.events.active;
+        self.change_window(was, window, None);
+        self.events.active = was;
+        self.events.activating = Some(window);
     }
 
     /// The window events of a change, made whether or not the window is

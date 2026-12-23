@@ -1,0 +1,9 @@
+// The form the hidebitmap probe hides a bitmap of: the ROM's alert icon
+// 10004.
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Hide"
+    FORMBITMAP AT (20 30) BITMAP 10004
+END

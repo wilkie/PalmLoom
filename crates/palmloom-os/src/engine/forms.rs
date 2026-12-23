@@ -622,9 +622,13 @@ impl Engine {
         match self.byte(at + CONTROL_STYLE)? {
             BUTTON | REPEATING_BUTTON => {
                 // Without a frame, nothing under it erased: the Calculator's
-                // buttons over its bitmaps [measured: case:calculator#first].
+                // buttons over its bitmaps [measured: case:calculator#first];
+                // with one, drawn the first time, nothing either, its
+                // label's cells painted [measured: case:drawover2].
                 if frame != 0 {
-                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                    if redrawn {
+                        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                    }
                     self.frame_in_draw(ROUND_FRAME, bounds, Mode::Draw)?;
                 }
                 // Its label kept within it: in a button a row lower than its
@@ -639,7 +643,15 @@ impl Engine {
                 // case:datebook#first, the day view's box inverted with its
                 // dots]; drawn again, it is [measured: case:forms#relabelled,
                 // case:taps#push button again].
+                // On with a label, its bounds black and the label drawn
+                // inverted, not inverted over what was there: Star Battle's
+                // Hard over the frame of Med beside it [measured:
+                // case:drawover2, a first draw over black].
                 self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
+                if on && !text.is_empty() {
+                    self.rectangle_in_draw(bounds, 0, Mode::Draw)?;
+                    return self.draw_text_within(bounds, font, &text, centered, Ink::PaintInverted);
+                }
                 if redrawn {
                     self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                 }
@@ -809,17 +821,32 @@ impl Engine {
         if form != self.forms.active {
             self.dispose_menu()?;
         }
-        self.set_active_form(form)?;
+        self.make_form_active(form, true)?;
         Ok(())
     }
 
     pub(super) fn set_active_form(&mut self, form: u32) -> Answer {
+        self.make_form_active(form, false)
+    }
+
+    /// A form made the active one, its window made active at once where
+    /// not `later`: as the system's own dialogs' are, their events taken
+    /// by their own loops; `later` as a program's `FrmSetActiveForm`
+    /// makes it.
+    fn make_form_active(&mut self, form: u32, later: bool) -> Answer {
         if form != self.forms.active {
             self.form_menu_due();
         }
         self.forms.active = form;
         self.draw = form;
-        self.set_active_window(form);
+        // Its window made active as `WinSetActiveWindow` makes it: by the
+        // enter the next `EvtGetEvent` gives, `WinGetActiveWindow` nil
+        // until then at launch [measured: case:winfirst].
+        if !later || form == 0 || form == self.events.active {
+            self.set_active_window(form);
+        } else {
+            self.activate_later(form);
+        }
         // Its window enabled, as `WinEnableWindow` enables it [measured:
         // case:winenable#a modal form, drawn; Patience's trace:
         // FrmSetActiveForm, WinSetActiveWindow, WinEnableWindow].
@@ -2700,12 +2727,18 @@ impl Engine {
 
     /// A control turned on or off, and drawn again only if that changes it:
     /// one set as it was draws nothing [measured: case:dategoto#chosen, the
-    /// Date Book's week view's push button set again after `SelectDay`].
+    /// Date Book's week view's push button set again after `SelectDay`]. A
+    /// push button is inverted, not drawn again: `FrmSetControlGroupSelection`
+    /// of one over black inverts it to white [measured: case:drawover#middle
+    /// on], as `CtlSetValue` inverts Mail's (`control_entered`).
     fn set_control_value(&mut self, control: u32, on: bool) -> Answer {
         if (self.control_attr(control)? & ON != 0) == on {
             return Ok(());
         }
         self.set_control_attr(control, ON, on)?;
+        if self.byte(control + CONTROL_STYLE)? == PUSH_BUTTON {
+            return self.invert_control(control);
+        }
         self.redraw_control(control, false)
     }
 
@@ -2938,12 +2971,19 @@ impl Engine {
             BITMAP => {
                 // A bitmap hidden that was not usable, as the Address
                 // Book's record view hides its own [measured:
-                // case:address#view]; one drawn, hidden, is not measured.
+                // case:address#view]. One drawn, hidden, is erased and left
+                // usable: the form drawn again draws it [measured:
+                // case:hidebitmap, as Salvo hides its ships'].
                 if !usable
                     && self.read16(at)? & USABLE != 0
                     && self.read16(form + ATTR)? & VISIBLE != 0
                 {
-                    return fault("a bitmap drawn, hidden: not measured");
+                    let bounds = self.object_bounds(form, index)?;
+                    let was = self.draw;
+                    self.draw = form;
+                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                    self.draw = was;
+                    return Ok(());
                 }
                 0
             }
@@ -3065,7 +3105,7 @@ impl Engine {
         // The menu let go of, to be loaded again for the form after
         // [measured: case:memofont#launch, its trace].
         self.leave_for_dialog()?;
-        self.set_active_form(form)?;
+        self.make_form_active(form, false)?;
         let waiting = self.forms.waiting.len();
         self.draw_form(form)?;
         if self.forms.waiting.len() != waiting {
@@ -3089,7 +3129,7 @@ impl Engine {
         // its trace: FrmEraseForm, WinRestoreBits, FrmSetActiveForm].
         self.erase_form(form)?;
         if was != 0 {
-            self.set_active_form(was)?;
+            self.make_form_active(was, false)?;
         }
         self.cpu.registers.d[0] = u32::from(chosen);
         Ok(())

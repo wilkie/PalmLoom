@@ -466,11 +466,30 @@ impl Engine {
     pub(super) fn grf_set_state(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
+        let was = Self::indicated(self.graffiti);
         self.graffiti = state.map(|flag| flag != 0);
         if self.graffiti[2] {
             self.graffiti_auto = true;
         }
+        let now = Self::indicated(self.graffiti);
+        if now != was {
+            if self.graffiti[1] {
+                return fault("GrfSetState of num lock, its indicator: not measured");
+            }
+            self.show_graffiti_state(was, now)?;
+        }
         Ok(())
+    }
+
+    /// What the state indicator shows of caps lock, num lock and the upper
+    /// shift as `GrfSetState` sets them: caps lock's arrow, or the shift's,
+    /// or, both set or neither, nothing [measured: case:grfdraw].
+    fn indicated([caps, _, shift]: [bool; 3]) -> Option<u8> {
+        match (caps, shift) {
+            (true, false) => Some(CAPS_LOCK),
+            (false, true) => Some(UPPER_SHIFT),
+            _ => None,
+        }
     }
 
     /// `Err GrfGetState(Boolean *capsLockP, Boolean *numLockP, UInt16

@@ -1,0 +1,114 @@
+{
+  "case": "winfirst",
+  "caseHash": "sha256:200b8e92c4586e4c79f423290bf9924829c6a65ed972d5d794d9600fe80f93d5",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "launch",
+          "function": "first active",
+          "result": "display none"
+        },
+        {
+          "args": "first initialised",
+          "function": "first active",
+          "result": "first form none"
+        },
+        {
+          "args": "first active",
+          "function": "first active",
+          "result": "first form none"
+        },
+        {
+          "args": "first drawn",
+          "function": "first active",
+          "result": "other none"
+        },
+        {
+          "args": "offscreen made",
+          "function": "first active",
+          "result": "offscreen none"
+        },
+        {
+          "args": "second initialised",
+          "function": "first active",
+          "result": "second form none"
+        },
+        {
+          "args": "second drawn",
+          "function": "first active",
+          "result": "other none"
+        },
+        {
+          "args": "second active",
+          "function": "first active",
+          "result": "other none"
+        },
+        {
+          "args": "window made",
+          "function": "first active",
+          "result": "made none"
+        },
+        {
+          "args": "window deleted",
+          "function": "first active",
+          "result": "other none"
+        },
+        {
+          "args": "second erased",
+          "function": "first active",
+          "result": "second form none"
+        },
+        {
+          "args": "second deleted",
+          "function": "first active",
+          "result": "offscreen none"
+        },
+        {
+          "args": "first active again",
+          "function": "first active",
+          "result": "offscreen none"
+        },
+        {
+          "args": "offscreen deleted",
+          "function": "first active",
+          "result": "other none"
+        },
+        {
+          "args": "first erased",
+          "function": "first active",
+          "result": "first form none"
+        },
+        {
+          "args": "first deleted",
+          "function": "first active",
+          "result": "display none"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

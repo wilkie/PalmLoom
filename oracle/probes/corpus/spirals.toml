@@ -1,0 +1,9 @@
+about = "Spirals: its first screen, ten seconds after it is launched"
+program = "game-spirals"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

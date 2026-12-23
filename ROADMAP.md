@@ -1406,6 +1406,28 @@ screen or left of it, it compresses none. Each save's and restore's
 clocks, read from the traces, fitted the cost to within 4,800 a call;
 `FrmInitForm` is 37,000; deleting a saved window 11,990.
 
+Fifty games more are in the corpus, and all their first screens are the
+device's; Part 1 quits at once on the device too and is left out. On
+the way: the dynamic heap's free bytes now follow the reference's
+allocator, four free runs found first thing, chunks not to move from the
+top of the run that holds them and handles' from the bottom
+(`dynheap3`, `dynheap4`), as ChessGenius asks after its first chunks.
+Traps 0xA304 and 0xA33C, WinSetColors and SysGetAppInfo in later Palm
+OS, are answered by the 3.0 ROM already (`traps35`), and the colours
+change drawing: rectangles, lines and erasing in the gray nearest each
+colour, one-bit bitmaps at two bits in the foreground and background
+(`wincolors`), which ChessGenius's and Backgammon's boards are drawn
+with. `WinGetFirstWindow` is the latest window made, and a program's
+`FrmSetActiveForm` makes its window active only by the enter the next
+`EvtGetEvent` gives (`winfirst`), as Pilot Worm waits on. A field drawn
+again erases only its whole lines' rows (`drawover`, Sums's lines under
+its fields); a labelled push button on is filled and its label inverted,
+and nothing under a button is erased the first time it is drawn
+(`drawover2`, Star Battle); `FrmSetControlGroupSelection` inverts a push
+button; `GrfSetState` draws the state indicator (`grfdraw`, Flip Five);
+and a drawn bitmap hidden is erased and left usable (`hidebitmap`,
+Salvo).
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

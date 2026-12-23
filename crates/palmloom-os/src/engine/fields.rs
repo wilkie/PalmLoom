@@ -515,7 +515,7 @@ impl Engine {
     /// erased, its lines shown, each underlined, gray, where it says so,
     /// and its selection inverted.
     pub(super) fn draw_field(&mut self, field: u32) -> Answer {
-        self.draw_field_erasing(field, true)
+        self.draw_field_erasing(field, false)
     }
 
     /// A field drawn, its rectangle erased whole, or, drawn again after

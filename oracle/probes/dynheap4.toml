@@ -1,0 +1,3 @@
+about = "The dynamic heap's free runs as a program finds them first thing"
+configurations = ["iii-30"]
+timeout = 300

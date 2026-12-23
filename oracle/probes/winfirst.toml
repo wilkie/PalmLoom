@@ -1,0 +1,3 @@
+about = "What WinGetFirstWindow answers as windows come and go"
+configurations = ["iii-30"]
+timeout = 300

@@ -188,6 +188,14 @@ pub struct Engine {
     /// heap's chunks as they were, by count and bytes, to tell that
     /// nothing was made since (`MemHeapFreeBytes`).
     started: Option<(u32, (usize, u32))>,
+    /// What the program has done to the dynamic heap by its traps since it
+    /// started (`memory::HeapStep`).
+    heap_steps: Vec<memory::HeapStep>,
+    /// The program's `SysAppInfoType`, as `SysAppStartup` made it.
+    app_info: u32,
+    /// The colours `WinSetColors` keeps, foreground and background, each
+    /// an `RGBColorType` as four bytes.
+    colors: [u32; 2],
     /// Where the probe's own code begins, whatever program runs.
     probe_entry: u32,
     /// The ROM's size and its heap's, from a person's ROM.
@@ -305,6 +313,9 @@ impl Engine {
             live_windows: 0,
             search_refs: [0; 2],
             started: None,
+            heap_steps: Vec::new(),
+            app_info: 0,
+            colors: window::DEFAULT_COLORS,
             probe_entry: 0,
             libraries: library::Libraries::new(),
             prefs: prefs::Prefs::default(),
@@ -721,6 +732,8 @@ impl Engine {
             0xA340 => self.hwr_get_rom_token(),
             0xA324 => self.sys_battery_info(true),
             0xA0B6 => self.sys_battery_info(false),
+            0xA304 => self.win_set_colors(),
+            0xA33C => self.sys_get_app_info(),
             0xA305 => self.flp_dispatch(),
             0xA306 => self.flp_em_dispatch(),
             0xA163 => self.fnt_get_font(),
@@ -1030,7 +1043,8 @@ impl Engine {
             0xA1AB => self.ins_pt_enable(),
             0xA1AC => self.ins_pt_enabled(),
             0xA1AE => self.ins_pt_get_height(),
-            0xA200 | 0xA201 => self.display_window(),
+            0xA200 => self.display_window(),
+            0xA201 => self.win_get_first_window(),
             0xA1FE => self.win_get_draw_window(),
             0xA1F6 => self.win_create_window(),
             0xA1F7 => self.win_create_offscreen_window(),
@@ -1158,6 +1172,28 @@ impl Engine {
 
     // --- the system ------------------------------------------------------
 
+    /// `SysAppInfoPtr SysGetAppInfo(SysAppInfoPtr *uiAppPP, SysAppInfoPtr
+    /// *actionCodeAppPP)`, a trap of later Palm OS that the 3.0 ROM's table
+    /// already answers, as Vexed calls it: the program's own info, as
+    /// `SysAppStartup` made it, answered and written for the program with
+    /// the user interface, and nil for the one launched by a command
+    /// [measured: case:traps35]. Asked of a program launched by a command
+    /// without globals: not measured.
+    fn sys_get_app_info(&mut self) -> Answer {
+        if self.app_info == 0 {
+            return fault("SysGetAppInfo without a program started with globals: not measured");
+        }
+        let (ui, action) = (self.arg32(0)?, self.arg32(4)?);
+        if ui != 0 {
+            self.write32(ui, self.app_info)?;
+        }
+        if action != 0 {
+            self.write32(action, 0)?;
+        }
+        self.cpu.registers.a[0] = self.app_info;
+        Ok(())
+    }
+
     /// `Err SysAppStartup(SysAppInfoPtr *appInfoPP, MemPtr *prevGlobalsP,
     /// MemPtr *globalsPtrP)`: what a program's start-up code calls first.
     /// It makes the program's globals -- `code` 0 says how many bytes below
@@ -1225,6 +1261,8 @@ impl Engine {
         self.write32(previous_out, previous)?;
         self.write32(globals_out, globals)?;
         self.started = Some((below + above, self.dynamic_made()));
+        self.heap_steps.clear();
+        self.app_info = info;
         self.cpu.registers.a[5] = a5;
         self.cpu.registers.d[0] = 0;
         Ok(())

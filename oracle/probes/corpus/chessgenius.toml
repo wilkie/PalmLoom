@@ -1,0 +1,9 @@
+about = "ChessGenius: its first screen, ten seconds after it is launched"
+program = "game-chessgenius"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 10
+picture = "first"

@@ -1,0 +1,3 @@
+about = "A form's bitmap hidden once drawn, as Salvo hides its"
+configurations = ["iii-30"]
+timeout = 300

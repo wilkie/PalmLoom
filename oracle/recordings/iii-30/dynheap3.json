@@ -1,0 +1,84 @@
+{
+  "case": "dynheap3",
+  "caseHash": "sha256:d36d92efd894050c508f85094e24b4f09a333c7ae0f80ce5c526fe52d0ee16f6",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "first thing",
+          "function": "heap 0 free largest",
+          "result": "73126 69670"
+        },
+        {
+          "args": "MemPtrNew 1",
+          "function": "heap 0 free largest",
+          "result": "73116 69670"
+        },
+        {
+          "args": "MemPtrNew 2",
+          "function": "heap 0 free largest",
+          "result": "73102 69670"
+        },
+        {
+          "args": "MemPtrNew 3",
+          "function": "heap 0 free largest",
+          "result": "73090 69670"
+        },
+        {
+          "args": "MemPtrNew 100",
+          "function": "heap 0 free largest",
+          "result": "72982 69670"
+        },
+        {
+          "args": "MemPtrNew 14,848",
+          "function": "heap 0 free largest",
+          "result": "58126 54814"
+        },
+        {
+          "args": "MemHandleNew 10",
+          "function": "heap 0 free largest",
+          "result": "58108 54796"
+        },
+        {
+          "args": "its lock",
+          "function": "heap 0 free largest",
+          "result": "58108 54796"
+        },
+        {
+          "args": "14,848 freed",
+          "function": "heap 0 free largest",
+          "result": "72964 54796"
+        },
+        {
+          "args": "1 freed",
+          "function": "heap 0 free largest",
+          "result": "72974 54796"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

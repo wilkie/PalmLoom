@@ -662,3 +662,297 @@ sha256 = "1264d1b1938528461d4909fc0c035e146de73f1f2a807cbb035a7babecef6da6"
 source = "fetch"
 url = "https://archive.org/download/palm3_knight/knight.prc"
 sha256 = "f81e4adf214f5e0b216e30dd60e7239b405bb490eca470b69f8b577a1766724a"
+
+# AutoDuel
+[media.game-duel]
+source = "fetch"
+url = "https://archive.org/download/palm3_duel/duel.prc"
+sha256 = "309ec122cf366e9382ec079f2183d368155803a514cda48b608307a646d5a96d"
+
+# Blocks
+[media.game-blocks]
+source = "fetch"
+url = "https://archive.org/download/palm3_blocks/blocks.prc"
+sha256 = "4662b8af5ee2456346e67a72f2bbf7e3057821af08261208fc4723a878b4f12d"
+
+# Connect 4
+[media.game-connect4]
+source = "fetch"
+url = "https://archive.org/download/palm3_connect4/connect4.prc"
+sha256 = "cb2896a9069fe75684ba0269f1de1f288b519c5ceab4d2044549d04a9b5fd1a0"
+
+# Hangman
+[media.game-hangman]
+source = "fetch"
+url = "https://archive.org/download/palm3_hangman/hangman.prc"
+sha256 = "0c0503891271784840bd13419ecc6e631d1e40a54f30290bc63f7593727d572e"
+
+# Maze Race
+[media.game-mazerace]
+source = "fetch"
+url = "https://archive.org/download/palm3_mazerace/mazerace.prc"
+sha256 = "d5f6ca0b0c1fe4ee08acd94ad78a21e3f86d487fec90d8d8ea9ee904c304fdbe"
+
+# Wheel
+[media.game-wheel]
+source = "fetch"
+url = "https://archive.org/download/palm3_wheel/wheel.prc"
+sha256 = "b7087265754f960116e44bf0c2f38b23ea1308f5847fcb4f85aeb9db3bf958cd"
+
+# ChessGenius
+[media.game-chessgenius]
+source = "fetch"
+url = "https://archive.org/download/palm3_ChessGenius/ChessGenius.prc"
+sha256 = "2ed0b570ed6fdaf2fd9d2fc00dfb16044cc1ea8e6441b4ad4b937b46df21cffb"
+
+# TETRIS
+[media.game-ted11]
+source = "fetch"
+url = "https://archive.org/download/palm3_ted11/ted11.prc"
+sha256 = "f136ff676d29080de6b45cb0b347f8b1fd87c10454726dc4e940fbcbce5b69a2"
+
+# MoonMan
+[media.game-moonman]
+source = "fetch"
+url = "https://archive.org/download/palm3_moonman/moonman.prc"
+sha256 = "616c3a2a2392567f19e5022863a477550a70f80d5d9c528d9e650aacc96cf47f"
+
+# Spirals
+[media.game-spirals]
+source = "fetch"
+url = "https://archive.org/download/palm3_spirals/spirals.prc"
+sha256 = "0e928585e7cfaae55731bf25885f245a2d116dc02ed208227871b358cf5609c3"
+
+# Sums
+[media.game-sums]
+source = "fetch"
+url = "https://archive.org/download/palm3_sums/sums.prc"
+sha256 = "df5a819c4618e18f987bf9bce884e57b40802eb05a10100c4b9d5d755612323a"
+
+# Taxi
+[media.game-taxi]
+source = "fetch"
+url = "https://archive.org/download/palm3_taxi/taxi.prc"
+sha256 = "07458114a692da845278c679de16ca8a0b3e95cf692821e41565f0fd89b3cd43"
+
+# eightBall
+[media.game-eightbal]
+source = "fetch"
+url = "https://archive.org/download/palm3_eightbal/eightbal.prc"
+sha256 = "b4dc64df1441e761688a0638714a32edbfbbfc3ffb484e31feabc5443dd96ee6"
+
+# BlackBox
+[media.game-blackbox]
+source = "fetch"
+url = "https://archive.org/download/palm3_blackbox/blackbox.prc"
+sha256 = "e690b6dfc08d9c98c36711201165986f349d04950f44242e13957556d4a3898f"
+
+# FireEscape
+[media.game-fireesca]
+source = "fetch"
+url = "https://archive.org/download/palm3_fireesca/fireesca.prc"
+sha256 = "21f8ef5477ca60587fe12e1978b0d6e87d657a5816188190564e4405d664f666"
+
+# Rocks
+[media.game-reptoid1]
+source = "fetch"
+url = "https://archive.org/download/palm3_reptoid1/reptoid1.prc"
+sha256 = "6be2dd0f7db2f5f2faa1cba05d46f6951f2d80f7e2ba6432cb47fa55f413a9bf"
+
+# yahtC
+[media.game-yahtc]
+source = "fetch"
+url = "https://archive.org/download/palm3_yahtc/yahtc.prc"
+sha256 = "abda67fac10f8ce4474fcac72e7b0c562207872d3961d2077c6219d732d832bc"
+
+# crazy8s
+[media.game-crazy8s]
+source = "fetch"
+url = "https://archive.org/download/palm3_crazy8s/crazy8s.prc"
+sha256 = "4212607294048ff638786a37ee176ec58b4e96d3fac99158bd21f60f07738439"
+
+# 4 In Line
+[media.game-finline]
+source = "fetch"
+url = "https://archive.org/download/palm3_finline/finline.prc"
+sha256 = "e8f523b363a78161d3a221a06b25a5fdf613179e2d218a4302dcd8a471edb7dd"
+
+# FlipFive
+[media.game-flipfive]
+source = "fetch"
+url = "https://archive.org/download/palm3_flipfive/flipfive.prc"
+sha256 = "79b4da03328934f9ea7f7cbf62104f9b6f36c7bc701370856819819d5480c918"
+
+# Froggy
+[media.game-froggy]
+source = "fetch"
+url = "https://archive.org/download/palm3_froggy/froggy.prc"
+sha256 = "8f5dce58dc3fa01a0e6c6858ca6c7d7b2add954b8068b6ae2776f0fb68984273"
+
+# MahJongg
+[media.game-mahjongg]
+source = "fetch"
+url = "https://archive.org/download/palm3_mahjongg/mahjongg.prc"
+sha256 = "f846c3ae05b8266e252bf97d20e4ab8bc03b021c5edbecee89593dac4535c66a"
+
+# MakiGame
+[media.game-maki]
+source = "fetch"
+url = "https://archive.org/download/palm3_maki/maki.prc"
+sha256 = "63a29c27e7030e378c12bea603a9fde13ec0005c455c126c80f14549e2658dcd"
+
+# MineSweeper
+[media.game-mineswee]
+source = "fetch"
+url = "https://archive.org/download/palm3_mineswee/mineswee.prc"
+sha256 = "ed8e5b999bc051dc55fa5942b0220369df39361c5c184dd4100da83e4132ae72"
+
+# Red Dog
+[media.game-reddog]
+source = "fetch"
+url = "https://archive.org/download/palm3_reddog/reddog.prc"
+sha256 = "9ba41cb12c8b228d167ceb0d1eb91b610699d48131bf7d6a7bfd846f2f2bf610"
+
+# Salvo
+[media.game-salvo]
+source = "fetch"
+url = "https://archive.org/download/palm3_salvo/salvo.prc"
+sha256 = "5e7ffdb448873edcb35dd8ffd3409ab189da2113db64f2d2b0e0196acd553b83"
+
+# Same
+[media.game-same]
+source = "fetch"
+url = "https://archive.org/download/palm3_same/same.prc"
+sha256 = "578a29cbf2a5f5be1b4dc89a49f5ab4af9d9b0e9338c08051a10bce66bce97a4"
+
+# Tyranny
+[media.game-tyranny2]
+source = "fetch"
+url = "https://archive.org/download/palm3_tyranny2/tyranny2.prc"
+sha256 = "48ca9b5595dadef3824896ef57d0e4ab29293e67e39dda8086b99698fcfd541e"
+
+# Uboat Alley
+[media.game-uboat]
+source = "fetch"
+url = "https://archive.org/download/palm3_uboat/uboat.prc"
+sha256 = "d47f8a7b0d1fe103c1ea3c734f06a036c772cef3a0f375bf6a6281b4ce1b5e05"
+
+# BoulderMan
+[media.game-bm]
+source = "fetch"
+url = "https://archive.org/download/palm3_bm/bm.prc"
+sha256 = "0fd1e1a8f8701b4efda2e89a9cc1353b2c5a582ebb2764810d0b04a24d9405cf"
+
+# PiloWorms
+[media.game-piloworm]
+source = "fetch"
+url = "https://archive.org/download/palm3_piloworm/piloworm.prc"
+sha256 = "21185d427eedc1130e43d764a0a18476e9621cf30c72fe5fd81c69c51d72ec10"
+
+# PalmJongg
+[media.game-pjongg]
+source = "fetch"
+url = "https://archive.org/download/palm3_pjongg/pjongg.prc"
+sha256 = "b83b3841a5a362d922ca00be949f0be12fab0b0c036d4db4024d62062550cb2d"
+
+# Palm Deuces
+[media.game-deuces]
+source = "fetch"
+url = "https://archive.org/download/palm3_deuces/deuces.prc"
+sha256 = "4f10572dd905ddcb57ebf79b229ce0f290926f516f15090458b869287731c197"
+
+# Backgammon v1_3b1
+[media.game-bgv1_3b1]
+source = "fetch"
+url = "https://archive.org/download/palm3_bgv1_3b1/bgv1_3b1.prc"
+sha256 = "c18ada8454edcfb06befcd6e99bd8fe166288ee7ed685985c856be44f6572132"
+
+# Gibraltar
+[media.game-gibralta]
+source = "fetch"
+url = "https://archive.org/download/palm3_gibralta/gibralta.prc"
+sha256 = "0a51975a55580e8db784764a3dfe48f9b8e1ba787d0a573b6471eedc5bb8eb1c"
+
+# LetItRide!
+[media.game-letitrid]
+source = "fetch"
+url = "https://archive.org/download/palm3_letitrid/letitrid.prc"
+sha256 = "5f73e81a73aa6dbdaf9fe400e27afeda52ae68660210f6538bda7fceef3b8897"
+
+# PilotSenso
+[media.game-senso]
+source = "fetch"
+url = "https://archive.org/download/palm3_senso/senso.prc"
+sha256 = "70266950c43a232d21565bba6afd530755d6c23d9e499f7e84715a89bf472239"
+
+# Trek
+[media.game-strek]
+source = "fetch"
+url = "https://archive.org/download/palm3_strek/strek.prc"
+sha256 = "ddfbd3db07cb4f482ea7063fdcc0a5f4b172152af74855ac72c2ee4c39fd7bce"
+
+# vexed22.prc
+[media.game-vexed22]
+source = "fetch"
+url = "https://archive.org/download/palm3_vexed22/vexed22.prc"
+sha256 = "a73a69d73c7a63df99501af33ee1b8364c322babc17f028883677f35d7a41d19"
+
+# Sabotage
+[media.game-sab]
+source = "fetch"
+url = "https://archive.org/download/palm3_sab/sab.prc"
+sha256 = "14b8fe529ccbad048ec4fd35978c66c9b49291250480af3740d4f92f5d0afc0e"
+
+# StarBattle
+[media.game-sbattle]
+source = "fetch"
+url = "https://archive.org/download/palm3_sbattle/sbattle.prc"
+sha256 = "747006f7571a78a2e13d20e4832ad388ab394cb084a13b36c14133e92b72347d"
+
+# TinyLife
+[media.game-tinylife]
+source = "fetch"
+url = "https://archive.org/download/palm3_tinylife/tinylife.prc"
+sha256 = "720055677b46cd8c52775b0a53712745c7dfef8306f7c16fadae3e16aacfb26b"
+
+# Spades
+[media.game-spades]
+source = "fetch"
+url = "https://archive.org/download/palm3_spades/spades.prc"
+sha256 = "8e4543e286a43487d5230ff8f3fd0037eea657ff3ddaca907ba8179062b01ea4"
+
+# king
+[media.game-king]
+source = "fetch"
+url = "https://archive.org/download/palm3_king/king.prc"
+sha256 = "810de91f8ad3fd3ebb35c648269b64d14b022e2bcde323c0bfcd91f52981fb07"
+
+# High5
+[media.game-high5]
+source = "fetch"
+url = "https://archive.org/download/palm3_high5/high5.prc"
+sha256 = "3cb74a454c53a37e560cd6d2144d554655f584769fdcc7a06bd353af0dfdb1e8"
+
+# Overload
+[media.game-overload]
+source = "fetch"
+url = "https://archive.org/download/palm3_overload/overload.prc"
+sha256 = "637a72a8ffd4bb22f85915cd0faa16ac7b04114d07a308891393bbdc2fe1f330"
+
+# 3lttt
+[media.game-3lttt]
+source = "fetch"
+url = "https://archive.org/download/palm3_3lttt/3lttt.prc"
+sha256 = "65440241378e91ae0b0ae0d2c146d383da5281d32ad089b231c2365803fefd96"
+
+# Rolling Cubes
+[media.game-cube]
+source = "fetch"
+url = "https://archive.org/download/palm3_cube/cube.prc"
+sha256 = "7c6ab02679e6cc8bf4d09399034a61fe8f480d2c258a7c0ba42809fb8e056a4b"
+
+# pSNK
+[media.game-psnk]
+source = "fetch"
+url = "https://archive.org/download/palm3_psnk/psnk.prc"
+sha256 = "6b28618a4e8188899f403e4927f9fa2b8542ef869debd6ad2c371433adfeebb4"

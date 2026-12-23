@@ -548,6 +548,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA301, "CategorySetName", 10),
     kept_trap(0xA302, "FldSetInsertionPoint", 6),
     kept_trap(0xA303, "FrmSetObjectBounds", 10),
+    kept_trap(0xA304, "WinSetColors", 16),
     kept_trap(0xA305, "FlpDispatch", 0),
     kept_trap(0xA306, "FlpEmDispatch", 0),
     kept_trap(0xA309, "ExgPut", 4),
@@ -560,6 +561,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA323, "SysGetOSVersionString", 0),
     kept_trap(0xA324, "SysBatteryInfo", 26),
     kept_trap(0xA325, "SysUIBusy", 4),
+    kept_trap(0xA33C, "SysGetAppInfo", 8),
     kept_trap(0xA33E, "ScrDisplayMode", 18),
     kept_trap(0xA340, "HwrGetROMToken", 14),
 ];

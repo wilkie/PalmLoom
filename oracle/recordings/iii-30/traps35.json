@@ -1,0 +1,114 @@
+{
+  "case": "traps35",
+  "caseHash": "sha256:d85cf9618f4a4ed8fc3e54db90ce10af4c96ccca7072aa5ae6c3d550c9006fe8",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "buffer 0",
+          "function": "A304",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "buffer 1",
+          "function": "A304",
+          "result": "00000000AAAAAAAA"
+        },
+        {
+          "args": "buffer 2",
+          "function": "A304",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "buffer 3",
+          "function": "A304",
+          "result": "00FFFFFFAAAAAAAA"
+        },
+        {
+          "args": "buffer 1",
+          "function": "A304 given colors",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "buffer 3",
+          "function": "A304 given colors",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "buffer 1",
+          "function": "A304 after",
+          "result": "00112233AAAAAAAA"
+        },
+        {
+          "args": "buffer 3",
+          "function": "A304 after",
+          "result": "00445566AAAAAAAA"
+        },
+        {
+          "args": "all nil",
+          "function": "A304",
+          "result": "1"
+        },
+        {
+          "args": "answer is the info",
+          "function": "A33C",
+          "result": "1"
+        },
+        {
+          "args": "ui is the info",
+          "function": "A33C",
+          "result": "1"
+        },
+        {
+          "args": "action is the info",
+          "function": "A33C",
+          "result": "0"
+        },
+        {
+          "args": "ui is the answer",
+          "function": "A33C",
+          "result": "1"
+        },
+        {
+          "args": "action",
+          "function": "A33C",
+          "result": "00000000"
+        },
+        {
+          "args": "answer's command",
+          "function": "A33C",
+          "result": "0"
+        },
+        {
+          "args": "answer's owner",
+          "function": "A33C",
+          "result": "2"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

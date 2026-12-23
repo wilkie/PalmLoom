@@ -1,0 +1,3 @@
+about = "What 0xA304, WinSetColors in 3.5, changes of drawing on 3.0"
+configurations = ["iii-30"]
+timeout = 300

@@ -334,8 +334,8 @@ impl Engine {
 
     // --- a user interface with nothing in it -----------------------------
 
-    /// `WinGetDisplayWindow`, and `WinGetDrawWindow` and
-    /// `WinGetFirstWindow`, which are it at launch [measured: case:launch].
+    /// `WinGetDisplayWindow`, and `WinGetDrawWindow`, which is it at launch
+    /// [measured: case:launch].
     pub(super) fn display_window(&mut self) -> Answer {
         self.cpu.registers.a[0] = self.display;
         Ok(())

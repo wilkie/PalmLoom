@@ -1,0 +1,434 @@
+{
+  "case": "wincolors",
+  "caseHash": "sha256:495013782d08499fd79600ba75df853d543ff0b01375de766b88e01b5ea93ed0",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "2 bits 00000000",
+          "function": "drawn",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 00000000",
+          "function": "erased",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 00000000",
+          "function": "line",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 00000000",
+          "function": "bitmap",
+          "result": "FFFFAAAA"
+        },
+        {
+          "args": "2 bits 00FFFFFF",
+          "function": "drawn",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 00FFFFFF",
+          "function": "erased",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 00FFFFFF",
+          "function": "line",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 00FFFFFF",
+          "function": "bitmap",
+          "result": "00005555"
+        },
+        {
+          "args": "2 bits 00808080",
+          "function": "drawn",
+          "result": "55550000"
+        },
+        {
+          "args": "2 bits 00808080",
+          "function": "erased",
+          "result": "55550000"
+        },
+        {
+          "args": "2 bits 00808080",
+          "function": "line",
+          "result": "55550000"
+        },
+        {
+          "args": "2 bits 00808080",
+          "function": "bitmap",
+          "result": "5555FFFF"
+        },
+        {
+          "args": "2 bits 00555555",
+          "function": "drawn",
+          "result": "AAAA0000"
+        },
+        {
+          "args": "2 bits 00555555",
+          "function": "erased",
+          "result": "AAAA0000"
+        },
+        {
+          "args": "2 bits 00555555",
+          "function": "line",
+          "result": "AAAA0000"
+        },
+        {
+          "args": "2 bits 00555555",
+          "function": "bitmap",
+          "result": "AAAAFFFF"
+        },
+        {
+          "args": "2 bits 00AAAAAA",
+          "function": "drawn",
+          "result": "55550000"
+        },
+        {
+          "args": "2 bits 00AAAAAA",
+          "function": "erased",
+          "result": "55550000"
+        },
+        {
+          "args": "2 bits 00AAAAAA",
+          "function": "line",
+          "result": "55550000"
+        },
+        {
+          "args": "2 bits 00AAAAAA",
+          "function": "bitmap",
+          "result": "55550000"
+        },
+        {
+          "args": "2 bits 01000000",
+          "function": "drawn",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 01000000",
+          "function": "erased",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 01000000",
+          "function": "line",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 01000000",
+          "function": "bitmap",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 02000000",
+          "function": "drawn",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 02000000",
+          "function": "erased",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 02000000",
+          "function": "line",
+          "result": "FFFF0000"
+        },
+        {
+          "args": "2 bits 02000000",
+          "function": "bitmap",
+          "result": "FFFFAAAA"
+        },
+        {
+          "args": "2 bits 03FFFFFF",
+          "function": "drawn",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 03FFFFFF",
+          "function": "erased",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 03FFFFFF",
+          "function": "line",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 03FFFFFF",
+          "function": "bitmap",
+          "result": "0000FFFF"
+        },
+        {
+          "args": "2 bits 01FFFFFF",
+          "function": "drawn",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 01FFFFFF",
+          "function": "erased",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 01FFFFFF",
+          "function": "line",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 01FFFFFF",
+          "function": "bitmap",
+          "result": "00000000"
+        },
+        {
+          "args": "2 bits 00FF0000",
+          "function": "drawn",
+          "result": "AAAA0000"
+        },
+        {
+          "args": "2 bits 00FF0000",
+          "function": "erased",
+          "result": "AAAA0000"
+        },
+        {
+          "args": "2 bits 00FF0000",
+          "function": "line",
+          "result": "AAAA0000"
+        },
+        {
+          "args": "2 bits 00FF0000",
+          "function": "bitmap",
+          "result": "AAAA5555"
+        },
+        {
+          "args": "1 bits 00000000",
+          "function": "drawn",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00000000",
+          "function": "erased",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00000000",
+          "function": "line",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00000000",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00FFFFFF",
+          "function": "drawn",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00FFFFFF",
+          "function": "erased",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00FFFFFF",
+          "function": "line",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00FFFFFF",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00808080",
+          "function": "drawn",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00808080",
+          "function": "erased",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00808080",
+          "function": "line",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00808080",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00555555",
+          "function": "drawn",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00555555",
+          "function": "erased",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00555555",
+          "function": "line",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00555555",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00AAAAAA",
+          "function": "drawn",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00AAAAAA",
+          "function": "erased",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00AAAAAA",
+          "function": "line",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 00AAAAAA",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 01000000",
+          "function": "drawn",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 01000000",
+          "function": "erased",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 01000000",
+          "function": "line",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 01000000",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 02000000",
+          "function": "drawn",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 02000000",
+          "function": "erased",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 02000000",
+          "function": "line",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 02000000",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 03FFFFFF",
+          "function": "drawn",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 03FFFFFF",
+          "function": "erased",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 03FFFFFF",
+          "function": "line",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 03FFFFFF",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 01FFFFFF",
+          "function": "drawn",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 01FFFFFF",
+          "function": "erased",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 01FFFFFF",
+          "function": "line",
+          "result": "0000"
+        },
+        {
+          "args": "1 bits 01FFFFFF",
+          "function": "bitmap",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00FF0000",
+          "function": "drawn",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00FF0000",
+          "function": "erased",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00FF0000",
+          "function": "line",
+          "result": "FF00"
+        },
+        {
+          "args": "1 bits 00FF0000",
+          "function": "bitmap",
+          "result": "FF00"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

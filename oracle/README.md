@@ -558,6 +558,15 @@ In the order that builds an engine:
 | `tablecustom` | The font and the clip a table's custom items are drawn with, after each other kind of item, and whether they are erased first, as PocketRace draws its scores |
 | `resrecover` | MemPtrRecoverHandle of a resource's data locked, as Flytrap asks it of its song |
 | `savebeyond` | WinSaveBits of rectangles reaching beyond the screen, and FrmDrawForm of forms saving behind that do |
+| `dynheap3` | MemHeapFreeBytes of the dynamic heap after each of MemPtrNew of 1, 2, 3, 100 and 14,848 bytes, as ChessGenius asks, MemHandleNew of 10 and its lock, and two freed |
+| `dynheap4` | The dynamic heap's free runs as a program finds them first thing: each largest run taken by MemPtrNew in turn |
+| `traps35` | Traps 0xA304 and 0xA33C, WinSetColors and SysGetAppInfo in later Palm OS, as the 3.0 ROM answers them: what each writes and answers |
+| `wincolors` | What WinSetColors changes of drawing on 3.0: rectangles drawn and erased, a line and a one-bit bitmap, in grays, red and indexes, at two bits and one |
+| `winfirst` | WinGetFirstWindow and WinGetActiveWindow as forms, windows off the screen and windows made come and go |
+| `drawover` | What fields and push buttons leave of what is drawn under them, as Sums and Star Battle draw theirs |
+| `drawover2` | Push buttons with labels and a button drawn the first time over black, as Star Battle's Easy, Med and Hard |
+| `grfdraw` | What GrfSetState draws of Graffiti's state indicator, as Flip Five sets caps lock |
+| `hidebitmap` | A form's bitmap hidden once drawn, as Salvo hides its ships': the picture, its usable bit, the form drawn again |
 | `dmresetstates` | DmResetRecordStates of three records, one busy and one secret and dirty |
 | `launchticks` | TimGetTicks and TimGetSeconds first thing as a program is launched |
 | `launchticks2` | As launchticks, the program 30 KB longer |
@@ -897,6 +906,15 @@ in the documentation; all of it is what an engine has to do to agree.
 | `tablecustom` | A custom item drawn with the font the item before left, the first with the font as set; each other item leaves it bold, and TblDrawTable leaves it so; the clip the whole screen; a custom item's bounds not erased first |
 | `resrecover` | MemPtrRecoverHandle of a resource of the program's own, locked: the handle DmGetResource gave; of one of the ROM's, a fatal error, Not a Handle |
 | `savebeyond` | WinSaveBits of rectangles reaching beyond the screen: the window as asked, the lines on the screen compressed, none from above or left of it; FrmDrawForm's save clipped to the screen; its parts' costs |
+| `dynheap3` | 73,126 free first thing, the largest 69,670; each chunk 8 bytes more than its size made even; the 14,848 freed a run of its own, not one with the run beside it |
+| `dynheap4` | Free runs of 69,678, 3,728, 44 and 24 bytes with their headers, each 8 less as its largest; a chunk under 64K |
+| `traps35` | 0xA304 writes the colours kept, black and white first, and keeps those given; 0xA33C answers and writes the program's SysAppInfoType, nil for the action code's |
+| `wincolors` | Drawn, erased and lines in the gray nearest the colour by its red, green and blue, its index not looked at; a one-bit bitmap in the foreground and background at two bits, as it is at one |
+| `winfirst` | WinGetFirstWindow the latest window made not deleted, the display with none; WinGetActiveWindow nil until EvtGetEvent's enter |
+| `drawover` | A form drawn the first time erased whole; a field drawn again erases only its whole lines' rows; a push button turned on by FrmSetControlGroupSelection inverted |
+| `drawover2` | A label's cells painted and nothing else erased, first time; a push button on with a label black and its label inverted |
+| `grfdraw` | Caps lock's arrow, or the shift's; both set, or neither, nothing |
+| `hidebitmap` | Hidden, erased, its usable bit left set: drawn again with the form |
 | `dmresetstates` | Every record not busy, its other attributes kept; 0 answered |
 | `launchticks` | Tick 968 and 1998-01-01 2:02:21 on the release ROM; 976 and 15:11:07 on the debug ROM |
 | `launchticks2`, `launchticks3` | 971 and 969: a tick each 10,013 bytes of the program, the host installing it |

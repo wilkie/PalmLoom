@@ -1,0 +1,3 @@
+about = "What fields and push buttons leave of what is drawn under them"
+configurations = ["iii-30"]
+timeout = 300

@@ -93,6 +93,27 @@ pub(super) fn heaps() -> [Heap; 2] {
     [heap(0, HEAP, HEAP_HEADER, HEAP_SIZE), heap(1, STORAGE, 0, STORAGE_SIZE)]
 }
 
+/// A run of the dynamic heap as the reference's allocator has it, its
+/// bytes with its header: free; a chunk made since the program started,
+/// by its address and whether it is one not to move; or the system's.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum ReferenceRun {
+    Free(u32),
+    Made(u32, u32, bool),
+    System,
+}
+
+/// What a program has done to the dynamic heap since it started, by a
+/// trap: a chunk made not to move, by its address, and its size; one made
+/// to move, by its handle; one freed; or another change.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum HeapStep {
+    Fixed(u32, u32),
+    Movable(u32, u32),
+    Freed(u32),
+    Other,
+}
+
 /// The heap a program's own chunks are in, and the Data Manager's.
 pub(super) const DYNAMIC: usize = 0;
 pub(super) const STORAGE_HEAP: usize = 1;
@@ -280,13 +301,20 @@ impl Engine {
             self.cpu.registers.a[0] = 0;
             return Ok(());
         }
-        self.cpu.registers.a[0] = self.new_chunk(DYNAMIC, size, None).unwrap_or(0);
+        let at = self.new_chunk(DYNAMIC, size, None).unwrap_or(0);
+        if at != 0 {
+            self.heap_steps.push(HeapStep::Fixed(at, size));
+        }
+        self.cpu.registers.a[0] = at;
         Ok(())
     }
 
     /// `Err MemChunkFree(MemPtr chunkDataP)`, which `MemPtrFree` is.
     pub(super) fn mem_chunk_free(&mut self) -> Answer {
-        self.free(self.arg32(0)?, "MemChunkFree")
+        let at = self.arg32(0)?;
+        self.free(at, "MemChunkFree")?;
+        self.heap_steps.push(HeapStep::Freed(at));
+        Ok(())
     }
 
     /// `UInt32 MemPtrSize(MemPtr p)`: as it was asked for, not as it was
@@ -331,6 +359,7 @@ impl Engine {
     /// `Err MemPtrResize(MemPtr p, UInt32 newSize)`.
     pub(super) fn mem_ptr_resize(&mut self) -> Answer {
         self.cpu.registers.d[0] = self.resize(self.arg32(0)?, self.arg32(4)?, "MemPtrResize")?;
+        self.heap_steps.push(HeapStep::Other);
         Ok(())
     }
 
@@ -393,7 +422,11 @@ impl Engine {
             self.cpu.registers.a[0] = 0;
             return Ok(());
         }
-        self.cpu.registers.a[0] = self.new_handle(DYNAMIC, size)?.unwrap_or(0);
+        let handle = self.new_handle(DYNAMIC, size)?.unwrap_or(0);
+        if handle != 0 {
+            self.heap_steps.push(HeapStep::Movable(handle, size));
+        }
+        self.cpu.registers.a[0] = handle;
         Ok(())
     }
 
@@ -453,7 +486,9 @@ impl Engine {
     pub(super) fn mem_handle_free(&mut self) -> Answer {
         self.forget_loose(self.arg32(0)?);
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleFree")?;
-        self.free(at, "MemHandleFree")
+        self.free(at, "MemHandleFree")?;
+        self.heap_steps.push(HeapStep::Freed(self.arg32(0)?));
+        Ok(())
     }
 
     /// `UInt32 MemHandleSize(MemHandle h)`: a chunk's size as asked for;
@@ -543,6 +578,7 @@ impl Engine {
     pub(super) fn mem_handle_resize(&mut self) -> Answer {
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleResize")?;
         self.cpu.registers.d[0] = self.resize(at, self.arg32(4)?, "MemHandleResize")?;
+        self.heap_steps.push(HeapStep::Other);
         Ok(())
     }
 
@@ -665,32 +701,99 @@ impl Engine {
         (chunks.len(), chunks.values().map(|chunk| chunk.size).sum())
     }
 
-    /// `MemHeapFreeBytes` of the dynamic heap, asked first thing, as
-    /// Pocket Life asks: nothing made since the program's start, its
-    /// stack of 4096 bytes. Its globals' chunk, eight bytes more than
-    /// they, is taken from the free bytes, 73,474 without; and from the
-    /// largest run, 69,670, where it does not fit a run before it, of
-    /// 2,308 bytes or more and less than 4,308: one of 308 bytes, 1,308
-    /// or 2,308 does, one of 4,308 or 8,308 does not [measured:
-    /// case:dynheap, case:dynheap2, and scouts of 1,300 and 2,300 bytes
-    /// and 4,300]. Asked later, or globals between, not measured.
+    /// `MemHeapFreeBytes` of the dynamic heap: its free bytes and largest
+    /// run as the reference's allocator has them, the program's own chunks
+    /// since it started taken from and given back to the runs it finds
+    /// (`ReferenceRun`, `reference_runs`).
     fn dynamic_free_bytes(&mut self) -> Answer {
-        let Some((globals, made)) = self.started else {
-            return fault("MemHeapFreeBytes of heap 0 without a program started: not measured");
-        };
-        if made != self.dynamic_made() || self.stack_size != 4096 {
-            return fault("MemHeapFreeBytes of heap 0 but first thing: not measured");
-        }
-        let chunk = globals + 8;
-        let largest = match chunk {
-            ..=2_308 => 69_670,
-            4_308.. => 69_670u32.saturating_sub(chunk),
-            _ => return fault("MemHeapFreeBytes of heap 0, globals of that size: not measured"),
-        };
-        self.out32(self.arg32(2)?, 73_474u32.saturating_sub(chunk))?;
+        let runs = self.reference_runs()?;
+        let free: u32 = runs.iter().map(|run| if let ReferenceRun::Free(bytes) = run { *bytes } else { 0 }).sum();
+        let largest = runs
+            .iter()
+            .filter_map(|run| if let ReferenceRun::Free(bytes) = run { Some(bytes.saturating_sub(8)) } else { None })
+            .max()
+            .unwrap_or(0);
+        self.out32(self.arg32(2)?, free)?;
         self.out32(self.arg32(6)?, largest)?;
         self.cpu.registers.d[0] = 0;
         Ok(())
+    }
+
+    /// The dynamic heap's runs as the reference's allocator has them now,
+    /// from its bottom to its top.
+    ///
+    /// A program finds, its stack of 4096 bytes made, four free runs apart,
+    /// of 69,678, 3,728, 44 and 24 bytes from the bottom up, each its
+    /// chunk's header of 8 with it: `MemHeapFreeBytes` counts those bytes
+    /// free, and the largest run 8 less (each run taken whole by
+    /// `MemPtrNew` in turn, 73,166 free first thing with globals of 300
+    /// [measured: case:dynheap4]). A chunk is 8 bytes and its size made
+    /// even. One not to move, its globals' first and then `MemPtrNew`'s, is
+    /// taken from the top end of the first run from the top it fits, and
+    /// one to move, `MemHandleNew`'s, from the bottom end of the first from
+    /// the bottom; what is left of the run stays one where it is 14 bytes
+    /// or more, and is the chunk's where it is 8 or less. Freed, a chunk
+    /// not to move is a run of its own, not one with a run beside it
+    /// [measured: case:dynheap3, `MemPtrNew` of 1, 2, 3, 100 and 14,848 and
+    /// `MemHandleNew` of 10, and two freed]. A run left of 10 or 12 bytes, a
+    /// chunk resized, a handle freed, another stack, and the system's own
+    /// chunks made since: not measured.
+    fn reference_runs(&self) -> Result<Vec<ReferenceRun>, Stop> {
+        use ReferenceRun::{Free, Made, System};
+        let Some((globals, made)) = self.started else {
+            return fault("MemHeapFreeBytes of heap 0 without a program started: not measured");
+        };
+        if self.stack_size != 4096 {
+            return fault("MemHeapFreeBytes of heap 0, a stack not of 4096 bytes: not measured");
+        }
+        let mut live: Vec<(u32, u32)> = Vec::new();
+        for step in &self.heap_steps {
+            match *step {
+                HeapStep::Fixed(at, size) | HeapStep::Movable(at, size) => live.push((at, size)),
+                HeapStep::Freed(at) => live.retain(|&(chunk, _)| chunk != at),
+                HeapStep::Other => return fault("MemHeapFreeBytes of heap 0 after a chunk resized or a handle freed: not measured"),
+            }
+        }
+        let (count, bytes) = self.dynamic_made();
+        if (count, bytes) != (made.0 + live.len(), made.1 + live.iter().map(|&(_, size)| size).sum::<u32>()) {
+            return fault("MemHeapFreeBytes of heap 0 after the system made chunks of its own: not measured");
+        }
+        let chunk = |size: u32| 8 + size + size % 2;
+        let mut runs = vec![Free(69_678), System, Free(3_728), System, Free(44), System, Free(24)];
+        let place = |runs: &mut Vec<ReferenceRun>, at: u32, size: u32, fixed: bool| -> Result<(), Stop> {
+            let needed = chunk(size);
+            let order: Vec<usize> = if fixed { (0..runs.len()).rev().collect() } else { (0..runs.len()).collect() };
+            let Some(index) = order.into_iter().find(|&index| matches!(runs[index], Free(bytes) if bytes >= needed)) else {
+                return fault("MemHeapFreeBytes of heap 0, a chunk no run holds: not measured");
+            };
+            let Free(bytes) = runs[index] else { unreachable!() };
+            let left = bytes - needed;
+            match left {
+                ..=8 => runs[index] = Made(at, bytes, fixed),
+                14.. if fixed => runs.splice(index..=index, [Free(left), Made(at, needed, true)]).for_each(drop),
+                14.. => runs.splice(index..=index, [Made(at, needed, false), Free(left)]).for_each(drop),
+                _ => return fault(format!("MemHeapFreeBytes of heap 0, a run left of {left} bytes: not measured")),
+            }
+            Ok(())
+        };
+        place(&mut runs, 0, globals, true)?;
+        for step in &self.heap_steps {
+            match *step {
+                HeapStep::Fixed(at, size) => place(&mut runs, at, size, true)?,
+                HeapStep::Movable(at, size) => place(&mut runs, at, size, false)?,
+                HeapStep::Freed(at) => {
+                    let Some(index) = runs.iter().position(|run| matches!(run, Made(chunk, _, _) if *chunk == at)) else {
+                        continue;
+                    };
+                    match runs[index] {
+                        Made(_, bytes, true) => runs[index] = Free(bytes),
+                        _ => return fault("MemHeapFreeBytes of heap 0 after a handle freed: not measured"),
+                    }
+                }
+                HeapStep::Other => {}
+            }
+        }
+        Ok(runs)
     }
 
     /// `Err MemHeapCompact(UInt16 heapID)`: nought, each heap [measured:

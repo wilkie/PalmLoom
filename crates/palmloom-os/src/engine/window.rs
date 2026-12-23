@@ -30,6 +30,9 @@ const MODAL: u16 = 0x2000;
 const FOCUSABLE: u16 = 0x1000;
 /// `windowFlags`' enabled bit [measured: case:winenable].
 const ENABLED: u16 = 0x0800;
+/// The colours `WinSetColors` keeps first: black on white [measured:
+/// case:traps35].
+pub(super) const DEFAULT_COLORS: [u32; 2] = [0x0000_0000, 0x00FF_FFFF];
 /// The pattern a program first finds: gray [measured: case:draw#window].
 pub(super) const GRAY: [u8; 8] = [0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55, 0xAA, 0x55];
 
@@ -533,10 +536,13 @@ impl Engine {
         // Black at two bits is every bit set: gray lines, frames and
         // patterns are black and white dots still [measured: case:gray#shapes].
         let black = window.black();
+        if self.colors != DEFAULT_COLORS && matches!(mode, Mode::Fill | Mode::Gray { .. } | Mode::GrayLine { .. }) {
+            return fault("a pattern or gray drawn in colours WinSetColors set: not measured");
+        }
         let value = match mode {
-            Mode::Draw => Some(black),
+            Mode::Draw => Some(self.shade(0, window.depth)),
             Mode::Value(value) => Some(value & black),
-            Mode::Erase => Some(0),
+            Mode::Erase => Some(self.shade(1, window.depth)),
             Mode::Invert => Some(was ^ black),
             Mode::Fill => Some(if pattern { black } else { 0 }),
             Mode::Gray { from } => ((x - from.0 + y - from.1) % 2 == 0).then_some(black),
@@ -1000,6 +1006,49 @@ impl Engine {
     }
 
     /// `WinHandle WinSetDrawWindow(WinHandle winHandle)`: the one before.
+    /// `void WinSetColors(const RGBColorType *newForeColorP, RGBColorType
+    /// *oldForeColorP, const RGBColorType *newBackColorP, RGBColorType
+    /// *oldBackColorP)`, a trap of Palm OS 3.5 that the 3.0 ROM's table
+    /// already answers, as Chess Genius and Backgammon call it: each old
+    /// colour given, the one kept, black and white first; each new one
+    /// given, kept [measured: case:traps35]; what is then drawn in them,
+    /// `shade`.
+    pub(super) fn win_set_colors(&mut self) -> Answer {
+        for (index, at) in [0, 8].into_iter().enumerate() {
+            let (new, old) = (self.arg32(at)?, self.arg32(at + 4)?);
+            if old != 0 {
+                self.write32(old, self.colors[index])?;
+            }
+            if new != 0 {
+                self.colors[index] = self.read32(new)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// A pixel's value for the foreground (0) or the background (1)
+    /// `WinSetColors` keeps, at a depth: the display's gray nearest it by
+    /// its red, green and blue, white, light gray, dark gray and black at
+    /// two bits and white and black at one, its index not looked at
+    /// [measured: case:wincolors, grays, red and indexes]. Colours as far
+    /// from two grays: not measured, the lighter here.
+    fn shade(&self, which: usize, depth: i32) -> u8 {
+        let [_, red, green, blue] = self.colors[which].to_be_bytes();
+        let levels: &[i32] = if depth == 2 { &[0xFF, 0xAA, 0x55, 0] } else { &[0xFF, 0] };
+        let distance = |level: i32| [red, green, blue].iter().map(|&c| (i32::from(c) - level).pow(2)).sum::<i32>();
+        let nearest = (0..levels.len()).min_by_key(|&code| distance(levels[code])).unwrap_or(0);
+        u8::try_from(nearest).unwrap_or(0)
+    }
+
+    /// `WinHandle WinGetFirstWindow(void)`: the latest window made that is
+    /// not deleted, a form's, one off the screen, one made, or one a form
+    /// saves what is behind it in; the display with none [measured:
+    /// case:launch, case:winfirst].
+    pub(super) fn win_get_first_window(&mut self) -> Answer {
+        self.cpu.registers.a[0] = self.windows.last().map_or(self.display, |window| window.handle);
+        Ok(())
+    }
+
     pub(super) fn win_set_draw_window(&mut self) -> Answer {
         let window = self.window(self.arg32(0)?)?;
         self.cpu.registers.a[0] = self.draw;
@@ -1589,9 +1638,13 @@ impl Engine {
                 let value = bytes
                     .get((bit / 8) as usize)
                     .map_or(0, |byte| byte >> (8 - depth - bit % 8) & ((1 << depth) - 1));
-                let mode = match (depth, value) {
-                    (1, 1) => Mode::Draw,
-                    (1, _) => Mode::Erase,
+                // A bitmap of one bit at one bit is as it is, whatever the
+                // colours; at two its pixels are the foreground and the
+                // background [measured: case:wincolors].
+                let mode = match (depth, value, window.depth) {
+                    (1, _, 1) => Mode::Value(value),
+                    (1, 1, _) => Mode::Draw,
+                    (1, _, _) => Mode::Erase,
                     _ => Mode::Value(value),
                 };
                 self.plot_in(&window, window.clip, x + column, y + row as i32, mode)?;
