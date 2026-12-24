@@ -639,13 +639,6 @@ kind = "gap"
 reason = "DietLog's registration field has the insertion point, which blinks: on in the reference's picture ten seconds in, which PalmLoom, not drawing it, cannot show. Its screen without it is the reference's, every pixel."
 
 [[gap]]
-case = "corpus/sort"
-configuration = "iii-30-install"
-kind = "gap"
-agree = "1/2"
-reason = "Sort sorts the Memo Pad's memos and switches to the Memo Pad with SysUIAppSwitch, which on the reference launches it; PalmLoom ends the program's case there, launching nothing."
-
-[[gap]]
 case = "handletable"
 where = { function = "MemHeapFreeBytes", args = "after record 0" }
 kind = "gap"
@@ -767,10 +760,3 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
 reason = "Sigma seeds SysRandom with TimGetTicks as its form is drawn: the reference's tick is 995, PalmLoom's 994, the launch's cost a tick short here, and its dice are another throw. Seeded one more, PalmLoom's screen is the reference's, every pixel."
-
-[[gap]]
-case = "corpus/alarmbee"
-configuration = "iii-30-install"
-kind = "gap"
-agree = "1/2"
-reason = "Alarm Bee, launched normally, plays a sound and switches to the Preferences program with SysUIAppSwitch, which shows its General panel. PalmLoom runs one program to its end: what the system launches after it is not modelled, and the case ends there."

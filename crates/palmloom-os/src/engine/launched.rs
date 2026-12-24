@@ -108,9 +108,10 @@ impl Engine {
         self.get_resource(false)
     }
 
-    /// `MemHandle DmGetResource(DmResType type, DmResID resID)`: the
-    /// program's, or else the system's, as the Date Book's month view gets
-    /// a string of the system's [measured: case:dateviews#month].
+    /// `MemHandle DmGetResource(DmResType type, DmResID resID)`: of a
+    /// database of resources in RAM opened last, then the program's, or
+    /// else the system's, as the Date Book's month view gets a string of
+    /// the system's [measured: case:dateviews#month].
     pub(super) fn dm_get_resource(&mut self) -> Answer {
         self.get_resource(true)
     }
@@ -158,18 +159,26 @@ impl Engine {
         // preferences [measured: case:prefmodem]; one with none such gives
         // nil, as the Launcher names a program without a name resource by
         // its database's [measured: case:launcherdeleteother].
-        if !system_too
-            && let Some(&last) = self.dm.order.last()
+        // `DmGetResource` looks there first too, and goes on to the
+        // program's and the system's where it has none such, as the
+        // Preferences program finds the digitizer's calibration in the
+        // unsaved preferences and so opens its last panel, not the
+        // Digitizer's [measured: case:corpus/alarmbee#first].
+        if let Some(&last) = self.dm.order.last()
             && let Some(resources) = self.open_resources(last)
         {
             let wanted = u32::from_be_bytes(kind);
-            return match resources.iter().find(|&&(of, at, _)| of == wanted && at == id) {
+            match resources.iter().find(|&&(of, at, _)| of == wanted && at == id) {
                 Some(&(.., handle)) => {
+                    if system_too {
+                        self.set_last_error(0);
+                    }
                     self.cpu.registers.a[0] = handle;
-                    Ok(())
+                    return Ok(());
                 }
-                None => self.nil(),
-            };
+                None if !system_too => return self.nil(),
+                None => {}
+            }
         }
         let opened = self.dm.order.last().and_then(|reference| self.rom_opened(*reference));
         let found = match opened.and_then(|database| self.rom_resource(database, kind, id)) {

@@ -910,12 +910,20 @@ impl Engine {
     /// `Err SysUIAppSwitch(UInt16 cardNo, LocalID dbID, UInt16 cmd, MemPtr
     /// cmdPBP)`: the program running asked to stop, and no error
     /// [measured: case:hotsyncmodem, HotSync's Modem Setup switching to the
-    /// Modem panel, HotSync stopped]. The program switched to is not run:
-    /// where the system goes next is not measured, the probe stays.
+    /// Modem panel, HotSync stopped]. A program of the ROM's, its command
+    /// given and no block, is run when the one running returns
+    /// (`switch_program`), as Sort's Memo Pad, and Alarm Bee's Preferences,
+    /// which goes on to its General panel with command 13 [measured:
+    /// case:corpus/sort#first, case:corpus/alarmbee#first]; another, or a
+    /// block, is not measured, and the run ends where the program returns.
     pub(super) fn sys_ui_app_switch(&mut self) -> Answer {
         let card = self.arg16(0)?;
         if card != 0 {
             return fault(format!("SysUIAppSwitch on card {card}: there is one card"));
+        }
+        let (id, command, block) = (self.arg32(2)?, self.arg16(6)?, self.arg32(8)?);
+        if block == 0 && self.rom_database(id).is_some() {
+            self.switching = Some((id, command));
         }
         self.enqueue_app_stop()?;
         self.cpu.registers.d[0] = 0;

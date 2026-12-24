@@ -1482,8 +1482,18 @@ control erased by its frame, and relabelled with only its bounds erased
 `LstSetListChoices` erasing it; and a line clipped to its window before
 it is drawn, as the ROM's Cohen-Sutherland does, dividing toward nought
 (Memo Search). ExerLog's and Memo Search's blinking insertion points,
-Sigma's dice a tick early, and Alarm Bee's switch to Preferences are
-gaps.
+and Sigma's dice a tick early, are gaps.
+
+A program `SysUIAppSwitch` names, one of the ROM's, now runs when the one
+that asked returns, launched with the command given, the events left
+behind dropped: Sort goes on to the Memo Pad, and Alarm Bee to
+Preferences, which goes on to its General panel. On the way,
+`DmGetResource` looks first in a database of resources in RAM opened
+last, as `DmGet1Resource` does, then in the program's and the system's:
+so Preferences finds the digitizer's calibration, `psys` 3, in the
+unsaved preferences, and opens its last panel, not the Digitizer's. A
+switch with a parameter block, or to a program not the ROM's, is not
+measured.
 
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow

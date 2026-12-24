@@ -165,6 +165,9 @@ pub struct Engine {
     launch: (u16, u32, u16),
     /// The ROM's database `SysAppLaunch` is running, where it is one.
     running: Option<u32>,
+    /// The ROM's program `SysUIAppSwitch` asked for, run when the one
+    /// running returns.
+    switching: Option<(u32, u16)>,
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
     /// The libraries loaded, by reference number.
@@ -290,7 +293,7 @@ impl Engine {
             got: std::collections::BTreeMap::new(),
             resource_locks: std::collections::BTreeMap::new(),
             saved: std::collections::BTreeMap::new(),
-            running: None,
+            running: None, switching: None,
             display: 0,
             screen: 0,
             font: 0,
@@ -440,7 +443,14 @@ impl Engine {
                         return stop;
                     }
                 }
-                Exit::ALine(_) if self.cpu.registers.pc == RETURNED => return Stop::Returned,
+                Exit::ALine(_) if self.cpu.registers.pc == RETURNED => {
+                    let Some(next) = self.switching.take() else {
+                        return Stop::Returned;
+                    };
+                    if let Err(stop) = self.switch_program(next) {
+                        return stop;
+                    }
+                }
                 Exit::ALine(_) if self.cpu.registers.pc == CALLED_BACK => {
                     if let Err(stop) = self.returned_to_engine() {
                         return stop;
@@ -1785,6 +1795,21 @@ impl Engine {
         self.write(entry, &code)?;
         self.own_entry = entry;
         Ok((program, entry))
+    }
+
+    /// The program `SysUIAppSwitch` named, run as the one before it has
+    /// returned: launched normally, as the system launches a program,
+    /// on the stack the one before had, returning where it did.
+    /// The events the one before left are not the new one's: its
+    /// `appStopEvent`, never read, does not stop it.
+    fn switch_program(&mut self, (id, command): (u32, u16)) -> Answer {
+        self.events.queue.clear();
+        let (_, entry) = self.enter_program(id, (command, 0, LAUNCH_FLAGS))?;
+        let top = self.stack_top;
+        self.cpu.registers.set_sp(top - 8);
+        self.write32(top - 8, RETURNED)?;
+        self.cpu.registers.pc = entry;
+        Ok(())
     }
 
     /// The probe's own program made the one running, as another runs, its
