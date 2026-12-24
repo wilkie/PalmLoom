@@ -1520,6 +1520,20 @@ impl Engine {
         self.events.changes.is_empty() && !self.events.queue.is_empty()
     }
 
+    /// What `EvtGetPen` costs: it waits for an event, a tick at most
+    /// [read out: +$17510]. One queued or the pen down, 2,900 clocks
+    /// (2,957 a call of trapcost4's loop, the low battery's key queued);
+    /// else to the tick's end and the 7,000 clocks after it that
+    /// `EvtGetEvent`'s waits take (trapcost4's first 5,118 and
+    /// fieldselect's loop, a tick each call: traced).
+    pub(super) fn pen_cost(&self) -> f64 {
+        if self.pen_down_now() || !self.events.queue.is_empty() || !self.events.keys.is_empty() {
+            return 2_900.0;
+        }
+        let into = u32::try_from(self.cpu.cycles - self.cycles_counted).unwrap_or(u32::MAX);
+        f64::from(164_700 - into.min(164_699) + 7_000)
+    }
+
     /// Whether no tap has put the pen down yet.
     pub(super) fn pen_never_down(&self) -> bool {
         self.events.presses.is_empty()
@@ -1530,10 +1544,10 @@ impl Engine {
         self.events.changes.is_empty()
     }
 
-    /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`. It takes a
-    /// quarter of a tick (`cost`), so that a program following the pen
-    /// itself, as Memo Pad's list does a row tapped, sees it lifted in
-    /// time [measured: case:memodelete#launch, case:trapcost4].
+    /// `void EvtGetPen(Int16 *x, Int16 *y, Boolean *down)`. With the pen
+    /// up and nothing queued it waits to the tick's end (`cost`), so that
+    /// a program following the pen itself, as Memo Pad's list does a row
+    /// tapped, sees it lifted in time [measured: case:memodelete#launch].
     pub(super) fn evt_get_pen(&mut self) -> Answer {
         self.read_pen_requests();
         self.taps_due();

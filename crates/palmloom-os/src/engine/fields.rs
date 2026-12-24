@@ -1466,6 +1466,22 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether a point is right of the text of the insertion point's
+    /// line, on that line: where the pen held is followed out of the
+    /// insertion point's box (memoundo3's tap after its text and
+    /// fieldselect's drag off its right, traced; its tap within the text,
+    /// not). Elsewhere, taken as within it.
+    fn past_insertion_line(&mut self, field: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
+        let shape = self.shape(field)?;
+        let at = usize::from(self.insertion(field)).min(shape.text.len());
+        let line = shape.line_of(at);
+        let [left, top, _, _] = shape.bounds;
+        let row = line as i32 - self.top_line(field) as i32;
+        let y0 = top + row * shape.line;
+        let wide = font::line_width(usize::from(shape.font), shape.line_text(line));
+        Ok((y0..y0 + shape.line).contains(&y) && x >= left + wide)
+    }
+
     /// The offset of the text the pen at a point of the window is at: the
     /// nearer edge of the character under it, in the line of its row; a
     /// row past the text's last line, the text's end [measured:
@@ -1501,7 +1517,7 @@ impl Engine {
     /// taken away, the insertion point put where it went down and turned
     /// on, its blink counted from then (fieldselect's, on a tap after a
     /// selection, on at the pen's going down and off 50 ticks after, the
-    /// pen lifted between: traced; [read out: +$448B0]).
+    /// pen lifted between: traced).
     pub(super) fn field_pressed(&mut self, field: u32, point: (i32, i32)) -> Answer {
         let (first, last) = self.selection(field)?;
         if first != last {
@@ -1528,6 +1544,15 @@ impl Engine {
         let pressed = self.fields.pressed.take() == Some((field, down));
         if anchor == end && pressed && first == last {
             self.set_selection(field, (anchor as u16, anchor as u16))?;
+            // Held outside the insertion point's box, the insertion
+            // point put there again at each of the pen's samples, so its
+            // blink begins as it lifts (memoundo3's tap after the text
+            // and fieldselect's drag off its right: off and on each 0.6
+            // tick until then, traced) [read out: +$38128 to +$3818E].
+            if self.past_insertion_line(field, up)? {
+                self.insertion_enable(false)?;
+                self.insertion_enable(true)?;
+            }
             return self.tap_shift(field, anchor);
         }
         if anchor == end {

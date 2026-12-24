@@ -978,7 +978,11 @@ impl Engine {
         let active = self.forms.active;
         if active != 0 {
             // From the one window to the other, with no window between
-            // [measured: case:forms#popup].
+            // [measured: case:forms#popup]. Its insertion point taken
+            // away first, as `FrmEraseForm` takes the active form's
+            // [read out: +$3D352; measured: case:expensewho#attended, no
+            // dot of the Attendees' underline left by it].
+            self.insertion_enable(false)?;
             self.forms.active = 0;
             self.erase_form(active)?;
             self.delete_form(active)?;

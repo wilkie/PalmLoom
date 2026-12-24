@@ -144,9 +144,7 @@ impl Engine {
             0xA22F => 232_200.0,
             0xA075 => 153_300.0,
             0xA04A => 35_300.0,
-            // EvtGetPen reads the digitizer: 44,411 with the pen up, and as
-            // much taken with it down, not measured.
-            0xA11E => 44_411.0,
+            0xA11E => self.pen_cost(),
             // EvtAddEventToQueue with EvtGetEvent taking the event back
             // 6,423: halved, how it is split not measured, and the
             // EvtGetEvent of other events charged nothing.
