@@ -6,6 +6,16 @@ use super::super::{Answer, Engine, fault};
 use super::{BUTTON, CONTROL, CONTROL_STYLE, FIELD, PUSH_BUTTON, REPEATING_BUTTON};
 
 /// The System's keyboard form.
+/// The clocks the keyboard takes to open, made and drawn.
+const OPENING_CLOCKS: u64 = 3_640_000;
+/// The clocks from Done's lifting to the keyboard's erasing, and from
+/// there to the field's insertion point on again.
+const CLOSING_CLOCKS: u64 = 807_000;
+const CLOSING_LINE_CLOCKS: u64 = 174_600;
+const CLOSED_CLOCKS: u64 = 833_000;
+const CLOSED_LINE_CLOCKS: u64 = 89_000;
+/// The clocks its keys' labels take to be drawn again.
+const LABELS_CLOCKS: u64 = 1_120_000;
 const FORM: u16 = 10300;
 
 /// The System's keyboards' layouts: five headers of 20 bytes, the
@@ -77,7 +87,8 @@ impl Engine {
             return fault("no tkbd of the keyboard's layouts");
         };
         let (draw, window) = (self.draw, self.events.active);
-        self.set_insertion_enabled(false);
+        self.insertion_enable(false)?;
+        let opened = self.cpu.cycles;
         self.init_form(FORM)?;
         let form = self.cpu.registers.a[0];
         let Some((focus, field, done, buttons, (up, down))) = self.keyboard_objects(form)? else {
@@ -100,8 +111,12 @@ impl Engine {
         let mut state = if shifted { Modifier::Shift } else { Modifier::None };
         self.draw_board(&layouts, board, state)?;
         self.invert_modifier(&layouts, board, state)?;
+        // Made and drawn in 22.1 ticks, from the field's insertion point
+        // taken away to the keyboard's turned on (keyboardshiftcap's,
+        // traced: 15.884 to 16.105 seconds).
+        self.cpu.cycles = self.cpu.cycles.max(opened + OPENING_CLOCKS);
         self.focus_field(Some(field), None)?;
-        self.set_insertion_enabled(true);
+        self.insertion_enable(true)?;
         // Its own loop, until Done.
         loop {
             self.pictures_later()?;
@@ -177,6 +192,27 @@ impl Engine {
             board = next;
             state = Modifier::None;
         }
+        // Done: the keyboard erased some ticks after the pen lifts, more
+        // for each line of its text, and the field's insertion point on
+        // again some after that, more for each line it shows: 24 and 13
+        // with 18 lines in Memo Pad, 11 shown (keyboardpage's turns), 6
+        // and 9 with one in a dialog's field (dialogkeyboard's): traced.
+        let (_, _, total) = self.field_lines(field)?;
+        self.cpu.cycles += CLOSING_CLOCKS + CLOSING_LINE_CLOCKS * total.saturating_sub(1) as u64;
+        self.keyboard_closed((form, field), (active, original), (draw, window), shifted)
+    }
+
+    /// The keyboard put away: its text handed back to the field it was
+    /// opened for, it erased and deleted, the form before active again,
+    /// and that field drawn again with its insertion point where the
+    /// keyboard's was.
+    fn keyboard_closed(
+        &mut self,
+        (form, field): (u32, u32),
+        (active, original): (u32, u32),
+        (draw, window): (u32, u32),
+        shifted: bool,
+    ) -> Answer {
         let (at, dirty) = (self.insertion(field), self.field_dirty(field)?);
         self.hand_field_text(field, original)?;
         self.erase_form(form)?;
@@ -191,11 +227,14 @@ impl Engine {
         // case:keyboardscroll#done, its trace: `FldSendChangeNotification`
         // after `FldDrawField`, Memo Pad's scroll bar set by it].
         self.queue_field_changed(original)?;
+        let (top, visible, total) = self.field_lines(original)?;
+        let shown = total.saturating_sub(top).min(visible);
+        self.cpu.cycles += CLOSED_CLOCKS + CLOSED_LINE_CLOCKS * shown as u64;
         self.focus_field(Some(original), None)?;
         // Graffiti's shift as it was, its arrow not drawn again [measured:
         // case:dialogkeyboard#back, no arrow; #written, i a capital].
         self.graffiti[2] = shifted;
-        self.set_insertion_enabled(true);
+        self.insertion_enable(true)?;
         self.events_taken_by_dialog();
         Ok(())
     }
@@ -264,8 +303,11 @@ impl Engine {
 
     /// Every key's label drawn again as the shift or cap says, each key's
     /// inside erased first, the lines left; the shift or cap key, on,
-    /// inverted after.
+    /// inverted after. Of the letters, in 6.8 ticks (keyboardshiftcap's
+    /// insertion point turned that long after a shift's tap is lifted, and
+    /// after a letter's under the shift: traced).
     fn draw_labels(&mut self, layouts: &[u8], board: usize, state: Modifier) -> Answer {
+        self.cpu.cycles += LABELS_CLOCKS;
         for key in board_keys(layouts, board) {
             self.rectangle_in_draw(key.inside, 0, Mode::Erase)?;
             self.draw_key_label(layouts, &key, state)?;

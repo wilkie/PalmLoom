@@ -1495,6 +1495,41 @@ unsaved preferences, and opens its last panel, not the Digitizer's. A
 switch with a parameter block, or to a program not the ROM's, is not
 measured.
 
+The insertion point now blinks, as the ROM's `InsPt` routines have it,
+read out: two columns wide and its line high, drawn over the bits it
+saves, turned every 50 ticks by `EvtGetEvent` and `InsPtCheckBlink`,
+and its blink begun again each time it is turned on. A field with the
+focus puts it before the character it is at, a column left, in its
+window. A field drawn, a menu, a popup list, an alert, a dialog and the
+keyboard take it away while they show and put it back after; a form
+erased, or made active with nothing focused, takes it away; a selection,
+or its line scrolled out of sight, keeps it off. The system's own
+dialogs wait in `EvtGetEvent` too, so it blinks under the keyboard,
+whose opening (22 ticks), relabelling (7) and closing (some ticks, more
+for each line of the field's) are charged as traced. The pen going down
+in a field puts it there at once, so its blink is counted from the pen's
+going down, not its lifting. A program's waits and the probes' pictures
+see it as the reference's do: a picture's tick before or after a turn
+decides whether it shows, and so DietLog's, ExerLog's and Memo Search's
+first screens are the reference's now.
+
+That made the host's timing matter to the tick. The host schedules
+what a probe asks for from when its record is written, so PalmLoom now
+reads each request as it is written, not at the next call that looks.
+The reference sees a tap or a stroke ten ticks after it is asked for;
+keys typed, at the next `EvtGetEvent` or `InsPtCheckBlink` after, so
+they do not end a wait. `DmFindDatabase` is charged as `trapcost21`
+times it: 303,000 clocks and 10,600 for each database the program has
+made when it finds none, and 144,900 and 10,700 for each made before
+when it finds one of them; `PrefGetPreferences` 306,300,
+`PrefGetAppPreferences` finding none 339,300 and `CategoryInitialize`
+148,200. `DmDeleteDatabase`'s fitted part falls by `DmFindDatabase`'s
+own. Twenty-five pictures in twenty-one probes still catch the blink in
+the other phase, PalmLoom's showing it a turn early or late, and are
+gaps: what makes the reference's turn come other ticks before them (a
+Graffiti stroke's recognition, the Phone Lookup's Address Book) is not
+found yet.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

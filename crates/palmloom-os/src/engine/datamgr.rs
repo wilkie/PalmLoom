@@ -199,6 +199,17 @@ impl Engine {
 
     /// The databases the program has made and not deleted, for what making
     /// and deleting one costs (`cost.rs`).
+    /// How many databases the program made before the one of this name,
+    /// where it made that one.
+    pub(super) fn made_before(&self, name: &[u8]) -> Option<f64> {
+        let at = self.dm.databases.iter().position(|database| database.name == name)?;
+        if !self.dm.databases[at].program_made {
+            return None;
+        }
+        let before = self.dm.databases[..at].iter().filter(|database| database.program_made).count();
+        Some(f64::from(u32::try_from(before).unwrap_or(u32::MAX)))
+    }
+
     pub(super) fn made_databases(&self) -> f64 {
         let made = self.dm.databases.iter().filter(|database| database.program_made).count();
         f64::from(u32::try_from(made).unwrap_or(u32::MAX))
@@ -276,6 +287,17 @@ impl Engine {
         if found.is_none() {
             self.dm.last_error = ERR_CANT_FIND;
         }
+        // Its cost: of a database the program made, 144,900 clocks and
+        // 10,700 for each it made before; of a name none has, 303,000 and
+        // 10,600 for each it has made (none, ten and twenty made,
+        // case:trapcost21, as DietLog finds its own at launch). Of another
+        // found, not measured, and nothing charged.
+        let clocks = match (found, self.made_before(&name)) {
+            (None, _) => 303_000.0 + 10_600.0 * self.made_databases(),
+            (Some(_), Some(before)) => 144_900.0 + 10_700.0 * before,
+            (Some(_), None) => 0.0,
+        };
+        self.cpu.cycles += clocks as u64;
         self.cpu.registers.d[0] = found.unwrap_or(0);
         Ok(())
     }
@@ -1342,8 +1364,10 @@ impl Engine {
     /// fifteen [measured: case:expense#after, Expense's new database, its
     /// app info's bytes; its trace: `StrLen`, `DmStrCopy`, `DmWrite` and
     /// `DmSet` for each]. A category with no name in it is left as it
-    /// was: Expense has cleared them all before.
+    /// was: Expense has cleared them all before. Its cost, of three
+    /// categories, 148,200 clocks (case:trapcost21); of more, not measured.
     pub(super) fn category_initialize(&mut self) -> Answer {
+        self.cpu.cycles += 148_200;
         let (at, id) = (self.arg32(0)?, self.arg16(4)?);
         let Some(strings) = self.any_resource(*b"tAIS", id) else {
             return fault(format!("tAIS {id}: none"));

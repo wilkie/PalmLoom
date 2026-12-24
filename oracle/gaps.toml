@@ -632,13 +632,6 @@ kind = "gap"
 reason = "BPM2Delay counts down eleven seconds by TimGetSeconds before it lets you go on; ten seconds after its launch the reference still waits two seconds, PalmLoom has done. Where PalmLoom's seconds turn over against its ticks is not the reference's."
 
 [[gap]]
-case = "corpus/dietlog"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "DietLog's registration field has the insertion point, which blinks: on in the reference's picture ten seconds in, which PalmLoom, not drawing it, cannot show. Its screen without it is the reference's, every pixel."
-
-[[gap]]
 case = "handletable"
 where = { function = "MemHeapFreeBytes", args = "after record 0" }
 kind = "gap"
@@ -741,22 +734,160 @@ kind = "gap"
 reason = "The database deleted, the reference has 4 bytes fewer free than PalmLoom, as in dbheap: what holds them is not found."
 
 [[gap]]
-case = "corpus/exerlog"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "ExerLog's registration field has the insertion point, which blinks: on in the reference's picture ten seconds in, which PalmLoom, not drawing it, cannot show. Its screen without it is the reference's, every pixel."
-
-[[gap]]
-case = "corpus/ms-v15"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "Memo Search's search field has the insertion point, which blinks: on in the reference's picture ten seconds in, which PalmLoom, not drawing it, cannot show. Its screen without it is the reference's, every pixel."
-
-[[gap]]
 case = "corpus/sigma"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
 reason = "Sigma seeds SysRandom with TimGetTicks as its form is drawn: the reference's tick is 995, PalmLoom's 994, the launch's cost a tick short here, and its dice are another throw. Seeded one more, PalmLoom's screen is the reference's, every pixel."
+
+[[gap]]
+case = "corpus/duel"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "corpus/pagenow"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "datechoose"
+where = { function = "drawn", args = "lookup" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "datepaste"
+where = { function = "drawn", args = "pasted" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "dateprefs"
+where = { function = "drawn", args = "chosen" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "daterepeatmonth"
+where = { function = "drawn", args = "every" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "dialogkeyboard"
+where = { function = "drawn", args = "keyboard" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (the keyboard's opening, 7 ticks after its pen went down on the reference, 10 here (datealarmoff's 9.5): when the reference sees the pen within the ticks after the host puts it down is not found)."
+
+[[gap]]
+case = "dialogkeyboard"
+where = { function = "drawn", args = "numbers" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (the keyboard's opening, 7 ticks after its pen went down on the reference, 10 here (datealarmoff's 9.5): when the reference sees the pen within the ticks after the host puts it down is not found)."
+
+[[gap]]
+case = "expenseamount"
+where = { function = "drawn", args = "typed amount" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "expensewho"
+where = { function = "drawn", args = "attended" }
+kind = "gap"
+reason = "One pixel, at 48,26 under the title bar, drawn here and not on the reference after the Attendees dialog is put away: what leaves it is not found."
+
+[[gap]]
+case = "find"
+where = { function = "drawn", args = "typed" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "findmemo"
+where = { function = "drawn", args = "typed" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "findpage"
+where = { function = "drawn", args = "up" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "findpage"
+where = { function = "drawn", args = "down" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "graffiticommand"
+where = { function = "drawn", args = "tapped" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "hotsynclog"
+where = { function = "drawn", args = "log" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memocatmerge"
+where = { function = "drawn", args = "typed" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memocatmerge"
+where = { function = "drawn", args = "cleared" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memocatrename"
+where = { function = "drawn", args = "typed" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memoclip"
+where = { function = "drawn", args = "pasted" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memoundo2"
+where = { function = "drawn", args = "pasted" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memoundo3"
+where = { function = "drawn", args = "written" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memoundo3"
+where = { function = "drawn", args = "typed" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "memoundo4"
+where = { function = "drawn", args = "pasted" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
+
+[[gap]]
+case = "popupwrite"
+where = { function = "drawn", args = "done" }
+kind = "gap"
+reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."

@@ -100,8 +100,10 @@ impl Engine {
         self.prefs.password.is_some() || !self.prefs.choices.keys().all(followed)
     }
 
-    /// `void PrefGetPreferences(SystemPreferencesPtr p)`.
+    /// `void PrefGetPreferences(SystemPreferencesPtr p)`: 306,300 clocks
+    /// (case:trapcost21).
     pub(super) fn pref_get_preferences(&mut self) -> Answer {
+        self.cpu.cycles += 306_300;
         let at = self.arg32(0)?;
         let system = self.system_preferences();
         self.write(at, &system)
@@ -174,6 +176,9 @@ impl Engine {
             }),
         };
         let Some(kept) = kept.filter(|kept| kept.len() >= 2) else {
+            // 339,300 clocks, saved or not (case:trapcost21); found, not
+            // measured, and nothing charged.
+            self.cpu.cycles += 339_300;
             self.cpu.registers.d[0] = NONE_FOUND;
             return Ok(());
         };

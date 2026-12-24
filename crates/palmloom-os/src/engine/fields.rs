@@ -62,16 +62,15 @@ const RIGHT_ARROW: u16 = 0x1D;
 /// What the engine keeps of fields.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct Fields {
+    /// The field the pen went down in, and where, its insertion point put
+    /// there as it went down.
+    pressed: Option<(u32, (i32, i32))>,
     /// Each field's insertion point, an offset into its text, and its
     /// first line shown, by where the field is.
     kept: std::collections::BTreeMap<u32, (u16, u16)>,
     /// An insertion point `FldSetInsertionPoint` put past the text's end:
     /// as given, and where it is kept, at the end.
     past_end: std::collections::BTreeMap<u32, (u16, u16)>,
-    /// The insertion point: whether it is on, where, and how tall.
-    enabled: bool,
-    at: (i16, i16),
-    height: i16,
     /// The handles given fields by `FldSetTextHandle`, which they keep
     /// locked [measured: case:texthandle].
     locked: std::collections::BTreeSet<u32>,
@@ -478,9 +477,20 @@ impl Engine {
         self.set_selection(field, range)
     }
 
+    /// Text selected in the field with the focus, its insertion point
+    /// off [read out: +$35108, `UpdateInsPt`: a selection, not enabled].
     pub(super) fn set_selection(&mut self, field: u32, (first, last): (u16, u16)) -> Answer {
         self.write16(field + SELECTION_FIRST, first)?;
-        self.write16(field + SELECTION_LAST, last)
+        self.write16(field + SELECTION_LAST, last)?;
+        if first != last && self.field_attr(field)? & HAS_FOCUS != 0 {
+            self.insertion_enable(false)?;
+        }
+        Ok(())
+    }
+
+    /// Whether the field has text selected.
+    fn has_selection(&mut self, field: u32) -> Result<bool, Stop> {
+        Ok(self.read16(field + SELECTION_FIRST)? != self.read16(field + SELECTION_LAST)?)
     }
 
     /// The insertion point put at an offset, its lines scrolled to show it,
@@ -497,15 +507,25 @@ impl Engine {
             top = line + 1 - visible;
         }
         self.fields.kept.insert(field, (at, top as u16));
-        if self.field_attr(field)? & HAS_FOCUS != 0 {
+        let attr = self.field_attr(field)?;
+        if attr & HAS_FOCUS != 0 {
             self.place_insertion_point(field)?;
+            // On again where nothing is selected and it is shown [read
+            // out: +$3511E].
+            if attr & VISIBLE != 0 && !self.has_selection(field)? {
+                self.insertion_enable(true)?;
+            }
         }
         Ok(())
     }
 
     /// Where the insertion point is drawn for a field: on the last column
     /// of the text before it on its line, on that line
-    /// [measured: case:fields#focus, after "Y" 5 wide at 40, 45].
+    /// [measured: case:fields#focus, after "Y" 5 wide at 40, 45], no
+    /// further than the field's width, on the display: in a form's window
+    /// at (2, 2), as much more [measured: case:corpus/dietlog#first]. Its
+    /// line's height; moved there, so drawn again where it is enabled
+    /// [read out: +$3680E, +$34E6A to +$34EC8].
     fn place_insertion_point(&mut self, field: u32) -> Answer {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field));
@@ -513,10 +533,11 @@ impl Engine {
         let start = shape.starts.get(line).copied().unwrap_or(0);
         let before = font::line_width(usize::from(shape.font), &shape.text[start..at]);
         let row = line as i32 - self.top_line(field) as i32;
-        let [left, top, _, _] = shape.bounds;
-        self.fields.at = ((left + before - 1) as i16, (top + row * shape.line) as i16);
-        self.fields.height = shape.line as i16;
-        Ok(())
+        let [left, top, width, _] = shape.bounds;
+        let (ox, oy) = self.draw_origin()?;
+        let x = (left + before.min(width) - 1).max(0) + i32::from(ox);
+        self.insertion_height(shape.line as i16);
+        self.insertion_locate((x as i16, (top + row * shape.line + i32::from(oy)) as i16))
     }
 
     // --- drawing ------------------------------------------------------
@@ -543,6 +564,20 @@ impl Engine {
         if attr & USABLE == 0 {
             return Ok(());
         }
+        // Its insertion point taken away while it is drawn, and drawn again
+        // after, its blink counted from then [read out: +$3621A, +$3623A].
+        let inside = attr & HAS_FOCUS != 0 && self.inspt.enabled;
+        if inside {
+            self.insertion_enable(false)?;
+        }
+        self.draw_field_lines(field, attr)?;
+        if inside {
+            self.insertion_enable(true)?;
+        }
+        Ok(())
+    }
+
+    fn draw_field_lines(&mut self, field: u32, attr: u16) -> Answer {
         let shape = self.shape(field)?;
         let [left, top, width, height] = shape.bounds;
         if attr & VISIBLE != 0 {
@@ -677,6 +712,12 @@ impl Engine {
     /// not shown.
     pub(super) fn fld_erase_field(&mut self) -> Answer {
         let field = self.field_arg()?;
+        // Its insertion point taken away first, where it has the focus
+        // and is shown [read out: +$362A6].
+        let attr = self.field_attr(field)?;
+        if attr & VISIBLE != 0 && attr & HAS_FOCUS != 0 {
+            self.insertion_enable(false)?;
+        }
         let (l, t, w, h) = self.plain_rectangle(field + RECT)?;
         self.rectangle_in_draw([l, t, w, h], 0, Mode::Erase)?;
         self.set_field_attr(field, VISIBLE, false)
@@ -1229,7 +1270,29 @@ impl Engine {
             top.saturating_sub(lines)
         };
         self.fields.kept.insert(field, (at, top));
-        self.redraw_field(field)
+        self.redraw_field(field)?;
+        self.update_insertion(field)
+    }
+
+    /// The field with the focus's insertion point as its lines now are:
+    /// on where its line is shown and nothing is selected, off where not
+    /// [read out: +$350F8 to +$35138, `UpdateInsPt`; measured:
+    /// case:keyboardpage2#top, the keyboard's field scrolled to its top,
+    /// the insertion point at its end not drawn].
+    fn update_insertion(&mut self, field: u32) -> Answer {
+        let attr = self.field_attr(field)?;
+        if attr & HAS_FOCUS == 0 {
+            return Ok(());
+        }
+        if self.insertion_shown(field)? && !self.has_selection(field)? {
+            self.place_insertion_point(field)?;
+            if attr & VISIBLE != 0 {
+                self.insertion_enable(true)?;
+            }
+            Ok(())
+        } else {
+            self.insertion_enable(false)
+        }
     }
 
     /// `Int16 FldWordWrap(const Char *chars, Int16 maxWidth)`: as
@@ -1261,7 +1324,7 @@ impl Engine {
             let shown = self.insertion_shown(before)?;
             self.set_field_attr(before, INS_PT_VISIBLE, shown)?;
             self.set_field_attr(before, HAS_FOCUS, false)?;
-            self.fields.enabled = false;
+            self.insertion_enable(false)?;
             // Graffiti's shift goes with the focus [measured:
             // case:addrdelete#listed, case:expensewho#back].
             self.graffiti[2] = false;
@@ -1269,7 +1332,11 @@ impl Engine {
         if let Some(field) = field {
             self.set_field_attr(field, HAS_FOCUS, true)?;
             self.place_insertion_point(field)?;
-            self.fields.enabled = true;
+            // Enabled where the field is shown [read out: +$3683A], and
+            // nothing is selected [read out: +$35108].
+            if self.field_attr(field)? & VISIBLE != 0 && !self.has_selection(field)? {
+                self.insertion_enable(true)?;
+            }
             // The punctuation shift goes as a field takes the focus
             // [measured: case:addrpunct#edit, a tap in the Address View, then
             // the edit view: the next tap the shift again, no period].
@@ -1378,20 +1445,25 @@ impl Engine {
     /// emptied there [measured: case:fields#tap]; Graffiti's shift down
     /// within a line.
     pub(super) fn field_tapped(&mut self, field: u32, point: (i32, i32)) -> Answer {
-        let shape = self.shape(field)?;
         let at = self.offset_at(field, point)?;
         self.set_selection(field, (at as u16, at as u16))?;
         self.set_insertion(field, at as u16)?;
-        // In a field that shifts by itself, within a line: Graffiti's
-        // shift down [measured: case:memoundo2#erased, its trace's
-        // GrfFieldChange]. At a line's start, not measured.
+        self.tap_shift(field, at)?;
+        self.place_insertion_point(field)
+    }
+
+    /// In a field that shifts by itself, a tap within a line: Graffiti's
+    /// shift down [measured: case:memoundo2#erased, its trace's
+    /// `GrfFieldChange`]. At a line's start, not measured.
+    fn tap_shift(&mut self, field: u32, at: usize) -> Answer {
+        let shape = self.shape(field)?;
         if self.field_attr(field)? & AUTO_SHIFT != 0
             && at > 0
             && shape.text.get(at - 1) != Some(&b'\n')
         {
             self.set_upper_shift(false)?;
         }
-        self.place_insertion_point(field)
+        Ok(())
     }
 
     /// The offset of the text the pen at a point of the window is at: the
@@ -1425,6 +1497,23 @@ impl Engine {
         Ok(at)
     }
 
+    /// The pen going down in a field, before it is followed: a selection
+    /// taken away, the insertion point put where it went down and turned
+    /// on, its blink counted from then (fieldselect's, on a tap after a
+    /// selection, on at the pen's going down and off 50 ticks after, the
+    /// pen lifted between: traced; [read out: +$448B0]).
+    pub(super) fn field_pressed(&mut self, field: u32, point: (i32, i32)) -> Answer {
+        let (first, last) = self.selection(field)?;
+        if first != last {
+            self.set_selection(field, (first, first))?;
+            self.redraw_field(field)?;
+        }
+        let at = self.offset_at(field, point)?;
+        self.set_insertion(field, at as u16)?;
+        self.fields.pressed = Some((field, point));
+        Ok(())
+    }
+
     /// The pen put down in a field at a point and lifted at another: the
     /// text between their offsets selected, the insertion point where it
     /// was lifted, and the field drawn again; at the same offset, a tap
@@ -1433,6 +1522,14 @@ impl Engine {
         let (first, last) = self.selection(field)?;
         let anchor = self.offset_at(field, down)?;
         let end = self.offset_at(field, up)?;
+        // Lifted where it went down, the insertion point already there:
+        // not put there again, its blink not begun again (fieldselect's
+        // tap: traced, no `InsPtSetLocation` as it lifts).
+        let pressed = self.fields.pressed.take() == Some((field, down));
+        if anchor == end && pressed && first == last {
+            self.set_selection(field, (anchor as u16, anchor as u16))?;
+            return self.tap_shift(field, anchor);
+        }
         if anchor == end {
             if first != last {
                 self.set_selection(field, (first, first))?;
@@ -1450,41 +1547,6 @@ impl Engine {
         Ok(self.field_attr(field)? & USABLE != 0
             && (left..left + width).contains(&x)
             && (top..top + height).contains(&y))
-    }
-
-    // --- the insertion point ------------------------------------------
-
-    /// `Boolean InsPtEnabled(void)`.
-    pub(super) fn ins_pt_enabled(&mut self) -> Answer {
-        self.cpu.registers.d[0] = u32::from(self.fields.enabled);
-        Ok(())
-    }
-
-    pub(super) fn fields_insertion_enabled(&self) -> bool {
-        self.fields.enabled
-    }
-
-    pub(super) fn set_insertion_enabled(&mut self, on: bool) {
-        self.fields.enabled = on;
-    }
-
-    /// `void InsPtEnable(Boolean enableIt)`.
-    pub(super) fn ins_pt_enable(&mut self) -> Answer {
-        self.fields.enabled = self.byte(self.cpu.registers.sp())? != 0;
-        Ok(())
-    }
-
-    /// `void InsPtGetLocation(Int16 *x, Int16 *y)`.
-    pub(super) fn ins_pt_get_location(&mut self) -> Answer {
-        let (x, y) = self.fields.at;
-        self.write16(self.arg32(0)?, x as u16)?;
-        self.write16(self.arg32(4)?, y as u16)
-    }
-
-    /// `Int16 InsPtGetHeight(void)`.
-    pub(super) fn ins_pt_get_height(&mut self) -> Answer {
-        self.cpu.registers.d[0] = u32::from(self.fields.height as u16);
-        Ok(())
     }
 }
 
@@ -1579,6 +1641,7 @@ impl Engine {
         if line != self.top_line(field) || handed {
             self.fields.kept.insert(field, (at, line as u16));
             self.redraw_field(field)?;
+            self.update_insertion(field)?;
         }
         Ok(())
     }
@@ -1630,6 +1693,7 @@ impl Engine {
                 i32::from(self.read16(event + 4)? as i16),
                 i32::from(self.read16(event + 6)? as i16),
             );
+            self.field_pressed(field, point)?;
             let up = self.lifted()?;
             self.field_dragged(field, point, up)?;
             self.cpu.registers.d[0] = 1;

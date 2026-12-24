@@ -216,9 +216,11 @@ impl Engine {
             // each database the program has made and not deleted, fitted
             // to 30 made and deleted in turn (62 ticks), 30 made in a run
             // (41) and those found and deleted (43): how either grows with
-            // the databases there are is not found, this fits the three.
+            // the databases there are is not found, this fits the three,
+            // with `DmFindDatabase`'s own of each found before it is
+            // deleted, the first of those made (case:trapcost21).
             0xA041 => 183_000.0 + 3_000.0 * self.made_databases(),
-            0xA042 => 154_600.0 + 5_440.0 * self.made_databases(),
+            0xA042 => 9_700.0 + 5_440.0 * self.made_databases(),
             _ => return Ok(()),
         };
         self.cpu.cycles += clocks as u64;

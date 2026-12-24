@@ -1,0 +1,94 @@
+{
+  "case": "trapcost21",
+  "caseHash": "sha256:aa58b086a9b6c18ff601431bb1b8f47bd505964a1e3af4d7ee30745ce3b45019",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "TimGetTicks, 50",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "DmFindDatabase of none, made 0",
+          "function": "ticks",
+          "result": "92"
+        },
+        {
+          "args": "DmFindDatabase of none, made 10",
+          "function": "ticks",
+          "result": "124"
+        },
+        {
+          "args": "DmFindDatabase of the last, made 10",
+          "function": "ticks",
+          "result": "73"
+        },
+        {
+          "args": "DmFindDatabase of the first, made 10",
+          "function": "ticks",
+          "result": "44"
+        },
+        {
+          "args": "DmFindDatabase of none, made 20",
+          "function": "ticks",
+          "result": "156"
+        },
+        {
+          "args": "DmFindDatabase of the last, made 20",
+          "function": "ticks",
+          "result": "105"
+        },
+        {
+          "args": "DmFindDatabase of the first, made 20",
+          "function": "ticks",
+          "result": "44"
+        },
+        {
+          "args": "PrefGetAppPreferences of none, saved, 50",
+          "function": "ticks",
+          "result": "103"
+        },
+        {
+          "args": "PrefGetAppPreferences of none, unsaved, 50",
+          "function": "ticks",
+          "result": "103"
+        },
+        {
+          "args": "PrefGetPreferences, 50",
+          "function": "ticks",
+          "result": "93"
+        },
+        {
+          "args": "CategoryInitialize, 50",
+          "function": "ticks",
+          "result": "47"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

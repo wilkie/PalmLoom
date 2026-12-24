@@ -80,6 +80,9 @@ pub(super) struct Menus {
     status: Option<(u32, (i32, i32))>,
     /// The tick the status goes at, waited for.
     status_until: Option<u32>,
+    /// Whether the insertion point was enabled as the menu opened, to be
+    /// again as it closes.
+    insertion: bool,
     /// Whether `MenuSetActiveMenu` made no menu the active one: the form's
     /// not loaded then when next asked for.
     none_set: bool,
@@ -301,7 +304,11 @@ impl Engine {
 
     /// The bar opened, and its current pull-down; they the active window
     /// and the draw window [measured: case:menus#menu key].
+    /// The insertion point taken away while it shows, and put back as it
+    /// closes [read out: +$4362C, +$42FAA].
     fn open_menu(&mut self, bar: u32) -> Answer {
+        self.menus.insertion = self.inspt.enabled;
+        self.insertion_enable(false)?;
         let (window, saved) = self.open_menu_window(BAR_BOUNDS, true)?;
         self.write32(bar + BAR_WIN, window)?;
         self.write32(bar + BITS_BEHIND, saved)?;
@@ -459,7 +466,8 @@ impl Engine {
             self.change_window(active, saved, None);
         }
         self.draw = saved;
-        Ok(())
+        let insertion = std::mem::take(&mut self.menus.insertion);
+        self.insertion_enable(insertion)
     }
 
     /// The status a command stroke shows: its text, bold, white in a black

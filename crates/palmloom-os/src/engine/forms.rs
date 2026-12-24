@@ -844,6 +844,11 @@ impl Engine {
         if self.read16(form + ATTR)? & VISIBLE == 0 {
             return Ok(());
         }
+        // The active form's insertion point taken away first [read out:
+        // +$3D35C].
+        if form == self.forms.active {
+            self.insertion_enable(false)?;
+        }
         let (_, framed) = self.window_rectangles(form)?;
         let behind = self.read32(form + BITS_BEHIND)?;
         if behind == 0 {
@@ -884,6 +889,11 @@ impl Engine {
     fn make_form_active(&mut self, form: u32, later: bool) -> Answer {
         if form != self.forms.active {
             self.form_menu_due();
+        }
+        // A form with nothing focused turns the insertion point off
+        // [read out: +$3DD94].
+        if form != 0 && self.read16(form + FOCUS)? == 0xFFFF {
+            self.insertion_enable(false)?;
         }
         self.forms.active = form;
         self.draw = form;
@@ -1234,6 +1244,7 @@ impl Engine {
                         self.set_focus(form, index)?;
                     }
                 }
+                self.field_pressed(field, point)?;
                 let up = self.lifted()?;
                 self.field_dragged(field, point, up)?;
                 Ok(true)
@@ -1510,7 +1521,17 @@ impl Engine {
     /// bounds, and raised so that it, its frame and its shadow stay on the
     /// screen [measured: case:dateprefs#sound]; moved left so, likewise
     /// [measured: case:prefgeneral#panels, the list of panels].
+    /// The insertion point taken away while the list is up, and put back
+    /// as it was after [read out: +$423EA, +$426D0, `LstPopupList`].
     pub(super) fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
+        let insertion = self.inspt.enabled;
+        self.insertion_enable(false)?;
+        let chosen = self.popup_list_shown(list)?;
+        self.insertion_enable(insertion)?;
+        Ok(chosen)
+    }
+
+    fn popup_list_shown(&mut self, list: u32) -> Result<Option<u16>, Stop> {
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let (x, y) = self.active_origin()?;
         let (left, top) = (left + i32::from(x), top + i32::from(y));
@@ -3209,6 +3230,7 @@ impl Engine {
 
     fn do_dialog(&mut self, form: u32) -> Answer {
         let was = self.forms.active;
+        let insertion = self.insertion_kept();
         // The menu let go of, to be loaded again for the form after
         // [measured: case:memofont#launch, its trace].
         self.leave_for_dialog()?;
@@ -3238,6 +3260,7 @@ impl Engine {
         if was != 0 {
             self.make_form_active(was, false)?;
         }
+        self.insertion_put_back(insertion)?;
         self.cpu.registers.d[0] = u32::from(chosen);
         Ok(())
     }

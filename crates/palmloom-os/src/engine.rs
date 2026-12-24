@@ -32,6 +32,7 @@ mod fpl;
 mod font;
 mod forms;
 mod graffiti;
+mod inspt;
 mod launched;
 mod lookup;
 mod memory;
@@ -254,6 +255,7 @@ pub struct Engine {
     events: events::Events,
     forms: forms::Forms,
     fields: fields::Fields,
+    inspt: inspt::InsPt,
     menus: menus::Menus,
     /// The display's bits.
     screen: u32,
@@ -306,7 +308,7 @@ impl Engine {
             depth: 1,
             events: events::Events::default(),
             forms: forms::Forms::default(),
-            fields: fields::Fields::default(),
+            fields: fields::Fields::default(), inspt: inspt::InsPt::default(),
             menus: menus::Menus::default(),
             windows: Vec::new(),
             draw: 0,
@@ -575,6 +577,12 @@ impl Engine {
     /// here and the program resumed past the selector, its arguments still
     /// on its stack, as the ROM's dispatcher and routine would leave it.
     fn trap(&mut self) -> Answer {
+        // What the probe has asked the host for, read as it is written, as
+        // the host reads it: its times are from then
+        // (oracle/host/record.lua).
+        if self.machine.sent.len() > self.events.read {
+            self.read_pen_requests();
+        }
         let frame = self.cpu.registers.sp();
         let status = self.read16(frame)?;
         let at = self.read32(frame + 2)?;
@@ -1087,10 +1095,13 @@ impl Engine {
             0xA2E8 => self.fld_get_number_of_blank_lines(),
             0xA178 => self.frm_get_focus(),
             0xA179 => self.frm_set_focus(),
+            0xA1A9 => self.ins_pt_set_location(),
             0xA1AA => self.ins_pt_get_location(),
             0xA1AB => self.ins_pt_enable(),
             0xA1AC => self.ins_pt_enabled(),
+            0xA1AD => self.ins_pt_set_height(),
             0xA1AE => self.ins_pt_get_height(),
+            0xA1AF => self.ins_pt_check_blink(),
             0xA200 => self.display_window(),
             0xA201 => self.win_get_first_window(),
             0xA1FE => self.win_get_draw_window(),

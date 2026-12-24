@@ -42,8 +42,8 @@ impl Engine {
         };
         let text: Vec<u8> = text.iter().take_while(|&&b| b != 0).copied().collect();
         let (insertion, active, draw, window) =
-            (self.fields_insertion_enabled(), self.forms.active, self.draw, self.events.active);
-        self.set_insertion_enabled(false);
+            (self.inspt.enabled, self.forms.active, self.draw, self.events.active);
+        self.insertion_enable(false)?;
         self.init_form(FORM)?;
         let form = self.cpu.registers.a[0];
         let (mut field, mut done, mut arrows) = (None, None, Vec::new());
@@ -122,7 +122,7 @@ impl Engine {
         }
         self.draw = draw;
         self.set_active_window(window);
-        self.set_insertion_enabled(insertion);
+        self.insertion_enable(insertion)?;
         self.events_taken_by_dialog();
         Ok(())
     }

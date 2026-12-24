@@ -107,7 +107,7 @@ pub(super) struct Events {
     /// Whether the window under the pen has been made active for it.
     entered_for_pen: bool,
     start: (i16, i16),
-    read: usize,
+    pub(super) read: usize,
     /// What a probe has asked of the host for later, for while it waits
     /// inside a call: taps, each where, when and for how long, and
     /// pictures, each its name and whether its rows are wanted.
@@ -467,7 +467,7 @@ impl Engine {
                     })
                     .collect();
                 if let (Some(points), Ok(after)) = (points, after.parse::<u32>()) {
-                    let at = self.events.ticks + after / 10;
+                    let at = self.pen_seen(after);
                     self.events
                         .later
                         .push_back(Later::Stroke { points, at, ms });
@@ -486,7 +486,7 @@ impl Engine {
                 let Ok(after) = after.parse::<u32>() else {
                     continue;
                 };
-                let at = self.events.ticks + after / 10;
+                let at = self.pen_seen(after);
                 self.events.later.push_back(Later::Tap {
                     x: x as i16,
                     y: y as i16,
@@ -502,6 +502,17 @@ impl Engine {
             self.events.presses.push((self.events.ticks, self.events.ticks + ms / 10));
             self.events.pen = (x, y, true);
         }
+    }
+
+    /// The tick the pen is seen going down, put down so many milliseconds
+    /// after the request is written: ten ticks after (datealarmoff's OK,
+    /// asked for at 18.694 seconds, taken at 18.789; fieldselect's tap,
+    /// asked for at 21.222, at 21.323: traced).
+    fn pen_seen(&self, after: u32) -> u32 {
+        const CYCLES_PER_TICK: u64 = 164_700;
+        const LAG: u32 = 10;
+        let into = (self.cpu.cycles - self.cycles_counted) / CYCLES_PER_TICK;
+        self.events.ticks + into as u32 + after / 10 + LAG
     }
 
     /// A step of a program case's timeline, as the host plays it
@@ -754,6 +765,9 @@ impl Engine {
     pub(super) fn evt_get_event(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let timeout = self.arg32(4)? as i32;
+        // The insertion point turned first, where it is due [read out:
+        // +$331F4].
+        self.insertion_blink()?;
         if let Some(change) = self.events.changes.pop_front() {
             return self.give_change(at, change);
         }
@@ -821,6 +835,9 @@ impl Engine {
             }
             return Ok(());
         }
+        let Some(timeout) = self.blink_wait(timeout)? else {
+            return self.evt_get_event();
+        };
         if timeout > 0 && self.wait_timed(timeout as u32)? {
             return self.evt_get_event();
         }
@@ -853,6 +870,14 @@ impl Engine {
             self.pictures_before_tap()?;
             self.tap_now();
             return self.evt_get_event();
+        }
+        // Waiting for ever with nothing asked for to come, the device
+        // sleeps: any negative timeout is for ever [read out: +$168AE,
+        // `EvtGetSysEvent`], and the screen stays as it is, the insertion
+        // point no longer turned. The pictures still asked for are taken
+        // of it so (Memo Search's, waiting for -65536).
+        if timeout < 0 {
+            self.pictures_until(None)?;
         }
         let point = self.pen_here()?;
         self.write_pen_event(at, 0, point)
@@ -915,9 +940,13 @@ impl Engine {
         }
         // A tap asked for before the time is out comes then, as the
         // Launcher, waiting a second at a time, has the pen [measured:
-        // case:launcher#menu].
+        // case:launcher#menu]. Keys the host types do not: it queues them
+        // at the next call of `EvtGetEvent` or `InsPtCheckBlink`, as the
+        // wait ends (oracle/host/record.lua; addrtype's, typed while
+        // the Address Book waited for its insertion point's turn, queued
+        // as it turned: traced).
         if self.tap_waiting()
-            && let Some((_, at)) = self.next_coming()
+            && let Some(at) = self.next_waking()
             && at <= until
         {
             self.pictures_before_tap()?;
@@ -1051,6 +1080,44 @@ impl Engine {
         Ok(())
     }
 
+    /// The wait no longer than the insertion point's next turn, where it
+    /// is enabled [read out: +$332EA], and for ever with nothing asked for
+    /// to come as before; none where the menu's status goes first, taken
+    /// away so.
+    fn blink_wait(&mut self, timeout: i32) -> Result<Option<i32>, super::Stop> {
+        let timeout = if timeout >= 0 || self.tap_waiting() || self.pictures_waiting() {
+            self.insertion_timeout(timeout)
+        } else {
+            timeout
+        };
+        if timeout > 0 && self.inspt.enabled && self.status_due(timeout as u32)? {
+            return Ok(None);
+        }
+        Ok(Some(timeout))
+    }
+
+    /// Whether a picture is still asked for.
+    fn pictures_waiting(&self) -> bool {
+        self.events.later.iter().any(|later| matches!(later, Later::Picture { .. }))
+    }
+
+    /// The menu's status taken away while the program waits, where it
+    /// goes before the wait is out and before the next tap: whether so
+    /// [measured: case:graffiticommand#new].
+    fn status_due(&mut self, timeout: u32) -> Result<bool, super::Stop> {
+        let Some(until) = self.status_until() else {
+            return Ok(false);
+        };
+        let tap = self.next_coming().map(|(_, at)| at);
+        if until > self.events.ticks.wrapping_add(timeout) || tap.is_some_and(|tap| tap <= until) {
+            return Ok(false);
+        }
+        self.pictures_until(Some(until.saturating_sub(1)))?;
+        self.woken_at(until);
+        self.status_timed_out()?;
+        Ok(true)
+    }
+
     /// The pictures asked for that are taken before the next tap, by
     /// their times: a screen waiting for ever until it is tapped is as it
     /// will be until then.
@@ -1060,7 +1127,38 @@ impl Engine {
     }
 
     /// The pictures asked for by a time, or all of them.
+    /// Where a time is given, the insertion point turned as it is due
+    /// before then, each turn after the pictures before it: the system's
+    /// own dialogs wait in `EvtGetEvent`, which turns it [read out:
+    /// +$331F4], the keyboard's field's blinking so.
     pub(super) fn pictures_until(&mut self, until: Option<u32>) -> Answer {
+        if let Some(until) = until {
+            self.spent();
+            while let Some(due) = self.insertion_due().map(|due| self.after_presses(due))
+                && due <= until
+            {
+                self.pictures_taken(Some(due.saturating_sub(1)))?;
+                self.woken_at(due.max(self.events.ticks));
+                self.insertion_blink()?;
+            }
+        }
+        self.pictures_taken(until)
+    }
+
+    /// A tick, or where the pen is down then, the tick it is lifted: the
+    /// system follows the pen in a loop of its own, not `EvtGetEvent`,
+    /// and the insertion point's turn waits for it (the keyboard's, due
+    /// at 18.60 seconds, came at 18.65 and one due at 24.46 at 24.66, a
+    /// key held: traced).
+    fn after_presses(&self, tick: u32) -> u32 {
+        self.events
+            .presses
+            .iter()
+            .find(|&&(down, up)| down <= tick && tick < up)
+            .map_or(tick, |&(_, up)| up)
+    }
+
+    fn pictures_taken(&mut self, until: Option<u32>) -> Answer {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
@@ -1142,6 +1240,21 @@ impl Engine {
                 Later::Picture { .. } => None,
             })
             .min_by_key(|&(index, at)| (at, index))
+    }
+
+    /// When the first of what is asked for that ends a wait comes: any
+    /// but keys typed.
+    fn next_waking(&self) -> Option<u32> {
+        self.events
+            .later
+            .iter()
+            .filter_map(|later| match later {
+                Later::Tap { at, .. } | Later::Stroke { at, .. } | Later::Button { at, .. } | Later::Key { at, .. } => {
+                    Some(*at)
+                }
+                Later::Keys { .. } | Later::Picture { .. } => None,
+            })
+            .min()
     }
 
     /// The next tap or keys asked for, the time passing to them: the pen

@@ -149,6 +149,10 @@ impl Engine {
         // on its first pull-down [measured: case:todofont, To Do's menu
         // opened again on Record after Lookup's alert].
         self.leave_for_dialog()?;
+        // The insertion point kept, off while the alert shows, and put
+        // back after [read out: +$3F186, +$3F1F2, `FrmCustomAlert`].
+        let insertion = self.insertion_kept();
+        self.insertion_enable(false)?;
         let word = |at: usize| {
             resource
                 .get(at..at + 2)
@@ -251,6 +255,7 @@ impl Engine {
         self.restore_bits(saved, (framed[0], framed[1]))?;
         self.draw = was_draw;
         self.set_active_window(was_active);
+        self.insertion_put_back(insertion)?;
         self.cpu.registers.d[0] = chosen as u32;
         Ok(())
     }
