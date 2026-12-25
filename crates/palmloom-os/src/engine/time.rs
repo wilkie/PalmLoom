@@ -32,8 +32,7 @@ pub(super) fn days_in(month: i64, year: i64) -> i64 {
 
 /// Days from the first of 1904. A month past the twelfth counts the whole
 /// year before it, and a day nought is the day before the first
-/// [measured: case:time#to seconds]. A year before 1904 is not as the
-/// reference's (`oracle/gaps.toml`).
+/// [measured: case:time#to seconds].
 pub(super) fn days_to(year: i64, month: i64, day: i64) -> i64 {
     let years = year - 1904;
     let months: i64 = (1..month)
@@ -115,9 +114,32 @@ impl Engine {
         self.set_date_time(self.arg32(4)?, self.arg32(0)?)
     }
 
-    /// `UInt32 TimDateTimeToSeconds(DateTimePtr dateTimeP)`.
+    /// `UInt32 TimDateTimeToSeconds(DateTimePtr dateTimeP)`, as the ROM
+    /// counts it in 32 bits: four years of 1,461 days for each four from
+    /// 1904, shifted as unsigned, then 366 and 365 a year for the rest,
+    /// multiplied in 16 bits, the months and days after; days by 86,400,
+    /// the hour by 3,600 unsigned, the minute by 60 [read out: +$43DA2 to
+    /// +$43E32]. So a year before 1904 wraps: 1903-12-31 is 49F9E080
+    /// [measured: case:time#to seconds].
     pub(super) fn tim_date_time_to_seconds(&mut self) -> Answer {
-        self.cpu.registers.d[0] = self.date_time(self.arg32(0)?)? as u32;
+        let at = self.arg32(0)?;
+        let [second, minute] = [self.word(at)?, self.word(at + 2)?];
+        let hour = self.read16(at + 4)?;
+        let [day, month, year] = [self.word(at + 6)?, self.word(at + 8)?, self.word(at + 10)?];
+        let years = (year - 1904) as i16;
+        let mut days = ((i32::from(years) as u32) >> 2).wrapping_mul(1461);
+        let rest = years % 4;
+        if rest != 0 {
+            days = days.wrapping_add(366 + ((u32::from((rest - 1) as u16) * 365) & 0xFFFF));
+        }
+        let within = days_to(year, month, day) - days_to(year, 1, 1);
+        let seconds = days
+            .wrapping_add(within as u32)
+            .wrapping_mul(86_400)
+            .wrapping_add(u32::from(hour) * 3600)
+            .wrapping_add((minute * 60) as u32)
+            .wrapping_add(second as u32);
+        self.cpu.registers.d[0] = seconds;
         Ok(())
     }
 
