@@ -1564,10 +1564,13 @@ reference's free runs below its largest: 16, 10, 36, 30, 42, 10, 12, 20,
 36 and 138 bytes, PalmLoom leaving them after the reset's databases
 (`storageholes`), so a resource of 5 or 6 bytes takes 16 of them, as
 `resedit` and `appprefsdb` measured. `MemChunkNew` makes chunks in the
-dynamic and storage heaps. A database made puts its header first-fit in
-those runs and grows the directory in place into the run of 42, and
-PalmLoom does not place either yet: the chunks made after fall in other
-runs (a gap).
+dynamic and storage heaps. A database a program makes puts its header,
+80 bytes and its list's entries, first-fit in those runs, and grows the
+directory in place into the run of 42 by its entry of 4. A chunk
+resized grows into the run after it, or moves to the first it fits,
+and keeps what is over where fewer than 8 bytes, as a database deleted
+leaves 4 of the directory's taken (read out; `storageholes`, `dbheap`).
+The reset's own databases' headers are not placed.
 
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow

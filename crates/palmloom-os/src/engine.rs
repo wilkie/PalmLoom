@@ -499,7 +499,8 @@ impl Engine {
         let back = self.read32(from)?;
         self.cpu.registers.set_sp(from + 4);
         self.cpu.registers.pc = back;
-        self.answer(selector, back)
+        self.answer(selector, back)?;
+        self.place_headers()
     }
 
     /// Calls the program's own code and runs it to its return, inside a
@@ -618,7 +619,8 @@ impl Engine {
             self.cpu.registers.pc = address;
             return Ok(());
         }
-        self.answer(traps::SYSTEM_BASE + own as u16, at - 2)
+        self.answer(traps::SYSTEM_BASE + own as u16, at - 2)?;
+        self.place_headers()
     }
 
     /// Runs a routine of the system's: its arguments are at the top of the

@@ -68,6 +68,11 @@ const HEAP_HEADER: u32 = 16;
 pub(super) const HANDLE_BIT: u32 = 0x8000_0000;
 /// What is before each chunk.
 const HEADER: u32 = 8;
+/// A free run made a chunk is taken whole where fewer bytes than these
+/// would be left of it: more than eight split off as a chunk is made, and
+/// eight or more as one is resized [read out: +$B4A6, +$B8D4, +$BA60].
+const MADE_KEPT: u32 = HEADER + 2;
+const RESIZE_KEPT: u32 = HEADER;
 
 /// `memErrChunkLocked`: a chunk that cannot grow where it is and may not
 /// move [measured: case:memory#resize/locked, a chunk after it, 6 to 200].
@@ -107,6 +112,11 @@ pub(super) struct Heap {
     /// The tables of handles' pointers made as its first filled: where
     /// each's first pointer is.
     tables: Vec<u32>,
+    /// The storage heap's directory of databases, the chunk PalmLoom holds
+    /// before its run of 42 (`RUNS`): a database made grows it in place
+    /// into that run by its entry of 4 [measured: case:storageholes, the
+    /// run of 42 left 38].
+    directory: Option<u32>,
 }
 
 /// A table of handles' pointers made where a heap's are all held: a
@@ -127,6 +137,7 @@ pub(super) fn heaps() -> [Heap; 2] {
         count,
         chunks: BTreeMap::new(),
         tables: Vec::new(),
+        directory: None,
     };
     let unused = (HANDLES - STORAGE_HANDLES) * 4;
     [
@@ -204,27 +215,58 @@ impl Heap {
         holes
     }
 
-    /// Finds room for a chunk: from the bottom for one that can move, from
-    /// the top for one that cannot [read out: +$B442, the first free chunk
-    /// that fits, or the last]; and the bytes it takes past its room, the
-    /// whole run where no more than eight would be left.
-    fn place(&self, size: u32, movable: bool) -> Option<(u32, u32)> {
+    /// Finds room for a chunk: from the bottom, or from the top [read
+    /// out: +$B442, the first free chunk that fits, or the last]; and the
+    /// bytes it takes past its room, the whole run where fewer than
+    /// `kept` would be left.
+    fn place(&self, size: u32, low: bool, kept: u32) -> Option<(u32, u32)> {
         let needs = HEADER.checked_add(Chunk::room(size))?;
         let holes = self.holes();
         let fits = |hole: &&(u32, u32)| hole.1 - hole.0 >= needs;
-        let hole = if movable {
+        let hole = if low {
             holes.iter().find(fits)
         } else {
             holes.iter().rev().find(fits)
         }?;
         let over = hole.1 - hole.0 - needs;
-        Some(if over <= HEADER {
+        Some(if over < kept {
             (hole.0 + HEADER, over)
-        } else if movable {
+        } else if low {
             (hole.0 + HEADER, 0)
         } else {
             (hole.1 - Chunk::room(size), 0)
         })
+    }
+
+    /// A chunk made a size where it is, as the ROM resizes one: smaller,
+    /// what it leaves freed where it is eight bytes or more, else kept in
+    /// it; bigger, into the free run after it, the rest of the run kept in
+    /// it where fewer than eight would be left [read out: +$B8CC to
+    /// +$B90A, +$BA56 to +$BAB8]. False where the run after is too small.
+    fn resize_here(&mut self, at: u32, size: u32) -> bool {
+        let chunk = self.chunks[&at];
+        let (had, room) = (Chunk::room(chunk.size) + chunk.spare, Chunk::room(size));
+        let room_there = if room < had { had } else { self.limit(at) - at };
+        if room > room_there {
+            return false;
+        }
+        let over = room_there - room;
+        let spare = if over < RESIZE_KEPT { over } else { 0 };
+        self.chunks.insert(at, Chunk { size, spare, ..chunk });
+        true
+    }
+
+    /// A chunk PalmLoom holds without a handle made a size: where it is,
+    /// or moved to the first run it fits, as a chunk by handle is: where
+    /// it is now.
+    fn resize_held(&mut self, at: u32, size: u32) -> Option<u32> {
+        if self.resize_here(at, size) {
+            return Some(at);
+        }
+        let (to, spare) = self.place(size, true, RESIZE_KEPT)?;
+        let chunk = self.chunks.remove(&at)?;
+        self.chunks.insert(to, Chunk { size, spare, ..chunk });
+        Some(to)
     }
 
     /// Where the chunk after this one begins, header and all, or the heap
@@ -280,7 +322,7 @@ impl Engine {
     /// A chunk in a heap: by handle, from the bottom; by pointer, from the
     /// top.
     pub(super) fn new_chunk(&mut self, heap: usize, size: u32, handle: Option<u32>) -> Option<u32> {
-        let (at, spare) = self.heaps[heap].place(size, handle.is_some())?;
+        let (at, spare) = self.heaps[heap].place(size, handle.is_some(), MADE_KEPT)?;
         let chunk = Chunk {
             size,
             locks: 0,
@@ -297,8 +339,7 @@ impl Engine {
     /// case:memresize].
     fn resize(&mut self, at: u32, size: u32, asked: &str) -> Result<u32, Stop> {
         let chunk = self.chunk_at(at, asked)?;
-        if at + Chunk::room(size) <= self.heap_at(at).limit(at) {
-            self.heap_at(at).chunks.insert(at, Chunk { size, spare: 0, ..chunk });
+        if self.heap_at(at).resize_here(at, size) {
             return Ok(0);
         }
         let Some(handle) = chunk.handle.filter(|_| chunk.locks == 0) else {
@@ -312,14 +353,15 @@ impl Engine {
         else {
             return fault("a chunk that is not in RAM");
         };
+        // The first run it fits, it held where it is as it is looked for
+        // [read out: +$B9D8].
         let heap = self.heap_at(at);
-        heap.chunks.remove(&at);
-        let Some((to, spare)) = heap.place(size, true) else {
-            heap.chunks.insert(at, chunk);
+        let Some((to, spare)) = heap.place(size, true, RESIZE_KEPT) else {
             return fault(format!(
                 "{asked}: no room, and what the reference answers is not measured"
             ));
         };
+        heap.chunks.remove(&at);
         self.heap_at(to).chunks.insert(to, Chunk { size, spare, ..chunk });
         self.write(to, &bytes)?;
         self.write32(handle, to)?;
@@ -380,7 +422,7 @@ impl Engine {
         let Some(&(mut from, _)) = heap.holes().iter().max_by_key(|(from, to)| to - from) else {
             return;
         };
-        for run in RUNS {
+        for (index, run) in RUNS.into_iter().enumerate() {
             let at = from + run + HEADER;
             let held = Chunk {
                 size: BETWEEN,
@@ -389,8 +431,55 @@ impl Engine {
                 spare: 0,
             };
             heap.chunks.insert(at, held);
+            if RUNS.get(index + 1) == Some(&42) {
+                heap.directory = Some(at);
+            }
             from = at + BETWEEN;
         }
+    }
+
+    /// A chunk the storage heap holds for a database's header, made the
+    /// first it fits from the bottom [measured: case:storageholes, the run
+    /// of 138 left 50]; none where there is no room.
+    pub(super) fn new_header_chunk(&mut self, size: u32) -> Option<u32> {
+        let heap = &mut self.heaps[STORAGE_HEAP];
+        let (at, spare) = heap.place(size, true, MADE_KEPT)?;
+        let chunk = Chunk {
+            size,
+            locks: 1,
+            handle: None,
+            spare,
+        };
+        heap.chunks.insert(at, chunk);
+        Some(at)
+    }
+
+    /// A chunk of the storage heap's held without a handle made a size:
+    /// where it is after. None where there is no room.
+    pub(super) fn resize_storage_held(&mut self, at: u32, size: u32) -> Option<u32> {
+        let heap = &mut self.heaps[STORAGE_HEAP];
+        if heap.chunks.get(&at)?.size == size {
+            return Some(at);
+        }
+        heap.resize_held(at, size)
+    }
+
+    /// A chunk of the storage heap's held without a handle freed.
+    pub(super) fn free_storage_held(&mut self, at: u32) {
+        self.heaps[STORAGE_HEAP].chunks.remove(&at);
+    }
+
+    /// The storage heap's directory made as big as the databases made
+    /// since the reset need: 4 bytes each, past what it held.
+    pub(super) fn size_directory(&mut self, made: u32) -> Answer {
+        let Some(at) = self.heaps[STORAGE_HEAP].directory else {
+            return Ok(());
+        };
+        let Some(to) = self.resize_storage_held(at, BETWEEN + 4 * made) else {
+            return fault("the storage heap's directory grown: no room, not measured");
+        };
+        self.heaps[STORAGE_HEAP].directory = Some(to);
+        Ok(())
     }
 
     /// `MemPtr MemChunkNew(UInt16 heapID, UInt32 size, UInt16 attr)`, in the

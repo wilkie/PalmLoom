@@ -120,6 +120,9 @@ struct Database {
     /// The bytes its record or resource list held when the reset made it,
     /// counted in what the heap held at the start (`header_bytes`).
     baseline: u32,
+    /// Made by a program, its header's chunk in the storage heap: 80 bytes
+    /// and its list's entries (`place_headers`).
+    header: Option<u32>,
 }
 
 /// The databases made, and those open.
@@ -258,6 +261,7 @@ impl Engine {
             resources: Vec::new(),
             program_made: true,
             baseline: 0,
+            header: None,
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -322,6 +326,9 @@ impl Engine {
             return self.dm_error(ERR_DATABASE_OPEN);
         }
         let database = self.dm.databases.remove(index);
+        if let Some(header) = database.header {
+            self.free_storage_held(header);
+        }
         for handle in database.records.iter().filter_map(|record| record.handle) {
             self.free_handle(handle)?;
         }
@@ -980,6 +987,7 @@ impl Engine {
             resources,
             program_made: true,
             baseline: 0,
+            header: None,
         });
         Ok(id)
     }
@@ -1065,6 +1073,7 @@ impl Engine {
             resources: Vec::new(),
             program_made: false,
             baseline: 0,
+            header: None,
         });
         Ok(id)
     }
@@ -2240,6 +2249,7 @@ impl Engine {
             resources,
             program_made: false,
             baseline: 0,
+            header: None,
         });
         Ok(id)
     }
@@ -2398,10 +2408,38 @@ impl Engine {
             .databases
             .iter()
             .map(|database| {
-                let made = if database.program_made { 92 } else { 0 };
-                (made + entry_bytes(database)).saturating_sub(database.baseline)
+                if database.program_made {
+                    return 0;
+                }
+                entry_bytes(database).saturating_sub(database.baseline)
             })
             .sum()
+    }
+
+    /// The headers of the databases programs have made, placed in the
+    /// storage heap as they are now: each a chunk of 80 bytes and its
+    /// list's entries, and 4 bytes each of the directory's [measured:
+    /// case:storageholes, a database of records made taking 88 of a run
+    /// and 4 of another, case:dbheap].
+    pub(super) fn place_headers(&mut self) -> Answer {
+        let mut made = 0;
+        for index in 0..self.dm.databases.len() {
+            let database = &self.dm.databases[index];
+            if !database.program_made {
+                continue;
+            }
+            made += 1;
+            let size = 80 + entry_bytes(database);
+            let header = match database.header {
+                None => self.new_header_chunk(size),
+                Some(at) => self.resize_storage_held(at, size),
+            };
+            if header.is_none() {
+                return fault("a database's header: no room in the storage heap, not measured");
+            }
+            self.dm.databases[index].header = header;
+        }
+        self.size_directory(made)
     }
 
     /// The reset's databases' lists counted as the heap's at the start.
@@ -2579,6 +2617,7 @@ impl Engine {
             resources: Vec::new(),
             program_made: false,
             baseline: 0,
+            header: None,
         });
         Ok(id)
     }
