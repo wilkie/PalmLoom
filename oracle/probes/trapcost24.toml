@@ -1,0 +1,3 @@
+about = "WinCopyRectangle of the display onto itself each way, clipped at a window's left and top, with no window given, and in the other transfer modes, timed"
+configurations = ["iii-30"]
+timeout = 900

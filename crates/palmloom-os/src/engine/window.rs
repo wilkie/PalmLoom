@@ -347,6 +347,25 @@ pub(super) struct Window {
 }
 
 impl Window {
+    /// Its bits a pixel.
+    pub(super) fn depth(&self) -> i32 {
+        self.depth
+    }
+
+    /// Where its bits are, their bytes a row, and where in them its
+    /// corner is: what `ScrCopyRectangle` reckons a copy's words from.
+    pub(super) fn bits_at(&self) -> u32 {
+        self.bits
+    }
+
+    pub(super) fn row_bytes(&self) -> i32 {
+        self.row_bytes
+    }
+
+    pub(super) fn origin(&self) -> (i32, i32) {
+        self.origin
+    }
+
     fn extent(&self) -> Bounds {
         Bounds {
             left: 0,
@@ -478,6 +497,11 @@ impl Engine {
     /// A window's handle, checked to be one.
     pub(super) fn window_handle(&self, handle: u32) -> Result<u32, Stop> {
         Ok(self.window(handle)?.handle)
+    }
+
+    /// A window by its handle, nil the draw window.
+    pub(super) fn window_of(&self, handle: u32) -> Result<Window, Stop> {
+        self.window(handle)
     }
 
     fn window(&self, handle: u32) -> Result<Window, Stop> {

@@ -49,7 +49,10 @@
 --                      by its trap number, between the probe's records
 --   PALMLOOM_INSTRUCTIONS for looking: "FILE FROM TO", every instruction
 --                      the processor runs from FROM to TO emulated seconds,
---                      written to FILE by MAME's debugger (mame.sh)
+--                      written to FILE by MAME's debugger (mame.sh);
+--                      "FILE FROM TO registers", each after the data
+--                      registers as it begins; more windows after, as
+--                      "FROM TO", each to FILE.N, N counted from 1
 --
 -- A probe may ask for the pen: a record "pen <TAB> tap X Y <TAB> MS" has it
 -- put down at X,Y of the screen as the record is written, and lifted MS
@@ -578,9 +581,14 @@ end)
 -- debugger (mame.sh), which stops at the start until told to go.
 local instructions = nil
 do
-  local file, from, to = (os.getenv("PALMLOOM_INSTRUCTIONS") or ""):match("^(%S+) ([%d.]+) ([%d.]+)$")
+  local asked = os.getenv("PALMLOOM_INSTRUCTIONS") or ""
+  local file, from, to, registers, more = asked:match("^(%S+) ([%d.]+) ([%d.]+) ?(%a*)(.*)$")
   if file then
-    instructions = { file = file, from = tonumber(from), to = tonumber(to), on = false }
+    instructions = { file = file, from = tonumber(from), to = tonumber(to), on = false,
+                     registers = registers == "registers", more = {}, count = 0 }
+    for a, b in more:gmatch("([%d.]+) ([%d.]+)") do
+      instructions.more[#instructions.more + 1] = { tonumber(a), tonumber(b) }
+    end
     machine.debugger:command("go")
   end
 end
@@ -660,13 +668,24 @@ keep.frame = emu.register_frame_done(function()
   local now = machine.time:as_double()
   if instructions then
     if not instructions.on and now >= instructions.from and now < instructions.to then
-      machine.debugger:command("trace " .. instructions.file .. ",:maincpu,noloop")
+      local action = ""
+      if instructions.registers then
+        action = ',{tracelog "%08X %08X %08X %08X %08X %08X %08X %08X ",d0,d1,d2,d3,d4,d5,d6,d7}'
+      end
+      local name = instructions.file
+      if instructions.count > 0 then name = name .. "." .. instructions.count end
+      machine.debugger:command("trace " .. name .. ",:maincpu,noloop" .. action)
       instructions.on = true
       log("instructions: traced from %.3fs", now)
     elseif instructions.on and now >= instructions.to then
       machine.debugger:command("trace off,:maincpu")
       instructions.on = false
       log("instructions: no longer, at %.3fs", now)
+      local next_window = table.remove(instructions.more, 1)
+      if next_window then
+        instructions.from, instructions.to = next_window[1], next_window[2]
+        instructions.count = instructions.count + 1
+      end
     end
   end
   if #pending > 0 and #line == 0 then

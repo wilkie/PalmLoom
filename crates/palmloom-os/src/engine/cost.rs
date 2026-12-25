@@ -20,6 +20,10 @@ pub(super) const NIL_HANDLED: f64 = 660.0;
 impl Engine {
     /// Charges a call of the system's its clocks, before it is answered:
     /// its arguments as the program gave them.
+    ///
+    /// The fits are of loops' ticks on the reference less the system's
+    /// own 60,000 clocks every 500 ticks (`Engine::spent`) in the loops
+    /// that held one.
     pub(super) fn charge(&mut self, selector: u16) -> Answer {
         let clocks: f64 = match selector {
             // TimGetTicks, SysRandom.
@@ -27,30 +31,30 @@ impl Engine {
             // EvtResetAutoOffTimer: about 310, the loop's own taken away
             // (2,000 in 4 ticks; case:autooffreset).
             0xA130 => 310.0,
-            // TimGetSeconds: 2,273, the loop's own taken away (40,000 in
+            // TimGetSeconds: 2,271.5, the loop's own taken away (40,000 in
             // 577 ticks; case:trapcost19).
-            0xA0F5 => 2_273.0,
+            0xA0F5 => 2_271.5,
             // TimSetSeconds: the system launching each program to tell
             // it the time has changed: 58.9 ticks to the time it is, 59.0
-            // to another (case:trapcost17; ten of the time it is, 589
+            // to another, less 6,000 (case:trapcost17; ten of the time it is, 589
             // ticks, and twenty of a day later and back, 1,180).
             0xA0F6 => {
                 let same = self.arg32(0)? == self.seconds_now();
-                if same { 58.9 * 164_700.0 } else { 59.0 * 164_700.0 }
+                if same { 58.9 * 164_700.0 } else { 59.0 * 164_700.0 - 6_000.0 }
             }
             0xA0C2 => 669.0,
             // StrLen: 264 and 22 a character (0, 7 and 70 measured).
             0xA0C7 => 264.0 + 22.0 * self.string_length(self.arg32(0)?)?,
-            // StrCopy: 380.7 and 30.09 a character copied (7 and 70).
-            0xA0C5 => 380.7 + 30.09 * self.string_length(self.arg32(4)?)?,
-            // MemSet: 773.1 and 7.572 a byte (16 and 160).
-            0xA027 => 773.1 + 7.572 * f64::from(self.arg32(4)?),
+            // StrCopy: 381.0 and 30.04 a character copied (7 and 70).
+            0xA0C5 => 381.0 + 30.04 * self.string_length(self.arg32(4)?)?,
+            // MemSet: 773.4 and 7.551 a byte (16 and 160).
+            0xA027 => 773.4 + 7.551 * f64::from(self.arg32(4)?),
             // MemMove: 538.9 and 16.035 a byte (16 and 160).
             0xA026 => 538.9 + 16.035 * f64::from(self.arg32(8)?),
-            // FntCharsWidth: 497 and 188.2 a character (1, 7 and 70), in
+            // FntCharsWidth: 497.2 and 188.03 a character (1, 7 and 70), in
             // the standard font.
-            0xA16B => 497.0 + 188.2 * f64::from(self.arg16(4)?),
-            // WinDrawChars: 3,748, and 5,443 a character, a little less the
+            0xA16B => 497.2 + 188.03 * f64::from(self.arg16(4)?),
+            // WinDrawChars: 3,738, and 5,441 a character, a little less the
             // more there are (1, 7 and 28, in the standard font: a line
             // fits none of them).
             0xA220 => self.chars_cost()?,
@@ -130,7 +134,7 @@ impl Engine {
             // PrefGetAppPreferencesV10, which finds nothing (prefv10):
             // 2,000 in 2,994 ticks from a probe of 4 resources, and a
             // search through the program's own, as `DmGetResource`'s.
-            0xA22E => 246_475.0 + self.own_search(4),
+            0xA22E => 246_295.0 + self.own_search(4),
             // FtrGet of the system's version (1,000 in 128 ticks),
             // PrefGetPreference of the time format (100 in 129),
             // PrefSetAppPreferencesV10 of 8 bytes (50 in 70), and
@@ -165,11 +169,11 @@ impl Engine {
             0xA17A if self.nil_event(4)? => 660.0,
             0xA1A0 if self.nil_event(0)? => 1_235.0 - NIL_HANDLED,
             0xA2CC => 296.0,
-            0xA173 => 239.0,
+            0xA173 => 236.0,
             // FrmGetObjectIndex of the second of two objects, the only one
             // measured.
             0xA180 => 3_566.0,
-            0xA183 => 568.0,
+            0xA183 => 565.0,
             0xA2A2 => 288.0,
             0xA171 | 0xA135 => self.drawing_cost(selector)?,
             // FrmInitForm: 37,000, the device loading the form's resource,
@@ -206,7 +210,7 @@ impl Engine {
                 if self.resource(kind, id).is_some() {
                     8_650.0
                 } else {
-                    29_840.0 + self.own_search(6)
+                    29_810.0 + self.own_search(6)
                 }
             }
             0xA061 => 300.0,
@@ -225,7 +229,8 @@ impl Engine {
         Ok(())
     }
 
-    /// `WinDrawChars`, of characters the draw window's clip shows: of ten
+    /// `WinDrawChars`: 3,738.4, and 5,440.6 a character, 0.859 less for
+    /// each there are (case:trapcost2). Of characters the draw window's clip shows: of ten
     /// the clip shows none of, 3,623; of the first five of them, 4,677
     /// a character less than of all ten (case:trapcost11).
     fn chars_cost(&self) -> Result<f64, super::Stop> {
@@ -249,7 +254,7 @@ impl Engine {
         if hidden >= characters {
             return Ok(3_623.0);
         }
-        Ok(3_747.7 + characters * (5_443.2 - 0.811 * characters) - 4_677.0 * hidden)
+        Ok(3_738.4 + characters * (5_440.6 - 0.859 * characters) - 4_677.0 * hidden)
     }
 
     /// `WinFillRectangle`: 6,752, and a row 485.9 and 1.236 a column (40
@@ -259,17 +264,25 @@ impl Engine {
         Ok(6_752.0 + height * (485.9 + 1.236 * width))
     }
 
-    /// `WinCopyRectangle`: what lies within the source's clip and lands
-    /// within the destination's, as the device copies no more: 176 square
-    /// from a window of 16 costs as 16 square does (case:trapcost9). Of the
-    /// display to itself 8,520, and a row 117.5 (32 by 32, 32 by 64 and 128
-    /// by 32, case:trapcost3); from a window off the screen 7,490 and a row
-    /// 140 (16 and 32 square, case:trapcost9), and 20 more where the
-    /// rectangle reaches past what is copied; and a row 12.44 a byte its
-    /// destination spans; shifted within the byte, a row 254 from the
-    /// display and 258 from off it, and 1.75 a pixel across (10, 16 and 32
-    /// across): constants found together, within every run's tick.
+    /// `WinCopyRectangle`: read out where it can be (`copy_clocks`), fitted
+    /// where it cannot.
     fn copy_cost(&self) -> Result<f64, super::Stop> {
+        if let Some(clocks) = self.copy_clocks()? {
+            return Ok(clocks);
+        }
+        self.copy_fitted()
+    }
+
+    /// `WinCopyRectangle` where its clocks are not read out
+    /// (`copy_clocks`): of the display to itself 8,520, and a row 117.5
+    /// (32 by 32, 32 by 64 and 128 by 32, case:trapcost3); from a window
+    /// off the screen 7,490 and a row 140 (16 and 32 square,
+    /// case:trapcost9), and 20 more where the rectangle reaches past what
+    /// is copied; and a row 12.44 a byte its destination spans; shifted
+    /// within the byte, a row 254 from the display and 258 from off it, and
+    /// 1.75 a pixel across (10, 16 and 32 across): fitted to one bit a
+    /// pixel, not measured at another depth.
+    fn copy_fitted(&self) -> Result<f64, super::Stop> {
         let Some(super::window::Copied { width, height, to, from, offscreen }) = self.copied()? else {
             return Ok(8_520.0);
         };
@@ -307,8 +320,8 @@ impl Engine {
         Ok(4_612.0 + per * f64::from(across.max(down)))
     }
 
-    /// `WinDrawBitmap` of an uncompressed bitmap: 12,300, a row 271.07 and
-    /// 51.254 a byte of it, less 58.33 a byte of a row -- fitted exactly to
+    /// `WinDrawBitmap` of an uncompressed bitmap: 12,240, a row 271.07 and
+    /// 51.254 a byte of it, less 58.33 a byte of a row -- fitted to
     /// four sizes, 16, 32 and 64 square and 64 by 16, drawn at x 8, which
     /// a cost of a part and a part a row fits none of; not a rule found.
     fn bitmap_cost(&self) -> Result<f64, super::Stop> {
@@ -366,7 +379,7 @@ impl Engine {
         if self.arg16(4)? % 8 != 0 {
             less += 330.0;
         }
-        Ok(12_300.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
+        Ok(12_240.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
     }
 
     /// `WinEraseWindow`: 3,920, and 1.0453 times `WinEraseRectangle`'s rows

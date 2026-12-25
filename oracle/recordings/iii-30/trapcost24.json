@@ -1,0 +1,169 @@
+{
+  "case": "trapcost24",
+  "caseHash": "sha256:712c6dc1efb843e11abc398043f5970250d0bf5a68c3cd3df62c526475211f48",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "32 by 16 a row lower",
+          "function": "ticks",
+          "result": "81"
+        },
+        {
+          "args": "32 by 16 eight rows lower",
+          "function": "ticks",
+          "result": "82"
+        },
+        {
+          "args": "8 by 16 a row lower",
+          "function": "ticks",
+          "result": "74"
+        },
+        {
+          "args": "20 by 16 a row lower",
+          "function": "ticks",
+          "result": "81"
+        },
+        {
+          "args": "32 by 16 a row lower, 3 right",
+          "function": "ticks",
+          "result": "111"
+        },
+        {
+          "args": "32 by 16 a row lower, 3 left",
+          "function": "ticks",
+          "result": "100"
+        },
+        {
+          "args": "8 by 16 a row lower, 3 right",
+          "function": "ticks",
+          "result": "87"
+        },
+        {
+          "args": "32 by 16 16 right",
+          "function": "ticks",
+          "result": "82"
+        },
+        {
+          "args": "32 by 16 3 right",
+          "function": "ticks",
+          "result": "111"
+        },
+        {
+          "args": "32 by 16 a row higher",
+          "function": "ticks",
+          "result": "68"
+        },
+        {
+          "args": "32 by 16 a row higher, 3 right",
+          "function": "ticks",
+          "result": "102"
+        },
+        {
+          "args": "past the left and top",
+          "function": "ticks",
+          "result": "85"
+        },
+        {
+          "args": "past the display's left and top",
+          "function": "ticks",
+          "result": "85"
+        },
+        {
+          "args": "no source window",
+          "function": "ticks",
+          "result": "66"
+        },
+        {
+          "args": "no destination window",
+          "function": "ticks",
+          "result": "68"
+        },
+        {
+          "args": "erase",
+          "function": "ticks",
+          "result": "52"
+        },
+        {
+          "args": "mask",
+          "function": "ticks",
+          "result": "67"
+        },
+        {
+          "args": "invert",
+          "function": "ticks",
+          "result": "65"
+        },
+        {
+          "args": "overlay",
+          "function": "ticks",
+          "result": "65"
+        },
+        {
+          "args": "paint inverse",
+          "function": "ticks",
+          "result": "69"
+        },
+        {
+          "args": "swap",
+          "function": "ticks",
+          "result": "52"
+        },
+        {
+          "args": "erase shifted",
+          "function": "ticks",
+          "result": "55"
+        },
+        {
+          "args": "mask shifted",
+          "function": "ticks",
+          "result": "97"
+        },
+        {
+          "args": "invert shifted",
+          "function": "ticks",
+          "result": "96"
+        },
+        {
+          "args": "overlay shifted",
+          "function": "ticks",
+          "result": "97"
+        },
+        {
+          "args": "paint inverse shifted",
+          "function": "ticks",
+          "result": "101"
+        },
+        {
+          "args": "swap shifted",
+          "function": "ticks",
+          "result": "55"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

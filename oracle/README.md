@@ -624,6 +624,7 @@ In the order that builds an engine:
 | `trapcost12` | As trapcost, of WinCopyRectangle of 17 by 16 from a window off the screen to the display, at shifts of 0, 1, 3, 5 and 7 within the byte and the other way |
 | `trapcost13` | As trapcost, of WinCopyRectangle 16 rows high from off the screen to the display at widths 8 to 40, aligned, not shifted with parts of bytes, and shifted each way |
 | `trapcost14` | As trapcost, of WinCopyRectangle of 16 by 16 from windows 16, 32 and 64 across, from rows 0 and 48, to the display's rows 0 and 40 |
+| `trapcost24` | As trapcost, of WinCopyRectangle of the display onto itself each way, clipped past a window's left and top, with no window given, and in the other transfer modes, aligned and shifted |
 | `trapcost15` | As trapcost, of a game's loop of nil events: EvtGetEvent with no wait, SysHandleEvent, MenuHandleEvent and FrmDispatchEvent, each 2,000 times |
 | `trapcost16` | As trapcost, of WinDrawBitmap of 8 by 8, 16 by 8 and 8 by 16 to the display at columns within and across the display's words, at rows 0 and 68 |
 | `trapcost17` | As trapcost, of TimSetSeconds of the time it is, and of a day later and back |
@@ -995,6 +996,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost12` | A copy's shift within the byte costs nearly the same whatever it is; an unshifted copy with a part of a byte at its edges 51 a row more |
 | `trapcost13` | A copy's cost follows the 16-bit words its destination spans: one, two and three 64, 68 and 70 to 71 ticks a thousand not shifted, about 81, 93 to 95 and 102 to 103 shifted, shifted left a tick more than right |
 | `trapcost14` | The source window's width does not count; a copy to or from a row other than 0 takes about 330 clocks more |
+| `trapcost24` | A copy onto itself goes forward when its first word lies below the source's, backward when within it, and costs that way's; a copy clipped at the left or top of either window 52 or 56 clocks more; erase and swap copy nothing; the modes cost as paint but for their middle words. With trapcost3, 9, 12, 13 and 14, and an instruction trace of each, ScrCopyRectangle's clocks read out to the clock for all 87 shapes. Every 500 ticks the system's interrupt takes some 60,000 clocks more |
 | `trapcost15` | A game's loop of nil events: EvtGetEvent with no wait 7,412 clocks, SysHandleEvent 494, MenuHandleEvent 576, FrmHandleEvent 741, FrmDispatchEvent 1,318 |
 | `trapcost16` | WinDrawBitmap of 8 and 16 across: by the display's words a row spans and the shift, 330 more below row 0 |
 | `trapcost17` | TimSetSeconds 58.9 ticks to the time it is, 59.0 to another: the system launches each program to tell it of the change |

@@ -1244,13 +1244,25 @@ copies cost a little less than the reference's: `trapcost12` finds no
 cost of a few terms that fits every copy measured.
 
 `trapcost13` and `trapcost14` show why: the device's copy goes by the
-16-bit words its destination spans, not the bytes PalmLoom counts, and
-costs more to or from any row but 0. No cost of the words fits all 56
-copies measured within their ticks either: a shifted copy's part a row
-is not the same at 16 rows as at 32. PalmLoom keeps its fit to the
-copies before, and these probes' disagreements are gaps; a copy's cost
-to the clock is the kind of question a cycle-exact processor answers
-(`MACHINERY_PALM_SPEC.md`) better than fitting does.
+16-bit words its destination spans, not the bytes PalmLoom counted, and
+costs more to or from any row but 0. No cost of a few terms fitted all
+56 copies, so the copy is now read out instead. A trace by instruction,
+with the data registers (`PALMLOOM_INSTRUCTIONS` takes `registers` and
+more than one window), and a count of each instruction's 68000 clocks
+that matches the device's traces to the clock, follow
+`WinCopyRectangle` through its clipping into `ScrCopyRectangle`, its
+setup's multiplies (38 and 2 a bit set of the multiplier), the way it
+goes (forward, after the source, or backward within it, by where the
+first words lie: the display's bits lie above a window's off the
+screen), and its eight inner routines, each mode's middle words its
+own. `engine/copy_clocks.rs` gives each copy its clocks from that, and
+agrees with all 87 shapes traced in `trapcost3`, 9, 12, 13, 14 and 24.
+The traces showed one thing more: every 500 ticks the system's interrupt
+takes some 60,000 clocks of a tick, which the costs fitted before had
+taken into themselves; they are refitted without it. What is left of
+the copies is the tick itself: PalmLoom counts 164,700 of the
+program's clocks a tick, and between the device's interrupts there are
+about 164,630, which puts a few loops on the other side of an edge.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.

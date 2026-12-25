@@ -20,6 +20,7 @@ use system::Semaphore;
 mod alarms;
 mod alerts;
 mod chars;
+mod copy_clocks;
 mod datamgr;
 mod library;
 mod events;
@@ -483,12 +484,23 @@ impl Engine {
     /// and 57.7 million clocks 159 and 350 ticks: from 164,306 to 164,776
     /// a tick]. The system's calls
     /// take no clocks here, though they take them on the reference.
+    ///
+    /// Every 500 ticks, as the tick turns to one 110 past a multiple of
+    /// 500, the system's interrupt takes some 60,000 clocks more of that
+    /// tick (from 56,000 to 63,000; at ticks 1,110 to 3,110: case:trapcost12,
+    /// case:trapcost13, case:trapcost24, traced, the tick placed by
+    /// case:launchticks). What it does then is not known.
     fn spent(&mut self) {
         const CYCLES_PER_TICK: u64 = 164_700;
-        let ticks = (self.cpu.cycles - self.cycles_counted) / CYCLES_PER_TICK;
-        if ticks > 0 {
-            self.cycles_counted += ticks * CYCLES_PER_TICK;
-            self.events.ticks += ticks as u32;
+        const EVERY: u32 = 500;
+        const AT: u32 = 110;
+        const TAKEN: u64 = 60_000;
+        while self.cpu.cycles - self.cycles_counted >= CYCLES_PER_TICK {
+            self.cycles_counted += CYCLES_PER_TICK;
+            self.events.ticks += 1;
+            if self.events.ticks % EVERY == AT {
+                self.cycles_counted -= TAKEN;
+            }
         }
     }
 
