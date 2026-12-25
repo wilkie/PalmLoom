@@ -1530,6 +1530,22 @@ gaps: what makes the reference's turn come other ticks before them (a
 Graffiti stroke's recognition, the Phone Lookup's Address Book) is not
 found yet.
 
+Most of the blink's other phases were time PalmLoom did not spend.
+`EvtGetPen` waits for an event, a tick at most: with nothing queued and
+the pen up, each call lasts to the tick's end (read out, and traced in
+`trapcost4`, whose own loop the reference's low battery key, queued 63
+seconds after it boots, stops waiting; that battery check is not
+modelled, and is a gap). A field's drawing costs as `trapcost22` times
+it, by its lines and characters and more underlined; `FldInsert` draws
+the field whole, `FldDelete` its line, or the lines after where a line
+goes (`trapcost23`), and a paste then scrolls the field to its insertion
+point a line at a time. A menu follows the pen until it is lifted before
+it closes, and a tap is seen lifted four ticks sooner after it is seen
+down than the host holds it. The pen held right of its line's text puts
+the insertion point there again at each sample, so its blink begins as
+it is lifted. Fourteen pictures in twelve probes still catch the blink
+in the other phase.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

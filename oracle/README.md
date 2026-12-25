@@ -552,6 +552,8 @@ In the order that builds an engine:
 | `waitwake` | Where in the tick a program goes on after EvtGetEvent and SysTaskDelay wait 1 to 12 ticks: TimGetTicks counted to the next tick |
 | `trapcost20` | WinEraseWindow, as Klondike calls it: windows off the screen of 160 by 160 and 80 by 40, and the display |
 | `trapcost21` | DmFindDatabase of a name none has, of the database made last and of the first made, with none, ten and twenty made; PrefGetAppPreferences finding none, saved and not; PrefGetPreferences; CategoryInitialize: as DietLog calls them at launch |
+| `trapcost22` | FldDrawField of a field 160 wide and 12 lines high, underlined and not, with no text and 1, 5 and 10 lines of 10 and 30 characters, put in by FldInsert |
+| `trapcost23` | FldInsert of a character and FldDelete of it at three places in 10 lines of 10 and of 30 characters, and FldDelete of a whole line and FldInsert of it back |
 | `menusetactive` | MenuSetActiveMenu, as DicePro calls it with nil: what it answers, and the menu the menu key opens after |
 | `lasterr` | DmGetLastErr after each Data Manager call PocketRace makes, a failed DmOpenDatabaseByTypeCreator first |
 | `appinfo` | SysAppStartup's SysAppInfoType, as Space Trader reads it to load its code: each field, and how it stands to the program's code, stack and globals |
@@ -923,6 +925,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `waitwake` | After EvtGetEvent's time out the program goes on 7,056 clocks past the tick's edge; after SysTaskDelay 5,822 for a tick, 4,600 for 2 to 12 |
 | `trapcost20` | WinEraseWindow 3,920 clocks and 1.0453 times WinEraseRectangle's rows of the window's size: 200 of 160 by 160 in 75 ticks, of 80 by 40 in 18 |
 | `trapcost21` | DmFindDatabase of a name none has 1.84 ticks, and 0.064 more for each database the program has made; of the first it made 0.88, and 0.064 more for each made before the one found. PrefGetAppPreferences finding none 2.06, saved or not; PrefGetPreferences 1.86; CategoryInitialize of three categories 0.94 |
+| `trapcost22` | FldDrawField with no text 0.9 ticks plain and 1.4 underlined, and 0.02 a line and 0.035 a character of the text shown (154,500 clocks, 3,250 a line and 5,700 a character plain; 236,500, 5,500 and 5,740 underlined) |
+| `trapcost23` | FldInsert draws the field whole, as FldDrawField does, and 37,000 clocks and 290 a character of its text more; FldDelete within a line draws that line, and taking a line out draws the lines after it, 46,000 clocks and 27,000 a line and 5,740 a character drawn (traced: `WinDrawChars` each line) |
 | `menusetactive` | MenuSetActiveMenu answers the menu active before; nil set, the menu key opens nothing, the form's menu not loaded again; a menu set, the key opens it |
 | `lasterr` | DmGetLastErr: left by a failed DmOpenDatabaseByTypeCreator, kept by DmCreateDatabase, DmOpenDatabaseInfo, DmDatabaseInfo, DmNewHandle, DmSetDatabaseInfo, DmWrite, DmNumRecords and DmCloseDatabase; nought after a DmOpenDatabaseByTypeCreator or DmGetResource that finds, dmErrResourceNotFound after a DmGetResource that does not |
 | `appinfo` | SysAppStartup's SysAppInfoType: codeH code 1's handle, stackP and stackEndP the stack's first and last bytes, globalsChunkP the globals' chunk, a5Ptr A5, globalEndP the globals' last byte, memOwnerID 2; a long more on the stack under PilotMain's frame than its return |

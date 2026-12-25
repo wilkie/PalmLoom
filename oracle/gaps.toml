@@ -755,18 +755,6 @@ kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 
 [[gap]]
-case = "datechoose"
-where = { function = "drawn", args = "lookup" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "datepaste"
-where = { function = "drawn", args = "pasted" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
 case = "dateprefs"
 where = { function = "drawn", args = "chosen" }
 kind = "gap"
@@ -777,18 +765,6 @@ case = "daterepeatmonth"
 where = { function = "drawn", args = "every" }
 kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "dialogkeyboard"
-where = { function = "drawn", args = "keyboard" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (the keyboard's opening, 7 ticks after its pen went down on the reference, 10 here (datealarmoff's 9.5): when the reference sees the pen within the ticks after the host puts it down is not found)."
-
-[[gap]]
-case = "dialogkeyboard"
-where = { function = "drawn", args = "numbers" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (the keyboard's opening, 7 ticks after its pen went down on the reference, 10 here (datealarmoff's 9.5): when the reference sees the pen within the ticks after the host puts it down is not found)."
 
 [[gap]]
 case = "find"
@@ -821,12 +797,6 @@ kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 
 [[gap]]
-case = "hotsynclog"
-where = { function = "drawn", args = "log" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
 case = "memocatmerge"
 where = { function = "drawn", args = "typed" }
 kind = "gap"
@@ -845,32 +815,8 @@ kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 
 [[gap]]
-case = "memoclip"
-where = { function = "drawn", args = "pasted" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "memoundo2"
-where = { function = "drawn", args = "pasted" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
 case = "memoundo3"
 where = { function = "drawn", args = "typed" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "memoundo4"
-where = { function = "drawn", args = "pasted" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "popupwrite"
-where = { function = "drawn", args = "done" }
 kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 
@@ -879,3 +825,15 @@ case = "trapcost4"
 where = { function = "ticks", args = "EvtGetPen, the pen up, 20,000" }
 kind = "gap"
 reason = "The reference's check of the battery, each 5 seconds, queues the low battery's key (0x0101) 63.4 seconds after it is booted, and from then EvtGetPen, an event waiting, does not wait for the tick's end: 5,118 of the calls a tick, the rest 0.018 (traced). PalmLoom does not model the battery's check, so every call waits."
+
+[[gap]]
+case = "trapcost23"
+where = { function = "ticks", args = "10 of 30, last's end" }
+kind = "gap"
+reason = "The reference takes 144 ticks here and 145 at the first line's start and the fifth's end, for the same calls: the field drawn whole by FldInsert and one line by FldDelete (traced). PalmLoom's costs, the same at all three, give 145; what makes the reference's a tick less here is not found."
+
+[[gap]]
+case = "memoundo"
+where = { function = "drawn", args = "restored" }
+kind = "gap"
+reason = "The insertion point's blink, in the other phase at this picture: Undo of the cut puts 458 characters back, and the reference draws the field again in 11.5 ticks and scrolls it 7 lines in 10.2, its blink begun at 1551.0 ticks; PalmLoom's costs, fitted to lines of letters (case:trapcost22, case:trapcost23) and memoclip's scroll, give 13.2 and 8.8, and begin it 2.1 ticks later (traced). What a line of these words costs to draw is not measured."

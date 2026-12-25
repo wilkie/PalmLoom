@@ -756,6 +756,11 @@ impl Engine {
                     return Ok(());
                 }
                 self.write16(bar + CUR_ITEM, item)?;
+                // The pen followed until it is lifted before the menu
+                // closes (memoclip's Paste: `RctPtInRectangle` each sample
+                // until it lifts, then the menu's event and its window
+                // taken away: traced).
+                self.track_pen();
                 self.close_menu(bar)?;
                 return self.queue_menu_event(self.read16(at)?);
             }

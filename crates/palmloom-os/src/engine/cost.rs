@@ -171,7 +171,7 @@ impl Engine {
             0xA180 => 3_566.0,
             0xA183 => 568.0,
             0xA2A2 => 288.0,
-            0xA171 => self.form_cost()?,
+            0xA171 | 0xA135 => self.drawing_cost(selector)?,
             // FrmInitForm: 37,000, the device loading the form's resource,
             // copying it and making its window (36,140 to 38,882 in six
             // traces of the reference, forms of 104 to 133 bytes;
@@ -382,6 +382,14 @@ impl Engine {
     /// 68,494 for a form of a title alone, and 93,056 a button more (two
     /// measured: 200 draws of each, case:trapcost5). Other objects are
     /// charged nothing, not measured.
+    /// What `FrmDrawForm` and `FldDrawField` cost.
+    fn drawing_cost(&mut self, selector: u16) -> Result<f64, super::Stop> {
+        if selector == 0xA135 {
+            return self.field_draw_cost(self.arg32(0)?);
+        }
+        self.form_cost()
+    }
+
     fn form_cost(&self) -> Result<f64, super::Stop> {
         let form = self.arg32(0)?;
         if let Some(clocks) = self.modal_draw_cost(form)? {

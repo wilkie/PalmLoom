@@ -116,6 +116,11 @@ const UNDO_KEPT: u16 = 99;
 /// undone", OK and Cancel [measured: case:memoundo4#alert].
 const UNDO_ALERT: u16 = 10004;
 
+/// A count as clocks are counted.
+fn count(n: usize) -> f64 {
+    f64::from(u32::try_from(n).unwrap_or(u32::MAX))
+}
+
 /// A field's geometry and text, read at once.
 struct Shape {
     bounds: [i32; 4],
@@ -730,6 +735,7 @@ impl Engine {
     /// one, empty where it began [measured: case:fields#insert]. None where
     /// it would pass the field's limit.
     fn put_in(&mut self, field: u32, text: &[u8], typed: bool) -> Result<bool, Stop> {
+        let was_top = self.top_line(field);
         let mut whole = self.field_text(field)?;
         let (first, last) = self.selection(field)?;
         let (from, to) = if first < last {
@@ -748,9 +754,72 @@ impl Engine {
         }
         self.set_insertion(field, (from + text.len()) as u16)?;
         self.set_field_attr(field, DIRTY, true)?;
+        // Put in, not typed, the field is drawn again whole, as
+        // `FldDrawField` costs, its text wrapped again: 37,000 clocks and
+        // 290 a character of it (case:trapcost23, a character put in 10
+        // lines of 10 and of 30, anywhere in them). Typed, not measured.
+        if !typed && self.shown(field)? {
+            let again = self.field_draw_cost(field)? + 37_000.0 + 290.0 * count(whole.len());
+            self.spend(again);
+            let scrolled = self.scroll_cost(field, was_top)?;
+            self.spend(scrolled);
+        }
         self.redraw_field(field)?;
         self.queue_height_changed(field)?;
         Ok(true)
+    }
+
+    /// What `FldDelete` costs drawing the field again: its line, and where
+    /// the lines after it begin elsewhere, them and the one left empty,
+    /// to the last shown; 46,000 clocks, 27,000 a line and 5,740 a
+    /// character (case:trapcost23: a character taken from 10 lines of 10
+    /// and of 30, one line drawn, and the first line and its newline, ten:
+    /// traced, `WinDrawChars` each line).
+    fn delete_cost(&mut self, field: u32, before: &[usize], from: usize, gone: usize) -> Result<f64, Stop> {
+        let shape = self.shape(field)?;
+        let first = shape.line_of(from);
+        let moved = before.len() != shape.starts.len()
+            || before
+                .iter()
+                .zip(&shape.starts)
+                .skip(first + 1)
+                .any(|(&a, &b)| a.saturating_sub(gone) != b);
+        let top = self.top_line(field);
+        let bottom = top + shape.visible();
+        let last = if moved { (shape.starts.len() + 1).min(bottom) } else { first + 1 };
+        let mut clocks = 46_000.0;
+        for line in first.max(top)..last.max(first.max(top)) {
+            let chars = if line < shape.starts.len() { shape.line_text(line).len() } else { 0 };
+            clocks += 27_000.0 + 5_740.0 * count(chars);
+        }
+        Ok(clocks)
+    }
+
+    /// What scrolling a field to its insertion point after text is put in
+    /// costs: a line at a time, each 60,000 clocks and 5,740 a character
+    /// of the line it brings into sight (memoclip's paste: the field
+    /// drawn, then 17 lines scrolled one by one, `WinScrollRectangle` and
+    /// the line each, in 23.5 ticks: traced).
+    fn scroll_cost(&mut self, field: u32, was_top: usize) -> Result<f64, Stop> {
+        let shape = self.shape(field)?;
+        let top = self.top_line(field);
+        let visible = shape.visible();
+        let mut clocks = 0.0;
+        for line in (was_top + visible)..(top + visible) {
+            let chars = if line < shape.starts.len() { shape.line_text(line).len() } else { 0 };
+            clocks += 60_000.0 + 5_740.0 * count(chars);
+        }
+        Ok(clocks)
+    }
+
+    /// Whether a field is drawn again as it changes.
+    fn shown(&self, field: u32) -> Result<bool, Stop> {
+        Ok(self.field_attr(field)? & VISIBLE != 0 && self.forms.active != 0)
+    }
+
+    /// Clocks passed in the system's own work.
+    fn spend(&mut self, clocks: f64) {
+        self.cpu.cycles += clocks as u64;
     }
 
     /// A field of dynamic size whose text now takes more lines or fewer
@@ -941,7 +1010,13 @@ impl Engine {
         let field = self.field_arg()?;
         let (from, to) = (self.arg16(4)?, self.arg16(6)?);
         let had = self.field_text(field)?.len();
+        let before = self.shape(field)?.starts;
         self.take_out(field, usize::from(from), usize::from(to))?;
+        if self.shown(field)? && from < to {
+            let gone = usize::from(to - from);
+            let clocks = self.delete_cost(field, &before, usize::from(from), gone)?;
+            self.spend(clocks);
+        }
         if self.field_text(field)?.len() < had {
             self.queue_field_changed(field)?;
             self.fields.undo = Some((field, Undo::Other));
@@ -1464,6 +1539,23 @@ impl Engine {
             self.set_upper_shift(false)?;
         }
         Ok(())
+    }
+
+    /// What `FldDrawField` costs, in clocks: its lines of text shown and
+    /// their characters, and more underlined (a field 160 wide and 12
+    /// lines high, 0 to 10 lines of 10 and 30 characters, each within a
+    /// tick of 20 draws: case:trapcost22).
+    pub(super) fn field_draw_cost(&mut self, field: u32) -> Result<f64, Stop> {
+        let shape = self.shape(field)?;
+        let top = self.top_line(field);
+        let shown = shape.starts.len().saturating_sub(top).min(shape.visible());
+        let chars: usize = (top..top + shown).map(|line| shape.line_text(line).len()).sum();
+        let (base, line, char) = if self.field_attr(field)? & UNDERLINED != 0 {
+            (236_500.0, 5_500.0, 5_740.0)
+        } else {
+            (154_500.0, 3_250.0, 5_700.0)
+        };
+        Ok(base + line * count(shown) + char * count(chars))
     }
 
     /// Whether a point is right of the text of the insertion point's

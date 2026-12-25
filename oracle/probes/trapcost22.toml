@@ -1,0 +1,3 @@
+about = "What drawing a field, and inserting into one, cost in the processor's time"
+configurations = ["iii-30"]
+timeout = 1200

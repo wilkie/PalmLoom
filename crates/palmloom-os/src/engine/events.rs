@@ -487,11 +487,16 @@ impl Engine {
                     continue;
                 };
                 let at = self.pen_seen(after);
+                // Seen lifted five ticks sooner than it is held after it
+                // is seen down: the press seen ten ticks after the host
+                // makes it, the lifting five (memoclip's taps held 0.2 s:
+                // their points from 9.5 to 21.2 ticks after they are
+                // asked for, lifted at 25.2: traced).
                 self.events.later.push_back(Later::Tap {
                     x: x as i16,
                     y: y as i16,
                     at,
-                    ticks: ms / 10,
+                    ticks: (ms / 10).saturating_sub(4),
                 });
             } else {
                 found = Some((x as i16, y as i16, ms));
