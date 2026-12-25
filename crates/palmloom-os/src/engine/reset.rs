@@ -118,6 +118,7 @@ impl Engine {
         if let Ok(Some(id)) = self.midi_sounds() {
             self.stamp(id, 1, 15, lately);
         }
+        self.leave_storage_runs();
         self.reset_baselines();
     }
 

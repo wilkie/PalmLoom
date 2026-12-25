@@ -423,6 +423,7 @@ In the order that builds an engine:
 | `copystring` | `SysCopyStringResource` of a string of the probe's own |
 | `appprefsdb` | `PrefSetAppPreferences` as the preferences' databases keep it, and `PrefGetAppPreferences` |
 | `resedit` | `DmNewResource` and `DmRemoveResource` in a database of resources the probe makes |
+| `storageholes` | The storage heap's small free runs as a probe starts: forty chunks of 2 bytes and forty of 4 made by `MemChunkNew` in heap 1, the bytes each takes; then forty of 2 by `DmNewHandle` after a database is made |
 | `reslocks` | The lock counts of a program's own resources: its code 1 locked once as it runs, the others none, each lock and unlock counted |
 | `prefshortcuts` | The ShortCuts panel launched; di chosen; Edit, its dialog; Cancel; Applications |
 | `prefclock` | The General panel: Set Time, the hour's arrow up, OK; Set Date, the 15th; Applications |
@@ -799,6 +800,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `copystring` | The string and its nought, nothing past; an empty one, its nought |
 | `appprefsdb` | Each preference a resource in Unsaved or Saved Preferences of the creator's type and the ID, its version then its bytes; a new one after the last, one set again replaced where it is, a change each; read back, its version and size |
 | `resedit` | `DmNewResource` adds after the last, `DmRemoveResource` takes one out and frees it, a change each; `DmWrite` into one, nought. 22 bytes of the heap for a resource of 3 or 4, 26 for one of 5 or 6 |
+| `storageholes` | A chunk takes the size asked and 8, even, or a free run whole where no more than 8 would be left; below the largest, runs of 16, 10, 36, 30, 42, 10, 12, 20, 36 and 138 bytes, and 16 free bytes elsewhere; a database made takes 92, its header's 88 first-fit and its directory's 4, which stay taken when it is deleted |
 | `prefshortcuts` | Screens by hash. Only the shortcuts not beginning with a period are listed; drawn again after the dialog, the list's current row is inverted whole |
 | `prefclock` | Screens by hash. Set Time is the panel's own dialog, Set Date the System's `SelectDay`; the panel sets the clock with `TimSetSeconds` |
 | `prefset` | Auto-off is read back as set, and is byte 8 of the system preferences. `SysSetAutoOffTime` answers the seconds before: 120 after the reset. Each choice n of 2 to 10 is byte n+1 of the system preferences. A volume set to 0 sets its level off, 1; to another, on, 0. `SndSetDefaultVolume` leaves those it is given nil; all are 64 after the reset. The choices 20 to 26 read back as set, the eighteen bytes unchanged |

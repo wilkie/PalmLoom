@@ -654,6 +654,7 @@ impl Engine {
             0xA066 => self.dm_search_resource(),
             0xA00C => self.mem_heap_size(),
             0xA00D => self.mem_heap_flags(),
+            0xA011 => self.mem_chunk_new(),
             0xA012 => self.mem_chunk_free(),
             0xA013 => self.mem_ptr_new(),
             0xA014 => self.mem_ptr_recover_handle(),

@@ -1,0 +1,669 @@
+{
+  "case": "storageholes",
+  "caseHash": "sha256:8484c735f33a05bad8d34210b371ce41ce8b31c982926776b5d51a23d01e6cbc",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "free",
+          "result": "1986596"
+        },
+        {
+          "args": "before",
+          "function": "not largest",
+          "result": "366"
+        },
+        {
+          "args": "two 0",
+          "function": "taken",
+          "result": "16"
+        },
+        {
+          "args": "two 1",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 2",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 3",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 4",
+          "function": "taken",
+          "result": "16"
+        },
+        {
+          "args": "two 5",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 6",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 7",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 8",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 9",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 10",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 11",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "two 12",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 13",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "two 14",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 15",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 16",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 17",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 18",
+          "function": "taken",
+          "result": "16"
+        },
+        {
+          "args": "two 19",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 20",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 21",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 22",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 23",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 24",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 25",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 26",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 27",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 28",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 29",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 30",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 31",
+          "function": "taken",
+          "result": "18"
+        },
+        {
+          "args": "two 32",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 33",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 34",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 35",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 36",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 37",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 38",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two 39",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "two freed",
+          "function": "free",
+          "result": "1986596"
+        },
+        {
+          "args": "four 0",
+          "function": "taken",
+          "result": "16"
+        },
+        {
+          "args": "four 1",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 2",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 3",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 4",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 5",
+          "function": "taken",
+          "result": "18"
+        },
+        {
+          "args": "four 6",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 7",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 8",
+          "function": "taken",
+          "result": "18"
+        },
+        {
+          "args": "four 9",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 10",
+          "function": "taken",
+          "result": "20"
+        },
+        {
+          "args": "four 11",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 12",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 13",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 14",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 15",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 16",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 17",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 18",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 19",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 20",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 21",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 22",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 23",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 24",
+          "function": "taken",
+          "result": "18"
+        },
+        {
+          "args": "four 25",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 26",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 27",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 28",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 29",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 30",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 31",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 32",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 33",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 34",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 35",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 36",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 37",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 38",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four 39",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "four freed",
+          "function": "free",
+          "result": "1986596"
+        },
+        {
+          "args": "made",
+          "function": "taken",
+          "result": "92"
+        },
+        {
+          "args": "0",
+          "function": "taken",
+          "result": "16"
+        },
+        {
+          "args": "1",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "2",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "3",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "4",
+          "function": "taken",
+          "result": "16"
+        },
+        {
+          "args": "5",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "6",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "7",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "8",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "9",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "10",
+          "function": "taken",
+          "result": "18"
+        },
+        {
+          "args": "11",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "12",
+          "function": "taken",
+          "result": "12"
+        },
+        {
+          "args": "13",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "14",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "15",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "16",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "17",
+          "function": "taken",
+          "result": "16"
+        },
+        {
+          "args": "18",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "19",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "20",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "21",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "22",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "23",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "24",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "25",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "26",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "27",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "28",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "29",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "30",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "31",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "32",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "33",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "34",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "35",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "36",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "37",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "38",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "39",
+          "function": "taken",
+          "result": "10"
+        },
+        {
+          "args": "freed",
+          "function": "free",
+          "result": "1986504"
+        },
+        {
+          "args": "deleted",
+          "function": "free",
+          "result": "1986592"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

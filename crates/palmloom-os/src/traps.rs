@@ -76,6 +76,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA00C, "MemHeapSize", 2),
     kept_trap(0xA00D, "MemHeapFlags", 2),
     kept_trap(0xA00E, "MemHeapCompact", 2),
+    kept_trap(0xA011, "MemChunkNew", 8),
     kept_trap(0xA012, "MemChunkFree", 4),
     kept_trap(0xA013, "MemPtrNew", 4),
     kept_trap(0xA014, "MemPtrRecoverHandle", 4),

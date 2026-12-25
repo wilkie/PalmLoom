@@ -1555,6 +1555,20 @@ blank lines count every line; one laid out before draws the new text in
 the old lines' lengths. Anything else such a field is asked is not
 measured.
 
+The storage heap's chunks are placed as the ROM's allocator places
+them: a chunk takes the size asked and its header's 8, even, in the
+first free run it fits (the last, for one not to move), and takes the
+run whole where no more than 8 bytes would be left (read out). Chunks
+of 2 and of 4 bytes made one after another as a probe starts map the
+reference's free runs below its largest: 16, 10, 36, 30, 42, 10, 12, 20,
+36 and 138 bytes, PalmLoom leaving them after the reset's databases
+(`storageholes`), so a resource of 5 or 6 bytes takes 16 of them, as
+`resedit` and `appprefsdb` measured. `MemChunkNew` makes chunks in the
+dynamic and storage heaps. A database made puts its header first-fit in
+those runs and grows the directory in place into the run of 42, and
+PalmLoom does not place either yet: the chunks made after fall in other
+runs (a gap).
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

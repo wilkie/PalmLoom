@@ -34,49 +34,7 @@ reason = "The records' database deleted, the reference has 4 bytes fewer free th
 
 [[gap]]
 case = "appprefsdb"
-where = { function = "free", args = "PLpa 1" }
-kind = "gap"
-reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
-
-[[gap]]
-case = "appprefsdb"
-where = { function = "free", args = "PLpa 0" }
-kind = "gap"
-reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
-
-[[gap]]
-case = "appprefsdb"
-where = { function = "free", args = "addr 1" }
-kind = "gap"
-reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
-
-[[gap]]
-case = "appprefsdb"
 where = { function = "free", args = "PLpa 1 saved" }
-kind = "gap"
-reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
-
-[[gap]]
-case = "resedit"
-where = { function = "free", args = "abcd 1" }
-kind = "gap"
-reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
-
-[[gap]]
-case = "resedit"
-where = { function = "free", args = "abcd 2" }
-kind = "gap"
-reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
-
-[[gap]]
-case = "resedit"
-where = { function = "free", args = "wxyz 1" }
-kind = "gap"
-reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
-
-[[gap]]
-case = "resedit"
-where = { function = "free", args = "abcd 1 again" }
 kind = "gap"
 reason = "A resource of 5 or 6 bytes takes 2 bytes more of the reference's storage heap than its list's 10 and its chunk's 8 and even size account for, where one of 3 or 4, and a record of 10, take no more (resedit, dbheap). How the reference sizes or places such a chunk is not found; PalmLoom's chunks are of even size."
 
@@ -627,18 +585,6 @@ reason = "BPM2Delay counts down eleven seconds by TimGetSeconds before it lets y
 
 [[gap]]
 case = "handletable"
-where = { function = "MemHeapFreeBytes", args = "after record 0" }
-kind = "gap"
-reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
-
-[[gap]]
-case = "handletable"
-where = { function = "MemHeapFreeBytes", args = "after record 1" }
-kind = "gap"
-reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
-
-[[gap]]
-case = "handletable"
 where = { function = "MemHeapFreeBytes", args = "after record 9" }
 kind = "gap"
 reason = "As records are made, the reference's storage heap has 4 to 34 bytes fewer free than PalmLoom's, which counts 20 for each, its chunk of 12 and 8 more of its database's list: 24 for the first, and two to fourteen more at a few after. A table of handles' pointers made costs the same in both. Where the reference's go is not found."
@@ -831,3 +777,51 @@ case = "memoundo"
 where = { function = "drawn", args = "restored" }
 kind = "gap"
 reason = "The insertion point's blink, in the other phase at this picture: Undo of the cut puts 458 characters back, and the reference draws the field again in 11.5 ticks and scrolls it 7 lines in 10.2, its blink begun at 1551.0 ticks; PalmLoom's costs, fitted to lines of letters (case:trapcost22, case:trapcost23) and memoclip's scroll, give 13.2 and 8.8, and begin it 2.1 ticks later (traced). What a line of these words costs to draw is not measured."
+[[gap]]
+case = "storageholes"
+where = { function = "taken", args = "10" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+
+[[gap]]
+case = "storageholes"
+where = { function = "taken", args = "11" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+
+[[gap]]
+case = "storageholes"
+where = { function = "taken", args = "12" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+
+[[gap]]
+case = "storageholes"
+where = { function = "taken", args = "13" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+
+[[gap]]
+case = "storageholes"
+where = { function = "taken", args = "17" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+
+[[gap]]
+case = "storageholes"
+where = { function = "taken", args = "18" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+
+[[gap]]
+case = "storageholes"
+where = { function = "taken", args = "31" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+
+[[gap]]
+case = "storageholes"
+where = { function = "free", args = "deleted" }
+kind = "gap"
+reason = "Where the reference puts a database's header in the storage heap, and its directory's entry: a database of records made takes 92 bytes, its header's chunk of 88 first-fit in the free runs (the run of 138 left 50) and 4 more of the directory's chunk, grown in place into the run of 42 after it; deleted, those 4 stay taken. PalmLoom counts a database's header and its entry without placing them, so the chunks made after fall in other runs."
+

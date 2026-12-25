@@ -1,0 +1,3 @@
+about = "the storage heap's small free runs as a probe starts"
+configurations = ["iii-30"]
+timeout = 600

@@ -30,11 +30,25 @@ const STORAGE_SIZE: u32 = 0x0008_0000;
 const REFERENCE_STORAGE_SIZE: u32 = 1_998_578;
 /// What the reference's storage heap holds as a probe starts that
 /// PalmLoom's does not, but the probe's own database: its own workings,
-/// and its databases' headers [measured: case:ramheaps].
-const UNHELD: u32 = 1_120 + HOLE;
-/// A free run in the reference's storage heap apart from its last, as a
-/// probe starts: free, but not the largest [measured: case:ramheaps].
+/// and its databases' headers [measured: case:ramheaps], less what
+/// PalmLoom holds between its free runs for them (`RUNS`), and the free
+/// bytes it leaves no run for.
+const UNHELD: u32 = 1_120 - RUNS.len() as u32 * (HEADER + BETWEEN) + UNPLACED;
+/// The reference's storage heap's free bytes apart from its largest run,
+/// as a probe starts [measured: case:ramheaps, case:storageholes#not
+/// largest].
 const HOLE: u32 = 366;
+/// Its free runs below its largest, lowest first: chunks of two bytes
+/// made one after another take ten bytes each, or a run whole where it
+/// is no more than eighteen, and of four bytes twelve or a run of twenty
+/// or less, as these runs give and no others of no more than 366 bytes
+/// [measured: case:storageholes, `MemChunkNew` in heap 1]. PalmLoom
+/// leaves them after the reset's databases, a chunk of `BETWEEN` bytes
+/// after each for the system's that are there.
+const RUNS: [u32; 10] = [16, 10, 36, 30, 42, 10, 12, 20, 36, 138];
+const BETWEEN: u32 = 2;
+/// The rest of `HOLE`, past the runs: free, where it is not found.
+const UNPLACED: u32 = HOLE - 350;
 /// The handles' pointers, after a heap's header: four bytes each
 /// [measured: case:memory#handle apart, the handles], 256 of them in the
 /// span they are kept in. The storage heap's table is the span's last
@@ -66,6 +80,10 @@ pub(super) struct Chunk {
     locks: u32,
     /// The address of its pointer, where it has a handle.
     handle: Option<u32>,
+    /// The bytes past its room it took: a free run of no more than eight
+    /// after it is not left, but taken whole [read out: +$B4A6, +$B5AA,
+    /// the free chunk split only where more than eight bytes are over].
+    spare: u32,
 }
 
 impl Chunk {
@@ -178,7 +196,7 @@ impl Heap {
             if at - HEADER > from {
                 holes.push((from, at - HEADER));
             }
-            from = at + Chunk::room(chunk.size);
+            from = at + Chunk::room(chunk.size) + chunk.spare;
         }
         if self.after() > from {
             holes.push((from, self.after()));
@@ -187,20 +205,26 @@ impl Heap {
     }
 
     /// Finds room for a chunk: from the bottom for one that can move, from
-    /// the top for one that cannot.
-    fn place(&self, size: u32, movable: bool) -> Option<u32> {
+    /// the top for one that cannot [read out: +$B442, the first free chunk
+    /// that fits, or the last]; and the bytes it takes past its room, the
+    /// whole run where no more than eight would be left.
+    fn place(&self, size: u32, movable: bool) -> Option<(u32, u32)> {
         let needs = HEADER.checked_add(Chunk::room(size))?;
         let holes = self.holes();
         let fits = |hole: &&(u32, u32)| hole.1 - hole.0 >= needs;
-        if movable {
-            holes.iter().find(fits).map(|hole| hole.0 + HEADER)
+        let hole = if movable {
+            holes.iter().find(fits)
         } else {
-            holes
-                .iter()
-                .rev()
-                .find(fits)
-                .map(|hole| hole.1 - Chunk::room(size))
-        }
+            holes.iter().rev().find(fits)
+        }?;
+        let over = hole.1 - hole.0 - needs;
+        Some(if over <= HEADER {
+            (hole.0 + HEADER, over)
+        } else if movable {
+            (hole.0 + HEADER, 0)
+        } else {
+            (hole.1 - Chunk::room(size), 0)
+        })
     }
 
     /// Where the chunk after this one begins, header and all, or the heap
@@ -256,11 +280,12 @@ impl Engine {
     /// A chunk in a heap: by handle, from the bottom; by pointer, from the
     /// top.
     pub(super) fn new_chunk(&mut self, heap: usize, size: u32, handle: Option<u32>) -> Option<u32> {
-        let at = self.heaps[heap].place(size, handle.is_some())?;
+        let (at, spare) = self.heaps[heap].place(size, handle.is_some())?;
         let chunk = Chunk {
             size,
             locks: 0,
             handle,
+            spare,
         };
         self.heaps[heap].chunks.insert(at, chunk);
         Some(at)
@@ -273,7 +298,7 @@ impl Engine {
     fn resize(&mut self, at: u32, size: u32, asked: &str) -> Result<u32, Stop> {
         let chunk = self.chunk_at(at, asked)?;
         if at + Chunk::room(size) <= self.heap_at(at).limit(at) {
-            self.heap_at(at).chunks.insert(at, Chunk { size, ..chunk });
+            self.heap_at(at).chunks.insert(at, Chunk { size, spare: 0, ..chunk });
             return Ok(0);
         }
         let Some(handle) = chunk.handle.filter(|_| chunk.locks == 0) else {
@@ -289,13 +314,13 @@ impl Engine {
         };
         let heap = self.heap_at(at);
         heap.chunks.remove(&at);
-        let Some(to) = heap.place(size, true) else {
+        let Some((to, spare)) = heap.place(size, true) else {
             heap.chunks.insert(at, chunk);
             return fault(format!(
                 "{asked}: no room, and what the reference answers is not measured"
             ));
         };
-        self.heap_at(to).chunks.insert(to, Chunk { size, ..chunk });
+        self.heap_at(to).chunks.insert(to, Chunk { size, spare, ..chunk });
         self.write(to, &bytes)?;
         self.write32(handle, to)?;
         Ok(0)
@@ -344,6 +369,63 @@ impl Engine {
         if at != 0 {
             self.heap_steps.push(HeapStep::Fixed(at, size));
         }
+        self.cpu.registers.a[0] = at;
+        Ok(())
+    }
+
+    /// The storage heap's free runs below its largest, as the reset
+    /// leaves them (`RUNS`): made in its largest, from its start.
+    pub(super) fn leave_storage_runs(&mut self) {
+        let heap = &mut self.heaps[STORAGE_HEAP];
+        let Some(&(mut from, _)) = heap.holes().iter().max_by_key(|(from, to)| to - from) else {
+            return;
+        };
+        for run in RUNS {
+            let at = from + run + HEADER;
+            let held = Chunk {
+                size: BETWEEN,
+                locks: 1,
+                handle: None,
+                spare: 0,
+            };
+            heap.chunks.insert(at, held);
+            from = at + BETWEEN;
+        }
+    }
+
+    /// `MemPtr MemChunkNew(UInt16 heapID, UInt32 size, UInt16 attr)`, in the
+    /// dynamic heap or the storage heap: one not to move where its
+    /// attributes say so, its pointer; else one to move, its handle [read
+    /// out: +$992E]. None of no bytes or more than 65,505 [read out:
+    /// +$B32E]. Other attributes, an owner among them, are not measured.
+    pub(super) fn mem_chunk_new(&mut self) -> Answer {
+        const NOT_MOVABLE: u16 = 0x0200;
+        let (heap, size, attr) = (self.arg16(0)?, self.arg32(2)?, self.arg16(6)?);
+        let heap = match heap {
+            0 => DYNAMIC,
+            1 => STORAGE_HEAP,
+            _ => return fault(format!("MemChunkNew in heap {heap}: not measured")),
+        };
+        if attr & !NOT_MOVABLE != 0 {
+            return fault(format!("MemChunkNew of attributes {attr:04x}: not measured"));
+        }
+        if size == 0 || size > 65_505 {
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        }
+        let at = if attr & NOT_MOVABLE != 0 {
+            let at = self.new_chunk(heap, size, None).unwrap_or(0);
+            if heap == DYNAMIC && at != 0 {
+                self.heap_steps.push(HeapStep::Fixed(at, size));
+            }
+            at
+        } else {
+            let handle = self.new_handle(heap, size)?.unwrap_or(0);
+            if heap == DYNAMIC && handle != 0 {
+                self.heap_steps.push(HeapStep::Movable(handle, size));
+            }
+            handle
+        };
         self.cpu.registers.a[0] = at;
         Ok(())
     }
@@ -743,7 +825,7 @@ impl Engine {
         let more = REFERENCE_STORAGE_SIZE - STORAGE_SIZE - own;
         let holes = self.heaps[STORAGE_HEAP].holes();
         let mut free: u32 = holes.iter().map(|(from, to)| to - from).sum();
-        free += more + HOLE;
+        free += more + UNPLACED;
         let last = holes.last().filter(|(_, to)| *to == self.heaps[STORAGE_HEAP].after());
         let largest = holes
             .iter()
