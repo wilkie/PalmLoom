@@ -418,6 +418,7 @@ In the order that builds an engine:
 | `netopen` | The Net library found, its open count, and `NetLibOpenIfCloseWait` |
 | `netsettings` | The Net library's settings as the Network panel sets them, and Net Prefs |
 | `fieldrecalc` | `FldRecalculateField` after `FldSetTextHandle` |
+| `fieldtextptr` | `FldSetTextPtr` on fields of six, three and twelve lines, then `FldDrawField`, `FldGetTextHeight` and `FldGetNumberOfBlankLines`, before and after `FldRecalculateField` without drawing and with |
 | `fieldheight` | `FldSendHeightChangeNotification`: the event it queues |
 | `copystring` | `SysCopyStringResource` of a string of the probe's own |
 | `appprefsdb` | `PrefSetAppPreferences` as the preferences' databases keep it, and `PrefGetAppPreferences` |
@@ -793,6 +794,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `netopen` | "Net.lib" found, reference 3; `NetLibOpenCount` 0, count 0; `NetLibOpenIfCloseWait` 0x1202 (`netErrNotOpen`); the count still 0 |
 | `netsettings` | Every call answers 0; Net Prefs from no records to 5, 102 bytes, 5 changes (PalmLoom: none, three gaps) |
 | `fieldrecalc` | One line: nothing, not drawn; more lines: nothing changed, drawn when asked |
+| `fieldtextptr` | Of more lines, the lines kept as they were: a field with none yet is drawn empty, every line counted in its height and blank; one laid out before draws the new text in the old lines' lengths; `FldRecalculateField` without drawing makes empty lines where there were none, and lays out only when it draws |
 | `fieldheight` | `fldHeightChangedEvent`, its height lines times 11, its position as given; one sent while another waits takes its place |
 | `copystring` | The string and its nought, nothing past; an empty one, its nought |
 | `appprefsdb` | Each preference a resource in Unsaved or Saved Preferences of the creator's type and the ID, its version then its bytes; a new one after the last, one set again replaced where it is, a change each; read back, its version and size |

@@ -1546,6 +1546,15 @@ the insertion point there again at each sample, so its blink begins as
 it is lifted. Fourteen pictures in twelve probes still catch the blink
 in the other phase.
 
+`FldSetTextPtr` sets only the text and its length: a field of more
+than one line keeps the lines it had, until `FldSetText`,
+`FldSetTextHandle`, `FldSetFont` or `FldRecalculateField` drawing lays
+it out again (`fieldtextptr`). A form drawn makes no lines for a field
+with no text, so such a field is drawn empty, and its text height and
+blank lines count every line; one laid out before draws the new text in
+the old lines' lengths. Anything else such a field is asked is not
+measured.
+
 Back to the ROM's programs: Graffiti's state indicator now shows the
 punctuation shift (the symbol font's dot, 16) and caps lock (its arrow
 over a line, 13) as a memo's writing turns them on, and erases them as

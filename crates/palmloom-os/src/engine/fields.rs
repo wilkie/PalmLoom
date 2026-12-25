@@ -89,6 +89,17 @@ pub(super) struct Fields {
     handed: std::collections::BTreeSet<u32>,
     /// Tables' own fields.
     tables: std::collections::BTreeSet<u32>,
+    /// The lines of fields of more than one line as `FldSetTextPtr` left
+    /// them, not laid out again for the text it gave: each line's start
+    /// and length, from the first shown; none where the field had no
+    /// lines yet. `FldSetTextPtr` sets only the text and its length [read
+    /// out: +$36D86], and the field's drawing, its text's height and its
+    /// blank lines read the lines it has [measured: case:fieldtextptr].
+    unlaid: std::collections::BTreeMap<u32, Option<Vec<(u16, u16)>>>,
+    /// The fields of more than one line laid out with text since they were
+    /// made, which have lines: a form drawn makes none for a field with no
+    /// text [measured: case:fieldtextptr#drawn, its blank lines after].
+    laid: std::collections::BTreeSet<u32>,
 }
 
 /// A change Undo would undo.
@@ -189,6 +200,8 @@ impl Engine {
     /// A form's field made anew: nothing kept of the one that was there.
     pub(super) fn forget_field(&mut self, field: u32) {
         self.fields.kept.remove(&field);
+        self.fields.unlaid.remove(&field);
+        self.fields.laid.remove(&field);
     }
 
     pub(super) fn field_attr(&self, field: u32) -> Result<u16, Stop> {
@@ -212,6 +225,16 @@ impl Engine {
     }
 
     fn shape(&self, field: u32) -> Result<Shape, Stop> {
+        if self.fields.unlaid.contains_key(&field) {
+            return super::fault(
+                "a field FldSetTextPtr gave text, its lines not laid out again, but drawn or measured: not measured",
+            );
+        }
+        self.laid_shape(field)
+    }
+
+    /// The field's text laid out in lines anew.
+    fn laid_shape(&self, field: u32) -> Result<Shape, Stop> {
         let (l, t, w, h) = self.plain_rectangle(field + RECT)?;
         let font = self.byte(field + FONT)?;
         let (_, line) = Self::measured(font, b"")?;
@@ -238,6 +261,7 @@ impl Engine {
     /// 2 makes it 18 [measured: case:texthandle#typed]; whether it is
     /// sixteen more or fifteen past what is needed is not told apart.
     pub(super) fn set_field_text(&mut self, field: u32, text: &[u8], typed: bool) -> Answer {
+        self.lay_out(field);
         let mut handle = self.read32(field + HANDLE)?;
         let needed = text.len() as u32 + 1;
         let block = u32::from(self.read16(field + BLOCK)?);
@@ -323,6 +347,7 @@ impl Engine {
         offset: u32,
         size: u16,
     ) -> Answer {
+        self.lay_out(field);
         self.release_field_text(field)?;
         let at = self.lock_handle(handle)? + offset;
         self.fields.locked.insert(handle);
@@ -582,8 +607,31 @@ impl Engine {
         Ok(())
     }
 
+    /// Each line's start and end, from the first drawn: as laid out, or
+    /// as `FldSetTextPtr` left them, drawn from the text it gave [measured:
+    /// case:fieldtextptr#six, long set].
+    fn drawn_lines(&self, field: u32, shape: &Shape) -> Result<(usize, Vec<(usize, usize)>), Stop> {
+        if let Some(lines) = self.fields.unlaid.get(&field) {
+            let mut spans = Vec::new();
+            for &(start, length) in lines.iter().flatten() {
+                let (start, end) = (usize::from(start), usize::from(start) + usize::from(length));
+                if end > shape.text.len() {
+                    return super::fault("a field drawn with lines left longer than its text: not measured");
+                }
+                spans.push((start, end));
+            }
+            return Ok((0, spans));
+        }
+        let end = shape.text.len();
+        let spans = (0..shape.starts.len())
+            .map(|line| (shape.starts[line], shape.starts.get(line + 1).copied().unwrap_or(end)))
+            .collect();
+        Ok((self.top_line(field), spans))
+    }
+
     fn draw_field_lines(&mut self, field: u32, attr: u16) -> Answer {
-        let shape = self.shape(field)?;
+        let shape = self.laid_shape(field)?;
+        let (first, spans) = self.drawn_lines(field, &shape)?;
         let [left, top, width, height] = shape.bounds;
         if attr & VISIBLE != 0 {
             let erased = if height < shape.line {
@@ -593,7 +641,6 @@ impl Engine {
             };
             self.rectangle_in_draw([left, top, width, erased], 0, Mode::Erase)?;
         }
-        let first = self.top_line(field);
         let (from, to) = self.selection(field)?;
         let mut y = top;
         let mut index = first;
@@ -604,8 +651,11 @@ impl Engine {
         // the keyboard's field of a category's name, one line underlined].
         let single = attr & SINGLE_LINE != 0;
         while if single { index == first } else { y + shape.line <= top + height } {
-            if index < shape.starts.len() {
-                let text = shape.line_text(index).to_vec();
+            if let Some(&(start, end)) = spans.get(index) {
+                let mut text = shape.text[start..end].to_vec();
+                if text.last() == Some(&b'\n') {
+                    text.pop();
+                }
                 // Right-justified, it ends at the field's right
                 // [measured: case:calculator#first]; centered, not measured.
                 let x = match attr & JUSTIFICATION {
@@ -649,13 +699,7 @@ impl Engine {
             // too [measured: case:fields#selected]; a line's linefeed too,
             // as wide as the font has it [measured: case:memoclip#launch,
             // a memo selected whole].
-            if index < shape.starts.len() {
-                let start = shape.starts[index];
-                let end = shape
-                    .starts
-                    .get(index + 1)
-                    .copied()
-                    .unwrap_or(shape.text.len());
+            if let Some(&(start, end)) = spans.get(index) {
                 let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
                 if from < to {
                     let x0 = font::line_width(usize::from(shape.font), &shape.text[start..from]);
@@ -693,6 +737,19 @@ impl Engine {
         let redraw = self.byte(self.cpu.registers.sp() + 4)? != 0;
         if self.field_attr(field)? & SINGLE_LINE != 0 {
             return Ok(());
+        }
+        // Lines `FldSetTextPtr` left: not laid out unless drawn, lines made,
+        // none long, where there were none [read out: +$3676E, +$3677C;
+        // measured: case:fieldtextptr#six recalculated].
+        if let Some(lines) = self.fields.unlaid.get(&field).cloned() {
+            if !redraw {
+                if lines.is_none() {
+                    let visible = self.laid_shape(field)?.visible();
+                    self.fields.unlaid.insert(field, Some(vec![(0, 0); visible]));
+                }
+                return Ok(());
+            }
+            self.lay_out(field);
         }
         if self.top_line(field) != 0 {
             return super::fault("FldRecalculateField of a field scrolled: not measured");
@@ -1025,10 +1082,20 @@ impl Engine {
     }
 
     /// `void FldSetTextPtr(FieldType *fldP, Char *textP)`: its text, not
-    /// copied and not drawn [measured: case:fields#read only].
+    /// copied and not drawn [measured: case:fields#read only]; a field of
+    /// more than one line keeps the lines it had, not laid out for it
+    /// [measured: case:fieldtextptr].
     pub(super) fn fld_set_text_ptr(&mut self) -> Answer {
         let field = self.field_arg()?;
         let text = self.arg32(4)?;
+        if self.field_attr(field)? & SINGLE_LINE == 0 && !self.fields.unlaid.contains_key(&field) {
+            let lines = if self.fields.laid.contains(&field) || !self.field_text(field)?.is_empty() {
+                Some(self.laid_lines(field)?)
+            } else {
+                None
+            };
+            self.fields.unlaid.insert(field, lines);
+        }
         let length = if text == 0 {
             0
         } else {
@@ -1040,6 +1107,29 @@ impl Engine {
         self.set_selection(field, (0, 0))?;
         self.fields.kept.insert(field, (0, 0));
         Ok(())
+    }
+
+    /// The field laid out for its text again: the lines `FldSetTextPtr`
+    /// left gone.
+    fn lay_out(&mut self, field: u32) {
+        self.fields.unlaid.remove(&field);
+        self.fields.laid.insert(field);
+    }
+
+    /// The lines shown as the field has them laid out, each one's start
+    /// and length.
+    fn laid_lines(&self, field: u32) -> Result<Vec<(u16, u16)>, Stop> {
+        let shape = self.laid_shape(field)?;
+        let (top, end) = (self.top_line(field), shape.text.len());
+        Ok((top..top + shape.visible())
+            .map(|line| match shape.starts.get(line) {
+                Some(&start) => {
+                    let next = shape.starts.get(line + 1).copied().unwrap_or(end);
+                    (start as u16, (next - start) as u16)
+                }
+                None => (end as u16, 0),
+            })
+            .collect())
     }
 
     /// `Char *FldGetTextPtr(const FieldType *fldP)`: nil before it has text.
@@ -1095,6 +1185,7 @@ impl Engine {
     pub(super) fn fld_set_font(&mut self) -> Answer {
         let field = self.field_arg()?;
         let font = self.byte(self.cpu.registers.sp() + 4)?;
+        self.lay_out(field);
         self.write(field + FONT, &[font])?;
         let (first, _) = self.selection(field)?;
         self.set_insertion(field, first)?;
@@ -1237,6 +1328,28 @@ impl Engine {
     /// `UInt16 FldGetNumberOfBlankLines(const FieldType *fldP)`.
     pub(super) fn fld_get_number_of_blank_lines(&mut self) -> Answer {
         let field = self.field_arg()?;
+        if let Some(lines) = self.fields.unlaid.get(&field).cloned() {
+            let shape = self.laid_shape(field)?;
+            // From the last line up, those of no length; one fewer where a
+            // line has length and the text ends in a linefeed; all where
+            // the field has no lines [read out: +$37C8C, +$37CA8;
+            // measured: case:fieldtextptr].
+            let blank = match lines {
+                None => shape.visible(),
+                Some(lines) => {
+                    let blank = lines.iter().rev().take_while(|line| line.1 == 0).count();
+                    if blank == 0 || blank == lines.len() {
+                        blank
+                    } else if shape.text.is_empty() {
+                        return super::fault("FldGetNumberOfBlankLines of lines left long, no text: not measured");
+                    } else {
+                        blank - usize::from(shape.text.last() == Some(&b'\n'))
+                    }
+                }
+            };
+            self.cpu.registers.d[0] = blank as u32;
+            return Ok(());
+        }
         let shape = self.shape(field)?;
         self.cpu.registers.d[0] = (shape.visible() - self.lines_shown(field, &shape)) as u32;
         Ok(())
@@ -1247,6 +1360,23 @@ impl Engine {
     /// the empty line after a linefeed at the end not among them.
     pub(super) fn fld_get_text_height(&mut self) -> Answer {
         let field = self.field_arg()?;
+        if let Some(lines) = self.fields.unlaid.get(&field).cloned() {
+            let shape = self.laid_shape(field)?;
+            // One line where there is no text; else the lines from the
+            // first that have length, and all where the field has no
+            // lines, as the reference reads them from its memory's start
+            // [read out: +$377C6, +$377EA; measured: case:fieldtextptr, of
+            // six, three and twelve lines].
+            let count = if shape.text.is_empty() {
+                1
+            } else {
+                lines.map_or(shape.visible(), |lines| {
+                    lines.iter().take_while(|line| line.1 != 0).count()
+                })
+            };
+            self.cpu.registers.d[0] = (count as i32 * shape.line) as u32;
+            return Ok(());
+        }
         let shape = self.shape(field)?;
         let shown = self.lines_shown(field, &shape);
         // The empty line after a linefeed that ends the text, shown, not
@@ -1546,10 +1676,13 @@ impl Engine {
     /// lines high, 0 to 10 lines of 10 and 30 characters, each within a
     /// tick of 20 draws: case:trapcost22).
     pub(super) fn field_draw_cost(&mut self, field: u32) -> Result<f64, Stop> {
-        let shape = self.shape(field)?;
-        let top = self.top_line(field);
-        let shown = shape.starts.len().saturating_sub(top).min(shape.visible());
-        let chars: usize = (top..top + shown).map(|line| shape.line_text(line).len()).sum();
+        let shape = self.laid_shape(field)?;
+        let (top, spans) = self.drawn_lines(field, &shape)?;
+        let shown = spans.len().saturating_sub(top).min(shape.visible());
+        let chars: usize = spans[top..top + shown]
+            .iter()
+            .map(|&(start, end)| end - start - usize::from(end > start && shape.text[end - 1] == b'\n'))
+            .sum();
         let (base, line, char) = if self.field_attr(field)? & UNDERLINED != 0 {
             (236_500.0, 5_500.0, 5_740.0)
         } else {
@@ -1708,6 +1841,7 @@ impl Engine {
     /// case:texthandle].
     pub(super) fn fld_set_text_handle(&mut self) -> Answer {
         let (field, handle) = (self.field_arg()?, self.arg32(4)?);
+        self.lay_out(field);
         let was = self.read32(field + HANDLE)?;
         if was != 0 && self.fields.locked.remove(&was) {
             self.unlock_handle(was)?;

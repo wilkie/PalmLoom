@@ -1,0 +1,3 @@
+about = "FldSetTextPtr on fields of more than one line, and FldRecalculateField after"
+configurations = ["iii-30"]
+timeout = 900
