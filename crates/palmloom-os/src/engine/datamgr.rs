@@ -294,12 +294,18 @@ impl Engine {
         // Its cost: of a database the program made, 144,900 clocks and
         // 10,700 for each it made before; of a name none has, 303,000 and
         // 10,600 for each it has made (none, ten and twenty made,
-        // case:trapcost21, as DietLog finds its own at launch). Of another
-        // found, not measured, and nothing charged.
+        // case:trapcost21, as DietLog finds its own at launch). Of a
+        // program of the ROM, whose databases are looked through after
+        // memory's twelve and those made: 147,600 and 5,570 for each of
+        // the ROM's before it (eight of them found, traced: case:memoshift,
+        // case:mail, case:addrcard and others as they launch one). Of
+        // another found, not measured, and nothing charged.
         let clocks = match (found, self.made_before(&name)) {
             (None, _) => 303_000.0 + 10_600.0 * self.made_databases(),
             (Some(_), Some(before)) => 144_900.0 + 10_700.0 * before,
-            (Some(_), None) => 0.0,
+            (Some(id), None) => self.rom_databases_before(id).map_or(0.0, |before| {
+                147_600.0 + 9_940.0 * self.made_databases() + 5_570.0 * before
+            }),
         };
         self.cpu.cycles += clocks as u64;
         self.cpu.registers.d[0] = found.unwrap_or(0);

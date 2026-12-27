@@ -330,23 +330,16 @@ const BATTERY_AFTER_PEN: u32 = 501;
 /// after their cold boot.
 const CLOCK_START: u32 = 0xB0D0_8D00;
 
-/// The tick a program is launched at on the reference: the system's ticks
-/// since it started, the host's time to install the program counted, a
-/// tick each 10,013 bytes, 16.4 clocks a byte, as `MemMove` copies them:
-/// 968 for a program of 1,598 bytes, 969 of 16,638, 971 of 31,638. Where
-/// in its tick the smallest lands is fitted to those (12,409 to 88,234
-/// clocks in, the middle taken). The release ROM's: the debug ROM's are eight later
-/// [measured: case:launchticks, case:launchticks2, case:launchticks3].
 /// The tick a program put on the device by the host's installer
 /// (`oracle/host/install.lua`) is launched at: the tick the installer
 /// tells, at whose edge it calls `SysUIAppSwitch`, and 1,829,083 clocks
-/// and 1,775,000 clocks later and the clocks of the launch's two looks
+/// and 1,765,200 clocks later and the clocks of the launch's two looks
 /// into the program (`launch_lookups`), as the OS launches it: fitted
 /// to the probe's and Invaders' first calls, traced 11.06 and 11.05 ticks
 /// after [measured: case:launchinstall],
 /// what `SysAppStartup` then costs charged as it is called.
 pub(super) fn installed_launch_ticks(installed: u32, looked: u64) -> (u32, u64) {
-    let clocks = 1_775_000 + looked;
+    let clocks = 1_765_200 + looked;
     (
         installed + u32::try_from(clocks / CYCLES_PER_TICK).unwrap_or(0),
         clocks % CYCLES_PER_TICK,
@@ -367,11 +360,22 @@ pub(super) fn launch_lookups(held: bool, passed: f64, code: f64) -> u64 {
     clocks.round().clamp(0.0, 1e12) as u64
 }
 
-pub(super) fn launch_ticks(bytes: usize) -> u32 {
+/// The tick a program is launched at on the reference: the system's ticks
+/// since it started, the host's time to install the program counted, a
+/// tick each 10,013 bytes, 16.4 clocks a byte, as `MemMove` copies them:
+/// 968 for a program of 1,598 bytes, 969 of 16,638, 971 of 31,638, and the
+/// clocks into it: the smallest 43,580 in, where its first call, and those
+/// of the other two, are traced to within 0.002 of a tick. The release
+/// ROM's: the debug ROM's are eight later [measured: case:launchticks,
+/// case:launchticks2, case:launchticks3].
+pub(super) fn launch_ticks(bytes: usize) -> (u32, u64) {
     // In thousandths of a clock.
     let bytes = i64::try_from(bytes).unwrap_or(i64::MAX / 32_000);
-    let past = (50_322_000 + 16_035 * (bytes - 1_598)).max(0);
-    968 + u32::try_from(past / (1_000 * CYCLES_PER_TICK as i64)).unwrap_or(0)
+    let past = u64::try_from(43_580_000 + 16_035 * (bytes - 1_598)).unwrap_or(0) / 1_000;
+    (
+        968 + u32::try_from(past / CYCLES_PER_TICK).unwrap_or(0),
+        past % CYCLES_PER_TICK,
+    )
 }
 
 /// The clock's seconds into 1998 on the release ROM, its ticks taken from

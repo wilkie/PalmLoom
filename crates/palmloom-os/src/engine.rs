@@ -353,7 +353,7 @@ impl Engine {
             graffiti_auto: false,
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
-        engine.events.ticks = time::launch_ticks(prc.len());
+        (engine.events.ticks, engine.cpu.cycles) = time::launch_ticks(prc.len());
         engine.events.clock = time::BOOT_SECONDS;
         engine.low_memory()?;
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
@@ -1392,13 +1392,18 @@ impl Engine {
     /// runs of packed bytes, each for an offset from A5; then its
     /// relocations, as `relocate` makes them.
     ///
-    /// It costs the device 1,700 clocks, 47 and 30 a byte for each run of
-    /// bytes copied, 100 for one of a byte repeated, 760 for a pattern of
-    /// eight, and 114 a relocation: the first calls of 69 programs of the
-    /// corpus, traced, half of them within 260 of it and the worst 12,300.
+    /// It costs the device 47 clocks and 30 a byte for each run of bytes
+    /// copied, 100 for one of a byte repeated, 760 for a pattern of eight,
+    /// and 114 a relocation; and 11,500 where the data goes on past its
+    /// runs, `code` 1 locked for the relocations there may be [read out:
+    /// Palm III ROM 3.0 +$7A5A, `SysAppStartup`]: the first calls of 77
+    /// programs of the corpus, traced, half of them within 300 of it and
+    /// the worst 3,100.
     fn unpack_data(&mut self, data: &[u8], a5: u32) -> Answer {
-        self.cpu.cycles += 1_700;
         let at = self.unpack_runs(data, a5)?;
+        if at < data.len() {
+            self.cpu.cycles += 11_500;
+        }
         let at = self.relocate(data, at, a5, a5)?;
         self.relocate(data, at, a5, self.own_entry).map(|_| ())
     }
@@ -1705,6 +1710,10 @@ impl Engine {
         if flags == 0 {
             return self.launch_program(id, (command, block, 0), result, None);
         }
+        // What the launch costs before the program's own first call: 178,000
+        // to 251,000 clocks for eight of the ROM's, traced, by its code and
+        // its place among them, the mean taken.
+        self.cpu.cycles += 208_000;
         self.launch_program(id, (command, block, flags | DATA_RELOCATED), result, None)
     }
 

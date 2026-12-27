@@ -1297,8 +1297,10 @@ agreed by errors that cancelled, keeps within 0.2 of a tick for its first
 point's other phase. `FrmDrawForm` is charged by its objects, 650 of them
 timed apart in the traces, and controls drawn alone as in a form. The
 launch is charged for unpacking a program's initial data, some 30 clocks
-a byte, and 69 programs traced then make their first call within 0.08 of
-a tick of the device's; Sigma's dice are the device's.
+a byte, and 77 programs traced then make their first call within 0.02 of
+a tick of the device's; Sigma's dice are the device's. Probes start where
+in their tick the device's do, and finding and launching a program of the
+ROM is charged for.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.

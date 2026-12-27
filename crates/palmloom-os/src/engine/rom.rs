@@ -372,6 +372,13 @@ impl Engine {
             .map(|database| database.id)
     }
 
+    /// How many of the ROM's databases are before the one of an ID, in the
+    /// order they are looked through.
+    pub(super) fn rom_databases_before(&self, id: u32) -> Option<f64> {
+        let at = self.rom_databases.iter().position(|database| database.id == id)?;
+        Some(f64::from(u32::try_from(at).unwrap_or(u32::MAX)))
+    }
+
     /// `DmDatabaseInfo` of a ROM's database: its header's fields, as
     /// `case:memopad#find` read Memo Pad's.
     pub(super) fn rom_database_info(&mut self, id: u32) -> Answer {

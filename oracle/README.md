@@ -1206,8 +1206,21 @@ device's own clock. Of 69 programs most came within a hundredth of a tick,
 and the others late by the size of their `data` 0, Dali Clock's 18,684
 bytes by 3.4 ticks: the system unpacks it as the program starts, 47 clocks
 and 30 a byte for each run copied, 100 for one repeated, 760 for a pattern
-and 114 a relocation. All 69 are now within 0.08 of a tick, half within
-0.002.
+and 114 a relocation. Where the data goes on past its runs, `code` 1 is
+locked for the relocations there may be, 11,500 clocks more. Of 77
+programs all are now within 0.02 of a tick, half within 0.002.
+
+The probes, put on the device another way, keep the same beat: a probe of
+1,598 bytes makes its first call 43,580 clocks into tick 968, and larger
+ones later by their size (`launchticks`, `launchticks2`, `launchticks3`,
+traced). From there two calls were short. `DmFindDatabase` looks through
+the databases in turn: 12,836 clocks to the first name compared, 9,940
+for each in memory, 13,074 from the last of those to the ROM's first and
+5,569 for each of the ROM's, so Memo Pad, its sixteenth, is found in
+231,000. And `SysAppLaunch` of a ROM program takes 178,000 to 251,000
+before the program's own first call; PalmLoom takes the mean of eight,
+208,000. With both, a blinking insertion point pictured in Memo Pad long
+after the launch is where the device's is.
 
 ### Text
 
