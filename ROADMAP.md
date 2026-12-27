@@ -1295,9 +1295,10 @@ resources passed, a field's lines (oracle/README.md). Tank!, which had
 agreed by errors that cancelled, keeps within 0.2 of a tick for its first
 820 calls and then parts by a tick; HotSync's log is in the insertion
 point's other phase. `FrmDrawForm` is charged by its objects, 650 of them
-timed apart in the traces, and controls drawn alone as in a form. Sigma's
-calls then cost what the device's do up to where it seeds its dice, a
-ninth of a tick early: the launch is short, and is next.
+timed apart in the traces, and controls drawn alone as in a form. The
+launch is charged for unpacking a program's initial data, some 30 clocks
+a byte, and 69 programs traced then make their first call within 0.08 of
+a tick of the device's; Sigma's dice are the device's.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.

@@ -1391,7 +1391,13 @@ impl Engine {
     /// `data` 0: a long (where `code` 1's relocations begin), then three
     /// runs of packed bytes, each for an offset from A5; then its
     /// relocations, as `relocate` makes them.
+    ///
+    /// It costs the device 1,700 clocks, 47 and 30 a byte for each run of
+    /// bytes copied, 100 for one of a byte repeated, 760 for a pattern of
+    /// eight, and 114 a relocation: the first calls of 69 programs of the
+    /// corpus, traced, half of them within 260 of it and the worst 12,300.
     fn unpack_data(&mut self, data: &[u8], a5: u32) -> Answer {
+        self.cpu.cycles += 1_700;
         let at = self.unpack_runs(data, a5)?;
         let at = self.relocate(data, at, a5, a5)?;
         self.relocate(data, at, a5, self.own_entry).map(|_| ())
@@ -1415,6 +1421,7 @@ impl Engine {
             // None: data 0 ends after its runs, as some do.
             return Ok(data.len());
         };
+        self.cpu.cycles += 114 * u64::from(count);
         let mut offset = 0i32;
         for _ in 0..count {
             let byte = next()?;
@@ -1454,6 +1461,7 @@ impl Engine {
                 let (count, value) = match op {
                     0 => break,
                     0x80..=0xFF => {
+                        self.cpu.cycles += 47 + 30 * (u64::from(op & 0x7F) + 1);
                         for _ in 0..=(op & 0x7F) {
                             let byte = next(&mut at)?;
                             self.write(to, &[byte])?;
@@ -1470,6 +1478,7 @@ impl Engine {
                     // so, so a probe cannot; Galax's globals are packed
                     // so, and it starts.
                     1..=4 => {
+                        self.cpu.cycles += 760;
                         let (pattern, taken): (&[u8], &[usize]) = match op {
                             1 => (&[0, 0, 0, 0, 0xFF, 0xFF, 0, 0], &[6, 7]),
                             2 => (&[0, 0, 0, 0, 0xFF, 0, 0, 0], &[5, 6, 7]),
@@ -1489,6 +1498,7 @@ impl Engine {
                         return fault(format!("data 0 is packed with {op:#04x}, which is no op"));
                     }
                 };
+                self.cpu.cycles += 100;
                 for _ in 0..count {
                     self.write(to, &[value])?;
                     to += 1;

@@ -1198,6 +1198,17 @@ error is 4,200 clocks, where it was more than 70,000, and the worst
 115,000, where it was 3,000,000. What tables' cells and lists' items cost, selector
 triggers, and buttons with a rectangle's frame are not measured.
 
+A trace's times are from the saved state the reference starts at, and its
+ticks keep one beat from there: the ticks nine programs seed `SysRandom`
+with, and where their waits end, put the tick 226.91 ticks behind the
+trace's time in all of them. So a program's first call can be held to the
+device's own clock. Of 69 programs most came within a hundredth of a tick,
+and the others late by the size of their `data` 0, Dali Clock's 18,684
+bytes by 3.4 ticks: the system unpacks it as the program starts, 47 clocks
+and 30 a byte for each run copied, 100 for one repeated, 760 for a pattern
+and 114 a relocation. All 69 are now within 0.08 of a tick, half within
+0.002.
+
 ### Text
 
 What a font measures is recorded: its header, the width of each character,
