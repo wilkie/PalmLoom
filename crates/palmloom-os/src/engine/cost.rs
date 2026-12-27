@@ -181,7 +181,8 @@ impl Engine {
             0xA173 => 236.0,
             0xA183 => 565.0,
             0xA2A2 => 288.0,
-            0xA171 | 0xA135 => self.drawing_cost(selector)?,
+            0xA135 => self.field_draw_cost(self.arg32(0)?)?,
+            0xA171 | 0xA10D | 0xA110 | 0xA114 | 0xA184 | 0xA185 => self.shown_cost(selector)?,
             0xA04F => 264.0,
             0xA05B => 2_022.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
@@ -217,15 +218,18 @@ impl Engine {
     /// not hold, 391 a resource: of 4 and of 204 resources, 0.049 and 0.531
     /// ticks (traced, launchinstall and launchinstall2).
     fn resource_cost(&self, selector: u16) -> Result<f64, super::Stop> {
-        let kind = self.arg32(0)?.to_be_bytes();
-        let id = self.arg16(4)?;
+        Ok(self.found_cost(selector, self.arg32(0)?.to_be_bytes(), self.arg16(4)?))
+    }
+
+    /// The same of a resource by its type and ID.
+    pub(super) fn found_cost(&self, selector: u16, kind: [u8; 4], id: u16) -> f64 {
         let held = self.resource(kind, id).is_some();
-        Ok(match (selector, held) {
+        match (selector, held) {
             (0xA060, true) => 7_750.0 + 391.0 * self.own_position(kind, id),
             (0xA060, false) => 5_770.0 + 391.0 * self.own_position(kind, id),
             (_, true) => 7_800.0 + 403.6 * self.own_position(kind, id),
             (_, false) => 29_810.0 + self.own_search(6),
-        })
+        }
     }
 
     /// Calls whose clocks are the median of theirs in traces of 72 programs
@@ -445,23 +449,31 @@ impl Engine {
     /// a cost of a part and a part a row fits none of; not a rule found.
     fn bitmap_cost(&self) -> Result<f64, super::Stop> {
         let bitmap = self.arg32(0)?;
-        let height = f64::from(self.read16(bitmap + 2)? as i16).max(0.0);
-        let row_bytes = self.read16(bitmap + 4)?;
-        if self.read16(bitmap + 6)? & 0x8000 != 0 {
+        let mut words = [0; 9];
+        for (index, word) in (0..).zip(&mut words) {
+            *word = self.read16(bitmap + index * 2).unwrap_or(0);
+        }
+        self.bitmap_clocks(&words, (self.arg16(4)? as i16, self.arg16(6)? as i16))
+    }
+
+    /// The same of a bitmap's first words, at a point.
+    pub(super) fn bitmap_clocks(&self, head: &[u16; 9], (x, y): (i16, i16)) -> Result<f64, super::Stop> {
+        let [width, height, row_bytes, flags, ..] = *head;
+        let height = f64::from(height as i16).max(0.0);
+        if flags & 0x8000 != 0 {
             // Compressed by rows: 11,920, and a row 968 and 115.9 a byte,
             // and 11.8 a byte that differs from the row above, which is
             // what the packed bytes hold past a flag byte for each eight
             // (64 and 128 across, 16 and 64 down, every byte differing
             // and none past the first row: case:trapcost8).
             let groups = f64::from(row_bytes.div_ceil(8));
-            let packed = f64::from(self.read16(bitmap + 16)?);
+            let packed = f64::from(head[8]);
             let differing = (packed - 2.0 - height * groups).max(0.0);
             return Ok(11_920.0 + height * (968.0 + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
         }
         let row_bytes = f64::from(row_bytes);
         let offscreen = self.drawing_offscreen()?;
-        let x = self.arg16(4)? as i16;
-        let below_top = if self.arg16(6)? as i16 == 0 { 0.0 } else { 330.0 };
+        let below_top = if y == 0 { 0.0 } else { 330.0 };
         // At a column a multiple of 16, about half: 10,620 and a row 91.75
         // and 15.9 a byte (8 by 8, 16 by 8 and 8 by 16 at column 0, row 0,
         // case:trapcost16; 64 by 32, 17,705, case:trapcost10); off the
@@ -481,7 +493,7 @@ impl Engine {
         // than 0 (8 by 8 at 68, 72, 75 and 76, rows 0 and 68). Off the
         // screen, not measured.
         if row_bytes <= 2.0 && !offscreen {
-            let width = self.read16(bitmap)? as i16;
+            let width = width as i16;
             let last = x + width.max(1) - 1;
             let words = last.div_euclid(16) - x.div_euclid(16) + 1;
             let (part, row) = match (words, x % 8 == 0, width > 8) {
@@ -495,7 +507,7 @@ impl Engine {
         let mut less = if offscreen { 118.4 * height } else { 0.0 };
         // At column 3, 330 less than at 8, to either (only those two of
         // the columns not a multiple of 16 measured).
-        if self.arg16(4)? % 8 != 0 {
+        if x % 8 != 0 {
             less += 330.0;
         }
         Ok(12_240.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
@@ -508,32 +520,6 @@ impl Engine {
         let width = f64::from(self.read16(self.draw)?);
         let height = f64::from(self.read16(self.draw + 2)?);
         Ok(3_920.0 + 1.0453 * height * (175.65 + 1.0638 * width))
-    }
-
-    /// `FrmDrawForm`: a modal form's as `modal_draw_cost`; another's
-    /// 68,494 for a form of a title alone, and 93,056 a button more (two
-    /// measured: 200 draws of each, case:trapcost5). Other objects are
-    /// charged nothing, not measured.
-    /// What `FrmDrawForm` and `FldDrawField` cost.
-    fn drawing_cost(&mut self, selector: u16) -> Result<f64, super::Stop> {
-        if selector == 0xA135 {
-            return self.field_draw_cost(self.arg32(0)?);
-        }
-        self.form_cost()
-    }
-
-    fn form_cost(&self) -> Result<f64, super::Stop> {
-        let form = self.arg32(0)?;
-        if let Some(clocks) = self.modal_draw_cost(form)? {
-            return Ok(clocks);
-        }
-        let mut buttons = 0.0;
-        for index in 0..self.object_count(form)? {
-            if self.object(form, index)?.0 == super::forms::CONTROL {
-                buttons += 1.0;
-            }
-        }
-        Ok(68_494.0 + 93_056.0 * buttons)
     }
 
     /// What `SysAppStartup` costs past the 300 bytes of globals of the

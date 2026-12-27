@@ -1677,7 +1677,14 @@ impl Engine {
     /// tick of 20 draws: case:trapcost22), and the lines it has room for
     /// (22 fields of one line and one of two, of 9 programs of the corpus,
     /// traced: most within 5,000).
+    /// One not usable 1,135; one empty and not drawn before, with nothing
+    /// to erase, 18,650 underlined and 11,600 not (traced, in the forms of
+    /// 11 programs).
     pub(super) fn field_draw_cost(&mut self, field: u32) -> Result<f64, Stop> {
+        let attr = self.field_attr(field)?;
+        if attr & USABLE == 0 {
+            return Ok(1_135.0);
+        }
         let shape = self.laid_shape(field)?;
         let (top, spans) = self.drawn_lines(field, &shape)?;
         let shown = spans.len().saturating_sub(top).min(shape.visible());
@@ -1693,8 +1700,14 @@ impl Engine {
         };
         // Plain and empty, 34,100 with room for a line (Tank!'s eight,
         // traced) and 154,500 with room for twelve (case:trapcost22).
-        if shown == 0 && self.field_attr(field)? & UNDERLINED == 0 {
-            return Ok(34_100.0 + 10_945.0 * further);
+        if shown == 0 {
+            let first = attr & VISIBLE == 0;
+            return Ok(match (attr & UNDERLINED == 0, first) {
+                (true, false) => 34_100.0 + 10_945.0 * further,
+                (true, true) => 11_600.0 + 10_945.0 * further,
+                (false, false) => base,
+                (false, true) => base - 7_250.0,
+            });
         }
         Ok(base + line * count(shown) + char * count(chars))
     }

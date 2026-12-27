@@ -1291,11 +1291,13 @@ column or row of itself, at the clip's own edge, is not drawn at all.
 Then what the calls real programs make cost: 72 of the corpus traced on
 the reference and here, lined up call by call, and some forty calls
 charged by what the differences turn on, records held, objects or
-resources passed, a field's lines (oracle/README.md). Sigma's dice are
-now the device's; Tank!, which had agreed by errors that cancelled, keeps
-within 0.2 of a tick for its first 820 calls and then parts by a tick;
-HotSync's log is in the insertion point's other phase. `FrmDrawForm` by
-its objects is next.
+resources passed, a field's lines (oracle/README.md). Tank!, which had
+agreed by errors that cancelled, keeps within 0.2 of a tick for its first
+820 calls and then parts by a tick; HotSync's log is in the insertion
+point's other phase. `FrmDrawForm` is charged by its objects, 650 of them
+timed apart in the traces, and controls drawn alone as in a form. Sigma's
+calls then cost what the device's do up to where it seeds its dice, a
+ninth of a tick early: the launch is short, and is next.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.

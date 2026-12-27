@@ -1,0 +1,184 @@
+//! What forms and their objects cost the device to draw, in clocks.
+//!
+//! `FrmDrawForm` goes through its objects one by one, each kind drawn from
+//! its own place [read out: Palm III ROM 3.0 +$3D200], so a trace of the
+//! reference times each apart. The costs are fitted to 650 objects of the
+//! forms of 60 programs of the corpus, traced: past its text, as
+//! `WinDrawChars` draws it (`text_clocks`), an object of a kind costs
+//! nearly the same whatever it is, most within 1,500.
+
+use super::forms::{
+    ATTR, BITMAP, BITS_BEHIND, BUTTON, CHECKBOX, CONTROL, CONTROL_STYLE, CONTROL_TEXT, DRAWN, FIELD, HELP, LABEL, LIST, MODAL, ON,
+    PUSH_BUTTON, REPEATING_BUTTON, SAVE_BEHIND, TITLE, TITLE_FONT, USABLE, VISIBLE, WINDOW_FLAGS,
+};
+use super::{Engine, Stop};
+
+/// An object looked at and, not usable, not drawn.
+const NOT_USABLE: f64 = 1_160.0;
+/// What the frame of a dialog of 160 by 160 costs past what
+/// `dialog_frame_cost` has of one all off the screen, fitted to one of 161
+/// by 161: 16,000 to 18,000, seven forms traced; why, not found.
+const FULL_SCREEN_FRAME: f64 = 16_500.0;
+/// A table.
+const TABLE: u8 = 3;
+
+impl Engine {
+    /// A form drawn, or a control: `FrmDrawForm`, `CtlDrawControl`,
+    /// `CtlShowControl`, `CtlSetLabel`, `FrmHideObject`, `FrmShowObject`.
+    pub(super) fn shown_cost(&mut self, selector: u16) -> Result<f64, Stop> {
+        let at = self.arg32(0)?;
+        Ok(match selector {
+            0xA171 => self.form_clocks(at)?,
+            0xA110 => self.control_clocks(self.forms.active, at, None, true)?,
+            0xA114 => {
+                let attr = self.control_attr(at)?;
+                if attr & USABLE == 0 || attr & DRAWN == 0 {
+                    return Ok(800.0);
+                }
+                let label = self.arg32(4)?;
+                // What was there erased, 17,600.
+                17_600.0 + self.control_clocks(self.forms.active, at, Some(label), true)?
+            }
+            0xA184 | 0xA185 => {
+                let shown = selector == 0xA185;
+                match self.object(at, self.arg16(4)?)? {
+                    (CONTROL, control) if shown => 1_400.0 + self.control_clocks(at, control, None, true)?,
+                    // Erased: 24,467 to 35,044, eleven traced.
+                    (CONTROL, control) if self.control_attr(control)? & DRAWN != 0 => 33_100.0,
+                    _ => 1_450.0,
+                }
+            }
+            _ => self.control_clocks(self.forms.active, at, None, false)?,
+        })
+    }
+
+    /// `FrmDrawForm`, past saving the screen behind it (`save_clocks`):
+    /// 3,880 for a form with nothing in it, and 10,400 more to save;
+    /// erased, where it saves and is not shown, as `WinEraseRectangle` of
+    /// what the screen shows of it; its frame; and its objects.
+    fn form_clocks(&mut self, form: u32) -> Result<f64, Stop> {
+        let attr = self.read16(form + ATTR)?;
+        let (bounds, framed) = self.window_rectangles(form)?;
+        let mut clocks = 3_880.0;
+        if attr & SAVE_BEHIND != 0 && attr & VISIBLE == 0 {
+            let [_, _, width, height] = Self::on_screen(framed);
+            clocks += 5_436.0 + f64::from(height) * (175.65 + 1.0638 * f64::from(width));
+            if self.read32(form + BITS_BEHIND)? == 0 {
+                clocks += 10_400.0;
+            }
+        }
+        if bounds[0] - framed[0] == 2 {
+            clocks += Self::dialog_frame_cost(bounds);
+            // One as large as the screen, all its frame just off it.
+            if bounds == [0, 0, 160, 160] {
+                clocks += FULL_SCREEN_FRAME;
+            }
+        }
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            clocks += self.object_clocks(form, kind, at)?;
+        }
+        Ok(clocks)
+    }
+
+    /// An object of a form, drawn with it.
+    fn object_clocks(&mut self, form: u32, kind: u8, at: u32) -> Result<f64, Stop> {
+        let ([left, top, width, _], _) = self.window_rectangles(form)?;
+        let origin = (left, top);
+        Ok(match kind {
+            // A title: 30,700 (case:trapcost5; 26,000 to 30,000 traced), and a
+            // modal form's 16,000, and its help 40,000.
+            TITLE => {
+                let text = self.string(self.read32(at + 8)?)?;
+                if self.read16(form + WINDOW_FLAGS)? & MODAL == 0 {
+                    return Ok(30_700.0 + self.text_shown(TITLE_FONT, &text, (3, 2), origin)?);
+                }
+                let (wide, _) = Self::measured(TITLE_FONT, &text)?;
+                let help = if self.read16(form + HELP)? == 0 { 0.0 } else { 40_000.0 };
+                16_000.0 + help + self.text_shown(TITLE_FONT, &text, ((width - wide + 1) / 2, 0), origin)?
+            }
+            // A label: 370, and 2,000 a line of it.
+            LABEL => {
+                if self.read16(at + 6)? & USABLE == 0 {
+                    return Ok(0.0);
+                }
+                let place = (i32::from(self.read16(at + 2)? as i16), i32::from(self.read16(at + 4)? as i16));
+                let font = self.byte(at + 8)?;
+                let text = self.string(self.read32(at + 10)?)?;
+                let mut clocks = 370.0;
+                for line in text.split(|&c| c == b'\r' || c == b'\n') {
+                    clocks += 2_000.0 + self.text_shown(font, line, place, origin)?;
+                }
+                clocks
+            }
+            FIELD => self.field_draw_cost(at)?,
+            CONTROL => self.control_clocks(form, at, None, false)?,
+            // A list shown: 25,000, of one with no items; what its items
+            // cost, not measured.
+            LIST if self.read16(at + 10)? & USABLE != 0 => 25_000.0,
+            LIST => NOT_USABLE,
+            // A table with no text in it: 46,870 to 51,905, four traced;
+            // what its cells cost, not known.
+            TABLE => 49_200.0,
+            BITMAP => self.form_bitmap_clocks(at)?,
+            _ => 0.0,
+        })
+    }
+
+    /// A form's bitmap: its resource found, locked and let go of, 9,553,
+    /// and drawn, as `DmGetResource` and `WinDrawBitmap` cost.
+    fn form_bitmap_clocks(&self, at: u32) -> Result<f64, Stop> {
+        if self.read16(at)? & USABLE == 0 {
+            return Ok(0.0);
+        }
+        let place = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
+        let id = self.read16(at + 6)?;
+        let Some(bitmap) = self.any_resource(*b"Tbmp", id) else {
+            return Ok(0.0);
+        };
+        let mut head = [0; 9];
+        for (word, bytes) in head.iter_mut().zip(bitmap.chunks_exact(2)) {
+            *word = u16::from_be_bytes([bytes[0], bytes[1]]);
+        }
+        Ok(9_553.0 + self.found_cost(0xA05F, *b"Tbmp", id) + self.bitmap_clocks(&head, place)?)
+    }
+
+    /// A control drawn: its text and, a button with no frame, 10,900; with
+    /// a round one, 71,300; with a bold one, 140,000; a rectangle's, taken
+    /// as a push button's; a push button 30,500, and on, 46,300; a
+    /// checkbox 24,000; a popup trigger 30,200, and a selector trigger
+    /// taken as one, not measured. One not usable, unless `shown`, 1,160.
+    fn control_clocks(&mut self, form: u32, at: u32, label: Option<u32>, shown: bool) -> Result<f64, Stop> {
+        let attr = self.control_attr(at)?;
+        if attr & USABLE == 0 && !shown {
+            return Ok(NOT_USABLE);
+        }
+        let [left, top, width, _] = self.rect_at(at + 2)?;
+        let font = self.byte(at + 17)?;
+        let label = match label {
+            Some(label) => label,
+            None => self.read32(at + CONTROL_TEXT)?,
+        };
+        let text = self.string(label)?;
+        let (wide, _) = Self::measured(font, &text)?;
+        let origin = if form == 0 { (0, 0) } else { self.window_rectangles(form).map(|([x, y, _, _], _)| (x, y))? };
+        let words = self.text_shown(font, &text, (left + (width - wide + 1) / 2, top + 1), origin)?;
+        let around = match (self.byte(at + CONTROL_STYLE)?, attr >> 8 & 7) {
+            (BUTTON | REPEATING_BUTTON, 0) => 10_900.0,
+            (BUTTON | REPEATING_BUTTON, 1) => 71_300.0,
+            (BUTTON | REPEATING_BUTTON, 2) => 140_000.0,
+            (PUSH_BUTTON, _) if attr & ON != 0 => 46_300.0,
+            (BUTTON | REPEATING_BUTTON | PUSH_BUTTON, _) => 30_500.0,
+            (CHECKBOX, _) => 24_000.0,
+            _ => 30_200.0,
+        };
+        Ok(around + words)
+    }
+
+    /// Text drawn by the system, as `WinDrawChars` costs; without a ROM's
+    /// fonts, 5,443 a character.
+    fn text_shown(&mut self, font: u8, text: &[u8], at: (i32, i32), origin: (i32, i32)) -> Result<f64, Stop> {
+        let read = self.whole_text_clocks(font, text, at, origin)?;
+        Ok(read.unwrap_or(3_600.0 + 5_443.0 * f64::from(u32::try_from(text.len()).unwrap_or(u32::MAX))))
+    }
+}

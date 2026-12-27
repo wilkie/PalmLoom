@@ -32,11 +32,11 @@ use super::datamgr::ALL_CATEGORIES;
 use super::{Answer, Engine, Stop, fault};
 
 // A `FormType`'s fields, past its `WindowType`.
-const WINDOW_FLAGS: u32 = 8;
-const MODAL: u16 = 0x2000;
+pub(super) const WINDOW_FLAGS: u32 = 8;
+pub(super) const MODAL: u16 = 0x2000;
 pub(super) const FORM_ID: u32 = 0x28;
-const ATTR: u32 = 0x2A;
-const BITS_BEHIND: u32 = 0x2E;
+pub(super) const ATTR: u32 = 0x2A;
+pub(super) const BITS_BEHIND: u32 = 0x2E;
 const HANDLER: u32 = 0x32;
 pub(super) const FOCUS: u32 = 0x36;
 const DEFAULT_BUTTON: u32 = 0x38;
@@ -46,8 +46,8 @@ const OBJECTS: u32 = 0x40;
 const FORM_FIELDS: u32 = 0x44;
 
 // `FormAttrType`'s bits.
-const VISIBLE: u16 = 0x2000;
-const SAVE_BEHIND: u16 = 0x0800;
+pub(super) const VISIBLE: u16 = 0x2000;
+pub(super) const SAVE_BEHIND: u16 = 0x0800;
 
 // The objects' types.
 pub(super) const FIELD: u8 = 0;
@@ -55,32 +55,32 @@ pub(super) const CONTROL: u8 = 1;
 /// The symbol font's arrow a list shows where it has items below.
 const LIST_DOWN_ARROW: u8 = 7;
 const LIST_UP_ARROW: u8 = 8;
-const LIST: u8 = 2;
-const BITMAP: u8 = 4;
+pub(super) const LIST: u8 = 2;
+pub(super) const BITMAP: u8 = 4;
 const LINE: u8 = 5;
 const FRAME: u8 = 6;
 const RECTANGLE: u8 = 7;
 pub(super) const LABEL: u8 = 8;
-const TITLE: u8 = 9;
+pub(super) const TITLE: u8 = 9;
 const POPUP: u8 = 10;
 const GRAFFITI_STATE: u8 = 11;
 const GADGET: u8 = 12;
 const SCROLL_BAR: u8 = 13;
 
 // `ControlType`: its attributes, their bits, and its style.
-const CONTROL_TEXT: u32 = 10;
-const CONTROL_ATTR: u32 = 14;
+pub(super) const CONTROL_TEXT: u32 = 10;
+pub(super) const CONTROL_ATTR: u32 = 14;
 /// A field's attributes, and among them whether it is shown.
 const FIELD_ATTR: u32 = 10;
 const FIELD_VISIBLE: u16 = 0x4000;
-const CONTROL_STYLE: u32 = 16;
+pub(super) const CONTROL_STYLE: u32 = 16;
 const CONTROL_FONT: u32 = 17;
 const CONTROL_GROUP: u32 = 18;
-const USABLE: u16 = 0x8000;
+pub(super) const USABLE: u16 = 0x8000;
 const ENABLED: u16 = 0x4000;
-const ON: u16 = 0x1000;
+pub(super) const ON: u16 = 0x1000;
 const LEFT_ANCHOR: u16 = 0x0800;
-const DRAWN: u16 = 0x2000;
+pub(super) const DRAWN: u16 = 0x2000;
 /// `ListAttrType`'s visible bit: set once a list is drawn.
 const LIST_DRAWN: u16 = 0x2000;
 /// `ListType`'s `drawItemsCallback`, the program's own drawing of its
@@ -95,15 +95,15 @@ const PAGE_UP_KEY: u16 = 0x000B;
 const FIND_KEY: u16 = 0x010A;
 /// A control's attributes' frame bits.
 const FRAME_BITS: u16 = 0x0700;
-const BUTTON: u8 = 0;
-const PUSH_BUTTON: u8 = 1;
-const CHECKBOX: u8 = 2;
-const POPUP_TRIGGER: u8 = 3;
-const SELECTOR_TRIGGER: u8 = 4;
-const REPEATING_BUTTON: u8 = 5;
+pub(super) const BUTTON: u8 = 0;
+pub(super) const PUSH_BUTTON: u8 = 1;
+pub(super) const CHECKBOX: u8 = 2;
+pub(super) const POPUP_TRIGGER: u8 = 3;
+pub(super) const SELECTOR_TRIGGER: u8 = 4;
+pub(super) const REPEATING_BUTTON: u8 = 5;
 
 // The fonts and frames controls are drawn with.
-const TITLE_FONT: u8 = 1;
+pub(super) const TITLE_FONT: u8 = 1;
 const CHECK_FONT: u8 = 4;
 pub(super) const SYMBOL_FONT: u8 = 3;
 pub(super) const HELP_SYMBOL: u8 = 10;
@@ -435,52 +435,6 @@ impl Engine {
         self.run_steps(steps)
     }
 
-    /// What `FrmDrawForm` of a modal form costs the device in clocks, past
-    /// saving the screen behind it (`save_cost`); of another, none here.
-    /// 10,900 before it saves; its frame's rectangle erased, where it
-    /// saves what is behind it and is not shown, as `WinEraseRectangle`
-    /// of what the screen shows of it; its frame (`dialog_frame_cost`);
-    /// its title, 22,450 and 5,267 a character, and 37,970 more where it
-    /// has help; a label, 3,600 and `WinDrawChars` of its text; and 93,056
-    /// a button, as another form's. Fitted to traces of the reference
-    /// drawing forms of a title alone, 161 by 161 at 0,0, 156 by 156 at
-    /// 2,2 and 100 by 30 at 30,50 (case:savebeyond), and Maze Madness's
-    /// of a title of 17 characters with help, and of 10 with a label of 14
-    /// (case:corpus/mazemad), each to within 2,500.
-    pub(super) fn modal_draw_cost(&self, form: u32) -> Result<Option<f64>, Stop> {
-        if self.read16(form + WINDOW_FLAGS)? & MODAL == 0 {
-            return Ok(None);
-        }
-        let attr = self.read16(form + ATTR)?;
-        let (bounds, framed) = self.window_rectangles(form)?;
-        let mut clocks = 10_900.0;
-        if attr & SAVE_BEHIND != 0 && attr & VISIBLE == 0 {
-            let [_, _, width, height] = Self::on_screen(framed);
-            clocks += 5_436.0 + f64::from(height) * (175.65 + 1.0638 * f64::from(width));
-        }
-        if bounds[0] - framed[0] == 2 {
-            clocks += Self::dialog_frame_cost(bounds);
-        }
-        for index in 0..self.object_count(form)? {
-            match self.object(form, index)? {
-                (TITLE, at) => {
-                    let characters = self.string(self.read32(at + 8)?)?.len();
-                    clocks += 22_450.0 + 5_267.0 * f64::from(u32::try_from(characters).unwrap_or(u32::MAX));
-                    if self.read16(form + HELP)? != 0 {
-                        clocks += 37_970.0;
-                    }
-                }
-                (CONTROL, _) => clocks += 93_056.0,
-                (LABEL, at) => {
-                    let characters = f64::from(u32::try_from(self.string(self.read32(at + 10)?)?.len()).unwrap_or(u32::MAX));
-                    clocks += 7_350.0 + characters * (5_443.2 - 0.811 * characters);
-                }
-                _ => {}
-            }
-        }
-        Ok(Some(clocks))
-    }
-
     /// What a modal form's frame of two costs the device to draw about
     /// bounds on the screen: 3,600, and its four lines across 4,700 each,
     /// its four down 3,590 and 51.6 a row the screen shows, and its eight
@@ -488,7 +442,7 @@ impl Engine {
     /// (case:savebeyond: 111,013 about 156 by 156 at 2,2, 85,262 about 100
     /// by 30 at 30,50, 31,137 about 161 by 161 at 0,0, all of whose frame
     /// is beyond the screen).
-    fn dialog_frame_cost([left, top, width, height]: [i32; 4]) -> f64 {
+    pub(super) fn dialog_frame_cost([left, top, width, height]: [i32; 4]) -> f64 {
         let screen = super::window::SCREEN;
         let within = |at: i32| (0..screen).contains(&at);
         let rows = f64::from((top + height).min(screen) - top.max(0)).max(0.0);
@@ -833,7 +787,7 @@ impl Engine {
     /// Book erases its Details dialog, then `FrmReturnToForm` erases it
     /// again, and what was behind it stays [measured: case:datedetails].
     /// What of a rectangle the screen shows.
-    fn on_screen([left, top, width, height]: [i32; 4]) -> [i32; 4] {
+    pub(super) fn on_screen([left, top, width, height]: [i32; 4]) -> [i32; 4] {
         let screen = super::window::SCREEN;
         let (l, t) = (left.max(0), top.max(0));
         let (r, b) = ((left + width).min(screen), (top + height).min(screen));
@@ -2815,7 +2769,7 @@ impl Engine {
         })
     }
 
-    fn control_attr(&self, control: u32) -> Result<u16, Stop> {
+    pub(super) fn control_attr(&self, control: u32) -> Result<u16, Stop> {
         self.read16(control + CONTROL_ATTR)
     }
 

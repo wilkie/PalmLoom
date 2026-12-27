@@ -225,6 +225,13 @@ kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 
 [[gap]]
+case = "corpus/sigma"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "first" }
+kind = "gap"
+reason = "Sigma seeds SysRandom with TimGetTicks after its form is drawn: the reference's tick is 995, and PalmLoom reads it at 994.89, so its dice are another throw. Its calls until then cost what the reference's do, both traced, so it is the launch that is short, by a ninth of a tick or more."
+
+[[gap]]
 case = "corpus/tank"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
@@ -234,12 +241,6 @@ reason = "The game's animation a step apart at this picture: over its first 820 
 [[gap]]
 case = "dateprefs"
 where = { function = "drawn", args = "chosen" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "daterepeatmonth"
-where = { function = "drawn", args = "every" }
 kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 

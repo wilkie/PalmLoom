@@ -1172,9 +1172,31 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 
 Those of one or a few programs (`FtrSet`, `SysLibLoad`, `DlkGetSyncInfo`,
 `MenuInit` and others) are charged their median, whatever they turn on not
-known. `FrmDrawForm` is the largest left: from 180,000 too many to
-3,000,000 too few, by the form's objects, of which only buttons are
-charged. After it come controls shown, drawn and relabelled, and frames.
+known.
+
+`FrmDrawForm` draws its objects one by one, each kind from its own place
+in the ROM, so the traces time each object apart: 650 of them, in the
+forms of 60 programs. Past its text, which costs what `WinDrawChars`
+does, an object of a kind costs nearly the same whatever it is:
+
+| Object | Clocks past its text |
+| --- | --- |
+| The form itself | 3,880; saving what is behind it, 10,400 and the copy, and its erasing |
+| Title | 30,700; a modal form's 16,000, and with help 40,000 more |
+| Label | 370, and 2,000 a line |
+| Button | No frame 10,900, a round one 71,300, a bold one 140,000 (three seen, 136,000 to 199,000) |
+| Push button | 30,500; on, 46,300 |
+| Checkbox, popup trigger | 24,000; 30,200 |
+| Bitmap | As `DmGetResource`, a lock, an unlock and `WinDrawBitmap` |
+| Field | As `FldDrawField`; empty and not drawn before, 18,650 underlined, 11,600 not |
+| Table, list, with nothing in them | 49,200; 25,000 |
+| Any not usable | 1,160, a label or bitmap nothing |
+
+`CtlDrawControl` and `CtlShowControl` cost the same as in a form, and
+`CtlSetLabel` of a control shown 17,600 more. Over 67 forms the median
+error is 4,200 clocks, where it was more than 70,000, and the worst
+115,000, where it was 3,000,000. What tables' cells and lists' items cost, selector
+triggers, and buttons with a rectangle's frame are not measured.
 
 ### Text
 
