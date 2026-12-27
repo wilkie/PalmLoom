@@ -1288,6 +1288,14 @@ the clock, and `trapcost25`'s, of characters the font has not and text
 cut at its left, top or bottom, in every tick. `textedge` measures what
 the reading showed: text that passes an edge of the clip and shows one
 column or row of itself, at the clip's own edge, is not drawn at all.
+Then what the calls real programs make cost: 72 of the corpus traced on
+the reference and here, lined up call by call, and some forty calls
+charged by what the differences turn on, records held, objects or
+resources passed, a field's lines (oracle/README.md). Sigma's dice are
+now the device's; Tank!, which had agreed by errors that cancelled, keeps
+within 0.2 of a tick for its first 820 calls and then parts by a tick;
+HotSync's log is in the insertion point's other phase. `FrmDrawForm` by
+its objects is next.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.
@@ -1518,8 +1526,8 @@ control erased by its frame, and relabelled with only its bounds erased
 `FrmDrawForm` (QMate); a list drawn over without erasing, and
 `LstSetListChoices` erasing it; and a line clipped to its window before
 it is drawn, as the ROM's Cohen-Sutherland does, dividing toward nought
-(Memo Search). ExerLog's and Memo Search's blinking insertion points,
-and Sigma's dice a tick early, are gaps.
+(Memo Search). ExerLog's and Memo Search's blinking insertion points
+are gaps.
 
 A program `SysUIAppSwitch` names, one of the ROM's, now runs when the one
 that asked returns, launched with the command given, the events left

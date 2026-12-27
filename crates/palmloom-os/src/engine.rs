@@ -200,12 +200,8 @@ pub struct Engine {
     search_refs: [u32; 2],
     /// The processor's clocks already turned into ticks (`spent`).
     cycles_counted: u64,
-    /// The chunks `MemPtrNew` has made and `MemChunkFree` not freed, for
-    /// what the next costs (`cost.rs`).
-    live_chunks: u32,
-    /// The windows `WinCreateOffscreenWindow` has made and
-    /// `WinDeleteWindow` not deleted, likewise.
-    live_windows: u32,
+    /// What the program has made and not let go of (`cost.rs`).
+    live: cost::Live,
     /// The program's stack's size, from its `pref` 0.
     stack_size: u32,
     /// The program's stack's end, past its last byte.
@@ -339,8 +335,7 @@ impl Engine {
             stack_size: 0,
             stack_top: 0,
             cycles_counted: 0,
-            live_chunks: 0,
-            live_windows: 0,
+            live: cost::Live::default(),
             search_refs: [0; 2],
             started: None,
             heap_steps: Vec::new(),
@@ -645,6 +640,38 @@ impl Engine {
         self.place_headers()
     }
 
+    /// What a traced trap's line says past its time, that its cost may turn
+    /// on: its arguments; a form's objects' kinds; and, of a resource, how
+    /// many of the program's own are passed to find it, and how many it has.
+    fn told(&mut self, selector: u16) -> String {
+        use std::fmt::Write as _;
+
+        let sp = self.cpu.registers.sp();
+        let [first, second, third] = [0, 4, 8].map(|at| self.read32(sp + at).unwrap_or(0));
+        let mut more = format!(" args {first:08X} {second:08X} {third:08X}");
+        if matches!(selector, 0xA171 | 0xA174 | 0xA180) {
+            let count = self.object_count(first).unwrap_or(0);
+            let kinds: Vec<String> = (0..count)
+                .filter_map(|index| self.object(first, index).ok())
+                .map(|object| object.0.to_string())
+                .collect();
+            let _ = write!(more, " objects {}", kinds.join(","));
+        }
+        if matches!(selector, 0xA055 | 0xA05C | 0xA05E) {
+            let held = self.records_held(first);
+            let _ = write!(more, " records {held}");
+        }
+        if selector == 0xA180 {
+            let index = self.object_index(first, (second >> 16) as u16).unwrap_or(u16::MAX);
+            let _ = write!(more, " index {index}");
+        }
+        if matches!(selector, 0xA05F | 0xA060) {
+            let passed = self.own_position(first.to_be_bytes(), (second >> 16) as u16);
+            let _ = write!(more, " passed {passed} of {}", self.resources.len());
+        }
+        more
+    }
+
     /// Runs a routine of the system's: its arguments are at the top of the
     /// stack, and the processor is already where it returns to.
     // A table, a line a trap: long as there are traps.
@@ -656,7 +683,8 @@ impl Engine {
                 + f64::from(u32::try_from(self.cpu.cycles - self.cycles_counted).unwrap_or(u32::MAX))
                     / TICK;
             let first = self.read32(self.cpu.registers.sp()).unwrap_or(0);
-            eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.3}");
+            let more = self.told(selector);
+            eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.3}{more}");
         }
         self.charge(selector)?;
         if selector == SYS_UNIMPLEMENTED {

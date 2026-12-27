@@ -474,6 +474,17 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether a program has a database of a type and creator.
+    pub(super) fn database_of(&self, kind: u32, creator: u32) -> bool {
+        self.dm.databases.iter().any(|database| database.kind == kind && database.creator == creator)
+    }
+
+    /// The records an open database holds, none for a reference that is no
+    /// database's.
+    pub(super) fn records_held(&mut self, reference: u32) -> usize {
+        self.opened(reference).map_or(0, |(database, _)| database.records.len())
+    }
+
     /// `UInt16 DmNumRecordsInCategory(DmOpenRef dbP, UInt16 category)`:
     /// neither a deleted record nor, unless the database was opened to
     /// show them, a secret one [measured: case:datamgr#category,

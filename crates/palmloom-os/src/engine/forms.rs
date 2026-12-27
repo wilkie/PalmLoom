@@ -41,7 +41,7 @@ const HANDLER: u32 = 0x32;
 pub(super) const FOCUS: u32 = 0x36;
 const DEFAULT_BUTTON: u32 = 0x38;
 pub(super) const HELP: u32 = 0x3A;
-const OBJECT_COUNT: u32 = 0x3E;
+pub(super) const OBJECT_COUNT: u32 = 0x3E;
 const OBJECTS: u32 = 0x40;
 const FORM_FIELDS: u32 = 0x44;
 

@@ -1145,6 +1145,37 @@ in the documentation; all of it is what an engine has to do to agree.
 | `winactive` | WinSetActiveWindow: nothing changed until the next events, a window exit and enter, after which the window is active and drawn in; the active one again, an enter alone |
 | `launch` | A program is launched with flags 142 (`0x8E`), no parameter block, no form, no active window, the draw window the display's, an empty event queue. A database made from an image keeps the image's dates |
 
+### What the calls of real programs cost
+
+A probe times a call by making it over and over; a program makes it once,
+on its own forms and databases. So 72 programs of the corpus were run with
+the reference's traps traced (`PALMLOOM_TRACE`) and with PalmLoom's
+(`PALMLOOM_TRAPS`), the two lined up call by call until they part, and each
+call's time there less its time here gathered by call. The first 33
+programs gave the laws; 37 others then tried them, and those that did not
+hold were fitted again over all. PalmLoom's trace gives each call's
+arguments, and the objects, records or resources it goes through, which is
+what most of the laws turn on. Clocks, of 16,580,608 a second:
+
+| Call | Clocks |
+| --- | --- |
+| `DmGetResource`, `DmGet1Resource` | 404 for each of the program's own resources passed |
+| `DmNewRecord` | 35,314, and 137 a record held |
+| `FrmSetActiveForm` | 3,129, and 359 an object |
+| `FrmGetObjectIndex` | 1,400, and 1,083 an object passed |
+| `FrmInitForm` | 37,800, and 1,020 an object: half of 63 within 2,400, the worst 33,000 off |
+| `MemHandleNew` | 6,200, and some 130 for each made before it |
+| `FldDrawField` | Plain, 5,900 and 13,509 for each line it has room for past the first; underlined, 25,900 and 19,145; empty and plain, 34,100 and 10,945; then its lines and characters as `trapcost22` has them |
+| `WinDrawGrayLine` | Across 6,570 and 1.4 a pixel; down 6,300 and 405; aslant 6,300 and 1,030 |
+| `PrefSetAppPreferences` | 232,100 set again, 342,100 the first time; V10's, 230,400 and 319,400 |
+| `WinSetClip`, `WinResetClip` | 2,278 and 524, their sum `trapcost11`'s |
+
+Those of one or a few programs (`FtrSet`, `SysLibLoad`, `DlkGetSyncInfo`,
+`MenuInit` and others) are charged their median, whatever they turn on not
+known. `FrmDrawForm` is the largest left: from 180,000 too many to
+3,000,000 too few, by the form's objects, of which only buttons are
+charged. After it come controls shown, drawn and relabelled, and frames.
+
 ### Text
 
 What a font measures is recorded: its header, the width of each character,

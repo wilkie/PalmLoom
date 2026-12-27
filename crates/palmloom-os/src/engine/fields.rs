@@ -1674,7 +1674,9 @@ impl Engine {
     /// What `FldDrawField` costs, in clocks: its lines of text shown and
     /// their characters, and more underlined (a field 160 wide and 12
     /// lines high, 0 to 10 lines of 10 and 30 characters, each within a
-    /// tick of 20 draws: case:trapcost22).
+    /// tick of 20 draws: case:trapcost22), and the lines it has room for
+    /// (22 fields of one line and one of two, of 9 programs of the corpus,
+    /// traced: most within 5,000).
     pub(super) fn field_draw_cost(&mut self, field: u32) -> Result<f64, Stop> {
         let shape = self.laid_shape(field)?;
         let (top, spans) = self.drawn_lines(field, &shape)?;
@@ -1683,11 +1685,17 @@ impl Engine {
             .iter()
             .map(|&(start, end)| end - start - usize::from(end > start && shape.text[end - 1] == b'\n'))
             .sum();
+        let further = count(shape.visible().saturating_sub(1));
         let (base, line, char) = if self.field_attr(field)? & UNDERLINED != 0 {
-            (236_500.0, 5_500.0, 5_735.0)
+            (25_900.0 + 19_145.0 * further, 5_500.0, 5_735.0)
         } else {
-            (154_500.0, 3_250.0, 5_700.0)
+            (5_900.0 + 13_509.0 * further, 3_250.0, 5_700.0)
         };
+        // Plain and empty, 34,100 with room for a line (Tank!'s eight,
+        // traced) and 154,500 with room for twelve (case:trapcost22).
+        if shown == 0 && self.field_attr(field)? & UNDERLINED == 0 {
+            return Ok(34_100.0 + 10_945.0 * further);
+        }
         Ok(base + line * count(shown) + char * count(chars))
     }
 

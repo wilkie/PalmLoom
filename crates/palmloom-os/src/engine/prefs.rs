@@ -100,10 +100,11 @@ impl Engine {
         self.prefs.password.is_some() || !self.prefs.choices.keys().all(followed)
     }
 
-    /// `void PrefGetPreferences(SystemPreferencesPtr p)`: 306,300 clocks
-    /// (case:trapcost21).
+    /// `void PrefGetPreferences(SystemPreferencesPtr p)`: 213,100 clocks,
+    /// and 4,660 for each database the program has made (case:trapcost21,
+    /// twenty made; 11 programs that made none, traced).
     pub(super) fn pref_get_preferences(&mut self) -> Answer {
-        self.cpu.cycles += 306_300;
+        self.cpu.cycles += 213_100 + 4_660 * self.made_databases() as u64;
         let at = self.arg32(0)?;
         let system = self.system_preferences();
         self.write(at, &system)
@@ -176,9 +177,11 @@ impl Engine {
             }),
         };
         let Some(kept) = kept.filter(|kept| kept.len() >= 2) else {
-            // 339,300 clocks, saved or not (case:trapcost21); found, not
+            // 246,100 clocks, saved or not, and 4,660 for each database
+            // the program has made (case:trapcost21, twenty made; 9
+            // programs that made none, traced); found, not
             // measured, and nothing charged.
-            self.cpu.cycles += 339_300;
+            self.cpu.cycles += 246_100 + 4_660 * self.made_databases() as u64;
             self.cpu.registers.d[0] = NONE_FOUND;
             return Ok(());
         };
@@ -205,10 +208,20 @@ impl Engine {
         // case:appprefsdb]; where the reset made none, here.
         let mut kept = version.to_be_bytes().to_vec();
         kept.extend_from_slice(&bytes);
+        // 232,100 clocks set again, and 110,000 more the first time (Lode
+        // Runner's two and Weight Log's, traced).
+        let again = self.preference_kept(saved, creator, id)?;
+        self.cpu.cycles += if again { 232_100 } else { 342_100 };
         if !self.set_app_preference(saved, creator, id, &kept)? {
             self.prefs.set.insert((creator, id, saved), (version, bytes));
         }
         Ok(())
+    }
+
+    /// Whether a program's preference is kept already.
+    fn preference_kept(&mut self, saved: bool, creator: u32, id: u16) -> Result<bool, super::Stop> {
+        Ok(self.prefs.set.contains_key(&(creator, id, saved))
+            || self.app_preference(saved, creator, id)?.is_some())
     }
 
     /// `Int16 SysRandom(Int32 newSeed)`: the seed, `newSeed` where it is
@@ -284,6 +297,11 @@ impl Engine {
             .collect::<Result<Vec<_>, _>>()?;
         let mut kept = version.to_be_bytes().to_vec();
         kept.extend_from_slice(&bytes);
+        // The first time, 89,000 clocks more than `cost.rs` has of one set
+        // again (Tank!'s and Salvo's, traced).
+        if !self.preference_kept(true, creator, 0)? {
+            self.cpu.cycles += 89_000;
+        }
         if !self.set_app_preference(true, creator, 0, &kept)? {
             self.prefs.set.insert((creator, 0, true), (version, bytes));
         }

@@ -17,6 +17,17 @@ use super::{Answer, Engine, TICK};
 /// the loop's own.
 pub(super) const NIL_HANDLED: f64 = 660.0;
 
+/// What the program has made and not let go of, for what the next costs.
+#[derive(Debug, Default)]
+pub(super) struct Live {
+    /// The chunks of `MemPtrNew`, less those of `MemChunkFree`.
+    chunks: u32,
+    /// The windows of `WinCreateOffscreenWindow`, less `WinDeleteWindow`'s.
+    windows: u32,
+    /// The handles of `MemHandleNew`, less `MemHandleFree`'s.
+    handles: u32,
+}
+
 impl Engine {
     /// Charges a call of the system's its clocks, before it is answered:
     /// its arguments as the program gave them.
@@ -63,8 +74,10 @@ impl Engine {
                 4_700.0 + height * (148.4 + 1.235 * width)
             }
             // WinSetClip and WinResetClip: 2,000 of each in turn, 35 ticks
-            // (case:trapcost11), halved.
-            0xA210 | 0xA211 => 1_400.0,
+            // (case:trapcost11), shared between them as Sigma's 134 of
+            // each are (traced).
+            0xA210 => 2_278.0,
+            0xA211 => 524.0,
             // WinEraseRectangle: 5,436, and a row 175.65 and 1.0638 a
             // column (40 by 20, 40 by 80 and 160 by 20).
             0xA219 => {
@@ -84,11 +97,11 @@ impl Engine {
             // 5,250 (200, 400 and 800 chunks of 16 bytes in a run, 18, 55
             // and 178 ticks to make, 6, 12 and 25 to free, and 60 in 3).
             0xA013 => {
-                self.live_chunks += 1;
-                8_400.0 + 70.5 * f64::from(self.live_chunks - 1)
+                self.live.chunks += 1;
+                8_400.0 + 70.5 * f64::from(self.live.chunks - 1)
             }
             0xA012 => {
-                self.live_chunks = self.live_chunks.saturating_sub(1);
+                self.live.chunks = self.live.chunks.saturating_sub(1);
                 5_150.0
             }
             // WinCreateOffscreenWindow: 23,400 and 600 for each made before
@@ -98,13 +111,13 @@ impl Engine {
             // ticks for 200). Fifty of 64 square in a run take 14 ticks,
             // which this does not fit (a gap).
             0xA1F7 => {
-                self.live_windows += 1;
-                23_400.0 + 600.0 * f64::from(self.live_windows - 1)
+                self.live.windows += 1;
+                23_400.0 + 600.0 * f64::from(self.live.windows - 1)
             }
             // One `WinSaveBits` made, 11,990 (the median of 710 in traces
             // of the reference, case:trapcost18, case:savebeyond).
             0xA1F8 => {
-                self.live_windows = self.live_windows.saturating_sub(1);
+                self.live.windows = self.live.windows.saturating_sub(1);
                 if self.saved.contains_key(&self.arg32(0)?) { 11_990.0 } else { 13_900.0 }
             }
             // WinSetDrawWindow and WinGetDrawWindow (5,000 each, 11 and 8
@@ -142,9 +155,8 @@ impl Engine {
             // features, preferences and databases not measured.
             0xA27B => 21_000.0,
             0xA2D1 => 213_200.0,
-            0xA22F => 232_200.0,
-            0xA075 => 153_300.0,
-            0xA04A => 35_300.0,
+            0xA22F => 230_400.0,
+            0xA04A => 14_300.0,
             0xA11E => self.pen_cost(),
             // EvtAddEventToQueue with EvtGetEvent taking the event back
             // 6,423: halved, how it is split not measured, and the
@@ -167,49 +179,18 @@ impl Engine {
             0xA1A0 if self.nil_event(0)? => 1_235.0 - NIL_HANDLED,
             0xA2CC => 296.0,
             0xA173 => 236.0,
-            // FrmGetObjectIndex of the second of two objects, the only one
-            // measured.
-            0xA180 => 3_566.0,
             0xA183 => 565.0,
             0xA2A2 => 288.0,
             0xA171 | 0xA135 => self.drawing_cost(selector)?,
-            // FrmInitForm: 37,000, the device loading the form's resource,
-            // copying it and making its window (36,140 to 38,882 in six
-            // traces of the reference, forms of 104 to 133 bytes;
-            // case:savebeyond, case:corpus/mazemad).
-            0xA16F => 37_000.0,
             0xA04F => 264.0,
             0xA05B => 2_022.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
             0xA076 => 5_591.0 + 16.01 * f64::from(self.arg32(12)?),
-            // DmGetRecord with DmReleaseRecord 10,211: halved, how the pair
-            // is split not measured. DmGetResource of the program's own
-            // `code` 1 8,650 and DmReleaseResource next to nothing, 200 in
-            // no tick (case:trapcost10); of the system's with
-            // DmReleaseResource 30,140 from a probe of 6 resources
-            // (case:trapcost5): a resource the program's own database does
-            // not hold is looked for through all of it first, 390 a
-            // resource it holds (traced: the searches of a program of 81
-            // resources and one of 4).
-            0xA05C | 0xA05E => 5_106.0,
-            // DmGet1Resource of a resource the program does not hold: 6,500
-            // and 391 a resource it holds, through all of them: of 4 and of
-            // 204 resources, 0.049 and 0.531 ticks (traced, launchinstall
-            // and launchinstall2). One it holds charged as passed to, what
-            // that costs not measured.
-            0xA060 => {
-                let kind = self.arg32(0)?.to_be_bytes();
-                6_500.0 + 391.0 * self.own_position(kind, self.arg16(4)?)
-            }
-            0xA05F => {
-                let kind = self.arg32(0)?.to_be_bytes();
-                let id = self.arg16(4)?;
-                if self.resource(kind, id).is_some() {
-                    8_650.0
-                } else {
-                    29_810.0 + self.own_search(6)
-                }
-            }
+            // DmGetRecord with DmReleaseRecord 10,211, shared between them as
+            // Power Converter Pro's 563 of each are (traced).
+            0xA05C => 5_670.0,
+            0xA05E => 4_540.0,
+            0xA05F | 0xA060 => self.resource_cost(selector)?,
             0xA061 => 300.0,
             // DmCreateDatabase and DmDeleteDatabase: a part, and a part for
             // each database the program has made and not deleted, fitted
@@ -218,12 +199,131 @@ impl Engine {
             // the databases there are is not found, this fits the three,
             // with `DmFindDatabase`'s own of each found before it is
             // deleted, the first of those made (case:trapcost21).
-            0xA041 => 183_000.0 + 3_000.0 * self.made_databases(),
-            0xA042 => 9_700.0 + 5_440.0 * self.made_databases(),
-            _ => return Ok(()),
+            0xA041 => 120_200.0 + 7_350.0 * self.made_databases(),
+            0xA042 => 75_000.0 + 1_000.0 * self.made_databases(),
+            _ => self.traced_cost(selector)?,
         };
         self.cpu.cycles += clocks as u64;
         Ok(())
+    }
+
+    /// `DmGetResource` of the program's own `code` 1 8,650, and
+    /// `DmReleaseResource` next to nothing, 200 in no tick
+    /// (case:trapcost10); of the system's with `DmReleaseResource` 30,140
+    /// from a probe of 6 resources (case:trapcost5): a resource the
+    /// program's own database does not hold is looked for through all of it
+    /// first, 390 a resource it holds; one it holds, 404 for each passed
+    /// (173 calls of 12 programs, traced). `DmGet1Resource` of one it does
+    /// not hold, 391 a resource: of 4 and of 204 resources, 0.049 and 0.531
+    /// ticks (traced, launchinstall and launchinstall2).
+    fn resource_cost(&self, selector: u16) -> Result<f64, super::Stop> {
+        let kind = self.arg32(0)?.to_be_bytes();
+        let id = self.arg16(4)?;
+        let held = self.resource(kind, id).is_some();
+        Ok(match (selector, held) {
+            (0xA060, true) => 7_750.0 + 391.0 * self.own_position(kind, id),
+            (0xA060, false) => 5_770.0 + 391.0 * self.own_position(kind, id),
+            (_, true) => 7_800.0 + 403.6 * self.own_position(kind, id),
+            (_, false) => 29_810.0 + self.own_search(6),
+        })
+    }
+
+    /// Calls whose clocks are the median of theirs in traces of 72 programs
+    /// of the corpus on the reference, each call's time there and here
+    /// compared (from 1 call to 34,000 of each; oracle/README.md, "What the
+    /// calls of real programs cost"); any other, not measured, none.
+    fn traced_cost(&mut self, selector: u16) -> Result<f64, super::Stop> {
+        Ok(match selector {
+            // FrmGetObjectIndex: 1,400, and 1,083 an object passed (207
+            // of 28 programs, traced; the second of two, case:trapcost4).
+            0xA180 => {
+                let form = self.arg32(0)?;
+                let passed = self.object_index(form, self.arg16(4)?)?;
+                1_400.0 + 1_083.0 * f64::from(passed)
+            }
+            // FrmInitForm: 37,800, the device loading the form's resource,
+            // copying it and making its window, and 1,020 an object of it
+            // (63 programs, traced, half of them within 2,400: what else it
+            // turns on is not found).
+            0xA16F => {
+                let id = self.arg16(0)?;
+                let objects = self
+                    .resource(*b"tFRM", id)
+                    .and_then(|form| form.get(super::forms::OBJECT_COUNT as usize..)?.first_chunk::<2>())
+                    .map_or(0, |count| u16::from_be_bytes(*count));
+                37_800.0 + 1_020.0 * f64::from(objects)
+            }
+            // MemHandleNew, and some 130 for each made before it.
+            0xA01E => {
+                self.live.handles += 1;
+                6_200.0 + 130.0 * f64::from(self.live.handles - 1)
+            }
+            0xA02B => {
+                self.live.handles = self.live.handles.saturating_sub(1);
+                5_600.0
+            }
+            // MemSemaphoreReserve and MemSemaphoreRelease.
+            0xA03C => 1_440.0,
+            0xA03D => 1_920.0,
+            // DmOpenDatabase, and by type and creator: 150,600 where there
+            // is none of them.
+            0xA049 => 22_500.0,
+            0xA075 => {
+                let found = self.database_of(self.arg32(0)?, self.arg32(4)?);
+                if found { 174_000.0 } else { 150_600.0 }
+            }
+            // DmNewRecord: and 137.1 a record there is.
+            0xA055 => {
+                let held = u32::try_from(self.records_held(self.arg32(0)?)).unwrap_or(u32::MAX);
+                35_314.0 + 137.1 * f64::from(held)
+            }
+            // DmDatabaseInfo, DmSetDatabaseInfo, DmNewHandle, DmSet and
+            // MemLocalIDToLockedPtr, as DietLog sets up its databases.
+            0xA046 => 10_900.0,
+            0xA047 => 12_150.0,
+            0xA059 => 18_900.0,
+            0xA07E => 7_800.0,
+            0xA079 => 818.0,
+            0xA0FC => 5_550.0,
+            0xA164 => 481.0,
+            // FrmSetActiveForm: and 359.3 an object of the form's.
+            0xA174 => {
+                let form = self.arg32(0)?;
+                let objects = if form == 0 { 0 } else { self.object_count(form)? };
+                3_129.0 + 359.3 * f64::from(objects)
+            }
+            0xA199 => 1_430.0,
+            0xA19B => 7_560.0,
+            0xA1C9 => 1_078.0,
+            0xA200 => 1_340.0,
+            // CategoryGetName of all the categories, and of one.
+            0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
+            0xA158 => 19_360.0,
+            0xA179 => 35_900.0,
+            0xA18B => 13_000.0,
+            0xA0C9 => self.digits_cost()?,
+            // DateToAscii in a short format.
+            0xA266 => 5_250.0,
+            0xA1BD => 41_700.0,
+            0xA22B => 50_000.0,
+            // WinDrawGrayLine: by the pixel, across, down and aslant.
+            0xA214 => {
+                let (across, down) = self.line_extent()?;
+                match (across, down) {
+                    (_, 0) => 6_570.0 + 1.4 * f64::from(across),
+                    (0, _) => 6_300.0 + 405.0 * f64::from(down),
+                    _ => 6_300.0 + 1_030.0 * f64::from(across.max(down)),
+                }
+            }
+            // WinEraseLine: as WinDrawLine.
+            0xA215 => self.line_cost()?,
+            0xA27C => 42_000.0,
+            0xA036 => 5_150.0,
+            0xA2A9 => 299_200.0,
+            0xA2AC => 277_700.0,
+            0xA33E => 21_550.0,
+            _ => 0.0,
+        })
     }
 
     /// `WinDrawChars`: read out where it can be (`text_clocks`), fitted
@@ -312,12 +412,25 @@ impl Engine {
         Ok(part + clipped + f64::from(height) * (row + shift + 12.44 * bytes))
     }
 
+    /// How far a line's ends are apart, across and down.
+    fn line_extent(&self) -> Result<(i32, i32), super::Stop> {
+        let across = i32::from(self.arg16(4)? as i16) - i32::from(self.arg16(0)? as i16);
+        let down = i32::from(self.arg16(6)? as i16) - i32::from(self.arg16(2)? as i16);
+        Ok((across.abs(), down.abs()))
+    }
+
+    /// `StrIToA`: 1,060 to a digit's number, and 795 a digit more.
+    fn digits_cost(&self) -> Result<f64, super::Stop> {
+        let number = self.arg32(4)? as i32;
+        let digits = number.unsigned_abs().checked_ilog10().unwrap_or(0);
+        Ok(1_060.0 + 795.0 * f64::from(digits))
+    }
+
     /// `WinDrawLine`: 4,612 for a dot, and a pixel more 2.63 across, 44.46
     /// down, and 896 of the longer side aslant (101 pixels across and down,
     /// and 100 by 50: one slope only measured).
     fn line_cost(&self) -> Result<f64, super::Stop> {
-        let across = (i32::from(self.arg16(4)? as i16) - i32::from(self.arg16(0)? as i16)).abs();
-        let down = (i32::from(self.arg16(6)? as i16) - i32::from(self.arg16(2)? as i16)).abs();
+        let (across, down) = self.line_extent()?;
         let per = match (across, down) {
             (_, 0) => 2.63,
             (0, _) => 44.46,
