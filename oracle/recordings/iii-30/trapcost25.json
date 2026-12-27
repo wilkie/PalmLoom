@@ -1,0 +1,114 @@
+{
+  "case": "trapcost25",
+  "caseHash": "sha256:cb783c805bee05c633fc5cbeb93a5d259aa081693d3468142a63fce4fd6f73fa",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "cut at the left, 500",
+          "function": "ticks",
+          "result": "170"
+        },
+        {
+          "args": "cut at the left between two, 500",
+          "function": "ticks",
+          "result": "154"
+        },
+        {
+          "args": "cut at the top, 500",
+          "function": "ticks",
+          "result": "149"
+        },
+        {
+          "args": "cut at the bottom, 500",
+          "function": "ticks",
+          "result": "131"
+        },
+        {
+          "args": "cut at the right, 500",
+          "function": "ticks",
+          "result": "140"
+        },
+        {
+          "args": "cut at the left and the top, 500",
+          "function": "ticks",
+          "result": "140"
+        },
+        {
+          "args": "cut at the right and the bottom, 500",
+          "function": "ticks",
+          "result": "104"
+        },
+        {
+          "args": "below the first, 500",
+          "function": "ticks",
+          "result": "181"
+        },
+        {
+          "args": "marked none, 500",
+          "function": "ticks",
+          "result": "184"
+        },
+        {
+          "args": "FntCharsWidth, below the first, 10,000",
+          "function": "ticks",
+          "result": "100"
+        },
+        {
+          "args": "FntCharsWidth, below the first, 10,000",
+          "function": "width",
+          "result": "50"
+        },
+        {
+          "args": "FntCharsWidth, marked none, 10,000",
+          "function": "ticks",
+          "result": "145"
+        },
+        {
+          "args": "FntCharsWidth, marked none, 10,000",
+          "function": "width",
+          "result": "50"
+        },
+        {
+          "args": "past the last, 500",
+          "function": "ticks",
+          "result": "172"
+        },
+        {
+          "args": "FntCharsWidth, past the last, 10,000",
+          "function": "ticks",
+          "result": "113"
+        },
+        {
+          "args": "FntCharsWidth, past the last, 10,000",
+          "function": "width",
+          "result": "50"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

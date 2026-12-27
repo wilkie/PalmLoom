@@ -1284,8 +1284,10 @@ the clip, drops the characters wholly past either side one at a time, and
 copies each glyph left from the font's bits with the copy's own routines,
 so that what a character costs turns on where in the display's words it
 lands. The calls traced in `trapcost2` and `trapcost11` agree to
-the clock; characters the font has not, and text cut at its left, top or
-bottom, are read out and not traced.
+the clock, and `trapcost25`'s, of characters the font has not and text
+cut at its left, top or bottom, in every tick. `textedge` measures what
+the reading showed: text that passes an edge of the clip and shows one
+column or row of itself, at the clip's own edge, is not drawn at all.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.

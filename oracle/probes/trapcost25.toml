@@ -1,0 +1,3 @@
+about = "WinDrawChars cut by the display's edges, and of characters the font has not, timed"
+configurations = ["iii-30"]
+timeout = 300

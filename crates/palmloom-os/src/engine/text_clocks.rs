@@ -7,10 +7,11 @@
 //! +$3847C], and has `ScrDrawChars` [read out: +$39C4C] copy each glyph
 //! left out of the font's bits as `ScrCopyRectangle` copies a rectangle.
 //!
-//! Every path held to the reference's instructions but these, read out
-//! and not traced: characters the font has not, and text cut at its
-//! left, top or bottom [measured: case:trapcost2, case:trapcost11,
-//! traced].
+//! Text whole or cut at its right is held to the reference's
+//! instructions [measured: case:trapcost2, case:trapcost11, traced]; text
+//! cut at its left, top or bottom, and characters the font has not, to
+//! the time their calls took, within some 6 clocks of each
+//! [measured: case:trapcost25].
 
 use super::copy_clocks::{glyph_copy, multiply};
 use super::font::{Glyphs, Reach};
@@ -131,7 +132,7 @@ fn clocks(text: &[Char], (x, y): (i32, i32), font: &Font, place: &Place) -> u32 
         if from < left {
             k += 20 + 10;
             while let Some((first, rest)) = chars.split_first() {
-                k += 14 + 12 + first.alone + 4 + 4 + 12 + 8;
+                k += 14 + 12 + first.alone + 4 + 4 + 4 + 12 + 8;
                 if from + first.wide >= left {
                     k += 10;
                     break;
@@ -170,7 +171,7 @@ fn clocks(text: &[Char], (x, y): (i32, i32), font: &Font, place: &Place) -> u32 
     let changes = ((font.tall << 1) ^ font.tall).count_ones();
     k += DRAWN + 2 * changes + multiply(y.max(top) + place.origin.1, place.row_bytes);
     if above > 0 {
-        k += 40 + multiply(above, font.row_bytes) + 42 - 22;
+        k += 52 + multiply(above, font.row_bytes) + 42 - 22;
     }
     if below > 0 {
         k -= 56;

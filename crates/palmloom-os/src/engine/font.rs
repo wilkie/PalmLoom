@@ -609,6 +609,20 @@ impl Engine {
         let drawn: i32 = text.iter().map(|&c| glyphs.glyph(c).2).sum();
         let wide = table.min(drawn);
         let window = self.drawn_in()?;
+        // Past an edge of the clip, text that shows one column of itself or
+        // one row, at the clip's own edge, is taken to show none
+        // [measured: case:textedge] [read out: +$4B204].
+        let (last, last_row) = (pen + table - 1, top + height - 1);
+        let edges = window.clip;
+        let past = pen < edges.left || top < edges.top || last >= edges.right || last_row >= edges.bottom;
+        if past
+            && (pen >= edges.right - 1
+                || top >= edges.bottom - 1
+                || last <= edges.left
+                || last_row <= edges.top)
+        {
+            return Ok(());
+        }
         let clip = window::Bounds {
             left: window.clip.left.max(pen),
             top: window.clip.top.max(top),

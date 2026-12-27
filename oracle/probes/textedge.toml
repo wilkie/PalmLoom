@@ -1,0 +1,3 @@
+about = "Text showing two columns or rows of itself, one or none at each edge of the clip"
+configurations = ["iii-30"]
+timeout = 120
