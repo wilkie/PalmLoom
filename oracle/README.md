@@ -626,6 +626,7 @@ In the order that builds an engine:
 | `trapcost14` | As trapcost, of WinCopyRectangle of 16 by 16 from windows 16, 32 and 64 across, from rows 0 and 48, to the display's rows 0 and 40 |
 | `trapcost24` | As trapcost, of WinCopyRectangle of the display onto itself each way, clipped past a window's left and top, with no window given, and in the other transfer modes, aligned and shifted |
 | `trapcost25` | As trapcost, of WinDrawChars of ten characters cut at the display's left, top, bottom, right and two corners, and of characters the font has not, with FntCharsWidth of them; retail ROM only |
+| `trapcost26` | As trapcost, of MemHeapCompact of the dynamic heap with no handles of the probe's, twenty, forty and those freed, and of the storage heap with and without twenty records made; and of DmGetNextDatabaseByTypeCreator of none, a program of the ROM, a database of the reset's, any, and one made |
 | `trapcost15` | As trapcost, of a game's loop of nil events: EvtGetEvent with no wait, SysHandleEvent, MenuHandleEvent and FrmDispatchEvent, each 2,000 times |
 | `trapcost16` | As trapcost, of WinDrawBitmap of 8 by 8, 16 by 8 and 8 by 16 to the display at columns within and across the display's words, at rows 0 and 68 |
 | `trapcost17` | As trapcost, of TimSetSeconds of the time it is, and of a day later and back |
