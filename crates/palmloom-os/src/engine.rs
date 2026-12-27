@@ -43,6 +43,7 @@ mod printf;
 mod cost;
 mod reset;
 mod rom;
+mod save_clocks;
 mod scroll;
 mod sounds;
 mod strings;

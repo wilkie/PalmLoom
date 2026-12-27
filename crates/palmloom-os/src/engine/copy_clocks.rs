@@ -47,7 +47,7 @@ const fn shift(count: u32) -> u32 {
 
 /// The ROM's multiply of longs (+$3965E) called: three `mulu.w`, each 38
 /// and 2 a bit set of its multiplier, twice `b`'s low word and once `a`'s.
-fn multiply(a: i32, b: i32) -> u32 {
+pub(super) fn multiply(a: i32, b: i32) -> u32 {
     let bits = |v: i32| (v as u32 & 0xFFFF).count_ones();
     18 + 132 + 2 * (38 + 2 * bits(b)) + 38 + 2 * bits(a)
 }
@@ -427,6 +427,26 @@ fn screen_copy(copy: &Copy) -> u32 {
         }
 }
 
+/// `ScrCopyRectangle`'s clocks for a paint copy, one bit a pixel each
+/// end, of `size` from `from` in a bitmap of `from_rows` bytes a row to
+/// `to` in one of `to_rows`: forwards, the destination's first word
+/// before the source's (`before`) or past its last row.
+pub(super) fn paint_copy(from: (i32, i32), to: (i32, i32), size: (i32, i32), (from_rows, to_rows): (i32, i32), before: bool) -> u32 {
+    let copy = Copy {
+        from_x: from.0,
+        from_y: from.1,
+        to_x: to.0,
+        to_y: to.1,
+        width: size.0,
+        height: size.1,
+        from_rows,
+        to_rows,
+        way: if before { Way::Before } else { Way::After },
+        mode: 0,
+    };
+    SCREEN_COPY + screen_copy(&copy)
+}
+
 #[cfg(test)]
 mod tests {
     use super::{screen_copy, Copy, Way, SCREEN_COPY};
@@ -538,3 +558,4 @@ mod tests {
         }
     }
 }
+

@@ -14,7 +14,7 @@
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
 
-use super::{Answer, Engine, Stop, fault};
+use super::{Answer, Engine, Stop, fault, save_clocks};
 use crate::corners::{FILL, OUTER};
 
 /// The display, in pixels each way [measured: case:draw#window].
@@ -1324,7 +1324,7 @@ impl Engine {
         let saved = self.window(handle)?;
         let display = self.window(self.display)?;
         let compressed = self.saved.remove(&handle).flatten();
-        let clocks = Self::restore_cost(&saved, compressed, at, display.height);
+        let clocks = self.restore_cost(&saved, compressed, at, display.height)?;
         self.cpu.cycles += clocks as u64;
         self.copy(saved, display, [0, 0, saved.width, saved.height], at, 0)?;
         self.delete_window(saved, false)
@@ -1333,7 +1333,7 @@ impl Engine {
     /// How the device compresses the display's bits saved from a point,
     /// a line of a saved window's bytes, `row_bytes`, at a time: how many lines it
     /// compresses before it gives up, if it does, and the bytes of those
-    /// that differ from the line above, the first line's from nought. Its
+    /// past the first that differ from the line above. Its
     /// lines hold whole words of the display's bits, those past the
     /// window's width too, and nought past the display's. After each line
     /// it gives up where the bytes it has written and two lines of the
@@ -1359,7 +1359,9 @@ impl Engine {
                 line += i32::from(byte != *before);
                 *before = byte;
             }
-            differing += line;
+            if y > 0 {
+                differing += line;
+            }
             written += line + flags;
             if written + 2 * (row_bytes + flags) > row_bytes * lines {
                 return Ok((y + 1, differing, true));
@@ -1376,70 +1378,39 @@ impl Engine {
     /// display, and no more (`ScrCompressScanLine` asked 160 times of 161
     /// lines by 161 at 0,0, 60 of 80 by 80 at 100,100, 30 of 100 by 40 at
     /// 0,130 [measured: case:savebeyond]), a line at a time until it gives
-    /// up (`compression`); where it gives up, it keeps the bits as they
-    /// are. It spends 40,703, and a line compressed 1,035.3, 127.75 a byte
-    /// of it, 53.37 a byte of the display copied, and 19.85 more to a
-    /// column within a byte; 13.81 a byte differing; and where it gives up,
-    /// 6,222 less, and a line on the display 100.9, 14.45 a byte of it,
-    /// and 285.2 more to a column within a byte. Fitted to each save's
-    /// clocks in a trace of the reference, of screens blank, black and of
-    /// lines differing from the line above in a quarter, a half and every
-    /// byte, 2 to 22 bytes across and 20 to 160 lines, within the display
-    /// and reaching past it, to within 4,800 (case:trapcost18,
-    /// case:savebeyond).
-    ///
-    /// From above the display or left of it, it compresses none and keeps
-    /// the bits as they are: 30,000, and a line on the display 478 and
-    /// 38.6 a byte of each line left of it, 263 and 10.86 only above it
-    /// (165 by 165 at -2,-2, 100 by 40 at -1,0, -8,0 and 0,-1, 160 by 40
-    /// at 0,-1, case:savebeyond).
+    /// up (`compression`); where it gives up, and from above the display or
+    /// left of it, it keeps the bits as they are. Its clocks are read out
+    /// (`save_clocks`).
     fn save_cost(&self, saved: &Window, (left, top): (i32, i32), screen: i32) -> Result<(f64, Option<(i32, i32)>), Stop> {
-        let bytes = f64::from(saved.row_bytes);
-        let shown = (top + saved.height).min(screen) - top.max(0);
-        if left < 0 || top < 0 {
-            let line = if left < 0 { 478.0 + 38.6 * bytes } else { 263.0 + 10.86 * bytes };
-            return Ok((30_000.0 + f64::from(shown.max(0)) * line, None));
+        let mut save = save_clocks::Save {
+            left,
+            top,
+            width: saved.width,
+            height: saved.height,
+            row_bytes: saved.row_bytes,
+            display_rows: self.window(self.display)?.row_bytes,
+            screen,
+            compressed: 0,
+            differing: 0,
+            gave_up: true,
+        };
+        if left >= 0 && top >= 0 {
+            let lines = ((top + saved.height).min(screen) - top).max(0);
+            let (compressed, differing, gave_up) = self.compression((left, top), saved.row_bytes, lines)?;
+            let width = saved.width.min(screen - left);
+            save.compressed = compressed;
+            save.differing = save_clocks::compressed_differing(differing, compressed, saved.row_bytes, width);
+            save.gave_up = gave_up;
         }
-        let lines = shown.max(0);
-        let (compressed, differing, gave_up) = self.compression((left, top), saved.row_bytes, lines)?;
-        let across = f64::from(saved.row_bytes.min((screen - left + 7) / 8));
-        let shifted = if left % 8 == 0 { 0.0 } else { 1.0 };
-        let (count, changed) = (f64::from(compressed), f64::from(differing));
-        let cost = 40_703.0
-            + count * (1_035.3 + 127.75 * bytes + 53.37 * across + 19.85 * shifted)
-            + 13.81 * changed;
-        if gave_up {
-            let shown = f64::from(lines);
-            return Ok((cost - 6_222.0 + shown * (100.9 + 14.45 * bytes + 285.2 * shifted), None));
-        }
-        Ok((cost, Some((lines, differing))))
+        let clocks = save_clocks::save_clocks(&save);
+        Ok((clocks, if save.gave_up { None } else { Some((save.compressed, save.differing)) }))
     }
 
     /// What restoring saved bits to a point of the display costs the
-    /// device in clocks, those it keeps compressed decompressed: 20,248,
-    /// and a line 839.8, 48.03 a byte of it, 71.12 a byte of the display
-    /// written, and 115.2 more to a column within a byte; and 9.5 a byte
-    /// differing (fitted as `save_cost`'s, to within 4,200). Kept as they
-    /// are, 20,219, and a line on the display 104.4, 13.39 a byte of it,
-    /// and 416.9 more to a column within a byte (to within 900); left of
-    /// the display, 19,009, and 400 and 38.1 a byte of each line (100 by
-    /// 40 at -1,0 and -8,0, 165 by 165 at -2,-2) (case:trapcost18,
-    /// case:savebeyond).
-    fn restore_cost(saved: &Window, compressed: Option<(i32, i32)>, (x, y): (i32, i32), screen: i32) -> f64 {
-        let bytes = f64::from(saved.row_bytes);
-        let shifted = if x % 8 == 0 { 0.0 } else { 1.0 };
-        if let Some((lines, differing)) = compressed {
-            let across = f64::from(saved.row_bytes.min((screen - x + 7) / 8));
-            let count = f64::from(lines);
-            return 20_248.0
-                + count * (839.8 + 48.03 * bytes + 71.12 * across + 115.2 * shifted)
-                + 9.5 * f64::from(differing);
-        }
-        let shown = f64::from(((y + saved.height).min(screen) - y.max(0)).max(0));
-        if x < 0 {
-            return 19_009.0 + shown * (400.0 + 38.1 * bytes);
-        }
-        20_219.0 + shown * (104.4 + 13.39 * bytes + 416.9 * shifted)
+    /// device in clocks, read out (`save_clocks`).
+    fn restore_cost(&self, saved: &Window, compressed: Option<(i32, i32)>, at: (i32, i32), screen: i32) -> Result<f64, Stop> {
+        let rows = (saved.row_bytes, self.window(self.display)?.row_bytes, screen);
+        Ok(save_clocks::restore_clocks(at, (saved.width, saved.height), rows, compressed))
     }
 
     /// A window's frame drawn about it, on the display.

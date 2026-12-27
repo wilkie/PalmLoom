@@ -227,100 +227,10 @@ kind = "gap"
 reason = "The SysAppInfoType's dmAccessP: the reference's own structure of the program's database open, which PalmLoom does not make: nought."
 
 [[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "blank, 80" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 128, PalmLoom 127, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "blank, 40" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 99, PalmLoom 98, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and deleted, 25", args = "blank, 40" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 60, PalmLoom 59, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "blank, 16" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 67, PalmLoom 69, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "blank, 40 at 60" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 102, PalmLoom 101, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and deleted, 25", args = "blank, 40 at 60" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 59, PalmLoom 60, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "every byte differing, 80" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 80, PalmLoom 79, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and deleted, 25", args = "every byte differing, 80" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 73, PalmLoom 72, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "every byte differing, 40" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 63, PalmLoom 62, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "every byte differing, 16" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 36, PalmLoom 37, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "savebeyond"
-where = { function = "saved and restored, 25", args = "its frame of two" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 68, PalmLoom 69, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "savebeyond"
-where = { function = "saved and deleted, 25", args = "its frame of two" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 37, PalmLoom 38, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
 case = "savebeyond"
 where = { function = "saved and restored, 25", args = "80 by 80 at 100,100" }
 kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 53, PalmLoom 52, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "savebeyond"
-where = { function = "saved and restored, 25", args = "100 by 40 at 0,130" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 37, PalmLoom 36, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "savebeyond"
-where = { function = "saved and restored, 25", args = "40 by 100 at 130,0" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 62, PalmLoom 63, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "savebeyond"
-where = { function = "saved and restored, 25", args = "100 by 40 at -8,0" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 18, PalmLoom 19, the cost of a save left of the screen fitted to three such, falling the other side of a tick here. Nearer, not found."
+reason = "Within a tick of 25 calls: the reference takes 53, PalmLoom 52. The save's and restore's clocks are read out (`save_clocks`, traced), but for the bytes each line's buffer keeps from the heap past the width on the display: here three a line differ from the line before, where PalmLoom counts one, as 40 across and 30 at 130 keep (traced); what the heap holds there is not modelled."
 
 [[gap]]
 case = "corpus/pilhack"
@@ -455,18 +365,6 @@ kind = "gap"
 reason = "The insertion point's blink, in the other phase at this picture: Undo of the cut puts 458 characters back, and the reference draws the field again in 11.5 ticks and scrolls it 7 lines in 10.2, its blink begun at 1551.0 ticks; PalmLoom's costs, fitted to lines of letters (case:trapcost22, case:trapcost23) and memoclip's scroll, give 13.2 and 8.8, and begin it 2.1 ticks later (traced). What a line of these words costs to draw is not measured."
 
 [[gap]]
-case = "savebeyond"
-where = { function = "saved and restored, 25", args = "the screen" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 200, PalmLoom 201, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and restored, 25", args = "blank" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 200, PalmLoom 201, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."
-
-[[gap]]
 case = "trapcost3"
 where = { function = "ticks", args = "WinCopyRectangle of 32 by 32 to a word's place, 2,000" }
 kind = "gap"
@@ -478,8 +376,3 @@ where = { function = "ticks", args = "176 square of 32, at 0 0, 1,000" }
 kind = "gap"
 reason = "Within a tick: the reference takes 83, PalmLoom 82. The copy's clocks are read out and agree with the reference's traced to the clock (`copy_clocks`), and the system's interrupt every 500 ticks is charged; the loop's ticks fall on the other side of an edge. PalmLoom counts 164,700 of the program's clocks a tick; the reference's ticks are 165,806 of its clocks apart (each loop's traced span lies between its ticks and one more), less the tick interrupt's 1,157, 164,649, within what case:cpuspeed found: over this loop some 0.03 of a tick. The ticks' count is not changed for these loops' sake."
 
-[[gap]]
-case = "trapcost18"
-where = { function = "saved and deleted, 25", args = "every byte differing, 16" }
-kind = "gap"
-reason = "Within a tick of 25 calls: the reference takes 32, PalmLoom 33, the cost fitted to each save's and restore's clocks in traces of the reference (case:trapcost18, case:savebeyond) to within 4,800, which over 25 calls is within a tick, falling the other side of one here. Nearer, not found."

@@ -1262,7 +1262,20 @@ takes some 60,000 clocks of a tick, which the costs fitted before had
 taken into themselves; they are refitted without it. What is left of
 the copies is the tick itself: PalmLoom counts 164,700 of the
 program's clocks a tick, and between the device's interrupts there are
-about 164,630, which puts a few loops on the other side of an edge.
+about 164,649, which puts a few loops on the other side of an edge.
+
+The save behind a form is read out the same way (`engine/save_clocks.rs`).
+`WinSaveBits` makes a window that keeps its bits compressed and copies
+the display into it; the copy shifts each line into a buffer of the
+window's words and compresses it against the line before with
+`ScrCompressScanLine`, 128 clocks a byte, 14 more for one that differs,
+until it gives up and copies the bits as they are, as any copy.
+`WinRestoreBits` decompresses a line at a time. Sixteen traces of
+`trapcost18` and nine of `savebeyond` hold every routine's path to the
+clock, and what is the calls' own, the windows made and deleted, the
+same to within 8 clocks in each. All of `trapcost18`'s 54 records now
+agree, and 78 of `savebeyond`'s 79: the last turns on the bytes a line's
+buffer keeps from the heap past the width, which PalmLoom does not hold.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.

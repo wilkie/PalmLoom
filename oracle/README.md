@@ -1000,7 +1000,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost15` | A game's loop of nil events: EvtGetEvent with no wait 7,412 clocks, SysHandleEvent 494, MenuHandleEvent 576, FrmHandleEvent 741, FrmDispatchEvent 1,318 |
 | `trapcost16` | WinDrawBitmap of 8 and 16 across: by the display's words a row spans and the shift, 330 more below row 0 |
 | `trapcost17` | TimSetSeconds 58.9 ticks to the time it is, 59.0 to another: the system launches each program to tell it of the change |
-| `trapcost18` | A save of the screen 4.84 ticks across 160, compressed or not; restored, 3.16 compressed and 0.40 kept as it is: by its lines and their bytes, fitted (`saved_cost`) |
+| `trapcost18` | A save of the screen 4.84 ticks across 160, compressed or not; restored, 3.16 compressed and 0.40 kept as it is. Traced by instruction: a line compressed 128 clocks a byte, 14 more for each that differs, and the copy's own part a line by the words it writes; read out (`save_clocks`) |
 | `trapcost19` | TimGetSeconds 2,272 clocks, the loop's own taken away (40,000 in 577 ticks) |
 | `penraw` | PenGetRawPen: 0xFFF6 with the pen up; down, x 255 less the screen's and y 255 less the digitizer's step; PenRawToScreen back |
 | `memoshift` | Graffiti's indicator in a memo: the punctuation shift a dot, caps lock an arrow over a line, each erased as it goes |
