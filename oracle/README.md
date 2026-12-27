@@ -1222,6 +1222,16 @@ before the program's own first call; PalmLoom takes the mean of eight,
 208,000. With both, a blinking insertion point pictured in Memo Pad long
 after the launch is where the device's is.
 
+`DmGetNextDatabaseByTypeCreator` goes through the databases the same way,
+9,310 clocks for each in memory and 4,950 for each of the ROM's, 276,000
+to find none (`trapcost26`): List asks for its own twice as it starts.
+`MemHeapCompact` with nothing to move takes 24,200 and 110 for each handle
+of the dynamic heap, and 11,500 and 600 for each record made of the storage
+heap; what it moves is not charged, and Galax's first of the storage heap,
+430,600 clocks, is most of what PalmLoom is still early by there.
+`FrmSetFocus` in a form not yet drawn takes 1,220 clocks, not the 35,900
+of one drawn.
+
 ### Text
 
 What a font measures is recorded: its header, the width of each character,

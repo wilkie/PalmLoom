@@ -202,6 +202,14 @@ impl Engine {
             // deleted, the first of those made (case:trapcost21).
             0xA041 => 120_200.0 + 7_350.0 * self.made_databases(),
             0xA042 => 75_000.0 + 1_000.0 * self.made_databases(),
+            // MemHeapCompact, nothing to move: the dynamic heap 24,200 and 110
+            // a handle, each chunk stepped over [read out: Palm III ROM 3.0
+            // +$C03E]; the storage heap 11,500 and 600 a record made, the
+            // chunks after each of its holes looked through again (Galax,
+            // traced, 24,200 and 17,560; case:trapcost26). What is moved the
+            // first time is not charged: 430,600 as Galax starts.
+            0xA00E if self.arg16(0)? == 0 => 24_200.0 + 110.0 * f64::from(self.live.handles),
+            0xA00E => 11_500.0 + 600.0 * self.made_records(),
             _ => self.traced_cost(selector)?,
         };
         self.cpu.cycles += clocks as u64;
@@ -230,6 +238,33 @@ impl Engine {
             (_, true) => 7_800.0 + 403.6 * self.own_position(kind, id),
             (_, false) => 29_810.0 + self.own_search(6),
         }
+    }
+
+    /// `FrmSetFocus`: 35,900 in a form drawn, and 1,220 in one not yet
+    /// (`Duel` and `PageNow`, traced).
+    fn focus_cost(&self) -> Result<f64, super::Stop> {
+        let attributes = self.read16(self.arg32(0)? + super::forms::ATTR)?;
+        Ok(if attributes & super::forms::VISIBLE == 0 { 1_220.0 } else { 35_900.0 })
+    }
+
+    /// Calls of a few hundred clocks many programs make, and `FldSetText`,
+    /// each traced: `StrCat` 690, 22 a character passed and 30 one copied
+    /// (High 5, Blackjack and `BPM2Delay`, within 30); `StrCompare` 750 (7
+    /// calls, 590 to 1,440), `RctSetRectangle` 350 (171) and
+    /// `TblMarkRowInvalid` 580 (53), the medians; `FldSetText` in a form
+    /// not yet drawn 15,200 (5 of 6; in one drawn not measured, and the
+    /// same charged).
+    fn small_cost(&self, selector: u16) -> Result<f64, super::Stop> {
+        Ok(match selector {
+            0xA0C6 => {
+                let (to, from) = (self.arg32(0)?, self.arg32(4)?);
+                690.0 + 22.0 * self.string_length(to)? + 30.0 * self.string_length(from)?
+            }
+            0xA0C8 => 750.0,
+            0xA1C4 => 350.0,
+            0xA1DF => 580.0,
+            _ => 15_200.0,
+        })
     }
 
     /// Calls whose clocks are the median of theirs in traces of 72 programs
@@ -303,7 +338,8 @@ impl Engine {
             // CategoryGetName of all the categories, and of one.
             0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
             0xA158 => 19_360.0,
-            0xA179 => 35_900.0,
+            0xA179 => self.focus_cost()?,
+            0xA13F | 0xA0C6 | 0xA0C8 | 0xA1C4 | 0xA1DF => self.small_cost(selector)?,
             0xA18B => 13_000.0,
             0xA0C9 => self.digits_cost()?,
             // DateToAscii in a short format.

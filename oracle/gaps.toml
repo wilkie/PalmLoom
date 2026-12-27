@@ -314,3 +314,9 @@ case = "memoundo"
 where = { function = "drawn", args = "restored" }
 kind = "gap"
 reason = "The insertion point's blink, in the other phase at this picture: Undo of the cut puts 458 characters back, and the reference draws the field again in 11.5 ticks and scrolls it 7 lines in 10.2, its blink begun at 1551.0 ticks; PalmLoom's costs, fitted to lines of letters (case:trapcost22, case:trapcost23) and memoclip's scroll, give 13.2 and 8.8, and begin it 2.1 ticks later (traced). What a line of these words costs to draw is not measured."
+
+[[gap]]
+case = "trapcost26"
+where = { function = "ticks", args = "MemHeapCompact of heap 0, all freed" }
+kind = "gap"
+reason = "The reference takes 8 ticks for 50 calls with the probe's forty handles made and freed again, and 7 before any was made; PalmLoom, its cost by the handles held now, 7 at both. What the freed handles leave in the reference's heap for it to step over is not found."

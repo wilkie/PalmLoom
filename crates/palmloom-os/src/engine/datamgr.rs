@@ -491,6 +491,13 @@ impl Engine {
         self.opened(reference).map_or(0, |(database, _)| database.records.len())
     }
 
+    /// The records and resources in the databases a program has made.
+    pub(super) fn made_records(&self) -> f64 {
+        let made = self.dm.databases.iter().filter(|database| database.program_made);
+        let held: usize = made.map(|database| database.records.len() + database.resources.len()).sum();
+        f64::from(u32::try_from(held).unwrap_or(u32::MAX))
+    }
+
     /// `UInt16 DmNumRecordsInCategory(DmOpenRef dbP, UInt16 category)`:
     /// neither a deleted record nor, unless the database was opened to
     /// show them, a secret one [measured: case:datamgr#category,
@@ -2098,13 +2105,55 @@ impl Engine {
             all.iter().enumerate().skip(from).find(|(_, (_, k, c))| {
                 (kind == 0 || *k == kind) && (creator == 0 || *c == creator)
             });
-        let Some((index, &(id, _, _))) = found else {
+        let found = found.map(|(index, &(id, _, _))| (index, id));
+        if new_search {
+            let any = kind == 0 && creator == 0;
+            self.cpu.cycles += self.search_clocks(found.map(|(_, id)| id), any) as u64;
+        }
+        let Some((index, id)) = found else {
             return self.dm_error(ERR_CANT_FIND);
         };
         self.write32(state, index as u32 + 1)?;
         self.out16(card, 0)?;
         self.out32(id_at, id)?;
         self.dm_error(0)
+    }
+
+    /// What a new search by type and creator costs: 9,275 clocks to the
+    /// first database, 9,310 for each of memory's more (the reset's eleven,
+    /// the program's own and those made), 16,540 on to the ROM's and 4,950
+    /// for each of its more, and 15,800 as one of memory's is found, 11,800
+    /// one of the ROM's, 11,200 none (the calls of `DietLog`, `HitPoint`,
+    /// `List` and `OnTap`, traced, and case:trapcost26). Of the reset's the
+    /// Address Book's is the fifth; the others, their places not told here,
+    /// are taken for the sixth. A search gone on with is not measured, and
+    /// nothing charged.
+    fn search_clocks(&self, found: Option<u32>, any: bool) -> f64 {
+        const MORE: f64 = 9_310.0;
+        const ADDRESS: u32 = u32::from_be_bytes(*b"addr");
+        let memory = 9_275.0 + MORE * (11.0 + self.made_databases());
+        let Some(id) = found else {
+            let rom = f64::from(u32::try_from(self.rom_databases.len()).unwrap_or(u32::MAX));
+            return memory + 16_540.0 + 4_950.0 * (rom - 1.0) + 11_200.0;
+        };
+        if let Some(before) = self.rom_databases_before(id) {
+            return memory + 16_540.0 + 4_950.0 * before + 11_800.0;
+        }
+        let before = if any {
+            0.0
+        } else if id == super::launched::SELF {
+            11.0
+        } else {
+            let at = self.dm.databases.iter().find(|database| database.id == id);
+            match at {
+                Some(database) if database.program_made => {
+                    12.0 + self.made_before(&database.name).unwrap_or(0.0)
+                }
+                Some(database) if database.creator == ADDRESS => 4.0,
+                _ => 5.0,
+            }
+        };
+        9_275.0 + MORE * before + 15_800.0
     }
 
     /// Every database, as `DmGetNextDatabaseByTypeCreator` goes through
