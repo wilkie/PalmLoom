@@ -7,7 +7,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
-use super::{Answer, Engine, fault};
+use super::{Answer, CYCLES_PER_TICK, Engine, fault};
 
 pub(super) const DAY: i64 = 86_400;
 /// The first of January 1904 was a Friday.
@@ -348,8 +348,8 @@ const CLOCK_START: u32 = 0xB0D0_8D00;
 pub(super) fn installed_launch_ticks(installed: u32, looked: u64) -> (u32, u64) {
     let clocks = 1_775_000 + looked;
     (
-        installed + u32::try_from(clocks / 164_700).unwrap_or(0),
-        clocks % 164_700,
+        installed + u32::try_from(clocks / CYCLES_PER_TICK).unwrap_or(0),
+        clocks % CYCLES_PER_TICK,
     )
 }
 
@@ -371,7 +371,7 @@ pub(super) fn launch_ticks(bytes: usize) -> u32 {
     // In thousandths of a clock.
     let bytes = i64::try_from(bytes).unwrap_or(i64::MAX / 32_000);
     let past = (50_322_000 + 16_035 * (bytes - 1_598)).max(0);
-    968 + u32::try_from(past / 164_700_000).unwrap_or(0)
+    968 + u32::try_from(past / (1_000 * CYCLES_PER_TICK as i64)).unwrap_or(0)
 }
 
 /// The clock's seconds into 1998 on the release ROM, its ticks taken from

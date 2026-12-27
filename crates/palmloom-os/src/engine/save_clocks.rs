@@ -28,22 +28,25 @@
 
 use super::copy_clocks::{multiply, paint_copy};
 
+// These leave out the 34 clocks of the program's `TRAP` instruction,
+// which the processor here counts itself.
+
 /// The rest of a save kept compressed: making its window
 /// (`WinCreateOffscreenWindow`, 25,362), `WinCopyRectangle`'s clipping,
 /// `ScrCopyRectangle`'s making ready and finishing, and `MemPtrResize`.
-const SAVED: u32 = 40_424;
+const SAVED: u32 = 40_390;
 
 /// The rest of a save that gave up compressing: as `SAVED`, but no chunk
 /// shrunk and the copy as it is charged apart (`paint_copy`).
-const SAVED_PLAIN: u32 = 32_334;
+const SAVED_PLAIN: u32 = 32_300;
 
 /// The rest of a restore of bits kept compressed, its window deleted
 /// (`WinDeleteWindow`, 12,000).
-const RESTORED: u32 = 21_238;
+const RESTORED: u32 = 21_204;
 
 /// The rest of a restore of bits kept as they are, the copy charged
 /// apart; its window deleted (11,770).
-const RESTORED_PLAIN: u32 = 17_066;
+const RESTORED_PLAIN: u32 = 17_032;
 
 /// `ScrCompressScanLine` of a line of `bytes`, `differing` of them
 /// differing from the line before [read out: +$F50]: its entry and
@@ -143,9 +146,9 @@ pub(super) fn save_clocks(save: &Save) -> f64 {
     let into = (x - save.left, y - save.top);
     if save.left < 0 || save.top < 0 {
         let rest = match (save.left < 0, save.top < 0) {
-            (true, true) => 31_190,
-            (true, false) => 31_074,
-            _ => 31_096,
+            (true, true) => 31_156,
+            (true, false) => 31_040,
+            _ => 31_062,
         };
         return f64::from(rest + paint_copy((x, y), into, (width, lines), rows, true));
     }
@@ -183,9 +186,9 @@ pub(super) fn restore_clocks(at: (i32, i32), size: (i32, i32), (row_bytes, displ
     let rows = (row_bytes, display_rows);
     let Some((compressed, differing)) = compressed else {
         let rest = match (at.0 < 0, at.1 < 0) {
-            (true, true) => 17_230,
-            (true, false) => 17_118,
-            (false, true) => 17_120,
+            (true, true) => 17_196,
+            (true, false) => 17_084,
+            (false, true) => 17_086,
             (false, false) => RESTORED_PLAIN,
         };
         return f64::from(rest + paint_copy(from, (x, y), (width, lines), rows, false));

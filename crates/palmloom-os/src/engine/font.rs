@@ -5,6 +5,8 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
+use std::borrow::Cow;
+
 use super::window::{self, Mode};
 use super::{Answer, Engine, Stop, fault};
 use crate::fonts::{FONTS, HEADER, WIDTH};
@@ -138,6 +140,20 @@ impl Engine {
             Some(at) => Ok(self.defined_glyphs(at)?.table_width(c)),
             None => Ok(width(self.font()?, c)),
         }
+    }
+
+    /// The font's glyphs, a ROM font's or a defined one's; None where no
+    /// ROM was read.
+    pub(super) fn font_glyphs(&self) -> Result<Option<Cow<'_, Glyphs>>, Stop> {
+        Ok(match self.defined(self.font) {
+            Some(at) => Some(Cow::Owned(self.defined_glyphs(at)?)),
+            None => self.glyphs.as_ref().and_then(|all| all.get(usize::from(self.font))).map(Cow::Borrowed),
+        })
+    }
+
+    /// Whether text is drawn underlined.
+    pub(super) fn underlined(&self) -> bool {
+        self.underline != 0
     }
 
     /// A defined font's glyphs, read where its program keeps them.
@@ -387,6 +403,14 @@ impl Engine {
     }
 }
 
+/// Where a character falls against a font's first and last.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Reach {
+    Below,
+    Within,
+    Past,
+}
+
 /// A font's glyphs, from a ROM: its `FontType`, its bit image, its
 /// location table and its offset and width table, as the Macintosh's
 /// `NFNT` lays them out [read out: the ROM, where each font's measured
@@ -466,9 +490,32 @@ impl Glyphs {
         if word(ow_at(index)) == 0xFFFF { missing } else { index }
     }
 
+    /// Where a character falls in the font, and whether its table marks it
+    /// none.
+    pub(super) fn reach(&self, c: u8) -> (Reach, bool) {
+        let (first, last) = (self.field(1), self.field(2));
+        let c = i32::from(c);
+        if c < first {
+            return (Reach::Below, false);
+        }
+        if c > last {
+            return (Reach::Past, false);
+        }
+        let at = 16 + self.field(8) as usize * 2 + (c - first) as usize * 2;
+        (Reach::Within, self.bytes[at + 1] == 0xFF)
+    }
+
+    /// Where a character's glyph is in the image, its columns there, and
+    /// whether the missing glyph stands for its own, empty one.
+    pub(super) fn place(&self, c: u8) -> (i32, i32, bool) {
+        let (start, columns, _) = self.glyph(c);
+        let (reach, hole) = self.reach(c);
+        (start, columns, reach == Reach::Within && hole)
+    }
+
     /// A character's width as the font's table says, its low byte, with
     /// its sign.
-    fn table_width(&self, c: u8) -> i32 {
+    pub(super) fn table_width(&self, c: u8) -> i32 {
         let at = 16 + self.field(8) as usize * 2 + self.index(c) as usize * 2;
         i32::from(self.bytes[at + 1] as i8)
     }

@@ -10,7 +10,7 @@
 //! taken away]. A call not measured
 //! costs nothing here, as every call did before.
 
-use super::{Answer, Engine};
+use super::{Answer, Engine, TICK};
 
 /// What `FrmHandleEvent` of a nil event costs, `FrmDispatchEvent`'s form's
 /// handler not handling it, in clocks: the 741 trapcost15 measured, less
@@ -40,7 +40,7 @@ impl Engine {
             // ticks, and twenty of a day later and back, 1,180).
             0xA0F6 => {
                 let same = self.arg32(0)? == self.seconds_now();
-                if same { 58.9 * 164_700.0 } else { 59.0 * 164_700.0 - 6_000.0 }
+                if same { 58.9 * TICK } else { 59.0 * TICK - 6_000.0 }
             }
             0xA0C2 => 669.0,
             // StrLen: 264 and 22 a character (0, 7 and 70 measured).
@@ -51,12 +51,9 @@ impl Engine {
             0xA027 => 773.4 + 7.551 * f64::from(self.arg32(4)?),
             // MemMove: 538.9 and 16.035 a byte (16 and 160).
             0xA026 => 538.9 + 16.035 * f64::from(self.arg32(8)?),
-            // FntCharsWidth: 497.2 and 188.03 a character (1, 7 and 70), in
-            // the standard font.
-            0xA16B => 497.2 + 188.03 * f64::from(self.arg16(4)?),
-            // WinDrawChars: 3,738, and 5,441 a character, a little less the
-            // more there are (1, 7 and 28, in the standard font: a line
-            // fits none of them).
+            // FntCharsWidth: read out (`text_clocks`).
+            0xA16B => self.widths_clocks()?,
+            // WinDrawChars: read out (`text_clocks`).
             0xA220 => self.chars_cost()?,
             // WinDrawRectangle, square-cornered: 4,700, and a row 148.4 and
             // 1.235 a column (40 by 20, 40 by 80 and 160 by 20,
@@ -94,7 +91,7 @@ impl Engine {
                 self.live_chunks = self.live_chunks.saturating_sub(1);
                 5_150.0
             }
-            // WinCreateOffscreenWindow: 23,500 and 600 for each made before
+            // WinCreateOffscreenWindow: 23,400 and 600 for each made before
             // it and not deleted, whatever its size; WinDeleteWindow
             // 13,900 (16 square, 100 in a run, 32 ticks to make and 8 to
             // delete; made and deleted in turn, 16 and 160 square, 45
@@ -102,7 +99,7 @@ impl Engine {
             // which this does not fit (a gap).
             0xA1F7 => {
                 self.live_windows += 1;
-                23_500.0 + 600.0 * f64::from(self.live_windows - 1)
+                23_400.0 + 600.0 * f64::from(self.live_windows - 1)
             }
             // One `WinSaveBits` made, 11,990 (the median of 710 in traces
             // of the reference, case:trapcost18, case:savebeyond).
@@ -134,7 +131,7 @@ impl Engine {
             // PrefGetAppPreferencesV10, which finds nothing (prefv10):
             // 2,000 in 2,994 ticks from a probe of 4 resources, and a
             // search through the program's own, as `DmGetResource`'s.
-            0xA22E => 246_295.0 + self.own_search(4),
+            0xA22E => 246_200.0 + self.own_search(4),
             // FtrGet of the system's version (1,000 in 128 ticks),
             // PrefGetPreference of the time format (100 in 129),
             // PrefSetAppPreferencesV10 of 8 bytes (50 in 70), and
@@ -182,7 +179,7 @@ impl Engine {
             // case:savebeyond, case:corpus/mazemad).
             0xA16F => 37_000.0,
             0xA04F => 264.0,
-            0xA05B => 2_026.0,
+            0xA05B => 2_022.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
             0xA076 => 5_591.0 + 16.01 * f64::from(self.arg32(12)?),
             // DmGetRecord with DmReleaseRecord 10,211: halved, how the pair
@@ -229,11 +226,20 @@ impl Engine {
         Ok(())
     }
 
-    /// `WinDrawChars`: 3,738.4, and 5,440.6 a character, 0.859 less for
+    /// `WinDrawChars`: read out where it can be (`text_clocks`), fitted
+    /// where it cannot.
+    fn chars_cost(&self) -> Result<f64, super::Stop> {
+        match self.text_clocks()? {
+            Some(clocks) => Ok(clocks),
+            None => self.chars_fitted(),
+        }
+    }
+
+    /// `WinDrawChars` as fitted: 3,738.4, and 5,440.6 a character, 0.859 less for
     /// each there are (case:trapcost2). Of characters the draw window's clip shows: of ten
     /// the clip shows none of, 3,623; of the first five of them, 4,677
     /// a character less than of all ten (case:trapcost11).
-    fn chars_cost(&self) -> Result<f64, super::Stop> {
+    fn chars_fitted(&self) -> Result<f64, super::Stop> {
         let count = self.arg16(4)?;
         let characters = f64::from(count);
         let text = self.text(self.arg32(0)?, Some(u32::from(count)))?;
@@ -329,7 +335,7 @@ impl Engine {
         let height = f64::from(self.read16(bitmap + 2)? as i16).max(0.0);
         let row_bytes = self.read16(bitmap + 4)?;
         if self.read16(bitmap + 6)? & 0x8000 != 0 {
-            // Compressed by rows: 11,970, and a row 968 and 115.9 a byte,
+            // Compressed by rows: 11,920, and a row 968 and 115.9 a byte,
             // and 11.8 a byte that differs from the row above, which is
             // what the packed bytes hold past a flag byte for each eight
             // (64 and 128 across, 16 and 64 down, every byte differing
@@ -337,7 +343,7 @@ impl Engine {
             let groups = f64::from(row_bytes.div_ceil(8));
             let packed = f64::from(self.read16(bitmap + 16)?);
             let differing = (packed - 2.0 - height * groups).max(0.0);
-            return Ok(11_970.0 + height * (968.0 + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
+            return Ok(11_920.0 + height * (968.0 + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
         }
         let row_bytes = f64::from(row_bytes);
         let offscreen = self.drawing_offscreen()?;

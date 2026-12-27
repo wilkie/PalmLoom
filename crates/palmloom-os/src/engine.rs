@@ -49,9 +49,22 @@ mod sounds;
 mod strings;
 mod system;
 mod tables;
+mod text_clocks;
 mod time;
 mod window;
 
+/// The 68000's clocks a program has of a tick: the processor's 16,580,608 a
+/// second, 165,806 between one tick and the next, less some 1,170 the
+/// system's interrupts take [measured: case:trapcost, `StrLen`, `MemSet`
+/// and `FntCharsWidth` for up to 1,677 ticks, traced; case:trapcost2,
+/// case:trapcost9, case:trapcost11, case:trapcost13, case:trapcost24, 64
+/// loops whose calls are read out to the clock, each a like part longer on
+/// the reference than at the 164,700 counted before; and case:cpuspeed,
+/// loops of 26.2 and 57.7 million clocks in 159 and 350 ticks, from
+/// 164,306 to 164,776 a tick].
+const CYCLES_PER_TICK: u64 = 164_636;
+/// The same, for costs reckoned in parts of a tick.
+const TICK: f64 = 164_636.0;
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
 /// Where the card's RAM is in the 32 bits of an address, its storage heap's
@@ -479,11 +492,8 @@ impl Engine {
         Stop::Budget
     }
 
-    /// The program's own clocks pass as ticks: 164,700 of the 68000's a
-    /// tick, the system's tick interrupt's time taken from them, its RAM
-    /// and ROM read with no wait [measured: case:cpuspeed, loops of 26.2
-    /// and 57.7 million clocks 159 and 350 ticks: from 164,306 to 164,776
-    /// a tick]. The system's calls
+    /// The program's own clocks pass as ticks: `CYCLES_PER_TICK`
+    /// of the 68000's a tick, its RAM and ROM read with no wait. The system's calls
     /// take no clocks here, though they take them on the reference.
     ///
     /// Every 500 ticks, as the tick turns to one 110 past a multiple of
@@ -492,7 +502,6 @@ impl Engine {
     /// case:trapcost13, case:trapcost24, traced, the tick placed by
     /// case:launchticks). What it does then is not known.
     fn spent(&mut self) {
-        const CYCLES_PER_TICK: u64 = 164_700;
         const EVERY: u32 = 500;
         const AT: u32 = 110;
         const TAKEN: u64 = 60_000;
@@ -645,7 +654,7 @@ impl Engine {
             let name = traps::kept(selector).map_or("?", |kept| kept.name);
             let ticks = f64::from(self.events.ticks)
                 + f64::from(u32::try_from(self.cpu.cycles - self.cycles_counted).unwrap_or(u32::MAX))
-                    / 164_700.0;
+                    / TICK;
             let first = self.read32(self.cpu.registers.sp()).unwrap_or(0);
             eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.3}");
         }

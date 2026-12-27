@@ -27,13 +27,6 @@ kind = "gap"
 reason = "The reference's Net library keeps its settings in Net Prefs, a record added the first time each group of them is set: after NetLibSettingSet of 9, NetLibIFSettingSet of the PPP interface's 0x10, its NetLibIFAttach, and its 0x0C and 0x0D. What the records hold does not read through the Memory Manager (the debug ROM stops: an invalid handle), so PalmLoom keeps nothing of them."
 
 [[gap]]
-case = "corpus/tank"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "Tank! is animating ten seconds in, timing its frames by the ticks: PalmLoom's frames take other ticks while most system calls are not charged their clocks."
-
-[[gap]]
 case = "corpus/irogue"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
@@ -57,49 +50,7 @@ reason = "Invaders makes the reference's calls, launched at the reference's mome
 case = "trapcost9"
 where = { function = "ticks", args = "176 square of 16, at 150 150, 1,000" }
 kind = "gap"
-reason = "Within a tick: the reference takes 72, PalmLoom 73. The copy's ScrCopyRectangle is read out to the clock (`copy_clocks`, traced); with its clipping PalmLoom charges 11,864 a call and the probe's loop 138, where the reference traced spends 12,084, and the system's interrupt every 500 ticks falls within the loop on both. The loop then begins at another place in its tick here; where, not found."
-
-[[gap]]
-case = "trapcost11"
-where = { function = "ticks", args = "WinDrawChars of 10, clip around all, 500" }
-kind = "gap"
-reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
-
-[[gap]]
-case = "trapcost11"
-where = { function = "ticks", args = "WinDrawChars of 10, clip the first half, 500" }
-kind = "gap"
-reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
-
-[[gap]]
-case = "trapcost11"
-where = { function = "ticks", args = "WinDrawChars of the 10 at column 10, 500" }
-kind = "gap"
-reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
-
-[[gap]]
-case = "trapcost11"
-where = { function = "ticks", args = "WinDrawChars of Palm OS Pa at column 0, 500" }
-kind = "gap"
-reason = "Ten characters drawn at row 0 take 2 to 4 percent longer on the reference than WinDrawChars' cost, fitted to 1, 7 and 28 of the same text at row 20 and column 10 (trapcost2), gives; digits a little longer than letters. What the drawing's cost follows past the count of characters is not found."
-
-[[gap]]
-case = "trapcost13"
-where = { function = "ticks", args = "15 across, from 3 to 0" }
-kind = "gap"
-reason = "Within a tick: the reference takes 83, PalmLoom 82. The copy's clocks are read out and agree with the reference's traced to the clock (`copy_clocks`), and the system's interrupt every 500 ticks is charged; the loop's ticks fall on the other side of an edge. PalmLoom counts 164,700 of the program's clocks a tick; the reference's ticks are 165,806 of its clocks apart (each loop's traced span lies between its ticks and one more), less the tick interrupt's 1,157, 164,649, within what case:cpuspeed found: over this loop some 0.03 of a tick. The ticks' count is not changed for these loops' sake."
-
-[[gap]]
-case = "trapcost13"
-where = { function = "ticks", args = "25 across, from 3 to 0" }
-kind = "gap"
-reason = "Within a tick: the reference takes 95, PalmLoom 94. The copy's clocks are read out and agree with the reference's traced to the clock (`copy_clocks`), and the system's interrupt every 500 ticks is charged; the loop's ticks fall on the other side of an edge. PalmLoom counts 164,700 of the program's clocks a tick; the reference's ticks are 165,806 of its clocks apart (each loop's traced span lies between its ticks and one more), less the tick interrupt's 1,157, 164,649, within what case:cpuspeed found: over this loop some 0.03 of a tick. The ticks' count is not changed for these loops' sake."
-
-[[gap]]
-case = "trapcost13"
-where = { function = "ticks", args = "40 across, from 0 to 3" }
-kind = "gap"
-reason = "Within a tick: the reference takes 102, PalmLoom 101. The copy's clocks are read out and agree with the reference's traced to the clock (`copy_clocks`), and the system's interrupt every 500 ticks is charged; the loop's ticks fall on the other side of an edge. PalmLoom counts 164,700 of the program's clocks a tick; the reference's ticks are 165,806 of its clocks apart (each loop's traced span lies between its ticks and one more), less the tick interrupt's 1,157, 164,649, within what case:cpuspeed found: over this loop some 0.03 of a tick. The ticks' count is not changed for these loops' sake."
+reason = "Within a tick: the reference takes 72, PalmLoom 73. A call takes the same clocks on both, 11,985 a pass of the loop, read out (`copy_clocks`); but PalmLoom's loop runs through the tick the system's interrupt takes 60,000 clocks more of, every 500, 1,610, and the reference's, begun at another tick, through none."
 
 [[gap]]
 case = "corpus/jstones"
@@ -363,16 +314,4 @@ case = "memoundo"
 where = { function = "drawn", args = "restored" }
 kind = "gap"
 reason = "The insertion point's blink, in the other phase at this picture: Undo of the cut puts 458 characters back, and the reference draws the field again in 11.5 ticks and scrolls it 7 lines in 10.2, its blink begun at 1551.0 ticks; PalmLoom's costs, fitted to lines of letters (case:trapcost22, case:trapcost23) and memoclip's scroll, give 13.2 and 8.8, and begin it 2.1 ticks later (traced). What a line of these words costs to draw is not measured."
-
-[[gap]]
-case = "trapcost3"
-where = { function = "ticks", args = "WinCopyRectangle of 32 by 32 to a word's place, 2,000" }
-kind = "gap"
-reason = "Within a tick: the reference takes 170, PalmLoom 169. The copy's clocks are read out and agree with the reference's traced to the clock (`copy_clocks`), and the system's interrupt every 500 ticks is charged; the loop's ticks fall on the other side of an edge. PalmLoom counts 164,700 of the program's clocks a tick; the reference's ticks are 165,806 of its clocks apart (each loop's traced span lies between its ticks and one more), less the tick interrupt's 1,157, 164,649, within what case:cpuspeed found: over this loop some 0.03 of a tick. The ticks' count is not changed for these loops' sake."
-
-[[gap]]
-case = "trapcost9"
-where = { function = "ticks", args = "176 square of 32, at 0 0, 1,000" }
-kind = "gap"
-reason = "Within a tick: the reference takes 83, PalmLoom 82. The copy's clocks are read out and agree with the reference's traced to the clock (`copy_clocks`), and the system's interrupt every 500 ticks is charged; the loop's ticks fall on the other side of an edge. PalmLoom counts 164,700 of the program's clocks a tick; the reference's ticks are 165,806 of its clocks apart (each loop's traced span lies between its ticks and one more), less the tick interrupt's 1,157, 164,649, within what case:cpuspeed found: over this loop some 0.03 of a tick. The ticks' count is not changed for these loops' sake."
 

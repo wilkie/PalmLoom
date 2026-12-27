@@ -24,8 +24,10 @@
 //!   cargo test -p palmloom-os --test conformance -- --nocapture
 
 use std::collections::BTreeMap;
+use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use palmloom_os::engine::{Engine, Step, Stop};
 use palmloom_os::traps;
@@ -150,109 +152,145 @@ fn trials() -> Vec<(Case, Recording)> {
     trials
 }
 
+/// One case replayed and judged: what there is to say of it, and what
+/// fails.
+fn judge(case: &Case, recording: &Recording, gaps: &Gaps, rom: Option<&[u8]>) -> (String, Vec<String>) {
+    let mut said = String::new();
+    let mut failures = Vec::new();
+    let case_id = &case.id;
+    let name = match recording.configuration.as_str() {
+        CONFIGURATION => case_id.clone(),
+        other => format!("{case_id} on {other}"),
+    };
+    match case.hash() {
+        Err(_) if case.is_program() => {
+            let _ = writeln!(said, "{name}: not fetched (pnpm retroracle build {case_id}); skipped");
+            return (said, failures);
+        }
+        Err(_) => {
+            let _ = writeln!(said, "{name}: not built (pnpm oracle:build); skipped");
+            return (said, failures);
+        }
+        Ok(hash) if hash != recording.case_hash => {
+            let _ = writeln!(said, "{name}: built, and not the build that was recorded; skipped");
+            return (said, failures);
+        }
+        Ok(_) => {}
+    }
+
+    let (stop, sent) = match replay(case, recording, rom) {
+        Ok(ran) => ran,
+        Err(why) => {
+            failures.push(format!("{name}: {why}"));
+            return (said, failures);
+        }
+    };
+    if rom.is_none() && matches!(&stop, Stop::Fault(what) if what.contains("no ROM's fonts")) {
+        let _ = writeln!(
+            said,
+            "{name}: draws text, and the ROM is not here (pnpm retroracle media --fetch); skipped"
+        );
+        return (said, failures);
+    }
+    // What was written before a stop is still records, less the line
+    // it stopped in.
+    let whole = sent
+        .iter()
+        .rposition(|byte| *byte == b'\n')
+        .map_or(0, |at| at + 1);
+    let records = wire::parse(&sent[..whole], Encoding::Latin1)
+        .or_else(|_| {
+            wire::parse(
+                &[&sent[..whole], wire::end().as_bytes()].concat(),
+                Encoding::Latin1,
+            )
+        })
+        .unwrap_or_default();
+    let subject = BTreeMap::from([("records".to_string(), Observation::records(&records))]);
+    let comparison = compare::compare(recording, &subject);
+    let agreed: usize = comparison
+        .observations
+        .iter()
+        .map(compare::Observed::agreed)
+        .sum();
+    let differences: Vec<_> = comparison.differences().collect();
+    let total = agreed + differences.len();
+
+    let stopped = match &stop {
+        Stop::Ended => "ended".to_string(),
+        Stop::Unimplemented { selector, pc } => {
+            format!("stopped at trap {selector:04X}, called from {pc:08x}")
+        }
+        other => format!("{other:?}"),
+    };
+    let _ = writeln!(said, "{name}: {agreed} of {total} records agree; {stopped}");
+    // A case a gap covers whole may stop short: its gap says why, and
+    // its count of what agrees still holds it.
+    let covered_whole = gaps
+        .gaps
+        .iter()
+        .any(|gap| gap.case == *case_id && gap.covers == Where::default());
+    if stop != Stop::Ended && !covered_whole {
+        failures.push(format!("{name}: {stopped}"));
+    }
+    for problem in gaps.judge(&comparison) {
+        failures.push(format!("{name}: {problem}"));
+    }
+    // PALMLOOM_SHOW=all shows every difference, not the first ten.
+    let shown = if std::env::var("PALMLOOM_SHOW").is_ok_and(|show| show == "all") {
+        usize::MAX
+    } else {
+        10
+    };
+    for (_, entry) in differences.iter().take(shown) {
+        let _ = writeln!(
+            said,
+            "  {}({}): {:?}, the reference {:?}",
+            entry.function.as_deref().unwrap_or(""),
+            entry.args.as_deref().unwrap_or(""),
+            entry.actual,
+            entry.expected
+        );
+    }
+    (said, failures)
+}
+
 #[test]
 fn recordings_replay() {
     let trials = trials();
     let gaps = fs::read_to_string(oracle().join("gaps.toml")).expect("gaps.toml is there");
     let gaps = Gaps::parse(&gaps).expect("gaps.toml reads");
-    let mut failures = Vec::new();
     // Text is drawn with the ROM's own glyphs, where the ROM is here.
     let rom = fs::read(oracle().join(format!(".cache/media/rom-{CONFIGURATION}"))).ok();
 
-    for (case, recording) in &trials {
-        let case_id = &case.id;
-        let name = match recording.configuration.as_str() {
-            CONFIGURATION => case_id.clone(),
-            other => format!("{case_id} on {other}"),
-        };
-        match case.hash() {
-            Err(_) if case.is_program() => {
-                println!("{name}: not fetched (pnpm retroracle build {case_id}); skipped");
-                continue;
-            }
-            Err(_) => {
-                println!("{name}: not built (pnpm oracle:build); skipped");
-                continue;
-            }
-            Ok(hash) if hash != recording.case_hash => {
-                println!("{name}: built, and not the build that was recorded; skipped");
-                continue;
-            }
-            Ok(_) => {}
-        }
-
-        let (stop, sent) = match replay(case, recording, rom.as_deref()) {
-            Ok(ran) => ran,
-            Err(why) => {
-                failures.push(format!("{name}: {why}"));
-                continue;
-            }
-        };
-        if rom.is_none() && matches!(&stop, Stop::Fault(what) if what.contains("no ROM's fonts")) {
-            println!(
-                "{name}: draws text, and the ROM is not here (pnpm retroracle media --fetch); skipped"
-            );
-            continue;
-        }
-        // What was written before a stop is still records, less the line
-        // it stopped in.
-        let whole = sent
-            .iter()
-            .rposition(|byte| *byte == b'\n')
-            .map_or(0, |at| at + 1);
-        let records = wire::parse(&sent[..whole], Encoding::Latin1)
-            .or_else(|_| {
-                wire::parse(
-                    &[&sent[..whole], wire::end().as_bytes()].concat(),
-                    Encoding::Latin1,
-                )
+    // Each case has an engine of its own, so they are shared out among
+    // half the processors, each thread taking the next not begun; and what
+    // is said of them is told in their order.
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get().div_ceil(2));
+    let next = AtomicUsize::new(0);
+    let mut judged: Vec<(usize, (String, Vec<String>))> = std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..threads.min(trials.len()))
+            .map(|_| {
+                scope.spawn(|| {
+                    let mut mine = Vec::new();
+                    loop {
+                        let index = next.fetch_add(1, Ordering::Relaxed);
+                        let Some((case, recording)) = trials.get(index) else {
+                            return mine;
+                        };
+                        mine.push((index, judge(case, recording, &gaps, rom.as_deref())));
+                    }
+                })
             })
-            .unwrap_or_default();
-        let subject = BTreeMap::from([("records".to_string(), Observation::records(&records))]);
-        let comparison = compare::compare(recording, &subject);
-        let agreed: usize = comparison
-            .observations
-            .iter()
-            .map(compare::Observed::agreed)
-            .sum();
-        let differences: Vec<_> = comparison.differences().collect();
-        let total = agreed + differences.len();
-
-        let stopped = match &stop {
-            Stop::Ended => "ended".to_string(),
-            Stop::Unimplemented { selector, pc } => {
-                format!("stopped at trap {selector:04X}, called from {pc:08x}")
-            }
-            other => format!("{other:?}"),
-        };
-        println!("{name}: {agreed} of {total} records agree; {stopped}");
-        // A case a gap covers whole may stop short: its gap says why, and
-        // its count of what agrees still holds it.
-        let covered_whole = gaps
-            .gaps
-            .iter()
-            .any(|gap| gap.case == *case_id && gap.covers == Where::default());
-        if stop != Stop::Ended && !covered_whole {
-            failures.push(format!("{name}: {stopped}"));
-        }
-        for problem in gaps.judge(&comparison) {
-            failures.push(format!("{name}: {problem}"));
-        }
-        // PALMLOOM_SHOW=all shows every difference, not the first ten.
-        let shown = if std::env::var("PALMLOOM_SHOW").is_ok_and(|show| show == "all") {
-            usize::MAX
-        } else {
-            10
-        };
-        for (_, entry) in differences.iter().take(shown) {
-            println!(
-                "  {}({}): {:?}, the reference {:?}",
-                entry.function.as_deref().unwrap_or(""),
-                entry.args.as_deref().unwrap_or(""),
-                entry.actual,
-                entry.expected
-            );
-        }
+            .collect();
+        workers.into_iter().flat_map(|worker| worker.join().expect("a case panicked")).collect()
+    });
+    judged.sort_by_key(|(index, _)| *index);
+    assert_eq!(judged.len(), trials.len(), "every case is judged");
+    let mut failures = Vec::new();
+    for (_, (said, failed)) in judged {
+        print!("{said}");
+        failures.extend(failed);
     }
     assert!(failures.is_empty(), "{failures:#?}");
 }

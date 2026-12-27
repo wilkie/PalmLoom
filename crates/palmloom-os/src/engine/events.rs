@@ -6,7 +6,7 @@
 
 use std::collections::VecDeque;
 
-use super::{Answer, Engine, fault};
+use super::{Answer, CYCLES_PER_TICK, Engine, TICK, fault};
 
 /// An `EventType`'s size: its type, the pen, and 16 bytes of data.
 pub(super) const EVENT: usize = 24;
@@ -514,7 +514,6 @@ impl Engine {
     /// asked for at 18.694 seconds, taken at 18.789; fieldselect's tap,
     /// asked for at 21.222, at 21.323: traced).
     fn pen_seen(&self, after: u32) -> u32 {
-        const CYCLES_PER_TICK: u64 = 164_700;
         const LAG: u32 = 10;
         let into = (self.cpu.cycles - self.cycles_counted) / CYCLES_PER_TICK;
         self.events.ticks + into as u32 + after / 10 + LAG
@@ -927,7 +926,7 @@ impl Engine {
         // called 0.940 of a tick in or before, they end on the third edge
         // after, 0.961 in or after, the fourth; traced, the middle taken).
         let read = self.events.ticks
-            + u32::from(self.cpu.cycles - self.cycles_counted + 8_150 >= 164_700);
+            + u32::from(self.cpu.cycles - self.cycles_counted + 8_150 >= CYCLES_PER_TICK);
         // An alarm due before the time is out goes off then.
         let mut until = read.wrapping_add(timeout);
         until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));
@@ -1536,7 +1535,7 @@ impl Engine {
             return 2_900.0;
         }
         let into = u32::try_from(self.cpu.cycles - self.cycles_counted).unwrap_or(u32::MAX);
-        f64::from(164_700 - into.min(164_699) + 7_000)
+        TICK - f64::from(into).min(TICK - 1.0) + 7_000.0
     }
 
     /// Whether no tap has put the pen down yet.

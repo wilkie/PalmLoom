@@ -13,7 +13,8 @@
 //! call [measured: case:trapcost13, case:trapcost24, case:trapcost3,
 //! case:trapcost9, case:trapcost12, case:trapcost14, traced]. The
 //! processor runs 16,580,608 clocks a second [measured: those traces'
-//! times], a tick 164,700 of them.
+//! times], 165,806 a tick, 164,636 of them the program's
+//! (`super::CYCLES_PER_TICK`).
 //!
 //! Read out for bitmaps of one bit a pixel uncompressed, each end's the
 //! same depth: other copies are not, and cost as `copy_fitted` says.
@@ -445,6 +446,31 @@ pub(super) fn paint_copy(from: (i32, i32), to: (i32, i32), size: (i32, i32), (fr
         mode: 0,
     };
     SCREEN_COPY + screen_copy(&copy)
+}
+
+/// A glyph copied as `ScrDrawChars` copies each: made ready as a
+/// rectangle is, then painted by the shifted rows even where nothing is to
+/// shift, from the font's bits, which lie past the window's.
+pub(super) fn glyph_copy(from_x: i32, to_x: i32, width: i32, height: i32) -> u32 {
+    let row = words(to_x, width);
+    let copy = Copy {
+        from_x,
+        from_y: 0,
+        to_x,
+        to_y: 0,
+        width,
+        height,
+        from_rows: 0,
+        to_rows: 0,
+        way: Way::Before,
+        mode: 0,
+    };
+    let mut right = 16 + (to_x & 15) - (from_x & 15);
+    let over = right > 16;
+    if over {
+        right -= 16;
+    }
+    ready(&copy, row) + shifted(height as u32, row, right as u32, over, 0)
 }
 
 #[cfg(test)]

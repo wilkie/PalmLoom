@@ -1684,7 +1684,7 @@ impl Engine {
             .map(|&(start, end)| end - start - usize::from(end > start && shape.text[end - 1] == b'\n'))
             .sum();
         let (base, line, char) = if self.field_attr(field)? & UNDERLINED != 0 {
-            (236_500.0, 5_500.0, 5_740.0)
+            (236_500.0, 5_500.0, 5_735.0)
         } else {
             (154_500.0, 3_250.0, 5_700.0)
         };

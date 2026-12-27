@@ -1100,7 +1100,7 @@ a game pad's driver not found, by name or loaded by type and creator, as
 Lode Runner asks; it then reaches its welcome. The reference shows it
 doubled, which is not understood yet.
 
-`cpuspeed` times loops of known clocks against the ticks: 164,700 of the
+`cpuspeed` times loops of known clocks against the ticks: some 164,650 of the
 68000's clocks are a tick of the program's own time (from 164,306 to
 164,776 fit; the processor's 16.58 MHz less the tick interrupt's own
 time), RAM and ROM read with no wait. PalmLoom's ticks now pass as the
@@ -1116,9 +1116,9 @@ PalmLoom does not model.
 ticks, at two sizes or three, and PalmLoom now charges those calls their
 clocks (`engine/cost.rs`): `TimGetTicks` 250, `SysRandom` 669, `StrLen`
 264 and 22 a character, `StrCopy` 381 and 30 a character, `MemSet` 773
-and 7.6 a byte, `MemMove` 539 and 16 a byte, `FntCharsWidth` 497 and 188
-a character, `WinDrawChars` 3,748 and some 5,440 a character (a little
-less the more), `WinEraseRectangle` 5,436 and a row 176 and 1.06 a
+and 7.6 a byte, `MemMove` 539 and 16 a byte, `FntCharsWidth` 498 and 188
+a character, `WinDrawChars` some 9,200 for one and 5,440 a character more
+(both read out since), `WinEraseRectangle` 5,436 and a row 176 and 1.06 a
 column. A draw of seven characters takes a quarter of a tick.
 `trapcost3` adds `WinCopyRectangle` (8,564, a row 118 and 12.4 a byte, a
 shifted copy 322 a row more), `WinFillRectangle` (6,752, a row 486 and
@@ -1259,10 +1259,11 @@ own. `engine/copy_clocks.rs` gives each copy its clocks from that, and
 agrees with all 87 shapes traced in `trapcost3`, 9, 12, 13, 14 and 24.
 The traces showed one thing more: every 500 ticks the system's interrupt
 takes some 60,000 clocks of a tick, which the costs fitted before had
-taken into themselves; they are refitted without it. What is left of
-the copies is the tick itself: PalmLoom counts 164,700 of the
-program's clocks a tick, and between the device's interrupts there are
-about 164,649, which puts a few loops on the other side of an edge.
+taken into themselves; they are refitted without it. What was left of
+the copies was the tick itself: 64 loops of calls read out, copies and
+text, each ran some 0.035% longer on the device than here, and
+PalmLoom's tick is now 164,636 of the program's clocks, not 164,700,
+which `trapcost`'s longest loops, of over a thousand ticks, settle.
 
 The save behind a form is read out the same way (`engine/save_clocks.rs`).
 `WinSaveBits` makes a window that keeps its bits compressed and copies
@@ -1276,6 +1277,15 @@ clock, and what is the calls' own, the windows made and deleted, the
 same to within 8 clocks in each. All of `trapcost18`'s 54 records now
 agree, and 78 of `savebeyond`'s 79: the last turns on the bytes a line's
 buffer keeps from the heap past the width, which PalmLoom does not hold.
+
+`WinDrawChars` is read out too (`engine/text_clocks.rs`): it measures the
+text with `FntCharsWidth`, 188 a character, tries it against each edge of
+the clip, drops the characters wholly past either side one at a time, and
+copies each glyph left from the font's bits with the copy's own routines,
+so that what a character costs turns on where in the display's words it
+lands. The calls traced in `trapcost2` and `trapcost11` agree to
+the clock; characters the font has not, and text cut at its left, top or
+bottom, are read out and not traced.
 
 Six of the games now go a step past their first screen: a tap on a
 dialog's button, a stone, a move, cells and Step, and a picture after.
