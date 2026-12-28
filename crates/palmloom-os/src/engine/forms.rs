@@ -1287,6 +1287,9 @@ impl Engine {
                 // The table's item under the pen, after its id and
                 // pointer [measured: case:tables].
                 TABLE => {
+                    if Self::contains(self.rect_at(at + 2)?, point) {
+                        self.focus_on_table(form, index)?;
+                    }
                     if let Some((row, column)) = self.table_under(at, point)? {
                         data.extend_from_slice(&row.to_be_bytes());
                         data.extend_from_slice(&column.to_be_bytes());
@@ -2012,6 +2015,11 @@ impl Engine {
     /// The System's Find form, and its results'.
     const FIND_FORM: u16 = 10500;
 
+    /// What Find's form takes to make and draw beyond what ours charges:
+    /// 69 ms from `Find` to its insertion point lit, 20 of them ours'
+    /// (case:findcommand, traced).
+    const FIND_CLOCKS: u64 = 812_000;
+
     /// The Find button's key: the System's Find form as a dialog, its
     /// field focused [measured: case:find#find, its trace: `Find`,
     /// `FrmInitForm`, `FldSetTextHandle`, `FrmSetFocus`,
@@ -2036,6 +2044,7 @@ impl Engine {
         let (_, field) = self.object(form, field_index)?;
         self.find_word_kept(before, field)?;
         self.write16(form + FOCUS, field_index)?;
+        self.cpu.cycles += Self::FIND_CLOCKS;
         self.do_dialog(form)?;
         self.set_upper_shift(false)?;
         let searched = self.cpu.registers.d[0] == u32::from(ok);
@@ -2377,11 +2386,33 @@ impl Engine {
 
     /// The focus given an object, or none: a field's insertion point on,
     /// the one before's off.
+    ///
+    /// Of a form not the active one, the index alone: its field takes the
+    /// focus as the form is drawn [read out: +$3D486, +$3D578; measured:
+    /// case:security#typed, a password's form given it before
+    /// `FrmDoDialog`].
     fn set_focus(&mut self, form: u32, index: u16) -> Answer {
+        if form != self.forms.active {
+            return self.write16(form + FOCUS, index);
+        }
         let before = self.focused_field(form)?;
         self.write16(form + FOCUS, index)?;
         let after = self.focused_field(form)?;
         self.focus_field(after, before)
+    }
+
+    /// The pen put down on a table, on an item or none: the form's focus
+    /// its, a field that had it not let go of, its insertion point turning
+    /// still [read out: +$4050A, +$3D4D4; measured: case:tablefocus].
+    fn focus_on_table(&mut self, form: u32, index: u16) -> Answer {
+        let focus = self.read16(form + FOCUS)?;
+        if focus != NO_ID
+            && focus < self.object_count(form)?
+            && let (TABLE, _) = self.object(form, focus)?
+        {
+            return Ok(());
+        }
+        self.write16(form + FOCUS, index)
     }
 
     /// `UInt16 FrmGetFocus(const FormType *formP)`: 65535 for none.
@@ -2395,17 +2426,32 @@ impl Engine {
     pub(super) fn frm_set_focus(&mut self) -> Answer {
         let form = self.form_arg()?;
         let index = self.arg16(4)?;
+        let had = match self.focus_given(form, index)? {
+            Some(field) => self.has_focus(field)?,
+            None => false,
+        };
         self.set_focus(form, index)?;
         // A field given it sets Graffiti's shift, as `FldGrabFocus` does
         // [measured: case:memograffiti, its trace: `FrmSetFocus`,
         // `FldGrabFocus`, `GrfSetState`].
-        if index != NO_ID
-            && index < self.object_count(form)?
-            && let (FIELD, field) = self.object(form, index)?
+        if !had
+            && form == self.forms.active
+            && let Some(field) = self.focus_given(form, index)?
         {
             self.shift_if_empty(field)?;
         }
         Ok(())
+    }
+
+    /// The field an index of a form's objects is of, if of one.
+    fn focus_given(&self, form: u32, index: u16) -> Result<Option<u32>, Stop> {
+        if index == NO_ID || index >= self.object_count(form)? {
+            return Ok(None);
+        }
+        Ok(match self.object(form, index)? {
+            (FIELD, field) => Some(field),
+            _ => None,
+        })
     }
 
     /// `void LstSetPosition(ListType *listP, Coord x, Coord y)`: the list's

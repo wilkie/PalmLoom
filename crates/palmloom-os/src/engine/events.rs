@@ -664,12 +664,14 @@ impl Engine {
         match self.events.later.remove(index) {
             Some(Later::Stroke { points, at, ms }) => {
                 self.events.ticks = self.events.ticks.max(at) + ms / 10;
+                self.blink_overdue()?;
                 if read && points.first().is_some_and(|&(_, y)| written(digitized(i32::from(y)) as i16)) {
                     self.graffiti_stroke(&points, ms)?;
                 }
             }
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.events.ticks = self.events.ticks.max(at) + ticks;
+                self.blink_overdue()?;
                 if read && written(y) {
                     self.graffiti_tap(x, y)?;
                 }
@@ -677,6 +679,16 @@ impl Engine {
             _ => {}
         }
         Ok(true)
+    }
+
+    /// The insertion point's turn, due while the pen was down, taken as it
+    /// is lifted, before what was written is made out (case:findcommand,
+    /// traced: `InsPtCheckBlink`, then `GrfProcessStroke`).
+    fn blink_overdue(&mut self) -> Answer {
+        if self.insertion_due().is_some_and(|due| due <= self.events.ticks) {
+            self.insertion_blink()?;
+        }
+        Ok(())
     }
 
     /// The pictures a probe asked for later, taken now, as the host takes
@@ -1415,8 +1427,10 @@ impl Engine {
 
 
     /// Characters queued as `EvtEnqueueKey` queues them, no key code and no
-    /// modifiers.
+    /// modifiers, in 2,000 clocks each (case:todonotekey's 35, traced: 4 ms
+    /// from the first's call to the last's).
     fn type_keys(&mut self, text: &[u8]) {
+        self.cpu.cycles += 2_000 * text.len() as u64;
         for &character in text {
             self.enqueue_key([u16::from(character), 0, 0]);
         }

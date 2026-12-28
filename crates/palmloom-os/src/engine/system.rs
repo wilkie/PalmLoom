@@ -198,6 +198,7 @@ impl Engine {
     /// A stroke in the writing area, as `SysHandleEvent` takes it: the key
     /// it makes queued, or the shift it changes.
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
+        self.cpu.cycles += super::graffiti::recognition_clocks(points, ms)?;
         let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
         if let Some(half) = self.events.graffiti.punctuation.take() {
             // After a tap, the punctuation shift, a stroke in the tap's

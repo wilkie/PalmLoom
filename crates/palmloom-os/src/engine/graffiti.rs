@@ -489,6 +489,26 @@ const NUMBER_PUNCTUATION: [(&[Way], Option<u8>); 10] = [
 /// What a tap in the writing area makes when the punctuation shift is on.
 pub(super) const PERIOD: u16 = b'.' as u16;
 
+/// The clocks the system takes to make out a stroke, from the pen lifted to
+/// its key queued: 2.5 ms, 0.22 a point the pen was read at, which grow
+/// fewer the longer the stroke, and 3.5 a turn (traced, 70 strokes of
+/// case:graffitidownup, case:graffitiupdown, case:memoshift2 and
+/// case:linefeedblink among them: a dot 2.6 ms, an i 8.2, down and back up
+/// 13.8 to 18.4, an N 19.3 to 21.7).
+pub(super) fn recognition_clocks(points: &[(i16, i16)], ms: u32) -> Result<u64, Stop> {
+    let turns = shape(points, ms)?.len().saturating_sub(1);
+    let long: f64 = points
+        .windows(2)
+        .map(|pair| {
+            let (dx, dy) = (pair[1].0 - pair[0].0, pair[1].1 - pair[0].1);
+            f64::from(dx).hypot(f64::from(dy))
+        })
+        .sum();
+    let read = 50.0 * (1.0 - (-long / 52.0).exp());
+    let taken = 2.5 + 0.22 * read + 3.5 * f64::from(u32::try_from(turns).unwrap_or(0));
+    Ok((taken * 16_580.0) as u64)
+}
+
 /// The character a stroke makes after the punctuation shift, or none.
 pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<Option<u16>, Stop> {
     let ways = shape(points, ms)?;
@@ -507,6 +527,27 @@ pub(super) fn punctuation(points: &[(i16, i16)], ms: u32) -> Result<Option<u16>,
         Some(&(_, character)) => Ok(character.map(u16::from)),
         None => fault(format!("a punctuation stroke {ways:?}: not measured")),
     }
+}
+
+/// A line down and as far back up, or up and back down, in the letters'
+/// half: the next field's key or a u, the field before's or an a, by how
+/// far to the right it ends, 6 of 36 high the one and 9 the other
+/// [measured: case:graffitidownup, case:graffitiupdown]. Between, not
+/// measured: a fifth of its height taken.
+fn there_and_back(points: &[(i16, i16)], ways: &[Way]) -> Option<u16> {
+    let (narrow, wide) = match ways {
+        [South, North | NorthEast] => (0x0103, b'u'),
+        [North, South | SouthEast] => (0x010C, b'a'),
+        _ => return None,
+    };
+    let (&(_, from), &(right, to)) = (points.first()?, points.last()?);
+    let &(turned, end) = points.iter().max_by_key(|&&(_, y)| (y - from).abs())?;
+    let high = (end - from).abs();
+    let across = right - turned;
+    if across < 0 || (to - from).abs() * 3 > high {
+        return None;
+    }
+    Some(if across * 5 <= high { narrow } else { wide.into() })
 }
 
 /// The character a stroke through these points makes, on the digitizer,
@@ -545,6 +586,9 @@ pub(super) fn recognize(
     if letters && ways == [SouthEast] {
         *extended = true;
         return Ok(None);
+    }
+    if letters && let Some(character) = there_and_back(points, &ways) {
+        return Ok(Some(character));
     }
     // Down and left then across, its first line the steeper, is an l, and
     // the shallower an e [measured: case:graffitislope, 35 by 36 and 35 by

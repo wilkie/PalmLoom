@@ -1,0 +1,3 @@
+about = "Graffiti: a line down and back up, the next field's key or a u by how far apart"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

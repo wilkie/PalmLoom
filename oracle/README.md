@@ -1340,6 +1340,22 @@ erased with its corners kept (`calccommand`). A scroll button closes the menu
 open, as it goes down, and leaves its key to the program or to Find; the
 silkscreen's Find over Find's own dialog leaves the menu open (`menupage`).
 
+A line down and as far back up in the letters' half is the next field's key
+where it ends close by where it began, and a u where it ends a quarter of its
+height to the right; up and back down, the field before's key and an a
+(`graffitidownup`, `graffitiupdown`).
+
+The pen on a table gives it the form's focus, a field that had it keeping its
+insertion point, still turning; `FrmSetFocus` then lets go of the table alone,
+and does nothing to a field that has the focus already (`tablefocus`). A key,
+even a linefeed a field of one line does not take, has the insertion point
+taken away and drawn again, lit (`linefeedblink`).
+
+Strokes and keys take the system time: a stroke 2.5 ms for a dot, 8 for a
+line, 20 for an N, from the pen lifted to its key; a character typed 7 to 8 ms,
+and 22 to 35 the one that wraps its word to the next line. The insertion
+point's turn due while the pen was down comes before the stroke is made out.
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

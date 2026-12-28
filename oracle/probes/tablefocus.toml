@@ -1,0 +1,3 @@
+about = "The Address Book: the pen on its list's empty part, the focus given to nothing, and Look Up's insertion point after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

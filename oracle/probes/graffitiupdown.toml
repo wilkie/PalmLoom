@@ -1,0 +1,3 @@
+about = "Graffiti: a line up and back down, by how far apart"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

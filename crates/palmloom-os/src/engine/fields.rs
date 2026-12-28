@@ -90,6 +90,8 @@ pub(super) struct Fields {
     offsets: std::collections::BTreeMap<u32, u32>,
     /// The fields `FldSetTextHandle` has given text, not drawn since.
     handed: std::collections::BTreeSet<u32>,
+    /// A key being handled, the insertion point off until it has been.
+    keying: bool,
     /// Tables' own fields.
     tables: std::collections::BTreeSet<u32>,
     /// The lines of fields of more than one line as `FldSetTextPtr` left
@@ -433,6 +435,10 @@ impl Engine {
     /// point on in it.
     pub(super) fn fld_grab_focus(&mut self) -> Answer {
         let field = self.field_arg()?;
+        // Nothing to one that has it [read out: +$367EC].
+        if self.has_focus(field)? {
+            return Ok(());
+        }
         self.focus_field(Some(field), None)?;
         self.shift_if_empty(field)
     }
@@ -445,6 +451,11 @@ impl Engine {
     /// `GrfSetState` on a new memo Memo Pad has begun with "N", and the
     /// next letter is small].
     pub(super) fn shift_if_empty(&mut self, field: u32) -> Answer {
+        // Caps lock off, whatever the field [read out: +$36858].
+        if self.graffiti[0] && self.takes_focus(field)? {
+            self.graffiti[0] = false;
+            self.show_graffiti_state(Some(super::forms::CAPS_LOCK), None)?;
+        }
         if self.field_attr(field)? & AUTO_SHIFT != 0 && self.takes_focus(field)? {
             let empty = self.field_text(field)?.is_empty();
             self.set_upper_shift(empty)?;
@@ -573,7 +584,9 @@ impl Engine {
             self.place_insertion_point(field)?;
             // On again where nothing is selected and it is shown [read
             // out: +$3511E].
-            if attr & VISIBLE != 0 && !self.has_selection(field)? {
+            // While a key is handled, once it has been [read out: +$37E70,
+            // +$37FF0].
+            if attr & VISIBLE != 0 && !self.fields.keying && !self.has_selection(field)? {
                 self.insertion_enable(true)?;
             }
         }
@@ -842,6 +855,7 @@ impl Engine {
     /// it would pass the field's limit.
     fn put_in(&mut self, field: u32, text: &[u8], typed: bool) -> Result<bool, Stop> {
         let was_top = self.top_line(field);
+        let was_line = self.shape(field)?.line_of(usize::from(self.insertion(field)));
         let mut whole = self.field_text(field)?;
         let (first, last) = self.selection(field)?;
         let (from, to) = if first < last {
@@ -863,7 +877,11 @@ impl Engine {
         // Put in, not typed, the field is drawn again whole, as
         // `FldDrawField` costs, its text wrapped again: 37,000 clocks and
         // 290 a character of it (case:trapcost23, a character put in 10
-        // lines of 10 and of 30, anywhere in them). Typed, not measured.
+        // lines of 10 and of 30, anywhere in them). Typed, `typed_cost`.
+        if typed && self.shown(field)? {
+            let cost = self.typed_cost(field, was_line, was_top)?;
+            self.spend(cost);
+        }
         if !typed && self.shown(field)? {
             let again = self.field_draw_cost(field)? + 37_000.0 + 290.0 * count(whole.len());
             self.spend(again);
@@ -873,6 +891,28 @@ impl Engine {
         self.redraw_field(field)?;
         self.queue_height_changed(field)?;
         Ok(true)
+    }
+
+    /// What a character typed costs beyond its drawing and the insertion
+    /// point's: 39,000 clocks and 550 a character before it on its line;
+    /// gone on to another line, its word with it, 230,000 more and 10,000
+    /// a line above, and 85,000 where the field scrolls (traced,
+    /// case:todonotekey's twelve lines of To Do's note: 7.3 to 8.3 ms a
+    /// key along a line, 22 to 28 ms the one that wraps, and 33 to 35 past
+    /// the note's last line shown).
+    fn typed_cost(&self, field: u32, was_line: usize, was_top: usize) -> Result<f64, Stop> {
+        let shape = self.shape(field)?;
+        let at = usize::from(self.insertion(field));
+        let line = shape.line_of(at);
+        let before = at - shape.starts.get(line).copied().unwrap_or(0).min(at);
+        let mut clocks = 39_000.0 + 550.0 * count(before);
+        if line > was_line {
+            clocks += 230_000.0 + 10_000.0 * count(line);
+        }
+        if self.top_line(field) != was_top {
+            clocks += 85_000.0;
+        }
+        Ok(clocks)
     }
 
     /// What `FldDelete` costs drawing the field again: its line, and where
@@ -1574,6 +1614,15 @@ impl Engine {
     /// A field given the focus, or none: the insertion point on in it, or
     /// off, where it was [measured: case:fields#focus].
     pub(super) fn focus_field(&mut self, field: Option<u32>, before: Option<u32>) -> Answer {
+        // One that has it already, as Look Up does while the list beside it
+        // has the form's, left as it is, its insertion point turning on
+        // [read out: +$367EC; measured: case:tablefocus].
+        if (before.is_none() || before == field)
+            && let Some(field) = field
+            && self.has_focus(field)?
+        {
+            return Ok(());
+        }
         if let Some(before) = before {
             let shown = self.insertion_shown(before)?;
             self.set_field_attr(before, INS_PT_VISIBLE, shown)?;
@@ -1615,6 +1664,11 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether a field has the focus, as `FldGrabFocus` marks it.
+    pub(super) fn has_focus(&self, field: u32) -> Result<bool, Stop> {
+        Ok(self.field_attr(field)? & HAS_FOCUS != 0)
+    }
+
     /// Whether `FldGrabFocus` gives a field the focus.
     pub(super) fn takes_focus(&self, field: u32) -> Result<bool, Stop> {
         Ok(self.field_attr(field)? & (USABLE | EDITABLE) == USABLE | EDITABLE)
@@ -1654,6 +1708,30 @@ impl Engine {
         if self.field_attr(field)? & (USABLE | EDITABLE) != USABLE | EDITABLE {
             return Ok(false);
         }
+        self.insertion_enable(false)?;
+        self.fields.keying = true;
+        let handled = self.key_put_in(field, key);
+        self.fields.keying = false;
+        let handled = handled?;
+        // Whatever the key, its insertion point taken away and drawn again,
+        // lit, where the field is shown and nothing is selected; a field
+        // without the focus given it [read out: +$37E70, +$37FC4; measured:
+        // case:linefeedblink].
+        if self.field_attr(field)? & VISIBLE != 0 && !self.has_selection(field)? {
+            if self.has_focus(field)? {
+                self.place_insertion_point(field)?;
+                self.insertion_enable(true)?;
+            } else {
+                self.focus_field(Some(field), None)?;
+                self.shift_if_empty(field)?;
+            }
+        }
+        Ok(handled)
+    }
+
+    /// What a key does to an editable field's text, and whether it is one a
+    /// field handles.
+    fn key_put_in(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
         let at = self.insertion(field);
         let top = self.top_line(field);
         // A character or a backspace over a selection too long to keep

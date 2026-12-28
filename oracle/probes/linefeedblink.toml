@@ -1,0 +1,3 @@
+about = "The insertion point after a linefeed that Find's one-line field does not take"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
