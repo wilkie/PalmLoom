@@ -1,0 +1,479 @@
+{
+  "case": "arrowkeys",
+  "caseHash": "sha256:db131eb8510459f0314fa6ce88a33e1073b65564f4a0b3fc406903b0db050505",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "from the start u 0",
+          "function": "key",
+          "result": "1 0 0 71 71 9 20"
+        },
+        {
+          "args": "from the start l 1",
+          "function": "key",
+          "result": "1 0 0 71 71 9 20"
+        },
+        {
+          "args": "from the start d 2",
+          "function": "key",
+          "result": "1 14 0 71 71 9 31"
+        },
+        {
+          "args": "from the start d 3",
+          "function": "key",
+          "result": "1 28 0 71 71 9 42"
+        },
+        {
+          "args": "from the start d 4",
+          "function": "key",
+          "result": "1 40 0 71 71 9 53"
+        },
+        {
+          "args": "from the start d 5",
+          "function": "key",
+          "result": "1 43 14 71 71 9 53"
+        },
+        {
+          "args": "from the start d 6",
+          "function": "key",
+          "result": "1 44 28 71 71 9 53"
+        },
+        {
+          "args": "from the start d 7",
+          "function": "key",
+          "result": "1 53 40 71 71 9 53"
+        },
+        {
+          "args": "from the start d 8",
+          "function": "key",
+          "result": "1 67 43 71 71 9 53"
+        },
+        {
+          "args": "from the start d 9",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "from the start d 10",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "from the start d 11",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "from the start d 12",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "from the start d 13",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "from a long line u 0",
+          "function": "key",
+          "result": "1 51 44 71 71 37 20"
+        },
+        {
+          "args": "from a long line u 1",
+          "function": "key",
+          "result": "1 43 43 71 71 9 20"
+        },
+        {
+          "args": "from a long line u 2",
+          "function": "key",
+          "result": "1 42 40 71 71 19 20"
+        },
+        {
+          "args": "from a long line u 3",
+          "function": "key",
+          "result": "1 35 28 71 71 40 20"
+        },
+        {
+          "args": "from a long line u 4",
+          "function": "key",
+          "result": "1 21 14 71 71 35 20"
+        },
+        {
+          "args": "from a long line u 5",
+          "function": "key",
+          "result": "1 7 0 71 71 41 20"
+        },
+        {
+          "args": "from a long line u 6",
+          "function": "key",
+          "result": "1 7 0 71 71 41 20"
+        },
+        {
+          "args": "from a long line u 7",
+          "function": "key",
+          "result": "1 7 0 71 71 41 20"
+        },
+        {
+          "args": "from a long line u 8",
+          "function": "key",
+          "result": "1 7 0 71 71 41 20"
+        },
+        {
+          "args": "from a long line u 9",
+          "function": "key",
+          "result": "1 7 0 71 71 41 20"
+        },
+        {
+          "args": "short left u 0",
+          "function": "key",
+          "result": "1 51 40 71 71 37 42"
+        },
+        {
+          "args": "short left u 1",
+          "function": "key",
+          "result": "1 43 40 71 71 9 31"
+        },
+        {
+          "args": "short left u 2",
+          "function": "key",
+          "result": "1 42 40 71 71 19 20"
+        },
+        {
+          "args": "short left l 3",
+          "function": "key",
+          "result": "1 42 40 71 71 19 20"
+        },
+        {
+          "args": "short right u 0",
+          "function": "key",
+          "result": "1 51 40 71 71 37 42"
+        },
+        {
+          "args": "short right u 1",
+          "function": "key",
+          "result": "1 43 40 71 71 9 31"
+        },
+        {
+          "args": "short right u 2",
+          "function": "key",
+          "result": "1 42 40 71 71 19 20"
+        },
+        {
+          "args": "short right r 3",
+          "function": "key",
+          "result": "1 43 40 71 71 9 31"
+        },
+        {
+          "args": "right r 0",
+          "function": "key",
+          "result": "1 1 0 71 71 14 20"
+        },
+        {
+          "args": "right r 1",
+          "function": "key",
+          "result": "1 2 0 71 71 19 20"
+        },
+        {
+          "args": "right r 2",
+          "function": "key",
+          "result": "1 3 0 71 71 24 20"
+        },
+        {
+          "args": "right r 3",
+          "function": "key",
+          "result": "1 4 0 71 71 26 20"
+        },
+        {
+          "args": "right r 4",
+          "function": "key",
+          "result": "1 5 0 71 71 30 20"
+        },
+        {
+          "args": "right r 5",
+          "function": "key",
+          "result": "1 6 0 71 71 36 20"
+        },
+        {
+          "args": "right r 6",
+          "function": "key",
+          "result": "1 7 0 71 71 41 20"
+        },
+        {
+          "args": "right r 7",
+          "function": "key",
+          "result": "1 8 0 71 71 43 20"
+        },
+        {
+          "args": "right r 8",
+          "function": "key",
+          "result": "1 9 0 71 71 47 20"
+        },
+        {
+          "args": "right r 9",
+          "function": "key",
+          "result": "1 10 0 71 71 52 20"
+        },
+        {
+          "args": "right r 10",
+          "function": "key",
+          "result": "1 11 0 71 71 56 20"
+        },
+        {
+          "args": "right r 11",
+          "function": "key",
+          "result": "1 12 0 71 71 61 20"
+        },
+        {
+          "args": "right r 12",
+          "function": "key",
+          "result": "1 13 0 71 71 66 20"
+        },
+        {
+          "args": "right r 13",
+          "function": "key",
+          "result": "1 14 0 71 71 68 20"
+        },
+        {
+          "args": "right r 14",
+          "function": "key",
+          "result": "1 14 0 71 71 9 31"
+        },
+        {
+          "args": "right r 15",
+          "function": "key",
+          "result": "1 15 0 71 71 13 31"
+        },
+        {
+          "args": "right r 16",
+          "function": "key",
+          "result": "1 16 0 71 71 18 31"
+        },
+        {
+          "args": "right r 17",
+          "function": "key",
+          "result": "1 17 0 71 71 23 31"
+        },
+        {
+          "args": "left l 0",
+          "function": "key",
+          "result": "1 16 0 71 71 18 31"
+        },
+        {
+          "args": "left l 1",
+          "function": "key",
+          "result": "1 15 0 71 71 13 31"
+        },
+        {
+          "args": "left l 2",
+          "function": "key",
+          "result": "1 14 0 71 71 9 31"
+        },
+        {
+          "args": "left l 3",
+          "function": "key",
+          "result": "1 14 0 71 71 68 20"
+        },
+        {
+          "args": "left l 4",
+          "function": "key",
+          "result": "1 13 0 71 71 66 20"
+        },
+        {
+          "args": "left l 5",
+          "function": "key",
+          "result": "1 12 0 71 71 61 20"
+        },
+        {
+          "args": "left l 6",
+          "function": "key",
+          "result": "1 11 0 71 71 56 20"
+        },
+        {
+          "args": "left l 7",
+          "function": "key",
+          "result": "1 10 0 71 71 52 20"
+        },
+        {
+          "args": "left l 8",
+          "function": "key",
+          "result": "1 9 0 71 71 47 20"
+        },
+        {
+          "args": "over linefeeds r 0",
+          "function": "key",
+          "result": "1 39 0 71 71 56 42"
+        },
+        {
+          "args": "over linefeeds r 1",
+          "function": "key",
+          "result": "1 40 0 71 71 9 53"
+        },
+        {
+          "args": "over linefeeds r 2",
+          "function": "key",
+          "result": "1 41 0 71 71 14 53"
+        },
+        {
+          "args": "over linefeeds r 3",
+          "function": "key",
+          "result": "1 42 0 71 71 19 53"
+        },
+        {
+          "args": "over linefeeds r 4",
+          "function": "key",
+          "result": "1 43 14 71 71 9 53"
+        },
+        {
+          "args": "over linefeeds r 5",
+          "function": "key",
+          "result": "1 44 28 71 71 9 53"
+        },
+        {
+          "args": "over linefeeds l 6",
+          "function": "key",
+          "result": "1 43 28 71 71 9 42"
+        },
+        {
+          "args": "over linefeeds l 7",
+          "function": "key",
+          "result": "1 42 28 71 71 19 31"
+        },
+        {
+          "args": "over linefeeds l 8",
+          "function": "key",
+          "result": "1 41 28 71 71 14 31"
+        },
+        {
+          "args": "over linefeeds l 9",
+          "function": "key",
+          "result": "1 40 28 71 71 9 31"
+        },
+        {
+          "args": "over linefeeds l 10",
+          "function": "key",
+          "result": "1 39 28 71 71 56 20"
+        },
+        {
+          "args": "over linefeeds l 11",
+          "function": "key",
+          "result": "1 38 28 71 71 52 20"
+        },
+        {
+          "args": "end r 0",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "end l 1",
+          "function": "key",
+          "result": "1 70 44 71 71 24 42"
+        },
+        {
+          "args": "end d 2",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "end r 3",
+          "function": "key",
+          "result": "1 71 44 71 71 9 53"
+        },
+        {
+          "args": "selected left l 0",
+          "function": "key",
+          "result": "1 5 0 5 5 30 20"
+        },
+        {
+          "args": "selected right r 0",
+          "function": "key",
+          "result": "1 20 0 5 5 33 31"
+        },
+        {
+          "args": "selected up u 0",
+          "function": "key",
+          "result": "1 5 0 5 5 30 20"
+        },
+        {
+          "args": "selected down d 0",
+          "function": "key",
+          "result": "1 20 0 5 5 33 31"
+        },
+        {
+          "args": "scrolled away r 0",
+          "function": "key",
+          "result": "1 4 0 3 3 26 20"
+        },
+        {
+          "args": "scrolled away u 0",
+          "function": "key",
+          "result": "1 51 40 60 60 37 42"
+        },
+        {
+          "args": "one line r 0",
+          "function": "key",
+          "result": "1 8 0 8 8 40 80"
+        },
+        {
+          "args": "one line r 1",
+          "function": "key",
+          "result": "1 8 0 8 8 40 80"
+        },
+        {
+          "args": "one line l 2",
+          "function": "key",
+          "result": "1 7 0 8 8 35 80"
+        },
+        {
+          "args": "one line u 3",
+          "function": "key",
+          "result": "1 7 0 8 8 35 80"
+        },
+        {
+          "args": "one line d 4",
+          "function": "key",
+          "result": "1 7 0 8 8 35 80"
+        },
+        {
+          "args": "one line l 5",
+          "function": "key",
+          "result": "1 6 0 8 8 30 80"
+        },
+        {
+          "args": "one line selected d 0",
+          "function": "key",
+          "result": "1 5 0 2 2 28 80"
+        },
+        {
+          "args": "one line selected l 0",
+          "function": "key",
+          "result": "1 2 0 2 2 19 80"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,3 @@
+about = "The arrow keys in a field of several lines, by row and column"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

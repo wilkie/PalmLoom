@@ -75,6 +75,10 @@ pub(super) struct Fields {
     /// The fields whose insertion point, at a wrapped line's start, is at
     /// the end of the line above instead, and the offset it was put at.
     upper: std::collections::BTreeMap<u32, u16>,
+    /// Where an arrow up or down left a field's insertion point past its
+    /// line's end: its offset, and the column kept [read out: +$35246 to
+    /// +$352FC; measured: case:arrowkeys#from a long line].
+    column: std::collections::BTreeMap<u32, (u16, usize)>,
     /// An insertion point `FldSetInsertionPoint` put past the text's end:
     /// as given, and where it is kept, at the end.
     past_end: std::collections::BTreeMap<u32, (u16, u16)>,
@@ -615,6 +619,7 @@ impl Engine {
         } else {
             self.fields.upper.remove(&field);
         }
+        self.fields.column.remove(&field);
         let line = self.insertion_line(field, &shape);
         let visible = shape.visible().max(1);
         if line < top {
@@ -1661,7 +1666,14 @@ impl Engine {
             top.saturating_sub(lines)
         };
         let was = self.top_line(field);
+        let seen = self.insertion_shown(field)?;
         self.fields.kept.insert(field, (at, top));
+        // Its insertion point scrolled away, nothing selected, is kept as
+        // an empty selection [read out: +$3513A to +$3515E; measured:
+        // case:arrowkeys#scrolled away].
+        if seen && !self.insertion_shown(field)? && !self.has_selection(field)? {
+            self.set_selection(field, (at, at))?;
+        }
         self.redraw_field(field)?;
         // By more than a line, however few it moves, all of it drawn again
         // [read out: +$375A6; measured: case:scrollpress]; by one, the
@@ -1839,6 +1851,62 @@ impl Engine {
         Ok(handled)
     }
 
+    /// An arrow character: the insertion point a line up or down, its
+    /// column kept past a shorter line's end, or a column left or right,
+    /// from a line's end to the next one's start, though it wraps there and
+    /// the offset is the same; nothing past the text's either end, nor up
+    /// or down in a field of one line. With text selected, to its start, up
+    /// or left, or its end, and the selection empty at its start; and first
+    /// back to where the selection is, scrolled away [read out: +$35246 to
+    /// +$35428; measured: case:arrowkeys].
+    fn arrow_key(&mut self, field: u32, key: u16) -> Answer {
+        let shape = self.shape(field)?;
+        if shape.text.is_empty() {
+            return Ok(());
+        }
+        let (first, last) = self.selection(field)?;
+        let backward = key == UP_ARROW || key == LEFT_ARROW;
+        if first != last {
+            self.set_selection(field, (first, first))?;
+            self.redraw_field(field)?;
+            return self.set_insertion(field, if backward { first } else { last });
+        }
+        let top = self.top_line(field);
+        if !(top..top + shape.visible().max(1)).contains(&self.insertion_line(field, &shape)) {
+            self.set_insertion(field, first)?;
+        }
+        let line = self.insertion_line(field, &shape);
+        let at = self.insertion(field);
+        let start = |line: usize| shape.starts.get(line).copied().unwrap_or(0);
+        let length = |line: usize| {
+            let end = shape.starts.get(line + 1).copied().unwrap_or(shape.text.len());
+            let feed = end > start(line) && shape.text[end - 1] == b'\n';
+            end - start(line) - usize::from(feed)
+        };
+        let column = match self.fields.column.get(&field) {
+            Some(&(kept, column)) if kept == at => column,
+            _ => usize::from(at) - start(line),
+        };
+        let below = (line + 1 < shape.starts.len()).then_some(line + 1);
+        let to = match key {
+            UP_ARROW => line.checked_sub(1).map(|above| (above, column)),
+            DOWN_ARROW => below.map(|below| (below, column)),
+            LEFT_ARROW if column > 0 => Some((line, column - 1)),
+            LEFT_ARROW => line.checked_sub(1).map(|above| (above, length(above))),
+            _ if column < length(line) => Some((line, column + 1)),
+            _ => below.map(|below| (below, 0)),
+        };
+        let Some((line, column)) = to else {
+            return Ok(());
+        };
+        let to = start(line) + column.min(length(line));
+        self.put_insertion(field, to as u16, shape.starts.get(line + 1) == Some(&to))?;
+        if column > length(line) {
+            self.fields.column.insert(field, (to as u16, column));
+        }
+        Ok(())
+    }
+
     /// What a key does to an editable field's text, and whether it is one a
     /// field handles.
     fn key_put_in(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
@@ -1897,15 +1965,7 @@ impl Engine {
                     self.shift_after_typed(field)?;
                 }
             }
-            // Up or down a line, of text of one: nothing, but handled
-            // [measured: case:readonlykeys#editable 30, #editable 31].
-            UP_ARROW | DOWN_ARROW => {
-                if self.shape(field)?.starts.len() > 1 {
-                    return super::fault("an arrow up or down in a field of more than one line: not measured");
-                }
-            }
-            LEFT_ARROW => self.set_insertion(field, at.saturating_sub(1))?,
-            RIGHT_ARROW => self.set_insertion(field, at + 1)?,
+            UP_ARROW | DOWN_ARROW | LEFT_ARROW | RIGHT_ARROW => self.arrow_key(field, key)?,
             // A linefeed or a tab, in a field of one line or a right-aligned
             // one, nothing [read out: +$37F34; measured: case:fieldkeys].
             // But a linefeed shifts as one put in does [read out: +$37F52;
