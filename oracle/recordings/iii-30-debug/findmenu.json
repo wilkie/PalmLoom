@@ -1,0 +1,298 @@
+{
+  "case": "findmenu",
+  "caseHash": "sha256:3a0997ea4b9fb453749689b965dd7f4bb4c08f1ef9dcaa8268cb8ddcb26ad228",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Memo Pad",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "type",
+          "result": "1634758764",
+          "section": "find"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "creator",
+          "result": "1835363695",
+          "section": "find"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "attributes",
+          "result": "3",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "found",
+          "result": "1",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "creator",
+          "result": "1835363695",
+          "section": "find"
+        },
+        {
+          "args": "MemoDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "find"
+        },
+        {
+          "args": "tap 146 206 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 3000",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 3 211 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "menu",
+          "function": "picture",
+          "result": "6000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 150 60 after 6500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "away",
+          "function": "picture",
+          "result": "7500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 8000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 62 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "select all",
+          "function": "picture",
+          "result": "10000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 30 after 11500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "cut",
+          "function": "picture",
+          "result": "12500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 13000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 52 after 14000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "paste",
+          "function": "picture",
+          "result": "15000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 15500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 16500",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "typed",
+          "function": "picture",
+          "result": "18500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 206 after 19000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "tap 60 78 after 20000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "keyboard",
+          "function": "picture",
+          "result": "21500",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 22000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "menu",
+          "function": "drawn",
+          "result": "071AD6F0 5144 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "away",
+          "function": "drawn",
+          "result": "B0849117 4452 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "select all",
+          "function": "drawn",
+          "result": "07C827DE 4458 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "cut",
+          "function": "drawn",
+          "result": "79EA3BD0 4485 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "paste",
+          "function": "drawn",
+          "result": "5C012B0E 4492 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "B8C36C19 4499 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "keyboard",
+          "function": "drawn",
+          "result": "45D804BB 5874 0 0 159 159",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "found",
+          "result": "1",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "type",
+          "result": "1145132097",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "creator",
+          "result": "1835363695",
+          "section": "launch"
+        },
+        {
+          "args": "MemoDB",
+          "function": "attributes",
+          "result": "0",
+          "section": "launch"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

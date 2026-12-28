@@ -5,7 +5,7 @@ use super::super::prefs::TIME_FORMAT;
 use super::super::time::time_text;
 use super::super::window::Mode;
 use super::super::{Answer, Engine, Stop, fault};
-use super::{CONTROL, CONTROL_TEXT, LIST, ON, SIMPLE_FRAME, TITLE, USABLE};
+use super::{CONTROL, CONTROL_TEXT, LIST, Next, ON, SIMPLE_FRAME, TITLE, USABLE};
 
 /// The System's form, its start and end push buttons, its lists, and its
 /// buttons [measured: case:datetime, its trace].
@@ -50,6 +50,20 @@ struct Times {
     top: i32,
 }
 
+/// Keys given to the dialog, which drops them, a letter, the period and
+/// the page keys [measured: case:pickerkeys]; but backspace, no time, the
+/// linefeed, OK, the next field's character, the other of start and end,
+/// and a digit, typed into the time [read out: +$4A15A, +$49AA8], which
+/// are not measured.
+fn time_keys_dropped(keys: &[[u16; 3]]) -> Answer {
+    for &[key, _, _] in keys {
+        if [0x08, 0x0A, 0x0103].contains(&key) || (0x30..=0x39).contains(&key) {
+            return fault(format!("SelectTimeV33 given the key {key:#x}: not measured"));
+        }
+    }
+    Ok(())
+}
+
 impl Engine {
     /// `Boolean SelectTimeV33(TimeType *startTimeP, TimeType *endTimeP,
     /// Boolean untimed, const Char *titleP, Int16 startOfDay)`: the
@@ -92,6 +106,12 @@ impl Engine {
                 }
                 _ => {}
             }
+        }
+        // Of a time, the start's push button on [measured:
+        // case:pickerkeys#time drawn].
+        if !untimed {
+            let start = self.time_control(form, START)?;
+            self.set_control_attr(start, ON, true)?;
         }
         self.time_labels(form, &times, false)?;
         let answer = self.select_time_dialog(form, &mut times)?;
@@ -148,16 +168,26 @@ impl Engine {
         self.set_active_form(form)?;
         self.draw_form(form)?;
         self.draw_time_lists(form, times)?;
+        self.events_taken_by_dialog();
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (answer, point) = loop {
-            self.pictures_later()?;
-            let (x, y) = self.tap_later()?;
+            let (x, y) = match self.dialog_next()? {
+                Next::Tap(x, y) => (x, y),
+                Next::Keys(keys) if self.picker_left(&keys)? => break (false, (0, 0)),
+                Next::Keys(keys) => {
+                    time_keys_dropped(&keys)?;
+                    continue;
+                }
+            };
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
-            if super::super::system::on_applications(x, y) {
+            if let Some(leaves) = self.button_leaves(x, y) {
                 self.take_pen_up();
-                self.enqueue_app_stop()?;
-                break (false, point);
+                if leaves {
+                    self.enqueue_app_stop()?;
+                    break (false, point);
+                }
+                continue;
             }
             if let Some(answer) = self.select_time_tap(form, times, point)? {
                 break (answer, point);

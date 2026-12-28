@@ -1,10 +1,11 @@
 //! `SelectDay`, the System's dialog for choosing a date.
 
+use super::super::events::{PAGE_DOWN, PAGE_UP};
 use super::super::font::Ink;
 use super::super::time::{DAY, date_of, days_in, days_to, weekday};
 use super::super::window::Mode;
 use super::super::{Answer, Engine, Stop, fault};
-use super::{CONTROL, CONTROL_GROUP, GADGET, LABEL, ON, TITLE, USABLE};
+use super::{CONTROL, CONTROL_GROUP, GADGET, LABEL, Next, ON, TITLE, USABLE};
 
 /// The System's form, its year's label, its arrows, its months' push
 /// buttons' group, its Cancel, and its days' gadget.
@@ -14,6 +15,9 @@ const MONTHS: u8 = 1;
 const CANCEL: u16 = 10119;
 const EARLIER: u16 = 10103;
 const LATER: u16 = 10104;
+
+/// The years the page keys reach [read out: +$491BE, +$49216].
+const YEARS: std::ops::RangeInclusive<i16> = 1904..=2031;
 
 /// The button shown for each way of choosing: Today, This Week, This
 /// Month [measured: case:dategoto, the week view's This Week].
@@ -101,17 +105,27 @@ impl Engine {
         self.set_active_form(form)?;
         self.draw_form(form)?;
         self.draw_days(form, chosen)?;
+        self.events_taken_by_dialog();
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (answer, point) = loop {
-            self.pictures_later()?;
-            let (x, y) = self.tap_later()?;
+            let (x, y) = match self.dialog_next()? {
+                Next::Tap(x, y) => (x, y),
+                Next::Keys(keys) if self.picker_left(&keys)? => break (false, (0, 0)),
+                Next::Keys(keys) => {
+                    self.day_keys(form, chosen, &keys)?;
+                    continue;
+                }
+            };
             chosen.held = self.held_ticks();
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
-            if super::super::system::on_applications(x, y) {
+            if let Some(leaves) = self.button_leaves(x, y) {
                 self.take_pen_up();
-                self.enqueue_app_stop()?;
-                break (false, point);
+                if leaves {
+                    self.enqueue_app_stop()?;
+                    break (false, point);
+                }
+                continue;
             }
             if let Some(answer) = self.select_day_tap(form, chosen, point)? {
                 break (answer, point);
@@ -127,6 +141,40 @@ impl Engine {
 }
 
 impl Engine {
+    /// Keys given to the dialog: the page keys a month back or on, as the
+    /// button goes down and as it is let go, the month's push button on
+    /// and the year's label drawn, from 1904 to 2031 [read out: +$491A4;
+    /// measured: case:pickerkeys#day up, #day down]; others dropped.
+    fn day_keys(&mut self, form: u32, chosen: &mut Chosen, keys: &[[u16; 3]]) -> Answer {
+        for &[key, _, _] in keys {
+            if ![PAGE_UP, PAGE_DOWN].contains(&key) {
+                continue;
+            }
+            for _ in 0..2 {
+                let (year, month) = chosen.shown;
+                let shown = match (key, month) {
+                    (PAGE_UP, 1) => (year - 1, 12),
+                    (PAGE_UP, _) => (year, month - 1),
+                    (_, 12) => (year + 1, 1),
+                    _ => (year, month + 1),
+                };
+                if !YEARS.contains(&shown.0) {
+                    continue;
+                }
+                chosen.shown = shown;
+                for (_, at) in self.controls(form)? {
+                    if self.byte(at + CONTROL_GROUP)? == MONTHS {
+                        let on = self.read16(at)? == shown.1 as u16;
+                        self.set_control_value(at, on)?;
+                    }
+                }
+                self.redraw_days(form, chosen)?;
+                self.set_year_label(form, shown.0)?;
+            }
+        }
+        Ok(())
+    }
+
     /// A tap in the dialog, at a point in its window: whether it is done,
     /// and if so whether a date was chosen [measured: case:dategoto].
     fn select_day_tap(
@@ -220,13 +268,12 @@ impl Engine {
             // Choosing a month, a month's push button chooses it, in the
             // year shown, and the dialog is done [measured:
             // case:datemonthgoto#chosen, February's month view]; the day
-            // kept, which the month view does not show, not measured where
-            // the month has no such day.
+            // kept, or the month's last where it has no such day [read
+            // out: +$49418].
             1..=12 if chosen.by == 2 && self.byte(at + CONTROL_GROUP)? == MONTHS => {
                 let month = id as i16;
-                if i64::from(chosen.day) > days_in(i64::from(month), i64::from(chosen.shown.0)) {
-                    return fault("SelectDay by month to a month without its day: not measured");
-                }
+                let last = days_in(i64::from(month), i64::from(chosen.shown.0));
+                chosen.day = chosen.day.min(last as i16);
                 (chosen.year, chosen.month) = (chosen.shown.0, month);
                 Ok(Some(true))
             }

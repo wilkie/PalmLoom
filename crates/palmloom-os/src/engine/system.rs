@@ -68,6 +68,12 @@ pub(super) fn on_applications(x: i16, y: i16) -> bool {
     (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
 
+/// Whether a point on the display is on the silkscreen's Menu button.
+pub(super) fn on_menu(x: i16, y: i16) -> bool {
+    let ([left, top, width, height], _) = BUTTONS[0];
+    (left..left + width).contains(&x) && (top..top + height).contains(&y)
+}
+
 /// Whether a point on the display is on the silkscreen's Calculator
 /// button.
 pub(super) fn on_calculator(x: i16, y: i16) -> bool {
@@ -83,6 +89,11 @@ impl Engine {
     /// one.
     pub(super) fn enqueue_app_stop(&mut self) -> Answer {
         self.enqueue_form_event(APP_STOP, 0)
+    }
+
+    /// Whether an `appStopEvent` waits.
+    pub(super) fn stop_queued(&self) -> bool {
+        self.events.queue.iter().any(|event| event[..2] == APP_STOP.to_be_bytes())
     }
 
     /// `Boolean SysHandleEvent(EventPtr eventP)`.
@@ -138,9 +149,8 @@ impl Engine {
                 // The Applications' key is the Launcher's own while it
                 // runs: it shows the next category [measured:
                 // case:launcherprefs#next].
-                let launcher = key == LAUNCH && self.header.creator.0 == *b"lnch";
-                let launch =
-                    (key == LAUNCH || key == CALCULATOR) && modifiers & COMMAND != 0 && !launcher;
+                let launch = modifiers & COMMAND != 0
+                    && (key == LAUNCH && !self.launcher_runs() || key == CALCULATOR && !self.calculator_runs());
                 if launch {
                     self.system_switch()?;
                     self.enqueue_form_event(APP_STOP, 0)?;
@@ -371,12 +381,37 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether the Launcher runs.
+    fn launcher_runs(&self) -> bool {
+        self.header.creator.0 == *b"lnch"
+    }
+
+    /// Whether the program the Calculator's button launches, choice 24,
+    /// runs: its key is then the program's, as a hard button's is [read
+    /// out: +$6E60, +$6F56; measured: case:calctwice].
+    fn calculator_runs(&self) -> bool {
+        self.choice(24) == Some(u32::from_be_bytes(self.header.creator.0))
+    }
+
+    /// Whether the pen on the silkscreen's Applications or Calculator
+    /// button ends the dialog waiting, the program asked to stop, or not,
+    /// the button's program running; none on neither.
+    pub(super) fn button_leaves(&self, x: i16, y: i16) -> Option<bool> {
+        if on_applications(x, y) {
+            Some(!self.launcher_runs())
+        } else if on_calculator(x, y) {
+            Some(!self.calculator_runs())
+        } else {
+            None
+        }
+    }
+
     /// A hard button's key, as it goes down and as it is let go: the
     /// program asked to stop, unless the button's preference (choices 20
     /// to 23) names the one running, whose the key is [measured:
     /// case:buttonpress, its own, the Date Book's and a creator no program
     /// has]. Where the system goes next is not measured: the probe stays.
-    fn hard_button(&mut self, hard: u8) -> Result<bool, super::Stop> {
+    pub(super) fn hard_button(&mut self, hard: u8) -> Result<bool, super::Stop> {
         let creator = self.choice(20 + hard);
         if creator == Some(u32::from_be_bytes(self.header.creator.0)) {
             return Ok(false);

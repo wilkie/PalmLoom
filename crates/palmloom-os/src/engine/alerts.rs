@@ -261,14 +261,16 @@ impl Engine {
             // To Do's Phone Lookup alert, its trace]; but while the
             // Launcher runs its key is the Launcher's own, and the alert
             // stays, the key gone [measured: case:launcherdelete].
-            if super::system::on_applications(x, y) && self.header.creator.0 == *b"lnch" {
+            let leaves = self.button_leaves(x, y);
+            if leaves.is_some() {
                 self.take_pen_up();
+            }
+            if leaves == Some(false) {
                 continue;
             }
             // The Calculator's button as well, as it ends any dialog
             // [measured: case:hotsyncabout].
-            if super::system::on_applications(x, y) || super::system::on_calculator(x, y) {
-                self.take_pen_up();
+            if leaves == Some(true) {
                 self.enqueue_app_stop()?;
                 return Ok((default, (x - left as i16, y - top as i16)));
             }

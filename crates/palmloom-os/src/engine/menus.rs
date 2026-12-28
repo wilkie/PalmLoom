@@ -274,7 +274,10 @@ impl Engine {
     /// case:memomenu#Options, Memo Pad's list under it;
     /// case:memoclip#launch, its memo under the Record menu].
     fn open_menu_window(&mut self, bounds: [i32; 4], whole: bool) -> Result<(u32, u32), Stop> {
-        let framed = Self::frames_rectangle(POPUP_FRAME, bounds);
+        let mut framed = Self::frames_rectangle(POPUP_FRAME, bounds);
+        // The bar's a row more, under its shadow [read out: +$436A0;
+        // measured: case:calcmenurow].
+        framed[3] += 1;
         let saved = self.save_bits(if whole {
             framed
         } else {
@@ -400,11 +403,11 @@ impl Engine {
             }
             let text = self.string(self.read32(at + 4)?)?;
             if text == b"-" {
-                // Its dots where the pull-down's column and row add to an
-                // even number, whichever row it is [measured: case:menus#menu
-                // key, its row 24; case:memoclip#launch, the Edit menu's
-                // row 57].
-                let gray = Mode::Gray { from: (0, 0) };
+                // Its dots on the display's even columns, whichever its row
+                // and wherever the pull-down is [measured: case:menus#menu
+                // key, its row 24, and case:findmenu#menu, its row 57, both
+                // at an even column; case:memoclip#launch, at an odd one].
+                let gray = Mode::Gray { from: (bounds[0], y + 2) };
                 self.rectangle_in_draw([0, y + 2, width, 1], 0, gray)?;
                 y += 5;
                 continue;
@@ -448,7 +451,7 @@ impl Engine {
 
     /// The menu gone: the bits behind it back, and the window that was
     /// active before it active again and drawn in.
-    fn close_menu(&mut self, bar: u32) -> Answer {
+    pub(super) fn close_menu(&mut self, bar: u32) -> Answer {
         let current = self.read16(bar + CUR_MENU)?;
         if current != NO_MENU {
             self.close_pull_down(bar, current)?;
@@ -687,6 +690,44 @@ impl Engine {
             }
             _ => Ok(false),
         }
+    }
+
+    /// Whether a letter is a shortcut of the active form's menu.
+    pub(super) fn is_shortcut(&mut self, letter: u16) -> Result<bool, Stop> {
+        let Some(bar) = self.menu_bar()? else {
+            return Ok(false);
+        };
+        Ok(self.shortcut(bar, letter)?.is_some())
+    }
+
+    /// A key a dialog takes, a character, its menu showing: closed first,
+    /// the key left to the dialog's field [measured: case:findmenu#typed].
+    pub(super) fn menu_left_by_key(&mut self) -> Answer {
+        if self.menu_showing()? {
+            self.close_menu(self.menus.bar)?;
+        }
+        Ok(())
+    }
+
+    /// A tap on the display that the active form's menu takes: on the
+    /// silkscreen's Menu, it opened where the form has one; with it open,
+    /// any above the silkscreen.
+    pub(super) fn menu_tapped(&mut self, (x, y): (i16, i16)) -> Result<bool, Stop> {
+        let on_menu = super::system::on_menu(x, y);
+        if self.menu_showing()? {
+            if !on_menu {
+                self.menu_pen(self.menus.bar, (i32::from(x), i32::from(y)))?;
+            }
+            return Ok(true);
+        }
+        if !on_menu {
+            return Ok(false);
+        }
+        let Some(bar) = self.menu_bar()? else {
+            return Ok(false);
+        };
+        self.open_menu(bar)?;
+        Ok(true)
     }
 
     fn menu_pen(&mut self, bar: u32, (x, y): (i32, i32)) -> Answer {

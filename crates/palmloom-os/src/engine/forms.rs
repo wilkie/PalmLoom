@@ -221,6 +221,16 @@ pub(super) enum Waited {
     Within((i32, i32)),
 }
 
+/// The Edit menu's Keyboard, `sysEditMenuKeyboardCmd`.
+const EDIT_KEYBOARD: u16 = 10006;
+
+/// What comes next for a dialog without a field: a tap, or keys, each its
+/// character, code and modifiers.
+enum Next {
+    Tap(i16, i16),
+    Keys(Vec<[u16; 3]>),
+}
+
 impl Engine {
     fn form_arg(&self) -> Result<u32, Stop> {
         let form = self.arg32(0)?;
@@ -3241,6 +3251,12 @@ impl Engine {
     pub(super) fn dialog_wait(&mut self, form: u32, within: Option<[i32; 4]>) -> Result<Waited, Stop> {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
+            // The program asked to stop, the keyboard over the dialog left
+            // so: it ends as by its default button [measured:
+            // case:findmenu#after].
+            if self.stop_queued() {
+                return Ok(Waited::Button(self.read16(form + DEFAULT_BUTTON)?));
+            }
             // "Command:" going before what comes next, the pictures due
             // before it taken first [measured: case:findcommand#timeout].
             self.read_pen_requests();
@@ -3262,70 +3278,16 @@ impl Engine {
                 }
                 continue;
             }
-            // Graffiti written, into the field with the focus, as
-            // `SysHandleEvent` takes it [measured: case:memocatwrite#named,
-            // Ni written, its N a capital].
             if self.writing_later(true)? {
-                let field = self.focused_field(form)?;
-                while let Some([key, _, modifiers]) = self.dequeue_key() {
-                    // "abc" or "123": the keyboard, over the dialog
-                    // [measured: case:dialogkeyboard#keyboard, #numbers].
-                    if let Some(numbers) = keyboard_opens(key)
-                        && modifiers == 0x0008
-                        && field.is_some()
-                    {
-                        self.keyboard(numbers)?;
-                        continue;
-                    }
-                    // "abc" or "123" with no field, dropped, no keyboard
-                    // opened, then or after [measured:
-                    // case:memodetailswrite#abc, #123, #closed].
-                    if keyboard_opens(key).is_some() && modifiers == 0x0008 {
-                        continue;
-                    }
-                    // The command stroke with no field, dropped, nothing
-                    // shown, and the letter after it dropped as any is
-                    // [measured: case:memodetailswrite#command, #commandi].
-                    if key == 0x0106 && modifiers == 0 && field.is_none() {
-                        continue;
-                    }
-                    // The command stroke with a field: "Command:" shown,
-                    // and the letter or backspace after it, the dialog
-                    // having no menu, taking it away, dropped [measured:
-                    // case:findcommand#command, #commandn,
-                    // case:findcommand2#back].
-                    if key == 0x0106 && modifiers == 0 {
-                        self.show_command()?;
-                        continue;
-                    }
-                    // A hard button's key, queued: as the button is taken;
-                    // and the silkscreen's Find.
-                    if modifiers & 0x0008 != 0 && [PAGE_UP_KEY, PAGE_DOWN_KEY, FIND_KEY, super::events::HARD_KEYS].contains(&key) {
-                        if let Some(waited) = self.dialog_button(form, key)? {
-                            return Ok(waited);
-                        }
-                        continue;
-                    }
-                    if modifiers != 0 {
-                        return fault(format!("a command, {key:#x}, written in a dialog: not measured"));
-                    }
-                    if self.status_shown() {
-                        if !(0x20..0x100).contains(&key) && key != 0x08 {
-                            return fault("a key but a letter or backspace in a dialog after the command stroke: not measured");
-                        }
-                        self.take_status()?;
-                        continue;
-                    }
-                    // With no field, a character dropped, nor given to the
-                    // form after [measured: case:memodetailswrite, i and 1
-                    // in Memo Pad's Details].
-                    if let Some(field) = field {
-                        self.field_key(field, key)?;
-                    }
+                if let Some(waited) = self.dialog_written(form)? {
+                    return Ok(waited);
                 }
                 continue;
             }
             let (x, y) = self.tap_later()?;
+            if self.dialog_menu(form, (x, y))? {
+                continue;
+            }
             // A tap after the command stroke: "Command:" taken away, and
             // the tap taken as any is [measured: case:findcommand2#tapped,
             // #cancel].
@@ -3349,8 +3311,14 @@ impl Engine {
             self.track_pen();
             // The Calculator's button as well [measured: case:hotsyncabout,
             // HotSync's About ended so].
-            if super::system::on_applications(x, y) || super::system::on_calculator(x, y) {
+            let leaves = self.button_leaves(x, y);
+            if leaves.is_some() {
                 self.take_pen_up();
+            }
+            if leaves == Some(false) {
+                continue;
+            }
+            if leaves == Some(true) {
                 self.enqueue_app_stop()?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);
             }
@@ -3373,6 +3341,133 @@ impl Engine {
         };
         self.set_last_point((point.0 as i16, point.1 as i16));
         Ok(Waited::Button(chosen))
+    }
+
+    /// Graffiti written, into the field with the focus, as
+    /// `SysHandleEvent` takes it [measured: case:memocatwrite#named,
+    /// Ni written, its N a capital].
+    fn dialog_written(&mut self, form: u32) -> Result<Option<Waited>, Stop> {
+        let field = self.focused_field(form)?;
+        while let Some([key, _, modifiers]) = self.dequeue_key() {
+            // "abc" or "123": the keyboard, over the dialog
+            // [measured: case:dialogkeyboard#keyboard, #numbers].
+            if let Some(numbers) = keyboard_opens(key)
+                && modifiers == 0x0008
+                && field.is_some()
+            {
+                self.keyboard(numbers)?;
+                continue;
+            }
+            // "abc" or "123" with no field, dropped, no keyboard
+            // opened, then or after [measured:
+            // case:memodetailswrite#abc, #123, #closed].
+            if keyboard_opens(key).is_some() && modifiers == 0x0008 {
+                continue;
+            }
+            // The command stroke with no field, dropped, nothing
+            // shown, and the letter after it dropped as any is
+            // [measured: case:memodetailswrite#command, #commandi].
+            if key == 0x0106 && modifiers == 0 && field.is_none() {
+                continue;
+            }
+            // The command stroke with a field: "Command:" shown,
+            // and the letter or backspace after it, no shortcut of the
+            // dialog's menu, taking it away, dropped [measured:
+            // case:findcommand#command, #commandn,
+            // case:findcommand2#back]. A shortcut's, not measured.
+            if key == 0x0106 && modifiers == 0 {
+                self.show_command()?;
+                continue;
+            }
+            // A hard button's key, queued: as the button is taken;
+            // and the silkscreen's Find.
+            if modifiers & 0x0008 != 0 && [PAGE_UP_KEY, PAGE_DOWN_KEY, FIND_KEY, super::events::HARD_KEYS].contains(&key) {
+                if let Some(waited) = self.dialog_button(form, key)? {
+                    return Ok(Some(waited));
+                }
+                continue;
+            }
+            if modifiers != 0 {
+                return fault(format!("a command, {key:#x}, written in a dialog: not measured"));
+            }
+            self.menu_left_by_key()?;
+            if self.status_shown() {
+                if !(0x20..0x100).contains(&key) && key != 0x08 {
+                    return fault("a key but a letter or backspace in a dialog after the command stroke: not measured");
+                }
+                if self.is_shortcut(key)? {
+                    return fault("a shortcut of a dialog's menu, written: not measured");
+                }
+                self.take_status()?;
+                continue;
+            }
+            // With no field, a character dropped, nor given to the
+            // form after [measured: case:memodetailswrite, i and 1
+            // in Memo Pad's Details].
+            if let Some(field) = field {
+                self.field_key(field, key)?;
+            }
+        }
+        Ok(None)
+    }
+
+    /// A tap in a dialog that its menu takes: the silkscreen's Menu opens
+    /// it, where the form has one, and with it open the tap is the menu's,
+    /// an item chosen done to the field with the focus, Keyboard too
+    /// [measured: case:findmenu].
+    fn dialog_menu(&mut self, form: u32, point: (i16, i16)) -> Result<bool, Stop> {
+        let queued = self.events.queue.len();
+        if !self.menu_tapped(point)? {
+            return Ok(false);
+        }
+        self.track_pen();
+        let chosen = (queued..self.events.queue.len())
+            .find(|&index| self.events.queue[index][..2] == MENU_EVENT.to_be_bytes());
+        let Some(event) = chosen.and_then(|index| self.events.queue.remove(index)) else {
+            return Ok(true);
+        };
+        let item = u16::from_be_bytes([event[8], event[9]]);
+        if let Some(field) = self.focused_field(form)?
+            && !self.field_edit_command(field, item)?
+        {
+            if item != EDIT_KEYBOARD {
+                return fault(format!("a dialog's menu's item {item}: not measured"));
+            }
+            self.keyboard(false)?;
+        }
+        Ok(true)
+    }
+
+    /// What comes next for a dialog that has no field: the pictures due
+    /// taken, and a tap, or the keys a hard button or Graffiti makes.
+    fn dialog_next(&mut self) -> Result<Next, Stop> {
+        self.pictures_later()?;
+        if let Some(key) = self.button_next() {
+            return Ok(Next::Keys(vec![[key, 0, 0x0008]]));
+        }
+        if self.writing_later(true)? {
+            let mut keys = Vec::new();
+            while let Some(key) = self.dequeue_key() {
+                keys.push(key);
+            }
+            return Ok(Next::Keys(keys));
+        }
+        self.tap_later().map(|(x, y)| Next::Tap(x, y))
+    }
+
+    /// Whether keys hold the first hard button's, whose program is asked
+    /// for: the dialog then ends, `appStopEvent` queued, and the key as
+    /// the button is let go left to the program [measured:
+    /// case:pickerkeys].
+    fn picker_left(&mut self, keys: &[[u16; 3]]) -> Result<bool, Stop> {
+        const HARD: u16 = super::events::HARD_KEYS;
+        let pressed = keys.iter().any(|&[key, _, modifiers]| key == HARD && modifiers & 0x0008 != 0);
+        // The running program's own button, dropped as any key is.
+        if !pressed || !self.hard_button(0)? {
+            return Ok(false);
+        }
+        self.enqueue_key([HARD, 0, 0x0008]);
+        Ok(true)
     }
 
     /// Keys the host types, into the field with the focus, when they come
@@ -3719,6 +3814,11 @@ impl Engine {
         let Some(at) = self.graffiti_state_at()? else {
             return Ok(());
         };
+        // With the menu open, not seen, as `show_graffiti_state`'s
+        // [measured: case:findmenu#typed, the arrow left].
+        if self.menu_showing()? {
+            return Ok(());
+        }
         let was = self.draw;
         self.draw = self.forms.active;
         let drawn = if on {

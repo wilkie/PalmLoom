@@ -1274,6 +1274,21 @@ so the punctuation shift's dot, tapped on with a menu open, is never seen
 (`todomenudot`). And a dialog follows the pen only on its controls: held
 anywhere else, the insertion point goes on turning (`findoutside`).
 
+And these. The Calculator's button is the Calculator's own while it runs, as a
+hard button is its program's: nothing is stopped, in a dialog or out of one
+(`calctwice`). Find's dialog has a menu, which the silkscreen's Menu opens
+over it: its items are done to the field, Keyboard too, a letter written
+closes it first, and Applications tapped under that keyboard ends both
+(`findmenu`). The menu's bar saves and erases one row more than its frame,
+seen over the Calculator's display (`calcmenurow`), and a pull-down's
+separator has its dots on the display's even columns. Set Time drops the page
+keys and letters written, Set Date turns a month for each of the button's two
+keys, and a hard button's program asked for ends either (`pickerkeys`, on the
+release ROM alone: the debug ROM stops at the probe having no form). Set
+Time of an event with a time begins with its start's button on. The upper
+shift's arrow, as the dot, is not erased where a letter uses the shift with a
+menu open: it stays behind.
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

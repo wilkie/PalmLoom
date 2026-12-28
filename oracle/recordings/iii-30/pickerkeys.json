@@ -1,0 +1,274 @@
+{
+  "case": "pickerkeys",
+  "caseHash": "sha256:6d4bf5c70dc340c19b1432f8b67381f5a342cb1f678ed01809bf565dec000009",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "time drawn",
+          "function": "picture",
+          "result": "1500"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 2000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "time i",
+          "function": "picture",
+          "result": "4000"
+        },
+        {
+          "args": "press up after 4500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "time up",
+          "function": "picture",
+          "result": "5500"
+        },
+        {
+          "args": "press down after 6000",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "time down",
+          "function": "picture",
+          "result": "7000"
+        },
+        {
+          "args": "tap 50 190 after 7500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "time tapped",
+          "function": "picture",
+          "result": "8500"
+        },
+        {
+          "args": "tap 50 190 after 9000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "time tapped again",
+          "function": "picture",
+          "result": "10000"
+        },
+        {
+          "args": "press 1 after 10500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "time drawn",
+          "function": "drawn",
+          "result": "40D94EFF 6565 0 0 159 159"
+        },
+        {
+          "args": "time i",
+          "function": "drawn",
+          "result": "40D94EFF 6565 0 0 159 159"
+        },
+        {
+          "args": "time up",
+          "function": "drawn",
+          "result": "40D94EFF 6565 0 0 159 159"
+        },
+        {
+          "args": "time down",
+          "function": "drawn",
+          "result": "40D94EFF 6565 0 0 159 159"
+        },
+        {
+          "args": "time tapped",
+          "function": "drawn",
+          "result": "40D94EFF 6565 0 0 159 159"
+        },
+        {
+          "args": "time tapped again",
+          "function": "drawn",
+          "result": "40D94EFF 6565 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "SelectTimeV33",
+          "result": "0"
+        },
+        {
+          "args": "time ended",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "",
+          "function": "start",
+          "result": "1100"
+        },
+        {
+          "args": "time",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "time",
+          "function": "event",
+          "result": "22"
+        },
+        {
+          "args": "time",
+          "function": "key",
+          "result": "516"
+        },
+        {
+          "args": "day drawn",
+          "function": "picture",
+          "result": "1500"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 2000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "day i",
+          "function": "picture",
+          "result": "4000"
+        },
+        {
+          "args": "press up after 4500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "day up",
+          "function": "picture",
+          "result": "5500"
+        },
+        {
+          "args": "press down after 6000",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "day down",
+          "function": "picture",
+          "result": "7000"
+        },
+        {
+          "args": "tap 50 190 after 7500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "day tapped",
+          "function": "picture",
+          "result": "8500"
+        },
+        {
+          "args": "tap 50 190 after 9000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "day tapped again",
+          "function": "picture",
+          "result": "10000"
+        },
+        {
+          "args": "press 1 after 10500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "day drawn",
+          "function": "drawn",
+          "result": "2F02B77B 5663 0 0 159 159"
+        },
+        {
+          "args": "day i",
+          "function": "drawn",
+          "result": "2F02B77B 5663 0 0 159 159"
+        },
+        {
+          "args": "day up",
+          "function": "drawn",
+          "result": "F4B9F785 5444 0 0 159 159"
+        },
+        {
+          "args": "day down",
+          "function": "drawn",
+          "result": "2F02B77B 5663 0 0 159 159"
+        },
+        {
+          "args": "day tapped",
+          "function": "drawn",
+          "result": "2F02B77B 5663 0 0 159 159"
+        },
+        {
+          "args": "day tapped again",
+          "function": "drawn",
+          "result": "2F02B77B 5663 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "SelectDay",
+          "result": "0"
+        },
+        {
+          "args": "day ended",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "",
+          "function": "day",
+          "result": "115"
+        },
+        {
+          "args": "day",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "day",
+          "function": "event",
+          "result": "22"
+        },
+        {
+          "args": "day",
+          "function": "key",
+          "result": "516"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

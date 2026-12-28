@@ -1,0 +1,3 @@
+about = "The Calculator's button tapped while the Calculator runs, and over a dialog of its"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

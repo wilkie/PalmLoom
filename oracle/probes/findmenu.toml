@@ -1,0 +1,3 @@
+about = "Find's dialog's menu: opened, left, and its Select All, Cut, Paste and Keyboard"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
