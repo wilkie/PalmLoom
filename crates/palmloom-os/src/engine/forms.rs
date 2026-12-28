@@ -847,9 +847,6 @@ impl Engine {
     /// case:dateprefs#again, and its trace's `MenuDispose`].
     pub(super) fn frm_set_active_form(&mut self) -> Answer {
         let form = self.form_arg()?;
-        if form != self.forms.active {
-            self.dispose_menu()?;
-        }
         self.make_form_active(form, true)?;
         Ok(())
     }
@@ -864,7 +861,10 @@ impl Engine {
     /// makes it.
     fn make_form_active(&mut self, form: u32, later: bool) -> Answer {
         let another = form != self.forms.active;
+        // The menu of the form before let go of [read out: +$3DCE6;
+        // measured: case:dialogmenu#own, Find's Edit gone with it].
         if another {
+            self.dispose_menu()?;
             self.form_menu_due();
             self.let_active_focus_go()?;
         }
@@ -3546,6 +3546,7 @@ impl Engine {
             // The stroke to the field before, dropped [measured:
             // case:dialogfields].
             if key == PREV_FIELD_KEY && !self.command_waits()? {
+                self.menu_left_by_key()?;
                 continue;
             }
             // The command stroke with a field: "Command:" shown,
@@ -3554,8 +3555,14 @@ impl Engine {
             // case:findcommand#command, #commandn,
             // case:findcommand2#back]. A shortcut's, its item done to the
             // field [measured: case:findshortcut].
+            // With the menu open, it closes that, as any key [read out:
+            // +$43888; measured: case:dialogmenu#command].
             if key == 0x0106 && modifiers == 0 {
-                self.show_command()?;
+                if self.menu_showing()? {
+                    self.menu_left_by_key()?;
+                } else {
+                    self.show_command()?;
+                }
                 continue;
             }
             // A hard button's key, queued: as the button is taken;

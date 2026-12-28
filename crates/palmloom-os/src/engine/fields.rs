@@ -1853,16 +1853,13 @@ impl Engine {
                     self.fields.undo = Some((field, Undo::Backspace(at - 1, text)));
                     self.take_out(field, usize::from(at - 1), usize::from(at))?;
                 }
-                // Emptied, in a field that shifts by itself, with no key
-                // waiting, it begins a sentence: Graffiti's shift up
-                // [measured: case:memocatmerge#cleared, a category's name
-                // backspaced away; #typed, keys still to come, none; its
-                // trace: `EvtKeyQueueEmpty`, `GrfSetState`].
-                if self.field_attr(field)? & AUTO_SHIFT != 0
-                    && self.field_text(field)?.is_empty()
-                    && self.key_queue_empty()
-                {
-                    self.set_upper_shift(true)?;
+                // With no key waiting, it shifts as a space does, the field
+                // emptied or back to a sentence's start [read out: +$37F6A;
+                // measured: case:memocatmerge#cleared, a category's name
+                // backspaced away; #typed, keys still to come, none;
+                // case:backspaceshift].
+                if self.key_queue_empty() {
+                    self.shift_after_typed(field)?;
                 }
             }
             // Up or down a line, of text of one: nothing, but handled

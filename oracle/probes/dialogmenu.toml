@@ -1,0 +1,3 @@
+about = "A dialog's menu closed by the command stroke, and gone with the dialog"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

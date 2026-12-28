@@ -1029,6 +1029,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `menukey` | A letter written with Memo Pad's menu open: the menu closed, the bits behind it back, and the key Memo Pad's, a new memo made |
 | `menukeys` | The linefeed and 0x1D written with Memo Pad's menu open: each closes the menu, the list as it was |
 | `menudrag` | The menu follows the pen till it is lifted: from title to title along the bar, down from a title into its pull-down, up from there to the bar, and lifted off both, the pull-down closed and the bar left; a separator does nothing, and an item is the one lifted on. Menu with the menu open closes it |
+| `dialogmenu` | Find's menu open over the Calculator: the command stroke closes it and does no more, and the dialog gone, Menu opens the Calculator's own |
+| `backspaceshift` | With no key waiting, a backspace shifts as a space or a linefeed does: the memo emptied, or back to where a sentence begins. A backspace written under the shift only takes the shift away |
 | `keyboardwrite` | Graffiti written while the keyboard is open does nothing; Applications closes it and asks the program to stop |
 | `memocatwrite` | A category's name written with Graffiti in Edit Categories' name dialog, its first letter a capital |
 | `keyboardhelp` | The keyboard's title's "i": its Tips, and Done there back to the keyboard as it was |
