@@ -1,0 +1,3 @@
+about = "The Date Book's event moved to another row as it gains a line"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

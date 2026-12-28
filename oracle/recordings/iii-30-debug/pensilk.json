@@ -1,0 +1,634 @@
+{
+  "case": "pensilk",
+  "caseHash": "sha256:cda68383d0c50217953a96855bd8408c9de0acf99e7b5dcfe37b0e13c46ccbe2",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 80 160 after 1000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 161 after 1240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 162 after 1480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 163 after 1720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 164 after 1960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 165 after 2200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 166 after 2440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 167 after 2680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 168 after 2920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 169 after 3160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 170 after 3400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 171 after 3640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 172 after 3880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 173 after 4120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 174 after 4360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 175 after 4600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 176 after 4840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 177 after 5080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 178 after 5320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 179 after 5560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 180 after 5800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 181 after 6040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 182 after 6280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 183 after 6520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 184 after 6760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 185 after 7000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 186 after 7240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 187 after 7480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 188 after 7720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 189 after 7960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 190 after 8200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 191 after 8440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 192 after 8680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 193 after 8920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 194 after 9160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 195 after 9400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 196 after 9640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 197 after 9880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 198 after 10120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 199 after 10360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 200 after 10600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 201 after 10840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 202 after 11080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 203 after 11320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 204 after 11560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 205 after 11800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 206 after 12040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 207 after 12280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 208 after 12520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 209 after 12760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 210 after 13000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 211 after 13240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 212 after 13480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 213 after 13720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 214 after 13960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 215 after 14200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 216 after 14440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 217 after 14680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 218 after 14920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 219 after 15160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "160",
+          "function": "down",
+          "result": "80 159"
+        },
+        {
+          "args": "161",
+          "function": "down",
+          "result": "80 160"
+        },
+        {
+          "args": "162",
+          "function": "down",
+          "result": "80 160"
+        },
+        {
+          "args": "163",
+          "function": "down",
+          "result": "80 162"
+        },
+        {
+          "args": "164",
+          "function": "down",
+          "result": "80 163"
+        },
+        {
+          "args": "165",
+          "function": "down",
+          "result": "80 165"
+        },
+        {
+          "args": "166",
+          "function": "down",
+          "result": "80 165"
+        },
+        {
+          "args": "167",
+          "function": "down",
+          "result": "80 166"
+        },
+        {
+          "args": "168",
+          "function": "down",
+          "result": "80 167"
+        },
+        {
+          "args": "169",
+          "function": "down",
+          "result": "80 167"
+        },
+        {
+          "args": "170",
+          "function": "down",
+          "result": "80 169"
+        },
+        {
+          "args": "171",
+          "function": "down",
+          "result": "80 170"
+        },
+        {
+          "args": "172",
+          "function": "down",
+          "result": "80 171"
+        },
+        {
+          "args": "173",
+          "function": "down",
+          "result": "80 171"
+        },
+        {
+          "args": "174",
+          "function": "down",
+          "result": "80 173"
+        },
+        {
+          "args": "175",
+          "function": "down",
+          "result": "80 174"
+        },
+        {
+          "args": "176",
+          "function": "down",
+          "result": "80 176"
+        },
+        {
+          "args": "177",
+          "function": "down",
+          "result": "80 176"
+        },
+        {
+          "args": "178",
+          "function": "down",
+          "result": "80 177"
+        },
+        {
+          "args": "179",
+          "function": "down",
+          "result": "80 178"
+        },
+        {
+          "args": "180",
+          "function": "down",
+          "result": "80 178"
+        },
+        {
+          "args": "181",
+          "function": "down",
+          "result": "80 180"
+        },
+        {
+          "args": "182",
+          "function": "down",
+          "result": "80 181"
+        },
+        {
+          "args": "183",
+          "function": "down",
+          "result": "80 182"
+        },
+        {
+          "args": "184",
+          "function": "down",
+          "result": "80 182"
+        },
+        {
+          "args": "185",
+          "function": "down",
+          "result": "80 184"
+        },
+        {
+          "args": "186",
+          "function": "down",
+          "result": "80 185"
+        },
+        {
+          "args": "187",
+          "function": "down",
+          "result": "80 186"
+        },
+        {
+          "args": "188",
+          "function": "down",
+          "result": "80 186"
+        },
+        {
+          "args": "189",
+          "function": "down",
+          "result": "80 188"
+        },
+        {
+          "args": "190",
+          "function": "down",
+          "result": "80 189"
+        },
+        {
+          "args": "191",
+          "function": "down",
+          "result": "80 189"
+        },
+        {
+          "args": "192",
+          "function": "down",
+          "result": "80 191"
+        },
+        {
+          "args": "193",
+          "function": "down",
+          "result": "80 192"
+        },
+        {
+          "args": "194",
+          "function": "down",
+          "result": "80 193"
+        },
+        {
+          "args": "195",
+          "function": "down",
+          "result": "80 193"
+        },
+        {
+          "args": "196",
+          "function": "down",
+          "result": "80 195"
+        },
+        {
+          "args": "197",
+          "function": "down",
+          "result": "80 196"
+        },
+        {
+          "args": "198",
+          "function": "down",
+          "result": "80 197"
+        },
+        {
+          "args": "199",
+          "function": "down",
+          "result": "80 197"
+        },
+        {
+          "args": "200",
+          "function": "down",
+          "result": "80 199"
+        },
+        {
+          "args": "201",
+          "function": "down",
+          "result": "80 200"
+        },
+        {
+          "args": "202",
+          "function": "down",
+          "result": "80 200"
+        },
+        {
+          "args": "203",
+          "function": "down",
+          "result": "80 202"
+        },
+        {
+          "args": "204",
+          "function": "down",
+          "result": "80 203"
+        },
+        {
+          "args": "205",
+          "function": "down",
+          "result": "80 204"
+        },
+        {
+          "args": "206",
+          "function": "down",
+          "result": "80 204"
+        },
+        {
+          "args": "207",
+          "function": "down",
+          "result": "80 206"
+        },
+        {
+          "args": "208",
+          "function": "down",
+          "result": "80 207"
+        },
+        {
+          "args": "209",
+          "function": "down",
+          "result": "80 208"
+        },
+        {
+          "args": "210",
+          "function": "down",
+          "result": "80 208"
+        },
+        {
+          "args": "211",
+          "function": "down",
+          "result": "80 210"
+        },
+        {
+          "args": "212",
+          "function": "down",
+          "result": "80 211"
+        },
+        {
+          "args": "213",
+          "function": "down",
+          "result": "80 211"
+        },
+        {
+          "args": "214",
+          "function": "down",
+          "result": "80 213"
+        },
+        {
+          "args": "215",
+          "function": "down",
+          "result": "80 214"
+        },
+        {
+          "args": "216",
+          "function": "down",
+          "result": "80 215"
+        },
+        {
+          "args": "217",
+          "function": "down",
+          "result": "80 215"
+        },
+        {
+          "args": "218",
+          "function": "down",
+          "result": "80 215"
+        },
+        {
+          "args": "219",
+          "function": "down",
+          "result": "80 215"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

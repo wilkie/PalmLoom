@@ -83,6 +83,8 @@ const NARROW_TEXT_ITEM: u8 = 9;
 
 /// The table's own field, after its pointers.
 const TABLE_FIELD: u32 = 34;
+/// A `FieldType`'s size.
+const FIELD_SIZE: u32 = 40;
 /// A note's glyph, the symbol font's 11 [measured: case:todo#first].
 const NOTE_FONT: u8 = 3;
 const NOTE_GLYPH: u8 = 11;
@@ -123,6 +125,8 @@ pub(super) enum Step {
     Erase([i32; 4]),
     /// The current font.
     Font(u8),
+    /// The row edited drawn again, its field put where it now is.
+    Refit(u32),
     /// A text item's routine has loaded it to be edited.
     Grabbed {
         table: u32,
@@ -459,6 +463,7 @@ impl Engine {
                         }
                     }
                 }
+                Step::Refit(table) => self.refit_edited(table)?,
                 Step::Grabbed {
                     table,
                     row,
@@ -590,9 +595,19 @@ impl Engine {
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let slots = sp - 8;
         self.write(slots, &[0; 8])?;
-        self.ready_table_field(table + TABLE_FIELD)?;
+        // To draw, a field of its own on the stack, the table's left as it
+        // is with the item edited [measured: case:datelinefeed, its trace].
         let mut at = slots;
-        for word in [table + TABLE_FIELD, slots + 6, slots + 4, slots] {
+        let field = if editable {
+            table + TABLE_FIELD
+        } else {
+            at -= FIELD_SIZE;
+            self.write(at, &[0; FIELD_SIZE as usize])?;
+            self.forget_field(at);
+            at
+        };
+        self.ready_table_field(field)?;
+        for word in [field, slots + 6, slots + 4, slots] {
             at -= 4;
             self.write32(at, word)?;
         }
@@ -616,7 +631,7 @@ impl Engine {
     }
 
     /// A text item drawn with what its routine loaded: the text in the
-    /// table's field, in the item's font, as wide as the item less the
+    /// field the routine was given, in the item's font, as wide as the item less the
     /// note's place where it has one; and the note's glyph at its right
     /// [measured: case:todo#first].
     fn draw_loaded(
@@ -654,12 +669,14 @@ impl Engine {
         // (the Address Book's edit view, its rows traced).
         self.cpu.cycles += 46_000;
         self.draw_table_text(
-            table + TABLE_FIELD,
+            slots - FIELD_SIZE,
             [x, y, text_wide, tall],
             font,
             text,
             length,
         )?;
+        // The stack left clear of it.
+        self.write(slots - FIELD_SIZE, &[0; FIELD_SIZE as usize])?;
         if note {
             let (glyph, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
             self.draw_text(NOTE_FONT, &[NOTE_GLYPH], (x + wide - glyph, y), Ink::Paint)?;
@@ -785,7 +802,39 @@ impl Engine {
         if self.read16(table + ATTR)? & VISIBLE == 0 {
             return Ok(());
         }
-        self.draw_table_steps(table, true)
+        // The row edited among them, the insertion point off meanwhile,
+        // and its field put where the row now is [read out: +$4DEEC,
+        // +$4DF96; measured: case:datelinefeed, the Date Book's event
+        // moved up to another row].
+        let row = self.read16(table + CURRENT_ROW)?;
+        let edited = self.read16(table + ATTR)? & EDITING != 0
+            && self.item_bounds(table, row, 0)?.is_some()
+            && self.row_flag(table, row, ROW_INVALID)?;
+        if !edited {
+            return self.draw_table_steps(table, true);
+        }
+        self.insertion_enable(false)?;
+        let was = self.draw;
+        let mut steps = VecDeque::from([Step::Draw(self.forms.active)]);
+        steps.extend(self.table_steps(table, true, true)?);
+        steps.push_back(Step::Refit(table));
+        steps.push_back(Step::Draw(was));
+        self.run_steps(steps)
+    }
+
+    /// The indicators of the row edited inverted, the table's field given
+    /// the item's bounds, and the insertion point on [read out: +$4DF96].
+    fn refit_edited(&mut self, table: u32) -> Answer {
+        let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
+        self.invert_edit_indicators(table, row, column)?;
+        let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? else {
+            return fault("TblRedrawTable of the row edited, its column not shown: not measured");
+        };
+        let wide = self.text_wide(self.item_at(table, row, column)?, wide)?;
+        let field = table + TABLE_FIELD;
+        self.write_rectangle(field + 2, [x, y, wide, tall])?;
+        self.set_insertion(field, self.insertion(field))?;
+        self.insertion_enable(true)
     }
 
     /// `void TblEraseTable(TableType *tableP)`: its bounds erased, it not

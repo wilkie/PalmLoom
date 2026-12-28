@@ -1,0 +1,1634 @@
+{
+  "case": "penrows",
+  "caseHash": "sha256:721cb7a70f0a688eec120b892695d1d91f8dbd6b8ef292561f02041ed419d2c1",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 0 0 after 1000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 1 1 after 1240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 2 2 after 1480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 3 3 after 1720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 4 4 after 1960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 5 5 after 2200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 6 6 after 2440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 7 7 after 2680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 8 8 after 2920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 9 9 after 3160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 10 10 after 3400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 11 11 after 3640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 12 12 after 3880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 13 13 after 4120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 14 14 after 4360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 15 15 after 4600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 16 16 after 4840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 17 17 after 5080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 18 18 after 5320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 19 19 after 5560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 20 20 after 5800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 21 21 after 6040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 22 22 after 6280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 23 23 after 6520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 24 24 after 6760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 25 25 after 7000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 26 26 after 7240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 27 27 after 7480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 28 28 after 7720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 29 29 after 7960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 30 30 after 8200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 31 31 after 8440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 32 32 after 8680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 33 33 after 8920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 34 34 after 9160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 35 35 after 9400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 36 36 after 9640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 37 37 after 9880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 38 38 after 10120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 39 39 after 10360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 40 40 after 10600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 41 41 after 10840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 42 42 after 11080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 43 43 after 11320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 44 44 after 11560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 45 45 after 11800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 46 46 after 12040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 47 47 after 12280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 48 48 after 12520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 49 49 after 12760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 50 50 after 13000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 51 51 after 13240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 52 52 after 13480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 53 53 after 13720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 54 54 after 13960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 55 55 after 14200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 56 56 after 14440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 57 57 after 14680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 58 58 after 14920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 59 59 after 15160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 60 60 after 15400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 61 61 after 15640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 62 62 after 15880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 63 63 after 16120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 64 64 after 16360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 65 65 after 16600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 66 66 after 16840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 67 67 after 17080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 68 68 after 17320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 69 69 after 17560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 70 70 after 17800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 71 71 after 18040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 72 72 after 18280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 73 73 after 18520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 74 74 after 18760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 75 75 after 19000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 76 76 after 19240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 77 77 after 19480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 78 78 after 19720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 79 79 after 19960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 80 80 after 20200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 81 81 after 20440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 82 82 after 20680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 83 83 after 20920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 84 84 after 21160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 85 85 after 21400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 86 86 after 21640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 87 87 after 21880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 88 88 after 22120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 89 89 after 22360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 90 90 after 22600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 91 91 after 22840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 92 92 after 23080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 93 93 after 23320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 94 94 after 23560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 95 95 after 23800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 96 96 after 24040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 97 97 after 24280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 98 98 after 24520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 99 99 after 24760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 100 100 after 25000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 101 101 after 25240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 102 102 after 25480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 103 103 after 25720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 104 104 after 25960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 105 105 after 26200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 106 106 after 26440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 107 107 after 26680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 108 108 after 26920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 109 109 after 27160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 110 110 after 27400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 111 111 after 27640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 112 112 after 27880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 113 113 after 28120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 114 114 after 28360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 115 115 after 28600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 116 116 after 28840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 117 117 after 29080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 118 118 after 29320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 119 119 after 29560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 120 120 after 29800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 121 121 after 30040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 122 122 after 30280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 123 123 after 30520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 124 124 after 30760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 125 125 after 31000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 126 126 after 31240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 127 127 after 31480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 128 128 after 31720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 129 129 after 31960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 130 130 after 32200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 131 131 after 32440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 132 132 after 32680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 133 133 after 32920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 134 134 after 33160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 135 135 after 33400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 136 136 after 33640",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 137 137 after 33880",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 138 138 after 34120",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 139 139 after 34360",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 140 140 after 34600",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 141 141 after 34840",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 142 142 after 35080",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 143 143 after 35320",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 144 144 after 35560",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 145 145 after 35800",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 146 146 after 36040",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 147 147 after 36280",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 148 148 after 36520",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 149 149 after 36760",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 150 150 after 37000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 151 151 after 37240",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 152 152 after 37480",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 153 153 after 37720",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 154 154 after 37960",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 155 155 after 38200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 156 156 after 38440",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 157 157 after 38680",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 158 158 after 38920",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 159 159 after 39160",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "0",
+          "function": "down",
+          "result": "0 0"
+        },
+        {
+          "args": "1",
+          "function": "down",
+          "result": "1 0"
+        },
+        {
+          "args": "2",
+          "function": "down",
+          "result": "2 1"
+        },
+        {
+          "args": "3",
+          "function": "down",
+          "result": "3 3"
+        },
+        {
+          "args": "4",
+          "function": "down",
+          "result": "4 3"
+        },
+        {
+          "args": "5",
+          "function": "down",
+          "result": "5 4"
+        },
+        {
+          "args": "6",
+          "function": "down",
+          "result": "6 5"
+        },
+        {
+          "args": "7",
+          "function": "down",
+          "result": "7 7"
+        },
+        {
+          "args": "8",
+          "function": "down",
+          "result": "8 7"
+        },
+        {
+          "args": "9",
+          "function": "down",
+          "result": "9 8"
+        },
+        {
+          "args": "10",
+          "function": "down",
+          "result": "10 10"
+        },
+        {
+          "args": "11",
+          "function": "down",
+          "result": "11 11"
+        },
+        {
+          "args": "12",
+          "function": "down",
+          "result": "12 11"
+        },
+        {
+          "args": "13",
+          "function": "down",
+          "result": "13 12"
+        },
+        {
+          "args": "14",
+          "function": "down",
+          "result": "14 14"
+        },
+        {
+          "args": "15",
+          "function": "down",
+          "result": "15 14"
+        },
+        {
+          "args": "16",
+          "function": "down",
+          "result": "16 15"
+        },
+        {
+          "args": "17",
+          "function": "down",
+          "result": "17 16"
+        },
+        {
+          "args": "18",
+          "function": "down",
+          "result": "18 18"
+        },
+        {
+          "args": "19",
+          "function": "down",
+          "result": "19 18"
+        },
+        {
+          "args": "20",
+          "function": "down",
+          "result": "20 19"
+        },
+        {
+          "args": "21",
+          "function": "down",
+          "result": "21 21"
+        },
+        {
+          "args": "22",
+          "function": "down",
+          "result": "22 22"
+        },
+        {
+          "args": "23",
+          "function": "down",
+          "result": "23 22"
+        },
+        {
+          "args": "24",
+          "function": "down",
+          "result": "24 23"
+        },
+        {
+          "args": "25",
+          "function": "down",
+          "result": "25 25"
+        },
+        {
+          "args": "26",
+          "function": "down",
+          "result": "26 25"
+        },
+        {
+          "args": "27",
+          "function": "down",
+          "result": "27 26"
+        },
+        {
+          "args": "28",
+          "function": "down",
+          "result": "28 27"
+        },
+        {
+          "args": "29",
+          "function": "down",
+          "result": "29 29"
+        },
+        {
+          "args": "30",
+          "function": "down",
+          "result": "30 29"
+        },
+        {
+          "args": "31",
+          "function": "down",
+          "result": "31 30"
+        },
+        {
+          "args": "32",
+          "function": "down",
+          "result": "32 32"
+        },
+        {
+          "args": "33",
+          "function": "down",
+          "result": "33 33"
+        },
+        {
+          "args": "34",
+          "function": "down",
+          "result": "34 33"
+        },
+        {
+          "args": "35",
+          "function": "down",
+          "result": "35 34"
+        },
+        {
+          "args": "36",
+          "function": "down",
+          "result": "36 36"
+        },
+        {
+          "args": "37",
+          "function": "down",
+          "result": "37 36"
+        },
+        {
+          "args": "38",
+          "function": "down",
+          "result": "38 37"
+        },
+        {
+          "args": "39",
+          "function": "down",
+          "result": "39 38"
+        },
+        {
+          "args": "40",
+          "function": "down",
+          "result": "40 40"
+        },
+        {
+          "args": "41",
+          "function": "down",
+          "result": "41 40"
+        },
+        {
+          "args": "42",
+          "function": "down",
+          "result": "42 41"
+        },
+        {
+          "args": "43",
+          "function": "down",
+          "result": "43 43"
+        },
+        {
+          "args": "44",
+          "function": "down",
+          "result": "44 44"
+        },
+        {
+          "args": "45",
+          "function": "down",
+          "result": "45 44"
+        },
+        {
+          "args": "46",
+          "function": "down",
+          "result": "46 45"
+        },
+        {
+          "args": "47",
+          "function": "down",
+          "result": "47 47"
+        },
+        {
+          "args": "48",
+          "function": "down",
+          "result": "48 47"
+        },
+        {
+          "args": "49",
+          "function": "down",
+          "result": "49 48"
+        },
+        {
+          "args": "50",
+          "function": "down",
+          "result": "50 49"
+        },
+        {
+          "args": "51",
+          "function": "down",
+          "result": "51 51"
+        },
+        {
+          "args": "52",
+          "function": "down",
+          "result": "52 51"
+        },
+        {
+          "args": "53",
+          "function": "down",
+          "result": "53 52"
+        },
+        {
+          "args": "54",
+          "function": "down",
+          "result": "54 53"
+        },
+        {
+          "args": "55",
+          "function": "down",
+          "result": "55 55"
+        },
+        {
+          "args": "56",
+          "function": "down",
+          "result": "56 55"
+        },
+        {
+          "args": "57",
+          "function": "down",
+          "result": "57 56"
+        },
+        {
+          "args": "58",
+          "function": "down",
+          "result": "58 58"
+        },
+        {
+          "args": "59",
+          "function": "down",
+          "result": "59 58"
+        },
+        {
+          "args": "60",
+          "function": "down",
+          "result": "60 59"
+        },
+        {
+          "args": "61",
+          "function": "down",
+          "result": "61 60"
+        },
+        {
+          "args": "62",
+          "function": "down",
+          "result": "62 62"
+        },
+        {
+          "args": "63",
+          "function": "down",
+          "result": "63 62"
+        },
+        {
+          "args": "64",
+          "function": "down",
+          "result": "64 63"
+        },
+        {
+          "args": "65",
+          "function": "down",
+          "result": "65 64"
+        },
+        {
+          "args": "66",
+          "function": "down",
+          "result": "66 66"
+        },
+        {
+          "args": "67",
+          "function": "down",
+          "result": "67 66"
+        },
+        {
+          "args": "68",
+          "function": "down",
+          "result": "68 67"
+        },
+        {
+          "args": "69",
+          "function": "down",
+          "result": "69 69"
+        },
+        {
+          "args": "70",
+          "function": "down",
+          "result": "70 69"
+        },
+        {
+          "args": "71",
+          "function": "down",
+          "result": "71 70"
+        },
+        {
+          "args": "72",
+          "function": "down",
+          "result": "72 71"
+        },
+        {
+          "args": "73",
+          "function": "down",
+          "result": "73 73"
+        },
+        {
+          "args": "74",
+          "function": "down",
+          "result": "74 73"
+        },
+        {
+          "args": "75",
+          "function": "down",
+          "result": "75 74"
+        },
+        {
+          "args": "76",
+          "function": "down",
+          "result": "76 75"
+        },
+        {
+          "args": "77",
+          "function": "down",
+          "result": "77 77"
+        },
+        {
+          "args": "78",
+          "function": "down",
+          "result": "78 77"
+        },
+        {
+          "args": "79",
+          "function": "down",
+          "result": "79 78"
+        },
+        {
+          "args": "80",
+          "function": "down",
+          "result": "80 80"
+        },
+        {
+          "args": "81",
+          "function": "down",
+          "result": "81 80"
+        },
+        {
+          "args": "82",
+          "function": "down",
+          "result": "82 81"
+        },
+        {
+          "args": "83",
+          "function": "down",
+          "result": "83 82"
+        },
+        {
+          "args": "84",
+          "function": "down",
+          "result": "84 84"
+        },
+        {
+          "args": "85",
+          "function": "down",
+          "result": "85 84"
+        },
+        {
+          "args": "86",
+          "function": "down",
+          "result": "86 85"
+        },
+        {
+          "args": "87",
+          "function": "down",
+          "result": "87 86"
+        },
+        {
+          "args": "88",
+          "function": "down",
+          "result": "88 88"
+        },
+        {
+          "args": "89",
+          "function": "down",
+          "result": "89 88"
+        },
+        {
+          "args": "90",
+          "function": "down",
+          "result": "90 89"
+        },
+        {
+          "args": "91",
+          "function": "down",
+          "result": "91 90"
+        },
+        {
+          "args": "92",
+          "function": "down",
+          "result": "92 90"
+        },
+        {
+          "args": "93",
+          "function": "down",
+          "result": "93 92"
+        },
+        {
+          "args": "94",
+          "function": "down",
+          "result": "94 93"
+        },
+        {
+          "args": "95",
+          "function": "down",
+          "result": "95 95"
+        },
+        {
+          "args": "96",
+          "function": "down",
+          "result": "96 95"
+        },
+        {
+          "args": "97",
+          "function": "down",
+          "result": "97 96"
+        },
+        {
+          "args": "98",
+          "function": "down",
+          "result": "98 97"
+        },
+        {
+          "args": "99",
+          "function": "down",
+          "result": "99 99"
+        },
+        {
+          "args": "100",
+          "function": "down",
+          "result": "100 99"
+        },
+        {
+          "args": "101",
+          "function": "down",
+          "result": "101 100"
+        },
+        {
+          "args": "102",
+          "function": "down",
+          "result": "102 101"
+        },
+        {
+          "args": "103",
+          "function": "down",
+          "result": "103 101"
+        },
+        {
+          "args": "104",
+          "function": "down",
+          "result": "104 103"
+        },
+        {
+          "args": "105",
+          "function": "down",
+          "result": "105 104"
+        },
+        {
+          "args": "106",
+          "function": "down",
+          "result": "106 106"
+        },
+        {
+          "args": "107",
+          "function": "down",
+          "result": "107 106"
+        },
+        {
+          "args": "108",
+          "function": "down",
+          "result": "108 107"
+        },
+        {
+          "args": "109",
+          "function": "down",
+          "result": "109 108"
+        },
+        {
+          "args": "110",
+          "function": "down",
+          "result": "110 110"
+        },
+        {
+          "args": "111",
+          "function": "down",
+          "result": "111 110"
+        },
+        {
+          "args": "112",
+          "function": "down",
+          "result": "112 111"
+        },
+        {
+          "args": "113",
+          "function": "down",
+          "result": "113 112"
+        },
+        {
+          "args": "114",
+          "function": "down",
+          "result": "114 112"
+        },
+        {
+          "args": "115",
+          "function": "down",
+          "result": "115 114"
+        },
+        {
+          "args": "116",
+          "function": "down",
+          "result": "116 115"
+        },
+        {
+          "args": "117",
+          "function": "down",
+          "result": "117 117"
+        },
+        {
+          "args": "118",
+          "function": "down",
+          "result": "118 117"
+        },
+        {
+          "args": "119",
+          "function": "down",
+          "result": "119 118"
+        },
+        {
+          "args": "120",
+          "function": "down",
+          "result": "120 119"
+        },
+        {
+          "args": "121",
+          "function": "down",
+          "result": "121 121"
+        },
+        {
+          "args": "122",
+          "function": "down",
+          "result": "122 121"
+        },
+        {
+          "args": "123",
+          "function": "down",
+          "result": "123 122"
+        },
+        {
+          "args": "124",
+          "function": "down",
+          "result": "124 123"
+        },
+        {
+          "args": "125",
+          "function": "down",
+          "result": "125 123"
+        },
+        {
+          "args": "126",
+          "function": "down",
+          "result": "126 125"
+        },
+        {
+          "args": "127",
+          "function": "down",
+          "result": "127 126"
+        },
+        {
+          "args": "128",
+          "function": "down",
+          "result": "128 128"
+        },
+        {
+          "args": "129",
+          "function": "down",
+          "result": "129 128"
+        },
+        {
+          "args": "130",
+          "function": "down",
+          "result": "130 129"
+        },
+        {
+          "args": "131",
+          "function": "down",
+          "result": "131 130"
+        },
+        {
+          "args": "132",
+          "function": "down",
+          "result": "132 132"
+        },
+        {
+          "args": "133",
+          "function": "down",
+          "result": "133 132"
+        },
+        {
+          "args": "134",
+          "function": "down",
+          "result": "134 133"
+        },
+        {
+          "args": "135",
+          "function": "down",
+          "result": "135 134"
+        },
+        {
+          "args": "136",
+          "function": "down",
+          "result": "136 134"
+        },
+        {
+          "args": "137",
+          "function": "down",
+          "result": "137 136"
+        },
+        {
+          "args": "138",
+          "function": "down",
+          "result": "138 137"
+        },
+        {
+          "args": "139",
+          "function": "down",
+          "result": "139 138"
+        },
+        {
+          "args": "140",
+          "function": "down",
+          "result": "140 138"
+        },
+        {
+          "args": "141",
+          "function": "down",
+          "result": "141 140"
+        },
+        {
+          "args": "142",
+          "function": "down",
+          "result": "142 141"
+        },
+        {
+          "args": "143",
+          "function": "down",
+          "result": "143 143"
+        },
+        {
+          "args": "144",
+          "function": "down",
+          "result": "144 143"
+        },
+        {
+          "args": "145",
+          "function": "down",
+          "result": "145 144"
+        },
+        {
+          "args": "146",
+          "function": "down",
+          "result": "146 145"
+        },
+        {
+          "args": "147",
+          "function": "down",
+          "result": "147 145"
+        },
+        {
+          "args": "148",
+          "function": "down",
+          "result": "148 147"
+        },
+        {
+          "args": "149",
+          "function": "down",
+          "result": "149 148"
+        },
+        {
+          "args": "150",
+          "function": "down",
+          "result": "150 149"
+        },
+        {
+          "args": "151",
+          "function": "down",
+          "result": "151 149"
+        },
+        {
+          "args": "152",
+          "function": "down",
+          "result": "152 151"
+        },
+        {
+          "args": "153",
+          "function": "down",
+          "result": "153 152"
+        },
+        {
+          "args": "154",
+          "function": "down",
+          "result": "154 154"
+        },
+        {
+          "args": "155",
+          "function": "down",
+          "result": "155 154"
+        },
+        {
+          "args": "156",
+          "function": "down",
+          "result": "156 155"
+        },
+        {
+          "args": "157",
+          "function": "down",
+          "result": "157 156"
+        },
+        {
+          "args": "158",
+          "function": "down",
+          "result": "158 156"
+        },
+        {
+          "args": "159",
+          "function": "down",
+          "result": "159 158"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

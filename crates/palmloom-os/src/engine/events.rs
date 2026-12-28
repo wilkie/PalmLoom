@@ -1766,10 +1766,11 @@ fn digitized(y: i32) -> i32 {
 /// The lowest row the system finds the pen on.
 const BOTTOM_ROW: i32 = 215;
 
-/// The digitizer's step `steps`, scaled and calibrated to a row.
+/// The digitizer's step `steps`, scaled and calibrated to a row: fitted to
+/// each row of the screen and of the silkscreen [measured: case:penrows,
+/// case:pensilk].
 fn calibrated(steps: i32) -> i32 {
-    let scaled = steps * 1024 / 160;
-    ((scaled + 3) * 21412).div_euclid(100_000)
+    (steps * 137_120 + 49_680).div_euclid(100_000)
 }
 
 /// The digitizer's step a row was found at: each step a row of its own.

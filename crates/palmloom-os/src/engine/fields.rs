@@ -75,9 +75,9 @@ pub(super) struct Fields {
     /// An insertion point `FldSetInsertionPoint` put past the text's end:
     /// as given, and where it is kept, at the end.
     past_end: std::collections::BTreeMap<u32, (u16, u16)>,
-    /// The handles given fields by `FldSetTextHandle`, which they keep
+    /// Each field given a handle by `FldSetTextHandle`, and it, which it keeps
     /// locked [measured: case:texthandle].
-    locked: std::collections::BTreeSet<u32>,
+    locked: std::collections::BTreeSet<(u32, u32)>,
     /// The clipboard's text, what was cut or copied last.
     clipboard: Vec<u8>,
     /// The chunk `ClipboardAddItem` keeps the clipboard's text in, where
@@ -297,7 +297,7 @@ impl Engine {
             self.write32(field + HANDLE, handle)?;
             self.write16(field + BLOCK, size as u16)?;
         } else if block < needed {
-            let locked = self.fields.locked.contains(&handle);
+            let locked = self.fields.locked.contains(&(field, handle));
             if locked {
                 self.unlock_handle(handle)?;
             }
@@ -329,7 +329,7 @@ impl Engine {
         let rest: Vec<u8> = (after..chunk + whole)
             .map(|at| self.byte(at))
             .collect::<Result<_, _>>()?;
-        let locked = self.fields.locked.contains(&handle);
+        let locked = self.fields.locked.contains(&(field, handle));
         if locked {
             self.unlock_handle(handle)?;
         }
@@ -356,7 +356,7 @@ impl Engine {
         self.lay_out(field);
         self.release_field_text(field)?;
         let at = self.lock_handle(handle)? + offset;
-        self.fields.locked.insert(handle);
+        self.fields.locked.insert((field, handle));
         self.fields.offsets.insert(field, offset);
         let mut length = 0;
         while length < size && self.byte(at + u32::from(length))? != 0 {
@@ -419,7 +419,7 @@ impl Engine {
     /// A field's text let go, not freed: its handle unlocked, and none.
     pub(super) fn release_field_text(&mut self, field: u32) -> Answer {
         let was = self.read32(field + HANDLE)?;
-        if was != 0 && self.fields.locked.remove(&was) {
+        if was != 0 && self.fields.locked.remove(&(field, was)) {
             self.unlock_handle(was)?;
         }
         self.fields.offsets.remove(&field);
@@ -523,7 +523,7 @@ impl Engine {
             let (chunk, _) = self.handle_chunk(handle)?;
             return self.write32(field + TEXT, chunk + offset);
         }
-        let locked = self.fields.locked.contains(&handle);
+        let locked = self.fields.locked.contains(&(field, handle));
         if locked {
             self.unlock_handle(handle)?;
         }
@@ -2237,7 +2237,7 @@ impl Engine {
         let (field, handle) = (self.field_arg()?, self.arg32(4)?);
         self.lay_out(field);
         let was = self.read32(field + HANDLE)?;
-        if was != 0 && self.fields.locked.remove(&was) {
+        if was != 0 && self.fields.locked.remove(&(field, was)) {
             self.unlock_handle(was)?;
         }
         self.write32(field + HANDLE, handle)?;
@@ -2250,7 +2250,7 @@ impl Engine {
         } else {
             let (_, size) = self.handle_chunk(handle)?;
             let at = self.lock_handle(handle)?;
-            self.fields.locked.insert(handle);
+            self.fields.locked.insert((field, handle));
             length = self.string(at)?.len() as u16;
             self.write32(field + TEXT, at)?;
             self.write16(field + LENGTH, length)?;
@@ -2536,7 +2536,7 @@ impl Engine {
         self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | DYNAMIC_SIZE)
     }
 
-    /// A table's own field drawn with a text item's text: its bounds the
+    /// A field on the stack drawn with a text item's text: its bounds the
     /// item's, its font the item's, its text the program's, and after, its
     /// text let go [measured: case:todo#first, its trace: `FldSetText`,
     /// `FldDrawField`, `FldSetTextHandle` of none].
@@ -2556,9 +2556,9 @@ impl Engine {
         let clocks = self.field_draw_cost(field)?;
         self.cpu.cycles += clocks as u64;
         self.draw_field(field)?;
-        self.write32(field + TEXT, 0)?;
-        self.write16(field + LENGTH, 0)?;
-        self.fields.kept.remove(&field);
+        self.release_field_text(field)?;
+        self.forget_field(field);
+        self.fields.tables.remove(&field);
         Ok(())
     }
 }

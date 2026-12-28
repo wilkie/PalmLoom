@@ -496,13 +496,15 @@ impl Engine {
     /// and half its width less three and the text's; the lines five below
     /// the row's top, to three before the text and from three after it;
     /// on the page's last line as on any [measured: case:findcont#full].
-    /// One past it is not measured.
+    /// The page full, nothing is drawn: more to find, and full [measured:
+    /// case:findpast].
     pub(super) fn find_draw_header(&mut self) -> Answer {
         let params = self.arg32(0)?;
         let mut title = self.string(self.arg32(4)?)?;
         let line = self.read16(params + LINE_NUMBER)?;
         if line >= MAX_FINDS {
-            return fault("FindDrawHeader past the page's last line: not measured");
+            self.write(params + MORE, &[1])?;
+            return self.answer_number(1);
         }
         // Continuing, " (cont.)" after the title [measured:
         // case:findcont#more].

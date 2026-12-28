@@ -1422,6 +1422,14 @@ point's blink begins as the pen lifts (`fieldleft`). A dialog's button is presse
 only where the pen both goes down and lifts on it (`dialogdrag`); `SelectDay`'s
 day is the one lifted on, and off the days none is chosen (`daydragged`).
 
+`TblRedrawTable` draws its text items with a field of its own on the stack, not
+the table's, and when it draws the row edited it puts the table's field where
+that row now is: the Date Book writes the row into the table as an event's row
+moves (`datelinefeed`). `FindDrawHeader` on a full page draws nothing, and says
+there is more and the page is full (`findpast`). Each row of the screen and of
+the silkscreen was tapped to fit where the digitizer finds the pen (`penrows`,
+`pensilk`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

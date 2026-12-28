@@ -1,0 +1,3 @@
+about = "Where the system finds the pen, tapped on each row of the silkscreen"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
