@@ -1064,6 +1064,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `cursorleft` | The stroke left and back, in either half: the insertion point a character left; and a point down and up, a u |
 | `graffitihelphold` | Graffiti Help's arrows held, and dragged off and back: a page as each repeat's wait ends |
 | `yeardragoff` | The year arrows of the dialog that picks a date, held, and dragged off and back |
+| `tipspages` | The Tips dialog with a text of several pages: its arrows tapped, held and dragged off, the scroll button, a return and a backspace |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

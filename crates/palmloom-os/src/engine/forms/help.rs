@@ -2,12 +2,13 @@
 //! "i" opens.
 
 use super::super::{Answer, Engine, Stop, fault};
-use super::{BUTTON, CONTROL, CONTROL_STYLE, ENABLED, FIELD, REPEATING_BUTTON, USABLE};
+use super::{Acted, BUTTON, CONTROL, CONTROL_STYLE, ENABLED, FIELD, REPEATING_BUTTON, USABLE};
 
 /// The System's Tips form.
 const FORM: u16 = 10400;
 
-/// The scroll button's lower half, the key it gives.
+/// The scroll button's halves, the keys they give.
+const PAGE_UP: u16 = 0x000B;
 const PAGE_DOWN: u16 = 0x000C;
 
 /// Where a title's "i" is taken, in its window: the round place it is
@@ -47,13 +48,10 @@ impl Engine {
     /// `FrmDrawForm`, then `FrmUpdateScrollers`, then its own loop]: the
     /// string, the program's or the System's, in its field, its arrows
     /// where it scrolls; drawn over what is shown, waited on; the scroll
-    /// button's lower half a page down, `FldScrollField` of the lines it
-    /// shows less one or of them all, which come to the same there
-    /// [measured: case:formhelp#scrolled, to the last page]; Done ends it,
-    /// all put back as it was, the form and window active before active
-    /// again; its arrows page as the button does. The scroll button's upper
-    /// half, a tap on nothing, and a page the two ways would scroll apart
-    /// are not measured.
+    /// button's halves page it [measured: case:formhelp#scrolled,
+    /// case:tipspages]; Done ends it, all put back as it was, the form and
+    /// window active before active again; its arrows page as the button
+    /// does.
     pub(in super::super) fn help(&mut self, id: u16) -> Answer {
         let Some(text) = self.any_resource(*b"tSTR", id) else {
             return fault(format!("FrmHelp of string {id}, which is not had"));
@@ -92,41 +90,43 @@ impl Engine {
         loop {
             self.pictures_later()?;
             if let Some(key) = self.button_next() {
-                if key != PAGE_DOWN {
-                    return fault(format!("the Tips given key {key:#x}: not measured"));
+                // As it goes down, and again as it is let go [measured:
+                // case:tipspages#button down, #button up].
+                for _ in 0..2 {
+                    match key {
+                        PAGE_UP | PAGE_DOWN => self.help_page(form, field, (up, down), key == PAGE_DOWN)?,
+                        _ => return fault(format!("the Tips given key {key:#x}: not measured")),
+                    }
                 }
-                self.help_page(form, field, (up, down), true)?;
                 continue;
             }
             // A character written does nothing [measured:
-            // case:timetips#written]; the linefeed's not measured.
+            // case:timetips#written], a linefeed or a backspace neither:
+            // only the page keys page it [read out: +$3F4AA to +$3F4DA;
+            // measured: case:tipspages#return, #backspace].
             if self.writing_later(true)? {
-                if self.keys_queued().iter().any(|&[key, _, _]| key < 0x20) {
-                    return fault("the Tips given a control character: not measured");
-                }
+                self.keys_queued();
                 continue;
             }
             let (x, y) = self.tap_later()?;
             let ([left, top, _, _], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
-            let (ux, uy) = self.track_pen();
-            // An arrow, enabled: a page its way, as the scroll button's;
-            // held, it repeats, which pages no further where a page took
-            // it to the end [measured: case:formhelp#arrow down, #arrow
-            // up, #held down]. Held where it could go on is not measured.
+            // An arrow, enabled: a page its way, and held, one as the wait
+            // for each repeat is over, till a page takes it to the end
+            // [read out: +$3F45E to +$3F4A8; measured: case:formhelp#arrow
+            // down, #arrow up, #held down, case:tipspages].
             if let Some((index, enabled)) = self.help_arrow_at(form, (up, down), point)? {
-                if !enabled {
-                    continue;
-                }
-                let way_down = index == down;
-                self.help_page(form, field, (up, down), way_down)?;
-                let (top, visible, total) = self.field_lines(field)?;
-                let more = if way_down { top + visible < total } else { top > 0 };
-                if more && self.held_ticks() > super::REPEAT_FIRST {
-                    return fault("the Tips' arrow held where it pages on: not measured");
+                if enabled {
+                    let (_, arrow) = self.object(form, index)?;
+                    self.repeat_held(form, arrow, Acted::AfterTheWait, |engine| {
+                        engine.help_page(form, field, (up, down), index == down)
+                    })?;
+                } else {
+                    self.track_pen();
                 }
                 continue;
             }
+            let (ux, uy) = self.track_pen();
             // Its text, a field's: tapped or dragged over, a selection made
             // as in any field [measured: case:tipstaps#text, #dragged, from
             // the pen's point to its line's end]. Its title and the space
@@ -166,29 +166,12 @@ impl Engine {
     }
 
     /// The Tips paged a way: `FldScrollField` of the lines it shows less
-    /// one, or of them all, which must come to the same, and its arrows
-    /// set again and drawn.
+    /// one, and its arrows set again [read out: +$3F306 to +$3F384;
+    /// measured: case:tipspages].
     fn help_page(&mut self, form: u32, field: u32, (up, down): (u16, u16), way_down: bool) -> Answer {
-        let (top, visible, total) = self.field_lines(field)?;
-        let ends = |lines: usize| {
-            if way_down {
-                (top + lines).min(total.saturating_sub(visible))
-            } else {
-                top.saturating_sub(lines)
-            }
-        };
-        if ends(visible - 1) != ends(visible) {
-            return fault("the Tips paged where a page is not told apart: not measured");
-        }
+        let (_, visible, _) = self.field_lines(field)?;
         self.scroll_field(field, (visible - 1) as u16, way_down)?;
-        self.help_scrollers(form, field, (up, down))?;
-        for index in [up, down] {
-            let (_, at) = self.object(form, index)?;
-            if self.control_attr(at)? & USABLE != 0 {
-                self.redraw_control(at, true)?;
-            }
-        }
-        Ok(())
+        self.help_scrollers(form, field, (up, down))
     }
 
     /// The Tips' arrow under a point of its window, shown, and whether it

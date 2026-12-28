@@ -1,0 +1,3 @@
+about = "The Tips dialog given a text of several pages"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

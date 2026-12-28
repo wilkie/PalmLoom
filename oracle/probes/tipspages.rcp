@@ -1,0 +1,10 @@
+// The form and the text the tipspages probe works with.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Tips"
+    LABEL "Under the tips" AUTOID AT (10 120)
+END
+
+STRING ID 1712 "Line 1 of the tip\nLine 2 of the tip\nLine 3 of the tip\nLine 4 of the tip\nLine 5 of the tip\nLine 6 of the tip\nLine 7 of the tip\nLine 8 of the tip\nLine 9 of the tip\nLine 10 of the tip\nLine 11 of the tip\nLine 12 of the tip\nLine 13 of the tip\nLine 14 of the tip\nLine 15 of the tip\nLine 16 of the tip\nLine 17 of the tip\nLine 18 of the tip\nLine 19 of the tip\nLine 20 of the tip\nLine 21 of the tip\nLine 22 of the tip\nLine 23 of the tip\nLine 24 of the tip\nLine 25 of the tip\nLine 26 of the tip\nLine 27 of the tip\nLine 28 of the tip\nLine 29 of the tip\nLine 30 of the tip\nLine 31 of the tip\nLine 32 of the tip\nLine 33 of the tip\nLine 34 of the tip\nLine 35 of the tip\nLine 36 of the tip\nLine 37 of the tip\nLine 38 of the tip\nLine 39 of the tip\nLine 40 of the tip\nLine 41 of the tip\nLine 42 of the tip\nLine 43 of the tip\nLine 44 of the tip\nLine 45 of the tip"
