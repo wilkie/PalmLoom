@@ -1,0 +1,124 @@
+{
+  "case": "clipboardslots",
+  "caseHash": "sha256:f054e7215743e3926387ea1e0d6fcc075852c0c7749b8005a6e03cd37ccd041b",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "text after first",
+          "function": "item",
+          "result": "1 5 5 0 first",
+          "section": "a program's"
+        },
+        {
+          "args": "text after second",
+          "function": "item",
+          "result": "1 10 10 0 second one",
+          "section": "a program's"
+        },
+        {
+          "args": "text after ink and bitmap",
+          "function": "item",
+          "result": "1 10 10 0 second one",
+          "section": "a program's"
+        },
+        {
+          "args": "ink after ink and bitmap",
+          "function": "item",
+          "result": "1 3 3 0 ink",
+          "section": "a program's"
+        },
+        {
+          "args": "bitmap after ink and bitmap",
+          "function": "item",
+          "result": "1 4 4 0 bits",
+          "section": "a program's"
+        },
+        {
+          "args": "ink after ink of no length",
+          "function": "item",
+          "result": "0 0",
+          "section": "a program's"
+        },
+        {
+          "args": "bitmap after bitmap of no pointer",
+          "function": "item",
+          "result": "0 0",
+          "section": "a program's"
+        },
+        {
+          "args": "text after both emptied",
+          "function": "item",
+          "result": "1 10 10 0 second one",
+          "section": "a program's"
+        },
+        {
+          "args": "pasted",
+          "function": "field",
+          "result": "SECond one",
+          "section": "a field's"
+        },
+        {
+          "args": "text after Copy",
+          "function": "item",
+          "result": "1 3 3 0 ond",
+          "section": "a field's"
+        },
+        {
+          "args": "cut",
+          "function": "field",
+          "result": "one",
+          "section": "a field's"
+        },
+        {
+          "args": "text after Cut",
+          "function": "item",
+          "result": "1 7 7 0 SECond ",
+          "section": "a field's"
+        },
+        {
+          "args": "undone",
+          "function": "field",
+          "result": "newone",
+          "section": "a field's"
+        },
+        {
+          "args": "text after emptied",
+          "function": "item",
+          "result": "0 0",
+          "section": "a field's"
+        },
+        {
+          "args": "pasted nothing",
+          "function": "field",
+          "result": "newone",
+          "section": "a field's"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

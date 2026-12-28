@@ -1,0 +1,3 @@
+about = "The clipboard's items as a program finds them, its own and a field's"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

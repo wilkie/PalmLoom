@@ -1121,6 +1121,8 @@ impl Engine {
             0xA1F2 => self.tbl_find_row_data(),
             0xA1F3 => self.tbl_get_row_data(),
             0xA1F4 => self.tbl_set_row_data(),
+            0xA133 => self.fld_copy(),
+            0xA134 => self.fld_cut(),
             0xA135 => self.fld_draw_field(),
             0xA136 => self.fld_erase_field(),
             0xA138 => self.fld_get_bounds(),

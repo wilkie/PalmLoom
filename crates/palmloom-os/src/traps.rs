@@ -244,6 +244,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA12D, "EvtEnqueueKey", 6),
     kept_trap(0xA130, "EvtResetAutoOffTimer", 0),
     kept_trap(0xA131, "EvtKeyQueueEmpty", 0),
+    kept_trap(0xA133, "FldCopy", 4),
+    kept_trap(0xA134, "FldCut", 4),
     kept_trap(0xA135, "FldDrawField", 4),
     kept_trap(0xA136, "FldEraseField", 4),
     kept_trap(0xA137, "FldFreeMemory", 4),

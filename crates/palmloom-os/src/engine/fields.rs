@@ -85,11 +85,9 @@ pub(super) struct Fields {
     /// Each field given a handle by `FldSetTextHandle`, and it, which it keeps
     /// locked [measured: case:texthandle].
     locked: std::collections::BTreeSet<(u32, u32)>,
-    /// The clipboard's text, what was cut or copied last.
-    clipboard: Vec<u8>,
-    /// The chunk `ClipboardAddItem` keeps the clipboard's text in, where
-    /// a program put it there itself.
-    clipboard_handle: Option<u32>,
+    /// The clipboard's items, one of each format, text, ink and a bitmap:
+    /// its chunk and its length [read out: +$32A8A, +$32A92].
+    clipboard: [Option<(u32, u16)>; 3],
     /// What Undo would undo, in whichever field it is asked of: the last
     /// change made by hand [read out: +$35F56 to +$361E0].
     undo: Option<Undo>,
@@ -1117,7 +1115,7 @@ impl Engine {
     /// `FldPaste` do it: a `fldChangedEvent` queued where it went in
     /// [measured: case:datepaste#pasted, the lookup's result].
     pub(super) fn paste_over(&mut self, field: u32, text: &[u8], (from, to): (u16, u16)) -> Answer {
-        self.fields.clipboard = text.to_vec();
+        self.put_on_clipboard(0, text)?;
         self.fields.undo = None;
         self.set_selection(field, (from, to))?;
         self.field_edit_command(field, EDIT_PASTE)?;
@@ -1125,58 +1123,65 @@ impl Engine {
     }
 
     /// `void ClipboardAddItem(const ClipboardFormatType format, const
-    /// void *ptr, UInt16 length)`: the text copied to a new chunk, of its
-    /// length, the clipboard's [measured: case:calcmenu, the Calculator's
-    /// Copy; the reference allocates it with `MemHandleNew`].
+    /// void *ptr, UInt16 length)`: the format's item before freed, and
+    /// this copied to a new chunk, of its length, the system's; none, of
+    /// no length or no pointer [read out: +$32958; measured: case:calcmenu,
+    /// the Calculator's Copy; case:clipboardslots].
     pub(super) fn clipboard_add_item(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let (format, at, length) = (self.byte(sp)?, self.arg32(2)?, self.arg16(6)?);
-        if format != 0 {
-            return super::fault(format!("ClipboardAddItem of format {format}: not measured"));
-        }
-        if length == 0 || self.fields.clipboard_handle.is_some() {
-            return super::fault("ClipboardAddItem of nothing, or a second time: not measured");
-        }
-        let text: Vec<u8> = (0..u32::from(length))
+        let length = if at == 0 { 0 } else { u32::from(length) };
+        let item: Vec<u8> = (0..length)
             .map(|index| self.byte(at + index))
             .collect::<Result<_, _>>()?;
+        self.put_on_clipboard(format, &item)
+    }
+
+    fn put_on_clipboard(&mut self, format: u8, item: &[u8]) -> Answer {
+        let slot = usize::from(format);
+        let Some(&before) = self.fields.clipboard.get(slot) else {
+            return super::fault("ClipBoard.c, Line:47, Invalid clipboard format");
+        };
+        self.fields.clipboard[slot] = None;
+        if let Some((handle, _)) = before {
+            self.free_handle(handle)?;
+        }
+        let Ok(length @ 1..) = u16::try_from(item.len()) else {
+            return Ok(());
+        };
         let Some(handle) = self.new_handle(DYNAMIC, u32::from(length))? else {
             return super::fault("ClipboardAddItem with no room: not measured");
         };
         let (chunk, _) = self.handle_chunk(handle)?;
-        self.write(chunk, &text)?;
-        self.fields.clipboard = text;
-        self.fields.clipboard_handle = Some(handle);
+        self.write(chunk, item)?;
+        self.fields.clipboard[slot] = Some((handle, length));
         Ok(())
     }
 
+    /// The clipboard's text, as its chunk has it now.
+    fn clipboard_text(&self) -> Result<Vec<u8>, Stop> {
+        let Some((handle, length)) = self.fields.clipboard[0] else {
+            return Ok(Vec::new());
+        };
+        let (chunk, _) = self.handle_chunk(handle)?;
+        (0..u32::from(length)).map(|index| self.byte(chunk + index)).collect()
+    }
+
     /// `MemHandle ClipboardGetItem(const ClipboardFormatType format,
-    /// UInt16 *length)`: the chunk `ClipboardAddItem` made, and the
-    /// text's length [measured: case:calcmenu, the Calculator's Paste].
-    /// A format nothing was added in, ink and bitmaps always here, none and
-    /// a length of 0 [measured: case:clipboardempty].
+    /// UInt16 *length)`: the chunk of the format's item, a program's or
+    /// what a field's Cut or Copy put there, and its length [read out:
+    /// +$32A5C; measured: case:calcmenu, the Calculator's Paste;
+    /// case:clipboardslots]; none and a length of 0 where there is none
+    /// [measured: case:clipboardempty].
     pub(super) fn clipboard_get_item(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let (format, length) = (self.byte(sp)?, self.arg32(2)?);
-        if format != 0 || self.fields.clipboard_handle.is_none() && self.fields.clipboard.is_empty() {
-            if length != 0 {
-                self.write16(length, 0)?;
-            }
-            self.cpu.registers.a[0] = 0;
-            return Ok(());
-        }
-        let Some(handle) = self.fields.clipboard_handle.filter(|_| format == 0) else {
-            return super::fault("ClipboardGetItem but of a program's text: not measured");
+        let Some(&item) = self.fields.clipboard.get(usize::from(format)) else {
+            return super::fault("ClipBoard.c, Line:100, Invalid clipboard format");
         };
-        let (chunk, _) = self.handle_chunk(handle)?;
-        let held: Vec<u8> = (0..self.fields.clipboard.len() as u32)
-            .map(|index| self.byte(chunk + index))
-            .collect::<Result<_, _>>()?;
-        if held != self.fields.clipboard {
-            return super::fault("ClipboardGetItem after a field's Cut or Copy: not measured");
-        }
+        let (handle, long) = item.unwrap_or((0, 0));
         if length != 0 {
-            self.write16(length, self.fields.clipboard.len() as u16)?;
+            self.write16(length, long)?;
         }
         self.cpu.registers.a[0] = handle;
         Ok(())
@@ -2556,6 +2561,22 @@ const EDIT_PASTE: u16 = 10003;
 const EDIT_SELECT_ALL: u16 = 10004;
 
 impl Engine {
+    /// `void FldCopy(const FieldType *fldP)`: the selection put on the
+    /// clipboard, as Edit's Copy puts it [measured: case:clipboardslots].
+    pub(super) fn fld_copy(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.field_edit_command(field, EDIT_COPY)?;
+        Ok(())
+    }
+
+    /// `void FldCut(FieldType *fldP)`: as Edit's Cut [measured:
+    /// case:clipboardslots].
+    pub(super) fn fld_cut(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.field_edit_command(field, EDIT_CUT)?;
+        Ok(())
+    }
+
     /// `void FldPaste(FieldType *fldP)`: the clipboard's text put in, as
     /// Edit's Paste puts it [measured: case:pastelimit].
     pub(super) fn fld_paste(&mut self) -> Answer {
@@ -2591,7 +2612,7 @@ impl Engine {
             return Ok(());
         }
         let (text, out) = match undo {
-            Undo::Cut => (self.fields.clipboard.clone(), None),
+            Undo::Cut => (self.clipboard_text()?, None),
             Undo::Backspace(text) => (text, None),
             Undo::Replaced(at, length, text) => (text, Some((at, at + length))),
         };
@@ -2634,7 +2655,8 @@ impl Engine {
                 self.alert(CLIPBOARD_ALERT, [0; 3])?;
             }
             EDIT_CUT | EDIT_COPY if first < last => {
-                self.fields.clipboard = selected(self)?;
+                let cut = selected(self)?;
+                self.put_on_clipboard(0, &cut)?;
                 if command == EDIT_CUT && self.field_attr(field)? & EDITABLE != 0 {
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
@@ -2658,7 +2680,7 @@ impl Engine {
                         return Ok(true);
                     }
                 }
-                let text = self.fields.clipboard.clone();
+                let text = self.clipboard_text()?;
                 let at = if first < last { first } else { self.insertion(field) };
                 let replaced = selected(self)?;
                 if !text.is_empty()
