@@ -144,8 +144,13 @@ impl Engine {
             // [measured: case:findheading#heading, #empty].
             let waited = loop {
                 match self.dialog_wait(form, Some(lines))? {
+                    // Lifted off the match it went down on, none chosen
+                    // [read out: +$55100; measured: case:finddrag].
                     Waited::Within((_, y)) => {
-                        if let Some(chosen) = self.match_at(table, params, y)? {
+                        let chosen = self.match_at(table, params, y)?;
+                        if let Some(chosen) = chosen
+                            && self.lifted_within(form, table, params, lines)? == Some(chosen)
+                        {
                             break Ok(chosen);
                         }
                     }
@@ -310,6 +315,14 @@ impl Engine {
         self.write16(params + NUM_MATCHES, 0)?;
         self.write16(params + LINE_NUMBER, 0)?;
         self.write(params + MORE, &[0])
+    }
+
+    /// The match a drag was lifted on, or a tap was on.
+    fn lifted_within(&mut self, form: u32, table: u32, params: u32, lines: [i32; 4]) -> Result<Option<u32>, Stop> {
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        let (x, y) = self.pen_point();
+        let point = (i32::from(x) - left, i32::from(y) - top);
+        if Self::contains(lines, point) { self.match_at(table, params, point.1) } else { Ok(None) }
     }
 
     /// The match on the results' line at a height in their window, where

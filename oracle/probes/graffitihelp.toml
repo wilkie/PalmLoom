@@ -1,0 +1,3 @@
+about = "Graffiti Help, from a dialog's menu, its pages"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

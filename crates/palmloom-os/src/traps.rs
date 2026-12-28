@@ -556,6 +556,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA2DE, "StrPrintF", 8),
     kept_trap(0xA2DF, "StrVPrintF", 12),
     kept_trap(0xA2E0, "PrefOpenPreferenceDB", 2),
+    kept_trap(0xA2E1, "SysGraffitiReferenceDialog", 2),
+    kept_trap(0xA2E2, "SysKeyboardDialog", 2),
     kept_trap(0xA2E3, "FntWordWrapReverseNLines", 14),
     kept_trap(0xA2E4, "FntGetScrollValues", 16),
     kept_trap(0xA2E6, "TblHasScrollBar", 6),

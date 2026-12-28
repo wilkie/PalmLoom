@@ -1,0 +1,3 @@
+about = "Graffiti Help and the keyboard, called by a program"
+configurations = ["iii-30"]
+timeout = 300

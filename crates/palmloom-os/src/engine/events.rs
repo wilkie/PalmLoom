@@ -690,6 +690,14 @@ impl Engine {
         self.events.stroke = Some((points, ms));
     }
 
+    /// Whether a window is the active one, the `winEnterEvent` that makes
+    /// it so taken.
+    pub(super) fn window_entered(&self, window: u32) -> bool {
+        self.events.active == window
+            && self.events.activating.is_none()
+            && !self.events.changes.iter().any(|&(kind, entered, _, _)| kind == WIN_ENTER && entered == window)
+    }
+
     /// The window events made so far taken by a dialog's own loop.
     pub(super) fn events_taken_by_dialog(&mut self) {
         self.events.changes.clear();

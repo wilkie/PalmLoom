@@ -16,6 +16,7 @@
 // The traps answer alike, some never failing.
 #![allow(clippy::unnecessary_wraps)]
 
+mod graffiti_help;
 mod help;
 pub(super) use help::on_help;
 mod keyboard;
@@ -229,6 +230,9 @@ pub(super) enum Waited {
 
 /// The Edit menu's Keyboard, `sysEditMenuKeyboardCmd`.
 const EDIT_KEYBOARD: u16 = 10006;
+
+/// And its Graffiti Help, `sysEditMenuGraffitiCmd`.
+const EDIT_GRAFFITI: u16 = 10007;
 
 /// What comes next for a dialog without a field: a tap, or keys, each its
 /// character, code and modifiers.
@@ -3646,10 +3650,11 @@ impl Engine {
         if let Some(field) = self.focused_field(form)?
             && !self.field_edit_command(field, item)?
         {
-            if item != EDIT_KEYBOARD {
-                return fault(format!("a dialog's menu's item {item}: not measured"));
+            match item {
+                EDIT_KEYBOARD => self.keyboard(false)?,
+                EDIT_GRAFFITI => self.graffiti_help(0xFF)?,
+                _ => return fault(format!("a dialog's menu's item {item}: not measured")),
             }
-            self.keyboard(false)?;
         }
         Ok(())
     }

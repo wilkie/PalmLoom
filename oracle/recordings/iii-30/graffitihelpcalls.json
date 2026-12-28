@@ -1,0 +1,289 @@
+{
+  "case": "graffitihelpcalls",
+  "caseHash": "sha256:ca8b30bde28eef7040200f7ee0d3a78d861b99f6edd386b9a24518bfe63707a1",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "form",
+          "function": "drawn",
+          "result": "F731E5D3 695 0 0 159 50"
+        },
+        {
+          "args": "page 0",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "page 0",
+          "function": "drawn",
+          "result": "4B3517F0 6681 0 0 159 159"
+        },
+        {
+          "args": "page 1",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "page 1",
+          "function": "drawn",
+          "result": "155B6379 5008 0 0 159 159"
+        },
+        {
+          "args": "page 2",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "page 2",
+          "function": "drawn",
+          "result": "ECBD04FA 5365 0 0 159 159"
+        },
+        {
+          "args": "page 3",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "page 3",
+          "function": "drawn",
+          "result": "FA2FC78F 4902 0 0 159 159"
+        },
+        {
+          "args": "page 4",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "page 4",
+          "function": "drawn",
+          "result": "A47B45E3 6038 0 0 159 159"
+        },
+        {
+          "args": "page 5",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "page 5",
+          "function": "drawn",
+          "result": "4A72B77C 4886 0 0 159 159"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 1000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "written",
+          "function": "picture",
+          "result": "2500"
+        },
+        {
+          "args": "tap 25 150 after 3100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "written",
+          "function": "drawn",
+          "result": "4B3517F0 6681 0 0 159 159"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "keyboard, default",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard, default",
+          "function": "drawn",
+          "result": "B6FFB3D6 5558 0 0 159 159"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "17"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "keyboard, letters",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard, letters",
+          "function": "drawn",
+          "result": "B6FFB3D6 5558 0 0 159 159"
+        },
+        {
+          "args": "keyboard letters",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "keyboard letters",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "keyboard letters",
+          "function": "event",
+          "result": "17"
+        },
+        {
+          "args": "keyboard letters",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "keyboard letters",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "keyboard, numbers",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 25 150 after 1800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard, numbers",
+          "function": "drawn",
+          "result": "BE8CE083 5834 0 0 159 159"
+        },
+        {
+          "args": "keyboard numbers",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "keyboard numbers",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "keyboard numbers",
+          "function": "event",
+          "result": "17"
+        },
+        {
+          "args": "keyboard numbers",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "keyboard numbers",
+          "function": "event",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

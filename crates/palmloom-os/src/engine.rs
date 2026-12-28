@@ -938,6 +938,8 @@ impl Engine {
             0xA271 => self.pen_calibrate(),
             0xA274 => self.pen_reset_calibration(),
             0xA2E0 => self.pref_open_preference_db(),
+            0xA2E1 => self.sys_graffiti_reference_dialog(),
+            0xA2E2 => self.sys_keyboard_dialog(),
             0xA0A9 => self.sys_handle_event(),
             0xA14F => self.fld_get_attributes(),
             0xA13B => self.fld_handle_event(),

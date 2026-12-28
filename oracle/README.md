@@ -1044,6 +1044,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `statusclose` | A program stopped with "Command:" showing: nothing of the buttons under it left on the screen |
 | `findmenuleft` | Applications with the menu open over Find: the dialog erased before its menu is let go of, so its top line comes back with what was under the menu |
 | `alertcommand` | The command stroke in an alert, which has no menu: nothing shown |
+| `graffitihelp` | Graffiti Help, from Find's menu: six pages, a picture each, its arrows and the scroll button turning them, the button two a press, one as it goes down and one as it is let go; Done, Find under it again |
+| `graffitihelpcalls` | `SysGraffitiReferenceDialog` opens at the page it is given, the default's the first; it and `SysKeyboardDialog` leave a `winExitEvent` and a `winEnterEvent` for the program, and the keyboard called before they are taken does nothing |
+| `finddrag` | A match of Find's is chosen where the pen is lifted on it: dragged off, or onto it from elsewhere, nothing |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
@@ -1484,7 +1487,8 @@ it is; then of its lifting to come, unless pen ups are ignored; and, that said
 too, of what it wrote, till the next event is asked for (`sysavail`). Find asks
 it after each program it searches: a tap anywhere stops it there, on Stop or
 not, with Find More to go on from that program, its heading "(cont.)"
-(`findstopped`). Set Time's lists choose the row the pen is lifted on, and
+(`findstopped`). A match is chosen only where the pen both goes down and is lifted
+on it (`finddrag`). Set Time's lists choose the row the pen is lifted on, and
 nothing where that is off the list it went down on (`timedrag`). With
 no time set, a minute does nothing but sound: an hour begins one
 (`dateminute`).

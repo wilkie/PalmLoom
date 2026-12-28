@@ -6,8 +6,11 @@ use super::super::{Answer, Engine, fault};
 use super::{BUTTON, CONTROL, CONTROL_STYLE, FIELD, PUSH_BUTTON, REPEATING_BUTTON};
 
 /// The System's keyboard form.
-/// The clocks the keyboard takes to open, made and drawn.
-const OPENING_CLOCKS: u64 = 3_640_000;
+/// The clocks the keyboard takes to open, made and drawn over an empty
+/// field; more on the numbers' layout; and for each character it shows.
+const OPENING_CLOCKS: u64 = 2_910_000;
+const NUMBERS_CLOCKS: u64 = 165_000;
+const OPENING_CHARACTER_CLOCKS: u64 = 4_800;
 /// The clocks from Done's lifting to the keyboard's erasing, and from
 /// there to the field's insertion point on again.
 const CLOSING_CLOCKS: u64 = 807_000;
@@ -65,6 +68,23 @@ impl Layout {
 }
 
 impl Engine {
+    /// `void SysKeyboardDialog(KeyboardType kbd)`: on the letters' layout,
+    /// or, of 1, the numbers'; of 0xFF, the default, the letters' [measured:
+    /// case:graffitihelpcalls].
+    pub(in super::super) fn sys_keyboard_dialog(&mut self) -> Answer {
+        // Nothing where the form's window is not the active one, as before
+        // the program has taken the event that makes it so [read out:
+        // +$4F850; measured: case:graffitihelpcalls].
+        if !self.window_entered(self.forms.active) {
+            return Ok(());
+        }
+        match self.byte(self.cpu.registers.sp())? {
+            0 | 0xFF => self.keyboard(false),
+            1 => self.keyboard(true),
+            kind => fault(format!("SysKeyboardDialog of keyboard {kind}: not measured")),
+        }
+    }
+
     /// The keyboard, the letters' or the numbers' [measured:
     /// case:keyboard, its trace: `SysKeyboardDialog` from `SysHandleEvent`
     /// of the key "abc" makes; the focused field's text handed to the
@@ -92,7 +112,7 @@ impl Engine {
         let Some(layouts) = self.any_resource(*b"tkbd", LAYOUTS) else {
             return fault("no tkbd of the keyboard's layouts");
         };
-        let (draw, window) = (self.draw, self.events.active);
+        let draw = self.draw;
         self.insertion_enable(false)?;
         let opened = self.cpu.cycles;
         self.init_form(FORM)?;
@@ -117,10 +137,16 @@ impl Engine {
         let mut state = if shifted { Modifier::Shift } else { Modifier::None };
         self.draw_board(&layouts, board, state)?;
         self.invert_modifier(&layouts, board, state)?;
-        // Made and drawn in 22.1 ticks, from the field's insertion point
-        // taken away to the keyboard's turned on (keyboardshiftcap's,
-        // traced: 15.884 to 16.105 seconds).
-        self.cpu.cycles = self.cpu.cycles.max(opened + OPENING_CLOCKS);
+        // Made and drawn in 17.7 ticks over an empty field, the numbers'
+        // layout in one more (graffitihelpcalls'); in 22.1 over Memo Pad's
+        // first memo (keyboardshiftcap's), what its text shown takes to
+        // draw; from the field's insertion point taken away to the
+        // keyboard's turned on: traced.
+        let shown = total.saturating_sub(top).min(visible);
+        let characters = self.field_text(field)?.len() * shown / total.max(1);
+        let layout = if numbers { NUMBERS_CLOCKS } else { 0 };
+        let opening = OPENING_CLOCKS + layout + OPENING_CHARACTER_CLOCKS * characters as u64;
+        self.cpu.cycles = self.cpu.cycles.max(opened + opening);
         self.focus_field(Some(field), None)?;
         self.insertion_enable(true)?;
         // Its own loop, until Done.
@@ -205,7 +231,7 @@ impl Engine {
         // and 9 with one in a dialog's field (dialogkeyboard's): traced.
         let (_, _, total) = self.field_lines(field)?;
         self.cpu.cycles += CLOSING_CLOCKS + CLOSING_LINE_CLOCKS * total.saturating_sub(1) as u64;
-        self.keyboard_closed((form, field), (active, original), (draw, window), shifted)
+        self.keyboard_closed((form, field), (active, original), draw, shifted)
     }
 
     /// The keyboard put away: its text handed back to the field it was
@@ -216,16 +242,19 @@ impl Engine {
         &mut self,
         (form, field): (u32, u32),
         (active, original): (u32, u32),
-        (draw, window): (u32, u32),
+        draw: u32,
         shifted: bool,
     ) -> Answer {
         let (at, dirty) = (self.insertion(field), self.field_dirty(field)?);
         self.hand_field_text(field, original)?;
+        // The window events of its leaving are the program's to take, and
+        // its form's window not active till then [measured:
+        // case:graffitihelpcalls].
+        self.events_taken_by_dialog();
         self.erase_form(form)?;
         self.delete_form(form)?;
         self.set_active_form(active)?;
         self.draw = draw;
-        self.set_active_window(window);
         self.set_field_dirty(original, dirty)?;
         self.set_insertion(original, at)?;
         self.redraw_field(original)?;
@@ -244,9 +273,7 @@ impl Engine {
         // Graffiti's shift as it was, its arrow not drawn again [measured:
         // case:dialogkeyboard#back, no arrow; #written, i a capital].
         self.graffiti[2] = shifted;
-        self.insertion_enable(true)?;
-        self.events_taken_by_dialog();
-        Ok(())
+        self.insertion_enable(true)
     }
 
     /// A key tapped [measured: case:keyboard#typed, its trace]: its inside

@@ -1,0 +1,9 @@
+// The form the graffitihelpcalls probe calls the System's dialogs over: a
+// field.
+
+FORM ID 1900 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Calls"
+    FIELD ID 1901 AT (10 40 140 12) LEFTALIGN FONT 0 UNDERLINED MAXCHARS 40
+END
