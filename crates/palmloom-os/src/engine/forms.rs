@@ -891,7 +891,28 @@ impl Engine {
             self.focus_field(Some(field), None)?;
             self.shift_if_empty(field)?;
         }
+        if another {
+            self.indicator_again()?;
+        }
         Ok(())
+    }
+
+    /// The active form's indicator, where it is shown, drawn again as the
+    /// shift now is, the dot gone that a dialog's stroke used up [read
+    /// out: +$3DE50, `GsiEnable`; measured: case:shiftbehind].
+    pub(super) fn indicator_again(&mut self) -> Answer {
+        let form = self.forms.active;
+        if form == 0 || self.read16(form + ATTR)? & VISIBLE == 0 {
+            return Ok(());
+        }
+        let now = if self.events.graffiti.punctuation.is_some() {
+            Some(PUNCTUATION_SHIFT)
+        } else if self.events.graffiti.waiting == super::events::Waiting::Extended {
+            Some(EXTENDED_SHIFT)
+        } else {
+            Self::indicated(self.graffiti)
+        };
+        self.show_graffiti_state(Some(PUNCTUATION_SHIFT), now)
     }
 
     /// The active form's focused field, or its table's, let go of as
@@ -1265,7 +1286,7 @@ impl Engine {
         }
     }
 
-    fn contains([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
+    pub(super) fn contains([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
         x >= left && x < left + width && y >= top && y < top + height
     }
 
@@ -3740,6 +3761,13 @@ impl Engine {
             let [left, top, width, height] = self.rect_at(at + 2)?;
             if !((left..left + width).contains(&x) && (top..top + height).contains(&y)) {
                 continue;
+            }
+            // Lifted off it, nothing [measured: case:dialogdrag].
+            if let Some(&(up_x, up_y)) = self.drag_samples().last() {
+                let ([window_left, window_top, _, _], _) = self.window_rectangles(form)?;
+                if !Self::contains([left, top, width, height], (up_x - window_left, up_y - window_top)) {
+                    return Ok(None);
+                }
             }
             match self.byte(at + CONTROL_STYLE)? {
                 BUTTON => return Ok(Some(self.read16(at)?)),

@@ -1,0 +1,124 @@
+{
+  "case": "memoretyped",
+  "caseHash": "sha256:a068df80a6387b8dbc04f0e9fb288ed3283323db52c6d8144c29693df47bdbf3",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 60 23 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 50 23 after 2700",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 3400",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 64,172 36,208 after 4900",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "linefeed",
+          "function": "picture",
+          "result": "6400"
+        },
+        {
+          "args": "stroke 28,34 34,34 40,34 after 7000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "selected",
+          "function": "picture",
+          "result": "8700"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 9300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i",
+          "function": "picture",
+          "result": "10800"
+        },
+        {
+          "args": "stroke 28,67 60,67 90,67 after 11400",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 40,208 40,170 70,208 70,170 after 13100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "n",
+          "function": "picture",
+          "result": "14600"
+        },
+        {
+          "args": "tap 14 175 after 15200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "linefeed",
+          "function": "drawn",
+          "result": "D3EACCAE 4664 0 0 159 159"
+        },
+        {
+          "args": "selected",
+          "function": "drawn",
+          "result": "5B2C98DE 4707 0 0 159 159"
+        },
+        {
+          "args": "i",
+          "function": "drawn",
+          "result": "37EABE18 4650 0 0 159 159"
+        },
+        {
+          "args": "n",
+          "function": "drawn",
+          "result": "2F43E992 4547 0 0 159 159"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

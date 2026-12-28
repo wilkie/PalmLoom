@@ -1,0 +1,3 @@
+about = "The Date Book's Go to with the pen dragged over its days"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

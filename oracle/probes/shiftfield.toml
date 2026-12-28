@@ -1,0 +1,3 @@
+about = "The previous field's Graffiti stroke under the upper shift"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

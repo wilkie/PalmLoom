@@ -196,6 +196,14 @@ impl Engine {
             if y - top < WEEK_HIGH {
                 return Ok(None);
             }
+            // Dragged, the day it is lifted on, and off the days, none
+            // [measured: case:daydragged].
+            let ([window_left, window_top, _, _], _) = self.window_rectangles(form)?;
+            let up = self.drag_samples().last().map(|&(x, y)| (x - window_left, y - window_top));
+            let (x, y) = up.unwrap_or((x, y));
+            if !(left..left + wide).contains(&x) || !(top + WEEK_HIGH..top + high).contains(&y) {
+                return Ok(None);
+            }
             let cell = i64::from((y - top) / WEEK_HIGH - 1) * 7 + i64::from((x - left) / DAY_WIDE);
             let day = cell
                 - first_column(i64::from(chosen.year), i64::from(chosen.month), self.week_start());
@@ -239,6 +247,18 @@ impl Engine {
         let Some((id, at)) = tapped else {
             return Ok(None);
         };
+        // Lifted off it, nothing [measured: case:daydragged#onto, from
+        // Cancel to a day]; a year's arrow, which repeats, not measured.
+        if let Some(&(up_x, up_y)) = self.drag_samples().last() {
+            let ([window_left, window_top, _, _], _) = self.window_rectangles(form)?;
+            let on = Self::contains(self.rect_at(at + 2)?, (up_x - window_left, up_y - window_top));
+            if !on && [EARLIER, LATER].contains(&id) {
+                return fault("SelectDay's year arrow dragged off: not measured");
+            }
+            if !on {
+                return Ok(None);
+            }
+        }
         match id {
             CANCEL => Ok(Some(false)),
             _ if id == SHOWN[usize::from(chosen.by)] => {

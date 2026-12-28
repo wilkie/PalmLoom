@@ -224,6 +224,9 @@ impl Engine {
         self.restore_bits(saved, (framed[0], framed[1]))?;
         self.draw = was_draw;
         self.set_active_window(was_active);
+        // The form behind active again, its indicator shows the shift as
+        // it now is [measured: case:shiftbehind, traced].
+        self.indicator_again()?;
         self.insertion_put_back(insertion)?;
         self.cpu.registers.d[0] = chosen as u32;
         Ok(())

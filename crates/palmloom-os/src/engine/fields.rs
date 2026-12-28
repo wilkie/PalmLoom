@@ -1802,6 +1802,7 @@ impl Engine {
         let at = self.insertion(field);
         let top = self.top_line(field);
         let shown = self.shown_with_scroll_bar(field)?;
+        let mut inserted = false;
         // A character or a backspace over a selection too long to keep
         // for Undo asks first, as a Paste does: Cancel leaves all as it
         // was, OK goes on and leaves nothing to undo [measured:
@@ -1897,6 +1898,7 @@ impl Engine {
                     && keeps
                 {
                     self.fields.undo = Some((field, Undo::Replaced(first, 1, replaced)));
+                    inserted = true;
                 }
                 if key == 0x20 || key == 0x0A {
                     self.shift_after_typed(field)?;
@@ -1907,7 +1909,9 @@ impl Engine {
         // Its lines scrolled, a `fldChangedEvent` queued, for the program's
         // scroll bar [measured: case:memoundo#undone, Memo Pad's, its
         // trace].
-        if self.top_line(field) != top || self.scroll_bar_moved(field, shown)? {
+        // Over a selection, `FldInsert` puts it in, which always queues one
+        // [read out: +$33866, +$365FA; measured: case:memoretyped].
+        if self.top_line(field) != top || inserted || self.scroll_bar_moved(field, shown)? {
             self.queue_field_changed(field)?;
         }
         Ok(true)
@@ -2115,6 +2119,12 @@ impl Engine {
     pub(super) fn field_dragged(&mut self, field: u32, down: (i32, i32), up: (i32, i32)) -> Answer {
         let (first, last) = self.selection(field)?;
         let anchor = self.offset_at(field, down)?;
+        // Lifted above or below the field, the insertion point turned off
+        // and on at each sample there, its blink begun as the pen lifts
+        // [read out: +$380F6 to +$3818E; measured: case:fieldleft].
+        let (_, top, _, height) = self.plain_rectangle(field + RECT)?;
+        let left_it = !(top..top + height).contains(&up.1);
+        let up = self.last_in_field(field, down, up)?;
         let end = self.offset_at(field, up)?;
         // Lifted where it went down, the insertion point already there:
         // not put there again, its blink not begun again (fieldselect's
@@ -2129,7 +2139,7 @@ impl Engine {
             // tick until then, traced) [read out: +$38128 to +$3818E].
             // On again only in a field that can be edited [read out:
             // +$3817E; measured: case:calctap].
-            if self.past_insertion_line(field, up)? {
+            if left_it || self.past_insertion_line(field, up)? {
                 self.insertion_enable(false)?;
                 if self.field_attr(field)? & EDITABLE != 0 {
                     self.insertion_enable(true)?;
@@ -2147,6 +2157,33 @@ impl Engine {
         self.set_selection(field, (anchor.min(end) as u16, anchor.max(end) as u16))?;
         self.set_insertion(field, end as u16)?;
         self.redraw_field(field)
+    }
+
+    /// Where a drag begun in a field last was that counts: with the pen
+    /// above the field, its first line shown, or below it, its last shown,
+    /// nothing comes of it [read out: +$380EC, +$35BF4, +$35C6E; measured:
+    /// case:fieldleft]; with more to show, it scrolls, not measured.
+    fn last_in_field(&self, field: u32, down: (i32, i32), up: (i32, i32)) -> Result<(i32, i32), Stop> {
+        let (_, top, _, height) = self.plain_rectangle(field + RECT)?;
+        let within = |y: i32| (top..top + height).contains(&y);
+        let samples = self.drag_samples();
+        let (Some(&end), false) = (samples.last(), within(up.1)) else {
+            return Ok(up);
+        };
+        let (left, over) = (end.0 - up.0, end.1 - up.1);
+        let shape = self.shape(field)?;
+        let more_above = self.top_line(field) > 0;
+        let more_below = self.top_line(field) + shape.visible() < shape.starts.len();
+        let mut last = down;
+        for (x, y) in samples {
+            let point = (x - left, y - over);
+            if within(point.1) {
+                last = point;
+            } else if point.1 < top && more_above || point.1 >= top && more_below {
+                return super::fault("a drag out of a field with more text that way: not measured");
+            }
+        }
+        Ok(last)
     }
 
     pub(super) fn field_usable_at(&self, field: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {

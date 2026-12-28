@@ -538,12 +538,16 @@ impl Engine {
             return Ok(());
         }
         if character >= 0x100 {
-            if caps_lock || shift {
+            if caps_lock {
                 return fault(format!(
-                    "the Graffiti stroke making {character:#x} under a shift: not measured"
+                    "the Graffiti stroke making {character:#x} under caps lock: not measured"
                 ));
             }
+            // The upper shift goes with it [measured: case:shiftfield].
             self.graffiti_enqueue([character, 0, COMMAND])?;
+            if shift {
+                self.shift_used()?;
+            }
             return Ok(());
         }
         // The c with a cedilla as any letter [measured: case:cedilla].
@@ -693,7 +697,7 @@ impl Engine {
     /// What the state indicator shows of caps lock, num lock and the upper
     /// shift as `GrfSetState` sets them: caps lock's arrow, or the shift's,
     /// or, both set or neither, nothing [measured: case:grfdraw].
-    fn indicated([caps, _, shift]: [bool; 3]) -> Option<u8> {
+    pub(super) fn indicated([caps, _, shift]: [bool; 3]) -> Option<u8> {
         match (caps, shift) {
             (true, false) => Some(CAPS_LOCK),
             (false, true) => Some(UPPER_SHIFT),

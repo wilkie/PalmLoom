@@ -1,0 +1,3 @@
+about = "A dialog's button with the pen dragged onto it, off it and within it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

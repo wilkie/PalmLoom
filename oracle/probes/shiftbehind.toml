@@ -1,0 +1,3 @@
+about = "The state indicator behind an alert and a dialog that use the shift up"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

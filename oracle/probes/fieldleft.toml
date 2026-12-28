@@ -1,0 +1,3 @@
+about = "A drag begun in a field and lifted above or below it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

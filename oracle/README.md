@@ -1410,6 +1410,18 @@ insertion point's first turn tells (`dialogblink`). A backspace in a shortcut's
 name takes its last letter off, and with none left ends the shortcut
 (`shortcutbackspace`).
 
+A form active again behind an alert or a dialog has its state indicator drawn as
+the shift now is, so the dot goes that a stroke in the dialog used up
+(`shiftbehind`). The previous field's stroke lets the upper shift go
+(`shiftfield`). A character written over a selection always queues a
+`fldChangedEvent`, whatever the text's length (`memoretyped`).
+
+A drag begun in a field counts only while it is level with it: above or below,
+with no more text that way, the selection stays as it was, and the insertion
+point's blink begins as the pen lifts (`fieldleft`). A dialog's button is pressed
+only where the pen both goes down and lifts on it (`dialogdrag`); `SelectDay`'s
+day is the one lifted on, and off the days none is chosen (`daydragged`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

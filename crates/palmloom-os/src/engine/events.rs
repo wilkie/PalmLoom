@@ -627,6 +627,10 @@ impl Engine {
                 self.stroke_now(points, at, ms);
                 self.events.said_down = true;
                 let (x, y, _) = self.events.pen;
+                // Its lift is this drag's, not of the tap that opened the
+                // dialog, the silkscreen's Find [measured:
+                // case:dialogdrag#within].
+                self.events.start = (x, y);
                 return Ok((x, y));
             }
             _ => return fault("a tap asked for, and not one"),
@@ -637,6 +641,7 @@ impl Engine {
         if at > self.events.ticks {
             self.woken_at(at);
         }
+        self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
                 self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
         self.events.pen = (x, y, true);
@@ -685,6 +690,22 @@ impl Engine {
             _ => {}
         }
         Ok(true)
+    }
+
+    /// Where a drag over the display is, on the display, at each of the
+    /// digitizer's samples till it is lifted; none for a tap.
+    pub(super) fn drag_samples(&self) -> Vec<(i32, i32)> {
+        let Some(drag) = &self.events.drag else {
+            return Vec::new();
+        };
+        (0..=drag.ticks)
+            .step_by(MOVE_TICKS as usize)
+            .chain([drag.ticks])
+            .map(|tick| {
+                let (x, y) = drag.at(drag.began + tick);
+                (i32::from(x), i32::from(y))
+            })
+            .collect()
     }
 
     /// The insertion point's turn, due while the pen was down, taken as it
@@ -1396,7 +1417,8 @@ impl Engine {
         match self.events.later.remove(index) {
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.events.ticks = self.events.ticks.max(at);
-                self.events.touch = Some((x, y, self.events.ticks + ticks));
+                self.events.drag = None;
+        self.events.touch = Some((x, y, self.events.ticks + ticks));
                 self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
@@ -1471,7 +1493,8 @@ impl Engine {
             Some(Later::Stroke { points, at, ms }) => self.stroke_now(points, at, ms),
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.events.ticks = self.events.ticks.max(at);
-                self.events.touch = Some((x, y, self.events.ticks + ticks));
+                self.events.drag = None;
+        self.events.touch = Some((x, y, self.events.ticks + ticks));
                 self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
