@@ -145,14 +145,21 @@ impl Engine {
             // Any on this page [read out: +$459C0; measured:
             // case:findstopped#more].
             let found = self.read16(params + NUM_MATCHES)? != 0;
-            self.tap_that_stopped(table, params, lines)?;
+            let mut tapped = self.tap_that_stopped(table, params, lines)?;
             self.results_buttons(form, false, full.is_some())?;
             let words = if found { MATCHES_FOR } else { NO_MATCHES_FOR };
             self.draw_matches_for(form, words, typed)?;
             // A line of no match, a heading or one empty, tapped: nothing
             // [measured: case:findheading#heading, #empty].
             let waited = loop {
-                match self.dialog_wait(form, Some(lines))? {
+                let next = match tapped.take() {
+                    Some(point) => {
+                        self.track_pen();
+                        Waited::Within(point)
+                    }
+                    None => self.dialog_wait(form, Some(lines))?,
+                };
+                match next {
                     // Lifted off the match it went down on, none chosen
                     // [read out: +$4D100; measured: case:finddrag].
                     Waited::Within((_, y)) => {
@@ -294,20 +301,22 @@ impl Engine {
 
     /// The tap that stopped the search, taken with Stop still there, before
     /// its buttons change: on Stop or nothing, no more comes of it
-    /// [measured: case:findstopped#stopped, #stop]. On a match, not
-    /// measured.
-    fn tap_that_stopped(&mut self, table: u32, params: u32, lines: [i32; 4]) -> Answer {
+    /// [measured: case:findstopped#stopped, #stop]. On a match, where it
+    /// is, the pen followed from there once the buttons are changed, as on
+    /// any match: gone to, or lifted off it, not [measured:
+    /// case:findbusymatch, case:findbusydrag].
+    fn tap_that_stopped(&mut self, table: u32, params: u32, lines: [i32; 4]) -> Result<Option<(i32, i32)>, Stop> {
         if !self.tap_due() {
-            return Ok(());
+            return Ok(None);
         }
         let (x, y) = self.tap_later()?;
         let (left, top) = self.active_origin()?;
         let point = (i32::from(x - left), i32::from(y - top));
         if Self::contains(lines, point) && self.match_at(table, params, point.1)?.is_some() {
-            return fault("a match tapped as Find looks: not measured");
+            return Ok(Some(point));
         }
         self.track_pen();
-        Ok(())
+        Ok(None)
     }
 
     /// The results' buttons: Stop while searching; after, Cancel in its
