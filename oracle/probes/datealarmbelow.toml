@@ -1,0 +1,3 @@
+about = "The space below a Date Book appointment's alarm clock tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1277,7 +1277,10 @@ impl Engine {
                 return self.text_entered(form, table, row, column, point, event, data);
             }
             if style == NARROW_TEXT_ITEM {
-                return fault("a tap on a narrow text item's space at its right: not measured");
+                // The table does nothing, and leaves the pen to whoever
+                // takes its lifting [read out: +$4D7C8 to +$4D802;
+                // measured: case:datealarmbelow].
+                return Ok(false);
             }
         }
         let up = self.lifted()?;

@@ -1071,6 +1071,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `findbusydrag` | Find's search stopped by the pen put down on a match and dragged off: none chosen |
 | `timenextnone` | Set Time's next field stroke with no time: the push buttons with empty labels, then an hour for the end |
 | `timenextok` | The same stroke, then OK: the event given its times back |
+| `datealarmtap` | The alarm clock beside a Date Book appointment tapped: its details |
+| `datealarmbelow` | The space below the clock, beside the appointment's second line: nothing, tapped or dragged from |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
