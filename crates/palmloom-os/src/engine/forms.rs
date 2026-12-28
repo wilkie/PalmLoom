@@ -156,6 +156,15 @@ pub(super) fn repeats(held: u32) -> u32 {
     let first = REPEAT_FIRST + REPEAT_NEXT;
     1 + if held > first { (held - first - 1) / REPEAT_NEXT + 1 } else { 0 }
 }
+
+/// When a held repeating button's repeat is acted on: as it comes, or as
+/// the wait for the one after it is over, `FrmHandleEvent` first.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Acted {
+    AsItComes,
+    AfterTheWait,
+}
+
 const LST_ENTER: u16 = 11;
 const LST_SELECT: u16 = 12;
 const LST_EXIT: u16 = 13;
@@ -1517,6 +1526,74 @@ impl Engine {
         data.extend_from_slice(&self.events.ticks.to_be_bytes());
         self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
         Ok(true)
+    }
+
+    /// A repeating button of a dialog the pen went down on, followed till
+    /// it is lifted: inverted while the pen is on it; a repeat at once,
+    /// the next thirty ticks after, then each nine; none while the pen is
+    /// off it, and nine ticks after it comes back, the next. `act` is
+    /// called for each, till it leaves the button disabled [read out:
+    /// +$392E0 to +$394BE; measured: case:yeardragoff,
+    /// case:graffitihelphold].
+    pub(super) fn repeat_held(
+        &mut self,
+        form: u32,
+        control: u32,
+        acted: Acted,
+        mut act: impl FnMut(&mut Self) -> Answer,
+    ) -> Answer {
+        let samples = self.drag_timed();
+        let Some(lifted) = self.pen_until() else {
+            return act(self);
+        };
+        let lifted = if samples.is_empty() { lifted.saturating_sub(PEN_SHORT) } else { lifted };
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        let bounds = self.rect_at(control + 2)?;
+        self.invert_control(control)?;
+        if acted == Acted::AsItComes {
+            act(self)?;
+        }
+        let (mut on, mut live) = (true, self.control_attr(control)? & ENABLED != 0);
+        let mut next = self.events.ticks.min(lifted) + REPEAT_FIRST + REPEAT_NEXT - 1;
+        for tick in self.events.ticks + 1..lifted {
+            if !live {
+                break;
+            }
+            let at = samples.iter().rev().find(|&&(from, _)| from <= tick);
+            let within = at.is_none_or(|&(_, (x, y))| Self::contains(bounds, (x - left, y - top)));
+            if within != on {
+                self.held_to(tick)?;
+                self.invert_control(control)?;
+                on = within;
+                next = tick + REPEAT_NEXT;
+            }
+            if on && tick >= next {
+                self.held_to(tick)?;
+                next = tick + REPEAT_NEXT;
+                act(self)?;
+                live = self.control_attr(control)? & ENABLED != 0;
+            }
+        }
+        if let Some(until) = self.pen_until() {
+            self.pictures_taken(Some(until.saturating_sub(1)))?;
+        }
+        self.track_pen();
+        if live && on {
+            self.invert_control(control)?;
+        }
+        if live && acted == Acted::AfterTheWait {
+            act(self)?;
+        }
+        Ok(())
+    }
+
+    /// The pen held on to a tick, the pictures asked for before it taken.
+    fn held_to(&mut self, tick: u32) -> Answer {
+        self.pictures_taken(Some(tick.saturating_sub(1)))?;
+        if tick > self.events.ticks {
+            self.woken_at(tick);
+        }
+        Ok(())
     }
 
     fn list_entered(&mut self, event: u32) -> Result<bool, Stop> {
@@ -4140,10 +4217,26 @@ impl Engine {
             if kind != CONTROL {
                 return fault("FrmUpdateScrollers of an object not a control");
             }
-            let label = self.read32(at + CONTROL_TEXT)?;
-            self.write(label, &[glyph])?;
-            self.set_control_attr(at, ENABLED, on)?;
-            self.set_object_usable(form, index, true)?;
+            // Only what changes is drawn: an arrow hidden is shown, one
+            // enabled or disabled erased and drawn, and one as it was left
+            // alone, inverted under the pen as it may be [read out:
+            // +$3F528 to +$3F638; measured: case:graffitihelphold].
+            let attr = self.control_attr(at)?;
+            let changed = (attr & ENABLED != 0) != on;
+            if changed {
+                let label = self.read32(at + CONTROL_TEXT)?;
+                self.write(label, &[glyph])?;
+                self.set_control_attr(at, ENABLED, on)?;
+            }
+            if attr & USABLE == 0 {
+                self.set_object_usable(form, index, true)?;
+            } else if changed && self.read16(form + ATTR)? & VISIBLE != 0 {
+                let was = self.draw;
+                self.draw = form;
+                self.erase_control(at)?;
+                self.draw_control(at)?;
+                self.draw = was;
+            }
         }
         Ok(())
     }

@@ -3,6 +3,7 @@
 
 use super::super::events::Waiting;
 use super::super::{Answer, Engine, TICK, fault};
+use super::Acted;
 
 /// The System's form, its Done, its two arrows and the first of its pages'
 /// pictures, and the last page [read out: +$50704, +$507CA].
@@ -83,19 +84,16 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             let ([left, top, _, _], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
-            let held = self.held_ticks();
-            self.track_pen();
-            if let Some((index, enabled)) = self.help_arrow_at(form, arrows, point)? {
-                if enabled {
-                    let way_down = index == arrows.1;
-                    self.graffiti_page(form, arrows, &mut page, way_down)?;
-                    let more = if way_down { page < LAST } else { page > 0 };
-                    if more && held > super::REPEAT_FIRST {
-                        return fault("Graffiti Help's arrow held where it pages on: not measured");
-                    }
-                }
+            // An arrow held pages on, each page as the wait for the next
+            // repeat is over [measured: case:graffitihelphold].
+            if let Some((index, true)) = self.help_arrow_at(form, arrows, point)? {
+                let (_, arrow) = self.object(form, index)?;
+                self.repeat_held(form, arrow, Acted::AfterTheWait, |engine| {
+                    engine.graffiti_page(form, arrows, &mut page, index == arrows.1)
+                })?;
                 continue;
             }
+            self.track_pen();
             let leaves = self.button_leaves(x, y);
             if leaves.is_some() {
                 self.take_pen_up();

@@ -5,7 +5,7 @@ use super::super::font::Ink;
 use super::super::time::{DAY, date_of, days_in, days_to, weekday};
 use super::super::window::Mode;
 use super::super::{Answer, Engine, Stop, fault};
-use super::{CONTROL, CONTROL_GROUP, GADGET, LABEL, Next, ON, TITLE, USABLE};
+use super::{Acted, CONTROL, CONTROL_GROUP, GADGET, LABEL, Next, ON, TITLE, USABLE};
 
 /// The System's form, its year's label, its arrows, its months' push
 /// buttons' group, its Cancel, and its days' gadget.
@@ -30,8 +30,6 @@ struct Chosen {
     day: i16,
     year: i16,
     shown: (i16, i16),
-    /// How long the pen is held, in ticks, on the tap being taken.
-    held: u32,
 }
 
 impl Engine {
@@ -51,7 +49,6 @@ impl Engine {
             day: self.read16(day_at)? as i16,
             year: self.read16(year_at)? as i16,
             shown: (0, 0),
-            held: 0,
         };
         let mut chosen = Chosen {
             shown: (chosen.year, chosen.month),
@@ -116,8 +113,10 @@ impl Engine {
                     continue;
                 }
             };
-            chosen.held = self.held_ticks();
             let point = (i32::from(x) - left, i32::from(y) - top);
+            if self.year_arrow_held(form, chosen, point)? {
+                continue;
+            }
             self.track_pen();
             if let Some(leaves) = self.button_leaves(x, y) {
                 self.take_pen_up();
@@ -173,6 +172,30 @@ impl Engine {
             }
         }
         Ok(())
+    }
+
+    /// The arrows by the year, repeating buttons: a year later or earlier
+    /// for each repeat, as it comes, the year's label and the days drawn
+    /// again, the day chosen not shown in another year [measured:
+    /// case:dategoto#year, case:dategotomore#earlier, case:yeardragoff].
+    fn year_arrow_held(&mut self, form: u32, chosen: &mut Chosen, point: (i32, i32)) -> Result<bool, Stop> {
+        for (_, at) in self.controls(form)? {
+            let by = match self.read16(at)? {
+                EARLIER => -1,
+                LATER => 1,
+                _ => continue,
+            };
+            if self.control_attr(at)? & USABLE == 0 || !Self::contains(self.rect_at(at + 2)?, point) {
+                continue;
+            }
+            self.repeat_held(form, at, Acted::AsItComes, |engine| {
+                chosen.shown.0 += by;
+                engine.set_year_label(form, chosen.shown.0)?;
+                engine.redraw_days(form, chosen)
+            })?;
+            return Ok(true);
+        }
+        Ok(false)
     }
 
     /// A tap in the dialog, at a point in its window: whether it is done,
@@ -248,13 +271,10 @@ impl Engine {
             return Ok(None);
         };
         // Lifted off it, nothing [measured: case:daydragged#onto, from
-        // Cancel to a day]; a year's arrow, which repeats, not measured.
+        // Cancel to a day].
         if let Some(&(up_x, up_y)) = self.drag_samples().last() {
             let ([window_left, window_top, _, _], _) = self.window_rectangles(form)?;
             let on = Self::contains(self.rect_at(at + 2)?, (up_x - window_left, up_y - window_top));
-            if !on && [EARLIER, LATER].contains(&id) {
-                return fault("SelectDay's year arrow dragged off: not measured");
-            }
             if !on {
                 return Ok(None);
             }
@@ -265,25 +285,6 @@ impl Engine {
                 let (year, month, day) = date_of(i64::from(self.seconds_now()) / DAY);
                 (chosen.year, chosen.month, chosen.day) = (year as i16, month as i16, day as i16);
                 Ok(Some(true))
-            }
-            // The later year's arrow, a repeating button: a year later for
-            // each repeat, the year's label and the days drawn again
-            // [measured: case:dategoto#year, the pen held on it 600 ms:
-            // 1998 to 2002].
-            LATER => {
-                chosen.shown.0 += super::repeats(chosen.held) as i16;
-                self.set_year_label(form, chosen.shown.0)?;
-                self.redraw_days(form, chosen)?;
-                Ok(None)
-            }
-            // The earlier year's arrow, as the later's: a year earlier,
-            // the day chosen not shown in it [measured:
-            // case:dategotomore#earlier, 1998 to 1997].
-            EARLIER => {
-                chosen.shown.0 -= super::repeats(chosen.held) as i16;
-                self.set_year_label(form, chosen.shown.0)?;
-                self.redraw_days(form, chosen)?;
-                Ok(None)
             }
             // Choosing a month, a month's push button chooses it, in the
             // year shown, and the dialog is done [measured:
