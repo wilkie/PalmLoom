@@ -400,9 +400,9 @@ impl Engine {
     /// to steps of 1,024 a screen, and the OS calibrates linearly. Not
     /// one factor finds what nineteen taps found, 56 at 55 and 58 at 58,
     /// 80 at 80 and 93 at 92; the two roundings do, the second by a
-    /// factor from 0.21402 to 0.21417, of which one is taken
+    /// factor from 0.21411 to 0.21417, of which one is taken
     /// [measured: case:taps, case:fields#tap, case:tables#below,
-    /// case:alerts, case:popups].
+    /// case:alerts, case:popups, case:writingedge, 176 at 176].
     pub(super) fn read_pen_requests(&mut self) {
         let sent = &self.machine.sent;
         let mut found = None;
@@ -648,16 +648,17 @@ impl Engine {
             Some(Later::Tap { x, y, .. }) if writing(*x, *y) => {}
             _ => return Ok(false),
         }
+        let written = |y: i16| y >= super::system::WRITING_TOP;
         match self.events.later.remove(index) {
             Some(Later::Stroke { points, at, ms }) => {
                 self.events.ticks = self.events.ticks.max(at) + ms / 10;
-                if read {
+                if read && points.first().is_some_and(|&(_, y)| written(digitized(i32::from(y)) as i16)) {
                     self.graffiti_stroke(&points, ms)?;
                 }
             }
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.events.ticks = self.events.ticks.max(at) + ticks;
-                if read {
+                if read && written(y) {
                     self.graffiti_tap(x, y)?;
                 }
             }
@@ -1408,10 +1409,14 @@ impl Engine {
     /// and the pen lifted.
     pub(super) fn take_stroke(&mut self) -> Option<(Vec<(i16, i16)>, u32)> {
         let stroke = self.events.stroke.take();
-        if stroke.is_some()
-            && let Some((x, y, _)) = self.events.touch
+        // Lifted at its end, as its `penUpEvent` says, within two rows
+        // [measured: case:writingedge, whether past the middle].
+        if let Some(&(x, y)) = stroke.as_ref().and_then(|(points, _)| points.last())
+            && self.events.touch.is_some()
         {
+            let y = digitized(i32::from(y)) as i16;
             self.events.touch = Some((x, y, self.events.ticks));
+            self.events.pen = (x, y, self.events.pen.2);
         }
         stroke
     }
@@ -1665,7 +1670,7 @@ const BOTTOM_ROW: i32 = 215;
 /// The digitizer's step `steps`, scaled and calibrated to a row.
 fn calibrated(steps: i32) -> i32 {
     let scaled = steps * 1024 / 160;
-    ((scaled + 3) * 2141).div_euclid(10000)
+    ((scaled + 3) * 21412).div_euclid(100_000)
 }
 
 /// The digitizer's step a row was found at: each step a row of its own.

@@ -1,0 +1,3 @@
+about = "An alert written over: Graffiti, the command stroke, the page keys and a hard button"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

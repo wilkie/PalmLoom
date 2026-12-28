@@ -1258,6 +1258,15 @@ names and 6,470 a name; one made in the storage heap goes past them,
 `DmNewHandle` 16,300 and 128 each, `DmCreateDatabase` 200 each. DietLog, of
 211 resources, came out five ticks early for it.
 
+An alert is a dialog: `FrmCustomAlert` makes a form of its resource and calls
+`FrmDoDialog`, so what is written over it is dropped, the page keys do
+nothing, and a hard button or the Calculator's ends it as its default button
+does (`alertwrite`). The writing area begins four rows below the display, level
+with the silkscreen's buttons: a tap or a stroke begun on rows 160 to 163 is
+taken by `SysHandleEvent` and makes nothing (`writingedge`). Both were found by
+random taps and strokes played to the device and to PalmLoom, a picture taken
+every third.
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

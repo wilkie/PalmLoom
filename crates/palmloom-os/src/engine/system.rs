@@ -29,6 +29,10 @@ const SILKSCREEN: i16 = 160;
 /// The writing area, between the silkscreen's buttons.
 const WRITING_LEFT: i16 = 27;
 const WRITING_RIGHT: i16 = 133;
+/// Its first row, level with the buttons': a tap or a stroke begun on the
+/// four rows above is taken, and nothing made of it [measured:
+/// case:writingedge].
+pub(super) const WRITING_TOP: i16 = 164;
 /// The Find button's key, `vchrFind`.
 const FIND: u16 = 0x010A;
 /// The writing area's keyboard buttons, in its lower corners: each one's
@@ -86,11 +90,12 @@ impl Engine {
         let event = self.arg32(0)?;
         let (x, y) = self.pen_start();
         let on_silkscreen = y >= SILKSCREEN;
+        let writes = y >= WRITING_TOP && (WRITING_LEFT..WRITING_RIGHT).contains(&x);
         let handled = match self.read16(event)? {
             // A stroke in the writing area, the pen down when it is drawn:
             // the key it makes queued [measured: case:graffiti, the
             // reference's GrfProcessStroke from here].
-            PEN_DOWN if on_silkscreen && (WRITING_LEFT..WRITING_RIGHT).contains(&x) => {
+            PEN_DOWN if writes => {
                 // A stroke begun on a keyboard button is Graffiti's, as
                 // any [measured: case:memoshift, its N begun at 40,208];
                 // only a tap is the button's.
@@ -109,7 +114,12 @@ impl Engine {
                 self.graffiti_tap(x, y)?;
                 true
             }
-            PEN_DOWN => on_silkscreen,
+            PEN_DOWN => {
+                if on_silkscreen {
+                    self.take_stroke();
+                }
+                on_silkscreen
+            }
             PEN_UP if on_silkscreen => {
                 let button = BUTTONS.iter().find(|([left, top, width, height], _)| {
                     (*left..left + width).contains(&x) && (*top..top + height).contains(&y)
@@ -570,7 +580,10 @@ impl Engine {
     pub(super) fn grf_set_state(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
-        let was = Self::indicated(self.graffiti);
+        // The punctuation shift goes, and its dot [measured:
+        // case:writingedge, `GrfGetState` after].
+        let dotted = std::mem::take(&mut self.events.graffiti.punctuation);
+        let was = if dotted { Some(PUNCTUATION_SHIFT) } else { Self::indicated(self.graffiti) };
         self.graffiti = state.map(|flag| flag != 0);
         if self.graffiti[2] {
             self.graffiti_auto = true;
@@ -598,17 +611,21 @@ impl Engine {
 
     /// `Err GrfGetState(Boolean *capsLockP, Boolean *numLockP, UInt16
     /// *tempShiftP, Boolean *autoShiftedP)`: caps lock, num lock, the
-    /// temporary shift, 3 the upper, and whether it was set by itself
-    /// [measured: case:grfstate, case:grfstate2]. The punctuation and the
-    /// extended shifts, not measured.
+    /// temporary shift, 1 the punctuation and 3 the upper, and whether it
+    /// was set by itself [measured: case:grfstate, case:grfstate2,
+    /// case:writingedge]. The extended shift, not measured.
     pub(super) fn grf_get_state(&mut self) -> Answer {
-        if self.events.graffiti.punctuation || self.events.graffiti.waiting != Waiting::Nothing {
-            return fault("GrfGetState under the punctuation or the extended shift: not measured");
+        if self.events.graffiti.waiting != Waiting::Nothing {
+            return fault("GrfGetState under the extended shift: not measured");
         }
         let [caps, num, shift] = self.graffiti;
         self.write(self.arg32(0)?, &[u8::from(caps)])?;
         self.write(self.arg32(4)?, &[u8::from(num)])?;
-        self.write16(self.arg32(8)?, if shift { 3 } else { 0 })?;
+        self.write16(self.arg32(8)?, match (self.events.graffiti.punctuation, shift) {
+            (true, _) => 1,
+            (false, true) => 3,
+            (false, false) => 0,
+        })?;
         self.write(self.arg32(12)?, &[u8::from(self.graffiti_auto)])?;
         self.cpu.registers.d[0] = 0;
         Ok(())

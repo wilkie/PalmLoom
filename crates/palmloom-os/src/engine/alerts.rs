@@ -218,8 +218,43 @@ impl Engine {
         let places = self.draw_alert_buttons(&buttons, height)?;
         let was_active = self.events.active;
         self.events.active = window;
-        let (chosen, point) = loop {
+        let (chosen, point) = self.alert_wait([left, top, width], help, usize::from(default), &places)?;
+        self.set_last_point(point);
+        self.forget_window(window)?;
+        self.restore_bits(saved, (framed[0], framed[1]))?;
+        self.draw = was_draw;
+        self.set_active_window(was_active);
+        self.insertion_put_back(insertion)?;
+        self.cpu.registers.d[0] = chosen as u32;
+        Ok(())
+    }
+
+    /// An alert drawn waited on until a button of it, at one of `places`, is
+    /// tapped, or it ends as its default does: which, and where the pen was
+    /// in its window.
+    fn alert_wait(
+        &mut self,
+        [left, top, width]: [i32; 3],
+        help: u16,
+        default: usize,
+        places: &[[i32; 4]],
+    ) -> Result<(usize, (i16, i16)), Stop> {
+        loop {
             self.pictures_later()?;
+            // The hard buttons and Graffiti, as a dialog takes them
+            // [measured: case:alertwrite].
+            let ends = if let Some(key) = self.button_next() {
+                Some(self.button_ends(key)?)
+            } else if self.writing_later(true)? {
+                Some(self.written_in_alert()?)
+            } else {
+                None
+            };
+            match ends {
+                Some(true) => return Ok((default, (0, 0))),
+                Some(false) => continue,
+                None => {}
+            }
             let (x, y) = self.tap_later()?;
             // The Applications button ends it as its default button, the
             // `appStopEvent` queued for the program [measured: case:fontstop,
@@ -230,10 +265,12 @@ impl Engine {
                 self.take_pen_up();
                 continue;
             }
-            if super::system::on_applications(x, y) {
+            // The Calculator's button as well, as it ends any dialog
+            // [measured: case:hotsyncabout].
+            if super::system::on_applications(x, y) || super::system::on_calculator(x, y) {
                 self.take_pen_up();
                 self.enqueue_app_stop()?;
-                break (usize::from(default), (x - left as i16, y - top as i16));
+                return Ok((default, (x - left as i16, y - top as i16)));
             }
             let (x, y) = (i32::from(x) - left, i32::from(y) - top);
             // The title's "i", where the alert has help: its Tips, and the
@@ -247,17 +284,9 @@ impl Engine {
                 .iter()
                 .position(|&[l, t, w, h]| (l..l + w).contains(&x) && (t..t + h).contains(&y));
             if let Some(chosen) = on {
-                break (chosen, (x as i16, y as i16));
+                return Ok((chosen, (x as i16, y as i16)));
             }
-        };
-        self.set_last_point(point);
-        self.forget_window(window)?;
-        self.restore_bits(saved, (framed[0], framed[1]))?;
-        self.draw = was_draw;
-        self.set_active_window(was_active);
-        self.insertion_put_back(insertion)?;
-        self.cpu.registers.d[0] = chosen as u32;
-        Ok(())
+        }
     }
 
     /// An alert's buttons drawn along its bottom, in the draw window: where

@@ -3425,17 +3425,41 @@ impl Engine {
     /// [measured: case:datepurgefind#find, the Date Book's Purge];
     /// another, not measured.
     fn dialog_button(&mut self, form: u32, key: u16) -> Result<Option<Waited>, Stop> {
-        if key == FIND_KEY {
-            return Ok(None);
-        }
-        if key == super::events::HARD_KEYS {
-            self.enqueue_key([key, 0, 0x0008]);
+        if self.button_ends(key)? {
             return Ok(Some(Waited::Button(self.read16(form + DEFAULT_BUTTON)?)));
         }
-        if key != PAGE_UP_KEY && key != PAGE_DOWN_KEY {
+        Ok(None)
+    }
+
+    /// Whether a hard button's key ends a dialog, queued again if so.
+    pub(super) fn button_ends(&mut self, key: u16) -> Result<bool, Stop> {
+        if key == super::events::HARD_KEYS {
+            self.enqueue_key([key, 0, 0x0008]);
+            return Ok(true);
+        }
+        if ![FIND_KEY, PAGE_UP_KEY, PAGE_DOWN_KEY].contains(&key) {
             return fault(format!("a dialog given the key {key:#x}: not measured"));
         }
-        Ok(None)
+        Ok(false)
+    }
+
+    /// What is written in an alert, a dialog with no field [read out:
+    /// +$3F1D2, `FrmCustomAlert` calling `FrmDoDialog`]: dropped, as in
+    /// any [measured: case:memodetailswrite, case:alertwrite], but a
+    /// button's key: whether one ends it.
+    pub(super) fn written_in_alert(&mut self) -> Result<bool, Stop> {
+        while let Some([key, _, modifiers]) = self.dequeue_key() {
+            if modifiers == 0 || modifiers == 0x0008 && keyboard_opens(key).is_some() {
+                continue;
+            }
+            if modifiers & 0x0008 == 0 {
+                return fault(format!("a command, {key:#x}, written in an alert: not measured"));
+            }
+            if self.button_ends(key)? {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     /// The button of a dialog under a point in its window, by its id; a

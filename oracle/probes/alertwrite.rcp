@@ -1,0 +1,17 @@
+// The form and alerts the alertwrite probe works with.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Alerts"
+    FIELD ID 1705 AT (10 30 140 12) MAXCHARS 40 EDITABLE UNDERLINED
+END
+
+ALERT ID 1702
+CONFIRMATION
+DEFAULTBUTTON 1
+BEGIN
+    TITLE "Sure?"
+    MESSAGE "Delete it?"
+    BUTTONS "Yes" "No"
+END
