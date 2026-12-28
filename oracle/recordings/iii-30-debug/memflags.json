@@ -1,0 +1,298 @@
+{
+  "case": "memflags",
+  "caseHash": "sha256:60b8b17759ff7a9e21781dd39521e244873db92da2f3f4315b24425685bbb53a",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "1",
+          "function": "handle",
+          "result": "1 2",
+          "section": "sizes"
+        },
+        {
+          "args": "1",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "2",
+          "function": "handle",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "2",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "3",
+          "function": "handle",
+          "result": "1 2",
+          "section": "sizes"
+        },
+        {
+          "args": "3",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "4",
+          "function": "handle",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "4",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "5",
+          "function": "handle",
+          "result": "1 2",
+          "section": "sizes"
+        },
+        {
+          "args": "5",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "6",
+          "function": "handle",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "6",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "7",
+          "function": "handle",
+          "result": "1 2",
+          "section": "sizes"
+        },
+        {
+          "args": "7",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "8",
+          "function": "handle",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "8",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "9",
+          "function": "handle",
+          "result": "1 2",
+          "section": "sizes"
+        },
+        {
+          "args": "9",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "16",
+          "function": "handle",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "16",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "101",
+          "function": "handle",
+          "result": "1 2",
+          "section": "sizes"
+        },
+        {
+          "args": "101",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "1000",
+          "function": "handle",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "1000",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "sizes"
+        },
+        {
+          "args": "locked",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "owners"
+        },
+        {
+          "args": "locked",
+          "function": "handle",
+          "result": "0 2",
+          "section": "owners"
+        },
+        {
+          "args": "system",
+          "function": "set",
+          "result": "1000",
+          "section": "owners"
+        },
+        {
+          "args": "system",
+          "function": "handle",
+          "result": "0 0",
+          "section": "owners"
+        },
+        {
+          "args": "5",
+          "function": "set",
+          "result": "1000",
+          "section": "owners"
+        },
+        {
+          "args": "owner 5",
+          "function": "handle",
+          "result": "0 5",
+          "section": "owners"
+        },
+        {
+          "args": "system",
+          "function": "set pointer",
+          "result": "0",
+          "section": "owners"
+        },
+        {
+          "args": "system",
+          "function": "pointer",
+          "result": "0 0",
+          "section": "owners"
+        },
+        {
+          "args": "3",
+          "function": "set pointer",
+          "result": "0",
+          "section": "owners"
+        },
+        {
+          "args": "owner 3",
+          "function": "pointer",
+          "result": "0 3",
+          "section": "owners"
+        },
+        {
+          "args": "record",
+          "function": "handle",
+          "result": "3 2",
+          "section": "others"
+        },
+        {
+          "args": "record",
+          "function": "pointer",
+          "result": "0 2",
+          "section": "others"
+        },
+        {
+          "args": "record's handle",
+          "function": "card",
+          "result": "0",
+          "section": "others"
+        },
+        {
+          "args": "record's pointer",
+          "function": "card",
+          "result": "0",
+          "section": "others"
+        },
+        {
+          "args": "three",
+          "function": "locks",
+          "result": "3",
+          "section": "reset"
+        },
+        {
+          "args": "handle",
+          "function": "reset",
+          "result": "0",
+          "section": "reset"
+        },
+        {
+          "args": "reset",
+          "function": "locks",
+          "result": "0",
+          "section": "reset"
+        },
+        {
+          "args": "again",
+          "function": "reset",
+          "result": "0",
+          "section": "reset"
+        },
+        {
+          "args": "pointer",
+          "function": "reset",
+          "result": "0",
+          "section": "reset"
+        },
+        {
+          "args": "by pointer",
+          "function": "locks",
+          "result": "0",
+          "section": "reset"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

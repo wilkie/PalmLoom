@@ -1,0 +1,3 @@
+about = "A chunk's flags, owner and card, and its locks reset"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

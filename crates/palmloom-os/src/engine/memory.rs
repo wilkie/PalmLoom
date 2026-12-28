@@ -77,6 +77,8 @@ const RESIZE_KEPT: u32 = HEADER;
 /// `memErrChunkLocked`: a chunk that cannot grow where it is and may not
 /// move [measured: case:memory#resize/locked, a chunk after it, 6 to 200].
 const ERR_CHUNK_LOCKED: u32 = 0x0101;
+/// `memErrInvalidParam`.
+const ERR_INVALID_PARAM: u32 = 0x0103;
 
 #[derive(Debug, Clone, Copy)]
 pub(super) struct Chunk {
@@ -89,7 +91,14 @@ pub(super) struct Chunk {
     /// after it is not left, but taken whole [read out: +$B4A6, +$B5AA,
     /// the free chunk split only where more than eight bytes are over].
     spare: u32,
+    /// The owner ID it carries: a program's `OWNER` until it is set.
+    owner: u8,
 }
+
+/// The owner ID of what a program makes, by handle, by pointer or as a
+/// record [measured: case:memflags]. What the system itself makes is
+/// given it here too: not measured.
+const OWNER: u8 = 2;
 
 impl Chunk {
     /// The bytes it takes up: an even number, and never none.
@@ -331,6 +340,7 @@ impl Engine {
             locks: 0,
             handle,
             spare,
+            owner: OWNER,
         };
         self.heaps[heap].chunks.insert(at, chunk);
         Some(at)
@@ -432,6 +442,7 @@ impl Engine {
                 locks: 1,
                 handle: None,
                 spare: 0,
+                owner: OWNER,
             };
             heap.chunks.insert(at, held);
             if RUNS.get(index + 1) == Some(&42) {
@@ -452,6 +463,7 @@ impl Engine {
             locks: 1,
             handle: None,
             spare,
+            owner: OWNER,
         };
         heap.chunks.insert(at, chunk);
         Some(at)
@@ -802,16 +814,98 @@ impl Engine {
         self.unlock(at, "MemHandleUnlock")
     }
 
-    /// `Err MemHandleSetOwner(MemHandle h, UInt16 owner)`: given to the
-    /// system, owner nought, as the Date Book keeps its alarms' list past
-    /// its launch [measured: case:datealarmoff, the alarm shown after].
-    /// The chunks are not freed by owner here, so nothing more is kept;
-    /// another owner is not measured.
+    /// `Err MemHandleSetOwner(MemHandle h, UInt16 owner)`: the owner's low
+    /// four bits kept. The device sets no answer, and what the program had
+    /// in D3 is given for one [read out: +$A38A; measured:
+    /// case:memflags#set]. The chunks are not freed by owner here, so a
+    /// chunk given to the system is only marked, as the Date Book's
+    /// alarms' list is [measured: case:datealarmoff, the alarm shown
+    /// after].
     pub(super) fn mem_handle_set_owner(&mut self) -> Answer {
-        let owner = self.arg16(4)?;
-        if owner != 0 {
-            return fault(format!("MemHandleSetOwner to {owner}: not measured"));
+        let (handle, owner) = (self.arg32(0)?, self.arg16(4)?);
+        if self.resource_pointer(handle).is_none() {
+            let (at, _) = self.handle(handle, "MemHandleSetOwner")?;
+            self.set_owner(at, owner)?;
+        } else if owner != 0 {
+            return fault(format!("MemHandleSetOwner of a resource to {owner}: not measured"));
         }
+        self.cpu.registers.d[0] = self.cpu.registers.d[3] & 0xFFFF;
+        Ok(())
+    }
+
+    /// `Err MemPtrSetOwner(MemPtr p, UInt16 owner)`: past 14,
+    /// `memErrInvalidParam` [read out: +$9D08; measured:
+    /// case:memflags#set pointer].
+    pub(super) fn mem_ptr_set_owner(&mut self) -> Answer {
+        let (at, owner) = (self.arg32(0)?, self.arg16(4)?);
+        self.chunk_at(at, "MemPtrSetOwner")?;
+        self.cpu.registers.d[0] = if owner > 14 {
+            ERR_INVALID_PARAM
+        } else {
+            self.set_owner(at, owner)?;
+            0
+        };
+        Ok(())
+    }
+
+    fn set_owner(&mut self, at: u32, owner: u16) -> Answer {
+        let chunk = self.chunk_at(at, "a chunk's owner")?;
+        let owner = owner.to_be_bytes()[1] & 0x0F;
+        self.heap_at(at).chunks.insert(at, Chunk { owner, ..chunk });
+        Ok(())
+    }
+
+    /// The chunk asked of, by handle or by pointer, and where it is.
+    fn asked_chunk(&self, of_handle: bool, what: &str) -> Result<(u32, Chunk), Stop> {
+        let asked = self.arg32(0)?;
+        if of_handle {
+            return self.handle(asked, what);
+        }
+        Ok((asked, self.chunk_at(asked, what)?))
+    }
+
+    /// `UInt16 MemHandleFlags(MemHandle h)` and `MemPtrFlags`: of a
+    /// handle the whole first byte of the chunk's header, the bytes it has
+    /// past those asked for with it; of a pointer without them, nought of
+    /// any chunk that is not free [read out: +$A072, +$9B20; measured:
+    /// case:memflags].
+    pub(super) fn mem_chunk_flags(&mut self, of_handle: bool) -> Answer {
+        let (_, chunk) = self.asked_chunk(of_handle, "a chunk's flags")?;
+        self.cpu.registers.d[0] = if of_handle {
+            Chunk::room(chunk.size) - chunk.size + chunk.spare
+        } else {
+            0
+        };
+        Ok(())
+    }
+
+    /// `UInt16 MemHandleOwner(MemHandle h)` and `MemPtrOwner` [measured:
+    /// case:memflags].
+    pub(super) fn mem_chunk_owner(&mut self, of_handle: bool) -> Answer {
+        let (_, chunk) = self.asked_chunk(of_handle, "a chunk's owner")?;
+        self.cpu.registers.d[0] = u32::from(chunk.owner);
+        Ok(())
+    }
+
+    /// `UInt16 MemHandleCardNo(MemHandle h)` and `MemPtrCardNo`: card 0 of
+    /// a record's [measured: case:memflags#card]. The dynamic heap is
+    /// below the card's addresses, and asking of its chunks is fatal on
+    /// the device, "Invalid Chunk Ptr" [read out: +$9C62].
+    pub(super) fn mem_chunk_card(&mut self, of_handle: bool) -> Answer {
+        let (at, _) = self.asked_chunk(of_handle, "a chunk's card")?;
+        if self.heap_of(at) == Some(DYNAMIC) {
+            return fault("the card of a chunk of the dynamic heap: Invalid Chunk Ptr, fatal on the reference");
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Err MemHandleResetLock(MemHandle h)` and `MemPtrResetLock`: no
+    /// locks left, however many there were [measured:
+    /// case:memflags#reset].
+    pub(super) fn mem_chunk_reset_lock(&mut self, of_handle: bool) -> Answer {
+        let (at, chunk) = self.asked_chunk(of_handle, "a chunk's locks reset")?;
+        self.heap_at(at).chunks.insert(at, Chunk { locks: 0, ..chunk });
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
