@@ -257,8 +257,6 @@ pub struct Engine {
     defined_fonts: Vec<(u8, u32)>,
     /// The fonts' glyphs, from a person's ROM, and the underline mode.
     glyphs: Option<Vec<font::Glyphs>>,
-    /// The alert icons, from a person's ROM.
-    icons: Option<Vec<Vec<u8>>>,
     /// The System's MIDI sounds, their names and tracks, from a person's
     /// ROM, once looked for.
     midi: sounds::Midi,
@@ -315,7 +313,6 @@ impl Engine {
             font_headers: 0,
             defined_fonts: Vec::new(),
             glyphs: None,
-            icons: None,
             midi: sounds::Midi::default(),
             underline: 0,
             depth: 1,

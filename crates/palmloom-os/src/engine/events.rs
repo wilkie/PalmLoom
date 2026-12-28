@@ -35,7 +35,7 @@ const WIN_EXIT: u16 = 6;
 /// and the point it says where that is not the last one's. Window events
 /// say the last point made the draw window's, which is the active one but
 /// where a menu is open [measured: case:menus].
-type Change = (u16, u32, u32, Option<(i16, i16)>);
+pub(super) type Change = (u16, u32, u32, Option<(i16, i16)>);
 
 /// What a stroke before leaves waiting for the next.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -284,6 +284,18 @@ impl Default for Events {
             last_button: None,
         }
     }
+}
+
+impl Events {
+    /// The windows' events still to be given.
+    pub(super) fn changes_to_come(&self) -> VecDeque<Change> {
+        self.changes.clone()
+    }
+
+    pub(super) fn put_back_changes(&mut self, changes: VecDeque<Change>) {
+        self.changes = changes;
+    }
+
 }
 
 impl Engine {

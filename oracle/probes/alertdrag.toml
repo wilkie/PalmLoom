@@ -1,0 +1,3 @@
+about = "The pen on an alert: its message chosen, and its buttons dragged off"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

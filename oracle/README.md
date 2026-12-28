@@ -1445,6 +1445,11 @@ not, with Find More to go on from that program, its heading "(cont.)"
 (`findstopped`). Set Time's lists choose the row the pen is lifted on, and
 nothing where that is off the list it went down on (`timedrag`).
 
+An alert is a form made for it, 12000, done by `FrmDoDialog`: its message is a
+field that cannot be edited, whose text the pen chooses all the same, a tap in
+it choosing nothing again, and its buttons, from 12004, are let go of where the
+pen is lifted off them (`alertdrag`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

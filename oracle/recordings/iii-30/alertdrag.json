@@ -1,0 +1,164 @@
+{
+  "case": "alertdrag",
+  "caseHash": "sha256:e7899b73d97cd7bf46bd808de49608488d484085713dfeb34574c42efb61aa9e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "alert",
+          "function": "picture",
+          "result": "700"
+        },
+        {
+          "args": "stroke 40,81 70,81 100,81 after 1000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "along",
+          "function": "picture",
+          "result": "2600"
+        },
+        {
+          "args": "stroke 60,81 60,125 60,125 after 3200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "down",
+          "function": "picture",
+          "result": "4800"
+        },
+        {
+          "args": "tap 70 81 after 5400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tapped",
+          "function": "picture",
+          "result": "6200"
+        },
+        {
+          "args": "stroke 90,125 90,81 90,20 after 6800",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "above",
+          "function": "picture",
+          "result": "8400"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 9000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "written",
+          "function": "picture",
+          "result": "10600"
+        },
+        {
+          "args": "stroke 20,146 20,130 20,125 after 11200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "off",
+          "function": "picture",
+          "result": "12800"
+        },
+        {
+          "args": "stroke 20,146 40,146 65,146 after 13400",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "across",
+          "function": "picture",
+          "result": "15000"
+        },
+        {
+          "args": "tap 105 146 after 15600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "alert",
+          "function": "drawn",
+          "result": "56775F87 4212 0 55 159 159"
+        },
+        {
+          "args": "along",
+          "function": "drawn",
+          "result": "CE56E407 4523 0 55 159 159"
+        },
+        {
+          "args": "down",
+          "function": "drawn",
+          "result": "77AB0E8B 5764 0 55 159 159"
+        },
+        {
+          "args": "tapped",
+          "function": "drawn",
+          "result": "56775F87 4212 0 55 159 159"
+        },
+        {
+          "args": "above",
+          "function": "drawn",
+          "result": "5C0AF708 5604 0 55 159 159"
+        },
+        {
+          "args": "written",
+          "function": "drawn",
+          "result": "5C0AF708 5604 0 55 159 159"
+        },
+        {
+          "args": "off",
+          "function": "drawn",
+          "result": "5C0AF708 5604 0 55 159 159"
+        },
+        {
+          "args": "across",
+          "function": "drawn",
+          "result": "5C0AF708 5604 0 55 159 159"
+        },
+        {
+          "args": "",
+          "function": "answer",
+          "result": "2"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

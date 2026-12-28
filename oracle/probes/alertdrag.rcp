@@ -1,0 +1,10 @@
+// The alert the alertdrag probe drags over.
+
+ALERT ID 1400
+ERROR
+DEFAULTBUTTON 0
+BEGIN
+    TITLE "Alert"
+    MESSAGE "One line of it, and on to the next.\n\nThen another, and the last."
+    BUTTONS "OK" "Not" "Other"
+END

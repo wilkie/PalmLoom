@@ -544,12 +544,11 @@ pub(super) enum Ink {
 }
 
 impl Engine {
-    /// The fonts' glyphs, read from a person's ROM, and its alert icons:
-    /// text is drawn with them, and cannot be drawn without. False where the ROM has not all
+    /// The fonts' glyphs, read from a person's ROM: text is drawn with
+    /// them, and cannot be drawn without. False where the ROM has not all
     /// eight fonts measured.
     pub fn read_fonts(&mut self, rom: &[u8]) -> bool {
         self.glyphs = glyphs_in(rom);
-        self.icons = super::alerts::icons_in(rom);
         self.rom_databases = super::rom::databases_in(rom).unwrap_or_default();
         self.rom_sizes = super::rom::sizes_in(rom).unwrap_or_default();
         self.midi = super::sounds::Midi::Unread(rom.to_vec().into());

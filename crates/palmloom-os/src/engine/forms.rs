@@ -20,6 +20,8 @@ mod help;
 pub(super) use help::on_help;
 mod keyboard;
 pub(super) use keyboard::opens as keyboard_opens;
+mod made;
+pub(super) use made::{button_made, modal_form, text_of, words};
 mod select_day;
 mod select_time;
 
@@ -305,16 +307,23 @@ impl Engine {
         let Some(resource) = self.any_resource(*b"tFRM", id) else {
             return fault(format!("tFRM {id}: none"));
         };
+        let form = self.form_made_of(&resource)?;
+        self.cpu.registers.a[0] = form;
+        Ok(())
+    }
+
+    /// A form made in the dynamic heap of what a `tFRM` holds.
+    pub(super) fn form_made_of(&mut self, resource: &[u8]) -> Result<u32, Stop> {
         let size = resource.len() as u32;
         // A chunk of the dynamic heap by handle, locked: from the bottom,
         // where the program's own are [measured: case:heapplace#FrmInitForm];
         // a form deleted and another made is where the first was
         // [measured: case:forms#again].
         let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
-            return fault(format!("tFRM {id}: no room in the dynamic heap"));
+            return fault("a form: no room in the dynamic heap");
         };
         let form = self.lock_handle(handle)?;
-        self.write(form, &resource)?;
+        self.write(form, resource)?;
         // The list of objects follows the form's fields, whatever its
         // pointer says: nil from pilrc, and in the ROM's forms an address
         // left by the tool that made them [measured: case:memopad#launch].
@@ -339,8 +348,7 @@ impl Engine {
         let flags = self.read16(form + WINDOW_FLAGS)?;
         self.make_form_window(form, flags)?;
         self.forms.open.insert(0, (form, size));
-        self.cpu.registers.a[0] = form;
-        Ok(())
+        Ok(form)
     }
 
     /// An object's text, after it, whatever its pointer said, given its
@@ -3364,7 +3372,7 @@ impl Engine {
         self.do_dialog(form)
     }
 
-    fn do_dialog(&mut self, form: u32) -> Answer {
+    pub(super) fn do_dialog(&mut self, form: u32) -> Answer {
         let was = self.forms.active;
         let insertion = self.insertion_kept();
         // The menu let go of, to be loaded again for the form after
@@ -3687,7 +3695,7 @@ impl Engine {
     fn field_tapped_at(&self, form: u32, point: (i32, i32)) -> Result<Option<u32>, Stop> {
         for index in 0..self.object_count(form)? {
             let (kind, at) = self.object(form, index)?;
-            if kind == FIELD && self.takes_focus(at)? && self.field_usable_at(at, point)? {
+            if kind == FIELD && self.field_usable_at(at, point)? {
                 return Ok(Some(at));
             }
         }
@@ -3736,25 +3744,6 @@ impl Engine {
         }
         if ![FIND_KEY, PAGE_UP_KEY, PAGE_DOWN_KEY].contains(&key) {
             return fault(format!("a dialog given the key {key:#x}: not measured"));
-        }
-        Ok(false)
-    }
-
-    /// What is written in an alert, a dialog with no field [read out:
-    /// +$3F1D2, `FrmCustomAlert` calling `FrmDoDialog`]: dropped, as in
-    /// any [measured: case:memodetailswrite, case:alertwrite], but a
-    /// button's key: whether one ends it.
-    pub(super) fn written_in_alert(&mut self) -> Result<bool, Stop> {
-        while let Some([key, _, modifiers]) = self.dequeue_key() {
-            if modifiers == 0 || modifiers == 0x0008 && keyboard_opens(key).is_some() {
-                continue;
-            }
-            if modifiers & 0x0008 == 0 {
-                return fault(format!("a command, {key:#x}, written in an alert: not measured"));
-            }
-            if self.button_ends(key)? {
-                return Ok(true);
-            }
         }
         Ok(false)
     }

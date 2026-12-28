@@ -176,6 +176,14 @@ impl Shape {
     }
 }
 
+/// A field in a font, that cannot be edited, as a form holds it.
+pub(super) fn fixed_field(id: u16, [x, y, wide, tall]: [i32; 4], font: u8) -> Vec<u8> {
+    let mut field = super::forms::words(&[id, x as u16, y as u16, wide as u16, tall as u16, USABLE]);
+    field.resize(40, 0);
+    field[FONT as usize] = font;
+    field
+}
+
 impl Engine {
     /// `void FldSetUsable(FieldType *fldP, Boolean usable)`: its usable bit,
     /// and nothing drawn or erased, the field drawn as it was [measured:
@@ -2570,6 +2578,10 @@ impl Engine {
     /// [measured: case:freememory].
     pub(super) fn fld_free_memory(&mut self) -> Answer {
         let field = self.field_arg()?;
+        self.free_field_text(field)
+    }
+
+    pub(super) fn free_field_text(&mut self, field: u32) -> Answer {
         let handle = self.read32(field + HANDLE)?;
         self.release_field_text(field)?;
         if handle != 0 {
