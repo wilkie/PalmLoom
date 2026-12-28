@@ -67,12 +67,19 @@ const WINDOW_WIDTH: i32 = 156;
 
 /// `'appl'`.
 const APPLICATION: u32 = u32::from_be_bytes(*b"appl");
-/// What Find spends on each program it asks, beyond the program's own
-/// search: 390,000 to 510,000 clocks from one's return to the next's
-/// start, 291,000 of them seeking it, the rest opening and launching it
-/// (To Do's find of nothing in twelve programs, traced; fitted to
-/// case:findsearching's fourteen starts).
-const PROGRAM_CLOCKS: u64 = 482_000;
+/// What Find spends on the program that called it, asked first, beyond its
+/// own search (two traced: 0.15 and 0.46 ticks less than 482,000).
+const CALLER_CLOCKS: u64 = 420_000;
+/// And on each other: 0.15 ticks from one's return till it asks whether an
+/// event waits (`RETURNED_CLOCKS`), 1.755 seeking the next
+/// (`SEEK_CLOCKS`), and 0.51 launching it with 0.0085 for each resource it
+/// holds, which opening it and finding its `pref` go through (eleven
+/// programs of 8 to 89, 27 launches: traced). The first two sought take
+/// 0.7 and 0.3 more.
+const LAUNCHED_CLOCKS: u64 = 84_000;
+const RETURNED_CLOCKS: u64 = 24_000;
+const RESOURCE_CLOCKS: u64 = 1_400;
+const FIRST_SOUGHT_CLOCKS: [u64; 2] = [115_000, 45_000];
 /// The seeking alone, spent once more where the program that called Find
 /// comes in the order and is passed over (case:findsearching, traced).
 const SEEK_CLOCKS: u64 = 291_000;
@@ -82,13 +89,15 @@ const SEEK_CLOCKS: u64 = 291_000;
 const CLOSED_CLOCKS: u64 = 365_000;
 /// The results' form made and drawn, beyond what ours charges (the same).
 const RESULTS_CLOCKS: u64 = 350_000;
-/// And `FindDrawHeader`: 61,000 to 104,000 (the same find's four), the
-/// first tenth of a tick or so before it draws.
-const HEADER_CLOCKS: u64 = 80_000;
-/// A program that draws one takes about a tick more than ours charges to
-/// look through its records and answer: from none to 1.7 (To Do's
-/// two finds of nothing, case:findstopped's the last, traced; the middle taken).
-const LOOKED_CLOCKS: u64 = 150_000;
+/// And `FindDrawHeader`: 0.343 ticks of Memos, 0.478 of Addresses, 0.543
+/// of To Do Items and 0.598 of Mail Messages (traced), so by its title's
+/// characters; the first tenth of a tick or so before it draws.
+const HEADER_CLOCKS: u64 = 30_500;
+const HEADER_CHARACTER_CLOCKS: u64 = 5_300;
+/// `FindStrInStr`, and for each character it looks at (sixteen of the
+/// Address Book's fields, 3 to 21 long, 0.0075 to 0.020 ticks: traced).
+const SOUGHT_CLOCKS: u64 = 890;
+const SOUGHT_CHARACTER_CLOCKS: u64 = 115;
 
 impl Engine {
     /// Find's OK: the program running saves its data, a subcall
@@ -145,7 +154,7 @@ impl Engine {
             let waited = loop {
                 match self.dialog_wait(form, Some(lines))? {
                     // Lifted off the match it went down on, none chosen
-                    // [read out: +$55100; measured: case:finddrag].
+                    // [read out: +$4D100; measured: case:finddrag].
                     Waited::Within((_, y)) => {
                         let chosen = self.match_at(table, params, y)?;
                         if let Some(chosen) = chosen
@@ -249,7 +258,12 @@ impl Engine {
                 self.cpu.cycles += SEEK_CLOCKS;
             }
             let continues = continuing && index == from;
-            self.cpu.cycles += PROGRAM_CLOCKS;
+            self.cpu.cycles += if index == 0 {
+                CALLER_CLOCKS
+            } else {
+                let more = FIRST_SOUGHT_CLOCKS.get(index - 1).copied().unwrap_or(0);
+                SEEK_CLOCKS + LAUNCHED_CLOCKS + more + RESOURCE_CLOCKS * self.resources_in(db)
+            };
             self.pictures_while_searching()?;
             self.write(params + SEARCHED_CALLER, &[u8::from(index > 0)])?;
             self.write(params + CONTINUATION, &[u8::from(continues)])?;
@@ -259,6 +273,7 @@ impl Engine {
                 self.write16(params + RECORD_NUM, 0)?;
             }
             self.launch_now(db, FIND, params)?;
+            self.cpu.cycles += RETURNED_CLOCKS;
             // The pen down or a key stops it there, this program's search
             // to go on with [read out: +$45CEE, +$45DDC; measured:
             // case:findstopped#stopped, #more].
@@ -268,6 +283,13 @@ impl Engine {
             }
         }
         Ok(None)
+    }
+
+    /// How many resources a program of the ROM's holds, by its header.
+    fn resources_in(&self, db: u32) -> u64 {
+        self.rom_database(db)
+            .and_then(|database| database.file.get(76..78))
+            .map_or(0, |count| u64::from(u16::from_be_bytes([count[0], count[1]])))
     }
 
     /// The tap that stopped the search, taken with Stop still there, before
@@ -524,6 +546,8 @@ impl Engine {
             (start == 0 || !super::chars::alphanumeric(text[start - 1]))
                 && mapped[start..].starts_with(&sought)
         });
+        let looked = found.unwrap_or(text.len()) as u64;
+        self.cpu.cycles += SOUGHT_CLOCKS + SOUGHT_CHARACTER_CLOCKS * looked;
         if let Some(start) = found {
             self.write16(self.arg32(8)?, start as u16)?;
         }
@@ -563,7 +587,8 @@ impl Engine {
         let [x, y, wide, _] = self.row_rectangle(table, line)?;
         let text: i32 = title.iter().map(|&c| width(0, c)).sum();
         let left = x + (wide - 3 - text) / 2;
-        self.cpu.cycles += HEADER_CLOCKS / 4;
+        let clocks = HEADER_CLOCKS + HEADER_CHARACTER_CLOCKS * title.len() as u64;
+        self.cpu.cycles += clocks / 4;
         self.pictures_while_searching()?;
         self.draw_text(0, &title, (left, y), Ink::Paint)?;
         self.rectangle_in_draw([x, y + 5, left - 3 - x, 1], 0, Mode::Draw)?;
@@ -571,7 +596,7 @@ impl Engine {
         self.rectangle_in_draw([right, y + 5, x + wide - right, 1], 0, Mode::Draw)?;
         self.set_row_usable(table, line, true, false)?;
         self.write16(params + LINE_NUMBER, line + 1)?;
-        self.cpu.cycles += 3 * HEADER_CLOCKS / 4 + LOOKED_CLOCKS;
+        self.cpu.cycles += 3 * clocks / 4;
         self.answer_number(0)
     }
 
@@ -598,6 +623,9 @@ impl Engine {
         if count >= MAX_FINDS {
             return fault("FindSaveMatch with every match kept: not measured");
         }
+        // 0.055 ticks (six traced), and 0.14 more than ours charges to
+        // draw the match after (three).
+        self.cpu.cycles += 32_000;
         let at = params + MATCHES + u32::from(count) * MATCH_SIZE;
         self.write16(at, self.read16(params + APP_CARD)?)?;
         self.write32(at + 2, self.read32(params + APP_DB)?)?;

@@ -1,0 +1,3 @@
+about = "A row pushed past a table's foot by one above it that grows, Mail's body"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

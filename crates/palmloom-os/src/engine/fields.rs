@@ -2106,7 +2106,7 @@ impl Engine {
         // measured: case:shortcutends].
         self.events.graffiti.field_changed();
         // The extended shift, only where the field can be edited [read
-        // out: +$4008E; measured: case:calcextended, the Calculator's].
+        // out: +$3808E; measured: case:calcextended, the Calculator's].
         if self.field_attr(field)? & EDITABLE != 0 {
             self.events.graffiti.field_taken();
         }

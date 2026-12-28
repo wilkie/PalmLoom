@@ -487,7 +487,7 @@ impl Engine {
         let (left, top) = STATUS_AT;
         let bounds = [left, top, wide + 3, 13];
         // The insertion point turned off where the status is over it, and
-        // not on again as the status goes [read out: +$4A8E2; measured:
+        // not on again as the status goes [read out: +$428E2; measured:
         // case:addrcommandcursor].
         if self.insertion_under([left - 1, top - 1, wide + 4, 14]) {
             self.insertion_enable(false)?;

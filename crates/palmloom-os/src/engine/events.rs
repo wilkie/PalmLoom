@@ -880,6 +880,13 @@ impl Engine {
         (x, y)
     }
 
+    /// Where the pen went down, its going down not said yet: a drag's
+    /// start, wherever it has moved to since [measured: case:dragbusy].
+    fn pen_put_down(&self) -> (i16, i16) {
+        let (x, y, _) = self.events.pen;
+        self.events.drag.as_ref().map_or((x, y), |drag| drag.at(drag.down))
+    }
+
     /// The pen moved to where a drag has it now, to its end once lifted.
     fn pen_dragged(&mut self) {
         if let Some(drag) = &self.events.drag {
@@ -899,10 +906,23 @@ impl Engine {
     }
 
     /// Whether the digitizer is read this tick: every second one from the
-    /// pen's going down till it is lifted.
+    /// pen's going down till it is lifted. Of one put down while the
+    /// program is busy, too, from six ticks before it is said to be down:
+    /// the interrupt that sees it eight before, which takes little, then
+    /// each read (`PenGetRawPen` while Find searches, two traced).
     pub(super) fn digitizer_read(&self) -> bool {
-        self.pen_down_now()
-            && self.events.presses.last().is_some_and(|&(down, _)| self.events.ticks.wrapping_sub(down).is_multiple_of(MOVE_TICKS))
+        const SETTLING: u32 = 6;
+        let now = self.events.ticks;
+        let read = |down: u32| now.wrapping_sub(down).is_multiple_of(MOVE_TICKS);
+        self.pen_down_now() && self.events.presses.last().is_some_and(|&(down, _)| read(down))
+            || self.events.later.iter().any(|later| {
+                let (at, held) = match later {
+                    Later::Tap { at, ticks, .. } => (*at, *ticks),
+                    Later::Stroke { at, ms, .. } => (*at, ms / 10),
+                    _ => return false,
+                };
+                now + SETTLING >= at && now < at + held && read(at)
+            })
     }
 
     /// How many ticks from now the pen is held.
@@ -1010,7 +1030,7 @@ impl Engine {
         self.pen_dragged();
         let down = self.pen_down_now();
         if down && !self.events.said_down && !self.events.entered_for_pen {
-            let (x, y, _) = self.events.pen;
+            let (x, y) = self.pen_put_down();
             self.events.entered_for_pen = true;
             self.pen_into_window((x, y))?;
             if !self.events.changes.is_empty() {
@@ -1020,7 +1040,7 @@ impl Engine {
         let (left, top) = self.active_origin()?;
         if down && !self.events.said_down {
             // Down: its point, and the tap count left as it was.
-            let (x, y, _) = self.events.pen;
+            let (x, y) = self.pen_put_down();
             let point = (x - left, y - top);
             self.events.said_down = true;
             self.events.entered_for_pen = false;

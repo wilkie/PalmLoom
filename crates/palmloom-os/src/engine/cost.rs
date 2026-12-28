@@ -138,6 +138,9 @@ impl Engine {
             // 6 of the probe the launch was fitted to. 200 resources more
             // take 0.475 ticks more, 400 0.958 (launchinstall2 and 3), and
             // Bridge, holding them 80th and 81st of 81, 0.60 (traced).
+            // Launched without globals, as Find's programs are, none of it:
+            // 0.012 ticks to `SysAppExit` (27 traced).
+            0xA08F if self.launch.2 & super::NEW_GLOBALS == 0 => 1_000.0,
             0xA08F => {
                 let passed = self.own_position(*b"code", 0)
                     + self.own_position(*b"data", 0)

@@ -5,7 +5,7 @@ use super::super::events::Waiting;
 use super::super::{Answer, Engine, TICK, fault};
 
 /// The System's form, its Done, its two arrows and the first of its pages'
-/// pictures, and the last page [read out: +$58704, +$587CA].
+/// pictures, and the last page [read out: +$50704, +$507CA].
 const FORM: u16 = 11200;
 const DONE: u16 = 11202;
 const ARROWS: (u16, u16) = (11203, 11204);
@@ -32,7 +32,7 @@ impl Engine {
     /// Graffiti's strokes: a page asked for, or, of 0xFF, the punctuation's
     /// under the punctuation shift, the extended shift's under that, and
     /// else the first; waited on, its arrows and the scroll button turning
-    /// it a page, till Done [read out: +$587CA; measured:
+    /// it a page, till Done [read out: +$507CA; measured:
     /// case:graffitihelp, case:graffitihelpcalls; the pages the two shifts
     /// open it at read out only].
     pub(in super::super) fn graffiti_help(&mut self, page: u8) -> Answer {
@@ -125,7 +125,7 @@ impl Engine {
     }
 
     /// The page before or the one after shown in this one's place, and the
-    /// arrows set; nothing past either end [read out: +$58704].
+    /// arrows set; nothing past either end [read out: +$50704].
     fn graffiti_page(&mut self, form: u32, arrows: (u16, u16), page: &mut u16, way_down: bool) -> Answer {
         let to = if way_down { *page + 1 } else { page.wrapping_sub(1) };
         if to > LAST {

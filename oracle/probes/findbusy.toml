@@ -1,0 +1,3 @@
+about = "Find's search stopped late by a tap, and gone on with"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

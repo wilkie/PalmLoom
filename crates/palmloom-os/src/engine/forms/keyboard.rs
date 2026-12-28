@@ -74,7 +74,7 @@ impl Engine {
     pub(in super::super) fn sys_keyboard_dialog(&mut self) -> Answer {
         // Nothing where the form's window is not the active one, as before
         // the program has taken the event that makes it so [read out:
-        // +$4F850; measured: case:graffitihelpcalls].
+        // +$47850; measured: case:graffitihelpcalls].
         if !self.window_entered(self.forms.active) {
             return Ok(());
         }

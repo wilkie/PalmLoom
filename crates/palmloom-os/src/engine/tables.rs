@@ -1036,8 +1036,9 @@ impl Engine {
 
     /// `Boolean TblFindRowID(TableType *tableP, UInt16 id, Int16
     /// *rowP)` and `TblFindRowData(..., UInt32 data, Int16 *rowP)`: the
-    /// first row of it; none found, the row not written
-    /// [measured: case:tables#get].
+    /// first usable row of it; none found, the row not written
+    /// [measured: case:tables#get; read out: +$4ECEA, +$4ED48; measured:
+    /// case:mailreturn, the body's row pushed past the table's foot].
     fn find_row(&mut self, field: u32, wide: bool) -> Answer {
         let table = self.table_arg()?;
         let (want, pointer) = if wide {
@@ -1046,6 +1047,9 @@ impl Engine {
             (u32::from(self.arg16(4)?), self.arg32(6)?)
         };
         for row in 0..self.read16(table + ROWS)? {
+            if !self.row_flag(table, row, ROW_USABLE)? {
+                continue;
+            }
             let at = self.row_at(table, row)? + field;
             let value = if wide {
                 self.read32(at)?

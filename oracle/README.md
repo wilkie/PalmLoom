@@ -1051,6 +1051,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dragbusy` | A drag begun while the Address Book is opening its edit view: the pen moves on meanwhile, and what is selected is from where it is once the field follows it |
 | `addrcommandcursor` | "Command:" drawn over the insertion point, the Address Book's Look Up line's, turns it off, and it is not on again as "Command:" goes, nor after Find |
 | `calcextended` | The extended shift is kept through a tap in the Calculator's display, a field that cannot be edited: the command stroke's line after it is an x, not the command |
+| `mailreturn` | A return in the To line of Mail's new message: the body's row, pushed past the table's foot, is no longer usable, `TblFindRowID` passes it over, and Mail puts it back shorter |
+| `findbusy` | Find's search stopped by a tap as To Do's ends, before Mail's: how long each program takes to be asked, by its resources, its heading and the text it looks through; Find More goes on from To Do |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
