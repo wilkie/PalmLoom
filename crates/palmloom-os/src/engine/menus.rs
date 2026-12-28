@@ -310,8 +310,9 @@ impl Engine {
         [left - 2, top - 1, width + 5, height + 4]
     }
 
-    /// The bar opened, and its current pull-down; they the active window
-    /// and the draw window [measured: case:menus#menu key].
+    /// The bar opened, and its current pull-down; they the draw window,
+    /// and the active one by the next event's [measured: case:menus#menu
+    /// key; case:menudraw#bar, the form's active until then].
     /// The insertion point taken away while it shows, and put back as it
     /// closes [read out: +$4362C, +$42FAA].
     fn open_menu(&mut self, bar: u32) -> Answer {
@@ -323,13 +324,7 @@ impl Engine {
         self.write32(bar + SAVED_ACTIVE, self.events.active)?;
         let was = self.draw;
         self.draw = window;
-        // Each title in the bold font, four in from its place.
-        for index in 0..self.menu_count(bar)? {
-            let pull_down = self.pull_down(bar, index)?;
-            let [left, top, _, _] = self.rect(pull_down + TITLE_BOUNDS)?;
-            let title = self.string(self.read32(pull_down + TITLE)?)?;
-            self.draw_text(BOLD, &title, (left + 4, top), Ink::Paint)?;
-        }
+        self.draw_titles(bar)?;
         self.draw = was;
         self.set_bar_attr(bar, VISIBLE, true)?;
         let current = self.read16(bar + CUR_MENU)?;
@@ -337,17 +332,47 @@ impl Engine {
         // [measured: case:datemenus#reopened].
         if current == NO_MENU {
             let window = self.read32(bar + BAR_WIN)?;
-            let active = self.events.active;
-            self.change_window(active, window, None);
+            self.activate_later(window);
             self.draw = window;
             return Ok(());
         }
         self.open_pull_down(bar, current)?;
         let pull_down = self.read32(self.pull_down(bar, current)? + MENU_WIN)?;
-        let active = self.events.active;
-        self.change_window(active, pull_down, None);
+        self.activate_later(pull_down);
         self.draw = pull_down;
         self.invert_chosen(bar, current)
+    }
+
+    /// The bar's titles, in the window drawn in: each in the bold font,
+    /// four in from its place.
+    fn draw_titles(&mut self, bar: u32) -> Answer {
+        for index in 0..self.menu_count(bar)? {
+            let pull_down = self.pull_down(bar, index)?;
+            let [left, top, _, _] = self.rect(pull_down + TITLE_BOUNDS)?;
+            let title = self.string(self.read32(pull_down + TITLE)?)?;
+            self.draw_text(BOLD, &title, (left + 4, top), Ink::Paint)?;
+        }
+        Ok(())
+    }
+
+    /// `void MenuDrawMenu(MenuBarType *menuP)`: the menu opened as the menu
+    /// key opens it, on the pull-down it was left on. One showing, no
+    /// pull-down open: its frame and titles drawn again where they are,
+    /// nothing under them erased [read out: +$43610; measured:
+    /// case:menudraw].
+    pub(super) fn menu_draw_menu(&mut self) -> Answer {
+        let bar = self.arg32(0)?;
+        if self.bar_attr(bar)? & VISIBLE == 0 {
+            return self.open_menu(bar);
+        }
+        if self.read16(bar + CUR_MENU)? != NO_MENU {
+            return fault("MenuDrawMenu of a menu showing a pull-down: not measured");
+        }
+        let window = self.read32(bar + BAR_WIN)?;
+        self.draw_frame_of(window)?;
+        self.draw = window;
+        self.draw_titles(bar)?;
+        self.write32(bar + SAVED_ACTIVE, self.events.active)
     }
 
     /// The item chosen last, where the menu opens again on its pull-down:
@@ -469,6 +494,11 @@ impl Engine {
         self.write32(bar + BITS_BEHIND, 0)?;
         self.set_bar_attr(bar, VISIBLE, false)?;
         let saved = self.read32(bar + SAVED_ACTIVE)?;
+        // Its own enter not given yet: it goes active no more, the events
+        // of both changes still to come.
+        if let Some(opened) = self.events.activating.take_if(|&mut opened| opened != saved) {
+            self.events.active = opened;
+        }
         let active = self.events.active;
         if active != saved {
             self.change_window(active, saved, None);
@@ -816,7 +846,8 @@ impl Engine {
             let on_pull_down =
                 current != NO_MENU && inside(self.rect(self.pull_down(bar, current)? + BOUNDS)?, point);
             if !on_pull_down {
-                self.write16(bar + CUR_ITEM, 0xFFFF)?;
+                // The item chosen last still the one [measured:
+                // case:menudraw#outside].
                 return self.close_menu(bar);
             }
         }

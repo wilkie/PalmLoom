@@ -1,0 +1,3 @@
+about = "A menu opened by the program itself, with MenuDrawMenu"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

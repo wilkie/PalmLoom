@@ -887,6 +887,7 @@ impl Engine {
             0xA2E4 => self.fnt_get_scroll_values(),
             0xA1C2 => self.menu_get_active_menu(),
             0xA1BF => self.menu_handle_event(),
+            0xA1C0 => self.menu_draw_menu(),
             0xA111 => self.ctl_get_value(),
             0xA112 => self.ctl_set_value(),
             0xA113 => self.ctl_get_label(),

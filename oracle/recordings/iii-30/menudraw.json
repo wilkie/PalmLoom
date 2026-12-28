@@ -1,0 +1,327 @@
+{
+  "case": "menudraw",
+  "caseHash": "sha256:0b7940638c1df501fa06ca93cea2c9e0461f9fcda7ac265dec9e65327b7f02a1",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "bar",
+          "function": "drawn",
+          "result": "DA16AC58 1541 0 0 159 53"
+        },
+        {
+          "args": "bar",
+          "function": "active window",
+          "result": "the form's"
+        },
+        {
+          "args": "bar",
+          "function": "draw window",
+          "result": "other"
+        },
+        {
+          "args": "bar",
+          "function": "visible",
+          "result": "1"
+        },
+        {
+          "args": "bar",
+          "function": "current menu",
+          "result": "0"
+        },
+        {
+          "args": "bar",
+          "function": "current item",
+          "result": "-1"
+        },
+        {
+          "args": "bar",
+          "function": "active menu",
+          "result": "0"
+        },
+        {
+          "args": "stroke 50,8 50,8 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "drawn",
+          "result": "86F5E8F2 1476 0 0 159 38",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "active window",
+          "result": "the bar's",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "draw window",
+          "result": "the bar's",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "visible",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "current menu",
+          "result": "1",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "current item",
+          "result": "-1",
+          "section": "title"
+        },
+        {
+          "args": "title",
+          "function": "active menu",
+          "result": "0",
+          "section": "title"
+        },
+        {
+          "args": "stroke 50,21 50,21 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "menu event",
+          "result": "1411",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "active window",
+          "result": "the form's",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "draw window",
+          "result": "the form's",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "visible",
+          "result": "0",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "current menu",
+          "result": "1",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "current item",
+          "result": "0",
+          "section": "item"
+        },
+        {
+          "args": "item",
+          "function": "active menu",
+          "result": "0",
+          "section": "item"
+        },
+        {
+          "args": "again",
+          "function": "drawn",
+          "result": "9E22C721 1830 0 0 159 38",
+          "section": "item"
+        },
+        {
+          "args": "again",
+          "function": "active window",
+          "result": "the form's",
+          "section": "item"
+        },
+        {
+          "args": "again",
+          "function": "draw window",
+          "result": "other",
+          "section": "item"
+        },
+        {
+          "args": "again",
+          "function": "visible",
+          "result": "1",
+          "section": "item"
+        },
+        {
+          "args": "again",
+          "function": "current menu",
+          "result": "1",
+          "section": "item"
+        },
+        {
+          "args": "again",
+          "function": "current item",
+          "result": "0",
+          "section": "item"
+        },
+        {
+          "args": "again",
+          "function": "active menu",
+          "result": "0",
+          "section": "item"
+        },
+        {
+          "args": "stroke 80,120 80,120 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "menu handled, error",
+          "result": "0",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "active window",
+          "result": "the form's",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "draw window",
+          "result": "the form's",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "visible",
+          "result": "0",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "current menu",
+          "result": "1",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "current item",
+          "result": "0",
+          "section": "outside"
+        },
+        {
+          "args": "outside",
+          "function": "active menu",
+          "result": "0",
+          "section": "outside"
+        },
+        {
+          "args": "drawn over",
+          "function": "drawn",
+          "result": "69F68D13 2796 0 0 159 39",
+          "section": "outside"
+        },
+        {
+          "args": "while it shows",
+          "function": "drawn",
+          "result": "BBAC55AD 2415 0 0 159 39",
+          "section": "outside"
+        },
+        {
+          "args": "while it shows",
+          "function": "active window",
+          "result": "the form's",
+          "section": "outside"
+        },
+        {
+          "args": "while it shows",
+          "function": "draw window",
+          "result": "the bar's",
+          "section": "outside"
+        },
+        {
+          "args": "while it shows",
+          "function": "visible",
+          "result": "1",
+          "section": "outside"
+        },
+        {
+          "args": "while it shows",
+          "function": "current menu",
+          "result": "-1",
+          "section": "outside"
+        },
+        {
+          "args": "while it shows",
+          "function": "current item",
+          "result": "0",
+          "section": "outside"
+        },
+        {
+          "args": "while it shows",
+          "function": "active menu",
+          "result": "0",
+          "section": "outside"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

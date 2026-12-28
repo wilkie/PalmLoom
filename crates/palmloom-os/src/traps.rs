@@ -402,6 +402,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA1BD, "MenuInit", 2),
     kept_trap(0xA1BE, "MenuDispose", 4),
     kept_trap(0xA1BF, "MenuHandleEvent", 12),
+    kept_trap(0xA1C0, "MenuDrawMenu", 4),
     kept_trap(0xA1C1, "MenuEraseStatus", 4),
     kept_trap(0xA1C2, "MenuGetActiveMenu", 0),
     kept_trap(0xA1C3, "MenuSetActiveMenu", 4),

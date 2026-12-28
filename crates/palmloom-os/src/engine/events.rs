@@ -151,7 +151,7 @@ pub(super) struct Events {
     exited: u32,
     /// The window `WinSetActiveWindow` was given, made active and drawn
     /// in when its enter event is got.
-    activating: Option<u32>,
+    pub(super) activating: Option<u32>,
     /// Each with the point it says, where that is not the last one's.
     changes: VecDeque<Change>,
     /// The pen on the glass, where a probe has asked for it: where, and
