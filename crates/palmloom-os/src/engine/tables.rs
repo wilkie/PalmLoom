@@ -1535,15 +1535,13 @@ impl Engine {
     }
 
     /// `Boolean TblHandleEvent(TableType *tableP, EventType *event)`, of
-    /// a `fldHeightChangedEvent` of the field it edits: the rows below the
-    /// one edited moved down by what it grows, the screen's bits with
-    /// them, what they leave erased; the row and its field as tall as the
-    /// event says, the field drawn from its first line; the insertion
-    /// point where it says; handled [measured:
+    /// a `fldHeightChangedEvent` of the field it edits: the row and its
+    /// field as tall as the event says, the rows moved to fit
+    /// (`fit_edited_row`), the field drawn from its first line; the
+    /// insertion point where it says; handled [measured:
     /// case:datepaste#pasted, its trace: `WinScrollRectangle`,
     /// `FldSetBounds`, `FldSetInsPtPosition`, and the Date Book draws its
-    /// table again after]. Shorter, another event, or not editing: not
-    /// measured.
+    /// table again after]. Another event, or not editing: not measured.
     pub(super) fn tbl_handle_event(&mut self) -> Answer {
         let (table, event) = (self.table_arg()?, self.arg32(4)?);
         let kind = self.read16(event)?;
@@ -1562,28 +1560,129 @@ impl Engine {
         };
         let height = i32::from(self.read16(event + 14)? as i16);
         let at = self.read16(event + 16)?;
-        let (l, t, w, h) = self.plain_rectangle(field + 2)?;
-        let grown = height - h;
-        if grown < 0 {
-            return fault("a table's field grown shorter: not measured");
-        }
-        if grown > 0 {
-            let [tl, tt, tw, th] = self.rect_at_table(table)?;
-            let below = t + h;
-            let (from_height, to) = (tt + th - below - grown, below + grown);
-            if from_height > 0 {
-                self.move_bits([tl, below, tw, from_height], (tl, to))?;
-            }
-            self.rectangle_in_draw([tl, below, tw, grown.min(tt + th - below)], 0, Mode::Erase)?;
-            let row = self.read16(table + CURRENT_ROW)?;
-            let at_row = self.row_at(table, row)? + ROW_HEIGHT;
-            let tall = self.read16(at_row)? as i16;
-            self.write16(at_row, (i32::from(tall) + grown) as u16)?;
-            self.write_rectangle(field + 2, [l, t, w, height])?;
-        }
+        self.fit_edited_row(table, field, height)?;
         self.show_grown(field, at)?;
         self.cpu.registers.d[0] = 1;
         Ok(())
+    }
+
+    /// The row edited as tall as its field now is, the field's rectangle
+    /// with it: too tall for the table below the field's top, rows taken off
+    /// the table's top till it fits, and those left scrolled up; else the
+    /// rows below moved down, those past the table's foot made unusable, or
+    /// up [read out: +$4D8A6; measured: case:tablegrown].
+    fn fit_edited_row(&mut self, table: u32, field: u32, height: i32) -> Answer {
+        let (l, mut t, w, h) = self.plain_rectangle(field + 2)?;
+        let [tl, tt, tw, th] = self.rect_at_table(table)?;
+        let row = self.read16(table + CURRENT_ROW)?;
+        let foot = tt + th;
+        if height > foot - t {
+            let mut gone = 0;
+            let mut row = row;
+            while row != 0 && gone < height - (foot - t) {
+                gone += i32::from(self.read16(self.row_at(table, 0)? + ROW_HEIGHT)? as i16);
+                self.remove_row(table, 0)?;
+                row -= 1;
+            }
+            self.write16(table + CURRENT_ROW, row)?;
+            let left = t + h - tt - gone;
+            self.move_bits([tl, tt + gone, tw, left], (tl, tt))?;
+            self.rectangle_in_draw([tl, tt + left, tw, th - left], 0, Mode::Erase)?;
+            t -= gone;
+            let at = self.row_at(table, row)? + ROW_HEIGHT;
+            self.write16(at, height as u16)?;
+            for below in row + 1..self.read16(table + ROWS)? {
+                if self.row_flag(table, below, ROW_USABLE)? {
+                    self.set_row_flag(table, below, ROW_INVALID, true)?;
+                }
+            }
+        } else if height > h {
+            let (below, grown) = (t + h, height - h);
+            let left = foot - below - grown;
+            if left > 0 {
+                self.move_bits([tl, below, tw, left], (tl, below + grown))?;
+            }
+            self.rectangle_in_draw([tl, below, tw, grown.min(foot - below)], 0, Mode::Erase)?;
+            let at = self.row_at(table, row)? + ROW_HEIGHT;
+            let tall = i32::from(self.read16(at)? as i16);
+            self.write16(at, (tall + grown) as u16)?;
+            self.rows_past_foot(table)?;
+        } else if height < h {
+            let (from, less) = (t + height, h - height);
+            let left = foot - from - less;
+            if left > 0 {
+                self.move_bits([tl, from + less, tw, left], (tl, from))?;
+            }
+            self.rectangle_in_draw([tl, foot - less, tw, less], 0, Mode::Erase)?;
+            let at = self.row_at(table, row)? + ROW_HEIGHT;
+            self.write16(at, height as u16)?;
+            let last = (0..self.read16(table + ROWS)?)
+                .rev()
+                .find_map(|row| match self.row_flag(table, row, ROW_USABLE) {
+                    Ok(true) => Some(Ok(row)),
+                    Ok(false) => None,
+                    Err(stop) => Some(Err(stop)),
+                })
+                .transpose()?;
+            if let Some(last) = last {
+                let [_, above, _, tall] = self.row_rectangle(table, last)?;
+                if above + tall > foot - less {
+                    self.set_row_flag(table, last, ROW_INVALID, true)?;
+                }
+            }
+        }
+        self.write_rectangle(field + 2, [l, t, w, height])
+    }
+
+    /// The rows past a table's foot made unusable, and to be drawn: one
+    /// across it erased [read out: +$4DA2C].
+    fn rows_past_foot(&mut self, table: u32) -> Answer {
+        let [left, top, width, tall] = self.rect_at_table(table)?;
+        let mut y = 0;
+        for row in 0..self.read16(table + ROWS)? {
+            if !self.row_flag(table, row, ROW_USABLE)? {
+                continue;
+            }
+            let height = i32::from(self.read16(self.row_at(table, row)? + ROW_HEIGHT)? as i16);
+            if y + height > tall {
+                if y < tall {
+                    self.rectangle_in_draw([left, top + y, width, tall - y], 0, Mode::Erase)?;
+                }
+                self.set_row_flag(table, row, ROW_INVALID, true)?;
+                self.set_row_flag(table, row, ROW_USABLE, false)?;
+            }
+            y += height;
+        }
+        Ok(())
+    }
+
+    /// A row and its items taken out, those below moved up; the last row's
+    /// ID nought, and it unusable and to be drawn [read out: +$4F186].
+    fn remove_row(&mut self, table: u32, row: u16) -> Answer {
+        let rows = self.read16(table + ROWS)?;
+        let columns = self.count(table, COLUMNS)?;
+        for to in row..rows.saturating_sub(1) {
+            let (from_at, to_at) = (self.row_at(table, to + 1)?, self.row_at(table, to)?);
+            for word in (0..ROW_SIZE).step_by(2) {
+                let value = self.read16(from_at + word)?;
+                self.write16(to_at + word, value)?;
+            }
+            let (from_at, to_at) = (self.item_at(table, to + 1, 0)?, self.item_at(table, to, 0)?);
+            for word in (0..columns * ITEM_SIZE).step_by(2) {
+                let value = self.read16(from_at + word)?;
+                self.write16(to_at + word, value)?;
+            }
+        }
+        let last = rows - 1;
+        let at = self.row_at(table, last)?;
+        self.write16(at, 0)?;
+        self.set_row_flag(table, last, ROW_INVALID, true)?;
+        self.set_row_flag(table, last, ROW_USABLE, false)
+    }
+
+    /// `void TblRemoveRow(TableType *tableP, Int16 row)`.
+    pub(super) fn tbl_remove_row(&mut self) -> Answer {
+        self.remove_row(self.table_arg()?, self.row_arg(4)?)
     }
 
     /// `FieldPtr TblGetCurrentField(TableType *tableP)`: the table's own

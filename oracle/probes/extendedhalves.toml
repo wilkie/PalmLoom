@@ -1,0 +1,3 @@
+about = "Graffiti's extended shift, and a tap in the other half"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

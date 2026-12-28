@@ -1097,6 +1097,7 @@ impl Engine {
             0xA1DF => self.tbl_mark_row_invalid(),
             0xA1E0 => self.tbl_mark_table_invalid(),
             0xA1E1 => self.tbl_get_selection(),
+            0xA1E3 => self.tbl_remove_row(),
             0xA1E4 => self.tbl_row_invalid(),
             0xA1E5 => self.tbl_redraw_table(),
             0xA1E6 => self.tbl_row_usable(),

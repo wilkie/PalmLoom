@@ -391,7 +391,7 @@ impl Engine {
             // after the stroke; case:graffitishortcut5, "123" after l; lu
             // after each Lunch, three backspaces].
             self.enqueue_key([key, 0, COMMAND]);
-        } else if self.events.graffiti.waiting == Waiting::Extended {
+        } else if self.events.graffiti.waiting == Waiting::Extended && !super::graffiti::NUMBERS.contains(&x) {
             // Under the extended shift, a bullet, and the shift gone
             // [measured: case:extendedshift#extended tapped].
             self.events.graffiti.waiting = Waiting::Nothing;
@@ -418,6 +418,9 @@ impl Engine {
                 return fault("the punctuation shift under caps lock: not measured");
             }
             self.graffiti[2] = false;
+            // The extended shift gone, a tap among the numbers the
+            // punctuation shift as ever [measured: case:extendedhalves].
+            self.events.graffiti.waiting = Waiting::Nothing;
             self.events.graffiti.punctuation = Some(super::graffiti::NUMBERS.contains(&x));
             self.show_graffiti_state(was, Some(PUNCTUATION_SHIFT))?;
         }

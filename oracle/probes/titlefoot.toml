@@ -1,0 +1,3 @@
+about = "The foot of a form's title, tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

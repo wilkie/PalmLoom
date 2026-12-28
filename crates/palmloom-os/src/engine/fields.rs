@@ -889,18 +889,23 @@ impl Engine {
             self.spend(scrolled);
         }
         self.redraw_field(field)?;
-        self.queue_height_changed(field)?;
+        // Not grown, it may take fewer lines, a character typed only where
+        // it is a space or a tab [read out: +$33A66, +$365CC].
+        if !self.queue_height_changed(field)? && (!typed || matches!(text, b" " | b"\t")) {
+            self.queue_height_less(field)?;
+        }
         Ok(true)
     }
 
     /// What a character typed costs beyond its drawing and the insertion
     /// point's: 39,000 clocks and 550 a character before it on its line;
     /// gone on to another line, its word with it, 230,000 more and 10,000
-    /// a line above, and 85,000 where the field scrolls (traced,
+    /// a line above, and each line scrolled as `scroll_cost` has it (traced,
     /// case:todonotekey's twelve lines of To Do's note: 7.3 to 8.3 ms a
     /// key along a line, 22 to 28 ms the one that wraps, and 33 to 35 past
-    /// the note's last line shown).
-    fn typed_cost(&self, field: u32, was_line: usize, was_top: usize) -> Result<f64, Stop> {
+    /// the note's last line shown; case:extendedhalves's first period, the
+    /// memo scrolled seven lines to it, 108 ms).
+    fn typed_cost(&mut self, field: u32, was_line: usize, was_top: usize) -> Result<f64, Stop> {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field));
         let line = shape.line_of(at);
@@ -910,7 +915,7 @@ impl Engine {
             clocks += 230_000.0 + 10_000.0 * count(line);
         }
         if self.top_line(field) != was_top {
-            clocks += 85_000.0;
+            clocks += self.scroll_cost(field, was_top)?;
         }
         Ok(clocks)
     }
@@ -991,9 +996,9 @@ impl Engine {
         Ok(true)
     }
 
-    fn queue_height_changed(&mut self, field: u32) -> Answer {
+    fn queue_height_changed(&mut self, field: u32) -> Result<bool, Stop> {
         if self.field_attr(field)? & DYNAMIC_SIZE == 0 {
-            return Ok(());
+            return Ok(false);
         }
         let shape = self.shape(field)?;
         let needed = shape.starts.len().max(1);
@@ -1002,11 +1007,28 @@ impl Engine {
         // high, typed into [measured: case:mail#body; its trace: each key
         // one `TblHandleEvent`, no height's event].
         if needed <= visible {
-            return Ok(());
+            return Ok(false);
         }
         let height = (needed as i32 * shape.line) as i16;
         let at = self.insertion(field);
-        self.enqueue_height_changed(field, height, at)
+        self.enqueue_height_changed(field, height, at)?;
+        Ok(true)
+    }
+
+    /// The same where lines it shows are left empty at its end, as text is
+    /// taken out: its height the lines left, one at least [read out:
+    /// +$348DC; measured: case:tablegrown#shrunk].
+    fn queue_height_less(&mut self, field: u32) -> Answer {
+        if self.field_attr(field)? & DYNAMIC_SIZE == 0 {
+            return Ok(());
+        }
+        let shape = self.shape(field)?;
+        let left = shape.starts.len().saturating_sub(self.top_line(field)).max(1);
+        if left >= shape.visible() {
+            return Ok(());
+        }
+        let at = self.insertion(field);
+        self.enqueue_height_changed(field, (left as i32 * shape.line) as i16, at)
     }
 
     /// `void FldSendHeightChangeNotification(const FieldType *fldP, UInt16
@@ -1123,7 +1145,8 @@ impl Engine {
         self.set_field_text(field, &whole, false)?;
         self.set_insertion(field, from as u16)?;
         self.set_field_attr(field, DIRTY, true)?;
-        self.redraw_field(field)
+        self.redraw_field(field)?;
+        self.queue_height_less(field)
     }
 
     /// `Boolean FldInsert(FieldType *fldP, const Char *insertChars, UInt16

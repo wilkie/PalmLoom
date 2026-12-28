@@ -1382,6 +1382,17 @@ headings as it comes to each program, about three ticks for each, most of them
 spent seeking the next; the program that called it, searched first, is sought
 and passed over later in the order (`findsearching`).
 
+A tap among the numbers after the extended shift's stroke is the punctuation
+shift's, the extended shift gone; only among the letters is it a bullet
+(`extendedhalves`). In a dialog the stroke to the field before does nothing
+(`dialogfields`). A form's title takes taps fifteen rows down (`titlefoot`).
+
+A table's field grown too tall for the room below its top has rows taken off the
+table's top till it fits, and the rest scrolled up; one with room moves the
+rows below down, those past the foot made unusable. Text taken out that leaves
+lines empty queues a `fldHeightChangedEvent` too, and the rows below move up
+(`tablegrown`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

@@ -89,6 +89,8 @@ const LIST_DRAW_FUNCTION: u32 = 28;
 
 /// The scroll button's lower half, as a key.
 const PAGE_DOWN_KEY: u16 = 0x000C;
+/// `prevFieldChr`.
+const PREV_FIELD_KEY: u16 = 0x0103;
 /// The scroll button's upper half, as a key.
 const PAGE_UP_KEY: u16 = 0x000B;
 /// The silkscreen's Find, as a key.
@@ -1333,7 +1335,9 @@ impl Engine {
                 TITLE => {
                     let text = self.string(self.read32(at + 8)?)?;
                     let (wide, _) = Self::measured(TITLE_FONT, &text)?;
-                    if Self::contains([0, 0, wide + 5, 13], point) {
+                    // Fifteen tall [read out: +$3FAE6; measured:
+                    // case:titlefoot].
+                    if Self::contains([0, 0, wide + 5, 15], point) {
                         let id = self.read16(form + FORM_ID)?;
                         self.enqueue_form_event(FRM_TITLE_ENTER, id)?;
                         return Ok(true);
@@ -3464,6 +3468,11 @@ impl Engine {
             // shown, and the letter after it dropped as any is
             // [measured: case:memodetailswrite#command, #commandi].
             if key == 0x0106 && modifiers == 0 && field.is_none() {
+                continue;
+            }
+            // The stroke to the field before, dropped [measured:
+            // case:dialogfields].
+            if key == PREV_FIELD_KEY && !self.command_waits()? {
                 continue;
             }
             // The command stroke with a field: "Command:" shown,
