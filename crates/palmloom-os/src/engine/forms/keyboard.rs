@@ -283,8 +283,10 @@ impl Engine {
     /// drawn plain again first; the shift or cap key on, every label drawn
     /// again as it says, the key left inverted; cap again, off. The arrows
     /// set after a key. Tab and return given as the keys they are, as in
-    /// the field [measured: case:keyboardlayouts]. Lifted off the key, not
-    /// measured.
+    /// the field [measured: case:keyboardlayouts]. Dragged off
+    /// its key and lines, it is drawn plain, and inverted again back on it;
+    /// lifted off it, nothing is typed [read out: +$46F64 to +$47044;
+    /// measured: case:keyboarddrag].
     #[allow(clippy::too_many_arguments)]
     fn key_tapped(
         &mut self,
@@ -298,7 +300,27 @@ impl Engine {
     ) -> Result<Modifier, super::super::Stop> {
         self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        let mut on = true;
+        for (tick, (x, y)) in self.drag_timed() {
+            let [key_left, key_top, width, height] = key.inside;
+            let within = (key_left..=key_left + width).contains(&(x - left))
+                && (key_top - 1..=key_top + height).contains(&(y - top));
+            if within != on {
+                self.pictures_taken(Some(tick.saturating_sub(1)))?;
+                if tick > self.events.ticks {
+                    self.woken_at(tick);
+                }
+                self.rectangle_in_draw(key.inside, 0, Mode::Invert)?;
+                on = within;
+            }
+        }
+        if let Some(until) = self.pen_until() {
+            self.pictures_taken(Some(until.saturating_sub(1)))?;
+        }
         let (x, y) = self.track_pen();
+        if !on {
+            return Ok(state);
+        }
         let lifted = (i32::from(x) - left, i32::from(y) - top);
         // A pixel left of the window, as on its first key [measured:
         // case:keyboardsides].

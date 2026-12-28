@@ -1,0 +1,3 @@
+about = "Where the insertion point is drawn at the end of a wrapped line"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -72,6 +72,9 @@ pub(super) struct Fields {
     /// Each field's insertion point, an offset into its text, and its
     /// first line shown, by where the field is.
     kept: std::collections::BTreeMap<u32, (u16, u16)>,
+    /// The fields whose insertion point, at a wrapped line's start, is at
+    /// the end of the line above instead, and the offset it was put at.
+    upper: std::collections::BTreeMap<u32, u16>,
     /// An insertion point `FldSetInsertionPoint` put past the text's end:
     /// as given, and where it is kept, at the end.
     past_end: std::collections::BTreeMap<u32, (u16, u16)>,
@@ -576,11 +579,43 @@ impl Engine {
 
     /// The insertion point put at an offset, its lines scrolled to show it,
     /// and the insertion point moved there where the field has the focus.
+    /// Where a line wraps, at the end of the line above, but after a
+    /// linefeed [read out: +$34BBA to +$34C2C; measured: case:wrapcursor].
     pub(super) fn set_insertion(&mut self, field: u32, at: u16) -> Answer {
+        let shape = self.shape(field)?;
+        let end = usize::from(at).min(shape.text.len());
+        let above = end.checked_sub(1).is_some_and(|before| shape.text[before] != b'\n');
+        self.put_insertion(field, at, above)
+    }
+
+    /// The insertion point put where the pen is: on the line it is on
+    /// [read out: +$34F64; measured: case:wrapcursor].
+    fn insertion_tapped(&mut self, field: u32, at: usize, (_, y): (i32, i32)) -> Answer {
+        let shape = self.shape(field)?;
+        let row = ((y - shape.bounds[1]) / shape.line).max(0) as usize;
+        let above = self.top_line(field) + row < shape.line_of(at);
+        self.put_insertion(field, at as u16, above)
+    }
+
+    /// The line a field's insertion point is on.
+    fn insertion_line(&self, field: u32, shape: &Shape) -> usize {
+        let at = self.insertion(field);
+        let line = shape.line_of(usize::from(at));
+        let begins = shape.starts.get(line) == Some(&usize::from(at));
+        if line > 0 && begins && self.fields.upper.get(&field) == Some(&at) { line - 1 } else { line }
+    }
+
+    fn put_insertion(&mut self, field: u32, at: u16, above: bool) -> Answer {
         let shape = self.shape(field)?;
         let at = at.min(shape.text.len() as u16);
         let mut top = self.top_line(field);
-        let line = shape.line_of(usize::from(at));
+        self.fields.kept.insert(field, (at, top as u16));
+        if above {
+            self.fields.upper.insert(field, at);
+        } else {
+            self.fields.upper.remove(&field);
+        }
+        let line = self.insertion_line(field, &shape);
         let visible = shape.visible().max(1);
         if line < top {
             top = line;
@@ -612,7 +647,7 @@ impl Engine {
     fn place_insertion_point(&mut self, field: u32) -> Answer {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field));
-        let line = shape.line_of(at);
+        let line = self.insertion_line(field, &shape);
         let start = shape.starts.get(line).copied().unwrap_or(0);
         let before = font::line_width(usize::from(shape.font), &shape.text[start..at]);
         let row = line as i32 - self.top_line(field) as i32;
@@ -864,7 +899,7 @@ impl Engine {
     /// it would pass the field's limit.
     fn put_in(&mut self, field: u32, text: &[u8], typed: bool) -> Result<bool, Stop> {
         let was_top = self.top_line(field);
-        let was_line = self.shape(field)?.line_of(usize::from(self.insertion(field)));
+        let was_line = self.insertion_line(field, &self.shape(field)?);
         let mut whole = self.field_text(field)?;
         let (first, last) = self.selection(field)?;
         let (from, to) = if first < last {
@@ -917,7 +952,7 @@ impl Engine {
     fn typed_cost(&mut self, field: u32, was_line: usize, was_top: usize) -> Result<f64, Stop> {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field));
-        let line = shape.line_of(at);
+        let line = self.insertion_line(field, &shape);
         let before = at - shape.starts.get(line).copied().unwrap_or(0).min(at);
         let mut clocks = 39_000.0 + 550.0 * count(before);
         if line > was_line {
@@ -2028,7 +2063,7 @@ impl Engine {
     fn past_insertion_line(&mut self, field: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field)).min(shape.text.len());
-        let line = shape.line_of(at);
+        let line = self.insertion_line(field, &shape);
         let [left, top, width, _] = shape.bounds;
         let row = line as i32 - self.top_line(field) as i32;
         let y0 = top + row * shape.line;
@@ -2116,7 +2151,7 @@ impl Engine {
             self.redraw_field(field)?;
         }
         let at = self.offset_at(field, point)?;
-        self.set_insertion(field, at as u16)?;
+        self.insertion_tapped(field, at, point)?;
         self.fields.pressed = Some((field, point));
         Ok(())
     }
@@ -2168,7 +2203,7 @@ impl Engine {
             return self.field_tapped(field, down);
         }
         self.set_selection(field, (anchor.min(end) as u16, anchor.max(end) as u16))?;
-        self.set_insertion(field, end as u16)?;
+        self.insertion_tapped(field, end, up)?;
         self.redraw_field(field)
     }
 
@@ -2299,7 +2334,7 @@ impl Engine {
     /// Whether a field's insertion point is on a line it shows.
     fn insertion_shown(&mut self, field: u32) -> Result<bool, Stop> {
         let shape = self.shape(field)?;
-        let line = shape.line_of(usize::from(self.insertion(field)));
+        let line = self.insertion_line(field, &shape);
         let top = self.top_line(field);
         Ok((top..top + shape.visible()).contains(&line))
     }

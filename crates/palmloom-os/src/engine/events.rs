@@ -944,6 +944,11 @@ impl Engine {
         self.events.said_down = false;
     }
 
+    /// The tick the pen, down, is lifted by.
+    pub(super) fn pen_until(&self) -> Option<u32> {
+        self.events.touch.map(|(_, _, until)| until)
+    }
+
     /// The pen followed until it is lifted, the ticks passing: where it was
     /// lifted, on the display.
     pub(super) fn track_pen(&mut self) -> (i16, i16) {
@@ -1404,11 +1409,14 @@ impl Engine {
     /// their times: a screen waiting for ever until it is tapped is as it
     /// will be until then.
     pub(super) fn pictures_before_tap(&mut self) -> Answer {
-        let Some((_, tap)) = self.next_coming() else {
+        let Some((index, tap)) = self.next_coming() else {
             return self.pictures_until(None);
         };
-        // A turn due at the tap's own tick, after it.
-        self.pictures_until(Some(tap.saturating_sub(1)))?;
+        // A turn due at the tap's own tick, after it; at a button's,
+        // before it, its key queued 1.4 ticks after it is pressed (Find
+        // open, the scroll button pressed as a turn was due: traced).
+        let button = matches!(self.events.later.get(index), Some(Later::Button { .. }));
+        self.pictures_until(Some(if button { tap } else { tap.saturating_sub(1) }))?;
         self.pictures_taken(Some(tap))
     }
 

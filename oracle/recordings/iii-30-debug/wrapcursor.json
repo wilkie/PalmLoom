@@ -1,0 +1,109 @@
+{
+  "case": "wrapcursor",
+  "caseHash": "sha256:fd9b875fd9531335dee771d4a589710e7771e679bbeccd646e7f37aaa49fa3c6",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 60 24 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 150 65 after 3500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "end",
+          "function": "picture",
+          "result": "3850"
+        },
+        {
+          "args": "tap 1 76 after 5000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "start",
+          "function": "picture",
+          "result": "5350"
+        },
+        {
+          "args": "stroke 125,65 140,65 153,65 after 6500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "dragged",
+          "function": "picture",
+          "result": "7900"
+        },
+        {
+          "args": "stroke 35,190 65,190 after 8500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "space",
+          "function": "picture",
+          "result": "10000"
+        },
+        {
+          "args": "tap 14 175 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "end",
+          "function": "drawn",
+          "result": "EF1554FE 4830 0 0 159 159"
+        },
+        {
+          "args": "start",
+          "function": "drawn",
+          "result": "617101B5 4821 0 0 159 159"
+        },
+        {
+          "args": "dragged",
+          "function": "drawn",
+          "result": "0E061680 4829 0 0 159 159"
+        },
+        {
+          "args": "space",
+          "function": "drawn",
+          "result": "EF1554FE 4830 0 0 159 159"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
