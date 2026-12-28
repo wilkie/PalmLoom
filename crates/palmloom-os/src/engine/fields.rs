@@ -442,7 +442,7 @@ impl Engine {
     /// `GrfSetState` on a new memo Memo Pad has begun with "N", and the
     /// next letter is small].
     pub(super) fn shift_if_empty(&mut self, field: u32) -> Answer {
-        if self.field_attr(field)? & AUTO_SHIFT != 0 {
+        if self.field_attr(field)? & AUTO_SHIFT != 0 && self.takes_focus(field)? {
             let empty = self.field_text(field)?.is_empty();
             self.set_upper_shift(empty)?;
         }
@@ -774,6 +774,10 @@ impl Engine {
     /// not shown.
     pub(super) fn fld_erase_field(&mut self) -> Answer {
         let field = self.field_arg()?;
+        self.erase_field(field)
+    }
+
+    pub(super) fn erase_field(&mut self, field: u32) -> Answer {
         // Its insertion point taken away first, where it has the focus
         // and is shown [read out: +$362A6].
         let attr = self.field_attr(field)?;
@@ -1534,7 +1538,11 @@ impl Engine {
             // case:addrdelete#listed, case:expensewho#back].
             self.graffiti[2] = false;
         }
-        if let Some(field) = field {
+        // None given one that is not usable or cannot be edited [read out:
+        // +$367D8; measured: case:showfocus, one hidden].
+        if let Some(field) = field
+            && self.takes_focus(field)?
+        {
             self.set_field_attr(field, HAS_FOCUS, true)?;
             self.place_insertion_point(field)?;
             // Enabled where the field is shown [read out: +$3683A], and
@@ -1548,6 +1556,11 @@ impl Engine {
             self.events.graffiti.punctuation = false;
         }
         Ok(())
+    }
+
+    /// Whether `FldGrabFocus` gives a field the focus.
+    fn takes_focus(&self, field: u32) -> Result<bool, Stop> {
+        Ok(self.field_attr(field)? & (USABLE | EDITABLE) == USABLE | EDITABLE)
     }
 
     /// A key, to the field with the focus: text put in, a backspace taking

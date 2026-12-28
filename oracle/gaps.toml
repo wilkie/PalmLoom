@@ -238,12 +238,6 @@ kind = "gap"
 reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 
 [[gap]]
-case = "hotsynclog"
-where = { function = "drawn", args = "log" }
-kind = "gap"
-reason = "22 dots more here than on the reference, of timing alone: the screen agreed until PalmLoom's calls were charged as traced programs' are, nothing else changed; taken as the insertion point's blink in the other phase, not looked at dot by dot."
-
-[[gap]]
 case = "find"
 where = { function = "drawn", args = "typed" }
 kind = "gap"

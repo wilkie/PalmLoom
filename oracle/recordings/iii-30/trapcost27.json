@@ -1,0 +1,219 @@
+{
+  "case": "trapcost27",
+  "caseHash": "sha256:3f0bb74f875a21a04d455127cddf66ca05b9471a7ddfa85ecc776feb9bf3814f",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "TimGetTicks, 200",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "frame 1, 40 by 20",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "frame 1, 40 by 80",
+          "function": "ticks",
+          "result": "31"
+        },
+        {
+          "args": "frame 1, 120 by 20",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "frame 1, 40 by 20",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "frame 1, 40 by 80",
+          "function": "ticks",
+          "result": "31"
+        },
+        {
+          "args": "frame 1, 120 by 20",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "frame 1025, 40 by 20",
+          "function": "ticks",
+          "result": "73"
+        },
+        {
+          "args": "frame 1025, 40 by 80",
+          "function": "ticks",
+          "result": "81"
+        },
+        {
+          "args": "frame 1025, 120 by 20",
+          "function": "ticks",
+          "result": "74"
+        },
+        {
+          "args": "frame 1794, 40 by 20",
+          "function": "ticks",
+          "result": "151"
+        },
+        {
+          "args": "frame 1794, 40 by 80",
+          "function": "ticks",
+          "result": "167"
+        },
+        {
+          "args": "frame 1794, 120 by 20",
+          "function": "ticks",
+          "result": "152"
+        },
+        {
+          "args": "frame 517, 40 by 20",
+          "function": "ticks",
+          "result": "97"
+        },
+        {
+          "args": "frame 517, 40 by 80",
+          "function": "ticks",
+          "result": "108"
+        },
+        {
+          "args": "frame 517, 120 by 20",
+          "function": "ticks",
+          "result": "98"
+        },
+        {
+          "args": "frame 770, 40 by 20",
+          "function": "ticks",
+          "result": "100"
+        },
+        {
+          "args": "frame 770, 40 by 80",
+          "function": "ticks",
+          "result": "115"
+        },
+        {
+          "args": "frame 770, 120 by 20",
+          "function": "ticks",
+          "result": "101"
+        },
+        {
+          "args": "gray frame 1, 40 by 20",
+          "function": "ticks",
+          "result": "49"
+        },
+        {
+          "args": "gray frame 1, 40 by 80",
+          "function": "ticks",
+          "result": "108"
+        },
+        {
+          "args": "gray frame 1, 120 by 20",
+          "function": "ticks",
+          "result": "49"
+        },
+        {
+          "args": "rectangle, corner 0, 40 by 20",
+          "function": "ticks",
+          "result": "11"
+        },
+        {
+          "args": "rectangle, corner 0, 40 by 80",
+          "function": "ticks",
+          "result": "25"
+        },
+        {
+          "args": "rectangle, corner 0, 120 by 20",
+          "function": "ticks",
+          "result": "13"
+        },
+        {
+          "args": "rectangle, corner 3, 40 by 20",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "rectangle, corner 3, 40 by 80",
+          "function": "ticks",
+          "result": "39"
+        },
+        {
+          "args": "rectangle, corner 3, 120 by 20",
+          "function": "ticks",
+          "result": "27"
+        },
+        {
+          "args": "rectangle, corner 6, 40 by 20",
+          "function": "ticks",
+          "result": "46"
+        },
+        {
+          "args": "rectangle, corner 6, 40 by 80",
+          "function": "ticks",
+          "result": "60"
+        },
+        {
+          "args": "rectangle, corner 6, 120 by 20",
+          "function": "ticks",
+          "result": "49"
+        },
+        {
+          "args": "erased, corner 3, 40 by 20",
+          "function": "ticks",
+          "result": "26"
+        },
+        {
+          "args": "erased, corner 3, 40 by 80",
+          "function": "ticks",
+          "result": "40"
+        },
+        {
+          "args": "erased, corner 3, 120 by 20",
+          "function": "ticks",
+          "result": "29"
+        },
+        {
+          "args": "erased, corner 6, 40 by 20",
+          "function": "ticks",
+          "result": "49"
+        },
+        {
+          "args": "erased, corner 6, 40 by 80",
+          "function": "ticks",
+          "result": "63"
+        },
+        {
+          "args": "erased, corner 6, 120 by 20",
+          "function": "ticks",
+          "result": "52"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

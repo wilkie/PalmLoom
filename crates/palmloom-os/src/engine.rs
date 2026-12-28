@@ -32,6 +32,7 @@ mod float;
 mod fpl;
 mod font;
 mod form_clocks;
+mod frame_clocks;
 mod forms;
 mod graffiti;
 mod inspt;

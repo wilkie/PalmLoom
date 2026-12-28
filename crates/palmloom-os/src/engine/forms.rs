@@ -3049,6 +3049,18 @@ impl Engine {
         {
             self.erase_label(form, at)?;
         }
+        // A field of a form drawn, hidden: erased, and the focus taken from
+        // it where it has it, the form's still on it [read out: Palm III
+        // ROM 3.0 +$3DA92; measured: case:showfocus].
+        if kind == FIELD && !usable && self.read16(form + ATTR)? & VISIBLE != 0 {
+            let was = self.draw;
+            self.draw = form;
+            self.erase_field(at)?;
+            self.draw = was;
+            if self.read16(form + FOCUS)? == index {
+                self.focus_field(None, Some(at))?;
+            }
+        }
         let offset = match kind {
             CONTROL => CONTROL_ATTR,
             FIELD => 10,
@@ -3091,6 +3103,13 @@ impl Engine {
             self.draw = form;
             self.draw_object(form, kind, at)?;
             self.draw = was;
+            // The field the form's focus is on takes it again, its
+            // insertion point drawn [read out: Palm III ROM 3.0 +$3DBB2;
+            // measured: case:showfocus].
+            if kind == FIELD && self.read16(form + FOCUS)? == index {
+                self.focus_field(Some(at), None)?;
+                self.shift_if_empty(at)?;
+            }
         }
         Ok(())
     }

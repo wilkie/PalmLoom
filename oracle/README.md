@@ -627,6 +627,8 @@ In the order that builds an engine:
 | `trapcost24` | As trapcost, of WinCopyRectangle of the display onto itself each way, clipped past a window's left and top, with no window given, and in the other transfer modes, aligned and shifted |
 | `trapcost25` | As trapcost, of WinDrawChars of ten characters cut at the display's left, top, bottom, right and two corners, and of characters the font has not, with FntCharsWidth of them; retail ROM only |
 | `trapcost26` | As trapcost, of MemHeapCompact of the dynamic heap with no handles of the probe's, twenty, forty and those freed, and of the storage heap with and without twenty records made; and of DmGetNextDatabaseByTypeCreator of none, a program of the ROM, a database of the reset's, any, and one made |
+| `trapcost27` | As trapcost, of WinDrawRectangleFrame of six frames, WinDrawGrayRectangleFrame, and WinDrawRectangle and WinEraseRectangle with corners of 3 and 6, each at three sizes |
+| `showfocus` | A form's fields hidden and shown again as its focus is on one of them, or on none: whether the insertion point is enabled and where, the form's focus, and the display |
 | `trapcost15` | As trapcost, of a game's loop of nil events: EvtGetEvent with no wait, SysHandleEvent, MenuHandleEvent and FrmDispatchEvent, each 2,000 times |
 | `trapcost16` | As trapcost, of WinDrawBitmap of 8 by 8, 16 by 8 and 8 by 16 to the display at columns within and across the display's words, at rows 0 and 68 |
 | `trapcost17` | As trapcost, of TimSetSeconds of the time it is, and of a day later and back |
@@ -1232,6 +1234,19 @@ heap; what it moves is not charged, and Galax's first of the storage heap,
 430,600 clocks, is most of what PalmLoom is still early by there.
 `FrmSetFocus` in a form not yet drawn takes 1,220 clocks, not the 35,900
 of one drawn.
+
+Rectangles' frames cost by their kind, a simple one 17,700 clocks and 96 a
+row, a bold round one 119,500; a round corner adds by its radius alone,
+11,100 at 3, 29,070 at 6 and 46,700 at 8 (`trapcost27`, and X Bombe's,
+Pyramid's and 5x5's calls). `ScrDisplayMode` takes 21,550, and 1,677,200
+more where it sets a depth the display is not at.
+
+`showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
+takes the focus from it where the form's is on it, the form's staying;
+`FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does
+nothing to a field hidden or that cannot be edited: the insertion point
+stays where it was. The Date Book's repeat dialog showed the difference,
+its cursor blinking on the reference before a key was typed.
 
 ### Text
 

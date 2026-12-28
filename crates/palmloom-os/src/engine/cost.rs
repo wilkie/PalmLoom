@@ -66,26 +66,20 @@ impl Engine {
             0xA16B => self.widths_clocks()?,
             // WinDrawChars: read out (`text_clocks`).
             0xA220 => self.chars_cost()?,
-            // WinDrawRectangle, square-cornered: 4,700, and a row 148.4 and
-            // 1.235 a column (40 by 20, 40 by 80 and 160 by 20,
-            // case:trapcost11; round corners not measured).
-            0xA218 => {
-                let (width, height) = self.extent(self.arg32(0)?)?;
-                4_700.0 + height * (148.4 + 1.235 * width)
-            }
+            0xA218 | 0xA219 => self.rectangle_cost(selector == 0xA219)?,
             // WinSetClip and WinResetClip: 2,000 of each in turn, 35 ticks
             // (case:trapcost11), shared between them as Sigma's 134 of
             // each are (traced).
             0xA210 => 2_278.0,
             0xA211 => 524.0,
-            // WinEraseRectangle: 5,436, and a row 175.65 and 1.0638 a
-            // column (40 by 20, 40 by 80 and 160 by 20).
-            0xA219 => {
-                let (width, height) = self.extent(self.arg32(0)?)?;
-                5_436.0 + height * (175.65 + 1.0638 * width)
-            }
             0xA206 => self.erase_window_cost()?,
             0xA229 => self.fill_cost()?,
+            0xA21B | 0xA21C => self.frame_cost(selector == 0xA21C)?,
+            // WinSetPattern (29 of Solitaire's, traced).
+            0xA224 => 950.0,
+            // FplInit and ExgRegisterData, one call of each traced.
+            0xA0DF => 637_200.0,
+            0xA30F => 340_600.0,
             0xA209 => self.copy_cost()?,
             0xA213 => self.line_cost()?,
             0xA226 => self.bitmap_cost()?,
@@ -361,7 +355,7 @@ impl Engine {
             0xA036 => 5_150.0,
             0xA2A9 => 299_200.0,
             0xA2AC => 277_700.0,
-            0xA33E => 21_550.0,
+            0xA33E => self.display_mode_cost()?,
             _ => 0.0,
         })
     }
@@ -590,7 +584,7 @@ impl Engine {
     }
 
     /// A rectangle's width and height, none below nothing.
-    fn extent(&self, rectangle: u32) -> Result<(f64, f64), super::Stop> {
+    pub(super) fn extent(&self, rectangle: u32) -> Result<(f64, f64), super::Stop> {
         let width = f64::from(self.read16(rectangle + 4)? as i16).max(0.0);
         let height = f64::from(self.read16(rectangle + 6)? as i16).max(0.0);
         Ok((width, height))

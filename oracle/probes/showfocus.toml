@@ -1,0 +1,3 @@
+about = "The focus and the insertion point as fields are hidden and shown again"
+configurations = ["iii-30"]
+timeout = 900
