@@ -108,6 +108,8 @@ pub(super) struct Heap {
     size: u32,
     /// The pointers of its first table.
     count: u32,
+    /// Those of them a program's own resources hold, as it is installed.
+    taken: u32,
     chunks: BTreeMap<u32, Chunk>,
     /// The tables of handles' pointers made as its first filled: where
     /// each's first pointer is.
@@ -135,6 +137,7 @@ pub(super) fn heaps() -> [Heap; 2] {
         header,
         size,
         count,
+        taken: 0,
         chunks: BTreeMap::new(),
         tables: Vec::new(),
         directory: None,
@@ -646,7 +649,8 @@ impl Engine {
         let base = self.heaps[heap].handles() | HANDLE_BIT;
         let tables = self.heaps[heap].tables.clone();
         let count = self.heaps[heap].count;
-        let mut free = (0..count).map(|index| base + index * 4).chain(
+        let taken = self.heaps[heap].taken;
+        let mut free = (0..count - taken).map(|index| base + index * 4).chain(
             tables
                 .iter()
                 .flat_map(|&first| (0..TABLE_HANDLES).map(move |index| (first + index * 4) | HANDLE_BIT)),
@@ -658,6 +662,11 @@ impl Engine {
                 return Ok(None);
             };
             self.write(table, &[0; (TABLE_HEADER + TABLE_HANDLES * 4) as usize])?;
+            // Its room found past the chunks made (PConvPro's nine tables,
+            // each within 1,500 clocks: traced).
+            if heap == STORAGE_HEAP {
+                self.cpu.cycles += 10_300 + 65 * self.heaps[heap].chunks.len() as u64;
+            }
             self.heaps[heap].tables.push(table + TABLE_HEADER);
             (table + TABLE_HEADER) | HANDLE_BIT
         };
@@ -666,6 +675,16 @@ impl Engine {
             self.write32(handle, at)?;
         }
         Ok(at.map(|_| handle))
+    }
+
+    /// The storage heap's pointers a program's own resources hold, one
+    /// each: 144 of the first table's are free with a probe's four, and 129
+    /// with `PConvPro`'s nineteen [measured: case:handletable; its 130th
+    /// record and each fiftieth after, traced].
+    pub(super) fn resources_hold(&mut self, resources: usize) {
+        let more = u32::try_from(resources.saturating_sub(4)).unwrap_or(u32::MAX);
+        let heap = &mut self.heaps[STORAGE_HEAP];
+        heap.taken = more.min(heap.count);
     }
 
     /// Frees a form's chunk, by where it is, and its handle.

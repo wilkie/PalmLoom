@@ -357,6 +357,7 @@ impl Engine {
         (engine.events.ticks, engine.cpu.cycles) = time::launch_ticks(prc.len());
         engine.events.clock = time::BOOT_SECONDS;
         engine.low_memory()?;
+        engine.resources_hold(engine.resources.len());
         engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
         for index in 0..TRAPS {
             let selector = traps::SYSTEM_BASE + index;

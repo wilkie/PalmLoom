@@ -13,9 +13,10 @@
 use super::{Answer, Engine, TICK};
 
 /// What `FrmHandleEvent` of a nil event costs, `FrmDispatchEvent`'s form's
-/// handler not handling it, in clocks: the 741 trapcost15 measured, less
-/// the loop's own.
-pub(super) const NIL_HANDLED: f64 = 660.0;
+/// handler not handling it, in clocks: the whole dispatch's 1,235, less
+/// the 465 of one whose handler handles it (PAC's 17,435, traced; the
+/// Fire Escape's and Pipe's 1,472 of the other: traced).
+pub(super) const NIL_HANDLED: f64 = 770.0;
 
 /// What the program has made and not let go of, for what the next costs.
 #[derive(Debug, Default)]
@@ -165,12 +166,15 @@ impl Engine {
             // handler handling nothing, 1,318; less the loop's own clocks,
             // which ours counts. FrmDispatchEvent's is its own and, the
             // handler not handling it, FrmHandleEvent's (`NIL_HANDLED`).
-            // Of other events, they are charged nothing.
-            0xA11D if self.arg32(4)? == 0 && self.no_change_waiting() => 7_330.0,
+            // Of other events, they are charged nothing. As Checkers' and
+            // PAC's 32,000 turns of their loops have them, within 13 clocks
+            // a call: 32 more of EvtGetEvent, 69 of SysHandleEvent and 46
+            // of FrmHandleEvent than trapcost15 said to a tick (traced).
+            0xA11D if self.arg32(4)? == 0 && self.no_change_waiting() => 7_362.0,
             0xA0A9 if self.nil_event(0)? => self.nil_handled_cost(),
             0xA1BF if self.nil_event(4)? => 495.0,
-            0xA17A if self.nil_event(4)? => 660.0,
-            0xA1A0 if self.nil_event(0)? => 1_235.0 - NIL_HANDLED,
+            0xA17A if self.nil_event(4)? => 706.0,
+            0xA1A0 if self.nil_event(0)? => 465.0,
             0xA2CC => 296.0,
             0xA173 => 236.0,
             0xA183 => 565.0,
@@ -596,18 +600,17 @@ impl Engine {
         Ok(f64::from(length))
     }
 
-    /// What `SysHandleEvent` of a nil event costs: 494 a call, less the
-    /// loop's own clocks; from tick 1,583 until the pen first goes down,
-    /// 3,130, 3,091 less them, within 41 of what 2,000 calls' 38 ticks
+    /// What `SysHandleEvent` of a nil event costs: 479 a call; from tick
+    /// 1,583 until the pen first goes down, 3,076, within 41 of what 2,000 calls' 38 ticks
     /// say and what PAC's 6,000 turns of its loop from tick 1,583 to 2,004
     /// take (200 calls at ticks 1,568 and 1,588 of a probe's, 0 ticks and
     /// 3; PAC's loop dearer from its call at 1,583 to its tap: traced).
     /// Why, and whether it comes again after the pen, is not measured.
     fn nil_handled_cost(&self) -> f64 {
         if self.events.ticks >= 1_583 && self.pen_never_down() {
-            3_007.0
+            3_076.0
         } else {
-            410.0
+            479.0
         }
     }
 

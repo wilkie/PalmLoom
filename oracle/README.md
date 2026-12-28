@@ -1243,6 +1243,14 @@ row, a bold round one 119,500; a round corner adds by its radius alone,
 Pyramid's and 5x5's calls). `ScrDisplayMode` takes 21,550, and 1,677,200
 more where it sets a depth the display is not at.
 
+A loop of nil events is where a clock or two a call shows: Checkers makes
+15,000 turns before its picture, and came out 17 ticks early for 190 clocks a
+turn. `FldDrawField` of a plain field already shown erases it first, some
+13,000 clocks; of a font 19 high, a character takes 3,840 more. The storage
+heap's first table of handles has 148 places for a program's resources and
+its records together, so PConvPro's nineteen resources leave 129; each table
+of fifty made after takes 10,300 clocks and 65 a chunk.
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does
