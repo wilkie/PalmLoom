@@ -78,7 +78,17 @@ pub(super) struct GraffitiInput {
     /// The pen down in the writing area for no stroke: a tap, read when it
     /// is lifted.
     pub(super) tapping: bool,
+    /// The indicator where a program has placed it, and whether it is on,
+    /// until a form is made active; else it is the active form's, on while
+    /// that is shown.
+    pub(super) placed: Option<Placed>,
+    /// What `GsiSetShiftState` has a program's indicator show, a glyph of
+    /// the symbol font, until Graffiti's own strokes change it.
+    pub(super) state_set: Option<u8>,
 }
+
+/// Where Graffiti's state indicator is, and whether it is on.
+pub(super) type Placed = ((i32, i32), bool);
 
 impl GraffitiInput {
     /// A field losing the focus, as `GrfFieldChange`: a shortcut ended

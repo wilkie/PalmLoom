@@ -540,12 +540,24 @@ impl Engine {
                 };
                 self.draw_bitmap_bytes(&bitmap, (i32::from(x), i32::from(y)))
             }
-            // Graffiti's shift on, the form's indicator shows it as the
-            // form is drawn [measured: case:prefowner#launch, the Owner
-            // panel's field focused before its form is drawn].
-            GRAFFITI_STATE if self.graffiti[2] => {
+            // The form's indicator shows the shift as the form is drawn
+            // [measured: case:prefowner#launch, the Owner panel's field
+            // focused before its form is drawn]; one a program has moved,
+            // where it is now, and only where it was off [read out:
+            // +$3D302; measured: case:gsicalls#drawn again].
+            GRAFFITI_STATE => {
                 let (x, y) = (self.read16(at)? as i16, self.read16(at + 2)? as i16);
-                self.draw_text(SHIFT_FONT, &[UPPER_SHIFT], (i32::from(x), i32::from(y)), Ink::Paint)
+                let mut place = (i32::from(x), i32::from(y));
+                if let Some((moved, on)) = &mut self.events.graffiti.placed {
+                    if std::mem::replace(on, true) {
+                        return Ok(());
+                    }
+                    place = *moved;
+                }
+                match self.shift_shown() {
+                    Some(glyph) => self.draw_text(SHIFT_FONT, &[glyph], place, Ink::Paint),
+                    None => Ok(()),
+                }
             }
             _ => Ok(()),
         }
@@ -830,6 +842,11 @@ impl Engine {
         // +$3D35C].
         if form == self.forms.active {
             self.insertion_enable(false)?;
+            // And the indicator turned off [read out: +$3D362; measured:
+            // case:gsicalls#erased].
+            if let Some((_, on)) = &mut self.events.graffiti.placed {
+                *on = false;
+            }
         }
         let (_, framed) = self.window_rectangles(form)?;
         let behind = self.read32(form + BITS_BEHIND)?;
@@ -881,6 +898,9 @@ impl Engine {
         }
         self.forms.active = form;
         self.draw = form;
+        // A program's own indicator gone for the form's [read out:
+        // +$3DD5C, +$3DE58; measured: case:gsicalls#active].
+        self.events.graffiti.placed = None;
         // Its window made active as `WinSetActiveWindow` makes it: by the
         // enter the next `EvtGetEvent` gives, `WinGetActiveWindow` nil
         // until then at launch [measured: case:winfirst].
@@ -919,14 +939,107 @@ impl Engine {
         if form == 0 || self.read16(form + ATTR)? & VISIBLE == 0 {
             return Ok(());
         }
-        let now = if self.events.graffiti.punctuation.is_some() {
+        let now = self.shift_shown();
+        self.show_graffiti_state(Some(PUNCTUATION_SHIFT), now)
+    }
+
+    /// The glyph the indicator shows, on: what a program has set, or the
+    /// shift as Graffiti has it.
+    fn shift_shown(&self) -> Option<u8> {
+        let graffiti = &self.events.graffiti;
+        if graffiti.state_set.is_some() {
+            graffiti.state_set
+        } else if graffiti.punctuation.is_some() {
             Some(PUNCTUATION_SHIFT)
-        } else if self.events.graffiti.waiting == super::events::Waiting::Extended {
+        } else if graffiti.waiting == super::events::Waiting::Extended {
             Some(EXTENDED_SHIFT)
         } else {
             Self::indicated(self.graffiti)
+        }
+    }
+
+    // --- Graffiti's state indicator, as programs ask for it -------------
+
+    /// Where the indicator is, and whether it is on.
+    fn indicator(&self) -> Result<Option<super::events::Placed>, Stop> {
+        if self.events.graffiti.placed.is_some() {
+            return Ok(self.events.graffiti.placed);
+        }
+        let Some(at) = self.graffiti_state_at()? else {
+            return Ok(None);
         };
-        self.show_graffiti_state(Some(PUNCTUATION_SHIFT), now)
+        Ok(Some((at, self.read16(self.forms.active + ATTR)? & VISIBLE != 0)))
+    }
+
+    /// The indicator drawn as it is, in the window drawn in, if it is on:
+    /// its glyph over what was there, a blank for none [read out:
+    /// +$4086E; measured: case:gsicalls#none].
+    fn draw_indicator(&mut self) -> Answer {
+        let Some((at, true)) = self.indicator()? else {
+            return Ok(());
+        };
+        let glyph = self.shift_shown().unwrap_or(NO_SHIFT);
+        self.draw_text(SHIFT_FONT, &[glyph], at, Ink::Paint)
+    }
+
+    /// `void GsiInitialize(void)`: off, at the window's corner, and set to
+    /// the lower case's shift, whose glyph is the upper's [read out:
+    /// +$40912; measured: case:gsicalls#initialized, on].
+    pub(super) fn gsi_initialize(&mut self) -> Answer {
+        self.events.graffiti.placed = Some(((0, 0), false));
+        self.events.graffiti.state_set = Some(UPPER_SHIFT);
+        Ok(())
+    }
+
+    /// `void GsiSetLocation(Int16 x, Int16 y)`: nothing drawn or erased
+    /// [measured: case:gsicalls#moved].
+    pub(super) fn gsi_set_location(&mut self) -> Answer {
+        let (x, y) = (self.arg16(0)? as i16, self.arg16(2)? as i16);
+        let on = self.indicator()?.is_some_and(|(_, on)| on);
+        self.events.graffiti.placed = Some(((i32::from(x), i32::from(y)), on));
+        Ok(())
+    }
+
+    /// `void GsiEnable(Boolean enableIt)`: turned on, drawn; turned off,
+    /// what it showed left [read out: +$4093E; measured:
+    /// case:gsicalls#turned off].
+    pub(super) fn gsi_enable(&mut self) -> Answer {
+        let on = self.byte(self.cpu.registers.sp())? != 0;
+        let Some((at, _)) = self.indicator()? else {
+            return if on {
+                fault("GsiEnable of an indicator no form or program has placed: not measured")
+            } else {
+                Ok(())
+            };
+        };
+        self.events.graffiti.placed = Some((at, on));
+        self.draw_indicator()
+    }
+
+    /// `Boolean GsiEnabled(void)`: a form's on once it is drawn, and off
+    /// once erased [measured: case:gsicalls#form drawn, #erased].
+    pub(super) fn gsi_enabled(&mut self) -> Answer {
+        let on = self.indicator()?.is_some_and(|(_, on)| on);
+        self.cpu.registers.d[0] = u32::from(on);
+        Ok(())
+    }
+
+    /// `void GsiSetShiftState(UInt16 lockFlags, UInt16 tempShift)`: what
+    /// the indicator shows, Graffiti's own state left as it is: the
+    /// temporary shift before the locks, num lock before caps lock, and
+    /// nothing for a shift past the last [read out: +$409A2; measured:
+    /// case:gsicalls].
+    pub(super) fn gsi_set_shift_state(&mut self) -> Answer {
+        let (locks, shift) = (self.arg16(0)?, self.arg16(2)?);
+        self.events.graffiti.state_set = Some(match shift {
+            1 => PUNCTUATION_SHIFT,
+            2 => EXTENDED_SHIFT,
+            3 | 4 => UPPER_SHIFT,
+            _ if locks & 2 != 0 => NUM_LOCK,
+            _ if locks & 1 != 0 => CAPS_LOCK,
+            _ => NO_SHIFT,
+        });
+        self.draw_indicator()
     }
 
     /// The active form's focused field, or its table's, let go of as
@@ -4242,12 +4355,18 @@ pub(super) const CAPS_LOCK: u8 = 13;
 pub(super) const PUNCTUATION_SHIFT: u8 = 16;
 /// And the extended shift's stroke [measured: case:extendedshift].
 pub(super) const EXTENDED_SHIFT: u8 = 17;
+/// And num lock's [measured: case:gsicalls#num lock].
+const NUM_LOCK: u8 = 14;
 /// And none, a blank [read out: +$408CE].
 pub(super) const NO_SHIFT: u8 = 18;
 
 impl Engine {
     /// Where the active form's Graffiti state indicator is, in its window.
     pub(super) fn graffiti_state_at(&self) -> Result<Option<(i32, i32)>, Stop> {
+        // One a program has placed, where it is on.
+        if let Some((at, on)) = self.events.graffiti.placed {
+            return Ok(on.then_some(at));
+        }
         let form = self.forms.active;
         if form == 0 {
             return Ok(None);
@@ -4276,6 +4395,7 @@ impl Engine {
             self.graffiti_auto = true;
         }
         let was_on = std::mem::replace(&mut self.graffiti[2], on);
+        self.events.graffiti.state_set = None;
         if self.events.graffiti.extended_shown {
             self.show_graffiti_state(None, None)?;
         }
@@ -4295,7 +4415,9 @@ impl Engine {
             return Ok(());
         }
         let was = self.draw;
-        self.draw = self.forms.active;
+        if self.forms.active != 0 {
+            self.draw = self.forms.active;
+        }
         let drawn = if on {
             self.draw_text(SHIFT_FONT, &[UPPER_SHIFT], at, Ink::Paint)
         } else {
@@ -4314,6 +4436,7 @@ impl Engine {
     /// as a stroke or a tap turns it on, and erased as it goes [measured:
     /// case:memoshift].
     pub(super) fn show_graffiti_state(&mut self, was: Option<u8>, now: Option<u8>) -> Answer {
+        self.events.graffiti.state_set = None;
         let extended = now == Some(EXTENDED_SHIFT);
         let left = std::mem::replace(&mut self.events.graffiti.extended_shown, extended);
         let was = if left { Some(EXTENDED_SHIFT) } else { was };
@@ -4328,7 +4451,11 @@ impl Engine {
             return Ok(());
         }
         let draw = self.draw;
-        self.draw = self.forms.active;
+        // With no form, a program's own is where it draws [measured:
+        // case:gsicalls#GrfSetState upper].
+        if self.forms.active != 0 {
+            self.draw = self.forms.active;
+        }
         let mut shown = Ok(());
         if let Some(glyph) = was {
             let (wide, high) = Self::measured(SHIFT_FONT, &[glyph])?;

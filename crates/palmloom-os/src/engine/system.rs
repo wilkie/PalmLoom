@@ -761,7 +761,8 @@ impl Engine {
         // Out of the numbers' half too [read out: +$1FE5A].
         let numbered = std::mem::take(&mut self.events.graffiti.numbered);
         let was = if numbered && was.is_none() { Some(NO_SHIFT) } else { was };
-        if now != was || self.events.graffiti.extended_shown {
+        let set = self.events.graffiti.state_set.is_some();
+        if now != was || set || self.events.graffiti.extended_shown {
             if self.graffiti[1] {
                 return fault("GrfSetState of num lock, its indicator: not measured");
             }

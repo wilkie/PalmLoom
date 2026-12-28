@@ -11,7 +11,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 
 use super::{Answer, Engine, Stop, fault, save_clocks};
@@ -110,7 +110,7 @@ fn rounded(table: &[u8], width: i32, height: i32, diameter: usize) -> Vec<(i32, 
         return Vec::new();
     }
     let n = table.len() as i32;
-    let mut rows = std::collections::BTreeMap::new();
+    let mut rows = BTreeMap::new();
     for y in n.min(height - n)..n.max(height - n) {
         rows.insert(y, 0);
     }
@@ -222,6 +222,69 @@ fn framed(
         pixels.insert((right + 1, bottom + 1));
     }
     Ok(pixels)
+}
+
+/// How many times the device draws each pixel of a round frame about a
+/// rectangle: four lines a pixel of its width, then for each step of the
+/// corner's arc eight blocks, which overlap where the arc turns [read
+/// out: +$4B7AC; measured: case:invertframe#round].
+fn round_frame((left, top, width, height): (i32, i32, i32, i32), corner: i32, wide: i32) -> BTreeMap<(i32, i32), u32> {
+    let mut times = BTreeMap::new();
+    let mut block = |x: i32, y: i32, w: i32, h: i32| {
+        for at in (y..y + h).flat_map(|y| (x..x + w).map(move |x| (x, y))) {
+            *times.entry(at).or_insert(0) += 1;
+        }
+    };
+    // The arcs' centers, in the rectangle a pixel larger each way.
+    let (west, north) = (left - 1 + corner, top - 1 + corner);
+    let (east, south) = (left + width - corner, top + height - corner);
+    let (mut along, mut out) = (0, corner);
+    let (mut error, mut straight, mut turn) = (1 - corner, 3, 5 - 2 * corner);
+    while out > along && error < 0 {
+        error += straight;
+        straight += 2;
+        turn += 2;
+        along += 1;
+    }
+    let reach = along + wide - 1;
+    let (across, down) = (east - west + 2 * reach + 1, south - north + 2 * reach + 1);
+    for k in corner..corner + wide {
+        block(west - reach, north - k, across, 1);
+        block(west - k, north - reach, 1, down);
+        block(east + k, north - reach, 1, down);
+        block(west - reach, south + k, across, 1);
+    }
+    if east < west {
+        return times;
+    }
+    let mut from = along + 1;
+    while out > along {
+        along += 1;
+        if error < 0 {
+            error += straight;
+            turn += 2;
+        } else {
+            error += turn;
+            turn += 4;
+            out -= 1;
+        }
+        straight += 2;
+        if error < 0 {
+            continue;
+        }
+        let long = along - from + wide;
+        let (far, near) = (along + wide - 1, out + wide - 1);
+        block(east + out, north - far, wide, long);
+        block(east + from, north - near, long, wide);
+        block(west - far, north - near, long, wide);
+        block(west - near, north - far, wide, long);
+        block(west - near, south + from, wide, long);
+        block(west - far, south + out, long, wide);
+        block(east + from, south + out, long, wide);
+        block(east + out, south + from, wide, long);
+        from = along + 1;
+    }
+    times
 }
 
 /// A line's pixels: its ends first brought inside the clip along it, each
@@ -781,6 +844,28 @@ impl Engine {
     }
     pub(super) fn win_erase_rectangle_frame(&mut self) -> Answer {
         self.win_frame(Mode::Erase)
+    }
+
+    /// `void WinInvertRectangleFrame(FrameType frame, const RectangleType
+    /// *rP)`: each of the frame's pixels once, so that again it leaves
+    /// what was there [measured: case:invertframe].
+    ///
+    /// But where a round corner's blocks overlap: a pixel inverted twice
+    /// is as it was.
+    pub(super) fn win_invert_rectangle_frame(&mut self) -> Answer {
+        let rectangle = self.drawn_rectangle(self.arg32(2)?)?;
+        let (left, top, width, height) = rectangle;
+        let frame = self.arg16(0)?;
+        let mut pixels = framed(frame, left, top, width, height)?;
+        let (corner, _, _, wide) = frame_parts(frame);
+        if corner > 0 && wide > 0 {
+            for (at, times) in round_frame(rectangle, i32::from(corner), wide) {
+                if times % 2 == 0 {
+                    pixels.remove(&at);
+                }
+            }
+        }
+        self.plot_all(pixels, Mode::Invert)
     }
 
     /// A frame's rectangle: as wide as the frame each side and its shadow
@@ -1783,4 +1868,20 @@ pub(super) struct Copied {
     pub(super) to: i32,
     pub(super) from: i32,
     pub(super) offscreen: bool,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// What the device draws of a round frame is the shape measured of it.
+    #[test]
+    fn a_round_frame_is_its_shape() {
+        for frame in [0x0101, 0x0201, 0x0302, 0x0401, 0x0702] {
+            let (corner, _, _, wide) = frame_parts(frame);
+            let shape = framed(frame, 20, 50, 41, 30).expect("a frame measured");
+            let drawn = round_frame((20, 50, 41, 30), i32::from(corner), wide);
+            assert_eq!(drawn.into_keys().collect::<BTreeSet<_>>(), shape, "{frame:04x}");
+        }
+    }
 }

@@ -1,0 +1,3 @@
+about = "Graffiti's state indicator as a program places and sets it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

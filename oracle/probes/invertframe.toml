@@ -1,0 +1,3 @@
+about = "Frames inverted, each kind, over white and black"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
