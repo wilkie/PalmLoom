@@ -1333,6 +1333,13 @@ Set Time's list of hours opens at eight, or with the start's hour in it,
 whatever the start of day; and it takes a `keyDownEvent` left in the event
 queue, as the Date Book leaves the digit it opens it for (`timequeued`).
 
+A field that cannot be edited handles no key, the arrows among them, and one
+that can none with the command key's modifier (`readonlykeys`): the
+Calculator's display takes no backspace, and the box behind "Command:" is
+erased with its corners kept (`calccommand`). A scroll button closes the menu
+open, as it goes down, and leaves its key to the program or to Find; the
+silkscreen's Find over Find's own dialog leaves the menu open (`menupage`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

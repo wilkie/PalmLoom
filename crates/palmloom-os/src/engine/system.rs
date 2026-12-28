@@ -74,6 +74,13 @@ pub(super) fn on_menu(x: i16, y: i16) -> bool {
     (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
 
+/// Whether a point on the display is on one of the silkscreen's buttons.
+pub(super) fn on_button(x: i16, y: i16) -> bool {
+    BUTTONS.iter().any(|&([left, top, width, height], _)| {
+        (left..left + width).contains(&x) && (top..top + height).contains(&y)
+    })
+}
+
 /// Whether a point on the display is on the silkscreen's Calculator
 /// button.
 pub(super) fn on_calculator(x: i16, y: i16) -> bool {

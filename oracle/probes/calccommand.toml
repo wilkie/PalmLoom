@@ -1,0 +1,3 @@
+about = "Calculator: the box \"Command:\" is erased over, and a backspace its display does not take"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

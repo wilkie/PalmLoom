@@ -481,19 +481,18 @@ impl Engine {
         let (wide, _) = Self::measured(BOLD, text)?;
         let (left, top) = STATUS_AT;
         let bounds = [left, top, wide + 3, 13];
-        // Erased first from the column left of it and the row above it, as
-        // wide as it is, and saved two columns wider [measured: case:graffiticommand#command, the
+        // Erased first from the column left of it and the row above it, to
+        // its right edge, and saved two columns wider [measured: case:graffiticommand#command, the
         // buttons' tops under it erased; its trace: `WinSaveBits` of 55 by
         // 14 for "Command:", 59 for New Memo, then `WinEraseRectangle`].
         let saved = self.save_bits([left - 1, top - 1, wide + 5, 14])?;
         self.menus.status = Some((saved, (left - 1, top - 1)));
         let was = self.draw;
         self.draw = self.display;
-        // Its top left pixel kept [measured: case:findcommand#command,
-        // the Find dialog's frame left there].
-        let (l, t, w, h) = (left - 1, top - 1, wide + 3, 14);
-        self.rectangle_in_draw([l + 1, t, w - 1, 1], 0, Mode::Erase)?;
-        self.rectangle_in_draw([l, t + 1, w, h - 1], 0, Mode::Erase)?;
+        // Its corners kept, rounded as the box is [measured:
+        // case:findcommand#command, the Find dialog's frame left there;
+        // case:calccommand#command, over the Calculator's keys].
+        self.rectangle_in_draw([left - 1, top - 1, wide + 4, 14], 3, Mode::Erase)?;
         self.rectangle_in_draw(bounds, 3, Mode::Draw)?;
         self.draw_text(BOLD, text, (left + 2, top + 1), Ink::PaintInverted)?;
         self.draw = was;
@@ -658,9 +657,12 @@ impl Engine {
                 // a backspace so [measured: case:menuback#erased, the memo's
                 // N erased]; the linefeed and 0x1D so [measured:
                 // case:menukeys#linefeed, #right, Memo Pad's list as it
-                // was]. Other keys so, not measured.
-                if bar != 0 && !command && self.bar_attr(bar)? & VISIBLE != 0 {
-                    if !(0x20..0x100).contains(&chr) && ![0x08, 0x0A, 0x1D].contains(&chr) {
+                // was]; and the scroll buttons, their keys the command
+                // key's [measured: case:menupage#list, up, #list, down].
+                // Other keys so, not measured.
+                let page = [0x0B, 0x0C].contains(&chr);
+                if bar != 0 && (page || !command) && self.bar_attr(bar)? & VISIBLE != 0 {
+                    if !page && !(0x20..0x100).contains(&chr) && ![0x08, 0x0A, 0x1D].contains(&chr) {
                         return fault(format!("the key {chr:#x}, not a character, with the menu open: not measured"));
                     }
                     self.close_menu(bar)?;

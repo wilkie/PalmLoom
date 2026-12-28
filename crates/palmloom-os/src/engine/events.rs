@@ -1306,6 +1306,20 @@ impl Engine {
         }
     }
 
+    /// Whether a scroll button pressed is what comes next: the time then
+    /// passed to its going down, for a menu it closes.
+    pub(super) fn scroll_button_down(&mut self) -> bool {
+        self.read_pen_requests();
+        let Some((index, _)) = self.next_coming() else {
+            return false;
+        };
+        let Some(&Later::Button { character: 0x0B | 0x0C, at, .. }) = self.events.later.get(index) else {
+            return false;
+        };
+        self.events.ticks = self.events.ticks.max(at);
+        true
+    }
+
     /// The taps whose time has come down, for a program that reads the
     /// pen without waiting for an event: the pen is on the screen then,
     /// whatever the program is doing (case:penraw).

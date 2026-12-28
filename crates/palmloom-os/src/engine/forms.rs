@@ -1215,7 +1215,7 @@ impl Engine {
                 None => Ok(false),
             },
             KEY_DOWN_EVENT => match self.focused_field(form)? {
-                Some(field) => self.field_key(field, self.read16(event + 8)?),
+                Some(field) => self.field_key_event(field, event),
                 None => Ok(false),
             },
             FRM_TITLE_ENTER => {
@@ -3274,6 +3274,11 @@ impl Engine {
             if self.dialog_typed(form)? {
                 continue;
             }
+            // The menu closed as the button goes down, the insertion point
+            // turning from then [measured: case:menupage#find, up].
+            if self.menu_showing()? && self.scroll_button_down() {
+                self.menu_left_by_key()?;
+            }
             if let Some(key) = self.button_next() {
                 if let Some(waited) = self.dialog_button(form, key)? {
                     return Ok(waited);
@@ -3321,6 +3326,7 @@ impl Engine {
                 continue;
             }
             if leaves == Some(true) {
+                self.menu_left_by_key()?;
                 self.enqueue_app_stop()?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);
             }
@@ -3419,6 +3425,11 @@ impl Engine {
     /// [measured: case:findmenu].
     fn dialog_menu(&mut self, form: u32, point: (i16, i16)) -> Result<bool, Stop> {
         let queued = self.events.queue.len();
+        // The silkscreen's other buttons are not the menu's, which stays
+        // [measured: case:menupage#find, find].
+        if super::system::on_button(point.0, point.1) && !super::system::on_menu(point.0, point.1) {
+            return Ok(false);
+        }
         if !self.menu_tapped(point)? {
             return Ok(false);
         }
@@ -3544,6 +3555,11 @@ impl Engine {
     /// [measured: case:datepurgefind#find, the Date Book's Purge];
     /// another, not measured.
     fn dialog_button(&mut self, form: u32, key: u16) -> Result<Option<Waited>, Stop> {
+        // A scroll button closes the menu showing; the silkscreen's Find
+        // leaves it [measured: case:menupage#find, up, #find, find].
+        if key == PAGE_UP_KEY || key == PAGE_DOWN_KEY {
+            self.menu_left_by_key()?;
+        }
         if self.button_ends(key)? {
             return Ok(Some(Waited::Button(self.read16(form + DEFAULT_BUTTON)?)));
         }

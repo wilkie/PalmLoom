@@ -58,6 +58,8 @@ const FLD_CHANGED: u16 = 17;
 // The keys a field takes that are not text.
 const BACKSPACE: u16 = 0x08;
 const LEFT_ARROW: u16 = 0x1C;
+const UP_ARROW: u16 = 0x1E;
+const DOWN_ARROW: u16 = 0x1F;
 const RIGHT_ARROW: u16 = 0x1D;
 
 /// What the engine keeps of fields.
@@ -1633,11 +1635,25 @@ impl Engine {
         Ok(attr & SINGLE_LINE != 0 || attr & JUSTIFICATION == RIGHT_ALIGN)
     }
 
+    /// A `keyDownEvent` to a field: none with the command key [read out:
+    /// +$37E5E; measured: case:readonlykeys#command 120].
+    pub(super) fn field_key_event(&mut self, field: u32, event: u32) -> Result<bool, Stop> {
+        if self.read16(event + 12)? & 0x0008 != 0 {
+            return Ok(false);
+        }
+        self.field_key(field, self.read16(event + 8)?)
+    }
+
     /// A key, to the field with the focus: text put in, a backspace taking
     /// the character before, the arrows moving the insertion point; the
     /// selection left as it is, and no `fldChangedEvent` queued
     /// [measured: case:fields#focus] but where the lines scroll.
     pub(super) fn field_key(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
+        // None in a field not editable, the Calculator's display one [read
+        // out: +$37E50; measured: case:readonlykeys].
+        if self.field_attr(field)? & (USABLE | EDITABLE) != USABLE | EDITABLE {
+            return Ok(false);
+        }
         let at = self.insertion(field);
         let top = self.top_line(field);
         // A character or a backspace over a selection too long to keep
@@ -1692,6 +1708,13 @@ impl Engine {
                     && self.key_queue_empty()
                 {
                     self.set_upper_shift(true)?;
+                }
+            }
+            // Up or down a line, of text of one: nothing, but handled
+            // [measured: case:readonlykeys#editable 30, #editable 31].
+            UP_ARROW | DOWN_ARROW => {
+                if self.shape(field)?.starts.len() > 1 {
+                    return super::fault("an arrow up or down in a field of more than one line: not measured");
                 }
             }
             LEFT_ARROW => self.set_insertion(field, at.saturating_sub(1))?,
@@ -2126,7 +2149,7 @@ impl Engine {
             self.cpu.registers.d[0] = 0;
             return Ok(());
         }
-        let handled = self.field_key(field, self.read16(event + 8)?)?;
+        let handled = self.field_key_event(field, event)?;
         self.cpu.registers.d[0] = u32::from(handled);
         Ok(())
     }

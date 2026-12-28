@@ -1,0 +1,334 @@
+{
+  "case": "readonlykeys",
+  "caseHash": "sha256:a186209e3c3ddf8c4c68a0ecfa62b91630c62a0fe88f222c5602879fe257b33f",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "read only 97",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 97",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 97",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 32",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 32",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 32",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 10",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 10",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 10",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 8",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 8",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 8",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 28",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 28",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 28",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 29",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 29",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 29",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 30",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 30",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 30",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 31",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 31",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 31",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "read only 98",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "read only 98",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "read only 98",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "command 120",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "command 120",
+          "function": "text",
+          "result": "74657874"
+        },
+        {
+          "args": "command 120",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "editable 97",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 97",
+          "function": "text",
+          "result": "7465787461"
+        },
+        {
+          "args": "editable 97",
+          "function": "insertion",
+          "result": "5"
+        },
+        {
+          "args": "editable 32",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 32",
+          "function": "text",
+          "result": "746578746120"
+        },
+        {
+          "args": "editable 32",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "editable 10",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 10",
+          "function": "text",
+          "result": "7465787461200A"
+        },
+        {
+          "args": "editable 10",
+          "function": "insertion",
+          "result": "7"
+        },
+        {
+          "args": "editable 8",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 8",
+          "function": "text",
+          "result": "746578746120"
+        },
+        {
+          "args": "editable 8",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "editable 28",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 28",
+          "function": "text",
+          "result": "746578746120"
+        },
+        {
+          "args": "editable 28",
+          "function": "insertion",
+          "result": "5"
+        },
+        {
+          "args": "editable 29",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 29",
+          "function": "text",
+          "result": "746578746120"
+        },
+        {
+          "args": "editable 29",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "editable 30",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 30",
+          "function": "text",
+          "result": "746578746120"
+        },
+        {
+          "args": "editable 30",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "editable 31",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 31",
+          "function": "text",
+          "result": "746578746120"
+        },
+        {
+          "args": "editable 31",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "editable 98",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "editable 98",
+          "function": "text",
+          "result": "74657874612062"
+        },
+        {
+          "args": "editable 98",
+          "function": "insertion",
+          "result": "7"
+        },
+        {
+          "args": "command 120",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "command 120",
+          "function": "text",
+          "result": "74657874612062"
+        },
+        {
+          "args": "command 120",
+          "function": "insertion",
+          "result": "7"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
