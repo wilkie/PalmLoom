@@ -1121,6 +1121,8 @@ impl Engine {
             0xA1F2 => self.tbl_find_row_data(),
             0xA1F3 => self.tbl_get_row_data(),
             0xA1F4 => self.tbl_set_row_data(),
+            0xA115 => self.ctl_handle_event(),
+            0xA1B5 => self.lst_handle_event(),
             0xA116 => self.ctl_hit_control(),
             0xA151 => self.fld_send_change_notification(),
             0xA157 => self.fld_set_text_allocated_size(),

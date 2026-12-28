@@ -1262,7 +1262,7 @@ impl Engine {
                 Ok(true)
             }
             PEN_DOWN_EVENT => self.pen_down_on(form, event),
-            CTL_ENTER => self.control_entered(form, event),
+            CTL_ENTER => self.form_control_entered(form, event),
             CTL_REPEAT => self.control_repeated(event),
             CTL_SELECT => self.control_selected(form, event),
             // The trigger labelled with the item chosen, erased and drawn,
@@ -1332,8 +1332,7 @@ impl Engine {
                     if self.control_attr(at)? & USABLE != 0
                         && Self::contains(self.rect_at(at + 2)?, point) =>
                 {
-                    self.enqueue_made_of(event, CTL_ENTER, true, &data)?;
-                    self.events.entered = self.events.ticks;
+                    let taken = self.control_pen_down(at, event)?;
                     // A table editing lets its focus go first, its save
                     // routine called [measured: case:tododetails, To Do's
                     // Details tapped while its description is edited].
@@ -1344,9 +1343,9 @@ impl Engine {
                         && self.table_editing_field(table)?.is_some()
                     {
                         self.write16(form + FOCUS, NO_ID)?;
-                        self.release_table_focus(table, vec![Step::Answer(1)])?;
+                        self.release_table_focus(table, vec![Step::Answer(u32::from(taken))])?;
                     }
-                    return Ok(true);
+                    return Ok(taken);
                 }
                 // A field's `fldEnterEvent` is queued, and the pen's event
                 // said not handled [measured: case:fields#tap].
@@ -1357,8 +1356,7 @@ impl Engine {
                 LIST if self.read16(at + 10)? & USABLE != 0
                     && Self::contains(self.rect_at(at + 2)?, point) =>
                 {
-                    self.enqueue_made_of(event, LST_ENTER, true, &data)?;
-                    return Ok(true);
+                    return self.list_pen_down(at, event);
                 }
                 // A scroll bar showing [measured: case:scrollpen].
                 SCROLL_BAR if self.scroll_bar_shown(at)?
@@ -1437,33 +1435,128 @@ impl Engine {
         Ok((i32::from(x - left), i32::from(y - top)))
     }
 
-    fn control_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
+    /// `Boolean CtlHandleEvent(ControlType *controlP, EventType *pEvent)`:
+    /// a `penDownEvent` on its frame or in it makes a `ctlEnterEvent`; its
+    /// `ctlEnterEvent` and `ctlRepeatEvent` follow the pen; nothing else,
+    /// nor another control's, is handled, nor anything of one not usable,
+    /// enabled and drawn [read out: +$39234; measured: case:ctlhandle].
+    pub(super) fn ctl_handle_event(&mut self) -> Answer {
+        let (control, event) = (self.arg32(0)?, self.arg32(4)?);
+        let kind = self.read16(event)?;
+        let own = |engine: &Self| Ok::<_, Stop>(engine.read16(event + 8)? == engine.read16(control)?);
+        let handled = match kind {
+            PEN_DOWN_EVENT => {
+                let point = (
+                    i32::from(self.read16(event + 4)? as i16),
+                    i32::from(self.read16(event + 6)? as i16),
+                );
+                Self::contains(self.control_framed(control)?, point)
+                    && self.control_pen_down(control, event)?
+            }
+            CTL_ENTER if self.control_live(control)? && own(self)? => {
+                self.control_entered(control, event)?
+            }
+            CTL_REPEAT if self.control_live(control)? && own(self)? => {
+                self.control_repeated(event)?
+            }
+            _ => false,
+        };
+        self.cpu.registers.d[0] = u32::from(handled);
+        Ok(())
+    }
+
+    /// Whether a control takes events: usable, enabled and drawn.
+    fn control_live(&self, control: u32) -> Result<bool, Stop> {
+        const LIVE: u16 = USABLE | ENABLED | DRAWN;
+        Ok(self.control_attr(control)? & LIVE == LIVE)
+    }
+
+    /// A control's bounds and its frame's.
+    fn control_framed(&self, control: u32) -> Result<[i32; 4], Stop> {
+        Ok(Self::frames_rectangle(self.control_frame(control)?, self.rect_at(control + 2)?))
+    }
+
+    /// The pen put down on a control: a `ctlEnterEvent` made of its event,
+    /// where the control takes any.
+    fn control_pen_down(&mut self, control: u32, event: u32) -> Result<bool, Stop> {
+        if !self.control_live(control)? {
+            return Ok(false);
+        }
+        let mut data = self.read16(control)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&control.to_be_bytes());
+        self.enqueue_made_of(event, CTL_ENTER, true, &data)?;
+        self.events.entered = self.events.ticks;
+        Ok(true)
+    }
+
+    /// A form's control's `ctlEnterEvent`: a push button's group's others
+    /// turned off first, and the one that was on turned on again where
+    /// this is not [read out: +$406E6; measured: case:ctlhandle#group
+    /// off].
+    fn form_control_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         let control = self.read32(event + 10)?;
+        if !self.control_live(control)? {
+            return Ok(false);
+        }
+        let group = self.byte(control + CONTROL_GROUP)?;
+        let mut was = None;
+        if group != 0 {
+            for (_, other) in self.controls(form)? {
+                if self.byte(other + CONTROL_GROUP)? == group
+                    && self.control_attr(other)? & ON != 0
+                {
+                    was = Some(other);
+                    self.set_control_attr(other, ON, false)?;
+                    if other != control {
+                        self.invert_control(other)?;
+                    }
+                }
+            }
+        }
+        // The one tapped, on already, is inverted twice: as it was.
+        if was == Some(control) {
+            self.invert_control(control)?;
+        }
+        let handled = self.control_entered(control, event)?;
+        if let Some(was) = was
+            && self.control_attr(control)? & ON == 0
+        {
+            self.set_control_attr(was, ON, true)?;
+            self.invert_control(was)?;
+        }
+        Ok(handled)
+    }
+
+    fn control_entered(&mut self, control: u32, event: u32) -> Result<bool, Stop> {
         let style = self.byte(control + CONTROL_STYLE)?;
         // A repeating button: a repeat queued at once, timed ahead of when
         // its enter event was made, on the pen going down, not of now: the
         // program's time between the two does not count [measured:
         // case:tapsrepeat#repeat, its first repeat 21 ticks after the enter
         // event is dispatched where the probe's own recording crossed a
-        // tick, and 22 where it did not].
-        if style == REPEATING_BUTTON {
-            self.read_pen_requests();
-            if !self.pen_down_now() {
-                return fault("CtlHandleEvent: a repeating button the pen has left: not measured");
-            }
-            let mut data = self.read16(control)?.to_be_bytes().to_vec();
-            data.extend_from_slice(&control.to_be_bytes());
-            data.extend_from_slice(&(self.events.entered + REPEAT_FIRST).to_be_bytes());
-            self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
-            return Ok(true);
-        }
-        let point = self.lifted()?;
+        // tick, and 22 where it did not]. The pen lifted already, on it,
+        // nothing [measured: case:ctlhandle#late].
+        let framed = self.control_framed(control)?;
         let id = self.read16(control)?;
         let mut data = id.to_be_bytes().to_vec();
         data.extend_from_slice(&control.to_be_bytes());
-        if !Self::contains(self.rect_at(control + 2)?, point) {
-            self.enqueue_made_of(event, CTL_EXIT, false, &data)?;
-            return Ok(true);
+        if style == REPEATING_BUTTON {
+            self.read_pen_requests();
+            if self.pen_down_now() {
+                data.extend_from_slice(&(self.events.entered + REPEAT_FIRST).to_be_bytes());
+                self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
+                return Ok(true);
+            }
+        }
+        let point = self.lifted()?;
+        // Lifted on its frame, it is on it still [read out: +$39278;
+        // measured: case:ctlhandle#edge frame, #edge past].
+        if !Self::contains(framed, point) {
+            self.enqueue_lifted(event, CTL_EXIT, &data, point)?;
+            return Ok(false);
+        }
+        if style == REPEATING_BUTTON {
+            return Ok(false);
         }
         let attr = self.control_attr(control)?;
         match style {
@@ -1471,33 +1564,19 @@ impl Engine {
                 self.set_control_attr(control, ON, attr & ON == 0)?;
                 self.redraw_control(control, false)?;
             }
+            // Turned over, inverted, not drawn again: what it is drawn
+            // over stays, as Mail's header buttons' bitmap [measured:
+            // case:mail#full; its trace: `CtlSetValue` of the other and
+            // `CtlHandleEvent` each invert; case:ctlhandle#lone again].
             PUSH_BUTTON => {
-                let group = self.byte(control + CONTROL_GROUP)?;
-                if group != 0 {
-                    for (_, other) in self.controls(form)? {
-                        if other != control
-                            && self.byte(other + CONTROL_GROUP)? == group
-                            && self.control_attr(other)? & ON != 0
-                        {
-                            self.set_control_attr(other, ON, false)?;
-                            self.invert_control(other)?;
-                        }
-                    }
-                }
-                // Turned on, inverted, not drawn again: what it is drawn
-                // over stays, as Mail's header buttons' bitmap [measured:
-                // case:mail#full; its trace: `CtlSetValue` of the other
-                // and `CtlHandleEvent` each invert].
-                if attr & ON == 0 {
-                    self.set_control_attr(control, ON, true)?;
-                    self.invert_control(control)?;
-                }
+                self.set_control_attr(control, ON, attr & ON == 0)?;
+                self.invert_control(control)?;
             }
             _ => {}
         }
         let on = self.control_attr(control)? & ON != 0;
         data.extend_from_slice(&[u8::from(on), 0]);
-        self.enqueue_made_of(event, CTL_SELECT, false, &data)?;
+        self.enqueue_lifted(event, CTL_SELECT, &data, point)?;
         Ok(true)
     }
 
@@ -1589,6 +1668,49 @@ impl Engine {
         Ok(())
     }
 
+    /// `Boolean LstHandleEvent(ListType *listP, const EventType *eventP)`:
+    /// a `penDownEvent` in it makes a `lstEnterEvent`, and any list's
+    /// `lstEnterEvent` follows the pen; nothing else is handled, nor
+    /// anything of one not usable and drawn [read out: +$41F46; measured:
+    /// case:ctlhandle#direct list].
+    pub(super) fn lst_handle_event(&mut self) -> Answer {
+        let (list, event) = (self.arg32(0)?, self.arg32(4)?);
+        let handled = match self.read16(event)? {
+            PEN_DOWN_EVENT => {
+                let point = (
+                    i32::from(self.read16(event + 4)? as i16),
+                    i32::from(self.read16(event + 6)? as i16),
+                );
+                Self::contains(self.rect_at(list + 2)?, point)
+                    && self.list_pen_down(list, event)?
+            }
+            LST_ENTER if self.list_live(list)? => {
+                if self.read32(event + 10)? != list {
+                    return fault("LstHandleEvent: another list's lstEnterEvent: not measured");
+                }
+                self.list_entered(event)?
+            }
+            _ => false,
+        };
+        self.cpu.registers.d[0] = u32::from(handled);
+        Ok(())
+    }
+
+    fn list_live(&self, list: u32) -> Result<bool, Stop> {
+        const LIVE: u16 = USABLE | LIST_DRAWN;
+        Ok(self.read16(list + 10)? & LIVE == LIVE)
+    }
+
+    fn list_pen_down(&mut self, list: u32, event: u32) -> Result<bool, Stop> {
+        if !self.list_live(list)? {
+            return Ok(false);
+        }
+        let mut data = self.read16(list)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&list.to_be_bytes());
+        self.enqueue_made_of(event, LST_ENTER, true, &data)?;
+        Ok(true)
+    }
+
     fn list_entered(&mut self, event: u32) -> Result<bool, Stop> {
         let list = self.read32(event + 10)?;
         let point = self.lifted()?;
@@ -1599,13 +1721,13 @@ impl Engine {
         let items = i32::from(self.read16(list + 16)?);
         let item = i32::from(self.read16(list + 20)?) + (point.1 - top) / line;
         if !Self::contains(self.rect_at(list + 2)?, point) || item >= items {
-            self.enqueue_made_of(event, LST_EXIT, false, &data)?;
+            self.enqueue_lifted(event, LST_EXIT, &data, point)?;
             return Ok(true);
         }
         self.write16(list + 18, item as u16)?;
         self.redraw_list(list)?;
         data.extend_from_slice(&(item as u16).to_be_bytes());
-        self.enqueue_made_of(event, LST_SELECT, false, &data)?;
+        self.enqueue_lifted(event, LST_SELECT, &data, point)?;
         Ok(true)
     }
 

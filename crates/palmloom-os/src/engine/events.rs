@@ -1820,6 +1820,24 @@ impl Engine {
         self.enqueue(event)
     }
 
+    /// The same, of the pen lifted at a point of the active window: the
+    /// event's own [measured: case:ctlhandle#edge past, #direct list off].
+    pub(super) fn enqueue_lifted(
+        &mut self,
+        from: u32,
+        kind: u16,
+        data: &[u8],
+        (x, y): (i32, i32),
+    ) -> Answer {
+        self.enqueue_made_of(from, kind, false, data)?;
+        let (left, top) = self.active_origin()?;
+        if let Some(queued) = self.events.queue.back_mut() {
+            queued[4..6].copy_from_slice(&(x as i16 + left).to_be_bytes());
+            queued[6..8].copy_from_slice(&(y as i16 + top).to_be_bytes());
+        }
+        Ok(())
+    }
+
     pub(super) fn enqueue(&mut self, event: [u8; EVENT]) -> Answer {
         if self.events.queue.len() >= QUEUE {
             return fault("Event.c, Line:163, Event queue full");

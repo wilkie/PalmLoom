@@ -1,0 +1,3 @@
+about = "Controls and a list given their events, by a form and by a program itself"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
