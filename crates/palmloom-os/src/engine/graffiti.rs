@@ -515,9 +515,9 @@ pub(super) fn is_p(points: &[(i16, i16)], ms: u32) -> Result<bool, Stop> {
     Ok(shape(points, ms)? == [North, East, SouthWest])
 }
 
-/// Whether a stroke is a line down.
-pub(super) fn is_line_down(points: &[(i16, i16)], ms: u32) -> Result<bool, Stop> {
-    Ok(shape(points, ms)? == [South])
+/// Whether a stroke is a caret.
+pub(super) fn is_caret(points: &[(i16, i16)], ms: u32) -> Result<bool, Stop> {
+    Ok(shape(points, ms)? == [NorthEast, SouthEast])
 }
 
 /// The character a stroke makes after the punctuation shift, or none.

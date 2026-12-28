@@ -89,7 +89,11 @@ impl GraffitiInput {
     /// A field given the focus, or tapped, `GrfSetState`: the extended
     /// shift ended, its mark left [measured: case:extendedshift#i], but a
     /// shortcut begun goes on [measured: case:shortcutfind].
+    ///
+    /// What a P under the punctuation shift left, ended too [measured:
+    /// case:graffitiswallow3].
     pub(super) fn field_taken(&mut self) {
+        self.swallows = None;
         self.waiting = Waiting::Nothing;
     }
 }

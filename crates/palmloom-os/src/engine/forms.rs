@@ -1013,6 +1013,8 @@ impl Engine {
             // [read out: +$3D352; measured: case:expensewho#attended, no
             // dot of the Attendees' underline left by it].
             self.insertion_enable(false)?;
+            // The menu's status before that [read out: +$3F858].
+            self.erase_status()?;
             self.forms.active = 0;
             self.erase_form(active)?;
             self.delete_form(active)?;
@@ -1062,6 +1064,7 @@ impl Engine {
         };
         let handler = self.read32(form + HANDLER)?;
         if handler == 0 {
+            self.erase_status()?;
             self.erase_form(form)?;
             self.delete_form(form)?;
             return self.close_next_form(resume, sp);
@@ -1082,6 +1085,7 @@ impl Engine {
     /// A form's handler has had its `frmCloseEvent`.
     fn closing_called_back(&mut self, resume: u32, sp: u32, form: u32) -> Answer {
         if self.forms.open.iter().any(|&(at, _)| at == form) {
+            self.erase_status()?;
             self.erase_form(form)?;
             self.delete_form(form)?;
         }
@@ -1226,6 +1230,10 @@ impl Engine {
             // and its save routine called [measured: case:todonote, To
             // Do's description, then Attach Note].
             FRM_CLOSE => {
+                // The menu's status goes first, the bits under it the
+                // form's still [read out: +$3F7D8; measured:
+                // case:statusclose].
+                self.erase_status()?;
                 let focus = self.read16(form + FOCUS)?;
                 if focus != NO_ID
                     && focus < self.object_count(form)?
@@ -3502,7 +3510,9 @@ impl Engine {
                 continue;
             }
             if leaves == Some(true) {
-                self.menu_left_by_key()?;
+                // Its menu, open, is let go of with the dialog, once that
+                // is erased: the bits behind the menu, the dialog's top in
+                // them, back over the form [measured: case:findmenuleft].
                 self.enqueue_app_stop()?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);
             }

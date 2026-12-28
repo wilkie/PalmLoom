@@ -504,7 +504,7 @@ impl Engine {
         Ok(())
     }
 
-    fn erase_status(&mut self) -> Answer {
+    pub(super) fn erase_status(&mut self) -> Answer {
         self.menus.status_until = None;
         if let Some((saved, at)) = self.menus.status.take() {
             self.restore_bits(saved, at)?;
@@ -516,10 +516,14 @@ impl Engine {
     /// over a form, going as it does, and its menu's shortcut waited for,
     /// where it has one [measured: case:findcommand#command, #timeout;
     /// case:findshortcut].
+    ///
+    /// Nothing in one with no menu, as an alert [measured:
+    /// case:alertcommand].
     pub(super) fn show_command(&mut self) -> Answer {
-        if let Some(bar) = self.menu_bar()? {
-            self.set_bar_attr(bar, COMMAND_PENDING, true)?;
-        }
+        let Some(bar) = self.menu_bar()? else {
+            return Ok(());
+        };
+        self.set_bar_attr(bar, COMMAND_PENDING, true)?;
         self.show_status(COMMAND_TEXT)?;
         self.menus.status_until = Some(self.events.ticks + COMMAND_TICKS);
         Ok(())

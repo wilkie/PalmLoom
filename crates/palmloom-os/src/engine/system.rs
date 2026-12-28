@@ -217,12 +217,17 @@ impl Engine {
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
         self.cpu.cycles += super::graffiti::recognition_clocks(points, ms)?;
         let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
-        // After a P under the punctuation shift, a line down in its half
-        // makes nothing, and ends what the P left [measured:
-        // case:graffitiswallow].
-        if let Some(half) = self.events.graffiti.swallows.take() {
-            if half != numbers || !super::graffiti::is_line_down(points, ms)? {
-                return fault("a stroke after a P under the punctuation shift, but a line in its half: not measured");
+        // After a P under the punctuation shift, a stroke in its half
+        // makes nothing, and ends what the P left, but a caret, which
+        // leaves it [measured: case:graffitiswallow, a line;
+        // case:graffitiswallow2, a caret, an R, an N and a P; the others
+        // taken to be as these]. In the other half, its own [measured:
+        // case:graffitiswallow2, a 1].
+        if let Some(half) = self.events.graffiti.swallows.take()
+            && half == numbers
+        {
+            if super::graffiti::is_caret(points, ms)? {
+                self.events.graffiti.swallows = Some(half);
             }
             return Ok(());
         }
@@ -718,6 +723,7 @@ impl Engine {
     /// Caps lock, num lock and the upper shift set, as `GrfSetState` sets
     /// them.
     pub(super) fn graffiti_state_set(&mut self, state: [bool; 3]) -> Answer {
+        self.events.graffiti.swallows = None;
         // The punctuation shift goes, and its dot [measured:
         // case:writingedge, `GrfGetState` after].
         let dotted = self.events.graffiti.punctuation.take().is_some();

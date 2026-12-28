@@ -1035,6 +1035,11 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dayplaces` | SelectDay's days in a month not the chosen date's: counted in the month shown, a place before the first in the month before, one after the last, in its week, in the month after |
 | `statusdialog` | A dialog opened by a shortcut: the item's name gone from the screen's foot before it is drawn, and not put back over it after |
 | `graffitiswallow` | A P after the punctuation shift makes nothing and takes the next tap or line in its half with it; an R makes nothing and leaves nothing. On both halves |
+| `graffitiswallow2` | A stroke straight after that P makes nothing in its half and ends it, but a caret, which leaves it; one in the other half is its own |
+| `graffitiswallow3` | `GrfSetState` ends what that P left: the next tap is the punctuation shift again |
+| `statusclose` | A program stopped with "Command:" showing: nothing of the buttons under it left on the screen |
+| `findmenuleft` | Applications with the menu open over Find: the dialog erased before its menu is let go of, so its top line comes back with what was under the menu |
+| `alertcommand` | The command stroke in an alert, which has no menu: nothing shown |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
@@ -1424,7 +1429,9 @@ and leave it be (`shortcutfields`).
 
 After the punctuation shift a P makes nothing, and the next tap in its half does
 not begin the shift again: a line after it is an i, or a 1. A line with no tap
-between makes nothing either (`graffitiswallow`).
+between makes nothing either (`graffitiswallow`), nor any other stroke there, and
+a caret leaves the next tap taken still (`graffitiswallow2`). `GrfSetState` ends
+it (`graffitiswallow3`).
 
 A program can put a tick in low memory, at 0x1D2, by which `EvtGetEvent` returns
 whatever its timeout; the Date Book does, to put the date back in its title
@@ -1433,7 +1440,9 @@ whatever its timeout; the Date Book does, to put the date back in its title
 A list popped up takes the silkscreen's buttons as its own: any closes it with
 nothing chosen, and `Find` gives up, the list's window being modal (`popupsilk`,
 `popupapps`). `FrmSetActiveForm` lets the menu of the form before go, and the
-status it shows with it (`statusdialog`).
+status it shows with it (`statusdialog`); a form closed erases the status before
+itself (`statusclose`), but a dialog left by Applications goes before its open menu
+does (`findmenuleft`).
 
 A form active again behind an alert or a dialog has its state indicator drawn as
 the shift now is, so the dot goes that a stroke in the dialog used up
