@@ -53,6 +53,15 @@ impl Engine {
         Ok(sides + height * (146.0 + 1.3 * width) + corner_clocks(corner) + erased)
     }
 
+    /// `WinInvertRectangle`: 5,100, and a row 99.6 and 17.76 for each byte
+    /// of the window's it is in (case:trapcost28).
+    pub(super) fn invert_cost(&self) -> Result<f64, Stop> {
+        let rectangle = self.arg32(0)?;
+        let (width, height) = self.extent(rectangle)?;
+        let within = f64::from(self.read16(rectangle)? % 8);
+        Ok(5_100.0 + height * (99.6 + 17.76 * ((within + width) / 8.0).ceil()))
+    }
+
     /// `ScrDisplayMode`: 21,550, and 1,677,200 more to set a depth the
     /// is not at (Lode Runner, one call traced), its bits cleared; one it
     /// has not is refused for no more.

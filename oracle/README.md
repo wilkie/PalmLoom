@@ -628,6 +628,8 @@ In the order that builds an engine:
 | `trapcost25` | As trapcost, of WinDrawChars of ten characters cut at the display's left, top, bottom, right and two corners, and of characters the font has not, with FntCharsWidth of them; retail ROM only |
 | `trapcost26` | As trapcost, of MemHeapCompact of the dynamic heap with no handles of the probe's, twenty, forty and those freed, and of the storage heap with and without twenty records made; and of DmGetNextDatabaseByTypeCreator of none, a program of the ROM, a database of the reset's, any, and one made |
 | `trapcost27` | As trapcost, of WinDrawRectangleFrame of six frames, WinDrawGrayRectangleFrame, and WinDrawRectangle and WinEraseRectangle with corners of 3 and 6, each at three sizes |
+| `trapcost28` | As trapcost, of FntLineWidth, FntWordWrap, FntWordWrapReverseNLines, WinInvertRectangle and SclSetScrollBar, as Mail draws its message with them |
+| `penload` | A loop of the program's own timed with the pen up, held and dragged |
 | `showfocus` | A form's fields hidden and shown again as its focus is on one of them, or on none: whether the insertion point is enabled and where, the form's focus, and the display |
 | `playsmf` | SndPlaySmf of each of the System's MIDI sounds: the duration it gives and the ticks it holds the program, whole; the first again at other loudnesses and in part |
 | `rightfield` | Where the insertion point is in a field of one line aligned right, one aligned left, and one narrower than its text |
@@ -1005,6 +1007,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost14` | The source window's width does not count; a copy to or from a row other than 0 takes about 330 clocks more |
 | `trapcost24` | A copy onto itself goes forward when its first word lies below the source's, backward when within it, and costs that way's; a copy clipped at the left or top of either window 52 or 56 clocks more; erase and swap copy nothing; the modes cost as paint but for their middle words. With trapcost3, 9, 12, 13 and 14, and an instruction trace of each, ScrCopyRectangle's clocks read out to the clock for all 87 shapes. Every 500 ticks the system's interrupt takes some 60,000 clocks more |
 | `trapcost25` | A character below the font's first costs FntCharsWidth 106 clocks, one past its last 126, one it marks none 180, one it has 188; text cut at an edge costs what the ROM's code says, all 16 records agreeing |
+| `trapcost28` | FntWordWrap looks at each character once to where the line is full, 234 clocks a letter, 230 a space and 399 a tab; FntLineWidth 18 a character more than FntCharsWidth, a tab 235; WinInvertRectangle 5,100, and a row 99.6 and 17.76 a byte; SclSetScrollBar 79,240 and 406 a row, and nothing where the bar is as it was |
+| `penload` | The pen down, the digitizer is read every second tick, for some 51,000 clocks: a loop of 79 ticks takes 94, the pen held or dragged |
 | `trapcost15` | A game's loop of nil events: EvtGetEvent with no wait 7,412 clocks, SysHandleEvent 494, MenuHandleEvent 576, FrmHandleEvent 741, FrmDispatchEvent 1,318 |
 | `trapcost16` | WinDrawBitmap of 8 and 16 across: by the display's words a row spans and the shift, 330 more below row 0 |
 | `trapcost17` | TimSetSeconds 58.9 ticks to the time it is, 59.0 to another: the system launches each program to tell it of the change |

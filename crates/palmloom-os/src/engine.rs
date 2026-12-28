@@ -505,7 +505,12 @@ impl Engine {
     /// tick (from 56,000 to 63,000; at ticks 1,110 to 3,110: case:trapcost12,
     /// case:trapcost13, case:trapcost24, traced, the tick placed by
     /// case:launchticks). What it does then is not known.
+    ///
+    /// The pen down, its interrupt reads the digitizer every second tick,
+    /// which takes some 51,000: a program's loop of 79 ticks 94, the pen
+    /// held or dragged [measured: case:penload].
     fn spent(&mut self) {
+        const READ: u64 = 51_000;
         const EVERY: u32 = 500;
         const AT: u32 = 110;
         const TAKEN: u64 = 60_000;
@@ -514,6 +519,9 @@ impl Engine {
             self.events.ticks += 1;
             if self.events.ticks % EVERY == AT {
                 self.cycles_counted -= TAKEN;
+            }
+            if self.digitizer_read() {
+                self.cycles_counted -= READ;
             }
         }
     }

@@ -888,6 +888,13 @@ impl Engine {
             .is_some_and(|(_, _, until)| self.events.ticks < until)
     }
 
+    /// Whether the digitizer is read this tick: every second one from the
+    /// pen's going down till it is lifted.
+    pub(super) fn digitizer_read(&self) -> bool {
+        self.pen_down_now()
+            && self.events.presses.last().is_some_and(|&(down, _)| self.events.ticks.wrapping_sub(down).is_multiple_of(MOVE_TICKS))
+    }
+
     /// How many ticks from now the pen is held.
     pub(super) fn held_ticks(&self) -> u32 {
         self.events
@@ -1531,12 +1538,18 @@ impl Engine {
         true
     }
 
-    /// The taps whose time has come down, for a program that reads the
-    /// pen without waiting for an event: the pen is on the screen then,
-    /// whatever the program is doing (case:penraw).
+    /// The taps whose time has come down, and the drags on the display, for
+    /// a program that reads the pen without waiting for an event: the pen
+    /// is on the screen then, whatever the program is doing (case:penraw;
+    /// case:penload, a drag).
     fn taps_due(&mut self) {
         while let Some((index, at)) = self.next_coming() {
-            if at > self.events.ticks || !matches!(self.events.later[index], Later::Tap { .. }) {
+            let on_display = match &self.events.later[index] {
+                Later::Tap { .. } => true,
+                Later::Stroke { points, .. } => points.first().is_some_and(|&(_, y)| y < 160),
+                _ => false,
+            };
+            if at > self.events.ticks || !on_display {
                 break;
             }
             self.tap_now();

@@ -47,6 +47,11 @@ pub(super) fn tab(x: i32) -> i32 {
 /// after them; a newline past the width after a tab goes on the next
 /// line [read out: +$387AC; measured: case:wrapedges].
 pub(super) fn wrap(font: usize, text: &[u8], max: i32) -> usize {
+    wrapped(font, text, max).0
+}
+
+/// As `wrap`, and how many characters it looks at to say so.
+pub(super) fn wrapped(font: usize, text: &[u8], max: i32) -> (usize, usize) {
     let (mut x, mut at, mut after_space) = (0, 0, 0);
     while let Some(&c) = text.get(at) {
         at += 1;
@@ -56,20 +61,20 @@ pub(super) fn wrap(font: usize, text: &[u8], max: i32) -> usize {
                 while text.get(end) == Some(&SPACE) {
                     end += 1;
                 }
-                return end + usize::from(text.get(end) == Some(&NEWLINE));
+                return (end + usize::from(text.get(end) == Some(&NEWLINE)), at);
             }
             after_space = at;
             x = if c == TAB { tab(x) } else { x + width(font, c) };
         } else if c == NEWLINE {
-            return if x > max && at > 1 && text[at - 2] != SPACE { after_space } else { at };
+            return (if x > max && at > 1 && text[at - 2] != SPACE { after_space } else { at }, at);
         } else {
             x += width(font, c);
             if x > max {
-                return if after_space == 0 { at - 1 } else { after_space };
+                return (if after_space == 0 { at - 1 } else { after_space }, at);
             }
         }
     }
-    at
+    (at, at)
 }
 
 /// Where each line begins, and one more after a last newline. None where

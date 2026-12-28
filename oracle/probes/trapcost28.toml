@@ -1,0 +1,3 @@
+about = "What a program that draws its own text calls, timed"
+configurations = ["iii-30"]
+timeout = 300

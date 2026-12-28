@@ -5,7 +5,8 @@
 //! many ticks many calls of it take at two sizes or more, a third size
 //! checking the fit [measured: case:trapcost, case:trapcost2,
 //! case:trapcost3, case:trapcost4, case:trapcost5, case:trapcost6,
-//! case:trapcost7, case:trapcost8, case:trapcost17, case:trapcost19, the
+//! case:trapcost7, case:trapcost8, case:trapcost17, case:trapcost19,
+//! case:trapcost28, the
 //! loop's own clocks
 //! taken away]. A call not measured
 //! costs nothing here, as every call did before.
@@ -65,6 +66,13 @@ impl Engine {
             0xA026 => 538.9 + 16.035 * f64::from(self.arg32(8)?),
             // FntCharsWidth: read out (`text_clocks`).
             0xA16B => self.widths_clocks()?,
+            // FntLineWidth, FntWordWrap and FntWordWrapReverseNLines: read
+            // out (`text_clocks`).
+            0xA16E => self.line_width_clocks()?,
+            0xA2D9 => self.wrap_clocks()?,
+            0xA2E3 => self.wrap_back_clocks()?,
+            0xA21A => self.invert_cost()?,
+            0xA2B6 => self.scroll_bar_cost()?,
             // WinDrawChars: read out (`text_clocks`).
             0xA220 => self.chars_cost()?,
             0xA218 | 0xA219 => self.rectangle_cost(selector == 0xA219)?,

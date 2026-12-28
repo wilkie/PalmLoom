@@ -24,6 +24,9 @@ const INSTRUCTION: u32 = 34;
 /// A trap, dispatched: the instruction, and 174 for the dispatcher.
 const TRAP: u32 = INSTRUCTION + 174;
 
+/// `FntWordWrap` of no characters [read out: +$387AE].
+const WRAP: u32 = 356;
+
 /// `WinDrawChars` of no characters: in and out again.
 const NONE: u32 = 616;
 
@@ -254,6 +257,89 @@ impl Engine {
             None => 188 * count,
         };
         Ok(f64::from(TRAP - INSTRUCTION + 322 + characters))
+    }
+
+    /// `FntLineWidth`'s clocks: `FntCharsWidth`'s, and 18 a character to
+    /// ask whether it is a tab, which takes 235 [read out: +$386FC;
+    /// measured: case:trapcost28].
+    pub(super) fn line_width_clocks(&self) -> Result<f64, Stop> {
+        let glyphs = self.font_glyphs()?;
+        let text = self.text(self.arg32(0)?, Some(u32::from(self.arg16(4)?)))?;
+        let characters: u32 = text
+            .iter()
+            .map(|&c| if c == b'\t' { 235 } else { 18 + glyphs.as_ref().map_or(188, |g| Char::of(g, c).summed) })
+            .sum();
+        Ok(f64::from(TRAP - INSTRUCTION + 322 + characters))
+    }
+
+    /// `FntWordWrap`'s clocks for the characters it looks at.
+    fn looked_at_clocks(&self, text: &[u8]) -> Result<u32, Stop> {
+        let glyphs = self.font_glyphs()?;
+        Ok(text
+            .iter()
+            .map(|&c| match c {
+                b' ' => 230,
+                b'\t' => 399,
+                _ => match glyphs.as_ref().map(|g| g.reach(c)) {
+                    Some((Reach::Below, _)) => 210,
+                    Some((Reach::Past, _)) => 230,
+                    Some((Reach::Within, true)) => 308,
+                    _ => 234,
+                },
+            })
+            .sum())
+    }
+
+    /// `FntWordWrap`'s clocks: a part a character looked at, to where the
+    /// line is full [read out: +$387AE; measured: case:trapcost28].
+    pub(super) fn wrap_clocks(&self) -> Result<f64, Stop> {
+        let text = self.text(self.arg32(0)?, None)?;
+        let (_, seen) = super::font::wrapped(self.font()?, &text, i32::from(self.arg16(4)?));
+        Ok(f64::from(TRAP - INSTRUCTION + WRAP + self.looked_at_clocks(&text[..seen])?))
+    }
+
+    /// `FntWordWrapReverseNLines`' clocks: back to the newline before the
+    /// position, 44 a character, the lines from there to it wrapped, and,
+    /// where they are not enough, the same from there; then those too many
+    /// wrapped again from the first [read out: +$38904; measured:
+    /// case:trapcost28].
+    pub(super) fn wrap_back_clocks(&self) -> Result<f64, Stop> {
+        // The call it makes for each line, and its own around that.
+        const LINE: u32 = TRAP + WRAP + 90;
+        const PARAGRAPH: u32 = 300;
+        let text = self.text(self.arg32(0)?, None)?;
+        let (font, max) = (self.font()?, i32::from(self.arg16(4)?));
+        let wanted = usize::from(self.read16(self.arg32(6)?)?);
+        let mut before = usize::from(self.read16(self.arg32(10)?)?).min(text.len());
+        let (mut clocks, mut lines, mut start) = (TRAP - INSTRUCTION + 300, 0, 0);
+        while before > 0 {
+            let mut from = before - 1;
+            if from != 0 && text[from] == b'\n' {
+                from -= 1;
+            }
+            start = text[..from].iter().rposition(|&c| c == b'\n').map_or(0, |at| at + 1);
+            clocks += PARAGRAPH + 44 * u32::try_from(from - start).unwrap_or(0);
+            let mut at = start;
+            while at < before {
+                let (length, seen) = super::font::wrapped(font, &text[at..], max);
+                clocks += LINE + self.looked_at_clocks(&text[at..at + seen])?;
+                // A line of nothing, which the call itself then faults.
+                if length == 0 {
+                    return Ok(f64::from(clocks));
+                }
+                (at, lines) = (at + length, lines + 1);
+            }
+            if start == 0 || lines >= wanted {
+                break;
+            }
+            before = start;
+        }
+        for _ in wanted..lines {
+            let (length, seen) = super::font::wrapped(font, &text[start..], max);
+            clocks += LINE + self.looked_at_clocks(&text[start..start + seen])?;
+            start += length;
+        }
+        Ok(f64::from(clocks))
     }
 
     /// `WinDrawChars`' clocks of text in a font, whole on the display, at a

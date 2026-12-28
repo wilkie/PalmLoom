@@ -72,6 +72,24 @@ impl Engine {
         drawn
     }
 
+    /// `SclSetScrollBar`'s clocks: of a bar shown that it changes, drawn
+    /// again, 79,240 and 406 a row; of one left as it is, next to nothing
+    /// (case:trapcost28). One it erases is charged nothing, not measured.
+    pub(super) fn scroll_bar_cost(&self) -> Result<f64, Stop> {
+        let bar = self.arg32(0)?;
+        let [value, min, max] = [self.arg16(4)? as i16, self.arg16(6)? as i16, self.arg16(8)? as i16];
+        let asked = [value.min(max).max(min) as u16, min as u16, max as u16, self.arg16(10)?];
+        let mut same = true;
+        for (field, word) in [VALUE, MIN, MAX, PAGE].into_iter().zip(asked) {
+            same &= self.read16(bar + field)? == word;
+        }
+        if same || max <= min || self.read16(bar + ATTR)? & VISIBLE == 0 || self.forms.active == 0 {
+            return Ok(0.0);
+        }
+        let [_, _, _, height] = self.rect_at(bar)?;
+        Ok(79_240.0 + 406.0 * f64::from(height))
+    }
+
     /// `void SclGetScrollBar(ScrollBarPtr bar, Int16 *valueP, Int16
     /// *minP, Int16 *maxP, Int16 *pageSizeP)`.
     pub(super) fn scl_get_scroll_bar(&mut self) -> Answer {
