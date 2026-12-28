@@ -370,6 +370,11 @@ impl Engine {
             if !inside(bounds) {
                 continue;
             }
+            // A minute with no time: a sound, and nothing else [read out:
+            // +$49E48; measured: case:dateminute#minute, #dragged].
+            if list == MINUTES && times.untimed {
+                return Ok(None);
+            }
             let row = (y - top) / line;
             // The hours' arrows, in the first and last rows' right: a page
             // up or down, the hours shown again. Where there is no arrow
@@ -462,28 +467,7 @@ impl Engine {
             return match id {
                 OK => Ok(Some(true)),
                 CANCEL => Ok(Some(false)),
-                // A push button: on, the other off, and the lists showing
-                // its time; with no time, the times as they were given
-                // [measured: case:datetime#end, the end tapped with no time].
-                START | END => {
-                    times.editing_end = id == END;
-                    let had_none = times.untimed;
-                    times.untimed = false;
-                    for (button, on) in [(START, id == START), (END, id == END)] {
-                        let control = self.time_control(form, button)?;
-                        if self.control_attr(control)? & ON != 0 && !on {
-                            self.set_control_attr(control, ON, false)?;
-                            self.redraw_control(control, true)?;
-                        }
-                    }
-                    if had_none {
-                        self.time_labels(form, times, true)?;
-                    }
-                    self.set_control_attr(at, ON, true)?;
-                    self.redraw_control(at, true)?;
-                    self.draw_time_lists(form, times)?;
-                    Ok(None)
-                }
+                START | END => self.time_pushed(form, times, id).map(|()| None),
                 // No Time: the times' labels emptied, neither push button
                 // on, and nothing chosen in the lists, which stay where
                 // they were; with none already, nothing [measured:
@@ -495,6 +479,30 @@ impl Engine {
         // On none of its controls: nothing [measured:
         // case:datetimelate#nothing, below the end's label].
         Ok(None)
+    }
+
+    /// A push button: on, the other off, and the lists showing
+    /// its time; with no time, the times as they were given
+    /// [measured: case:datetime#end, the end tapped with no time].
+    fn time_pushed(&mut self, form: u32, times: &mut Times, id: u16) -> Answer {
+        let at = self.time_control(form, id)?;
+        times.editing_end = id == END;
+        let had_none = times.untimed;
+        times.untimed = false;
+        for (button, on) in [(START, id == START), (END, id == END)] {
+            let control = self.time_control(form, button)?;
+            if self.control_attr(control)? & ON != 0 && !on {
+                self.set_control_attr(control, ON, false)?;
+                self.redraw_control(control, true)?;
+            }
+        }
+        if had_none {
+            self.time_labels(form, times, true)?;
+        }
+        self.set_control_attr(at, ON, true)?;
+        self.redraw_control(at, true)?;
+        self.draw_time_lists(form, times)?;
+        Ok(())
     }
 
     /// No Time tapped with a time: none, neither push button on.

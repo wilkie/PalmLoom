@@ -1443,7 +1443,9 @@ too, of what it wrote, till the next event is asked for (`sysavail`). Find asks
 it after each program it searches: a tap anywhere stops it there, on Stop or
 not, with Find More to go on from that program, its heading "(cont.)"
 (`findstopped`). Set Time's lists choose the row the pen is lifted on, and
-nothing where that is off the list it went down on (`timedrag`).
+nothing where that is off the list it went down on (`timedrag`). With
+no time set, a minute does nothing but sound: an hour begins one
+(`dateminute`).
 
 An alert is a form made for it, 12000, done by `FrmDoDialog`: its message is a
 field that cannot be edited, whose text the pen chooses all the same, a tap in
