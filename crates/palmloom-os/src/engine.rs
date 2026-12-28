@@ -232,6 +232,8 @@ pub struct Engine {
     char_attributes: Option<u32>,
     /// Where `GetCharCaselessValue`'s table is, once it is asked for.
     char_caseless: Option<u32>,
+    /// And `GetCharSortValue`\'s.
+    char_sort: Option<u32>,
     /// Where the silkscreen's buttons are, once asked for.
     pen_buttons: Option<u32>,
     /// The hard keys that make key events, `KeySetMask`'s.
@@ -345,6 +347,7 @@ impl Engine {
             prefs: prefs::Prefs::default(),
             char_attributes: None,
             char_caseless: None,
+            char_sort: None,
             pen_buttons: None,
             key_mask: u32::MAX,
             graffiti: [false; 3],
@@ -1063,6 +1066,12 @@ impl Engine {
             0xA295 => self.get_char_attr(),
             0xA108 => self.category_set_trigger_label(),
             0xA2B6 => self.scl_set_scroll_bar(),
+            0xA039 => self.mem_heap_check(),
+            0xA107 => self.category_get_next(),
+            0xA1A8 => self.ins_pt_initialize(),
+            0xA294 => self.get_char_sort_value(),
+            0xA2B7 => self.scl_draw_scroll_bar(),
+            0xA2B8 => self.scl_handle_event(),
             0xA2E7 => self.scl_get_scroll_bar(),
             0xA22C => self.pref_get_preferences(),
             0xA2D3 => self.pref_get_app_preferences(),

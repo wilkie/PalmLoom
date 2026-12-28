@@ -1,0 +1,8 @@
+// The form the sclcalls probe works in, scrollpen's bar with a second beside it.
+
+FORM ID 1900 AT (0 0 160 160)
+USABLE
+BEGIN
+    SCROLLBAR ID 1901 AT (153 19 7 119) VALUE 0 MIN 0 MAX 0 PAGESIZE 10
+    SCROLLBAR ID 1902 AT (20 40 9 60) VALUE 5 MIN 0 MAX 20 PAGESIZE 4
+END

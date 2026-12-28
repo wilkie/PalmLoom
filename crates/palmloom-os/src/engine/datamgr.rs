@@ -1411,6 +1411,43 @@ impl Engine {
         Ok(())
     }
 
+    /// `UInt16 CategoryGetNext(DmOpenRef db, UInt16 index)`: the next
+    /// category by name, as `StrCompare` orders them, that has a record;
+    /// from all of them the first; past the last, and from Unfiled, all of
+    /// them again; from one with no name, the same as past the last [read
+    /// out: +$31E82; measured: case:smallcalls].
+    pub(super) fn category_get_next(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        self.cpu.registers.d[0] = u32::from(ALL_CATEGORIES);
+        if index == 0 {
+            return Ok(());
+        }
+        let order = |name: &[u8]| -> Vec<u8> {
+            name.iter().map(|&byte| crate::collation::VALUE[usize::from(byte)]).collect()
+        };
+        let mut named: Vec<(Vec<u8>, u16)> = (0..)
+            .zip(self.category_names(reference)?)
+            .skip(1)
+            .filter(|(_, name)| !name.is_empty())
+            .map(|(at, name)| (order(&name), at))
+            .collect();
+        named.sort();
+        let from = if index == ALL_CATEGORIES {
+            0
+        } else {
+            named.iter().position(|&(_, at)| at == index).map_or(named.len(), |at| at + 1)
+        };
+        for &(_, at) in &named[from..] {
+            if !self.category_indexes(reference, at)?.is_empty() {
+                self.dm.last_error = 0;
+                self.cpu.registers.d[0] = u32::from(at);
+                return Ok(());
+            }
+            self.dm.last_error = ERR_SEEK_FAILED;
+        }
+        Ok(())
+    }
+
     /// `void CategoryGetName(DmOpenRef db, UInt16 index, Char *name)`: the
     /// app info's label of the category, as the standard app info has
     /// them, sixteen of sixteen bytes after a word [measured:

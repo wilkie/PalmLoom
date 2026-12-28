@@ -1,0 +1,264 @@
+{
+  "case": "smallcalls",
+  "caseHash": "sha256:ce078f2a554b04f7cc36b31d3b2a2ee907e02988e35bd2429fe5c861a7845821",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0",
+          "function": "MemHeapCheck",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "MemHeapCheck",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "MemHeapCheck",
+          "result": "0"
+        },
+        {
+          "args": "unnamed 255",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 0",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 1",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 2",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 3",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 4",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 5",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 6",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 7",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "unnamed 15",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 255",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 0",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 1",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 2",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 3",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 4",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 5",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 6",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 7",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "no records 15",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "three 255",
+          "function": "next",
+          "result": "4"
+        },
+        {
+          "args": "three 0",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "three 1",
+          "function": "next",
+          "result": "3"
+        },
+        {
+          "args": "three 2",
+          "function": "next",
+          "result": "4"
+        },
+        {
+          "args": "three 3",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "three 4",
+          "function": "next",
+          "result": "1"
+        },
+        {
+          "args": "three 5",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "three 6",
+          "function": "next",
+          "result": "1"
+        },
+        {
+          "args": "three 7",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "three 15",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "all 255",
+          "function": "next",
+          "result": "2"
+        },
+        {
+          "args": "all 0",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "all 1",
+          "function": "next",
+          "result": "3"
+        },
+        {
+          "args": "all 2",
+          "function": "next",
+          "result": "4"
+        },
+        {
+          "args": "all 3",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "all 4",
+          "function": "next",
+          "result": "6"
+        },
+        {
+          "args": "all 5",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "all 6",
+          "function": "next",
+          "result": "1"
+        },
+        {
+          "args": "all 7",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "all 15",
+          "function": "next",
+          "result": "255"
+        },
+        {
+          "args": "",
+          "function": "GetCharSortValue",
+          "result": "0CD17C31"
+        },
+        {
+          "args": "on",
+          "function": "InsPtEnabled",
+          "result": "1"
+        },
+        {
+          "args": "initialized",
+          "function": "InsPtEnabled",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

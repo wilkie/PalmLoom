@@ -32,6 +32,7 @@ const MIN: u32 = 14;
 const MAX: u32 = 16;
 const PAGE: u32 = 18;
 /// The attributes: drawn by the form, and showing what it has to scroll.
+const USABLE: u16 = 0x8000;
 const VISIBLE: u16 = 0x4000;
 const SHOWN: u16 = 0x1000;
 /// Of the attributes, the part the pen went down on.
@@ -56,7 +57,8 @@ struct BarParts {
 impl Engine {
     /// `void SclSetScrollBar(ScrollBarPtr bar, Int16 value, Int16 min,
     /// Int16 max, Int16 pageSize)`: the value kept to the range, and the
-    /// bar drawn again where the form has drawn it.
+    /// bar drawn again where the form has drawn it, unless it is as it was
+    /// already [measured: case:sclcalls#set the same, #set as it was].
     pub(super) fn scl_set_scroll_bar(&mut self) -> Answer {
         let bar = self.arg32(0)?;
         let [value, min, max, page] = [
@@ -65,11 +67,16 @@ impl Engine {
             self.arg16(8)? as i16,
             self.arg16(10)? as i16,
         ];
+        if max < min {
+            return super::fault("SclSetScrollBar of a maximum below the minimum: fatal on the reference");
+        }
         let value = value.min(max).max(min);
+        let mut same = true;
         for (field, word) in [(VALUE, value), (MIN, min), (MAX, max), (PAGE, page)] {
+            same &= self.read16(bar + field)? == word as u16;
             self.write16(bar + field, word as u16)?;
         }
-        if self.read16(bar + ATTR)? & VISIBLE == 0 || self.forms.active == 0 {
+        if same || self.read16(bar + ATTR)? & VISIBLE == 0 || self.forms.active == 0 {
             return Ok(());
         }
         let was = self.draw;
@@ -105,6 +112,49 @@ impl Engine {
             let word = self.read16(bar + field)?;
             self.write16(self.arg32(4 + index as u32 * 4)?, word)?;
         }
+        Ok(())
+    }
+
+    /// `void SclDrawScrollBar(ScrollBarType *bar)`: drawn in the window
+    /// drawn in, whether its form has been or not [measured:
+    /// case:sclcalls#before, something].
+    pub(super) fn scl_draw_scroll_bar(&mut self) -> Answer {
+        self.draw_scroll_bar(self.arg32(0)?)
+    }
+
+    /// `Boolean SclHandleEvent(ScrollBarType *bar, const EventType
+    /// *event)`: of a bar showing with something to scroll, the pen down
+    /// in it, its `sclEnterEvent` queued, and its own enter and repeat
+    /// events; no other [read out: +$50188; measured: case:sclcalls].
+    pub(super) fn scl_handle_event(&mut self) -> Answer {
+        let (bar, event) = (self.arg32(0)?, self.arg32(4)?);
+        let live = self.read16(bar + ATTR)? & USABLE != 0
+            && self.scroll_bar_shown(bar)?
+            && self.read16(bar + MIN)? != self.read16(bar + MAX)?;
+        let own = self.read16(event + 8)? == self.read16(bar + 8)?;
+        let handled = match self.read16(event)? {
+            super::forms::PEN_DOWN_EVENT if live => {
+                let within = Self::contains(self.rect_at(bar)?, self.event_point(event)?);
+                if within {
+                    let mut data = self.read16(bar + 8)?.to_be_bytes().to_vec();
+                    data.extend_from_slice(&bar.to_be_bytes());
+                    self.enqueue_made_of(event, SCL_ENTER, true, &data)?;
+                }
+                within
+            }
+            kind @ (SCL_ENTER | SCL_REPEAT) if live && own => {
+                if self.read32(event + 10)? != bar {
+                    return super::fault("SclHandleEvent: another bar of the same id: not measured");
+                }
+                if kind == SCL_ENTER {
+                    self.scroll_bar_entered(event)?
+                } else {
+                    self.scroll_bar_repeated(event)?
+                }
+            }
+            _ => false,
+        };
+        self.cpu.registers.d[0] = u32::from(handled);
         Ok(())
     }
 
@@ -341,22 +391,24 @@ impl Engine {
         let attr = self.read16(bar + ATTR)?;
         let [min, max] = [MIN, MAX].map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
         let (min, max) = (min?, max?);
-        // Nothing to scroll: it erased where it showed, else what is
-        // there left [measured: case:mail#launch, Mail's list drawn
-        // under its scroll bar before the bar is].
+        // Nothing to scroll: its place erased where it was drawn before,
+        // showing or not, else what is there left [read out: +$50064;
+        // measured: case:sclcalls#nothing to scroll; case:mail#launch,
+        // Mail's list drawn under its scroll bar before the bar is].
         if max <= min {
-            if attr & SHOWN != 0 {
+            if attr & VISIBLE != 0 {
                 self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
             }
             return self.write16(bar + ATTR, (attr | VISIBLE) & !SHOWN);
         }
-        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         self.write16(bar + ATTR, attr | VISIBLE | SHOWN)?;
         // Each arrow lines widening a column each side a row, from the
         // middle column, as many as its rows less two [read out: Palm III
         // ROM 3.0 +$4FD2E, `DrawArrow`]; the track, the car's columns, in
-        // gray, and the car black, the rows by it erased [read out:
-        // +$4FE5E and +$4FE9C, `DrawPageScrollRegion` and `DrawScrollCar`].
+        // gray, and the car black, the row above it erased but at the
+        // least value, and below it but at the most; what is beside them
+        // is left [read out: +$4FE5E and +$4FE9C, `DrawPageScrollRegion`
+        // and `DrawScrollCar`; measured: case:sclcalls#something].
         let BarParts { arrow, track_top, track, car, car_top } = self.bar_parts(bar)?;
         let middle = left + wide / 2;
         let bottom = top + height - 1;
@@ -368,12 +420,15 @@ impl Engine {
                 Mode::Draw,
             )?;
         }
-        self.rectangle_in_draw(
-            [left + 2, track_top, wide - 4, track],
-            0,
-            Mode::Gray { from: (0, 1) },
-        )?;
-        self.rectangle_in_draw([left + 2, car_top - 1, wide - 4, car + 2], 0, Mode::Erase)?;
+        let gray = [left + 2, track_top, wide - 4, track];
+        self.rectangle_in_draw(gray, 0, Mode::Erase)?;
+        self.rectangle_in_draw(gray, 0, Mode::Gray { from: (0, 1) })?;
+        let value = i32::from(self.read16(bar + VALUE)? as i16);
+        for (apart, row) in [(value > min, car_top - 1), (value < max, car_top + car)] {
+            if apart {
+                self.rectangle_in_draw([left + 2, row, wide - 4, 1], 0, Mode::Erase)?;
+            }
+        }
         self.rectangle_in_draw([left + 2, car_top, wide - 4, car], 0, Mode::Draw)
     }
 }

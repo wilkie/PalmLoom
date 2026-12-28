@@ -1,0 +1,3 @@
+about = "A scroll bar drawn and given events by the program itself"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

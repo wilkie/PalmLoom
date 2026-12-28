@@ -274,6 +274,21 @@ impl Engine {
 }
 
 impl Engine {
+    /// `const UInt8 *GetCharSortValue(void)`: the table `StrCompare`
+    /// compares by, as `GetCharCaselessValue`'s [measured:
+    /// case:smallcalls].
+    pub(super) fn get_char_sort_value(&mut self) -> Answer {
+        let at = if let Some(at) = self.char_sort {
+            at
+        } else {
+            let at = self.chunk(256)?;
+            self.write(at, &crate::collation::VALUE)?;
+            self.char_sort = Some(at);
+            at
+        };
+        self.answer_pointer(at)
+    }
+
     /// `const UInt8 *GetCharCaselessValue(void)`: the table
     /// `StrCaselessCompare` compares by, each character's value, in a
     /// chunk of its own made once [measured: case:expensenew, Expense

@@ -1084,6 +1084,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `memflags` | A chunk's flags, owner and card, by handle and by pointer, its owner set and its locks reset |
 | `gsicalls` | Graffiti's state indicator placed, set and turned on by a program, and a form's own after |
 | `invertframe` | Frames of each kind inverted, over white and black, and again |
+| `sclcalls` | A scroll bar drawn, set and given events by the program itself, over a black patch |
+| `smallcalls` | `MemHeapCheck`, `GetCharSortValue`'s table, `CategoryGetNext` and `InsPtInitialize` |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

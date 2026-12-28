@@ -1179,6 +1179,16 @@ impl Engine {
         Ok(())
     }
 
+    /// `Err MemHeapCheck(UInt16 heapID)`: nothing wrong with a heap: what
+    /// is here is never corrupt [measured: case:smallcalls].
+    pub(super) fn mem_heap_check(&mut self) -> Answer {
+        match self.arg16(0)? {
+            0..=2 => self.cpu.registers.d[0] = 0,
+            heap => return fault(format!("MemHeapCheck of heap {heap}: not measured")),
+        }
+        Ok(())
+    }
+
     /// `UInt16 MemHeapFlags(UInt16 heapID)`: the ROM's heap's read-only,
     /// the others' not [measured: case:dbdirectory]. The other flags are
     /// not measured: PalmLoom answers none.

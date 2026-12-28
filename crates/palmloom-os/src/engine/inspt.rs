@@ -58,6 +58,14 @@ impl Engine {
         Ok(())
     }
 
+    /// `void InsPtInitialize(void)`: off, and nowhere, what it showed not
+    /// taken away [read out: +$40A2A; measured: case:smallcalls, not on
+    /// after].
+    pub(super) fn ins_pt_initialize(&mut self) -> Answer {
+        self.inspt = InsPt::default();
+        Ok(())
+    }
+
     /// Enabled or not: turned where that changes whether it is drawn, the
     /// tick counted from where it is drawn so [read out: +$40B36].
     pub(super) fn insertion_enable(&mut self, enabled: bool) -> Answer {
