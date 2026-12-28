@@ -463,8 +463,7 @@ impl Engine {
 
     /// Its field's arrows: a line its way, the arrows set again [measured:
     /// case:keyboardscroll#up, #up2, #down, one line each]; the pen
-    /// followed up, and whether one was tapped. One gray, or one held to
-    /// repeat, not measured.
+    /// followed up, and whether one was tapped.
     fn keyboard_arrow(
         &mut self,
         form: u32,
@@ -472,8 +471,6 @@ impl Engine {
         (up, down): (u16, u16),
         point: (i32, i32),
     ) -> Result<bool, super::super::Stop> {
-        let held_for = self.held_ticks();
-        self.track_pen();
         // Hidden, where there is nothing to scroll, nothing [measured:
         // case:keyboardedges#arrow, #arrow2].
         for index in [up, down] {
@@ -483,25 +480,27 @@ impl Engine {
                 && (top..top + height).contains(&point.1)
                 && self.control_attr(at)? & super::USABLE == 0
             {
+                self.track_pen();
                 return Ok(true);
             }
         }
         let Some((index, enabled)) = self.help_arrow_at(form, (up, down), point)? else {
+            self.track_pen();
             return Ok(false);
         };
-        // Gray, nothing [measured: case:keyboardarrows#gray]; the up one
-        // held, a line each repeat, as a repeating button's [measured:
-        // case:keyboardarrows#held]; the down one held, not measured.
+        // Gray, nothing [measured: case:keyboardarrows#gray]; held, a line
+        // for each repeat as it comes [measured: case:keyboardarrows#held,
+        // case:keyboardhold].
         if !enabled {
+            self.track_pen();
             return Ok(true);
         }
-        let lines = u16::try_from(super::repeats(held_for)).unwrap_or(u16::MAX);
-        if lines > 1 && index == down {
-            return fault("the keyboard's down arrow held: not measured");
-        }
-        self.scroll_field(field, lines, index == down)?;
-        let (top, visible, total) = self.field_lines(field)?;
-        self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
+        let (_, arrow) = self.object(form, index)?;
+        self.repeat_held(form, arrow, super::Acted::AsItComes, |engine| {
+            engine.scroll_field(field, 1, index == down)?;
+            let (top, visible, total) = engine.field_lines(field)?;
+            engine.update_scrollers(form, (up, down), (top > 0, top + visible < total))
+        })?;
         Ok(true)
     }
 

@@ -148,15 +148,6 @@ const REPEAT_NEXT: u32 = 9;
 /// of 600].
 pub(super) const PEN_SHORT: u32 = 5;
 
-/// How many repeats a repeating button gives, the pen held on it so many
-/// ticks: the first at once, the next `REPEAT_FIRST` and `REPEAT_NEXT`
-/// after it, then every `REPEAT_NEXT`, while the pen is down.
-pub(super) fn repeats(held: u32) -> u32 {
-    let held = held.saturating_sub(PEN_SHORT);
-    let first = REPEAT_FIRST + REPEAT_NEXT;
-    1 + if held > first { (held - first - 1) / REPEAT_NEXT + 1 } else { 0 }
-}
-
 /// When a held repeating button's repeat is acted on: as it comes, or as
 /// the wait for the one after it is over, `FrmHandleEvent` first.
 #[derive(Clone, Copy, PartialEq, Eq)]
