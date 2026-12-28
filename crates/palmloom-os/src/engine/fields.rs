@@ -1031,7 +1031,7 @@ impl Engine {
             return Ok(false);
         }
         let shape = self.shape(field)?;
-        let needed = shape.starts.len().max(1);
+        let needed = Self::held_to_most(shape.starts.len().max(1), shape.line);
         if needed == shape.visible() {
             return Ok(false);
         }
@@ -1046,7 +1046,7 @@ impl Engine {
             return Ok(false);
         }
         let shape = self.shape(field)?;
-        let needed = shape.starts.len().max(1);
+        let needed = Self::held_to_most(shape.starts.len().max(1), shape.line);
         let visible = shape.visible();
         // Fewer lines than it shows, nothing: Mail's body, many lines
         // high, typed into [measured: case:mail#body; its trace: each key
@@ -1085,7 +1085,8 @@ impl Engine {
         let field = self.field_arg()?;
         let (at, lines) = (self.arg16(4)?, self.arg16(6)? as i16);
         let line = self.shape(field)?.line;
-        self.enqueue_height_changed(field, (i32::from(lines) * line) as i16, at)
+        let lines = Self::held_to_most(usize::from(lines as u16), line);
+        self.enqueue_height_changed(field, (lines as i32 * line) as i16, at)
     }
 
     /// A `fldHeightChangedEvent` of the field queued, one of the field's
@@ -1228,14 +1229,18 @@ impl Engine {
 
     /// `void FldDelete(FieldType *fldP, UInt16 start, UInt16 end)`: the
     /// insertion point where the text went, the selection left
-    /// [measured: case:fields#insert]; where text went, a
-    /// `fldChangedEvent` queued, one a field has replaced: the Address
-    /// Book's lookup takes its word out so, letter by letter, as nothing
-    /// matches [measured: case:datelookup#lookup].
+    /// [measured: case:fields#insert]; a `fldChangedEvent` queued, one a
+    /// field has replaced: the Address Book's lookup takes its word out so,
+    /// letter by letter, as nothing matches [measured:
+    /// case:datelookup#lookup]. Of a field with no text of its own, nothing
+    /// at all [read out: Palm III ROM 3.0 +$36648; measured:
+    /// case:fieldvisible].
     pub(super) fn fld_delete(&mut self) -> Answer {
         let field = self.field_arg()?;
         let (from, to) = (self.arg16(4)?, self.arg16(6)?);
-        let had = self.field_text(field)?.len();
+        if self.read32(field + TEXT)? == 0 {
+            return Ok(());
+        }
         let before = self.shape(field)?.starts;
         self.take_out(field, usize::from(from), usize::from(to))?;
         if self.shown(field)? && from < to {
@@ -1243,10 +1248,7 @@ impl Engine {
             let clocks = self.delete_cost(field, &before, usize::from(from), gone)?;
             self.spend(clocks);
         }
-        if self.field_text(field)?.len() < had {
-            self.queue_field_changed(field)?;
-        }
-        Ok(())
+        self.queue_field_changed(field)
     }
 
     /// `void FldSetTextPtr(FieldType *fldP, Char *textP)`: its text, not
@@ -1478,18 +1480,44 @@ impl Engine {
         Ok(())
     }
 
-    /// `Boolean FldMakeFullyVisible(FieldType *fldP)`: its text all shown
-    /// from its first line, nothing to do, and false [measured:
-    /// case:mail#body, Mail's new message, a line in a field of one].
-    /// More than it shows is not measured.
+    /// Lines held to as many as a field is ever made: as tall as eleven of
+    /// the standard font, eleven high each [read out: Palm III ROM 3.0
+    /// +$33E8C; measured: case:fieldvisible#at its end, #ten lines].
+    fn held_to_most(lines: usize, line: i32) -> usize {
+        lines.min((11 * 11 / line.max(1)) as usize)
+    }
+
+    /// `Boolean FldMakeFullyVisible(FieldType *fldP)`, as
+    /// `made_fully_visible` [measured: case:fieldvisible; case:mail#body,
+    /// Mail's new message, a line in a field of one].
     pub(super) fn fld_make_fully_visible(&mut self) -> Answer {
         let field = self.field_arg()?;
-        let shape = self.shape(field)?;
-        if self.top_line(field) != 0 || shape.starts.len() > shape.visible() {
-            return super::fault("FldMakeFullyVisible of a field not showing all its text: not measured");
-        }
-        self.cpu.registers.d[0] = 0;
+        self.cpu.registers.d[0] = u32::from(self.made_fully_visible(field)?);
         Ok(())
+    }
+
+    /// A field of dynamic size and more than one line, its text's end
+    /// below its last line shown: a `fldHeightChangedEvent` queued for all
+    /// its text's lines, unless it is as tall as a field may be, eleven
+    /// lines of the standard font; whether it was [read out: Palm III ROM
+    /// 3.0 +$37BC8, +$33E8C; measured: case:fieldvisible]. Done as the pen
+    /// goes down in one, which is not followed then [read out: +$380C8;
+    /// measured: case:tablestatic#no longer].
+    pub(super) fn made_fully_visible(&mut self, field: u32) -> Result<bool, Stop> {
+        let attr = self.field_attr(field)?;
+        if attr & DYNAMIC_SIZE == 0 || attr & SINGLE_LINE != 0 {
+            return Ok(false);
+        }
+        let shape = self.shape(field)?;
+        let shown = shape.visible();
+        let needed = Self::held_to_most(shape.starts.len(), shape.line);
+        if self.top_line(field) + shown >= shape.starts.len() || shown >= needed {
+            return Ok(false);
+        }
+        let height = (needed as i32 * shape.line) as i16;
+        let at = self.insertion(field);
+        self.enqueue_height_changed(field, height, at)?;
+        Ok(true)
     }
 
     /// The lines shown that have text, from the first shown.
@@ -2710,13 +2738,16 @@ impl Engine {
     /// usable, editable and underlined in gray, what the routine adds to it
     /// kept [measured: case:todo#first, To Do adds only Graffiti's
     /// auto-shift, and the text is drawn underlined]; of dynamic size, as
-    /// it grows to take its text [measured: case:datepaste#pasted].
-    pub(super) fn ready_table_field(&mut self, field: u32) -> Answer {
+    /// it grows to take its text [measured: case:datepaste#pasted], unless
+    /// its row's height is `fixed` [read out: Palm III ROM 3.0 +$4C7C8;
+    /// measured: case:tablestatic].
+    pub(super) fn ready_table_field(&mut self, field: u32, fixed: bool) -> Answer {
         // As many characters as a table's text item holds,
         // `tableMaxTextItemSize`: the Date Book's typing takes them.
         self.write16(field + MAX_CHARS, 255)?;
         self.fields.tables.insert(field);
-        self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | DYNAMIC_SIZE)
+        let size = if fixed { 0 } else { DYNAMIC_SIZE };
+        self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | size)
     }
 
     /// A field on the stack drawn with a text item's text: its bounds the

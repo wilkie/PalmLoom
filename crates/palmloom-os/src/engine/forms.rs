@@ -1403,6 +1403,19 @@ impl Engine {
                 self.field_entered(form, field, point)?;
                 Ok(true)
             }
+            // To the table with the focus, as `TblHandleEvent` takes it
+            // [read out: Palm III ROM 3.0 +$4067C; measured:
+            // case:tablestatic#not static]; a field's own, not handled.
+            super::fields::FLD_HEIGHT_CHANGED => {
+                let focus = self.read16(form + FOCUS)?;
+                if focus == NO_ID || focus >= self.object_count(form)? {
+                    return Ok(false);
+                }
+                let (TABLE, table) = self.object(form, focus)? else {
+                    return Ok(false);
+                };
+                self.table_height_changed(table, event).map(|()| true)
+            }
             MENU_EVENT => match self.focused_field(form)? {
                 Some(field) => self.field_edit_command(field, self.read16(event + 8)?),
                 None => Ok(false),
@@ -4101,6 +4114,9 @@ impl Engine {
             }
         }
         self.field_pressed(field, point)?;
+        if self.made_fully_visible(field)? {
+            return Ok(());
+        }
         let up = self.lifted()?;
         self.field_dragged(field, point, up)
     }

@@ -1,0 +1,508 @@
+{
+  "case": "daycalls",
+  "caseHash": "sha256:d83a518c69f01d45bda39b9dde0b83ca01a0315d37967424a9d40536031204f7",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "by day",
+          "function": "drawn",
+          "result": "18A08D61 911 15 22 144 78"
+        },
+        {
+          "args": "not visible",
+          "function": "drawn",
+          "result": "18A08D61 911 15 22 144 78"
+        },
+        {
+          "args": "days, not visible",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "by day again",
+          "function": "drawn",
+          "result": "18A08D61 911 15 22 144 78"
+        },
+        {
+          "args": "days of February",
+          "function": "drawn",
+          "result": "363204B0 694 15 22 144 68"
+        },
+        {
+          "args": "by week",
+          "function": "drawn",
+          "result": "7FFFDE87 2023 10 22 149 78"
+        },
+        {
+          "args": "by month",
+          "function": "drawn",
+          "result": "73C44E93 743 15 22 144 78"
+        },
+        {
+          "args": "this month",
+          "function": "drawn",
+          "result": "8E3ECD5A 936 15 22 144 78"
+        },
+        {
+          "args": "larger",
+          "function": "drawn",
+          "result": "68D7BB0F 1010 11 32 146 103"
+        },
+        {
+          "args": "narrow",
+          "function": "drawn",
+          "result": "CA85D059 1833 20 32 119 96"
+        },
+        {
+          "args": "May",
+          "function": "drawn",
+          "result": "322D5EFE 930 15 22 144 88"
+        },
+        {
+          "args": "a key",
+          "function": "DayHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "day"
+        },
+        {
+          "args": "day",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "day"
+        },
+        {
+          "args": "day",
+          "function": "daySelectEvent",
+          "result": "0 1 60 44",
+          "section": "day"
+        },
+        {
+          "args": "day",
+          "function": "chosen",
+          "result": "5 5 1998 0 5 1998",
+          "section": "day"
+        },
+        {
+          "args": "day",
+          "function": "drawn",
+          "result": "6000F628 942 15 22 144 88",
+          "section": "day"
+        },
+        {
+          "args": "tap 60 25 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "initials"
+        },
+        {
+          "args": "initials",
+          "function": "DayHandleEvent",
+          "result": "0",
+          "section": "initials"
+        },
+        {
+          "args": "initials",
+          "function": "chosen",
+          "result": "5 5 1998 0 5 1998",
+          "section": "initials"
+        },
+        {
+          "args": "initials",
+          "function": "drawn",
+          "result": "6000F628 942 15 22 144 88",
+          "section": "initials"
+        },
+        {
+          "args": "tap 60 95 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "DayHandleEvent",
+          "result": "0",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "chosen",
+          "result": "5 5 1998 0 5 1998",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "drawn",
+          "result": "6000F628 942 15 22 144 88",
+          "section": "past"
+        },
+        {
+          "args": "stroke 20,45 120,65 after 100",
+          "function": "pen",
+          "result": "400",
+          "section": "dragged"
+        },
+        {
+          "args": "dragged",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "dragged"
+        },
+        {
+          "args": "dragged",
+          "function": "daySelectEvent",
+          "result": "0 1 120 64",
+          "section": "dragged"
+        },
+        {
+          "args": "dragged",
+          "function": "chosen",
+          "result": "5 22 1998 0 5 1998",
+          "section": "dragged"
+        },
+        {
+          "args": "dragged",
+          "function": "drawn",
+          "result": "1F5AF5E2 922 15 22 144 88",
+          "section": "dragged"
+        },
+        {
+          "args": "stroke 60,45 60,130 after 100",
+          "function": "pen",
+          "result": "400",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "chosen",
+          "result": "5 22 1998 0 5 1998",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "drawn",
+          "result": "1F5AF5E2 922 15 22 144 88",
+          "section": "off"
+        },
+        {
+          "args": "stroke 60,45 60,130 100,55 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "off and back"
+        },
+        {
+          "args": "off and back",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "off and back"
+        },
+        {
+          "args": "off and back",
+          "function": "daySelectEvent",
+          "result": "0 1 100 55",
+          "section": "off and back"
+        },
+        {
+          "args": "off and back",
+          "function": "chosen",
+          "result": "5 14 1998 0 5 1998",
+          "section": "off and back"
+        },
+        {
+          "args": "off and back",
+          "function": "drawn",
+          "result": "6C2AEAFE 928 15 22 144 88",
+          "section": "off and back"
+        },
+        {
+          "args": "tap 20 35 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "before the first"
+        },
+        {
+          "args": "before the first",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "before the first"
+        },
+        {
+          "args": "before the first",
+          "function": "daySelectEvent",
+          "result": "0 1 20 34",
+          "section": "before the first"
+        },
+        {
+          "args": "before the first",
+          "function": "chosen",
+          "result": "4 26 1998 0 5 1998",
+          "section": "before the first"
+        },
+        {
+          "args": "before the first",
+          "function": "drawn",
+          "result": "EF7B7225 970 10 22 144 88",
+          "section": "before the first"
+        },
+        {
+          "args": "May again",
+          "function": "drawn",
+          "result": "322D5EFE 930 15 22 144 88",
+          "section": "before the first"
+        },
+        {
+          "args": "tap 60 85 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "after the last"
+        },
+        {
+          "args": "after the last",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "after the last"
+        },
+        {
+          "args": "after the last",
+          "function": "daySelectEvent",
+          "result": "0 1 60 84",
+          "section": "after the last"
+        },
+        {
+          "args": "after the last",
+          "function": "chosen",
+          "result": "6 2 1998 2 5 1998",
+          "section": "after the last"
+        },
+        {
+          "args": "after the last",
+          "function": "drawn",
+          "result": "59C8FB65 970 15 22 144 90",
+          "section": "after the last"
+        },
+        {
+          "args": "May by week",
+          "function": "drawn",
+          "result": "25550F8E 2010 10 22 149 88",
+          "section": "after the last"
+        },
+        {
+          "args": "tap 100 65 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "week"
+        },
+        {
+          "args": "week",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "week"
+        },
+        {
+          "args": "week",
+          "function": "daySelectEvent",
+          "result": "0 1 100 64",
+          "section": "week"
+        },
+        {
+          "args": "week",
+          "function": "chosen",
+          "result": "5 19 1998 0 5 1998",
+          "section": "week"
+        },
+        {
+          "args": "week",
+          "function": "drawn",
+          "result": "D56A0ADC 1984 10 22 149 88",
+          "section": "week"
+        },
+        {
+          "args": "stroke 20,45 120,65 after 100",
+          "function": "pen",
+          "result": "400",
+          "section": "weeks"
+        },
+        {
+          "args": "weeks",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "weeks"
+        },
+        {
+          "args": "weeks",
+          "function": "daySelectEvent",
+          "result": "0 1 120 64",
+          "section": "weeks"
+        },
+        {
+          "args": "weeks",
+          "function": "chosen",
+          "result": "5 19 1998 0 5 1998",
+          "section": "weeks"
+        },
+        {
+          "args": "weeks",
+          "function": "drawn",
+          "result": "D56A0ADC 1984 10 22 149 88",
+          "section": "weeks"
+        },
+        {
+          "args": "tap 140 35 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "first week"
+        },
+        {
+          "args": "first week",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "first week"
+        },
+        {
+          "args": "first week",
+          "function": "daySelectEvent",
+          "result": "0 1 140 34",
+          "section": "first week"
+        },
+        {
+          "args": "first week",
+          "function": "chosen",
+          "result": "4 28 1998 2 5 1998",
+          "section": "first week"
+        },
+        {
+          "args": "first week",
+          "function": "drawn",
+          "result": "08D3A474 2250 10 22 149 88",
+          "section": "first week"
+        },
+        {
+          "args": "May by month",
+          "function": "drawn",
+          "result": "FFDB656D 762 15 22 144 88",
+          "section": "first week"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "month"
+        },
+        {
+          "args": "month",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "month"
+        },
+        {
+          "args": "month",
+          "function": "daySelectEvent",
+          "result": "0 1 60 44",
+          "section": "month"
+        },
+        {
+          "args": "month",
+          "function": "chosen",
+          "result": "5 31 1998 0 5 1998",
+          "section": "month"
+        },
+        {
+          "args": "month",
+          "function": "drawn",
+          "result": "FFDB656D 762 15 22 144 88",
+          "section": "month"
+        },
+        {
+          "args": "tap 20 35 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "month before"
+        },
+        {
+          "args": "month before",
+          "function": "DayHandleEvent",
+          "result": "1",
+          "section": "month before"
+        },
+        {
+          "args": "month before",
+          "function": "daySelectEvent",
+          "result": "0 1 20 34",
+          "section": "month before"
+        },
+        {
+          "args": "month before",
+          "function": "chosen",
+          "result": "4 30 1998 0 5 1998",
+          "section": "month before"
+        },
+        {
+          "args": "month before",
+          "function": "drawn",
+          "result": "FFDB656D 762 15 22 144 88",
+          "section": "month before"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "not visible"
+        },
+        {
+          "args": "not visible",
+          "function": "DayHandleEvent",
+          "result": "0",
+          "section": "not visible"
+        },
+        {
+          "args": "not visible",
+          "function": "chosen",
+          "result": "4 30 1998 0 5 1998",
+          "section": "not visible"
+        },
+        {
+          "args": "not visible",
+          "function": "drawn",
+          "result": "FFDB656D 762 15 22 144 88",
+          "section": "not visible"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

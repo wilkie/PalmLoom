@@ -61,6 +61,7 @@ const ROW_DATA: u32 = 4;
 const ROW_FLAGS: u32 = 8;
 const ROW_USABLE: u16 = 0x0100;
 const ROW_INVALID: u16 = 0x0004;
+const ROW_STATIC: u16 = 0x0002;
 const ROW_SELECTABLE: u16 = 0x0001;
 
 // An item's: its style, font, number and pointer.
@@ -606,7 +607,8 @@ impl Engine {
             self.forget_field(at);
             at
         };
-        self.ready_table_field(field)?;
+        let fixed = self.row_flag(table, row, ROW_STATIC)?;
+        self.ready_table_field(field, fixed)?;
         for word in [field, slots + 6, slots + 4, slots] {
             at -= 4;
             self.write32(at, word)?;
@@ -914,6 +916,15 @@ impl Engine {
     pub(super) fn tbl_set_row_selectable(&mut self) -> Answer {
         let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
         self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_SELECTABLE, on)
+    }
+
+    /// `void TblSetRowStaticHeight(TableType *tableP, Int16 row, Boolean
+    /// staticHeight)`: whether a text item's field in it is kept to its
+    /// height, not growing as it is typed in [read out: Palm III ROM 3.0
+    /// +$4EAFC; measured: case:tablestatic].
+    pub(super) fn tbl_set_row_static_height(&mut self) -> Answer {
+        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_STATIC, on)
     }
 
     pub(super) fn tbl_row_selectable(&mut self) -> Answer {
@@ -1464,6 +1475,9 @@ impl Engine {
         if !edited {
             self.shift_if_empty(field)?;
         }
+        if self.made_fully_visible(field)? {
+            return Ok(());
+        }
         // Dragged, the text it went over selected, as a field's own
         // [measured: case:tododrag#selected].
         let up = self.lifted()?;
@@ -1619,15 +1633,20 @@ impl Engine {
         if kind != super::fields::FLD_HEIGHT_CHANGED {
             return fault(format!("TblHandleEvent of event {kind}: not measured"));
         }
+        self.table_height_changed(table, event)?;
+        self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+
+    /// A `fldHeightChangedEvent` of the field a table edits.
+    pub(super) fn table_height_changed(&mut self, table: u32, event: u32) -> Answer {
         let Some(field) = self.table_editing_field(table)? else {
             return fault("TblHandleEvent of a field's height, not editing: not measured");
         };
         let height = i32::from(self.read16(event + 14)? as i16);
         let at = self.read16(event + 16)?;
         self.fit_edited_row(table, field, height)?;
-        self.show_grown(field, at)?;
-        self.cpu.registers.d[0] = 1;
-        Ok(())
+        self.show_grown(field, at)
     }
 
     /// The row edited as tall as its field now is, the field's rectangle

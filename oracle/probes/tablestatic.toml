@@ -1,0 +1,3 @@
+about = "A table's text items typed in, one in a row of static height"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

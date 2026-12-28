@@ -606,6 +606,27 @@ impl Engine {
         drawn
     }
 
+    /// Something drawn clipped to a rectangle of the draw window as well,
+    /// the clip put back after.
+    pub(super) fn clipped_within(
+        &mut self,
+        [left, top, width, height]: [i32; 4],
+        draw: impl FnOnce(&mut Self) -> Answer,
+    ) -> Answer {
+        let handle = self.draw;
+        let was = self.drawn_in()?.clip;
+        let within = Bounds {
+            left: was.left.max(left),
+            top: was.top.max(top),
+            right: was.right.min(left + width),
+            bottom: was.bottom.min(top + height),
+        };
+        self.set_clip(handle, within)?;
+        let drawn = draw(self);
+        self.set_clip(handle, was)?;
+        drawn
+    }
+
     /// Sets a window's clip, and its `clippingBounds`, which are its last
     /// column and row, not past them, in its own coordinates
     /// [measured: case:copy#window].

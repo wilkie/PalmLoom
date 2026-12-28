@@ -148,8 +148,12 @@ impl Engine {
     /// [measured: case:time#adjust/1904-1-1 0:0:0, -1]. Past the last is
     /// not measured.
     pub(super) fn tim_adjust(&mut self) -> Answer {
-        let at = self.arg32(0)?;
-        let to = self.date_time(at)? + i64::from(self.arg32(4)? as i32);
+        self.adjust_date_time(self.arg32(0)?, i64::from(self.arg32(4)? as i32))
+    }
+
+    /// A `DateTimeType` so many seconds later.
+    pub(super) fn adjust_date_time(&mut self, at: u32, by: i64) -> Answer {
+        let to = self.date_time(at)? + by;
         match u32::try_from(to.max(0)) {
             Ok(seconds) => self.set_date_time(at, seconds),
             Err(_) => fault("TimAdjust past the last second: not measured"),

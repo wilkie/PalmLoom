@@ -1,0 +1,296 @@
+{
+  "case": "tablestatic",
+  "caseHash": "sha256:2e96cd8d482eb40707197777225feab6d991ae0dff2cd0ab1e989c656470ed35",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "row heights",
+          "result": "11 11 11"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "978720B6 882 0 0 159 50"
+        },
+        {
+          "args": "tap 50 23 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "row heights",
+          "result": "11 11 11",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "dynamic",
+          "result": "0",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "text",
+          "result": "36",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "scrolled",
+          "result": "22",
+          "section": "static"
+        },
+        {
+          "args": "static",
+          "function": "drawn",
+          "result": "62F3D45B 964 0 0 159 50",
+          "section": "static"
+        },
+        {
+          "args": "tap 50 34 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "1",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "heights changed",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "row heights",
+          "result": "11 22 11",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "dynamic",
+          "result": "1",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "text",
+          "result": "36",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "scrolled",
+          "result": "0",
+          "section": "not static"
+        },
+        {
+          "args": "not static",
+          "function": "drawn",
+          "result": "4A57EB61 1276 0 0 159 61",
+          "section": "not static"
+        },
+        {
+          "args": "tap 50 23 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "1",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "0",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "2",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "1",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "0",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "0",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "0",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "heights changed",
+          "result": "1",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "row heights",
+          "result": "44 22 11",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "dynamic",
+          "result": "1",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "text",
+          "result": "69",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "scrolled",
+          "result": "0",
+          "section": "no longer"
+        },
+        {
+          "args": "no longer",
+          "function": "drawn",
+          "result": "B18BBB3C 1868 0 0 159 94",
+          "section": "no longer"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

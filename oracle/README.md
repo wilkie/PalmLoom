@@ -1090,6 +1090,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `latecalls` | Numbers with a country's separators, `SysBinarySearch`'s every comparison, and errors' texts |
 | `lstscroll` | A list scrolled by the program itself, by its lines, a page and more, one it draws itself too |
 | `latemenu` | A menu made active by its resource's id, points in a form's title, and a window moved before it is drawn |
+| `daycalls` | A month's days drawn by the program itself, by the day, the week and the month, and tapped and dragged over |
+| `tablestatic` | A table's text items typed in past their lines' ends, one in a row of static height |
+| `fieldvisible` | `FldMakeFullyVisible` of fields that show all their text and do not, and one tapped |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

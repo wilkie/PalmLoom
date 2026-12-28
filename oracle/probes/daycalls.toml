@@ -1,0 +1,3 @@
+about = "A month's days drawn and tapped by the program itself, with DayDrawDaySelector, DayDrawDays and DayHandleEvent"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

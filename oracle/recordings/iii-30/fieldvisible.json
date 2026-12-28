@@ -1,0 +1,262 @@
+{
+  "case": "fieldvisible",
+  "caseHash": "sha256:66a6cb859042ff2a57d7a5059b4779dbe1b6fd190b786f752fecea7cf519babe",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "empty",
+          "function": "scroll",
+          "result": "0",
+          "section": "empty"
+        },
+        {
+          "args": "empty",
+          "function": "FldMakeFullyVisible",
+          "result": "0",
+          "section": "empty"
+        },
+        {
+          "args": "fits",
+          "function": "scroll",
+          "result": "0",
+          "section": "fits"
+        },
+        {
+          "args": "fits",
+          "function": "FldMakeFullyVisible",
+          "result": "0",
+          "section": "fits"
+        },
+        {
+          "args": "before",
+          "function": "height",
+          "result": "2301 22 4",
+          "section": "linefeed"
+        },
+        {
+          "args": "linefeed",
+          "function": "scroll",
+          "result": "0",
+          "section": "linefeed"
+        },
+        {
+          "args": "linefeed",
+          "function": "FldMakeFullyVisible",
+          "result": "1",
+          "section": "linefeed"
+        },
+        {
+          "args": "linefeed",
+          "function": "height",
+          "result": "2301 22 1",
+          "section": "linefeed"
+        },
+        {
+          "args": "before",
+          "function": "height",
+          "result": "2301 44 48",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "scroll",
+          "result": "0",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "FldMakeFullyVisible",
+          "result": "1",
+          "section": "long"
+        },
+        {
+          "args": "long",
+          "function": "height",
+          "result": "2301 44 5",
+          "section": "long"
+        },
+        {
+          "args": "not dynamic",
+          "function": "scroll",
+          "result": "0",
+          "section": "not dynamic"
+        },
+        {
+          "args": "not dynamic",
+          "function": "FldMakeFullyVisible",
+          "result": "0",
+          "section": "not dynamic"
+        },
+        {
+          "args": "one line",
+          "function": "scroll",
+          "result": "0",
+          "section": "one line"
+        },
+        {
+          "args": "one line",
+          "function": "FldMakeFullyVisible",
+          "result": "0",
+          "section": "one line"
+        },
+        {
+          "args": "before",
+          "function": "height",
+          "result": "2304 44 48",
+          "section": "three shown"
+        },
+        {
+          "args": "three shown",
+          "function": "scroll",
+          "result": "0",
+          "section": "three shown"
+        },
+        {
+          "args": "three shown",
+          "function": "FldMakeFullyVisible",
+          "result": "1",
+          "section": "three shown"
+        },
+        {
+          "args": "three shown",
+          "function": "height",
+          "result": "2304 44 0",
+          "section": "three shown"
+        },
+        {
+          "args": "before",
+          "function": "height",
+          "result": "2304 121 29",
+          "section": "at its end"
+        },
+        {
+          "args": "at its end",
+          "function": "scroll",
+          "result": "21",
+          "section": "at its end"
+        },
+        {
+          "args": "at its end",
+          "function": "FldMakeFullyVisible",
+          "result": "0",
+          "section": "at its end"
+        },
+        {
+          "args": "before",
+          "function": "height",
+          "result": "2305 121 29",
+          "section": "ten lines"
+        },
+        {
+          "args": "ten lines",
+          "function": "scroll",
+          "result": "0",
+          "section": "ten lines"
+        },
+        {
+          "args": "ten lines",
+          "function": "FldMakeFullyVisible",
+          "result": "1",
+          "section": "ten lines"
+        },
+        {
+          "args": "ten lines",
+          "function": "height",
+          "result": "2305 121 3",
+          "section": "ten lines"
+        },
+        {
+          "args": "eleven lines",
+          "function": "scroll",
+          "result": "0",
+          "section": "eleven lines"
+        },
+        {
+          "args": "eleven lines",
+          "function": "FldMakeFullyVisible",
+          "result": "0",
+          "section": "eleven lines"
+        },
+        {
+          "args": "before",
+          "function": "height",
+          "result": "2301 44 48",
+          "section": "to tap"
+        },
+        {
+          "args": "to tap",
+          "function": "scroll",
+          "result": "0",
+          "section": "to tap"
+        },
+        {
+          "args": "to tap",
+          "function": "FldMakeFullyVisible",
+          "result": "1",
+          "section": "to tap"
+        },
+        {
+          "args": "to tap",
+          "function": "height",
+          "result": "2301 44 0",
+          "section": "to tap"
+        },
+        {
+          "args": "tap 20 21 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "tapped"
+        },
+        {
+          "args": "tapped",
+          "function": "event",
+          "result": "15",
+          "section": "tapped"
+        },
+        {
+          "args": "tapped",
+          "function": "height",
+          "result": "2301 44 5",
+          "section": "tapped"
+        },
+        {
+          "args": "tapped",
+          "function": "event",
+          "result": "2",
+          "section": "tapped"
+        },
+        {
+          "args": "tapped",
+          "function": "insertion",
+          "result": "5",
+          "section": "tapped"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

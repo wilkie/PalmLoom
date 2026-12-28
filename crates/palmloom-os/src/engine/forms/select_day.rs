@@ -355,101 +355,298 @@ fn first_column(year: i64, month: i64, start: i64) -> i64 {
     (weekday(days_to(year, month, 1)) - start).rem_euclid(7)
 }
 
-/// The days' gadget: a row of the weekdays' initials, bold, then a row a
-/// week, each ten high, each day twenty wide, its number right of its
-/// middle [measured: case:dategoto].
+/// The height of a week in the dialog, and a day's width: its gadget's
+/// sevenths [measured: case:dategoto].
 const DAY_WIDE: i32 = 20;
 const WEEK_HIGH: i32 = 10;
-const INITIAL_RIGHT: i32 = 16;
-const NUMBER_RIGHT: i32 = 15;
-const NUMBER_DOWN: i32 = 0;
 const BOLD: u8 = 1;
 const STANDARD: u8 = 0;
 /// The System's string of the weekdays' names, each four characters.
 const WEEKDAYS: u16 = 10000;
-/// Today's marks, either side of its day, and how far in each is.
-const TODAY: [(u8, i32); 2] = [(b'(', 1), (b')', 16)];
-/// The week chosen inverted, rounded so [measured: case:dategoto].
+/// The day or week chosen inverted, rounded so [measured: case:dategoto].
 const CHOSEN_CORNERS: u16 = 4;
+/// No cell chosen [read out: Palm III ROM 3.0 +$44C2E].
+const NO_CELL: i32 = -32;
+
+/// A `DaySelectorType`'s fields.
+const VISIBLE: u32 = 8;
+const SHOWN_MONTH: u32 = 10;
+const SHOWN_YEAR: u32 = 12;
+const SELECTED: u32 = 14;
+const SELECTED_DAY: u32 = 20;
+const SELECTED_MONTH: u32 = 22;
+const SELECTED_YEAR: u32 = 24;
+const SELECT_BY: u32 = 28;
+
+const PEN_DOWN: u16 = 1;
+const DAY_SELECT: u16 = 20;
+
+/// The days of a month in a rectangle: the year and month shown, the date
+/// chosen, and whether a day, its week or its month is.
+struct Days {
+    rect: [i32; 4],
+    shown: (i64, i64),
+    date: (i64, i64, i64),
+    by: u8,
+    start: i64,
+}
+
+impl Days {
+    /// A seventh of its width, a day's, and of its height, a week's.
+    fn cell_size(&self) -> (i32, i32) {
+        (self.rect[2] / 7, self.rect[3] / 7)
+    }
+
+    fn first(&self) -> i32 {
+        first_column(self.shown.0, self.shown.1, self.start) as i32
+    }
+
+    fn count(&self) -> i32 {
+        days_in(self.shown.1, self.shown.0) as i32
+    }
+
+    /// The cell of the date chosen, none in another month [measured:
+    /// case:dategoto#goto, #dgoto].
+    fn chosen(&self) -> i32 {
+        if self.shown == (self.date.0, self.date.1) {
+            self.first() + self.date.2 as i32 - 1
+        } else {
+            NO_CELL
+        }
+    }
+
+    /// The days' own rectangle, from the first week to the last.
+    fn weeks(&self) -> [i32; 4] {
+        let [left, top, wide, _] = self.rect;
+        let (_, high) = self.cell_size();
+        [left, top + high, wide, high * ((self.first() + self.count() - 1) / 7 + 1)]
+    }
+
+    /// The cell at a point: choosing a week, in the column of the cell
+    /// before [read out: Palm III ROM 3.0 +$44F62].
+    fn cell_at(&self, (x, y): (i32, i32), before: i32) -> i32 {
+        let (wide, high) = self.cell_size();
+        let cell = ((y - self.rect[1]) / high - 1) * 7 + (x - self.rect[0]) / wide;
+        if self.by == 1 { cell - cell % 7 + before % 7 } else { cell }
+    }
+}
 
 impl Engine {
     /// The days of the month shown drawn in the dialog's gadget.
     fn draw_days(&mut self, form: u32, chosen: &Chosen) -> Answer {
-        let [left, top, wide, _] = self.days_gadget(form)?;
-        let Some(names) = self.any_resource(*b"tSTR", WEEKDAYS) else {
-            return fault("SelectDay: the weekdays' names, none");
+        let days = Days {
+            rect: self.days_gadget(form)?,
+            shown: (i64::from(chosen.shown.0), i64::from(chosen.shown.1)),
+            date: (
+                i64::from(chosen.year),
+                i64::from(chosen.month),
+                i64::from(chosen.day),
+            ),
+            by: chosen.by,
+            start: self.week_start(),
         };
         let was = self.draw;
         self.draw = form;
+        let drawn = self.draw_days_of(&days);
+        self.draw = was;
+        drawn
+    }
+
+    /// A row of the weekdays' initials, bold, then a row a week, each a
+    /// seventh of the height, each day a seventh of the width, its number
+    /// ending as far right of its middle as two digits are wide; today
+    /// marked either side; the day or week chosen inverted [read out: Palm
+    /// III ROM 3.0 +$44C48; measured: case:dategoto, case:daycalls].
+    fn draw_days_of(&mut self, days: &Days) -> Answer {
+        let Some(names) = self.any_resource(*b"tSTR", WEEKDAYS) else {
+            return fault("the weekdays' names, none");
+        };
+        let [left, top, _, _] = days.rect;
+        let (day_wide, week_high) = days.cell_size();
+        let inset = |font: u8| -> Result<i32, Stop> {
+            let (digit, _) = Self::measured(font, b"0")?;
+            Ok((day_wide - 2 * digit) / 2)
+        };
+        let (bold, standard) = (inset(BOLD)?, inset(STANDARD)?);
         for column in 0..7 {
-            let day = (self.week_start() + column).rem_euclid(7) as usize;
+            let day = (days.start + i64::from(column)).rem_euclid(7) as usize;
             let Some(&initial) = names.get(day * 4) else {
-                return fault("SelectDay: the weekdays' names, short");
+                return fault("the weekdays' names, short");
             };
             let (width, _) = Self::measured(BOLD, &[initial])?;
-            let x = left + DAY_WIDE * column as i32 + INITIAL_RIGHT - width;
+            let x = left + day_wide * (column + 1) - bold - width;
             self.draw_text(BOLD, &[initial], (x, top), Ink::Paint)?;
         }
-        let (year, month) = (i64::from(chosen.shown.0), i64::from(chosen.shown.1));
-        let first = first_column(year, month, self.week_start());
-        let place = |day: i64| {
+        let first = days.first();
+        let place = |day: i32| {
             let cell = first + day - 1;
-            (
-                left + DAY_WIDE * (cell % 7) as i32,
-                top + WEEK_HIGH * (1 + cell / 7) as i32,
-            )
+            (left + day_wide * (cell % 7), top + week_high * (1 + cell / 7))
         };
-        for day in 1..=days_in(month, year) {
+        for day in 1..=days.count() {
             let text = day.to_string();
             let (width, _) = Self::measured(STANDARD, text.as_bytes())?;
             let (x, y) = place(day);
-            self.draw_text(
-                STANDARD,
-                text.as_bytes(),
-                (x + NUMBER_RIGHT - width, y + NUMBER_DOWN),
-                Ink::Paint,
-            )?;
+            let x = x + day_wide - standard - width;
+            self.draw_text(STANDARD, text.as_bytes(), (x, y), Ink::Paint)?;
         }
-        let (today_year, today_month, today) = date_of(i64::from(self.seconds_now()) / DAY);
-        if (today_year, today_month) == (year, month) {
-            let (x, y) = place(today);
-            for (mark, inset) in TODAY {
-                self.draw_text(STANDARD, &[mark], (x + inset, y), Ink::Paint)?;
+        let (year, month, today) = date_of(i64::from(self.seconds_now()) / DAY);
+        if (year, month) == days.shown {
+            let (x, y) = place(today as i32);
+            self.draw_text(STANDARD, b"(", (x + 1, y), Ink::Paint)?;
+            self.draw_text(STANDARD, b")", (x + day_wide - 4, y), Ink::Paint)?;
+        }
+        self.invert_cell(days, days.chosen())
+    }
+
+    /// A cell inverted, or its whole week; choosing a month, nothing
+    /// [measured: case:datemonthgoto#goto, #feb].
+    fn invert_cell(&mut self, days: &Days, cell: i32) -> Answer {
+        if cell == NO_CELL || days.by == 2 {
+            return Ok(());
+        }
+        let [left, top, wide, _] = days.rect;
+        let (day_wide, week_high) = days.cell_size();
+        let y = top + week_high * (cell / 7 + 1);
+        let (x, wide) = match days.by {
+            0 => (left + day_wide * (cell % 7), day_wide),
+            1 => (left, wide),
+            by => return fault(format!("days chosen by {by}: none such")),
+        };
+        self.rectangle_in_draw([x, y, wide, week_high + 1], CHOSEN_CORNERS, Mode::Invert)
+    }
+
+    /// A `DaySelectorType` in memory.
+    fn days_at(&self, at: u32) -> Result<Days, Stop> {
+        let word = |offset: u32| -> Result<i64, Stop> { Ok(i64::from(self.read16(at + offset)? as i16)) };
+        let days = Days {
+            rect: self.rect_at(at)?,
+            shown: (word(SHOWN_YEAR)?, word(SHOWN_MONTH)?),
+            date: (word(SELECTED_YEAR)?, word(SELECTED_MONTH)?, word(SELECTED_DAY)?),
+            by: self.byte(at + SELECT_BY)?,
+            start: self.week_start(),
+        };
+        let (wide, high) = days.cell_size();
+        if !(1..=12).contains(&days.shown.1) || wide < 1 || high < 1 {
+            return fault("a DaySelectorType of no such month or no size: not measured");
+        }
+        Ok(days)
+    }
+
+    /// `void DayDrawDaySelector(const DaySelectorPtr selectorP)`, visible
+    /// or not [measured: case:daycalls].
+    pub(in super::super) fn day_draw_day_selector(&mut self) -> Answer {
+        let days = self.days_at(self.arg32(0)?)?;
+        self.draw_days_of(&days)
+    }
+
+    /// `void DayDrawDays(const DaySelectorPtr selectorP)`: a visible one's
+    /// days, below the initials, erased and drawn, all clipped to them
+    /// [read out: Palm III ROM 3.0 +$44EE2; measured: case:daycalls].
+    pub(in super::super) fn day_draw_days(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        if self.byte(at + VISIBLE)? == 0 {
+            return Ok(());
+        }
+        let days = self.days_at(at)?;
+        let [left, top, wide, tall] = days.rect;
+        let (_, high) = days.cell_size();
+        let below = [left, top + high, wide, tall - high + 1];
+        self.clipped_within(below, |engine| {
+            engine.rectangle_in_draw(below, 0, Mode::Erase)?;
+            engine.draw_days_of(&days)
+        })
+    }
+
+    /// `Boolean DayHandleEvent(const DaySelectorPtr selectorP, const
+    /// EventType *pEvent)`: the pen put down on a visible one's weeks
+    /// followed till it is lifted, the day or week under it inverted.
+    /// Lifted off them, the one chosen inverted again. Else it is chosen,
+    /// in the month before or after where it is outside the one shown, and
+    /// a `daySelectEvent` queued. Choosing a week, the weekday is the one
+    /// chosen before; a month, the day of it, or its last [read out: Palm
+    /// III ROM 3.0 +$44FB4; measured: case:daycalls].
+    pub(in super::super) fn day_handle_event(&mut self) -> Answer {
+        let (at, event) = (self.arg32(0)?, self.arg32(4)?);
+        self.cpu.registers.d[0] = 0;
+        if self.byte(at + VISIBLE)? == 0 || self.read16(event)? != PEN_DOWN {
+            return Ok(());
+        }
+        let days = self.days_at(at)?;
+        let down = (
+            i32::from(self.read16(event + 4)? as i16),
+            i32::from(self.read16(event + 6)? as i16),
+        );
+        if !Self::contains(days.weeks(), down) {
+            return Ok(());
+        }
+        let (cell, point) = self.day_followed(&days, down)?;
+        self.cpu.registers.d[0] = 1;
+        if cell == NO_CELL {
+            return self.invert_cell(&days, days.chosen());
+        }
+        self.day_chosen(at, &days, cell)?;
+        let mut selected = [0; super::super::events::EVENT];
+        selected[..2].copy_from_slice(&DAY_SELECT.to_be_bytes());
+        selected[4..6].copy_from_slice(&(point.0 as i16).to_be_bytes());
+        selected[6..8].copy_from_slice(&(point.1 as i16).to_be_bytes());
+        // Its `useThisDate`; the selector and selection before it are not
+        // written by the device.
+        selected[14] = 1;
+        self.enqueue(selected)
+    }
+
+    /// The pen followed over the days, the cell under it inverted: the one
+    /// it is lifted on, or none, and the point.
+    fn day_followed(&mut self, days: &Days, down: (i32, i32)) -> Result<(i32, (i32, i32)), Stop> {
+        let (left, top) = self.draw_origin()?;
+        let within = |(x, y): (i32, i32)| (x - i32::from(left), y - i32::from(top));
+        let samples: Vec<_> = self.drag_samples().into_iter().map(within).collect();
+        let (x, y) = self.track_pen();
+        let up = within((i32::from(x), i32::from(y)));
+        let was = days.chosen();
+        let mut cell = days.cell_at(down, was);
+        if cell != was {
+            self.invert_cell(days, was)?;
+            self.invert_cell(days, cell)?;
+        }
+        for (point, lifted) in samples.into_iter().map(|point| (point, false)).chain([(up, true)]) {
+            let to = if Self::contains(days.weeks(), point) {
+                days.cell_at(point, cell)
+            } else {
+                NO_CELL
+            };
+            if to != cell && (!lifted || to == NO_CELL) {
+                self.invert_cell(days, cell)?;
+                self.invert_cell(days, to)?;
+                cell = to;
             }
         }
-        match chosen.by {
-            // The day or week chosen inverted only in its own month: a
-            // day its place, a week the gadget's width [measured:
-            // case:dategoto#goto, #dgoto].
-            0 | 1 if chosen.shown != (chosen.year, chosen.month) => {}
-            // A month: nothing inverted, today's marks only [measured:
-            // case:datemonthgoto#goto, #feb].
-            2 => {}
-            0 => {
-                let (x, y) = place(i64::from(chosen.day));
-                self.rectangle_in_draw(
-                    [x, y, DAY_WIDE, WEEK_HIGH + 1],
-                    CHOSEN_CORNERS,
-                    Mode::Invert,
-                )?;
-            }
-            1 => {
-                let (_, y) = place(i64::from(chosen.day));
-                self.rectangle_in_draw(
-                    [left, y, wide, WEEK_HIGH + 1],
-                    CHOSEN_CORNERS,
-                    Mode::Invert,
-                )?;
-            }
-            _ => {
-                self.draw = was;
-                return fault(format!(
-                    "SelectDay by {}: its choice drawn, not measured",
-                    chosen.by
-                ));
-            }
+        Ok((cell, up))
+    }
+
+    /// A cell chosen: the selector's date changed to its.
+    fn day_chosen(&mut self, at: u32, days: &Days, cell: i32) -> Answer {
+        let mut cell = cell;
+        if days.by == 1 {
+            let (year, month, day) = days.date;
+            cell = cell / 7 * 7 + weekday(days_to(year, month, day)) as i32;
         }
-        self.draw = was;
+        self.write16(at + SELECTED_MONTH, days.shown.1 as u16)?;
+        self.write16(at + SELECTED_YEAR, days.shown.0 as u16)?;
+        let day = cell - days.first();
+        if (0..days.count()).contains(&day) {
+            if days.by != 2 {
+                self.write16(at + SELECTED_DAY, day as u16 + 1)?;
+            }
+            return Ok(());
+        }
+        self.write16(at + SELECTED_DAY, 1)?;
+        self.adjust_date_time(at + SELECTED, i64::from(day) * DAY)?;
+        if days.by == 2 {
+            let [month, year] = [SELECTED_MONTH, SELECTED_YEAR].map(|field| self.read16(at + field));
+            let last = days_in(i64::from(month?), i64::from(year?));
+            self.write16(at + SELECTED_DAY, days.date.2.min(last) as u16)?;
+        }
         Ok(())
     }
 }

@@ -1,0 +1,3 @@
+about = "FldMakeFullyVisible of fields that show their text and do not"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

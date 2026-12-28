@@ -1,0 +1,8 @@
+// The form the tablestatic probe works with.
+
+FORM ID 2200 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Rows"
+    TABLE ID 2201 AT (0 18 100 88) ROWS 3 COLUMNS 1 COLUMNWIDTHS 100
+END
