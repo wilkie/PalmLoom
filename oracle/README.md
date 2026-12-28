@@ -902,7 +902,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dateviews` | The week view and the month view, by hash. WinDrawGrayLine writes white between its black dots: the week's gray hour lines break its days' lines where they cross. The month view gets a string of the system's with DmGetResource |
 | `datenav` | The month, the next month, the day view of a day tapped in it, its week, and the next week, by hash |
 | `dategotomore` | Screens by hash. Taps on the weekdays' initials, on the row below the month's last week, and on none of its controls do nothing. The earlier year's arrow shows the year before, the day chosen not marked in it. Cancel leaves the day view as it was |
-| `dategoto` | Screens by hash. The days: the weekdays' initials bold, each day 20 wide and each week 10 high, numbers right-aligned, today between marks, the week or day chosen inverted with round corners, only in its own month. A day tapped is counted from the first of the month the date chosen is in, not the one shown; one before the first is the month before's last; choosing a week keeps the weekday chosen before. The later year's arrow, a repeating button, held 600 ms, goes on four years, to 2002; a day tapped then is in it. After it, the Date Book's `FrmCopyLabel` on its form drawn only draws, and a push button set as it was draws nothing |
+| `dategoto` | Screens by hash. The days: the weekdays' initials bold, each day 20 wide and each week 10 high, numbers right-aligned, today between marks, the week or day chosen inverted with round corners, only in its own month. A day tapped is counted in the month shown; one before the first is the month before's last; choosing a week keeps the weekday chosen before. The later year's arrow, a repeating button, held 600 ms, goes on four years, to 2002; a day tapped then is in it. After it, the Date Book's `FrmCopyLabel` on its form drawn only draws, and a push button set as it was draws nothing |
 | `datemonthgoto` | Go To from the Date Book's month view, SelectDay by month: no day inverted; a month's push button chooses it, as a day does its month; This Month |
 | `datemenus` | Screens by hash. The pull-down open's title closes it and leaves the bar; a tap below then closes the menu, and it opens again on the bar alone. Purge's label is two lines, broken at a carriage return. About is the System's form 11000, the program's `tAIN` 1000 in its title and first label and its `tver` 1 after "v. ". After a dialog the menu opens on its first pull-down |
 | `datepurgefind` | The silkscreen's Find tapped over the Date Book's Purge: nothing, the dialog left as it is |
@@ -1030,6 +1030,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `menukeys` | The linefeed and 0x1D written with Memo Pad's menu open: each closes the menu, the list as it was |
 | `menudrag` | The menu follows the pen till it is lifted: from title to title along the bar, down from a title into its pull-down, up from there to the bar, and lifted off both, the pull-down closed and the bar left; a separator does nothing, and an item is the one lifted on. Menu with the menu open closes it |
 | `dialogmenu` | Find's menu open over the Calculator: the command stroke closes it and does no more, and the dialog gone, Menu opens the Calculator's own |
+| `popupsilk` | The silkscreen's buttons with a list popped up: Find, Menu and Calculator each close it, nothing chosen; Find and Menu open nothing, Calculator stops the program |
+| `popupapps` | Applications with a list popped up closes it and stops the program |
+| `dayplaces` | SelectDay's days in a month not the chosen date's: counted in the month shown, a place before the first in the month before, one after the last, in its week, in the month after |
+| `statusdialog` | A dialog opened by a shortcut: the item's name gone from the screen's foot before it is drawn, and not put back over it after |
 | `graffitiswallow` | A P after the punctuation shift makes nothing and takes the next tap or line in its half with it; an R makes nothing and leaves nothing. On both halves |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
@@ -1425,6 +1429,11 @@ between makes nothing either (`graffitiswallow`).
 A program can put a tick in low memory, at 0x1D2, by which `EvtGetEvent` returns
 whatever its timeout; the Date Book does, to put the date back in its title
 (`datetitle`).
+
+A list popped up takes the silkscreen's buttons as its own: any closes it with
+nothing chosen, and `Find` gives up, the list's window being modal (`popupsilk`,
+`popupapps`). `FrmSetActiveForm` lets the menu of the form before go, and the
+status it shows with it (`statusdialog`).
 
 A form active again behind an alert or a dialog has its state indicator drawn as
 the shift now is, so the dot goes that a stroke in the dialog used up

@@ -1,0 +1,3 @@
+about = "Days chosen in SelectDay in a month not the chosen date's"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

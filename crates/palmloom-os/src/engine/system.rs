@@ -61,6 +61,14 @@ const BUTTONS: [([i16; 4], [u16; 3]); 4] = [
     ([133, 192, 27, 28], [FIND, 0, COMMAND]),
 ];
 
+/// The key of the silkscreen's button at a point, if one is there.
+pub(super) fn silkscreen_button(x: i16, y: i16) -> Option<u16> {
+    BUTTONS
+        .iter()
+        .find(|([left, top, wide, high], _)| (*left..left + wide).contains(&x) && (*top..top + high).contains(&y))
+        .map(|&(_, [key, ..])| key)
+}
+
 /// Whether a point on the display is on the silkscreen's Applications
 /// button.
 pub(super) fn on_applications(x: i16, y: i16) -> bool {

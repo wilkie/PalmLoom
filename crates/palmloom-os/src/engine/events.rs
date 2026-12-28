@@ -782,6 +782,30 @@ impl Engine {
         Ok(true)
     }
 
+    /// The next step of the pen a popup list waits for, where it is a tap
+    /// on one of the silkscreen's four buttons: taken, and its key.
+    pub(super) fn silkscreen_later(&mut self) -> Result<Option<u16>, super::Stop> {
+        self.read_pen_requests();
+        let next = self
+            .events
+            .later
+            .iter()
+            .position(|later| matches!(later, Later::Tap { .. } | Later::Stroke { .. } | Later::Button { .. }));
+        let Some(index) = next else {
+            return Ok(None);
+        };
+        let Some(&Later::Tap { x, y, at, ticks }) = self.events.later.get(index) else {
+            return Ok(None);
+        };
+        let Some(key) = super::system::silkscreen_button(x, y) else {
+            return Ok(None);
+        };
+        self.events.later.remove(index);
+        self.woken_at(self.events.ticks.max(at) + ticks);
+        self.blink_overdue()?;
+        Ok(Some(key))
+    }
+
     /// Where a drag over the display is, on the display, at each of the
     /// digitizer's samples till it is lifted; none for a tap.
     pub(super) fn drag_samples(&self) -> Vec<(i32, i32)> {

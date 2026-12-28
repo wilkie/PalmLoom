@@ -1657,6 +1657,17 @@ impl Engine {
                 }
                 continue;
             }
+            // A button of the silkscreen closes it, nothing chosen. Find
+            // opens nothing, the list's window being modal, nor does Menu
+            // [measured: case:popupsilk]; Calculator and Applications go
+            // on, to stop the program [measured: case:popupsilk,
+            // case:popupapps].
+            if let Some(key) = self.silkscreen_later()? {
+                if !matches!(key, FIND_KEY | 0x0105) {
+                    self.enqueue_key([key, 0, 0x0008]);
+                }
+                break None;
+            }
             let Some(key) = self.button_next() else {
                 break Some(self.tap_later()?);
             };

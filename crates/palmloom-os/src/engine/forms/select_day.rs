@@ -185,12 +185,12 @@ impl Engine {
     ) -> Result<Option<bool>, Stop> {
         let [left, top, wide, high] = self.days_gadget(form)?;
         if (left..left + wide).contains(&x) && (top..top + high).contains(&y) {
-            // A day: chosen, and the dialog done. Its number is counted
-            // from where the first falls in the month the date chosen is
-            // in, not the month shown: in February after January, the
-            // place of the 11th gives the 7th [measured:
-            // case:dategoto#chosen]. Before the first is the month
-            // before's last [measured: case:dategoto#d3].
+            // A day: chosen, and the dialog done, counted in the month
+            // shown [read out: +$4CFEA to +$4D014, +$4D1B2; measured:
+            // case:dayplaces#11th]. Before the first is the month
+            // before's last [measured: case:dategoto#d3], and after the
+            // last, in its week, the month after's first [measured:
+            // case:dayplaces#after].
             // The weekdays' initials: nothing [measured:
             // case:dategotomore#initials].
             if y - top < WEEK_HIGH {
@@ -205,12 +205,12 @@ impl Engine {
                 return Ok(None);
             }
             let cell = i64::from((y - top) / WEEK_HIGH - 1) * 7 + i64::from((x - left) / DAY_WIDE);
-            let day = cell
-                - first_column(i64::from(chosen.year), i64::from(chosen.month), self.week_start());
             let (year, month) = (i64::from(chosen.shown.0), i64::from(chosen.shown.1));
-            // Past the month's last day: nothing [measured:
-            // case:dategotomore#past, the row below its last week].
-            if day >= days_in(month, year) {
+            let first = first_column(year, month, self.week_start());
+            let day = cell - first;
+            // Past the month's last week: nothing [measured:
+            // case:dategotomore#past, the row below it].
+            if cell / 7 > (first + days_in(month, year) - 1) / 7 {
                 return Ok(None);
             }
             let mut days = days_to(year, month, 1) + day;

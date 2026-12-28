@@ -203,9 +203,14 @@ impl Engine {
     /// with `MenuDispose`: showing, its pull-down's bits put back and then
     /// the bar's, over whatever the form's erasing left [measured:
     /// case:memomenu#after, Memo Pad stopped with its Options open]. Its
-    /// memory is kept.
+    /// memory is kept. A status shown for it goes too, the bits under it
+    /// back before a dialog its item opens is drawn [measured:
+    /// case:statusdialog].
     pub(super) fn dispose_menu(&mut self) -> Answer {
         let bar = std::mem::take(&mut self.menus.bar);
+        if bar != 0 {
+            self.erase_status()?;
+        }
         if bar != 0 && self.bar_attr(bar)? & VISIBLE != 0 {
             self.close_menu(bar)?;
         }
