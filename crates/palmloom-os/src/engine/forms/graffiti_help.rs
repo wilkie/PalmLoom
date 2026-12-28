@@ -73,11 +73,11 @@ impl Engine {
                 continue;
             }
             // A character written, for no field, does nothing [measured:
-            // case:graffitihelpcalls#written].
+            // case:graffitihelpcalls#written], nor do an arrow or a
+            // backspace: only the page keys turn it [read out: +$508A6 to
+            // +$5095E; measured: case:helpcontrol].
             if self.writing_later(true)? {
-                if self.keys_queued().iter().any(|&[key, _, _]| key < 0x20) {
-                    return fault("Graffiti Help given a control character: not measured");
-                }
+                self.keys_queued();
                 continue;
             }
             let (x, y) = self.tap_later()?;

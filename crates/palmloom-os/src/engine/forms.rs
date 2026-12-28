@@ -134,7 +134,7 @@ const FRM_TITLE_SELECT: u16 = 0x1E;
 const PEN_DOWN_EVENT: u16 = 1;
 const KEY_DOWN_EVENT: u16 = 4;
 const CTL_ENTER: u16 = 7;
-const CTL_EXIT: u16 = 8;
+pub(super) const CTL_EXIT: u16 = 8;
 const CTL_SELECT: u16 = 9;
 const CTL_REPEAT: u16 = 10;
 /// A repeating button's first repeat is queued this many ticks ahead; each

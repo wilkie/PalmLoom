@@ -1281,11 +1281,19 @@ impl Engine {
             }
         }
         let up = self.lifted()?;
+        let off = !(bounds[0]..bounds[0] + bounds[2]).contains(&up.0)
+            || !(bounds[1]..bounds[1] + bounds[3]).contains(&up.1);
+        // Lifted off a popup's, no list: the exit of the control that
+        // follows the pen for it, on the system's own stack, which the
+        // program has instead [read out: +$4D25E to +$4D3DA; measured:
+        // case:labeldragoff]. Its address, not measured, is none here.
+        if style == POPUP_ITEM && off {
+            self.enqueue_made_of(event, super::forms::CTL_EXIT, false, &[0; 6])?;
+            return Ok(false);
+        }
         if style == POPUP_ITEM {
             return self.popup_entered(form, item, bounds, event, &data);
         }
-        let off = !(bounds[0]..bounds[0] + bounds[2]).contains(&up.0)
-            || !(bounds[1]..bounds[1] + bounds[3]).contains(&up.1);
         // A time item tapped: a selection before taken away, nothing
         // selected, and nothing queued [measured: case:tabletime#time].
         if off || style == TIME_ITEM {

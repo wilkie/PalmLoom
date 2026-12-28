@@ -1059,6 +1059,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `halfredraw` | The shift's arrow, left on the display by a stroke written with the menu open, goes when a stroke changes halves, letters to numbers or back, and not before |
 | `keysedge` | The on-screen keyboard tapped on the lines between its keys: one at a key's left is its own, that at its right the next key's; one below it its own, a top row's above it too |
 | `emptyhold` | The pen held in an empty line within a text, not its last: the insertion point's blink begun again till the pen is lifted, a line of a linefeed alone not being empty |
+| `labeldragoff` | A table's popup, a phone label of the Address Book's, pressed and dragged off: no list; lifted on it, its list |
+| `helpcontrol` | Arrows, a backspace and a return written while Graffiti Help is open: nothing |
+| `cursorleft` | The stroke left and back, in either half: the insertion point a character left; and a point down and up, a u |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

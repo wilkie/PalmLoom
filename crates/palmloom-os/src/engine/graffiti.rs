@@ -40,7 +40,7 @@ pub(super) const NUMBERS: std::ops::Range<i16> = 90..133;
 /// is a "<" whose corner is a loop, round clockwise; a "<" with a corner
 /// is a "c". Q is an O with a line off to the right at its top. X is a
 /// line down and left after the extended shift, below.
-const LETTER_STROKES: [(&[Way], u16); 64] = [
+const LETTER_STROKES: [(&[Way], u16); 66] = [
     (&[South], b'i' as u16),
     (&[South, East], b'l' as u16),
     (&[East], b' ' as u16),
@@ -112,6 +112,10 @@ const LETTER_STROKES: [(&[Way], u16); 64] = [
     (&[NorthEast, SouthEast, South, SouthWest, NorthWest, North], b's' as u16),
     (&[SouthEast, NorthEast, SouthEast], b' ' as u16),
     (&[East, West], 0x1D),
+    // And back the other way [measured: case:cursorleft].
+    (&[West, East], 0x1C),
+    // Down and up in a point, no tail after [measured: case:cursorleft#u].
+    (&[SouthEast, NorthEast], b'u' as u16),
     (&[East, NorthWest, South], SHORTCUT),
     (&[NorthEast, SouthEast, NorthWest, East], b'a' as u16),
     (&[NorthEast, West], NOTHING),
@@ -221,7 +225,7 @@ const EXTENDED_STROKES: [(&[Way], Option<u16>); 66] = [
     (&[SouthWest, NorthWest], None),
 ];
 
-const NUMBER_STROKES: [(&[Way], u16); 64] = [
+const NUMBER_STROKES: [(&[Way], u16); 65] = [
     (&[South], b'1' as u16),
     (
         &[
@@ -274,6 +278,8 @@ const NUMBER_STROKES: [(&[Way], u16); 64] = [
     (&[NorthEast, SouthEast], b'1' as u16),
     (&[East], b' ' as u16),
     (&[East, West], 0x1D),
+    // And back the other way [measured: case:cursorleft].
+    (&[West, East], 0x1C),
     (&[East, NorthWest, South], 0x9E),
     (&[NorthEast, SouthEast, NorthWest, East], b'1' as u16),
     (&[NorthEast, West], NOTHING),
