@@ -96,6 +96,17 @@ impl Engine {
         self.insertion_enable(enabled)
     }
 
+    /// Whether it is enabled and any of its box, two wide, is in a
+    /// rectangle of the display.
+    pub(super) fn insertion_under(&self, [left, top, width, height]: [i32; 4]) -> bool {
+        let (x, y) = (i32::from(self.inspt.at.0), i32::from(self.inspt.at.1));
+        self.inspt.enabled
+            && x < left + width
+            && left < x + 2
+            && y < top + height
+            && top < y + i32::from(self.inspt.height)
+    }
+
     /// Its height set, not drawn so until it is next turned [read out:
     /// +$40BD4].
     pub(super) fn insertion_height(&mut self, height: i16) {

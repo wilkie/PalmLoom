@@ -2105,7 +2105,11 @@ impl Engine {
         // A shortcut begun ended [read out: +$3805E, `GrfFieldChange`;
         // measured: case:shortcutends].
         self.events.graffiti.field_changed();
-        self.events.graffiti.field_taken();
+        // The extended shift, only where the field can be edited [read
+        // out: +$4008E; measured: case:calcextended, the Calculator's].
+        if self.field_attr(field)? & EDITABLE != 0 {
+            self.events.graffiti.field_taken();
+        }
         let (first, last) = self.selection(field)?;
         if first != last {
             self.set_selection(field, (first, first))?;

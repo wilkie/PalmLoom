@@ -486,6 +486,12 @@ impl Engine {
         let (wide, _) = Self::measured(BOLD, text)?;
         let (left, top) = STATUS_AT;
         let bounds = [left, top, wide + 3, 13];
+        // The insertion point turned off where the status is over it, and
+        // not on again as the status goes [read out: +$4A8E2; measured:
+        // case:addrcommandcursor].
+        if self.insertion_under([left - 1, top - 1, wide + 4, 14]) {
+            self.insertion_enable(false)?;
+        }
         // Erased first from the column left of it and the row above it, to
         // its right edge, and saved two columns wider [measured: case:graffiticommand#command, the
         // buttons' tops under it erased; its trace: `WinSaveBits` of 55 by

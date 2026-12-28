@@ -1,0 +1,3 @@
+about = "The extended shift, kept through a tap in a field that cannot be edited"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

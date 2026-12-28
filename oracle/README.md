@@ -1049,6 +1049,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `finddrag` | A match of Find's is chosen where the pen is lifted on it: dragged off, or onto it from elsewhere, nothing |
 | `menudotleft` | The punctuation shift's dot stays on the screen where a stroke is written with the menu open, the shift used up; through a tap in the text and the memo scrolled |
 | `dragbusy` | A drag begun while the Address Book is opening its edit view: the pen moves on meanwhile, and what is selected is from where it is once the field follows it |
+| `addrcommandcursor` | "Command:" drawn over the insertion point, the Address Book's Look Up line's, turns it off, and it is not on again as "Command:" goes, nor after Find |
+| `calcextended` | The extended shift is kept through a tap in the Calculator's display, a field that cannot be edited: the command stroke's line after it is an x, not the command |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
