@@ -1,0 +1,3 @@
+about = "Expense: the extended shift's mark left as its field is, and gone as one takes the focus"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

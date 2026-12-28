@@ -3291,7 +3291,7 @@ impl Engine {
             // A tap after the command stroke: "Command:" taken away, and
             // the tap taken as any is [measured: case:findcommand2#tapped,
             // #cancel].
-            if self.status_shown() {
+            if self.command_waits()? {
                 self.take_status()?;
             }
             let point = (i32::from(x) - left, i32::from(y) - top);
@@ -3374,7 +3374,8 @@ impl Engine {
             // and the letter or backspace after it, no shortcut of the
             // dialog's menu, taking it away, dropped [measured:
             // case:findcommand#command, #commandn,
-            // case:findcommand2#back]. A shortcut's, not measured.
+            // case:findcommand2#back]. A shortcut's, its item done to the
+            // field [measured: case:findshortcut].
             if key == 0x0106 && modifiers == 0 {
                 self.show_command()?;
                 continue;
@@ -3391,14 +3392,13 @@ impl Engine {
                 return fault(format!("a command, {key:#x}, written in a dialog: not measured"));
             }
             self.menu_left_by_key()?;
-            if self.status_shown() {
+            if self.command_waits()? {
                 if !(0x20..0x100).contains(&key) && key != 0x08 {
                     return fault("a key but a letter or backspace in a dialog after the command stroke: not measured");
                 }
-                if self.is_shortcut(key)? {
-                    return fault("a shortcut of a dialog's menu, written: not measured");
+                if let Some(item) = self.dialog_shortcut(key)? {
+                    self.dialog_item(form, item)?;
                 }
-                self.take_status()?;
                 continue;
             }
             // With no field, a character dropped, nor given to the
@@ -3426,7 +3426,12 @@ impl Engine {
         let Some(event) = chosen.and_then(|index| self.events.queue.remove(index)) else {
             return Ok(true);
         };
-        let item = u16::from_be_bytes([event[8], event[9]]);
+        self.dialog_item(form, u16::from_be_bytes([event[8], event[9]]))?;
+        Ok(true)
+    }
+
+    /// An item of a dialog's menu done to the field with the focus.
+    fn dialog_item(&mut self, form: u32, item: u16) -> Answer {
         if let Some(field) = self.focused_field(form)?
             && !self.field_edit_command(field, item)?
         {
@@ -3435,22 +3440,28 @@ impl Engine {
             }
             self.keyboard(false)?;
         }
-        Ok(true)
+        Ok(())
+    }
+
+    /// The keys queued, taken.
+    fn keys_queued(&mut self) -> Vec<[u16; 3]> {
+        std::iter::from_fn(|| self.dequeue_key()).collect()
     }
 
     /// What comes next for a dialog that has no field: the pictures due
     /// taken, and a tap, or the keys a hard button or Graffiti makes.
     fn dialog_next(&mut self) -> Result<Next, Stop> {
+        // Keys queued already come first [measured: case:timetyped].
+        let queued = self.keys_queued();
+        if !queued.is_empty() {
+            return Ok(Next::Keys(queued));
+        }
         self.pictures_later()?;
         if let Some(key) = self.button_next() {
             return Ok(Next::Keys(vec![[key, 0, 0x0008]]));
         }
         if self.writing_later(true)? {
-            let mut keys = Vec::new();
-            while let Some(key) = self.dequeue_key() {
-                keys.push(key);
-            }
-            return Ok(Next::Keys(keys));
+            return Ok(Next::Keys(self.keys_queued()));
         }
         self.tap_later().map(|(x, y)| Next::Tap(x, y))
     }
@@ -3779,6 +3790,8 @@ pub(super) const UPPER_SHIFT: u8 = 15;
 /// shift, a dot, as the indicator shows them [measured: case:memoshift].
 pub(super) const CAPS_LOCK: u8 = 13;
 pub(super) const PUNCTUATION_SHIFT: u8 = 16;
+/// And the extended shift's stroke [measured: case:extendedshift].
+pub(super) const EXTENDED_SHIFT: u8 = 17;
 
 impl Engine {
     /// Where the active form's Graffiti state indicator is, in its window.
@@ -3811,6 +3824,9 @@ impl Engine {
             self.graffiti_auto = true;
         }
         self.graffiti[2] = on;
+        if self.events.graffiti.extended_shown {
+            self.show_graffiti_state(None, None)?;
+        }
         let Some(at) = self.graffiti_state_at()? else {
             return Ok(());
         };
@@ -3839,6 +3855,9 @@ impl Engine {
     /// as a stroke or a tap turns it on, and erased as it goes [measured:
     /// case:memoshift].
     pub(super) fn show_graffiti_state(&mut self, was: Option<u8>, now: Option<u8>) -> Answer {
+        let extended = now == Some(EXTENDED_SHIFT);
+        let left = std::mem::replace(&mut self.events.graffiti.extended_shown, extended);
+        let was = if left { Some(EXTENDED_SHIFT) } else { was };
         let Some(at) = self.graffiti_state_at()? else {
             return Ok(());
         };

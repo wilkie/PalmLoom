@@ -20,6 +20,8 @@ const NO_TIME: u16 = 10210;
 /// How far an arrow moves the hours: a page less a row [measured:
 /// case:datetime, from 8 down to noon, the last, and up to 1].
 const PAGE_LESS: i32 = 1;
+/// The hours the list shows.
+const SHOWN_HOURS: i32 = 12;
 
 /// The lists' font, bold, and each list's numbers' right edge in from its
 /// left; the minutes' marks, three square, beside :00 and :30
@@ -48,20 +50,72 @@ struct Times {
     untimed: bool,
     editing_end: bool,
     top: i32,
+    /// The first hour a day has, and what is typed of a time.
+    from: i32,
+    typed: Vec<u8>,
 }
 
-/// Keys given to the dialog, which drops them, a letter, the period and
-/// the page keys [measured: case:pickerkeys]; but backspace, no time, the
-/// linefeed, OK, the next field's character, the other of start and end,
-/// and a digit, typed into the time [read out: +$4A15A, +$49AA8], which
-/// are not measured.
-fn time_keys_dropped(keys: &[[u16; 3]]) -> Answer {
-    for &[key, _, _] in keys {
-        if [0x08, 0x0A, 0x0103].contains(&key) || (0x30..=0x39).contains(&key) {
-            return fault(format!("SelectTimeV33 given the key {key:#x}: not measured"));
+/// The keys that do something but type: backspace, no time; the linefeed,
+/// OK; and the next field's, the other of start and end [read out:
+/// +$4A15A, +$4A1C0, +$4A1CE; measured: case:timetyped].
+const NONE_KEY: u16 = 0x08;
+const OK_KEY: u16 = 0x0A;
+const NEXT_KEY: u16 = 0x0103;
+
+/// A character typed after others as a time: the hour and minute they
+/// make, where it can follow them, kept with them; none where it cannot.
+/// Up to 12 (or to 24, in 24 hours) an hour, then its minutes, the last a
+/// 0 or a 5; in 12 hours, an hour before `from` is an afternoon's, and a
+/// and p after any make it morning or afternoon [read out: +$496A2,
+/// +$49924; measured: case:timetyped].
+fn time_typed(typed: &mut Vec<u8>, key: u8, twelve_hours: bool, from: i32) -> Option<(i32, i32)> {
+    let digit = key.is_ascii_digit();
+    let ends = matches!(key, b'0' | b'5');
+    let first = typed.first().copied().unwrap_or(0);
+    let second = typed.get(1).copied().unwrap_or(0);
+    // Whether the first two are an hour, by what the format's hours are.
+    let (tens, units) = if twelve_hours { (b'1', b'2') } else { (b'2', b'3') };
+    let hour_of_two = first < tens || first == tens && second <= units;
+    let half = twelve_hours && !typed.is_empty() && matches!(key, b'a' | b'A' | b'p' | b'P');
+    // A morning or afternoon given, digits after are not taken.
+    let closed = twelve_hours && typed.last().is_some_and(|last| !last.is_ascii_digit());
+    let takes = half
+        || digit
+            && !closed
+            && match typed.len() {
+                0 => true,
+                1 => first == b'0' || !twelve_hours && first == b'1' || key < b'6',
+                2 => hour_of_two && key < b'6' || ends,
+                3 => ends && hour_of_two,
+                _ => false,
+            };
+    if !takes || half && closed {
+        return None;
+    }
+    typed.push(key);
+    let afternoon = |hour: i32| if twelve_hours && hour != 0 && hour < from { hour + 12 } else { hour };
+    let (mut hour, mut minute) = (0, 0);
+    for (index, &character) in typed.iter().take_while(|c| c.is_ascii_digit()).enumerate() {
+        let value = i32::from(character - b'0');
+        match index {
+            0 => hour = afternoon(value),
+            1 if hour == 0 => hour = afternoon(value),
+            1 if twelve_hours && (hour == 1 || hour == 13) && value <= 2 => hour = afternoon(value + 10),
+            1 if !twelve_hours && (hour < 2 || hour == 2 && value < 4) => hour = hour * 10 + value,
+            1 => minute = value * 10,
+            2 => {
+                let whole = if twelve_hours { (10..13).contains(&hour) || hour > 21 } else { hour > 9 };
+                minute = if whole || first == b'0' { value * 10 } else { minute + value };
+            }
+            _ => minute += value,
         }
     }
-    Ok(())
+    match typed.last() {
+        Some(b'a' | b'A') if hour > 12 => hour -= 12,
+        Some(b'p' | b'P') if hour < 12 => hour += 12,
+        _ => {}
+    }
+    Some((hour, minute))
 }
 
 impl Engine {
@@ -90,6 +144,8 @@ impl Engine {
             untimed,
             editing_end: false,
             top: start_of_day,
+            from: start_of_day,
+            typed: Vec::new(),
         };
         if !(0..24).contains(&start_of_day) || times.end < times.start {
             return fault("SelectTimeV33 of times not measured");
@@ -175,7 +231,9 @@ impl Engine {
                 Next::Tap(x, y) => (x, y),
                 Next::Keys(keys) if self.picker_left(&keys)? => break (false, (0, 0)),
                 Next::Keys(keys) => {
-                    time_keys_dropped(&keys)?;
+                    if self.time_keys(form, times, &keys)? {
+                        break (true, (0, 0));
+                    }
                     continue;
                 }
             };
@@ -199,6 +257,78 @@ impl Engine {
             self.set_active_form(was)?;
         }
         Ok(answer)
+    }
+
+    /// Keys given to the dialog: whether one is OK's. Those that type no
+    /// time do nothing, a letter, the period and the page keys among them
+    /// [measured: case:pickerkeys, case:timetyped].
+    fn time_keys(&mut self, form: u32, times: &mut Times, keys: &[[u16; 3]]) -> Result<bool, Stop> {
+        for &[key, _, _] in keys {
+            match key {
+                OK_KEY => return Ok(true),
+                NONE_KEY => {
+                    times.typed.clear();
+                    self.no_time(form, times)?;
+                }
+                // The other push button on, the lists left as they are,
+                // showing the one before; with no time, the start's.
+                NEXT_KEY => {
+                    times.typed.clear();
+                    if times.untimed {
+                        return fault("SelectTimeV33's next field with no time: not measured");
+                    }
+                    times.editing_end = !times.editing_end;
+                    self.time_button(form, times.editing_end)?;
+                }
+                _ => self.time_key(form, times, key)?,
+            }
+        }
+        Ok(false)
+    }
+
+    /// The start's or the end's push button on, the other off.
+    fn time_button(&mut self, form: u32, end: bool) -> Answer {
+        for (button, on) in [(START, !end), (END, end)] {
+            let control = self.time_control(form, button)?;
+            self.set_control_value(control, on)?;
+        }
+        Ok(())
+    }
+
+    /// A character typed: the start or the end the time it makes with
+    /// those before, the other moved as an hour chosen moves it.
+    fn time_key(&mut self, form: u32, times: &mut Times, key: u16) -> Answer {
+        let Ok(key) = u8::try_from(key) else {
+            return Ok(());
+        };
+        let twelve_hours = self.time_format() == TIME_FORMAT;
+        let from = if times.editing_end { times.start / 60 } else { times.from };
+        let Some((hour, minute)) = time_typed(&mut times.typed, key, twelve_hours, from) else {
+            return Ok(());
+        };
+        let time = hour * 60 + minute;
+        if times.editing_end {
+            times.end = time.max(times.start);
+        } else {
+            let length = times.end - times.start;
+            times.start = time;
+            times.end = if time + length < 24 * 60 { time + length } else { 24 * 60 - 5 };
+        }
+        if times.untimed {
+            times.untimed = false;
+            self.time_button(form, false)?;
+        }
+        // The hours' list shows it, as a list does an item it is given:
+        // from it on, or to its last page [measured: case:timetyped#930p,
+        // #045].
+        let hour = if times.editing_end { times.end } else { times.start } / 60;
+        if hour < times.top {
+            times.top = hour;
+        } else if hour >= times.top + SHOWN_HOURS {
+            times.top = hour.min(24 - SHOWN_HOURS);
+        }
+        self.time_labels(form, times, true)?;
+        self.draw_time_lists(form, times)
     }
 
     /// A tap in the dialog: whether it is done, and if so whether OK.
@@ -331,6 +461,7 @@ impl Engine {
             return Ok(());
         }
         times.untimed = true;
+        times.editing_end = false;
         for button in [START, END] {
             let control = self.time_control(form, button)?;
             if self.control_attr(control)? & ON != 0 {
@@ -382,7 +513,7 @@ impl Engine {
                     let shown_hour = if twelve_hours { twelve } else { hour };
                     (shown_hour.to_string(), hour == shown / 60, after)
                 } else {
-                    (format!("{:02}", row * 5), row * 5 == shown % 60, "")
+                    (format!("{:02}", row * 5), row == shown % 60 / 5, "")
                 };
                 let (wide, _) = Self::measured(BOLD, text.as_bytes())?;
                 let text = format!("{text}{after}");

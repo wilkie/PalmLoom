@@ -8,7 +8,7 @@
 //! too, which `MenuHandleEvent` takes.
 
 use super::events::Waiting;
-use super::forms::{CAPS_LOCK, PUNCTUATION_SHIFT, UPPER_SHIFT};
+use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
 use super::{Answer, Engine, fault};
 
 /// The command character the command stroke makes.
@@ -80,6 +80,9 @@ pub(super) fn on_calculator(x: i16, y: i16) -> bool {
     let ([left, top, width, height], _) = BUTTONS[2];
     (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
+
+/// The character a tap under the extended shift makes.
+const BULLET: u16 = 0x95;
 
 /// The system's version, as `SysGetOSVersionString` gives it.
 const OS_VERSION: &[u8] = b"v. 3.0";
@@ -189,29 +192,42 @@ impl Engine {
     /// it makes queued, or the shift it changes.
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
         let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
-        if self.events.graffiti.punctuation {
+        if let Some(half) = self.events.graffiti.punctuation.take() {
             // After a tap, the punctuation shift, a stroke in the tap's
             // half is a mark [measured: case:punctuation; case:graffitihalves,
             // the numbers' half's ' ( and -]. In the other half, its letter
             // or number: the punctuation shift goes [measured:
             // case:graffitimiddle, a 1 and no period after;
             // case:graffitihalves#soon, an n].
-            self.events.graffiti.punctuation = false;
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-            if numbers == self.events.graffiti.punctuation_numbers {
+            if numbers == half {
                 if let Some(character) = super::graffiti::punctuation(points, ms)? {
                     self.graffiti_enqueue([character, 0, 0])?;
                 }
                 return Ok(());
             }
         }
-        let mut extended = self.events.graffiti.waiting == Waiting::Extended;
+        let was_extended = self.events.graffiti.waiting == Waiting::Extended;
+        let mut extended = was_extended;
         let recognized = super::graffiti::recognize(points, ms, &mut extended)?;
         self.events.graffiti.waiting = if extended {
             Waiting::Extended
         } else {
             Waiting::Nothing
         };
+        // The extended shift shown, the upper shift gone for it, till the
+        // next stroke, a second of its own ending it [measured:
+        // case:extendedshift#extended, #extended c, #twice].
+        if extended {
+            if self.graffiti[0] && self.graffiti_state_at()?.is_some() {
+                return fault("the extended shift under caps lock: not measured");
+            }
+            let was = Self::indicated(self.graffiti);
+            self.graffiti[2] = false;
+            self.show_graffiti_state(was, Some(EXTENDED_SHIFT))?;
+        } else if was_extended {
+            self.show_graffiti_state(None, None)?;
+        }
         if let Some(character) = recognized {
             self.graffiti_key(character)?;
         }
@@ -352,8 +368,8 @@ impl Engine {
         // indicator erased, gone when the keyboard closes
         // [measured: case:punctuationkeys#done].
         if let Some(key) = keyboard_button(x, y) {
-            if self.events.graffiti.punctuation {
-                self.events.graffiti.punctuation = false;
+            if self.events.graffiti.punctuation.is_some() {
+                self.events.graffiti.punctuation = None;
                 self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
             }
             // In a shortcut, its key as ever, the shortcut going on, the
@@ -361,21 +377,34 @@ impl Engine {
             // after the stroke; case:graffitishortcut5, "123" after l; lu
             // after each Lunch, three backspaces].
             self.enqueue_key([key, 0, COMMAND]);
-        } else if self.events.graffiti.punctuation {
-            self.events.graffiti.punctuation = false;
+        } else if self.events.graffiti.waiting == Waiting::Extended {
+            // Under the extended shift, a bullet, and the shift gone
+            // [measured: case:extendedshift#extended tapped].
+            self.events.graffiti.waiting = Waiting::Nothing;
+            self.show_graffiti_state(None, None)?;
+            self.graffiti_enqueue([BULLET, 0, 0])?;
+        } else if self.events.graffiti.punctuation == Some(super::graffiti::NUMBERS.contains(&x)) {
+            self.events.graffiti.punctuation = None;
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
             self.graffiti_enqueue([super::graffiti::PERIOD, 0, 0])?;
         } else {
             // Under the upper shift, the shift goes, and the dot
             // shows in its arrow's place [measured: case:memoshift2,
-            // the letter after the period small].
-            let was = if self.graffiti[2] { Some(UPPER_SHIFT) } else { None };
+            // the letter after the period small]. After a tap in the other
+            // half, the shift begun again, in this one [measured:
+            // case:extendedshift#numbers].
+            let was = if self.events.graffiti.punctuation.is_some() {
+                Some(PUNCTUATION_SHIFT)
+            } else if self.graffiti[2] {
+                Some(UPPER_SHIFT)
+            } else {
+                None
+            };
             if self.graffiti[0] && self.graffiti_state_at()?.is_some() {
                 return fault("the punctuation shift under caps lock: not measured");
             }
             self.graffiti[2] = false;
-            self.events.graffiti.punctuation = true;
-            self.events.graffiti.punctuation_numbers = super::graffiti::NUMBERS.contains(&x);
+            self.events.graffiti.punctuation = Some(super::graffiti::NUMBERS.contains(&x));
             self.show_graffiti_state(was, Some(PUNCTUATION_SHIFT))?;
         }
         Ok(())
@@ -617,14 +646,14 @@ impl Engine {
         let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
         // The punctuation shift goes, and its dot [measured:
         // case:writingedge, `GrfGetState` after].
-        let dotted = std::mem::take(&mut self.events.graffiti.punctuation);
+        let dotted = self.events.graffiti.punctuation.take().is_some();
         let was = if dotted { Some(PUNCTUATION_SHIFT) } else { Self::indicated(self.graffiti) };
         self.graffiti = state.map(|flag| flag != 0);
         if self.graffiti[2] {
             self.graffiti_auto = true;
         }
         let now = Self::indicated(self.graffiti);
-        if now != was {
+        if now != was || self.events.graffiti.extended_shown {
             if self.graffiti[1] {
                 return fault("GrfSetState of num lock, its indicator: not measured");
             }
@@ -656,7 +685,7 @@ impl Engine {
         let [caps, num, shift] = self.graffiti;
         self.write(self.arg32(0)?, &[u8::from(caps)])?;
         self.write(self.arg32(4)?, &[u8::from(num)])?;
-        self.write16(self.arg32(8)?, match (self.events.graffiti.punctuation, shift) {
+        self.write16(self.arg32(8)?, match (self.events.graffiti.punctuation.is_some(), shift) {
             (true, _) => 1,
             (false, true) => 3,
             (false, false) => 0,

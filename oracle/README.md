@@ -1289,6 +1289,21 @@ Time of an event with a time begins with its start's button on. The upper
 shift's arrow, as the dot, is not erased where a letter uses the shift with a
 menu open: it stays behind.
 
+A time may be typed into Set Time: a character it makes a time with those
+before moves the start, or the end where its button is on, a and p making it
+morning or afternoon, and the hours' list shows it; backspace is No Time, the
+next field's character the other button, the linefeed OK (`timetyped`, its
+keys queued before the call: those the host types wait for a tap there). A
+shortcut of Find's menu, written over it, is done as over a form, its name
+shown (`findshortcut`).
+
+The state indicator shows the extended shift's stroke, a second ending it; a
+tap under it makes a bullet. A field left or tapped ends the shift and leaves
+the mark, which goes as the state is next set, by a field taking the focus
+(`extendedshift`, `extendedleft`). The punctuation shift tapped in one half
+of the writing area and then the other begins again there, and makes no
+period.
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

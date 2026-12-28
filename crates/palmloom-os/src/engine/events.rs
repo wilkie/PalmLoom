@@ -53,16 +53,28 @@ pub(super) enum Waiting {
 pub(super) struct GraffitiInput {
     /// What a stroke before leaves waiting.
     pub(super) waiting: Waiting,
+    /// Whether a form's indicator shows the extended shift, which it does
+    /// after a field tapped has ended it, until next drawn.
+    pub(super) extended_shown: bool,
     /// After the shortcut stroke, `graffiti::SHORTCUT`, the letters of a
     /// shortcut's name written since.
     pub(super) shortcut: Option<Vec<u8>>,
-    /// The punctuation shift, a tap in the writing area.
-    pub(super) punctuation: bool,
-    /// Whether that tap was in the numbers' half.
-    pub(super) punctuation_numbers: bool,
+    /// The punctuation shift, a tap in the writing area: whether in the
+    /// numbers' half.
+    pub(super) punctuation: Option<bool>,
     /// The pen down in the writing area for no stroke: a tap, read when it
     /// is lifted.
     pub(super) tapping: bool,
+}
+
+impl GraffitiInput {
+    /// A field given or losing the focus, or tapped, as `GrfFieldChange`:
+    /// a shortcut and the extended shift ended, its mark left [measured:
+    /// case:shortcutends, case:extendedshift#i].
+    pub(super) fn field_changed(&mut self) {
+        self.shortcut = None;
+        self.waiting = Waiting::Nothing;
+    }
 }
 
 /// What the engine keeps of events.

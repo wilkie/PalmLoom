@@ -1553,7 +1553,7 @@ impl Engine {
             self.graffiti[2] = false;
             // And a shortcut begun, its stroke's character left [read out:
             // +$368B6, `GrfFieldChange`; measured: case:shortcutends].
-            self.events.graffiti.shortcut = None;
+            self.events.graffiti.field_changed();
         }
         // None given one that is not usable or cannot be edited [read out:
         // +$367D8; measured: case:showfocus, one hidden].
@@ -1570,7 +1570,13 @@ impl Engine {
             // The punctuation shift goes as a field takes the focus
             // [measured: case:addrpunct#edit, a tap in the Address View, then
             // the edit view: the next tap the shift again, no period].
-            self.events.graffiti.punctuation = false;
+            self.events.graffiti.punctuation = None;
+            // The extended shift's mark, left by the field before, goes
+            // too: `FldGrabFocus` sets the state [measured:
+            // case:extendedleft, its trace: `GrfSetState`].
+            if self.events.graffiti.extended_shown {
+                self.show_graffiti_state(None, None)?;
+            }
         }
         Ok(())
     }
@@ -1823,7 +1829,7 @@ impl Engine {
     pub(super) fn field_pressed(&mut self, field: u32, point: (i32, i32)) -> Answer {
         // A shortcut begun ended [read out: +$3805E, `GrfFieldChange`;
         // measured: case:shortcutends].
-        self.events.graffiti.shortcut = None;
+        self.events.graffiti.field_changed();
         let (first, last) = self.selection(field)?;
         if first != last {
             self.set_selection(field, (first, first))?;

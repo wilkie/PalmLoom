@@ -1,0 +1,3 @@
+about = "A time typed into SelectTimeV33: digits, p and a, backspace, the next field, the linefeed; in 24 hours"
+configurations = ["iii-30"]
+timeout = 300

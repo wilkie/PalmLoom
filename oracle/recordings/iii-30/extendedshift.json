@@ -1,0 +1,244 @@
+{
+  "case": "extendedshift",
+  "caseHash": "sha256:7620dce99bfdebb2af3b12266a200b4026017d8a8e432e61432eece8f3d95098",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "MemoDB",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "tap 60 23 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 36,172 64,208 after 2500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "extended",
+          "function": "picture",
+          "result": "3700"
+        },
+        {
+          "args": "stroke 65,175 45,173 37,190 45,206 65,206 after 4200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "extended c",
+          "function": "picture",
+          "result": "5500"
+        },
+        {
+          "args": "stroke 36,172 64,208 after 6000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 60 60 after 7500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "text tapped",
+          "function": "picture",
+          "result": "8200"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 8700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i",
+          "function": "picture",
+          "result": "10000"
+        },
+        {
+          "args": "stroke 36,172 64,208 after 10500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 36,172 64,208 after 12000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "twice",
+          "function": "picture",
+          "result": "13200"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 13700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i after",
+          "function": "picture",
+          "result": "15000"
+        },
+        {
+          "args": "tap 50 190 after 15500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "letters",
+          "function": "picture",
+          "result": "16200"
+        },
+        {
+          "args": "tap 110 190 after 16850",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "numbers",
+          "function": "picture",
+          "result": "17550"
+        },
+        {
+          "args": "tap 110 190 after 17950",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "numbers again",
+          "function": "picture",
+          "result": "18800"
+        },
+        {
+          "args": "stroke 36,172 64,208 after 19100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 50 190 after 20700",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "extended tapped",
+          "function": "picture",
+          "result": "21550"
+        },
+        {
+          "args": "tap 50 190 after 22000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "and again",
+          "function": "picture",
+          "result": "22550"
+        },
+        {
+          "args": "tap 14 175 after 23000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "extended",
+          "function": "drawn",
+          "result": "369F0644 4828 0 0 159 159"
+        },
+        {
+          "args": "extended c",
+          "function": "drawn",
+          "result": "A5C603BB 4985 0 0 159 159"
+        },
+        {
+          "args": "text tapped",
+          "function": "drawn",
+          "result": "CB2FDB1D 4964 0 0 159 159"
+        },
+        {
+          "args": "i",
+          "function": "drawn",
+          "result": "C3FF111D 4986 0 0 159 159"
+        },
+        {
+          "args": "twice",
+          "function": "drawn",
+          "result": "C3FF111D 4986 0 0 159 159"
+        },
+        {
+          "args": "i after",
+          "function": "drawn",
+          "result": "A4472FF9 4992 0 0 159 159"
+        },
+        {
+          "args": "letters",
+          "function": "drawn",
+          "result": "3CD5057E 5013 0 0 159 159"
+        },
+        {
+          "args": "numbers",
+          "function": "drawn",
+          "result": "5B93BD0F 4997 0 0 159 159"
+        },
+        {
+          "args": "numbers again",
+          "function": "drawn",
+          "result": "DADA00B4 4977 0 0 159 159"
+        },
+        {
+          "args": "extended tapped",
+          "function": "drawn",
+          "result": "4D02E976 4986 0 0 159 159"
+        },
+        {
+          "args": "and again",
+          "function": "drawn",
+          "result": "D590C3F1 5007 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "MemoDB",
+          "function": "records",
+          "result": "2"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

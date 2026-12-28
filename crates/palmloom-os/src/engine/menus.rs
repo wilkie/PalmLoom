@@ -508,23 +508,46 @@ impl Engine {
         Ok(())
     }
 
-    /// The command stroke in a dialog with a field, which has no menu:
-    /// "Command:" shown as over a form, going as it does [measured:
-    /// case:findcommand#command, #timeout].
+    /// The command stroke in a dialog with a field: "Command:" shown as
+    /// over a form, going as it does, and its menu's shortcut waited for,
+    /// where it has one [measured: case:findcommand#command, #timeout;
+    /// case:findshortcut].
     pub(super) fn show_command(&mut self) -> Answer {
+        if let Some(bar) = self.menu_bar()? {
+            self.set_bar_attr(bar, COMMAND_PENDING, true)?;
+        }
         self.show_status(COMMAND_TEXT)?;
         self.menus.status_until = Some(self.events.ticks + COMMAND_TICKS);
         Ok(())
     }
 
-    /// Whether a status is shown.
-    pub(super) fn status_shown(&self) -> bool {
-        self.menus.status.is_some()
+    /// Whether a dialog's command stroke waits for its letter; an item
+    /// shown after one waits for none.
+    pub(super) fn command_waits(&self) -> Result<bool, Stop> {
+        let bar = self.menus.bar;
+        Ok(self.menus.status.is_some() && (bar == 0 || self.bar_attr(bar)? & COMMAND_PENDING != 0))
     }
 
-    /// The status shown taken away.
+    /// The letter after a dialog's command stroke: its menu's item, its
+    /// name shown as over a form [measured: case:findshortcut]; or the
+    /// status taken away and none.
+    pub(super) fn dialog_shortcut(&mut self, letter: u16) -> Result<Option<u16>, Stop> {
+        self.take_status()?;
+        let Some(bar) = self.menu_bar()? else {
+            return Ok(None);
+        };
+        let Some((_, _, item)) = self.shortcut(bar, letter)? else {
+            return Ok(None);
+        };
+        let text = self.string(self.read32(item + 4)?)?;
+        self.show_status(&text)?;
+        self.menus.status_until = Some(self.events.ticks + ITEM_TICKS);
+        self.read16(item).map(Some)
+    }
+
+    /// The status shown taken away, and a command waited for no longer.
     pub(super) fn take_status(&mut self) -> Answer {
-        self.erase_status()
+        self.status_timed_out()
     }
 
     /// The tick the status shown goes at, if one is shown.
@@ -690,14 +713,6 @@ impl Engine {
             }
             _ => Ok(false),
         }
-    }
-
-    /// Whether a letter is a shortcut of the active form's menu.
-    pub(super) fn is_shortcut(&mut self, letter: u16) -> Result<bool, Stop> {
-        let Some(bar) = self.menu_bar()? else {
-            return Ok(false);
-        };
-        Ok(self.shortcut(bar, letter)?.is_some())
     }
 
     /// A key a dialog takes, a character, its menu showing: closed first,

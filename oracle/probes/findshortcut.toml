@@ -1,0 +1,3 @@
+about = "Find's dialog's menu's shortcuts written over it: Select All, Copy and Paste"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

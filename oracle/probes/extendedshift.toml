@@ -1,0 +1,3 @@
+about = "Memo Pad's state indicator: the extended shift, and the punctuation shift from one half to the other"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
