@@ -134,6 +134,106 @@ impl Engine {
         Ok(())
     }
 
+    /// `Err SndPlaySmf(void *chanP, SndSmfCmdEnum cmd, UInt8 *smfP,
+    /// SndSmfOptionsType *selP, SndSmfChanRangeType *chanRangeP,
+    /// SndSmfCallbacksType *callbacksP, Boolean bNoWait)`: the program held
+    /// as long as the tune plays, or its milliseconds given; with options,
+    /// of loudness nought it takes none, and a part of it begins at the
+    /// first event from its start and ends at the first from its end
+    /// [measured: case:playsmf]. A tap or key while it plays, which may
+    /// stop it, is not measured: it plays on. The tune is not heard.
+    pub(super) fn snd_play_smf(&mut self) -> Answer {
+        const PLAY: u8 = 1;
+        const DURATION: u8 = 2;
+        let (command, tune, options) = (self.byte(self.cpu.registers.sp() + 4)?, self.arg32(6)?, self.arg32(10)?);
+        let events = self.smf_events(tune)?;
+        let whole = events.last().copied().unwrap_or(0);
+        match command {
+            PLAY => {
+                let (start, end, amplitude) = if options == 0 {
+                    (0, u32::MAX, 64)
+                } else {
+                    (self.read32(options)?, self.read32(options + 4)?, self.read16(options + 8)?)
+                };
+                let from = |ms: u32| events.iter().copied().find(|&at| at >= ms);
+                let plays = amplitude > 0 && from(start).is_some_and(|first| first < end);
+                if plays {
+                    let ms = from(end).unwrap_or(whole) - start;
+                    let until = self.events.ticks + ms / 10;
+                    self.pictures_taken(Some(until.saturating_sub(1)))?;
+                    self.events.ticks = until;
+                }
+            }
+            DURATION if options != 0 => self.write32(options + 4, whole)?,
+            other => return fault(format!("SndPlaySmf's command {other}: not measured")),
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// When each event of a tune's one track comes, in milliseconds: each
+    /// step cut to whole ticks as it is added [measured: case:playsmf, the
+    /// System's seven tunes].
+    fn smf_events(&self, tune: u32) -> Result<Vec<u32>, Stop> {
+        let head = 8 + self.read32(tune + 4)?;
+        if self.read32(tune)? != u32::from_be_bytes(*b"MThd") || self.read16(tune + 8)? != 0 {
+            return fault("SndPlaySmf of a tune but of one track: not measured");
+        }
+        let division = u64::from(self.read16(tune + 12)?);
+        if division == 0 || division & 0x8000 != 0 {
+            return fault("SndPlaySmf of a tune timed by frames: not measured");
+        }
+        let mut at = tune + head + 8;
+        let end = at + self.read32(tune + head + 4)?;
+        let (mut tempo, mut status, mut ms, mut events) = (500_000_u64, 0, 0_u32, Vec::new());
+        while at < end {
+            let step = u64::from(self.smf_number(&mut at)?);
+            ms += (step * tempo / division / 10_000) as u32 * 10;
+            events.push(ms);
+            let byte = self.byte(at)?;
+            match byte {
+                0xFF => {
+                    let kind = self.byte(at + 1)?;
+                    at += 2;
+                    let length = self.smf_number(&mut at)?;
+                    if kind == 0x51 {
+                        tempo = u64::from(self.read32(at - 1)? & 0x00FF_FFFF);
+                    }
+                    if kind == 0x2F {
+                        break;
+                    }
+                    at += length;
+                }
+                0xF0 | 0xF7 => {
+                    at += 1;
+                    let length = self.smf_number(&mut at)?;
+                    at += length;
+                }
+                _ => {
+                    if byte & 0x80 != 0 {
+                        status = byte;
+                        at += 1;
+                    }
+                    at += if matches!(status >> 4, 0xC | 0xD) { 1 } else { 2 };
+                }
+            }
+        }
+        Ok(events)
+    }
+
+    /// A number of a tune's, seven bits a byte, the last's top bit clear.
+    fn smf_number(&self, at: &mut u32) -> Result<u32, Stop> {
+        let mut number = 0;
+        loop {
+            let byte = self.byte(*at)?;
+            *at += 1;
+            number = number << 7 | u32::from(byte & 0x7F);
+            if byte & 0x80 == 0 {
+                return Ok(number);
+            }
+        }
+    }
+
     /// `Boolean SndCreateMidiList(UInt32 creator, Boolean multipleDBs,
     /// UInt16 *wCountP, MemHandle *entHP)`: the MIDI records of the `smfr`
     /// databases of the creator, or of any for nought, each its name, its

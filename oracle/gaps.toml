@@ -211,85 +211,11 @@ kind = "gap"
 reason = "The first table of handles' pointers made goes high in the storage heap in both, but PalmLoom models 512K of it where the reference's is the rest of the RAM, so it is nearer: the tables after it, 214 bytes apart in both, agree."
 
 [[gap]]
-case = "corpus/duel"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "corpus/pagenow"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
 case = "corpus/tank"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
 reason = "The game's animation a step apart at this picture: over its first 820 calls PalmLoom's clock keeps within 0.2 of a tick of the reference's (both traced), then a wait of EvtGetEvent ends a tick later here. It agreed while larger errors of PalmLoom's call costs, a field drawn and a preference set, cancelled."
-
-[[gap]]
-case = "dateprefs"
-where = { function = "drawn", args = "chosen" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "find"
-where = { function = "drawn", args = "typed" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "findmemo"
-where = { function = "drawn", args = "typed" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "findpage"
-where = { function = "drawn", args = "up" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "findpage"
-where = { function = "drawn", args = "down" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "graffiticommand"
-where = { function = "drawn", args = "tapped" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "memocatmerge"
-where = { function = "drawn", args = "typed" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "memocatmerge"
-where = { function = "drawn", args = "cleared" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "memocatrename"
-where = { function = "drawn", args = "typed" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
-
-[[gap]]
-case = "memoundo3"
-where = { function = "drawn", args = "typed" }
-kind = "gap"
-reason = "The insertion point's blink, PalmLoom's since its insertion point is modelled, in the other phase at this picture: drawn here, turned off on the reference (what makes the reference's turn of it come other ticks before this picture than PalmLoom's is not found)."
 
 [[gap]]
 case = "trapcost4"

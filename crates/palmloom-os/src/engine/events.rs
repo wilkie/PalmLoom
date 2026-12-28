@@ -816,20 +816,7 @@ impl Engine {
             return Ok(());
         }
         if !down && self.events.said_down {
-            // Up: where it went down and where it came up.
-            let (x, y, _) = self.events.pen;
-            let point = (x - left, y - top);
-            self.events.last = point;
-            self.events.said_down = false;
-            self.events.touch = None;
-            self.events.drag = None;
-            self.events.pen.2 = false;
-            self.write_pen_event(at, PEN_UP, point)?;
-            let (sx, sy) = self.events.start;
-            for (index, word) in [sx, sy, x, y].into_iter().enumerate() {
-                self.write16(at + 8 + index as u32 * 2, word as u16)?;
-            }
-            return Ok(());
+            return self.give_pen_up(at, (left, top));
         }
         if let Some(key) = self.events.keys.pop_front() {
             let point = self.pen_here()?;
@@ -871,20 +858,54 @@ impl Engine {
                 self.status_timed_out()?;
                 return self.evt_get_event();
             }
-            self.pictures_before_tap()?;
-            self.tap_now();
+            if !self.woken_before_keys()? {
+                self.pictures_before_tap()?;
+                self.tap_now();
+            }
             return self.evt_get_event();
         }
-        // Waiting for ever with nothing asked for to come, the device
-        // sleeps: any negative timeout is for ever [read out: +$168AE,
-        // `EvtGetSysEvent`], and the screen stays as it is, the insertion
-        // point no longer turned. The pictures still asked for are taken
-        // of it so (Memo Search's, waiting for -65536).
+        // Nothing asked for to come, the device sleeps: any negative
+        // timeout is for ever [read out: +$168AE, `EvtGetSysEvent`], the
+        // insertion point no longer turned, and the pictures still asked
+        // for taken so (Memo Search's, waiting for -65536).
         if timeout < 0 {
-            self.pictures_until(None)?;
+            self.pictures_taken(None)?;
         }
         let point = self.pen_here()?;
         self.write_pen_event(at, 0, point)
+    }
+
+    /// A `penUpEvent` given: where the pen went down and where it came up.
+    fn give_pen_up(&mut self, at: u32, (left, top): (i16, i16)) -> Answer {
+        let (x, y, _) = self.events.pen;
+        let point = (x - left, y - top);
+        self.events.last = point;
+        self.events.said_down = false;
+        self.events.touch = None;
+        self.events.drag = None;
+        self.events.pen.2 = false;
+        self.write_pen_event(at, PEN_UP, point)?;
+        let (sx, sy) = self.events.start;
+        for (index, word) in [sx, sy, x, y].into_iter().enumerate() {
+            self.write16(at + 8 + index as u32 * 2, word as u16)?;
+        }
+        Ok(())
+    }
+
+    /// Keys the host types while the program waits for ever, queued as
+    /// `EvtGetEvent` is next called, once what ends the wait has come:
+    /// whether it was waited for so [measured: case:memoundo3#typed, its
+    /// trace: asked for at 3078 ticks, typed at 3118, after the tap].
+    fn woken_before_keys(&mut self) -> Result<bool, super::Stop> {
+        let (Some((_, at)), Some(waking)) = (self.next_coming(), self.next_waking()) else {
+            return Ok(false);
+        };
+        if waking <= at {
+            return Ok(false);
+        }
+        self.pictures_until(Some(waking))?;
+        self.woken_at(waking);
+        Ok(true)
     }
 
     /// Dragged: a move every second tick, at the point the pen has
@@ -1136,7 +1157,13 @@ impl Engine {
     /// own dialogs wait in `EvtGetEvent`, which turns it [read out:
     /// +$331F4], the keyboard's field's blinking so.
     pub(super) fn pictures_until(&mut self, until: Option<u32>) -> Answer {
-        if let Some(until) = until {
+        // A dialog waiting for ever, its insertion point turns still, up
+        // to the last picture [measured: case:corpus/duel, its trace].
+        let last = self.events.later.iter().filter_map(|later| match later {
+            Later::Picture { at, .. } => Some(*at),
+            _ => None,
+        });
+        if let Some(until) = until.or(last.max()) {
             self.spent();
             while let Some(due) = self.insertion_due().map(|due| self.after_presses(due))
                 && due <= until
@@ -1162,7 +1189,7 @@ impl Engine {
             .map_or(tick, |&(_, up)| up)
     }
 
-    fn pictures_taken(&mut self, until: Option<u32>) -> Answer {
+    pub(super) fn pictures_taken(&mut self, until: Option<u32>) -> Answer {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
@@ -1178,19 +1205,43 @@ impl Engine {
     }
 
     /// The keys asked for, where they come before any tap: taken, for a
-    /// dialog that waits inside a call to type them into its field.
-    pub(super) fn keys_next(&mut self) -> Option<Vec<u8>> {
+    /// dialog that waits inside a call to type them into its field. The
+    /// host queues them at the next call of `EvtGetEvent` or
+    /// `InsPtCheckBlink`: as the insertion point next turns, where it is
+    /// enabled, or as what ends the wait sooner comes [measured:
+    /// case:find#typed, its trace: asked for at 1372 ticks, typed as it
+    /// turned at 1405; case:memocatrename#typed, no insertion point, as
+    /// the tap after came].
+    pub(super) fn keys_next(&mut self) -> Result<Option<Vec<u8>>, super::Stop> {
         self.read_pen_requests();
-        let (index, _) = self.next_coming()?;
+        let Some((index, at)) = self.next_coming() else {
+            return Ok(None);
+        };
         if !matches!(self.events.later.get(index), Some(Later::Keys { .. })) {
-            return None;
+            return Ok(None);
         }
-        match self.events.later.remove(index) {
+        let turn = self.insertion_due().map(|mut due| {
+            while due < at {
+                due += super::inspt::BLINK_TICKS;
+            }
+            due
+        });
+        if let Some(until) = turn.into_iter().chain(self.next_waking()).min() {
+            self.pictures_until(Some(until))?;
+            self.events.ticks = self.events.ticks.max(until);
+        }
+        // The pictures taken went from the list before it.
+        let index = self
+            .events
+            .later
+            .iter()
+            .position(|later| matches!(later, Later::Keys { at: typed, .. } if *typed == at));
+        match index.and_then(|index| self.events.later.remove(index)) {
             Some(Later::Keys { text, at }) => {
                 self.events.ticks = self.events.ticks.max(at);
-                Some(text)
+                Ok(Some(text))
             }
-            _ => None,
+            _ => Ok(None),
         }
     }
 

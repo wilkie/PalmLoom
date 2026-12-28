@@ -1,0 +1,3 @@
+about = "SndPlaySmf of each of the System's MIDI sounds: its duration asked for, and the ticks its playing takes"
+configurations = ["iii-30"]
+timeout = 900

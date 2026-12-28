@@ -565,9 +565,23 @@ impl Engine {
         let row = line as i32 - self.top_line(field) as i32;
         let [left, top, width, _] = shape.bounds;
         let (ox, oy) = self.draw_origin()?;
-        let x = (left + before.min(width) - 1).max(0) + i32::from(ox);
+        // Of text wider than the field, at its right edge [measured:
+        // case:rightfield#narrow, end].
+        let left = left + self.right_by(field, &shape)?;
+        let x = (left + (before - 1).min(width)).max(0) + i32::from(ox);
         self.insertion_height(shape.line as i16);
         self.insertion_locate((x as i16, (top + row * shape.line + i32::from(oy)) as i16))
+    }
+
+    /// How far right of its left edge a field's text begins: one line
+    /// aligned right ends at its right [measured: case:rightfield; read
+    /// out: Palm III ROM 3.0 +$34DFE].
+    fn right_by(&self, field: u32, shape: &Shape) -> Result<i32, Stop> {
+        let attr = self.field_attr(field)?;
+        if attr & SINGLE_LINE == 0 || attr & JUSTIFICATION != RIGHT_ALIGN {
+            return Ok(0);
+        }
+        Ok(shape.bounds[2] - font::line_width(usize::from(shape.font), &shape.text))
     }
 
     // --- drawing ------------------------------------------------------
@@ -1559,7 +1573,7 @@ impl Engine {
     }
 
     /// Whether `FldGrabFocus` gives a field the focus.
-    fn takes_focus(&self, field: u32) -> Result<bool, Stop> {
+    pub(super) fn takes_focus(&self, field: u32) -> Result<bool, Stop> {
         Ok(self.field_attr(field)? & (USABLE | EDITABLE) == USABLE | EDITABLE)
     }
 
@@ -1725,20 +1739,39 @@ impl Engine {
         Ok(base + line * count(shown) + char * count(chars))
     }
 
-    /// Whether a point is right of the text of the insertion point's
-    /// line, on that line: where the pen held is followed out of the
-    /// insertion point's box (memoundo3's tap after its text and
-    /// fieldselect's drag off its right, traced; its tap within the text,
-    /// not). Elsewhere, taken as within it.
+    /// Whether a point is out of the insertion point's box, where the pen
+    /// held is followed: from half the character before it to half the one
+    /// after, a line high; in an empty line, the field's width [read out:
+    /// Palm III ROM 3.0 +$35D24, +$38128; memoundo3's tap after its text,
+    /// fieldselect's drag off its right and graffiticommand's tap below its
+    /// line, traced; fieldselect's tap within the text, not out of it].
     fn past_insertion_line(&mut self, field: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field)).min(shape.text.len());
         let line = shape.line_of(at);
-        let [left, top, _, _] = shape.bounds;
+        let [left, top, width, _] = shape.bounds;
         let row = line as i32 - self.top_line(field) as i32;
         let y0 = top + row * shape.line;
-        let wide = font::line_width(usize::from(shape.font), shape.line_text(line));
-        Ok((y0..y0 + shape.line).contains(&y) && x >= left + wide)
+        let text = shape.line_text(line);
+        let start = shape.starts.get(line).copied().unwrap_or(0);
+        let before = (at - start).min(text.len());
+        let edge = |to: usize| font::line_width(usize::from(shape.font), &text[..to]);
+        let left = left + self.right_by(field, &shape)?;
+        let (from, to) = if text.is_empty() {
+            (left, left + width)
+        } else {
+            let here = left + edge(before);
+            let half = match before.checked_sub(1) {
+                Some(last) => (edge(before) - edge(last) + 1) / 2,
+                None => 0,
+            };
+            let next = match text.get(before) {
+                Some(_) => edge(before + 1) - edge(before),
+                None => Self::measured(shape.font, &[shape.text.get(at).copied().unwrap_or(0)])?.0,
+            };
+            (here - half, here + next / 2)
+        };
+        Ok(!((y0..y0 + shape.line).contains(&y) && (from..to).contains(&x)))
     }
 
     /// The offset of the text the pen at a point of the window is at: the

@@ -1,0 +1,174 @@
+{
+  "case": "rightfield",
+  "caseHash": "sha256:cc01e71be1d9d8081c510992442e5f881027d139bb944ab14d79980270a0fe76",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "right, empty",
+          "function": "x",
+          "result": "69"
+        },
+        {
+          "args": "right, empty",
+          "function": "y",
+          "result": "30"
+        },
+        {
+          "args": "right, empty",
+          "function": "drawn",
+          "result": "4ED91411 749 0 0 159 100"
+        },
+        {
+          "args": "right, start",
+          "function": "x",
+          "result": "47"
+        },
+        {
+          "args": "right, start",
+          "function": "y",
+          "result": "30"
+        },
+        {
+          "args": "right, start",
+          "function": "drawn",
+          "result": "A2443506 797 0 0 159 100"
+        },
+        {
+          "args": "right, middle",
+          "function": "x",
+          "result": "57"
+        },
+        {
+          "args": "right, middle",
+          "function": "y",
+          "result": "30"
+        },
+        {
+          "args": "right, middle",
+          "function": "drawn",
+          "result": "DB0D16AF 796 0 0 159 100"
+        },
+        {
+          "args": "right, end",
+          "function": "x",
+          "result": "69"
+        },
+        {
+          "args": "right, end",
+          "function": "y",
+          "result": "30"
+        },
+        {
+          "args": "right, end",
+          "function": "drawn",
+          "result": "32F2C2E3 798 0 0 159 100"
+        },
+        {
+          "args": "left, empty",
+          "function": "x",
+          "result": "9"
+        },
+        {
+          "args": "left, empty",
+          "function": "y",
+          "result": "90"
+        },
+        {
+          "args": "left, empty",
+          "function": "drawn",
+          "result": "2EA21A66 797 0 0 159 100"
+        },
+        {
+          "args": "left, start",
+          "function": "x",
+          "result": "9"
+        },
+        {
+          "args": "left, start",
+          "function": "y",
+          "result": "90"
+        },
+        {
+          "args": "left, start",
+          "function": "drawn",
+          "result": "53B14B90 846 0 0 159 100"
+        },
+        {
+          "args": "left, middle",
+          "function": "x",
+          "result": "19"
+        },
+        {
+          "args": "left, middle",
+          "function": "y",
+          "result": "90"
+        },
+        {
+          "args": "left, middle",
+          "function": "drawn",
+          "result": "88B79664 845 0 0 159 100"
+        },
+        {
+          "args": "left, end",
+          "function": "x",
+          "result": "31"
+        },
+        {
+          "args": "left, end",
+          "function": "y",
+          "result": "90"
+        },
+        {
+          "args": "left, end",
+          "function": "drawn",
+          "result": "95DC5D5F 846 0 0 159 100"
+        },
+        {
+          "args": "narrow",
+          "function": "length",
+          "result": "8"
+        },
+        {
+          "args": "narrow, end",
+          "function": "x",
+          "result": "40"
+        },
+        {
+          "args": "narrow, end",
+          "function": "y",
+          "result": "60"
+        },
+        {
+          "args": "narrow, end",
+          "function": "drawn",
+          "result": "EE6F4D11 923 0 0 159 100"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

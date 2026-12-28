@@ -629,6 +629,8 @@ In the order that builds an engine:
 | `trapcost26` | As trapcost, of MemHeapCompact of the dynamic heap with no handles of the probe's, twenty, forty and those freed, and of the storage heap with and without twenty records made; and of DmGetNextDatabaseByTypeCreator of none, a program of the ROM, a database of the reset's, any, and one made |
 | `trapcost27` | As trapcost, of WinDrawRectangleFrame of six frames, WinDrawGrayRectangleFrame, and WinDrawRectangle and WinEraseRectangle with corners of 3 and 6, each at three sizes |
 | `showfocus` | A form's fields hidden and shown again as its focus is on one of them, or on none: whether the insertion point is enabled and where, the form's focus, and the display |
+| `playsmf` | SndPlaySmf of each of the System's MIDI sounds: the duration it gives and the ticks it holds the program, whole; the first again at other loudnesses and in part |
+| `rightfield` | Where the insertion point is in a field of one line aligned right, one aligned left, and one narrower than its text |
 | `trapcost15` | As trapcost, of a game's loop of nil events: EvtGetEvent with no wait, SysHandleEvent, MenuHandleEvent and FrmDispatchEvent, each 2,000 times |
 | `trapcost16` | As trapcost, of WinDrawBitmap of 8 by 8, 16 by 8 and 8 by 16 to the display at columns within and across the display's words, at rows 0 and 68 |
 | `trapcost17` | As trapcost, of TimSetSeconds of the time it is, and of a day later and back |
@@ -1247,6 +1249,20 @@ takes the focus from it where the form's is on it, the form's staying;
 nothing to a field hidden or that cannot be edited: the insertion point
 stays where it was. The Date Book's repeat dialog showed the difference,
 its cursor blinking on the reference before a key was typed.
+
+Keys the host types are queued as `EvtGetEvent` or `InsPtCheckBlink` is next
+called, so while a program waits for ever they come as the insertion point
+next turns, or where it is off, as a tap ends the wait. PalmLoom typed them
+at once, and turned no insertion point in a dialog with nothing more asked
+of it; most of the pictures recorded as gaps of the blink's phase were these
+two. A field in a dialog tapped takes the pen as any form's does, and one
+held outside the insertion point's box begins the blink again as it lifts.
+
+`playsmf`: `SndPlaySmf` holds the program until the tune ends, ten
+milliseconds a tick, each step of the tune cut to whole ticks as it is
+added; at a loudness of nought it takes none. A part begins at the first
+event from its start, none played where that is past its end, and ends at
+the first event from its end.
 
 ### Text
 

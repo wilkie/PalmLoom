@@ -1197,14 +1197,7 @@ impl Engine {
                     i32::from(self.read16(event + 4)? as i16),
                     i32::from(self.read16(event + 6)? as i16),
                 );
-                for index in 0..self.object_count(form)? {
-                    if self.object(form, index)? == (FIELD, field) {
-                        self.set_focus(form, index)?;
-                    }
-                }
-                self.field_pressed(field, point)?;
-                let up = self.lifted()?;
-                self.field_dragged(field, point, up)?;
+                self.field_entered(form, field, point)?;
                 Ok(true)
             }
             MENU_EVENT => match self.focused_field(form)? {
@@ -3260,23 +3253,7 @@ impl Engine {
                 continue;
             }
             self.pictures_later()?;
-            // Keys the host types, into the field with the focus, when
-            // they come before what is written [measured:
-            // case:findcommand2#typed; case:memocatedit#named, a
-            // category's name].
-            if let Some(text) = self.keys_next() {
-                let Some(field) = self.focused_field(form)? else {
-                    return fault("keys typed into a dialog with no field: not measured");
-                };
-                // Queued, then taken one by one: a key handled sees the
-                // rest still waiting [measured: case:memocatmerge#typed,
-                // its trace: `EvtKeyQueueEmpty`].
-                for byte in text {
-                    self.enqueue_key([u16::from(byte), 0, 0]);
-                }
-                while let Some([key, _, _]) = self.dequeue_key() {
-                    self.field_key(field, key)?;
-                }
+            if self.dialog_typed(form)? {
                 continue;
             }
             if let Some(key) = self.button_next() {
@@ -3356,6 +3333,13 @@ impl Engine {
                 self.take_status()?;
             }
             let point = (i32::from(x) - left, i32::from(y) - top);
+            // In a field, as in any form's: its focus taken, and the
+            // insertion point's blink begun again as the pen lifts
+            // [measured: case:findcommand2#tapped, its trace].
+            if let Some(field) = self.field_tapped_at(form, point)? {
+                self.field_entered(form, field, point)?;
+                continue;
+            }
             self.track_pen();
             // The Calculator's button as well [measured: case:hotsyncabout,
             // HotSync's About ended so].
@@ -3383,6 +3367,54 @@ impl Engine {
         };
         self.set_last_point((point.0 as i16, point.1 as i16));
         Ok(Waited::Button(chosen))
+    }
+
+    /// Keys the host types, into the field with the focus, when they come
+    /// before what is written: whether any did [measured:
+    /// case:findcommand2#typed; case:memocatedit#named, a category's
+    /// name].
+    fn dialog_typed(&mut self, form: u32) -> Result<bool, Stop> {
+        let Some(text) = self.keys_next()? else {
+            return Ok(false);
+        };
+        let Some(field) = self.focused_field(form)? else {
+            return fault("keys typed into a dialog with no field: not measured");
+        };
+        // Queued, then taken one by one: a key handled sees the rest still
+        // waiting [measured: case:memocatmerge#typed, its trace:
+        // `EvtKeyQueueEmpty`].
+        for byte in text {
+            self.enqueue_key([u16::from(byte), 0, 0]);
+        }
+        while let Some([key, _, _]) = self.dequeue_key() {
+            self.field_key(field, key)?;
+        }
+        Ok(true)
+    }
+
+    /// The form's field that takes a tap at a point of its window.
+    fn field_tapped_at(&self, form: u32, point: (i32, i32)) -> Result<Option<u32>, Stop> {
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            if kind == FIELD && self.takes_focus(at)? && self.field_usable_at(at, point)? {
+                return Ok(Some(at));
+            }
+        }
+        Ok(None)
+    }
+
+    /// A form's field tapped: the form's focus on it, the pen followed
+    /// until it lifts, and the insertion point put there or the text
+    /// dragged over selected.
+    fn field_entered(&mut self, form: u32, field: u32, point: (i32, i32)) -> Answer {
+        for index in 0..self.object_count(form)? {
+            if self.object(form, index)? == (FIELD, field) {
+                self.set_focus(form, index)?;
+            }
+        }
+        self.field_pressed(field, point)?;
+        let up = self.lifted()?;
+        self.field_dragged(field, point, up)
     }
 
     /// A hard button in a dialog: the page keys dropped [measured:

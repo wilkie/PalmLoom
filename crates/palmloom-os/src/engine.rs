@@ -1024,12 +1024,7 @@ impl Engine {
             // shows; none shown, nothing erased [measured:
             // case:todoshow#about, To Do's About from its menu].
             0xA234 | 0xA1C1 => Ok(()),
-            // `SndPlaySmf`: nor the Date Book's alarm sound, played as it
-            // is chosen [measured: case:dateprefs#chosen]; no error.
-            0xA2AD => {
-                self.cpu.registers.d[0] = 0;
-                Ok(())
-            }
+            0xA2AD => self.snd_play_smf(),
             0xA2D1 => self.pref_get_preference(),
             0xA2F9 => self.loc_get_number_separators(),
             0xA19D => self.frm_update_form(),
