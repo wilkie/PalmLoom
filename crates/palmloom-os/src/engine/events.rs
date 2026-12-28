@@ -83,6 +83,16 @@ impl GraffitiInput {
     }
 }
 
+/// What is left of a pen's stroke for the system.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum PenLeft {
+    Nothing,
+    /// Lifted before its going down was asked for.
+    Lifted,
+    /// Its lifting said, what it wrote still there.
+    Stroke,
+}
+
 /// What the engine keeps of events.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Events {
@@ -124,6 +134,7 @@ pub(super) struct Events {
     said_down: bool,
     /// Whether the window under the pen has been made active for it.
     entered_for_pen: bool,
+    pen_left: PenLeft,
     start: (i16, i16),
     pub(super) read: usize,
     /// What a probe has asked of the host for later, for while it waits
@@ -262,6 +273,7 @@ impl Default for Events {
             touch: None,
             presses: Vec::new(),
             said_down: false,
+            pen_left: PenLeft::Nothing,
             entered_for_pen: false,
             start: (0, 0),
             read: 0,
@@ -587,7 +599,7 @@ impl Engine {
             return;
         }
         let y = digitized(i32::from(y)) as i16;
-        self.events.ticks = self.events.ticks.max(at) + ms / 10;
+        self.events.ticks = self.events.ticks.max(at + ms / 10);
         self.events.presses.push((self.events.ticks - ms / 10, self.events.ticks));
         self.events.touch = Some((x, y, u32::MAX));
         self.events.pen = (x, y, true);
@@ -821,6 +833,9 @@ impl Engine {
     pub(super) fn evt_get_event(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let timeout = self.arg32(4)? as i32;
+        if self.events.pen_left == PenLeft::Stroke {
+            self.events.pen_left = PenLeft::Nothing;
+        }
         // The insertion point turned first, where it is due [read out:
         // +$331F4].
         self.insertion_blink()?;
@@ -859,6 +874,10 @@ impl Engine {
             // case:menus#Options].
             self.events.start = (x, y);
             self.events.last = point;
+            if self.events.pen_left == PenLeft::Lifted {
+                self.events.pen_left = PenLeft::Nothing;
+                self.events.touch = Some((x, y, self.events.ticks));
+            }
             self.write16(at, PEN_DOWN)?;
             self.write(at + 2, &[1])?;
             self.write16(at + 4, point.0 as u16)?;
@@ -936,6 +955,7 @@ impl Engine {
         self.events.touch = None;
         self.events.drag = None;
         self.events.pen.2 = false;
+        self.events.pen_left = PenLeft::Stroke;
         self.write_pen_event(at, PEN_UP, point)?;
         let (sx, sy) = self.events.start;
         for (index, word) in [sx, sy, x, y].into_iter().enumerate() {
@@ -1441,6 +1461,14 @@ impl Engine {
         }
     }
 
+    /// The pen put down, and lifted at a tick before now: both said as
+    /// soon as they are asked for [measured: case:sysavail].
+    fn already_lifted(&mut self, lifted: u32) {
+        if lifted <= self.events.ticks {
+            self.events.pen_left = PenLeft::Lifted;
+        }
+    }
+
     /// A hard button pressed: its key, a command key, queued as it goes
     /// down, and again as it is let go with the auto-repeat modifier too;
     /// as it goes down, with auto-repeat's too where the button pressed
@@ -1490,9 +1518,12 @@ impl Engine {
         }
         self.events.later = kept;
         match pen {
-            Some(Later::Stroke { points, at, ms }) => self.stroke_now(points, at, ms),
+            Some(Later::Stroke { points, at, ms }) => {
+                self.stroke_now(points, at, ms);
+                self.already_lifted(at + ms / 10);
+            }
             Some(Later::Tap { x, y, at, ticks }) => {
-                self.events.ticks = self.events.ticks.max(at);
+                self.already_lifted(at + ticks);
                 self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
                 self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
@@ -1625,11 +1656,43 @@ impl Engine {
         Ok(())
     }
 
-    /// `Boolean EvtSysEventAvail(Boolean ignorePenUps)`: a key waiting; the
-    /// queue's events are not the system's [measured: case:events#queue].
+    /// `Boolean EvtSysEventAvail(Boolean ignorePenUps)`: a key waiting, or
+    /// the pen down and not yet said so; its lifting too, from when its
+    /// going down is said, unless pen ups are ignored; and what it wrote,
+    /// from its lifting said to the next event asked for [read out: +$16A3C;
+    /// measured: case:sysavail]. The queue's events are not the system's
+    /// [measured: case:events#queue].
     pub(super) fn evt_sys_event_avail(&mut self) -> Answer {
-        self.cpu.registers.d[0] = u32::from(!self.events.keys.is_empty());
+        let ignoring = self.byte(self.cpu.registers.sp())? != 0;
+        let any = self.system_event_waits() || self.events.said_down && !ignoring;
+        self.cpu.registers.d[0] = u32::from(any);
         Ok(())
+    }
+
+    /// Whether the system has an event waiting, a pen's lifting apart.
+    pub(super) fn system_event_waits(&mut self) -> bool {
+        self.spent();
+        self.read_pen_requests();
+        !self.events.keys.is_empty()
+            || self.pen_due()
+            || self.pen_down_now() && !self.events.said_down
+            || self.events.pen_left == PenLeft::Stroke
+    }
+
+    /// Whether the time of a tap, a stroke or a button asked for has come.
+    fn pen_due(&self) -> bool {
+        self.next_waking().is_some_and(|at| at <= self.events.ticks)
+    }
+
+    /// Whether the time of a tap or a drag on the display has.
+    pub(super) fn tap_due(&self) -> bool {
+        self.events.later.iter().any(|later| match later {
+            Later::Tap { at, y, .. } => *at <= self.events.ticks && *y < 160,
+            Later::Stroke { at, points, .. } => {
+                *at <= self.events.ticks && points.first().is_some_and(|&(_, y)| y < 160)
+            }
+            _ => false,
+        })
     }
 
     /// `Err EvtEnqueueKey(WChar ascii, UInt16 keycode, UInt16 modifiers)`.

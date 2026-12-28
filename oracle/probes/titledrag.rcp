@@ -1,0 +1,13 @@
+// The forms the titledrag probe drags over.
+
+FORM ID 1300 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Title"
+END
+
+FORM ID 1301 AT (2 40 156 100)
+USABLE MODAL
+BEGIN
+    TITLE "Modal"
+END

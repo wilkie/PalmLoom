@@ -1,0 +1,3 @@
+about = "Find stopped as it looks, by a tap and by its Stop, and Find More after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

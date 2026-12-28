@@ -1,0 +1,234 @@
+{
+  "case": "titledrag",
+  "caseHash": "sha256:c705df38dfbe4a5279aa9de9a63290e63c9ba5412060f2c4b8b366b11a6b1ca2",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 12 6 after 500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 12,6 40,60 after 1200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 12,6 40,60 12,6 after 2700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 40,60 12,6 after 4200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "plain 1 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "plain 1 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "plain 1 select",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "plain 2 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "plain 2 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "plain 3 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "plain 3 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "plain 3 select",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "plain 4 down",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "tap 80 40 after 500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 80 42 after 1200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 80 51 after 1900",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 80 53 after 2600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 150 42 after 3300",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 80,45 80,90 after 4000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 80,45 80,90 80,45 after 5500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "modal 1 down",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "modal 2 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 2 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 2 select",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "modal 3 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 3 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 3 select",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "modal 4 down",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "modal 5 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 5 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 5 select",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "modal 6 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 6 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 7 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 7 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "modal 7 select",
+          "function": "handled",
+          "result": "0"
+        },
+        {
+          "args": "tap 80 53 after 500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "large 1 down",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "large 1 enter",
+          "function": "handled",
+          "result": "1"
+        },
+        {
+          "args": "large 1 select",
+          "function": "handled",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

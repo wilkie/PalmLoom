@@ -85,6 +85,10 @@ const RESULTS_CLOCKS: u64 = 350_000;
 /// And `FindDrawHeader`: 61,000 to 104,000 (the same find's four), the
 /// first tenth of a tick or so before it draws.
 const HEADER_CLOCKS: u64 = 80_000;
+/// A program that draws one takes about a tick more than ours charges to
+/// look through its records and answer: from none to 1.7 (To Do's
+/// two finds of nothing, case:findstopped's the last, traced; the middle taken).
+const LOOKED_CLOCKS: u64 = 150_000;
 
 impl Engine {
     /// Find's OK: the program running saves its data, a subcall
@@ -129,9 +133,12 @@ impl Engine {
             // case:findsearching].
             self.draw_status(form, SEARCHING)?;
             let full = self.search_programs(&programs, params, from)?;
-            let found = self.read16(params + NUM_MATCHES)? != 0 || full.is_some();
+            // Any on this page [read out: +$459C0; measured:
+            // case:findstopped#more].
+            let found = self.read16(params + NUM_MATCHES)? != 0;
+            self.tap_that_stopped(table, params, lines)?;
             self.results_buttons(form, false, full.is_some())?;
-            let words = if found || from != (0, false) { MATCHES_FOR } else { NO_MATCHES_FOR };
+            let words = if found { MATCHES_FOR } else { NO_MATCHES_FOR };
             self.draw_matches_for(form, words, typed)?;
             // A line of no match, a heading or one empty, tapped: nothing
             // [measured: case:findheading#heading, #empty].
@@ -247,11 +254,33 @@ impl Engine {
                 self.write16(params + RECORD_NUM, 0)?;
             }
             self.launch_now(db, FIND, params)?;
-            if self.byte(params + MORE)? != 0 {
+            // The pen down or a key stops it there, this program's search
+            // to go on with [read out: +$45CEE, +$45DDC; measured:
+            // case:findstopped#stopped, #more].
+            if self.byte(params + MORE)? != 0 || self.system_event_waits() {
+                self.write(params + MORE, &[1])?;
                 return Ok(Some(index));
             }
         }
         Ok(None)
+    }
+
+    /// The tap that stopped the search, taken with Stop still there, before
+    /// its buttons change: on Stop or nothing, no more comes of it
+    /// [measured: case:findstopped#stopped, #stop]. On a match, not
+    /// measured.
+    fn tap_that_stopped(&mut self, table: u32, params: u32, lines: [i32; 4]) -> Answer {
+        if !self.tap_due() {
+            return Ok(());
+        }
+        let (x, y) = self.tap_later()?;
+        let (left, top) = self.active_origin()?;
+        let point = (i32::from(x - left), i32::from(y - top));
+        if Self::contains(lines, point) && self.match_at(table, params, point.1)?.is_some() {
+            return fault("a match tapped as Find looks: not measured");
+        }
+        self.track_pen();
+        Ok(())
     }
 
     /// The results' buttons: Stop while searching; after, Cancel in its
@@ -529,7 +558,7 @@ impl Engine {
         self.rectangle_in_draw([right, y + 5, x + wide - right, 1], 0, Mode::Draw)?;
         self.set_row_usable(table, line, true, false)?;
         self.write16(params + LINE_NUMBER, line + 1)?;
-        self.cpu.cycles += 3 * HEADER_CLOCKS / 4;
+        self.cpu.cycles += 3 * HEADER_CLOCKS / 4 + LOOKED_CLOCKS;
         self.answer_number(0)
     }
 

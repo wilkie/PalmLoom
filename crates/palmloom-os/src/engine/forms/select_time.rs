@@ -348,6 +348,12 @@ impl Engine {
         self.draw_time_lists(form, times)
     }
 
+    /// Where in a form's window the pen was lifted, if it was dragged.
+    fn dragged_to(&self, form: u32) -> Result<Option<(i32, i32)>, Stop> {
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        Ok(self.drag_samples().last().map(|&(x, y)| (x - left, y - top)))
+    }
+
     /// A tap in the dialog: whether it is done, and if so whether OK.
     fn select_time_tap(
         &mut self,
@@ -357,6 +363,7 @@ impl Engine {
     ) -> Result<Option<bool>, Stop> {
         let inside = |[l, t, w, h]: [i32; 4]| (l..l + w).contains(&x) && (t..t + h).contains(&y);
         let line = Self::measured(BOLD, b"")?.1;
+        let dragged = self.dragged_to(form)?;
         for list in [HOURS, MINUTES] {
             let at = self.time_control(form, list)?;
             let bounds @ [_, top, _, _] = self.rect_at(at + 2)?;
@@ -391,6 +398,13 @@ impl Engine {
                     return Ok(None);
                 }
             }
+            // The row it is lifted on chosen, and lifted off the list,
+            // nothing [measured: case:timedrag].
+            let row = match dragged {
+                Some(up) if !Self::contains(bounds, up) => return Ok(None),
+                Some((_, up)) => (up - top) / line,
+                None => row,
+            };
             // A list's row or a button begins the typing again [read out:
             // +$49FD4, +$4A120; measured: case:timetapped#zero].
             times.typed.clear();
@@ -437,6 +451,12 @@ impl Engine {
             let id = self.read16(at)?;
             if self.control_attr(at)? & USABLE == 0 || !inside(self.rect_at(at + 2)?) {
                 continue;
+            }
+            // Lifted off it, nothing, as in any dialog [measured:
+            // case:dialogdrag].
+            let button = self.rect_at(at + 2)?;
+            if dragged.is_some_and(|up| !Self::contains(button, up)) {
+                return Ok(None);
             }
             times.typed.clear();
             return match id {

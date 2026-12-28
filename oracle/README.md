@@ -1430,6 +1430,21 @@ there is more and the page is full (`findpast`). Each row of the screen and of
 the silkscreen was tapped to fit where the digitizer finds the pen (`penrows`,
 `pensilk`).
 
+A form's title follows the pen in a loop of its own: `frmTitleSelectEvent` comes
+only if the pen was on the title still as it was lifted. A modal form's title
+takes the pen across its whole width, from its second row, for as many rows as
+a line of the font set then (`titledrag`). The insertion point stands still
+while the pen is held on a dialog's title, and turns while it is held on a
+blank place under it (`titlehold`).
+
+`EvtSysEventAvail` says so of a key, and of the pen down, till an event has said
+it is; then of its lifting to come, unless pen ups are ignored; and, that said
+too, of what it wrote, till the next event is asked for (`sysavail`). Find asks
+it after each program it searches: a tap anywhere stops it there, on Stop or
+not, with Find More to go on from that program, its heading "(cont.)"
+(`findstopped`). Set Time's lists choose the row the pen is lifted on, and
+nothing where that is off the list it went down on (`timedrag`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

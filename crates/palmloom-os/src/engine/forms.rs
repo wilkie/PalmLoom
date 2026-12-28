@@ -1276,10 +1276,15 @@ impl Engine {
                 Some(field) => self.field_key_event(field, event),
                 None => Ok(false),
             },
+            // The pen followed, and chosen only where it was on the title
+            // still as it was lifted [read out: +$3FB30; measured:
+            // case:titledrag].
             FRM_TITLE_ENTER => {
-                self.track_pen();
-                let id = self.read16(event + 8)?;
-                self.enqueue_form_event(FRM_TITLE_SELECT, id)?;
+                let up = self.lifted()?;
+                if self.on_title(form, up)? {
+                    let id = self.read16(form + FORM_ID)?;
+                    self.enqueue_form_event(FRM_TITLE_SELECT, id)?;
+                }
                 Ok(true)
             }
             _ => Ok(false),
@@ -1367,11 +1372,7 @@ impl Engine {
                         }
                         return Ok(true);
                     }
-                    let text = self.string(self.read32(at + 8)?)?;
-                    let (wide, _) = Self::measured(TITLE_FONT, &text)?;
-                    // Fifteen tall [read out: +$3FAE6; measured:
-                    // case:titlefoot].
-                    if Self::contains([0, 0, wide + 5, 15], point) {
+                    if self.on_title(form, point)? {
                         let id = self.read16(form + FORM_ID)?;
                         self.enqueue_form_event(FRM_TITLE_ENTER, id)?;
                         return Ok(true);
@@ -1379,6 +1380,30 @@ impl Engine {
                 }
                 _ => {}
             }
+        }
+        Ok(false)
+    }
+
+    /// Whether a point is on a form's title, as `FrmPointInTitle` says: a
+    /// modal form's, a line of the font set across its window from its
+    /// second row; another's, its text and five columns, fifteen rows
+    /// [read out: +$3FA3C; measured: case:titlefoot, case:titledrag]. An
+    /// empty title is nowhere.
+    fn on_title(&self, form: u32, point: (i32, i32)) -> Result<bool, Stop> {
+        for index in 0..self.object_count(form)? {
+            let (TITLE, at) = self.object(form, index)? else {
+                continue;
+            };
+            let text = self.string(self.read32(at + 8)?)?;
+            if text.is_empty() {
+                return Ok(false);
+            }
+            if self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
+                let wide = self.window_rectangles(form)?.0[2];
+                return Ok(Self::contains([0, 1, wide, self.line_height()?], point));
+            }
+            let (wide, _) = Self::measured(TITLE_FONT, &text)?;
+            return Ok(Self::contains([0, 0, wide + 5, 15], point));
         }
         Ok(false)
     }
@@ -3746,7 +3771,10 @@ impl Engine {
                 return Ok(true);
             }
         }
-        Ok(self.read16(form + HELP)? != 0 && on_help(self.window_rectangles(form)?.0[2], point))
+        // Its title, which follows the pen in a loop of its own [measured:
+        // case:titlehold].
+        Ok(self.on_title(form, point)?
+            || self.read16(form + HELP)? != 0 && on_help(self.window_rectangles(form)?.0[2], point))
     }
 
     /// The button of a dialog under a point in its window, by its id; a
