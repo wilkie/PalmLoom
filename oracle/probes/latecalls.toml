@@ -1,0 +1,3 @@
+about = "Calls new in 3.0 on text and arrays: numbers with a country's separators, a binary search, and an error's text"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

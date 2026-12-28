@@ -1517,6 +1517,15 @@ impl Engine {
         Ok(false)
     }
 
+    /// `Boolean FrmPointInTitle(const FormType *formP, Coord x, Coord y)`
+    /// [measured: case:latemenu].
+    pub(super) fn frm_point_in_title(&mut self) -> Answer {
+        let form = self.arg32(0)?;
+        let at = (i32::from(self.arg16(4)? as i16), i32::from(self.arg16(6)? as i16));
+        self.cpu.registers.d[0] = u32::from(self.on_title(form, at)?);
+        Ok(())
+    }
+
     /// Whether a point is on a form's title, as `FrmPointInTitle` says: a
     /// modal form's, a line of the font set across its window from its
     /// second row; another's, its text and five columns, fifteen rows
@@ -4761,6 +4770,88 @@ impl Engine {
         let shown = (height / line).max(1) as u16;
         let items = self.read16(list + 16)?;
         self.write16(list + 20, item.min(items.saturating_sub(shown)))
+    }
+
+    /// `Int16 LstGetVisibleItems(const ListType *listP)`: the rows its
+    /// height holds, or its items where fewer [read out: Palm III ROM 3.0
+    /// +$40CDC; measured: case:lstscroll].
+    pub(super) fn lst_get_visible_items(&mut self) -> Answer {
+        let (_, shown) = self.list_rows(self.arg32(0)?)?;
+        self.cpu.registers.d[0] = u32::from(shown);
+        Ok(())
+    }
+
+    /// A list's line's height, and how many of its items show.
+    fn list_rows(&self, list: u32) -> Result<(i32, u16), Stop> {
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let height = self.rect_at(list + 2)?[3];
+        Ok((line, self.read16(list + 16)?.min((height / line) as u16)))
+    }
+
+    /// `Boolean LstScrollList(ListType *listP, WinDirectionType direction,
+    /// Int16 itemCount)`: so many items up, or else down, as far as there
+    /// are any; whether it moved. Its bits are moved, usable or not, and
+    /// the items come into view drawn: as many as it moved, though they be
+    /// more than its rows, those drawn outside it [read out: Palm III ROM
+    /// 3.0 +$41392; measured: case:lstscroll].
+    pub(super) fn lst_scroll_list(&mut self) -> Answer {
+        let (list, count) = (self.arg32(0)?, self.arg16(6)?);
+        let up = self.byte(self.cpu.registers.sp() + 4)? == 0;
+        let (line, shown) = self.list_rows(list)?;
+        let (items, first) = (self.read16(list + 16)?, self.read16(list + 20)?);
+        let left = if up { first } else { items.saturating_sub(shown).saturating_sub(first) };
+        let moved = count.min(left);
+        self.cpu.registers.d[0] = u32::from(moved != 0);
+        if moved == 0 {
+            return Ok(());
+        }
+        let current = self.read16(list + 18)?;
+        let bounds = self.rect_at(list + 2)?;
+        self.invert_list_row(list, current)?;
+        self.list_arrow(list, up, false)?;
+        let distance = i32::from(moved) * line;
+        let vacated = self.scroll_bits(bounds, u8::from(up), distance)?;
+        self.rectangle_in_draw(vacated, 0, Mode::Erase)?;
+        let first = if up { first - moved } else { first + moved };
+        self.write16(list + 20, first)?;
+        let from = if up { first } else { (first + shown).saturating_sub(moved) };
+        let function = self.read32(list + LIST_DRAW_FUNCTION)?;
+        let table = self.read32(list + 12)?;
+        let font = self.byte(list + 22)?;
+        let [x, top, width, _] = bounds;
+        for item in from..from + moved {
+            let y = top + (i32::from(item) - i32::from(first)) * line;
+            if function != 0 {
+                self.draw_item_by_function(function, item, [x + 2, y, width - 2, line], table)?;
+            } else {
+                let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
+                self.draw_text(font, &text, (x + 2, y), Ink::Paint)?;
+            }
+        }
+        self.list_arrow(list, true, true)?;
+        self.list_arrow(list, false, true)?;
+        self.invert_list_row(list, current)?;
+        self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+
+    /// A list's arrow inverted, where there are items past those shown that
+    /// way, its box erased first or not.
+    fn list_arrow(&mut self, list: u32, up: bool, erased: bool) -> Answer {
+        let [left, top, width, height] = self.rect_at(list + 2)?;
+        let (_, shown) = self.list_rows(list)?;
+        let first = self.read16(list + 20)?;
+        let past = if up { first != 0 } else { first + shown != self.read16(list + 16)? };
+        if !past {
+            return Ok(());
+        }
+        let right = left + width - 10;
+        let y = if up { top + 1 } else { top + height - 10 };
+        if erased {
+            self.rectangle_in_draw([right + 1, y, 9, 9], 0, Mode::Erase)?;
+        }
+        let arrow = if up { LIST_UP_ARROW } else { LIST_DOWN_ARROW };
+        self.draw_text(SYMBOL_FONT, &[arrow], (right, y), Ink::Invert)
     }
 
     /// A tap on a shown list's arrow, in the nine pixels square of its

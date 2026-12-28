@@ -1,0 +1,469 @@
+{
+  "case": "latecalls",
+  "caseHash": "sha256:f67aed335a56e8d43d78a41e8392b2cd2d220e663bf7e1b041dea1c1dc86808a",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "1,234,567.89 .,",
+          "function": "answers its own",
+          "result": "1"
+        },
+        {
+          "args": "1,234,567.89 .,",
+          "function": "StrLocalizeNumber",
+          "result": "1,234,567,89"
+        },
+        {
+          "args": "1,234,567.89 .,",
+          "function": "and back",
+          "result": "1.234.567.89"
+        },
+        {
+          "args": "1,234,567.89  ,",
+          "function": "answers its own",
+          "result": "1"
+        },
+        {
+          "args": "1,234,567.89  ,",
+          "function": "StrLocalizeNumber",
+          "result": "1 234 567,89"
+        },
+        {
+          "args": "1,234,567.89  ,",
+          "function": "and back",
+          "result": "1.234.567.89"
+        },
+        {
+          "args": "1,234,567.89 '.",
+          "function": "answers its own",
+          "result": "1"
+        },
+        {
+          "args": "1,234,567.89 '.",
+          "function": "StrLocalizeNumber",
+          "result": "1'234'567.89"
+        },
+        {
+          "args": "1,234,567.89 '.",
+          "function": "and back",
+          "result": "1,234,567.89"
+        },
+        {
+          "args": "-12 .,",
+          "function": "answers its own",
+          "result": "1"
+        },
+        {
+          "args": "-12 .,",
+          "function": "StrLocalizeNumber",
+          "result": "-12"
+        },
+        {
+          "args": "-12 .,",
+          "function": "and back",
+          "result": "-12"
+        },
+        {
+          "args": " .,",
+          "function": "answers its own",
+          "result": "1"
+        },
+        {
+          "args": " .,",
+          "function": "StrLocalizeNumber",
+          "result": ""
+        },
+        {
+          "args": " .,",
+          "function": "and back",
+          "result": ""
+        },
+        {
+          "args": "0 7 any",
+          "function": "compared",
+          "result": "3 1 0 "
+        },
+        {
+          "args": "0 7 any",
+          "function": "SysBinarySearch",
+          "result": "0 0"
+        },
+        {
+          "args": "0 7 first",
+          "function": "compared",
+          "result": "3 1 0 "
+        },
+        {
+          "args": "0 7 first",
+          "function": "SysBinarySearch",
+          "result": "0 0"
+        },
+        {
+          "args": "1 7 any",
+          "function": "compared",
+          "result": "3 1 0 "
+        },
+        {
+          "args": "1 7 any",
+          "function": "SysBinarySearch",
+          "result": "1 1"
+        },
+        {
+          "args": "1 7 first",
+          "function": "compared",
+          "result": "3 1 0 0 "
+        },
+        {
+          "args": "1 7 first",
+          "function": "SysBinarySearch",
+          "result": "1 0"
+        },
+        {
+          "args": "2 7 any",
+          "function": "compared",
+          "result": "3 1 0 "
+        },
+        {
+          "args": "2 7 any",
+          "function": "SysBinarySearch",
+          "result": "0 1"
+        },
+        {
+          "args": "2 7 first",
+          "function": "compared",
+          "result": "3 1 0 0 "
+        },
+        {
+          "args": "2 7 first",
+          "function": "SysBinarySearch",
+          "result": "0 1"
+        },
+        {
+          "args": "3 7 any",
+          "function": "compared",
+          "result": "3 "
+        },
+        {
+          "args": "3 7 any",
+          "function": "SysBinarySearch",
+          "result": "1 3"
+        },
+        {
+          "args": "3 7 first",
+          "function": "compared",
+          "result": "3 2 1 0 "
+        },
+        {
+          "args": "3 7 first",
+          "function": "SysBinarySearch",
+          "result": "1 1"
+        },
+        {
+          "args": "4 7 any",
+          "function": "compared",
+          "result": "3 5 4 "
+        },
+        {
+          "args": "4 7 any",
+          "function": "SysBinarySearch",
+          "result": "0 4"
+        },
+        {
+          "args": "4 7 first",
+          "function": "compared",
+          "result": "3 5 4 3 "
+        },
+        {
+          "args": "4 7 first",
+          "function": "SysBinarySearch",
+          "result": "0 4"
+        },
+        {
+          "args": "5 7 any",
+          "function": "compared",
+          "result": "3 5 4 "
+        },
+        {
+          "args": "5 7 any",
+          "function": "SysBinarySearch",
+          "result": "1 5"
+        },
+        {
+          "args": "5 7 first",
+          "function": "compared",
+          "result": "3 5 4 4 3 "
+        },
+        {
+          "args": "5 7 first",
+          "function": "SysBinarySearch",
+          "result": "1 4"
+        },
+        {
+          "args": "6 7 any",
+          "function": "compared",
+          "result": "3 5 4 "
+        },
+        {
+          "args": "6 7 any",
+          "function": "SysBinarySearch",
+          "result": "0 5"
+        },
+        {
+          "args": "6 7 first",
+          "function": "compared",
+          "result": "3 5 4 4 "
+        },
+        {
+          "args": "6 7 first",
+          "function": "SysBinarySearch",
+          "result": "0 5"
+        },
+        {
+          "args": "7 7 any",
+          "function": "compared",
+          "result": "3 5 "
+        },
+        {
+          "args": "7 7 any",
+          "function": "SysBinarySearch",
+          "result": "1 5"
+        },
+        {
+          "args": "7 7 first",
+          "function": "compared",
+          "result": "3 5 4 "
+        },
+        {
+          "args": "7 7 first",
+          "function": "SysBinarySearch",
+          "result": "1 5"
+        },
+        {
+          "args": "8 7 any",
+          "function": "compared",
+          "result": "3 5 6 6 "
+        },
+        {
+          "args": "8 7 any",
+          "function": "SysBinarySearch",
+          "result": "0 6"
+        },
+        {
+          "args": "8 7 first",
+          "function": "compared",
+          "result": "3 5 6 6 5 "
+        },
+        {
+          "args": "8 7 first",
+          "function": "SysBinarySearch",
+          "result": "0 6"
+        },
+        {
+          "args": "9 7 any",
+          "function": "compared",
+          "result": "3 5 6 "
+        },
+        {
+          "args": "9 7 any",
+          "function": "SysBinarySearch",
+          "result": "1 6"
+        },
+        {
+          "args": "9 7 first",
+          "function": "compared",
+          "result": "3 5 6 5 "
+        },
+        {
+          "args": "9 7 first",
+          "function": "SysBinarySearch",
+          "result": "1 6"
+        },
+        {
+          "args": "10 7 any",
+          "function": "compared",
+          "result": "3 5 6 7 "
+        },
+        {
+          "args": "10 7 any",
+          "function": "SysBinarySearch",
+          "result": "0 8"
+        },
+        {
+          "args": "10 7 first",
+          "function": "compared",
+          "result": "3 5 6 7 7 "
+        },
+        {
+          "args": "10 7 first",
+          "function": "SysBinarySearch",
+          "result": "0 8"
+        },
+        {
+          "args": "1 1 any",
+          "function": "compared",
+          "result": "0 "
+        },
+        {
+          "args": "1 1 any",
+          "function": "SysBinarySearch",
+          "result": "1 0"
+        },
+        {
+          "args": "0 1 any",
+          "function": "compared",
+          "result": "0 0 "
+        },
+        {
+          "args": "0 1 any",
+          "function": "SysBinarySearch",
+          "result": "0 0"
+        },
+        {
+          "args": "2 1 any",
+          "function": "compared",
+          "result": "0 1 "
+        },
+        {
+          "args": "2 1 any",
+          "function": "SysBinarySearch",
+          "result": "0 1"
+        },
+        {
+          "args": "5 6 first",
+          "function": "compared",
+          "result": "3 5 4 4 3 "
+        },
+        {
+          "args": "5 6 first",
+          "function": "SysBinarySearch",
+          "result": "1 4"
+        },
+        {
+          "args": "1 0 first",
+          "function": "compared",
+          "result": ""
+        },
+        {
+          "args": "1 0 first",
+          "function": "SysBinarySearch",
+          "result": "0 -5"
+        },
+        {
+          "args": "258 90",
+          "function": "SysErrString",
+          "result": "1 32 9D3FED83"
+        },
+        {
+          "args": "259 90",
+          "function": "SysErrString",
+          "result": "1 33 0F7DA9BA"
+        },
+        {
+          "args": "515 90",
+          "function": "SysErrString",
+          "result": "1 11 DFC5DC2F"
+        },
+        {
+          "args": "511 90",
+          "function": "SysErrString",
+          "result": "1 20 D551C1BE"
+        },
+        {
+          "args": "770 90",
+          "function": "SysErrString",
+          "result": "1 18 277B14F6"
+        },
+        {
+          "args": "4353 90",
+          "function": "SysErrString",
+          "result": "1 23 072E6AE3"
+        },
+        {
+          "args": "5378 90",
+          "function": "SysErrString",
+          "result": "1 40 02BFC970"
+        },
+        {
+          "args": "32513 90",
+          "function": "SysErrString",
+          "result": "1 11 BB8E5576"
+        },
+        {
+          "args": "0 90",
+          "function": "SysErrString",
+          "result": "1 11 5EE14767"
+        },
+        {
+          "args": "258 10",
+          "function": "SysErrString",
+          "result": "1 9 F430AEF5"
+        },
+        {
+          "args": "258 1",
+          "function": "SysErrString",
+          "result": "1 0 00000000"
+        },
+        {
+          "args": "258 0",
+          "function": "SysErrString",
+          "result": "1 99 C7509336"
+        },
+        {
+          "args": "32513 7",
+          "function": "SysErrString",
+          "result": "1 0 00000000"
+        },
+        {
+          "args": "32513 8",
+          "function": "SysErrString",
+          "result": "1 11 BB8E5576"
+        },
+        {
+          "args": "10001 2 90",
+          "function": "SysStringByIndex",
+          "result": "1 21 06A88CDB"
+        },
+        {
+          "args": "10001 250 90",
+          "function": "SysStringByIndex",
+          "result": "1 9 F430AEF5"
+        },
+        {
+          "args": "9 0 90",
+          "function": "SysStringByIndex",
+          "result": "1 0 00000000"
+        },
+        {
+          "args": "10001 2 5",
+          "function": "SysStringByIndex",
+          "result": "1 4 0B783F14"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

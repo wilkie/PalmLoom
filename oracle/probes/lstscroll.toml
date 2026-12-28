@@ -1,0 +1,3 @@
+about = "A list scrolled by the program itself, with LstScrollList, by its lines, a page and more than a page"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

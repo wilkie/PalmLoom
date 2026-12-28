@@ -1,0 +1,3 @@
+about = "Calls new in 3.0 on forms: a menu made active by its resource's id, a point in a title, and a window's bounds set"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

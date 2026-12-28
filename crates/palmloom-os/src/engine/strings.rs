@@ -236,12 +236,22 @@ impl Engine {
     /// a count, then its strings, each ended -- the prefix and the string
     /// `index` put together, as much as `maxLen` holds with its end
     /// [measured: case:expensewho#note, Expense's note titled with its
-    /// type]. An index past its strings is not measured.
+    /// type]. An index past its strings, the prefix alone; no such list,
+    /// nothing [read out: Palm III ROM 3.0 +$1A37A; measured:
+    /// case:latecalls].
     pub(super) fn sys_string_by_index(&mut self) -> Answer {
         let (id, index) = (self.arg16(0)?, self.arg16(2)?);
         let (to, room) = (self.arg32(4)?, self.arg16(8)?);
+        if to != 0 && room != 0 {
+            let text = self.string_by_index(id, index, room)?;
+            self.set_string(to, &text)?;
+        }
+        self.answer_pointer(to)
+    }
+
+    fn string_by_index(&self, id: u16, index: u16, room: u16) -> Result<Vec<u8>, Stop> {
         let Some(list) = self.any_resource(*b"tSTL", id) else {
-            return super::fault(format!("tSTL {id}: none"));
+            return Ok(Vec::new());
         };
         let mut parts = list.splitn(2, |&byte| byte == 0);
         let prefix = parts.next().unwrap_or_default().to_vec();
@@ -250,17 +260,66 @@ impl Engine {
             return super::fault(format!("tSTL {id}: no count"));
         };
         let count = u16::from_be_bytes([high, low]);
-        if index >= count {
-            return super::fault(format!("SysStringByIndex({id}, {index}) of {count}: not measured"));
-        }
-        let Some(string) = rest[2..].split(|&byte| byte == 0).nth(usize::from(index)) else {
-            return super::fault(format!("tSTL {id}: fewer strings than its count"));
-        };
         let mut text = prefix;
-        text.extend_from_slice(string);
+        if index < count {
+            let Some(string) = rest[2..].split(|&byte| byte == 0).nth(usize::from(index)) else {
+                return super::fault(format!("tSTL {id}: fewer strings than its count"));
+            };
+            text.extend_from_slice(string);
+        }
         text.truncate(usize::from(room).saturating_sub(1));
-        self.set_string(to, &text)?;
+        Ok(text)
+    }
+
+    /// `Char *SysErrString(Err err, Char *strP, UInt16 maxLen)`: the
+    /// error's text, of the string list 10000 and its class, by its low
+    /// byte, and its number after in eight hexadecimal digits, " (%x)",
+    /// where there is room for seven characters more, though it takes
+    /// eleven; the number alone where it has no text [read out: Palm III ROM 3.0 +$1A454; measured:
+    /// case:latecalls].
+    pub(super) fn sys_err_string(&mut self) -> Answer {
+        let (error, to, room) = (self.arg16(0)?, self.arg32(2)?, self.arg16(6)?);
+        if to != 0 && room != 0 {
+            let mut text = self.string_by_index(10000 + (error >> 8), error & 0xFF, room)?;
+            if text.len() + 7 < usize::from(room) {
+                text.extend_from_slice(format!(" ({error:08X})").as_bytes());
+            }
+            self.set_string(to, &text)?;
+        }
         self.answer_pointer(to)
+    }
+
+    /// `Char *StrLocalizeNumber(Char *s, Char thousandSeparator, Char
+    /// decimalSeparator)`: each comma made the one and each point the
+    /// other, a comma's just made a point too [read out: Palm III ROM 3.0
+    /// +$D2F0; measured: case:latecalls].
+    pub(super) fn str_localize_number(&mut self) -> Answer {
+        self.separators_changed(|byte, thousand, decimal| {
+            let byte = if byte == b',' { thousand } else { byte };
+            if byte == b'.' { decimal } else { byte }
+        })
+    }
+
+    /// `Char *StrDelocalizeNumber(Char *s, Char thousandSeparator, Char
+    /// decimalSeparator)`: the other way, the same in turn [read out: Palm
+    /// III ROM 3.0 +$D334; measured: case:latecalls].
+    pub(super) fn str_delocalize_number(&mut self) -> Answer {
+        self.separators_changed(|byte, thousand, decimal| {
+            let byte = if byte == thousand { b',' } else { byte };
+            if byte == decimal { b'.' } else { byte }
+        })
+    }
+
+    fn separators_changed(&mut self, change: impl Fn(u8, u8, u8) -> u8) -> Answer {
+        let at = self.arg32(0)?;
+        let sp = self.cpu.registers.sp();
+        let (thousand, decimal) = (self.byte(sp + 4)?, self.byte(sp + 6)?);
+        let mut text = self.string(at)?;
+        for byte in &mut text {
+            *byte = change(*byte, thousand, decimal);
+        }
+        self.set_string(at, &text)?;
+        self.answer_pointer(at)
     }
 
     /// `Char *StrToLower(Char *dst, const Char *src)`: `A` to `Z` only; a

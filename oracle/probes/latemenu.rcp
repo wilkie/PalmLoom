@@ -1,0 +1,40 @@
+// The forms and menus the latemenu probe works in.
+
+MENU ID 2100
+BEGIN
+    PULLDOWN "Form"
+    BEGIN
+        MENUITEM "Form item" ID 2101
+    END
+END
+
+MENU ID 2110
+BEGIN
+    PULLDOWN "Own"
+    BEGIN
+        MENUITEM "Own item" ID 2111
+    END
+END
+
+FORM ID 2100 AT (0 0 160 160)
+USABLE
+MENUID 2100
+BEGIN
+    TITLE "Menus"
+    LABEL "Under the menu" AUTOID AT (10 30)
+END
+
+FORM ID 2120 AT (2 90 156 68)
+MODAL
+USABLE
+BEGIN
+    TITLE "A dialog"
+    LABEL "In it" AUTOID AT (10 30)
+END
+
+FORM ID 2130 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Moved"
+    LABEL "Within" AUTOID AT (5 20)
+END

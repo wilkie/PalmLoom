@@ -926,6 +926,59 @@ impl Engine {
         self.sort_on_comparator("SysQSort")
     }
 
+    /// `Boolean SysBinarySearch(void const *baseP, const Int16
+    /// numOfElements, const Int16 width, SearchFuncPtr searchF, void const
+    /// *searchData, const Int32 other, Int32 *position, const Boolean
+    /// findFirst)`: whether the comparator, `(searchData, element, other)`,
+    /// answered nought last, and where. Searched between the first and past
+    /// the last; where the two meet, that one compared too, though it be
+    /// past the last, and the position the one after it unless it is
+    /// greater than what is searched for: so one found there is told of a
+    /// place late. `findFirst`, back past those equal before it. Of no
+    /// elements, or none wide, not found, the position not written [read out: Palm III ROM
+    /// 3.0 +$19BC8; measured: case:latecalls, every comparison in order].
+    pub(super) fn sys_binary_search(&mut self) -> Answer {
+        let (base, count, width) = (self.arg32(0)?, self.arg16(4)?, i64::from(self.arg16(6)?));
+        let position = self.arg32(20)?;
+        let find_first = self.byte(self.cpu.registers.sp() + 24)? != 0;
+        if count == 0 || width == 0 {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
+        let (compare, sought, other) = (self.arg32(8)?, self.arg32(12)?, self.arg32(16)?);
+        let ask = |engine: &mut Self, index: i64| -> Result<i16, super::Stop> {
+            let mut arguments = sought.to_be_bytes().to_vec();
+            let element = i64::from(base) + index * width;
+            arguments.extend_from_slice(&(element as u32).to_be_bytes());
+            arguments.extend_from_slice(&other.to_be_bytes());
+            engine.call_now(compare, &arguments)?;
+            Ok(engine.cpu.registers.d[0] as u16 as i16)
+        };
+        let (mut low, mut high) = (0, i64::from(count));
+        let mut at = 0;
+        let mut result = 1;
+        while low < high {
+            at = i64::midpoint(low, high);
+            result = ask(self, at)?;
+            match result {
+                1.. => low = at + 1,
+                0 => break,
+                _ => high = at - 1,
+            }
+        }
+        if low >= high {
+            at = low;
+            result = ask(self, at)?;
+            at += i64::from(result >= 0);
+        }
+        while find_first && at > 0 && ask(self, at - 1)? == 0 {
+            at -= 1;
+        }
+        self.write32(position, at as u32)?;
+        self.cpu.registers.d[0] = u32::from(result == 0);
+        Ok(())
+    }
+
     fn sort_on_comparator(&mut self, name: &str) -> Answer {
         let (base, count) = (self.arg32(0)?, self.arg16(4)? as i16);
         let width = self.arg16(6)? as i16;

@@ -1017,6 +1017,25 @@ impl Engine {
         self.write_rectangle(at, [x, y, window.width, window.height])
     }
 
+    /// `void WinSetWindowBounds(WinHandle winHandle, const RectangleType
+    /// *rP)`: a window's bounds on the display others, nothing drawn and its
+    /// clip as it was; of one showing, the device's error [read out: Palm
+    /// III ROM 3.0 +$4AC4E; measured: case:latemenu#moved]. One off the
+    /// screen, not measured.
+    pub(super) fn win_set_window_bounds(&mut self) -> Answer {
+        let handle = self.arg32(0)?;
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(4)?)?;
+        if self.window(handle)?.offscreen || self.read16(handle + 8)? & 0x0400 != 0 {
+            return fault("WinSetWindowBounds of a window off the screen or showing: not measured");
+        }
+        for window in &mut self.windows {
+            if window.handle == handle {
+                (window.origin, window.width, window.height) = ((left, top), width, height);
+            }
+        }
+        self.write_rectangle(handle + 10, [left, top, width, height])
+    }
+
     /// `WinGetDisplayExtent(Coord *x, Coord *y)`: the display's.
     pub(super) fn win_get_display_extent(&mut self) -> Answer {
         let (x, y) = (self.arg32(0)?, self.arg32(4)?);
@@ -1358,6 +1377,18 @@ impl Engine {
         let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
         let direction = self.byte(self.cpu.registers.sp() + 4)?;
         let distance = self.coord(6)?;
+        let vacated = self.scroll_bits([left, top, width, height], direction, distance)?;
+        self.write_rectangle(self.arg32(8)?, vacated)
+    }
+
+    /// The draw window's bits in a rectangle moved within it, up, down,
+    /// left or right; the part left, answered.
+    pub(super) fn scroll_bits(
+        &mut self,
+        [left, top, width, height]: [i32; 4],
+        direction: u8,
+        distance: i32,
+    ) -> Result<[i32; 4], Stop> {
         let (dx, dy, vacated) = match direction {
             0 => (
                 0,
@@ -1380,7 +1411,7 @@ impl Engine {
             let at = (left + dx.max(0), top + dy.max(0));
             self.copy(window, window, from, at, 0)?;
         }
-        self.write_rectangle(self.arg32(8)?, vacated)
+        Ok(vacated)
     }
 
     /// The draw window's bits in a rectangle moved to a point within it,

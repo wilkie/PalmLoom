@@ -83,9 +83,10 @@ pub(super) struct Menus {
     /// Whether the insertion point was enabled as the menu opened, to be
     /// again as it closes.
     insertion: bool,
-    /// Whether `MenuSetActiveMenu` made no menu the active one: the form's
-    /// not loaded then when next asked for.
-    none_set: bool,
+    /// The menu to be loaded when next asked for in place of the active
+    /// form's, by its resource's id, none nought: `MenuSetActiveMenu`'s of
+    /// nil, and `MenuSetActiveMenuRscID`'s.
+    set: Option<u16>,
 }
 
 /// How long the status shows, waited for with nothing else coming:
@@ -130,10 +131,12 @@ impl Engine {
             return Ok(Some(self.menus.bar));
         }
         let form = self.forms.active;
-        if form == 0 || self.menus.none_set {
-            return Ok(None);
-        }
-        let id = self.read16(form + FORM_MENU)?;
+        let id = match self.menus.set {
+            Some(0) => return Ok(None),
+            Some(id) => id,
+            None if form == 0 => return Ok(None),
+            None => self.read16(form + FORM_MENU)?,
+        };
         let bar = self.load_menu(id)?;
         if let Some(bar) = bar {
             self.menus.bar = bar;
@@ -245,15 +248,29 @@ impl Engine {
             return fault("MenuSetActiveMenu while the active menu shows: not measured");
         }
         self.menus.bar = menu;
-        self.menus.none_set = menu == 0;
+        self.menus.set = (menu == 0).then_some(0);
         self.cpu.registers.a[0] = was;
+        Ok(())
+    }
+
+    /// `void MenuSetActiveMenuRscID(UInt16 resourceId)`: no menu active,
+    /// and that one loaded when next asked for [read out: Palm III ROM 3.0
+    /// +$435E4; measured: case:latemenu]. While the active one shows, not
+    /// measured.
+    pub(super) fn menu_set_active_menu_rsc_id(&mut self) -> Answer {
+        let was = self.menus.bar;
+        if was != 0 && self.bar_attr(was)? & VISIBLE != 0 {
+            return fault("MenuSetActiveMenuRscID while the active menu shows: not measured");
+        }
+        self.menus.bar = 0;
+        self.menus.set = Some(self.arg16(0)?);
         Ok(())
     }
 
     /// A form made active, its menu loaded when next asked for, whatever
     /// `MenuSetActiveMenu` set before.
     pub(super) fn form_menu_due(&mut self) {
-        self.menus.none_set = false;
+        self.menus.set = None;
     }
 
     /// `MenuBarType *MenuGetActiveMenu(void)`: nil until a form's menu is

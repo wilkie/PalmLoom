@@ -1,0 +1,286 @@
+{
+  "case": "latemenu",
+  "caseHash": "sha256:82574c8040282661d13a91158b3febee45647bd18be51d9456ef9e3bb34f7823",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before any",
+          "function": "active menu",
+          "result": "0",
+          "section": "before any"
+        },
+        {
+          "args": "before any",
+          "function": "drawn",
+          "result": "80E861F1 1170 0 0 159 38",
+          "section": "before any"
+        },
+        {
+          "args": "tap 20 18 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "before any"
+        },
+        {
+          "args": "before any",
+          "function": "menu event",
+          "result": "2111",
+          "section": "before any"
+        },
+        {
+          "args": "the form's",
+          "function": "active menu",
+          "result": "0",
+          "section": "the form's"
+        },
+        {
+          "args": "the form's",
+          "function": "drawn",
+          "result": "7B38F6BD 1196 0 0 159 38",
+          "section": "the form's"
+        },
+        {
+          "args": "tap 20 18 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "the form's"
+        },
+        {
+          "args": "the form's",
+          "function": "menu event",
+          "result": "2101",
+          "section": "the form's"
+        },
+        {
+          "args": "the other",
+          "function": "active menu",
+          "result": "0",
+          "section": "the other"
+        },
+        {
+          "args": "the other",
+          "function": "drawn",
+          "result": "80E861F1 1170 0 0 159 38",
+          "section": "the other"
+        },
+        {
+          "args": "tap 20 18 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "the other"
+        },
+        {
+          "args": "the other",
+          "function": "menu event",
+          "result": "2111",
+          "section": "the other"
+        },
+        {
+          "args": "of none",
+          "function": "active menu",
+          "result": "0",
+          "section": "of none"
+        },
+        {
+          "args": "of none",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38",
+          "section": "of none"
+        },
+        {
+          "args": "tap 20 18 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "of none"
+        },
+        {
+          "args": "form -1",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "form 0",
+          "function": "FrmPointInTitle",
+          "result": "01110000",
+          "section": "points"
+        },
+        {
+          "args": "form 1",
+          "function": "FrmPointInTitle",
+          "result": "01110000",
+          "section": "points"
+        },
+        {
+          "args": "form 11",
+          "function": "FrmPointInTitle",
+          "result": "01110000",
+          "section": "points"
+        },
+        {
+          "args": "form 12",
+          "function": "FrmPointInTitle",
+          "result": "01110000",
+          "section": "points"
+        },
+        {
+          "args": "form 13",
+          "function": "FrmPointInTitle",
+          "result": "01110000",
+          "section": "points"
+        },
+        {
+          "args": "form 14",
+          "function": "FrmPointInTitle",
+          "result": "01110000",
+          "section": "points"
+        },
+        {
+          "args": "form 15",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog -1",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog 0",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog 1",
+          "function": "FrmPointInTitle",
+          "result": "01111110",
+          "section": "points"
+        },
+        {
+          "args": "dialog 11",
+          "function": "FrmPointInTitle",
+          "result": "01111110",
+          "section": "points"
+        },
+        {
+          "args": "dialog 12",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog 13",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog 14",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog 15",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn -1",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn 0",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn 1",
+          "function": "FrmPointInTitle",
+          "result": "01111110",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn 11",
+          "function": "FrmPointInTitle",
+          "result": "01111110",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn 12",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn 13",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn 14",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "dialog drawn 15",
+          "function": "FrmPointInTitle",
+          "result": "00000000",
+          "section": "points"
+        },
+        {
+          "args": "moved",
+          "function": "bounds",
+          "result": "20 30 100 60",
+          "section": "moved"
+        },
+        {
+          "args": "moved",
+          "function": "clip",
+          "result": "0 0 160 160",
+          "section": "moved"
+        },
+        {
+          "args": "moved",
+          "function": "drawn",
+          "result": "38C07EDF 1699 0 0 159 90",
+          "section": "moved"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
