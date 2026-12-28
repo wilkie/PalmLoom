@@ -490,11 +490,11 @@ const NUMBER_PUNCTUATION: [(&[Way], Option<u8>); 10] = [
 pub(super) const PERIOD: u16 = b'.' as u16;
 
 /// The clocks the system takes to make out a stroke, from the pen lifted to
-/// its key queued: 2.5 ms, 0.22 a point the pen was read at, which grow
-/// fewer the longer the stroke, and 3.5 a turn (traced, 70 strokes of
-/// case:graffitidownup, case:graffitiupdown, case:memoshift2 and
-/// case:linefeedblink among them: a dot 2.6 ms, an i 8.2, down and back up
-/// 13.8 to 18.4, an N 19.3 to 21.7).
+/// its key queued and taken: 0.48 ms a point the pen was read at, of which
+/// a longer stroke has more, up to 50, and 1.6 by the root of its turns (a
+/// fit to 80 shapes traced, case:memoshift2 and case:fieldtapshift among
+/// them, within 2 ms of most and 5.2 of all: an i 9.5 ms, a 7 23.7, a
+/// circle 24.8).
 pub(super) fn recognition_clocks(points: &[(i16, i16)], ms: u32) -> Result<u64, Stop> {
     let turns = shape(points, ms)?.len().saturating_sub(1);
     let long: f64 = points
@@ -505,7 +505,7 @@ pub(super) fn recognition_clocks(points: &[(i16, i16)], ms: u32) -> Result<u64, 
         })
         .sum();
     let read = 50.0 * (1.0 - (-long / 52.0).exp());
-    let taken = 2.5 + 0.22 * read + 3.5 * f64::from(u32::try_from(turns).unwrap_or(0));
+    let taken = 0.48 * read + 1.6 * f64::from(u32::try_from(turns).unwrap_or(0)).sqrt();
     Ok((taken * 16_580.0) as u64)
 }
 

@@ -351,7 +351,7 @@ impl Engine {
             graffiti_auto: false,
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
-        (engine.events.ticks, engine.cpu.cycles) = time::launch_ticks(prc.len());
+        (engine.events.ticks, engine.cpu.cycles) = time::launch_ticks(prc.len(), engine.resources.len());
         engine.events.clock = time::BOOT_SECONDS;
         engine.low_memory()?;
         engine.resources_hold(engine.resources.len());
@@ -442,12 +442,21 @@ impl Engine {
     }
 
     pub fn run(&mut self, budget: u64) -> Stop {
-        const SLICE: u64 = 20_000;
+        const SLICE: u64 = 500;
+        // With a line of the probe's begun, stopped soon after its end.
+        const WRITING: u64 = 20;
         let until = self.cpu.instructions + budget;
         while self.cpu.instructions < until {
             let pc = self.cpu.registers.pc;
-            let exit = self.cpu.run(&mut self.machine, SLICE);
+            let writing = self.machine.sent.len() > self.events.read;
+            let exit = self.cpu.run(&mut self.machine, if writing { WRITING } else { SLICE });
             self.spent();
+            // What the probe has asked the host for, read as it is written,
+            // as the host reads it: its times are from then
+            // (oracle/host/record.lua).
+            if self.machine.sent.len() > self.events.read {
+                self.read_pen_requests();
+            }
             match exit {
                 Exit::Budget => {}
                 Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => {
@@ -595,12 +604,6 @@ impl Engine {
     /// here and the program resumed past the selector, its arguments still
     /// on its stack, as the ROM's dispatcher and routine would leave it.
     fn trap(&mut self) -> Answer {
-        // What the probe has asked the host for, read as it is written, as
-        // the host reads it: its times are from then
-        // (oracle/host/record.lua).
-        if self.machine.sent.len() > self.events.read {
-            self.read_pen_requests();
-        }
         let frame = self.cpu.registers.sp();
         let status = self.read16(frame)?;
         let at = self.read32(frame + 2)?;

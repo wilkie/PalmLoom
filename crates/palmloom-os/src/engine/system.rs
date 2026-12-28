@@ -113,17 +113,26 @@ impl Engine {
         let on_silkscreen = y >= SILKSCREEN;
         let writes = y >= WRITING_TOP && (WRITING_LEFT..WRITING_RIGHT).contains(&x);
         let handled = match self.read16(event)? {
-            // A stroke in the writing area, the pen down when it is drawn:
-            // the key it makes queued [measured: case:graffiti, the
-            // reference's GrfProcessStroke from here].
+            // In the writing area, the pen followed here till it is lifted,
+            // the insertion point not turning meanwhile (memoshift,
+            // traced), and what it drew read then.
             PEN_DOWN if writes => {
-                // A stroke begun on a keyboard button is Graffiti's, as
-                // any [measured: case:memoshift, its N begun at 40,208];
-                // only a tap is the button's.
-                match self.take_stroke() {
-                    Some((points, ms)) => self.graffiti_stroke(&points, ms)?,
-                    // A tap, read when the pen is lifted.
-                    None => self.events.graffiti.tapping = true,
+                if self.events.stroke.is_some() {
+                    self.lift_stroke();
+                } else {
+                    self.events.graffiti.tapping = true;
+                    self.events.ticks += self.held_ticks();
+                }
+                true
+            }
+            // A stroke in the writing area: the key it makes queued
+            // [measured: case:graffiti, the reference's GrfProcessStroke
+            // from here]. One begun on a keyboard button is Graffiti's, as
+            // any [measured: case:memoshift, its N begun at 40,208]; only a
+            // tap is the button's.
+            PEN_UP if writes && self.events.stroke.is_some() => {
+                if let Some((points, ms)) = self.events.stroke.take() {
+                    self.graffiti_stroke(&points, ms)?;
                 }
                 true
             }

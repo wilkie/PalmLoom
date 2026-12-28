@@ -27,6 +27,14 @@ const MOVE_TICKS: u32 = 2;
 /// and at its last before it lifts it (`oracle/host/record.lua`).
 const DWELL: u32 = 10;
 const DWELL_END: u32 = 30;
+
+/// The ticks from a stroke in the writing area seen begun to its being made
+/// out: two fewer than the host draws it in (239 of 276 strokes traced, the
+/// rest while the program was busy).
+fn stroke_ticks(ms: u32) -> u32 {
+    (ms / 10).saturating_sub(2)
+}
+
 const KEY_DOWN: u16 = 4;
 const WIN_ENTER: u16 = 5;
 const WIN_EXIT: u16 = 6;
@@ -552,13 +560,20 @@ impl Engine {
     }
 
     /// The tick the pen is seen going down, put down so many milliseconds
-    /// after the request is written: ten ticks after (datealarmoff's OK,
-    /// asked for at 18.694 seconds, taken at 18.789; fieldselect's tap,
-    /// asked for at 21.222, at 21.323: traced).
+    /// after the request is written. The host's pen is put down at the next
+    /// of its display's frames, sixty a second from the reference's power
+    /// on, and seen at the first tick 8.2 after that: the ticks here run
+    /// 226.93 behind the reference's from then (forty-five cases' traces:
+    /// 459 of 499 taps seen so to the tick, and most of the rest while the
+    /// program was busy).
     fn pen_seen(&self, after: u32) -> u32 {
-        const LAG: u32 = 10;
-        let into = (self.cpu.cycles - self.cycles_counted) / CYCLES_PER_TICK;
-        self.events.ticks + into as u32 + after / 10 + LAG
+        const BEHIND: u64 = 226_930;
+        const SEEN: u64 = 8_200;
+        // In thousandths of a tick; three frames are five ticks.
+        let into = (self.cpu.cycles - self.cycles_counted) * 1000 / CYCLES_PER_TICK;
+        let put = u64::from(self.events.ticks) * 1000 + into + u64::from(after) * 100 + BEHIND;
+        let frame = (put * 3).div_ceil(5_000) * 5_000 / 3;
+        ((frame + SEEN).saturating_sub(BEHIND)).div_ceil(1000) as u32
     }
 
     /// A step of a program case's timeline, as the host plays it
@@ -601,7 +616,7 @@ impl Engine {
                 ticks: ms / 10,
                 next: down + MOVE_TICKS,
             };
-            self.events.ticks = down;
+            self.woken_at(down);
             self.events.presses.push((down, until));
             self.events.touch = Some((x, digitized(i32::from(y)) as i16, until));
             self.events.pen = (x, digitized(i32::from(y)) as i16, true);
@@ -611,8 +626,9 @@ impl Engine {
             return;
         }
         let y = digitized(i32::from(y)) as i16;
-        self.events.ticks = self.events.ticks.max(at + ms / 10);
-        self.events.presses.push((self.events.ticks - ms / 10, self.events.ticks));
+        let drawn = stroke_ticks(ms);
+        self.woken_at(self.events.ticks.max(at + drawn));
+        self.events.presses.push((self.events.ticks - drawn, self.events.ticks));
         self.events.touch = Some((x, y, u32::MAX));
         self.events.pen = (x, y, true);
         self.events.said_down = false;
@@ -698,14 +714,14 @@ impl Engine {
         let written = |y: i16| y >= super::system::WRITING_TOP;
         match self.events.later.remove(index) {
             Some(Later::Stroke { points, at, ms }) => {
-                self.events.ticks = self.events.ticks.max(at) + ms / 10;
+                self.woken_at(self.events.ticks.max(at) + stroke_ticks(ms));
                 self.blink_overdue()?;
                 if read && points.first().is_some_and(|&(_, y)| written(digitized(i32::from(y)) as i16)) {
                     self.graffiti_stroke(&points, ms)?;
                 }
             }
             Some(Later::Tap { x, y, at, ticks }) => {
-                self.events.ticks = self.events.ticks.max(at) + ticks;
+                self.woken_at(self.events.ticks.max(at) + ticks);
                 self.blink_overdue()?;
                 if read && written(y) {
                     self.graffiti_tap(x, y)?;
@@ -851,6 +867,14 @@ impl Engine {
         // The insertion point turned first, where it is due [read out:
         // +$331F4].
         self.insertion_blink()?;
+        self.event_got(at, timeout)
+    }
+
+    /// `EvtGetEvent`'s event, once the insertion point is turned: not
+    /// turned again as the pen ends the wait, till the next call
+    /// (fieldtapshift, traced: a stroke and a turn due at one tick, the
+    /// turn taken after the stroke).
+    fn event_got(&mut self, at: u32, timeout: i32) -> Answer {
         if let Some(change) = self.events.changes.pop_front() {
             return self.give_change(at, change);
         }
@@ -909,11 +933,12 @@ impl Engine {
             }
             return Ok(());
         }
+        let asked = timeout;
         let Some(timeout) = self.blink_wait(timeout)? else {
             return self.evt_get_event();
         };
         if timeout > 0 && self.wait_timed(timeout as u32)? {
-            return self.evt_get_event();
+            return self.event_got(at, asked);
         }
         // Waiting for ever with the pen down, until it is lifted: before
         // the next tap, which cannot come while it is down.
@@ -945,7 +970,7 @@ impl Engine {
                 self.pictures_before_tap()?;
                 self.tap_now();
             }
-            return self.evt_get_event();
+            return self.event_got(at, asked);
         }
         // Nothing asked for to come, the device sleeps: any negative
         // timeout is for ever [read out: +$168AE, `EvtGetSysEvent`], the
@@ -1231,8 +1256,12 @@ impl Engine {
     /// their times: a screen waiting for ever until it is tapped is as it
     /// will be until then.
     pub(super) fn pictures_before_tap(&mut self) -> Answer {
-        let tap = self.next_coming().map(|(_, at)| at);
-        self.pictures_until(tap)
+        let Some((_, tap)) = self.next_coming() else {
+            return self.pictures_until(None);
+        };
+        // A turn due at the tap's own tick, after it.
+        self.pictures_until(Some(tap.saturating_sub(1)))?;
+        self.pictures_taken(Some(tap))
     }
 
     /// The pictures asked for by a time, or all of them.
@@ -1448,7 +1477,7 @@ impl Engine {
         };
         match self.events.later.remove(index) {
             Some(Later::Tap { x, y, at, ticks }) => {
-                self.events.ticks = self.events.ticks.max(at);
+                self.woken_at(self.events.ticks.max(at));
                 self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
                 self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
@@ -1532,7 +1561,7 @@ impl Engine {
         match pen {
             Some(Later::Stroke { points, at, ms }) => {
                 self.stroke_now(points, at, ms);
-                self.already_lifted(at + ms / 10);
+                self.already_lifted(at + stroke_ticks(ms));
             }
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.already_lifted(at + ticks);
@@ -1550,17 +1579,21 @@ impl Engine {
     /// The stroke the pen has drawn, taken: its points and milliseconds,
     /// and the pen lifted.
     pub(super) fn take_stroke(&mut self) -> Option<(Vec<(i16, i16)>, u32)> {
-        let stroke = self.events.stroke.take();
+        self.lift_stroke();
+        self.events.stroke.take()
+    }
+
+    /// The pen lifted from the stroke it has drawn, the stroke kept.
+    pub(super) fn lift_stroke(&mut self) {
         // Lifted at its end, as its `penUpEvent` says, within two rows
         // [measured: case:writingedge, whether past the middle].
-        if let Some(&(x, y)) = stroke.as_ref().and_then(|(points, _)| points.last())
+        if let Some(&(x, y)) = self.events.stroke.as_ref().and_then(|(points, _)| points.last())
             && self.events.touch.is_some()
         {
             let y = digitized(i32::from(y)) as i16;
             self.events.touch = Some((x, y, self.events.ticks));
             self.events.pen = (x, y, self.events.pen.2);
         }
-        stroke
     }
 
     /// Where the pen went down, on the display.

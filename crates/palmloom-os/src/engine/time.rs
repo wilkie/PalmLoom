@@ -367,11 +367,15 @@ pub(super) fn launch_lookups(held: bool, passed: f64, code: f64) -> u64 {
 /// clocks into it: the smallest 43,580 in, where its first call, and those
 /// of the other two, are traced to within 0.002 of a tick. The release
 /// ROM's: the debug ROM's are eight later [measured: case:launchticks,
-/// case:launchticks2, case:launchticks3].
-pub(super) fn launch_ticks(bytes: usize) -> (u32, u64) {
+/// case:launchticks2, case:launchticks3]. Those hold four resources; each
+/// more some 60,000 clocks, as the program is put on the device (thirteen
+/// programs of five to ten, traced: from 53,000 to 70,000 each).
+pub(super) fn launch_ticks(bytes: usize, resources: usize) -> (u32, u64) {
+    const RESOURCE: u64 = 60_000;
+    let more = u64::try_from(resources.saturating_sub(4)).unwrap_or(0) * RESOURCE;
     // In thousandths of a clock.
     let bytes = i64::try_from(bytes).unwrap_or(i64::MAX / 32_000);
-    let past = u64::try_from(43_580_000 + 16_035 * (bytes - 1_598)).unwrap_or(0) / 1_000;
+    let past = u64::try_from(43_580_000 + 16_035 * (bytes - 1_598)).unwrap_or(0) / 1_000 + more;
     (
         968 + u32::try_from(past / CYCLES_PER_TICK).unwrap_or(0),
         past % CYCLES_PER_TICK,
