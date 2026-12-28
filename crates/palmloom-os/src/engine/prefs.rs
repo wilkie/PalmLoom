@@ -177,11 +177,12 @@ impl Engine {
             }),
         };
         let Some(kept) = kept.filter(|kept| kept.len() >= 2) else {
-            // 269,300 clocks, saved or not, and 3,500 for each database
-            // the program has made (case:trapcost21, twenty made; 9
-            // programs that made none, traced); found, not
-            // measured, and nothing charged.
-            self.cpu.cycles += 269_300 + 3_500 * self.made_databases() as u64;
+            // 245,050 clocks, saved or not, 391 for each of the program's
+            // resources, looked through first, and 4,680 for each database
+            // it has made (case:trapcost21, twenty made; 9 of 10 programs
+            // traced within 4,000); found, not measured, and nothing
+            // charged.
+            self.cpu.cycles += 245_050 + 391 * self.resources.len() as u64 + 4_680 * self.made_databases() as u64;
             self.cpu.registers.d[0] = NONE_FOUND;
             return Ok(());
         };

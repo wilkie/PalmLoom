@@ -150,7 +150,10 @@ impl Engine {
             // features, preferences and databases not measured.
             0xA27B => 21_000.0,
             0xA2D1 => 213_200.0,
-            0xA22F => 230_400.0,
+            // As case:trapcost9 has it of the probe's few resources and
+            // Tank!'s seventeen; of more, looked through (Solitaire's 106,
+            // traced, 20,000 more still).
+            0xA22F => 230_400.0 + self.own_search(17).max(0.0),
             0xA04A => 14_300.0,
             0xA11E => self.pen_cost(),
             // EvtAddEventToQueue with EvtGetEvent taking the event back
@@ -198,7 +201,10 @@ impl Engine {
             // the databases there are is not found, this fits the three,
             // with `DmFindDatabase`'s own of each found before it is
             // deleted, the first of those made (case:trapcost21).
-            0xA041 => 120_200.0 + 7_350.0 * self.made_databases(),
+            // And 200 a resource of the program's, the storage heap looked
+            // through past them; within 8,000, by whether the directory of
+            // databases has room to grow where it is (35 programs, traced).
+            0xA041 => 119_400.0 + 7_350.0 * self.made_databases() + 200.0 * self.own_held(),
             0xA042 => 75_000.0 + 1_000.0 * self.made_databases(),
             // MemHeapCompact, nothing to move: the dynamic heap 24,200 and 110
             // a handle, each chunk stepped over [read out: Palm III ROM 3.0
@@ -260,6 +266,10 @@ impl Engine {
             }
             0xA0C8 => 750.0,
             0xA1C4 => 350.0,
+            // TblSetRowUsable (79 calls, traced) and
+            // FrmCopyLabel (4).
+            0xA1D3 => 630.0,
+            0xA18C => 10_500.0,
             0xA1DF => 580.0,
             _ => 15_200.0,
         })
@@ -318,7 +328,10 @@ impl Engine {
             // MemLocalIDToLockedPtr, as DietLog sets up its databases.
             0xA046 => 10_900.0,
             0xA047 => 12_150.0,
-            0xA059 => 18_900.0,
+            // DmNewHandle: 16,300 and 128 a resource of the program's, the
+            // storage heap looked through past them (14 calls of 11
+            // programs, 17 to 211 resources, traced, within 1,000).
+            0xA059 => 16_300.0 + 128.0 * self.own_held(),
             0xA07E => 7_800.0,
             0xA079 => 818.0,
             0xA0FC => 5_550.0,
@@ -337,7 +350,7 @@ impl Engine {
             0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
             0xA158 => 19_360.0,
             0xA179 => self.focus_cost()?,
-            0xA13F | 0xA0C6 | 0xA0C8 | 0xA1C4 | 0xA1DF => self.small_cost(selector)?,
+            0xA13F | 0xA0C6 | 0xA0C8 | 0xA1C4 | 0xA1DF | 0xA1D3 | 0xA18C => self.small_cost(selector)?,
             0xA18B => 13_000.0,
             0xA0C9 => self.digits_cost()?,
             // DateToAscii in a short format.
@@ -583,8 +596,12 @@ impl Engine {
     /// A search through all the program's own resources, past the
     /// `measured` the probe it was measured in held: 390 a resource.
     fn own_search(&self, measured: u32) -> f64 {
-        let held = u32::try_from(self.resources.len()).unwrap_or(u32::MAX);
-        390.0 * (f64::from(held) - f64::from(measured))
+        390.0 * (self.own_held() - f64::from(measured))
+    }
+
+    /// How many resources the program has.
+    fn own_held(&self) -> f64 {
+        f64::from(u32::try_from(self.resources.len()).unwrap_or(u32::MAX))
     }
 
     /// A rectangle's width and height, none below nothing.

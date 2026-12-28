@@ -1400,8 +1400,11 @@ impl Engine {
     /// was: Expense has cleared them all before. Its cost, of three
     /// categories, 148,200 clocks (case:trapcost21); of more, not measured.
     pub(super) fn category_initialize(&mut self) -> Answer {
-        self.cpu.cycles += 148_200;
         let (at, id) = (self.arg32(0)?, self.arg16(4)?);
+        // Its names looked for along the program's resources, and each
+        // copied (case:trapcost21; DietLog's four, WeightLo's and Kids'
+        // Pilot's, traced, within 5,000).
+        self.cpu.cycles += 126_500 + (391.0 * self.own_position(*b"tAIS", id)) as u64;
         let Some(strings) = self.any_resource(*b"tAIS", id) else {
             return fault(format!("tAIS {id}: none"));
         };
@@ -1410,6 +1413,7 @@ impl Engine {
         for index in 0..16u32 {
             let name = names.next().unwrap_or_default();
             if !name.is_empty() {
+                self.cpu.cycles += 6_470;
                 let label = at + 2 + index * 16;
                 self.write(label, name)?;
                 self.write(label + name.len() as u32, &[0])?;

@@ -1251,6 +1251,13 @@ heap's first table of handles has 148 places for a program's resources and
 its records together, so PConvPro's nineteen resources leave 129; each table
 of fifty made after takes 10,300 clocks and 65 a chunk.
 
+A program's resources slow its own calls. One looked for along them takes 391
+clocks each, so `PrefGetAppPreferences` that finds nothing takes 245,050 and
+391 a resource, and `CategoryInitialize` 126,500, 391 for each before its
+names and 6,470 a name; one made in the storage heap goes past them,
+`DmNewHandle` 16,300 and 128 each, `DmCreateDatabase` 200 each. DietLog, of
+211 resources, came out five ticks early for it.
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does
