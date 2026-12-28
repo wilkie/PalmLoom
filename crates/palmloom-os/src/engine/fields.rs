@@ -1551,6 +1551,9 @@ impl Engine {
             // Graffiti's shift goes with the focus [measured:
             // case:addrdelete#listed, case:expensewho#back].
             self.graffiti[2] = false;
+            // And a shortcut begun, its stroke's character left [read out:
+            // +$368B6, `GrfFieldChange`; measured: case:shortcutends].
+            self.events.graffiti.shortcut = None;
         }
         // None given one that is not usable or cannot be edited [read out:
         // +$367D8; measured: case:showfocus, one hidden].
@@ -1818,6 +1821,9 @@ impl Engine {
     /// selection, on at the pen's going down and off 50 ticks after, the
     /// pen lifted between: traced).
     pub(super) fn field_pressed(&mut self, field: u32, point: (i32, i32)) -> Answer {
+        // A shortcut begun ended [read out: +$3805E, `GrfFieldChange`;
+        // measured: case:shortcutends].
+        self.events.graffiti.shortcut = None;
         let (first, last) = self.selection(field)?;
         if first != last {
             self.set_selection(field, (first, first))?;

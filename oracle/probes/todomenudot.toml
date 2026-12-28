@@ -1,0 +1,3 @@
+about = "The punctuation shift's dot in To Do, tapped on with a menu open"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1267,6 +1267,13 @@ taken by `SysHandleEvent` and makes nothing (`writingedge`). Both were found by
 random taps and strokes played to the device and to PalmLoom, a picture taken
 every third.
 
+So were these. A Graffiti shortcut begun ends where a field is tapped or loses
+the focus, its stroke's character left and the next letter a letter
+(`shortcutends`). The state indicator is drawn in whatever window is drawn in,
+so the punctuation shift's dot, tapped on with a menu open, is never seen
+(`todomenudot`). And a dialog follows the pen only on its controls: held
+anywhere else, the insertion point goes on turning (`findoutside`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

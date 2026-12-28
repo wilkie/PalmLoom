@@ -1177,6 +1177,22 @@ impl Engine {
         self.pictures_taken(until)
     }
 
+    /// The insertion point turned as it is due while the pen is down and
+    /// nothing follows it.
+    pub(super) fn blink_until_lifted(&mut self) -> Answer {
+        let Some((_, _, until)) = self.events.touch else {
+            return Ok(());
+        };
+        while let Some(due) = self.insertion_due()
+            && due <= until
+        {
+            self.pictures_taken(Some(due.saturating_sub(1)))?;
+            self.woken_at(due.max(self.events.ticks));
+            self.insertion_blink()?;
+        }
+        Ok(())
+    }
+
     /// A tick, or where the pen is down then, the tick it is lifted: the
     /// system follows the pen in a loop of its own, not `EvtGetEvent`,
     /// and the insertion point's turn waits for it (the keyboard's, due

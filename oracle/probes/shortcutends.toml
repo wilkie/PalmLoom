@@ -1,0 +1,3 @@
+about = "A shortcut begun in a field and ended by a tap there, and by a tap in another field"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

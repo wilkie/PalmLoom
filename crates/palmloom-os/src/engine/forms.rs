@@ -3340,6 +3340,12 @@ impl Engine {
                 self.field_entered(form, field, point)?;
                 continue;
             }
+            // Outside its window, or in it on none of its controls: the
+            // pen not followed, and the insertion point turning still
+            // while it is down [measured: case:findoutside].
+            if y < 160 && !self.dialog_follows(form, point)? {
+                self.blink_until_lifted()?;
+            }
             self.track_pen();
             // The Calculator's button as well [measured: case:hotsyncabout,
             // HotSync's About ended so].
@@ -3460,6 +3466,21 @@ impl Engine {
             }
         }
         Ok(false)
+    }
+
+    /// Whether a dialog follows the pen put down at a point of its window:
+    /// on a control, or on the title's "i".
+    fn dialog_follows(&self, form: u32, point: (i32, i32)) -> Result<bool, Stop> {
+        for (_, at) in self.controls(form)? {
+            let [left, top, width, height] = self.rect_at(at + 2)?;
+            if self.control_attr(at)? & USABLE != 0
+                && (left..left + width).contains(&point.0)
+                && (top..top + height).contains(&point.1)
+            {
+                return Ok(true);
+            }
+        }
+        Ok(self.read16(form + HELP)? != 0 && on_help(self.window_rectangles(form)?.0[2], point))
     }
 
     /// The button of a dialog under a point in its window, by its id; a
@@ -3721,6 +3742,12 @@ impl Engine {
         let Some(at) = self.graffiti_state_at()? else {
             return Ok(());
         };
+        // Drawn in the window drawn in: with the menu open, its pull-down,
+        // whose bounds it is past, so not seen, then or after [read out:
+        // +$408F0; measured: case:todomenudot].
+        if self.menu_showing()? {
+            return Ok(());
+        }
         let draw = self.draw;
         self.draw = self.forms.active;
         let mut shown = Ok(());
