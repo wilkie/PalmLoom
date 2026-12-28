@@ -229,6 +229,16 @@ impl Engine {
         Ok(())
     }
 
+    /// What is written while an alert shows: the alert the active form,
+    /// with no state indicator, so nothing drawn of the shifts [measured:
+    /// case:indicatorleft#alert, tapped, #alert, written].
+    fn writing_over_alert(&mut self) -> Result<bool, Stop> {
+        let form = std::mem::replace(&mut self.forms.active, 0);
+        let written = self.writing_later(true);
+        self.forms.active = form;
+        written
+    }
+
     /// An alert drawn waited on until a button of it, at one of `places`, is
     /// tapped, or it ends as its default does: which, and where the pen was
     /// in its window.
@@ -245,7 +255,7 @@ impl Engine {
             // [measured: case:alertwrite].
             let ends = if let Some(key) = self.button_next() {
                 Some(self.button_ends(key)?)
-            } else if self.writing_later(true)? {
+            } else if self.writing_over_alert()? {
                 Some(self.written_in_alert()?)
             } else {
                 None

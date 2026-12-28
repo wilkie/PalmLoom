@@ -1,0 +1,3 @@
+about = "Expense: the punctuation shift's dot gone as a field takes the focus, and none over an alert"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

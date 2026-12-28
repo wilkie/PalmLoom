@@ -1310,11 +1310,18 @@ the typing again (`timetapped`), and its title's "i" opens its Tips, which
 drop what is written (`timetips`). A field tapped that has the focus already
 puts Graffiti's shift and caps lock off (`fieldtapshift`).
 
-Not every stroke is one thing to the reference: a line down and left and then
-across, through the same points, is an e in `graffitistrokes` and an l in
-other runs, as if by how the pen is sampled. PalmLoom reads an e. And some
-fifty seconds into a run the emulated battery is low, and says so over
+A line down and left and then across is an l where the first is steeper than
+it is wide, and else an e (`graffitislope`); as much across as down, through
+the same points, either, as if by how the pen is sampled. PalmLoom reads that
+an e, as `graffitistrokes` has it.
+
+Some fifty seconds into a run the emulated battery is low, and says so over
 whatever is shown: a probe with pictures is best ended before then.
+
+A field of one line, or a right-aligned one, takes no linefeed and no tab
+typed, and a numeric one only digits and a first decimal point
+(`fieldkeys`). The punctuation shift's dot goes as a field takes the focus,
+and an alert, which has no state indicator, shows none (`indicatorleft`).
 
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;

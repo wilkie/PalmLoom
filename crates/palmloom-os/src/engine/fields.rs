@@ -46,6 +46,7 @@ const INS_PT_VISIBLE: u16 = 0x0200;
 const UNDERLINED: u16 = 0x00C0;
 const GRAY_UNDERLINE: u16 = 0x0040;
 const JUSTIFICATION: u16 = 0x0030;
+const NUMERIC: u16 = 0x0002;
 const RIGHT_ALIGN: u16 = 0x0020;
 const AUTO_SHIFT: u16 = 0x0008;
 
@@ -1570,7 +1571,10 @@ impl Engine {
             // The punctuation shift goes as a field takes the focus
             // [measured: case:addrpunct#edit, a tap in the Address View, then
             // the edit view: the next tap the shift again, no period].
-            self.events.graffiti.punctuation = None;
+            // Its dot goes with it [measured: case:indicatorleft#dot gone].
+            if self.events.graffiti.punctuation.take().is_some() {
+                self.show_graffiti_state(Some(super::forms::PUNCTUATION_SHIFT), None)?;
+            }
             // The extended shift's mark, left by the field before, goes
             // too: `FldGrabFocus` sets the state [measured:
             // case:extendedleft, its trace: `GrfSetState`].
@@ -1584,6 +1588,21 @@ impl Engine {
     /// Whether `FldGrabFocus` gives a field the focus.
     pub(super) fn takes_focus(&self, field: u32) -> Result<bool, Stop> {
         Ok(self.field_attr(field)? & (USABLE | EDITABLE) == USABLE | EDITABLE)
+    }
+
+    /// Whether a character is one a numeric field does not take.
+    fn not_numeric(&self, field: u32, key: u8) -> Result<bool, Stop> {
+        if self.field_attr(field)? & NUMERIC == 0 || key.is_ascii_digit() {
+            return Ok(false);
+        }
+        Ok(key != self.decimal_point()? || self.field_text(field)?.contains(&key))
+    }
+
+    /// Whether a field takes no linefeed and no tab typed: of one line, or
+    /// right-aligned.
+    fn one_line_only(&self, field: u32) -> Result<bool, Stop> {
+        let attr = self.field_attr(field)?;
+        Ok(attr & SINGLE_LINE != 0 || attr & JUSTIFICATION == RIGHT_ALIGN)
     }
 
     /// A key, to the field with the focus: text put in, a backspace taking
@@ -1649,6 +1668,13 @@ impl Engine {
             }
             LEFT_ARROW => self.set_insertion(field, at.saturating_sub(1))?,
             RIGHT_ARROW => self.set_insertion(field, at + 1)?,
+            // A linefeed or a tab, in a field of one line or a right-aligned
+            // one, nothing [read out: +$37F34; measured: case:fieldkeys].
+            0x09 | 0x0A if self.one_line_only(field)? => {}
+            // In a numeric field, a character but a digit or its first
+            // decimal point, a beep [read out: +$37EA6; measured:
+            // case:fieldkeys].
+            key if key >= 0x20 && typed(key) && self.not_numeric(field, key as u8)? => {}
             key if typed(key) => {
                 // Keys typed leave nothing to undo [measured:
                 // case:memoundo#undone, its trace: FldUndo sounds], but

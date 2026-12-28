@@ -546,6 +546,17 @@ pub(super) fn recognize(
         *extended = true;
         return Ok(None);
     }
+    // Down and left then across, its first line the steeper, is an l, and
+    // the shallower an e [measured: case:graffitislope, 35 by 36 and 35 by
+    // 30]; as much across as down, either, by how the pen is sampled: here
+    // an e, as case:graffitistrokes has it.
+    if letters
+        && ways == [SouthWest, East]
+        && let Some(&(left, low)) = points.iter().max_by_key(|&&(px, py)| (py, -px))
+        && low - points[0].1 > points[0].0 - left
+    {
+        return Ok(Some(b'l'.into()));
+    }
     match table.iter().find(|(shape, _)| *shape == ways.as_slice()) {
         Some(&(_, character)) => Ok(Some(character)),
         None => fault(format!("a Graffiti stroke {ways:?}: not measured")),

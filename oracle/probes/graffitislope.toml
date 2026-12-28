@@ -1,0 +1,3 @@
+about = "Graffiti: a stroke down and left then across, an e or an l by its slope"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

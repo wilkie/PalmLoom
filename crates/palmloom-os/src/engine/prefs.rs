@@ -122,6 +122,15 @@ impl Engine {
         self.system_preferences()[6]
     }
 
+    /// The decimal point of the number format the preferences choose.
+    pub(super) fn decimal_point(&self) -> Result<u8, super::Stop> {
+        let format = self.system_preferences()[7];
+        let Some(&[_, point]) = SEPARATORS.get(usize::from(format)) else {
+            return fault(format!("number format {format}: not measured"));
+        };
+        Ok(point)
+    }
+
     /// The system's preferences' eighteen bytes, as set or as the reset
     /// leaves them.
     pub(super) fn system_preferences(&self) -> [u8; 18] {
