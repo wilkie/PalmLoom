@@ -1,0 +1,3 @@
+about = "The keyboard's Done with a line more and a line fewer"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

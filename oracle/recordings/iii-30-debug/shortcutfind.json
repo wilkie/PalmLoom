@@ -1,0 +1,129 @@
+{
+  "case": "shortcutfind",
+  "caseHash": "sha256:1006dce6c0db5e43a9a45b38886eeedc38d3178f663859c4eef3d0f59f73663c",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "MemoDB",
+          "function": "records",
+          "result": "2"
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 2000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 146 206 after 3400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 4500",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i",
+          "function": "picture",
+          "result": "5900"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 6400",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i after",
+          "function": "picture",
+          "result": "7800"
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 8300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap 80 127 after 9800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 10400",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tapped",
+          "function": "picture",
+          "result": "11800"
+        },
+        {
+          "args": "tap 68 146 after 12400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 175 after 13800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "i",
+          "function": "drawn",
+          "result": "2CAAEC1A 4744 0 0 159 159"
+        },
+        {
+          "args": "i after",
+          "function": "drawn",
+          "result": "DEB0B70B 4750 0 0 159 159"
+        },
+        {
+          "args": "tapped",
+          "function": "drawn",
+          "result": "8752FC59 4774 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "MemoDB",
+          "function": "records",
+          "result": "3"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

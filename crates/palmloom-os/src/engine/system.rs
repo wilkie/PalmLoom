@@ -539,7 +539,8 @@ impl Engine {
             self.graffiti_enqueue([character, 0, COMMAND])?;
             return Ok(());
         }
-        let letter = (u16::from(b'a')..=u16::from(b'z')).contains(&character);
+        // The c with a cedilla as any letter [measured: case:cedilla].
+        let letter = (u16::from(b'a')..=u16::from(b'z')).contains(&character) || character == 0xE7;
         let mut key = character;
         if letter && (caps_lock || shift) {
             key = character - 0x20;

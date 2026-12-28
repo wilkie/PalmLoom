@@ -1,0 +1,3 @@
+about = "Graffiti's c with a cedilla, plain, shifted and under caps lock"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

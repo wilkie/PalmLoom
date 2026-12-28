@@ -851,8 +851,10 @@ impl Engine {
     /// by their own loops; `later` as a program's `FrmSetActiveForm`
     /// makes it.
     fn make_form_active(&mut self, form: u32, later: bool) -> Answer {
-        if form != self.forms.active {
+        let another = form != self.forms.active;
+        if another {
             self.form_menu_due();
+            self.let_active_focus_go()?;
         }
         // A form with nothing focused turns the insertion point off
         // [read out: +$3DD94].
@@ -874,6 +876,37 @@ impl Engine {
         // FrmSetActiveForm, WinSetActiveWindow, WinEnableWindow].
         if form != 0 {
             self.enable_window(form, true)?;
+        }
+        // Its focused field given the focus again, where it is shown [read
+        // out: +$3DD9C; measured: case:shortcutfind].
+        if another
+            && form != 0
+            && self.read16(form + ATTR)? & VISIBLE != 0
+            && let Some(field) = self.focused_field(form)?
+        {
+            self.focus_field(Some(field), None)?;
+            self.shift_if_empty(field)?;
+        }
+        Ok(())
+    }
+
+    /// The active form's focused field, or its table's, let go of as
+    /// another form is made active, the form's focus still on it [read
+    /// out: +$3DCF6; measured: case:shortcutfind, a memo's].
+    fn let_active_focus_go(&mut self) -> Answer {
+        let active = self.forms.active;
+        if active != 0
+            && self.forms.open.iter().any(|&(at, _)| at == active)
+            && let Some(field) = self.focused_field(active)?
+        {
+            // Of a form erased, its indicator is off, and what it showed
+            // is left [read out: +$3D35E, `GsiEnable`; measured:
+            // case:memocatedit#added].
+            if self.read16(active + ATTR)? & VISIBLE == 0 && self.graffiti_auto {
+                self.graffiti[2] = false;
+                self.graffiti_auto = false;
+            }
+            self.release_focus_of(field)?;
         }
         Ok(())
     }
@@ -2027,7 +2060,15 @@ impl Engine {
     /// under it as it was [measured: case:find#cancelled]; OK searches
     /// (`find_search`), with something typed. The text kept from a search
     /// before is not measured.
+    ///
+    /// With the active window modal, or the active form's, nothing [read
+    /// out: +$46170; measured: case:modalfind#find, Mail's Show Options].
     pub(super) fn find(&mut self, go_to: u32) -> Answer {
+        for window in [self.events.active, self.forms.active] {
+            if window != 0 && window != self.display && self.window_modal(window)? {
+                return Ok(());
+            }
+        }
         self.init_form(Self::FIND_FORM)?;
         let form = self.cpu.registers.a[0];
         let buttons = self.buttons_from_left(form)?;
@@ -2348,7 +2389,9 @@ impl Engine {
     /// Book's last name under Select Business Card; its trace:
     /// `FrmSetActiveForm`, `TblGetCurrentField`, `FldReleaseFocus`,
     /// `GrfSetState`, `GsiSetShiftState`, then `FrmDrawForm`]. A field's
-    /// own focus there is not measured, and left as it is.
+    /// own focus is let go of as a dialog's form is made active
+    /// (`let_active_focus_go`); under an alert, which makes none active here,
+    /// it is left as it is.
     pub(super) fn leave_for_dialog(&mut self) -> Answer {
         self.dispose_menu()?;
         let form = self.forms.active;
@@ -2364,7 +2407,6 @@ impl Engine {
             && self.field_attr(field)? & super::fields::HAS_FOCUS != 0
         {
             self.release_focus_of(field)?;
-            self.set_upper_shift(false)?;
         }
         Ok(())
     }

@@ -1,0 +1,3 @@
+about = "A shortcut begun before Find's field takes the focus"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

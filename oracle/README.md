@@ -1356,6 +1356,18 @@ line, 20 for an N, from the pen lifted to its key; a character typed 7 to 8 ms,
 and 22 to 35 the one that wraps its word to the next line. The insertion
 point's turn due while the pen was down comes before the stroke is made out.
 
+A field losing the focus clears Graffiti's shift only where a field set it: a
+shift written, caps lock and the extended shift stay, till a field takes the
+focus (`shiftleft`). A shortcut begun ends as a field loses the focus or is
+tapped, not as one takes it. `FrmSetActiveForm` has the form before's field let
+go of the focus, and the new form's, if it is drawn, take it (`shortcutfind`).
+A c with a cedilla is a letter to the shift and caps lock (`cedilla`).
+
+Find does nothing over a modal form a program runs itself, as Mail's Show
+Options (`modalfind`), nor the keyboard where the focused field cannot be
+edited, as the Calculator's (`calcabc`). The keyboard's Done, its text of
+another number of lines, queues a `fldHeightChangedEvent` (`keyboardheight`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

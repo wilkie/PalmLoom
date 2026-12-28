@@ -68,11 +68,17 @@ pub(super) struct GraffitiInput {
 }
 
 impl GraffitiInput {
-    /// A field given or losing the focus, or tapped, as `GrfFieldChange`:
-    /// a shortcut and the extended shift ended, its mark left [measured:
-    /// case:shortcutends, case:extendedshift#i].
+    /// A field losing the focus, as `GrfFieldChange`: a shortcut ended
+    /// [measured: case:shortcutends], the extended shift not [read out:
+    /// +$1FD3A; measured: case:shiftleft].
     pub(super) fn field_changed(&mut self) {
         self.shortcut = None;
+    }
+
+    /// A field given the focus, or tapped, `GrfSetState`: the extended
+    /// shift ended, its mark left [measured: case:extendedshift#i], but a
+    /// shortcut begun goes on [measured: case:shortcutfind].
+    pub(super) fn field_taken(&mut self) {
         self.waiting = Waiting::Nothing;
     }
 }

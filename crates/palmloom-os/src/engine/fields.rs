@@ -973,6 +973,24 @@ impl Engine {
     /// new height the lines' and where the insertion point is, for the
     /// program to make room [measured: case:datepaste#pasted, the Date
     /// Book's appointment grown to two lines]; fewer, none.
+    /// The same after the keyboard's Done, but fewer lines too: whether the
+    /// height is another's [read out: +$47B66; measured:
+    /// case:keyboardheight].
+    pub(super) fn keyboard_changed_height(&mut self, field: u32) -> Result<bool, Stop> {
+        if self.field_attr(field)? & DYNAMIC_SIZE == 0 || self.one_line_only(field)? {
+            return Ok(false);
+        }
+        let shape = self.shape(field)?;
+        let needed = shape.starts.len().max(1);
+        if needed == shape.visible() {
+            return Ok(false);
+        }
+        let height = (needed as i32 * shape.line) as i16;
+        let at = self.insertion(field);
+        self.enqueue_height_changed(field, height, at)?;
+        Ok(true)
+    }
+
     fn queue_height_changed(&mut self, field: u32) -> Answer {
         if self.field_attr(field)? & DYNAMIC_SIZE == 0 {
             return Ok(());
@@ -1628,12 +1646,17 @@ impl Engine {
             self.set_field_attr(before, INS_PT_VISIBLE, shown)?;
             self.set_field_attr(before, HAS_FOCUS, false)?;
             self.insertion_enable(false)?;
-            // Graffiti's shift goes with the focus [measured:
-            // case:addrdelete#listed, case:expensewho#back].
-            self.graffiti[2] = false;
-            // And a shortcut begun, its stroke's character left [read out:
-            // +$368B6, `GrfFieldChange`; measured: case:shortcutends].
+            // A shortcut begun ended, its stroke's character left [read
+            // out: +$368B6, `GrfFieldChange`; measured: case:shortcutends].
             self.events.graffiti.field_changed();
+            // Graffiti's shift goes with the focus where a field set it,
+            // caps lock with it [measured: case:addrdelete#listed,
+            // case:expensewho#back]; one written stays, and the extended
+            // shift [read out: +$1FD8A; measured: case:shiftleft].
+            if self.graffiti_auto {
+                self.graffiti[0] = false;
+                self.set_upper_shift(false)?;
+            }
         }
         // None given one that is not usable or cannot be edited [read out:
         // +$367D8; measured: case:showfocus, one hidden].
@@ -1641,6 +1664,7 @@ impl Engine {
             && self.takes_focus(field)?
         {
             self.set_field_attr(field, HAS_FOCUS, true)?;
+            self.events.graffiti.field_taken();
             self.place_insertion_point(field)?;
             // Enabled where the field is shown [read out: +$3683A], and
             // nothing is selected [read out: +$35108].
@@ -2005,6 +2029,7 @@ impl Engine {
         // A shortcut begun ended [read out: +$3805E, `GrfFieldChange`;
         // measured: case:shortcutends].
         self.events.graffiti.field_changed();
+        self.events.graffiti.field_taken();
         let (first, last) = self.selection(field)?;
         if first != last {
             self.set_selection(field, (first, first))?;

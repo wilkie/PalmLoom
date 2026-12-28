@@ -1,0 +1,3 @@
+about = "Graffiti's shifts written, and left as a field loses the focus"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

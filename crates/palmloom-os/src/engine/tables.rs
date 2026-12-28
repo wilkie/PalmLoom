@@ -1630,12 +1630,6 @@ impl Engine {
     fn saved(&mut self, table: u32, row: u16, column: u16) -> Answer {
         let field = table + TABLE_FIELD;
         self.release_focus_of(field)?;
-        // Graffiti's shift let go with the field's focus, its indicator
-        // erased, whatever it showed [measured: case:addrlabel#popup, the
-        // Address Book's last name given up, its shift shown; its trace:
-        // `FldReleaseFocus`, `GrfFieldChange`, `GrfSetState`,
-        // `GsiSetShiftState`].
-        self.set_upper_shift(false)?;
         self.invert_edit_indicators(table, row, column)?;
         self.release_field_text(field)?;
         let attr = self.read16(table + ATTR)?;

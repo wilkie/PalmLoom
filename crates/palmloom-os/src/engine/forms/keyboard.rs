@@ -83,6 +83,12 @@ impl Engine {
         let Some(original) = original else {
             return Ok(());
         };
+        // Nor for one that cannot be edited, or not usable, the
+        // Calculator's display one [read out: +$478CC; measured:
+        // case:calcabc].
+        if !self.takes_focus(original)? {
+            return Ok(());
+        }
         let Some(layouts) = self.any_resource(*b"tkbd", LAYOUTS) else {
             return fault("no tkbd of the keyboard's layouts");
         };
@@ -102,12 +108,12 @@ impl Engine {
         let (top, visible, total) = self.field_lines(field)?;
         self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
         self.events_taken_by_dialog();
+        let shifted = self.graffiti[2];
         self.set_active_form(form)?;
         self.write16(form + super::FOCUS, focus)?;
         self.draw_form(form)?;
         // Graffiti's shift on, the keyboard's: its labels shifted
         // [measured: case:dialogkeyboard#keyboard, a name's field empty].
-        let shifted = self.graffiti[2];
         let mut state = if shifted { Modifier::Shift } else { Modifier::None };
         self.draw_board(&layouts, board, state)?;
         self.invert_modifier(&layouts, board, state)?;
@@ -225,8 +231,12 @@ impl Engine {
         self.redraw_field(original)?;
         // Its change told, a `fldChangedEvent` queued [measured:
         // case:keyboardscroll#done, its trace: `FldSendChangeNotification`
-        // after `FldDrawField`, Memo Pad's scroll bar set by it].
-        self.queue_field_changed(original)?;
+        // after `FldDrawField`, Memo Pad's scroll bar set by it]; or, of a
+        // field of dynamic size now of more lines or fewer, its height's
+        // [measured: case:keyboardheight].
+        if !self.keyboard_changed_height(original)? {
+            self.queue_field_changed(original)?;
+        }
         let (top, visible, total) = self.field_lines(original)?;
         let shown = total.saturating_sub(top).min(visible);
         self.cpu.cycles += CLOSED_CLOCKS + CLOSED_LINE_CLOCKS * shown as u64;
