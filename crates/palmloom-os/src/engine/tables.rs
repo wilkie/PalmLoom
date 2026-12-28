@@ -86,6 +86,10 @@ const TABLE_FIELD: u32 = 34;
 /// A note's glyph, the symbol font's 11 [measured: case:todo#first].
 const NOTE_FONT: u8 = 3;
 const NOTE_GLYPH: u8 = 11;
+/// The place at a text item's right a note is tapped in, from its top
+/// [read out: +$4D77C].
+const NOTE_WIDE: i32 = 7;
+const NOTE_TALL: i32 = 11;
 
 const CHECK_FONT: u8 = 4;
 const BOLD: u8 = 1;
@@ -646,6 +650,9 @@ impl Engine {
             (text, length)
         };
         let font = self.byte(item + ITEM_FONT)?;
+        // Besides its drawing, the field given the text and let go of it
+        // (the Address Book's edit view, its rows traced).
+        self.cpu.cycles += 46_000;
         self.draw_table_text(
             table + TABLE_FIELD,
             [x, y, text_wide, tall],
@@ -654,7 +661,8 @@ impl Engine {
             length,
         )?;
         if note {
-            self.draw_text(NOTE_FONT, &[NOTE_GLYPH], (x + text_wide, y), Ink::Paint)?;
+            let (glyph, _) = Self::measured(NOTE_FONT, &[NOTE_GLYPH])?;
+            self.draw_text(NOTE_FONT, &[NOTE_GLYPH], (x + wide - glyph, y), Ink::Paint)?;
         }
         Ok(())
     }
@@ -679,6 +687,15 @@ impl Engine {
     /// time's format [measured: case:tabletime#open, #24 hours].
     fn draw_item(&mut self, item: u32, [x, y, wide, _]: [i32; 4]) -> Answer {
         let value = self.read16(item + ITEM_INT)? as i16;
+        // Its text measured and drawn, the characters mostly (the same
+        // rows' labels and popups, traced).
+        let chars = match self.byte(item)? {
+            LABEL_ITEM => self.string(self.read32(item + ITEM_PTR)?)?.len() + 1,
+            POPUP_ITEM => 8,
+            DATE_ITEM => 4,
+            _ => 1,
+        };
+        self.cpu.cycles += 10_000 + 5_700 * chars as u64;
         match self.byte(item)? {
             CHECKBOX_ITEM => {
                 self.draw_text(CHECK_FONT, &[u8::from(value != 0)], (x, y), Ink::Paint)
@@ -1182,8 +1199,8 @@ impl Engine {
     pub(super) fn table_entered(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         let table = self.read32(event + 10)?;
         let (row, column) = (self.read16(event + 14)?, self.read16(event + 16)?);
-        let up = self.lifted()?;
         let Some(bounds) = self.item_bounds(table, row, column)? else {
+            self.lifted()?;
             return Ok(false);
         };
         let item = self.item_at(table, row, column)?;
@@ -1200,13 +1217,17 @@ impl Engine {
                 i32::from(self.read16(event + 6)? as i16),
             );
             let text_wide = self.text_wide(item, bounds[2])?;
-            if point.0 < bounds[0] + text_wide {
+            // Below the note's place, the text's too [read out: +$4D7A2;
+            // measured: case:todonoteedge#below].
+            let below = style == TEXT_NOTE_ITEM && point.1 >= bounds[1] + NOTE_TALL;
+            if point.0 < bounds[0] + text_wide || below {
                 return self.text_entered(form, table, row, column, point, event, data);
             }
             if style == NARROW_TEXT_ITEM {
                 return fault("a tap on a narrow text item's space at its right: not measured");
             }
         }
+        let up = self.lifted()?;
         if style == POPUP_ITEM {
             return self.popup_entered(form, item, bounds, event, &data);
         }
@@ -1363,17 +1384,26 @@ impl Engine {
     ) -> Answer {
         self.enqueue_made_of(event, TBL_SELECT, false, data)?;
         let field = table + TABLE_FIELD;
+        // What the device spends from `TblHandleEvent` to the insertion
+        // point on, but in the load routine (59 taps on tables' text of
+        // six programs, traced: 110,000 to 144,000 clocks of the item
+        // edited, 105,000 to 190,000 of another).
+        self.cpu.cycles += if edited { 125_000 } else { 130_000 };
         if edited {
             self.pen_in_focused(field)?;
         }
         self.focus_object_at(form, table)?;
-        // The pen followed already: dragged, the text it went over
-        // selected, as a field's own [measured: case:tododrag#selected].
-        let (x, y) = self.pen_point();
-        let (left, top) = self.active_origin()?;
-        let up = (i32::from(x - left), i32::from(y - top));
-        self.field_dragged(field, point, up)?;
-        if edited { Ok(()) } else { self.shift_if_empty(field) }
+        // The insertion point on as the pen goes down, and Graffiti's
+        // shift, the pen followed after [measured: case:tablepress, a To
+        // Do item held].
+        self.field_pressed(field, point)?;
+        if !edited {
+            self.shift_if_empty(field)?;
+        }
+        // Dragged, the text it went over selected, as a field's own
+        // [measured: case:tododrag#selected].
+        let up = self.lifted()?;
+        self.field_dragged(field, point, up)
     }
 
     /// Whether an item's style is of text the table's field edits.
@@ -1381,13 +1411,14 @@ impl Engine {
         matches!(style, TEXT_ITEM | TEXT_NOTE_ITEM | NARROW_TEXT_ITEM)
     }
 
-    /// How wide a text item's text is: its rectangle less, at the right, a
-    /// note's glyph, or a narrow item's number of pixels, which the
+    /// How wide a text item's text is: its rectangle less, at the right,
+    /// seven for a note, a pixel more than its glyph is wide [read out:
+    /// +$4C87E; measured: case:todonoteedge], or a narrow item's number of pixels, which the
     /// program draws in [measured: case:datewrite, the Date Book's
     /// appointment with a note].
     fn text_wide(&self, item: u32, wide: i32) -> Result<i32, Stop> {
         Ok(match self.byte(item)? {
-            TEXT_NOTE_ITEM => wide - Self::measured(NOTE_FONT, &[NOTE_GLYPH])?.0,
+            TEXT_NOTE_ITEM => wide - NOTE_WIDE,
             NARROW_TEXT_ITEM => wide - i32::from(self.read16(item + ITEM_INT)? as i16),
             _ => wide,
         })

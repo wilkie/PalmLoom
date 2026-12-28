@@ -16,6 +16,7 @@ const CANCEL: u16 = 10605;
 const FIND_MORE: u16 = 10606;
 const STOP: u16 = 10607;
 /// `tSTR` "Matches for " and "No matches for ".
+const SEARCHING: u16 = 10607;
 const MATCHES_FOR: u16 = 10608;
 const NO_MATCHES_FOR: u16 = 10609;
 /// `tSTR` " (cont.)".
@@ -66,6 +67,24 @@ const WINDOW_WIDTH: i32 = 156;
 
 /// `'appl'`.
 const APPLICATION: u32 = u32::from_be_bytes(*b"appl");
+/// What Find spends on each program it asks, beyond the program's own
+/// search: 390,000 to 510,000 clocks from one's return to the next's
+/// start, 291,000 of them seeking it, the rest opening and launching it
+/// (To Do's find of nothing in twelve programs, traced; fitted to
+/// case:findsearching's fourteen starts).
+const PROGRAM_CLOCKS: u64 = 482_000;
+/// The seeking alone, spent once more where the program that called Find
+/// comes in the order and is passed over (case:findsearching, traced).
+const SEEK_CLOCKS: u64 = 291_000;
+/// Find's own form closed, what was under it put back, and its preferences
+/// read, before the program saves its data, beyond what ours charges: 4.9
+/// ticks from the pen lifted off OK, ours' 2.7 (the same).
+const CLOSED_CLOCKS: u64 = 365_000;
+/// The results' form made and drawn, beyond what ours charges (the same).
+const RESULTS_CLOCKS: u64 = 350_000;
+/// And `FindDrawHeader`: 61,000 to 104,000 (the same find's four), the
+/// first tenth of a tick or so before it draws.
+const HEADER_CLOCKS: u64 = 80_000;
 
 impl Engine {
     /// Find's OK: the program running saves its data, a subcall
@@ -85,6 +104,7 @@ impl Engine {
             return fault("Find's OK with nothing typed, or more than it keeps: not measured");
         }
         let caller = self.running.unwrap_or(SELF);
+        self.cpu.cycles += CLOSED_CLOCKS;
         self.launch_now(caller, SAVE_DATA, 0)?;
 
         let before = self.forms.active;
@@ -98,24 +118,21 @@ impl Engine {
         self.set_active_form(form)?;
         self.draw_form(form)?;
         let params = self.find_params(typed, caller)?;
-        let others = self
-            .search_order()
-            .into_iter()
-            .filter(|&(id, kind, _)| kind == APPLICATION && id != caller)
-            .map(|(id, ..)| id);
-        let programs: Vec<u32> = std::iter::once(caller).chain(others).collect();
+        let programs = self.programs_to_search(caller);
+        self.cpu.cycles += RESULTS_CLOCKS;
 
         let index = self.object_index(form, RESULTS_TABLE)?;
         let lines = self.object_bounds(form, index)?;
         let mut from = (0, false);
         let chosen = loop {
+            // "Searching..." where "Matches for" will be [measured:
+            // case:findsearching].
+            self.draw_status(form, SEARCHING)?;
             let full = self.search_programs(&programs, params, from)?;
             let found = self.read16(params + NUM_MATCHES)? != 0 || full.is_some();
             self.results_buttons(form, false, full.is_some())?;
-            if from == (0, false) {
-                let words = if found { MATCHES_FOR } else { NO_MATCHES_FOR };
-                self.draw_matches_for(form, words, typed)?;
-            }
+            let words = if found || from != (0, false) { MATCHES_FOR } else { NO_MATCHES_FOR };
+            self.draw_matches_for(form, words, typed)?;
             // A line of no match, a heading or one empty, tapped: nothing
             // [measured: case:findheading#heading, #empty].
             let waited = loop {
@@ -184,6 +201,27 @@ impl Engine {
         Ok(params)
     }
 
+    /// The program that called Find, then every other in order.
+    fn programs_to_search(&self, caller: u32) -> Vec<u32> {
+        let others = self
+            .search_order()
+            .into_iter()
+            .filter(|&(id, kind, _)| kind == APPLICATION && id != caller)
+            .map(|(id, ..)| id);
+        std::iter::once(caller).chain(others).collect()
+    }
+
+    /// How many programs are searched before Find comes to the one that
+    /// called it in the databases' order, and passes it over.
+    fn caller_passed(&self, caller: u32) -> usize {
+        let order = self.search_order();
+        1 + order
+            .iter()
+            .take_while(|&&(id, ..)| id != caller)
+            .filter(|&&(_, kind, _)| kind == APPLICATION)
+            .count()
+    }
+
     /// The programs searched in turn from the one given, it continuing
     /// its search or not, until one fills the page: that one, or none.
     /// Each other program searched from its first record: Memo Pad, after
@@ -193,8 +231,14 @@ impl Engine {
     /// [measured: case:findmore#more, the probe's search given it]. None
     /// is searched after a page is full [measured: case:findmore#full].
     fn search_programs(&mut self, programs: &[u32], params: u32, (from, continuing): (usize, bool)) -> Result<Option<usize>, Stop> {
+        let passed = programs.first().map_or(0, |&caller| self.caller_passed(caller));
         for (index, &db) in programs.iter().enumerate().skip(from) {
+            if index == passed {
+                self.cpu.cycles += SEEK_CLOCKS;
+            }
             let continues = continuing && index == from;
+            self.cpu.cycles += PROGRAM_CLOCKS;
+            self.pictures_while_searching()?;
             self.write(params + SEARCHED_CALLER, &[u8::from(index > 0)])?;
             self.write(params + CONTINUATION, &[u8::from(continues)])?;
             self.write32(params + APP_DB, db)?;
@@ -297,22 +341,7 @@ impl Engine {
     /// case:findcalls#results, case:findmemo#results]; "No matches for"
     /// the same [measured: case:findnothing#results].
     fn draw_matches_for(&mut self, form: u32, string: u16, typed: &[u8]) -> Answer {
-        let Some(mut words) = self.any_resource(*b"tSTR", string) else {
-            return fault("no tSTR of Find's results");
-        };
-        if words.last() == Some(&0) {
-            words.pop();
-        }
-        let past: i32 = words.iter().map(|&c| width(1, c)).sum();
-        let index = self.object_index(form, RESULTS_LABEL)?;
-        let (kind, at) = self.object(form, index)?;
-        if kind != LABEL {
-            return fault("Find's results with no label");
-        }
-        let (x, y) = (
-            i32::from(self.read16(at + 2)? as i16),
-            i32::from(self.read16(at + 4)? as i16),
-        );
+        let ((x, y), past) = self.draw_status(form, string)?;
         // Too wide for the window, the word cut where it and an ellipsis
         // and the quote fit [measured: case:findselected#results2,
         // "Entering tex" of "Entering text in"; where between 155 and 160
@@ -332,8 +361,40 @@ impl Engine {
             quoted.extend_from_slice(ELLIPSIS);
         }
         quoted.push(CLOSE_QUOTE);
-        self.draw_text(1, &words, (x, y), Ink::Paint)?;
         self.draw_text(1, &quoted, (from, y), Ink::Paint)
+    }
+
+    /// Where the results' label is, its line erased and one of Find's
+    /// strings drawn there in bold: where, and how wide [read out:
+    /// +$45B70, +$459AE].
+    fn draw_status(&mut self, form: u32, string: u16) -> Result<((i32, i32), i32), Stop> {
+        let Some(mut words) = self.any_resource(*b"tSTR", string) else {
+            return fault("no tSTR of Find's results");
+        };
+        if words.last() == Some(&0) {
+            words.pop();
+        }
+        let index = self.object_index(form, RESULTS_LABEL)?;
+        let (kind, at) = self.object(form, index)?;
+        if kind != LABEL {
+            return fault("Find's results with no label");
+        }
+        let (x, y) = (
+            i32::from(self.read16(at + 2)? as i16),
+            i32::from(self.read16(at + 4)? as i16),
+        );
+        let (past, tall) = Self::measured(1, &words)?;
+        self.rectangle_in_draw([x, y, WINDOW_WIDTH - x, tall], 0, Mode::Erase)?;
+        self.draw_text(1, &words, (x, y), Ink::Paint)?;
+        Ok(((x, y), past))
+    }
+
+    /// The pictures a probe asked for due by now taken, of the page so
+    /// far, Stop at its foot [measured: case:findsearching].
+    fn pictures_while_searching(&mut self) -> Answer {
+        self.spent();
+        self.read_pen_requests();
+        self.pictures_taken(Some(self.events.ticks))
     }
 
     /// What the Find form's field is given, chosen: where the form active
@@ -458,12 +519,15 @@ impl Engine {
         let [x, y, wide, _] = self.row_rectangle(table, line)?;
         let text: i32 = title.iter().map(|&c| width(0, c)).sum();
         let left = x + (wide - 3 - text) / 2;
+        self.cpu.cycles += HEADER_CLOCKS / 4;
+        self.pictures_while_searching()?;
         self.draw_text(0, &title, (left, y), Ink::Paint)?;
         self.rectangle_in_draw([x, y + 5, left - 3 - x, 1], 0, Mode::Draw)?;
         let right = left + text + 3;
         self.rectangle_in_draw([right, y + 5, x + wide - right, 1], 0, Mode::Draw)?;
         self.set_row_usable(table, line, true, false)?;
         self.write16(params + LINE_NUMBER, line + 1)?;
+        self.cpu.cycles += 3 * HEADER_CLOCKS / 4;
         self.answer_number(0)
     }
 

@@ -1,0 +1,3 @@
+about = "Find's results while it searches"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

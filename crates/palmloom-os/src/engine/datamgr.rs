@@ -2110,9 +2110,14 @@ impl Engine {
                 (kind == 0 || *k == kind) && (creator == 0 || *c == creator)
             });
         let found = found.map(|(index, &(id, _, _))| (index, id));
-        if new_search {
+        // Of the latest versions only, every one gone through, found or
+        // not, a search gone on with too (280,000 to 291,000 clocks, Find's
+        // and those of the programs it asks, traced).
+        let latest = self.byte(sp + 14)? != 0;
+        if new_search || latest {
             let any = kind == 0 && creator == 0;
-            self.cpu.cycles += self.search_clocks(found.map(|(_, id)| id), any) as u64;
+            let to = found.map(|(_, id)| id).filter(|_| !latest);
+            self.cpu.cycles += self.search_clocks(to, any) as u64;
         }
         let Some((index, id)) = found else {
             return self.dm_error(ERR_CANT_FIND);
@@ -2130,8 +2135,8 @@ impl Engine {
     /// one of the ROM's, 11,200 none (the calls of `DietLog`, `HitPoint`,
     /// `List` and `OnTap`, traced, and case:trapcost26). Of the reset's the
     /// Address Book's is the fifth; the others, their places not told here,
-    /// are taken for the sixth. A search gone on with is not measured, and
-    /// nothing charged.
+    /// are taken for the sixth. A search gone on with, but of the latest
+    /// versions only, is not measured, and nothing charged.
     fn search_clocks(&self, found: Option<u32>, any: bool) -> f64 {
         const MORE: f64 = 9_310.0;
         const ADDRESS: u32 = u32::from_be_bytes(*b"addr");

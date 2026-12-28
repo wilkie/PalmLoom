@@ -1,0 +1,3 @@
+about = "A To Do item with a note, its text to the field's edge"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

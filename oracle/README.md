@@ -1368,6 +1368,20 @@ Options (`modalfind`), nor the keyboard where the focused field cannot be
 edited, as the Calculator's (`calcabc`). The keyboard's Done, its text of
 another number of lines, queues a `fldHeightChangedEvent` (`keyboardheight`).
 
+`FntWordWrap` of text whose last word fits takes the spaces after it, and a
+newline after those, past the width; a tab past it ends the line before it, and
+the newline after goes on the next line (`wrapedges`). A table's text item with
+a note has seven pixels less, and only the first eleven rows at its right are
+the note's (`todonoteedge`). A tapped item's field has the insertion point as
+the pen goes down (`tablepress`). A field that cannot be edited, as the
+Calculator's, gets none from a tap (`calctap`).
+
+A page scrolled takes the time its lines take to draw, before the insertion
+point's next turn is set (`scrollpress`). Find shows "Searching..." and its
+headings as it comes to each program, about three ticks for each, most of them
+spent seeking the next; the program that called it, searched first, is sought
+and passed over later in the order (`findsearching`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

@@ -1560,6 +1560,18 @@ impl Engine {
         self.scroll_field(field, lines, down)
     }
 
+    /// What a field scrolled a page, or to a position, spends drawing
+    /// itself again: as `FldDrawField` does (Memo Pad's memos of eleven
+    /// lines and To Do's note, 1,890,000 to 2,170,000 clocks each, traced:
+    /// case:scrollpress, case:todonotekey).
+    fn field_scrolled(&mut self, field: u32) -> Answer {
+        if self.field_attr(field)? & VISIBLE != 0 {
+            let clocks = self.field_draw_cost(field)?;
+            self.cpu.cycles += clocks as u64;
+        }
+        Ok(())
+    }
+
     /// A field's top line, the lines it shows, and the lines of its text.
     pub(super) fn field_lines(&self, field: u32) -> Result<(usize, usize, usize), Stop> {
         let shape = self.shape(field)?;
@@ -1581,8 +1593,15 @@ impl Engine {
         } else {
             top.saturating_sub(lines)
         };
+        let was = self.top_line(field);
         self.fields.kept.insert(field, (at, top));
         self.redraw_field(field)?;
+        // By more than a line, however few it moves, all of it drawn again
+        // [read out: +$375A6; measured: case:scrollpress]; by one, the
+        // rest moved and one line drawn, not measured.
+        if lines != 1 && usize::from(top) != was {
+            self.field_scrolled(field)?;
+        }
         self.update_insertion(field)
     }
 
@@ -2060,9 +2079,13 @@ impl Engine {
             // blink begins as it lifts (memoundo3's tap after the text
             // and fieldselect's drag off its right: off and on each 0.6
             // tick until then, traced) [read out: +$38128 to +$3818E].
+            // On again only in a field that can be edited [read out:
+            // +$3817E; measured: case:calctap].
             if self.past_insertion_line(field, up)? {
                 self.insertion_enable(false)?;
-                self.insertion_enable(true)?;
+                if self.field_attr(field)? & EDITABLE != 0 {
+                    self.insertion_enable(true)?;
+                }
             }
             return self.tap_shift(field, anchor);
         }
@@ -2178,6 +2201,7 @@ impl Engine {
         if line != self.top_line(field) || handed {
             self.fields.kept.insert(field, (at, line as u16));
             self.redraw_field(field)?;
+            self.field_scrolled(field)?;
             self.update_insertion(field)?;
         }
         Ok(())
@@ -2444,6 +2468,8 @@ impl Engine {
         self.write32(field + TEXT, text)?;
         self.write16(field + LENGTH, length)?;
         self.fields.kept.remove(&field);
+        let clocks = self.field_draw_cost(field)?;
+        self.cpu.cycles += clocks as u64;
         self.draw_field(field)?;
         self.write32(field + TEXT, 0)?;
         self.write16(field + LENGTH, 0)?;

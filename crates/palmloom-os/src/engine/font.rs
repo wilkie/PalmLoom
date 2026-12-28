@@ -41,34 +41,33 @@ pub(super) fn tab(x: i32) -> i32 {
 /// newline; spaces and tabs, tabs to their stops, never too wide, and
 /// taken with the word before them; a word that is too wide put on the
 /// next line, or, alone on its line, broken where it no longer fits, even
-/// before its first character [measured: case:text#wrap]. A word that
-/// ends exactly at the width and has a space after it goes on the next
-/// line too, when a word is before it: one record measures that.
+/// before its first character [measured: case:text#wrap]. A space or a tab
+/// where the line is full already ends it after the space before, or, the
+/// first on it, after itself, the spaces that follow taken and a newline
+/// after them; a newline past the width after a tab goes on the next
+/// line [read out: +$387AC; measured: case:wrapedges].
 pub(super) fn wrap(font: usize, text: &[u8], max: i32) -> usize {
-    let (mut x, mut at, mut after_space) = (0, 0, None);
+    let (mut x, mut at, mut after_space) = (0, 0, 0);
     while let Some(&c) = text.get(at) {
-        if c == NEWLINE {
-            return at + 1;
-        }
-        if c == SPACE || c == TAB {
-            if let Some(space) = after_space
-                && x >= max
-                && at > 0
-                && text[at - 1] != SPACE
-                && text[at - 1] != TAB
-            {
-                return space;
-            }
-            x = if c == TAB { tab(x) } else { x + width(font, c) };
-            at += 1;
-            after_space = Some(at);
-            continue;
-        }
-        if x + width(font, c) > max {
-            return after_space.unwrap_or(at);
-        }
-        x += width(font, c);
         at += 1;
+        if c == SPACE || c == TAB {
+            if x >= max {
+                let mut end = if after_space == 0 { at } else { after_space };
+                while text.get(end) == Some(&SPACE) {
+                    end += 1;
+                }
+                return end + usize::from(text.get(end) == Some(&NEWLINE));
+            }
+            after_space = at;
+            x = if c == TAB { tab(x) } else { x + width(font, c) };
+        } else if c == NEWLINE {
+            return if x > max && at > 1 && text[at - 2] != SPACE { after_space } else { at };
+        } else {
+            x += width(font, c);
+            if x > max {
+                return if after_space == 0 { at - 1 } else { after_space };
+            }
+        }
     }
     at
 }
