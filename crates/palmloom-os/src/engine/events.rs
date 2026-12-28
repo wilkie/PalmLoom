@@ -1827,9 +1827,14 @@ impl Engine {
         from: u32,
         kind: u16,
         data: &[u8],
-        (x, y): (i32, i32),
+        point: (i32, i32),
     ) -> Answer {
         self.enqueue_made_of(from, kind, false, data)?;
+        self.pointed(point)
+    }
+
+    /// The event last queued given a point of the active window.
+    pub(super) fn pointed(&mut self, (x, y): (i32, i32)) -> Answer {
         let (left, top) = self.active_origin()?;
         if let Some(queued) = self.events.queue.back_mut() {
             queued[4..6].copy_from_slice(&(x as i16 + left).to_be_bytes());

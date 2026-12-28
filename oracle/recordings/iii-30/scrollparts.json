@@ -1,0 +1,838 @@
+{
+  "case": "scrollparts",
+  "caseHash": "sha256:e4d8a51561d0f4944cbe66aed34f2d9402fec9106b3001910da2193736b31cbd",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "open 0",
+          "function": "event",
+          "result": "23 0 0 0 0 1900",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "event",
+          "result": "5 0 0 0 the form's nil",
+          "section": "open"
+        },
+        {
+          "args": "open 1",
+          "function": "dispatched",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open 2",
+          "function": "event",
+          "result": "24 0 0 0 0 1900",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "events",
+          "result": "3",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "repeats",
+          "result": "0",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "last",
+          "result": "-1",
+          "section": "open"
+        },
+        {
+          "args": "open",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "open"
+        },
+        {
+          "args": "stroke 156,135 156,135 110,135 110,135 110,135 after 100",
+          "function": "pen",
+          "result": "2000",
+          "section": "off"
+        },
+        {
+          "args": "off 0",
+          "function": "event",
+          "result": "1 1 156 134 170",
+          "section": "off"
+        },
+        {
+          "args": "off 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "off"
+        },
+        {
+          "args": "off 1",
+          "function": "event",
+          "result": "32 1 156 134 1901 its object",
+          "section": "off"
+        },
+        {
+          "args": "off 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "off"
+        },
+        {
+          "args": "off 2",
+          "function": "exit",
+          "result": "33 0 110 134 1901 its object 7 7",
+          "section": "off"
+        },
+        {
+          "args": "off 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "off"
+        },
+        {
+          "args": "off 3",
+          "function": "event",
+          "result": "2 0 110 134 156 134 110 134",
+          "section": "off"
+        },
+        {
+          "args": "off 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "events",
+          "result": "4",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "repeats",
+          "result": "7",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "last",
+          "result": "7",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "drawn",
+          "result": "0C9774D3 204 153 20 159 136",
+          "section": "off"
+        },
+        {
+          "args": "off",
+          "function": "bar",
+          "result": "7 0 100 10",
+          "section": "off"
+        },
+        {
+          "args": "stroke 156,135 146,135 146,135 146,135 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "near"
+        },
+        {
+          "args": "near 0",
+          "function": "event",
+          "result": "1 1 156 134 170",
+          "section": "near"
+        },
+        {
+          "args": "near 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "near"
+        },
+        {
+          "args": "near 1",
+          "function": "event",
+          "result": "32 1 156 134 1901 its object",
+          "section": "near"
+        },
+        {
+          "args": "near 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "near"
+        },
+        {
+          "args": "near 2",
+          "function": "exit",
+          "result": "33 0 146 134 1901 its object 21 21",
+          "section": "near"
+        },
+        {
+          "args": "near 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "near"
+        },
+        {
+          "args": "near 3",
+          "function": "event",
+          "result": "2 0 146 134 156 134 146 134",
+          "section": "near"
+        },
+        {
+          "args": "near 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "near"
+        },
+        {
+          "args": "near",
+          "function": "events",
+          "result": "4",
+          "section": "near"
+        },
+        {
+          "args": "near",
+          "function": "repeats",
+          "result": "14",
+          "section": "near"
+        },
+        {
+          "args": "near",
+          "function": "last",
+          "result": "21",
+          "section": "near"
+        },
+        {
+          "args": "near",
+          "function": "drawn",
+          "result": "5CB03E8E 204 153 20 159 136",
+          "section": "near"
+        },
+        {
+          "args": "near",
+          "function": "bar",
+          "result": "21 0 100 10",
+          "section": "near"
+        },
+        {
+          "args": "stroke 156,135 156,135 110,135 110,135 156,135 156,135 after 100",
+          "function": "pen",
+          "result": "2500",
+          "section": "back"
+        },
+        {
+          "args": "back 0",
+          "function": "event",
+          "result": "1 1 156 134 170",
+          "section": "back"
+        },
+        {
+          "args": "back 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "back"
+        },
+        {
+          "args": "back 1",
+          "function": "event",
+          "result": "32 1 156 134 1901 its object",
+          "section": "back"
+        },
+        {
+          "args": "back 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "back"
+        },
+        {
+          "args": "back 2",
+          "function": "exit",
+          "result": "33 0 156 134 1901 its object 33 33",
+          "section": "back"
+        },
+        {
+          "args": "back 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "back"
+        },
+        {
+          "args": "back 3",
+          "function": "event",
+          "result": "2 0 156 134 156 134 156 134",
+          "section": "back"
+        },
+        {
+          "args": "back 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "back"
+        },
+        {
+          "args": "back",
+          "function": "events",
+          "result": "4",
+          "section": "back"
+        },
+        {
+          "args": "back",
+          "function": "repeats",
+          "result": "12",
+          "section": "back"
+        },
+        {
+          "args": "back",
+          "function": "last",
+          "result": "33",
+          "section": "back"
+        },
+        {
+          "args": "back",
+          "function": "drawn",
+          "result": "17D9C331 204 153 20 159 136",
+          "section": "back"
+        },
+        {
+          "args": "back",
+          "function": "bar",
+          "result": "33 0 100 10",
+          "section": "back"
+        },
+        {
+          "args": "stroke 156,50 156,110 156,110 156,110 after 100",
+          "function": "pen",
+          "result": "2500",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 0",
+          "function": "event",
+          "result": "1 1 156 49 170",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 1",
+          "function": "event",
+          "result": "32 1 156 49 1901 its object",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 2",
+          "function": "exit",
+          "result": "33 0 156 110 1901 its object 80 80",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 3",
+          "function": "event",
+          "result": "2 0 156 110 156 49 156 110",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead",
+          "function": "events",
+          "result": "4",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead",
+          "function": "repeats",
+          "result": "8",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead",
+          "function": "last",
+          "result": "80",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead",
+          "function": "drawn",
+          "result": "FCE7F0AB 204 153 20 159 136",
+          "section": "ahead"
+        },
+        {
+          "args": "ahead",
+          "function": "bar",
+          "result": "80 0 100 10",
+          "section": "ahead"
+        },
+        {
+          "args": "stroke 156,120 156,30 156,30 156,30 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "behind"
+        },
+        {
+          "args": "behind 0",
+          "function": "event",
+          "result": "1 1 156 119 170",
+          "section": "behind"
+        },
+        {
+          "args": "behind 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "behind"
+        },
+        {
+          "args": "behind 1",
+          "function": "event",
+          "result": "32 1 156 119 1901 its object",
+          "section": "behind"
+        },
+        {
+          "args": "behind 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "behind"
+        },
+        {
+          "args": "behind 2",
+          "function": "exit",
+          "result": "33 0 156 29 1901 its object 60 60",
+          "section": "behind"
+        },
+        {
+          "args": "behind 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "behind"
+        },
+        {
+          "args": "behind 3",
+          "function": "event",
+          "result": "2 0 156 29 156 119 156 29",
+          "section": "behind"
+        },
+        {
+          "args": "behind 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "behind"
+        },
+        {
+          "args": "behind",
+          "function": "events",
+          "result": "4",
+          "section": "behind"
+        },
+        {
+          "args": "behind",
+          "function": "repeats",
+          "result": "3",
+          "section": "behind"
+        },
+        {
+          "args": "behind",
+          "function": "last",
+          "result": "60",
+          "section": "behind"
+        },
+        {
+          "args": "behind",
+          "function": "drawn",
+          "result": "1827A890 204 153 20 159 136",
+          "section": "behind"
+        },
+        {
+          "args": "behind",
+          "function": "bar",
+          "result": "60 0 100 10",
+          "section": "behind"
+        },
+        {
+          "args": "stroke 156,130 156,130 100,130 100,130 100,130 after 100",
+          "function": "pen",
+          "result": "1230",
+          "section": "beside"
+        },
+        {
+          "args": "beside 0",
+          "function": "event",
+          "result": "1 1 156 129 170",
+          "section": "beside"
+        },
+        {
+          "args": "beside 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "beside"
+        },
+        {
+          "args": "beside 1",
+          "function": "event",
+          "result": "32 1 156 129 1901 its object",
+          "section": "beside"
+        },
+        {
+          "args": "beside 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "beside"
+        },
+        {
+          "args": "beside 2",
+          "function": "exit",
+          "result": "33 0 100 129 1901 its object 40 40",
+          "section": "beside"
+        },
+        {
+          "args": "beside 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "beside"
+        },
+        {
+          "args": "beside 3",
+          "function": "event",
+          "result": "2 0 100 129 156 129 100 129",
+          "section": "beside"
+        },
+        {
+          "args": "beside 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "events",
+          "result": "4",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "repeats",
+          "result": "4",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "last",
+          "result": "40",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "drawn",
+          "result": "6E9C0DA5 204 153 20 159 136",
+          "section": "beside"
+        },
+        {
+          "args": "beside",
+          "function": "bar",
+          "result": "40 0 100 10",
+          "section": "beside"
+        },
+        {
+          "args": "stroke 156,78 156,79 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 0",
+          "function": "event",
+          "result": "1 1 156 77 170",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 1",
+          "function": "event",
+          "result": "32 1 156 77 1901 its object",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 2",
+          "function": "exit",
+          "result": "33 0 156 77 1901 its object 49 49",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 3",
+          "function": "event",
+          "result": "2 0 156 78 156 77 156 78",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble",
+          "function": "events",
+          "result": "4",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble",
+          "function": "repeats",
+          "result": "1",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble",
+          "function": "last",
+          "result": "49",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble",
+          "function": "drawn",
+          "result": "886EDC42 204 153 20 159 136",
+          "section": "wobble"
+        },
+        {
+          "args": "wobble",
+          "function": "bar",
+          "result": "49 0 100 10",
+          "section": "wobble"
+        },
+        {
+          "args": "stroke 156,78 156,83 after 100",
+          "function": "pen",
+          "result": "600",
+          "section": "moved"
+        },
+        {
+          "args": "moved 0",
+          "function": "event",
+          "result": "1 1 156 77 170",
+          "section": "moved"
+        },
+        {
+          "args": "moved 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "moved"
+        },
+        {
+          "args": "moved 1",
+          "function": "event",
+          "result": "32 1 156 77 1901 its object",
+          "section": "moved"
+        },
+        {
+          "args": "moved 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "moved"
+        },
+        {
+          "args": "moved 2",
+          "function": "exit",
+          "result": "33 0 156 80 1901 its object 52 52",
+          "section": "moved"
+        },
+        {
+          "args": "moved 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "moved"
+        },
+        {
+          "args": "moved 3",
+          "function": "event",
+          "result": "2 0 156 82 156 77 156 82",
+          "section": "moved"
+        },
+        {
+          "args": "moved 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "moved"
+        },
+        {
+          "args": "moved",
+          "function": "events",
+          "result": "4",
+          "section": "moved"
+        },
+        {
+          "args": "moved",
+          "function": "repeats",
+          "result": "2",
+          "section": "moved"
+        },
+        {
+          "args": "moved",
+          "function": "last",
+          "result": "52",
+          "section": "moved"
+        },
+        {
+          "args": "moved",
+          "function": "drawn",
+          "result": "9E84ABB0 204 153 20 159 136",
+          "section": "moved"
+        },
+        {
+          "args": "moved",
+          "function": "bar",
+          "result": "52 0 100 10",
+          "section": "moved"
+        },
+        {
+          "args": "stroke 156,135 156,135 after 100",
+          "function": "pen",
+          "result": "800",
+          "section": "limit"
+        },
+        {
+          "args": "limit 0",
+          "function": "event",
+          "result": "1 1 156 134 170",
+          "section": "limit"
+        },
+        {
+          "args": "limit 0",
+          "function": "dispatched",
+          "result": "1",
+          "section": "limit"
+        },
+        {
+          "args": "limit 1",
+          "function": "event",
+          "result": "32 1 156 134 1901 its object",
+          "section": "limit"
+        },
+        {
+          "args": "limit 1",
+          "function": "dispatched",
+          "result": "1",
+          "section": "limit"
+        },
+        {
+          "args": "limit 2",
+          "function": "exit",
+          "result": "33 0 156 134 1901 its object 100 100",
+          "section": "limit"
+        },
+        {
+          "args": "limit 2",
+          "function": "dispatched",
+          "result": "0",
+          "section": "limit"
+        },
+        {
+          "args": "limit 3",
+          "function": "event",
+          "result": "2 0 156 134 156 134 156 134",
+          "section": "limit"
+        },
+        {
+          "args": "limit 3",
+          "function": "dispatched",
+          "result": "0",
+          "section": "limit"
+        },
+        {
+          "args": "limit",
+          "function": "events",
+          "result": "4",
+          "section": "limit"
+        },
+        {
+          "args": "limit",
+          "function": "repeats",
+          "result": "1",
+          "section": "limit"
+        },
+        {
+          "args": "limit",
+          "function": "last",
+          "result": "100",
+          "section": "limit"
+        },
+        {
+          "args": "limit",
+          "function": "drawn",
+          "result": "F292BFA8 206 153 20 159 136",
+          "section": "limit"
+        },
+        {
+          "args": "limit",
+          "function": "bar",
+          "result": "100 0 100 10",
+          "section": "limit"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

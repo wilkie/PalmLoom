@@ -34,6 +34,13 @@ const PAGE: u32 = 18;
 /// The attributes: drawn by the form, and showing what it has to scroll.
 const VISIBLE: u16 = 0x4000;
 const SHOWN: u16 = 0x1000;
+/// Of the attributes, the part the pen went down on.
+const PART: u16 = 0x0F00;
+const ARROW_UP: u8 = 0;
+const ARROW_DOWN: u8 = 1;
+const PAGE_UP: u8 = 2;
+const PAGE_DOWN: u8 = 3;
+const CAR: u8 = 4;
 /// The fewest rows a car has.
 const LEAST_CAR: i32 = 10;
 
@@ -127,46 +134,99 @@ impl Engine {
         Ok(BarParts { arrow, track_top: top + arrow, track, car, car_top: top + arrow + along })
     }
 
-    /// How far the pen at a point of the active window moves a bar's
-    /// value: an arrow one, the track above or below the car a page, the
-    /// car nothing [measured: case:scrollpen]. The arrows are taken to
-    /// reach to the track, which is not measured.
-    fn scroll_step(&mut self, bar: u32, (_, y): (i32, i32)) -> Result<i32, Stop> {
-        let BarParts { track_top, track, car, car_top, .. } = self.bar_parts(bar)?;
-        let page = i32::from(self.read16(bar + PAGE)? as i16);
-        Ok(if y < track_top {
-            -1
-        } else if y >= track_top + track {
-            1
-        } else if y < car_top {
-            -page
-        } else if y >= car_top + car {
-            page
-        } else {
-            0
-        })
+    /// The bounds of a bar's part, in the active window: its arrows, the
+    /// track above and below the car, or the car [read out: +$4FC18].
+    fn part_bounds(&mut self, bar: u32, part: u8) -> Result<[i32; 4], Stop> {
+        let [left, top, wide, _] = self.rect_at(bar)?;
+        let BarParts { arrow, track_top, track, car, car_top } = self.bar_parts(bar)?;
+        let (from, tall) = match part {
+            ARROW_UP => (top, arrow),
+            ARROW_DOWN => (track_top + track, arrow),
+            PAGE_UP => (track_top, car_top - track_top),
+            PAGE_DOWN => (car_top + car, track_top + track - car_top - car),
+            _ => (car_top, car),
+        };
+        Ok([left, from, wide, tall])
     }
 
-    /// `sclEnterEvent`: the bar's value moved as the pen says, drawn, and
-    /// a repeat queued, timed now, of the value before and after; nothing
-    /// to move, the pen waited on to be lifted and the exit queued
-    /// [measured: case:scrollpen].
+    /// `sclEnterEvent`: the part under the pen kept as the bar's own, and
+    /// the bar's value moved as it says, drawn, and a repeat queued, timed
+    /// now, of the value before and after; nothing to move, the pen
+    /// followed till there is or it is lifted, and the exit queued
+    /// [measured: case:scrollpen, case:scrollparts; read out: +$5022E].
     pub(super) fn scroll_bar_entered(&mut self, event: u32) -> Result<bool, Stop> {
         let bar = self.read32(event + 10)?;
         self.read_pen_requests();
-        let point = (
-            i32::from(self.read16(event + 4)? as i16),
-            i32::from(self.read16(event + 6)? as i16),
-        );
-        if self.scroll_step(bar, point)? == 0 {
+        let point = self.event_point(event)?;
+        let mut part = ARROW_UP;
+        while part < CAR && !Self::contains(self.part_bounds(bar, part)?, point) {
+            part += 1;
+        }
+        let attr = self.read16(bar + ATTR)? & !PART;
+        self.write16(bar + ATTR, attr | u16::from(part) << 8)?;
+        if part == CAR {
             let car_top = self.car_top(bar)?;
             self.forms.car = Some((bar, point.1 - car_top, 0));
             let value = self.car_value(bar, point)?;
             self.forms.car = Some((bar, point.1 - car_top, value));
             return self.car_moved(event, bar, value);
         }
-        let time = self.events.ticks;
-        self.scroll_bar_move(event, bar, time)
+        let now = self.events.ticks;
+        self.part_held(event, bar, part, now)
+    }
+
+    /// An event's point.
+    fn event_point(&self, event: u32) -> Result<(i32, i32), Stop> {
+        Ok((
+            i32::from(self.read16(event + 4)? as i16),
+            i32::from(self.read16(event + 6)? as i16),
+        ))
+    }
+
+    /// Where the pen is, in the active window: its row the one it was at
+    /// where it is within two of it [read out: +$50320;
+    /// measured: case:scrollparts#wobble, #moved].
+    fn settled(&mut self, row: &mut i32) -> Result<(i32, i32), Stop> {
+        let (x, y) = self.pen_point();
+        let (left, top) = self.active_origin()?;
+        let y = i32::from(y - top);
+        if (y - *row).abs() > 2 {
+            *row = y;
+        }
+        Ok((i32::from(x - left), *row))
+    }
+
+    /// An arrow or the track held: the value moved once it is due and the
+    /// pen on the part, or by it, ten pixels about an arrow, ten each side
+    /// of the track, and a repeat queued; the pen lifted, the exit
+    /// [read out: +$50298 to +$50506; measured: case:scrollparts].
+    fn part_held(&mut self, event: u32, bar: u32, part: u8, due: u32) -> Result<bool, Stop> {
+        let [left, top, wide, tall] = self.part_bounds(bar, part)?;
+        let by = if part == ARROW_UP || part == ARROW_DOWN { 10 } else { 0 };
+        let near = [left - 10, top - by, wide + 20, tall + 2 * by];
+        let page = i32::from(self.read16(bar + PAGE)? as i16);
+        let step = match part {
+            ARROW_UP => -1,
+            ARROW_DOWN => 1,
+            PAGE_UP => -page,
+            _ => page,
+        };
+        let value = self.read16(bar + VALUE)? as i16;
+        let [min, max] = [MIN, MAX].map(|field| self.read16(bar + field).map(|word| word as i16));
+        let moved = (i32::from(value) + step).clamp(i32::from(min?), i32::from(max?)) as i16;
+        let mut row = self.event_point(event)?.1;
+        // Of a tap, five ticks less, as a repeating button's.
+        let short = if self.drag_timed().is_empty() { PEN_SHORT } else { 0 };
+        loop {
+            let point = self.settled(&mut row)?;
+            if self.pen_up_by(due + short) || self.pen_up_by(self.events.ticks) {
+                return self.scroll_bar_exit(event, bar, row);
+            }
+            if self.events.ticks >= due && moved != value && Self::contains(near, point) {
+                return self.scroll_repeat(event, bar, (value, moved), point);
+            }
+            self.events.ticks += 1;
+        }
     }
 
     /// Where a bar's car's top is, drawn, in the active window.
@@ -197,29 +257,36 @@ impl Engine {
     }
 
     /// The car taken: its value set to what the pen gives, if not what it
-    /// is, drawn, and a repeat queued, its point not the pen's, which no
-    /// probe records; else the pen
+    /// is, drawn, and a repeat queued; else the pen
     /// followed, each sample of it, until it gives another or is lifted,
     /// and then the exit [measured: case:scrolldrag].
     fn car_moved(&mut self, event: u32, bar: u32, value: i16) -> Result<bool, Stop> {
         let mut value = value;
+        let mut point = self.event_point(event)?;
         loop {
             let now = self.read16(bar + VALUE)? as i16;
             if value != now {
-                return self.car_repeat(event, bar, now, value);
+                return self.scroll_repeat(event, bar, (now, value), point);
             }
             if !self.pen_down_now() {
                 self.forms.car = None;
-                return self.scroll_bar_exit(event, bar);
+                return self.scroll_bar_exit(event, bar, point.1);
             }
             self.events.ticks += 2;
-            let (x, y) = self.pen_point();
-            let (left, top) = self.active_origin()?;
-            value = self.car_value(bar, (i32::from(x - left), i32::from(y - top)))?;
+            point = self.settled(&mut point.1)?;
+            value = self.car_value(bar, point)?;
         }
     }
 
-    fn car_repeat(&mut self, event: u32, bar: u32, was: i16, value: i16) -> Result<bool, Stop> {
+    /// The bar's value moved, drawn, and its repeat queued, timed now, the
+    /// pen at a point.
+    fn scroll_repeat(
+        &mut self,
+        event: u32,
+        bar: u32,
+        (was, value): (i16, i16),
+        point: (i32, i32),
+    ) -> Result<bool, Stop> {
         self.write16(bar + VALUE, value as u16)?;
         let saved = self.draw;
         self.draw = self.forms.active;
@@ -232,6 +299,7 @@ impl Engine {
         data.extend_from_slice(&value.to_be_bytes());
         data.extend_from_slice(&self.events.ticks.to_be_bytes());
         self.enqueue_made_of(event, SCL_REPEAT, true, &data)?;
+        self.pointed(point)?;
         Ok(true)
     }
 
@@ -246,52 +314,24 @@ impl Engine {
             let value = self.read16(bar + VALUE)? as i16;
             return self.car_moved(event, bar, value);
         }
-        let due = self.read32(event + 18)? + SCROLL_REPEAT;
         self.read_pen_requests();
-        if self.pen_up_by(due + PEN_SHORT) {
-            return self.scroll_bar_exit(event, bar);
-        }
-        self.events.ticks = self.events.ticks.max(due);
-        self.scroll_bar_move(event, bar, due)
-    }
-
-    fn scroll_bar_move(&mut self, event: u32, bar: u32, time: u32) -> Result<bool, Stop> {
-        let point = (
-            i32::from(self.read16(event + 4)? as i16),
-            i32::from(self.read16(event + 6)? as i16),
-        );
-        let step = self.scroll_step(bar, point)?;
-        let value = self.read16(bar + VALUE)? as i16;
-        let [min, max] = [MIN, MAX].map(|field| self.read16(bar + field).map(|word| word as i16));
-        let moved = (i32::from(value) + step).clamp(i32::from(min?), i32::from(max?)) as i16;
-        if moved == value {
-            return self.scroll_bar_exit(event, bar);
-        }
-        self.write16(bar + VALUE, moved as u16)?;
-        let was = self.draw;
-        self.draw = self.forms.active;
-        let drawn = self.draw_scroll_bar(bar);
-        self.draw = was;
-        drawn?;
-        let mut data = self.read16(bar + 8)?.to_be_bytes().to_vec();
-        data.extend_from_slice(&bar.to_be_bytes());
-        data.extend_from_slice(&value.to_be_bytes());
-        data.extend_from_slice(&moved.to_be_bytes());
-        data.extend_from_slice(&time.to_be_bytes());
-        self.enqueue_made_of(event, SCL_REPEAT, true, &data)?;
-        Ok(true)
+        let part = ((self.read16(bar + ATTR)? & PART) >> 8) as u8;
+        let due = self.read32(event + 18)? + SCROLL_REPEAT;
+        self.part_held(event, bar, part, due)
     }
 
     /// The pen waited on to be lifted, and the exit queued, of the value
-    /// as it is, twice.
-    fn scroll_bar_exit(&mut self, event: u32, bar: u32) -> Result<bool, Stop> {
+    /// as it is, twice, and the point it was lifted at, its row settled.
+    fn scroll_bar_exit(&mut self, event: u32, bar: u32, row: i32) -> Result<bool, Stop> {
         self.track_pen();
+        let mut row = row;
+        let point = self.settled(&mut row)?;
         let value = self.read16(bar + VALUE)?;
         let mut data = self.read16(bar + 8)?.to_be_bytes().to_vec();
         data.extend_from_slice(&bar.to_be_bytes());
         data.extend_from_slice(&value.to_be_bytes());
         data.extend_from_slice(&value.to_be_bytes());
-        self.enqueue_made_of(event, SCL_EXIT, false, &data)?;
+        self.enqueue_lifted(event, SCL_EXIT, &data, point)?;
         Ok(true)
     }
 
