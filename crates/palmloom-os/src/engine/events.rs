@@ -175,20 +175,70 @@ const AUTO_REPEAT: u16 = 0x0080;
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Drag {
     points: Vec<(i16, i16)>,
-    began: u32,
+    /// The tick it is seen going down, and the one it is seen lifted.
+    down: u32,
+    until: u32,
+    /// The display's frame the host puts it down at, in thousandths of a
+    /// tick from the reference's power on.
+    put: u64,
+    /// How many ticks the host moves it for.
     ticks: u32,
     next: u32,
 }
 
+/// The ticks here run this far behind the reference's from its power on,
+/// and the pen is seen going down this long after the host puts it down,
+/// in thousandths of a tick (`Engine::pen_seen`).
+const BEHIND: u64 = 226_930;
+const SEEN: u64 = 8_200;
+
+/// The first of the host's display's frames at a time or after it, or the
+/// last not past it, in thousandths of a tick from the reference's power
+/// on: three frames are five ticks.
+fn frame_from(time: u64) -> u64 {
+    (time * 3).div_ceil(5_000) * 5_000 / 3
+}
+
+fn frame_by(time: u64) -> u64 {
+    time * 3 / 5_000 * 5_000 / 3
+}
+
 impl Drag {
-    /// Where the pen is at a tick, on the display: as far along the
-    /// stroke's points as the time is through it, at an even speed, as the
-    /// host moves it, y found as the digitizer finds it.
+    /// A drag seen going down at a tick: moved by the host at each of its
+    /// display's frames, held `DWELL` first and `DWELL_END` last, and seen
+    /// lifted four ticks after the first of the digitizer's samples, every
+    /// second tick from its going down, that finds it so (five drags
+    /// traced to the tick: case:fielddragscroll).
+    fn seen(points: Vec<(i16, i16)>, down: u32, ticks: u32) -> Self {
+        const LIFTED: u64 = 1_600;
+        let put = frame_by((u64::from(down) * 1000 + BEHIND).saturating_sub(SEEN));
+        let moved = frame_from(put + u64::from(DWELL + ticks) * 1000);
+        let lifted = frame_from(moved + u64::from(DWELL_END) * 1000) + LIFTED;
+        let after = lifted.saturating_sub(u64::from(down) * 1000 + BEHIND);
+        let until = down + after.div_ceil(2_000) as u32 * MOVE_TICKS + 4;
+        Self {
+            points,
+            down,
+            until,
+            put,
+            ticks,
+            next: down + MOVE_TICKS,
+        }
+    }
+
+    /// Where the pen is found at a tick, on the display: as far along the
+    /// stroke's points as the host had moved it 3.7 ticks before, at an
+    /// even speed, y found as the digitizer finds it.
     fn at(&self, tick: u32) -> (i16, i16) {
-        let fraction = if self.ticks == 0 {
+        const FOUND: u64 = 3_700;
+        let began = self.put + u64::from(DWELL) * 1000;
+        let frame = frame_by((u64::from(tick) * 1000 + BEHIND).saturating_sub(FOUND));
+        let whole = self.ticks * 1000;
+        let gone = u32::try_from(frame.saturating_sub(began)).unwrap_or(whole).min(whole);
+        let fraction = if whole == 0 {
             1.0
         } else {
-            f64::from(tick.saturating_sub(self.began).min(self.ticks)) / f64::from(self.ticks)
+            f64::from(gone) / f64::from(whole)
         };
         let length = |a: (i16, i16), b: (i16, i16)| {
             f64::from(b.0 - a.0).hypot(f64::from(b.1 - a.1))
@@ -567,13 +617,10 @@ impl Engine {
     /// 459 of 499 taps seen so to the tick, and most of the rest while the
     /// program was busy).
     fn pen_seen(&self, after: u32) -> u32 {
-        const BEHIND: u64 = 226_930;
-        const SEEN: u64 = 8_200;
-        // In thousandths of a tick; three frames are five ticks.
+        // In thousandths of a tick.
         let into = (self.cpu.cycles - self.cycles_counted) * 1000 / CYCLES_PER_TICK;
         let put = u64::from(self.events.ticks) * 1000 + into + u64::from(after) * 100 + BEHIND;
-        let frame = (put * 3).div_ceil(5_000) * 5_000 / 3;
-        ((frame + SEEN).saturating_sub(BEHIND)).div_ceil(1000) as u32
+        ((frame_from(put) + SEEN).saturating_sub(BEHIND)).div_ceil(1000) as u32
     }
 
     /// A step of a program case's timeline, as the host plays it
@@ -609,13 +656,8 @@ impl Engine {
         // draws it [measured: case:pendrag].
         if y < 160 {
             let down = self.events.ticks.max(at);
-            let until = down + DWELL + ms / 10 + DWELL_END;
-            let drag = Drag {
-                points,
-                began: down + DWELL,
-                ticks: ms / 10,
-                next: down + MOVE_TICKS,
-            };
+            let drag = Drag::seen(points, down, ms / 10);
+            let until = drag.until;
             self.woken_at(down);
             self.events.presses.push((down, until));
             self.events.touch = Some((x, digitized(i32::from(y)) as i16, until));
@@ -738,12 +780,26 @@ impl Engine {
         let Some(drag) = &self.events.drag else {
             return Vec::new();
         };
-        (0..=drag.ticks)
+        (drag.down..drag.until)
             .step_by(MOVE_TICKS as usize)
-            .chain([drag.ticks])
             .map(|tick| {
-                let (x, y) = drag.at(drag.began + tick);
+                let (x, y) = drag.at(tick);
                 (i32::from(x), i32::from(y))
+            })
+            .collect()
+    }
+
+    /// Where a drag over the display was, on the display, at each of the
+    /// digitizer's samples till it was lifted, now, with their ticks.
+    pub(super) fn drag_timed(&self) -> Vec<(u32, (i32, i32))> {
+        let Some(drag) = &self.events.drag else {
+            return Vec::new();
+        };
+        (drag.down..drag.until)
+            .step_by(MOVE_TICKS as usize)
+            .map(|tick| {
+                let (x, y) = drag.at(tick);
+                (tick, (i32::from(x), i32::from(y)))
             })
             .collect()
     }
@@ -781,7 +837,7 @@ impl Engine {
     /// The pen moved to where a drag has it now, to its end once lifted.
     fn pen_dragged(&mut self) {
         if let Some(drag) = &self.events.drag {
-            let tick = self.events.ticks.min(drag.began + drag.ticks);
+            let tick = self.events.ticks.min(drag.until);
             let (x, y) = drag.at(tick);
             self.events.pen = (x, y, self.events.pen.2);
             if let Some((_, _, until)) = self.events.touch {

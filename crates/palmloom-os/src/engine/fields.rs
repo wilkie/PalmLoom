@@ -2129,6 +2129,10 @@ impl Engine {
         // [read out: +$380F6 to +$3818E; measured: case:fieldleft].
         let (_, top, _, height) = self.plain_rectangle(field + RECT)?;
         let left_it = !(top..top + height).contains(&up.1);
+        if self.dragged_scrolling(field, anchor, up)? {
+            self.fields.pressed = None;
+            return Ok(());
+        }
         let up = self.last_in_field(field, down, up)?;
         let end = self.offset_at(field, up)?;
         // Lifted where it went down, the insertion point already there:
@@ -2164,10 +2168,87 @@ impl Engine {
         self.redraw_field(field)
     }
 
+    /// A field of lines scrolled by a drag from `anchor` out above it or
+    /// below, where it has more to show that way, a line at a time while
+    /// the pen is there, and the text selected to the first line shown or
+    /// past the last: whether it was [read out: +$380EC to +$38172,
+    /// +$35BF4, +$35C6E]. The insertion point is where the pen last had it
+    /// within the field, kept by its row and its place in it, whatever line
+    /// that row then shows; `fldChangedEvent` once, where it ends on other
+    /// lines [measured: case:fielddragscroll].
+    fn dragged_scrolling(&mut self, field: u32, anchor: usize, up: (i32, i32)) -> Result<bool, Stop> {
+        // A line of six characters down 0.715 of a tick, up 0.775, and each
+        // of the pen's samples 0.32 more (fielddragscroll, traced, 137
+        // lines and 53).
+        const DOWN: f64 = 0.715;
+        const UP: f64 = 0.775;
+        const READ: f64 = 0.32;
+        let samples = self.drag_timed();
+        let Some(&(last, end)) = samples.last() else {
+            return Ok(false);
+        };
+        // A field of a single line never scrolls so [read out: +$35BFE,
+        // +$35C80].
+        if self.field_attr(field)? & SINGLE_LINE != 0 {
+            return Ok(false);
+        }
+        let (left, over) = (end.0 - up.0, end.1 - up.1);
+        let (_, top, _, height) = self.plain_rectangle(field + RECT)?;
+        let shape = self.shape(field)?;
+        let (visible, total) = (shape.visible(), shape.starts.len());
+        let length = shape.text.len();
+        let first = self.top_line(field);
+        let line_start = |line: usize| shape.starts.get(line).copied().unwrap_or(length);
+        let (mut shown, mut scrolled) = (first, false);
+        let mut until = anchor;
+        // The insertion point's row, and how far along it.
+        let mut place = (shape.line_of(anchor).saturating_sub(first), 0);
+        place.1 = anchor - line_start(first + place.0);
+        let mut now = 0.0_f64;
+        for (tick, (x, y)) in samples {
+            let point = (x - left, y - over);
+            let next = f64::from(tick + 2);
+            // None read once it is found lifted, four ticks before the end.
+            now = now.max(f64::from(tick)) + if tick + 2 < last { READ } else { 0.0 };
+            if (top..top + height).contains(&point.1) {
+                self.set_top_line(field, shown);
+                until = self.offset_at(field, point)?;
+                place.0 = shape.line_of(until).saturating_sub(shown);
+                place.1 = until - line_start(shown + place.0);
+                continue;
+            }
+            let above = point.1 < top;
+            while now < next && if above { shown > 0 } else { shown + visible < total } {
+                shown = if above { shown - 1 } else { shown + 1 };
+                until = line_start(if above { shown } else { shown + visible });
+                scrolled = true;
+                now += if above { UP } else { DOWN };
+            }
+        }
+        self.set_top_line(field, first);
+        if !scrolled {
+            return Ok(false);
+        }
+        self.set_selection(field, (anchor.min(until) as u16, anchor.max(until) as u16))?;
+        let at = (line_start(shown + place.0) + place.1).min(length);
+        self.fields.kept.insert(field, (at as u16, shown as u16));
+        self.redraw_field(field)?;
+        self.update_insertion(field)?;
+        if shown != first {
+            self.queue_field_changed(field)?;
+        }
+        Ok(true)
+    }
+
+    fn set_top_line(&mut self, field: u32, top: usize) {
+        let at = self.insertion(field);
+        self.fields.kept.insert(field, (at, top as u16));
+    }
+
     /// Where a drag begun in a field last was that counts: with the pen
     /// above the field, its first line shown, or below it, its last shown,
     /// nothing comes of it [read out: +$380EC, +$35BF4, +$35C6E; measured:
-    /// case:fieldleft]; with more to show, it scrolls, not measured.
+    /// case:fieldleft].
     fn last_in_field(&self, field: u32, down: (i32, i32), up: (i32, i32)) -> Result<(i32, i32), Stop> {
         let (_, top, _, height) = self.plain_rectangle(field + RECT)?;
         let within = |y: i32| (top..top + height).contains(&y);
@@ -2176,16 +2257,11 @@ impl Engine {
             return Ok(up);
         };
         let (left, over) = (end.0 - up.0, end.1 - up.1);
-        let shape = self.shape(field)?;
-        let more_above = self.top_line(field) > 0;
-        let more_below = self.top_line(field) + shape.visible() < shape.starts.len();
         let mut last = down;
         for (x, y) in samples {
             let point = (x - left, y - over);
             if within(point.1) {
                 last = point;
-            } else if point.1 < top && more_above || point.1 >= top && more_below {
-                return super::fault("a drag out of a field with more text that way: not measured");
             }
         }
         Ok(last)

@@ -1030,6 +1030,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `menukeys` | The linefeed and 0x1D written with Memo Pad's menu open: each closes the menu, the list as it was |
 | `menudrag` | The menu follows the pen till it is lifted: from title to title along the bar, down from a title into its pull-down, up from there to the bar, and lifted off both, the pull-down closed and the bar left; a separator does nothing, and an item is the one lifted on. Menu with the menu open closes it |
 | `dialogmenu` | Find's menu open over the Calculator: the command stroke closes it and does no more, and the dialog gone, Menu opens the Calculator's own |
+| `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
 | `backspaceshift` | With no key waiting, a backspace shifts as a space or a linefeed does: the memo emptied, or back to where a sentence begins. A backspace written under the shift only takes the shift away |
 | `keyboardwrite` | Graffiti written while the keyboard is open does nothing; Applications closes it and asks the program to stop |
 | `memocatwrite` | A category's name written with Graffiti in Edit Categories' name dialog, its first letter a capital |
@@ -1421,7 +1422,11 @@ the shift now is, so the dot goes that a stroke in the dialog used up
 
 A drag begun in a field counts only while it is level with it: above or below,
 with no more text that way, the selection stays as it was, and the insertion
-point's blink begins as the pen lifts (`fieldleft`). A dialog's button is pressed
+point's blink begins as the pen lifts (`fieldleft`). With more text that way, a
+field of several lines scrolls a line at a time while the pen is there, some 1.2
+lines a tick, the text selected to the first or last line shown; the insertion
+point stays on its row, so it can end up within the selection
+(`fielddragscroll`). A dialog's button is pressed
 only where the pen both goes down and lifts on it (`dialogdrag`); `SelectDay`'s
 day is the one lifted on, and off the days none is chosen (`daydragged`).
 

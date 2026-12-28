@@ -1,0 +1,8 @@
+// The form the fielddragscroll probe works in.
+
+FORM ID 1310 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Dragged"
+    FIELD ID 1312 AT (10 40 100 44) UNDERLINED MAXCHARS 800 EDITABLE MULTIPLELINES
+END
