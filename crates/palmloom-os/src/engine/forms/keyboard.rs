@@ -170,8 +170,7 @@ impl Engine {
             // left, or right of it, nothing [measured:
             // case:keyboardsides, q, tab, cap and shift at x 1; nothing at
             // x 0, 158 and 159].
-            let at = if point.0 == -1 { (0, point.1) } else { point };
-            if let Some(key) = key_at(&layouts, board, at).filter(|_| point.0 < width) {
+            if let Some(key) = key_at(&layouts, board, point) {
                 state = self.key_tapped(&layouts, board, form, field, (up, down), key, state)?;
                 continue;
             }
@@ -303,7 +302,7 @@ impl Engine {
         let mut on = true;
         for (tick, (x, y)) in self.drag_timed() {
             let [key_left, key_top, width, height] = key.inside;
-            let within = (key_left..=key_left + width).contains(&(x - left))
+            let within = (key_left - 1..key_left + width).contains(&(x - left))
                 && (key_top - 1..=key_top + height).contains(&(y - top));
             if within != on {
                 self.pictures_taken(Some(tick.saturating_sub(1)))?;
@@ -317,16 +316,9 @@ impl Engine {
         if let Some(until) = self.pen_until() {
             self.pictures_taken(Some(until.saturating_sub(1)))?;
         }
-        let (x, y) = self.track_pen();
+        self.track_pen();
         if !on {
             return Ok(state);
-        }
-        let lifted = (i32::from(x) - left, i32::from(y) - top);
-        // A pixel left of the window, as on its first key [measured:
-        // case:keyboardsides].
-        let lifted = if lifted.0 == -1 { (0, lifted.1) } else { lifted };
-        if key_at(layouts, board, lifted).map(|on| on.offset) != Some(key.offset) {
-            return fault("a keyboard key lifted off: not measured");
         }
         // The shift again, off; the shift under cap, both; cap under the
         // shift, cap alone; the shift under both, cap alone; cap under
@@ -685,7 +677,6 @@ impl Modifier {
 /// A key of a layout: where its bytes are, them, and its inside.
 #[derive(Clone, Copy)]
 struct Key {
-    offset: usize,
     bytes: [u8; 6],
     inside: [i32; 4],
     font: u8,
@@ -707,7 +698,7 @@ fn keys(layouts: &[u8], header: usize) -> Vec<Key> {
             };
             let width = i32::from(bytes[3]);
             let inside = [x + 1, top + 1, width - 1, layout.row_height - 1];
-            all.push(Key { offset, bytes, inside, font: layout.font });
+            all.push(Key { bytes, inside, font: layout.font });
             x += width;
             offset += 6;
         }
@@ -720,12 +711,20 @@ fn board_keys(layouts: &[u8], board: usize) -> Vec<Key> {
     BOARDS[board].iter().flat_map(|&header| keys(layouts, header)).collect()
 }
 
-/// The key under a point of the keyboard's window: its inside and the
-/// line at its right edge.
+/// The key under a point of the keyboard's window, within its blocks of
+/// keys: its inside and the lines at its left and below it, a top row's
+/// above it too [read out: +$46F2E to +$46F60, +$46826 to +$4693A;
+/// measured: case:keysedge].
 fn key_at(layouts: &[u8], board: usize, (x, y): (i32, i32)) -> Option<Key> {
+    let within = |block: Layout| {
+        (block.left..block.left + block.width).contains(&x) && (block.top..block.top + block.height).contains(&y)
+    };
+    if !BOARDS[board].iter().filter_map(|&header| Layout::at(layouts, header)).any(within) {
+        return None;
+    }
     board_keys(layouts, board).into_iter().find(|key| {
         let [left, top, width, height] = key.inside;
-        (left..=left + width).contains(&x) && (top..top + height).contains(&y)
+        (left - 1..left + width).contains(&x) && y <= top + height
     })
 }
 

@@ -1,0 +1,3 @@
+about = "The on-screen keyboard tapped on the lines between its keys"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

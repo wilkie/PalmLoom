@@ -2072,7 +2072,9 @@ impl Engine {
         let before = (at - start).min(text.len());
         let edge = |to: usize| font::line_width(usize::from(shape.font), &text[..to]);
         let left = left + self.right_by(field, &shape)?;
-        let (from, to) = if text.is_empty() {
+        // A line of a linefeed alone is not empty [measured:
+        // case:emptyhold].
+        let (from, to) = if text.is_empty() && at == shape.text.len() {
             (left, left + width)
         } else {
             let here = left + edge(before);
