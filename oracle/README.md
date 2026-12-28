@@ -1028,6 +1028,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `pwdset2` | PwdSet with no password set and an empty new one or an old one given, and over one with the old NULL: nothing changed |
 | `menukey` | A letter written with Memo Pad's menu open: the menu closed, the bits behind it back, and the key Memo Pad's, a new memo made |
 | `menukeys` | The linefeed and 0x1D written with Memo Pad's menu open: each closes the menu, the list as it was |
+| `menudrag` | The menu follows the pen till it is lifted: from title to title along the bar, down from a title into its pull-down, up from there to the bar, and lifted off both, the pull-down closed and the bar left; a separator does nothing, and an item is the one lifted on. Menu with the menu open closes it |
 | `keyboardwrite` | Graffiti written while the keyboard is open does nothing; Applications closes it and asks the program to stop |
 | `memocatwrite` | A category's name written with Graffiti in Edit Categories' name dialog, its first letter a capital |
 | `keyboardhelp` | The keyboard's title's "i": its Tips, and Done there back to the keyboard as it was |

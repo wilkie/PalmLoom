@@ -628,15 +628,29 @@ impl Engine {
             KEY_DOWN => {
                 let chr = self.read16(event + 8)?;
                 let modifiers = self.read16(event + 12)?;
-                let command = modifiers & COMMAND_KEY_MASK != 0;
-                if command && chr == VCHR_MENU {
+                if modifiers & COMMAND_KEY_MASK != 0 && chr == VCHR_MENU {
                     let Some(bar) = bar_or_form(self)? else {
                         return Ok(false);
                     };
+                    // With it open, closed [read out: +$43876; measured:
+                    // case:menudrag#key].
                     if self.bar_attr(bar)? & VISIBLE == 0 {
                         self.open_menu(bar)?;
+                    } else {
+                        self.close_menu(bar)?;
                     }
                     return Ok(true);
+                }
+                let bar = if given != 0 { given } else { self.menus.bar };
+                // Any other key with the menu open: the menu closed, the
+                // bits behind it back, and the key left to the program
+                // [read out: +$43888; measured: case:menukey, Memo Pad's
+                // list's i making a new memo; case:menuback#erased, a
+                // backspace; case:menukeys#linefeed, #right; case:menupage,
+                // the scroll buttons].
+                if bar != 0 && self.bar_attr(bar)? & VISIBLE != 0 {
+                    self.close_menu(bar)?;
+                    return Ok(false);
                 }
                 // The command character, as the command stroke makes it,
                 // with no modifier [measured: case:graffitishifts].
@@ -648,25 +662,6 @@ impl Engine {
                     self.show_status(COMMAND_TEXT)?;
                     self.menus.status_until = Some(self.events.ticks + COMMAND_TICKS);
                     return Ok(true);
-                }
-                let bar = if given != 0 { given } else { self.menus.bar };
-                // A letter written with the menu open: the menu closed, the
-                // bits behind it back, and the key left to the program
-                // [measured: case:menukey, Memo Pad's list's i making a new
-                // memo; its trace: `WinRestoreBits` in `MenuHandleEvent`];
-                // a backspace so [measured: case:menuback#erased, the memo's
-                // N erased]; the linefeed and 0x1D so [measured:
-                // case:menukeys#linefeed, #right, Memo Pad's list as it
-                // was]; and the scroll buttons, their keys the command
-                // key's [measured: case:menupage#list, up, #list, down].
-                // Other keys so, not measured.
-                let page = [0x0B, 0x0C].contains(&chr);
-                if bar != 0 && (page || !command) && self.bar_attr(bar)? & VISIBLE != 0 {
-                    if !page && !(0x20..0x100).contains(&chr) && ![0x08, 0x0A, 0x1D].contains(&chr) {
-                        return fault(format!("the key {chr:#x}, not a character, with the menu open: not measured"));
-                    }
-                    self.close_menu(bar)?;
-                    return Ok(false);
                 }
                 if bar == 0 || self.bar_attr(bar)? & COMMAND_PENDING == 0 {
                     return Ok(false);
@@ -728,11 +723,14 @@ impl Engine {
 
     /// A tap on the display that the active form's menu takes: on the
     /// silkscreen's Menu, it opened where the form has one; with it open,
-    /// any above the silkscreen.
+    /// any above the silkscreen, and Menu again closes it, its key
+    /// `MenuHandleEvent`'s as over a form.
     pub(super) fn menu_tapped(&mut self, (x, y): (i16, i16)) -> Result<bool, Stop> {
         let on_menu = super::system::on_menu(x, y);
         if self.menu_showing()? {
-            if !on_menu {
+            if on_menu {
+                self.close_menu(self.menus.bar)?;
+            } else {
                 self.menu_pen(self.menus.bar, (i32::from(x), i32::from(y)))?;
             }
             return Ok(true);
@@ -747,83 +745,141 @@ impl Engine {
         Ok(true)
     }
 
-    fn menu_pen(&mut self, bar: u32, (x, y): (i32, i32)) -> Answer {
-        let inside = |[left, top, width, height]: [i32; 4], (x, y): (i32, i32)| {
-            x >= left && x < left + width && y >= top && y < top + height
-        };
-        let current = self.read16(bar + CUR_MENU)?;
-        if inside(BAR_BOUNDS, (x, y)) {
-            let at = (x - BAR_BOUNDS[0], y - BAR_BOUNDS[1]);
-            let mut on_title = false;
-            for index in 0..self.menu_count(bar)? {
-                let pull_down = self.pull_down(bar, index)?;
-                if !inside(self.rect(pull_down + TITLE_BOUNDS)?, at) {
-                    continue;
-                }
-                on_title = true;
-                if index == current {
-                    // The title of the pull-down open: it closed, the bar
-                    // left, and none current, so that the menu opens again
-                    // without one [measured: case:datemenus#title,
-                    // #reopened].
-                    self.close_pull_down(bar, current)?;
-                    self.write16(bar + CUR_MENU, NO_MENU)?;
-                } else {
-                    if current != NO_MENU {
-                        self.close_pull_down(bar, current)?;
-                    }
-                    self.write16(bar + CUR_MENU, index)?;
-                    self.write16(bar + CUR_ITEM, 0xFFFF)?;
-                    self.open_pull_down(bar, index)?;
-                }
+    /// The title of the bar at a point in it.
+    fn title_at(&self, bar: u32, (x, y): (i32, i32)) -> Result<u16, Stop> {
+        for index in 0..self.menu_count(bar)? {
+            let title = self.rect(self.pull_down(bar, index)? + TITLE_BOUNDS)?;
+            if inside(title, (x - BAR_BOUNDS[0], y)) {
+                return Ok(index);
             }
-            // The bar past its titles: the pull-down open closed, the bar
-            // left, as by its title [measured: case:mailmenus#bar, Mail's
-            // Options closed so].
-            if !on_title && current != NO_MENU {
-                self.close_pull_down(bar, current)?;
-                self.write16(bar + CUR_MENU, NO_MENU)?;
-            }
-            let window = self.read32(bar + BAR_WIN)?;
-            self.change_window(self.events.active, window, None);
-            self.draw = window;
-            return Ok(());
         }
-        if current == NO_MENU {
-            return self.close_menu(bar);
-        }
-        let pull_down = self.pull_down(bar, current)?;
-        let bounds @ [_, top, _, _] = self.rect(pull_down + BOUNDS)?;
-        if !inside(bounds, (x, y)) {
-            self.write16(bar + CUR_ITEM, 0xFFFF)?;
-            return self.close_menu(bar);
-        }
-        // Chosen as the pen goes down, not followed until it is lifted: the
-        // window events after say it is down [measured: case:menus#Cut].
+        Ok(NO_MENU)
+    }
+
+    /// What of a pull-down is at a row of the display.
+    fn menu_item_at(&self, pull_down: u32, y: i32) -> Result<Under, Stop> {
         let line = Self::measured(STANDARD, b"")?.1;
-        let mut row = top;
+        let mut row = self.rect(pull_down + BOUNDS)?[1];
         for item in 0..self.item_count(pull_down)? {
             let at = self.item(pull_down, item)?;
             if self.byte(at + 3)? != 0 {
                 continue;
             }
             let separator = self.string(self.read32(at + 4)?)? == b"-";
-            let height = if separator { 5 } else { line };
-            if y >= row && y < row + height {
-                if separator {
-                    return Ok(());
-                }
-                self.write16(bar + CUR_ITEM, item)?;
-                // The pen followed until it is lifted before the menu
-                // closes (memoclip's Paste: `RctPtInRectangle` each sample
-                // until it lifts, then the menu's event and its window
-                // taken away: traced).
-                self.track_pen();
-                self.close_menu(bar)?;
-                return self.queue_menu_event(self.read16(at)?);
+            row += if separator { 5 } else { line };
+            if y < row {
+                return Ok(if separator { Under::Separator } else { Under::Item(item) });
             }
-            row += height;
         }
+        Ok(Under::Nothing)
+    }
+
+    /// The pull-down open closed, if one is, and another opened, if any.
+    fn change_pull_down(&mut self, bar: u32, to: u16) -> Answer {
+        let current = self.read16(bar + CUR_MENU)?;
+        if current != NO_MENU {
+            self.close_pull_down(bar, current)?;
+        }
+        self.write16(bar + CUR_MENU, to)?;
+        self.write16(bar + CUR_ITEM, 0xFFFF)?;
+        if to == NO_MENU { Ok(()) } else { self.open_pull_down(bar, to) }
+    }
+
+    /// The pen down with the menu open: outside it, it closes. On the bar,
+    /// the title under the pen has its pull-down open, on none no
+    /// pull-down is, and off the bar down from the title the pen is the
+    /// pull-down's; lifted on the title whose pull-down was open as it went
+    /// down, that closed. On the pull-down, the item under the pen is
+    /// chosen as it is lifted, on a separator nothing, and off it the
+    /// pull-down closed and the bar left; above it, the pen is the bar's
+    /// [read out: +$430B0, +$43262; measured: case:menus, case:datemenus,
+    /// case:mailmenus#bar, case:menudrag].
+    fn menu_pen(&mut self, bar: u32, point: (i32, i32)) -> Answer {
+        let mut current = self.read16(bar + CUR_MENU)?;
+        let mut on_bar = inside(BAR_BOUNDS, point);
+        if !on_bar {
+            let on_pull_down =
+                current != NO_MENU && inside(self.rect(self.pull_down(bar, current)? + BOUNDS)?, point);
+            if !on_pull_down {
+                self.write16(bar + CUR_ITEM, 0xFFFF)?;
+                return self.close_menu(bar);
+            }
+        }
+        let mut samples = self.drag_samples();
+        samples.insert(0, point);
+        let mut under = Under::Nothing;
+        // Whether the pull-down open is the one that was as the pen went
+        // down on its title.
+        let mut kept = on_bar && current != NO_MENU;
+        for (x, y) in samples {
+            if on_bar {
+                let within = inside(BAR_BOUNDS, (x, y));
+                let title = self.title_at(bar, (x, 1))?;
+                if !within && current != NO_MENU && title == current && y - BAR_BOUNDS[1] >= 12 {
+                    on_bar = false;
+                    continue;
+                }
+                let to = if within { title } else { NO_MENU };
+                if to != current {
+                    self.change_pull_down(bar, to)?;
+                    (current, kept) = (to, false);
+                }
+                continue;
+            }
+            let pull_down = self.pull_down(bar, current)?;
+            let bounds = self.rect(pull_down + BOUNDS)?;
+            under = if inside(bounds, (x, y)) {
+                self.menu_item_at(pull_down, y)?
+            } else {
+                Under::Nothing
+            };
+            if y - bounds[1] < -1 {
+                self.change_pull_down(bar, NO_MENU)?;
+                (current, kept, on_bar) = (NO_MENU, false, true);
+            }
+        }
+        if on_bar {
+            // The title of the pull-down open: it closed, the bar left, and
+            // none current, so that the menu opens again without one
+            // [measured: case:datemenus#title, #reopened].
+            if kept {
+                self.change_pull_down(bar, NO_MENU)?;
+            }
+            return self.bar_active(bar);
+        }
+        let item = match under {
+            Under::Item(item) => item,
+            Under::Separator => return Ok(()),
+            Under::Nothing => {
+                self.change_pull_down(bar, NO_MENU)?;
+                return self.bar_active(bar);
+            }
+        };
+        self.write16(bar + CUR_ITEM, item)?;
+        let at = self.item(self.pull_down(bar, current)?, item)?;
+        // The pen followed until it is lifted before the menu closes
+        // (memoclip's Paste: `RctPtInRectangle` each sample until it lifts,
+        // then the menu's event and its window taken away: traced).
+        self.track_pen();
+        self.close_menu(bar)?;
+        self.queue_menu_event(self.read16(at)?)
+    }
+
+    fn bar_active(&mut self, bar: u32) -> Answer {
+        let window = self.read32(bar + BAR_WIN)?;
+        self.change_window(self.events.active, window, None);
+        self.draw = window;
         Ok(())
     }
+}
+
+/// What the pen is on of a pull-down.
+enum Under {
+    Nothing,
+    Separator,
+    Item(u16),
+}
+
+fn inside([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
+    (left..left + width).contains(&x) && (top..top + height).contains(&y)
 }
