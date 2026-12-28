@@ -1,0 +1,3 @@
+about = "Events that take another's place in the queue, and the calls that queue them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

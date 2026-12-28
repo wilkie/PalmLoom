@@ -1088,8 +1088,8 @@ impl Engine {
         self.enqueue_height_changed(field, (i32::from(lines) * line) as i16, at)
     }
 
-    /// A `fldHeightChangedEvent` of the field queued, or put in place of
-    /// one of the field's that waits.
+    /// A `fldHeightChangedEvent` of the field queued, one of the field's
+    /// that waits taken out [read out: +$37B88].
     fn enqueue_height_changed(&mut self, field: u32, height: i16, at: u16) -> Answer {
         let id = self.read16(field)?;
         let mut event = [0; EVENT];
@@ -1098,16 +1098,7 @@ impl Engine {
         event[10..14].copy_from_slice(&field.to_be_bytes());
         event[14..16].copy_from_slice(&height.to_be_bytes());
         event[16..18].copy_from_slice(&at.to_be_bytes());
-        if let Some(queued) = self
-            .events
-            .queue
-            .iter_mut()
-            .find(|queued| queued[..2] == event[..2] && queued[8..14] == event[8..14])
-        {
-            *queued = event;
-            return Ok(());
-        }
-        self.enqueue(event)
+        self.enqueue_unique(event, field, false)
     }
 
     /// Text put on the clipboard, then pasted over part of a field's
@@ -1218,22 +1209,21 @@ impl Engine {
         Ok(())
     }
 
+    /// `void FldSendChangeNotification(const FieldType *fldP)`: a
+    /// `fldChangedEvent` queued, one of the field's that waits taken out
+    /// [read out: +$37ADC; measured: case:uniqueevents#sent].
+    pub(super) fn fld_send_change_notification(&mut self) -> Answer {
+        let field = self.field_arg()?;
+        self.queue_field_changed(field)
+    }
+
     pub(super) fn queue_field_changed(&mut self, field: u32) -> Answer {
         let id = self.read16(field)?;
         let mut event = [0; EVENT];
         event[..2].copy_from_slice(&FLD_CHANGED.to_be_bytes());
         event[8..10].copy_from_slice(&id.to_be_bytes());
         event[10..14].copy_from_slice(&field.to_be_bytes());
-        if let Some(queued) = self
-            .events
-            .queue
-            .iter_mut()
-            .find(|queued| queued[..2] == event[..2] && queued[8..14] == event[8..14])
-        {
-            *queued = event;
-            return Ok(());
-        }
-        self.enqueue(event)
+        self.enqueue_unique(event, field, false)
     }
 
     /// `void FldDelete(FieldType *fldP, UInt16 start, UInt16 end)`: the
@@ -1336,6 +1326,13 @@ impl Engine {
     /// and its terminator [measured: case:fields#insert].
     pub(super) fn fld_get_text_allocated_size(&mut self) -> Answer {
         self.answer_word(BLOCK)
+    }
+
+    /// `void FldSetTextAllocatedSize(FieldType *fldP, UInt16
+    /// allocatedSize)`: the size kept, the chunk as it is [read out:
+    /// +$37A66; measured: case:uniqueevents#size].
+    pub(super) fn fld_set_text_allocated_size(&mut self) -> Answer {
+        self.write16(self.field_arg()? + BLOCK, self.arg16(4)?)
     }
 
     /// `UInt16 FldGetMaxChars(const FieldType *fldP)`.

@@ -136,6 +136,8 @@ const KEY_DOWN_EVENT: u16 = 4;
 const CTL_ENTER: u16 = 7;
 pub(super) const CTL_EXIT: u16 = 8;
 const CTL_SELECT: u16 = 9;
+/// The bit of a form's attributes `FrmGetUserModifiedState` asks.
+const USER_MODIFIED: u8 = 0x10;
 const CTL_REPEAT: u16 = 10;
 /// A repeating button's first repeat is queued this many ticks ahead; each
 /// is followed this many after its time, while the pen is down [measured:
@@ -2694,6 +2696,45 @@ impl Engine {
         let form = self.form_arg()?;
         self.cpu.registers.d[0] = u32::from(self.read16(form + FORM_ID)?);
         Ok(())
+    }
+
+    /// `Boolean FrmGetUserModifiedState(const FormType *formP)`: a bit of
+    /// the form's attributes, which nothing the system does to its fields
+    /// or controls sets [read out: +$3D3F8; measured:
+    /// case:uniqueevents#modified].
+    pub(super) fn frm_get_user_modified_state(&mut self) -> Answer {
+        let attr = self.byte(self.form_arg()? + ATTR)?;
+        self.cpu.registers.d[0] = u32::from(attr & USER_MODIFIED != 0);
+        Ok(())
+    }
+
+    /// `void FrmSetNotUserModified(FormType *formP)`: the bit taken away.
+    pub(super) fn frm_set_not_user_modified(&mut self) -> Answer {
+        let at = self.form_arg()? + ATTR;
+        let attr = self.byte(at)?;
+        self.write(at, &[attr & !USER_MODIFIED])
+    }
+
+    /// `void CtlHitControl(const ControlType *controlP)`: a
+    /// `ctlSelectEvent` queued, at the control's middle, not on, whatever
+    /// it is, and nothing done to it [read out: +$39024; measured:
+    /// case:uniqueevents#hit].
+    pub(super) fn ctl_hit_control(&mut self) -> Answer {
+        let control = self.arg32(0)?;
+        let [left, top, wide, tall] = self.rect_at(control + 2)?;
+        let mut event = [0; super::events::EVENT];
+        event[..2].copy_from_slice(&CTL_SELECT.to_be_bytes());
+        for (at, middle) in [(4, left + wide / 2), (6, top + tall / 2)] {
+            event[at..at + 2].copy_from_slice(&(middle as i16).to_be_bytes());
+        }
+        event[8..10].copy_from_slice(&self.read16(control)?.to_be_bytes());
+        event[10..14].copy_from_slice(&control.to_be_bytes());
+        let (left, top) = self.active_origin()?;
+        for (offset, by) in [(4, left), (6, top)] {
+            let was = i16::from_be_bytes([event[offset], event[offset + 1]]);
+            event[offset..offset + 2].copy_from_slice(&(was + by).to_be_bytes());
+        }
+        self.enqueue(event)
     }
 
     /// `WinHandle FrmGetWindowHandle(const FormType *formP)`: the form,

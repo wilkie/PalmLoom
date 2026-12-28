@@ -114,6 +114,9 @@ enum PenLeft {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Events {
     pub(super) queue: VecDeque<[u8; EVENT]>,
+    /// The events of the queue `EvtAddUniqueEventToQueue` gave an id, and
+    /// it.
+    ids: Vec<([u8; EVENT], u32)>,
     /// The busy flag `SysUIBusy` keeps.
     busy: bool,
     /// Each key's character, key code and modifiers.
@@ -332,6 +335,7 @@ impl Default for Events {
         Self {
             clock: 0,
             queue: VecDeque::new(),
+            ids: Vec::new(),
             busy: false,
             keys: VecDeque::new(),
             pen: (80, 59, false),
@@ -1825,28 +1829,43 @@ impl Engine {
     }
 
     /// `void EvtAddUniqueEventToQueue(const EventType *event, UInt32 id,
-    /// Boolean inPlace)`: an event of its type already queued is replaced
-    /// where it is, in place, or else taken out and this added at the end
-    /// [measured: case:events#unique]. The id is not measured.
+    /// Boolean inPlace)`: as `enqueue_unique` [measured:
+    /// case:events#unique, case:uniqueevents].
     pub(super) fn evt_add_unique_event_to_queue(&mut self) -> Answer {
         let event = self.read_event(self.arg32(0)?)?;
         let in_place = self.byte(self.cpu.registers.sp() + 8)? != 0;
-        let same = self
-            .events
-            .queue
-            .iter()
-            .position(|queued| queued[..2] == event[..2]);
-        match same {
-            Some(index) if in_place => {
-                self.events.queue[index] = event;
-                Ok(())
+        self.enqueue_unique(event, self.arg32(4)?, in_place)
+    }
+
+    /// An event queued in the place of the first of its type and id, or
+    /// where that is and it added at the end; of its type alone, with an
+    /// id of nought. An event added but so has no id [read out: +$33016;
+    /// measured: case:uniqueevents].
+    pub(super) fn enqueue_unique(&mut self, event: [u8; EVENT], id: u32, in_place: bool) -> Answer {
+        let events = &mut self.events;
+        events.ids.retain(|(of, _)| events.queue.contains(of));
+        let same = events.queue.iter().position(|queued| {
+            queued[..2] == event[..2] && (id == 0 || events.ids.contains(&(*queued, id)))
+        });
+        let mut kept = id;
+        if let Some(index) = same {
+            let was = events.queue[index];
+            let named = events.ids.iter().position(|(of, _)| *of == was);
+            let before = named.map_or(0, |named| events.ids.swap_remove(named).1);
+            if in_place {
+                events.queue[index] = event;
+                kept = before;
+            } else {
+                events.queue.remove(index);
             }
-            Some(index) => {
-                self.events.queue.remove(index);
-                self.enqueue(event)
-            }
-            None => self.enqueue(event),
         }
+        if kept != 0 {
+            events.ids.push((event, kept));
+        }
+        if in_place && same.is_some() {
+            return Ok(());
+        }
+        self.enqueue(event)
     }
 
     /// `void EvtCopyEvent(const EventType *source, EventType *destination)`.
