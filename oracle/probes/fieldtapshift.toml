@@ -1,0 +1,3 @@
+about = "The Address Edit: Graffiti's shift and caps lock gone as the field edited is tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

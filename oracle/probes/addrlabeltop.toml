@@ -1,0 +1,3 @@
+about = "The Address Book's phone label at the top of its table: its list popped up at it, not raised for its value"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

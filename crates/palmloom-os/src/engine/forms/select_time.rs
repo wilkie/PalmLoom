@@ -36,6 +36,8 @@ const MARK: [i32; 3] = [2, 4, 3];
 const SYMBOL: u8 = 3;
 const ARROWS: [u8; 2] = [8, 7];
 const ARROW_IN: i32 = 10;
+/// The side of the square an arrow takes taps in, in the list's corners.
+const ARROW_SIDE: i32 = 9;
 
 /// The time formats measured: the reset's, 12 hours with am and pm, and
 /// 24 hours, HH:MM [measured: case:datetime, case:prefhours].
@@ -247,6 +249,10 @@ impl Engine {
                 }
                 continue;
             }
+            // Its title's "i", its Tips [measured: case:timetips].
+            if self.dialog_help(form, point)? {
+                continue;
+            }
             if let Some(answer) = self.select_time_tap(form, times, point)? {
                 break (answer, point);
             }
@@ -353,26 +359,30 @@ impl Engine {
             // [measured: case:datetime#down2].
             let [left, _, width, height] = bounds;
             let rows = height / line;
-            if list == HOURS && x >= left + width - ARROW_IN {
+            // So the first row's, the list at its top [measured:
+            // case:datetimelate#up3]. The first row above the arrow down,
+            // its last row's hour [read out: +$41D12; measured:
+            // case:timetapped#seven].
+            if list == HOURS && x > left + width - ARROW_SIDE {
                 let page = rows - PAGE_LESS;
-                let moved = if row == 0 && times.top > 0 {
+                let to = if y - top < ARROW_SIDE {
                     Some((times.top - page).max(0))
-                } else if row == rows - 1 && times.top + rows < 24 {
+                } else if y - top > height - ARROW_SIDE {
                     Some((times.top + page).min(24 - rows))
                 } else {
                     None
                 };
-                if let Some(top) = moved {
-                    times.top = top;
-                    self.draw_time_lists(form, times)?;
-                    return Ok(None);
-                }
-                // So the first row's, the list at its top [measured:
-                // case:datetimelate#up3].
-                if row == 0 || row == rows - 1 {
+                if let Some(to) = to {
+                    if to != times.top {
+                        times.top = to;
+                        self.draw_time_lists(form, times)?;
+                    }
                     return Ok(None);
                 }
             }
+            // A list's row or a button begins the typing again [read out:
+            // +$49FD4, +$4A120; measured: case:timetapped#zero].
+            times.typed.clear();
             // An hour or a minute: the time the lists show set to it, the
             // end as far after the start as it was [measured:
             // case:datetime#hour, #minute].
@@ -417,6 +427,7 @@ impl Engine {
             if self.control_attr(at)? & USABLE == 0 || !inside(self.rect_at(at + 2)?) {
                 continue;
             }
+            times.typed.clear();
             return match id {
                 OK => Ok(Some(true)),
                 CANCEL => Ok(Some(false)),

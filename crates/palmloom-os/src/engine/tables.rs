@@ -468,7 +468,7 @@ impl Engine {
                     point,
                     event,
                     data,
-                } => self.text_tapped(form, table, point, event, &data)?,
+                } => self.text_tapped(form, table, point, event, &data, false)?,
                 Step::Answer(answer) => self.cpu.registers.d[0] = answer,
                 Step::Erase(bounds) => {
                     if bounds[3] > 0 {
@@ -1274,12 +1274,10 @@ impl Engine {
     ) -> Result<bool, Stop> {
         let list = self.read32(item + ITEM_PTR)?;
         let value = self.read16(item + ITEM_INT)?;
-        // A pixel right of the item, its value's row at the item's
-        // [measured: case:addrlabel#popup, Work, the first; #home, Home,
-        // the second, Work above it].
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        self.write16(list + 2, (bounds[0] + 1) as u16)?;
-        self.write16(list + 4, (bounds[1] - i32::from(value) * line) as u16)?;
+        // At the item's corner, whatever its value [read out: +$4D32A;
+        // measured: case:addrlabeltop#other].
+        self.write16(list + 2, bounds[0] as u16)?;
+        self.write16(list + 4, bounds[1] as u16)?;
         self.write16(list + 18, value)?;
         let Some(chosen) = self.popup_list(list)? else {
             return Ok(false);
@@ -1321,7 +1319,7 @@ impl Engine {
             if (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?)
                 == (row, column)
             {
-                self.text_tapped(form, table, point, event, &data)?;
+                self.text_tapped(form, table, point, event, &data, true)?;
                 return Ok(false);
             }
             return fault("a text item tapped while the table edits another: not measured");
@@ -1351,6 +1349,9 @@ impl Engine {
         Ok(false)
     }
 
+    /// A text item's field given the pen, whether edited already: then as
+    /// a field that has the focus takes it, or else the focus taken.
+    #[allow(clippy::too_many_arguments)]
     fn text_tapped(
         &mut self,
         form: u32,
@@ -1358,17 +1359,21 @@ impl Engine {
         point: (i32, i32),
         event: u32,
         data: &[u8],
+        edited: bool,
     ) -> Answer {
         self.enqueue_made_of(event, TBL_SELECT, false, data)?;
-        self.focus_object_at(form, table)?;
         let field = table + TABLE_FIELD;
+        if edited {
+            self.pen_in_focused(field)?;
+        }
+        self.focus_object_at(form, table)?;
         // The pen followed already: dragged, the text it went over
         // selected, as a field's own [measured: case:tododrag#selected].
         let (x, y) = self.pen_point();
         let (left, top) = self.active_origin()?;
         let up = (i32::from(x - left), i32::from(y - top));
         self.field_dragged(field, point, up)?;
-        self.shift_if_empty(field)
+        if edited { Ok(()) } else { self.shift_if_empty(field) }
     }
 
     /// Whether an item's style is of text the table's field edits.

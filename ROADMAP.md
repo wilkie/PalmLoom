@@ -413,9 +413,9 @@ waits. Not yet: an alarm whose program is not the ROM's.
 Private and OK, and the alert's OK. It wanted only a field's text kept
 when it is compacted in a chunk the program locked itself.
 `addrlabel` changes its phone labels, popup items of the edit view's
-table: the list pops up a pixel right of the label, raised so that the
-label's own item is at it; the item chosen is the label, a tap away
-leaves it. Giving up the last name's editing erases the Graffiti shift
+table: the list pops up at the label, a pixel in from the screen's edges
+at least and raised only to stay on it, whatever the label's own item
+(`addrlabeltop`); the item chosen is the label, a tap away leaves it. Giving up the last name's editing erases the Graffiti shift
 indicator, as `FldReleaseFocus` lets the shift go. `addrshow` types two
 phones and chooses in Details which the list shows; it agreed from the
 first. `addrcard` makes a new address the business card from the edit

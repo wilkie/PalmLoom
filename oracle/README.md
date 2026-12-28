@@ -1304,6 +1304,18 @@ the mark, which goes as the state is next set, by a field taking the focus
 of the writing area and then the other begins again there, and makes no
 period.
 
+Set Time's hours' arrows take taps in nine pixels square of the list's
+corners, the rest of their rows an hour's; a row or a button tapped begins
+the typing again (`timetapped`), and its title's "i" opens its Tips, which
+drop what is written (`timetips`). A field tapped that has the focus already
+puts Graffiti's shift and caps lock off (`fieldtapshift`).
+
+Not every stroke is one thing to the reference: a line down and left and then
+across, through the same points, is an e in `graffitistrokes` and an l in
+other runs, as if by how the pen is sampled. PalmLoom reads an e. And some
+fifty seconds into a run the emulated battery is low, and says so over
+whatever is shown: a probe with pictures is best ended before then.
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

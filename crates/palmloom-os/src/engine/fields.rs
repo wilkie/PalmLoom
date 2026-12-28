@@ -1821,6 +1821,17 @@ impl Engine {
         Ok(at)
     }
 
+    /// The pen going down in a field, where it has the focus already and
+    /// can be edited: Graffiti's caps lock and shift off [read out:
+    /// +$380AC, `GrfSetState`; measured: case:fieldtapshift].
+    pub(super) fn pen_in_focused(&mut self, field: u32) -> Answer {
+        const FOCUSED: u16 = EDITABLE | HAS_FOCUS;
+        if self.field_attr(field)? & FOCUSED == FOCUSED {
+            self.graffiti_state_set([false; 3])?;
+        }
+        Ok(())
+    }
+
     /// The pen going down in a field, before it is followed: a selection
     /// taken away, the insertion point put where it went down and turned
     /// on, its blink counted from then (fieldselect's, on a tap after a
@@ -2025,6 +2036,8 @@ impl Engine {
             if self.field_attr(field)? & HAS_FOCUS == 0 {
                 self.focus_field(Some(field), None)?;
                 self.shift_if_empty(field)?;
+            } else {
+                self.pen_in_focused(field)?;
             }
             let point = (
                 i32::from(self.read16(event + 4)? as i16),

@@ -1496,8 +1496,10 @@ impl Engine {
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let (x, y) = self.active_origin()?;
         let (left, top) = (left + i32::from(x), top + i32::from(y));
-        let top = top.min(super::window::SCREEN - height - 2);
-        let left = left.min(super::window::SCREEN - width - 2);
+        // A pixel in from the left and the top at least [read out:
+        // +$4244C, +$4248E].
+        let top = top.min(super::window::SCREEN - height - 2).max(1);
+        let left = left.min(super::window::SCREEN - width - 2).max(1);
         let bounds = [left, top, width, height];
         let [fl, ft, fw, fh] = Self::frames_rectangle(POPUP_FRAME, bounds);
         // A pixel more erased about the frame and its shadow
@@ -3519,6 +3521,7 @@ impl Engine {
     /// until it lifts, and the insertion point put there or the text
     /// dragged over selected.
     fn field_entered(&mut self, form: u32, field: u32, point: (i32, i32)) -> Answer {
+        self.pen_in_focused(field)?;
         for index in 0..self.object_count(form)? {
             if self.object(form, index)? == (FIELD, field) {
                 self.set_focus(form, index)?;
@@ -4160,40 +4163,33 @@ impl Engine {
         self.write16(list + 20, item.min(items.saturating_sub(shown)))
     }
 
-    /// A tap on a shown list's arrow, where it shows one: the list paged
-    /// that way and drawn again; whether it was one. A page of all its
-    /// lines, or one less, not told apart. Where the arrow up would be,
-    /// at its top, the tap taken, nothing done [measured:
-    /// case:memocatpage#top]; the arrow down's at its end, not measured.
+    /// A tap on a shown list's arrow, in the nine pixels square of its
+    /// corner: the list paged that way, a line less than those shown, to
+    /// its top or its end at most, and drawn again; whether it was one.
+    /// Where the arrow would be, at its top or its end, the tap taken,
+    /// nothing done [read out: +$41D12; measured: case:memocatpage#up,
+    /// #down, #top].
     fn list_arrow_paged(&mut self, list: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
+        const SIDE: i32 = 9;
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
         let shown = (height / line).max(1) as u16;
         let items = self.read16(list + 16)?;
+        if x <= left + width - SIDE || items <= shown {
+            return Ok(false);
+        }
         let first = self.read16(list + 20)?;
-        let (wide, high) = Self::measured(SYMBOL_FONT, &[LIST_UP_ARROW])?;
-        let across = (left + width - wide + 1..left + width + 1).contains(&x);
-        let end = items.saturating_sub(shown);
-        let up = across && (top + 1..top + 1 + high).contains(&y);
-        let down = across && (top + height - high..top + height).contains(&y);
-        if up && first == 0 && items > shown {
-            return Ok(true);
-        }
-        if down && first == end && items > shown {
-            return fault("a tap where a list's arrow down would be, at its end: not measured");
-        }
-        let to = if up && first > 0 {
-            [shown, shown - 1].map(|page| first.saturating_sub(page))
-        } else if down && first < end {
-            [shown, shown - 1].map(|page| (first + page).min(end))
+        let to = if y - top < SIDE {
+            first.saturating_sub(shown - 1)
+        } else if y - top > height - SIDE {
+            (first + shown - 1).min(items - shown)
         } else {
             return Ok(false);
         };
-        if to[0] != to[1] {
-            return fault("a list paged by its arrow where a page is not told apart: not measured");
+        if to != first {
+            self.write16(list + 20, to)?;
+            self.redraw_list(list)?;
         }
-        self.write16(list + 20, to[0])?;
-        self.redraw_list(list)?;
         Ok(true)
     }
 

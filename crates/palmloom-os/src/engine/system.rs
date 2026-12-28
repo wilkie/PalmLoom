@@ -644,11 +644,17 @@ impl Engine {
     pub(super) fn grf_set_state(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
+        self.graffiti_state_set(state.map(|flag| flag != 0))
+    }
+
+    /// Caps lock, num lock and the upper shift set, as `GrfSetState` sets
+    /// them.
+    pub(super) fn graffiti_state_set(&mut self, state: [bool; 3]) -> Answer {
         // The punctuation shift goes, and its dot [measured:
         // case:writingedge, `GrfGetState` after].
         let dotted = self.events.graffiti.punctuation.take().is_some();
         let was = if dotted { Some(PUNCTUATION_SHIFT) } else { Self::indicated(self.graffiti) };
-        self.graffiti = state.map(|flag| flag != 0);
+        self.graffiti = state;
         if self.graffiti[2] {
             self.graffiti_auto = true;
         }

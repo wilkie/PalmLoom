@@ -177,7 +177,7 @@ impl Engine {
                 if tapped.is_some() {
                     return fault("the keyboard's control tapped: not measured");
                 }
-                self.keyboard_help(form, point)?;
+                self.dialog_help(form, point)?;
                 continue;
             };
             // Its own does nothing [measured: case:keyboardswitch#own];
@@ -378,21 +378,6 @@ impl Engine {
             return Ok(true);
         }
         Ok(false)
-    }
-
-    /// Its title's "i" tapped, its Tips [measured: case:keyboardhelp]:
-    /// ten columns from twelve left of the window's right, as a form's,
-    /// but eleven rows deep, a row more [measured:
-    /// case:keyboardhelpedge#below10, #below11]; beside it, at its right
-    /// and left, nothing [measured: case:keyboardhelpedge#right2,
-    /// #right1, #left].
-    fn keyboard_help(&mut self, form: u32, (x, y): (i32, i32)) -> Answer {
-        let help = self.read16(form + super::HELP)?;
-        let width = self.window_rectangles(form)?.0[2];
-        if help != 0 && (width - 12..width - 2).contains(&x) && (0..11).contains(&y) {
-            return self.help(help);
-        }
-        Ok(())
     }
 
     /// The hard buttons' up and down, the page keys: six lines each, the

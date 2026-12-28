@@ -17,6 +17,21 @@ pub(in super::super) fn on_help(width: i32, (x, y): (i32, i32)) -> bool {
 }
 
 impl Engine {
+    /// A tap on a dialog's title's "i", its Tips opened and closed: whether
+    /// it was one: ten columns from twelve left of the window's right, as a
+    /// form's, but eleven rows deep, a row more; beside it nothing
+    /// [measured: case:keyboardhelp; case:keyboardhelpedge#below10,
+    /// #below11, #right2, #right1, #left].
+    pub(super) fn dialog_help(&mut self, form: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
+        let help = self.read16(form + super::HELP)?;
+        let ([_, _, width, _], _) = self.window_rectangles(form)?;
+        if help == 0 || !(width - 12..width - 2).contains(&x) || !(0..11).contains(&y) {
+            return Ok(false);
+        }
+        self.help(help)?;
+        Ok(true)
+    }
+
     /// `void FrmHelp(UInt16 helpMsgId)`.
     pub(in super::super) fn frm_help(&mut self) -> Answer {
         let id = self.arg16(0)?;
@@ -78,6 +93,14 @@ impl Engine {
                     return fault(format!("the Tips given key {key:#x}: not measured"));
                 }
                 self.help_page(form, field, (up, down), true)?;
+                continue;
+            }
+            // A character written does nothing [measured:
+            // case:timetips#written]; the linefeed's not measured.
+            if self.writing_later(true)? {
+                if self.keys_queued().iter().any(|&[key, _, _]| key < 0x20) {
+                    return fault("the Tips given a control character: not measured");
+                }
                 continue;
             }
             let (x, y) = self.tap_later()?;
