@@ -1,0 +1,3 @@
+about = "The tap after a P under the punctuation shift"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1030,6 +1030,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `menukeys` | The linefeed and 0x1D written with Memo Pad's menu open: each closes the menu, the list as it was |
 | `menudrag` | The menu follows the pen till it is lifted: from title to title along the bar, down from a title into its pull-down, up from there to the bar, and lifted off both, the pull-down closed and the bar left; a separator does nothing, and an item is the one lifted on. Menu with the menu open closes it |
 | `dialogmenu` | Find's menu open over the Calculator: the command stroke closes it and does no more, and the dialog gone, Menu opens the Calculator's own |
+| `graffitiswallow` | A P after the punctuation shift makes nothing and takes the next tap or line in its half with it; an R makes nothing and leaves nothing. On both halves |
+| `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
+| `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
 | `backspaceshift` | With no key waiting, a backspace shifts as a space or a linefeed does: the memo emptied, or back to where a sentence begins. A backspace written under the shift only takes the shift away |
 | `keyboardwrite` | Graffiti written while the keyboard is open does nothing; Applications closes it and asks the program to stop |
@@ -1068,18 +1071,18 @@ in the documentation; all of it is what an engine has to do to agree.
 | `graffitiswap2` | Graffiti strokes in the other half, part 2 of 4: the numbers' strokes in the letters' half, letters mostly; the letters' and marks' in the numbers' half, numbers, nothing, a space or a backspace, and a line down and up the next field's key, 0x103 with the command key's modifier; 0x9e, the shortcut stroke's, for a line across and back up left and down |
 | `graffitiswap3` | Graffiti strokes in the other half, part 3 of 4: the numbers' strokes in the letters' half, letters mostly; the letters' and marks' in the numbers' half, numbers, nothing, a space or a backspace, and a line down and up the next field's key, 0x103 with the command key's modifier; 0x9e, the shortcut stroke's, for a line across and back up left and down |
 | `graffitiswap4` | Graffiti strokes in the other half, part 4 of 4: the numbers' strokes in the letters' half, letters mostly; the letters' and marks' in the numbers' half, numbers, nothing, a space or a backspace, and a line down and up the next field's key, 0x103 with the command key's modifier; 0x9e, the shortcut stroke's, for a line across and back up left and down |
-| `graffitipunct1` | Strokes after the punctuation shift in the letters' half, part 1 of 6: B a sharp s, R still an r, O an at sign, K a plus, some nothing |
-| `graffitipunct2` | Strokes after the punctuation shift in the letters' half, part 2 of 6: B a sharp s, R still an r, O an at sign, K a plus, some nothing |
-| `graffitipunct3` | Strokes after the punctuation shift in the letters' half, part 3 of 6: B a sharp s, R still an r, O an at sign, K a plus, some nothing |
-| `graffitipunct4` | Strokes after the punctuation shift in the letters' half, part 4 of 6: B a sharp s, R still an r, O an at sign, K a plus, some nothing |
-| `graffitipunct5` | Strokes after the punctuation shift in the letters' half, part 5 of 6: B a sharp s, R still an r, O an at sign, K a plus, some nothing |
-| `graffitipunct6` | Strokes after the punctuation shift in the letters' half, part 6 of 6: B a sharp s, R still an r, O an at sign, K a plus, some nothing |
-| `graffitipunctnum1` | Strokes after the punctuation shift in the numbers' half, part 1 of 6: as in the letters' half, but R nothing, and the numbers' strokes marks or nothing |
-| `graffitipunctnum2` | Strokes after the punctuation shift in the numbers' half, part 2 of 6: as in the letters' half, but R nothing, and the numbers' strokes marks or nothing |
-| `graffitipunctnum3` | Strokes after the punctuation shift in the numbers' half, part 3 of 6: as in the letters' half, but R nothing, and the numbers' strokes marks or nothing |
-| `graffitipunctnum4` | Strokes after the punctuation shift in the numbers' half, part 4 of 6: as in the letters' half, but R nothing, and the numbers' strokes marks or nothing |
-| `graffitipunctnum5` | Strokes after the punctuation shift in the numbers' half, part 5 of 6: as in the letters' half, but R nothing, and the numbers' strokes marks or nothing |
-| `graffitipunctnum6` | Strokes after the punctuation shift in the numbers' half, part 6 of 6: as in the letters' half, but R nothing, and the numbers' strokes marks or nothing |
+| `graffitipunct1` | Strokes after the punctuation shift in the letters' half, part 1 of 6: B a sharp s, O an at sign, K a plus, some nothing |
+| `graffitipunct2` | Strokes after the punctuation shift in the letters' half, part 2 of 6: B a sharp s, O an at sign, K a plus, some nothing |
+| `graffitipunct3` | Strokes after the punctuation shift in the letters' half, part 3 of 6: B a sharp s, O an at sign, K a plus, some nothing |
+| `graffitipunct4` | Strokes after the punctuation shift in the letters' half, part 4 of 6: B a sharp s, O an at sign, K a plus, some nothing |
+| `graffitipunct5` | Strokes after the punctuation shift in the letters' half, part 5 of 6: B a sharp s, O an at sign, K a plus, some nothing |
+| `graffitipunct6` | Strokes after the punctuation shift in the letters' half, part 6 of 6: B a sharp s, O an at sign, K a plus, some nothing |
+| `graffitipunctnum1` | Strokes after the punctuation shift in the numbers' half, part 1 of 6: as in the letters' half, and the numbers' strokes marks or nothing |
+| `graffitipunctnum2` | Strokes after the punctuation shift in the numbers' half, part 2 of 6: as in the letters' half, and the numbers' strokes marks or nothing |
+| `graffitipunctnum3` | Strokes after the punctuation shift in the numbers' half, part 3 of 6: as in the letters' half, and the numbers' strokes marks or nothing |
+| `graffitipunctnum4` | Strokes after the punctuation shift in the numbers' half, part 4 of 6: as in the letters' half, and the numbers' strokes marks or nothing |
+| `graffitipunctnum5` | Strokes after the punctuation shift in the numbers' half, part 5 of 6: as in the letters' half, and the numbers' strokes marks or nothing |
+| `graffitipunctnum6` | Strokes after the punctuation shift in the numbers' half, part 6 of 6: as in the letters' half, and the numbers' strokes marks or nothing |
 | `graffitiafterx1` | Strokes after a line down and right in the letters' half, the extended shift, part 1 of 6: a pound sign, a yen sign, a copyright sign, a sharp s and others, an x for a line down and left, down, or up and right, many nothing |
 | `graffitiafterx2` | Strokes after a line down and right in the letters' half, the extended shift, part 2 of 6: a pound sign, a yen sign, a copyright sign, a sharp s and others, an x for a line down and left, down, or up and right, many nothing |
 | `graffitiafterx3` | Strokes after a line down and right in the letters' half, the extended shift, part 3 of 6: a pound sign, a yen sign, a copyright sign, a sharp s and others, an x for a line down and left, down, or up and right, many nothing |
@@ -1412,7 +1415,16 @@ and the dialog under them, and stops the program (`helpevent`, `tipsleft`).
 `FrmDoDialog` takes as long to draw its form as `FrmDrawForm` does, which its
 insertion point's first turn tells (`dialogblink`). A backspace in a shortcut's
 name takes its last letter off, and with none left ends the shortcut
-(`shortcutbackspace`).
+(`shortcutbackspace`). The next and previous field strokes in it make their keys
+and leave it be (`shortcutfields`).
+
+After the punctuation shift a P makes nothing, and the next tap in its half does
+not begin the shift again: a line after it is an i, or a 1. A line with no tap
+between makes nothing either (`graffitiswallow`).
+
+A program can put a tick in low memory, at 0x1D2, by which `EvtGetEvent` returns
+whatever its timeout; the Date Book does, to put the date back in its title
+(`datetitle`).
 
 A form active again behind an alert or a dialog has its state indicator drawn as
 the shift now is, so the dot goes that a stroke in the dialog used up

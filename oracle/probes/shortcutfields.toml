@@ -1,0 +1,3 @@
+about = "The next and previous field strokes in a shortcut"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -430,8 +430,11 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 60] = [
     // there, but the table has those directions as the ( above.
     (&[East, West, South], Some(b'?')),
     // The strokes of the other probes after the shift [measured:
-    // case:graffitipunct1 to case:graffitipunct6]: B's a sharp s, R's
-    // still an r, O's an at sign, K's a plus.
+    // case:graffitipunct1 to case:graffitipunct6]: B's a sharp s, O's an
+    // at sign, K's a plus. R's nothing [measured: case:graffitiswallow];
+    // the r of case:graffitipunct3 is a plain one, its tap taken by the P
+    // before.
+    (&[North, East, SouthWest, SouthEast], None),
     (&[South, North, South, North], None),
     (&[East, South], Some(b'?')),
     (&[North, SouthEast, NorthEast, South], None),
@@ -444,7 +447,6 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 60] = [
     (&[South, North, SouthEast, South, SouthWest], None),
     (&[South, North, East, South], Some(b'#')),
     (&[North, East, SouthWest], None),
-    (&[North, East, SouthWest, SouthEast], Some(b'r')),
     (
         &[
             SouthWest, South, SouthEast, East, NorthEast, North, NorthWest, West, East,
@@ -471,10 +473,9 @@ const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 60] = [
 
 /// The strokes after the punctuation shift in the numbers' half that
 /// make there otherwise than in the letters', or that only there were
-/// drawn: R's nothing, the numbers' marks [measured:
+/// drawn: the numbers' marks [measured:
 /// case:graffitipunctnum1 to case:graffitipunctnum6].
-const NUMBER_PUNCTUATION: [(&[Way], Option<u8>); 10] = [
-    (&[North, East, SouthWest, SouthEast], None),
+const NUMBER_PUNCTUATION: [(&[Way], Option<u8>); 9] = [
     (&[East, SouthWest], Some(b'?')),
     (&[East, SouthWest, SouthEast, South, SouthWest, West], Some(b'}')),
     (&[NorthEast, East, SouthEast, South, SouthWest, East], Some(b'=')),
@@ -507,6 +508,16 @@ pub(super) fn recognition_clocks(points: &[(i16, i16)], ms: u32) -> Result<u64, 
     let read = 50.0 * (1.0 - (-long / 52.0).exp());
     let taken = 0.48 * read + 1.6 * f64::from(u32::try_from(turns).unwrap_or(0)).sqrt();
     Ok((taken * 16_580.0) as u64)
+}
+
+/// Whether a stroke after the punctuation shift is a P.
+pub(super) fn is_p(points: &[(i16, i16)], ms: u32) -> Result<bool, Stop> {
+    Ok(shape(points, ms)? == [North, East, SouthWest])
+}
+
+/// Whether a stroke is a line down.
+pub(super) fn is_line_down(points: &[(i16, i16)], ms: u32) -> Result<bool, Stop> {
+    Ok(shape(points, ms)? == [South])
 }
 
 /// The character a stroke makes after the punctuation shift, or none.

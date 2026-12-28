@@ -70,6 +70,9 @@ pub(super) struct GraffitiInput {
     /// The punctuation shift, a tap in the writing area: whether in the
     /// numbers' half.
     pub(super) punctuation: Option<bool>,
+    /// A P after the punctuation shift, which makes nothing, but takes the
+    /// next tap or line in its half with it: whether in the numbers'.
+    pub(super) swallows: Option<bool>,
     /// The pen down in the writing area for no stroke: a tap, read when it
     /// is lifted.
     pub(super) tapping: bool,
@@ -185,6 +188,11 @@ struct Drag {
     ticks: u32,
     next: u32,
 }
+
+/// Where a program puts the tick `EvtGetEvent` is to give it a `nilEvent`
+/// by, whatever its timeout, nought for none: the system's own, in low
+/// memory, as the Date Book writes it [read out: +$3330E].
+const WAKE_BY: u32 = 0x1D2;
 
 /// The ticks here run this far behind the reference's from its power on,
 /// and the pen is seen going down this long after the host puts it down,
@@ -923,7 +931,16 @@ impl Engine {
         // The insertion point turned first, where it is due [read out:
         // +$331F4].
         self.insertion_blink()?;
-        self.event_got(at, timeout)
+        // Not of a window event, given before the wait.
+        let waits = self.events.changes.is_empty();
+        self.event_got(at, timeout)?;
+        // The tick a program asked to be woken by, forgotten once it has
+        // come [read out: +$3333A to +$3334C].
+        let wake = self.read32(WAKE_BY)?;
+        if waits && wake != 0 && self.events.ticks >= wake {
+            self.write32(WAKE_BY, 0)?;
+        }
+        Ok(())
     }
 
     /// `EvtGetEvent`'s event, once the insertion point is turned: not
@@ -1279,6 +1296,16 @@ impl Engine {
             self.insertion_timeout(timeout)
         } else {
             timeout
+        };
+        // No longer than to the tick a program asked for [read out:
+        // +$3330E to +$33330; the Date Book's, 150 ticks after its title
+        // tapped, to put the date back: traced].
+        let wake = self.read32(WAKE_BY)?;
+        let timeout = if wake == 0 {
+            timeout
+        } else {
+            let left = (wake.wrapping_sub(self.events.ticks) as i32).max(0);
+            if timeout == -1 || timeout > left { left } else { timeout }
         };
         if timeout > 0 && self.inspt.enabled && self.status_due(timeout as u32)? {
             return Ok(None);

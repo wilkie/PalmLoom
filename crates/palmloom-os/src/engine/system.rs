@@ -209,6 +209,15 @@ impl Engine {
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
         self.cpu.cycles += super::graffiti::recognition_clocks(points, ms)?;
         let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
+        // After a P under the punctuation shift, a line down in its half
+        // makes nothing, and ends what the P left [measured:
+        // case:graffitiswallow].
+        if let Some(half) = self.events.graffiti.swallows.take() {
+            if half != numbers || !super::graffiti::is_line_down(points, ms)? {
+                return fault("a stroke after a P under the punctuation shift, but a line in its half: not measured");
+            }
+            return Ok(());
+        }
         if let Some(half) = self.events.graffiti.punctuation.take() {
             // After a tap, the punctuation shift, a stroke in the tap's
             // half is a mark [measured: case:punctuation; case:graffitihalves,
@@ -218,6 +227,9 @@ impl Engine {
             // case:graffitihalves#soon, an n].
             self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
             if numbers == half {
+                if super::graffiti::is_p(points, ms)? {
+                    self.events.graffiti.swallows = Some(half);
+                }
                 if let Some(character) = super::graffiti::punctuation(points, ms)? {
                     self.graffiti_enqueue([character, 0, 0])?;
                 }
@@ -303,6 +315,13 @@ impl Engine {
         if key == [0x08, 0, 0] {
             self.enqueue_key(key);
             self.events.graffiti.shortcut = name.pop().map(|_| name);
+            return Ok(());
+        }
+        // The next field's key and the field before's, not of the name,
+        // which goes on [measured: case:shortcutfields].
+        if matches!(key[0], 0x0103 | 0x010C) {
+            self.enqueue_key(key);
+            self.events.graffiti.shortcut = Some(name);
             return Ok(());
         }
         let byte = u8::try_from(key[0]).ok().filter(|_| key[1..] == [0, 0]);
@@ -401,6 +420,10 @@ impl Engine {
             // after the stroke; case:graffitishortcut5, "123" after l; lu
             // after each Lunch, three backspaces].
             self.enqueue_key([key, 0, COMMAND]);
+        } else if self.events.graffiti.swallows.take() == Some(super::graffiti::NUMBERS.contains(&x)) {
+            // After a P under the punctuation shift, a tap in its half
+            // makes nothing; in the other, the shift as ever [measured:
+            // case:graffitiswallow].
         } else if self.events.graffiti.waiting == Waiting::Extended && !super::graffiti::NUMBERS.contains(&x) {
             // Under the extended shift, a bullet, and the shift gone
             // [measured: case:extendedshift#extended tapped].
@@ -553,7 +576,9 @@ impl Engine {
                 ));
             }
             // The upper shift goes with it [measured: case:shiftfield].
-            self.graffiti_enqueue([character, 0, COMMAND])?;
+            // The field before's with none [measured: case:shortcutfields].
+            let modifiers = if character == 0x010C { 0 } else { COMMAND };
+            self.graffiti_enqueue([character, 0, modifiers])?;
             if shift {
                 self.shift_used()?;
             }
