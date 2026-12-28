@@ -465,6 +465,34 @@ impl Engine {
         Ok(())
     }
 
+    /// After a space or a linefeed typed, in a field that shifts by itself,
+    /// Graffiti's shift up where a sentence ended before it, any more of the
+    /// same between, or the field is empty; caps lock off for it [read out:
+    /// +$33710; measured: case:sentenceshift]. A sentence of its mark alone
+    /// at the field's start is none [read out: +$33788].
+    fn shift_after_typed(&mut self, field: u32) -> Answer {
+        if self.field_attr(field)? & AUTO_SHIFT == 0 {
+            return Ok(());
+        }
+        let text = self.field_text(field)?;
+        let at = usize::from(self.insertion(field));
+        let ends = match text.get(..at).and_then(<[u8]>::last) {
+            Some(&blank @ (b' ' | b'\n')) => {
+                let before = text[..at].iter().rposition(|&c| c != blank);
+                before.is_some_and(|at| at > 0 && matches!(text[at], b'.' | b'!' | b'?'))
+            }
+            _ => text.is_empty(),
+        };
+        if ends {
+            if self.graffiti[0] {
+                self.graffiti[0] = false;
+                self.show_graffiti_state(Some(super::forms::CAPS_LOCK), None)?;
+            }
+            self.set_upper_shift(true)?;
+        }
+        Ok(())
+    }
+
     /// A field's text compacted, as `FldCompactText` does.
     pub(super) fn compact_field(&mut self, field: u32) -> Answer {
         let handle = self.read32(field + HANDLE)?;
@@ -1670,7 +1698,13 @@ impl Engine {
             RIGHT_ARROW => self.set_insertion(field, at + 1)?,
             // A linefeed or a tab, in a field of one line or a right-aligned
             // one, nothing [read out: +$37F34; measured: case:fieldkeys].
-            0x09 | 0x0A if self.one_line_only(field)? => {}
+            // But a linefeed shifts as one put in does [read out: +$37F52;
+            // measured: case:sentenceshift; an empty field of Find's].
+            0x09 | 0x0A if self.one_line_only(field)? => {
+                if key == 0x0A {
+                    self.shift_after_typed(field)?;
+                }
+            }
             // In a numeric field, a character but a digit or its first
             // decimal point, a beep [read out: +$37EA6; measured:
             // case:fieldkeys].
@@ -1694,6 +1728,9 @@ impl Engine {
                     && keeps
                 {
                     self.fields.undo = Some((field, Undo::Replaced(first, 1, replaced)));
+                }
+                if key == 0x20 || key == 0x0A {
+                    self.shift_after_typed(field)?;
                 }
             }
             _ => return Ok(false),

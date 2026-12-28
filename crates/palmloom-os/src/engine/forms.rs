@@ -3454,7 +3454,11 @@ impl Engine {
     /// taken, and a tap, or the keys a hard button or Graffiti makes.
     fn dialog_next(&mut self) -> Result<Next, Stop> {
         // Keys queued already come first [measured: case:timetyped].
-        let queued = self.keys_queued();
+        // And those in events the program queued before them, as the Date
+        // Book queues the digit written that it opens Set Time for
+        // [measured: case:timequeued].
+        let mut queued = self.key_events_queued();
+        queued.extend(self.keys_queued());
         if !queued.is_empty() {
             return Ok(Next::Keys(queued));
         }

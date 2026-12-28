@@ -1,0 +1,3 @@
+about = "SelectTimeV33: its hours' list as it opens, and a key in the event queue before it"
+configurations = ["iii-30"]
+timeout = 400

@@ -1,0 +1,334 @@
+{
+  "case": "sentenceshift",
+  "caseHash": "sha256:d5dade997a1478bc156847042332a0b9ee1e93cda9bd8d1a4f163fd1d6a2f74c",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "opened",
+          "result": "1",
+          "section": "before"
+        },
+        {
+          "args": "before",
+          "function": "modifications",
+          "result": "65",
+          "section": "before"
+        },
+        {
+          "args": "before",
+          "function": "records",
+          "result": "2",
+          "section": "before"
+        },
+        {
+          "args": "record 0",
+          "function": "attributes",
+          "result": "64",
+          "section": "before"
+        },
+        {
+          "args": "record 0",
+          "function": "unique",
+          "result": "2",
+          "section": "before"
+        },
+        {
+          "args": "record 0",
+          "function": "hashed",
+          "result": "457 -1006630322",
+          "section": "before"
+        },
+        {
+          "args": "record 1",
+          "function": "attributes",
+          "result": "64",
+          "section": "before"
+        },
+        {
+          "args": "record 1",
+          "function": "unique",
+          "result": "1",
+          "section": "before"
+        },
+        {
+          "args": "record 1",
+          "function": "hashed",
+          "result": "495 910745025",
+          "section": "before"
+        },
+        {
+          "args": "tap 15 152 after 1500",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "type a.  after 2500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 4300",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "type b?  after 5700",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 7500",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "type c,  after 8900",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 10700",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "type d!   after 12100",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 13900",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "type e. after 15300",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 65,172 35,208 after 17100",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 18500",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "type f after 19900",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 65,172 35,208 after 21700",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 23100",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "type .  after 24500",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,208 50,172 after 26300",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,208 50,172 after 27700",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "type g.  after 29100",
+          "function": "key",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 30900",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "stroke 50,172 50,208 after 32300",
+          "function": "pen",
+          "result": "1000",
+          "section": "launch"
+        },
+        {
+          "args": "tap 14 175 after 34000",
+          "function": "pen",
+          "result": "200",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "",
+          "function": "result",
+          "result": "0",
+          "section": "launch"
+        },
+        {
+          "args": "after",
+          "function": "opened",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "modifications",
+          "result": "73",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "records",
+          "result": "3",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "attributes",
+          "result": "64",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "unique",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "record 0",
+          "function": "bytes",
+          "result": "612E2049623F2049632C20696421202049652E0A49660A692E20672E20496900",
+          "section": "after"
+        },
+        {
+          "args": "record 1",
+          "function": "attributes",
+          "result": "64",
+          "section": "after"
+        },
+        {
+          "args": "record 1",
+          "function": "unique",
+          "result": "2",
+          "section": "after"
+        },
+        {
+          "args": "record 1",
+          "function": "hashed",
+          "result": "457 -1006630322",
+          "section": "after"
+        },
+        {
+          "args": "record 2",
+          "function": "attributes",
+          "result": "64",
+          "section": "after"
+        },
+        {
+          "args": "record 2",
+          "function": "unique",
+          "result": "1",
+          "section": "after"
+        },
+        {
+          "args": "record 2",
+          "function": "hashed",
+          "result": "495 910745025",
+          "section": "after"
+        },
+        {
+          "args": "saved",
+          "function": "memo",
+          "result": "3",
+          "section": "after"
+        },
+        {
+          "args": "saved",
+          "function": "memo size",
+          "result": "22",
+          "section": "after"
+        },
+        {
+          "args": "saved",
+          "function": "memo bytes",
+          "result": "00000000044C00000000000001000000000101000000",
+          "section": "after"
+        },
+        {
+          "args": "unsaved",
+          "function": "memo",
+          "result": "-1",
+          "section": "after"
+        },
+        {
+          "args": "unsaved",
+          "function": "memo size",
+          "result": "64",
+          "section": "after"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

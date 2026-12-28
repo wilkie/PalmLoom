@@ -1274,6 +1274,20 @@ impl Engine {
         }
     }
 
+    /// The keys of the `keyDownEvent`s in the event queue, taken from it.
+    pub(super) fn key_events_queued(&mut self) -> Vec<[u16; 3]> {
+        let word = |event: &[u8; EVENT], at: usize| u16::from_be_bytes([event[at], event[at + 1]]);
+        let mut keys = Vec::new();
+        self.events.queue.retain(|event| {
+            let key = word(event, 0) == KEY_DOWN;
+            if key {
+                keys.push([word(event, 8), word(event, 10), word(event, 12)]);
+            }
+            !key
+        });
+        keys
+    }
+
     /// The hard button asked for, where it comes before any tap: taken, the
     /// time passing to it, for a dialog that waits inside a call; its key
     /// as it is let go is the dialog's too.

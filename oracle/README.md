@@ -1323,6 +1323,16 @@ typed, and a numeric one only digits and a first decimal point
 (`fieldkeys`). The punctuation shift's dot goes as a field takes the focus,
 and an alert, which has no state indicator, shows none (`indicatorleft`).
 
+In a field that shifts by itself, a space or a linefeed typed after a period,
+a ? or a !, any more of the same between, puts Graffiti's shift up, and caps
+lock off for it (`sentenceshift`). A backspace written in the letters' half
+under the shift only lets go of it; in the numbers' half, or under caps lock,
+it takes a character (`shiftbackspace`).
+
+Set Time's list of hours opens at eight, or with the start's hour in it,
+whatever the start of day; and it takes a `keyDownEvent` left in the event
+queue, as the Date Book leaves the digit it opens it for (`timequeued`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

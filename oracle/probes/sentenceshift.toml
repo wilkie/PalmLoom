@@ -1,0 +1,3 @@
+about = "Graffiti's shift up by itself after a sentence: a space or a linefeed after a period, a ? or a !"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

@@ -228,6 +228,12 @@ impl Engine {
         } else if was_extended {
             self.show_graffiti_state(None, None)?;
         }
+        // In the letters' half a backspace under the upper shift lets go of
+        // it, and makes no key; in the numbers' half, or under caps lock,
+        // its key [measured: case:shiftbackspace, its trace].
+        if recognized == Some(0x08) && !numbers && self.graffiti[2] {
+            return self.shift_used();
+        }
         if let Some(character) = recognized {
             self.graffiti_key(character)?;
         }

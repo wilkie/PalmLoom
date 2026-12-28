@@ -60,6 +60,7 @@ struct Times {
 /// The keys that do something but type: backspace, no time; the linefeed,
 /// OK; and the next field's, the other of start and end [read out:
 /// +$4A15A, +$4A1C0, +$4A1CE; measured: case:timetyped].
+const FIRST_HOUR: i32 = 8;
 const NONE_KEY: u16 = 0x08;
 const OK_KEY: u16 = 0x0A;
 const NEXT_KEY: u16 = 0x0103;
@@ -120,11 +121,22 @@ fn time_typed(typed: &mut Vec<u8>, key: u8, twelve_hours: bool, from: i32) -> Op
     Some((hour, minute))
 }
 
+impl Times {
+    /// The hours' list with this hour in it: from it on, or to the last
+    /// page.
+    fn show_hour(&mut self, hour: i32) {
+        if hour < self.top {
+            self.top = hour;
+        } else if hour >= self.top + SHOWN_HOURS {
+            self.top = hour.min(24 - SHOWN_HOURS);
+        }
+    }
+}
+
 impl Engine {
     /// `Boolean SelectTimeV33(TimeType *startTimeP, TimeType *endTimeP,
     /// Boolean untimed, const Char *titleP, Int16 startOfDay)`: the
-    /// System's form 10200 done as a dialog, its title the one given; the
-    /// hours' list from the start of day. OK answers true and the times,
+    /// System's form 10200 done as a dialog, its title the one given. OK answers true and the times,
     /// or none; Cancel false, the times as they were [measured:
     /// case:datetime].
     pub(in super::super) fn select_time(&mut self) -> Answer {
@@ -145,13 +157,17 @@ impl Engine {
             end: minutes_at(self, end_at)?,
             untimed,
             editing_end: false,
-            top: start_of_day,
-            from: start_of_day,
+            top: FIRST_HOUR,
+            from: start_of_day.min(12),
             typed: Vec::new(),
         };
         if !(0..24).contains(&start_of_day) || times.end < times.start {
             return fault("SelectTimeV33 of times not measured");
         }
+        // The hours' list from eight, whatever the start of day, but the
+        // start's hour in it [read out: +$49D7E; measured:
+        // case:timequeued].
+        times.show_hour(times.start / 60);
         self.init_form(FORM)?;
         let form = self.cpu.registers.a[0];
         for index in 0..self.object_count(form)? {
@@ -327,12 +343,7 @@ impl Engine {
         // The hours' list shows it, as a list does an item it is given:
         // from it on, or to its last page [measured: case:timetyped#930p,
         // #045].
-        let hour = if times.editing_end { times.end } else { times.start } / 60;
-        if hour < times.top {
-            times.top = hour;
-        } else if hour >= times.top + SHOWN_HOURS {
-            times.top = hour.min(24 - SHOWN_HOURS);
-        }
+        times.show_hour(if times.editing_end { times.end } else { times.start } / 60);
         self.time_labels(form, times, true)?;
         self.draw_time_lists(form, times)
     }
