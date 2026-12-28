@@ -1080,6 +1080,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `uniqueevents` | Events that take another's place in the queue, by type and id; a field's change notices, `CtlHitControl`, a form's user-modified state |
 | `ctlhandle` | Controls and a list given their events by a form and by a program itself: a frame's edge, a push button in no group, a disabled button, the pen dragged off |
 | `scrollparts` | A scroll bar's arrow or track pressed and the pen moved off it, back on it, or along it; the car held and the pen moved a little |
+| `dmothers` | The data manager's calls programs make less often: categories moved, secret records removed, a handle's record found, the databases open, resources renamed, resized, detached and attached |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

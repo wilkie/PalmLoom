@@ -1,0 +1,3 @@
+about = "The data manager's calls programs make less often: categories moved, secret records removed, resources renamed, resized, detached and attached"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

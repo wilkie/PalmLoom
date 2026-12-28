@@ -1,0 +1,739 @@
+{
+  "case": "dmothers",
+  "caseHash": "sha256:60fb9c1217ed50b4b78beb30db8f07bec505725ddd7802d0a1fdfaa03db69e16",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "made",
+          "function": "records",
+          "result": "7"
+        },
+        {
+          "args": "made 0",
+          "function": "record",
+          "result": "1 1 1"
+        },
+        {
+          "args": "made 1",
+          "function": "record",
+          "result": "2 2 1"
+        },
+        {
+          "args": "made 2",
+          "function": "record",
+          "result": "17 3 1"
+        },
+        {
+          "args": "made 3",
+          "function": "record",
+          "result": "193 4 0"
+        },
+        {
+          "args": "made 4",
+          "function": "record",
+          "result": "18 5 1"
+        },
+        {
+          "args": "made 5",
+          "function": "record",
+          "result": "0 6 1"
+        },
+        {
+          "args": "made 6",
+          "function": "record",
+          "result": "1 7 1"
+        },
+        {
+          "args": "made",
+          "function": "changes",
+          "result": "22"
+        },
+        {
+          "args": "1 to 5",
+          "function": "moved",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "clean",
+          "function": "records",
+          "result": "7",
+          "section": "category"
+        },
+        {
+          "args": "clean 0",
+          "function": "record",
+          "result": "5 1 1",
+          "section": "category"
+        },
+        {
+          "args": "clean 1",
+          "function": "record",
+          "result": "2 2 1",
+          "section": "category"
+        },
+        {
+          "args": "clean 2",
+          "function": "record",
+          "result": "21 3 1",
+          "section": "category"
+        },
+        {
+          "args": "clean 3",
+          "function": "record",
+          "result": "193 4 0",
+          "section": "category"
+        },
+        {
+          "args": "clean 4",
+          "function": "record",
+          "result": "18 5 1",
+          "section": "category"
+        },
+        {
+          "args": "clean 5",
+          "function": "record",
+          "result": "0 6 1",
+          "section": "category"
+        },
+        {
+          "args": "clean 6",
+          "function": "record",
+          "result": "5 7 1",
+          "section": "category"
+        },
+        {
+          "args": "clean",
+          "function": "changes",
+          "result": "1",
+          "section": "category"
+        },
+        {
+          "args": "2 to 5, dirty",
+          "function": "moved",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "dirty",
+          "function": "records",
+          "result": "7",
+          "section": "category"
+        },
+        {
+          "args": "dirty 0",
+          "function": "record",
+          "result": "5 1 1",
+          "section": "category"
+        },
+        {
+          "args": "dirty 1",
+          "function": "record",
+          "result": "69 2 1",
+          "section": "category"
+        },
+        {
+          "args": "dirty 2",
+          "function": "record",
+          "result": "21 3 1",
+          "section": "category"
+        },
+        {
+          "args": "dirty 3",
+          "function": "record",
+          "result": "193 4 0",
+          "section": "category"
+        },
+        {
+          "args": "dirty 4",
+          "function": "record",
+          "result": "85 5 1",
+          "section": "category"
+        },
+        {
+          "args": "dirty 5",
+          "function": "record",
+          "result": "0 6 1",
+          "section": "category"
+        },
+        {
+          "args": "dirty 6",
+          "function": "record",
+          "result": "5 7 1",
+          "section": "category"
+        },
+        {
+          "args": "dirty",
+          "function": "changes",
+          "result": "1",
+          "section": "category"
+        },
+        {
+          "args": "9 to 1",
+          "function": "moved",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "none",
+          "function": "records",
+          "result": "7",
+          "section": "category"
+        },
+        {
+          "args": "none 0",
+          "function": "record",
+          "result": "5 1 1",
+          "section": "category"
+        },
+        {
+          "args": "none 1",
+          "function": "record",
+          "result": "69 2 1",
+          "section": "category"
+        },
+        {
+          "args": "none 2",
+          "function": "record",
+          "result": "21 3 1",
+          "section": "category"
+        },
+        {
+          "args": "none 3",
+          "function": "record",
+          "result": "193 4 0",
+          "section": "category"
+        },
+        {
+          "args": "none 4",
+          "function": "record",
+          "result": "85 5 1",
+          "section": "category"
+        },
+        {
+          "args": "none 5",
+          "function": "record",
+          "result": "0 6 1",
+          "section": "category"
+        },
+        {
+          "args": "none 6",
+          "function": "record",
+          "result": "5 7 1",
+          "section": "category"
+        },
+        {
+          "args": "none",
+          "function": "changes",
+          "result": "1",
+          "section": "category"
+        },
+        {
+          "args": "5 to 5",
+          "function": "moved",
+          "result": "0",
+          "section": "category"
+        },
+        {
+          "args": "itself",
+          "function": "records",
+          "result": "7",
+          "section": "category"
+        },
+        {
+          "args": "itself 0",
+          "function": "record",
+          "result": "69 1 1",
+          "section": "category"
+        },
+        {
+          "args": "itself 1",
+          "function": "record",
+          "result": "69 2 1",
+          "section": "category"
+        },
+        {
+          "args": "itself 2",
+          "function": "record",
+          "result": "85 3 1",
+          "section": "category"
+        },
+        {
+          "args": "itself 3",
+          "function": "record",
+          "result": "193 4 0",
+          "section": "category"
+        },
+        {
+          "args": "itself 4",
+          "function": "record",
+          "result": "85 5 1",
+          "section": "category"
+        },
+        {
+          "args": "itself 5",
+          "function": "record",
+          "result": "0 6 1",
+          "section": "category"
+        },
+        {
+          "args": "itself 6",
+          "function": "record",
+          "result": "69 7 1",
+          "section": "category"
+        },
+        {
+          "args": "itself",
+          "function": "changes",
+          "result": "1",
+          "section": "category"
+        },
+        {
+          "args": "record 5",
+          "function": "index",
+          "result": "5",
+          "section": "search"
+        },
+        {
+          "args": "record 5",
+          "function": "database",
+          "result": "1",
+          "section": "search"
+        },
+        {
+          "args": "none",
+          "function": "index",
+          "result": "-1",
+          "section": "search"
+        },
+        {
+          "args": "none",
+          "function": "database",
+          "result": "0",
+          "section": "search"
+        },
+        {
+          "args": "archived",
+          "function": "records",
+          "result": "7",
+          "section": "secret"
+        },
+        {
+          "args": "archived 0",
+          "function": "record",
+          "result": "69 1 1",
+          "section": "secret"
+        },
+        {
+          "args": "archived 1",
+          "function": "record",
+          "result": "69 2 1",
+          "section": "secret"
+        },
+        {
+          "args": "archived 2",
+          "function": "record",
+          "result": "85 3 1",
+          "section": "secret"
+        },
+        {
+          "args": "archived 3",
+          "function": "record",
+          "result": "193 4 0",
+          "section": "secret"
+        },
+        {
+          "args": "archived 4",
+          "function": "record",
+          "result": "213 5 1",
+          "section": "secret"
+        },
+        {
+          "args": "archived 5",
+          "function": "record",
+          "result": "0 6 1",
+          "section": "secret"
+        },
+        {
+          "args": "archived 6",
+          "function": "record",
+          "result": "69 7 1",
+          "section": "secret"
+        },
+        {
+          "args": "archived",
+          "function": "changes",
+          "result": "1",
+          "section": "secret"
+        },
+        {
+          "args": "",
+          "function": "removed",
+          "result": "0",
+          "section": "secret"
+        },
+        {
+          "args": "removed",
+          "function": "records",
+          "result": "5",
+          "section": "secret"
+        },
+        {
+          "args": "removed 0",
+          "function": "record",
+          "result": "69 1 1",
+          "section": "secret"
+        },
+        {
+          "args": "removed 1",
+          "function": "record",
+          "result": "69 2 1",
+          "section": "secret"
+        },
+        {
+          "args": "removed 2",
+          "function": "record",
+          "result": "193 4 0",
+          "section": "secret"
+        },
+        {
+          "args": "removed 3",
+          "function": "record",
+          "result": "0 6 1",
+          "section": "secret"
+        },
+        {
+          "args": "removed 4",
+          "function": "record",
+          "result": "69 7 1",
+          "section": "secret"
+        },
+        {
+          "args": "removed",
+          "function": "changes",
+          "result": "4",
+          "section": "secret"
+        },
+        {
+          "args": "0",
+          "function": "open",
+          "result": "1 3 PLotherres",
+          "section": "open"
+        },
+        {
+          "args": "1",
+          "function": "open",
+          "result": "1 19 PLothers",
+          "section": "open"
+        },
+        {
+          "args": "2",
+          "function": "open",
+          "result": "1 1 dmothers",
+          "section": "open"
+        },
+        {
+          "args": "3",
+          "function": "open",
+          "result": "1 7 Graffiti ShortCuts",
+          "section": "open"
+        },
+        {
+          "args": "4",
+          "function": "open",
+          "result": "1 5 System",
+          "section": "open"
+        },
+        {
+          "args": "5",
+          "function": "open",
+          "result": "none",
+          "section": "open"
+        },
+        {
+          "args": "0",
+          "function": "open of resources",
+          "result": "1 3 PLotherres",
+          "section": "open"
+        },
+        {
+          "args": "1",
+          "function": "open of resources",
+          "result": "1 1 dmothers",
+          "section": "open"
+        },
+        {
+          "args": "2",
+          "function": "open of resources",
+          "result": "1 7 Graffiti ShortCuts",
+          "section": "open"
+        },
+        {
+          "args": "3",
+          "function": "open of resources",
+          "result": "1 5 System",
+          "section": "open"
+        },
+        {
+          "args": "4",
+          "function": "open of resources",
+          "result": "none",
+          "section": "open"
+        },
+        {
+          "args": "made",
+          "function": "resources",
+          "result": "3",
+          "section": "resources"
+        },
+        {
+          "args": "made 0",
+          "function": "resource",
+          "result": "abcd 1000 8 120",
+          "section": "resources"
+        },
+        {
+          "args": "made 1",
+          "function": "resource",
+          "result": "abcd 1001 9 121",
+          "section": "resources"
+        },
+        {
+          "args": "made 2",
+          "function": "resource",
+          "result": "abcd 1002 10 122",
+          "section": "resources"
+        },
+        {
+          "args": "made",
+          "function": "changes",
+          "result": "3",
+          "section": "resources"
+        },
+        {
+          "args": "type",
+          "function": "set",
+          "result": "0",
+          "section": "resources"
+        },
+        {
+          "args": "ID",
+          "function": "set",
+          "result": "0",
+          "section": "resources"
+        },
+        {
+          "args": "past",
+          "function": "set",
+          "result": "514",
+          "section": "resources"
+        },
+        {
+          "args": "past",
+          "function": "last error",
+          "result": "0",
+          "section": "resources"
+        },
+        {
+          "args": "set",
+          "function": "resources",
+          "result": "3",
+          "section": "resources"
+        },
+        {
+          "args": "set 0",
+          "function": "resource",
+          "result": "wxyz 1000 8 120",
+          "section": "resources"
+        },
+        {
+          "args": "set 1",
+          "function": "resource",
+          "result": "abcd 2000 9 121",
+          "section": "resources"
+        },
+        {
+          "args": "set 2",
+          "function": "resource",
+          "result": "abcd 1002 10 122",
+          "section": "resources"
+        },
+        {
+          "args": "set",
+          "function": "changes",
+          "result": "2",
+          "section": "resources"
+        },
+        {
+          "args": "grown",
+          "function": "same",
+          "result": "1",
+          "section": "resources"
+        },
+        {
+          "args": "grown",
+          "function": "resources",
+          "result": "3",
+          "section": "resources"
+        },
+        {
+          "args": "grown 0",
+          "function": "resource",
+          "result": "wxyz 1000 8 120",
+          "section": "resources"
+        },
+        {
+          "args": "grown 1",
+          "function": "resource",
+          "result": "abcd 2000 600 121",
+          "section": "resources"
+        },
+        {
+          "args": "grown 2",
+          "function": "resource",
+          "result": "abcd 1002 10 122",
+          "section": "resources"
+        },
+        {
+          "args": "grown",
+          "function": "changes",
+          "result": "1",
+          "section": "resources"
+        },
+        {
+          "args": "shrunk",
+          "function": "same",
+          "result": "1",
+          "section": "resources"
+        },
+        {
+          "args": "shrunk",
+          "function": "resources",
+          "result": "3",
+          "section": "resources"
+        },
+        {
+          "args": "shrunk 0",
+          "function": "resource",
+          "result": "wxyz 1000 8 120",
+          "section": "resources"
+        },
+        {
+          "args": "shrunk 1",
+          "function": "resource",
+          "result": "abcd 2000 2 121",
+          "section": "resources"
+        },
+        {
+          "args": "shrunk 2",
+          "function": "resource",
+          "result": "abcd 1002 10 122",
+          "section": "resources"
+        },
+        {
+          "args": "shrunk",
+          "function": "changes",
+          "result": "1",
+          "section": "resources"
+        },
+        {
+          "args": "0",
+          "function": "detached",
+          "result": "0",
+          "section": "resources"
+        },
+        {
+          "args": "detached",
+          "function": "same",
+          "result": "1",
+          "section": "resources"
+        },
+        {
+          "args": "detached",
+          "function": "resources",
+          "result": "2",
+          "section": "resources"
+        },
+        {
+          "args": "detached 0",
+          "function": "resource",
+          "result": "abcd 2000 2 121",
+          "section": "resources"
+        },
+        {
+          "args": "detached 1",
+          "function": "resource",
+          "result": "abcd 1002 10 122",
+          "section": "resources"
+        },
+        {
+          "args": "detached",
+          "function": "changes",
+          "result": "1",
+          "section": "resources"
+        },
+        {
+          "args": "",
+          "function": "attached",
+          "result": "0",
+          "section": "resources"
+        },
+        {
+          "args": "attached",
+          "function": "resources",
+          "result": "3",
+          "section": "resources"
+        },
+        {
+          "args": "attached 0",
+          "function": "resource",
+          "result": "abcd 2000 2 121",
+          "section": "resources"
+        },
+        {
+          "args": "attached 1",
+          "function": "resource",
+          "result": "abcd 1002 10 122",
+          "section": "resources"
+        },
+        {
+          "args": "attached 2",
+          "function": "resource",
+          "result": "back 3000 8 120",
+          "section": "resources"
+        },
+        {
+          "args": "attached",
+          "function": "changes",
+          "result": "1",
+          "section": "resources"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

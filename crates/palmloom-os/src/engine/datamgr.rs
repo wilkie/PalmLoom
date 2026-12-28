@@ -143,6 +143,9 @@ pub(super) struct DataManager {
     /// Every database open, by reference, in the order opened: the last
     /// is where `DmGet1Resource` looks.
     pub(super) order: Vec<u32>,
+    /// Those open before the program opens any, once asked of: its own,
+    /// and the two the system keeps, by reference, and their modes.
+    before: Vec<(u32, u16)>,
 }
 
 impl Engine {
@@ -397,9 +400,17 @@ impl Engine {
     /// *openCountP, UInt16 *modeP, UInt16 *cardNoP, Boolean *resDBP)`.
     pub(super) fn dm_open_database_info(&mut self) -> Answer {
         let reference = self.arg32(0)?;
-        let (database, mode) = self.opened(reference)?;
-        let (id, opens) = (database.id, database.opens);
-        let resources = u8::from(database.attributes & RESOURCE_DATABASE != 0);
+        let before = self.dm.before.iter().find(|&&(open, _)| open == reference);
+        // The program's own or the system's, open once [measured:
+        // case:dmothers#open].
+        let (id, opens, mode, resources) =
+            if let (Some(id), Some(&(_, mode))) = (self.rom_opened(reference), before) {
+                (id, 1, mode, 1)
+            } else {
+                let (database, mode) = self.opened(reference)?;
+                let resources = u8::from(database.attributes & RESOURCE_DATABASE != 0);
+                (database.id, database.opens, mode, resources)
+            };
         self.out32(self.arg32(4)?, id)?;
         self.out16(self.arg32(8)?, opens)?;
         self.out16(self.arg32(12)?, mode)?;
@@ -732,6 +743,127 @@ impl Engine {
             self.free_handle(handle)?;
         }
         self.dm_error(0)
+    }
+
+    /// `Err DmMoveCategory(DmOpenRef dbP, UInt16 toCategory, UInt16
+    /// fromCategory, Boolean dirty)`: each record of the one, but those
+    /// deleted, given the other, and marked dirty where asked; a change
+    /// counted whether any was [read out: +$11A34; measured:
+    /// case:dmothers#category].
+    pub(super) fn dm_move_category(&mut self) -> Answer {
+        let (reference, to, from) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
+        let dirty = if self.byte(self.cpu.registers.sp() + 8)? == 0 { 0 } else { DIRTY };
+        if to > u16::from(CATEGORY) {
+            return fault("DmMoveCategory to a category past the last: not measured");
+        }
+        let (database, _) = self.opened(reference)?;
+        for record in &mut database.records {
+            if u16::from(record.attributes & CATEGORY) == from && record.attributes & DELETE == 0 {
+                record.attributes = record.attributes & !CATEGORY | to as u8 | dirty;
+            }
+        }
+        database.modification += 1;
+        self.dm_error(0)
+    }
+
+    /// `Err DmRemoveSecretRecords(DmOpenRef dbP)`: each secret one, deleted
+    /// or not, removed as `DmRemoveRecord` removes it [read out: +$FD5A;
+    /// measured: case:dmothers#secret].
+    pub(super) fn dm_remove_secret_records(&mut self) -> Answer {
+        let (database, _) = self.opened(self.arg32(0)?)?;
+        let (gone, kept): (Vec<_>, Vec<_>) =
+            database.records.drain(..).partition(|record| record.attributes & SECRET != 0);
+        database.records = kept;
+        database.modification += 2 * gone.len() as u32;
+        for handle in gone.into_iter().filter_map(|record| record.handle) {
+            self.free_handle(handle)?;
+        }
+        self.dm_error(0)
+    }
+
+    /// `UInt16 DmSearchRecord(MemHandle recH, DmOpenRef *dbPP)`: the index
+    /// of the record of a handle, and the open database it is in; of none,
+    /// -1 and nought [read out: +$11EF2; measured: case:dmothers#search].
+    pub(super) fn dm_search_record(&mut self) -> Answer {
+        let (handle, out) = (self.arg32(0)?, self.arg32(4)?);
+        let mut found = None;
+        for &reference in self.dm.order.iter().rev() {
+            let database = self.dm.open.get(&reference).and_then(|(id, _)| {
+                self.dm.databases.iter().find(|database| database.id == *id)
+            });
+            let at = database.and_then(|database| {
+                database.records.iter().position(|record| record.handle == Some(handle))
+            });
+            if let Some(at) = at {
+                found = Some((reference, at as u32));
+                break;
+            }
+        }
+        let (reference, index) = found.unwrap_or((0, 0xFFFF));
+        self.write32(out, reference)?;
+        self.cpu.registers.d[0] = index;
+        Ok(())
+    }
+
+    /// `DmOpenRef DmNextOpenDatabase(DmOpenRef currentP)`: the database
+    /// opened last, or the one opened before that given: the program's
+    /// own before any it has opened, then those the system keeps open;
+    /// then none [read out: +$F8DC; measured: case:dmothers#open].
+    pub(super) fn dm_next_open_database(&mut self) -> Answer {
+        self.next_open(false)
+    }
+
+    /// `DmOpenRef DmNextOpenResDatabase(DmOpenRef dbP)`: the same, of
+    /// those of resources.
+    pub(super) fn dm_next_open_res_database(&mut self) -> Answer {
+        self.next_open(true)
+    }
+
+    fn next_open(&mut self, resources: bool) -> Answer {
+        let from = self.arg32(0)?;
+        self.open_before()?;
+        let next = (self.dm.order.iter().rev().copied())
+            .chain(self.dm.before.iter().map(|&(reference, _)| reference))
+            .skip_while(|&open| from != 0 && open != from)
+            .skip(usize::from(from != 0))
+            .find(|&open| {
+                !resources || self.rom_opened(open).is_some() || self.open_resources(open).is_some()
+            });
+        self.cpu.registers.a[0] = next.unwrap_or(0);
+        Ok(())
+    }
+
+    /// The databases open before the program opens any given references:
+    /// its own, open to read, Graffiti's shortcuts and the ROM's System.
+    fn open_before(&mut self) -> Answer {
+        let own = self.running.unwrap_or(super::launched::SELF);
+        if let Some(&(first, _)) = self.dm.before.first() {
+            if self.rom_opened(first) == Some(own) {
+                return Ok(());
+            }
+            // Another program's, launched or come back from.
+            for (reference, _) in std::mem::take(&mut self.dm.before) {
+                self.dm.rom_open.remove(&reference);
+                self.dm.open.remove(&reference);
+            }
+        }
+        let system = self.rom_database_named(b"System");
+        let shortcuts = (self.dm.databases.iter())
+            .find(|database| database.name == b"Graffiti ShortCuts")
+            .map(|database| database.id);
+        for (id, mode) in [(Some(own), 1), (shortcuts, 7), (system, 5)] {
+            let Some(id) = id else {
+                return fault("a database the system keeps open is not there: not measured");
+            };
+            let reference = self.chunk(8)?;
+            if Some(id) == shortcuts {
+                self.dm.open.insert(reference, (id, mode));
+            } else {
+                self.dm.rom_open.insert(reference, id);
+            }
+            self.dm.before.push((reference, mode));
+        }
+        Ok(())
     }
 
     /// `Err DmArchiveRecord(DmOpenRef dbP, UInt16 index)`: the record kept
@@ -2639,6 +2771,75 @@ impl Engine {
         let removed = resources.remove(index);
         self.opened(reference)?.0.modification += 1;
         self.free_handle(removed.handle)?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmSetResourceInfo(DmOpenRef dbP, UInt16 index, DmResType
+    /// *resTypeP, DmResID *resIDP)`: the type and ID set, those given; a
+    /// change counted. Past the last, `dmErrIndexOutOfRange`, not kept as
+    /// the last error [read out: +$12994; measured:
+    /// case:dmothers#resources].
+    pub(super) fn dm_set_resource_info(&mut self) -> Answer {
+        let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
+        let (kind, id) = (self.arg32(6)?, self.arg32(10)?);
+        let kind = if kind == 0 { None } else { Some(self.read32(kind)?) };
+        let id = if id == 0 { None } else { Some(self.read16(id)?) };
+        let Some(resource) = self.resources_of(reference, "DmSetResourceInfo")?.get_mut(index)
+        else {
+            self.cpu.registers.d[0] = ERR_INDEX_OUT_OF_RANGE;
+            return Ok(());
+        };
+        resource.kind = kind.unwrap_or(resource.kind);
+        resource.id = id.unwrap_or(resource.id);
+        self.opened(reference)?.0.modification += 1;
+        self.dm_error(0)
+    }
+
+    /// `MemHandle DmResizeResource(MemHandle resourceH, UInt32 newSize)`:
+    /// of an open database's in RAM, the same handle; a change counted
+    /// [read out: +$1246C; measured: case:dmothers#resources].
+    pub(super) fn dm_resize_resource(&mut self) -> Answer {
+        let (handle, size) = (self.arg32(0)?, self.arg32(4)?);
+        let Some(at) = self.dm.databases.iter().position(|database| {
+            database.opens > 0 && database.resources.iter().any(|resource| resource.handle == handle)
+        }) else {
+            return fault("DmResizeResource of no open database's in RAM: not measured");
+        };
+        if self.resize_handle(handle, size)? != 0 {
+            return fault("DmResizeResource that cannot: not measured");
+        }
+        self.dm.databases[at].modification += 1;
+        self.cpu.registers.a[0] = handle;
+        Ok(())
+    }
+
+    /// `Err DmDetachResource(DmOpenRef dbP, UInt16 index, MemHandle
+    /// *oldHP)`: the resource taken out, its handle given; a change
+    /// counted. Past the last, a fatal alert [seen: the device stopped;
+    /// read out: +$12BE4; measured: case:dmothers#resources].
+    pub(super) fn dm_detach_resource(&mut self) -> Answer {
+        let (reference, index, out) = (self.arg32(0)?, usize::from(self.arg16(4)?), self.arg32(6)?);
+        let resources = self.resources_of(reference, "DmDetachResource")?;
+        if index >= resources.len() {
+            return fault("DmDetachResource past the last resource, fatal on the reference");
+        }
+        let taken = resources.remove(index);
+        self.opened(reference)?.0.modification += 1;
+        self.dm.loose.push(taken.handle);
+        self.write32(out, taken.handle)?;
+        self.dm_error(0)
+    }
+
+    /// `Err DmAttachResource(DmOpenRef dbP, MemHandle newH, DmResType
+    /// resType, DmResID resID)`: the chunk a resource after the last; a
+    /// change counted [read out: +$12A60; measured:
+    /// case:dmothers#resources].
+    pub(super) fn dm_attach_resource(&mut self) -> Answer {
+        let (reference, handle) = (self.arg32(0)?, self.arg32(4)?);
+        let (kind, id) = (self.arg32(8)?, self.arg16(12)?);
+        self.resources_of(reference, "DmAttachResource")?.push(Resource { kind, id, handle });
+        self.opened(reference)?.0.modification += 1;
+        self.dm.loose.retain(|&loose| loose != handle);
         self.dm_error(0)
     }
 
