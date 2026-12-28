@@ -1,0 +1,3 @@
+about = "A drag begun while the program is busy, moved on meanwhile"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

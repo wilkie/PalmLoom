@@ -4040,9 +4040,14 @@ impl Engine {
         if on {
             self.graffiti_auto = true;
         }
-        self.graffiti[2] = on;
+        let was_on = std::mem::replace(&mut self.graffiti[2], on);
         if self.events.graffiti.extended_shown {
             self.show_graffiti_state(None, None)?;
+        }
+        // Off already, nothing drawn: a dot left there by a stroke written
+        // with the menu open stays [measured: case:menudotleft].
+        if !on && !was_on {
+            return Ok(());
         }
         let Some(at) = self.graffiti_state_at()? else {
             return Ok(());

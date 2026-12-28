@@ -667,10 +667,12 @@ impl Engine {
         // `DWELL`, moved, held at its end `DWELL_END` and lifted, as the host
         // draws it [measured: case:pendrag].
         if y < 160 {
-            let down = self.events.ticks.max(at);
+            // From when the pen went down, the program busy then or not: it
+            // moves on meanwhile [measured: case:dragbusy].
+            let down = at;
             let drag = Drag::seen(points, down, ms / 10);
             let until = drag.until;
-            self.woken_at(down);
+            self.woken_at(self.events.ticks.max(down));
             self.events.presses.push((down, until));
             self.events.touch = Some((x, digitized(i32::from(y)) as i16, until));
             self.events.pen = (x, digitized(i32::from(y)) as i16, true);
