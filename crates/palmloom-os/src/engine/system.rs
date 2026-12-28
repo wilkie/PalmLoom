@@ -288,6 +288,14 @@ impl Engine {
             self.enqueue_key(key);
             return Ok(());
         }
+        // A backspace takes the name's last letter off it, or, with none,
+        // ends the shortcut [read out: +$1FC98; measured:
+        // case:shortcutbackspace].
+        if key == [0x08, 0, 0] {
+            self.enqueue_key(key);
+            self.events.graffiti.shortcut = name.pop().map(|_| name);
+            return Ok(());
+        }
         let byte = u8::try_from(key[0]).ok().filter(|_| key[1..] == [0, 0]);
         let Some(byte) = byte else {
             return fault(format!("the key {:#x} in a shortcut: not measured", key[0]));

@@ -1335,6 +1335,17 @@ impl Engine {
                     }
                 }
                 TITLE => {
+                    // Before the title, its "i", where the form has help:
+                    // the pen followed, and, lifted on it, the Tips [read
+                    // out: +$3E4C0, +$40588; measured: case:helpevent].
+                    let help = self.read16(form + HELP)?;
+                    let wide = self.window_rectangles(form)?.0[2];
+                    if help != 0 && on_help(wide, point) {
+                        if on_help(wide, self.lifted()?) {
+                            self.help(help)?;
+                        }
+                        return Ok(true);
+                    }
                     let text = self.string(self.read32(at + 8)?)?;
                     let (wide, _) = Self::measured(TITLE_FONT, &text)?;
                     // Fifteen tall [read out: +$3FAE6; measured:
@@ -3315,6 +3326,9 @@ impl Engine {
         self.leave_for_dialog()?;
         self.make_form_active(form, false)?;
         let waiting = self.forms.waiting.len();
+        // Drawn in the time `FrmDrawForm` takes [measured:
+        // case:dialogblink].
+        self.cpu.cycles += self.form_clocks(form)? as u64;
         self.draw_form(form)?;
         if self.forms.waiting.len() != waiting {
             return fault("FrmDoDialog of a form whose drawing calls the program: not measured");

@@ -1402,6 +1402,14 @@ and as a field is left, though the field had set the upper shift itself. With a
 list popped up a stroke is still taken, and the shift goes, but its dot stays on
 the form (`shiftstays`).
 
+A form's title's "i" opens its Tips in `FrmHandleEvent` too, the form no dialog
+of `FrmDoDialog`'s (`helpevent`). Applications tapped in the Tips closes them
+and the dialog under them, and stops the program (`helpevent`, `tipsleft`).
+`FrmDoDialog` takes as long to draw its form as `FrmDrawForm` does, which its
+insertion point's first turn tells (`dialogblink`). A backspace in a shortcut's
+name takes its last letter off, and with none left ends the shortcut
+(`shortcutbackspace`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does

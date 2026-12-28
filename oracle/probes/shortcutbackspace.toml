@@ -1,0 +1,3 @@
+about = "A backspace written in a shortcut's name"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

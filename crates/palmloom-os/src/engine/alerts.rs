@@ -290,6 +290,9 @@ impl Engine {
             if help != 0 && super::forms::on_help(width, (x, y)) {
                 self.track_pen();
                 self.help(help)?;
+                if self.stop_queued() {
+                    return fault("Applications tapped in an alert's Tips: not measured");
+                }
                 continue;
             }
             let on = places

@@ -56,7 +56,7 @@ impl Engine {
     /// 3,880 for a form with nothing in it, and 10,400 more to save;
     /// erased, where it saves and is not shown, as `WinEraseRectangle` of
     /// what the screen shows of it; its frame; and its objects.
-    fn form_clocks(&mut self, form: u32) -> Result<f64, Stop> {
+    pub(super) fn form_clocks(&mut self, form: u32) -> Result<f64, Stop> {
         let attr = self.read16(form + ATTR)?;
         let (bounds, framed) = self.window_rectangles(form)?;
         let mut clocks = 3_880.0;

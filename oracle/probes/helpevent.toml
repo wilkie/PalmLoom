@@ -1,0 +1,3 @@
+about = "The Tips of a form FrmHandleEvent handles, and Applications tapped in them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

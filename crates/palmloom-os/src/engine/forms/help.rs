@@ -29,6 +29,9 @@ impl Engine {
             return Ok(false);
         }
         self.help(help)?;
+        if self.stop_queued() {
+            return fault("Applications tapped in the Tips of a system dialog: not measured");
+        }
         Ok(true)
     }
 
@@ -133,6 +136,18 @@ impl Engine {
             if (fx..fx + fw).contains(&point.0) && (fy..fy + fh).contains(&point.1) {
                 self.field_dragged(field, point, (i32::from(ux) - left, i32::from(uy) - top))?;
                 continue;
+            }
+            // Applications, or the Calculator's button, as in any dialog:
+            // the Tips closed, and the program asked to stop, the dialog
+            // under them left too [measured: case:helpevent#after,
+            // case:tipsleft].
+            let leaves = self.button_leaves(x, y);
+            if leaves.is_some() {
+                self.take_pen_up();
+            }
+            if leaves == Some(true) {
+                self.enqueue_app_stop()?;
+                break;
             }
             if self.dialog_control_at(form, point)? == Some(done) {
                 break;
