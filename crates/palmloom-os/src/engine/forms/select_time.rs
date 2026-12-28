@@ -51,6 +51,11 @@ struct Times {
     end: i32,
     untimed: bool,
     editing_end: bool,
+    /// Whether the start's and the end's labels are empty, and the hour's
+    /// and the minutes' rows chosen in the lists, kept apart from the
+    /// times [read out: +$49E10 to +$4A294; measured: case:timenextnone].
+    unlabelled: [bool; 2],
+    chosen: [Option<i32>; 2],
     top: i32,
     /// The first hour a day has, and what is typed of a time.
     from: i32,
@@ -122,6 +127,12 @@ fn time_typed(typed: &mut Vec<u8>, key: u8, twelve_hours: bool, from: i32) -> Op
 }
 
 impl Times {
+    /// The lists' rows chosen, those of the time being set.
+    fn choose_shown(&mut self) {
+        let time = if self.editing_end { self.end } else { self.start };
+        self.chosen = [Some(time / 60), Some(time % 60 / 5)];
+    }
+
     /// The hours' list with this hour in it: from it on, or to the last
     /// page.
     fn show_hour(&mut self, hour: i32) {
@@ -157,6 +168,8 @@ impl Engine {
             end: minutes_at(self, end_at)?,
             untimed,
             editing_end: false,
+            unlabelled: [untimed; 2],
+            chosen: [None; 2],
             top: FIRST_HOUR,
             from: start_of_day.min(12),
             typed: Vec::new(),
@@ -168,6 +181,9 @@ impl Engine {
         // start's hour in it [read out: +$49D7E; measured:
         // case:timequeued].
         times.show_hour(times.start / 60);
+        if !untimed {
+            times.choose_shown();
+        }
         self.init_form(FORM)?;
         let form = self.cpu.registers.a[0];
         for index in 0..self.object_count(form)? {
@@ -218,9 +234,12 @@ impl Engine {
     /// The start and end push buttons' labels: the times, or nothing with
     /// no time; drawn again if the form is.
     fn time_labels(&mut self, form: u32, times: &Times, drawn: bool) -> Answer {
-        for (id, time) in [(START, times.start), (END, times.end)] {
+        for (id, time, empty) in [
+            (START, times.start, times.unlabelled[0]),
+            (END, times.end, times.unlabelled[1]),
+        ] {
             let control = self.time_control(form, id)?;
-            let text = if times.untimed {
+            let text = if empty {
                 String::new()
             } else {
                 time_text((time / 60) as u8, (time % 60) as u8, self.time_format()).unwrap_or_default()
@@ -293,13 +312,13 @@ impl Engine {
                     self.no_time(form, times)?;
                 }
                 // The other push button on, the lists left as they are,
-                // showing the one before; with no time, the start's.
+                // showing the one before; with no time, the start's, the
+                // times as they were before, the labels still empty
+                // [measured: case:timenextnone, case:timenextok].
                 NEXT_KEY => {
                     times.typed.clear();
-                    if times.untimed {
-                        return fault("SelectTimeV33's next field with no time: not measured");
-                    }
-                    times.editing_end = !times.editing_end;
+                    times.editing_end = !times.untimed && !times.editing_end;
+                    times.untimed = false;
                     self.time_button(form, times.editing_end)?;
                 }
                 _ => self.time_key(form, times, key)?,
@@ -344,6 +363,8 @@ impl Engine {
         // from it on, or to its last page [measured: case:timetyped#930p,
         // #045].
         times.show_hour(if times.editing_end { times.end } else { times.start } / 60);
+        times.unlabelled = [false; 2];
+        times.choose_shown();
         self.time_labels(form, times, true)?;
         self.draw_time_lists(form, times)
     }
@@ -413,6 +434,11 @@ impl Engine {
             // A list's row or a button begins the typing again [read out:
             // +$49FD4, +$4A120; measured: case:timetapped#zero].
             times.typed.clear();
+            if list == HOURS {
+                times.chosen[0] = Some((times.top + row) % 24);
+            } else {
+                times.chosen[1] = Some(row);
+            }
             // An hour or a minute: the time the lists show set to it, the
             // end as far after the start as it was [measured:
             // case:datetime#hour, #minute].
@@ -429,10 +455,15 @@ impl Engine {
                 } else {
                     hour * 60 + row * 5
                 };
-                if end < times.start {
+                let early = end < times.start;
+                if early {
                     end = times.start;
                 }
                 times.end = end;
+                times.unlabelled[1] = false;
+                if early {
+                    times.choose_shown();
+                }
                 self.time_labels(form, times, true)?;
                 self.draw_time_lists(form, times)?;
                 return Ok(None);
@@ -447,7 +478,11 @@ impl Engine {
             // An end past midnight the day's last, 11:55 pm [measured:
             // case:datetimelate#eleven, a start of 11:00 pm an hour long].
             times.end = (times.start + length).min(24 * 60 - 5);
+            if times.untimed {
+                times.choose_shown();
+            }
             times.untimed = false;
+            times.unlabelled = [false; 2];
             self.time_labels(form, times, true)?;
             self.draw_time_lists(form, times)?;
             return Ok(None);
@@ -486,8 +521,11 @@ impl Engine {
     /// [measured: case:datetime#end, the end tapped with no time].
     fn time_pushed(&mut self, form: u32, times: &mut Times, id: u16) -> Answer {
         let at = self.time_control(form, id)?;
-        times.editing_end = id == END;
         let had_none = times.untimed;
+        if had_none || times.editing_end != (id == END) {
+            times.editing_end = id == END;
+            times.choose_shown();
+        }
         times.untimed = false;
         for (button, on) in [(START, id == START), (END, id == END)] {
             let control = self.time_control(form, button)?;
@@ -497,6 +535,7 @@ impl Engine {
             }
         }
         if had_none {
+            times.unlabelled = [false; 2];
             self.time_labels(form, times, true)?;
         }
         self.set_control_attr(at, ON, true)?;
@@ -512,6 +551,8 @@ impl Engine {
         }
         times.untimed = true;
         times.editing_end = false;
+        times.unlabelled = [true; 2];
+        times.chosen = [None; 2];
         for button in [START, END] {
             let control = self.time_control(form, button)?;
             if self.control_attr(control)? & ON != 0 {
@@ -536,7 +577,6 @@ impl Engine {
 
     fn draw_time_lists_in(&mut self, form: u32, times: &Times) -> Answer {
         let line = Self::measured(BOLD, b"")?.1;
-        let shown = if times.editing_end { times.end } else { times.start };
         let twelve_hours = self.time_format() == TIME_FORMAT;
         for list in [HOURS, MINUTES] {
             let at = self.time_control(form, list)?;
@@ -561,9 +601,9 @@ impl Engine {
                         _ => "",
                     };
                     let shown_hour = if twelve_hours { twelve } else { hour };
-                    (shown_hour.to_string(), hour == shown / 60, after)
+                    (shown_hour.to_string(), times.chosen[0] == Some(hour), after)
                 } else {
-                    (format!("{:02}", row * 5), row == shown % 60 / 5, "")
+                    (format!("{:02}", row * 5), times.chosen[1] == Some(row), "")
                 };
                 let (wide, _) = Self::measured(BOLD, text.as_bytes())?;
                 let text = format!("{text}{after}");
@@ -573,7 +613,7 @@ impl Engine {
                     let [x, down, side] = MARK;
                     self.rectangle_in_draw([left + x, y + down, side, side], 0, Mode::Draw)?;
                 }
-                if chosen && !times.untimed {
+                if chosen {
                     self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
                 }
             }
