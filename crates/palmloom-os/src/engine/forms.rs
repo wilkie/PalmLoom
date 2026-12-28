@@ -210,6 +210,8 @@ pub(super) struct Forms {
     /// A scroll bar's car the pen has taken: the bar, how far down the car
     /// the pen took it, and the value to go back to off the bar.
     pub(super) car: Option<(u32, i32, i16)>,
+    /// Whether a list has popped up, in a window of its own.
+    list_up: bool,
 }
 
 /// An item of a category list: its text, and its category, none for the
@@ -1527,7 +1529,10 @@ impl Engine {
     pub(super) fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
         let insertion = self.inspt.enabled;
         self.insertion_enable(false)?;
-        let chosen = self.popup_list_shown(list)?;
+        let below = std::mem::replace(&mut self.forms.list_up, true);
+        let chosen = self.popup_list_shown(list);
+        self.forms.list_up = below;
+        let chosen = chosen?;
         self.insertion_enable(insertion)?;
         Ok(chosen)
     }
@@ -3952,7 +3957,7 @@ impl Engine {
         };
         // With the menu open, not seen, as `show_graffiti_state`'s
         // [measured: case:findmenu#typed, the arrow left].
-        if self.menu_showing()? {
+        if self.menu_showing()? || self.forms.list_up {
             return Ok(());
         }
         let was = self.draw;
@@ -3983,8 +3988,9 @@ impl Engine {
         };
         // Drawn in the window drawn in: with the menu open, its pull-down,
         // whose bounds it is past, so not seen, then or after [read out:
-        // +$408F0; measured: case:todomenudot].
-        if self.menu_showing()? {
+        // +$408F0; measured: case:todomenudot]; as with a list popped up
+        // [measured: case:shiftstays#n on the list].
+        if self.menu_showing()? || self.forms.list_up {
             return Ok(());
         }
         let draw = self.draw;

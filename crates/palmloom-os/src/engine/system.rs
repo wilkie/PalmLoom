@@ -376,16 +376,9 @@ impl Engine {
     /// A tap in the writing area, as `SysHandleEvent` takes it when the pen
     /// is lifted.
     pub(super) fn graffiti_tap(&mut self, x: i16, y: i16) -> Answer {
-        // On a keyboard button, its key, and the punctuation shift
-        // off [measured: case:silkbuttons, the key under the shift
-        // and the shift gone after]; the shift's dot on a form's
-        // indicator erased, gone when the keyboard closes
-        // [measured: case:punctuationkeys#done].
+        // On a keyboard button, its key, the punctuation shift staying
+        // where no keyboard opens [measured: case:shiftstays].
         if let Some(key) = keyboard_button(x, y) {
-            if self.events.graffiti.punctuation.is_some() {
-                self.events.graffiti.punctuation = None;
-                self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
-            }
             // In a shortcut, its key as ever, the shortcut going on, the
             // key not of its name [measured: case:graffitishortcut4, "abc"
             // after the stroke; case:graffitishortcut5, "123" after l; lu
@@ -418,6 +411,9 @@ impl Engine {
                 return fault("the punctuation shift under caps lock: not measured");
             }
             self.graffiti[2] = false;
+            // The shift no longer one set by itself: a field left keeps
+            // the dot [measured: case:shiftstays#list].
+            self.graffiti_auto = false;
             // The extended shift gone, a tap among the numbers the
             // punctuation shift as ever [measured: case:extendedhalves].
             self.events.graffiti.waiting = Waiting::Nothing;

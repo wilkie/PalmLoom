@@ -49,6 +49,7 @@ const JUSTIFICATION: u16 = 0x0030;
 const NUMERIC: u16 = 0x0002;
 const RIGHT_ALIGN: u16 = 0x0020;
 const AUTO_SHIFT: u16 = 0x0008;
+const HAS_SCROLL_BAR: u16 = 0x0004;
 
 pub(super) const FLD_ENTER: u16 = 15;
 const KEY_DOWN_EVENT: u16 = 4;
@@ -1800,6 +1801,7 @@ impl Engine {
     fn key_put_in(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
         let at = self.insertion(field);
         let top = self.top_line(field);
+        let shown = self.shown_with_scroll_bar(field)?;
         // A character or a backspace over a selection too long to keep
         // for Undo asks first, as a Paste does: Cancel leaves all as it
         // was, OK goes on and leaves nothing to undo [measured:
@@ -1905,10 +1907,33 @@ impl Engine {
         // Its lines scrolled, a `fldChangedEvent` queued, for the program's
         // scroll bar [measured: case:memoundo#undone, Memo Pad's, its
         // trace].
-        if self.top_line(field) != top {
+        if self.top_line(field) != top || self.scroll_bar_moved(field, shown)? {
             self.queue_field_changed(field)?;
         }
         Ok(true)
+    }
+
+    /// Where the lines a field shows begin and end, and its text's length,
+    /// where it has a scroll bar.
+    fn shown_with_scroll_bar(&self, field: u32) -> Result<Option<[usize; 3]>, Stop> {
+        if self.field_attr(field)? & HAS_SCROLL_BAR == 0 {
+            return Ok(None);
+        }
+        let shape = self.shape(field)?;
+        let start = |line: usize| shape.starts.get(line).copied().unwrap_or(shape.text.len());
+        let top = self.top_line(field);
+        Ok(Some([start(top), start(top + shape.visible()), shape.text.len()]))
+    }
+
+    /// Whether a key has changed which of its text a field with a scroll
+    /// bar shows, but by the characters put in or taken out [read out:
+    /// +$33A98, +$33D7A; measured: case:memolinefeed].
+    fn scroll_bar_moved(&self, field: u32, before: Option<[usize; 3]>) -> Result<bool, Stop> {
+        let (Some([start, end, length]), Some([now, now_end, now_length])) = (before, self.shown_with_scroll_bar(field)?)
+        else {
+            return Ok(false);
+        };
+        Ok(length != now_length && (start != now || end + now_length != now_end + length))
     }
 
     /// The pen put down in a field: the insertion point at the character

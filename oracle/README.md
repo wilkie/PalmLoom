@@ -1393,6 +1393,15 @@ rows below down, those past the foot made unusable. Text taken out that leaves
 lines empty queues a `fldHeightChangedEvent` too, and the rows below move up
 (`tablegrown`).
 
+A field with a scroll bar queues a `fldChangedEvent` when a key moves where the
+text it shows begins or ends, but by the characters put in or taken out: a
+linefeed in a memo does, a letter does not (`memolinefeed`).
+
+The punctuation shift stays, and its dot, as a keyboard button opens no keyboard
+and as a field is left, though the field had set the upper shift itself. With a
+list popped up a stroke is still taken, and the shift goes, but its dot stays on
+the form (`shiftstays`).
+
 `showfocus`: `FrmHideObject` of a field, its form drawn, erases it, and
 takes the focus from it where the form's is on it, the form's staying;
 `FrmShowObject` draws it and gives it the focus again. `FldGrabFocus` does
