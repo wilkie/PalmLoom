@@ -64,6 +64,8 @@ pub(super) struct GraffitiInput {
     /// Whether a form's indicator shows the extended shift, which it does
     /// after a field tapped has ended it, until next drawn.
     pub(super) extended_shown: bool,
+    /// Whether the last stroke or tap was in the numbers' half.
+    pub(super) numbered: bool,
     /// After the shortcut stroke, `graffiti::SHORTCUT`, the letters of a
     /// shortcut's name written since.
     pub(super) shortcut: Option<Vec<u8>>,

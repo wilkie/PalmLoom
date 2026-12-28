@@ -4011,6 +4011,8 @@ pub(super) const CAPS_LOCK: u8 = 13;
 pub(super) const PUNCTUATION_SHIFT: u8 = 16;
 /// And the extended shift's stroke [measured: case:extendedshift].
 pub(super) const EXTENDED_SHIFT: u8 = 17;
+/// And none, a blank [read out: +$408CE].
+pub(super) const NO_SHIFT: u8 = 18;
 
 impl Engine {
     /// Where the active form's Graffiti state indicator is, in its window.
@@ -4047,8 +4049,10 @@ impl Engine {
             self.show_graffiti_state(None, None)?;
         }
         // Off already, nothing drawn: a dot left there by a stroke written
-        // with the menu open stays [measured: case:menudotleft].
-        if !on && !was_on {
+        // with the menu open stays [measured: case:menudotleft]. But after
+        // a stroke among the numbers, drawn again (`half_written`).
+        let numbered = std::mem::take(&mut self.events.graffiti.numbered);
+        if !on && !was_on && !numbered {
             return Ok(());
         }
         let Some(at) = self.graffiti_state_at()? else {

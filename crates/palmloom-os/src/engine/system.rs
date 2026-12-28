@@ -8,7 +8,7 @@
 //! too, which `MenuHandleEvent` takes.
 
 use super::events::Waiting;
-use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
+use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, NO_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
 use super::{Answer, Engine, fault};
 
 /// The command character the command stroke makes.
@@ -215,6 +215,29 @@ impl Engine {
     /// A stroke in the writing area, as `SysHandleEvent` takes it: the key
     /// it makes queued, or the shift it changes.
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
+        self.stroke_taken(points, ms)?;
+        self.half_written(points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x)))
+    }
+
+    /// The half a stroke was written in: where not the last one's, the
+    /// state's indicator drawn again, though nothing of it changed, so an
+    /// arrow or a dot left there goes [read out: +$1F440 to +$1F4C8,
+    /// +$1F704 to +$1F71A; measured: case:halfredraw].
+    fn half_written(&mut self, numbers: bool) -> Answer {
+        if std::mem::replace(&mut self.events.graffiti.numbered, numbers) == numbers {
+            return Ok(());
+        }
+        let now = if self.events.graffiti.waiting == Waiting::Extended {
+            Some(EXTENDED_SHIFT)
+        } else if self.events.graffiti.punctuation.is_some() {
+            Some(PUNCTUATION_SHIFT)
+        } else {
+            Self::indicated(self.graffiti)
+        };
+        self.show_graffiti_state(Some(NO_SHIFT), now)
+    }
+
+    fn stroke_taken(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
         self.cpu.cycles += super::graffiti::recognition_clocks(points, ms)?;
         let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
         // After a P under the punctuation shift, a stroke in its half
@@ -433,7 +456,9 @@ impl Engine {
             // after the stroke; case:graffitishortcut5, "123" after l; lu
             // after each Lunch, three backspaces].
             self.enqueue_key([key, 0, COMMAND]);
-        } else if self.events.graffiti.swallows.take() == Some(super::graffiti::NUMBERS.contains(&x)) {
+            return Ok(());
+        }
+        if self.events.graffiti.swallows.take() == Some(super::graffiti::NUMBERS.contains(&x)) {
             // After a P under the punctuation shift, a tap in its half
             // makes nothing; in the other, the shift as ever [measured:
             // case:graffitiswallow].
@@ -473,7 +498,7 @@ impl Engine {
             self.events.graffiti.punctuation = Some(super::graffiti::NUMBERS.contains(&x));
             self.show_graffiti_state(was, Some(PUNCTUATION_SHIFT))?;
         }
-        Ok(())
+        self.half_written(super::graffiti::NUMBERS.contains(&x))
     }
 
     /// Whether the Launcher runs.
@@ -733,6 +758,9 @@ impl Engine {
             self.graffiti_auto = true;
         }
         let now = Self::indicated(self.graffiti);
+        // Out of the numbers' half too [read out: +$1FE5A].
+        let numbered = std::mem::take(&mut self.events.graffiti.numbered);
+        let was = if numbered && was.is_none() { Some(NO_SHIFT) } else { was };
         if now != was || self.events.graffiti.extended_shown {
             if self.graffiti[1] {
                 return fault("GrfSetState of num lock, its indicator: not measured");

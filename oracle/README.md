@@ -1056,6 +1056,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `wrapcursor` | The insertion point where a line wraps: put there by an offset or a character typed, at the end of the line above; by the pen, on the line tapped |
 | `popupprevious` | The stroke for the field before, with a popup list open: the list closed, nothing chosen, and the stroke dropped |
 | `keyboarddrag` | A key of the on-screen keyboard dragged off: drawn plain as the pen leaves it, no other key inverted, and nothing typed; held, it stays inverted till the pen is lifted |
+| `halfredraw` | The shift's arrow, left on the display by a stroke written with the menu open, goes when a stroke changes halves, letters to numbers or back, and not before |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
