@@ -90,8 +90,9 @@ pub(super) struct Fields {
     /// The chunk `ClipboardAddItem` keeps the clipboard's text in, where
     /// a program put it there itself.
     clipboard_handle: Option<u32>,
-    /// What Undo would undo, and in which field: the last change.
-    undo: Option<(u32, Undo)>,
+    /// What Undo would undo, in whichever field it is asked of: the last
+    /// change made by hand [read out: +$35F56 to +$361E0].
+    undo: Option<Undo>,
     /// Where a field's text begins in its handle's chunk, where not at its
     /// start: a table's field editing a record's text, after the record's
     /// other fields.
@@ -115,23 +116,32 @@ pub(super) struct Fields {
     laid: std::collections::BTreeSet<u32>,
 }
 
-/// A change Undo would undo.
+/// A change Undo would undo. What it puts back goes where the insertion
+/// point is by then, not where it was [measured: case:undocutmoved#moved,
+/// case:undobackmoved#undone]. Forgotten when the pen goes down in a
+/// field, a selection is set, the focus is let go, or a character is typed
+/// over nothing selected; not by the arrows, nor by a program's own
+/// `FldInsert` and `FldDelete` [read out: +$35F3E and its callers;
+/// measured: case:undocutmoved#tapped].
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Undo {
-    /// A Cut, from where its text was.
-    Cut(u16),
-    /// A Paste over nothing selected: where its text went, and how long.
-    Paste(u16, u16),
-    /// Backspaces one after another: where the first character they took
-    /// was, and the characters.
-    Backspace(u16, Vec<u8>),
-    /// A Paste, a key or a backspace over a selection: where its text
+    /// A Cut: the clipboard's text put back.
+    Cut,
+    /// Backspaces, the characters they took, the last hundred at most.
+    Backspace(Vec<u8>),
+    /// A Paste, or a key or a backspace over a selection: where its text
     /// went, how long, none for a backspace, and the text it took the
     /// place of.
     Replaced(u16, u16, Vec<u8>),
-    /// Any other change, its undoing not measured.
-    Other,
 }
+
+/// The most characters backspaces keep for Undo [read out: +$35FD6].
+const BACKSPACES_KEPT: usize = 100;
+/// The selection too long to Cut or Copy, and the System's alert that says
+/// so, "Clipboard limit exceeded." [read out: +$36300, +$36368; measured:
+/// case:cutlong].
+const CLIPBOARD_LIMIT: u16 = 1000;
+const CLIPBOARD_ALERT: u16 = 10007;
 
 /// The longest selection a Paste over it keeps for Undo: over a longer
 /// one, it asks first [measured: case:pastelimit, 99 kept, 100 asked].
@@ -387,6 +397,9 @@ impl Engine {
         if self.fields.tables.contains(&field) {
             self.set_field_attr(field, VISIBLE, true)?;
         }
+        if self.has_focus(field)? {
+            self.fields.undo = None;
+        }
         self.set_selection(field, (length, length))?;
         self.fields.kept.insert(field, (length, 0));
         Ok(())
@@ -475,21 +488,6 @@ impl Engine {
         if self.field_attr(field)? & AUTO_SHIFT != 0 && self.takes_focus(field)? {
             let empty = self.field_text(field)?.is_empty();
             self.set_upper_shift(empty)?;
-        }
-        Ok(())
-    }
-
-    /// A field that shifts by itself, its insertion point at the start of
-    /// a line after a Paste: Graffiti's shift up [measured:
-    /// case:memoundo2#pasted, the memo pasted ending in a linefeed].
-    /// Elsewhere, not measured, the shift left as it is.
-    fn shift_at_line_start(&mut self, field: u32) -> Answer {
-        if self.field_attr(field)? & AUTO_SHIFT == 0 {
-            return Ok(());
-        }
-        let at = usize::from(self.insertion(field));
-        if at == 0 || self.field_text(field)?.get(at - 1) == Some(&b'\n') {
-            self.set_upper_shift(true)?;
         }
         Ok(())
     }
@@ -1120,11 +1118,9 @@ impl Engine {
     /// [measured: case:datepaste#pasted, the lookup's result].
     pub(super) fn paste_over(&mut self, field: u32, text: &[u8], (from, to): (u16, u16)) -> Answer {
         self.fields.clipboard = text.to_vec();
+        self.fields.undo = None;
         self.set_selection(field, (from, to))?;
-        if self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, text, false)? {
-            self.queue_field_changed(field)?;
-            self.fields.undo = Some((field, Undo::Other));
-        }
+        self.field_edit_command(field, EDIT_PASTE)?;
         Ok(())
     }
 
@@ -1212,7 +1208,6 @@ impl Engine {
         let done = self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text, false)?;
         if done {
             self.queue_field_changed(field)?;
-            self.fields.undo = Some((field, Undo::Other));
         }
         self.cpu.registers.d[0] = u32::from(done);
         Ok(())
@@ -1255,7 +1250,6 @@ impl Engine {
         }
         if self.field_text(field)?.len() < had {
             self.queue_field_changed(field)?;
-            self.fields.undo = Some((field, Undo::Other));
         }
         Ok(())
     }
@@ -1384,6 +1378,7 @@ impl Engine {
     /// point left [measured: case:fields#insert].
     pub(super) fn fld_set_selection(&mut self) -> Answer {
         let field = self.field_arg()?;
+        self.fields.undo = None;
         self.set_selection(field, (self.arg16(4)?, self.arg16(6)?))?;
         self.redraw_field(field)
     }
@@ -1740,6 +1735,7 @@ impl Engine {
             return Ok(());
         }
         if let Some(before) = before {
+            self.fields.undo = None;
             let shown = self.insertion_shown(before)?;
             self.set_field_attr(before, INS_PT_VISIBLE, shown)?;
             self.set_field_attr(before, HAS_FOCUS, false)?;
@@ -1937,23 +1933,21 @@ impl Engine {
                         .unwrap_or_default()
                         .to_vec();
                     self.fields.undo =
-                        keeps.then_some((field, Undo::Replaced(first, 0, replaced)));
+                        keeps.then_some(Undo::Replaced(first, 0, replaced));
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
                 } else if at > 0 {
-                    // Undo puts back what backspaces one after another took
-                    // [measured: case:memoundo2#unerased, two].
+                    // Undo puts back what backspaces one after another took,
+                    // wherever each was [measured: case:memoundo2#unerased,
+                    // two; case:undobackmoved#undone, arrows between].
                     let taken = self.field_text(field)?[usize::from(at - 1)];
                     let mut text = match self.fields.undo.take() {
-                        Some((undone, Undo::Backspace(from, text)))
-                            if undone == field && from == at =>
-                        {
-                            text
-                        }
+                        Some(Undo::Backspace(text)) => text,
                         _ => Vec::new(),
                     };
                     text.insert(0, taken);
-                    self.fields.undo = Some((field, Undo::Backspace(at - 1, text)));
+                    text.truncate(BACKSPACES_KEPT);
+                    self.fields.undo = Some(Undo::Backspace(text));
                     self.take_out(field, usize::from(at - 1), usize::from(at))?;
                 }
                 // With no key waiting, it shifts as a space does, the field
@@ -1997,7 +1991,7 @@ impl Engine {
                     && !replaced.is_empty()
                     && keeps
                 {
-                    self.fields.undo = Some((field, Undo::Replaced(first, 1, replaced)));
+                    self.fields.undo = Some(Undo::Replaced(first, 1, replaced));
                     inserted = true;
                 }
                 if key == 0x20 || key == 0x0A {
@@ -2202,6 +2196,7 @@ impl Engine {
         // A shortcut begun ended [read out: +$3805E, `GrfFieldChange`;
         // measured: case:shortcutends].
         self.events.graffiti.field_changed();
+        self.fields.undo = None;
         // The extended shift, only where the field can be edited [read
         // out: +$3808E; measured: case:calcextended, the Calculator's].
         if self.field_attr(field)? & EDITABLE != 0 {
@@ -2438,6 +2433,9 @@ impl Engine {
             self.write16(field + LENGTH, length)?;
             self.write16(field + BLOCK, size as u16)?;
         }
+        if self.has_focus(field)? {
+            self.fields.undo = None;
+        }
         self.set_selection(field, (length, length))?;
         self.fields.kept.insert(field, (length, 0));
         // No longer dirty [measured: case:fieldscroll#given handle none].
@@ -2558,16 +2556,6 @@ const EDIT_PASTE: u16 = 10003;
 const EDIT_SELECT_ALL: u16 = 10004;
 
 impl Engine {
-    /// A `menuEvent` of the system's Edit menu, done on the field with the
-    /// focus, as the form does it [measured: case:memoclip#launch, its
-    /// trace]: Select All selects the whole text; Cut puts the selection
-    /// on the clipboard and deletes it; Copy puts it there; Paste puts the
-    /// clipboard's text in, as `FldInsert`. A change queues a
-    /// `fldChangedEvent`. With nothing selected, Cut and Copy do nothing
-    /// (not measured). Undo of a field never changed does nothing
-    /// [measured: case:addrmenu#undo, the Address Book's empty Look Up];
-    /// of one cut, the clipboard's text put back; of other changes, not
-    /// measured. Not one of them: not handled.
     /// `void FldPaste(FieldType *fldP)`: the clipboard's text put in, as
     /// Edit's Paste puts it [measured: case:pastelimit].
     pub(super) fn fld_paste(&mut self) -> Answer {
@@ -2589,6 +2577,45 @@ impl Engine {
         Ok(())
     }
 
+    /// Undo: what went in taken out, as `FldDelete` takes it, and what was
+    /// taken put back where the insertion point is, as `FldInsert` puts it,
+    /// and nothing left to undo [read out: +$36100; measured:
+    /// case:memoundo, case:memoundo2, case:memoundo3, their traces]. With
+    /// nothing to undo, a sound, and nothing changed [measured:
+    /// case:memoundo#undone, after keys typed].
+    fn undo_in(&mut self, field: u32) -> Answer {
+        let Some(undo) = self.fields.undo.take() else {
+            return Ok(());
+        };
+        if self.field_attr(field)? & EDITABLE == 0 {
+            return Ok(());
+        }
+        let (text, out) = match undo {
+            Undo::Cut => (self.fields.clipboard.clone(), None),
+            Undo::Backspace(text) => (text, None),
+            Undo::Replaced(at, length, text) => (text, Some((at, at + length))),
+        };
+        if let Some((from, to)) = out
+            && from < to
+        {
+            self.take_out(field, usize::from(from), usize::from(to))?;
+            self.queue_field_changed(field)?;
+        }
+        if !text.is_empty() && self.put_in(field, &text, false)? {
+            self.queue_field_changed(field)?;
+        }
+        Ok(())
+    }
+
+    /// A `menuEvent` of the system's Edit menu, done on the field with the
+    /// focus, as the form does it [measured: case:memoclip#launch, its
+    /// trace]: Select All selects the whole text; Cut puts the selection
+    /// on the clipboard and deletes it; Copy puts it there; Paste puts the
+    /// clipboard's text in, as `FldInsert`. A change queues a
+    /// `fldChangedEvent`. With nothing selected, Cut and Copy sound, and
+    /// change nothing [read out: +$362EC, +$36354; measured:
+    /// case:undobackmoved#nothing, the clipboard empty after]. Undo as
+    /// `undo_in`. Not one of them: not handled.
     pub(super) fn field_edit_command(&mut self, field: u32, command: u16) -> Result<bool, Stop> {
         let (first, last) = self.selection(field)?;
         let selected = |engine: &Self| -> Result<Vec<u8>, Stop> {
@@ -2597,8 +2624,14 @@ impl Engine {
         match command {
             EDIT_SELECT_ALL => {
                 let length = self.field_text(field)?.len() as u16;
+                self.fields.undo = None;
                 self.set_selection(field, (0, length))?;
                 self.redraw_field(field)?;
+            }
+            // Too much of it: said so, and nothing done [measured:
+            // case:cutlong].
+            EDIT_CUT | EDIT_COPY if last.saturating_sub(first) >= CLIPBOARD_LIMIT => {
+                self.alert(CLIPBOARD_ALERT, [0; 3])?;
             }
             EDIT_CUT | EDIT_COPY if first < last => {
                 self.fields.clipboard = selected(self)?;
@@ -2606,13 +2639,11 @@ impl Engine {
                     self.set_selection(field, (first, first))?;
                     self.take_out(field, usize::from(first), usize::from(last))?;
                     self.queue_field_changed(field)?;
-                    self.fields.undo = Some((field, Undo::Cut(first)));
-                    // Empty, it begins a sentence: Graffiti's shift up
-                    // [measured: case:memoclip#launch]. Elsewhere, not
-                    // measured.
-                    if self.field_text(field)?.is_empty() {
-                        self.set_upper_shift(true)?;
-                    }
+                    self.fields.undo = Some(Undo::Cut);
+                    // Graffiti's shift up where a sentence begins there, as
+                    // after a space typed [read out: +$363A6; measured:
+                    // case:memoclip#launch, case:undobackmoved#cut].
+                    self.shift_after_typed(field)?;
                 }
             }
             EDIT_CUT | EDIT_COPY => {}
@@ -2640,64 +2671,15 @@ impl Engine {
                     } else if first < last {
                         Some(Undo::Replaced(at, text.len() as u16, replaced))
                     } else {
-                        Some(Undo::Paste(at, text.len() as u16))
+                        Some(Undo::Replaced(at, text.len() as u16, Vec::new()))
                     };
-                    self.fields.undo = undo.map(|undo| (field, undo));
-                    self.shift_at_line_start(field)?;
+                    self.fields.undo = undo;
+                    // As after a space typed [read out: +$36442; measured:
+                    // case:memoundo2#pasted].
+                    self.shift_after_typed(field)?;
                 }
             }
-            EDIT_UNDO => match self.fields.undo.clone() {
-                // The text pasted taken out, as `FldDelete` takes it
-                // [measured: case:memoundo2#unpasted, its trace].
-                Some((undone, Undo::Paste(at, length))) if undone == field => {
-                    self.fields.undo = None;
-                    self.set_selection(field, (at, at))?;
-                    self.take_out(field, usize::from(at), usize::from(at + length))?;
-                    self.queue_field_changed(field)?;
-                }
-                // What backspaces took put back, as `FldInsert` puts it
-                // [measured: case:memoundo2#unerased, its trace].
-                Some((undone, Undo::Backspace(at, text))) if undone == field => {
-                    self.fields.undo = None;
-                    self.set_selection(field, (at, at))?;
-                    self.set_insertion(field, at)?;
-                    if self.put_in(field, &text, false)? {
-                        self.queue_field_changed(field)?;
-                    }
-                }
-                // What went in over a selection taken out, as `FldDelete`
-                // takes it, and what it took the place of put back, as
-                // `FldInsert` puts it [measured: case:memoundo3#unpasted,
-                // case:memoundo3#untyped, their traces].
-                Some((undone, Undo::Replaced(at, length, text))) if undone == field => {
-                    self.fields.undo = None;
-                    self.set_selection(field, (at, at))?;
-                    if length > 0 {
-                        self.take_out(field, usize::from(at), usize::from(at + length))?;
-                    }
-                    self.set_insertion(field, at)?;
-                    self.put_in(field, &text, false)?;
-                    self.queue_field_changed(field)?;
-                }
-                Some((undone, Undo::Cut(at))) if undone == field => {
-                    // The clipboard's text put back where the cut was, as
-                    // `FldInsert` puts it, and nothing left to undo
-                    // [measured: case:memoundo#restored, its trace].
-                    self.fields.undo = None;
-                    self.set_selection(field, (at, at))?;
-                    self.set_insertion(field, at)?;
-                    let text = self.fields.clipboard.clone();
-                    if self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text, false)? {
-                        self.queue_field_changed(field)?;
-                    }
-                }
-                Some((undone, Undo::Other)) if undone == field => {
-                    return super::fault("Undo of this change: not measured");
-                }
-                // Nothing to undo: a sound, and nothing changed
-                // [measured: case:memoundo#undone, after keys typed].
-                _ => {}
-            },
+            EDIT_UNDO => self.undo_in(field)?,
             _ => return Ok(false),
         }
         Ok(true)

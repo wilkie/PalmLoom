@@ -1,0 +1,3 @@
+about = "Undo of a Cut after the insertion point is moved, by a tap and by arrows"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

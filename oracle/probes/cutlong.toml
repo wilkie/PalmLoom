@@ -1,0 +1,3 @@
+about = "Cut and Copy of a thousand characters and more"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

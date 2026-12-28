@@ -1,0 +1,3 @@
+about = "Undo of backspaces with arrows between, Cut and Copy of nothing, and a Cut back to a sentence's end"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

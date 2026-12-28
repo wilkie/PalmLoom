@@ -230,12 +230,6 @@ kind = "gap"
 reason = "The reference takes 144 ticks here and 145 at the first line's start and the fifth's end, for the same calls: the field drawn whole by FldInsert and one line by FldDelete (traced). PalmLoom's costs, the same at all three, give 145; what makes the reference's a tick less here is not found."
 
 [[gap]]
-case = "memoundo"
-where = { function = "drawn", args = "restored" }
-kind = "gap"
-reason = "The insertion point's blink, in the other phase at this picture: Undo of the cut puts 458 characters back, and the reference draws the field again in 11.5 ticks and scrolls it 7 lines in 10.2, its blink begun at 1551.0 ticks; PalmLoom's costs, fitted to lines of letters (case:trapcost22, case:trapcost23) and memoclip's scroll, give 13.2 and 8.8, and begin it 2.1 ticks later (traced). What a line of these words costs to draw is not measured."
-
-[[gap]]
 case = "trapcost26"
 where = { function = "ticks", args = "MemHeapCompact of heap 0, all freed" }
 kind = "gap"
