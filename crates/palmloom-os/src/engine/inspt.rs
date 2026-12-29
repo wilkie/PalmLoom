@@ -143,6 +143,12 @@ impl Engine {
         Ok(())
     }
 
+    /// Left as it shows, or not, while something waits in a loop that never
+    /// turns it: whether it was enabled before.
+    pub(super) fn insertion_held(&mut self, enabled: bool) -> bool {
+        std::mem::replace(&mut self.inspt.enabled, enabled)
+    }
+
     /// The tick of its next turn, where it is enabled.
     pub(super) fn insertion_due(&self) -> Option<u32> {
         self.inspt.enabled.then(|| self.inspt.last.wrapping_add(BLINK_TICKS))

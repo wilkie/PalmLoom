@@ -1,0 +1,25 @@
+about = "The program Rulings tapped: its own fatal error, the insertion point still while it shows"
+program = "game-rulings"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [11, 146]
+
+[[timeline]]
+at = 3.2
+picture = "p0"
+
+[[timeline]]
+at = 3.5
+tap = [9, 11]
+
+[[timeline]]
+at = 5.0
+tap = [90, 94]
+
+[[timeline]]
+at = 6.2
+picture = "p2"

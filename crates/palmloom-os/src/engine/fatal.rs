@@ -115,8 +115,13 @@ impl Engine {
     }
 
     fn fatal_button(&mut self) -> Answer {
+        // The loop asks `EvtGetPen` and nothing else: the insertion point
+        // stays as the dialog found it [measured: case:corpus/rulingstaps,
+        // its trace].
+        let turning = self.insertion_held(false);
         let mut strokes = Vec::new();
         while !self.fatal_button_tapped(&mut strokes)? {}
+        self.insertion_held(turning);
         self.leave_strokes(&strokes);
         Ok(())
     }

@@ -1858,9 +1858,13 @@ no database (`dmnil`), a resource looked for by its handle among databases open
 (`dmsearchopen`), floating-point answers read through A0 (`floatpointer`), and
 the interrupt registers (`intregs`), whose mask is kept but masks nothing. The
 system's own fatal errors, where known, are shown as the device shows them.
-Not settled: in one replay the fatal dialog's first look at a pen just down
-often found its last place, so that Reset was not let go of there; `fatalalert`
-never did, and whether that is the device or MAME is not known.
+Not modelled: the fatal dialog's first look at a pen just down can find its last
+place, so that a tap on Reset is not taken, or one elsewhere is for a moment.
+That is the device's own: `EvtGetPen` copies the point, makes it the screen's,
+and only then reads whether the pen is down [read out: Palm III ROM 3.0
++$17518], and the digitizer's interrupt may come between. Rulings' dialog did so
+at two taps of four, `fatalalert`'s at none. It hangs on where in a loop of 0.018
+of a tick the interrupt falls.
 
 Spirals, a program that draws one by floating-point sums, showed what those
 cost: 43,156 calls of `FlpEmDispatch`, six seconds of the device's, which had
@@ -1979,6 +1983,10 @@ with the memory's semaphore held: the system's timers stop, and the
 dialog's button is never pressed (`corpus/databasetaps`). `FrmHelp` of a
 string that is not there shows its dialog empty (`corpus/rallytaps`). Not
 yet: a record after the first asked so.
+
+The fatal dialog asks `EvtGetPen` in a loop, which never turns the insertion
+point: it stays as the dialog found it, shown or not, where PalmLoom had it
+blink on beside the error (`corpus/rulingstaps`).
 
 ## Risks
 
