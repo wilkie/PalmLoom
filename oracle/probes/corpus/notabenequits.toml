@@ -1,0 +1,97 @@
+about = "NotaBene tapped at random till it quits itself, and the General panel run after it"
+program = "game-notabene"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [123, 146]
+
+[[timeline]]
+at = 3.2
+picture = "p0"
+
+[[timeline]]
+at = 3.5
+tap = [102, 121]
+
+[[timeline]]
+at = 5.0
+tap = [134, 52]
+
+[[timeline]]
+at = 6.2
+picture = "p2"
+
+[[timeline]]
+at = 6.5
+tap = [103, 146]
+
+[[timeline]]
+at = 8.0
+tap = [144, 13]
+
+[[timeline]]
+at = 9.2
+picture = "p4"
+
+[[timeline]]
+at = 9.5
+tap = [21, 85]
+
+[[timeline]]
+at = 11.0
+tap = [84, 146]
+
+[[timeline]]
+at = 12.2
+picture = "p6"
+
+[[timeline]]
+at = 12.5
+tap = [121, 60]
+
+[[timeline]]
+at = 14.0
+tap = [100, 36]
+
+[[timeline]]
+at = 15.2
+picture = "p8"
+
+[[timeline]]
+at = 15.5
+tap = [118, 146]
+
+[[timeline]]
+at = 17.0
+tap = [26, 152]
+
+[[timeline]]
+at = 18.2
+picture = "p10"
+
+[[timeline]]
+at = 18.5
+tap = [28, 137]
+
+[[timeline]]
+at = 19.7
+picture = "p11"
+
+[[timeline]]
+at = 20.0
+tap = [46, 146]
+
+[[timeline]]
+at = 21.2
+picture = "p12"
+
+[[timeline]]
+at = 21.5
+tap = [87, 94]
+
+[[timeline]]
+at = 22.7
+picture = "p13"

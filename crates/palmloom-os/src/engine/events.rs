@@ -227,6 +227,19 @@ pub(super) struct Events {
     last_button: Option<u16>,
 }
 
+impl Events {
+    /// The events, keys and windows' changes of the program before
+    /// forgotten; the pen, the clock and what the host will do stay.
+    pub(super) fn reset(&mut self) {
+        let new = Self::default();
+        self.queue.clear();
+        self.ids.clear();
+        self.keys.clear();
+        self.changes.clear();
+        (self.active, self.exited, self.activating) = (new.active, new.exited, None);
+    }
+}
+
 /// The first hard button's key, `vchrHard1`, the others after it; the
 /// scroll button's halves', `vchrPageUp` and `vchrPageDown`; the modifiers
 /// a hard button's key has, a command key's and auto-repeat's [measured:
@@ -784,6 +797,24 @@ impl Engine {
     /// The window events made so far taken by a dialog's own loop.
     pub(super) fn events_taken_by_dialog(&mut self) {
         self.events.changes.clear();
+    }
+
+    /// The events queued before a list popped up or a dialog of the
+    /// system's waits, taken by its own loop, which has no use for them and
+    /// leaves only an `appStopEvent`: a form just asked for never comes
+    /// [read out: Palm III ROM 3.0 +$42526 to +$4265E; measured:
+    /// case:popupqueue]. The pen's and the keys' are the loop's own to
+    /// read.
+    pub(super) fn queued_events_taken(&mut self) {
+        let kept = [PEN_DOWN, PEN_UP, KEY_DOWN, super::system::APP_STOP].map(u16::to_be_bytes);
+        self.events.queue.retain(|event| kept.iter().any(|kind| event[..2] == *kind));
+    }
+
+    /// The characters queued before an alert, taken by it and gone
+    /// [measured: case:popupqueue#alert]; the buttons' keys, commands,
+    /// left.
+    pub(super) fn queued_characters_taken(&mut self) {
+        self.events.keys.retain(|&[_, _, modifiers]| modifiers & COMMAND != 0);
     }
 
     /// The pen put down for a dialog waiting inside a call, at the next tap

@@ -1,0 +1,26 @@
+// The forms, list and alert of the popupqueue probe.
+FORM ID 1000 AT (0 0 160 160)
+BEGIN
+  TITLE "Queue"
+  LIST "One" "Two" "Three" ID 1101 AT (20 30 60 33) VISIBLEITEMS 3 NONUSABLE
+END
+
+FORM ID 1001 AT (0 0 160 160)
+BEGIN
+  TITLE "Asked for"
+END
+
+FORM ID 1002 AT (2 60 156 98)
+MODAL
+BEGIN
+  TITLE "Dialog"
+  BUTTON "OK" ID 1201 AT (6 72 36 14)
+END
+
+ALERT ID 1200
+INFORMATION
+BEGIN
+  TITLE "Alert"
+  MESSAGE "Tap OK."
+  BUTTONS "OK"
+END

@@ -120,6 +120,7 @@ impl Engine {
         self.set_field_text(field, &message, false)?;
         let (was_draw, was_active) = (self.draw, self.events.active);
         let changes = self.events.changes_to_come();
+        self.queued_characters_taken();
         self.do_dialog(form)?;
         let chosen = self.cpu.registers.d[0] - u32::from(FIRST_BUTTON);
         self.free_field_text(field)?;

@@ -228,6 +228,9 @@ pub struct Engine {
     /// The ROM's program `SysUIAppSwitch` asked for, run when the one
     /// running returns.
     switching: Option<(u32, u16)>,
+    /// Whether the program was installed and launched, not a probe
+    /// injected: the program before it follows it.
+    installed: bool,
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
     /// The libraries loaded, by reference number.
@@ -353,7 +356,7 @@ impl Engine {
             resource_locks: std::collections::BTreeMap::new(),
             saved: std::collections::BTreeMap::new(),
             expansion: (0, 0),
-            running: None, switching: None,
+            running: None, switching: None, installed: false,
             display: 0,
             screen: 0,
             font: 0,
@@ -449,6 +452,7 @@ impl Engine {
     /// The program launched as the host's installer launches it, at the
     /// tick it told (`oracle/host/install.lua`), not as a probe injected.
     pub fn launched_installed(&mut self, installed: u32) {
+        self.installed = true;
         let held = self.resource(*b"pref", 0).is_some();
         let looked = time::launch_lookups(
             held,
@@ -524,7 +528,7 @@ impl Engine {
                     Err(stop) => return stop,
                 },
                 Exit::ALine(_) if self.cpu.registers.pc == RETURNED => {
-                    let Some(next) = self.switching.take() else {
+                    let Some(next) = self.switching.take().or_else(|| self.before()) else {
                         return Stop::Returned;
                     };
                     if let Err(stop) = self.switch_program(next) {
@@ -2090,13 +2094,47 @@ impl Engine {
         Ok((program, entry))
     }
 
+    /// The program run when one returns with none named after it: the one
+    /// that ran before it, launched normally, or by command 14 where it is
+    /// a panel [read out: Palm III ROM 3.0 +$64D32 to +$64DA6]. Before a
+    /// program installed that is the General panel, which the device starts
+    /// with [measured: case:corpus/notabenequits]. A probe's end is its
+    /// recording's, and what ran before a program of the ROM's is not kept.
+    fn before(&self) -> Option<(u32, u16)> {
+        const PANEL_CALLED: u16 = 14;
+        if !self.installed || self.running.is_some() {
+            return None;
+        }
+        let general = (self.rom_databases.iter())
+            .find(|database| database.file.get(60..68) == Some(b"panlgnrl".as_slice()))?;
+        Some((general.id, PANEL_CALLED))
+    }
+
+    /// `UIReset`, which `SysAppStartup` calls for a program launched for
+    /// its screen: the last one's windows, forms, menu, insertion point,
+    /// events and keys forgotten, and the display drawn in and erased
+    /// [read out: Palm III ROM 3.0 +$46470 to +$464DE].
+    fn ui_reset(&mut self) -> Answer {
+        self.events.reset();
+        self.forms = forms::Forms::default();
+        self.fields = fields::Fields::default();
+        self.inspt = inspt::InsPt::default();
+        self.menus = menus::Menus::default();
+        self.key_mask = u32::MAX;
+        // The display is the first of them.
+        self.windows.truncate(1);
+        self.draw = self.display;
+        self.win_reset_clip()?;
+        self.win_erase_window()
+    }
+
     /// The program `SysUIAppSwitch` named, run as the one before it has
     /// returned: launched normally, as the system launches a program,
     /// on the stack the one before had, returning where it did.
     /// The events the one before left are not the new one's: its
     /// `appStopEvent`, never read, does not stop it.
     fn switch_program(&mut self, (id, command): (u32, u16)) -> Answer {
-        self.events.queue.clear();
+        self.ui_reset()?;
         let (_, entry) = self.enter_program(id, (command, 0, LAUNCH_FLAGS))?;
         let top = self.stack_top;
         self.cpu.registers.set_sp(top - 8);

@@ -2296,6 +2296,7 @@ impl Engine {
     pub(super) fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
         let insertion = self.inspt.enabled;
         self.insertion_enable(false)?;
+        self.queued_events_taken();
         let below = std::mem::replace(&mut self.forms.list_up, true);
         let chosen = self.popup_list_shown(list);
         self.forms.list_up = below;
@@ -4307,6 +4308,7 @@ impl Engine {
     }
 
     pub(super) fn do_dialog(&mut self, form: u32) -> Answer {
+        self.queued_events_taken();
         let was = self.forms.active;
         let insertion = self.insertion_kept();
         // The menu let go of, to be loaded again for the form after

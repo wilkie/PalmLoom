@@ -1,0 +1,164 @@
+{
+  "case": "popupqueue",
+  "caseHash": "sha256:0d3b91e10d2a63b1fbfe104791ad9a26db1ae9a15378facc0c8b9805619e3e1e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "before",
+          "function": "done",
+          "result": ""
+        },
+        {
+          "args": "tap 40 45 after 500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "",
+          "function": "LstPopupList",
+          "result": "1"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "list",
+          "function": "done",
+          "result": ""
+        },
+        {
+          "args": "tap 150 20 after 500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "off it",
+          "function": "LstPopupList",
+          "result": "-1"
+        },
+        {
+          "args": "list, off it",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "list, off it",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "list, off it",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "list, off it",
+          "function": "done",
+          "result": ""
+        },
+        {
+          "args": "tap 25 145 after 500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "",
+          "function": "FrmAlert",
+          "result": "0"
+        },
+        {
+          "args": "alert",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "alert",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "alert",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "alert",
+          "function": "done",
+          "result": ""
+        },
+        {
+          "args": "tap 25 140 after 500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "",
+          "function": "FrmDoDialog",
+          "result": "1201"
+        },
+        {
+          "args": "dialog",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "dialog",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "dialog",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "dialog",
+          "function": "done",
+          "result": ""
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

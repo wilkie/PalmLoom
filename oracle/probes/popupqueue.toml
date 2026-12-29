@@ -1,0 +1,3 @@
+about = "What the system waiting for the pen does with events queued"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 100

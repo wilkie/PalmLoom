@@ -1901,6 +1901,15 @@ pen, reads a stroke over the display as the letters' half would, wherever
 it is, and asked for the upper shift takes that stroke's place
 (`processstroke`).
 
+Random taps replayed on the device and in ours found two more. A list that
+pops up takes the events queued before it, so a form asked for just before
+never comes (`popupqueue`; Add Assistant). And a program that returns with
+none named after it is followed by the one that ran before it, on a screen,
+windows and events reset: for one installed, the General panel
+(`corpus/notabenequits`). The program before one of the ROM's own is not
+kept. Battery's voltage drifts on the device and stays in ours: not yet
+measured.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
