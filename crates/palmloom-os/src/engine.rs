@@ -22,6 +22,7 @@ mod alerts;
 mod chars;
 mod copy_clocks;
 mod datamgr;
+mod encrypt;
 mod library;
 mod events;
 pub use events::Step;
@@ -1106,6 +1107,10 @@ impl Engine {
             0xA1C1 => self.menu_erase_status(),
             0xA234 => Ok(()),
             0xA2AD => self.snd_play_smf(),
+            0xA2EB => self.dm_database_protect(),
+            0xA2F1 => self.enc_digest_md5(),
+            0xA2FD => self.enc_digest_md4(),
+            0xA2FE => self.enc_des(),
             0xA2D1 => self.pref_get_preference(),
             0xA2F9 => self.loc_get_number_separators(),
             0xA19D => self.frm_update_form(),

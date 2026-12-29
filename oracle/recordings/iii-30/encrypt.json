@@ -1,0 +1,269 @@
+{
+  "case": "encrypt",
+  "caseHash": "sha256:730c2a2159c623545af9d6a0928ea8011e1ccdd7de3ae48a8ebfbbcff5ca7ba5",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0",
+          "function": "MD4",
+          "result": "0 31D6CFE0D16AE931B73C59D7E0C089C0"
+        },
+        {
+          "args": "0",
+          "function": "MD5",
+          "result": "0 D41D8CD98F00B204E9800998ECF8427E"
+        },
+        {
+          "args": "1",
+          "function": "MD4",
+          "result": "0 7A71B83FCD0CAF6FD77DE7573B0D24AB"
+        },
+        {
+          "args": "1",
+          "function": "MD5",
+          "result": "0 8666683506AACD900BBD5A74AC4EDF68"
+        },
+        {
+          "args": "3",
+          "function": "MD4",
+          "result": "0 380318863357E745939884F2F327F6C0"
+        },
+        {
+          "args": "3",
+          "function": "MD5",
+          "result": "0 C9AEE4810523EF8658121B8D492C6B41"
+        },
+        {
+          "args": "55",
+          "function": "MD4",
+          "result": "0 04D44DC3DBDCF7604F259009DE6E352F"
+        },
+        {
+          "args": "55",
+          "function": "MD5",
+          "result": "0 52C0E574E1198DE5FE3F8F11440DCB1B"
+        },
+        {
+          "args": "56",
+          "function": "MD4",
+          "result": "0 CDBC435E37E7A468D04702CF9EBA65BB"
+        },
+        {
+          "args": "56",
+          "function": "MD5",
+          "result": "0 46C9907FC908EE68B1E7B8E71286A518"
+        },
+        {
+          "args": "57",
+          "function": "MD4",
+          "result": "0 64BC5541E510813B3FBB341A858DDE24"
+        },
+        {
+          "args": "57",
+          "function": "MD5",
+          "result": "0 1C805DD236C35CAB25FCB1BC73802C51"
+        },
+        {
+          "args": "63",
+          "function": "MD4",
+          "result": "0 45A8744E99878276C47927B0164921F4"
+        },
+        {
+          "args": "63",
+          "function": "MD5",
+          "result": "0 A62F6D59E837867693F042F5B8F5A236"
+        },
+        {
+          "args": "64",
+          "function": "MD4",
+          "result": "0 87733DBE6C3FC125EE30897C751BD9D6"
+        },
+        {
+          "args": "64",
+          "function": "MD5",
+          "result": "0 7160B8FB5E9E4023D549C3971FBAEEAD"
+        },
+        {
+          "args": "65",
+          "function": "MD4",
+          "result": "0 82DD3042D4378EF1B420F15C61975B8B"
+        },
+        {
+          "args": "65",
+          "function": "MD5",
+          "result": "0 70BD662E7AEFBDA85A0F7244167B7897"
+        },
+        {
+          "args": "119",
+          "function": "MD4",
+          "result": "0 2C38B59BE6919F10BA8BA7353EF288F7"
+        },
+        {
+          "args": "119",
+          "function": "MD5",
+          "result": "0 E84905D4214F4D1CA56C2CDCC152B143"
+        },
+        {
+          "args": "120",
+          "function": "MD4",
+          "result": "0 4414F924C8B7DA56AE0DBE0896989660"
+        },
+        {
+          "args": "120",
+          "function": "MD5",
+          "result": "0 E3EB5A6C8669EA01A8C185B8ABC8A5DC"
+        },
+        {
+          "args": "128",
+          "function": "MD4",
+          "result": "0 15CB31F3AF813097FD7A706B860C5E2E"
+        },
+        {
+          "args": "128",
+          "function": "MD5",
+          "result": "0 10B2DA1A82F16D99A81A7203FE9F02CB"
+        },
+        {
+          "args": "1000",
+          "function": "MD4",
+          "result": "0 9A27D966BF4984D8597862B1C33BFBBA"
+        },
+        {
+          "args": "1000",
+          "function": "MD5",
+          "result": "0 10046F077F2082AC19676B8079F1CB1A"
+        },
+        {
+          "args": "16",
+          "function": "text",
+          "result": "0 030A11181F262D343B424950575E656C"
+        },
+        {
+          "args": "0",
+          "function": "encrypted",
+          "result": "0 05A5FAE5CC79BEEE"
+        },
+        {
+          "args": "0",
+          "function": "decrypted",
+          "result": "0 030A11181F262D34"
+        },
+        {
+          "args": "0",
+          "function": "in place",
+          "result": "0 05A5FAE5CC79BEEE"
+        },
+        {
+          "args": "0",
+          "function": "the other way",
+          "result": "0 05A5FAE5CC79BEEE"
+        },
+        {
+          "args": "1",
+          "function": "encrypted",
+          "result": "0 B3290D6C990115C9"
+        },
+        {
+          "args": "1",
+          "function": "decrypted",
+          "result": "0 3B424950575E656C"
+        },
+        {
+          "args": "1",
+          "function": "in place",
+          "result": "0 5CAD97DA845B250E"
+        },
+        {
+          "args": "1",
+          "function": "the other way",
+          "result": "0 5CAD97DA845B250E"
+        },
+        {
+          "args": "2",
+          "function": "encrypted",
+          "result": "0 604D7DF564301025"
+        },
+        {
+          "args": "2",
+          "function": "decrypted",
+          "result": "0 737A81888F969DA4"
+        },
+        {
+          "args": "2",
+          "function": "in place",
+          "result": "0 6A3B932E73C2DB55"
+        },
+        {
+          "args": "2",
+          "function": "the other way",
+          "result": "0 6A3B932E73C2DB55"
+        },
+        {
+          "args": "3",
+          "function": "encrypted",
+          "result": "0 B0DBB3120FA0B90B"
+        },
+        {
+          "args": "3",
+          "function": "decrypted",
+          "result": "0 ABB2B9C0C7CED5DC"
+        },
+        {
+          "args": "3",
+          "function": "in place",
+          "result": "0 49E5465A5D869AA1"
+        },
+        {
+          "args": "3",
+          "function": "the other way",
+          "result": "0 49E5465A5D869AA1"
+        },
+        {
+          "args": "4",
+          "function": "encrypted",
+          "result": "0 FD97668E7E44536D"
+        },
+        {
+          "args": "4",
+          "function": "decrypted",
+          "result": "0 E3EAF1F8FF060D14"
+        },
+        {
+          "args": "4",
+          "function": "in place",
+          "result": "0 96E4715B173EAD67"
+        },
+        {
+          "args": "4",
+          "function": "the other way",
+          "result": "0 96E4715B173EAD67"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1833,6 +1833,14 @@ neighbours. And both quicksorts give up a partition that exchanged only a few
 and sort it by insertion, so 32 records or more nearly in order come out as
 the device has them (`quicksort3`).
 
+Then calls PalmLoom had not at all, that shareware makes: `EncDigestMD4`,
+`EncDigestMD5` and `EncDES`, by their standards (`encrypt`), and
+`DmDatabaseProtect` (`dbprotect`). The last told what the system's chunk of 18
+bytes is: the three databases it protects itself. A ROM's database deleted
+answers that it is the ROM's, where PalmLoom could not find it. The clipboard's
+and the category trigger's calls of the later systems' headers are not in this
+ROM.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

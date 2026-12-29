@@ -567,6 +567,7 @@ impl Engine {
         self.rom_sizes = super::rom::sizes_in(rom).unwrap_or_default();
         self.midi = super::sounds::Midi::Unread(rom.to_vec().into());
         self.reset_databases();
+        let _ = self.protect_system_databases();
         self.glyphs.is_some()
     }
 

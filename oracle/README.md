@@ -1156,6 +1156,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `sclcalls2` | As `sclcalls`, 60 in a pseudo-random order: the car's enter event with the pen up already moves the value to where the car was last taken, the minimum if never |
 | `quicksort3` | DmQuickSort of 31 to 300 records nearly in order: where a partition exchanged a few, one to a thirty-second of the records, all of them are sorted by insertion instead of the two parts |
 | `sysqsort` | SysQSort is a quicksort past twelve elements, `DmQuickSort`'s but for how the pivot is put in its place, so equal elements do not keep their order; SysInsertionSort finds each place by halves; elements none wide, or fewer than two, are left |
+| `encrypt` | EncDigestMD4 and EncDigestMD5 are RFC 1320's and 1321's, EncDES FIPS 46's of one block, the key's parity ignored; no error from any |
+| `dbprotect` | The system protects Net Prefs, Net Library and MS-CHAP Support itself, in a chunk of six bytes each at global 0x28A; DmDatabaseProtect counts who asks, by card and ID, there or not; one protected is not deleted, 539, one open 517 first, one in the ROM 526 |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

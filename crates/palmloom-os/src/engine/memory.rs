@@ -615,7 +615,7 @@ impl Engine {
         self.write16(HEAP + 6, DYNAMIC_HANDLES as u16)?;
         let mut from = self.heaps[DYNAMIC].first();
         for (size, place) in SYSTEM_MOVABLE {
-            let handle = (self.heaps[DYNAMIC].handles() + place * 4) | HANDLE_BIT;
+            let handle = self.system_handle(place);
             self.heaps[DYNAMIC].put(from + HEADER, held(size, Some(handle)));
             self.write32(handle, from + HEADER)?;
             from += HEADER + size;
@@ -632,6 +632,11 @@ impl Engine {
         }
         self.heaps[DYNAMIC].splits.insert(HEAP + SYSTEM_SPLIT);
         self.write_headers(DYNAMIC)
+    }
+
+    /// The dynamic heap's handle at a place among its first table's.
+    pub(super) fn system_handle(&self, place: u32) -> u32 {
+        (self.heaps[DYNAMIC].handles() + place * 4) | HANDLE_BIT
     }
 
     /// What a program's start makes in the dynamic heap once its globals

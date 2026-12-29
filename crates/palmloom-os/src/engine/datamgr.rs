@@ -18,6 +18,11 @@ use super::{Answer, Engine, Stop, fault};
 const ERR_DATABASE_OPEN: u32 = 0x0205;
 const ERR_CANT_OPEN: u32 = 0x0206;
 const ERR_CANT_FIND: u32 = 0x0207;
+const ERR_ROM_BASED: u32 = 0x020E;
+const ERR_PROTECTED: u32 = 0x021B;
+/// Where the system keeps the handle of the databases protected, nil for
+/// none [read out: Palm III ROM 3.0 +$EE54].
+const PROTECTED: u32 = 0x28A;
 /// `dmErrResourceNotFound`.
 pub(super) const ERR_RESOURCE_NOT_FOUND: u32 = 0x0210;
 const ERR_UNIQUE_ID_NOT_FOUND: u32 = 0x0218;
@@ -419,6 +424,12 @@ impl Engine {
     /// and it stays [measured: case:deleteself].
     pub(super) fn dm_delete_database(&mut self) -> Answer {
         let id = self.arg32(2)?;
+        // One in the ROM, told of before the last error is set [read out:
+        // Palm III ROM 3.0 +$E31E; measured: case:dbprotect#entries].
+        if self.rom_database(id).is_some() {
+            self.cpu.registers.d[0] = ERR_ROM_BASED;
+            return Ok(());
+        }
         if id == super::launched::SELF {
             return self.dm_error(ERR_DATABASE_OPEN);
         }
@@ -433,6 +444,11 @@ impl Engine {
         if self.dm.databases[index].opens > 0 {
             return self.dm_error(ERR_DATABASE_OPEN);
         }
+        // Then one protected [read out: +$E362; measured: case:dbprotect].
+        let card = self.arg16(0)? as u8;
+        if self.protected_databases()?.iter().any(|entry| (entry.1, entry.2) == (card, id)) {
+            return self.dm_error(ERR_PROTECTED);
+        }
         let database = self.dm.databases.remove(index);
         if let Some(header) = database.header {
             self.free_storage_held(header);
@@ -444,6 +460,74 @@ impl Engine {
             self.free_handle(resource.handle)?;
         }
         self.dm_error(0)
+    }
+
+    /// `Err DmDatabaseProtect(UInt16 cardNo, LocalID dbID, Boolean
+    /// protect)`: one more, or one fewer, asking that the database not be
+    /// deleted, whether there is such a one or not; and no error. A chunk
+    /// of the dynamic heap, the system's, holds six bytes of each
+    /// protected: how many ask, a byte, its card and its ID [read out: Palm III ROM 3.0 +$EE3C; measured:
+    /// case:dbprotect].
+    pub(super) fn dm_database_protect(&mut self) -> Answer {
+        let (card, id) = (self.arg16(0)? as u8, self.arg32(2)?);
+        let protect = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let handle = self.read32(PROTECTED)?;
+        let mut entries = self.protected_databases()?;
+        let found = entries.iter().position(|entry| (entry.1, entry.2) == (card, id));
+        match (found, protect) {
+            (Some(at), true) => entries[at].0 = entries[at].0.wrapping_add(1),
+            (Some(at), false) => entries[at].0 = entries[at].0.saturating_sub(1),
+            (None, true) => entries.push((1, card, id)),
+            (None, false) => {}
+        }
+        entries.retain(|entry| entry.0 != 0);
+        if entries.is_empty() {
+            return fault("the system's own databases protected no more: not measured");
+        }
+        if self.resize_handle(handle, entries.len() as u32 * 6)? != 0 {
+            return fault("DmDatabaseProtect with no room: not measured");
+        }
+        self.write_protected(handle, &entries)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    fn write_protected(&mut self, handle: u32, entries: &[(u8, u8, u32)]) -> Answer {
+        let (at, _) = self.handle_chunk(handle)?;
+        for (index, &(asked, card, id)) in entries.iter().enumerate() {
+            let entry = at + index as u32 * 6;
+            self.write(entry, &[asked, card])?;
+            self.write32(entry + 2, id)?;
+        }
+        Ok(())
+    }
+
+    /// The three databases the network's library protects as the reset
+    /// loads it, in the system's chunk for them [measured:
+    /// case:dbprotect#entries].
+    pub(super) fn protect_system_databases(&mut self) -> Answer {
+        let handle = self.system_handle(3);
+        let made = self.dm.databases.iter().find(|database| database.name == b"Net Prefs");
+        let ids = [
+            made.map(|database| database.id),
+            self.rom_database_named(b"Net Library"),
+            self.rom_database_named(b"MS-CHAP Support"),
+        ];
+        self.write32(PROTECTED, handle)?;
+        self.write_protected(handle, &ids.map(|id| (1, 0, id.unwrap_or(0))))
+    }
+
+    /// The databases protected: how many ask, the card and the ID of each.
+    fn protected_databases(&mut self) -> Result<Vec<(u8, u8, u32)>, Stop> {
+        let handle = self.read32(PROTECTED)?;
+        if handle == 0 {
+            return Ok(Vec::new());
+        }
+        let (at, size) = self.handle_chunk(handle)?;
+        (at..at + size)
+            .step_by(6)
+            .map(|entry| Ok((self.byte(entry)?, self.byte(entry + 1)?, self.read32(entry + 2)?)))
+            .collect()
     }
 
     /// A new open database's reference, a chunk of 14 bytes of the dynamic

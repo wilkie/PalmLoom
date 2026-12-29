@@ -1,0 +1,3 @@
+about = "DmDatabaseProtect: databases protected and let go, deleted between, and the heap"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

@@ -1,0 +1,3 @@
+about = "EncDigestMD4, EncDigestMD5 and EncDES: their bytes at several lengths and keys"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120
