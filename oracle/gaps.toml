@@ -249,3 +249,10 @@ case = "hotsyncmodem"
 where = { function = "drawn", args = "modem" }
 kind = "gap"
 reason = "The picture asked for 3.6 seconds on falls due as the probe ends, 53 ticks after HotSync does on both: a tick or so before the end in PalmLoom, which takes it, and after it on the reference, whose host has gone (traced)."
+
+[[gap]]
+case = "corpus/bj11utaps"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p0" }
+kind = "gap"
+reason = "The picture falls as the game draws a box while it starts, its window saved, frame and lines each some 0.05 of a tick apart: PalmLoom's calls there keep within 0.05 of a tick of the reference's (traced), and a picture asked for at a tick is not placed within it so finely."

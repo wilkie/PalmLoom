@@ -58,6 +58,17 @@ struct BarParts {
     car_top: i32,
 }
 
+impl BarParts {
+    /// The parts of a bar of those bounds: its value, least, most and page.
+    fn of([_, top, wide, height]: [i32; 4], [value, min, max, page]: [i32; 4]) -> Self {
+        let arrow = wide / 2 + 3;
+        let track = height - 2 * arrow;
+        let car = (track * page / (max - min + page)).max(LEAST_CAR);
+        let along = if max == min { 0 } else { (track - car) * (value - min) / (max - min) };
+        Self { arrow, track_top: top + arrow, track, car, car_top: top + arrow + along }
+    }
+}
+
 impl Engine {
     /// `void SclSetScrollBar(ScrollBarPtr bar, Int16 value, Int16 min,
     /// Int16 max, Int16 pageSize)`: the value kept to the range, and the
@@ -87,8 +98,10 @@ impl Engine {
     }
 
     /// `SclSetScrollBar`'s clocks: of a bar shown that it changes, drawn
-    /// again, 79,240 and 406 a row; of one left as it is, next to nothing
-    /// (case:trapcost28). One it erases is charged nothing, not measured.
+    /// again, 61,600, each stretch of gray above and below the car 11,900
+    /// and 477 a row, and the car 160 a row (case:trapcost28, its two bars;
+    /// case:todonotekey's four, traced, within 600); of one left as it is,
+    /// next to nothing. One it erases is charged nothing, not measured.
     pub(super) fn scroll_bar_cost(&self) -> Result<f64, Stop> {
         let bar = self.arg32(0)?;
         let [value, min, max] = [self.arg16(4)? as i16, self.arg16(6)? as i16, self.arg16(8)? as i16];
@@ -100,8 +113,11 @@ impl Engine {
         if same || max <= min || self.read16(bar + ATTR)? & VISIBLE == 0 {
             return Ok(0.0);
         }
-        let [_, _, _, height] = self.rect_at(bar)?;
-        Ok(79_240.0 + 406.0 * f64::from(height))
+        let [value, min, max, page] = asked.map(|word| i32::from(word as i16));
+        let parts = BarParts::of(self.rect_at(bar)?, [value, min, max, page]);
+        let gray = f64::from(parts.track - parts.car);
+        let stretches = f64::from(u8::from(value > min) + u8::from(value < max));
+        Ok(61_600.0 + 11_900.0 * stretches + 477.0 * gray + 160.0 * f64::from(parts.car))
     }
 
     /// `void SclGetScrollBar(ScrollBarPtr bar, Int16 *valueP, Int16
@@ -170,18 +186,13 @@ impl Engine {
     /// rows at least, and where it is the value's share of what is left.
     /// One wider than it is high is not measured.
     fn bar_parts(&mut self, bar: u32) -> Result<BarParts, Stop> {
-        let [_, top, wide, height] = self.rect_at(bar)?;
+        let bounds @ [_, _, wide, height] = self.rect_at(bar)?;
         if wide > height {
             return super::fault("a scroll bar wider than it is high: not measured");
         }
         let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
             .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
-        let (value, min, max, page) = (value?, min?, max?, page?);
-        let arrow = wide / 2 + 3;
-        let track = height - 2 * arrow;
-        let car = (track * page / (max - min + page)).max(LEAST_CAR);
-        let along = if max == min { 0 } else { (track - car) * (value - min) / (max - min) };
-        Ok(BarParts { arrow, track_top: top + arrow, track, car, car_top: top + arrow + along })
+        Ok(BarParts::of(bounds, [value?, min?, max?, page?]))
     }
 
     /// The bounds of a bar's part, in the active window: its arrows, the

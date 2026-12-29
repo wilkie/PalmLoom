@@ -120,7 +120,8 @@ impl Engine {
     /// no pitch, no length or of loudness below 2 does not sound and takes
     /// none. `sndCmdNoteOn` and `sndCmdFrqOn` are not waited for, and
     /// `sndCmdQuiet` takes none; another is an error [measured:
-    /// case:cardinfo]. Each answers nought [measured:
+    /// case:cardinfo]. It is waited out as `SysTaskDelay` waits, to the
+    /// tick's edge [read out: +$1AE5E; case:corpus/invaderstaps, traced]. Each answers nought [measured:
     /// case:snddocmd]. The tone itself is not heard: PalmLoom has no sound.
     pub(super) fn snd_do_cmd(&mut self) -> Answer {
         const FREQ_DURATION_AMP: u8 = 1;
@@ -132,7 +133,7 @@ impl Engine {
         let (freq, ms, amp) = (self.read32(at + 2)? as i32, self.read16(at + 6)?, self.read16(at + 8)?);
         match command {
             FREQ_DURATION_AMP if freq > 0 && amp >= 2 => {
-                self.events.ticks += u32::from(ms).div_ceil(10);
+                self.sounded_for(u32::from(ms).div_ceil(10));
             }
             FREQ_DURATION_AMP | NOTE_ON | FREQ_ON | QUIET => {}
             _ => {

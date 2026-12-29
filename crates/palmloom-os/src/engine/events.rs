@@ -1079,7 +1079,34 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
         self.pen_dragged();
         let (x, y, _) = self.events.pen;
         self.events.pen = (x, y, false);
-        (x, y)
+        self.tapped_since().unwrap_or((x, y))
+    }
+
+    /// The last tap made since the one being handled, by a program come
+    /// late to it: where, and the tick it is lifted at. The pen is found
+    /// there, whichever tap's event is handled [read out: +$174DC,
+    /// `EvtGetPen`; measured: case:corpus/bj11utaps, a button not pressed
+    /// so].
+    pub(super) fn tap_since(&self) -> Option<((i16, i16), u32)> {
+        let now = self.events.ticks;
+        let made = self.events.later.iter().filter_map(|later| match *later {
+            Later::Tap { x, y, at, ticks } if at <= now => Some((at, ((x, y), at + ticks))),
+            _ => None,
+        });
+        made.max_by_key(|&(at, _)| at).map(|(_, tap)| tap)
+    }
+
+    /// Where the pen is lifted from the last tap made since, followed.
+    fn tapped_since(&mut self) -> Option<(i16, i16)> {
+        let mut found = None;
+        while let Some((point, until)) = self.tap_since() {
+            found = Some(point);
+            if until <= self.events.ticks {
+                break;
+            }
+            self.woken_at(until);
+        }
+        found
     }
 
     /// A window event of a change, given: the window `WinSetActiveWindow`
@@ -1516,6 +1543,16 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
     /// tick past the edge, 321 of them: traced).
     pub(super) fn woken_at(&mut self, tick: u32) {
         self.woken_past(tick, 5_800);
+    }
+
+    /// A tone waited out, its ticks counted from when the wait begins: 0.02
+    /// of a tick, 4,000 clocks, after the call (case:corpus/invaderstaps,
+    /// traced).
+    pub(super) fn sounded_for(&mut self, ticks: u32) {
+        if ticks > 0 {
+            let turned = u32::from(self.cpu.cycles - self.cycles_counted + 4_000 >= CYCLES_PER_TICK);
+            self.woken_at(self.events.ticks + turned + ticks);
+        }
     }
 
     /// The processor woken by the pen's first point at the tick `tick`,

@@ -2190,9 +2190,12 @@ impl Engine {
     /// Where the pen is now, in the active window, and whether it is down.
     pub(super) fn pen_followed(&mut self) -> Result<((i32, i32), bool), Stop> {
         self.read_pen_requests();
-        let (x, y) = self.pen_point();
+        let ((x, y), down) = match self.tap_since() {
+            Some((point, until)) if !self.pen_down_now() => (point, self.events.ticks < until),
+            _ => (self.pen_point(), self.pen_down_now()),
+        };
         let (left, top) = self.active_origin()?;
-        Ok(((i32::from(x - left), i32::from(y - top)), self.pen_down_now()))
+        Ok(((i32::from(x - left), i32::from(y - top)), down))
     }
 
     /// A shown list's row inverted, counted from its top.

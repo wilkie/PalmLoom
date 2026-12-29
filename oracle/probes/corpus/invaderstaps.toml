@@ -1,0 +1,97 @@
+about = "Invaders played by taps for 21 seconds: a tone waited out to the tick's edge"
+program = "game-invaders"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [60, 146]
+
+[[timeline]]
+at = 3.2
+picture = "p0"
+
+[[timeline]]
+at = 3.5
+tap = [116, 28]
+
+[[timeline]]
+at = 5.0
+tap = [118, 115]
+
+[[timeline]]
+at = 6.2
+picture = "p2"
+
+[[timeline]]
+at = 6.5
+tap = [127, 146]
+
+[[timeline]]
+at = 8.0
+tap = [44, 129]
+
+[[timeline]]
+at = 9.2
+picture = "p4"
+
+[[timeline]]
+at = 9.5
+tap = [79, 141]
+
+[[timeline]]
+at = 11.0
+tap = [113, 146]
+
+[[timeline]]
+at = 12.2
+picture = "p6"
+
+[[timeline]]
+at = 12.5
+tap = [43, 46]
+
+[[timeline]]
+at = 14.0
+tap = [5, 37]
+
+[[timeline]]
+at = 15.2
+picture = "p8"
+
+[[timeline]]
+at = 15.5
+tap = [64, 146]
+
+[[timeline]]
+at = 17.0
+tap = [122, 53]
+
+[[timeline]]
+at = 18.2
+picture = "p10"
+
+[[timeline]]
+at = 18.5
+tap = [75, 4]
+
+[[timeline]]
+at = 19.7
+picture = "p11"
+
+[[timeline]]
+at = 20.0
+tap = [81, 146]
+
+[[timeline]]
+at = 21.2
+picture = "p12"
+
+[[timeline]]
+at = 21.5
+tap = [91, 152]
+
+[[timeline]]
+at = 22.7
+picture = "p13"

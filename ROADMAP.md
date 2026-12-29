@@ -1938,6 +1938,13 @@ a tick, over twelve bursts of 35 (`todonotekey`, traced), and
 focus, and the insertion point's blink is counted from when it is first
 shown there (`corpus/fiveohontaps`).
 
+A program that comes late to a tap, others made since, finds the pen where
+the last of them was: a button is not pressed by the first
+(`corpus/bj11utaps`, from 1 of 10 pictures to 9). A tone is waited out to
+the tick's edge, as `SysTaskDelay` waits (`corpus/invaderstaps`), and
+`SclSetScrollBar` costs by the rows of gray and of car it draws
+(`trapcost28`, `todonotekey`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
