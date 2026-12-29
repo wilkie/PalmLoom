@@ -962,8 +962,13 @@ impl Engine {
     /// window [measured: case:draw#clip, case:copy#window]. Past the window
     /// is not measured.
     pub(super) fn win_set_clip(&mut self) -> Answer {
-        let window = self.drawn_in()?;
         let (left, top, width, height) = self.drawn_rectangle(self.arg32(0)?)?;
+        self.clip_to([left, top, width, height])
+    }
+
+    /// The draw window's clip made a rectangle, within the window.
+    pub(super) fn clip_to(&mut self, [left, top, width, height]: [i32; 4]) -> Answer {
+        let window = self.drawn_in()?;
         let clip = Bounds {
             left: left.max(0),
             top: top.max(0),
@@ -1394,7 +1399,7 @@ impl Engine {
         }))
     }
 
-    /// The draw window's clip, for what drawing costs.
+    /// The draw window's clip.
     pub(super) fn drawing_clip(&self) -> Result<Bounds, Stop> {
         Ok(self.window(0)?.clip)
     }

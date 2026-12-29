@@ -1,0 +1,8 @@
+// The form whose table the tableclip probe draws.
+
+FORM ID 3400 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Clip"
+    TABLE ID 3401 AT (40 40 60 39) ROWS 4 COLUMNS 2 COLUMNWIDTHS 30 40
+END

@@ -1,0 +1,3 @@
+about = "TblDrawTable and TblRedrawTable of items drawing outside the table, with and without a clip set"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

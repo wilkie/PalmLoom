@@ -112,6 +112,8 @@ pub(super) enum Step {
     Object { form: u32, kind: u8, at: u32 },
     /// The window drawn in.
     Draw(u32),
+    /// The draw window's clip set.
+    Clip([i32; 4]),
     /// A form said visible.
     Visible(u32),
     /// A table's item drawn.
@@ -442,6 +444,7 @@ impl Engine {
                 }
                 Step::Object { form, kind, at } => self.draw_object(form, kind, at)?,
                 Step::Draw(window) => self.draw = window,
+                Step::Clip(clip) => self.clip_to(clip)?,
                 Step::Invert(bounds) => self.rectangle_in_draw(bounds, 0, Mode::Invert)?,
                 Step::Closed(form) => {
                     self.erase_form(form)?;
@@ -774,6 +777,25 @@ impl Engine {
     /// case:tableelsewhere], its routines called.
     fn draw_table_steps(&mut self, table: u32, invalid_only: bool) -> Answer {
         let steps = self.table_steps(table, invalid_only, invalid_only)?;
+        if invalid_only {
+            return self.run_clipped(table, steps);
+        }
+        self.run_steps(steps)
+    }
+
+    /// The steps of a table redrawn, the clip its bounds meanwhile, in
+    /// place of the program's though that be smaller, and then as it was
+    /// [read out: Palm III ROM 3.0 +$4DE98, +$4E038; measured:
+    /// case:tableclip].
+    fn run_clipped(&mut self, table: u32, mut steps: VecDeque<Step>) -> Answer {
+        let clip = self.drawing_clip()?;
+        self.clip_to(self.rect_at_table(table)?)?;
+        steps.push_back(Step::Clip([
+            clip.left,
+            clip.top,
+            clip.right - clip.left,
+            clip.bottom - clip.top,
+        ]));
         self.run_steps(steps)
     }
 
@@ -812,7 +834,7 @@ impl Engine {
         self.insertion_enable(false)?;
         let mut steps = self.table_steps(table, true, true)?;
         steps.push_back(Step::Refit(table));
-        self.run_steps(steps)
+        self.run_clipped(table, steps)
     }
 
     /// The indicators of the row edited inverted, the table's field given
