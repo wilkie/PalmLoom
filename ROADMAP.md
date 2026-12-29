@@ -2004,7 +2004,10 @@ host does. Keys it types are queued as the system next calls `EvtGetEvent` or
 tap is taken, so one that ends the dialog leaves them to the program, and any
 other has the dialog drop them (`dialogkeys`); with the device asleep and nothing
 to wake it, never. The window made active again as the Tips closes has its exit
-and enter given to the program (`corpus/tinylifekeys`). The category editor
+and enter given to the program (`corpus/tinylifekeys`). Typed while a program
+sleeps, they come after the event of what wakes it (`corpus/calconvekeys`). A
+field taking the focus lets go of any shift, a program's own too, unless it
+shifts itself and is empty (`corpus/gemhuntkeys`). The category editor
 types what it is given, and pages its list at the scroll buttons
 (`memocatkeys`).
 

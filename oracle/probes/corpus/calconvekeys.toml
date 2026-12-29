@@ -1,0 +1,115 @@
+about = "CalConvert: keys typed while it waits, the scroll button that wakes it taken first"
+program = "game-calconve"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [2, 3]
+
+[[timeline]]
+at = 3.25
+tap = [42, 31]
+
+[[timeline]]
+at = 4.30
+picture = "p1"
+
+[[timeline]]
+at = 4.5
+tap = [151, 104]
+hold = 0.8
+
+[[timeline]]
+at = 5.75
+button = "up"
+
+[[timeline]]
+at = 6.80
+picture = "p3"
+
+[[timeline]]
+at = 7.0
+keys = "x\ny"
+
+[[timeline]]
+at = 8.25
+button = "down"
+
+[[timeline]]
+at = 9.30
+picture = "p5"
+
+[[timeline]]
+at = 9.5
+tap = [19, 155]
+
+[[timeline]]
+at = 10.75
+tap = [96, 95]
+hold = 0.8
+
+[[timeline]]
+at = 11.80
+picture = "p7"
+
+[[timeline]]
+at = 12.0
+tap = [141, 146]
+
+[[timeline]]
+at = 13.25
+tap = [90, 60]
+
+[[timeline]]
+at = 14.30
+picture = "p9"
+
+[[timeline]]
+at = 14.5
+tap = [52, 146]
+
+[[timeline]]
+at = 15.75
+tap = [154, 146]
+
+[[timeline]]
+at = 16.80
+picture = "p11"
+
+[[timeline]]
+at = 17.0
+tap = [148, 146]
+
+[[timeline]]
+at = 18.25
+tap = [39, 34]
+
+[[timeline]]
+at = 19.30
+picture = "p13"
+
+[[timeline]]
+at = 19.5
+tap = [17, 31]
+
+[[timeline]]
+at = 20.75
+button = "down"
+
+[[timeline]]
+at = 21.80
+picture = "p15"
+
+[[timeline]]
+at = 22.0
+button = "up"
+
+[[timeline]]
+at = 23.25
+tap = [93, 117]
+
+[[timeline]]
+at = 24.30
+picture = "p17"

@@ -573,16 +573,19 @@ impl Engine {
     /// `GrfSetState` on a new memo Memo Pad has begun with "N", and the
     /// next letter is small].
     pub(super) fn shift_if_empty(&mut self, field: u32) -> Answer {
+        if !self.takes_focus(field)? {
+            return Ok(());
+        }
         // Caps lock off, whatever the field [read out: +$36858].
-        if self.graffiti[0] && self.takes_focus(field)? {
+        if self.graffiti[0] {
             self.graffiti[0] = false;
             self.show_graffiti_state(Some(super::forms::CAPS_LOCK), None)?;
         }
-        if self.field_attr(field)? & AUTO_SHIFT != 0 && self.takes_focus(field)? {
-            let empty = self.field_text(field)?.is_empty();
-            self.set_upper_shift(empty)?;
-        }
-        Ok(())
+        // And the shift, but for one that shifts itself, empty: a program's
+        // `GrfSetState` before its form is drawn undone [read out: +$36848
+        // to +$3686E; measured: case:corpus/gemhuntkeys].
+        let shifts = self.field_attr(field)? & AUTO_SHIFT != 0 && self.field_text(field)?.is_empty();
+        self.set_upper_shift(shifts)
     }
 
     /// After a space or a linefeed typed, in a field that shifts by itself,

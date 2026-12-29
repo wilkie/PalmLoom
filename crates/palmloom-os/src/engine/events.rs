@@ -1331,10 +1331,11 @@ impl Engine {
             if self.alarm_before_tap()? {
                 return self.evt_get_event();
             }
-            if !self.woken_before_keys()? {
-                self.pictures_before_tap()?;
-                self.tap_now();
+            if self.woken_before_keys()? {
+                return self.event_got_keys_held(at, asked);
             }
+            self.pictures_before_tap()?;
+            self.tap_now();
             if self.woken_first() {
                 let point = self.pen_here()?;
                 return self.write_pen_event(at, 0, point);
@@ -1546,6 +1547,25 @@ impl Engine {
         self.pictures_until(Some(waking))?;
         self.woken_at(waking);
         Ok(true)
+    }
+
+    /// The event that ended the wait, the keys the host types queued only
+    /// as `EvtGetEvent` is next called: the scroll button's that woke the
+    /// device before them [measured: case:corpus/calconvekeys, its trace].
+    fn event_got_keys_held(&mut self, at: u32, timeout: i32) -> Answer {
+        let (typed, others) = std::mem::take(&mut self.events.later)
+            .into_iter()
+            .partition(|later| matches!(later, Later::Keys { .. }));
+        self.events.later = others;
+        let got = if self.woken_first() {
+            let point = self.pen_here()?;
+            self.write_pen_event(at, 0, point)
+        } else {
+            self.event_got(at, timeout)
+        };
+        let after = std::mem::replace(&mut self.events.later, typed);
+        self.events.later.extend(after);
+        got
     }
 
     /// Dragged: a move every second tick, at the point the pen has
