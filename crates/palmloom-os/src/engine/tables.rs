@@ -1326,9 +1326,22 @@ impl Engine {
                 return Ok(false);
             }
         }
-        let up = self.lifted()?;
-        let off = !(bounds[0]..bounds[0] + bounds[2]).contains(&up.0)
-            || !(bounds[1]..bounds[1] + bounds[3]).contains(&up.1);
+        let shown = self.pressed_bounds(table, row, column, bounds)?;
+        if style == POPUP_ITEM {
+            // The event made a pen's going down, for a control of the
+            // item's; the pen beside that, at its left, nothing [read out:
+            // Palm III ROM 3.0 +$4D2E0; measured: case:tablehold#popup off,
+            // #popup's left off].
+            self.write16(event, super::forms::PEN_DOWN_EVENT)?;
+            let point = (
+                i32::from(self.read16(event + 4)? as i16),
+                i32::from(self.read16(event + 6)? as i16),
+            );
+            if !Self::contains(shown, point) {
+                return Ok(false);
+            }
+        }
+        let off = !self.item_held(item, shown)?;
         // Lifted off a popup's, no list: the exit of the control that
         // follows the pen for it, on the system's own stack, which the
         // program has instead [read out: +$4D25E to +$4D3DA; measured:
@@ -1350,11 +1363,70 @@ impl Engine {
             self.write16(item + ITEM_INT, u16::from(value == 0))?;
             self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
             self.draw_item(item, bounds)?;
+        } else if style == TEXT_NOTE_ITEM {
+            // Selected as it shows, its glyph alone inverted.
+            self.rectangle_in_draw(shown, 0, Mode::Invert)?;
+            self.write16(table + CURRENT_ROW, row)?;
+            self.write16(table + CURRENT_COLUMN, column)?;
+            let attr = self.read16(table + ATTR)?;
+            self.write16(table + ATTR, attr | SELECTED)?;
         } else {
             self.select_item(table, row, column)?;
         }
         self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
         Ok(false)
+    }
+
+    /// What of an item shows the pen on it: a note's glyph's place; a
+    /// popup's control, as wide as its label and 17, at its right
+    /// [measured: case:tablehold#popup held, #note held]; of any other
+    /// what its selection inverts.
+    fn pressed_bounds(&mut self, table: u32, row: u16, column: u16, bounds: [i32; 4]) -> Result<[i32; 4], Stop> {
+        let item = self.item_at(table, row, column)?;
+        let [x, y, wide, tall] = self.highlight(table, row, column, bounds)?;
+        let of_it = match self.byte(item)? {
+            TEXT_NOTE_ITEM => return Ok([x + wide - NOTE_WIDE, y, NOTE_WIDE, NOTE_TALL]),
+            POPUP_ITEM => {
+                let list = self.read32(item + ITEM_PTR)?;
+                let value = u32::from(self.read16(item + ITEM_INT)?);
+                let texts = self.read32(list + 12)?;
+                let label = self.string(self.read32(texts + 4 * value)?)?;
+                Self::measured(0, &label)?.0 + 17
+            }
+            _ => wide,
+        };
+        Ok([x + wide - of_it, y, of_it, tall])
+    }
+
+    /// The pen on an item followed till it is lifted: the item shown
+    /// pressed while the pen is on it, a checkbox turned over, any other
+    /// inverted; then as it was. Whether it was lifted on it [read out:
+    /// Palm III ROM 3.0 +$4D0FA, +$4D246, +$4D41E; measured:
+    /// case:tablehold]. A time item shows nothing.
+    fn item_held(&mut self, item: u32, shown: [i32; 4]) -> Result<bool, Stop> {
+        let style = self.byte(item)?;
+        let value = self.read16(item + ITEM_INT)? != 0;
+        let mut on = false;
+        loop {
+            self.pictures_taken(Some(self.events.ticks))?;
+            let (point, down) = self.pen_followed()?;
+            let over = Self::contains(shown, point);
+            // As it was, once lifted: what comes of it draws it.
+            let pressed = over && down;
+            if pressed != on && style != TIME_ITEM {
+                if style == CHECKBOX_ITEM {
+                    self.draw_text(CHECK_FONT, &[u8::from(value != pressed)], (shown[0], shown[1]), Ink::Paint)?;
+                } else {
+                    self.rectangle_in_draw(shown, 0, Mode::Invert)?;
+                }
+                on = pressed;
+            }
+            if !down {
+                self.track_pen();
+                return Ok(over);
+            }
+            self.events.ticks += 1;
+        }
     }
 
     /// The pen lifted off the item it went down on: a checkbox as it was,

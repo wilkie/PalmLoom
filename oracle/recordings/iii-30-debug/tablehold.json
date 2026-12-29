@@ -1,0 +1,524 @@
+{
+  "case": "tablehold",
+  "caseHash": "sha256:777442532e6bb970218009db1b20e8ac51f1d54fa355bcec07d7b207947f7c67",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "F03D6763 1592 0 0 159 68"
+        },
+        {
+          "args": "check box held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "check box off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 5,25 5,25 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "check box held",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "check box off",
+          "function": "drawn",
+          "result": "F03D6763 1592 0 0 159 68"
+        },
+        {
+          "args": "check box off, lifted",
+          "function": "event",
+          "result": "18 0 0 0"
+        },
+        {
+          "args": "check box off, lifted",
+          "function": "event",
+          "result": "31 0 0 0"
+        },
+        {
+          "args": "check box off, lifted",
+          "function": "drawn",
+          "result": "F03D6763 1592 0 0 159 68"
+        },
+        {
+          "args": "check box back",
+          "function": "picture",
+          "result": "2050"
+        },
+        {
+          "args": "stroke 5,25 80,140 80,140 5,25 5,25 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "check box back",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "check box back, lifted",
+          "function": "event",
+          "result": "18 0 0 0"
+        },
+        {
+          "args": "check box back, lifted",
+          "function": "event",
+          "result": "19 0 0 0"
+        },
+        {
+          "args": "check box back, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "label held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "label off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 50,25 50,25 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "label held",
+          "function": "drawn",
+          "result": "CE78C950 2155 0 0 159 68"
+        },
+        {
+          "args": "label off",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "label off, lifted",
+          "function": "event",
+          "result": "18 0 1 0"
+        },
+        {
+          "args": "label off, lifted",
+          "function": "event",
+          "result": "31 0 1 0"
+        },
+        {
+          "args": "label off, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "label back",
+          "function": "picture",
+          "result": "2050"
+        },
+        {
+          "args": "stroke 50,25 80,140 80,140 50,25 50,25 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "label back",
+          "function": "drawn",
+          "result": "CE78C950 2155 0 0 159 68"
+        },
+        {
+          "args": "label back, lifted",
+          "function": "event",
+          "result": "18 0 1 0"
+        },
+        {
+          "args": "label back, lifted",
+          "function": "event",
+          "result": "19 0 1 0"
+        },
+        {
+          "args": "label back, lifted",
+          "function": "drawn",
+          "result": "CE78C950 2155 0 0 159 68"
+        },
+        {
+          "args": "number held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "number off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 110,25 110,25 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "number held",
+          "function": "drawn",
+          "result": "11072A9A 2135 0 0 159 68"
+        },
+        {
+          "args": "number off",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "number off, lifted",
+          "function": "event",
+          "result": "18 0 2 0"
+        },
+        {
+          "args": "number off, lifted",
+          "function": "event",
+          "result": "31 0 2 0"
+        },
+        {
+          "args": "number off, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "number back",
+          "function": "picture",
+          "result": "2050"
+        },
+        {
+          "args": "stroke 110,25 80,140 80,140 110,25 110,25 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "number back",
+          "function": "drawn",
+          "result": "11072A9A 2135 0 0 159 68"
+        },
+        {
+          "args": "number back, lifted",
+          "function": "event",
+          "result": "18 0 2 0"
+        },
+        {
+          "args": "number back, lifted",
+          "function": "event",
+          "result": "19 0 2 0"
+        },
+        {
+          "args": "number back, lifted",
+          "function": "drawn",
+          "result": "11072A9A 2135 0 0 159 68"
+        },
+        {
+          "args": "date held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "date off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 110,36 110,36 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "date held",
+          "function": "drawn",
+          "result": "243B5E47 2203 0 0 159 68"
+        },
+        {
+          "args": "date off",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "date off, lifted",
+          "function": "event",
+          "result": "18 1 2 0"
+        },
+        {
+          "args": "date off, lifted",
+          "function": "event",
+          "result": "31 1 2 0"
+        },
+        {
+          "args": "date off, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "date back",
+          "function": "picture",
+          "result": "2050"
+        },
+        {
+          "args": "stroke 110,36 80,140 80,140 110,36 110,36 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "date back",
+          "function": "drawn",
+          "result": "243B5E47 2203 0 0 159 68"
+        },
+        {
+          "args": "date back, lifted",
+          "function": "event",
+          "result": "18 1 2 0"
+        },
+        {
+          "args": "date back, lifted",
+          "function": "event",
+          "result": "19 1 2 0"
+        },
+        {
+          "args": "date back, lifted",
+          "function": "drawn",
+          "result": "243B5E47 2203 0 0 159 68"
+        },
+        {
+          "args": "popup held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "popup off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 50,52 50,52 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "popup held",
+          "function": "drawn",
+          "result": "7CC35317 1913 0 0 159 68"
+        },
+        {
+          "args": "popup off",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "popup off, lifted",
+          "function": "event",
+          "result": "8 0"
+        },
+        {
+          "args": "popup off, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "popup's left held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "popup's left off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 20,52 20,52 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "popup's left held",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "popup's left off",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "popup's left off, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "custom held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "custom off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 110,52 110,52 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "custom held",
+          "function": "drawn",
+          "result": "E3D15CBC 2041 0 0 159 68"
+        },
+        {
+          "args": "custom off",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "custom off, lifted",
+          "function": "event",
+          "result": "18 2 2 0"
+        },
+        {
+          "args": "custom off, lifted",
+          "function": "event",
+          "result": "31 2 2 0"
+        },
+        {
+          "args": "custom off, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "custom back",
+          "function": "picture",
+          "result": "2050"
+        },
+        {
+          "args": "stroke 110,52 80,140 80,140 110,52 110,52 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "custom back",
+          "function": "drawn",
+          "result": "E3D15CBC 2041 0 0 159 68"
+        },
+        {
+          "args": "custom back, lifted",
+          "function": "event",
+          "result": "18 2 2 0"
+        },
+        {
+          "args": "custom back, lifted",
+          "function": "event",
+          "result": "19 2 2 0"
+        },
+        {
+          "args": "custom back, lifted",
+          "function": "drawn",
+          "result": "E3D15CBC 2041 0 0 159 68"
+        },
+        {
+          "args": "note held",
+          "function": "picture",
+          "result": "450"
+        },
+        {
+          "args": "note off",
+          "function": "picture",
+          "result": "1300"
+        },
+        {
+          "args": "stroke 134,63 134,63 80,140 80,140 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "note held",
+          "function": "drawn",
+          "result": "A115C988 1636 0 0 159 68"
+        },
+        {
+          "args": "note off",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "note off, lifted",
+          "function": "event",
+          "result": "18 3 2 0"
+        },
+        {
+          "args": "note off, lifted",
+          "function": "event",
+          "result": "31 3 2 0"
+        },
+        {
+          "args": "note off, lifted",
+          "function": "drawn",
+          "result": "719F2FE8 1609 0 0 159 68"
+        },
+        {
+          "args": "note back",
+          "function": "picture",
+          "result": "2050"
+        },
+        {
+          "args": "stroke 134,63 80,140 80,140 134,63 134,63 after 300",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "note back",
+          "function": "drawn",
+          "result": "A115C988 1636 0 0 159 68"
+        },
+        {
+          "args": "note back, lifted",
+          "function": "event",
+          "result": "18 3 2 0"
+        },
+        {
+          "args": "note back, lifted",
+          "function": "event",
+          "result": "19 3 2 0"
+        },
+        {
+          "args": "note back, lifted",
+          "function": "drawn",
+          "result": "A115C988 1636 0 0 159 68"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

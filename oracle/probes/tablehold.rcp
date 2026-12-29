@@ -1,0 +1,9 @@
+// The form whose table's items the tablehold probe's pen is held on.
+
+FORM ID 3600 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Table held"
+    TABLE ID 3601 AT (0 20 150 52) ROWS 4 COLUMNS 3 COLUMNWIDTHS 16 60 60
+    LIST "Red" "Green" "Blue" ID 3602 AT (0 0 50 AUTO) NONUSABLE VISIBLEITEMS 3
+END

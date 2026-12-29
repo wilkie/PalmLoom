@@ -2098,7 +2098,7 @@ impl Engine {
     }
 
     /// Where the pen is now, in the active window, and whether it is down.
-    fn pen_followed(&mut self) -> Result<((i32, i32), bool), Stop> {
+    pub(super) fn pen_followed(&mut self) -> Result<((i32, i32), bool), Stop> {
         self.read_pen_requests();
         let (x, y) = self.pen_point();
         let (left, top) = self.active_origin()?;
