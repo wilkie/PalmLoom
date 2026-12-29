@@ -1,0 +1,8 @@
+// The form the capsshifts probe shows Graffiti's state on.
+
+FORM ID 3000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Caps lock"
+    GRAFFITISTATEINDICATOR AT (140 145)
+END

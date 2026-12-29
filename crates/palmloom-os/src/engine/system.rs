@@ -306,7 +306,7 @@ impl Engine {
             // or number: the punctuation shift goes [measured:
             // case:graffitimiddle, a 1 and no period after;
             // case:graffitihalves#soon, an n].
-            self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
+            self.show_graffiti_state(Some(PUNCTUATION_SHIFT), self.locked_mark())?;
             if numbers == half {
                 if super::graffiti::is_p(points, ms)? {
                     self.events.graffiti.swallows = Some(half);
@@ -329,14 +329,11 @@ impl Engine {
         // next stroke, a second of its own ending it [measured:
         // case:extendedshift#extended, #extended c, #twice].
         if extended {
-            if self.graffiti[0] && self.graffiti_state_at()?.is_some() {
-                return fault("the extended shift under caps lock: not measured");
-            }
             let was = Self::indicated(self.graffiti);
             self.graffiti[2] = false;
             self.show_graffiti_state(was, Some(EXTENDED_SHIFT))?;
         } else if was_extended {
-            self.show_graffiti_state(None, None)?;
+            self.show_graffiti_state(None, self.locked_mark())?;
         }
         // In the letters' half a backspace under the upper shift lets go of
         // it, and makes no key; in the numbers' half, or under caps lock,
@@ -511,11 +508,11 @@ impl Engine {
             // Under the extended shift, a bullet, and the shift gone
             // [measured: case:extendedshift#extended tapped].
             self.events.graffiti.waiting = Waiting::Nothing;
-            self.show_graffiti_state(None, None)?;
+            self.show_graffiti_state(None, self.locked_mark())?;
             self.graffiti_enqueue([BULLET, 0, 0])?;
         } else if self.events.graffiti.punctuation == Some(super::graffiti::NUMBERS.contains(&x)) {
             self.events.graffiti.punctuation = None;
-            self.show_graffiti_state(Some(PUNCTUATION_SHIFT), None)?;
+            self.show_graffiti_state(Some(PUNCTUATION_SHIFT), self.locked_mark())?;
             self.graffiti_enqueue([super::graffiti::PERIOD, 0, 0])?;
         } else {
             // Under the upper shift, the shift goes, and the dot
@@ -528,11 +525,8 @@ impl Engine {
             } else if self.graffiti[2] {
                 Some(UPPER_SHIFT)
             } else {
-                None
+                self.locked_mark()
             };
-            if self.graffiti[0] && self.graffiti_state_at()?.is_some() {
-                return fault("the punctuation shift under caps lock: not measured");
-            }
             self.graffiti[2] = false;
             // The shift no longer one set by itself: a field left keeps
             // the dot [measured: case:shiftstays#list].
@@ -595,6 +589,13 @@ impl Engine {
         Ok(())
     }
 
+    /// What the state indicator shows once a shift of one stroke is used:
+    /// caps lock's arrow again, where it is on, or nothing [measured:
+    /// case:capsshifts].
+    fn locked_mark(&self) -> Option<u8> {
+        self.graffiti[0].then_some(CAPS_LOCK)
+    }
+
     /// A Graffiti stroke's character: the shift stroke turns the shift
     /// on, then caps lock, then neither, and makes no key; a letter under
     /// the shift is a capital, and the shift goes off; under caps lock,
@@ -628,12 +629,9 @@ impl Engine {
         // and the upper shift let go of [measured:
         // case:graffiticommand#command, #command2, its trace:
         // `EvtEnqueueKey` of 0x106, `GsiSetShiftState` of 0 after the new
-        // memo's shift; case:graffitishifts, its modifiers none]. Under caps
-        // lock, not measured.
+        // memo's shift; case:graffitishifts, its modifiers none]; caps
+        // lock stays [measured: case:capsshifts].
         if character == super::graffiti::COMMAND {
-            if caps_lock {
-                return fault("the command stroke under caps lock: not measured");
-            }
             if shift {
                 self.shift_used()?;
             }
@@ -642,8 +640,8 @@ impl Engine {
         }
         // A stroke that makes nothing, and a virtual key, the next
         // field's, with the command key's modifier [measured:
-        // case:graffitiswap1 to case:graffitiswap4]; under a shift, not
-        // measured.
+        // case:graffitiswap1 to case:graffitiswap4], caps lock kept
+        // [measured: case:capsshifts].
         // A stroke making nothing lets the upper shift go, caps lock kept
         // [measured: case:graffitishifts, an a after, and an A].
         if character == super::graffiti::NOTHING {
@@ -653,11 +651,6 @@ impl Engine {
             return Ok(());
         }
         if character >= 0x100 {
-            if caps_lock {
-                return fault(format!(
-                    "the Graffiti stroke making {character:#x} under caps lock: not measured"
-                ));
-            }
             // The upper shift goes with it [measured: case:shiftfield].
             // The field before's with none [measured: case:shortcutfields].
             let modifiers = if character == 0x010C { 0 } else { COMMAND };
@@ -829,20 +822,24 @@ impl Engine {
 
     /// `Err GrfGetState(Boolean *capsLockP, Boolean *numLockP, UInt16
     /// *tempShiftP, Boolean *autoShiftedP)`: caps lock, num lock, the
-    /// temporary shift, 1 the punctuation and 3 the upper, and whether it
-    /// was set by itself [measured: case:grfstate, case:grfstate2,
-    /// case:writingedge]. The extended shift, not measured.
+    /// temporary shift, 1 the punctuation, 2 the extended and 3 the
+    /// upper, and whether it was set by itself [measured: case:grfstate,
+    /// case:grfstate2, case:writingedge, case:capsshifts]. After a stroke
+    /// among the numbers, num lock is on and caps lock off, till one among
+    /// the letters puts it back [read out: Palm III ROM 3.0 +$1F46A,
+    /// +$1F4AE; measured: case:capsshifts#after 23].
     pub(super) fn grf_get_state(&mut self) -> Answer {
-        if self.events.graffiti.waiting != Waiting::Nothing {
-            return fault("GrfGetState under the extended shift: not measured");
-        }
         let [caps, num, shift] = self.graffiti;
+        let numbered = self.events.graffiti.numbered;
+        let (caps, num) = (caps && !numbered, num || numbered);
+        let extended = self.events.graffiti.waiting == Waiting::Extended;
         self.write(self.arg32(0)?, &[u8::from(caps)])?;
         self.write(self.arg32(4)?, &[u8::from(num)])?;
-        self.write16(self.arg32(8)?, match (self.events.graffiti.punctuation.is_some(), shift) {
-            (true, _) => 1,
-            (false, true) => 3,
-            (false, false) => 0,
+        self.write16(self.arg32(8)?, match (self.events.graffiti.punctuation.is_some(), extended, shift) {
+            (true, ..) => 1,
+            (false, true, _) => 2,
+            (false, false, true) => 3,
+            (false, false, false) => 0,
         })?;
         self.write(self.arg32(12)?, &[u8::from(self.graffiti_auto)])?;
         self.cpu.registers.d[0] = 0;

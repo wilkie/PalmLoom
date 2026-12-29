@@ -1113,6 +1113,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `categoryedges` | Categories named "" and too long, their unique IDs past 127, names cut to a trigger's 70 pixels, a list of names not there, and records moved and deleted by category |
 | `popupkeys` | Keys while a popup list waits: letters that look an item up in a `SEARCH` list, a backspace and a linefeed, the scroll buttons' and other commands |
 | `fieldbounds` | Fields' bounds set while they show, by `FldSetBounds` and `FrmSetObjectBounds`: taller, shorter, wider, moved, scrolled, with no text, with the focus, and of one line |
+| `capsshifts` | Graffiti under caps lock: the extended and punctuation shifts, the command stroke, the fields' strokes, a backspace and a number, with `GrfGetState` and the state indicator after each |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

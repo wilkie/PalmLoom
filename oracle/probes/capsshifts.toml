@@ -1,0 +1,3 @@
+about = "Graffiti's other shifts and strokes under caps lock, and its state after each"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
