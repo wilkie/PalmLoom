@@ -51,6 +51,12 @@ pub(super) fn alphanumeric(c: u8) -> bool {
     ATTRIBUTES[usize::from(c)] & 0x0232 != 0
 }
 
+/// Whether a popup list looks a character up: a letter, a digit, a mark
+/// or a control [read out: Palm III ROM 3.0 +$411EE].
+pub(super) fn typed_in_a_list(c: u8) -> bool {
+    ATTRIBUTES[usize::from(c)] & 0x02FE != 0
+}
+
 impl Engine {
     /// `const UInt16 *GetCharAttr(void)`: the table, made in memory the
     /// first time it is asked for, so that no other program's memory is

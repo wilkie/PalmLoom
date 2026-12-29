@@ -251,6 +251,16 @@ enum Next {
     Keys(Vec<[u16; 3]>),
 }
 
+/// What a key does to a popup list that waits.
+enum PopupKey {
+    Waits,
+    Closes,
+    Chooses(u16),
+}
+
+/// A list's attributes' bit of the kind looked up by what is typed.
+const SEARCHED: u16 = 0x0400;
+
 impl Engine {
     fn form_arg(&self) -> Result<u32, Stop> {
         let form = self.arg32(0)?;
@@ -2019,36 +2029,27 @@ impl Engine {
         self.draw_popup_items(list, [width, height], first)?;
         let was_active = self.events.active;
         self.events.active = window;
-        // The scroll button pages it, to its end at most [measured:
-        // case:memocatfull#paged, 4 of 18 items down, none then
-        // selected shown]; a page of all its lines, or one less, not
-        // told apart; up, not measured.
-        let visible = (height / line) as u16;
+        let kept = (self.read16(list + 18)?, first);
+        let mut typed = Vec::new();
+        let mut picked = None;
         let lifted = loop {
+            // What is queued before what the pen does.
+            if let Some(key) = self.dequeue_key() {
+                match self.popup_key(list, key, &mut typed, [width, height])? {
+                    PopupKey::Waits => continue,
+                    PopupKey::Chooses(item) => picked = Some(item),
+                    PopupKey::Closes => {}
+                }
+                break None;
+            }
             self.pictures_later()?;
-            // The pen in the writing area, Graffiti, the list left open,
-            // and what is written dropped [measured: case:popupwrite#written];
-            // "abc" or "123" closes it, nothing chosen, and is dropped
-            // too, no keyboard opened [measured: case:popupwrite#abc,
-            // #numbers], and so the stroke for the field before [read out:
-            // +$42590 to +$42628, any command but the scroll buttons' and
-            // 0x101; measured: case:popupprevious]. Others, not measured.
+            // The pen in the writing area, Graffiti: a letter left to the
+            // list, dropped where it looks none up [measured:
+            // case:popupwrite#written]; "abc" or "123" closes it, nothing
+            // chosen, no keyboard opened [measured: case:popupwrite#abc,
+            // #numbers], and so the stroke for the field before [measured:
+            // case:popupprevious].
             if self.writing_later(true)? {
-                let mut closed = false;
-                while let Some([key, _, modifiers]) = self.dequeue_key() {
-                    // A character, or the command stroke, dropped, the list
-                    // left open [measured: case:popupwrite#command].
-                    if modifiers == 0 {
-                        continue;
-                    }
-                    if keyboard_opens(key).is_none() && key != PREV_FIELD_KEY || modifiers != 0x0008 {
-                        return fault("a command written in a popup list: not measured");
-                    }
-                    closed = true;
-                }
-                if closed {
-                    break None;
-                }
                 continue;
             }
             // A button of the silkscreen closes it, nothing chosen. Find
@@ -2072,27 +2073,11 @@ impl Engine {
                 self.enqueue_key([key, 0, 0x0008]);
                 break None;
             }
-            // Up pages it back, to its top at most, and at its top does
-            // nothing [measured: case:memocatpage2#up, #top].
-            if key != PAGE_DOWN_KEY && key != PAGE_UP_KEY {
-                return fault(format!("a popup list given key {key:#x}: not measured"));
-            }
-            let end = items.saturating_sub(visible);
-            let to = |page: u16| {
-                if key == PAGE_UP_KEY { first.saturating_sub(page) } else { (first + page).min(end) }
-            };
-            if to(visible) != to(visible - 1) {
-                return fault("a popup list paged where a page is not told apart: not measured");
-            }
-            if to(visible) == first {
-                continue;
-            }
-            first = to(visible);
-            self.write16(list + 20, first)?;
-            self.rectangle_in_draw([0, 0, width, height], 0, Mode::Erase)?;
-            self.draw_popup_items(list, [width, height], first)?;
+            self.enqueue_key([key, 0, 0x0008]);
         };
-        let chosen = lifted.and_then(|(x, y)| {
+        first = self.read16(list + 20)?;
+        let chosen = picked.or_else(|| {
+            let (x, y) = lifted?;
             let (x, y) = (i32::from(x) - left, i32::from(y) - top);
             self.set_last_point((x as i16, y as i16));
             let item = i32::from(first) + y / line;
@@ -2103,10 +2088,154 @@ impl Engine {
         self.restore_bits(saved, (framed[0], framed[1]))?;
         self.draw = was_draw;
         self.set_active_window(was_active);
+        // Nothing chosen, its selection and its top as they were, whatever
+        // was looked up or paged to [read out: Palm III ROM 3.0 +$426AE;
+        // measured: case:popupkeys].
         if let Some(item) = chosen {
             self.write16(list + 18, item)?;
+        } else {
+            self.write16(list + 18, kept.0)?;
+            self.write16(list + 20, kept.1)?;
         }
         Ok(chosen)
+    }
+
+    /// A key while a popup list waits. The scroll buttons' page it, a line
+    /// less than it shows, to its end or its top [measured:
+    /// case:memocatfull#paged, case:memocatpage2#up]; 0x101 does nothing;
+    /// any other command closes it. A letter looks an item up
+    /// (`popup_typed`) [read out: Palm III ROM 3.0 +$42582; measured:
+    /// case:popupkeys].
+    fn popup_key(
+        &mut self,
+        list: u32,
+        [key, _, modifiers]: [u16; 3],
+        typed: &mut Vec<u8>,
+        size: [i32; 2],
+    ) -> Result<PopupKey, Stop> {
+        if modifiers & 0x0008 == 0 {
+            return self.popup_typed(list, key as u8, typed, size);
+        }
+        let first = self.read16(list + 20)?;
+        let shown = self.popup_lines(list, size)?;
+        let end = self.read16(list + 16)?.saturating_sub(shown);
+        let page = shown.saturating_sub(1);
+        let to = match key {
+            PAGE_UP_KEY => first.saturating_sub(page),
+            PAGE_DOWN_KEY => (first + page).min(end),
+            0x0101 => first,
+            _ => return Ok(PopupKey::Closes),
+        };
+        if to != first {
+            self.write16(list + 20, to)?;
+            self.popup_drawn_again(list, size)?;
+        }
+        Ok(PopupKey::Waits)
+    }
+
+    /// The lines a popup list shows: as many as it is high, or its items.
+    fn popup_lines(&self, list: u32, [_, height]: [i32; 2]) -> Result<u16, Stop> {
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        Ok(((height / line) as u16).min(self.read16(list + 16)?))
+    }
+
+    fn popup_drawn_again(&mut self, list: u32, size: [i32; 2]) -> Answer {
+        self.rectangle_in_draw([0, 0, size[0], size[1]], 0, Mode::Erase)?;
+        self.draw_popup_items(list, size, self.read16(list + 20)?)
+    }
+
+    /// A character typed over a popup list of the kind looked up by its
+    /// items' first letters, five at most: the first item they begin
+    /// selected and shown, and chosen where no other begins so; none, the
+    /// character dropped, the error sound not made here. A backspace takes the last
+    /// back, with none left nothing selected; a linefeed chooses what is
+    /// selected. Over another list, nothing [read out: Palm III ROM 3.0
+    /// +$411C6; measured: case:popupkeys#search, #plain].
+    fn popup_typed(&mut self, list: u32, key: u8, typed: &mut Vec<u8>, size: [i32; 2]) -> Result<PopupKey, Stop> {
+        const BACKSPACE: u8 = 8;
+        const LINEFEED: u8 = 10;
+        if self.read16(list + 10)? & SEARCHED == 0 || !super::chars::typed_in_a_list(key) {
+            return Ok(PopupKey::Waits);
+        }
+        let selected = self.read16(list + 18)?;
+        match key {
+            LINEFEED if selected == NO_ID => return Ok(PopupKey::Waits),
+            LINEFEED => return Ok(PopupKey::Chooses(selected)),
+            BACKSPACE => {
+                typed.pop();
+            }
+            _ if typed.len() >= 5 => return Ok(PopupKey::Waits),
+            _ => typed.push(key),
+        }
+        let (item, alone) = match self.item_beginning(list, typed)? {
+            Some(found) => found,
+            None if key == BACKSPACE && typed.is_empty() => (NO_ID, false),
+            // After a backspace, what is selected is not told: the device
+            // reads a word it never wrote.
+            None if key == BACKSPACE => return fault("a popup list's letters taken back to none that begin an item"),
+            None => {
+                typed.pop();
+                return Ok(PopupKey::Waits);
+            }
+        };
+        if item != selected {
+            self.write16(list + 18, item)?;
+            let first = self.read16(list + 20)?;
+            let shown = self.popup_lines(list, size)?;
+            if item == NO_ID {
+                self.write16(list + 20, 0)?;
+            } else if item < first || item >= first + shown {
+                let end = self.read16(list + 16)? - shown;
+                self.write16(list + 20, item.min(end))?;
+            }
+            self.popup_drawn_again(list, size)?;
+        }
+        Ok(if alone { PopupKey::Chooses(item) } else { PopupKey::Waits })
+    }
+
+    /// The first of a list's items, in order, that some letters begin,
+    /// and whether it is the only one, looked for by halves as the device
+    /// looks, their case nothing [read out: Palm III ROM 3.0 +$4108C].
+    fn item_beginning(&self, list: u32, letters: &[u8]) -> Result<Option<(u16, bool)>, Stop> {
+        if letters.is_empty() {
+            return Ok(None);
+        }
+        let items = self.read16(list + 16)?;
+        let texts = self.read32(list + 12)?;
+        let order = |item: u16| -> Result<std::cmp::Ordering, Stop> {
+            let text = self.string(self.read32(texts + u32::from(item) * 4)?)?;
+            let value = |byte: u8| crate::collation::CASELESS[usize::from(byte)];
+            Ok(letters
+                .iter()
+                .enumerate()
+                .map(|(at, &letter)| value(letter).cmp(&value(text.get(at).copied().unwrap_or(0))))
+                .find(|order| order.is_ne())
+                .unwrap_or(std::cmp::Ordering::Equal))
+        };
+        let (mut from, mut left) = (0, items);
+        while left > 0 {
+            let half = left / 2;
+            let mut item = from + half;
+            match order(item)? {
+                std::cmp::Ordering::Less => left = half,
+                std::cmp::Ordering::Greater => {
+                    from = item + 1;
+                    left -= half + 1;
+                }
+                std::cmp::Ordering::Equal => {
+                    let mut alone = true;
+                    while item > 0 && order(item - 1)?.is_eq() {
+                        item -= 1;
+                        alone = false;
+                    }
+                    if alone && item + 1 < items && order(item + 1)?.is_eq() {
+                        alone = false;
+                    }
+                    return Ok(Some((item, alone)));
+                }
+            }
+        }
+        Ok(None)
     }
 
     /// A popup list's items drawn from the first given, its arrows, and
