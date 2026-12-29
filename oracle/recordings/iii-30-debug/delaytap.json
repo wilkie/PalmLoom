@@ -1,0 +1,226 @@
+{
+  "case": "delaytap",
+  "caseHash": "sha256:9fd6718f51881074a2a1e2e39904097a5b391ecab6c77eed5d2ee7585f2a8881",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 50 60 after 300",
+          "function": "pen",
+          "result": "200",
+          "section": "within"
+        },
+        {
+          "args": "within",
+          "function": "SysTaskDelay",
+          "result": "0",
+          "section": "within"
+        },
+        {
+          "args": "within",
+          "function": "ticks passed",
+          "result": "120",
+          "section": "within"
+        },
+        {
+          "args": "within",
+          "function": "EvtGetPen",
+          "result": "50 59 0",
+          "section": "within"
+        },
+        {
+          "args": "within",
+          "function": "EvtSysEventAvail",
+          "result": "1",
+          "section": "within"
+        },
+        {
+          "args": "within",
+          "function": "event",
+          "result": "1 50 59 1",
+          "section": "within"
+        },
+        {
+          "args": "within",
+          "function": "event",
+          "result": "2 50 59 0",
+          "section": "within"
+        },
+        {
+          "args": "tap 80 90 after 300",
+          "function": "pen",
+          "result": "1500",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "SysTaskDelay",
+          "result": "0",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "ticks passed",
+          "result": "100",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "EvtGetPen",
+          "result": "80 89 1",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "EvtSysEventAvail",
+          "result": "1",
+          "section": "past"
+        },
+        {
+          "args": "past",
+          "function": "event",
+          "result": "1 80 89 1",
+          "section": "past"
+        },
+        {
+          "args": "type ab after 300",
+          "function": "key",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "keys",
+          "function": "SysTaskDelay",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "keys",
+          "function": "ticks passed",
+          "result": "100",
+          "section": "keys"
+        },
+        {
+          "args": "keys",
+          "function": "EvtGetPen",
+          "result": "80 89 0",
+          "section": "keys"
+        },
+        {
+          "args": "keys",
+          "function": "EvtSysEventAvail",
+          "result": "0",
+          "section": "keys"
+        },
+        {
+          "args": "keys",
+          "function": "event",
+          "result": "4 80 89 0 97",
+          "section": "keys"
+        },
+        {
+          "args": "keys",
+          "function": "event",
+          "result": "4 80 89 0 98",
+          "section": "keys"
+        },
+        {
+          "args": "keys",
+          "function": "event",
+          "result": "2 80 89 0",
+          "section": "keys"
+        },
+        {
+          "args": "press down after 300",
+          "function": "button",
+          "result": "200",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "SysTaskDelay",
+          "result": "0",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "ticks passed",
+          "result": "100",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "EvtGetPen",
+          "result": "80 89 0",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "EvtSysEventAvail",
+          "result": "1",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "4 80 89 0 12",
+          "section": "button"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "4 80 89 0 12",
+          "section": "button"
+        },
+        {
+          "args": "none",
+          "function": "SysTaskDelay",
+          "result": "0",
+          "section": "none"
+        },
+        {
+          "args": "none",
+          "function": "ticks passed",
+          "result": "50",
+          "section": "none"
+        },
+        {
+          "args": "none",
+          "function": "EvtGetPen",
+          "result": "80 89 0",
+          "section": "none"
+        },
+        {
+          "args": "none",
+          "function": "EvtSysEventAvail",
+          "result": "0",
+          "section": "none"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

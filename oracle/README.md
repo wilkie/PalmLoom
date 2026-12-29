@@ -1103,6 +1103,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `lstselect` | `LstSetSelection` of lists shown: in view, out of it, past the last, none, one the program draws, one erased |
 | `tblhandle` | `TblHandleEvent` and `FldHandleEvent` called by a program that never calls its form; items selected in rows not shown |
 | `confirmkey` | The confirming key given a form: nothing focused, a field, a table's text edited, a default button |
+| `smalledges` | Dates out of range, `StrPrintF`'s odd forms, negative rectangles clipped, a feature the ROM has set, lists of no databases |
+| `delaytap` | `SysTaskDelay` with a tap, keys or a button meanwhile, and what comes after |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

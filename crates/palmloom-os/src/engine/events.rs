@@ -1089,6 +1089,16 @@ impl Engine {
         self.pictures_due()?;
         self.keys_due();
         self.pen_dragged();
+        // The keys queued before anything of the pen's [read out: Palm III
+        // ROM 3.0 +$16906; measured: case:delaytap#keys].
+        if let Some(key) = self.events.keys.pop_front() {
+            let point = self.pen_here()?;
+            self.write_pen_event(at, KEY_DOWN, point)?;
+            for (index, word) in key.into_iter().enumerate() {
+                self.write16(at + 8 + index as u32 * 2, word)?;
+            }
+            return Ok(());
+        }
         let down = self.pen_down_now();
         if down && !self.events.said_down && !self.events.entered_for_pen {
             let (x, y) = self.pen_put_down();
@@ -1123,14 +1133,6 @@ impl Engine {
         }
         if !down && self.events.said_down {
             return self.give_pen_up(at, (left, top));
-        }
-        if let Some(key) = self.events.keys.pop_front() {
-            let point = self.pen_here()?;
-            self.write_pen_event(at, KEY_DOWN, point)?;
-            for (index, word) in key.into_iter().enumerate() {
-                self.write16(at + 8 + index as u32 * 2, word)?;
-            }
-            return Ok(());
         }
         let asked = timeout;
         let Some(timeout) = self.blink_wait(timeout)? else {
@@ -1511,7 +1513,8 @@ impl Engine {
     }
 
     /// `Err SysTaskDelay(Int32 delay)`: the ticks passed, answered nought
-    /// [measured: case:batteryagain]. An alarm due or a tap asked for
+    /// [measured: case:batteryagain]; the pen and keys that come meanwhile
+    /// wait for whoever asks after [measured: case:delaytap]. An alarm due
     /// meanwhile, not measured.
     pub(super) fn sys_task_delay(&mut self) -> Answer {
         let delay = self.arg32(0)? as i32;
@@ -1519,10 +1522,8 @@ impl Engine {
             return fault("SysTaskDelay of fewer than no ticks: not measured");
         };
         let until = self.events.ticks.wrapping_add(delay);
-        if self.next_alarm_tick().is_some_and(|alarm| alarm <= until)
-            || self.next_coming().is_some_and(|(_, at)| at <= until)
-        {
-            return fault("SysTaskDelay with an alarm or a tap meanwhile: not measured");
+        if self.next_alarm_tick().is_some_and(|alarm| alarm <= until) {
+            return fault("SysTaskDelay with an alarm meanwhile: not measured");
         }
         // The program going on 5,822 clocks past the tick's edge after a
         // tick's delay, and 4,600 after 2 to 12 [measured: case:waitwake,
@@ -1786,7 +1787,21 @@ impl Engine {
             if at > self.events.ticks || !on_display {
                 break;
             }
+            let ticks = match &self.events.later[index] {
+                Later::Tap { ticks, .. } => Some(*ticks),
+                _ => None,
+            };
             self.tap_now();
+            // A tap over before the program looked: up, though neither
+            // said yet; one that is not, till its own end [measured:
+            // case:delaytap#within, #past].
+            if let (Some(ticks), Some(touch)) = (ticks, self.events.touch.as_mut()) {
+                let lifted = at + ticks;
+                if lifted > self.events.ticks {
+                    touch.2 = lifted;
+                }
+                self.already_lifted(lifted);
+            }
         }
     }
 
@@ -2216,7 +2231,7 @@ impl Engine {
         self.taps_due();
         self.pen_dragged();
         let (x, y, _) = self.events.pen;
-        let down = self.pen_down_now();
+        let down = self.pen_down_now() && self.events.pen_left != PenLeft::Lifted;
         self.write16(self.arg32(0)?, x as u16)?;
         self.write16(self.arg32(4)?, y as u16)?;
         self.write(self.arg32(8)?, &[u8::from(down)])
@@ -2230,7 +2245,7 @@ impl Engine {
         self.read_pen_requests();
         self.taps_due();
         self.pen_dragged();
-        if !self.pen_down_now() {
+        if !self.pen_down_now() || self.events.pen_left == PenLeft::Lifted {
             return self.answer_number(0xFFF6);
         }
         let (x, y, _) = self.events.pen;

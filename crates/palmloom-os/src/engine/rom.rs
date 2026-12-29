@@ -153,7 +153,9 @@ impl Engine {
     /// Applications -- and in the order `StrCompare` gives the names, the
     /// probe running among them [measured: case:dblist#named]. Not looked
     /// up, of one, as HotSync's of 'htal' [measured: case:dblist#htal];
-    /// of more, their order is not measured; nor are none.
+    /// of more, their order is not measured. Of none, not so, the count
+    /// nought and the list a handle already freed [read out: Palm III ROM
+    /// 3.0 +$886A; measured: case:smalledges#none].
     pub(super) fn sys_create_data_base_list(&mut self) -> Answer {
         let (kind, creator) = (self.arg32(0)?.to_be_bytes(), self.arg32(4)?);
         let (count_at, handle_at) = (self.arg32(8)?, self.arg32(12)?);
@@ -178,7 +180,15 @@ impl Engine {
                 .unwrap_or(std::cmp::Ordering::Equal)
         });
         if found.is_empty() {
-            return fault("SysCreateDataBaseList finding none: not measured");
+            const ROOM: u32 = 16 * 52;
+            let Some(handle) = self.new_handle(super::memory::DYNAMIC, ROOM)? else {
+                return fault("no room for a list of databases");
+            };
+            self.write16(count_at, 0)?;
+            self.write32(handle_at, handle)?;
+            self.free_handle(handle)?;
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
         }
         if !lookup && found.len() > 1 {
             // Of 'panl', eight, not in the directory's order nor their
@@ -274,13 +284,12 @@ impl Engine {
 
     /// `LocalID DmGetDatabase(UInt16 cardNo, UInt16 index)`: the ROM's
     /// first, in its directory's order [measured: case:dbdirectory]; then
-    /// those in RAM, in an order not measured, the probe's last.
+    /// those in RAM, in an order not measured, the probe's last; past
+    /// them, none [measured: case:smalledges#past the last].
     pub(super) fn dm_get_database(&mut self) -> Answer {
         self.card_zero("DmGetDatabase")?;
         let index = usize::from(self.arg16(2)?);
-        let Some(&id) = self.directory().get(index) else {
-            return fault(format!("DmGetDatabase of {index}, past the last: not measured"));
-        };
+        let id = self.directory().get(index).copied().unwrap_or(0);
         self.cpu.registers.d[0] = id;
         Ok(())
     }

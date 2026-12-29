@@ -4,7 +4,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
-use super::{Answer, Engine, fault};
+use super::{Answer, Engine};
 
 /// `ftrErrNoSuchFeature` [measured: case:features#none].
 const ERR_NO_SUCH_FEATURE: u32 = 0x0C02;
@@ -49,9 +49,9 @@ impl Engine {
             .features
             .iter()
             .find(|(c, n, _)| (*c, *n) == (creator, number));
-        let Some(value) = fixed
+        let Some(value) = made
             .map(|(_, _, value)| *value)
-            .or(made.map(|(_, _, value)| *value))
+            .or(fixed.map(|(_, _, value)| *value))
         else {
             return self.answer_err(ERR_NO_SUCH_FEATURE);
         };
@@ -60,12 +60,11 @@ impl Engine {
     }
 
     /// `Err FtrSet(UInt32 creator, UInt16 featureNum, UInt32 newValue)`:
-    /// made, or changed where it is.
+    /// made, or changed where it is; one the ROM has, made too, and found
+    /// before the ROM's until it is unregistered [measured:
+    /// case:smalledges#FtrGet].
     pub(super) fn ftr_set(&mut self) -> Answer {
         let (creator, number, value) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
-        if ROM.iter().any(|(c, n, _)| (*c, *n) == (creator, number)) {
-            return fault("FtrSet of a feature the ROM has: not measured");
-        }
         match self
             .features
             .iter_mut()

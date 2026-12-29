@@ -145,19 +145,21 @@ impl Engine {
 
     /// `void TimAdjust(DateTimePtr dateTimeP, Int32 adjustment)`: below
     /// the first second it is the first second
-    /// [measured: case:time#adjust/1904-1-1 0:0:0, -1]. Past the last is
-    /// not measured.
+    /// [measured: case:time#adjust/1904-1-1 0:0:0, -1]. Past the
+    /// last, midnight as 31 December 2031 begins, that; past what 32 bits
+    /// hold, round again to the first [read out: Palm III ROM 3.0 +$43D3C;
+    /// measured: case:smalledges#the last day, #round again].
     pub(super) fn tim_adjust(&mut self) -> Answer {
         self.adjust_date_time(self.arg32(0)?, i64::from(self.arg32(4)? as i32))
     }
 
     /// A `DateTimeType` so many seconds later.
     pub(super) fn adjust_date_time(&mut self, at: u32, by: i64) -> Answer {
+        // The last it goes on to, midnight as the last day begins.
+        const LAST: u32 = 4_039_286_400;
         let to = self.date_time(at)? + by;
-        match u32::try_from(to.max(0)) {
-            Ok(seconds) => self.set_date_time(at, seconds),
-            Err(_) => fault("TimAdjust past the last second: not measured"),
-        }
+        let seconds = if by < 0 { to.max(0) as u32 } else { (to as u32).min(LAST) };
+        self.set_date_time(at, seconds)
     }
 
     /// `Int16 DaysInMonth(Int16 month, Int16 year)`. Of a month there is
@@ -197,15 +199,16 @@ impl Engine {
     /// month's start read from beyond the table of them: the thirteenth's
     /// a year, the fifteenth's 426 days, month nought's 1,998,816, a day
     /// more of each in a leap year [measured: case:datetodays, To Do PLUS's
-    /// 0xFFFF of a to-do with no date]. The fourteenth's, not measured.
+    /// 0xFFFF of a to-do with no date]; the fourteenth's 395 [measured:
+    /// case:smalledges#94 14].
     pub(super) fn date_to_days(&mut self) -> Answer {
         let word = self.arg16(0)?;
         let (year, month, day) = (1904 + i64::from(word >> 9), word >> 5 & 15, i64::from(word & 31));
         let start = match month {
             1..=13 => None,
+            14 => Some(395),
             15 => Some(426),
-            0 => Some(1_998_816),
-            _ => return fault(format!("DateToDays of month {month}: not measured")),
+            _ => Some(1_998_816),
         };
         let days = match start {
             None => Self::date(word),
@@ -519,9 +522,18 @@ pub(super) fn time_text(hours: u8, minutes: u8, format: u8) -> Option<String> {
 /// short formats' year two digits, the long ones' four; the months' names
 /// English, of three letters but in format 10.
 pub(super) fn date_text(month: u8, day: u8, year: u16, format: u8) -> Option<String> {
-    let name = MONTHS.get(usize::from(month).checked_sub(1)?)?;
-    let short = &name[..3];
     let yy = year % 100;
+    // Of a month there is none of, only the formats of numbers alone.
+    let name = usize::from(month).checked_sub(1).and_then(|month| MONTHS.get(month));
+    if name.is_none() && !matches!(format, 0..=6 | 12) {
+        return None;
+    }
+    let name = name.copied().unwrap_or_default();
+    let short = name.get(..3).unwrap_or_default();
+    // A number of three digits cut to its first two, but a day last of all
+    // [measured: case:smalledges#255/123/1998 12].
+    let cut = |number: u8| if number > 99 { number / 10 } else { number };
+    let (whole, month, day) = (day, cut(month), cut(day));
     Some(match format {
         0 => format!("{month}/{day}/{yy:02}"),
         1 => format!("{day}/{month}/{yy:02}"),
@@ -535,7 +547,7 @@ pub(super) fn date_text(month: u8, day: u8, year: u16, format: u8) -> Option<Str
         9 => format!("{day}. {short} {year}"),
         10 => format!("{name} {year}"),
         11 => format!("{day} {short}, {year}"),
-        12 => format!("{year}.{month}.{day}"),
+        12 => format!("{year}.{month}.{whole}"),
         13 => format!("{year} {short} {day}"),
         14 => format!("{short} '{yy:02}"),
         _ => return None,

@@ -1,0 +1,3 @@
+about = "Small calls at their edges: dates out of range, StrPrintF's odd forms, rectangles of negative size clipped, a ROM's feature set, lists of no databases"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

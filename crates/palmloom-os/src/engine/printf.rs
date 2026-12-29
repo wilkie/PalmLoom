@@ -124,12 +124,10 @@ impl Engine {
             at += 1;
         }
         if format.get(at) == Some(&b'*') {
+            // Below nought, no width [measured: case:smalledges#%*d, -6].
             let width = self.read16(*args)? as i16;
             *args += 2;
-            if width < 0 {
-                return fault("StrPrintF's width below nought: not measured");
-            }
-            spec.width = width as usize;
+            spec.width = usize::try_from(width).unwrap_or(0);
             at += 1;
         }
         while let Some(&digit) = format.get(at).filter(|byte| byte.is_ascii_digit()) {
@@ -181,7 +179,7 @@ impl Engine {
                 *args += 2;
                 vec![word as u8]
             }
-            b's' if spec.long => return fault("StrPrintF's %ls: not measured"),
+            // `%ls` the same [measured: case:smalledges#%ls].
             b's' => {
                 let at = self.read32(*args)?;
                 *args += 4;

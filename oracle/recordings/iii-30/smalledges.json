@@ -1,0 +1,669 @@
+{
+  "case": "smalledges",
+  "caseHash": "sha256:20b6a28279fd6232aeed79bb0f4e6d179cbedc5fe3f091f9113daa54138e4c7a",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0/5/1998 0",
+          "function": "DateToAscii",
+          "result": "0/5/98"
+        },
+        {
+          "args": "0/5/1998 1",
+          "function": "DateToAscii",
+          "result": "5/0/98"
+        },
+        {
+          "args": "0/5/1998 2",
+          "function": "DateToAscii",
+          "result": "5.0.98"
+        },
+        {
+          "args": "0/5/1998 3",
+          "function": "DateToAscii",
+          "result": "5-0-98"
+        },
+        {
+          "args": "0/5/1998 4",
+          "function": "DateToAscii",
+          "result": "98/0/5"
+        },
+        {
+          "args": "0/5/1998 5",
+          "function": "DateToAscii",
+          "result": "98.0.5"
+        },
+        {
+          "args": "0/5/1998 6",
+          "function": "DateToAscii",
+          "result": "98-0-5"
+        },
+        {
+          "args": "0/5/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.0.5"
+        },
+        {
+          "args": "13/5/1998 0",
+          "function": "DateToAscii",
+          "result": "13/5/98"
+        },
+        {
+          "args": "13/5/1998 1",
+          "function": "DateToAscii",
+          "result": "5/13/98"
+        },
+        {
+          "args": "13/5/1998 2",
+          "function": "DateToAscii",
+          "result": "5.13.98"
+        },
+        {
+          "args": "13/5/1998 3",
+          "function": "DateToAscii",
+          "result": "5-13-98"
+        },
+        {
+          "args": "13/5/1998 4",
+          "function": "DateToAscii",
+          "result": "98/13/5"
+        },
+        {
+          "args": "13/5/1998 5",
+          "function": "DateToAscii",
+          "result": "98.13.5"
+        },
+        {
+          "args": "13/5/1998 6",
+          "function": "DateToAscii",
+          "result": "98-13-5"
+        },
+        {
+          "args": "13/5/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.13.5"
+        },
+        {
+          "args": "5/0/1998 0",
+          "function": "DateToAscii",
+          "result": "5/0/98"
+        },
+        {
+          "args": "5/0/1998 1",
+          "function": "DateToAscii",
+          "result": "0/5/98"
+        },
+        {
+          "args": "5/0/1998 2",
+          "function": "DateToAscii",
+          "result": "0.5.98"
+        },
+        {
+          "args": "5/0/1998 3",
+          "function": "DateToAscii",
+          "result": "0-5-98"
+        },
+        {
+          "args": "5/0/1998 4",
+          "function": "DateToAscii",
+          "result": "98/5/0"
+        },
+        {
+          "args": "5/0/1998 5",
+          "function": "DateToAscii",
+          "result": "98.5.0"
+        },
+        {
+          "args": "5/0/1998 6",
+          "function": "DateToAscii",
+          "result": "98-5-0"
+        },
+        {
+          "args": "5/0/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.5.0"
+        },
+        {
+          "args": "5/45/1998 0",
+          "function": "DateToAscii",
+          "result": "5/45/98"
+        },
+        {
+          "args": "5/45/1998 1",
+          "function": "DateToAscii",
+          "result": "45/5/98"
+        },
+        {
+          "args": "5/45/1998 2",
+          "function": "DateToAscii",
+          "result": "45.5.98"
+        },
+        {
+          "args": "5/45/1998 3",
+          "function": "DateToAscii",
+          "result": "45-5-98"
+        },
+        {
+          "args": "5/45/1998 4",
+          "function": "DateToAscii",
+          "result": "98/5/45"
+        },
+        {
+          "args": "5/45/1998 5",
+          "function": "DateToAscii",
+          "result": "98.5.45"
+        },
+        {
+          "args": "5/45/1998 6",
+          "function": "DateToAscii",
+          "result": "98-5-45"
+        },
+        {
+          "args": "5/45/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.5.45"
+        },
+        {
+          "args": "255/123/1998 0",
+          "function": "DateToAscii",
+          "result": "25/12/98"
+        },
+        {
+          "args": "255/123/1998 1",
+          "function": "DateToAscii",
+          "result": "12/25/98"
+        },
+        {
+          "args": "255/123/1998 2",
+          "function": "DateToAscii",
+          "result": "12.25.98"
+        },
+        {
+          "args": "255/123/1998 3",
+          "function": "DateToAscii",
+          "result": "12-25-98"
+        },
+        {
+          "args": "255/123/1998 4",
+          "function": "DateToAscii",
+          "result": "98/25/12"
+        },
+        {
+          "args": "255/123/1998 5",
+          "function": "DateToAscii",
+          "result": "98.25.12"
+        },
+        {
+          "args": "255/123/1998 6",
+          "function": "DateToAscii",
+          "result": "98-25-12"
+        },
+        {
+          "args": "255/123/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.25.123"
+        },
+        {
+          "args": "94 0",
+          "function": "DateToDays",
+          "result": "2033152"
+        },
+        {
+          "args": "95 0",
+          "function": "DateToDays",
+          "result": "2033517"
+        },
+        {
+          "args": "96 0",
+          "function": "DateToDays",
+          "result": "2033883"
+        },
+        {
+          "args": "97 0",
+          "function": "DateToDays",
+          "result": "2034248"
+        },
+        {
+          "args": "94 12",
+          "function": "DateToDays",
+          "result": "34670"
+        },
+        {
+          "args": "95 12",
+          "function": "DateToDays",
+          "result": "35035"
+        },
+        {
+          "args": "96 12",
+          "function": "DateToDays",
+          "result": "35401"
+        },
+        {
+          "args": "97 12",
+          "function": "DateToDays",
+          "result": "35766"
+        },
+        {
+          "args": "94 13",
+          "function": "DateToDays",
+          "result": "34701"
+        },
+        {
+          "args": "95 13",
+          "function": "DateToDays",
+          "result": "35066"
+        },
+        {
+          "args": "96 13",
+          "function": "DateToDays",
+          "result": "35432"
+        },
+        {
+          "args": "97 13",
+          "function": "DateToDays",
+          "result": "35797"
+        },
+        {
+          "args": "94 14",
+          "function": "DateToDays",
+          "result": "34731"
+        },
+        {
+          "args": "95 14",
+          "function": "DateToDays",
+          "result": "35096"
+        },
+        {
+          "args": "96 14",
+          "function": "DateToDays",
+          "result": "35462"
+        },
+        {
+          "args": "97 14",
+          "function": "DateToDays",
+          "result": "35827"
+        },
+        {
+          "args": "94 15",
+          "function": "DateToDays",
+          "result": "34762"
+        },
+        {
+          "args": "95 15",
+          "function": "DateToDays",
+          "result": "35127"
+        },
+        {
+          "args": "96 15",
+          "function": "DateToDays",
+          "result": "35493"
+        },
+        {
+          "args": "97 15",
+          "function": "DateToDays",
+          "result": "35858"
+        },
+        {
+          "args": "the last day",
+          "function": "TimAdjust",
+          "result": "2031 12 31 0 0 0 3"
+        },
+        {
+          "args": "the last day, ten",
+          "function": "TimAdjust",
+          "result": "2031 12 31 0 0 0 3"
+        },
+        {
+          "args": "the last day, eleven",
+          "function": "TimAdjust",
+          "result": "2031 12 31 0 0 0 3"
+        },
+        {
+          "args": "past the last",
+          "function": "TimAdjust",
+          "result": "2031 12 31 0 0 0 3"
+        },
+        {
+          "args": "round again",
+          "function": "TimAdjust",
+          "result": "1905 5 28 22 51 34 0"
+        },
+        {
+          "args": "back past the first",
+          "function": "TimAdjust",
+          "result": "1904 1 1 0 0 0 5"
+        },
+        {
+          "args": "%*d, -6",
+          "function": "StrPrintF",
+          "result": "[42]"
+        },
+        {
+          "args": "%*d, 6",
+          "function": "StrPrintF",
+          "result": "[    42]"
+        },
+        {
+          "args": "%-*d, -6",
+          "function": "StrPrintF",
+          "result": "[42]"
+        },
+        {
+          "args": "%ls",
+          "function": "StrPrintF",
+          "result": "[long]"
+        },
+        {
+          "args": "%6ls",
+          "function": "StrPrintF",
+          "result": "[  long]"
+        },
+        {
+          "args": "-5 50 -50 10",
+          "function": "WinClipRectangle",
+          "result": "20 50 0 10"
+        },
+        {
+          "args": "50 -5 10 -50",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 0"
+        },
+        {
+          "args": "-5 50 -8 10",
+          "function": "WinClipRectangle",
+          "result": "20 50 0 10"
+        },
+        {
+          "args": "50 -5 10 -8",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 0"
+        },
+        {
+          "args": "-5 50 0 10",
+          "function": "WinClipRectangle",
+          "result": "20 50 0 10"
+        },
+        {
+          "args": "50 -5 10 0",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 0"
+        },
+        {
+          "args": "-5 50 12 10",
+          "function": "WinClipRectangle",
+          "result": "20 50 0 10"
+        },
+        {
+          "args": "50 -5 10 12",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 0"
+        },
+        {
+          "args": "25 50 -50 10",
+          "function": "WinClipRectangle",
+          "result": "25 50 -50 10"
+        },
+        {
+          "args": "50 25 10 -50",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 0"
+        },
+        {
+          "args": "25 50 -8 10",
+          "function": "WinClipRectangle",
+          "result": "25 50 -8 10"
+        },
+        {
+          "args": "50 25 10 -8",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 0"
+        },
+        {
+          "args": "25 50 0 10",
+          "function": "WinClipRectangle",
+          "result": "25 50 0 10"
+        },
+        {
+          "args": "50 25 10 0",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 0"
+        },
+        {
+          "args": "25 50 12 10",
+          "function": "WinClipRectangle",
+          "result": "25 50 12 10"
+        },
+        {
+          "args": "50 25 10 12",
+          "function": "WinClipRectangle",
+          "result": "50 30 10 7"
+        },
+        {
+          "args": "60 50 -50 10",
+          "function": "WinClipRectangle",
+          "result": "60 50 -50 10"
+        },
+        {
+          "args": "50 60 10 -50",
+          "function": "WinClipRectangle",
+          "result": "50 60 10 -50"
+        },
+        {
+          "args": "60 50 -8 10",
+          "function": "WinClipRectangle",
+          "result": "60 50 -8 10"
+        },
+        {
+          "args": "50 60 10 -8",
+          "function": "WinClipRectangle",
+          "result": "50 60 10 -8"
+        },
+        {
+          "args": "60 50 0 10",
+          "function": "WinClipRectangle",
+          "result": "60 50 0 10"
+        },
+        {
+          "args": "50 60 10 0",
+          "function": "WinClipRectangle",
+          "result": "50 60 10 0"
+        },
+        {
+          "args": "60 50 12 10",
+          "function": "WinClipRectangle",
+          "result": "60 50 12 10"
+        },
+        {
+          "args": "50 60 10 12",
+          "function": "WinClipRectangle",
+          "result": "50 60 10 12"
+        },
+        {
+          "args": "95 50 -50 10",
+          "function": "WinClipRectangle",
+          "result": "95 50 -50 10"
+        },
+        {
+          "args": "50 95 10 -50",
+          "function": "WinClipRectangle",
+          "result": "50 95 10 -50"
+        },
+        {
+          "args": "95 50 -8 10",
+          "function": "WinClipRectangle",
+          "result": "95 50 -8 10"
+        },
+        {
+          "args": "50 95 10 -8",
+          "function": "WinClipRectangle",
+          "result": "50 95 10 -8"
+        },
+        {
+          "args": "95 50 0 10",
+          "function": "WinClipRectangle",
+          "result": "95 50 0 10"
+        },
+        {
+          "args": "50 95 10 0",
+          "function": "WinClipRectangle",
+          "result": "50 95 10 0"
+        },
+        {
+          "args": "95 50 12 10",
+          "function": "WinClipRectangle",
+          "result": "95 50 5 10"
+        },
+        {
+          "args": "50 95 10 12",
+          "function": "WinClipRectangle",
+          "result": "50 95 10 5"
+        },
+        {
+          "args": "105 50 -50 10",
+          "function": "WinClipRectangle",
+          "result": "99 50 0 10"
+        },
+        {
+          "args": "50 105 10 -50",
+          "function": "WinClipRectangle",
+          "result": "50 99 0 -50"
+        },
+        {
+          "args": "105 50 -8 10",
+          "function": "WinClipRectangle",
+          "result": "99 50 0 10"
+        },
+        {
+          "args": "50 105 10 -8",
+          "function": "WinClipRectangle",
+          "result": "50 99 0 -8"
+        },
+        {
+          "args": "105 50 0 10",
+          "function": "WinClipRectangle",
+          "result": "99 50 0 10"
+        },
+        {
+          "args": "50 105 10 0",
+          "function": "WinClipRectangle",
+          "result": "50 99 0 0"
+        },
+        {
+          "args": "105 50 12 10",
+          "function": "WinClipRectangle",
+          "result": "99 50 0 10"
+        },
+        {
+          "args": "50 105 10 12",
+          "function": "WinClipRectangle",
+          "result": "50 99 0 1"
+        },
+        {
+          "args": "-5 -5 -8 -8",
+          "function": "WinClipRectangle",
+          "result": "20 30 0 0"
+        },
+        {
+          "args": "120 120 -50 -50",
+          "function": "WinClipRectangle",
+          "result": "99 99 0 -50"
+        },
+        {
+          "args": "the ROM's version",
+          "function": "FtrGet",
+          "result": "50343936"
+        },
+        {
+          "args": "the ROM's version",
+          "function": "FtrSet",
+          "result": "0"
+        },
+        {
+          "args": "the ROM's version, set",
+          "function": "FtrGet",
+          "result": "4660"
+        },
+        {
+          "args": "the ROM's version, set",
+          "function": "FtrUnregister",
+          "result": "0"
+        },
+        {
+          "args": "unregistered",
+          "function": "FtrGet",
+          "result": "0"
+        },
+        {
+          "args": "unregistered",
+          "function": "the ROM's version",
+          "result": "50343936"
+        },
+        {
+          "args": "past the last",
+          "function": "DmGetDatabase",
+          "result": "0"
+        },
+        {
+          "args": "far past",
+          "function": "DmGetDatabase",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "SysCreateDataBaseList",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "count",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "the list",
+          "result": "2"
+        },
+        {
+          "args": "none, looked up",
+          "function": "SysCreateDataBaseList",
+          "result": "0"
+        },
+        {
+          "args": "none, looked up",
+          "function": "count",
+          "result": "0"
+        },
+        {
+          "args": "none, looked up",
+          "function": "the list",
+          "result": "2"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

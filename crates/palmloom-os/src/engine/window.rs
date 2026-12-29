@@ -988,35 +988,31 @@ impl Engine {
     /// width [measured:
     /// case:clipoutside, each side, the corners and the edges]. A size of
     /// nothing kept, and a negative one where nothing is cut [measured:
-    /// case:clipoutside, a width of -5]; a negative one cut, not measured.
+    /// case:clipoutside, a width of -5]; a negative one cut at the left or
+    /// the top, none [read out: Palm III ROM 3.0 +$4AEA0; measured:
+    /// case:smalledges#-5 50 -50 10].
     pub(super) fn win_clip_rectangle(&mut self) -> Answer {
         let clip = self.drawn_in()?.clip;
         let at = self.arg32(0)?;
         let [mut x, mut y, mut width, mut height] = self.rect_at(at)?;
-        let cut = x < clip.left || x + width > clip.right || y < clip.top || y + height > clip.bottom;
-        if cut && (width < 0 || height < 0) {
-            return fault("WinClipRectangle of a negative size, cut: not measured");
-        }
+        // As the device cuts it, the clip's right and bottom its last
+        // column and row.
+        let (right, bottom) = (clip.right - 1, clip.bottom - 1);
         if x < clip.left {
             width = (width - (clip.left - x)).max(0);
             x = clip.left;
+        } else if x > right {
+            (x, width) = (right, 0);
         }
-        if x + width > clip.right {
-            width = (clip.right - x).max(0);
-        }
-        x = x.min(clip.right - 1);
         if y < clip.top {
             height = (height - (clip.top - y)).max(0);
             y = clip.top;
+        } else if y > bottom {
+            // Its width none, and not its height.
+            (y, width) = (bottom, 0);
         }
-        // Below the clip, its width none as well, as the device has it.
-        if y >= clip.bottom {
-            width = 0;
-        }
-        y = y.min(clip.bottom - 1);
-        if y + height > clip.bottom {
-            height = (clip.bottom - y).max(0);
-        }
+        width = width.min(right + 1 - x);
+        height = height.min(bottom + 1 - y);
         self.write_rectangle(at, [x, y, width, height])
     }
 
