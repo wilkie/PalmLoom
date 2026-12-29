@@ -298,6 +298,19 @@ impl Engine {
         Ok(f64::from(TRAP - INSTRUCTION + WRAP + self.looked_at_clocks(&text[..seen])?))
     }
 
+    /// The clocks of `FntWordWrap` called for each line of a text, in the
+    /// font that is set.
+    pub(super) fn lines_clocks(&self, text: &[u8], starts: &[usize], width: i32) -> Result<u32, Stop> {
+        let font = self.font()?;
+        let mut clocks = 0;
+        for &start in starts {
+            let line = text.get(start..).unwrap_or_default();
+            let (_, seen) = super::font::wrapped(font, line, width);
+            clocks += TRAP + WRAP + self.looked_at_clocks(&line[..seen])?;
+        }
+        Ok(clocks)
+    }
+
     /// `FntWordWrapReverseNLines`' clocks: back to the newline before the
     /// position, 44 a character, the lines from there to it wrapped, and,
     /// where they are not enough, the same from there; then those too many

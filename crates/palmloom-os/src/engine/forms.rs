@@ -1444,6 +1444,7 @@ impl Engine {
             super::scroll::SCL_REPEAT => self.scroll_bar_repeated(event),
             TBL_ENTER => self.table_entered(form, event),
             super::fields::FLD_ENTER => {
+                self.spend_entered();
                 let field = self.read32(event + 10)?;
                 let point = (
                     i32::from(self.read16(event + 4)? as i16),
@@ -4644,12 +4645,23 @@ impl Engine {
     /// dragged over selected.
     fn field_entered(&mut self, form: u32, field: u32, point: (i32, i32)) -> Answer {
         self.pen_in_focused(field)?;
+        // One without the focus has its insertion point put there first,
+        // turned on once, there, its blink counted from then [measured:
+        // case:corpus/fiveohontaps, its trace].
+        let given = !self.has_focus(field)?;
+        if given {
+            self.insertion_put(field, point)?;
+        }
         for index in 0..self.object_count(form)? {
             if self.object(form, index)? == (FIELD, field) {
                 self.set_focus(form, index)?;
             }
         }
+        let since = self.insertion_since();
         self.field_pressed(field, point)?;
+        if given {
+            self.insertion_counted(since);
+        }
         if self.made_fully_visible(field)? {
             return Ok(());
         }

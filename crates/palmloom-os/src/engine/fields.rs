@@ -54,6 +54,11 @@ const AUTO_SHIFT: u16 = 0x0008;
 const HAS_SCROLL_BAR: u16 = 0x0004;
 
 pub(super) const FLD_ENTER: u16 = 15;
+
+/// `GrfFieldChange`'s clocks, 0.24 of a tick: called as a field is tapped,
+/// and as one loses the focus [read out: +$36856, +$38006]
+/// (case:corpus/fiveohontaps, traced).
+const CHANGED_CLOCKS: f64 = 40_000.0;
 const KEY_DOWN_EVENT: u16 = 4;
 pub(super) const FLD_HEIGHT_CHANGED: u16 = 16;
 const FLD_CHANGED: u16 = 17;
@@ -362,6 +367,11 @@ impl Engine {
             self.resize_handle(handle, size)?;
             if locked {
                 self.lock_handle(handle)?;
+            }
+            // Its block grown for a character typed, 26,000 clocks (sixteen
+            // in case:todonotekey, traced).
+            if typed {
+                self.cpu.cycles += 26_000;
             }
             self.write16(field + BLOCK, size as u16)?;
         }
@@ -1154,10 +1164,10 @@ impl Engine {
     }
 
     /// What a character typed costs beyond its drawing and the insertion
-    /// point's: 39,000 clocks and 550 a character before it on its line;
-    /// gone on to another line, its word with it, 230,000 more and 10,000
+    /// point's: 61,000 clocks and 620 a character before it on its line;
+    /// gone on to another line, its word with it, 241,000 more and 10,000
     /// a line above, and each line scrolled as `scroll_cost` has it (traced,
-    /// case:todonotekey's twelve lines of To Do's note: 7.3 to 8.3 ms a
+    /// case:todonotekey's twelve lines of To Do's note: 7.7 to 8.9 ms a
     /// key along a line, 22 to 28 ms the one that wraps, and 33 to 35 past
     /// the note's last line shown; case:extendedhalves's first period, the
     /// memo scrolled seven lines to it, 108 ms).
@@ -1166,9 +1176,9 @@ impl Engine {
         let at = usize::from(self.insertion(field));
         let line = self.insertion_line(field, &shape);
         let before = at - shape.starts.get(line).copied().unwrap_or(0).min(at);
-        let mut clocks = 39_000.0 + 550.0 * count(before);
+        let mut clocks = 61_000.0 + 620.0 * count(before);
         if line > was_line {
-            clocks += 230_000.0 + 10_000.0 * count(line);
+            clocks += 241_000.0 + 10_000.0 * count(line);
         }
         if self.top_line(field) != was_top {
             clocks += self.scroll_cost(field, was_top)?;
@@ -1222,6 +1232,13 @@ impl Engine {
     /// Whether a field is drawn again as it changes.
     fn shown(&self, field: u32) -> Result<bool, Stop> {
         Ok(self.field_attr(field)? & VISIBLE != 0 && self.forms.active != 0)
+    }
+
+    /// A field tapped: the system's sound asked for, `GrfFieldChange` and
+    /// where in its text the pen is, before it takes the focus: 0.47 of a
+    /// tick in all from the pen's event.
+    pub(super) fn spend_entered(&mut self) {
+        self.spend(CHANGED_CLOCKS + 37_000.0);
     }
 
     /// Clocks passed in the system's own work.
@@ -2114,7 +2131,15 @@ impl Engine {
         let after_linefeed = start > 0 && shape.text.get(start - 1) == Some(&b'\n');
         self.write16(self.arg32(4)?, (top + usize::from(after_linefeed)) as u16)?;
         self.write16(self.arg32(8)?, shape.starts.len() as u16)?;
-        self.write16(self.arg32(12)?, shape.visible() as u16)
+        self.write16(self.arg32(12)?, shape.visible() as u16)?;
+        // Every line of its text wrapped to count them, in its own font
+        // [read out: +$38A1A; case:todonotekey, traced: 0.053 of a tick a
+        // line].
+        let font = std::mem::replace(&mut self.font, shape.font);
+        let clocks = self.lines_clocks(&shape.text, &shape.starts, shape.bounds[2]);
+        self.font = font;
+        self.spend(4_000.0 + f64::from(clocks?));
+        Ok(())
     }
 
     /// `void FldScrollField(FieldType *fldP, UInt16 linesToScroll,
@@ -2241,11 +2266,15 @@ impl Engine {
             self.fields.undo = None;
             let shown = self.insertion_shown(before)?;
             self.set_field_attr(before, INS_PT_VISIBLE, shown)?;
+            let had = self.has_focus(before)?;
             self.set_field_attr(before, HAS_FOCUS, false)?;
             self.insertion_enable(false)?;
             // A shortcut begun ended, its stroke's character left [read
             // out: +$368B6, `GrfFieldChange`; measured: case:shortcutends].
             self.events.graffiti.field_changed();
+            if had {
+                self.spend(CHANGED_CLOCKS);
+            }
             // Graffiti's shift goes with the focus where a field set it,
             // caps lock with it [measured: case:addrdelete#listed,
             // case:expensewho#back]; one written stays, and the extended
@@ -2697,6 +2726,16 @@ impl Engine {
             self.graffiti_state_set([false; 3])?;
         }
         Ok(())
+    }
+
+    /// A field's insertion point put at a point of its text, nothing
+    /// drawn, where nothing in it is selected.
+    pub(super) fn insertion_put(&mut self, field: u32, point: (i32, i32)) -> Answer {
+        if self.has_selection(field)? {
+            return Ok(());
+        }
+        let at = self.offset_at(field, point)?;
+        self.set_insertion(field, at as u16)
     }
 
     /// The pen going down in a field, before it is followed: a selection
@@ -3231,6 +3270,7 @@ impl Engine {
         // case:expenseamount, Expense's amount, a table's field Expense
         // edits itself, given the event by it].
         if kind == FLD_ENTER {
+            self.spend_entered();
             if self.field_attr(field)? & HAS_FOCUS == 0 {
                 self.focus_field(Some(field), None)?;
                 self.shift_if_empty(field)?;

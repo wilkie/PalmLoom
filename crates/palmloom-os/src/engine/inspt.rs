@@ -91,6 +91,18 @@ impl Engine {
         self.insertion_enable(enabled)
     }
 
+    /// Where it is and the tick its blink is counted from.
+    pub(super) fn insertion_since(&self) -> ((i16, i16), u32) {
+        (self.inspt.at, self.inspt.last)
+    }
+
+    /// Its blink counted from a tick again, where it is still where it was.
+    pub(super) fn insertion_counted(&mut self, (at, last): ((i16, i16), u32)) {
+        if self.inspt.at == at {
+            self.inspt.last = last;
+        }
+    }
+
     /// What `FrmActiveState` keeps of it as a dialog comes up: whether it
     /// was enabled, and where it was [read out: +$403B4].
     pub(super) fn insertion_kept(&self) -> (bool, (i16, i16)) {

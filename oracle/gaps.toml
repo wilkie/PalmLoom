@@ -249,9 +249,3 @@ case = "hotsyncmodem"
 where = { function = "drawn", args = "modem" }
 kind = "gap"
 reason = "The picture asked for 3.6 seconds on falls due as the probe ends, 53 ticks after HotSync does on both: a tick or so before the end in PalmLoom, which takes it, and after it on the reference, whose host has gone (traced)."
-
-[[gap]]
-case = "todonotekey"
-where = { function = "drawn", args = "written" }
-kind = "gap"
-reason = "The insertion point is shown where the reference has it hidden: each character typed takes the reference some 0.13 of a tick more than PalmLoom charges, so that the last of a burst, and the blinks counted from it, come some ticks sooner here (traced)."

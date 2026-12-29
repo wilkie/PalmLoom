@@ -1929,9 +1929,14 @@ battery's check, some 0.36 of a tick, is charged where the system makes
 it, as the pen is lifted if it was down when the check was due. BM's
 animation, a frame a tick, keeps the device's time through fourteen taps,
 its trace's calls within a third of a tick. Not yet: a picture taken at a
-point within a tick; and what a character typed in a field costs, some
-0.13 of a tick short, so that a note's insertion point blinks out of step
-(`todonotekey`).
+point within a tick.
+
+A character typed in a field costs what the device's does, within 0.02 of
+a tick, over twelve bursts of 35 (`todonotekey`, traced), and
+`FldGetScrollValues` its wrapping of every line. A tap in a field costs
+`GrfFieldChange`, 0.24 of a tick, once more where another field had the
+focus, and the insertion point's blink is counted from when it is first
+shown there (`corpus/fiveohontaps`).
 
 ## Risks
 

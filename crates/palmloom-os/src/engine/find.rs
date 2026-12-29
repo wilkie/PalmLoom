@@ -90,8 +90,8 @@ const SEEK_CLOCKS: u64 = 291_000;
 const CLOSED_CLOCKS: u64 = 521_000;
 /// And where the program has a field with the focus, taken back and let go
 /// of, Graffiti's state set each time: 6.1 ticks (case:findsearching,
-/// traced).
-const FOCUSED_CLOCKS: u64 = 127_000;
+/// traced), `GrfFieldChange`'s 40,000 charged both times it is let go of.
+const FOCUSED_CLOCKS: u64 = 47_000;
 /// The results' form made and drawn, beyond what ours charges: 10.4 ticks
 /// from then until the first heading, 16.6 with another search first (the
 /// two).
