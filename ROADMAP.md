@@ -1968,6 +1968,11 @@ is over: BM's and Spirals' all agree for it (`corpus/bmtaps`,
 (`corpus/tjtaps`). Not yet: tj's loop of delays gains on the device's some
 0.05 of a tick in twenty.
 
+A form's handler is called with the registers as the device has them, A2
+the form and A3 the event (`handlerregs`): Form 1.2b never sets A2, and
+has its form from it (`corpus/form12btaps`, which stopped at the first
+button and now runs as the device's does).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

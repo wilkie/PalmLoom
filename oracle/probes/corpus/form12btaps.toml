@@ -1,0 +1,69 @@
+about = "The program Form 1.2b tapped: its handler has its form from a register it never sets"
+program = "game-form12b"
+with = []
+configurations = ["iii-30-install"]
+timeout = 300
+
+[[timeline]]
+at = 2.0
+tap = [74, 146]
+
+[[timeline]]
+at = 3.5
+tap = [136, 65]
+
+[[timeline]]
+at = 4.7
+picture = "p1"
+
+[[timeline]]
+at = 5.0
+tap = [106, 30]
+
+[[timeline]]
+at = 6.5
+tap = [56, 146]
+
+[[timeline]]
+at = 7.7
+picture = "p3"
+
+[[timeline]]
+at = 8.0
+tap = [85, 22]
+
+[[timeline]]
+at = 9.5
+tap = [99, 6]
+
+[[timeline]]
+at = 10.7
+picture = "p5"
+
+[[timeline]]
+at = 11.0
+tap = [56, 146]
+
+[[timeline]]
+at = 12.5
+tap = [124, 110]
+
+[[timeline]]
+at = 13.7
+picture = "p7"
+
+[[timeline]]
+at = 14.0
+tap = [31, 116]
+
+[[timeline]]
+at = 15.5
+tap = [3, 146]
+
+[[timeline]]
+at = 16.7
+picture = "p9"
+
+[[timeline]]
+at = 17.0
+tap = [139, 14]

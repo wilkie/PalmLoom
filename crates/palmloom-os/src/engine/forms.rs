@@ -169,15 +169,28 @@ const POP_SELECT: u16 = 14;
 /// What an id is where an object has none.
 pub(super) const NO_ID: u16 = 0xFFFF;
 
+/// The caller's own A2 and A3, put back as a form's handler returns.
+type Kept = [u32; 2];
+
 /// A trap waiting on a program's own code it called.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Waiting {
     /// `FrmDispatchEvent`, on the form's handler: where the program
     /// resumes, the form, the event.
-    Dispatched { resume: u32, form: u32, event: u32 },
+    Dispatched {
+        resume: u32,
+        form: u32,
+        event: u32,
+        kept: Kept,
+    },
     /// `FrmCloseAllForms`, on a form's handler: where the program resumes,
     /// its stack, the form.
-    Closing { resume: u32, sp: u32, form: u32 },
+    Closing {
+        resume: u32,
+        sp: u32,
+        form: u32,
+        kept: Kept,
+    },
     /// `FrmSaveAllForms`, on a form's handler: where the program resumes,
     /// its stack, the forms left, and the form that was active.
     Saving {
@@ -185,6 +198,7 @@ pub(super) enum Waiting {
         sp: u32,
         forms: Vec<u32>,
         was: u32,
+        kept: Kept,
     },
     /// Drawing, on a table column's routine: where the program resumes,
     /// its stack as it was, and the drawing left to do.
@@ -311,7 +325,7 @@ impl Engine {
     }
 
     pub(super) fn object_index(&self, form: u32, id: u16) -> Result<u16, Stop> {
-        // The device looks in low memory, and shows no error for it there.
+        // The device looks in low memory: no program is known to ask it.
         if form == 0 {
             return fault("FrmGetObjectIndex of no form: not measured");
         }
@@ -1239,10 +1253,9 @@ impl Engine {
         self.write(event, &bytes)?;
         self.cpu.registers.set_sp(event);
         self.set_active_form(form)?;
-        self.forms
-            .waiting
-            .push(Waiting::Closing { resume, sp, form });
-        self.call(handler, &[event])
+        let kept = self.caller_kept();
+        self.forms.waiting.push(Waiting::Closing { resume, sp, form, kept });
+        self.call_handler(handler, form, event)
     }
 
     /// A form's handler has had its `frmCloseEvent`.
@@ -1268,6 +1281,29 @@ impl Engine {
         }
         let form = self.form_arg()?;
         self.write32(form + HANDLER, self.arg32(4)?)
+    }
+
+    /// Calls a form's handler with an event, the registers as the device
+    /// has them there: A2 the form, A3 the event and A0 the handler [read
+    /// out: Palm III ROM 3.0 +$3F6F8 and +$3F914; measured:
+    /// case:handlerregs]. A handler that never sets A2 may have its form
+    /// from it, as Form 1.2b's does.
+    fn call_handler(&mut self, handler: u32, form: u32, event: u32) -> Answer {
+        let registers = &mut self.cpu.registers;
+        registers.a[0] = handler;
+        registers.a[2] = form;
+        registers.a[3] = event;
+        self.call(handler, &[event])
+    }
+
+    /// The registers `call_handler` changes that a call keeps.
+    fn caller_kept(&self) -> Kept {
+        [self.cpu.registers.a[2], self.cpu.registers.a[3]]
+    }
+
+    fn put_back(&mut self, [a2, a3]: Kept) {
+        self.cpu.registers.a[2] = a2;
+        self.cpu.registers.a[3] = a3;
     }
 
     /// `Boolean FrmDispatchEvent(EventType *eventP)`: to the form a form
@@ -1300,12 +1336,15 @@ impl Engine {
             return super::fatal("Form.c", 3772, "No event handler");
         }
         let resume = self.cpu.registers.pc;
+        let kept = self.caller_kept();
         self.forms.waiting.push(Waiting::Dispatched {
             resume,
             form,
             event,
+            kept,
         });
-        self.call(handler, &[event])
+        self.cpu.registers.d[0] = form;
+        self.call_handler(handler, form, event)
     }
 
     /// The program's own code it called has returned, its answer in D0.
@@ -1318,7 +1357,9 @@ impl Engine {
                 resume,
                 form,
                 event,
+                kept,
             } => {
+                self.put_back(kept);
                 self.cpu.registers.pc = resume;
                 let handled = self.cpu.registers.d[0] & 0xFF != 0;
                 if !handled && self.read16(event)? == 0 {
@@ -1329,13 +1370,20 @@ impl Engine {
                 Ok(())
             }
             Waiting::Drawing { resume, sp, steps } => self.drawing_called_back(resume, sp, steps),
-            Waiting::Closing { resume, sp, form } => self.closing_called_back(resume, sp, form),
+            Waiting::Closing { resume, sp, form, kept } => {
+                self.put_back(kept);
+                self.closing_called_back(resume, sp, form)
+            }
             Waiting::Saving {
                 resume,
                 sp,
                 forms,
                 was,
-            } => self.save_next_form(resume, sp, forms, was),
+                kept,
+            } => {
+                self.put_back(kept);
+                self.save_next_form(resume, sp, forms, was)
+            }
             Waiting::Launched {
                 resume,
                 sp,
@@ -5163,8 +5211,9 @@ impl Engine {
             sp,
             forms,
             was,
+            kept: self.caller_kept(),
         });
-        self.call(handler, &[event])
+        self.call_handler(handler, form, event)
     }
 }
 

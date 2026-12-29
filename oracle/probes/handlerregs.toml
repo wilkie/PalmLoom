@@ -1,0 +1,3 @@
+about = "What a form's event handler finds in the registers"
+configurations = ["iii-30"]
+timeout = 120

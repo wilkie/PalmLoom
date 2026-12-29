@@ -1,0 +1,8 @@
+// The form the handlerregs probe gives a handler.
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Registers"
+    BUTTON "One" ID 1001 AT (5 100 36 12)
+END
