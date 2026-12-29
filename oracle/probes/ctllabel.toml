@@ -1,0 +1,3 @@
+about = "Controls of each kind given longer, shorter, empty and no labels, anchored at the left and at the right: their bounds and what is erased"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

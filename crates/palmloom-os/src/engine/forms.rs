@@ -645,9 +645,11 @@ impl Engine {
         }
         let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
         let font = self.byte(at + 17)?;
-        let text = self.string(self.read32(at + CONTROL_TEXT)?)?;
+        let text = match self.read32(at + CONTROL_TEXT)? {
+            0 => Vec::new(),
+            label => self.string(label)?,
+        };
         let (wide, _) = Self::measured(font, &text)?;
-        let frame = attr >> 8 & 7;
         // Its ascent less its descent centred, rounded toward nought, and
         // its descent above that [read out: Palm III ROM 3.0 +$38C2C]: the
         // large bold font's 15 rows in a push button 14 high begin a row
@@ -659,57 +661,34 @@ impl Engine {
         let spare = height - ascent + descent;
         let centered = (left + (width - wide + 1) / 2, top + spare / 2 - descent);
         let on = attr & ON != 0;
-        let redrawn = attr & DRAWN != 0;
         self.set_control_attr(at, DRAWN, true)?;
-        match self.byte(at + CONTROL_STYLE)? {
-            BUTTON | REPEATING_BUTTON => {
+        let style = self.byte(at + CONTROL_STYLE)?;
+        let frame = match style {
+            BUTTON | REPEATING_BUTTON | PUSH_BUTTON => self.control_frame(at)?,
+            _ => 0,
+        };
+        match style {
+            BUTTON | REPEATING_BUTTON | PUSH_BUTTON => {
                 // Its frame by its kind: round, bold, a rectangle's
-                // [measured: case:buttonframes#drawn].
-                // Without a frame, nothing under it erased: the Calculator's
-                // buttons over its bitmaps [measured: case:calculator#first];
-                // with one, drawn the first time, nothing either, its
-                // label's cells painted [measured: case:drawover2].
+                // [measured: case:buttonframes#drawn], or none, the
+                // Calculator's over its bitmaps [measured:
+                // case:calculator#first].
                 if frame != 0 {
-                    if redrawn {
-                        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
-                    }
-                    let kind = match frame {
-                        1 => ROUND_FRAME,
-                        2 => BOLD_ROUND_FRAME,
-                        3 => SIMPLE_FRAME,
-                        _ => return fault(format!("a button of frame {frame}: not measured")),
-                    };
-                    self.frame_in_draw(kind, bounds, Mode::Draw)?;
+                    self.frame_in_draw(frame, bounds, Mode::Draw)?;
+                }
+                // What is under it is left, drawn again too, its label's
+                // cells painted: the Date Book's view buttons over their
+                // bitmap [measured: case:datebook#first]; but on with a
+                // label, erased, to be inverted: Star Battle's Hard over
+                // the frame of Med beside it [read out: Palm III ROM 3.0
+                // +$38B7A; measured: case:ctlover, case:drawover2].
+                if on && !text.is_empty() {
+                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                 }
                 // Its label kept within it: in a button a row lower than its
                 // font, the frame's top above it is left [measured:
                 // case:buttontop#drawn, Reversi's New Game].
-                self.draw_text_within(bounds, font, &text, centered, Ink::Paint)
-            }
-            PUSH_BUTTON => {
-                // Its frame and label, and on, its bounds inverted after.
-                // Drawn the first time nothing under it is erased: the Date
-                // Book's view buttons over their bitmap [measured:
-                // case:datebook#first, the day view's box inverted with its
-                // dots]; drawn again, it is [measured: case:forms#relabelled,
-                // case:taps#push button again].
-                // On with a label, its bounds black and the label drawn
-                // inverted, not inverted over what was there: Star Battle's
-                // Hard over the frame of Med beside it [measured:
-                // case:drawover2, a first draw over black].
-                self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
-                if on && !text.is_empty() {
-                    self.rectangle_in_draw(bounds, 0, Mode::Draw)?;
-                    return self.draw_text_within(bounds, font, &text, centered, Ink::PaintInverted);
-                }
-                if redrawn {
-                    self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
-                }
                 self.draw_text_within(bounds, font, &text, centered, Ink::Paint)?;
-                if on {
-                    self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
-                }
-                Ok(())
             }
             CHECKBOX => {
                 // As low as the text is centered, as a popup trigger's
@@ -724,10 +703,12 @@ impl Engine {
                 // drawn, its mark not [measured: case:checkshort#drawn, 8 to
                 // 12 high; Palmtration's of 10 wide, its mark past them].
                 self.draw_mark(bounds, on)?;
-                self.draw_text_within(bounds, font, &text, (left + 17, centered.1), Ink::Paint)
+                self.draw_text_within(bounds, font, &text, (left + 17, centered.1), Ink::Paint)?;
+                return Ok(());
             }
             POPUP_TRIGGER => {
-                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+                // What is under it is not erased [read out: Palm III ROM
+                // 3.0 +$38C02; measured: case:ctllabel#drawn 3903].
                 // A triangle pointing down, of rows 8, 6, 4 and 2 wide, not
                 // a glyph [measured: case:forms#goto]; the label as low as
                 // the text is centered: one in Memo Pad's trigger, a row
@@ -744,18 +725,24 @@ impl Engine {
                         Mode::Draw,
                     )?;
                 }
-                self.draw_text(font, &text, (left + 15, centered.1), Ink::Paint)
+                self.draw_text_within(bounds, font, &text, (left + 15, centered.1), Ink::Paint)?;
             }
             SELECTOR_TRIGGER => {
-                self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
                 self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Gray { from: (0, 0) })?;
                 // From its left, not centered: "Chosen" in a trigger of 33
                 // is at 3, as "Pick" in one of 22 [measured:
                 // case:forms#controls].
-                self.draw_text(font, &text, (left + 3, centered.1), Ink::Paint)
+                self.draw_text_within(bounds, font, &text, (left + 3, centered.1), Ink::Paint)?;
             }
-            style => fault(format!("a control of style {style}: not measured")),
+            style => return fault(format!("a control of style {style}: not measured")),
         }
+        // Any but a checkbox inverted when on, a trigger too, round as its
+        // frame is [read out: Palm III ROM 3.0 +$39544; measured:
+        // case:ctlover#on 3902].
+        if on {
+            self.rectangle_in_draw(bounds, frame >> 8, Mode::Invert)?;
+        }
+        Ok(())
     }
 
     /// `void LstEraseList(ListType *listP)`: its bounds and its frame about
@@ -1424,14 +1411,16 @@ impl Engine {
             CTL_SELECT => self.control_selected(form, event),
             // The trigger labelled with the item chosen, erased and drawn,
             // and said not handled [read out: Palm III ROM 3.0 +$40784], as
-            // Morse Code's own `popSelectEvent` labels its speed's.
+            // Morse Code's own `popSelectEvent` labels its speed's; with
+            // none, of an item past the list's [measured:
+            // case:ctllabel#past the list].
             POP_SELECT => {
                 let control = self.read32(event + 10)?;
                 let text = self.selection_text(self.read32(event + 16)?, self.read16(event + 20)?)?;
-                if text == 0 {
-                    return fault("a trigger labelled with no text: not measured");
-                }
+                self.erase_drawn_control(control)?;
+                self.set_control_attr(control, DRAWN, false)?;
                 self.set_label(control, text)?;
+                self.draw_control(control)?;
                 Ok(false)
             }
             LST_ENTER => self.list_entered(self.read32(event + 10)?, event),
@@ -3231,27 +3220,47 @@ impl Engine {
         let resize = self.byte(sp + 20)? != 0;
         let items = self.category_items(reference, all, uneditable, uneditables, editing)?;
         let chunk = self.category_chunk(&items)?;
-        if resize {
-            // As tall as its items, seven of them [measured:
-            // case:launcherprefs#categories, the Launcher's]. More than
-            // fit on the screen, not measured.
-            let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-            if items.len() as i32 * line > 160 {
-                return fault("CategoryCreateList resizing its list past the screen: not measured");
-            }
-            self.write16(list + 8, (items.len() as i32 * line) as u16)?;
-        }
         self.write32(list + 12, chunk)?;
         self.write16(list + 16, items.len() as u16)?;
-        // The current category's item selected; not among them, as All
-        // where All is not shown, none [measured: case:expensemenus#purge,
-        // Expense's Purge Categories, no item inverted].
-        let selected = items
+        self.write16(list + 20, 0)?;
+        if resize {
+            // As tall as its items, seven of them [measured:
+            // case:launcherprefs#categories, the Launcher's], as
+            // `LstSetHeight` makes it.
+            self.set_list_height(list, items.len() as u16)?;
+        }
+        let names = self.category_names(reference)?;
+        let selected = Self::category_selected(&items, &names, current, uneditable, uneditables);
+        self.write16(list + 18, selected)?;
+        self.make_item_visible(list, selected)
+    }
+
+    /// The item of a category list selected: the current category's; not
+    /// among them, as All where All is not shown, none [measured:
+    /// case:expensemenus#purge, Expense's Purge Categories]; of a category
+    /// with no name, where the first that is not editable would be, as many
+    /// before the end as there are of those, shown or not [read out: Palm
+    /// III ROM 3.0 +$31AE8; measured: case:listheight#few].
+    fn category_selected(
+        items: &[CategoryItem],
+        names: &[Vec<u8>],
+        current: u16,
+        uneditable: usize,
+        uneditables: bool,
+    ) -> u16 {
+        let end = items.len() - usize::from(items.last().is_some_and(|(_, category)| category.is_none()));
+        let from_end = |back: usize| (end as u16).wrapping_sub(back as u16);
+        let index = usize::from(current);
+        if index < uneditable {
+            return if uneditables { from_end(uneditable - index) } else { u16::MAX };
+        }
+        if current != ALL_CATEGORIES && names.get(index).is_none_or(Vec::is_empty) {
+            return if items.is_empty() { u16::MAX } else { from_end(uneditable) };
+        }
+        items
             .iter()
             .position(|(_, category)| *category == Some(current))
-            .map_or(u16::MAX, |at| at as u16);
-        self.write16(list + 18, selected)?;
-        self.write16(list + 20, 0)
+            .map_or(u16::MAX, |at| at as u16)
     }
 
     /// `Int16 LstPopupList(ListType *listP)`: the item chosen, or -1
@@ -3814,12 +3823,12 @@ impl Engine {
     fn control_frame(&self, control: u32) -> Result<u16, Stop> {
         Ok(match self.byte(control + CONTROL_STYLE)? {
             BUTTON | REPEATING_BUTTON => match (self.control_attr(control)? & FRAME_BITS) >> 8 {
-                1 => 0x0401,
-                2 => 0x0702,
-                3 => 1,
+                1 => ROUND_FRAME,
+                2 => BOLD_ROUND_FRAME,
+                3 => SIMPLE_FRAME,
                 _ => 0,
             },
-            PUSH_BUTTON | SELECTOR_TRIGGER => 1,
+            PUSH_BUTTON | SELECTOR_TRIGGER => SIMPLE_FRAME,
             _ => 0,
         })
     }
@@ -3966,32 +3975,47 @@ impl Engine {
     /// A selector trigger is made as wide as its label and 4, made odd:
     /// "Chosen", 29, in 33, and "None", 21, in 25, but "Thu 1/1/98", 48,
     /// in 53 [measured: case:forms#relabelled, case:datedetails, the Date
-    /// Book's Details]; a popup trigger as its label and 17, its anchored
-    /// edge kept [measured: case:category#labels]; what either covered
-    /// erased.
+    /// Book's Details]; a popup trigger as its label and 17 [measured:
+    /// case:category#labels]; a checkbox as its label and its box and 7;
+    /// each with its anchored edge kept, and what is left of its place at
+    /// the other erased where it is narrower, no label a pixel wider than
+    /// an empty one [read out: Palm III ROM 3.0 +$38EB4; measured:
+    /// case:ctllabel].
     pub(super) fn set_label(&mut self, control: u32, label: u32) -> Answer {
         self.write32(control + CONTROL_TEXT, label)?;
         let style = self.byte(control + CONTROL_STYLE)?;
-        if style == SELECTOR_TRIGGER || style == POPUP_TRIGGER {
-            let font = self.byte(control + 17)?;
-            let text = self.string(label)?;
-            let (width, _) = Self::measured(font, &text)?;
-            if style == SELECTOR_TRIGGER {
-                // What it covered erased first: narrower, its old frame's
-                // right goes [measured: case:security#assigned,
-                // -Unassigned- to -Assigned-].
-                self.erase_drawn_control(control)?;
-                self.write16(control + 6, ((width + 4) | 1) as u16)?;
+        let attr = self.control_attr(control)?;
+        let shown = attr & (DRAWN | USABLE) == DRAWN | USABLE;
+        if let SELECTOR_TRIGGER | POPUP_TRIGGER | CHECKBOX = style {
+            let text = if label == 0 {
+                0
             } else {
-                self.erase_drawn_control(control)?;
-                let [left, _, was, _] = self.rect_at(control + 2)?;
-                let wide = width + 17;
-                if self.control_attr(control)? & LEFT_ANCHOR == 0 {
-                    self.write16(control + 2, (left + was - wide) as u16)?;
-                }
-                self.write16(control + 6, wide as u16)?;
+                let text = self.string(label)?;
+                Self::measured(self.byte(control + 17)?, &text)?.0 - 1
+            };
+            let wide = match style {
+                SELECTOR_TRIGGER => (text + 5) | 1,
+                POPUP_TRIGGER => text + 18,
+                _ => text + Self::measured(CHECK_FONT, &[1])?.0 + 8,
+            };
+            let [left, top, was, tall] = self.rect_at(control + 2)?;
+            let mut rest = if attr & LEFT_ANCHOR == 0 {
+                self.write16(control + 2, (left + was - wide) as u16)?;
+                [left, top, was - (wide - 15), tall]
+            } else {
+                [left + wide - 3, top, was - (wide - 3), tall]
+            };
+            self.write16(control + 6, wide as u16)?;
+            if !shown {
+                return Ok(());
             }
-            return self.redraw_control(control, true);
+            if rest[2] > 0 {
+                if style == SELECTOR_TRIGGER {
+                    rest = [rest[0] - 1, rest[1] - 1, rest[2] + 2, rest[3] + 2];
+                }
+                self.rectangle_in_draw(rest, 0, Mode::Erase)?;
+            }
+            return self.draw_control(control);
         }
         // Another's bounds alone erased, square, its frame left, and it
         // drawn [read out: Palm III ROM 3.0 +$38FA2, `CtlSetLabel`]: Power
@@ -5225,10 +5249,34 @@ impl Engine {
     /// as that many of its font's lines, not drawn [measured:
     /// case:addredit].
     pub(super) fn lst_set_height(&mut self) -> Answer {
-        let list = self.arg32(0)?;
+        self.set_list_height(self.arg32(0)?, self.arg16(4)?)
+    }
+
+    /// A list as tall as a number of rows, moved up to end two rows above
+    /// the screen's end; of more than the screen holds, as many as it
+    /// does, centred; and scrolled back so its last page is full [read
+    /// out: Palm III ROM 3.0 +$41C2E; measured: case:listheight].
+    fn set_list_height(&mut self, list: u32, rows: u16) -> Answer {
+        const ROOM: i32 = 158;
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        let height = i32::from(self.arg16(4)? as i16) * line;
-        self.write16(list + 8, height as u16)
+        let top = self.rect_at(list + 2)?[1];
+        let mut rows = rows;
+        let mut height = i32::from(rows as i16) * line;
+        if height >= ROOM {
+            rows = (ROOM / line) as u16;
+            height = i32::from(rows) * line;
+            self.write16(list + 4, ((ROOM - height) / 2) as u16)?;
+        } else if ROOM - top < height {
+            self.write16(list + 4, (ROOM - height) as u16)?;
+        }
+        self.write16(list + 8, height as u16)?;
+        let (items, first) = (self.read16(list + 16)?, self.read16(list + 20)?);
+        if rows >= items {
+            self.write16(list + 20, 0)?;
+        } else if first.wrapping_add(rows) > items {
+            self.write16(list + 20, items - rows)?;
+        }
+        Ok(())
     }
 
     /// `void LstSetDrawFunction(ListType *listP, ListDrawDataFuncPtr

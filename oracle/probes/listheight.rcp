@@ -1,0 +1,9 @@
+// The lists the listheight probe sizes.
+
+FORM ID 3950 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists"
+    LIST "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o" "p" "q" "r" "s" "t" ID 3951 AT (10 40 50 44) VISIBLEITEMS 4
+    LIST "" ID 3952 AT (80 100 70 11) VISIBLEITEMS 1
+END

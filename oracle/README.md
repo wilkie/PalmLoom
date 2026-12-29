@@ -1128,6 +1128,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `tapfocus` | A form's objects tapped after a field or a table's text has the focus: who has it, what is selected, the text saved; a button behind a table's empty part |
 | `tblrelease` | A table's text edited and let go: the columns inverted beside it, what its save routine sees, and what its answer does |
 | `tblload` | A table's text items whose load routine is none, fails, gives nothing or sets the field itself: drawn, grabbed and tapped |
+| `ctllabel` | Controls of each kind given longer, shorter, empty and no labels, anchored at the left and at the right: their bounds and what is erased |
+| `ctlover` | Controls of each kind and frame, on and off, drawn again over lines, with a label and with none |
+| `listheight` | A list's height set to fit and past the screen: where it is moved, and the item it is scrolled to; and by CategoryCreateList |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

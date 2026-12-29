@@ -1,0 +1,3 @@
+about = "Controls of each kind and frame, on and off, drawn again over lines, with a label and with none"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
