@@ -1,0 +1,539 @@
+{
+  "case": "frmcalls",
+  "caseHash": "sha256:9b774990d0ee06ae2a36a6b00d11f384d705e01874b1eee1c8465a871f764c92",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "C6EFA39F 2624 0 0 159 133"
+        },
+        {
+          "args": "0 8 6 3 37 ",
+          "function": "FrmSetObjectPosition",
+          "result": "-1 3 37 3 37 7 50 3 10 2 - Form calls"
+        },
+        {
+          "args": "0 8 6 3 37 ",
+          "function": "drawn",
+          "result": "C6EFA39F 2624 0 0 159 133"
+        },
+        {
+          "args": "1 5 2 20 34 ",
+          "function": "FrmShowObject",
+          "result": "-1 60 60 60 60 50 12 3 10 2 - Form calls"
+        },
+        {
+          "args": "1 5 2 20 34 ",
+          "function": "drawn",
+          "result": "C6EFA39F 2624 0 0 159 133"
+        },
+        {
+          "args": "2 10 7 68 123 ",
+          "function": "FrmShowObject",
+          "result": "-1 60 105 60 105 40 11 3 10 2 - Form calls"
+        },
+        {
+          "args": "2 10 7 68 123 ",
+          "function": "drawn",
+          "result": "C6EFA39F 2624 0 0 159 133"
+        },
+        {
+          "args": "3 8 1 65 52 ",
+          "function": "FrmCopyLabel",
+          "result": "-1 3 37 3 37 7 50 3 10 2 - Form calls"
+        },
+        {
+          "args": "3 8 1 65 52 ",
+          "function": "drawn",
+          "result": "C6EFA39F 2624 0 0 159 133"
+        },
+        {
+          "args": "4 4 2 111 55 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 4 60 4 60 50 12 2 9 8 - Form calls"
+        },
+        {
+          "args": "4 4 2 111 55 ",
+          "function": "drawn",
+          "result": "3F964F7B 2705 0 0 159 133"
+        },
+        {
+          "args": "5 2 7 82 112 ",
+          "function": "FrmCopyTitle",
+          "result": "-1 4 40 4 40 70 12 2 9 8 - T"
+        },
+        {
+          "args": "5 2 7 82 112 ",
+          "function": "drawn",
+          "result": "1FB5AB17 2294 0 0 159 133"
+        },
+        {
+          "args": "6 9 1 22 107 ",
+          "function": "FrmHideObject",
+          "result": "-1 60 85 60 85 45 12 2 9 8 - T"
+        },
+        {
+          "args": "6 9 1 22 107 ",
+          "function": "drawn",
+          "result": "ED263ECE 2212 0 0 159 133"
+        },
+        {
+          "args": "7 3 2 89 54 ",
+          "function": "FrmDrawForm",
+          "result": "-1 80 40 80 40 70 12 2 9 8 - T"
+        },
+        {
+          "args": "7 3 2 89 54 ",
+          "function": "drawn",
+          "result": "C5B81E26 1855 0 0 159 133"
+        },
+        {
+          "args": "8 9 4 63 55 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 60 85 60 85 45 12 4 7 8 - T"
+        },
+        {
+          "args": "8 9 4 63 55 ",
+          "function": "drawn",
+          "result": "37B63E39 1860 0 0 159 133"
+        },
+        {
+          "args": "9 1 5 10 102 ",
+          "function": "FrmHideObject",
+          "result": "-1 80 20 80 20 48 11 4 7 8 - T"
+        },
+        {
+          "args": "9 1 5 10 102 ",
+          "function": "drawn",
+          "result": "BD4F003A 1683 0 0 159 133"
+        },
+        {
+          "args": "10 3 0 91 48 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 80 40 80 40 70 12 0 7 4 - T"
+        },
+        {
+          "args": "10 3 0 91 48 ",
+          "function": "drawn",
+          "result": "214C5367 1674 0 0 159 133"
+        },
+        {
+          "args": "11 2 6 17 81 ",
+          "function": "FrmSetTitle",
+          "result": "-1 4 40 4 40 70 12 0 7 4 - A much longer one"
+        },
+        {
+          "args": "11 2 6 17 81 ",
+          "function": "drawn",
+          "result": "EBD8250B 2478 0 0 159 133"
+        },
+        {
+          "args": "12 3 7 62 98 ",
+          "function": "FrmDrawForm",
+          "result": "-1 80 40 80 40 70 12 0 7 4 - A much longer one"
+        },
+        {
+          "args": "12 3 7 62 98 ",
+          "function": "drawn",
+          "result": "C34605E3 2835 0 0 159 133"
+        },
+        {
+          "args": "13 9 0 29 124 ",
+          "function": "FrmSetObjectPosition",
+          "result": "-1 29 124 29 124 45 12 0 7 4 - A much longer one"
+        },
+        {
+          "args": "13 9 0 29 124 ",
+          "function": "drawn",
+          "result": "C34605E3 2835 0 0 159 133"
+        },
+        {
+          "args": "14 5 6 36 112 ",
+          "function": "FrmSetTitle",
+          "result": "-1 60 60 60 60 50 12 0 7 4 - A much longer one"
+        },
+        {
+          "args": "14 5 6 36 112 ",
+          "function": "drawn",
+          "result": "C34605E3 2835 0 0 159 133"
+        },
+        {
+          "args": "15 4 4 61 50 ",
+          "function": "FrmSetObjectPosition",
+          "result": "-1 61 50 61 50 50 12 0 7 4 - A much longer one"
+        },
+        {
+          "args": "15 4 4 61 50 ",
+          "function": "drawn",
+          "result": "C34605E3 2835 0 0 159 133"
+        },
+        {
+          "args": "16 10 6 96 86 ",
+          "function": "FldInsert",
+          "result": "-1 60 105 60 105 40 11 0 7 4 I A much longer one"
+        },
+        {
+          "args": "16 10 6 96 86 ",
+          "function": "drawn",
+          "result": "2082CF43 2819 0 0 159 133"
+        },
+        {
+          "args": "17 1 7 104 99 ",
+          "function": "FldInsert",
+          "result": "-1 80 20 80 20 48 11 0 7 4 I A much longer one"
+        },
+        {
+          "args": "17 1 7 104 99 ",
+          "function": "drawn",
+          "result": "F3CF8750 2831 0 0 159 133"
+        },
+        {
+          "args": "18 6 5 84 91 ",
+          "function": "FrmDrawForm",
+          "result": "-1 120 60 120 60 30 20 0 7 4 I A much longer one"
+        },
+        {
+          "args": "18 6 5 84 91 ",
+          "function": "drawn",
+          "result": "D7866089 2638 0 0 159 133"
+        },
+        {
+          "args": "19 2 2 8 127 ",
+          "function": "FrmEraseForm",
+          "result": "-1 4 40 4 40 70 12 0 7 4 - A much longer one"
+        },
+        {
+          "args": "19 2 2 8 127 ",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "20 10 3 5 58 ",
+          "function": "FrmSetObjectBounds",
+          "result": "-1 5 58 5 58 40 11 0 7 4 - A much longer one"
+        },
+        {
+          "args": "20 10 3 5 58 ",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "21 6 2 34 42 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 120 60 120 60 30 20 2 9 3 - A much longer one"
+        },
+        {
+          "args": "21 6 2 34 42 ",
+          "function": "drawn",
+          "result": "60CEE830 101 3 38 9 85"
+        },
+        {
+          "args": "22 3 0 42 71 ",
+          "function": "FrmSetObjectPosition",
+          "result": "-1 42 71 42 71 70 12 2 9 3 - A much longer one"
+        },
+        {
+          "args": "22 3 0 42 71 ",
+          "function": "drawn",
+          "result": "60CEE830 101 3 38 9 85"
+        },
+        {
+          "args": "23 8 4 48 45 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 3 37 3 37 7 50 4 7 1 - A much longer one"
+        },
+        {
+          "args": "23 8 4 48 45 ",
+          "function": "drawn",
+          "result": "62EF2F0D 101 3 38 9 85"
+        },
+        {
+          "args": "24 8 2 117 111 ",
+          "function": "FrmSetObjectPosition",
+          "result": "-1 117 111 117 111 7 50 4 7 1 - A much longer one"
+        },
+        {
+          "args": "24 8 2 117 111 ",
+          "function": "drawn",
+          "result": "62EF2F0D 101 3 38 9 85"
+        },
+        {
+          "args": "25 2 7 6 61 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 4 40 4 40 70 12 7 10 7 - A much longer one"
+        },
+        {
+          "args": "25 2 7 6 61 ",
+          "function": "drawn",
+          "result": "34775244 209 3 38 123 159"
+        },
+        {
+          "args": "26 1 6 80 28 ",
+          "function": "FrmSetFocus",
+          "result": "-1 4 40 4 40 70 12 7 10 7 - A much longer one"
+        },
+        {
+          "args": "26 1 6 80 28 ",
+          "function": "drawn",
+          "result": "34775244 209 3 38 123 159"
+        },
+        {
+          "args": "27 0 0 39 30 ",
+          "function": "FrmShowObject",
+          "result": "-1 4 20 4 20 0 11 7 10 7 - A much longer one"
+        },
+        {
+          "args": "27 0 0 39 30 ",
+          "function": "drawn",
+          "result": "34775244 209 3 38 123 159"
+        },
+        {
+          "args": "28 9 3 113 30 ",
+          "function": "FrmSetObjectPosition",
+          "result": "-1 113 30 113 30 45 12 7 10 7 - A much longer one"
+        },
+        {
+          "args": "28 9 3 113 30 ",
+          "function": "drawn",
+          "result": "34775244 209 3 38 123 159"
+        },
+        {
+          "args": "29 0 0 111 105 ",
+          "function": "FldInsert",
+          "result": "-1 4 20 4 20 0 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "29 0 0 111 105 ",
+          "function": "drawn",
+          "result": "1F4F7495 347 3 38 123 159"
+        },
+        {
+          "args": "30 10 7 109 31 ",
+          "function": "FrmSetObjectBounds",
+          "result": "-1 109 31 109 31 40 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "30 10 7 109 31 ",
+          "function": "drawn",
+          "result": "1F4F7495 347 3 38 123 159"
+        },
+        {
+          "args": "31 0 5 61 125 ",
+          "function": "FrmHideObject",
+          "result": "-1 4 20 4 20 0 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "31 0 5 61 125 ",
+          "function": "drawn",
+          "result": "1F4F7495 347 3 38 123 159"
+        },
+        {
+          "args": "32 10 3 6 52 ",
+          "function": "FrmSetFocus",
+          "result": "4 42 71 42 71 70 12 7 10 7 I A much longer one"
+        },
+        {
+          "args": "32 10 3 6 52 ",
+          "function": "drawn",
+          "result": "C8298E8C 369 3 38 123 159"
+        },
+        {
+          "args": "33 5 6 56 56 ",
+          "function": "FrmSetObjectPosition",
+          "result": "4 56 56 56 56 50 12 7 10 7 I A much longer one"
+        },
+        {
+          "args": "33 5 6 56 56 ",
+          "function": "drawn",
+          "result": "C8298E8C 369 3 38 123 159"
+        },
+        {
+          "args": "34 1 2 107 77 ",
+          "function": "FrmDrawForm",
+          "result": "4 80 20 80 20 48 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "34 1 2 107 77 ",
+          "function": "drawn",
+          "result": "D2B0FC37 2629 0 0 159 159"
+        },
+        {
+          "args": "35 7 0 79 61 ",
+          "function": "FrmHideObject",
+          "result": "4 4 80 4 80 50 33 7 10 7 I A much longer one"
+        },
+        {
+          "args": "35 7 0 79 61 ",
+          "function": "drawn",
+          "result": "D2B0FC37 2629 0 0 159 159"
+        },
+        {
+          "args": "36 5 0 105 101 ",
+          "function": "FrmEraseForm",
+          "result": "4 56 56 56 56 50 12 7 10 7 - A much longer one"
+        },
+        {
+          "args": "36 5 0 105 101 ",
+          "function": "drawn",
+          "result": "C8298E8C 369 3 38 123 159"
+        },
+        {
+          "args": "37 6 1 95 106 ",
+          "function": "FrmSetObjectPosition",
+          "result": "4 95 106 95 106 30 20 7 10 7 - A much longer one"
+        },
+        {
+          "args": "37 6 1 95 106 ",
+          "function": "drawn",
+          "result": "C8298E8C 369 3 38 123 159"
+        },
+        {
+          "args": "38 5 5 57 21 ",
+          "function": "FrmHideObject",
+          "result": "4 56 56 56 56 50 12 7 10 7 - A much longer one"
+        },
+        {
+          "args": "38 5 5 57 21 ",
+          "function": "drawn",
+          "result": "C8298E8C 369 3 38 123 159"
+        },
+        {
+          "args": "39 0 5 13 92 ",
+          "function": "FldInsert",
+          "result": "4 4 20 4 20 0 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "39 0 5 13 92 ",
+          "function": "drawn",
+          "result": "8B27D838 441 3 38 123 159"
+        },
+        {
+          "args": "40 6 6 17 115 ",
+          "function": "FrmHideObject",
+          "result": "4 95 106 95 106 30 20 7 10 7 I A much longer one"
+        },
+        {
+          "args": "40 6 6 17 115 ",
+          "function": "drawn",
+          "result": "8B27D838 441 3 38 123 159"
+        },
+        {
+          "args": "41 0 7 13 45 ",
+          "function": "FrmSetObjectPosition",
+          "result": "4 13 45 13 45 0 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "41 0 7 13 45 ",
+          "function": "drawn",
+          "result": "8B27D838 441 3 38 123 159"
+        },
+        {
+          "args": "42 8 2 62 120 ",
+          "function": "FrmDrawForm",
+          "result": "4 117 111 117 111 7 50 7 10 7 I A much longer one"
+        },
+        {
+          "args": "42 8 2 62 120 ",
+          "function": "drawn",
+          "result": "372CB5D1 2641 0 0 159 159"
+        },
+        {
+          "args": "43 7 6 15 62 ",
+          "function": "FrmDrawForm",
+          "result": "4 4 80 4 80 50 33 7 10 7 I A much longer one"
+        },
+        {
+          "args": "43 7 6 15 62 ",
+          "function": "drawn",
+          "result": "58632A29 2319 0 0 159 159"
+        },
+        {
+          "args": "44 10 5 16 70 ",
+          "function": "FrmDrawForm",
+          "result": "4 109 31 109 31 40 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "44 10 5 16 70 ",
+          "function": "drawn",
+          "result": "C1BA1CE0 2658 0 0 159 159"
+        },
+        {
+          "args": "45 1 0 71 59 ",
+          "function": "FrmCopyLabel",
+          "result": "4 80 20 80 20 0 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "45 1 0 71 59 ",
+          "function": "drawn",
+          "result": "C1BA1CE0 2658 0 0 159 159"
+        },
+        {
+          "args": "46 10 2 34 76 ",
+          "function": "FrmSetTitle",
+          "result": "4 109 31 109 31 40 11 7 10 7 I A much longer one"
+        },
+        {
+          "args": "46 10 2 34 76 ",
+          "function": "drawn",
+          "result": "C1BA1CE0 2658 0 0 159 159"
+        },
+        {
+          "args": "47 5 5 119 97 ",
+          "function": "FrmDrawForm",
+          "result": "4 56 56 56 56 50 12 7 10 7 I A much longer one"
+        },
+        {
+          "args": "47 5 5 119 97 ",
+          "function": "drawn",
+          "result": "58632A29 2319 0 0 159 159"
+        },
+        {
+          "args": "48 2 7 0 78 ",
+          "function": "FrmEraseForm",
+          "result": "4 4 40 4 40 70 12 7 10 7 - A much longer one"
+        },
+        {
+          "args": "48 2 7 0 78 ",
+          "function": "drawn",
+          "result": "8B27D838 441 3 38 123 159"
+        },
+        {
+          "args": "49 7 3 18 88 ",
+          "function": "FrmCopyTitle",
+          "result": "4 4 80 4 80 50 33 7 10 7 - T"
+        },
+        {
+          "args": "49 7 3 18 88 ",
+          "function": "drawn",
+          "result": "8B27D838 441 3 38 123 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

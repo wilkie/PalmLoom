@@ -718,9 +718,20 @@ impl Engine {
 
     /// A field drawn in the draw window, where it is usable: its rectangle
     /// erased, its lines shown, each underlined, gray, where it says so,
-    /// and its selection inverted.
+    /// and its selection inverted. One drawn and then made not usable
+    /// under an erased form is still drawn again as its text changes [read
+    /// out: Palm III ROM 3.0 +$361F8, +$36566; measured: case:frmcalls2].
     pub(super) fn draw_field(&mut self, field: u32) -> Answer {
-        self.draw_field_erasing(field)
+        if self.field_attr(field)? & USABLE == 0 {
+            return Ok(());
+        }
+        self.draw_field_erasing(field)?;
+        // Its insertion point at its place, though the field was moved since
+        // [read out: Palm III ROM 3.0 +$36240; measured: case:frmcalls3].
+        if self.field_attr(field)? & HAS_FOCUS != 0 && self.inspt.enabled {
+            self.move_insertion_point(field)?;
+        }
+        Ok(())
     }
 
     /// A field drawn. Shown already, drawn again, as many rows as its
@@ -734,9 +745,6 @@ impl Engine {
     /// its modal frame's corner].
     fn draw_field_erasing(&mut self, field: u32) -> Answer {
         let attr = self.field_attr(field)?;
-        if attr & USABLE == 0 {
-            return Ok(());
-        }
         // Its insertion point taken away while it is drawn, and drawn again
         // after, its blink counted from then [read out: +$3621A, +$3623A].
         let inside = attr & HAS_FOCUS != 0 && self.inspt.enabled;
@@ -1004,7 +1012,8 @@ impl Engine {
     }
 
     /// `void FldEraseField(FieldType *fldP)`: its rectangle erased, and it
-    /// not shown.
+    /// not shown; one not shown or not usable, nothing [read out: Palm III
+    /// ROM 3.0 +$3628C].
     pub(super) fn fld_erase_field(&mut self) -> Answer {
         let field = self.field_arg()?;
         self.erase_field(field)
@@ -1014,7 +1023,10 @@ impl Engine {
         // Its insertion point taken away first, where it has the focus
         // and is shown [read out: +$362A6].
         let attr = self.field_attr(field)?;
-        if attr & VISIBLE != 0 && attr & HAS_FOCUS != 0 {
+        if attr & VISIBLE == 0 || attr & USABLE == 0 {
+            return Ok(());
+        }
+        if attr & HAS_FOCUS != 0 {
             self.insertion_enable(false)?;
         }
         let (l, t, w, h) = self.plain_rectangle(field + RECT)?;

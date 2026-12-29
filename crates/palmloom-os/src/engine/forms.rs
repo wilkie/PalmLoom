@@ -549,10 +549,12 @@ impl Engine {
                 let font = self.byte(at + 8)?;
                 // A line a carriage return, each the font's height below
                 // the last [measured: case:datemenus#purge, "Delete events
-                // older" and "than:"]; a linefeed taken the same.
+                // older" and "than:"]; a linefeed is a character as any other
+                // [read out: Palm III ROM 3.0 +$3CE80; measured:
+                // case:frmcalls].
                 let (_, high) = Self::measured(font, b"")?;
                 let mut y = i32::from(y);
-                for line in text.split(|&byte| byte == b'\r' || byte == b'\n') {
+                for line in text.split(|&byte| byte == b'\r') {
                     self.draw_text(font, line, (i32::from(x), y), Ink::Paint)?;
                     y += high;
                 }
@@ -589,11 +591,14 @@ impl Engine {
                         return Ok(());
                     }
                     place = *moved;
+                } else if self.read16(form + ATTR)? & VISIBLE != 0 {
+                    // On since the form was drawn first.
+                    return Ok(());
                 }
-                match self.shift_shown() {
-                    Some(glyph) => self.draw_text(SHIFT_FONT, &[glyph], place, Ink::Paint),
-                    None => Ok(()),
-                }
+                // None, a blank over what is there [read out: Palm III ROM
+                // 3.0 +$4086E; measured: case:frmcalls].
+                let glyph = self.shift_shown().unwrap_or(NO_SHIFT);
+                self.draw_text(SHIFT_FONT, &[glyph], place, Ink::Paint)
             }
             _ => Ok(()),
         }
@@ -3681,7 +3686,7 @@ impl Engine {
                 let font = self.byte(at + 8)?;
                 let text = self.string(self.read32(at + 10)?)?;
                 let (mut width, mut height) = (0, 0);
-                for line in text.split(|&byte| byte == b'\r' || byte == b'\n') {
+                for line in text.split(|&byte| byte == b'\r') {
                     let (wide, high) = Self::measured(font, line)?;
                     width = width.max(wide);
                     height += high;
@@ -4160,7 +4165,7 @@ impl Engine {
         let (_, line) = Self::measured(font, b"")?;
         let mut wide = 0;
         let mut lines = 0;
-        for part in text.split(|&byte| byte == b'\r' || byte == b'\n') {
+        for part in text.split(|&byte| byte == b'\r') {
             wide = wide.max(Self::measured(font, part)?.0);
             lines += 1;
         }
