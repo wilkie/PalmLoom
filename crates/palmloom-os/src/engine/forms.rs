@@ -2742,7 +2742,9 @@ impl Engine {
         self.redraw_list(list)?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         loop {
-            self.pictures_later()?;
+            if self.categories_paged(list)? {
+                continue;
+            }
             let (x, y) = self.tap_later()?;
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.set_last_point((point.0 as i16, point.1 as i16));
@@ -2797,6 +2799,35 @@ impl Engine {
             self.set_active_form(before)?;
         }
         Ok(())
+    }
+
+    /// The keys Edit Categories takes before the next tap, the pictures due
+    /// taken: whether any came. The page keys page its list by the rows it
+    /// shows less one, the scroll button's as it goes down and again as it
+    /// is let go; any other, typed or written, does nothing [read out:
+    /// Palm III ROM 3.0 +$32174; measured: case:memocatkeys].
+    fn categories_paged(&mut self, list: u32) -> Result<bool, Stop> {
+        let mut came = self.keys_typed()?;
+        if !came {
+            self.pictures_later()?;
+            if let Some(key) = self.button_next() {
+                if !matches!(key, PAGE_UP_KEY | PAGE_DOWN_KEY) {
+                    return fault(format!("Edit Categories given key {key:#x}: not measured"));
+                }
+                self.enqueue_key([key, 0, 0x0008]);
+                self.enqueue_key([key, 0, 0x0008]);
+                came = true;
+            } else {
+                came = self.writing_later(true)?;
+            }
+        }
+        for [key, _, _] in self.keys_queued() {
+            if matches!(key, PAGE_UP_KEY | PAGE_DOWN_KEY) {
+                let page = self.list_rows(list)?.1.saturating_sub(1);
+                self.scroll_list(list, key == PAGE_UP_KEY, page)?;
+            }
+        }
+        Ok(came)
     }
 
     /// Edit Categories' title the editing item's text, in a chunk of its

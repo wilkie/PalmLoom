@@ -61,7 +61,14 @@ impl Engine {
     /// is not modelled.
     pub(super) fn system_error(&mut self, file: &str, line: u16, message: &str) -> Answer {
         self.write16(ERRORS, self.read16(ERRORS)? | 1)?;
-        self.fatal_dialog(format!("{file}, Line:{line}, {message}").as_bytes())?;
+        // An exception of the processor's says no more than that it is one
+        // [read out: Palm III ROM 3.0 +$1360].
+        let text = if file.is_empty() {
+            message.to_string()
+        } else {
+            format!("{file}, Line:{line}, {message}")
+        };
+        self.fatal_dialog(text.as_bytes())?;
         if (file, line) == IN_SEMAPHORE {
             self.pictures_taken(None)?;
             return fault("a fatal error with the memory's semaphore held: the device stops for good");
@@ -130,7 +137,7 @@ impl Engine {
     /// the button, inverted while the pen is on it: whether it lifted on
     /// it [read out: +$155E8].
     fn fatal_button_tapped(&mut self, strokes: &mut Vec<Stroke>) -> Result<bool, Stop> {
-        self.pictures_later()?;
+        self.pictures_before_pen()?;
         let (x, y) = self.tap_later()?;
         if !Self::contains(BUTTON, (i32::from(x), i32::from(y))) {
             strokes.push([(x, y), self.track_pen()]);

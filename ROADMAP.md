@@ -2004,8 +2004,15 @@ host does. Keys it types are queued as the system next calls `EvtGetEvent` or
 tap is taken, so one that ends the dialog leaves them to the program, and any
 other has the dialog drop them (`dialogkeys`); with the device asleep and nothing
 to wake it, never. The window made active again as the Tips closes has its exit
-and enter given to the program (`corpus/tinylifekeys`). Not measured: keys typed
-in the category editor.
+and enter given to the program (`corpus/tinylifekeys`). The category editor
+types what it is given, and pages its list at the scroll buttons
+(`memocatkeys`).
+
+A bitmap of eight bits a pixel, made for later devices, ends Palm OS 3.0: its
+copying knows one bit and two, and traps at any other, a "Fatal Exception"
+(read out; `corpus/loderunnerserial`, whose serial number form has one). One
+outside the clip is copied nowhere, and costs about three fifths of one shown
+(`trapcost32`).
 
 ## Risks
 

@@ -1967,27 +1967,58 @@ impl Engine {
     pub(super) fn win_draw_bitmap(&mut self) -> Answer {
         let bitmap = self.arg32(0)?;
         let (x, y) = (self.coord(4)?, self.coord(6)?);
-        let field = |offset: u32| self.read16(bitmap + offset);
-        let (width, height) = (i32::from(field(0)? as i16), i32::from(field(2)? as i16));
-        let row_bytes = u32::from(field(4)?);
-        // A version 0 bitmap's depth is nought: one bit.
-        let (flags, depth) = (field(6)?, self.byte(bitmap + 8)?.max(1));
-        let window = self.drawn_in()?;
-        if depth > 2 {
-            return fault(format!("a bitmap of {depth} bits a pixel: not measured"));
+        let mut head = [0; 10];
+        for (at, byte) in (0..).zip(&mut head) {
+            *byte = self.byte(bitmap + at)?;
         }
-        let depth = i32::from(depth);
+        self.draw_bitmap(head, (x, y), &|engine, at| engine.byte(bitmap + at))
+    }
+
+    /// A bitmap drawn at a point of the draw window, its header's first
+    /// ten bytes given, and any byte of it by its place: its bits after
+    /// its header, and after the color table one may have, a word of its
+    /// entries, four bytes each [read out: Palm III ROM 3.0 +$4BF36]. Of a
+    /// depth but one bit or two, and any of it in the clip, the system's
+    /// copying traps, a fatal exception [read out: +$3BEE8;
+    /// measured: case:corpus/loderunnerserial, one of eight bits].
+    pub(super) fn draw_bitmap(
+        &mut self,
+        head: [u8; 10],
+        (x, y): (i32, i32),
+        byte: &dyn Fn(&Self, u32) -> Result<u8, Stop>,
+    ) -> Answer {
+        let word = |at: usize| u16::from_be_bytes([head[at], head[at + 1]]);
+        let (width, height) = (i32::from(word(0) as i16), i32::from(word(2) as i16));
+        let row_bytes = u32::from(word(4));
+        let flags = word(6);
+        // A version 0 bitmap has no depth: one bit.
+        let depth = if head[9] == 0 { 1 } else { i32::from(head[8]) };
+        let window = self.drawn_in()?;
+        if !(1..=2).contains(&depth) {
+            let clip = window.clip;
+            let across = clip.right.min(x + width) - clip.left.max(x);
+            let down = clip.bottom.min(y + height) - clip.top.max(y);
+            if across > 0 && down > 0 {
+                return Err(Stop::Fatal { file: "", line: 0, message: "Fatal Exception" });
+            }
+            return Ok(());
+        }
+        let mut at = 16;
+        if flags & 0x4000 != 0 {
+            let entries = u16::from_be_bytes([byte(self, at)?, byte(self, at + 1)?]);
+            at += 2 + 4 * u32::from(entries);
+        }
         let mut rows = Vec::new();
         if flags & 0x8000 != 0 {
-            let mut at = bitmap + 16 + 2;
+            at += 2;
             let mut row = vec![0u8; row_bytes as usize];
             for _ in 0..height {
                 for group in row.chunks_mut(8) {
-                    let which = self.byte(at)?;
+                    let which = byte(self, at)?;
                     at += 1;
-                    for (index, byte) in group.iter_mut().enumerate() {
+                    for (index, shown) in group.iter_mut().enumerate() {
                         if which & (0x80 >> index) != 0 {
-                            *byte = self.byte(at)?;
+                            *shown = byte(self, at)?;
                             at += 1;
                         }
                     }
@@ -1996,11 +2027,9 @@ impl Engine {
             }
         } else {
             for index in 0..height {
-                let mut row = vec![0u8; row_bytes as usize];
-                for (column, byte) in row.iter_mut().enumerate() {
-                    *byte = self.byte(bitmap + 16 + index as u32 * row_bytes + column as u32)?;
-                }
-                rows.push(row);
+                let from = at + index as u32 * row_bytes;
+                let row: Result<Vec<u8>, Stop> = (0..row_bytes).map(|column| byte(self, from + column)).collect();
+                rows.push(row?);
             }
         }
         for (row, bytes) in rows.iter().enumerate() {

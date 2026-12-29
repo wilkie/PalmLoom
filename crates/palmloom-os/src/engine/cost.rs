@@ -402,6 +402,8 @@ impl Engine {
             0xA07E => 7_800.0,
             0xA079 => 818.0,
             0xA0FC => 5_550.0,
+            // FntGetFont (4,000 in 6 ticks, the loop but 1: case:trapcost32).
+            0xA163 => 206.0,
             0xA164 => 481.0,
             // FrmSetActiveForm: and 359.3 an object of the form's.
             0xA174 => {
@@ -580,6 +582,14 @@ impl Engine {
     /// The same of a bitmap's first words, at a point.
     pub(super) fn bitmap_clocks(&self, head: &[u16; 9], (x, y): (i16, i16)) -> Result<f64, super::Stop> {
         let [width, height, row_bytes, flags, ..] = *head;
+        // None of it in the clip, no bit is copied (PAC's 8 by 8 below the
+        // display and right of it, traced: case:corpus/pac).
+        let clip = self.drawn_in()?.clip;
+        let across = clip.right.min(i32::from(x) + i32::from(width as i16)) - clip.left.max(i32::from(x));
+        let down = clip.bottom.min(i32::from(y) + i32::from(height as i16)) - clip.top.max(i32::from(y));
+        if across <= 0 || down <= 0 {
+            return Ok(7_110.0);
+        }
         let height = f64::from(height as i16).max(0.0);
         if flags & 0x8000 != 0 {
             // Compressed by rows: 11,920, and a row 968 and 115.9 a byte,
@@ -594,31 +604,31 @@ impl Engine {
         }
         let row_bytes = f64::from(row_bytes);
         let offscreen = self.drawing_offscreen()?;
-        let below_top = if y == 0 { 0.0 } else { 330.0 };
-        // At a column a multiple of 16, about half: 10,620 and a row 91.75
+        let below_top = if y == 0 { 0.0 } else { 340.0 };
+        // At a column a multiple of 16, about half: 10,610 and a row 91.75
         // and 15.9 a byte (8 by 8, 16 by 8 and 8 by 16 at column 0, row 0,
-        // case:trapcost16; 64 by 32, 17,705, case:trapcost10); off the
-        // screen 417 less (64 by 32 alone); at a row other than 0 not
-        // measured.
+        // case:trapcost16; 64 by 32, 17,705, case:trapcost10; PAC's 8 by 8,
+        // at row 0 and, 340 more, 19 others, traced); off the screen 417
+        // less (64 by 32 alone).
         if x % 16 == 0 {
-            let part = if offscreen { 10_203.0 } else { 10_620.0 };
-            return Ok(part + height * (91.75 + 15.9 * row_bytes));
+            let part = if offscreen { 10_193.0 } else { 10_610.0 };
+            return Ok(part + below_top + height * (91.75 + 15.9 * row_bytes));
         }
         // A bitmap a word across, to the display, by the words of the
         // display a row of it spans: one, 11,529 and 247 a row (8 by 8 and
-        // 8 by 16 at column 3), 494 less shifted by a whole byte (8 by 8 at
-        // column 8, the rows' cost not measured apart); two, 10,700 and
+        // 8 by 16 at column 3), 589 less shifted by a whole byte (8 by 8 at
+        // column 8, traced in PAC, the rows' cost not measured apart); two, 10,700 and
         // 442.5 a row for 16 across (16 by 8 at column 3, case:trapcost16,
         // and 16 square at 8 8, case:trapcost3), 329 more for 8 across (at
         // 75 and 76), its rows not measured apart; 330 more at a row other
-        // than 0 (8 by 8 at 68, 72, 75 and 76, rows 0 and 68). Off the
+        // than 0 (340 for PAC's, traced; 8 by 8 at 68, 72, 75 and 76, rows 0 and 68). Off the
         // screen, not measured.
         if row_bytes <= 2.0 && !offscreen {
             let width = width as i16;
             let last = x + width.max(1) - 1;
             let words = last.div_euclid(16) - x.div_euclid(16) + 1;
             let (part, row) = match (words, x % 8 == 0, width > 8) {
-                (1, true, _) => (11_035.0, 247.0),
+                (1, true, _) => (10_940.0, 247.0),
                 (1, false, _) => (11_529.0, 247.0),
                 (_, _, false) => (11_029.0, 442.5),
                 (_, _, true) => (10_700.0, 442.5),

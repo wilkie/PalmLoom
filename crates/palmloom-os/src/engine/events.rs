@@ -363,8 +363,9 @@ pub enum Step {
     /// The pen put down at a point of the screen, and lifted so many ticks
     /// later.
     Tap { x: i16, y: i16, at: u32, held: u32 },
-    /// Keys typed, their characters queued at a tick.
-    Keys { text: Vec<u8>, at: u32 },
+    /// Keys typed, their characters queued at a tick and so many of the
+    /// processor's clocks into it.
+    Keys { text: Vec<u8>, at: u32, into: u64 },
     /// A hard button pressed at a tick, by its name, and held so many.
     Button { name: String, at: u32, held: u32 },
 }
@@ -386,10 +387,11 @@ pub(super) enum Later {
         ms: u32,
     },
     /// Keys the host types, its `EvtEnqueueKey` queuing them, and when, in
-    /// ticks.
+    /// ticks, and the clocks into that one.
     Keys {
         text: Vec<u8>,
         at: u32,
+        into: u64,
     },
     /// A hard button the host presses: its key's character, when it goes
     /// down and how long it is held, in ticks.
@@ -667,6 +669,7 @@ impl Engine {
                     self.events.later.push_back(Later::Keys {
                         text: text.as_bytes().to_vec(),
                         at,
+                        into: 0,
                     });
                 }
                 continue;
@@ -765,7 +768,7 @@ impl Engine {
                 at,
                 ticks: held,
             },
-            Step::Keys { text, at } => Later::Keys { text, at },
+            Step::Keys { text, at, into } => Later::Keys { text, at, into },
             Step::Button { name, at, held } => {
                 let Some(character) = button_character(&name) else {
                     return false;
@@ -1820,6 +1823,19 @@ impl Engine {
         self.pictures_taken(Some(tap))
     }
 
+    /// The pictures taken before the pen next comes down, for a wait that
+    /// asks for the pen alone: keys typed and buttons pressed before then
+    /// change nothing of it [measured: case:corpus/loderunnerserial].
+    pub(super) fn pictures_before_pen(&mut self) -> Answer {
+        self.read_pen_requests();
+        let tap = self.events.later.iter().filter_map(|later| match later {
+            Later::Tap { at, .. } | Later::Stroke { at, .. } => Some(*at),
+            _ => None,
+        });
+        let tap = tap.min();
+        self.pictures_until(tap)
+    }
+
     /// The pictures due while a program works on, waiting for nothing,
     /// taken as they are due: a curve half drawn, as the host sees it. Not
     /// within a line the program is sending, which the host waits out. One
@@ -1968,7 +1984,7 @@ impl Engine {
             .iter()
             .position(|later| matches!(later, Later::Keys { at: typed, .. } if *typed == at));
         match index.and_then(|index| self.events.later.remove(index)) {
-            Some(Later::Keys { text, at }) => {
+            Some(Later::Keys { text, at, .. }) => {
                 self.events.ticks = self.events.ticks.max(at);
                 Ok(Some(text))
             }
@@ -2002,7 +2018,7 @@ impl Engine {
                 self.events
                     .later
                     .retain(|later| !matches!(later, Later::Keys { at, .. } if *at <= waking));
-                self.events.later.push_back(Later::Keys { text, at: waking });
+                self.events.later.push_back(Later::Keys { text, at: waking, into: 0 });
             }
         } else if let Some(text) = self.keys_next()? {
             self.type_keys(&text);
@@ -2152,7 +2168,7 @@ impl Engine {
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;
             }
-            Some(Later::Keys { text, at }) => {
+            Some(Later::Keys { text, at, .. }) => {
                 self.events.ticks = self.events.ticks.max(at);
                 self.type_keys(&text);
             }
@@ -2206,12 +2222,15 @@ impl Engine {
     /// the writing area].
     fn keys_due(&mut self) {
         let ticks = self.events.ticks;
+        let now = self.cpu.cycles.saturating_sub(self.cycles_counted) + TICKS_OWN;
         let mut kept = VecDeque::new();
         let mut pen = None;
         let free = !self.pen_down_now() && !self.events.said_down;
         while let Some(later) = self.events.later.pop_front() {
             match later {
-                Later::Keys { text, at } if at <= ticks => self.type_keys(&text),
+                Later::Keys { text, at, into } if at < ticks || (at == ticks && into <= now) => {
+                    self.type_keys(&text);
+                }
                 Later::Key { key, at } if at <= ticks => self.enqueue_key(key),
                 Later::Button { character, at, held } if at <= ticks => {
                     self.press_button(character, at, held);

@@ -1,0 +1,3 @@
+about = "What WinDrawBitmap costs by where the bitmap is in memory, and outside the clip"
+configurations = ["iii-30"]
+timeout = 600

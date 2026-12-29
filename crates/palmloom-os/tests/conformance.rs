@@ -157,7 +157,7 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
             let (at, held) = pen_seen(frame, step["hold"].as_f64().unwrap_or(0.3));
             engine.play(Step::Tap { x, y, at, held });
         } else if let Some(text) = step["keys"].as_str() {
-            engine.play(Step::Keys { text: text.as_bytes().to_vec(), at: tick + 1 });
+            engine.play(Step::Keys { text: text.as_bytes().to_vec(), at: tick, into: into_tick(frame) });
         } else if let Some(name) = step["button"].as_str() {
             let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
             if !engine.play(Step::Button { name: name.to_string(), at: tick + 1, held }) {
