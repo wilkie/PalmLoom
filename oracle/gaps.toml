@@ -75,60 +75,6 @@ reason = "Started, Galax takes the processor's level-4 interrupt vector for its 
 
 [[gap]]
 case = "heapplace"
-where = { function = "place", args = "MemPtrNew" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "MemPtrNew again" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "MemHandleNew" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "MemHandleLock" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "MemHandleNew again" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "MemHandleLock again" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "FrmInitForm" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "globals" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
-where = { function = "place", args = "stack" }
-kind = "gap"
-reason = "The reference's dynamic heap holds the system's own chunks and handles as a probe starts, and PalmLoom's holds none of them, so its chunks are not where the reference's are: what agrees is the heap's start, a handle's top bit, handles four bytes apart, chunks by handle from the bottom eight bytes apart and the form among them, chunks by pointer, the stack and the globals from the top."
-
-[[gap]]
-case = "heapplace"
 where = { function = "place", args = "code 1's handle" }
 kind = "gap"
 reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
@@ -157,7 +103,7 @@ reason = "Dali Clock reads the reference's seconds at the reference's moments (t
 case = "appinfo"
 where = { function = "field", args = "codeH" }
 kind = "gap"
-reason = "The SysAppInfoType's codeH: code 1's handle is the one DmGet1Resource gives in both (agreeing), but PalmLoom's heaps do not hold the system's own chunks, so the handle is not where the reference's is (as heapplace's)."
+reason = "The SysAppInfoType's codeH: code 1's handle is the one DmGet1Resource gives in both (agreeing), but PalmLoom's storage heap does not hold the system's own chunks, so the handle is not where the reference's is (as heapplace's)."
 
 [[gap]]
 case = "appinfo"

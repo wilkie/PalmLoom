@@ -230,13 +230,6 @@ pub struct Engine {
     stack_size: u32,
     /// The program's stack's end, past its last byte.
     stack_top: u32,
-    /// What a program's start leaves: its globals' size, and the dynamic
-    /// heap's chunks as they were, by count and bytes, to tell that
-    /// nothing was made since (`MemHeapFreeBytes`).
-    started: Option<(u32, (usize, u32))>,
-    /// What the program has done to the dynamic heap by its traps since it
-    /// started (`memory::HeapStep`).
-    heap_steps: Vec<memory::HeapStep>,
     /// Where `ErrExceptionList` keeps the head of `ErrTry`'s list, made the
     /// first time it is asked.
     exceptions: u32,
@@ -360,8 +353,6 @@ impl Engine {
             cycles_counted: 0,
             live: cost::Live::default(),
             search_refs: [0; 2],
-            started: None,
-            heap_steps: Vec::new(),
             app_info: 0, exceptions: 0,
             colors: window::DEFAULT_COLORS,
             probe_entry: 0,
@@ -407,6 +398,7 @@ impl Engine {
             }
             _ => DEFAULT_STACK,
         };
+        engine.leave_system_chunks()?;
         let top = engine.new_stack(stack)?;
         (engine.stack_size, engine.stack_top) = (stack, top);
 
@@ -1508,6 +1500,7 @@ impl Engine {
         let Some(globals) = self.new_chunk(memory::DYNAMIC, below + above, None) else {
             return fault(format!("globals of {} bytes: no room in the dynamic heap", below + above));
         };
+        self.set_owner(globals, 0)?;
         let a5 = globals + below;
         if let Some(data) = self.resource(*b"data", 0).map(<[u8]>::to_vec) {
             self.unpack_data(&data, a5)?;
@@ -1540,8 +1533,7 @@ impl Engine {
         self.write32(info_out, info)?;
         self.write32(previous_out, previous)?;
         self.write32(globals_out, globals)?;
-        self.started = Some((below + above, self.dynamic_made()));
-        self.heap_steps.clear();
+        self.make_start_chunks()?;
         self.app_info = info;
         self.cpu.registers.a[5] = a5;
         self.cpu.registers.d[0] = 0;

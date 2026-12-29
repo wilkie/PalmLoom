@@ -1783,6 +1783,17 @@ Palm OS 3.3, 2.0 and 1.0; the IIIc's colour; shared libraries; hacks; sound;
 4.1 on a second host; Palm OS 5's 68000 programs. The corpus's survey, run
 from phase 6 on, decides the order.
 
+The dynamic heap is now the device's own. `heapwalk` walks it by its
+chunks' headers: forty handles, four of the system's chunks to move at
+its bottom, 31 not to at its top, and three free runs with a program's
+stack and globals between. PalmLoom begins with those and keeps the heap
+by the ROM's rules: a chunk freed is one with the free runs after it and
+not with the one before, one that cannot grow moves to the first run it
+fits, and with no room the heap is compacted. Every chunk is then where
+the device has it, header and all, through 2,000 random calls and more
+(`memcalls`, `memcalls2`, `memcalls3`). The storage heap follows the same
+rules, but does not hold the databases the device's does.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

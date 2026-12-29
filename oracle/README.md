@@ -1146,6 +1146,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dmcalls`, `dmcalls2` | 120 data manager calls each in a pseudo-random order on one database's records: made, removed, deleted, archived, moved, resized, sorted, sought by category; and every record after each |
 | `txtcalls` | 300 string, font and date calls with pseudo-random arguments, and what each answers |
 | `frmcalls`, `frmcalls2`, `frmcalls3` | 50 form calls each in a pseudo-random order on a form of twelve objects: hidden, shown, moved, given the focus, titled, erased and drawn; and the screen after each |
+| `heapwalk` | The dynamic heap as a program finds it, walked by its chunks' headers: where each is, its size, flags, locks, owner and handle; and after a chunk is made |
+| `memcalls`, `memcalls2`, `memcalls3` | 200, 200 and 400 memory manager calls in a pseudo-random order: chunks made, freed, locked, resized and the heap compacted; ten small ones, ten that fill the heap, and ninety, more than its handles; where the chunk is after each, and the heap's free bytes |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

@@ -1,0 +1,1034 @@
+{
+  "case": "memcalls",
+  "caseHash": "sha256:611a1767a61e1cceca8bc81f5c48fca7e7646beca993f83720e66d48f8e6514c",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 8 6 20 ",
+          "function": "MemHandleNew",
+          "result": "1 20 1 -79674 |0 56654 53250 "
+        },
+        {
+          "args": "1 5 8 87 ",
+          "function": "MemHandleNew",
+          "result": "1 87 1 -79646 |0 56558 53154 "
+        },
+        {
+          "args": "2 9 7 226 ",
+          "function": "MemHandleNew",
+          "result": "1 226 1 -79550 |0 56324 52920 "
+        },
+        {
+          "args": "3 1 7 135 ",
+          "function": "MemHandleNew",
+          "result": "1 135 1 -79316 |0 56180 52776 "
+        },
+        {
+          "args": "4 4 6 168 ",
+          "function": "MemPtrNew",
+          "result": "1 168 -6820 |0 56004 52776 "
+        },
+        {
+          "args": "5 4 1 105 ",
+          "function": "MemSet",
+          "result": "-1 168 -6820 |0 56004 52776 "
+        },
+        {
+          "args": "6 2 3 20 ",
+          "function": "MemHandleNew",
+          "result": "1 20 1 -79172 |0 55976 52748 "
+        },
+        {
+          "args": "7 5 4 97 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 56072 52748 "
+        },
+        {
+          "args": "8 6 8 168 ",
+          "function": "MemHandleNew",
+          "result": "1 168 1 -79144 |0 55896 52572 "
+        },
+        {
+          "args": "9 6 3 35 ",
+          "function": "MemHandleResize",
+          "result": "0 35 1 -79144 |0 56028 52572 "
+        },
+        {
+          "args": "10 3 8 131 ",
+          "function": "MemHandleNew",
+          "result": "1 131 1 -78968 |0 55888 52432 "
+        },
+        {
+          "args": "11 8 0 114 ",
+          "function": "MemHandleResize",
+          "result": "0 114 1 -79674 |0 55792 52432 "
+        },
+        {
+          "args": "12 9 3 71 ",
+          "function": "MemHandleResize",
+          "result": "0 71 1 -79550 |0 55946 52432 "
+        },
+        {
+          "args": "13 9 6 107 ",
+          "function": "MemHandleSetOwner",
+          "result": "107 71 1 -79550 |0 55946 52432 "
+        },
+        {
+          "args": "14 4 0 1415 ",
+          "function": "MemPtrFree",
+          "result": "0 |0 56122 52432 "
+        },
+        {
+          "args": "15 2 4 103 ",
+          "function": "MemHandleLock",
+          "result": "-1 20 2 -79172 |0 56122 52432 "
+        },
+        {
+          "args": "16 3 0 2529 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 56262 52572 "
+        },
+        {
+          "args": "17 7 9 1062 ",
+          "function": "MemHandleNew",
+          "result": "1 1062 1 -78968 |0 55192 51502 "
+        },
+        {
+          "args": "18 0 3 244 ",
+          "function": "MemPtrNew",
+          "result": "1 244 -7072 |0 54940 51502 "
+        },
+        {
+          "args": "19 3 2 3290 ",
+          "function": "MemHandleNew",
+          "result": "1 3290 1 -77898 |0 51642 48204 "
+        },
+        {
+          "args": "20 2 1 151 ",
+          "function": "MemHandleResize",
+          "result": "257 20 2 -79172 |0 51642 48204 "
+        },
+        {
+          "args": "21 5 6 175 ",
+          "function": "MemHandleNew",
+          "result": "1 175 1 -74600 |0 51458 48020 "
+        },
+        {
+          "args": "22 9 6 194 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 51538 48020 "
+        },
+        {
+          "args": "23 0 8 818 ",
+          "function": "MemPtrFree",
+          "result": "0 |0 51790 48020 "
+        },
+        {
+          "args": "24 4 0 194 ",
+          "function": "MemHandleNew",
+          "result": "1 194 1 -79550 |0 51588 48020 "
+        },
+        {
+          "args": "25 8 9 74 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 114 1 -79674 |0 51588 48020 "
+        },
+        {
+          "args": "26 3 0 821 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 3290 1 -77898 |0 51588 48020 "
+        },
+        {
+          "args": "27 5 8 173 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 51772 48204 "
+        },
+        {
+          "args": "28 5 3 183 ",
+          "function": "MemHandleNew",
+          "result": "1 183 1 -74600 |0 51580 48012 "
+        },
+        {
+          "args": "29 9 6 98 ",
+          "function": "MemHandleNew",
+          "result": "1 98 1 -79100 |0 51474 48012 "
+        },
+        {
+          "args": "30 7 5 34 ",
+          "function": "MemHandleLock",
+          "result": "-1 1062 2 -78968 |0 51474 48012 "
+        },
+        {
+          "args": "31 4 3 158 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 51676 48012 "
+        },
+        {
+          "args": "32 9 5 95 ",
+          "function": "MemHandleResize",
+          "result": "0 95 1 -79100 |0 51676 48012 "
+        },
+        {
+          "args": "33 1 4 3989 ",
+          "function": "MemHandleResize",
+          "result": "0 3989 1 -74408 |0 47822 44014 "
+        },
+        {
+          "args": "34 8 4 140 ",
+          "function": "MemHandleResize",
+          "result": "0 140 1 -79674 |0 47798 44014 "
+        },
+        {
+          "args": "35 7 2 84 ",
+          "function": "MemHandleUnlock",
+          "result": "0 1062 1 -78968 |0 47798 44014 "
+        },
+        {
+          "args": "36 2 4 164 ",
+          "function": "MemHeapCompact",
+          "result": "0 20 2 -79172 |0 47800 44382 "
+        },
+        {
+          "args": "37 7 1 179 ",
+          "function": "MemHandleLock",
+          "result": "-1 1062 2 -79144 |0 47800 44382 "
+        },
+        {
+          "args": "38 1 5 114 ",
+          "function": "MemHandleResize",
+          "result": "0 114 1 -74776 |0 51676 44382 "
+        },
+        {
+          "args": "39 1 1 65 ",
+          "function": "MemHandleLock",
+          "result": "-1 114 2 -74776 |0 51676 44382 "
+        },
+        {
+          "args": "40 3 8 68 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 3290 1 -78074 |0 51676 44382 "
+        },
+        {
+          "args": "41 8 5 58 ",
+          "function": "MemHeapCompact",
+          "result": "0 140 1 -79674 |0 51676 48258 "
+        },
+        {
+          "args": "42 0 4 153 ",
+          "function": "MemHandleNew",
+          "result": "1 153 1 -74654 |0 51514 48096 "
+        },
+        {
+          "args": "43 4 4 45 ",
+          "function": "MemPtrNew",
+          "result": "1 45 -6654 |0 51460 48096 "
+        },
+        {
+          "args": "44 8 3 2093 ",
+          "function": "MemHandleResize",
+          "result": "0 2093 1 -74492 |0 49506 45994 "
+        },
+        {
+          "args": "45 1 6 2 ",
+          "function": "MemHandleResize",
+          "result": "0 2 2 -74776 |0 49618 45994 "
+        },
+        {
+          "args": "46 2 4 49 ",
+          "function": "MemMove",
+          "result": "-1 20 2 -79172 |0 49618 45994 "
+        },
+        {
+          "args": "47 4 7 190 ",
+          "function": "MemPtrSize",
+          "result": "45 45 -6654 |0 49618 45994 "
+        },
+        {
+          "args": "48 5 3 2661 ",
+          "function": "MemHandleLock",
+          "result": "-1 183 2 -79526 |0 49618 45994 "
+        },
+        {
+          "args": "49 3 7 191 ",
+          "function": "MemHandleResize",
+          "result": "0 191 1 -78074 |0 52716 45994 "
+        },
+        {
+          "args": "50 3 8 50 ",
+          "function": "MemMove",
+          "result": "-1 191 1 -78074 |0 52716 45994 "
+        },
+        {
+          "args": "51 0 8 49 ",
+          "function": "MemHandleLock",
+          "result": "-1 153 2 -74654 |0 52716 45994 "
+        },
+        {
+          "args": "52 9 5 15 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 95 1 -79334 |0 52716 45994 "
+        },
+        {
+          "args": "53 1 8 170 ",
+          "function": "MemHandleLock",
+          "result": "-1 2 3 -74776 |0 52716 45994 "
+        },
+        {
+          "args": "54 7 4 91 ",
+          "function": "MemHandleResize",
+          "result": "0 91 2 -79144 |0 53686 45994 "
+        },
+        {
+          "args": "55 5 6 159 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 53878 45994 "
+        },
+        {
+          "args": "56 7 3 189 ",
+          "function": "MemHandleUnlock",
+          "result": "0 91 1 -79144 |0 53878 45994 "
+        },
+        {
+          "args": "57 0 1 143 ",
+          "function": "MemHandleLock",
+          "result": "-1 153 3 -74654 |0 53878 45994 "
+        },
+        {
+          "args": "58 2 2 78 ",
+          "function": "MemHandleUnlock",
+          "result": "0 20 1 -79172 |0 53878 45994 "
+        },
+        {
+          "args": "59 2 1 38 ",
+          "function": "MemHandleResize",
+          "result": "0 38 1 -79674 |0 53860 45994 "
+        },
+        {
+          "args": "60 8 9 121 ",
+          "function": "MemHandleSetOwner",
+          "result": "121 2093 1 -74492 |0 53860 45994 "
+        },
+        {
+          "args": "61 2 0 101 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 38 1 -79674 |0 53860 45994 "
+        },
+        {
+          "args": "62 3 6 157 ",
+          "function": "MemHandleResize",
+          "result": "0 157 1 -78074 |0 53894 45994 "
+        },
+        {
+          "args": "63 5 9 188 ",
+          "function": "MemPtrNew",
+          "result": "1 188 -6850 |0 53698 45994 "
+        },
+        {
+          "args": "64 0 0 178 ",
+          "function": "MemHandleUnlock",
+          "result": "0 153 2 -74654 |0 53698 45994 "
+        },
+        {
+          "args": "65 3 6 64 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 53864 45994 "
+        },
+        {
+          "args": "66 9 4 92 ",
+          "function": "MemHandleSetOwner",
+          "result": "92 95 1 -79334 |0 53864 45994 "
+        },
+        {
+          "args": "67 8 3 189 ",
+          "function": "MemHandleLock",
+          "result": "-1 2093 2 -74492 |0 53864 45994 "
+        },
+        {
+          "args": "68 5 2 31 ",
+          "function": "MemPtrResize",
+          "result": "0 31 -6850 |0 54020 45994 "
+        },
+        {
+          "args": "69 7 6 94 ",
+          "function": "MemHandleLock",
+          "result": "-1 91 2 -79144 |0 54020 45994 "
+        },
+        {
+          "args": "70 3 2 164 ",
+          "function": "MemHandleNew",
+          "result": "1 164 1 -79526 |0 53848 45994 "
+        },
+        {
+          "args": "71 0 2 95 ",
+          "function": "MemHeapScramble",
+          "result": "0 153 2 -74654 |0 53848 45994 "
+        },
+        {
+          "args": "72 8 5 45 ",
+          "function": "MemHandleLock",
+          "result": "-1 2093 3 -74492 |0 53848 45994 "
+        },
+        {
+          "args": "73 3 4 12 ",
+          "function": "MemHandleResize",
+          "result": "0 12 1 -79526 |0 54000 45994 "
+        },
+        {
+          "args": "74 8 9 19 ",
+          "function": "MemHandleResize",
+          "result": "0 19 3 -74492 |0 56074 45994 "
+        },
+        {
+          "args": "75 2 8 547 ",
+          "function": "MemHandleResize",
+          "result": "0 547 1 -79044 |0 55564 45994 "
+        },
+        {
+          "args": "76 2 3 1409 ",
+          "function": "MemHandleResize",
+          "result": "0 1409 1 -79044 |0 54702 45994 "
+        },
+        {
+          "args": "77 9 3 135 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 54806 45994 "
+        },
+        {
+          "args": "78 8 0 85 ",
+          "function": "MemHandleLock",
+          "result": "-1 19 4 -74492 |0 54806 45994 "
+        },
+        {
+          "args": "79 9 9 59 ",
+          "function": "MemHandleNew",
+          "result": "1 59 1 -79628 |0 54738 45994 "
+        },
+        {
+          "args": "80 8 3 4 ",
+          "function": "MemHandleResize",
+          "result": "0 4 4 -74492 |0 54754 45994 "
+        },
+        {
+          "args": "81 9 3 57 ",
+          "function": "MemHandleResize",
+          "result": "0 57 1 -79628 |0 54754 45994 "
+        },
+        {
+          "args": "82 3 5 89 ",
+          "function": "MemHeapScramble",
+          "result": "0 12 1 -79526 |0 54754 45994 "
+        },
+        {
+          "args": "83 3 2 74 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 12 1 -79526 |0 54754 45994 "
+        },
+        {
+          "args": "84 9 1 146 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 57 1 -79628 |0 54754 45994 "
+        },
+        {
+          "args": "85 3 7 178 ",
+          "function": "MemHandleLock",
+          "result": "-1 12 2 -79526 |0 54754 45994 "
+        },
+        {
+          "args": "86 7 7 132 ",
+          "function": "MemHandleUnlock",
+          "result": "0 91 1 -79144 |0 54754 45994 "
+        },
+        {
+          "args": "87 7 7 166 ",
+          "function": "MemMove",
+          "result": "-1 91 1 -79144 |0 54754 45994 "
+        },
+        {
+          "args": "88 3 9 186 ",
+          "function": "MemHandleUnlock",
+          "result": "0 12 1 -79526 |0 54754 45994 "
+        },
+        {
+          "args": "89 3 4 3731 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 54774 45994 "
+        },
+        {
+          "args": "90 6 8 1911 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 35 1 -79230 |0 54774 45994 "
+        },
+        {
+          "args": "91 7 9 142 ",
+          "function": "MemHandleResize",
+          "result": "0 142 1 -79526 |0 54724 45994 "
+        },
+        {
+          "args": "92 9 4 148 ",
+          "function": "MemHandleLock",
+          "result": "-1 57 2 -79628 |0 54724 45994 "
+        },
+        {
+          "args": "93 0 9 154 ",
+          "function": "MemHeapCompact",
+          "result": "0 153 2 -74654 |0 54722 48084 "
+        },
+        {
+          "args": "94 1 4 120 ",
+          "function": "MemHandleResize",
+          "result": "257 2 3 -74776 |0 54722 48084 "
+        },
+        {
+          "args": "95 2 4 253 ",
+          "function": "MemHandleLock",
+          "result": "-1 1409 2 -79410 |0 54722 48084 "
+        },
+        {
+          "args": "96 8 2 180 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 54734 48096 "
+        },
+        {
+          "args": "97 2 0 271 ",
+          "function": "MemHandleSetOwner",
+          "result": "271 1409 2 -79410 |0 54734 48096 "
+        },
+        {
+          "args": "98 0 0 57 ",
+          "function": "MemHandleResize",
+          "result": "0 57 2 -74654 |0 54830 48096 "
+        },
+        {
+          "args": "99 2 8 66 ",
+          "function": "MemHandleLock",
+          "result": "-1 1409 3 -79410 |0 54830 48096 "
+        },
+        {
+          "args": "100 3 9 169 ",
+          "function": "MemHandleNew",
+          "result": "1 169 1 -77992 |0 54652 48096 "
+        },
+        {
+          "args": "101 9 2 521 ",
+          "function": "MemHandleLock",
+          "result": "-1 57 3 -79628 |0 54652 48096 "
+        },
+        {
+          "args": "102 9 9 138 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 54720 48096 "
+        },
+        {
+          "args": "103 0 4 118 ",
+          "function": "MemHandleUnlock",
+          "result": "0 57 1 -74654 |0 54720 48096 "
+        },
+        {
+          "args": "104 6 0 60 ",
+          "function": "MemHandleResize",
+          "result": "0 60 1 -79674 |0 54698 48096 "
+        },
+        {
+          "args": "105 4 4 144 ",
+          "function": "MemPtrFree",
+          "result": "0 |0 54752 48096 "
+        },
+        {
+          "args": "106 5 2 48 ",
+          "function": "MemPtrSize",
+          "result": "31 31 -6850 |0 54752 48096 "
+        },
+        {
+          "args": "107 4 0 67 ",
+          "function": "MemHandleNew",
+          "result": "1 67 1 -77814 |0 54676 48096 "
+        },
+        {
+          "args": "108 4 7 33 ",
+          "function": "MemHandleResize",
+          "result": "0 33 1 -77814 |0 54710 48096 "
+        },
+        {
+          "args": "109 4 2 1561 ",
+          "function": "MemHandleResize",
+          "result": "0 1561 1 -77814 |0 53182 48096 "
+        },
+        {
+          "args": "110 8 9 123 ",
+          "function": "MemHandleNew",
+          "result": "1 123 1 -76244 |0 53050 48096 "
+        },
+        {
+          "args": "111 2 5 181 ",
+          "function": "MemHandleResize",
+          "result": "0 181 3 -79410 |0 54278 48096 "
+        },
+        {
+          "args": "112 6 5 168 ",
+          "function": "MemHeapScramble",
+          "result": "0 60 1 -79674 |0 54278 48096 "
+        },
+        {
+          "args": "113 5 5 36 ",
+          "function": "MemSet",
+          "result": "-1 31 -6850 |0 54278 48096 "
+        },
+        {
+          "args": "114 4 3 186 ",
+          "function": "MemHandleLock",
+          "result": "-1 1561 2 -77814 |0 54278 48096 "
+        },
+        {
+          "args": "115 5 1 138 ",
+          "function": "MemPtrFree",
+          "result": "0 |0 54318 48096 "
+        },
+        {
+          "args": "116 1 9 48 ",
+          "function": "MemHandleUnlock",
+          "result": "0 2 2 -74776 |0 54318 48096 "
+        },
+        {
+          "args": "117 5 7 70 ",
+          "function": "MemPtrNew",
+          "result": "1 70 -6678 |0 54240 48096 "
+        },
+        {
+          "args": "118 6 4 886 ",
+          "function": "MemHandleLock",
+          "result": "-1 60 2 -79674 |0 54240 48096 "
+        },
+        {
+          "args": "119 4 4 33 ",
+          "function": "MemHandleResize",
+          "result": "0 33 2 -77814 |0 55768 48096 "
+        },
+        {
+          "args": "120 6 5 3057 ",
+          "function": "MemHandleLock",
+          "result": "-1 60 3 -79674 |0 55768 48096 "
+        },
+        {
+          "args": "121 5 5 118 ",
+          "function": "MemPtrResize",
+          "result": "257 70 -6678 |0 55768 48096 "
+        },
+        {
+          "args": "122 2 0 574 ",
+          "function": "MemHandleResize",
+          "result": "0 574 3 -79410 |0 55376 48096 "
+        },
+        {
+          "args": "123 8 8 173 ",
+          "function": "MemHandleLock",
+          "result": "-1 123 2 -76244 |0 55376 48096 "
+        },
+        {
+          "args": "124 4 7 135 ",
+          "function": "MemHandleLock",
+          "result": "-1 33 3 -77814 |0 55376 48096 "
+        },
+        {
+          "args": "125 1 7 48 ",
+          "function": "MemHandleLock",
+          "result": "-1 2 3 -74776 |0 55376 48096 "
+        },
+        {
+          "args": "126 1 1 56 ",
+          "function": "MemHandleResize",
+          "result": "0 56 3 -74776 |0 55322 48096 "
+        },
+        {
+          "args": "127 7 2 38 ",
+          "function": "MemHandleResize",
+          "result": "0 38 1 -79560 |0 55426 48096 "
+        },
+        {
+          "args": "128 3 5 110 ",
+          "function": "MemHandleSetOwner",
+          "result": "110 169 1 -77992 |0 55426 48096 "
+        },
+        {
+          "args": "129 6 7 2171 ",
+          "function": "MemHeapScramble",
+          "result": "0 60 3 -79674 |0 55426 48096 "
+        },
+        {
+          "args": "130 0 2 3 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 57 1 -74654 |0 55426 48096 "
+        },
+        {
+          "args": "131 6 9 20 ",
+          "function": "MemHandleResize",
+          "result": "0 20 3 -79674 |0 55466 48096 "
+        },
+        {
+          "args": "132 3 7 1217 ",
+          "function": "MemHeapScramble",
+          "result": "0 169 1 -77992 |0 55466 48096 "
+        },
+        {
+          "args": "133 7 5 84 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 38 1 -79560 |0 55466 48096 "
+        },
+        {
+          "args": "134 3 1 93 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 169 1 -77992 |0 55466 48096 "
+        },
+        {
+          "args": "135 5 4 91 ",
+          "function": "MemPtrFree",
+          "result": "0 |0 55544 48096 "
+        },
+        {
+          "args": "136 9 9 1528 ",
+          "function": "MemPtrNew",
+          "result": "1 1528 -8386 |0 54008 48096 "
+        },
+        {
+          "args": "137 6 3 135 ",
+          "function": "MemHandleSetOwner",
+          "result": "135 20 3 -79674 |0 54008 48096 "
+        },
+        {
+          "args": "138 1 2 64 ",
+          "function": "MemHandleLock",
+          "result": "-1 56 4 -74776 |0 54008 48096 "
+        },
+        {
+          "args": "139 9 9 694 ",
+          "function": "MemPtrSize",
+          "result": "1528 1528 -8386 |0 54008 48096 "
+        },
+        {
+          "args": "140 3 7 118 ",
+          "function": "MemHandleResize",
+          "result": "0 118 1 -77992 |0 54060 48096 "
+        },
+        {
+          "args": "141 1 1 42 ",
+          "function": "MemHandleResize",
+          "result": "0 42 4 -74776 |0 54074 48096 "
+        },
+        {
+          "args": "142 6 1 4 ",
+          "function": "MemHandleResize",
+          "result": "0 4 3 -79674 |0 54090 48096 "
+        },
+        {
+          "args": "143 4 8 92 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 54132 48096 "
+        },
+        {
+          "args": "144 4 5 182 ",
+          "function": "MemHandleNew",
+          "result": "1 182 1 -78828 |0 53942 48096 "
+        },
+        {
+          "args": "145 4 4 104 ",
+          "function": "MemMove",
+          "result": "-1 182 1 -78828 |0 53942 48096 "
+        },
+        {
+          "args": "146 4 6 19 ",
+          "function": "MemHandleLock",
+          "result": "-1 182 2 -78828 |0 53942 48096 "
+        },
+        {
+          "args": "147 9 9 99 ",
+          "function": "MemPtrSize",
+          "result": "1528 1528 -8386 |0 53942 48096 "
+        },
+        {
+          "args": "148 3 2 129 ",
+          "function": "MemHandleResize",
+          "result": "0 129 1 -77992 |0 53930 48096 "
+        },
+        {
+          "args": "149 4 2 190 ",
+          "function": "MemMove",
+          "result": "-1 182 2 -78828 |0 53930 48096 "
+        },
+        {
+          "args": "150 9 8 2791 ",
+          "function": "MemPtrFree",
+          "result": "0 |0 55466 48096 "
+        },
+        {
+          "args": "151 5 9 3047 ",
+          "function": "MemPtrNew",
+          "result": "1 3047 -29444 |0 52410 45040 "
+        },
+        {
+          "args": "152 1 7 121 ",
+          "function": "MemHandleSetOwner",
+          "result": "121 42 4 -74776 |0 52410 45040 "
+        },
+        {
+          "args": "153 7 7 152 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 38 1 -79560 |0 52410 45040 "
+        },
+        {
+          "args": "154 3 5 157 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 129 1 -77992 |0 52410 45040 "
+        },
+        {
+          "args": "155 3 6 122 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 52548 45040 "
+        },
+        {
+          "args": "156 6 7 155 ",
+          "function": "MemHeapCompact",
+          "result": "0 4 3 -79674 |0 52548 45274 "
+        },
+        {
+          "args": "157 7 5 1961 ",
+          "function": "MemHandleResize",
+          "result": "0 1961 1 -78638 |0 50624 45274 "
+        },
+        {
+          "args": "158 7 2 150 ",
+          "function": "MemHandleResize",
+          "result": "0 150 1 -78638 |0 52436 45274 "
+        },
+        {
+          "args": "159 5 7 2225 ",
+          "function": "MemPtrSize",
+          "result": "3047 3047 -29444 |0 52436 45274 "
+        },
+        {
+          "args": "160 1 9 56 ",
+          "function": "MemHandleSetOwner",
+          "result": "56 42 4 -74776 |0 52436 45274 "
+        },
+        {
+          "args": "161 0 3 61 ",
+          "function": "MemMove",
+          "result": "-1 57 1 -79616 |0 52436 45274 "
+        },
+        {
+          "args": "162 1 3 962 ",
+          "function": "MemHandleLock",
+          "result": "-1 42 5 -74776 |0 52436 45274 "
+        },
+        {
+          "args": "163 0 8 1563 ",
+          "function": "MemHandleResize",
+          "result": "0 1563 1 -78480 |0 50930 45274 "
+        },
+        {
+          "args": "164 4 1 3256 ",
+          "function": "MemHandleResize",
+          "result": "257 182 2 -78828 |0 50930 45274 "
+        },
+        {
+          "args": "165 7 8 95 ",
+          "function": "MemHeapCompact",
+          "result": "0 150 1 -79662 |0 50930 45274 "
+        },
+        {
+          "args": "166 9 1 2628 ",
+          "function": "MemHandleNew",
+          "result": "1 2628 1 -74726 |0 48294 42638 "
+        },
+        {
+          "args": "167 0 9 1328 ",
+          "function": "MemHeapCompact",
+          "result": "0 1563 1 -78638 |0 48294 42638 "
+        },
+        {
+          "args": "168 8 7 2515 ",
+          "function": "MemHeapScramble",
+          "result": "0 123 2 -76244 |0 48294 42638 "
+        },
+        {
+          "args": "169 7 0 106 ",
+          "function": "MemHandleResize",
+          "result": "0 106 1 -79662 |0 48338 42638 "
+        },
+        {
+          "args": "170 0 4 123 ",
+          "function": "MemHandleResize",
+          "result": "0 123 1 -78638 |0 49778 42638 "
+        },
+        {
+          "args": "171 9 7 1827 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 52414 45274 "
+        },
+        {
+          "args": "172 3 9 159 ",
+          "function": "MemHandleNew",
+          "result": "1 159 1 -78506 |0 52246 45274 "
+        },
+        {
+          "args": "173 0 4 200 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 123 1 -78638 |0 52246 45274 "
+        },
+        {
+          "args": "174 7 7 2486 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 52360 45274 "
+        },
+        {
+          "args": "175 8 6 1513 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 52492 45274 "
+        },
+        {
+          "args": "176 9 5 2969 ",
+          "function": "MemHandleNew",
+          "result": "1 2969 1 -74726 |0 49514 42296 "
+        },
+        {
+          "args": "177 2 9 45 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 50096 42296 "
+        },
+        {
+          "args": "178 8 5 142 ",
+          "function": "MemPtrNew",
+          "result": "1 142 -6750 |0 49946 42296 "
+        },
+        {
+          "args": "179 6 9 21 ",
+          "function": "MemHandleUnlock",
+          "result": "0 4 2 -79674 |0 49946 42296 "
+        },
+        {
+          "args": "180 6 4 172 ",
+          "function": "MemHandleUnlock",
+          "result": "0 4 1 -79674 |0 49946 42296 "
+        },
+        {
+          "args": "181 6 3 1177 ",
+          "function": "MemHandleUnlock",
+          "result": "-1 4 1 -79674 |0 49946 42296 "
+        },
+        {
+          "args": "182 0 5 41 ",
+          "function": "MemHandleResize",
+          "result": "0 41 1 -78638 |0 50028 42296 "
+        },
+        {
+          "args": "183 6 7 49 ",
+          "function": "MemHandleLock",
+          "result": "-1 4 2 -79674 |0 50028 42296 "
+        },
+        {
+          "args": "184 5 2 92 ",
+          "function": "MemPtrResize",
+          "result": "0 92 -29444 |0 52984 42296 "
+        },
+        {
+          "args": "185 8 5 849 ",
+          "function": "MemPtrFree",
+          "result": "0 |0 53134 42296 "
+        },
+        {
+          "args": "186 0 2 2579 ",
+          "function": "MemHandleResize",
+          "result": "0 2579 1 -71748 |0 50596 39708 "
+        },
+        {
+          "args": "187 4 6 157 ",
+          "function": "MemHeapScramble",
+          "result": "0 182 2 -78828 |0 50596 39708 "
+        },
+        {
+          "args": "188 3 4 88 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 50764 39708 "
+        },
+        {
+          "args": "189 4 2 187 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 50954 39708 "
+        },
+        {
+          "args": "190 1 3 171 ",
+          "function": "MemHandleFree",
+          "result": "0 |0 51004 39708 "
+        },
+        {
+          "args": "191 4 7 22 ",
+          "function": "MemHandleNew",
+          "result": "1 22 1 -79662 |0 50974 39708 "
+        },
+        {
+          "args": "192 1 8 65 ",
+          "function": "MemHandleNew",
+          "result": "1 65 1 -79632 |0 50900 39708 "
+        },
+        {
+          "args": "193 6 0 171 ",
+          "function": "MemHandleResize",
+          "result": "257 4 2 -79674 |0 50900 39708 "
+        },
+        {
+          "args": "194 9 4 166 ",
+          "function": "MemMove",
+          "result": "-1 2969 1 -74726 |0 50900 39708 "
+        },
+        {
+          "args": "195 7 1 6 ",
+          "function": "MemPtrNew",
+          "result": "1 6 -6614 |0 50886 39708 "
+        },
+        {
+          "args": "196 8 4 6 ",
+          "function": "MemHandleNew",
+          "result": "1 6 1 -79558 |0 50872 39708 "
+        },
+        {
+          "args": "197 7 5 3809 ",
+          "function": "MemPtrResize",
+          "result": "257 6 -6614 |0 50872 39708 "
+        },
+        {
+          "args": "198 0 8 159 ",
+          "function": "MemMove",
+          "result": "-1 2579 1 -71748 |0 50872 39708 "
+        },
+        {
+          "args": "199 8 6 173 ",
+          "function": "MemHandleLock",
+          "result": "-1 6 2 -79558 |0 50872 39708 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

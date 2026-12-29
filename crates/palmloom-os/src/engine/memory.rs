@@ -4,12 +4,15 @@
 //! error codes, a handle being the address of its chunk's pointer, chunks
 //! by handle made from the bottom of the heap up with eight bytes between
 //! them and chunks by pointer from the top down
-//! [measured: case:memory#handle apart]. **What is in those eight bytes is
-//! not the reference's**: the chunks are kept here, in Rust, and the
-//! guest's memory holds only their contents and the handles' pointers. A
-//! program that reads a chunk's header finds noughts.
+//! [measured: case:memory#handle apart]. The dynamic heap begins as the
+//! reference's does, with the system's own chunks where they are
+//! [measured: case:heapwalk], and is kept as its allocator keeps it, free
+//! runs beside one another apart [read out: Palm III ROM 3.0 +$B31E, a
+//! chunk made; +$B64E, freed; +$B866, resized; +$C03E, the heap
+//! compacted]. The chunks are kept here, in Rust; their headers are
+//! written to the guest's memory too, for the dynamic heap.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use super::{Answer, Engine, Stop, fault};
 
@@ -50,18 +53,70 @@ const BETWEEN: u32 = 2;
 /// The rest of `HOLE`, past the runs: free, where it is not found.
 const UNPLACED: u32 = HOLE - 350;
 /// The handles' pointers, after a heap's header: four bytes each
-/// [measured: case:memory#handle apart, the handles], 256 of them in the
-/// span they are kept in. The storage heap's table is the span's last
+/// [measured: case:memory#handle apart, the handles]: 40 in the dynamic
+/// heap [measured: case:heapwalk#header]; in the storage heap 256 in the
+/// span they are kept in, its table the span's last
 /// 182, 144 of them free as a probe starts, as the reference's are
 /// [measured: case:handletable, its 144th record's handle the first of
 /// a table made].
+const DYNAMIC_HANDLES: u32 = 40;
 const HANDLES: u32 = 256;
 const STORAGE_HANDLES: u32 = 182;
-/// The dynamic heap's header before its handles' pointers, as Palm OS
-/// documents it: its flags, size, first free chunk, and the pointers'
-/// count and next table. Not measured. The storage heap's is not
-/// modelled: its free bytes are the reference's without one.
-const HEAP_HEADER: u32 = 16;
+/// The dynamic heap's header before its handles' pointers: its flags,
+/// four bytes not told of here, the pointers' count and the offset of the
+/// next table of them [measured: case:heapwalk#header]; and what ends its
+/// chunks, a header of no size. The storage heap's is not modelled: its
+/// free bytes are the reference's without one.
+const HEAP_HEADER: u32 = 12;
+const HEAP_END: u32 = 4;
+/// The system's chunks to move that the dynamic heap holds as a program
+/// starts, from its first: each's size and its handle's place among the
+/// pointers. None is locked [measured: case:heapwalk].
+const SYSTEM_MOVABLE: [(u32, u32); 4] = [(30, 1), (18, 3), (1_110, 2), (56, 0)];
+/// Where the free run after them ends and another begins, from the heap's
+/// start.
+const SYSTEM_SPLIT: u32 = 71_096;
+/// The system's chunks not to move, from the lowest, by where each's
+/// header is and its size; what is not theirs is free, 24 bytes after the
+/// fourth [measured: case:heapwalk].
+const SYSTEM_FIXED: [(u32, u32); 30] = [
+    (79_416, 60),
+    (79_484, 56),
+    (79_548, 1_536),
+    (81_116, 60),
+    (81_184, 36),
+    (81_228, 16),
+    (81_260, 20),
+    (81_288, 2),
+    (81_304, 32),
+    (81_348, 14),
+    (81_370, 22),
+    (81_400, 110),
+    (81_518, 64),
+    (81_590, 256),
+    (81_854, 38),
+    (81_900, 6_400),
+    (88_308, 46),
+    (88_362, 46),
+    (88_416, 44),
+    (88_468, 192),
+    (88_668, 12),
+    (88_688, 24),
+    (88_720, 3_576),
+    (92_304, 12),
+    (92_328, 36),
+    (92_372, 14),
+    (92_394, 60),
+    (92_462, 8),
+    (92_478, 500),
+    (92_986, 36),
+];
+/// The last of them.
+const SYSTEM_LAST: (u32, u32) = (93_030, 14);
+/// What a program's start makes after its globals, not to move, and a
+/// chunk it makes and frees [measured: case:heapwalk, below the globals].
+const START_CHUNKS: [u32; 3] = [280, 100, 40];
+const START_FREED: u32 = 36;
 /// What a handle is besides its pointer's address: its top bit
 /// [measured: case:heapplace#MemHandleNew, case:heapplace#code 1's
 /// handle]. The bus sees 24 bits, so the handle reads as its pointer.
@@ -77,6 +132,8 @@ const RESIZE_KEPT: u32 = HEADER;
 /// `memErrChunkLocked`: a chunk that cannot grow where it is and may not
 /// move [measured: case:memory#resize/locked, a chunk after it, 6 to 200].
 const ERR_CHUNK_LOCKED: u32 = 0x0101;
+/// `memErrNotEnoughSpace`.
+const ERR_NOT_ENOUGH_SPACE: u32 = 0x0102;
 /// `memErrInvalidParam`.
 const ERR_INVALID_PARAM: u32 = 0x0103;
 
@@ -105,6 +162,11 @@ impl Chunk {
     fn room(size: u32) -> u32 {
         size.next_multiple_of(2).max(2)
     }
+
+    /// Where it ends, by where it is.
+    fn end(&self, at: u32) -> u32 {
+        at + Self::room(self.size) + self.spare
+    }
 }
 
 /// A heap's chunks, by the address of their contents.
@@ -115,11 +177,16 @@ pub(super) struct Heap {
     /// The bytes before its handles' pointers.
     header: u32,
     size: u32,
+    /// What of its size is past its last chunk.
+    end: u32,
     /// The pointers of its first table.
     count: u32,
     /// Those of them a program's own resources hold, as it is installed.
     taken: u32,
     chunks: BTreeMap<u32, Chunk>,
+    /// Where a free run begins that another ends at: the two are apart
+    /// until the first is made one with those after it.
+    splits: BTreeSet<u32>,
     /// The tables of handles' pointers made as its first filled: where
     /// each's first pointer is.
     tables: Vec<u32>,
@@ -140,43 +207,24 @@ const TABLE_HEADER: u32 = 6;
 
 /// The dynamic heap and the storage heap, by their IDs.
 pub(super) fn heaps() -> [Heap; 2] {
-    let heap = |id, base, header, size, count| Heap {
+    let heap = |id, base, header, (size, end), count| Heap {
         id,
         base,
         header,
         size,
+        end,
         count,
         taken: 0,
         chunks: BTreeMap::new(),
+        splits: BTreeSet::new(),
         tables: Vec::new(),
         directory: None,
     };
     let unused = (HANDLES - STORAGE_HANDLES) * 4;
     [
-        heap(0, HEAP, HEAP_HEADER, HEAP_SIZE, HANDLES),
-        heap(1, STORAGE, unused, STORAGE_SIZE, STORAGE_HANDLES),
+        heap(0, HEAP, HEAP_HEADER, (HEAP_SIZE, HEAP_END), DYNAMIC_HANDLES),
+        heap(1, STORAGE, unused, (STORAGE_SIZE, 0), STORAGE_HANDLES),
     ]
-}
-
-/// A run of the dynamic heap as the reference's allocator has it, its
-/// bytes with its header: free; a chunk made since the program started,
-/// by its address and whether it is one not to move; or the system's.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum ReferenceRun {
-    Free(u32),
-    Made(u32, u32, bool),
-    System,
-}
-
-/// What a program has done to the dynamic heap since it started, by a
-/// trap: a chunk made not to move, by its address, and its size; one made
-/// to move, by its handle; one freed; or another change.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum HeapStep {
-    Fixed(u32, u32),
-    Movable(u32, u32),
-    Freed(u32),
-    Other,
 }
 
 /// The heap a program's own chunks are in, and the Data Manager's.
@@ -194,11 +242,11 @@ impl Heap {
     }
 
     fn after(&self) -> u32 {
-        self.base + self.size
+        self.base + self.size - self.end
     }
 
     fn contains(&self, address: u32) -> bool {
-        (self.base..self.after()).contains(&address)
+        (self.base..self.base + self.size).contains(&address)
     }
 
     fn is_handle(&self, handle: u32) -> bool {
@@ -214,17 +262,62 @@ impl Heap {
     /// The free runs of the heap, lowest first: where each begins and ends.
     fn holes(&self) -> Vec<(u32, u32)> {
         let mut holes = Vec::new();
+        let mut free = |mut from: u32, to: u32| {
+            if from < to {
+                for &split in self.splits.range(from + 1..to) {
+                    holes.push((from, split));
+                    from = split;
+                }
+                holes.push((from, to));
+            }
+        };
         let mut from = self.first();
         for (at, chunk) in &self.chunks {
-            if at - HEADER > from {
-                holes.push((from, at - HEADER));
-            }
-            from = at + Chunk::room(chunk.size) + chunk.spare;
+            free(from, at - HEADER);
+            from = chunk.end(*at);
         }
-        if self.after() > from {
-            holes.push((from, self.after()));
-        }
+        free(from, self.after());
         holes
+    }
+
+    /// Whether a free run ends where this address is.
+    fn free_before(&self, at: u32) -> bool {
+        let used = self.chunks.range(..at).next_back();
+        at > used.map_or(self.first(), |(&before, chunk)| chunk.end(before))
+    }
+
+    /// The free runs from an address to the chunk after it made one.
+    fn join(&mut self, from: u32) {
+        let to = self.limit(from);
+        self.splits.retain(|split| !(from..=to).contains(split));
+    }
+
+    /// A chunk put in a free run.
+    fn put(&mut self, at: u32, chunk: Chunk) {
+        self.splits.remove(&(at - HEADER));
+        self.splits.remove(&chunk.end(at));
+        self.chunks.insert(at, chunk);
+    }
+
+    /// A chunk's run made free, apart from those before and after it.
+    fn leave(&mut self, at: u32) -> Option<Chunk> {
+        let chunk = self.chunks.remove(&at)?;
+        let (from, to) = (at - HEADER, chunk.end(at));
+        if self.free_before(from) {
+            self.splits.insert(from);
+        }
+        if self.limit(from) > to {
+            self.splits.insert(to);
+        }
+        Some(chunk)
+    }
+
+    /// A chunk freed: one with the free runs after it, and not with the one
+    /// before it [read out: Palm III ROM 3.0 +$B6E6].
+    fn release(&mut self, at: u32) -> Option<Chunk> {
+        let chunk = self.leave(at)?;
+        self.join(chunk.end(at));
+        Some(chunk)
     }
 
     /// Finds room for a chunk: from the bottom, or from the top [read
@@ -258,11 +351,20 @@ impl Heap {
     fn resize_here(&mut self, at: u32, size: u32) -> bool {
         let chunk = self.chunks[&at];
         let (had, room) = (Chunk::room(chunk.size) + chunk.spare, Chunk::room(size));
-        let room_there = if room < had { had } else { self.limit(at) - at };
-        if room > room_there {
-            return false;
+        if room < had {
+            let over = had - room;
+            let spare = if over < RESIZE_KEPT { over } else { 0 };
+            if spare != over && self.limit(at) > at + had {
+                self.splits.insert(at + had);
+            }
+            self.chunks.insert(at, Chunk { size, spare, ..chunk });
+            return true;
         }
-        let over = room_there - room;
+        // The free runs after it are made one, though it be no use.
+        self.join(at + had);
+        let Some(over) = (self.limit(at) - at).checked_sub(room) else {
+            return false;
+        };
         let spare = if over < RESIZE_KEPT { over } else { 0 };
         self.chunks.insert(at, Chunk { size, spare, ..chunk });
         true
@@ -276,8 +378,8 @@ impl Heap {
             return Some(at);
         }
         let (to, spare) = self.place(size, true, RESIZE_KEPT)?;
-        let chunk = self.chunks.remove(&at)?;
-        self.chunks.insert(to, Chunk { size, spare, ..chunk });
+        let chunk = self.leave(at)?;
+        self.put(to, Chunk { size, spare, ..chunk });
         Some(to)
     }
 
@@ -334,7 +436,13 @@ impl Engine {
     /// A chunk in a heap: by handle, from the bottom; by pointer, from the
     /// top.
     pub(super) fn new_chunk(&mut self, heap: usize, size: u32, handle: Option<u32>) -> Option<u32> {
-        let (at, spare) = self.heaps[heap].place(size, handle.is_some(), MADE_KEPT)?;
+        let low = handle.is_some();
+        let (at, spare) = if let Some(found) = self.heaps[heap].place(size, low, MADE_KEPT) {
+            found
+        } else {
+            self.compact(heap).ok()?;
+            self.heaps[heap].place(size, low, MADE_KEPT)?
+        };
         let chunk = Chunk {
             size,
             locks: 0,
@@ -342,7 +450,8 @@ impl Engine {
             spare,
             owner: OWNER,
         };
-        self.heaps[heap].chunks.insert(at, chunk);
+        self.heaps[heap].put(at, chunk);
+        self.write_headers(heap).ok()?;
         Some(at)
     }
 
@@ -352,41 +461,199 @@ impl Engine {
     /// case:memresize].
     fn resize(&mut self, at: u32, size: u32, asked: &str) -> Result<u32, Stop> {
         let chunk = self.chunk_at(at, asked)?;
-        if self.heap_at(at).resize_here(at, size) {
+        let index = self.heap_of(at).expect("a chunk found is in a heap");
+        if self.heaps[index].resize_here(at, size) {
+            self.write_headers(index)?;
             return Ok(0);
         }
         let Some(handle) = chunk.handle.filter(|_| chunk.locks == 0) else {
+            self.write_headers(index)?;
             return Ok(ERR_CHUNK_LOCKED);
         };
-        let Some(bytes) = self
-            .machine
-            .memory
-            .bytes(at & palmloom_machine::ADDRESS_MASK, chunk.size as usize)
-            .map(<[u8]>::to_vec)
-        else {
-            return fault("a chunk that is not in RAM");
+        // The first run it fits, it held where it is as it is looked for,
+        // or the first once the heap is compacted [read out: +$B9D8]; none,
+        // `memErrNotEnoughSpace` [read out: +$BAE4].
+        let mut at = at;
+        let mut found = self.heaps[index].place(size, true, RESIZE_KEPT);
+        if found.is_none() {
+            self.compact(index)?;
+            at = self.read32(handle)?;
+            found = self.heaps[index].place(size, true, RESIZE_KEPT);
+        }
+        let Some((to, spare)) = found else {
+            return Ok(ERR_NOT_ENOUGH_SPACE);
         };
-        // The first run it fits, it held where it is as it is looked for
-        // [read out: +$B9D8].
-        let heap = self.heap_at(at);
-        let Some((to, spare)) = heap.place(size, true, RESIZE_KEPT) else {
-            return fault(format!(
-                "{asked}: no room, and what the reference answers is not measured"
-            ));
-        };
-        heap.chunks.remove(&at);
-        self.heap_at(to).chunks.insert(to, Chunk { size, spare, ..chunk });
+        let bytes = self.chunk_bytes(at, Chunk::room(chunk.size), asked)?;
+        self.heaps[index].leave(at);
+        self.heaps[index].put(to, Chunk { size, spare, ..chunk });
         self.write(to, &bytes)?;
         self.write32(handle, to)?;
+        self.write_headers(index)?;
         Ok(0)
+    }
+
+    fn chunk_bytes(&self, at: u32, size: u32, asked: &str) -> Result<Vec<u8>, Stop> {
+        let bytes = self.machine.memory.bytes(at & palmloom_machine::ADDRESS_MASK, size as usize);
+        bytes.map(<[u8]>::to_vec).ok_or_else(|| Stop::Fault(format!("{asked}: a chunk that is not in RAM")))
+    }
+
+    /// A chunk to move put in the free run that begins at `hole`, which it
+    /// fits or is just after, its handle's pointer with it; the rest of
+    /// the run free, or its own where fewer than eight bytes; and what it
+    /// had free, one with the rest where it was just after [read out: Palm
+    /// III ROM 3.0 +$C22C].
+    fn move_chunk(&mut self, heap: usize, at: u32, hole: u32) -> Answer {
+        let chunk = self.heaps[heap].chunks[&at];
+        let room = Chunk::room(chunk.size);
+        let bytes = self.chunk_bytes(at, room, "a chunk moved")?;
+        let to = hole + HEADER;
+        let run = self.heaps[heap].holes().into_iter().find(|&(from, _)| from == hole);
+        let run_end = run.map_or(hole, |(_, to)| to);
+        self.heaps[heap].leave(at);
+        let spare = if at - HEADER == run_end && chunk.end(at) - at + HEADER > run_end - hole {
+            self.heaps[heap].splits.remove(&run_end);
+            0
+        } else {
+            let over = run_end - (to + room);
+            if over < RESIZE_KEPT { over } else { 0 }
+        };
+        self.heaps[heap].put(to, Chunk { spare, ..chunk });
+        self.write(to, &bytes)?;
+        if let Some(handle) = chunk.handle {
+            self.write32(handle, to)?;
+        }
+        Ok(())
+    }
+
+    /// A heap compacted: its tables of handles' pointers that hold none
+    /// freed but the first; then, from the first free run, each made one
+    /// with those after it, and the chunk after it moved down into it; or
+    /// where that one is locked, the biggest after it that is not and fits,
+    /// the first of them [read out: Palm III ROM 3.0 +$C03E, +$C1AA].
+    fn compact(&mut self, heap: usize) -> Answer {
+        self.free_empty_tables(heap);
+        let mut from = self.heaps[heap].first();
+        while let Some((hole, _)) = self.heaps[heap].holes().into_iter().find(|&(hole, _)| hole >= from) {
+            self.heaps[heap].join(hole + 1);
+            let end = self.heaps[heap].limit(hole);
+            let size = end - hole;
+            let may = |chunk: &Chunk| chunk.locks == 0 && chunk.handle.is_some();
+            let mut after = self.heaps[heap].chunks.range(end..);
+            let Some((&next, chunk)) = after.next() else {
+                break;
+            };
+            let moved = if may(chunk) {
+                Some(next)
+            } else {
+                let mut best = None;
+                let mut most = 0;
+                for (&at, chunk) in after {
+                    let takes = chunk.end(at) - at + HEADER;
+                    if may(chunk) && takes <= size && takes > most {
+                        (best, most) = (Some(at), takes);
+                    }
+                }
+                best
+            };
+            from = if let Some(at) = moved {
+                self.move_chunk(heap, at, hole)?;
+                self.heaps[heap].chunks[&(hole + HEADER)].end(hole + HEADER)
+            } else {
+                end
+            };
+        }
+        self.write_headers(heap)
+    }
+
+    fn free_empty_tables(&mut self, heap: usize) {
+        let mut kept = false;
+        for table in self.heaps[heap].tables.clone() {
+            let held = (0..TABLE_HANDLES).any(|index| self.read32(table + index * 4) != Ok(0));
+            if held {
+                continue;
+            }
+            if kept {
+                self.heaps[heap].release(table - TABLE_HEADER);
+                self.heaps[heap].tables.retain(|&first| first != table);
+            }
+            kept = true;
+        }
+    }
+
+    /// The dynamic heap's chunks' headers written where a program may read
+    /// them: eight bytes before each, its flags, the bytes over what was
+    /// asked for, its size with the header, its locks, its owner and how
+    /// far back its handle's pointer is in words [measured: case:heapwalk].
+    fn write_headers(&mut self, heap: usize) -> Answer {
+        if heap != DYNAMIC {
+            return Ok(());
+        }
+        let chunks: Vec<(u32, Chunk)> = self.heaps[heap].chunks.iter().map(|(&at, &chunk)| (at, chunk)).collect();
+        for (at, chunk) in chunks {
+            self.write_header(at, &chunk)?;
+        }
+        for (from, to) in self.heaps[heap].holes() {
+            self.write32(from, 0x8000_0000 | (to - from))?;
+        }
+        Ok(())
+    }
+
+    fn write_header(&mut self, at: u32, chunk: &Chunk) -> Answer {
+        let from = at - HEADER;
+        let whole = chunk.end(at) - from;
+        self.write32(from, (whole - HEADER - chunk.size) << 24 | whole)?;
+        let back = chunk.handle.map_or(0, |handle| from.wrapping_sub(handle & !HANDLE_BIT) >> 1 & 0x00FF_FFFF);
+        let locks = if chunk.handle.is_some() { chunk.locks.min(15) } else { 15 };
+        self.write32(from + 4, locks << 28 | u32::from(chunk.owner) << 24 | back)
+    }
+
+    /// The dynamic heap as a program finds it, its stack yet to be made:
+    /// the system's chunks where they are.
+    pub(super) fn leave_system_chunks(&mut self) -> Answer {
+        let held = |size, handle| Chunk { size, locks: 0, handle, spare: 0, owner: 0 };
+        self.write16(HEAP, 0x8000)?;
+        self.write16(HEAP + 6, DYNAMIC_HANDLES as u16)?;
+        let mut from = self.heaps[DYNAMIC].first();
+        for (size, place) in SYSTEM_MOVABLE {
+            let handle = (self.heaps[DYNAMIC].handles() + place * 4) | HANDLE_BIT;
+            self.heaps[DYNAMIC].put(from + HEADER, held(size, Some(handle)));
+            self.write32(handle, from + HEADER)?;
+            from += HEADER + size;
+        }
+        for (index, (place, size)) in SYSTEM_FIXED.into_iter().chain([SYSTEM_LAST]).enumerate() {
+            let at = HEAP + place + HEADER;
+            self.heaps[DYNAMIC].put(at, held(size, None));
+            // The bytes over, where they are not free.
+            let next = SYSTEM_FIXED.get(index + 1).map_or(SYSTEM_LAST.0, |next| next.0);
+            if place != SYSTEM_LAST.0 && index != 2 && HEAP + next > at + size {
+                let spare = HEAP + next - (at + size);
+                self.heaps[DYNAMIC].put(at, Chunk { spare, ..held(size, None) });
+            }
+        }
+        self.heaps[DYNAMIC].splits.insert(HEAP + SYSTEM_SPLIT);
+        self.write_headers(DYNAMIC)
+    }
+
+    /// What a program's start makes in the dynamic heap once its globals
+    /// are.
+    pub(super) fn make_start_chunks(&mut self) -> Answer {
+        for size in START_CHUNKS {
+            self.new_chunk(DYNAMIC, size, None);
+        }
+        if let Some(at) = self.new_chunk(DYNAMIC, START_FREED, None) {
+            self.heaps[DYNAMIC].release(at);
+        }
+        self.write_headers(DYNAMIC)
     }
 
     pub(super) fn free(&mut self, at: u32, asked: &str) -> Answer {
         let chunk = self.chunk_at(at, asked)?;
-        self.heap_at(at).chunks.remove(&at);
+        let index = self.heap_of(at).expect("a chunk found is in a heap");
+        self.heaps[index].release(at);
         if let Some(handle) = chunk.handle {
             self.write32(handle, 0)?;
         }
+        self.write_headers(index)?;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -404,7 +671,7 @@ impl Engine {
                 "{asked} of a chunk that is not locked: not measured"
             ));
         };
-        self.heap_at(at).chunks.insert(at, Chunk { locks, ..chunk });
+        self.set_chunk(at, Chunk { locks, ..chunk })?;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -421,9 +688,6 @@ impl Engine {
             return Ok(());
         }
         let at = self.new_chunk(DYNAMIC, size, None).unwrap_or(0);
-        if at != 0 {
-            self.heap_steps.push(HeapStep::Fixed(at, size));
-        }
         self.cpu.registers.a[0] = at;
         Ok(())
     }
@@ -444,7 +708,7 @@ impl Engine {
                 spare: 0,
                 owner: OWNER,
             };
-            heap.chunks.insert(at, held);
+            heap.put(at, held);
             if RUNS.get(index + 1) == Some(&42) {
                 heap.directory = Some(at);
             }
@@ -465,7 +729,7 @@ impl Engine {
             spare,
             owner: OWNER,
         };
-        heap.chunks.insert(at, chunk);
+        heap.put(at, chunk);
         Some(at)
     }
 
@@ -481,7 +745,7 @@ impl Engine {
 
     /// A chunk of the storage heap's held without a handle freed.
     pub(super) fn free_storage_held(&mut self, at: u32) {
-        self.heaps[STORAGE_HEAP].chunks.remove(&at);
+        self.heaps[STORAGE_HEAP].release(at);
     }
 
     /// The storage heap's directory made as big as the databases made
@@ -518,17 +782,9 @@ impl Engine {
             return Ok(());
         }
         let at = if attr & NOT_MOVABLE != 0 {
-            let at = self.new_chunk(heap, size, None).unwrap_or(0);
-            if heap == DYNAMIC && at != 0 {
-                self.heap_steps.push(HeapStep::Fixed(at, size));
-            }
-            at
+            self.new_chunk(heap, size, None).unwrap_or(0)
         } else {
-            let handle = self.new_handle(heap, size)?.unwrap_or(0);
-            if heap == DYNAMIC && handle != 0 {
-                self.heap_steps.push(HeapStep::Movable(handle, size));
-            }
-            handle
+            self.new_handle(heap, size)?.unwrap_or(0)
         };
         self.cpu.registers.a[0] = at;
         Ok(())
@@ -538,7 +794,6 @@ impl Engine {
     pub(super) fn mem_chunk_free(&mut self) -> Answer {
         let at = self.arg32(0)?;
         self.free(at, "MemChunkFree")?;
-        self.heap_steps.push(HeapStep::Freed(at));
         Ok(())
     }
 
@@ -559,7 +814,6 @@ impl Engine {
             .collect();
         for at in freed {
             self.free(at, "MemHeapFreeByOwnerID")?;
-            self.heap_steps.push(HeapStep::Freed(at));
         }
         self.with_arguments(&heap.to_be_bytes(), Self::mem_heap_compact)
     }
@@ -606,7 +860,6 @@ impl Engine {
     /// `Err MemPtrResize(MemPtr p, UInt32 newSize)`.
     pub(super) fn mem_ptr_resize(&mut self) -> Answer {
         self.cpu.registers.d[0] = self.resize(self.arg32(0)?, self.arg32(4)?, "MemPtrResize")?;
-        self.heap_steps.push(HeapStep::Other);
         Ok(())
     }
 
@@ -670,9 +923,6 @@ impl Engine {
             return Ok(());
         }
         let handle = self.new_handle(DYNAMIC, size)?.unwrap_or(0);
-        if handle != 0 {
-            self.heap_steps.push(HeapStep::Movable(handle, size));
-        }
         self.cpu.registers.a[0] = handle;
         Ok(())
     }
@@ -736,14 +986,17 @@ impl Engine {
         let Some(bottom) = self.new_chunk(DYNAMIC, size, None) else {
             return fault(format!("a stack of {size} bytes: no room in the dynamic heap"));
         };
+        self.set_owner(bottom, 0)?;
         Ok(bottom + size)
     }
 
     /// Frees a chunk by its handle, answering nothing.
     pub(super) fn free_handle(&mut self, handle: u32) -> Answer {
         let (at, _) = self.handle(handle, "freeing")?;
-        self.heap_at(at).chunks.remove(&at);
-        self.write32(handle, 0)
+        let index = self.heap_of(at).expect("a chunk found is in a heap");
+        self.heaps[index].release(at);
+        self.write32(handle, 0)?;
+        self.write_headers(index)
     }
 
     /// A handle's chunk: where it is and its size.
@@ -763,7 +1016,6 @@ impl Engine {
         self.forget_loose(self.arg32(0)?);
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleFree")?;
         self.free(at, "MemHandleFree")?;
-        self.heap_steps.push(HeapStep::Freed(self.arg32(0)?));
         Ok(())
     }
 
@@ -821,7 +1073,7 @@ impl Engine {
             return fault("a chunk locked a fifteenth time: not measured");
         }
         let locks = chunk.locks + 1;
-        self.heap_at(at).chunks.insert(at, Chunk { locks, ..chunk });
+        self.set_chunk(at, Chunk { locks, ..chunk })?;
         Ok(at)
     }
 
@@ -870,11 +1122,17 @@ impl Engine {
         Ok(())
     }
 
-    fn set_owner(&mut self, at: u32, owner: u16) -> Answer {
+    /// What a chunk is changed, where it is, its header with it.
+    fn set_chunk(&mut self, at: u32, chunk: Chunk) -> Answer {
+        let heap = self.heap_at(at);
+        heap.chunks.insert(at, chunk);
+        if heap.id == 0 { self.write_header(at, &chunk) } else { Ok(()) }
+    }
+
+    pub(super) fn set_owner(&mut self, at: u32, owner: u16) -> Answer {
         let chunk = self.chunk_at(at, "a chunk's owner")?;
         let owner = owner.to_be_bytes()[1] & 0x0F;
-        self.heap_at(at).chunks.insert(at, Chunk { owner, ..chunk });
-        Ok(())
+        self.set_chunk(at, Chunk { owner, ..chunk })
     }
 
     /// The chunk asked of, by handle or by pointer, and where it is.
@@ -927,7 +1185,7 @@ impl Engine {
     /// case:memflags#reset].
     pub(super) fn mem_chunk_reset_lock(&mut self, of_handle: bool) -> Answer {
         let (at, chunk) = self.asked_chunk(of_handle, "a chunk's locks reset")?;
-        self.heap_at(at).chunks.insert(at, Chunk { locks: 0, ..chunk });
+        self.set_chunk(at, Chunk { locks: 0, ..chunk })?;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -936,7 +1194,6 @@ impl Engine {
     pub(super) fn mem_handle_resize(&mut self) -> Answer {
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleResize")?;
         self.cpu.registers.d[0] = self.resize(at, self.arg32(4)?, "MemHandleResize")?;
-        self.heap_steps.push(HeapStep::Other);
         Ok(())
     }
 
@@ -1073,115 +1330,30 @@ impl Engine {
         Ok(())
     }
 
-    /// The dynamic heap's chunks, by count and bytes.
-    pub(super) fn dynamic_made(&self) -> (usize, u32) {
-        let chunks = &self.heaps[DYNAMIC].chunks;
-        (chunks.len(), chunks.values().map(|chunk| chunk.size).sum())
-    }
-
-    /// `MemHeapFreeBytes` of the dynamic heap: its free bytes and largest
-    /// run as the reference's allocator has them, the program's own chunks
-    /// since it started taken from and given back to the runs it finds
-    /// (`ReferenceRun`, `reference_runs`).
+    /// `MemHeapFreeBytes` of the dynamic heap: its free runs' bytes, their
+    /// headers with them, and the largest less its header [read out: Palm
+    /// III ROM 3.0 +$9676; measured: case:dynheap3, case:dynheap4].
     fn dynamic_free_bytes(&mut self) -> Answer {
-        let runs = self.reference_runs()?;
-        let free: u32 = runs.iter().map(|run| if let ReferenceRun::Free(bytes) = run { *bytes } else { 0 }).sum();
-        let largest = runs
-            .iter()
-            .filter_map(|run| if let ReferenceRun::Free(bytes) = run { Some(bytes.saturating_sub(8)) } else { None })
-            .max()
-            .unwrap_or(0);
+        let runs = self.heaps[DYNAMIC].holes();
+        let free = runs.iter().map(|(from, to)| to - from).sum();
+        let largest = runs.iter().map(|(from, to)| (to - from).saturating_sub(HEADER)).max().unwrap_or(0);
         self.out32(self.arg32(2)?, free)?;
         self.out32(self.arg32(6)?, largest)?;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
 
-    /// The dynamic heap's runs as the reference's allocator has them now,
-    /// from its bottom to its top.
-    ///
-    /// A program finds, its stack of 4096 bytes made, four free runs apart,
-    /// of 69,678, 3,728, 44 and 24 bytes from the bottom up, each its
-    /// chunk's header of 8 with it: `MemHeapFreeBytes` counts those bytes
-    /// free, and the largest run 8 less (each run taken whole by
-    /// `MemPtrNew` in turn, 73,166 free first thing with globals of 300
-    /// [measured: case:dynheap4]). A chunk is 8 bytes and its size made
-    /// even. One not to move, its globals' first and then `MemPtrNew`'s, is
-    /// taken from the top end of the first run from the top it fits, and
-    /// one to move, `MemHandleNew`'s, from the bottom end of the first from
-    /// the bottom; what is left of the run stays one where it is 14 bytes
-    /// or more, and is the chunk's where it is 8 or less. Freed, a chunk
-    /// not to move is a run of its own, not one with a run beside it
-    /// [measured: case:dynheap3, `MemPtrNew` of 1, 2, 3, 100 and 14,848 and
-    /// `MemHandleNew` of 10, and two freed]. A run left of 10 or 12 bytes, a
-    /// chunk resized, a handle freed, another stack, and the system's own
-    /// chunks made since: not measured.
-    fn reference_runs(&self) -> Result<Vec<ReferenceRun>, Stop> {
-        use ReferenceRun::{Free, Made, System};
-        let Some((globals, made)) = self.started else {
-            return fault("MemHeapFreeBytes of heap 0 without a program started: not measured");
-        };
-        if self.stack_size != 4096 {
-            return fault("MemHeapFreeBytes of heap 0, a stack not of 4096 bytes: not measured");
-        }
-        let mut live: Vec<(u32, u32)> = Vec::new();
-        for step in &self.heap_steps {
-            match *step {
-                HeapStep::Fixed(at, size) | HeapStep::Movable(at, size) => live.push((at, size)),
-                HeapStep::Freed(at) => live.retain(|&(chunk, _)| chunk != at),
-                HeapStep::Other => return fault("MemHeapFreeBytes of heap 0 after a chunk resized or a handle freed: not measured"),
-            }
-        }
-        let (count, bytes) = self.dynamic_made();
-        if (count, bytes) != (made.0 + live.len(), made.1 + live.iter().map(|&(_, size)| size).sum::<u32>()) {
-            return fault("MemHeapFreeBytes of heap 0 after the system made chunks of its own: not measured");
-        }
-        let chunk = |size: u32| 8 + size + size % 2;
-        let mut runs = vec![Free(69_678), System, Free(3_728), System, Free(44), System, Free(24)];
-        let place = |runs: &mut Vec<ReferenceRun>, at: u32, size: u32, fixed: bool| -> Result<(), Stop> {
-            let needed = chunk(size);
-            let order: Vec<usize> = if fixed { (0..runs.len()).rev().collect() } else { (0..runs.len()).collect() };
-            let Some(index) = order.into_iter().find(|&index| matches!(runs[index], Free(bytes) if bytes >= needed)) else {
-                return fault("MemHeapFreeBytes of heap 0, a chunk no run holds: not measured");
-            };
-            let Free(bytes) = runs[index] else { unreachable!() };
-            let left = bytes - needed;
-            match left {
-                ..=8 => runs[index] = Made(at, bytes, fixed),
-                14.. if fixed => runs.splice(index..=index, [Free(left), Made(at, needed, true)]).for_each(drop),
-                14.. => runs.splice(index..=index, [Made(at, needed, false), Free(left)]).for_each(drop),
-                _ => return fault(format!("MemHeapFreeBytes of heap 0, a run left of {left} bytes: not measured")),
-            }
-            Ok(())
-        };
-        place(&mut runs, 0, globals, true)?;
-        for step in &self.heap_steps {
-            match *step {
-                HeapStep::Fixed(at, size) => place(&mut runs, at, size, true)?,
-                HeapStep::Movable(at, size) => place(&mut runs, at, size, false)?,
-                HeapStep::Freed(at) => {
-                    let Some(index) = runs.iter().position(|run| matches!(run, Made(chunk, _, _) if *chunk == at)) else {
-                        continue;
-                    };
-                    match runs[index] {
-                        Made(_, bytes, true) => runs[index] = Free(bytes),
-                        _ => return fault("MemHeapFreeBytes of heap 0 after a handle freed: not measured"),
-                    }
-                }
-                HeapStep::Other => {}
-            }
-        }
-        Ok(runs)
-    }
-
     /// `Err MemHeapCompact(UInt16 heapID)`: nought, each heap [measured:
-    /// case:dynheap]. The reference moves an unlocked handle down past a
-    /// chunk freed before it (a scout); PalmLoom moves nothing, its
-    /// addresses never the reference's.
+    /// case:dynheap]; the dynamic heap's chunks moved (`compact`)
+    /// [measured: case:memcalls]. What it moves in the storage heap is not
+    /// measured, and nothing is.
     pub(super) fn mem_heap_compact(&mut self) -> Answer {
         let heap = self.arg16(0)?;
         if heap > 2 {
             return fault(format!("MemHeapCompact of heap {heap}: not measured"));
+        }
+        if heap == 0 {
+            self.compact(DYNAMIC)?;
         }
         self.cpu.registers.d[0] = 0;
         Ok(())

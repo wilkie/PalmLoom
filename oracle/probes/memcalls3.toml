@@ -1,0 +1,3 @@
+about = "400 memory manager calls in a pseudo-random order, seed 1, on up to ninety chunks, more than the heap has handles for"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

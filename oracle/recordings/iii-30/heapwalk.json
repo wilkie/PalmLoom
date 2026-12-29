@@ -1,0 +1,484 @@
+{
+  "case": "heapwalk",
+  "caseHash": "sha256:513b551ac37dfd199602965796d8f2650115eb53e3950d02c88e66e1835f1f76",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "header",
+          "function": "heap",
+          "result": "32768 40 0 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "172 38 0 0 0 0 16 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "210 26 0 0 0 0 24 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "236 1118 0 0 0 0 20 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "1354 64 0 0 0 0 12 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "1418 69678 8 0 free"
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "71096 1496 8 0 free"
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "72592 44 8 0 free"
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "72636 48 0 0 15 2 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "72684 108 0 0 15 2 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "72792 288 0 0 15 2 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "73080 2232 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "75312 4104 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "79416 68 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "79484 64 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "79548 1544 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81092 24 8 0 free"
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81116 68 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81184 44 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81228 32 0 8 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81260 28 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81288 16 0 6 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81304 44 0 4 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81348 22 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81370 30 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81400 118 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81518 72 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81590 264 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81854 46 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "81900 6408 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "88308 54 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "88362 54 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "88416 52 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "88468 200 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "88668 20 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "88688 32 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "88720 3584 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "92304 24 0 4 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "92328 44 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "92372 22 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "92394 68 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "92462 16 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "92478 508 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "92986 44 0 0 15 0 -1 "
+        },
+        {
+          "args": "first",
+          "function": "chunk",
+          "result": "93030 22 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "172 38 0 0 0 0 16 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "210 26 0 0 0 0 24 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "236 1118 0 0 0 0 20 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "1354 64 0 0 0 0 12 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "1418 53286 8 0 free"
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "54704 16392 0 0 15 2 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "71096 1496 8 0 free"
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "72592 44 8 0 free"
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "72636 48 0 0 15 2 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "72684 108 0 0 15 2 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "72792 288 0 0 15 2 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "73080 2232 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "75312 4104 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "79416 68 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "79484 64 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "79548 1544 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81092 24 8 0 free"
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81116 68 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81184 44 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81228 32 0 8 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81260 28 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81288 16 0 6 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81304 44 0 4 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81348 22 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81370 30 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81400 118 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81518 72 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81590 264 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81854 46 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "81900 6408 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "88308 54 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "88362 54 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "88416 52 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "88468 200 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "88668 20 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "88688 32 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "88720 3584 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "92304 24 0 4 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "92328 44 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "92372 22 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "92394 68 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "92462 16 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "92478 508 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "92986 44 0 0 15 0 -1 "
+        },
+        {
+          "args": "probe's chunk made",
+          "function": "chunk",
+          "result": "93030 22 0 0 15 0 -1 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
