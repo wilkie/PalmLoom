@@ -826,6 +826,11 @@ impl Engine {
         self.plot_all(pixels, mode)
     }
 
+    /// How wide the draw window is, as `WinGetWindowExtent` says.
+    pub(super) fn draw_width(&self) -> Result<i32, Stop> {
+        Ok(self.window(self.draw)?.width)
+    }
+
     /// A rectangle drawn in the draw window, rounded.
     pub(super) fn rectangle_in_draw(
         &mut self,

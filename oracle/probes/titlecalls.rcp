@@ -1,0 +1,32 @@
+// The forms the titlecalls probe titles.
+
+FORM ID 2600 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "A title with some room in it"
+    LABEL "Category name" ID 2601 AT (100 1)
+    LABEL "Not usable" ID 2602 AT (60 30) NONUSABLE
+    LABEL "Under the title" AUTOID AT (0 14)
+END
+
+FORM ID 2610 AT (2 60 156 98)
+FRAME MODAL SAVEBEHIND
+HELPID 2690
+BEGIN
+    TITLE "A dialog with room in it"
+    LABEL "Under it" AUTOID AT (0 13)
+END
+
+FORM ID 2620 AT (10 60 140 90)
+NOFRAME MODAL
+BEGIN
+    TITLE "A dialog without a frame"
+END
+
+FORM ID 2630 AT (0 0 160 160)
+USABLE
+BEGIN
+    LABEL "No title at all" AUTOID AT (0 14)
+END
+
+STRING ID 2690 "Help."

@@ -1790,15 +1790,28 @@ impl Engine {
 
     /// `void CategoryTruncateName(Char *name, UInt16 maxWidth)`: a name
     /// that fits in the standard font left as it is [measured:
-    /// case:dateprefs, the Date Book's alarm sound]. One too wide is not
-    /// measured.
+    /// case:dateprefs, the Date Book's alarm sound]; one too wide cut where
+    /// it is (`truncate_category`).
     pub(super) fn category_truncate_name(&mut self) -> Answer {
-        let text = self.string(self.arg32(0)?)?;
-        let most = i32::from(self.arg16(4)?);
-        if Self::measured(0, &text)?.0 > most {
-            return fault("CategoryTruncateName of a name too wide: not measured");
+        self.truncate_category(self.arg32(0)?, i32::from(self.arg16(4)?))
+    }
+
+    /// A name wider than that in the standard font cut to the letters that
+    /// fit with three dots after them, twelve of them at most, and the dots
+    /// written over the rest [read out: Palm III ROM 3.0 +$31D90; measured:
+    /// case:titlecalls#category].
+    pub(super) fn truncate_category(&mut self, name: u32, most: i32) -> Answer {
+        let mut text = self.string(name)?;
+        if Self::measured(0, &text)?.0 <= most {
+            return Ok(());
         }
-        Ok(())
+        let dots = Self::measured(0, b"...")?.0;
+        while !text.is_empty() && Self::measured(0, &text)?.0 + dots > most {
+            text.pop();
+        }
+        text.truncate(12);
+        text.extend_from_slice(b"...\0");
+        self.write(name, &text)
     }
 }
 

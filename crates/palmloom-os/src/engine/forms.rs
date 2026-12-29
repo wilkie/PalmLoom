@@ -582,10 +582,15 @@ impl Engine {
     fn draw_title(&mut self, form: u32, at: u32) -> Answer {
         let text = self.string(self.read32(at + 8)?)?;
         let (wide, _) = Self::measured(TITLE_FONT, &text)?;
-        let ([_, _, width, _], _) = self.window_rectangles(form)?;
+        // As wide as the window drawn in, the form's or not [read out: Palm
+        // III ROM 3.0 +$3CCAE; measured: case:titlecalls#dialog].
+        let width = self.draw_width()?;
         if self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
-            self.rectangle_in_draw([0, 0, width, 12], 0, Mode::Draw)?;
-            let x = (width - wide + 1) / 2;
+            // Its first row a pixel in at each end [read out: +$3CCEA;
+            // measured: case:titlecalls#unframed].
+            self.line_in_draw([1, 0, width - 2, 0], Mode::Draw)?;
+            self.rectangle_in_draw([0, 1, width, 11], 0, Mode::Draw)?;
+            let x = (width - wide + 1) >> 1;
             self.draw_text(TITLE_FONT, &text, (x, 0), Ink::PaintInverted)?;
             // A form with help: at the title's right, a round white place
             // ten wide, and in it the symbol font's "i", character 10
@@ -597,13 +602,14 @@ impl Engine {
             }
             return Ok(());
         }
-        // A title given bounds, as the Address Book's lookup sets them to
-        // its window's: a bar as wide, its text in the middle
-        // [measured: case:datelookup#lookup].
+        // A title given bounds as wide as the window, as the Address Book's
+        // lookup sets them: a bar as wide, its text in the middle
+        // [measured: case:datelookup#lookup]; narrower, a tab as without
+        // [read out: +$3CD8A; measured: case:titlecalls#narrow].
         let (_, _, bar, _) = self.plain_rectangle(at)?;
-        if bar > 0 {
+        if bar == width {
             self.rectangle_in_draw([0, 0, bar, 13], 3, Mode::Draw)?;
-            let x = (bar - wide + 1) / 2;
+            let x = (bar - wide + 1) >> 1;
             return self.draw_text(TITLE_FONT, &text, (x, 1), Ink::PaintInverted);
         }
         self.rectangle_in_draw([0, 0, wide + 5, 15], 3, Mode::Draw)?;
@@ -3066,13 +3072,18 @@ impl Engine {
         self.write_rectangle(self.arg32(4)?, framed)
     }
 
-    /// `const Char *FrmGetTitle(const FormType *formP)`: nil without one.
+    /// `const Char *FrmGetTitle(const FormType *formP)`: nil without one,
+    /// or where it is empty [read out: Palm III ROM 3.0 +$3EB24; measured:
+    /// case:titlecalls#none, case:titlecalls#empty].
     pub(super) fn frm_get_title(&mut self) -> Answer {
         let form = self.form_arg()?;
         let mut title = 0;
         for index in 0..self.object_count(form)? {
             if let (TITLE, at) = self.object(form, index)? {
                 title = self.read32(at + 8)?;
+                if self.byte(title)? == 0 {
+                    title = 0;
+                }
             }
         }
         self.cpu.registers.a[0] = title;
@@ -3780,41 +3791,23 @@ impl Engine {
     }
 
     /// `void FrmCopyTitle(FormType *formP, const Char *newTitle)`: copied
-    /// over the title the form has. Shown, not measured.
+    /// over the title the form has, its room not checked; on a form drawn,
+    /// drawn as `FrmSetTitle` draws it [measured: case:dategoto#chosen, the
+    /// Date Book's week view; case:titlecalls]. A form with no title is
+    /// left.
     pub(super) fn frm_copy_title(&mut self) -> Answer {
         let (form, title) = (self.form_arg()?, self.arg32(4)?);
-        let drawn = self.read16(form + ATTR)? & VISIBLE != 0;
-        if drawn && self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
-            return fault("FrmCopyTitle of a dialog drawn: not measured");
-        }
+        let mut text = self.string(title)?;
+        text.push(0);
         for index in 0..self.object_count(form)? {
-            let (kind, at) = self.object(form, index)?;
-            if kind == TITLE {
-                let text = self.string(title)?;
+            if let (TITLE, at) = self.object(form, index)? {
                 let to = self.read32(at + 8)?;
-                // On a form drawn, the old title's tab erased and the new
-                // drawn [measured: case:dategoto#chosen, the Date Book's
-                // week view].
-                if drawn {
-                    let (wide, _) = Self::measured(TITLE_FONT, &self.string(to)?)?;
-                    let was = self.draw;
-                    self.draw = form;
-                    self.rectangle_in_draw([0, 0, wide + 5, 13], 0, Mode::Erase)?;
-                    self.draw = was;
-                }
+                let old = self.string(to)?;
                 self.write(to, &text)?;
-                self.write(to + text.len() as u32, &[0])?;
-                if drawn {
-                    let was = self.draw;
-                    self.draw = form;
-                    let done = self.draw_title(form, at);
-                    self.draw = was;
-                    return done;
-                }
-                return Ok(());
+                self.retitle(form, at, &old)?;
             }
         }
-        fault("FrmCopyTitle of a form with no title")
+        Ok(())
     }
 }
 
@@ -4691,81 +4684,86 @@ impl Engine {
 
 impl Engine {
     /// `void FrmSetCategoryLabel(const FormType *formP, UInt16 objIndex,
-    /// Char *newLabel)`: the label's text the pointer given, and the label
-    /// moved to end at the form's right [measured: case:address#view,
+    /// Char *newLabel)`: the name cut to 80 pixels where it is
+    /// (`truncate_category`), the label's text the pointer given, and the
+    /// label moved to end at the form's right [measured: case:address#view,
     /// "Unfiled" at 127 in the record view's title, where its resource
-    /// puts it at 123]. Before its form is drawn, as the Address Book's
-    /// record view sets it; a form drawn already, the label drawn again,
-    /// is not measured.
+    /// puts it at 123]. On a form drawn, in the window drawn in: what the
+    /// old label had to the left of it erased, two columns before it too,
+    /// and it drawn, usable or not [read out: Palm III ROM 3.0 +$3E9CE;
+    /// measured: case:titlecalls#category].
     pub(super) fn frm_set_category_label(&mut self) -> Answer {
         let form = self.form_arg()?;
         let (kind, at) = self.object(form, self.arg16(4)?)?;
         if kind != LABEL {
             return fault("FrmSetCategoryLabel of an object not a label");
         }
-        let drawn = self.read16(form + ATTR)? & VISIBLE != 0 && self.read16(at + 6)? & USABLE != 0;
         let font = self.byte(at + 8)?;
-        let was = self.draw;
-        if drawn {
-            let old = self.string(self.read32(at + 10)?)?;
-            let (wide, high) = Self::measured(font, &old)?;
-            let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
-            self.draw = form;
-            self.rectangle_in_draw([i32::from(x), i32::from(y), wide, high], 0, Mode::Erase)?;
-            self.draw = was;
-        }
-        let text = self.arg32(6)?;
-        self.write32(at + 10, text)?;
-        let (width, _) = Self::measured(font, &self.string(text)?)?;
+        let name = self.arg32(6)?;
+        self.truncate_category(name, 80)?;
+        self.write32(at + 10, name)?;
+        let text = self.string(name)?;
+        let (width, high) = Self::measured(font, &text)?;
         let ([_, _, form_width, _], _) = self.window_rectangles(form)?;
-        self.write16(at + 2, (form_width - width) as u16)?;
-        if drawn {
-            self.draw = form;
-            let done = self.draw_object(form, LABEL, at);
-            self.draw = was;
-            return done;
+        let (was, y) = (i32::from(self.read16(at + 2)? as i16), i32::from(self.read16(at + 4)? as i16));
+        let x = form_width - width;
+        self.write16(at + 2, x as u16)?;
+        if self.read16(form + ATTR)? & VISIBLE == 0 {
+            return Ok(());
         }
-        Ok(())
+        if was < x {
+            self.rectangle_in_draw([was, y, x - was, high], 0, Mode::Erase)?;
+        }
+        self.rectangle_in_draw([x - 2, y, 2, high], 0, Mode::Erase)?;
+        self.draw_text(font, &text, (x, y), Ink::Paint)
     }
 }
 
 impl Engine {
     /// `void FrmSetTitle(FormType *formP, Char *newTitle)`: the title the
     /// pointer given. Before the form is drawn, as the Date Book sets its
-    /// date [measured: case:datebook#first]. On a form drawn, the old
-    /// title's tab erased and the new drawn, as the form would be drawn
-    /// with it, shorter or longer; a modal form's bar drawn again
-    /// [measured: case:settitle].
+    /// date [measured: case:datebook#first]; on a form drawn, drawn again
+    /// (`retitle`) [measured: case:settitle, case:titlecalls]. A form with
+    /// no title is left [measured: case:titlecalls#none].
     pub(super) fn frm_set_title(&mut self) -> Answer {
         let form = self.form_arg()?;
         let title = self.arg32(4)?;
         for index in 0..self.object_count(form)? {
             if let (TITLE, at) = self.object(form, index)? {
-                if self.read16(form + ATTR)? & VISIBLE == 0 {
-                    return self.write32(at + 8, title);
-                }
-                let was = self.draw;
-                self.draw = form;
-                let done = self.retitle(form, at, title);
-                self.draw = was;
-                return done;
+                let old = self.string(self.read32(at + 8)?)?;
+                self.write32(at + 8, title)?;
+                self.retitle(form, at, &old)?;
             }
         }
-        fault("FrmSetTitle of a form without a title")
+        Ok(())
     }
 
-    fn retitle(&mut self, form: u32, at: u32, title: u32) -> Answer {
-        let modal = self.read16(form + WINDOW_FLAGS)? & MODAL != 0;
-        let (_, _, bar, _) = self.plain_rectangle(at)?;
-        if !modal && bar <= 0 {
-            let old = self.string(self.read32(at + 8)?)?;
-            let (wide, _) = Self::measured(TITLE_FONT, &old)?;
-            self.rectangle_in_draw([0, 0, wide + 5, 13], 0, Mode::Erase)?;
-        } else if !modal {
-            return fault("FrmSetTitle on a drawn title given bounds: not measured");
+    /// A title drawn again after another, in the window drawn in, where the
+    /// form is shown: a modal form's as it was first; another's, whatever
+    /// its bounds, as a tab, only what is between the two ends of it
+    /// touched. Longer, black to its new end, square but for a pixel;
+    /// shorter, white from its new end to the old, and that end rounded
+    /// again [read out: Palm III ROM 3.0 +$3EB50; measured:
+    /// case:titlecalls].
+    fn retitle(&mut self, form: u32, at: u32, old: &[u8]) -> Answer {
+        if self.read16(form + ATTR)? & VISIBLE == 0 {
+            return Ok(());
         }
-        self.write32(at + 8, title)?;
-        self.draw_title(form, at)
+        if self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
+            return self.draw_title(form, at);
+        }
+        let text = self.string(self.read32(at + 8)?)?;
+        let was = Self::measured(TITLE_FONT, old)?.0;
+        let wide = Self::measured(TITLE_FONT, &text)?.0;
+        if wide > was {
+            self.rectangle_in_draw([was + 3, 0, wide - was + 1, 15], 0, Mode::Draw)?;
+            self.line_in_draw([wide + 4, 1, wide + 4, 13], Mode::Draw)?;
+        } else if wide < was {
+            self.rectangle_in_draw([wide + 5, 0, was - wide, 13], 0, Mode::Erase)?;
+            self.line_in_draw([wide + 4, 0, wide + 4, 0], Mode::Erase)?;
+            self.rectangle_in_draw([wide + 2, 0, 3, 13], 3, Mode::Draw)?;
+        }
+        self.draw_text(TITLE_FONT, &text, (3, 2), Ink::PaintInverted)
     }
 }
 
