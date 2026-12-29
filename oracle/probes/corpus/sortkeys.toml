@@ -1,0 +1,205 @@
+about = "Sort: its about text scrolled to its end, and a word of a memo looked up in the Address Book"
+program = "game-sort"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.6
+tap = [80, 146]
+
+[[timeline]]
+at = 2.35
+keys = "9"
+
+[[timeline]]
+at = 3.1
+tap = [82, 123]
+
+[[timeline]]
+at = 3.85
+tap = [80, 146]
+
+[[timeline]]
+at = 5.1
+picture = "p0"
+
+[[timeline]]
+at = 5.3
+button = "down"
+
+[[timeline]]
+at = 6.6
+tap = [80, 146]
+
+[[timeline]]
+at = 7.05
+tap = [152, 92]
+
+[[timeline]]
+at = 8.05
+tap = [80, 146]
+
+[[timeline]]
+at = 9.55
+picture = "p1"
+
+[[timeline]]
+at = 9.75
+tap = [80, 146]
+
+[[timeline]]
+at = 10.35
+tap = [80, 146]
+
+[[timeline]]
+at = 11.35
+tap = [80, 146]
+
+[[timeline]]
+at = 12.1
+tap = [80, 146]
+
+[[timeline]]
+at = 13.05
+picture = "p2"
+
+[[timeline]]
+at = 13.25
+tap = [80, 146]
+
+[[timeline]]
+at = 14.0
+keys = "Hi"
+
+[[timeline]]
+at = 14.75
+tap = [80, 146]
+
+[[timeline]]
+at = 15.35
+tap = [80, 146]
+
+[[timeline]]
+at = 16.6
+picture = "p3"
+
+[[timeline]]
+at = 16.8
+tap = [80, 146]
+
+[[timeline]]
+at = 17.25
+tap = [80, 146]
+
+[[timeline]]
+at = 17.85
+tap = [80, 146]
+
+[[timeline]]
+at = 18.6
+tap = [80, 146]
+
+[[timeline]]
+at = 19.55
+picture = "p4"
+
+[[timeline]]
+at = 19.75
+tap = [86, 52]
+
+[[timeline]]
+at = 20.75
+tap = [80, 146]
+
+[[timeline]]
+at = 21.5
+tap = [14, 206]
+
+[[timeline]]
+at = 22.4
+tap = [75, 6]
+
+[[timeline]]
+at = 23.1
+tap = [81, 31]
+
+[[timeline]]
+at = 24.1
+tap = [14, 206]
+
+[[timeline]]
+at = 25.0
+tap = [51, 42]
+
+[[timeline]]
+at = 26.5
+picture = "p5"
+
+[[timeline]]
+at = 26.7
+tap = [80, 146]
+
+[[timeline]]
+at = 27.45
+tap = [8, 109]
+
+[[timeline]]
+at = 28.2
+tap = [80, 146]
+
+[[timeline]]
+at = 28.65
+tap = [80, 146]
+
+[[timeline]]
+at = 30.15
+picture = "p6"
+
+[[timeline]]
+at = 30.35
+tap = [80, 146]
+
+[[timeline]]
+at = 31.35
+tap = [14, 206]
+
+[[timeline]]
+at = 32.25
+tap = [81, 53]
+
+[[timeline]]
+at = 33.25
+tap = [80, 146]
+
+[[timeline]]
+at = 34.0
+tap = [80, 146]
+
+[[timeline]]
+at = 35.25
+picture = "p7"
+
+[[timeline]]
+at = 35.45
+tap = [14, 206]
+
+[[timeline]]
+at = 36.35
+tap = [20, 20]
+
+[[timeline]]
+at = 37.35
+tap = [80, 146]
+
+[[timeline]]
+at = 37.8
+tap = [80, 146]
+
+[[timeline]]
+at = 38.4
+tap = [13, 54]
+
+[[timeline]]
+at = 39.35
+picture = "p8"

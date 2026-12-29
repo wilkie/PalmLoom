@@ -177,7 +177,7 @@ impl Engine {
 
     /// Text drawn by the system, as `WinDrawChars` costs; without a ROM's
     /// fonts, 5,443 a character.
-    fn text_shown(&mut self, font: u8, text: &[u8], at: (i32, i32), origin: (i32, i32)) -> Result<f64, Stop> {
+    pub(super) fn text_shown(&mut self, font: u8, text: &[u8], at: (i32, i32), origin: (i32, i32)) -> Result<f64, Stop> {
         let read = self.whole_text_clocks(font, text, at, origin)?;
         Ok(read.unwrap_or(3_600.0 + 5_443.0 * f64::from(u32::try_from(text.len()).unwrap_or(u32::MAX))))
     }

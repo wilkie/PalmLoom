@@ -2028,6 +2028,14 @@ time (`trapcost34`); it was charged one figure whatever it was given. A game
 that draws its road off the screen and a score a second is held to them, nine
 pictures of ten (`corpus/pocketrakeys`).
 
+A menu costs what loading, framing, writing and closing it do, by its size and
+its words; only the bits saved behind it did before (the menus of 90 traced
+runs). `SysHandleEvent` follows a pen on the silkscreen's buttons till it is
+lifted, as `corpus/pilowormkeys` shows. Scrolling a field to its last page
+costs the wrapping back to it, and `PhoneNumberLookup` its way to the Address
+Book (`corpus/sortkeys`, nine pictures of ten); a hard button a dialog or a
+menu took still has the battery read when it was pressed.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

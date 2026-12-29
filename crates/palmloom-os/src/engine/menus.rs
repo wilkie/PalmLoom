@@ -18,6 +18,7 @@
 
 use super::events::{EVENT, WAKE_BY};
 use super::font::Ink;
+use super::frame_clocks::{erase_clocks, invert_clocks, popup_frame_clocks};
 use super::memory::DYNAMIC;
 use super::window::Mode;
 use super::{Answer, Engine, Stop, fault};
@@ -161,6 +162,10 @@ impl Engine {
         };
         let bar = self.lock_handle(handle)?;
         self.write(bar, &resource)?;
+        // The resource found, then 21,800 and 33 a byte (65 loads of 87 to
+        // 651 bytes, traced, within 1,500).
+        let found = self.found_cost(0xA05F, *b"MBAR", id);
+        self.menu_spends(found + 21_800.0 + 33.0 * f64::from(u32::try_from(resource.len()).unwrap_or(u32::MAX)));
         // The pull-downs follow the bar: what the resource has for where
         // they are is nought from PilRC and, from the ROM's compiler, a
         // pointer of its own machine (Memo Pad's 1000 has 0913341C).
@@ -349,7 +354,29 @@ impl Engine {
             self.draw = was;
         }
         self.draw_frame_of(window)?;
+        // Past saving what is behind: the bar's 21,300 and a pull-down's
+        // 25,200, erased and framed (156 and 177 opened by 90 programs,
+        // each step of them the same clocks in all, traced).
+        let own = if whole { 21_300.0 } else { 25_200.0 };
+        let (erased, framed) = (if whole { framed } else { bounds }, bounds);
+        let size = |[_, _, width, height]: [i32; 4]| (f64::from(width), f64::from(height));
+        let ((wide, high), (width, height)) = (size(erased), size(framed));
+        self.menu_spends(own + erase_clocks(wide, high) + popup_frame_clocks(width, height));
         Ok((window, saved))
+    }
+
+    /// Clocks a menu costs the device.
+    fn menu_spends(&mut self, clocks: f64) {
+        self.cpu.cycles += clocks as u64;
+    }
+
+    /// A menu's text drawn, and what it costs with its part of the loop
+    /// over them, 500.
+    fn menu_text(&mut self, text: &[u8], (x, y): (i32, i32)) -> Answer {
+        let ([left, top, _, _], _) = self.window_rectangles(self.draw)?;
+        let clocks = self.text_shown(BOLD, text, (x, y), (left, top))?;
+        self.menu_spends(500.0 + clocks);
+        self.draw_text(BOLD, text, (x, y), Ink::Paint)
     }
 
     /// What is saved behind a pull-down: its frame and shadow, and a
@@ -402,7 +429,7 @@ impl Engine {
             let pull_down = self.pull_down(bar, index)?;
             let [left, top, _, _] = self.rect(pull_down + TITLE_BOUNDS)?;
             let title = self.string(self.read32(pull_down + TITLE)?)?;
-            self.draw_text(BOLD, &title, (left + 4, top), Ink::Paint)?;
+            self.menu_text(&title, (left + 4, top))?;
         }
         Ok(())
     }
@@ -460,6 +487,7 @@ impl Engine {
                 continue;
             }
             if item == chosen {
+                self.menu_spends(400.0 + invert_clocks(0, f64::from(width), f64::from(line)));
                 return self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert);
             }
             y += if self.string(self.read32(at + 4)?)? == b"-" { 5 } else { line };
@@ -489,6 +517,7 @@ impl Engine {
         self.draw = self.read32(bar + BAR_WIN)?;
         let title = self.rect(pull_down + TITLE_BOUNDS)?;
         self.rectangle_in_draw(title, 0, Mode::Invert)?;
+        self.menu_spends(400.0 + invert_clocks(title[0], f64::from(title[2]), f64::from(title[3])));
         self.draw = was;
         Ok(())
     }
@@ -517,6 +546,8 @@ impl Engine {
             if self.byte(at + 3)? != 0 {
                 continue;
             }
+            // Its shortcut's width.
+            self.menu_spends(720.0);
             let text = self.string(self.read32(at + 4)?)?;
             if text == b"-" {
                 // Its dots on the display's even columns, whichever its row
@@ -525,14 +556,15 @@ impl Engine {
                 // at an even column; case:memoclip#launch, at an odd one].
                 let gray = Mode::Gray { from: (bounds[0], y + 2) };
                 self.rectangle_in_draw([0, y + 2, width, 1], 0, gray)?;
+                self.menu_spends(8_200.0);
                 y += 5;
                 continue;
             }
-            self.draw_text(BOLD, &text, (3, y), Ink::Paint)?;
+            self.menu_text(&text, (3, y))?;
             let command = self.byte(at + 2)?;
             if command != 0 {
-                self.draw_text(BOLD, &[COMMAND_STROKE], (stroke_x, y), Ink::Paint)?;
-                self.draw_text(BOLD, &[command], (letter_x, y), Ink::Paint)?;
+                self.menu_text(&[COMMAND_STROKE], (stroke_x, y))?;
+                self.menu_text(&[command], (letter_x, y))?;
             }
             y += Self::measured(STANDARD, b"")?.1;
         }
@@ -551,6 +583,8 @@ impl Engine {
         self.uncover_pull_down(pull_down)?;
         self.forget_window(window)?;
         self.write32(pull_down + MENU_WIN, 0)?;
+        // Past putting back what was behind (170 closed, traced).
+        self.menu_spends(10_400.0);
         self.invert_title(bar, pull_down)
     }
 
@@ -601,6 +635,8 @@ impl Engine {
         self.restore_bits(self.read32(bar + BITS_BEHIND)?, Self::bar_corner())?;
         self.forget_window(window)?;
         self.write32(bar + BAR_WIN, 0)?;
+        // Past putting back what was behind (149 closed, traced).
+        self.menu_spends(13_500.0);
         self.set_bar_attr(bar, VISIBLE, false)
     }
 

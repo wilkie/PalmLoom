@@ -73,6 +73,9 @@ impl Engine {
             *string = self.chunk(bytes.len() as u32)?;
             self.write(*string, &bytes)?;
         }
+        // To the Address Book's start: 3.4 ticks, the strings and it found
+        // and launched (`Sort`'s one lookup, traced).
+        self.cpu.cycles += 564_000;
         let block = self.chunk(PARAMS)?;
         let mut params = vec![0; PARAMS as usize];
         params[0..4].copy_from_slice(&strings[0].to_be_bytes());

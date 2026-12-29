@@ -1232,6 +1232,22 @@ impl Engine {
         Ok(clocks)
     }
 
+    /// What finding the last full page takes, from the text's last line back
+    /// to the page's first: at each, its paragraph wrapped again from its
+    /// start to the line after, 10,700 a line wrapped (`Sort`'s about text,
+    /// 40 wrapped for its page of ten, traced).
+    fn paged_back_clocks(shape: &Shape, top: usize) -> f64 {
+        let (mut within, mut wrapped) = (0, 0);
+        for (line, &start) in shape.starts.iter().enumerate() {
+            let begins = start == 0 || shape.text.get(start - 1) == Some(&b'\n');
+            within = if begins { 0 } else { within + 1 };
+            if line >= top {
+                wrapped += within + 2;
+            }
+        }
+        10_700.0 * count(wrapped)
+    }
+
     /// Whether a field is drawn again as it changes.
     fn shown(&self, field: u32) -> Result<bool, Stop> {
         Ok(self.field_attr(field)? & VISIBLE != 0 && self.forms.active != 0)
@@ -3164,6 +3180,9 @@ impl Engine {
         // text at all [read out: Palm III ROM 3.0 +$371DC, +$372E2;
         // measured: case:fieldcalls, case:memopage#memodown2].
         if self.read32(field + 12)? != 0 {
+            if line == last_page && last_page > 0 {
+                self.spend(Self::paged_back_clocks(&shape, line));
+            }
             self.fields.kept.insert(field, (at, line as u16));
             self.redraw_field(field)?;
             self.field_scrolled(field)?;

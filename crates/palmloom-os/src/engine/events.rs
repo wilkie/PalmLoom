@@ -2089,7 +2089,8 @@ impl Engine {
             return None;
         }
         match self.events.later.remove(index) {
-            Some(Later::Button { character, at, held, .. }) => {
+            Some(Later::Button { character, at, early, held }) => {
+                self.events.button_presses.push((character, at, early, held));
                 self.events.ticks = self.events.ticks.max(at + held);
                 Some(character)
             }

@@ -321,6 +321,13 @@ kind = "gap"
 reason = "The game's loop polls for events and draws at once, and PalmLoom's makes the reference's calls in their order for 8,400 calls and 1,450 ticks, falling 0.94 of a tick behind the reference's count (traced), some 100 clocks a call of several traps. A tap then comes on another turn of the loop, and the balloons are drawn otherwise."
 
 [[gap]]
+case = "corpus/sortkeys"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p8" }
+kind = "gap"
+reason = "The insertion point is shown in the reference's picture and not in PalmLoom's: its blink is counted from the Address Book's lookup list, whose table and focus calls take the reference some two ticks more (traced), and the picture is taken within them of a turn."
+
+[[gap]]
 case = "trapcost22"
 where = { function = "ticks" }
 kind = "gap"

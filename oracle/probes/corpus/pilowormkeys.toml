@@ -1,0 +1,221 @@
+about = "Piloworm: its menus, opened by the silkscreen with the pen held, its worm waiting meanwhile"
+program = "game-piloworm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.6
+tap = [14, 206]
+
+[[timeline]]
+at = 2.5
+tap = [75, 6]
+
+[[timeline]]
+at = 3.2
+tap = [81, 20]
+
+[[timeline]]
+at = 4.2
+tap = [14, 206]
+
+[[timeline]]
+at = 5.1
+tap = [81, 31]
+
+[[timeline]]
+at = 6.1
+tap = [103, 142]
+
+[[timeline]]
+at = 7.1
+tap = [132, 69]
+
+[[timeline]]
+at = 8.6
+picture = "p0"
+
+[[timeline]]
+at = 8.8
+tap = [14, 206]
+
+[[timeline]]
+at = 9.7
+tap = [45, 6]
+
+[[timeline]]
+at = 10.4
+tap = [51, 31]
+
+[[timeline]]
+at = 11.4
+button = "down"
+
+[[timeline]]
+at = 12.3
+tap = [104, 69]
+
+[[timeline]]
+at = 13.05
+tap = [62, 100]
+
+[[timeline]]
+at = 14.15
+picture = "p1"
+
+[[timeline]]
+at = 14.35
+tap = [76, 100]
+
+[[timeline]]
+at = 14.8
+tap = [104, 69]
+
+[[timeline]]
+at = 15.25
+tap = [125, 114]
+
+[[timeline]]
+at = 15.85
+keys = "q"
+
+[[timeline]]
+at = 16.8
+picture = "p2"
+
+[[timeline]]
+at = 17.0
+tap = [34, 100]
+
+[[timeline]]
+at = 18.0
+tap = [118, 69]
+
+[[timeline]]
+at = 18.45
+keys = "9"
+
+[[timeline]]
+at = 19.2
+tap = [34, 69]
+
+[[timeline]]
+at = 20.45
+picture = "p3"
+
+[[timeline]]
+at = 20.65
+tap = [14, 206]
+
+[[timeline]]
+at = 21.55
+tap = [20, 42]
+
+[[timeline]]
+at = 22.55
+tap = [90, 100]
+
+[[timeline]]
+at = 23.3
+tap = [76, 69]
+
+[[timeline]]
+at = 23.75
+tap = [50, 94]
+
+[[timeline]]
+at = 24.7
+picture = "p4"
+
+[[timeline]]
+at = 24.9
+tap = [14, 206]
+
+[[timeline]]
+at = 25.8
+tap = [81, 20]
+
+[[timeline]]
+at = 26.8
+tap = [118, 69]
+
+[[timeline]]
+at = 27.25
+button = "up"
+
+[[timeline]]
+at = 28.55
+tap = [60, 77]
+
+[[timeline]]
+at = 30.05
+picture = "p5"
+
+[[timeline]]
+at = 30.25
+tap = [90, 100]
+
+[[timeline]]
+at = 31.0
+keys = " "
+
+[[timeline]]
+at = 31.6
+tap = [90, 69]
+
+[[timeline]]
+at = 32.6
+tap = [48, 69]
+
+[[timeline]]
+at = 33.7
+picture = "p6"
+
+[[timeline]]
+at = 33.9
+tap = [59, 142]
+
+[[timeline]]
+at = 34.35
+tap = [104, 69]
+
+[[timeline]]
+at = 34.8
+tap = [14, 206]
+
+[[timeline]]
+at = 35.7
+tap = [20, 42]
+
+[[timeline]]
+at = 36.7
+tap = [14, 206]
+
+[[timeline]]
+at = 37.6
+tap = [51, 53]
+
+[[timeline]]
+at = 39.1
+picture = "p7"
+
+[[timeline]]
+at = 39.3
+tap = [70, 154]
+
+[[timeline]]
+at = 40.05
+keys = "12"
+
+[[timeline]]
+at = 40.8
+tap = [34, 38]
+
+[[timeline]]
+at = 41.4
+tap = [62, 38]
+
+[[timeline]]
+at = 42.35
+picture = "p8"

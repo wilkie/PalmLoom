@@ -196,9 +196,12 @@ impl Engine {
                 self.graffiti_tap(x, y)?;
                 true
             }
+            // On the silkscreen's buttons, the pen followed here too till it
+            // is lifted: Piloworm's worm waits meanwhile [measured:
+            // case:corpus/pilowormkeys, traced].
             PEN_DOWN => {
-                if on_silkscreen {
-                    self.take_stroke();
+                if on_silkscreen && self.take_stroke().is_none() {
+                    self.events.ticks += self.held_ticks();
                 }
                 on_silkscreen
             }

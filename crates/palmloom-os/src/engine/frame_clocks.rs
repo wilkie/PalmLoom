@@ -30,6 +30,21 @@ pub(super) fn corner_clocks(radius: u16) -> f64 {
     })
 }
 
+/// `WinEraseRectangle`'s clocks of a square-cornered rectangle of a size.
+pub(super) fn erase_clocks(width: f64, height: f64) -> f64 {
+    5_436.0 + height * (175.65 + 1.0638 * width)
+}
+
+/// `WinInvertRectangle`'s of one at a column.
+pub(super) fn invert_clocks(left: i32, width: f64, height: f64) -> f64 {
+    5_100.0 + height * (99.6 + 17.76 * ((f64::from(left.rem_euclid(8)) + width) / 8.0).ceil())
+}
+
+/// `WinDrawRectangleFrame`'s of the frame of a menu, 0x0205.
+pub(super) fn popup_frame_clocks(width: f64, height: f64) -> f64 {
+    76_500.0 + 151.0 * height + 10.0 * width
+}
+
 impl Engine {
     /// `WinDrawRectangle` and `WinEraseRectangle`. Square-cornered, drawn:
     /// 4,700, and a row 148.4 and 1.235 a column (case:trapcost11), 400
@@ -41,7 +56,7 @@ impl Engine {
         let (rectangle, corner) = (self.arg32(0)?, self.arg16(4)?);
         let (width, height) = self.extent(rectangle)?;
         if erase && corner == 0 {
-            return Ok(5_436.0 + height * (175.65 + 1.0638 * width));
+            return Ok(erase_clocks(width, height));
         }
         let left = self.read16(rectangle)?;
         let within = !left.is_multiple_of(8) || !left.wrapping_add(self.read16(rectangle + 4)?).is_multiple_of(8);
@@ -58,8 +73,7 @@ impl Engine {
     pub(super) fn invert_cost(&self) -> Result<f64, Stop> {
         let rectangle = self.arg32(0)?;
         let (width, height) = self.extent(rectangle)?;
-        let within = f64::from(self.read16(rectangle)? % 8);
-        Ok(5_100.0 + height * (99.6 + 17.76 * ((within + width) / 8.0).ceil()))
+        Ok(invert_clocks(i32::from(self.read16(rectangle)?), width, height))
     }
 
     /// `ScrDisplayMode`: 21,550, and 1,677,200 more to set a depth the
@@ -86,7 +100,7 @@ impl Engine {
             (true, _) => 77_850.0 + 809.0 * height,
             (false, 0 | 1) => 17_700.0 + 96.0 * height,
             (false, 0x0702) => 119_500.0 + 220.0 * height + 10.0 * width,
-            (false, 0x0205) => 76_500.0 + 151.0 * height + 10.0 * width,
+            (false, 0x0205) => popup_frame_clocks(width, height),
             (false, 0x0302) => 78_000.0 + 206.0 * height + 10.0 * width,
             (false, _) => 57_500.0 + 110.0 * height + 10.0 * width,
         })
