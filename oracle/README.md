@@ -1110,6 +1110,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dialoghandler` | `FrmDoDialog` of a form with an event handler: every event it is given, one it takes, a button's too, going no further; a field typed in; and each kind of control tapped in a dialog with none |
 | `menuwhile` | A menu drawn again, another set in its place by `MenuSetActiveMenu` and `MenuSetActiveMenuRscID`, and each disposed of, while they show |
 | `titlecalls` | `FrmSetTitle`, `FrmCopyTitle` and `FrmGetTitle` of forms drawn: a tab, a bar, a dialog with a frame and without, none and an empty one; and `FrmSetCategoryLabel`, a name too long cut |
+| `categoryedges` | Categories named "" and too long, their unique IDs past 127, names cut to a trigger's 70 pixels, a list of names not there, and records moved and deleted by category |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

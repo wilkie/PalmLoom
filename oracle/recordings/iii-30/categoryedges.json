@@ -1,0 +1,466 @@
+{
+  "case": "categoryedges",
+  "caseHash": "sha256:16b7fca339d924e2210b678a4716a3f2c0b67ed8bc90cf09bc09b3cda702244f",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "unnamed, empty",
+          "function": "renamed",
+          "result": "0010",
+          "section": "names"
+        },
+        {
+          "args": "unnamed, empty",
+          "function": "names 0-7",
+          "result": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "names"
+        },
+        {
+          "args": "unnamed, empty",
+          "function": "ids",
+          "result": "000000000100000000000000000000000100",
+          "section": "names"
+        },
+        {
+          "args": "long",
+          "function": "renamed",
+          "result": "0014",
+          "section": "names"
+        },
+        {
+          "args": "long",
+          "function": "names 0-7",
+          "result": "00000000000000000000000000000000000000000000000000000000000000004C6F6E676572207468616E206669667465656E0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "names"
+        },
+        {
+          "args": "long",
+          "function": "ids",
+          "result": "000002000100000000000000000000000200",
+          "section": "names"
+        },
+        {
+          "args": "the last ID",
+          "function": "renamed",
+          "result": "0034",
+          "section": "names"
+        },
+        {
+          "args": "the last ID",
+          "function": "names 0-7",
+          "result": "00000000000000000000000000000000000000000000000000000000000000004C6F6E676572207468616E206669667465656E0000000000000000000000000000000000000000000000000000000000466976650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "section": "names"
+        },
+        {
+          "args": "the last ID",
+          "function": "ids",
+          "result": "00000200017F000000000000000000007F00",
+          "section": "names"
+        },
+        {
+          "args": "past it",
+          "function": "renamed",
+          "result": "0074",
+          "section": "names"
+        },
+        {
+          "args": "past it",
+          "function": "names 0-7",
+          "result": "00000000000000000000000000000000000000000000000000000000000000004C6F6E676572207468616E206669667465656E0000000000000000000000000000000000000000000000000000000000466976650000000000000000000000005369780000000000000000000000000000000000000000000000000000000000",
+          "section": "names"
+        },
+        {
+          "args": "past it",
+          "function": "ids",
+          "result": "00000200017F030000000000000000000300",
+          "section": "names"
+        },
+        {
+          "args": "after that",
+          "function": "renamed",
+          "result": "00F4",
+          "section": "names"
+        },
+        {
+          "args": "after that",
+          "function": "names 0-7",
+          "result": "00000000000000000000000000000000000000000000000000000000000000004C6F6E676572207468616E206669667465656E00000000000000000000000000000000000000000000000000000000004669766500000000000000000000000053697800000000000000000000000000536576656E0000000000000000000000",
+          "section": "names"
+        },
+        {
+          "args": "after that",
+          "function": "ids",
+          "result": "00000200017F030400000000000000000400",
+          "section": "names"
+        },
+        {
+          "args": "Six",
+          "function": "CategoryFind",
+          "result": "6",
+          "section": "names"
+        },
+        {
+          "args": "none such",
+          "function": "CategoryFind",
+          "result": "255",
+          "section": "names"
+        },
+        {
+          "args": "empty",
+          "function": "CategoryFind",
+          "result": "0",
+          "section": "names"
+        },
+        {
+          "args": "the long one",
+          "function": "CategoryFind",
+          "result": "2",
+          "section": "names"
+        },
+        {
+          "args": "initialize",
+          "function": "renamed",
+          "result": "00F4",
+          "section": "initialize"
+        },
+        {
+          "args": "initialize",
+          "function": "names 0-7",
+          "result": "00000000000000000000000000000000000000000000000000000000000000004C6F6E676572207468616E206669667465656E00000000000000000000000000000000000000000000000000000000004669766500000000000000000000000053697800000000000000000000000000536576656E0000000000000000000000",
+          "section": "initialize"
+        },
+        {
+          "args": "initialize",
+          "function": "ids",
+          "result": "00000200017F030400000000000000000400",
+          "section": "initialize"
+        },
+        {
+          "args": "Unfiled",
+          "function": "FntCharsWidth",
+          "result": "29",
+          "section": "labels"
+        },
+        {
+          "args": "Unfiled",
+          "function": "CategoryTruncateName",
+          "result": "Unfiled",
+          "section": "labels"
+        },
+        {
+          "args": "Unfiled",
+          "function": "CategorySetTriggerLabel",
+          "result": "Unfiled",
+          "section": "labels"
+        },
+        {
+          "args": "Personal item",
+          "function": "FntCharsWidth",
+          "result": "56",
+          "section": "labels"
+        },
+        {
+          "args": "Personal item",
+          "function": "CategoryTruncateName",
+          "result": "Personal item",
+          "section": "labels"
+        },
+        {
+          "args": "Personal item",
+          "function": "CategorySetTriggerLabel",
+          "result": "Personal item",
+          "section": "labels"
+        },
+        {
+          "args": "A rather long",
+          "function": "FntCharsWidth",
+          "result": "53",
+          "section": "labels"
+        },
+        {
+          "args": "A rather long",
+          "function": "CategoryTruncateName",
+          "result": "A rather long",
+          "section": "labels"
+        },
+        {
+          "args": "A rather long",
+          "function": "CategorySetTriggerLabel",
+          "result": "A rather long",
+          "section": "labels"
+        },
+        {
+          "args": "Illiterate ill",
+          "function": "FntCharsWidth",
+          "result": "43",
+          "section": "labels"
+        },
+        {
+          "args": "Illiterate ill",
+          "function": "CategoryTruncateName",
+          "result": "Illiterate ill",
+          "section": "labels"
+        },
+        {
+          "args": "Illiterate ill",
+          "function": "CategorySetTriggerLabel",
+          "result": "Illiterate ill",
+          "section": "labels"
+        },
+        {
+          "args": "Fourteen wides",
+          "function": "FntCharsWidth",
+          "result": "61",
+          "section": "labels"
+        },
+        {
+          "args": "Fourteen wides",
+          "function": "CategoryTruncateName",
+          "result": "Fourteen wides",
+          "section": "labels"
+        },
+        {
+          "args": "Fourteen wides",
+          "function": "CategorySetTriggerLabel",
+          "result": "Fourteen wides",
+          "section": "labels"
+        },
+        {
+          "args": "Mmmmmmmmm",
+          "function": "FntCharsWidth",
+          "result": "72",
+          "section": "labels"
+        },
+        {
+          "args": "Mmmmmmmmm",
+          "function": "CategoryTruncateName",
+          "result": "Mmmmmmmm...",
+          "section": "labels"
+        },
+        {
+          "args": "Mmmmmmmmm",
+          "function": "CategorySetTriggerLabel",
+          "result": "Mmmmmmmm...",
+          "section": "labels"
+        },
+        {
+          "args": "Mmmmmmm",
+          "function": "FntCharsWidth",
+          "result": "56",
+          "section": "labels"
+        },
+        {
+          "args": "Mmmmmmm",
+          "function": "CategoryTruncateName",
+          "result": "Mmmmmmm",
+          "section": "labels"
+        },
+        {
+          "args": "Mmmmmmm",
+          "function": "CategorySetTriggerLabel",
+          "result": "Mmmmmmm",
+          "section": "labels"
+        },
+        {
+          "args": "iiiiiiiiiiiiiii",
+          "function": "FntCharsWidth",
+          "result": "30",
+          "section": "labels"
+        },
+        {
+          "args": "iiiiiiiiiiiiiii",
+          "function": "CategoryTruncateName",
+          "result": "iiiiiiiiiiiiiii",
+          "section": "labels"
+        },
+        {
+          "args": "iiiiiiiiiiiiiii",
+          "function": "CategorySetTriggerLabel",
+          "result": "iiiiiiiiiiiiiii",
+          "section": "labels"
+        },
+        {
+          "args": "Business trips",
+          "function": "FntCharsWidth",
+          "result": "55",
+          "section": "labels"
+        },
+        {
+          "args": "Business trips",
+          "function": "CategoryTruncateName",
+          "result": "Business trips",
+          "section": "labels"
+        },
+        {
+          "args": "Business trips",
+          "function": "CategorySetTriggerLabel",
+          "result": "Business trips",
+          "section": "labels"
+        },
+        {
+          "args": "WWWWWWWWWWWWWWW",
+          "function": "FntCharsWidth",
+          "result": "120",
+          "section": "labels"
+        },
+        {
+          "args": "WWWWWWWWWWWWWWW",
+          "function": "CategoryTruncateName",
+          "result": "WWWWWWWW...",
+          "section": "labels"
+        },
+        {
+          "args": "WWWWWWWWWWWWWWW",
+          "function": "CategorySetTriggerLabel",
+          "result": "WWWWWWWW...",
+          "section": "labels"
+        },
+        {
+          "args": "made",
+          "function": "modification",
+          "result": "27",
+          "section": "records"
+        },
+        {
+          "args": "made",
+          "function": "attributes",
+          "result": "01C102C101020302",
+          "section": "records"
+        },
+        {
+          "args": "archived",
+          "function": "resized",
+          "result": "1",
+          "section": "records"
+        },
+        {
+          "args": "resized",
+          "function": "modification",
+          "result": "28",
+          "section": "records"
+        },
+        {
+          "args": "resized",
+          "function": "attributes",
+          "result": "01C102C101020302",
+          "section": "records"
+        },
+        {
+          "args": "to 0x51",
+          "function": "DmMoveCategory",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "to 0x51",
+          "function": "modification",
+          "result": "29",
+          "section": "records"
+        },
+        {
+          "args": "to 0x51",
+          "function": "attributes",
+          "result": "01C102C101025102",
+          "section": "records"
+        },
+        {
+          "args": "from 17",
+          "function": "DmMoveCategory",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "from 17",
+          "function": "modification",
+          "result": "30",
+          "section": "records"
+        },
+        {
+          "args": "from 17",
+          "function": "attributes",
+          "result": "01C102C101025102",
+          "section": "records"
+        },
+        {
+          "args": "2",
+          "function": "DmDeleteCategory",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "deleted 2",
+          "function": "modification",
+          "result": "31",
+          "section": "records"
+        },
+        {
+          "args": "deleted 2",
+          "function": "attributes",
+          "result": "01C1C2C101C251C2",
+          "section": "records"
+        },
+        {
+          "args": "1",
+          "function": "DmDeleteCategory",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "deleted 1",
+          "function": "modification",
+          "result": "32",
+          "section": "records"
+        },
+        {
+          "args": "deleted 1",
+          "function": "attributes",
+          "result": "C1C1C2C1C1C2D1C2",
+          "section": "records"
+        },
+        {
+          "args": "9",
+          "function": "DmDeleteCategory",
+          "result": "0",
+          "section": "records"
+        },
+        {
+          "args": "deleted 9",
+          "function": "modification",
+          "result": "33",
+          "section": "records"
+        },
+        {
+          "args": "deleted 9",
+          "function": "attributes",
+          "result": "C1C1C2C1C1C2D1C2",
+          "section": "records"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

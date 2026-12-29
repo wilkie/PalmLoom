@@ -1142,7 +1142,7 @@ impl Engine {
         self.insertion_on(sort)
     }
 
-    fn bytes(&self, at: u32, count: u32) -> Result<Vec<u8>, super::Stop> {
+    pub(super) fn bytes(&self, at: u32, count: u32) -> Result<Vec<u8>, super::Stop> {
         (0..count).map(|index| self.byte(at + index)).collect()
     }
 }

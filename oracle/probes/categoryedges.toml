@@ -1,0 +1,3 @@
+about = "Categories at their edges: names, unique IDs, labels' widths, and records moved and deleted by category"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

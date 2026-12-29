@@ -1,0 +1,8 @@
+// The form whose trigger the categoryedges probe labels.
+
+FORM ID 2700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Categories"
+    POPUPTRIGGER "Label" ID 2701 AT (60 40 AUTO AUTO) LEFTANCHOR
+END

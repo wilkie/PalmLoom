@@ -833,17 +833,17 @@ impl Engine {
     /// record of the category deleted as `DmDeleteRecord` deletes it, its
     /// chunk gone, kept where it is, marked deleted and dirty, its
     /// category kept; nought answered [measured: case:traps36, two of six].
-    /// What it does to the modification number, not measured: one a record
-    /// here.
+    /// One change is counted, whether any was or not [read out: Palm III
+    /// ROM 3.0 +$11BAA; measured: case:categoryedges#deleted].
     pub(super) fn dm_delete_category(&mut self) -> Answer {
         let (reference, category) = (self.arg32(0)?, self.arg16(4)?);
         let (database, _) = self.opened(reference)?;
         let mut freed = Vec::new();
+        database.modification += 1;
         for record in &mut database.records {
             if u16::from(record.attributes & CATEGORY) == category && record.attributes & DELETE == 0 {
                 record.attributes |= DELETE | DIRTY;
                 freed.extend(record.handle.take());
-                database.modification += 1;
             }
         }
         for handle in freed {
@@ -856,13 +856,12 @@ impl Engine {
     /// fromCategory, Boolean dirty)`: each record of the one, but those
     /// deleted, given the other, and marked dirty where asked; a change
     /// counted whether any was [read out: +$11A34; measured:
-    /// case:dmothers#category].
+    /// case:dmothers#category]. One past the last category has its low
+    /// byte's other bits set in the attributes too [measured:
+    /// case:categoryedges#to 0x51].
     pub(super) fn dm_move_category(&mut self) -> Answer {
         let (reference, to, from) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
         let dirty = if self.byte(self.cpu.registers.sp() + 8)? == 0 { 0 } else { DIRTY };
-        if to > u16::from(CATEGORY) {
-            return fault("DmMoveCategory to a category past the last: not measured");
-        }
         let (database, _) = self.opened(reference)?;
         for record in &mut database.records {
             if u16::from(record.attributes & CATEGORY) == from && record.attributes & DELETE == 0 {
@@ -1570,8 +1569,11 @@ impl Engine {
         let Some(app_info) = database.app_info else {
             return fault("CategoryGetName of a database with no app info: not measured");
         };
+        if index > 15 {
+            return fault(format!("CategoryGetName of {index}: fatal on the device"));
+        }
         let (at, _) = self.handle_chunk(app_info)?;
-        let label = self.string(at + 2 + u32::from(index & 15) * 16)?;
+        let label = self.string(at + 2 + u32::from(index) * 16)?;
         self.write(name, &label)?;
         self.write(name + label.len() as u32, &[0])
     }
@@ -1581,11 +1583,14 @@ impl Engine {
     /// `void CategorySetName(DmOpenRef db, UInt16 index, const Char
     /// *nameP)`, in the standard app info [measured: case:categorysetname]:
     /// a name copied in, and its category's renamed bit set; a category
-    /// that had no name, its first byte 0, given a new unique id too, one
-    /// past the last, which it becomes (#delta, #again, #five), and one
-    /// that had a name keeping its id (#renamed). An empty name makes the
-    /// first byte 0 and keeps the bit (#empty); NULL makes it 0 and clears
-    /// the bit (#none, #none0). A name of more than 15, not measured.
+    /// that had no name, its first byte 0, given a new unique id too (#delta,
+    /// #again, #five), and one that had a name keeping its id (#renamed). An
+    /// empty name is a name as others are: it makes the first byte 0, and
+    /// its category's bit set, and an id given it where it had none (#empty;
+    /// case:categoryedges#unnamed). NULL makes it 0 and clears the bit
+    /// (#none, #none0). A name longer than its place runs on into the next
+    /// category's [read out: Palm III ROM 3.0 +$31CD8; measured:
+    /// case:categoryedges#long].
     pub(super) fn category_set_name(&mut self) -> Answer {
         let (reference, index, name) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
         if index > 15 {
@@ -1604,20 +1609,26 @@ impl Engine {
             return self.write16(at, renamed & !bit);
         }
         let text = self.string(name)?;
-        if text.len() > 15 {
-            return fault("CategorySetName of a name of more than 15: not measured");
-        }
-        if !text.is_empty() && self.byte(label)? == 0 {
-            let unique = self.byte(at + 274)?.wrapping_add(1);
-            self.write(at + 258 + u32::from(index), &[unique])?;
-            self.write(at + 274, &[unique])?;
+        if self.byte(label)? == 0 {
+            self.new_category_id(at, u32::from(index))?;
         }
         self.write(label, &text)?;
         self.write(label + text.len() as u32, &[0])?;
-        if !text.is_empty() {
-            self.write16(at, renamed | bit)?;
+        self.write16(at, renamed | bit)
+    }
+
+    /// A category given a new unique id, the last, as it becomes: one past
+    /// the last, 0 past 127, and past any another category has [read out:
+    /// Palm III ROM 3.0 +$317CE; measured: case:categoryedges#past it].
+    fn new_category_id(&mut self, at: u32, index: u32) -> Answer {
+        let next = |id: u8| if id >= 127 { 0 } else { id + 1 };
+        let used = self.bytes(at + 258, 16)?;
+        let mut unique = next(self.byte(at + 274)?);
+        while used.contains(&unique) {
+            unique = next(unique);
         }
-        Ok(())
+        self.write(at + 258 + index, &[unique])?;
+        self.write(at + 274, &[unique])
     }
 
     /// A database's sixteen category names, from its app info as the
@@ -1658,9 +1669,10 @@ impl Engine {
         self.write(label + name.len() as u32, &[0])?;
         let renamed = self.read16(at)? | 1 << index;
         self.write16(at, renamed)?;
-        let last = self.byte(at + 274)?.wrapping_add(step);
-        self.write(at + 258 + index as u32, &[last])?;
-        self.write(at + 274, &[last])
+        for _ in 0..step {
+            self.new_category_id(at, index as u32)?;
+        }
+        Ok(())
     }
 }
 
@@ -1681,8 +1693,10 @@ impl Engine {
         // copied (case:trapcost21; DietLog's four, WeightLo's and Kids'
         // Pilot's, traced, within 5,000).
         self.cpu.cycles += 126_500 + (391.0 * self.own_position(*b"tAIS", id)) as u64;
+        // None of them, nothing done [read out: Palm III ROM 3.0 +$32776;
+        // measured: case:categoryedges#initialize].
         let Some(strings) = self.any_resource(*b"tAIS", id) else {
-            return fault(format!("tAIS {id}: none"));
+            return Ok(());
         };
         let mut names = strings.split(|&byte| byte == 0);
         let mut renamed = self.read16(at)?;
@@ -1744,11 +1758,9 @@ impl Engine {
     }
 }
 
-/// The widest a category trigger's label may be: "A rather lon..." is 54
-/// and fits, "A rather long..." is 59 and does not [measured:
-/// case:category#labels]. Between, not measured.
-const TRIGGER_FITS: i32 = 54;
-const TRIGGER_TOO_WIDE: i32 = 59;
+/// The widest a category trigger's label may be [read out: Palm III ROM 3.0
+/// +$31E4C; measured: case:category#labels, case:categoryedges#labels].
+const TRIGGER_FITS: i32 = 70;
 
 impl Engine {
     /// `void CategorySetTriggerLabel(ControlType *ctl, Char *name)`: the
@@ -1763,28 +1775,7 @@ impl Engine {
     /// A category trigger's label set, as `CategorySetTriggerLabel` sets
     /// it.
     pub(super) fn set_category_label(&mut self, control: u32, name: u32) -> Answer {
-        let text = self.string(name)?;
-        let wide = |text: &[u8]| Self::measured(0, text).map(|(width, _)| width);
-        let unsure = |width: i32| width > TRIGGER_FITS && width < TRIGGER_TOO_WIDE;
-        if unsure(wide(&text)?) {
-            return fault("a category name of a width not measured");
-        }
-        if wide(&text)? > TRIGGER_FITS {
-            let mut kept = 0;
-            while kept < text.len() {
-                let next = [&text[..=kept], b"..."].concat();
-                let width = wide(&next)?;
-                if unsure(width) {
-                    return fault("a category name cut to a width not measured");
-                }
-                if width > TRIGGER_FITS {
-                    break;
-                }
-                kept += 1;
-            }
-            let cut = [&text[..kept], b"...\0"].concat();
-            self.write(name, &cut)?;
-        }
+        self.truncate_category(name, TRIGGER_FITS)?;
         self.set_label(control, name)
     }
 
