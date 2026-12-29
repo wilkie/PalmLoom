@@ -1,0 +1,3 @@
+about = "A form's list taken by LstHandleEvent: its arrows tapped, the pen dragged off it, below it and above it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1903,22 +1903,143 @@ impl Engine {
         Ok(true)
     }
 
+    /// A list's `lstEnterEvent`: on an arrow's square, that followed; else
+    /// the pen followed till it is lifted, the row under it inverted in
+    /// place of the selection. Lifted on a row, that selected and
+    /// `lstSelectEvent` queued; off them, the selection shown again and
+    /// `lstExitEvent`. Held above or below the list, it scrolls an item at
+    /// a time, 21 ticks after the pen was on a row and three sooner each
+    /// time [read out: Palm III ROM 3.0 +$41FD4; measured:
+    /// case:listarrowtap].
     fn list_entered(&mut self, list: u32, event: u32) -> Result<bool, Stop> {
-        let point = self.lifted()?;
-        let [_, top, _, _] = self.rect_at(list + 2)?;
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        let mut data = self.read16(list)?.to_be_bytes().to_vec();
-        data.extend_from_slice(&list.to_be_bytes());
-        let items = i32::from(self.read16(list + 16)?);
-        let item = i32::from(self.read16(list + 20)?) + (point.1 - top) / line;
-        if !Self::contains(self.rect_at(list + 2)?, point) || item >= items {
-            self.enqueue_lifted(event, LST_EXIT, &data, point)?;
+        const REPEAT: u32 = 21;
+        const SOONER: u32 = 3;
+        if self.list_arrow_followed(list, event)? {
             return Ok(true);
         }
-        self.write16(list + 18, item as u16)?;
-        self.redraw_list(list)?;
-        data.extend_from_slice(&(item as u16).to_be_bytes());
-        self.enqueue_lifted(event, LST_SELECT, &data, point)?;
+        let mut data = self.read16(list)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&list.to_be_bytes());
+        let (line, rows) = self.list_rows(list)?;
+        let [left, top, width, height] = self.rect_at(list + 2)?;
+        let first = self.read16(list + 20)?;
+        let mut row = self.read16(list + 18)?.wrapping_sub(first);
+        // Whether that row is inverted, and whether the selection is.
+        let (mut shown, mut selected) = (false, true);
+        let mut delay = REPEAT;
+        let mut since = self.events.ticks;
+        loop {
+            let (point, down) = self.pen_followed()?;
+            let (x, y) = point;
+            if Self::contains([left, top, width, height.min(line * i32::from(rows))], point) {
+                let under = ((y - top) / line) as u16;
+                if under != row {
+                    if shown {
+                        self.invert_shown_row(list, row)?;
+                    }
+                    if selected {
+                        self.invert_list_row(list, self.read16(list + 18)?)?;
+                        selected = false;
+                    }
+                    self.invert_shown_row(list, under)?;
+                    (row, shown) = (under, true);
+                }
+                if !down {
+                    let item = self.read16(list + 20)? + under;
+                    self.write16(list + 18, item)?;
+                    data.extend_from_slice(&item.to_be_bytes());
+                    self.track_pen();
+                    self.enqueue_lifted(event, LST_SELECT, &data, point)?;
+                    return Ok(true);
+                }
+                (delay, since) = (REPEAT, self.events.ticks);
+            } else {
+                let above = y < top;
+                let by = x > left && x <= left + width && (above || y >= top + height);
+                let end = if above { 0 } else { rows.saturating_sub(1) };
+                let waited = self.events.ticks - since;
+                // Not scrolled yet, the end's row inverted, if there are
+                // items past the top.
+                let mut kept = by && self.read16(list + 20)? != 0;
+                if by && waited != 0 && waited > delay {
+                    if shown {
+                        self.invert_shown_row(list, row)?;
+                        shown = false;
+                    }
+                    kept = self.scroll_list(list, above, 1)?;
+                    if kept {
+                        self.invert_shown_row(list, end)?;
+                        (row, shown) = (end, true);
+                        delay = delay.saturating_sub(SOONER);
+                        since = self.events.ticks;
+                    }
+                } else if kept && row != end {
+                    if shown {
+                        self.invert_shown_row(list, row)?;
+                    }
+                    self.invert_shown_row(list, end)?;
+                    (row, shown) = (end, true);
+                }
+                if shown && !(kept && down) {
+                    self.invert_shown_row(list, row)?;
+                    shown = false;
+                }
+                if !kept {
+                    row = u16::MAX;
+                }
+                if !down {
+                    if !selected {
+                        self.invert_list_row(list, self.read16(list + 18)?)?;
+                    }
+                    self.track_pen();
+                    self.enqueue_lifted(event, LST_EXIT, &data, point)?;
+                    return Ok(true);
+                }
+            }
+            self.events.ticks += 1;
+        }
+    }
+
+    /// Where the pen is now, in the active window, and whether it is down.
+    fn pen_followed(&mut self) -> Result<((i32, i32), bool), Stop> {
+        self.read_pen_requests();
+        let (x, y) = self.pen_point();
+        let (left, top) = self.active_origin()?;
+        Ok(((i32::from(x - left), i32::from(y - top)), self.pen_down_now()))
+    }
+
+    /// A shown list's row inverted, counted from its top.
+    fn invert_shown_row(&mut self, list: u32, row: u16) -> Answer {
+        if row == u16::MAX {
+            return Ok(());
+        }
+        self.invert_list_row(list, self.read16(list + 20)? + row)
+    }
+
+    /// The pen put down on an arrow's square of nine, at the right of a
+    /// list with more items than it shows: whether it was. At that end of
+    /// the list, no more; else followed till it is lifted, and lifted on
+    /// the square, the list scrolled a row less than it shows [read out:
+    /// Palm III ROM 3.0 +$41D12; measured: case:listarrowtap#arrows].
+    fn list_arrow_followed(&mut self, list: u32, event: u32) -> Result<bool, Stop> {
+        const SIDE: i32 = 9;
+        let [left, top, width, height] = self.rect_at(list + 2)?;
+        let (_, rows) = self.list_rows(list)?;
+        let items = self.read16(list + 16)?;
+        let x = i32::from(self.read16(event + 4)? as i16);
+        let y = i32::from(self.read16(event + 6)? as i16) - top;
+        let up = y < SIDE;
+        if x <= left + width - SIDE || rows >= items || !up && y <= height - SIDE {
+            return Ok(false);
+        }
+        let first = self.read16(list + 20)?;
+        if if up { first == 0 } else { first + rows == items } {
+            return Ok(true);
+        }
+        let square = [left + width - SIDE, if up { top } else { top + height - SIDE }, SIDE, SIDE];
+        let point = self.lifted()?;
+        if Self::contains(square, point) {
+            self.scroll_list(list, up, rows.saturating_sub(1))?;
+        }
         Ok(true)
     }
 
@@ -5021,13 +5142,20 @@ impl Engine {
     pub(super) fn lst_scroll_list(&mut self) -> Answer {
         let (list, count) = (self.arg32(0)?, self.arg16(6)?);
         let up = self.byte(self.cpu.registers.sp() + 4)? == 0;
+        self.cpu.registers.d[0] = 0;
+        let moved = self.scroll_list(list, up, count)?;
+        self.cpu.registers.d[0] = u32::from(moved);
+        Ok(())
+    }
+
+    /// A list scrolled as `LstScrollList` does, and whether it moved.
+    fn scroll_list(&mut self, list: u32, up: bool, count: u16) -> Result<bool, Stop> {
         let (line, shown) = self.list_rows(list)?;
         let (items, first) = (self.read16(list + 16)?, self.read16(list + 20)?);
         let left = if up { first } else { items.saturating_sub(shown).saturating_sub(first) };
         let moved = count.min(left);
-        self.cpu.registers.d[0] = u32::from(moved != 0);
         if moved == 0 {
-            return Ok(());
+            return Ok(false);
         }
         let current = self.read16(list + 18)?;
         let bounds = self.rect_at(list + 2)?;
@@ -5055,8 +5183,7 @@ impl Engine {
         self.list_arrow(list, true, true)?;
         self.list_arrow(list, false, true)?;
         self.invert_list_row(list, current)?;
-        self.cpu.registers.d[0] = 1;
-        Ok(())
+        Ok(true)
     }
 
     /// A list's arrow inverted, where there are items past those shown that

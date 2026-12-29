@@ -1,0 +1,8 @@
+// The form whose list the listarrowtap probe's pen is put on.
+
+FORM ID 3300 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Arrows"
+    LIST "Item 0" "Item 1" "Item 2" "Item 3" "Item 4" "Item 5" "Item 6" "Item 7" "Item 8" "Item 9" ID 3301 AT (40 50 60 AUTO) VISIBLEITEMS 4
+END
