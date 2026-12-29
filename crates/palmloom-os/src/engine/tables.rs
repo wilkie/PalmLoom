@@ -157,6 +157,8 @@ pub(super) enum Step {
     Closed(u32),
     /// What the trap that waited answers, in D0.
     Answer(u32),
+    /// A form's object given the focus, a table before having let go of it.
+    Focus { form: u32, index: u16 },
     /// A text item drawn, its text's handle, offset and size where the
     /// program's routine put them.
     Loaded {
@@ -489,6 +491,7 @@ impl Engine {
                     data,
                 } => self.text_tapped(form, table, point, event, &data, false)?,
                 Step::Answer(answer) => self.cpu.registers.d[0] = answer,
+                Step::Focus { form, index } => self.give_focus(form, index)?,
                 Step::Erase(bounds) => {
                     if bounds[3] > 0 {
                         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;

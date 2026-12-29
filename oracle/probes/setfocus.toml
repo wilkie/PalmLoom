@@ -1,0 +1,3 @@
+about = "FrmSetFocus given a form's objects of each kind, one after another: who has the focus, what is selected"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

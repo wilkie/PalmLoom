@@ -3306,25 +3306,66 @@ impl Engine {
         Ok(())
     }
 
-    /// `void FrmSetFocus(FormType *formP, UInt16 fieldIndex)`.
+    /// `void FrmSetFocus(FormType *formP, UInt16 fieldIndex)`: of the
+    /// active form, the object that has the focus lets go of it first: a
+    /// field given up for none, or for another field, its selection then
+    /// taken away; a table for any other, its editing ended, the form left
+    /// with none. Then a field or a table has it; any other object, none
+    /// does that did not [read out: Palm III ROM 3.0 +$3D46E, +$3D538;
+    /// measured: case:setfocus].
     pub(super) fn frm_set_focus(&mut self) -> Answer {
         let form = self.form_arg()?;
         let index = self.arg16(4)?;
-        let had = match self.focus_given(form, index)? {
-            Some(field) => self.has_focus(field)?,
-            None => false,
-        };
-        self.set_focus(form, index)?;
-        // A field given it sets Graffiti's shift, as `FldGrabFocus` does
-        // [measured: case:memograffiti, its trace: `FrmSetFocus`,
-        // `FldGrabFocus`, `GrfSetState`].
-        if !had
-            && form == self.forms.active
-            && let Some(field) = self.focus_given(form, index)?
+        let focus = self.read16(form + FOCUS)?;
+        if form == self.forms.active
+            && focus != index
+            && focus != NO_ID
+            && focus < self.object_count(form)?
         {
-            self.shift_if_empty(field)?;
+            match self.object(form, focus)? {
+                (FIELD, field) => {
+                    let to_field = self.focus_given(form, index)?.is_some();
+                    if index == NO_ID || to_field {
+                        self.focus_field(None, Some(field))?;
+                    }
+                    if to_field {
+                        self.select_text(field, (0, 0))?;
+                    }
+                }
+                (TABLE, table) => {
+                    self.write16(form + FOCUS, NO_ID)?;
+                    return self.release_table_focus(table, vec![Step::Focus { form, index }]);
+                }
+                _ => {}
+            }
         }
-        Ok(())
+        self.give_focus(form, index)
+    }
+
+    /// The focus given an object of a form where nothing has it to let go
+    /// of; its field's only where the form is the active one.
+    pub(super) fn give_focus(&mut self, form: u32, index: u16) -> Answer {
+        if index == NO_ID {
+            return self.write16(form + FOCUS, index);
+        }
+        if index >= self.object_count(form)? {
+            return Ok(());
+        }
+        match self.object(form, index)? {
+            (FIELD, field) => {
+                self.write16(form + FOCUS, index)?;
+                // A field given it sets Graffiti's shift, as `FldGrabFocus`
+                // does [measured: case:memograffiti, its trace:
+                // `FrmSetFocus`, `FldGrabFocus`, `GrfSetState`].
+                if form == self.forms.active && !self.has_focus(field)? {
+                    self.focus_field(Some(field), None)?;
+                    self.shift_if_empty(field)?;
+                }
+                Ok(())
+            }
+            (TABLE, _) => self.write16(form + FOCUS, index),
+            _ => Ok(()),
+        }
     }
 
     /// The field an index of a form's objects is of, if of one.

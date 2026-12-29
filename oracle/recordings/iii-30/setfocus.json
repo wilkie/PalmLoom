@@ -1,0 +1,262 @@
+{
+  "case": "setfocus",
+  "caseHash": "sha256:3263f56c4604419005ffbc653d5eb6207560aa47bfd02d2904d95983f0eea6cc",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "begun",
+          "function": "focus",
+          "result": "65535 -1.1 -1.1 -5.5 --",
+          "section": "fields"
+        },
+        {
+          "args": "first",
+          "function": "focus",
+          "result": "1 F1.1 -1.1 -5.5 I-",
+          "section": "fields"
+        },
+        {
+          "args": "first again",
+          "function": "focus",
+          "result": "1 F1.4 -1.1 -5.5 --",
+          "section": "fields"
+        },
+        {
+          "args": "second",
+          "function": "focus",
+          "result": "2 -0.0 F1.1 -5.5 I-",
+          "section": "fields"
+        },
+        {
+          "args": "not editable",
+          "function": "focus",
+          "result": "3 -0.0 -0.0 -5.5 --",
+          "section": "fields"
+        },
+        {
+          "args": "first back",
+          "function": "focus",
+          "result": "1 F0.0 -0.0 -0.0 I-",
+          "section": "fields"
+        },
+        {
+          "args": "none",
+          "function": "focus",
+          "result": "65535 -1.4 -0.0 -0.0 --",
+          "section": "fields"
+        },
+        {
+          "args": "none again",
+          "function": "focus",
+          "result": "65535 -1.4 -0.0 -0.0 --",
+          "section": "fields"
+        },
+        {
+          "args": "fields",
+          "function": "drawn",
+          "result": "D66B6861 2097 0 0 159 128",
+          "section": "fields"
+        },
+        {
+          "args": "begun",
+          "function": "focus",
+          "result": "65535 -1.1 -1.1 -0.0 --",
+          "section": "others from none"
+        },
+        {
+          "args": "button",
+          "function": "focus",
+          "result": "65535 -1.1 -1.1 -0.0 --",
+          "section": "others from none"
+        },
+        {
+          "args": "list",
+          "function": "focus",
+          "result": "65535 -1.1 -1.1 -0.0 --",
+          "section": "others from none"
+        },
+        {
+          "args": "label",
+          "function": "focus",
+          "result": "65535 -1.1 -1.1 -0.0 --",
+          "section": "others from none"
+        },
+        {
+          "args": "begun",
+          "function": "focus",
+          "result": "65535 -1.1 -1.1 -0.0 --",
+          "section": "others from a field"
+        },
+        {
+          "args": "first",
+          "function": "focus",
+          "result": "1 F1.1 -1.1 -0.0 I-",
+          "section": "others from a field"
+        },
+        {
+          "args": "button",
+          "function": "focus",
+          "result": "1 F1.4 -1.1 -0.0 --",
+          "section": "others from a field"
+        },
+        {
+          "args": "list",
+          "function": "focus",
+          "result": "1 F1.4 -1.1 -0.0 --",
+          "section": "others from a field"
+        },
+        {
+          "args": "label",
+          "function": "focus",
+          "result": "1 F1.4 -1.1 -0.0 --",
+          "section": "others from a field"
+        },
+        {
+          "args": "others",
+          "function": "drawn",
+          "result": "D66B6861 2097 0 0 159 128",
+          "section": "others from a field"
+        },
+        {
+          "args": "table",
+          "function": "focus",
+          "result": "6 F1.4 -1.1 -0.0 --",
+          "section": "others from a field"
+        },
+        {
+          "args": "table",
+          "function": "drawn",
+          "result": "D66B6861 2097 0 0 159 128",
+          "section": "others from a field"
+        },
+        {
+          "args": "button from table",
+          "function": "focus",
+          "result": "65535 F1.4 -1.1 -0.0 --",
+          "section": "others from a field"
+        },
+        {
+          "args": "table back",
+          "function": "focus",
+          "result": "6 F1.4 -1.1 -0.0 --",
+          "section": "others from a field"
+        },
+        {
+          "args": "second from table",
+          "function": "focus",
+          "result": "2 F1.4 F1.1 -0.0 I-",
+          "section": "others from a field"
+        },
+        {
+          "args": "begun",
+          "function": "focus",
+          "result": "65535 F1.1 -1.1 -0.0 I-",
+          "section": "table editing"
+        },
+        {
+          "args": "table",
+          "function": "focus",
+          "result": "6 F1.1 -1.1 -0.0 I-",
+          "section": "table editing"
+        },
+        {
+          "args": "grabbed",
+          "function": "focus",
+          "result": "6 F1.1 -1.1 -0.0 IE",
+          "section": "table editing"
+        },
+        {
+          "args": "table again",
+          "function": "focus",
+          "result": "6 F1.1 -1.1 -0.0 IE",
+          "section": "table editing"
+        },
+        {
+          "args": "list from table",
+          "function": "focus",
+          "result": "65535 F1.1 -1.1 -0.0 --",
+          "section": "table editing"
+        },
+        {
+          "args": "released",
+          "function": "drawn",
+          "result": "F91A712C 2037 0 0 159 128",
+          "section": "table editing"
+        },
+        {
+          "args": "table back",
+          "function": "focus",
+          "result": "6 F1.1 -1.1 -0.0 --",
+          "section": "table editing"
+        },
+        {
+          "args": "first from table",
+          "function": "focus",
+          "result": "1 F1.1 -1.1 -0.0 --",
+          "section": "table editing"
+        },
+        {
+          "args": "first",
+          "function": "drawn",
+          "result": "F91A712C 2037 0 0 159 128",
+          "section": "table editing"
+        },
+        {
+          "args": "field",
+          "function": "other",
+          "result": "1",
+          "section": "inactive"
+        },
+        {
+          "args": "button",
+          "function": "other",
+          "result": "1",
+          "section": "inactive"
+        },
+        {
+          "args": "none",
+          "function": "other",
+          "result": "65535",
+          "section": "inactive"
+        },
+        {
+          "args": "button from none",
+          "function": "other",
+          "result": "65535",
+          "section": "inactive"
+        },
+        {
+          "args": "the active form's",
+          "function": "focus",
+          "result": "1 F1.1 -1.1 -0.0 --",
+          "section": "inactive"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
