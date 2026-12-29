@@ -1,0 +1,174 @@
+{
+  "case": "processstroke",
+  "caseHash": "sha256:ee892dd6fbd3becd0fe053ff4cae64c16a1e2b06e8d721c74fe4cf57f072c30a",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "stroke 40,60 40,100 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "i",
+          "function": "key",
+          "result": "105 0 0"
+        },
+        {
+          "args": "stroke 40,60 40,100 70,100 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "L",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "L",
+          "function": "key",
+          "result": "108 0 0"
+        },
+        {
+          "args": "stroke 70,80 30,80 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "back",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "back",
+          "function": "key",
+          "result": "8 0 0"
+        },
+        {
+          "args": "stroke 30,80 70,80 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "space",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "space",
+          "function": "key",
+          "result": "32 0 0"
+        },
+        {
+          "args": "stroke 110,60 110,100 140,100 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "L, right",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "L, right",
+          "function": "key",
+          "result": "108 0 0"
+        },
+        {
+          "args": "stroke 40,60 40,100 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i, upper",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "stroke 40,60 40,100 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i, lower again",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "i, lower again",
+          "function": "key",
+          "result": "73 0 0"
+        },
+        {
+          "args": "tap 60 80 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "tap 60 80 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "tap, again",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "tap, again",
+          "function": "key",
+          "result": "46 0 0"
+        },
+        {
+          "args": "stroke 40,60 40,100 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "i, after",
+          "function": "GrfProcessStroke",
+          "result": "0"
+        },
+        {
+          "args": "i, after",
+          "function": "key",
+          "result": "105 0 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

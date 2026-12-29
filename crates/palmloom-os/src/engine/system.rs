@@ -256,6 +256,38 @@ impl Engine {
 }
 
 impl Engine {
+    /// `Err GrfProcessStroke(PointType *startPtP, PointType *endPtP, Boolean
+    /// upShift)`: the stroke whose `penUpEvent` was just given, over the
+    /// display, read as one in the letters' half, wherever it is, or as a
+    /// tap there; or, asked for, the upper shift's own stroke in its
+    /// place. Nought [read out: Palm III ROM 3.0 +$1F29C; measured:
+    /// case:processstroke]. One begun below the display is numbers to the
+    /// right of the middle: not measured.
+    pub(super) fn grf_process_stroke(&mut self) -> Answer {
+        /// Where the letters' half is written in, clear of its buttons.
+        const IN_LETTERS: (i16, i16) = (60, 190);
+        let shift = self.byte(self.cpu.registers.sp() + 8)? != 0;
+        let Some((mut points, ms)) = self.traced_stroke() else {
+            return fault("GrfProcessStroke of no stroke, or one in the writing area: not measured");
+        };
+        if shift {
+            let (x, y) = IN_LETTERS;
+            self.graffiti_stroke(&[(x, y), (x, y - 25)], super::graffiti::SLOWEST_MEASURED)?;
+            return self.nought();
+        }
+        let (left, top) = points[0];
+        for (x, y) in &mut points {
+            *x += IN_LETTERS.0 - left;
+            *y += IN_LETTERS.1 - top;
+        }
+        if points.len() == 1 {
+            self.graffiti_tap(IN_LETTERS.0, IN_LETTERS.1)?;
+        } else {
+            self.graffiti_stroke(&points, ms)?;
+        }
+        self.nought()
+    }
+
     /// A stroke in the writing area, as `SysHandleEvent` takes it: the key
     /// it makes queued, or the shift it changes.
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {

@@ -214,6 +214,9 @@ pub(super) struct Events {
     /// The points of the stroke whose `penUpEvent` was given last, till
     /// the next event is asked for: what `EvtDequeuePenPoint` reads.
     drawn: Option<VecDeque<(i16, i16)>>,
+    /// That stroke as the host drew it, and in how many milliseconds: a
+    /// tap, its one point.
+    traced: Option<(Vec<(i16, i16)>, u32)>,
     pub(super) small: Small,
     /// A stroke over the display being drawn: its points, the tick it
     /// began, the ticks it takes, and the tick of its next move.
@@ -407,6 +410,7 @@ impl Default for Events {
             later: VecDeque::new(),
             stroke: None,
             drawn: None,
+            traced: None,
             small: Small::default(),
             drag: None,
             graffiti: GraffitiInput::default(),
@@ -1242,6 +1246,14 @@ impl Engine {
         Ok(())
     }
 
+    /// The stroke over the display whose `penUpEvent` was just given,
+    /// taken whole, as `GrfProcessStroke` takes its points.
+    pub(super) fn traced_stroke(&mut self) -> Option<(Vec<(i16, i16)>, u32)> {
+        self.events.drawn.as_ref()?;
+        self.stroke_let_go();
+        self.events.traced.take()
+    }
+
     fn stroke_let_go(&mut self) {
         self.events.drawn = None;
         if self.events.pen_left == PenLeft::Stroke {
@@ -1342,6 +1354,10 @@ impl Engine {
         let (x, y, _) = self.events.pen;
         let point = (x - left, y - top);
         self.events.drawn = self.stroke_points();
+        self.events.traced = self.events.drawn.is_some().then(|| match &self.events.drag {
+            Some(drag) => (drag.points.clone(), drag.ticks * 10),
+            None => (vec![self.events.start], 0),
+        });
         self.events.last = point;
         self.events.said_down = false;
         self.events.touch = None;
@@ -1535,6 +1551,13 @@ impl Engine {
         let Ok(delay) = u32::try_from(delay) else {
             return fault("SysTaskDelay of fewer than no ticks: not measured");
         };
+        self.wait_ticks(delay)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// Ticks waited out, the program asleep.
+    pub(super) fn wait_ticks(&mut self, delay: u32) -> Answer {
         let until = self.events.ticks.wrapping_add(delay);
         if self.next_alarm_tick().is_some_and(|alarm| alarm <= until) {
             return fault("SysTaskDelay with an alarm meanwhile: not measured");
@@ -1543,9 +1566,7 @@ impl Engine {
         // tick's delay, and 4,600 after 2 to 12 [measured: case:waitwake,
         // TimGetTicks called 515 and 519 times before the next tick turns].
         self.woken_past(until, if delay == 1 { 5_822 } else { 4_600 });
-        self.pictures_due()?;
-        self.cpu.registers.d[0] = 0;
-        Ok(())
+        self.pictures_due()
     }
 
     /// The pictures whose time has come, taken: a program that waits a

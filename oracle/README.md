@@ -1176,6 +1176,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `ownresources` | The program's own resources renamed, its database open to read only and to write |
 | `formgone` | A form deleted by its own handler during a tap it does not handle |
 | `nilform` | The ID of no form, and how many objects it has |
+| `seriallib` | The Serial Library's calls, with nothing on the port |
+| `processstroke` | GrfProcessStroke of strokes and taps on the display |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

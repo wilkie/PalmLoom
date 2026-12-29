@@ -50,6 +50,7 @@ mod reset;
 mod rom;
 mod save_clocks;
 mod scroll;
+mod serial;
 mod sounds;
 mod strings;
 mod system;
@@ -231,6 +232,8 @@ pub struct Engine {
     rom_databases: Vec<rom::RomDatabase>,
     /// The libraries loaded, by reference number.
     libraries: library::Libraries,
+    /// The serial port, where it is open.
+    serial: Option<serial::Port>,
     /// The resource semaphores made: each one's ID, and whether it is
     /// reserved.
     semaphores: Vec<(u32, bool)>,
@@ -383,7 +386,7 @@ impl Engine {
             app_info: 0, exceptions: 0,
             colors: window::DEFAULT_COLORS,
             probe_entry: 0,
-            libraries: library::Libraries::new(),
+            libraries: library::Libraries::new(), serial: None,
             prefs: prefs::Prefs::default(),
             char_attributes: None,
             char_caseless: None,
@@ -1032,6 +1035,7 @@ impl Engine {
             0xA129 => self.evt_flush_next_pen_stroke(),
             0xA12F => self.evt_wakeup(),
             0xA132 => self.evt_enable_graffiti(),
+            0xA292 => self.grf_process_stroke(),
             0xA282 => self.grf_flush_points(),
             0xA283 => self.grf_add_point(),
             0xA289 => self.grf_get_num_points(),
@@ -1927,6 +1931,8 @@ impl Engine {
     fn sys_lib_find(&mut self) -> Answer {
         let (name, reference) = (self.string(self.arg32(0)?)?, self.arg32(4)?);
         let (error, number) = match name.as_slice() {
+            // [measured: case:seriallib]
+            b"Serial Library" => (0, serial::SERIAL_LIBRARY),
             b"IrDA Library" => (0, 2),
             b"Net.lib" => (0, NET_LIBRARY),
             // Not its database's name, loaded or not [measured: case:htal].
@@ -2011,6 +2017,9 @@ impl Engine {
             return Ok(());
         }
         let (reference, op) = (self.arg16(0)?, self.arg16(2)?);
+        if reference == serial::SERIAL_LIBRARY {
+            return self.serial_trap(selector);
+        }
         if reference == NET_LIBRARY {
             return self.net_library_trap(selector);
         }

@@ -1889,6 +1889,18 @@ picture. `mazewars` asks for the ID of no form, and gets the top of the
 trap vector (`nilform`). An object's index of no form stops the device
 itself, and stays a stop here.
 
+Twelve of the gathered programs use the Serial Library. It is there now,
+as on a device with nothing plugged in: it opens, keeps its settings, says
+CTS is on, sends what it is given nowhere, and times out where a byte is
+waited for (`seriallib`). In the reference the port is the one the probes'
+records leave by, so what the library sends is a record itself, and its
+writes to the transmit register's upper half are seen as bytes of nought.
+The wakeup handler, the receive window, loopback and infrared are not
+measured. `GrfProcessStroke`, which Alarm Bee calls at each lifting of the
+pen, reads a stroke over the display as the letters' half would, wherever
+it is, and asked for the upper shift takes that stroke's place
+(`processstroke`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

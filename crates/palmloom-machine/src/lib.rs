@@ -179,6 +179,9 @@ pub struct Machine {
     pub engine: Vec<u16>,
     /// Every byte written to the UART, in order.
     pub sent: Vec<u8>,
+    /// Whether a program has written to the UART itself, as a probe does
+    /// its records.
+    pub records: bool,
     /// Where the screen's bits are, as LSSA says.
     pub screen_start: u32,
     /// The LCD controller's registers after LSSA, by their offset from it.
@@ -199,6 +202,7 @@ impl Machine {
             memory: Memory::new(ram),
             engine,
             sent: Vec::new(),
+            records: false,
             screen_start: 0,
             lcd: {
                 let mut lcd = [0; 0x34];
@@ -266,6 +270,7 @@ impl macloom_m68k::Bus for Machine {
     fn write_byte(&mut self, address: u32, value: u8) -> Result<(), macloom_m68k::Host> {
         if address == UTX_DATA {
             self.sent.push(value);
+            self.records = true;
             return Ok(());
         }
         // LSSA, a long written: where the screen is [measured:

@@ -1,0 +1,3 @@
+about = "The Serial Library with nothing on the port"
+configurations = ["iii-30"]
+timeout = 100

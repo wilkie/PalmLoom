@@ -1,0 +1,3 @@
+about = "Strokes on the display given to Graffiti"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 100

@@ -1,0 +1,344 @@
+{
+  "case": "seriallib",
+  "caseHash": "sha256:a43df9d0bd77c08e5f4ff7fc9072f5da85ba4236ce953e80e10a60085cc4ae39",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "error",
+          "function": "SysLibFind",
+          "result": "0"
+        },
+        {
+          "args": "reference",
+          "function": "SysLibFind",
+          "result": "1"
+        },
+        {
+          "args": "not open",
+          "function": "SerClose",
+          "result": "777"
+        },
+        {
+          "args": "9600",
+          "function": "\u0000\u0000SerOpen",
+          "result": "0"
+        },
+        {
+          "args": "as opened",
+          "function": "SerGetSettings",
+          "result": "0 9600 000000D0 500"
+        },
+        {
+          "args": "as opened",
+          "function": "SerGetStatus",
+          "result": "0 1 0"
+        },
+        {
+          "args": "as opened",
+          "function": "SerReceiveCheck",
+          "result": "0 0"
+        },
+        {
+          "args": "as opened",
+          "function": "SerSendCheck",
+          "result": "0 0"
+        },
+        {
+          "args": "as opened",
+          "function": "SerClearErr",
+          "result": "0"
+        },
+        {
+          "args": "1, in 20",
+          "function": "SerReceive",
+          "result": "0 773 4"
+        },
+        {
+          "args": "1, in 20",
+          "function": "SerReceive10",
+          "result": "773 4"
+        },
+        {
+          "args": "1, in 20",
+          "function": "SerReceiveWait",
+          "result": "773 4"
+        },
+        {
+          "args": "10, in none",
+          "function": "SerReceive",
+          "result": "0 1286 0"
+        },
+        {
+          "args": "10, in none",
+          "function": "SerReceive10",
+          "result": "1286 0"
+        },
+        {
+          "args": "10, in none",
+          "function": "SerReceiveWait",
+          "result": "1286 0"
+        },
+        {
+          "args": "none, in 20",
+          "function": "SerReceive",
+          "result": "0 0 0"
+        },
+        {
+          "args": "none, in 20",
+          "function": "SerReceive10",
+          "result": "0 0"
+        },
+        {
+          "args": "none, in 20",
+          "function": "SerReceiveWait",
+          "result": "0 0"
+        },
+        {
+          "args": "after receiving",
+          "function": "SerGetStatus",
+          "result": "0 1 0"
+        },
+        {
+          "args": "its own bytes",
+          "function": "SerSend",
+          "result": "sent"
+        },
+        {
+          "args": "9600",
+          "function": "SerSend",
+          "result": "27 0 0"
+        },
+        {
+          "args": "its own bytes",
+          "function": "SerSend10",
+          "result": "sent"
+        },
+        {
+          "args": "9600",
+          "function": "SerSend10",
+          "result": "0 0"
+        },
+        {
+          "args": "after sending",
+          "function": "SerReceiveCheck",
+          "result": "0 0"
+        },
+        {
+          "args": "after sending",
+          "function": "SerSendCheck",
+          "result": "0 0"
+        },
+        {
+          "args": "19200, no handshake",
+          "function": "\u0000\u0000SerSetSettings",
+          "result": "0"
+        },
+        {
+          "args": "19200, no handshake",
+          "function": "SerGetSettings",
+          "result": "0 19200 000000C0 100"
+        },
+        {
+          "args": "its own bytes",
+          "function": "SerSend",
+          "result": "sent"
+        },
+        {
+          "args": "19200",
+          "function": "SerSend",
+          "result": "27 0 0"
+        },
+        {
+          "args": "its own bytes",
+          "function": "SerSend10",
+          "result": "sent"
+        },
+        {
+          "args": "19200",
+          "function": "SerSend10",
+          "result": "0 0"
+        },
+        {
+          "args": "1200, 7E2",
+          "function": "\u0000\u0000SerSetSettings",
+          "result": "0"
+        },
+        {
+          "args": "1200, 7E2",
+          "function": "SerGetSettings",
+          "result": "0 1200 00000097 100"
+        },
+        {
+          "args": "57600, CTS",
+          "function": "\u0000SerSetSettings",
+          "result": "0"
+        },
+        {
+          "args": "57600, CTS",
+          "function": "SerGetSettings",
+          "result": "0 57600 000000F0 100"
+        },
+        {
+          "args": "57600, CTS",
+          "function": "SerGetStatus",
+          "result": "0 1 0"
+        },
+        {
+          "args": "600",
+          "function": "SerSetReceiveBuffer",
+          "result": "0"
+        },
+        {
+          "args": "own buffer",
+          "function": "SerReceiveCheck",
+          "result": "0 0"
+        },
+        {
+          "args": "own buffer",
+          "function": "SerSendCheck",
+          "result": "0 0"
+        },
+        {
+          "args": "none",
+          "function": "SerSetReceiveBuffer",
+          "result": "0"
+        },
+        {
+          "args": "more than its buffer",
+          "function": "SerReceiveWait",
+          "result": "769"
+        },
+        {
+          "args": "600, in 5",
+          "function": "SerReceive",
+          "result": "0 773 1"
+        },
+        {
+          "args": "600, in 5",
+          "function": "SerReceive10",
+          "result": "773 1"
+        },
+        {
+          "args": "600, in 5",
+          "function": "SerReceiveWait",
+          "result": "769 0"
+        },
+        {
+          "args": "",
+          "function": "SerSendFlush",
+          "result": "0"
+        },
+        {
+          "args": "break status",
+          "function": "SerControl",
+          "result": "0 00005555 2"
+        },
+        {
+          "args": "start break",
+          "function": "\u0000SerControl",
+          "result": "0 55555555 0"
+        },
+        {
+          "args": "break status, on",
+          "function": "SerControl",
+          "result": "0 00005555 2"
+        },
+        {
+          "args": "stop break",
+          "function": "\u0000SerControl",
+          "result": "0 55555555 0"
+        },
+        {
+          "args": "most baud",
+          "function": "SerControl",
+          "result": "0 0001C200 4"
+        },
+        {
+          "args": "handshake threshold",
+          "function": "SerControl",
+          "result": "0 00004B00 4"
+        },
+        {
+          "args": "first reserved",
+          "function": "SerControl",
+          "result": "769 55555555 0"
+        },
+        {
+          "args": "past the last",
+          "function": "SerControl",
+          "result": "769 55555555 0"
+        },
+        {
+          "args": "port 1",
+          "function": "SerOpen",
+          "result": "769"
+        },
+        {
+          "args": "again",
+          "function": "SerOpen",
+          "result": "775"
+        },
+        {
+          "args": "opened again",
+          "function": "SerGetSettings",
+          "result": "0 57600 000000F0 100"
+        },
+        {
+          "args": "once",
+          "function": "SerClose",
+          "result": "776"
+        },
+        {
+          "args": "twice",
+          "function": "SerClose",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "SerClose",
+          "result": "777"
+        },
+        {
+          "args": "115200, closed",
+          "function": "\u0000\u0000SerOpen",
+          "result": "0"
+        },
+        {
+          "args": "115200",
+          "function": "SerGetSettings",
+          "result": "0 115200 000000D0 500"
+        },
+        {
+          "args": "last",
+          "function": "SerClose",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

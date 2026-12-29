@@ -581,6 +581,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA289, "GrfGetNumPoints", 4),
     kept_trap(0xA28A, "GrfGetPoint", 6),
     kept_trap(0xA28E, "GrfGetMacroName", 6),
+    kept_trap(0xA292, "GrfProcessStroke", 10),
     kept_trap(0xA294, "GetCharSortValue", 0),
     kept_trap(0xA295, "GetCharAttr", 0),
     kept_trap(0xA296, "GetCharCaselessValue", 0),
