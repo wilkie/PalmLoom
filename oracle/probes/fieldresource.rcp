@@ -1,0 +1,9 @@
+// The form and strings of the fieldresource probe.
+FORM ID 1000 AT (0 0 160 160)
+BEGIN
+  TITLE "Resource"
+  FIELD ID 1001 AT (10 20 140 33) MULTIPLELINES MAXCHARS 400 NONEDITABLE
+END
+
+STRING ID 1000 "The first of the strings, long enough to run over its lines, of which the field shows only three, and so to be scrolled a line and drawn once more"
+STRING ID 1001 "The second, short"

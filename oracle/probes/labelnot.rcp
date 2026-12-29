@@ -1,0 +1,7 @@
+// The form the labelnot probe copies labels in.
+FORM ID 1000 AT (0 0 160 160)
+BEGIN
+  TITLE "Labels"
+  BUTTON "Old" ID 1001 AT (10 40 40 12)
+  LABEL "One" ID 1002 AT (10 80)
+END

@@ -899,7 +899,20 @@ impl Engine {
     /// menu, which opens again on its first pull-down: the Date Book's
     /// Preferences, popped up from its Options [measured:
     /// case:dateprefs#again, and its trace's `MenuDispose`].
+    ///
+    /// None: no form is active, the one before let go of, and the windows
+    /// are left as they were [read out: +$3DD68; measured:
+    /// case:activenone].
     pub(super) fn frm_set_active_form(&mut self) -> Answer {
+        if self.arg32(0)? == 0 {
+            if self.forms.active != 0 {
+                self.dispose_menu()?;
+                self.form_menu_due();
+                self.let_active_focus_go()?;
+                self.forms.active = 0;
+            }
+            return Ok(());
+        }
         let form = self.form_arg()?;
         self.make_form_active(form, true)?;
         Ok(())
@@ -1630,7 +1643,7 @@ impl Engine {
         // the pen followed, and, lifted on it, the Tips [read
         // out: +$3E4C0, +$40588; measured: case:helpevent].
         let help = self.read16(form + HELP)?;
-        let wide = self.window_rectangles(form)?.0[2];
+        let wide = self.form_width(form)?;
         if help != 0 && on_help(wide, point) {
             if self.help_held(wide)? {
                 self.help(help)?;
@@ -1690,13 +1703,22 @@ impl Engine {
                 return Ok(false);
             }
             if self.read16(form + WINDOW_FLAGS)? & MODAL != 0 {
-                let wide = self.window_rectangles(form)?.0[2];
+                let wide = self.form_width(form)?;
                 return Ok(Self::contains([0, 1, wide, self.line_height()?], point));
             }
             let (wide, _) = Self::measured(TITLE_FONT, &text)?;
             return Ok(Self::contains([0, 0, wide + 5, 15], point));
         }
         Ok(false)
+    }
+
+    /// A form's window's width: of one its handler has deleted, told of a
+    /// tap, as its memory still has it [measured: case:formgone].
+    fn form_width(&self, form: u32) -> Result<i32, Stop> {
+        if self.forms.open.iter().any(|&(at, _)| at == form) {
+            return Ok(self.window_rectangles(form)?.0[2]);
+        }
+        Ok(i32::from(self.read16(form + 14)? as i16))
     }
 
     /// Where the pen was lifted, in the active window.
@@ -3385,7 +3407,14 @@ impl Engine {
     // --- what a form says of itself -----------------------------------
 
     /// `UInt16 FrmGetFormId(const FormType *formP)`.
+    ///
+    /// Of no form, what low memory holds there, the top of the trap
+    /// dispatcher's address in its vector [measured: case:nilform].
     pub(super) fn frm_get_form_id(&mut self) -> Answer {
+        if self.arg32(0)? == 0 {
+            self.cpu.registers.d[0] = 0x10C0;
+            return Ok(());
+        }
         let form = self.form_arg()?;
         self.cpu.registers.d[0] = u32::from(self.read16(form + FORM_ID)?);
         Ok(())
@@ -3475,6 +3504,10 @@ impl Engine {
 
     /// `UInt16 FrmGetNumberOfObjects(const FormType *formP)`.
     pub(super) fn frm_get_number_of_objects(&mut self) -> Answer {
+        // Of no form, none [measured: case:nilform].
+        if self.arg32(0)? == 0 {
+            return self.nought();
+        }
         let form = self.form_arg()?;
         self.cpu.registers.d[0] = u32::from(self.object_count(form)?);
         Ok(())
@@ -3527,8 +3560,18 @@ impl Engine {
     pub(super) fn frm_copy_label(&mut self) -> Answer {
         let form = self.form_arg()?;
         let (kind, at) = self.object(form, self.object_index(form, self.arg16(4)?)?)?;
+        // Over a control's label too, where the text's pointer is at the
+        // same place, but nothing drawn: what would be the label's usable
+        // bit is its width's top one [read out: +$3E5B4; measured:
+        // case:labelnot].
+        if kind == CONTROL {
+            let text = self.string(self.arg32(6)?)?;
+            let to = self.read32(at + 10)?;
+            self.write(to, &text)?;
+            return self.write(to + text.len() as u32, &[0]);
+        }
         if kind != LABEL {
-            return fault("FrmCopyLabel of an object not a label");
+            return fault("FrmCopyLabel of an object not a label nor a control: not measured");
         }
         let drawn = self.read16(form + ATTR)? & VISIBLE != 0 && self.read16(at + 6)? & USABLE != 0;
         let text = self.string(self.arg32(6)?)?;

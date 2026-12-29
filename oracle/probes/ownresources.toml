@@ -1,0 +1,3 @@
+about = "The program's own resources renamed as it runs"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 100

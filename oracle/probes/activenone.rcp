@@ -1,0 +1,5 @@
+// The form the activenone probe makes active and not.
+FORM ID 1000 AT (0 0 160 160)
+BEGIN
+  TITLE "Active"
+END

@@ -3019,9 +3019,18 @@ impl Engine {
             self.fields.laid.remove(&field);
             self.free_lines(field)?;
         } else {
-            let (_, size) = self.handle_chunk(handle)?;
-            let at = self.lock_handle(handle)?;
-            self.fields.locked.insert((field, handle));
+            // A string resource of the program's own as well, which is
+            // not locked here, as none moves [measured:
+            // case:fieldresource].
+            let (size, at) = if self.own_resource_handle(handle) {
+                let at = self.read32(handle)?;
+                (self.resource_size_at(at)?.unwrap_or(0), at)
+            } else {
+                let (_, size) = self.handle_chunk(handle)?;
+                let at = self.lock_handle(handle)?;
+                self.fields.locked.insert((field, handle));
+                (size, at)
+            };
             length = self.string(at)?.len() as u16;
             self.write32(field + TEXT, at)?;
             self.write16(field + LENGTH, length)?;

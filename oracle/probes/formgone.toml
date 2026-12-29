@@ -1,0 +1,3 @@
+about = "A form deleted by its handler, the tap not handled"
+configurations = ["iii-30"]
+timeout = 100

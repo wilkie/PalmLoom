@@ -1,0 +1,18 @@
+// The forms of the formgone probe.
+FORM ID 1000 AT (0 0 160 160)
+BEGIN
+  TITLE "Before"
+  LABEL "Behind" ID 1100 AT (20 120)
+END
+
+FORM ID 1001 AT (0 0 160 160)
+BEGIN
+  TITLE "Popped"
+  BUTTON "One" ID 1200 AT (20 40 40 12)
+END
+
+FORM ID 1002 AT (2 40 156 100)
+MODAL
+BEGIN
+  TITLE "Modal"
+END

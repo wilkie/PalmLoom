@@ -1,0 +1,164 @@
+{
+  "case": "romopened",
+  "caseHash": "sha256:b8abed117c18a22ef62bd332c0e6c837bae09f7f11db44db215fa9ef18506a48",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Memo Pad, 1",
+          "function": "opened",
+          "result": "1"
+        },
+        {
+          "args": "Memo Pad, 1",
+          "function": "error",
+          "result": "0"
+        },
+        {
+          "args": "Memo Pad, 1",
+          "function": "resources",
+          "result": "29"
+        },
+        {
+          "args": "Memo Pad, 1",
+          "function": "code 1 at",
+          "result": "0"
+        },
+        {
+          "args": "Memo Pad, 1",
+          "function": "none at",
+          "result": "65535"
+        },
+        {
+          "args": "Memo Pad, 1",
+          "function": "DmResourceInfo",
+          "result": "0 636F6465 1 1"
+        },
+        {
+          "args": "Memo Pad, 1",
+          "function": "DmResourceInfo",
+          "result": "0 636F6465 0 1"
+        },
+        {
+          "args": "Memo Pad, 1",
+          "function": "close",
+          "result": "0"
+        },
+        {
+          "args": "Memo Pad, 2",
+          "function": "opened",
+          "result": "0"
+        },
+        {
+          "args": "Memo Pad, 2",
+          "function": "error",
+          "result": "516"
+        },
+        {
+          "args": "Memo Pad, 3",
+          "function": "opened",
+          "result": "0"
+        },
+        {
+          "args": "Memo Pad, 3",
+          "function": "error",
+          "result": "516"
+        },
+        {
+          "args": "Memo Pad, 7",
+          "function": "opened",
+          "result": "0"
+        },
+        {
+          "args": "Memo Pad, 7",
+          "function": "error",
+          "result": "516"
+        },
+        {
+          "args": "opened",
+          "function": "own",
+          "result": "1"
+        },
+        {
+          "args": "resources more than 2",
+          "function": "own",
+          "result": "1"
+        },
+        {
+          "args": "code 1 found",
+          "function": "own",
+          "result": "1"
+        },
+        {
+          "args": "code 1 by its place",
+          "function": "own",
+          "result": "1"
+        },
+        {
+          "args": "past the last",
+          "function": "own",
+          "result": "1"
+        },
+        {
+          "args": "own, code 1",
+          "function": "DmResourceInfo",
+          "result": "0 636F6465 1 1"
+        },
+        {
+          "args": "opened",
+          "function": "own, to write",
+          "result": "1"
+        },
+        {
+          "args": "error",
+          "function": "own, to write",
+          "result": "0"
+        },
+        {
+          "args": "code 1 where it was",
+          "function": "own, to write",
+          "result": "1"
+        },
+        {
+          "args": "close",
+          "function": "own, to write",
+          "result": "0"
+        },
+        {
+          "args": "opened",
+          "function": "own, by type",
+          "result": "1"
+        },
+        {
+          "args": "code 1 where it was",
+          "function": "own, by type",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

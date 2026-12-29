@@ -1,0 +1,119 @@
+{
+  "case": "ownresources",
+  "caseHash": "sha256:8d0105be97b12c89d087eb4d0fadc5c4b8b357cdd286a7fc7687f626648b0d26",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "ID",
+          "function": "DmSetResourceInfo",
+          "result": "516"
+        },
+        {
+          "args": "ID",
+          "function": "last error",
+          "result": "0"
+        },
+        {
+          "args": "new",
+          "function": "found",
+          "result": "0"
+        },
+        {
+          "args": "old",
+          "function": "found",
+          "result": "4"
+        },
+        {
+          "args": "old",
+          "function": "got",
+          "result": "1"
+        },
+        {
+          "args": "type",
+          "function": "DmSetResourceInfo",
+          "result": "516"
+        },
+        {
+          "args": "back",
+          "function": "DmSetResourceInfo",
+          "result": "516"
+        },
+        {
+          "args": "back",
+          "function": "got",
+          "result": "1"
+        },
+        {
+          "args": "past the last",
+          "function": "DmSetResourceInfo",
+          "result": "516"
+        },
+        {
+          "args": "own, as DmNumResources",
+          "function": "DmNumRecords",
+          "result": "1"
+        },
+        {
+          "args": "ID",
+          "function": "to write",
+          "result": "0"
+        },
+        {
+          "args": "found, new",
+          "function": "to write",
+          "result": "1"
+        },
+        {
+          "args": "found, old",
+          "function": "to write",
+          "result": "65535"
+        },
+        {
+          "args": "got, new",
+          "function": "to write",
+          "result": "1"
+        },
+        {
+          "args": "back",
+          "function": "to write",
+          "result": "0"
+        },
+        {
+          "args": "got, back",
+          "function": "to write",
+          "result": "1"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "DmNumRecords",
+          "result": "29"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

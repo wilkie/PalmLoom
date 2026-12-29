@@ -1,0 +1,3 @@
+about = "FrmCopyLabel of a button"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 100

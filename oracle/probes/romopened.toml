@@ -1,0 +1,3 @@
+about = "The ROM's databases opened to write, and their resources"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 100

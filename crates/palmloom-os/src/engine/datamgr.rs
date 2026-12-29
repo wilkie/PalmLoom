@@ -9,7 +9,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use super::memory::STORAGE_HEAP;
 use super::{Answer, Engine, Stop, fatal, fault};
@@ -18,6 +18,8 @@ use super::{Answer, Engine, Stop, fatal, fault};
 const ERR_DATABASE_OPEN: u32 = 0x0205;
 const ERR_CANT_OPEN: u32 = 0x0206;
 const ERR_CANT_FIND: u32 = 0x0207;
+/// `dmErrReadOnly` [measured: case:romopened].
+const ERR_READ_ONLY: u32 = 0x0204;
 const ERR_ROM_BASED: u32 = 0x020E;
 const ERR_PROTECTED: u32 = 0x021B;
 /// Where the system keeps the handle of the databases protected, nil for
@@ -149,6 +151,8 @@ pub(super) struct DataManager {
     /// The ROM's databases open, by reference: a program's own, opened
     /// for its resources.
     rom_open: BTreeMap<u32, u32>,
+    /// Those of them opened to write, which only the program's own is.
+    to_write: BTreeSet<u32>,
     /// What the system keeps of each open database, by reference: the
     /// database and its chunks.
     kept: BTreeMap<u32, (u32, Vec<u32>)>,
@@ -583,17 +587,7 @@ impl Engine {
     pub(super) fn dm_open_database(&mut self) -> Answer {
         let (id, mode) = (self.arg32(2)?, self.arg16(6)?);
         if self.rom_database(id).is_some() || id == super::launched::SELF {
-            // Read only, for its resources, as the Date Book opens its
-            // own [measured: case:datebook#first], and the Launcher each
-            // program's, the probe's among them [measured: case:launcher].
-            if mode & 0x0002 != 0 {
-                return fault("a ROM's database opened to write");
-            }
-            let reference = self.new_reference(id)?;
-            self.dm.rom_open.insert(reference, id);
-            self.dm.order.push(reference);
-            self.cpu.registers.a[0] = reference;
-            return Ok(());
+            return self.open_kept(id, mode);
         }
         if matches!(
             self.made_name(id),
@@ -615,10 +609,34 @@ impl Engine {
         Ok(())
     }
 
+    /// Opens one of the ROM's databases, or the probe's own.
+    fn open_kept(&mut self, id: u32, mode: u16) -> Answer {
+        // Read only, for its resources, as the Date Book opens its
+        // own [measured: case:datebook#first], and the Launcher each
+        // program's, the probe's among them [measured: case:launcher].
+        // The probe's own may be [measured: case:romopened].
+        if mode & 0x0002 != 0 && id != super::launched::SELF {
+            // The ROM's, not to be written: nil [measured:
+            // case:romopened].
+            self.dm.last_error = ERR_READ_ONLY;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        }
+        let reference = self.new_reference(id)?;
+        self.dm.rom_open.insert(reference, id);
+        if mode & 0x0002 != 0 {
+            self.dm.to_write.insert(reference);
+        }
+        self.dm.order.push(reference);
+        self.cpu.registers.a[0] = reference;
+        Ok(())
+    }
+
     /// `Err DmCloseDatabase(DmOpenRef dbP)`.
     pub(super) fn dm_close_database(&mut self) -> Answer {
         let reference = self.arg32(0)?;
         self.dm.order.retain(|&open| open != reference);
+        self.dm.to_write.remove(&reference);
         if self.dm.rom_open.remove(&reference).is_none() {
             self.opened(reference)?.0.opens -= 1;
             self.dm.open.remove(&reference);
@@ -730,6 +748,12 @@ impl Engine {
     /// `UInt16 DmNumRecords(DmOpenRef dbP)`: its records, or its resources
     /// where it is of those [measured: case:dbimage].
     pub(super) fn dm_num_records(&mut self) -> Answer {
+        // Of the ROM's and the program's own, its resources [measured:
+        // case:ownresources].
+        if let Some(kept) = self.kept_resources(self.arg32(0)?) {
+            self.cpu.registers.d[0] = kept.len() as u32;
+            return Ok(());
+        }
         let database = self.opened(self.arg32(0)?)?.0;
         let count = database.records.len() + database.resources.len();
         self.cpu.registers.d[0] = count as u32;
@@ -1507,7 +1531,15 @@ impl Engine {
                 None => None,
             },
         };
+        // The program's own too, as Duel opens its own [measured:
+        // case:romopened#own, by type].
+        let own = &self.own.0;
+        let is_own = own.kind.0 == kind.to_be_bytes() && own.creator.0 == creator.to_be_bytes();
         let Some(id) = found else {
+            if is_own {
+                self.dm.last_error = 0;
+                return self.open_kept(super::launched::SELF, mode);
+            }
             self.dm.last_error = ERR_CANT_FIND;
             self.cpu.registers.a[0] = 0;
             return Ok(());
@@ -2794,9 +2826,45 @@ impl Engine {
         Ok(&mut database.resources)
     }
 
+    /// The resources, types and IDs in their order, of a database open that
+    /// is a program's or the ROM's: None of one made in RAM.
+    fn kept_resources(&self, reference: u32) -> Option<Vec<([u8; 4], u16)>> {
+        let id = self.rom_opened(reference)?;
+        if id == self.running.unwrap_or(super::launched::SELF) {
+            return Some(self.resources.iter().map(|&(kind, id, _)| (kind.0, id)).collect());
+        }
+        if id == super::launched::SELF {
+            return Some(self.own.1.iter().map(|&(kind, id, _)| (kind.0, id)).collect());
+        }
+        let parsed = palmloom_pdb::Database::parse(&self.rom_database(id)?.file).ok()?;
+        let palmloom_pdb::Entries::Resources(resources) = parsed.entries else {
+            return None;
+        };
+        Some(resources.iter().map(|resource| (resource.kind.0, resource.id)).collect())
+    }
+
+    /// The handle of a resource `kept_resources` lists.
+    fn kept_resource(&mut self, reference: u32, kind: [u8; 4], id: u16) -> Result<u32, Stop> {
+        let database = self.rom_opened(reference).unwrap_or(0);
+        let (source, data) = if database == self.running.unwrap_or(super::launched::SELF) {
+            (0, self.resource(kind, id).map(<[u8]>::to_vec))
+        } else {
+            (database, self.rom_resource(database, kind, id))
+        };
+        let Some(data) = data else {
+            return fault("a resource listed and not there");
+        };
+        self.resource_handle((kind, id, source), &data)
+    }
+
     /// `UInt16 DmNumResources(DmOpenRef dbP)`: of one in RAM, the
-    /// system's [measured: case:ramsystem].
+    /// system's [measured: case:ramsystem]; of the ROM's and the
+    /// program's own [measured: case:romopened].
     pub(super) fn dm_num_resources(&mut self) -> Answer {
+        if let Some(kept) = self.kept_resources(self.arg32(0)?) {
+            self.cpu.registers.d[0] = kept.len() as u32;
+            return Ok(());
+        }
         let count = self.resources_of(self.arg32(0)?, "DmNumResources")?.len();
         self.cpu.registers.d[0] = count as u32;
         Ok(())
@@ -2808,8 +2876,21 @@ impl Engine {
     /// `LocalID` here, and only told from nought.
     pub(super) fn dm_resource_info(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
-        let Some(resource) = self.resources_of(reference, "DmResourceInfo")?.get(index).cloned()
-        else {
+        // Of the ROM's and the program's own too [measured:
+        // case:romopened].
+        let kept = self.kept_resources(reference);
+        let resource = if let Some(kept) = kept {
+            match kept.get(index) {
+                Some(&(kind, id)) => {
+                    let handle = self.kept_resource(reference, kind, id)?;
+                    Some(Resource { kind: u32::from_be_bytes(kind), id, handle })
+                }
+                None => None,
+            }
+        } else {
+            self.resources_of(reference, "DmResourceInfo")?.get(index).cloned()
+        };
+        let Some(resource) = resource else {
             return fault("DmResourceInfo past the last resource: not measured");
         };
         self.out32(self.arg32(6)?, resource.kind)?;
@@ -2820,9 +2901,20 @@ impl Engine {
 
     /// `MemHandle DmGetResourceIndex(DmOpenRef dbP, UInt16 index)`: of one
     /// in RAM, its handle [measured: case:ramsystem]; past the last, nil
-    /// and `dmErrIndexOutOfRange` [measured: case:dmedges].
+    /// and `dmErrIndexOutOfRange` [measured: case:dmedges]. Of the
+    /// program's own, the handle `DmGetResource` gives, and nil past the
+    /// last [measured: case:romopened].
     pub(super) fn dm_get_resource_index(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
+        if let Some(kept) = self.kept_resources(reference) {
+            let Some(&(kind, id)) = kept.get(index) else {
+                self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
+                self.cpu.registers.a[0] = 0;
+                return Ok(());
+            };
+            self.cpu.registers.a[0] = self.kept_resource(reference, kind, id)?;
+            return Ok(());
+        }
         let Some(resource) = self.resources_of(reference, "DmGetResourceIndex")?.get(index).cloned()
         else {
             self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
@@ -2856,6 +2948,15 @@ impl Engine {
     pub(super) fn dm_find_resource(&mut self) -> Answer {
         let (reference, kind, id) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
         let handle = self.arg32(10)?;
+        // Of the ROM's and the program's own [measured: case:romopened].
+        if let Some(kept) = self.kept_resources(reference) {
+            if handle != 0 {
+                return fault("DmFindResource by its handle in a program's database: not measured");
+            }
+            let found = kept.iter().position(|&(of, at)| u32::from_be_bytes(of) == kind && at == id);
+            self.cpu.registers.d[0] = found.map_or(0xFFFF, |index| index as u32);
+            return Ok(());
+        }
         let found = self
             .resources_of(reference, "DmFindResource")?
             .iter()
@@ -3089,6 +3190,28 @@ impl Engine {
         self.dm_error(0)
     }
 
+    /// One of the running program's own resources given another type or ID,
+    /// its handle the same [measured: case:ownresources#to write].
+    fn rename_own(&mut self, index: usize, kind: Option<u32>, id: Option<u16>) -> Answer {
+        let Some((of, at, _)) = self.resources.get_mut(index) else {
+            self.cpu.registers.d[0] = ERR_INDEX_OUT_OF_RANGE;
+            return Ok(());
+        };
+        let was = (of.0, *at, 0);
+        of.0 = kind.map_or(of.0, u32::to_be_bytes);
+        *at = id.unwrap_or(*at);
+        let now = (of.0, *at, 0);
+        if let Some(held) = self.got.values_mut().find(|held| **held == was) {
+            *held = now;
+        }
+        if self.running.is_none()
+            && let Some((of, at, _)) = self.own.1.get_mut(index)
+        {
+            (of.0, *at) = (now.0, now.1);
+        }
+        self.dm_error(0)
+    }
+
     /// `Err DmSetResourceInfo(DmOpenRef dbP, UInt16 index, DmResType
     /// *resTypeP, DmResID *resIDP)`: the type and ID set, those given; a
     /// change counted. Past the last, `dmErrIndexOutOfRange`, not kept as
@@ -3099,6 +3222,22 @@ impl Engine {
         let (kind, id) = (self.arg32(6)?, self.arg32(10)?);
         let kind = if kind == 0 { None } else { Some(self.read32(kind)?) };
         let id = if id == 0 { None } else { Some(self.read16(id)?) };
+        // A database open to read only refused, before its index is looked
+        // at [read out: +$129DC; measured: case:ownresources].
+        if let Some(database) = self.rom_opened(reference) {
+            if !self.dm.to_write.contains(&reference) {
+                self.cpu.registers.d[0] = ERR_READ_ONLY;
+                return Ok(());
+            }
+            if database != self.running.unwrap_or(super::launched::SELF) {
+                return fault("DmSetResourceInfo of a program's that is not running: not measured");
+            }
+            return self.rename_own(index, kind, id);
+        }
+        if self.opened(reference)?.1 & 0x0002 == 0 {
+            self.cpu.registers.d[0] = ERR_READ_ONLY;
+            return Ok(());
+        }
         let Some(resource) = self.resources_of(reference, "DmSetResourceInfo")?.get_mut(index)
         else {
             self.cpu.registers.d[0] = ERR_INDEX_OUT_OF_RANGE;

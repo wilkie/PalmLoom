@@ -1169,6 +1169,13 @@ in the documentation; all of it is what an engine has to do to agree.
 | `portregs` | The DragonBall's port registers as a program finds them, every byte, no button held; none changes in a tick |
 | `portwrites` | Port D's directions, pullups, polarity, interrupts and their edges are read back as written |
 | `trapcost29` | What `FlpEmDispatch`'s arithmetic costs, 3,000 of each, by its operands: a nought least, a double's quotient of fractions with every bit used most, some 3,800 clocks |
+| `activenone` | FrmSetActiveForm of none: no form active, the windows left as they were |
+| `romopened` | A database of the ROM's opened to read and to write, and the program's own, its resources listed |
+| `labelnot` | FrmCopyLabel over a button's label |
+| `fieldresource` | A field given a string resource as its text |
+| `ownresources` | The program's own resources renamed, its database open to read only and to write |
+| `formgone` | A form deleted by its own handler during a tap it does not handle |
+| `nilform` | The ID of no form, and how many objects it has |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

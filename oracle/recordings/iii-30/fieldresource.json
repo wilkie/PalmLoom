@@ -1,0 +1,119 @@
+{
+  "case": "fieldresource",
+  "caseHash": "sha256:63787973606a8bc029810fce31cf6f91e7f15ccee849dbe9da59992891333444",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "one",
+          "function": "size",
+          "result": "147"
+        },
+        {
+          "args": "two",
+          "function": "size",
+          "result": "18"
+        },
+        {
+          "args": "one",
+          "function": "handle is it",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "length",
+          "result": "146"
+        },
+        {
+          "args": "one",
+          "function": "text",
+          "result": "The first of the strings, long enough to run over its lines, of which the field shows only three, and so to be scrolled a line and drawn once more"
+        },
+        {
+          "args": "one",
+          "function": "lines",
+          "result": "5"
+        },
+        {
+          "args": "one",
+          "function": "dirty",
+          "result": "0"
+        },
+        {
+          "args": "one",
+          "function": "drawn",
+          "result": "B1113631 1601 0 0 159 52"
+        },
+        {
+          "args": "one",
+          "function": "scrollable",
+          "result": "1"
+        },
+        {
+          "args": "one scrolled",
+          "function": "drawn",
+          "result": "5F2F16FC 1622 0 0 159 50"
+        },
+        {
+          "args": "two",
+          "function": "length",
+          "result": "17"
+        },
+        {
+          "args": "two",
+          "function": "drawn",
+          "result": "E44F1040 994 0 0 159 29"
+        },
+        {
+          "args": "one after",
+          "function": "size",
+          "result": "147"
+        },
+        {
+          "args": "two after",
+          "function": "size",
+          "result": "18"
+        },
+        {
+          "args": "none",
+          "function": "length",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "drawn",
+          "result": "A216B4A9 850 0 0 159 14"
+        },
+        {
+          "args": "one after",
+          "function": "string",
+          "result": "The first of the strings, long enough to run over its lines, of which the field shows only three, and so to be scrolled a line and drawn once more"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

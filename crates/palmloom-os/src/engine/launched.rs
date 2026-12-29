@@ -41,7 +41,7 @@ impl Engine {
         Ok(())
     }
 
-    fn nought(&mut self) -> Answer {
+    pub(super) fn nought(&mut self) -> Answer {
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -195,7 +195,11 @@ impl Engine {
                 None => {}
             }
         }
-        let opened = self.dm.order.last().and_then(|reference| self.rom_opened(*reference));
+        // The running program's own opened again is no other: its handles
+        // are the same [measured: case:ownresources#to write].
+        let opened = (self.dm.order.last())
+            .and_then(|reference| self.rom_opened(*reference))
+            .filter(|&database| database != self.running.unwrap_or(SELF));
         let found = match opened.and_then(|database| self.rom_resource(database, kind, id)) {
             Some(data) => Some(data),
             None if opened.is_some() && !system_too => None,

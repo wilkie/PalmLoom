@@ -1874,6 +1874,21 @@ BPM2Delay and Tank! are the device's too. The port registers are kept
 (`portregs`, `portwrites`), and Froggy goes on; Galax does too, but waits for an
 interrupt by a vector of its own, which PalmLoom does not send.
 
+Programs that stopped with an error of PalmLoom's own gave the next
+round. `gomoku` and `reptoid1` make no form active once theirs is
+deleted, which lets go of the form and leaves the windows alone
+(`activenone`). `duel` opens its own database by type and creator, and
+`mazewars` renames resources of its own: refused with `dmErrReadOnly`
+through the reference the system has, done through one opened to write
+(`romopened`, `ownresources`). `dsdemona` gives a field a string resource
+for its text (`fieldresource`). `ship` deletes a form in the handler that
+is told of a tap and says the tap not handled: the device goes on to test
+the tap against the form's freed memory, and even queues the title's event
+if it was there (`formgone`); its replayed game now agrees picture for
+picture. `mazewars` asks for the ID of no form, and gets the top of the
+trap vector (`nilform`). An object's index of no form stops the device
+itself, and stays a stop here.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
