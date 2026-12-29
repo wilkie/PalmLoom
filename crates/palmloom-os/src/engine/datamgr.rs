@@ -845,6 +845,9 @@ impl Engine {
     /// [measured: case:memodb#memodb, past and none].
     pub(super) fn dm_query_record(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
+        if let Some(kept) = self.kept_resources(reference) {
+            return self.query_resource(&kept, index);
+        }
         // Of no database, as past the end of one [measured: case:dmnil].
         if reference == 0 || usize::from(index) >= self.opened(reference)?.0.records.len() {
             self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
@@ -864,6 +867,28 @@ impl Engine {
         };
         self.dm.last_error = error;
         self.cpu.registers.a[0] = handle.unwrap_or(0);
+        Ok(())
+    }
+
+    /// A record queried of a database of resources, as `DataBase` does: the
+    /// first's entry read as a record's is the resource's type for the
+    /// chunk's local ID, and its ID's high byte for the attributes [read
+    /// out: Palm III ROM 3.0 +$11544; measured: case:queryresource].
+    fn query_resource(&mut self, kept: &[([u8; 4], u16)], index: u16) -> Answer {
+        const CARD: u32 = 0x1000_0000;
+        const HANDLE: u32 = 0x8000_0000;
+        let (answer, error) = match (kept.first(), index) {
+            _ if usize::from(index) >= kept.len() => (0, ERR_INDEX_OUT_OF_RANGE),
+            (Some(&(_, id)), 0) if (id >> 8) as u8 & DELETE != 0 => (0, ERR_RECORD_DELETED),
+            (Some(&(kind, _)), 0) => {
+                let local = u32::from_be_bytes(kind);
+                let handle = if local & 1 == 0 { 0 } else { HANDLE };
+                ((local & !1).wrapping_add(CARD) | handle, 0)
+            }
+            _ => return fault("DmQueryRecord of a resource after the first: not measured"),
+        };
+        self.dm.last_error = error;
+        self.cpu.registers.a[0] = answer;
         Ok(())
     }
 

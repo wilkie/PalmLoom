@@ -24,6 +24,12 @@ pub(super) const ERRORS: u32 = 0x270;
 /// debugger [read out: +$14008; measured: case:errdisplay].
 pub(super) const ERRORS_AT_START: u16 = 0x40;
 
+/// The fatal error `MemHandleLock` makes with the memory's semaphore held:
+/// the system's timers stop, and with them the digitizer's reads, so that
+/// the dialog's button is never pressed. "Not a Handle", made without it,
+/// takes the tap [measured: case:corpus/databasetaps, its trace].
+const IN_SEMAPHORE: (&str, u16) = ("MemoryMgrNew.c", 3970);
+
 /// Where the pen came down, and where it lifted.
 pub(super) type Stroke = [(i16, i16); 2];
 
@@ -55,7 +61,12 @@ impl Engine {
     /// is not modelled.
     pub(super) fn system_error(&mut self, file: &str, line: u16, message: &str) -> Answer {
         self.write16(ERRORS, self.read16(ERRORS)? | 1)?;
-        self.fatal_alert(format!("{file}, Line:{line}, {message}").as_bytes())?;
+        self.fatal_dialog(format!("{file}, Line:{line}, {message}").as_bytes())?;
+        if (file, line) == IN_SEMAPHORE {
+            self.pictures_taken(None)?;
+            return fault("a fatal error with the memory's semaphore held: the device stops for good");
+        }
+        self.fatal_button()?;
         self.sys_reset()?;
         fault("a system's routine gone on with after its fatal error: not measured")
     }
@@ -71,6 +82,11 @@ impl Engine {
     /// The fatal error's dialog, until its button is tapped: the display
     /// left as it is then, and the draw window, and the font bold.
     fn fatal_alert(&mut self, text: &[u8]) -> Answer {
+        self.fatal_dialog(text)?;
+        self.fatal_button()
+    }
+
+    fn fatal_dialog(&mut self, text: &[u8]) -> Answer {
         self.draw = self.display;
         let [left, top, width, height] = DIALOG;
         self.rectangle_in_draw([left - 2, top - 2, width + 4, height + 4], 0, Mode::Erase)?;
@@ -95,7 +111,10 @@ impl Engine {
         self.frame_in_draw(BUTTON_FRAME, BUTTON, Mode::Draw)?;
         let [left, top, width, height] = BUTTON;
         let across = left + ((width + 1 - font::line_width(bold, BUTTON_LABEL)) >> 1);
-        self.draw_text(BOLD, BUTTON_LABEL, (across, top + (height - line) / 2), Ink::Paint)?;
+        self.draw_text(BOLD, BUTTON_LABEL, (across, top + (height - line) / 2), Ink::Paint)
+    }
+
+    fn fatal_button(&mut self) -> Answer {
         let mut strokes = Vec::new();
         while !self.fatal_button_tapped(&mut strokes)? {}
         self.leave_strokes(&strokes);

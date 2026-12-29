@@ -400,6 +400,9 @@ impl Heap {
     }
 }
 
+/// The bus between the two megabytes of RAM and the ROM: nothing there.
+const NOTHING: std::ops::Range<u32> = 0x20_0000..0xC0_0000;
+
 impl Engine {
     /// The index of the heap an address is in.
     fn heap_of(&self, address: u32) -> Option<usize> {
@@ -1089,6 +1092,12 @@ impl Engine {
             self.lock_resource(self.arg32(0)?, true);
             self.cpu.registers.a[0] = at;
             return Ok(());
+        }
+        // What is no handle, and nothing on the bus: read as nought, and a
+        // fatal error [read out: Palm III ROM 3.0 +$B1BC; measured:
+        // case:corpus/databasetaps].
+        if NOTHING.contains(&(self.arg32(0)? & palmloom_machine::ADDRESS_MASK)) {
+            return fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         }
         let at = self.lock_handle(self.arg32(0)?)?;
         self.cpu.registers.a[0] = at;

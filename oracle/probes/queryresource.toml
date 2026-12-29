@@ -1,0 +1,3 @@
+about = "A record asked of a database of resources"
+configurations = ["iii-30"]
+timeout = 120

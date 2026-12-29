@@ -53,9 +53,9 @@ impl Engine {
     /// window active before active again; its arrows page as the button
     /// does.
     pub(in super::super) fn help(&mut self, id: u16) -> Answer {
-        let Some(text) = self.any_resource(*b"tSTR", id) else {
-            return fault(format!("FrmHelp of string {id}, which is not had"));
-        };
+        // A string not had, as Rally's 1000 is not: the dialog, and nothing
+        // in it [measured: case:corpus/rallytaps].
+        let text = self.any_resource(*b"tSTR", id).unwrap_or_default();
         let text: Vec<u8> = text.iter().take_while(|&&b| b != 0).copied().collect();
         let (insertion, active, draw, window) =
             (self.inspt.enabled, self.forms.active, self.draw, self.events.active);

@@ -1973,6 +1973,13 @@ the form and A3 the event (`handlerregs`): Form 1.2b never sets A2, and
 has its form from it (`corpus/form12btaps`, which stopped at the first
 button and now runs as the device's does).
 
+A record asked of a database of resources is what the device makes of the
+first resource's type (`queryresource`), and locking it a fatal error made
+with the memory's semaphore held: the system's timers stop, and the
+dialog's button is never pressed (`corpus/databasetaps`). `FrmHelp` of a
+string that is not there shows its dialog empty (`corpus/rallytaps`). Not
+yet: a record after the first asked so.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
