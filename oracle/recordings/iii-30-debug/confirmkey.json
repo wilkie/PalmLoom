@@ -1,0 +1,955 @@
+{
+  "case": "confirmkey",
+  "caseHash": "sha256:17b4ef4c51d2c686e5fec17779b5bf11537073d2fdb599a0ede2817e7e726071",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "TblGetSelection",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "row",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "column",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "TblEditing",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "focus",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "the field's focus",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "insertion point",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "FrmGetFocus",
+          "result": "-1"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "C2D37346 1257 0 0 159 152"
+        },
+        {
+          "args": "nothing focused",
+          "function": "event",
+          "result": "5",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "event",
+          "result": "4",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "row",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "column",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "focus",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "insertion point",
+          "result": "0",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "FrmGetFocus",
+          "result": "-1",
+          "section": "nothing focused"
+        },
+        {
+          "args": "nothing focused",
+          "function": "drawn",
+          "result": "C2D37346 1257 0 0 159 152",
+          "section": "nothing focused"
+        },
+        {
+          "args": "tap 40 106 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "15",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "2",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "row",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "column",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "focus",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "insertion point",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "FrmGetFocus",
+          "result": "3",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "drawn",
+          "result": "C2D37346 1257 0 0 159 152",
+          "section": "field"
+        },
+        {
+          "args": "field confirmed",
+          "function": "event",
+          "result": "4",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "row",
+          "result": "0",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "column",
+          "result": "0",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "focus",
+          "result": "0",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "insertion point",
+          "result": "1",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "FrmGetFocus",
+          "result": "3",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field confirmed",
+          "function": "drawn",
+          "result": "C2D37346 1257 0 0 159 152",
+          "section": "field confirmed"
+        },
+        {
+          "args": "field again",
+          "function": "event",
+          "result": "4",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "row",
+          "result": "0",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "column",
+          "result": "0",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "focus",
+          "result": "0",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "insertion point",
+          "result": "1",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "FrmGetFocus",
+          "result": "3",
+          "section": "field again"
+        },
+        {
+          "args": "field again",
+          "function": "drawn",
+          "result": "C2D37346 1257 0 0 159 152",
+          "section": "field again"
+        },
+        {
+          "args": "tap 60 23 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "18",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "19",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "2",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "row",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "column",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "focus",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "insertion point",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "FrmGetFocus",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "drawn",
+          "result": "E194DCBF 1535 0 0 159 152",
+          "section": "text"
+        },
+        {
+          "args": "typed",
+          "function": "event",
+          "result": "4",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "row",
+          "result": "0",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "column",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "focus",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "insertion point",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "FrmGetFocus",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "437216E4 1548 0 0 159 152",
+          "section": "typed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "event",
+          "result": "4",
+          "section": "text confirmed"
+        },
+        {
+          "args": "row",
+          "function": "saved",
+          "result": "0",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "row",
+          "result": "0",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "column",
+          "result": "1",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "focus",
+          "result": "0",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "insertion point",
+          "result": "0",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "FrmGetFocus",
+          "result": "1",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text confirmed",
+          "function": "drawn",
+          "result": "6035B91D 1270 0 0 159 152",
+          "section": "text confirmed"
+        },
+        {
+          "args": "text again",
+          "function": "event",
+          "result": "4",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "row",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "column",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "focus",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "insertion point",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "FrmGetFocus",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "drawn",
+          "result": "6035B91D 1270 0 0 159 152",
+          "section": "text again"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "event",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "event",
+          "result": "18",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "event",
+          "result": "19",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "event",
+          "result": "2",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "row",
+          "result": "2",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "column",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "focus",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "insertion point",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "FrmGetFocus",
+          "result": "1",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, a button",
+          "function": "drawn",
+          "result": "D260D625 1558 0 0 159 152",
+          "section": "text, a button"
+        },
+        {
+          "args": "text, pressed",
+          "function": "event",
+          "result": "4",
+          "section": "text, pressed"
+        },
+        {
+          "args": "row",
+          "function": "saved",
+          "result": "2",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "row",
+          "result": "2",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "column",
+          "result": "1",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "focus",
+          "result": "0",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "insertion point",
+          "result": "0",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "FrmGetFocus",
+          "result": "1",
+          "section": "text, pressed"
+        },
+        {
+          "args": "text, pressed",
+          "function": "drawn",
+          "result": "6035B91D 1270 0 0 159 152",
+          "section": "text, pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "event",
+          "result": "4",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "FrmHandleEvent",
+          "result": "1",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "event",
+          "result": "9",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "FrmHandleEvent",
+          "result": "0",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "row",
+          "result": "2",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "column",
+          "result": "1",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "focus",
+          "result": "0",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "insertion point",
+          "result": "0",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "FrmGetFocus",
+          "result": "1",
+          "section": "pressed"
+        },
+        {
+          "args": "pressed",
+          "function": "drawn",
+          "result": "6035B91D 1270 0 0 159 152",
+          "section": "pressed"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

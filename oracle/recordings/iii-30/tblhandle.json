@@ -1,0 +1,1764 @@
+{
+  "case": "tblhandle",
+  "caseHash": "sha256:6eb510beebd2f3f951d2df10201a9fc414d730c0657138760ea59a67c81fa136",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "not drawn",
+          "function": "TblHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "not drawn",
+          "function": "FldHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "TblGetSelection",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "row",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "column",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "TblEditing",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "focus",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "the field's focus",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "insertion point",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "A08F2B00 1108 0 0 159 110"
+        },
+        {
+          "args": "nil",
+          "function": "TblHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "nil",
+          "function": "FldHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "pen up",
+          "function": "TblHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "pen up",
+          "function": "FldHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "frmUpdateEvent",
+          "function": "TblHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "frmUpdateEvent",
+          "function": "FldHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "menuEvent",
+          "function": "TblHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "menuEvent",
+          "function": "FldHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "appStopEvent",
+          "function": "TblHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "appStopEvent",
+          "function": "FldHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "tblSelectEvent",
+          "function": "TblHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "tblSelectEvent",
+          "function": "FldHandleEvent, made",
+          "result": "0"
+        },
+        {
+          "args": "key, none edited",
+          "function": "event",
+          "result": "5",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "event",
+          "result": "4",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "row",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "column",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "focus",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "insertion point",
+          "result": "0",
+          "section": "key, none edited"
+        },
+        {
+          "args": "key, none edited",
+          "function": "drawn",
+          "result": "A08F2B00 1108 0 0 159 110",
+          "section": "key, none edited"
+        },
+        {
+          "args": "tap 10 23 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "event",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "TblHandleEvent",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "event",
+          "result": "18",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "event",
+          "result": "19",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "event",
+          "result": "2",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "TblGetSelection",
+          "result": "1",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "row",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "column",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "focus",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "insertion point",
+          "result": "0",
+          "section": "label"
+        },
+        {
+          "args": "label",
+          "function": "drawn",
+          "result": "B6C284A8 1390 0 0 159 110",
+          "section": "label"
+        },
+        {
+          "args": "tap 60 23 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblHandleEvent",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "18",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "19",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "event",
+          "result": "2",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "row",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "column",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "focus",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "insertion point",
+          "result": "1",
+          "section": "text"
+        },
+        {
+          "args": "text",
+          "function": "drawn",
+          "result": "83C884F9 1386 0 0 159 110",
+          "section": "text"
+        },
+        {
+          "args": "typed",
+          "function": "event",
+          "result": "4",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "TblHandleEvent",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "row",
+          "result": "0",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "column",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "focus",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "insertion point",
+          "result": "1",
+          "section": "typed"
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "212E4EA2 1399 0 0 159 110",
+          "section": "typed"
+        },
+        {
+          "args": "command",
+          "function": "event",
+          "result": "4",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "row",
+          "result": "0",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "column",
+          "result": "1",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "focus",
+          "result": "1",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "insertion point",
+          "result": "1",
+          "section": "command"
+        },
+        {
+          "args": "command",
+          "function": "drawn",
+          "result": "212E4EA2 1399 0 0 159 110",
+          "section": "command"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "event",
+          "result": "1",
+          "section": "other text"
+        },
+        {
+          "args": "row",
+          "function": "saved",
+          "result": "0",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "TblHandleEvent",
+          "result": "1",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "event",
+          "result": "18",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "event",
+          "result": "19",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "event",
+          "result": "2",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "row",
+          "result": "2",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "column",
+          "result": "1",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "focus",
+          "result": "1",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "insertion point",
+          "result": "1",
+          "section": "other text"
+        },
+        {
+          "args": "other text",
+          "function": "drawn",
+          "result": "B03C8E63 1409 0 0 159 110",
+          "section": "other text"
+        },
+        {
+          "args": "typed there",
+          "function": "event",
+          "result": "4",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "TblHandleEvent",
+          "result": "1",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "row",
+          "result": "2",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "column",
+          "result": "1",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "focus",
+          "result": "1",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "insertion point",
+          "result": "1",
+          "section": "typed there"
+        },
+        {
+          "args": "typed there",
+          "function": "drawn",
+          "result": "7FFE93E2 1418 0 0 159 110",
+          "section": "typed there"
+        },
+        {
+          "args": "tap 130 140 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "event",
+          "result": "1",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "event",
+          "result": "2",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "row",
+          "result": "2",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "column",
+          "result": "1",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "focus",
+          "result": "1",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "insertion point",
+          "result": "1",
+          "section": "nowhere"
+        },
+        {
+          "args": "nowhere",
+          "function": "drawn",
+          "result": "7FFE93E2 1418 0 0 159 110",
+          "section": "nowhere"
+        },
+        {
+          "args": "next field",
+          "function": "event",
+          "result": "4",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "row",
+          "result": "2",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "column",
+          "result": "1",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "focus",
+          "result": "1",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "insertion point",
+          "result": "1",
+          "section": "next field"
+        },
+        {
+          "args": "next field",
+          "function": "drawn",
+          "result": "7FFE93E2 1418 0 0 159 110",
+          "section": "next field"
+        },
+        {
+          "args": "confirm",
+          "function": "event",
+          "result": "4",
+          "section": "confirm"
+        },
+        {
+          "args": "row",
+          "function": "saved",
+          "result": "2",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "TblHandleEvent",
+          "result": "1",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "row",
+          "result": "2",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "column",
+          "result": "1",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "focus",
+          "result": "0",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "insertion point",
+          "result": "0",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm",
+          "function": "drawn",
+          "result": "CDABFCDA 1130 0 0 159 110",
+          "section": "confirm"
+        },
+        {
+          "args": "confirm again",
+          "function": "event",
+          "result": "4",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "row",
+          "result": "2",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "column",
+          "result": "1",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "focus",
+          "result": "0",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "insertion point",
+          "result": "0",
+          "section": "confirm again"
+        },
+        {
+          "args": "confirm again",
+          "function": "drawn",
+          "result": "CDABFCDA 1130 0 0 159 110",
+          "section": "confirm again"
+        },
+        {
+          "args": "tap 60 23 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "event",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblHandleEvent",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "event",
+          "result": "18",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "event",
+          "result": "19",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "event",
+          "result": "2",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblHandleEvent",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "row",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "column",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "TblEditing",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "focus",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "insertion point",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "text again",
+          "function": "drawn",
+          "result": "EEEC5323 1408 0 0 159 110",
+          "section": "text again"
+        },
+        {
+          "args": "row",
+          "function": "saved",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "row",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "column",
+          "result": "1",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "focus",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "insertion point",
+          "result": "0",
+          "section": "text again"
+        },
+        {
+          "args": "released",
+          "function": "drawn",
+          "result": "CDABFCDA 1130 0 0 159 110",
+          "section": "text again"
+        },
+        {
+          "args": "field, no focus",
+          "function": "event",
+          "result": "4",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "FldHandleEvent",
+          "result": "1",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "row",
+          "result": "0",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "column",
+          "result": "1",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "focus",
+          "result": "0",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "insertion point",
+          "result": "1",
+          "section": "field, no focus"
+        },
+        {
+          "args": "field, no focus",
+          "function": "drawn",
+          "result": "43A75839 1139 0 0 159 110",
+          "section": "field, no focus"
+        },
+        {
+          "args": "tap 40 106 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "15",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "FldHandleEvent",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "2",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "FldHandleEvent",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "row",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "column",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "focus",
+          "result": "0",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "insertion point",
+          "result": "1",
+          "section": "field"
+        },
+        {
+          "args": "field",
+          "function": "drawn",
+          "result": "43A75839 1139 0 0 159 110",
+          "section": "field"
+        },
+        {
+          "args": "field typed",
+          "function": "event",
+          "result": "4",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "FldHandleEvent",
+          "result": "1",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "row",
+          "result": "0",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "column",
+          "result": "1",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "focus",
+          "result": "0",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "insertion point",
+          "result": "1",
+          "section": "field typed"
+        },
+        {
+          "args": "field typed",
+          "function": "drawn",
+          "result": "7ED7C09C 1152 0 0 159 110",
+          "section": "field typed"
+        },
+        {
+          "args": "field command",
+          "function": "event",
+          "result": "4",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "FldHandleEvent",
+          "result": "0",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "row",
+          "result": "0",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "column",
+          "result": "1",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "focus",
+          "result": "0",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "insertion point",
+          "result": "1",
+          "section": "field command"
+        },
+        {
+          "args": "field command",
+          "function": "drawn",
+          "result": "7ED7C09C 1152 0 0 159 110",
+          "section": "field command"
+        },
+        {
+          "args": "tap 130 140 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "event",
+          "result": "1",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "event",
+          "result": "15",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "FldHandleEvent",
+          "result": "1",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "event",
+          "result": "2",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "FldHandleEvent",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "row",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "column",
+          "result": "1",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "focus",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "the field's focus",
+          "result": "1",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "insertion point",
+          "result": "1",
+          "section": "off the field"
+        },
+        {
+          "args": "off the field",
+          "function": "drawn",
+          "result": "7ED7C09C 1152 0 0 159 110",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "row",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "column",
+          "result": "1",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "focus",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "insertion point",
+          "result": "0",
+          "section": "off the field"
+        },
+        {
+          "args": "field released",
+          "function": "drawn",
+          "result": "7ED7C09C 1152 0 0 159 110",
+          "section": "off the field"
+        },
+        {
+          "args": "row not usable",
+          "function": "TblGetSelection",
+          "result": "1",
+          "section": "row not usable"
+        },
+        {
+          "args": "row not usable",
+          "function": "row",
+          "result": "3",
+          "section": "row not usable"
+        },
+        {
+          "args": "row not usable",
+          "function": "column",
+          "result": "0",
+          "section": "row not usable"
+        },
+        {
+          "args": "row not usable",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "row not usable"
+        },
+        {
+          "args": "row not usable",
+          "function": "focus",
+          "result": "0",
+          "section": "row not usable"
+        },
+        {
+          "args": "row not usable",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "row not usable"
+        },
+        {
+          "args": "row not usable",
+          "function": "insertion point",
+          "result": "0",
+          "section": "row not usable"
+        },
+        {
+          "args": "row not usable",
+          "function": "drawn",
+          "result": "568BCF33 1434 0 0 159 110",
+          "section": "row not usable"
+        },
+        {
+          "args": "shown",
+          "function": "TblGetSelection",
+          "result": "1",
+          "section": "shown"
+        },
+        {
+          "args": "shown",
+          "function": "row",
+          "result": "1",
+          "section": "shown"
+        },
+        {
+          "args": "shown",
+          "function": "column",
+          "result": "0",
+          "section": "shown"
+        },
+        {
+          "args": "shown",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "shown"
+        },
+        {
+          "args": "shown",
+          "function": "focus",
+          "result": "0",
+          "section": "shown"
+        },
+        {
+          "args": "shown",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "shown"
+        },
+        {
+          "args": "shown",
+          "function": "insertion point",
+          "result": "0",
+          "section": "shown"
+        },
+        {
+          "args": "shown",
+          "function": "drawn",
+          "result": "5B6A2823 1430 0 0 159 110",
+          "section": "shown"
+        },
+        {
+          "args": "below the foot",
+          "function": "TblGetSelection",
+          "result": "1",
+          "section": "below the foot"
+        },
+        {
+          "args": "below the foot",
+          "function": "row",
+          "result": "5",
+          "section": "below the foot"
+        },
+        {
+          "args": "below the foot",
+          "function": "column",
+          "result": "0",
+          "section": "below the foot"
+        },
+        {
+          "args": "below the foot",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "below the foot"
+        },
+        {
+          "args": "below the foot",
+          "function": "focus",
+          "result": "0",
+          "section": "below the foot"
+        },
+        {
+          "args": "below the foot",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "below the foot"
+        },
+        {
+          "args": "below the foot",
+          "function": "insertion point",
+          "result": "0",
+          "section": "below the foot"
+        },
+        {
+          "args": "below the foot",
+          "function": "drawn",
+          "result": "62F86EBE 1438 0 0 159 110",
+          "section": "below the foot"
+        },
+        {
+          "args": "text not usable",
+          "function": "TblGetSelection",
+          "result": "1",
+          "section": "text not usable"
+        },
+        {
+          "args": "text not usable",
+          "function": "row",
+          "result": "3",
+          "section": "text not usable"
+        },
+        {
+          "args": "text not usable",
+          "function": "column",
+          "result": "1",
+          "section": "text not usable"
+        },
+        {
+          "args": "text not usable",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "text not usable",
+          "function": "focus",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "text not usable",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "text not usable",
+          "function": "insertion point",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "text not usable",
+          "function": "drawn",
+          "result": "99B6B84F 1791 0 0 159 110",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "TblGetSelection",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "row",
+          "result": "3",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "column",
+          "result": "1",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "TblEditing",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "focus",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "the field's focus",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "insertion point",
+          "result": "0",
+          "section": "text not usable"
+        },
+        {
+          "args": "unhighlighted",
+          "function": "drawn",
+          "result": "7ED7C09C 1152 0 0 159 110",
+          "section": "text not usable"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

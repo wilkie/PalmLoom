@@ -1,0 +1,10 @@
+// The form the confirmkey probe gives events to the table and field of.
+
+FORM ID 2300 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Table"
+    TABLE ID 2301 AT (0 18 100 55) ROWS 6 COLUMNS 2 COLUMNWIDTHS 30 69
+    BUTTON "Done" ID 2303 AT (10 140 40 12)
+    FIELD ID 2302 AT (10 100 80 12) EDITABLE UNDERLINED SINGLELINE MAXCHARS 20
+END

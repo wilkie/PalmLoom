@@ -132,7 +132,7 @@ const EVENT_SIZE: u32 = 24;
 const FRM_TITLE_ENTER: u16 = 0x1D;
 const FRM_TITLE_SELECT: u16 = 0x1E;
 pub(super) const PEN_DOWN_EVENT: u16 = 1;
-const KEY_DOWN_EVENT: u16 = 4;
+pub(super) const KEY_DOWN_EVENT: u16 = 4;
 const CTL_ENTER: u16 = 7;
 pub(super) const CTL_EXIT: u16 = 8;
 const CTL_SELECT: u16 = 9;
@@ -1425,10 +1425,7 @@ impl Engine {
                 Some(field) => self.field_edit_command(field, self.read16(event + 8)?),
                 None => Ok(false),
             },
-            KEY_DOWN_EVENT => match self.focused_field(form)? {
-                Some(field) => self.field_key_event(field, event),
-                None => Ok(false),
-            },
+            KEY_DOWN_EVENT => self.form_key(form, event),
             // The pen followed, and chosen only where it was on the title
             // still as it was lifted [read out: +$3FB30; measured:
             // case:titledrag].
@@ -1442,6 +1439,37 @@ impl Engine {
             }
             _ => Ok(false),
         }
+    }
+
+    /// A key given a form: to its field or table with the focus; the
+    /// confirming one, if that leaves it, presses the default button, if
+    /// the form has one, handled whether or not [read out: Palm III ROM 3.0
+    /// +$405DE, +$3E434; measured: case:confirmkey].
+    fn form_key(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
+        let focus = self.read16(form + FOCUS)?;
+        let taken = if focus == NO_ID || focus >= self.object_count(form)? {
+            false
+        } else {
+            match self.object(form, focus)? {
+                (FIELD, field) => self.field_key_event(field, event)?,
+                (TABLE, table) => self.table_key(table, event)?,
+                _ => false,
+            }
+        };
+        if taken || self.read16(event + 8)? != super::tables::CONFIRM {
+            return Ok(taken);
+        }
+        let button = self.read16(form + DEFAULT_BUTTON)?;
+        if button != 0 {
+            for index in 0..self.object_count(form)? {
+                if let (CONTROL, control) = self.object(form, index)?
+                    && self.read16(control)? == button
+                {
+                    self.hit_control(control)?;
+                }
+            }
+        }
+        Ok(true)
     }
 
     pub(super) fn contains([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
@@ -1505,10 +1533,7 @@ impl Engine {
                         self.focus_on_table(form, index)?;
                     }
                     if let Some((row, column)) = self.table_under(at, point)? {
-                        data.extend_from_slice(&row.to_be_bytes());
-                        data.extend_from_slice(&column.to_be_bytes());
-                        self.enqueue_made_of(event, TBL_ENTER, true, &data)?;
-                        return self.table_pen_down(at, row, column).map(|()| true);
+                        return self.table_item_down(at, row, column, event).map(|()| true);
                     }
                 }
                 TITLE => {
@@ -2982,7 +3007,10 @@ impl Engine {
     /// it is, and nothing done to it [read out: +$39024; measured:
     /// case:uniqueevents#hit].
     pub(super) fn ctl_hit_control(&mut self) -> Answer {
-        let control = self.arg32(0)?;
+        self.hit_control(self.arg32(0)?)
+    }
+
+    fn hit_control(&mut self, control: u32) -> Answer {
         let [left, top, wide, tall] = self.rect_at(control + 2)?;
         let mut event = [0; super::events::EVENT];
         event[..2].copy_from_slice(&CTL_SELECT.to_be_bytes());

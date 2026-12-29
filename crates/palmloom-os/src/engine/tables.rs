@@ -23,6 +23,8 @@ pub(super) const TABLE: u8 = 3;
 pub(super) const TBL_ENTER: u16 = 18;
 pub(super) const TBL_SELECT: u16 = 19;
 const TBL_EXIT: u16 = 31;
+/// `vchrConfirm`.
+pub(super) const CONFIRM: u16 = 0x0107;
 
 // A `TableType`'s fields.
 const BOUNDS: u32 = 2;
@@ -38,6 +40,7 @@ const ITEMS: u32 = 30;
 /// Its size, with the field it edits in.
 const TABLE_SIZE: u32 = 74;
 const VISIBLE: u16 = 0x8000;
+const EDITABLE: u16 = 0x4000;
 const EDITING: u16 = 0x2000;
 const HAS_SCROLL_BAR: u16 = 0x0800;
 const SELECTED: u16 = 0x1000;
@@ -1189,14 +1192,12 @@ impl Engine {
             return Ok(());
         }
         let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
-        if let Some(bounds) = self.item_bounds(table, row, column)? {
-            let bounds = self.highlight(table, row, column, bounds)?;
-            let was = self.draw;
-            self.draw = self.forms.active;
-            let inverted = self.rectangle_in_draw(bounds, 0, Mode::Invert);
-            self.draw = was;
-            inverted?;
-        }
+        let bounds = self.highlighted(table, row, column)?;
+        let was = self.draw;
+        self.draw = self.forms.active;
+        let inverted = self.rectangle_in_draw(bounds, 0, Mode::Invert);
+        self.draw = was;
+        inverted?;
         self.write16(table + ATTR, attr & !SELECTED)
     }
 
@@ -1222,6 +1223,34 @@ impl Engine {
             return Ok(());
         }
         self.release_table_focus(table, vec![Step::Answer(1)])
+    }
+
+    /// The pen down on a table's item: its `tblEnterEvent` queued, and
+    /// another's editing ended.
+    pub(super) fn table_item_down(&mut self, table: u32, row: u16, column: u16, event: u32) -> Answer {
+        let mut data = self.read16(table)?.to_be_bytes().to_vec();
+        data.extend_from_slice(&table.to_be_bytes());
+        data.extend_from_slice(&row.to_be_bytes());
+        data.extend_from_slice(&column.to_be_bytes());
+        self.enqueue_made_of(event, TBL_ENTER, true, &data)?;
+        self.table_pen_down(table, row, column)
+    }
+
+    /// A key given a table: to the field it edits, if it edits one; one the
+    /// field leaves, the confirming one, ends the editing [read out: Palm
+    /// III ROM 3.0 +$4E0B8; measured: case:tblhandle#confirm].
+    pub(super) fn table_key(&mut self, table: u32, event: u32) -> Result<bool, Stop> {
+        let Some(field) = self.table_editing_field(table)? else {
+            return Ok(false);
+        };
+        if self.field_key_event(field, event)? {
+            return Ok(true);
+        }
+        if self.read16(event + 8)? != CONFIRM {
+            return Ok(false);
+        }
+        self.release_table_focus(table, vec![Step::Answer(1)])?;
+        Ok(true)
     }
 
     /// The pen down on a table: its item, if the pen is on one.
@@ -1321,7 +1350,7 @@ impl Engine {
             self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
             self.draw_item(item, bounds)?;
         } else {
-            self.select_item(table, row, column, bounds)?;
+            self.select_item(table, row, column)?;
         }
         self.draw = was;
         self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
@@ -1619,10 +1648,42 @@ impl Engine {
     /// insertion point where it says; handled [measured:
     /// case:datepaste#pasted, its trace: `WinScrollRectangle`,
     /// `FldSetBounds`, `FldSetInsPtPosition`, and the Date Book draws its
-    /// table again after]. Another event, or not editing: not measured.
+    /// table again after], where it is editing; of the pen down on an item,
+    /// of a key (`table_key`); of any other, and of a table not editable,
+    /// nothing [read out: Palm III ROM 3.0 +$4E094; measured:
+    /// case:tblhandle].
     pub(super) fn tbl_handle_event(&mut self) -> Answer {
         let (table, event) = (self.table_arg()?, self.arg32(4)?);
         let kind = self.read16(event)?;
+        if self.read16(table + ATTR)? & EDITABLE == 0 {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
+        if kind == super::forms::PEN_DOWN_EVENT {
+            let point = (
+                i32::from(self.read16(event + 4)? as i16),
+                i32::from(self.read16(event + 6)? as i16),
+            );
+            let under = self.table_under(table, point)?;
+            self.cpu.registers.d[0] = u32::from(under.is_some());
+            return match under {
+                Some((row, column)) => self.table_item_down(table, row, column, event),
+                None => Ok(()),
+            };
+        }
+        if kind == super::forms::KEY_DOWN_EVENT {
+            let handled = self.table_key(table, event)?;
+            self.cpu.registers.d[0] = u32::from(handled);
+            return Ok(());
+        }
+        if kind == super::fields::FLD_ENTER {
+            self.with_arguments(
+                &[(table + TABLE_FIELD).to_be_bytes(), event.to_be_bytes()].concat(),
+                Self::fld_handle_event,
+            )?;
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
         // A `tblEnterEvent` as the form takes it [measured: case:mail#body,
         // Mail's new message passing its taps to its table itself].
         if kind == TBL_ENTER {
@@ -1631,7 +1692,8 @@ impl Engine {
             return Ok(());
         }
         if kind != super::fields::FLD_HEIGHT_CHANGED {
-            return fault(format!("TblHandleEvent of event {kind}: not measured"));
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
         }
         self.table_height_changed(table, event)?;
         self.cpu.registers.d[0] = 1;
@@ -1896,19 +1958,27 @@ impl Engine {
         Ok([x, y, wide, tall?])
     }
 
-    fn select_item(&mut self, table: u32, row: u16, column: u16, bounds: [i32; 4]) -> Answer {
+    /// What selecting an item inverts, one not shown too, where
+    /// `TblGetItemBounds` says it would be [read out: Palm III ROM 3.0
+    /// +$4E49A; measured: case:tblhandle#row not usable, #below the foot].
+    fn highlighted(&mut self, table: u32, row: u16, column: u16) -> Result<[i32; 4], Stop> {
+        match self.item_bounds(table, row, column)? {
+            Some(bounds) => self.highlight(table, row, column, bounds),
+            None => self.unplaced_item_bounds(table, row, column),
+        }
+    }
+
+    fn select_item(&mut self, table: u32, row: u16, column: u16) -> Answer {
         let attr = self.read16(table + ATTR)?;
         if attr & SELECTED != 0 {
             let (before_row, before_column) = (
                 self.read16(table + CURRENT_ROW)?,
                 self.read16(table + CURRENT_COLUMN)?,
             );
-            if let Some(before) = self.item_bounds(table, before_row, before_column)? {
-                let before = self.highlight(table, before_row, before_column, before)?;
-                self.rectangle_in_draw(before, 0, Mode::Invert)?;
-            }
+            let before = self.highlighted(table, before_row, before_column)?;
+            self.rectangle_in_draw(before, 0, Mode::Invert)?;
         }
-        let shown = self.highlight(table, row, column, bounds)?;
+        let shown = self.highlighted(table, row, column)?;
         self.rectangle_in_draw(shown, 0, Mode::Invert)?;
         self.write16(table + CURRENT_ROW, row)?;
         self.write16(table + CURRENT_COLUMN, column)?;
@@ -1919,7 +1989,7 @@ impl Engine {
     /// the item selected as the pen selects it, in the active form
     /// [measured: case:addrlook, the Address Book's look-up]; of a table not
     /// drawn yet, only said selected, drawn so when it is [measured:
-    /// case:addrdelete#listed]. An item not shown is not measured.
+    /// case:addrdelete#listed]; one not shown too (`highlighted`).
     pub(super) fn tbl_select_item(&mut self) -> Answer {
         let table = self.table_arg()?;
         let (row, column) = (self.arg16(4)?, self.arg16(6)?);
@@ -1929,12 +1999,9 @@ impl Engine {
             self.write16(table + CURRENT_COLUMN, column)?;
             return self.write16(table + ATTR, attr | SELECTED);
         }
-        let Some(bounds) = self.item_bounds(table, row, column)? else {
-            return fault("TblSelectItem of an item not shown: not measured");
-        };
         let was = self.draw;
         self.draw = self.forms.active;
-        let selected = self.select_item(table, row, column, bounds);
+        let selected = self.select_item(table, row, column);
         self.draw = was;
         selected
     }

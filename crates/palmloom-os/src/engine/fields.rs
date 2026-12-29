@@ -2528,19 +2528,44 @@ impl Engine {
 
 impl Engine {
     /// `Boolean FldHandleEvent(FieldType *fldP, EventType *eventP)`: a key,
-    /// to the field with the focus, as the form gives it one [measured:
-    /// case:texthandle#typed]. A key to a field without the focus is not
-    /// handled: the Date Book's Preferences passes it Applications' key,
-    /// which the system then takes [measured: case:dateprefs]. Any other
-    /// event not measured.
+    /// to the field, as the form gives it one [measured:
+    /// case:texthandle#typed], which takes the focus if it has not got it
+    /// [measured: case:tblhandle#field, no focus]; none with the command
+    /// key, as the Date Book's Preferences passes it Applications', which
+    /// the system then takes [measured: case:dateprefs]. Of a field not
+    /// usable, and of any other event, nothing [read out: Palm III ROM 3.0
+    /// +$37E2A; measured: case:tblhandle].
     pub(super) fn fld_handle_event(&mut self) -> Answer {
         let (field, event) = (self.field_arg()?, self.arg32(4)?);
+        let kind = self.read16(event)?;
+        if self.field_attr(field)? & USABLE == 0 {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
+        // The pen down, wherever it is: a `fldEnterEvent` queued. What is
+        // answered, of this and a height changed, is the caller's D4 [read
+        // out: +$3800C and +$381CC; measured: case:tblhandle#off the
+        // field, the event].
+        if kind == super::forms::PEN_DOWN_EVENT {
+            let mut data = self.read16(field)?.to_be_bytes().to_vec();
+            data.extend_from_slice(&field.to_be_bytes());
+            self.enqueue_made_of(event, FLD_ENTER, true, &data)?;
+            self.cpu.registers.d[0] = self.cpu.registers.d[4] & 0xFF;
+            return Ok(());
+        }
+        if kind == FLD_HEIGHT_CHANGED {
+            if self.has_focus(field)? {
+                self.insertion_enable(true)?;
+            }
+            self.cpu.registers.d[0] = self.cpu.registers.d[4] & 0xFF;
+            return Ok(());
+        }
         // A `fldEnterEvent`: the focus taken, the pen followed and the
         // insertion point where it went down, or the text dragged over
         // selected, as the form's handling does, handled [measured:
         // case:expenseamount, Expense's amount, a table's field Expense
         // edits itself, given the event by it].
-        if self.read16(event)? == FLD_ENTER {
+        if kind == FLD_ENTER {
             if self.field_attr(field)? & HAS_FOCUS == 0 {
                 self.focus_field(Some(field), None)?;
                 self.shift_if_empty(field)?;
@@ -2557,21 +2582,10 @@ impl Engine {
             self.cpu.registers.d[0] = 1;
             return Ok(());
         }
-        // A `fldChangedEvent`: not handled, nothing changed, the focus or
-        // not [measured: case:fldchanged; case:addrlookup, the Address
-        // Book's Look Up given one after a letter it takes back].
-        if self.read16(event)? == FLD_CHANGED {
-            self.cpu.registers.d[0] = 0;
-            return Ok(());
-        }
-        if self.read16(event)? != KEY_DOWN_EVENT {
-            return super::fault("FldHandleEvent but of a key, the pen entering or a change: not measured");
-        }
-        if self.field_attr(field)? & HAS_FOCUS == 0 {
-            self.cpu.registers.d[0] = 0;
-            return Ok(());
-        }
-        let handled = self.field_key_event(field, event)?;
+        // Another, a `fldChangedEvent` too: not handled, nothing changed,
+        // the focus or not [measured: case:fldchanged; case:addrlookup, the
+        // Address Book's Look Up given one after a letter it takes back].
+        let handled = kind == KEY_DOWN_EVENT && self.field_key_event(field, event)?;
         self.cpu.registers.d[0] = u32::from(handled);
         Ok(())
     }
