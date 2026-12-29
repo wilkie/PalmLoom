@@ -50,6 +50,16 @@ impl Engine {
         self.write16(ERRORS, self.read16(ERRORS)? & !1)
     }
 
+    /// An error of the system's own shown so, and the device reset. The
+    /// routine it was in goes on where a patch of `SysReset` returns, which
+    /// is not modelled.
+    pub(super) fn system_error(&mut self, file: &str, line: u16, message: &str) -> Answer {
+        self.write16(ERRORS, self.read16(ERRORS)? | 1)?;
+        self.fatal_alert(format!("{file}, Line:{line}, {message}").as_bytes())?;
+        self.sys_reset()?;
+        fault("a system's routine gone on with after its fatal error: not measured")
+    }
+
     /// `UInt16 SysFatalAlert(const Char *msg)`: nought, its one button's.
     pub(super) fn sys_fatal_alert(&mut self) -> Answer {
         let text = self.string(self.arg32(0)?)?;

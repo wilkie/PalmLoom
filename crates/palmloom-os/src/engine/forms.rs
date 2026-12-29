@@ -311,12 +311,16 @@ impl Engine {
     }
 
     pub(super) fn object_index(&self, form: u32, id: u16) -> Result<u16, Stop> {
+        // The device looks in low memory, and shows no error for it there.
+        if form == 0 {
+            return fault("FrmGetObjectIndex of no form: not measured");
+        }
         for index in 0..self.object_count(form)? {
             if self.object_id(form, index)? == id {
                 return Ok(index);
             }
         }
-        fault("Form.c, Line:1281, Object not in form")
+        super::fatal("Form.c", 1281, "Object not in form")
     }
 
     fn controls(&self, form: u32) -> Result<Vec<(u16, u32)>, Stop> {
@@ -1280,7 +1284,7 @@ impl Engine {
         }
         let handler = self.read32(form + HANDLER)?;
         if handler == 0 {
-            return fault("Form.c, Line:3772, No event handler");
+            return super::fatal("Form.c", 3772, "No event handler");
         }
         let resume = self.cpu.registers.pc;
         self.forms.waiting.push(Waiting::Dispatched {

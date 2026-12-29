@@ -1,0 +1,3 @@
+about = "DmQueryRecord of no database"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

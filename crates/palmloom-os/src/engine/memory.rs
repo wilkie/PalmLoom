@@ -14,7 +14,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::{Answer, Engine, Stop, fault};
+use super::fatal::{ERRORS, ERRORS_AT_START};
+use super::{Answer, Engine, Stop, fatal, fault};
 
 /// Where the dynamic heap is, as `MemHeapPtr` answers [measured:
 /// case:heapplace#heap 0, after the trap table], and its size as
@@ -612,7 +613,7 @@ impl Engine {
     pub(super) fn leave_system_chunks(&mut self) -> Answer {
         let held = |size, handle| Chunk { size, locks: 0, handle, spare: 0, owner: 0 };
         self.write16(HEAP, 0x8000)?;
-        self.write16(super::fatal::ERRORS, super::fatal::ERRORS_AT_START)?;
+        self.write16(ERRORS, ERRORS_AT_START)?;
         self.write16(HEAP + 6, DYNAMIC_HANDLES as u16)?;
         let mut from = self.heaps[DYNAMIC].first();
         for (size, place) in SYSTEM_MOVABLE {
@@ -863,7 +864,7 @@ impl Engine {
         // ROM's is no chunk, and fatal on the reference, "Not a Handle".
         if let Some(handle) = self.resource_handle_at(at) {
             if !self.own_resource_handle(handle) {
-                return fault(format!("MemPtrRecoverHandle of {at:08x}, a ROM's resource: Not a Handle, fatal on the reference"));
+                return fatal("MemoryMgrNew.c", 1812, "Not a Handle");
             }
             self.cpu.registers.a[0] = handle;
             return Ok(());
@@ -873,9 +874,7 @@ impl Engine {
                 self.cpu.registers.a[0] = handle;
                 Ok(())
             }
-            None => fault(format!(
-                "MemPtrRecoverHandle of {at:08x}: Not a Handle, fatal on the reference"
-            )),
+            None => fatal("MemoryMgrNew.c", 1812, "Not a Handle"),
         }
     }
 
@@ -1196,7 +1195,7 @@ impl Engine {
     pub(super) fn mem_chunk_card(&mut self, of_handle: bool) -> Answer {
         let (at, _) = self.asked_chunk(of_handle, "a chunk's card")?;
         if self.heap_of(at) == Some(DYNAMIC) {
-            return fault("the card of a chunk of the dynamic heap: Invalid Chunk Ptr, fatal on the reference");
+            return fatal("MemoryMgrNew.c", 2021, "Invalid Chunk Ptr");
         }
         self.cpu.registers.d[0] = 0;
         Ok(())
@@ -1256,7 +1255,8 @@ impl Engine {
     pub(super) fn mem_num_heaps(&mut self) -> Answer {
         match self.arg16(0)? {
             0 => self.cpu.registers.d[0] = 3,
-            card => return fault(format!("MemNumHeaps of card {card}: not measured")),
+            // [measured: case:cardinfo].
+            _ => self.cpu.registers.d[0] = 0,
         }
         Ok(())
     }
@@ -1290,7 +1290,8 @@ impl Engine {
     pub(super) fn mem_num_ram_heaps(&mut self) -> Answer {
         match self.arg16(0)? {
             0 => self.cpu.registers.d[0] = 2,
-            card => return fault(format!("MemNumRAMHeaps of card {card}: there is one card")),
+            // [measured: case:cardinfo].
+            _ => self.cpu.registers.d[0] = 0,
         }
         Ok(())
     }
@@ -1326,13 +1327,19 @@ impl Engine {
     /// databases what the reference's heap holds of a database made or
     /// deleted is not measured. The other heaps': not measured.
     pub(super) fn mem_heap_free_bytes(&mut self) -> Answer {
-        let heap = self.arg16(0)?;
-        if heap == 0 {
-            return self.dynamic_free_bytes();
-        }
-        if heap != 1 {
-            return fault(format!("MemHeapFreeBytes of heap {heap}: not measured"));
-        }
+        let (free, largest) = match self.arg16(0)? {
+            0 => self.dynamic_free_bytes(),
+            1 => self.storage_free_bytes(),
+            heap => return fault(format!("MemHeapFreeBytes of heap {heap}: not measured")),
+        };
+        self.out32(self.arg32(2)?, free)?;
+        self.out32(self.arg32(6)?, largest)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// The same of the storage heap.
+    fn storage_free_bytes(&mut self) -> (u32, u32) {
         let own = self.own_database_size() + UNHELD + self.header_bytes();
         let more = REFERENCE_STORAGE_SIZE - STORAGE_SIZE - own;
         let holes = self.heaps[STORAGE_HEAP].holes();
@@ -1346,23 +1353,17 @@ impl Engine {
             .chain([more])
             .max()
             .unwrap_or(more);
-        self.out32(self.arg32(2)?, free)?;
-        self.out32(self.arg32(6)?, largest)?;
-        self.cpu.registers.d[0] = 0;
-        Ok(())
+        (free, largest)
     }
 
     /// `MemHeapFreeBytes` of the dynamic heap: its free runs' bytes, their
     /// headers with them, and the largest less its header [read out: Palm
     /// III ROM 3.0 +$9676; measured: case:dynheap3, case:dynheap4].
-    fn dynamic_free_bytes(&mut self) -> Answer {
+    fn dynamic_free_bytes(&self) -> (u32, u32) {
         let runs = self.heaps[DYNAMIC].holes();
         let free = runs.iter().map(|(from, to)| to - from).sum();
         let largest = runs.iter().map(|(from, to)| (to - from).saturating_sub(HEADER)).max().unwrap_or(0);
-        self.out32(self.arg32(2)?, free)?;
-        self.out32(self.arg32(6)?, largest)?;
-        self.cpu.registers.d[0] = 0;
-        Ok(())
+        (free, largest)
     }
 
     /// `Err MemHeapCompact(UInt16 heapID)`: nought, each heap [measured:
@@ -1429,18 +1430,32 @@ impl Engine {
     /// `Err MemCardInfo(UInt16 cardNo, Char *cardNameP, Char *manufNameP,
     /// UInt16 *versionP, UInt32 *crDateP, UInt32 *romSizeP, UInt32
     /// *ramSizeP, UInt32 *freeBytesP)`: the ROM's size and the RAM's, two
-    /// megabytes [measured: case:dbdirectory]. The rest is not measured.
+    /// megabytes [measured: case:dbdirectory]; the names, version and date
+    /// of the ROM's card, and what is free in both of the RAM's heaps
+    /// [measured: case:cardinfo].
     pub(super) fn mem_card_info(&mut self) -> Answer {
         if self.arg16(0)? != 0 {
-            return fault("MemCardInfo of a card not the first: there is one card");
+            // [read out: +$C492].
+            return fatal("MemoryMgrNew.c", 5689, "Invalid Card #");
         }
-        for (at, what) in [(2, "name"), (6, "manufacturer"), (10, "version"), (14, "date"), (26, "free bytes")] {
-            if self.arg32(at)? != 0 {
-                return fault(format!("MemCardInfo's {what}: not measured"));
+        let Some(card) = self.events.small.card.clone() else {
+            return fault("MemCardInfo, and no ROM's card to tell of");
+        };
+        for (at, text) in [(2, card.name), (6, card.maker)] {
+            let to = self.arg32(at)?;
+            if to != 0 {
+                self.write(to, &[text, vec![0]].concat())?;
             }
         }
+        let version = self.arg32(10)?;
+        if version != 0 {
+            self.write16(version, card.version)?;
+        }
+        self.out32(self.arg32(14)?, card.made)?;
         self.out32(self.arg32(18)?, self.rom_sizes.0)?;
         self.out32(self.arg32(22)?, super::RAM as u32)?;
+        let free = self.dynamic_free_bytes().0 + self.storage_free_bytes().0;
+        self.out32(self.arg32(26)?, free)?;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }

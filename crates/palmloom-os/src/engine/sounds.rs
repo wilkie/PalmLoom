@@ -93,6 +93,9 @@ fn records_in(rom: &[u8]) -> Option<Vec<(u8, Vec<u8>)>> {
         .collect()
 }
 
+/// `sndErrBadParam`.
+const ERR_BAD_PARAM: u32 = 0x0801;
+
 impl Engine {
     /// The MIDI sounds' database, made the first time it is looked for:
     /// None without a ROM, or where it has not the sounds.
@@ -115,10 +118,14 @@ impl Engine {
     /// noWait)`: a tone, `sndCmdFreqDurationAmp`, holds the program as
     /// long as it sounds, in ticks rounded up, waited for or not; one of
     /// no pitch, no length or of loudness below 2 does not sound and takes
-    /// none. `sndCmdQuiet` takes none. Each answers nought [measured:
+    /// none. `sndCmdNoteOn` and `sndCmdFrqOn` are not waited for, and
+    /// `sndCmdQuiet` takes none; another is an error [measured:
+    /// case:cardinfo]. Each answers nought [measured:
     /// case:snddocmd]. The tone itself is not heard: PalmLoom has no sound.
     pub(super) fn snd_do_cmd(&mut self) -> Answer {
         const FREQ_DURATION_AMP: u8 = 1;
+        const NOTE_ON: u8 = 2;
+        const FREQ_ON: u8 = 3;
         const QUIET: u8 = 4;
         let at = self.arg32(4)?;
         let command = self.byte(at)?;
@@ -127,8 +134,11 @@ impl Engine {
             FREQ_DURATION_AMP if freq > 0 && amp >= 2 => {
                 self.events.ticks += u32::from(ms).div_ceil(10);
             }
-            FREQ_DURATION_AMP | QUIET => {}
-            other => return fault(format!("SndDoCmd's command {other}: not measured")),
+            FREQ_DURATION_AMP | NOTE_ON | FREQ_ON | QUIET => {}
+            _ => {
+                self.cpu.registers.d[0] = ERR_BAD_PARAM;
+                return Ok(());
+            }
         }
         self.cpu.registers.d[0] = 0;
         Ok(())

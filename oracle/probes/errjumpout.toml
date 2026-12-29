@@ -1,0 +1,3 @@
+about = "ErrThrow out of code the system called: comparators and form handlers"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

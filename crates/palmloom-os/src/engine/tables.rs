@@ -1715,7 +1715,8 @@ impl Engine {
         let table = self.table_arg()?;
         let (row, column) = (self.arg16(4)?, self.arg16(6)?);
         if self.read16(table + ATTR)? & EDITING != 0 {
-            return fault("TblGrabFocus of a table editing already: the device's fatal error [read out: Palm III ROM 3.0 +$4F8FC]");
+            // [read out: Palm III ROM 3.0 +$4F8FC].
+            return super::fatal("Table.c", 3171, "Table already has focus");
         }
         // Any item, a number too, though `TblReleaseFocus` lets go only of
         // a text [read out: Palm III ROM 3.0 +$4F914; measured:

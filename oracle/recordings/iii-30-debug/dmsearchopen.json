@@ -1,0 +1,94 @@
+{
+  "case": "dmsearchopen",
+  "caseHash": "sha256:fa1e4bd8377b0e0c3f3d2d130fb63d637c64de0a35410855d30c9778abf7e677",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "aaaa 1",
+          "function": "DmSearchResource",
+          "result": "0 first"
+        },
+        {
+          "args": "bbbb 2",
+          "function": "DmSearchResource",
+          "result": "1 first"
+        },
+        {
+          "args": "cccc 1",
+          "function": "DmSearchResource",
+          "result": "0 second"
+        },
+        {
+          "args": "both 3",
+          "function": "DmSearchResource",
+          "result": "1 second"
+        },
+        {
+          "args": "none",
+          "function": "DmSearchResource",
+          "result": "65535 nil"
+        },
+        {
+          "args": "code 1",
+          "function": "DmSearchResource",
+          "result": "1 another"
+        },
+        {
+          "args": "first's by handle",
+          "function": "DmSearchResource",
+          "result": "1 first"
+        },
+        {
+          "args": "first's both by handle",
+          "function": "DmSearchResource",
+          "result": "2 first"
+        },
+        {
+          "args": "second's by handle",
+          "function": "DmSearchResource",
+          "result": "0 second"
+        },
+        {
+          "args": "the program's by handle",
+          "function": "DmSearchResource",
+          "result": "1 another"
+        },
+        {
+          "args": "cccc 1, closed",
+          "function": "DmSearchResource",
+          "result": "65535 nil"
+        },
+        {
+          "args": "both 3, one closed",
+          "function": "DmSearchResource",
+          "result": "2 first"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

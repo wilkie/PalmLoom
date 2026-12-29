@@ -126,6 +126,21 @@ impl Engine {
     pub(super) fn dm_search_resource(&mut self) -> Answer {
         let (mut kind, mut id) = (self.arg32(0)?.to_be_bytes(), self.arg16(4)?);
         let handle = self.arg32(6)?;
+        // A database of resources open looked in first, the last opened
+        // before the others [measured: case:dmsearchopen].
+        let wanted = u32::from_be_bytes(kind);
+        let opened = self.dm.order.iter().rev().find_map(|&reference| {
+            let resources = self.open_resources(reference)?;
+            let index = resources.iter().position(|&(of, at, held)| {
+                if handle == 0 { (of, at) == (wanted, id) } else { held == handle }
+            })?;
+            Some((index as u32, reference))
+        });
+        if let Some((index, reference)) = opened {
+            self.out32(self.arg32(10)?, reference)?;
+            self.cpu.registers.d[0] = index;
+            return Ok(());
+        }
         if handle != 0 {
             match self.got.get(&handle) {
                 Some(&(of, at, 0)) => (kind, id) = (of, at),

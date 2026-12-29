@@ -167,6 +167,16 @@ pub enum Stop {
     Budget,
     /// The device reset, by the program or a fatal error.
     Reset,
+    /// `ErrLongJump` out of code a routine called, to be gone on with where
+    /// that is run; never what `run` answers.
+    Jumped,
+    /// A fatal error of the system's own, raised in a routine: shown as
+    /// one, and never what `run` answers.
+    Fatal {
+        file: &'static str,
+        line: u16,
+        message: &'static str,
+    },
     /// A trap that is not kept.
     Unimplemented { selector: u16, pc: u32 },
     /// Something the engine does not model, in words.
@@ -304,6 +314,13 @@ pub struct Engine {
 
 fn fault<T>(what: impl Into<String>) -> Result<T, Stop> {
     Err(Stop::Fault(what.into()))
+}
+
+/// A fatal error of the system's own, its file, line and words as the ROM
+/// passes them to `ErrDisplayFileLineMsg` [read out: Palm III ROM 3.0, each
+/// caller of it].
+fn fatal<T>(file: &'static str, line: u16, message: &'static str) -> Result<T, Stop> {
+    Err(Stop::Fatal { file, line, message })
 }
 
 impl Engine {
@@ -468,6 +485,16 @@ impl Engine {
     }
 
     pub fn run(&mut self, budget: u64) -> Stop {
+        match self.run_on(budget) {
+            Stop::Fatal { file, line, message } => match self.system_error(file, line, message) {
+                Err(stop) => stop,
+                Ok(()) => Stop::Reset,
+            },
+            stop => stop,
+        }
+    }
+
+    fn run_on(&mut self, budget: u64) -> Stop {
         const SLICE: u64 = 500;
         // With a line of the probe's begun, stopped soon after its end.
         const WRITING: u64 = 20;
@@ -485,11 +512,10 @@ impl Engine {
             }
             match exit {
                 Exit::Budget => {}
-                Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => {
-                    if let Err(stop) = self.trap() {
-                        return stop;
-                    }
-                }
+                Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => match self.trap() {
+                    Ok(()) | Err(Stop::Jumped) => {}
+                    Err(stop) => return stop,
+                },
                 Exit::ALine(_) if self.cpu.registers.pc == RETURNED => {
                     let Some(next) = self.switching.take() else {
                         return Stop::Returned;
@@ -583,7 +609,11 @@ impl Engine {
             match exit {
                 Exit::Budget => {}
                 Exit::ALine(_) if self.cpu.registers.pc == NESTED => break,
-                Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => self.trap()?,
+                Exit::ALine(_) if self.cpu.registers.pc == TRAP_ENTRY => match self.trap() {
+                    // Jumped to within this call: gone on with here.
+                    Err(Stop::Jumped) if self.cpu.registers.sp() < frame - 4 => {}
+                    other => other?,
+                },
                 // A trap that called the program back, as `FrmSaveAllForms`
                 // calls each form's handler, finished as at the top.
                 Exit::ALine(_) if self.cpu.registers.pc == CALLED_BACK => self.returned_to_engine()?,

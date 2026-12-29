@@ -1160,6 +1160,12 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dbprotect` | The system protects Net Prefs, Net Library and MS-CHAP Support itself, in a chunk of six bytes each at global 0x28A; DmDatabaseProtect counts who asks, by card and ID, there or not; one protected is not deleted, 539, one open 517 first, one in the ROM 526 |
 | `fatalalert` | SysFatalAlert draws its dialog on the display's lower two thirds with no window made, in the bold font, which it leaves, the draw window the display; answers 0 as Reset is let go of where the pen came down on it; the dialog stays drawn; it looks at the pen and takes no event, so every stroke is the program's after, each lifting at the pen's last place, its own points the data. The retail ROM's: the debug one's dialog has more in it |
 | `errdisplay` | ErrDisplayFileLineMsg gives SysFatalAlert the file, ", Line:", the number, ", " and the message, then calls SysReset, by the trap table; bit 0 of the word at 0x270, 0x40 before, is set meanwhile |
+| `cardinfo` | MemCardInfo, MemHeapFreeBytes and the counts of heaps and databases, of card 0 and of a card 1 there is not |
+| `intregs` | The DragonBall's interrupt registers as Palm OS leaves them, and which are read back as written: the mask is; the display's polarity too |
+| `dmnil` | DmQueryRecord of no database: nil, the last error 514, whatever the index |
+| `floatpointer` | The floating-point routines that answer a double through a pointer leave that pointer in A0, where CodeWarrior's code reads it |
+| `errjumpout` | ErrThrow out of code the system called: a sort's comparator, a sort in one, a form's handler, and a sort in that; caught, and the same calls work after |
+| `dmsearchopen` | DmSearchResource by type and ID, and by handle, with two databases of resources open: the last opened first, then the other, then the program's |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

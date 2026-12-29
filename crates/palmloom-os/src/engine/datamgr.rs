@@ -12,7 +12,7 @@
 use std::collections::BTreeMap;
 
 use super::memory::STORAGE_HEAP;
-use super::{Answer, Engine, Stop, fault};
+use super::{Answer, Engine, Stop, fatal, fault};
 
 /// The Data Manager's errors [measured: case:datamgr].
 const ERR_DATABASE_OPEN: u32 = 0x0205;
@@ -205,10 +205,7 @@ impl Engine {
         let (database, _) = self.opened(reference)?;
         let index = usize::from(index);
         if index >= database.records.len() {
-            return fault(format!(
-                "record {index} of {}: Index out of range, fatal on the reference",
-                database.records.len()
-            ));
+            return fatal("DataMgr.c", 6503, "Index out of range");
         }
         Ok((database, index))
     }
@@ -377,6 +374,12 @@ impl Engine {
     /// `LocalID DmFindDatabase(UInt16 cardNo, const Char *nameP)`: nought,
     /// and the last error `dmErrCantFind`, where there is none.
     pub(super) fn dm_find_database(&mut self) -> Answer {
+        // None on a card that is not there [measured: case:cardinfo].
+        if self.arg16(0)? != 0 {
+            self.dm.last_error = ERR_CANT_FIND;
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
         let name = self.string(self.arg32(2)?)?;
         let found = self
             .dm
@@ -818,7 +821,8 @@ impl Engine {
     /// [measured: case:memodb#memodb, past and none].
     pub(super) fn dm_query_record(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
-        if usize::from(index) >= self.opened(reference)?.0.records.len() {
+        // Of no database, as past the end of one [measured: case:dmnil].
+        if reference == 0 || usize::from(index) >= self.opened(reference)?.0.records.len() {
             self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
             self.cpu.registers.a[0] = 0;
             return Ok(());
@@ -1184,9 +1188,7 @@ impl Engine {
             Some(size) if offset.checked_add(count).is_some_and(|end| end <= size) => {
                 Ok(pointer + offset)
             }
-            Some(_) => {
-                fault("a write past a record's end: DmWriteCheck failed, fatal on the reference")
-            }
+            Some(_) => fatal("DataMgr.c", 5206, "DmWriteCheck failed"),
             None => fault(format!("a write into {pointer:08x}, which is no record")),
         }
     }
@@ -1720,7 +1722,7 @@ impl Engine {
             return fault("CategoryGetName of a database with no app info: not measured");
         };
         if index > 15 {
-            return fault(format!("CategoryGetName of {index}: fatal on the device"));
+            return fatal("Category.c", 462, "Bad Category");
         }
         let (at, _) = self.handle_chunk(app_info)?;
         let label = self.string(at + 2 + u32::from(index) * 16)?;
@@ -3134,7 +3136,7 @@ impl Engine {
         let (reference, index, out) = (self.arg32(0)?, usize::from(self.arg16(4)?), self.arg32(6)?);
         let resources = self.resources_of(reference, "DmDetachResource")?;
         if index >= resources.len() {
-            return fault("DmDetachResource past the last resource, fatal on the reference");
+            return fatal("DataMgr.c", 6240, "Err detaching rsrc");
         }
         let taken = resources.remove(index);
         self.opened(reference)?.0.modification += 1;

@@ -60,6 +60,23 @@ pub fn databases_in(rom: &[u8]) -> Option<Vec<RomDatabase>> {
         .collect()
 }
 
+/// The card header's names, the card's and its maker's, 32 bytes each, its
+/// version and when it was made.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Card {
+    pub name: Vec<u8>,
+    pub maker: Vec<u8>,
+    pub version: u16,
+    pub made: u32,
+}
+
+/// The card as its header tells of it [read out: Palm III ROM 3.0 +$90A0;
+/// measured: case:cardinfo].
+pub fn card_in(rom: &[u8]) -> Option<Card> {
+    let text = |at: usize| Some(rom.get(at..at + 32)?.split(|&b| b == 0).next()?.to_vec());
+    Some(Card { name: text(16)?, maker: text(48)?, version: word(rom, 80)?, made: long(rom, 82)? })
+}
+
 /// The card header's `checksumBytes`.
 const CHECKSUM_BYTES: usize = 108;
 /// The storage header's `heapListOffset`.
@@ -277,8 +294,9 @@ impl Engine {
     /// `UInt16 DmNumDatabases(UInt16 cardNo)`: the ROM's, then those in
     /// RAM, the probe among them.
     pub(super) fn dm_num_databases(&mut self) -> Answer {
-        self.card_zero("DmNumDatabases")?;
-        self.cpu.registers.d[0] = self.directory().len() as u32;
+        // None on a card that is not there [measured: case:cardinfo].
+        let there = self.arg16(0)? == 0;
+        self.cpu.registers.d[0] = if there { self.directory().len() as u32 } else { 0 };
         Ok(())
     }
 
@@ -287,9 +305,10 @@ impl Engine {
     /// those in RAM, in an order not measured, the probe's last; past
     /// them, none [measured: case:smalledges#past the last].
     pub(super) fn dm_get_database(&mut self) -> Answer {
-        self.card_zero("DmGetDatabase")?;
         let index = usize::from(self.arg16(2)?);
-        let id = self.directory().get(index).copied().unwrap_or(0);
+        // None on a card that is not there [measured: case:cardinfo].
+        let there = self.arg16(0)? == 0;
+        let id = self.directory().get(index).copied().filter(|_| there).unwrap_or(0);
         self.cpu.registers.d[0] = id;
         Ok(())
     }

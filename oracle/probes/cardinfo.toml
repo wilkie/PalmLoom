@@ -1,0 +1,3 @@
+about = "MemCardInfo whole, and sounds not waited for"
+configurations = ["iii-30"]
+timeout = 120

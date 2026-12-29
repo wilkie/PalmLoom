@@ -102,10 +102,11 @@ const LCD_BYTES: [(u8, u8); 22] = [
 ];
 
 /// The LCD controller's registers a program may write, each read back as
-/// written: LVPW, LPICF, LCKCON (its top bit turns the display off and
+/// written: LVPW, LPICF, LPOLCF (its lowest bit inverts the display, not
+/// modelled) [measured: case:intregs#polarity], LCKCON (its top bit turns the display off and
 /// on), LLBAR, LPOSR and LFRCM, and LGPMR's low byte; its high byte,
 /// written, reads 0 after [measured: case:lcdregs].
-const LCD_WRITTEN: [u8; 7] = [0x05, 0x20, 0x27, 0x29, 0x2D, 0x31, 0x33];
+const LCD_WRITTEN: [u8; 8] = [0x05, 0x20, 0x21, 0x27, 0x29, 0x2D, 0x31, 0x33];
 
 /// The two timers' registers, the MC68328's manual's order: each timer's
 /// control, prescaler, compare, capture, counter and status, timer 1's at
@@ -139,6 +140,15 @@ const PWM_IRQ: u16 = 0x80;
 /// bus: what the processor is sent to when only the engine can answer.
 pub const ENGINE_BASE: u32 = 0xC0_0000;
 
+/// The interrupt controller's registers, the vector's to the pending's low
+/// word: words as Palm OS 3.0 leaves them [measured: case:intregs, both
+/// ROMs].
+pub const INTERRUPTS: u32 = 0xFF_F300;
+const INTERRUPT_WORDS: [u16; 10] = [0x1800, 0, 0xFF6E, 0x80ED, 0x0091, 0x7F52, 0, 0x0080, 0, 0x0080];
+/// The interrupts masked, IMR, a long: read back as written [measured:
+/// case:intregs]. What is masked comes all the same here.
+const MASK: u32 = 4;
+
 /// What the processor's bus reaches: RAM, the engine's own words where the
 /// ROM would be, the UART's register written, LSSA, the LCD controller's
 /// and the PWM's registers, and the timers' read. Anything else
@@ -157,6 +167,8 @@ pub struct Machine {
     pub lcd: [u8; 0x34],
     /// PWMC as written, and whether its next read has bit 7 set.
     pub pwm_control: (u16, bool),
+    /// IMR, as written.
+    pub interrupt_mask: [u8; 4],
     /// PWMP and PWMW, as written.
     pub pwm_period: [u16; 2],
 }
@@ -178,6 +190,7 @@ impl Machine {
             },
             pwm_control: (PWM_WORDS[0], false),
             pwm_period: [PWM_WORDS[1], PWM_WORDS[2]],
+            interrupt_mask: [0xFF, 0x6E, 0x80, 0xED],
         }
     }
 }
@@ -194,6 +207,13 @@ impl macloom_m68k::Bus for Machine {
             && (LCD_BYTES.iter().any(|&(at, _)| u32::from(at) == offset) || offset == 0x33)
         {
             return Ok(self.lcd[offset as usize]);
+        }
+        if let Some(offset) = address.checked_sub(INTERRUPTS).filter(|&offset| offset < 20) {
+            if let Some(byte) = offset.checked_sub(MASK).and_then(|at| self.interrupt_mask.get(at as usize)) {
+                return Ok(*byte);
+            }
+            let word = INTERRUPT_WORDS[offset as usize / 2].to_be_bytes();
+            return Ok(word[offset as usize % 2]);
         }
         if let Some(offset) = address.checked_sub(TIMERS).filter(|&offset| offset < 24) {
             let word = TIMER_WORDS[offset as usize / 2].to_be_bytes();
@@ -241,6 +261,13 @@ impl macloom_m68k::Bus for Machine {
                 self.lcd[0x32] = 0;
                 return Ok(());
             }
+        }
+        if let Some(byte) = address
+            .checked_sub(INTERRUPTS + MASK)
+            .and_then(|at| self.interrupt_mask.get_mut(at as usize))
+        {
+            *byte = value;
+            return Ok(());
         }
         if let Some(offset) = address.checked_sub(PWM).filter(|&offset| offset < 6) {
             self.write_pwm(offset, value);

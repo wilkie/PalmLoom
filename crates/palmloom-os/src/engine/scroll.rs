@@ -72,7 +72,7 @@ impl Engine {
             self.arg16(10)? as i16,
         ];
         if max < min {
-            return super::fault("SclSetScrollBar of a maximum below the minimum: fatal on the reference");
+            return super::fatal("ScrollBar.c", 524, "Invalid scroll parameter");
         }
         let value = value.min(max).max(min);
         let mut same = true;

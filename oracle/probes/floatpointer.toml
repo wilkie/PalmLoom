@@ -1,0 +1,3 @@
+about = "A0 after the floating-point routines that answer a double"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

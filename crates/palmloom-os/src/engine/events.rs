@@ -6,7 +6,8 @@
 
 use std::collections::VecDeque;
 
-use super::{Answer, CYCLES_PER_TICK, Engine, TICK, fault};
+use super::fatal::Stroke;
+use super::{Answer, CYCLES_PER_TICK, Engine, TICK, fatal, fault};
 
 /// An `EventType`'s size: its type, the pen, and 16 bytes of data.
 pub(super) const EVENT: usize = 24;
@@ -140,6 +141,8 @@ pub(super) struct Small {
     pub(super) level_read: bool,
     /// `memDebugModeCheckOnChange`, as `MemSetDebugMode` has it.
     pub(super) memory_checked: bool,
+    /// What the ROM's card says of itself, for `MemCardInfo`.
+    pub(super) card: Option<super::rom::Card>,
     /// How many owners `SysNewOwnerID` has given.
     pub(super) owners: u16,
 }
@@ -1995,7 +1998,7 @@ impl Engine {
     /// `EvtGetEvent` to give: each its going down, where it did, and its
     /// lifting, at the point the pen is at now, its own two points the data
     /// [measured: case:fatalalert#event].
-    pub(super) fn leave_strokes(&mut self, strokes: &[super::fatal::Stroke]) {
+    pub(super) fn leave_strokes(&mut self, strokes: &[Stroke]) {
         let (x, y, _) = self.events.pen;
         self.events.touch = None;
         self.events.said_down = false;
@@ -2074,7 +2077,7 @@ impl Engine {
 
     pub(super) fn enqueue(&mut self, event: [u8; EVENT]) -> Answer {
         if self.events.queue.len() >= QUEUE {
-            return fault("Event.c, Line:163, Event queue full");
+            return fatal("Event.c", 163, "Event queue full");
         }
         self.events.queue.push_back(event);
         Ok(())

@@ -1343,7 +1343,7 @@ impl Engine {
     fn put_on_clipboard(&mut self, format: u8, item: &[u8]) -> Answer {
         let slot = usize::from(format);
         let Some(&before) = self.fields.clipboard.get(slot) else {
-            return super::fault("ClipBoard.c, Line:47, Invalid clipboard format");
+            return super::fatal("ClipBoard.c", 47, "Invalid clipboard format");
         };
         self.fields.clipboard[slot] = None;
         if let Some((handle, _)) = before {
@@ -1381,7 +1381,7 @@ impl Engine {
         let sp = self.cpu.registers.sp();
         let (format, length) = (self.byte(sp)?, self.arg32(2)?);
         let Some(&item) = self.fields.clipboard.get(usize::from(format)) else {
-            return super::fault("ClipBoard.c, Line:100, Invalid clipboard format");
+            return super::fatal("ClipBoard.c", 100, "Invalid clipboard format");
         };
         let (handle, long) = item.unwrap_or((0, 0));
         if length != 0 {

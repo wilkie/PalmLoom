@@ -565,6 +565,7 @@ impl Engine {
         self.glyphs = glyphs_in(rom);
         self.rom_databases = super::rom::databases_in(rom).unwrap_or_default();
         self.rom_sizes = super::rom::sizes_in(rom).unwrap_or_default();
+        self.events.small.card = super::rom::card_in(rom);
         self.midi = super::sounds::Midi::Unread(rom.to_vec().into());
         self.reset_databases();
         let _ = self.protect_system_databases();

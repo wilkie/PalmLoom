@@ -1,0 +1,239 @@
+{
+  "case": "floatpointer",
+  "caseHash": "sha256:a2184c978ec84aa7898ae82ef902371898fded0678aff47550017b88fb51ee79",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "one",
+          "function": "add",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "sub",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "mul",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "div",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "div by",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "neg",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "corrected add",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "corrected sub",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "add",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "sub",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "mul",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "div",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "div by",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "neg",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "corrected add",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "corrected sub",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "add",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "sub",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "mul",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "div",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "div by",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "neg",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "corrected add",
+          "result": "1"
+        },
+        {
+          "args": "infinity",
+          "function": "corrected sub",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "add",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "sub",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "mul",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "div",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "div by",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "neg",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "corrected add",
+          "result": "1"
+        },
+        {
+          "args": "NaN",
+          "function": "corrected sub",
+          "result": "1"
+        },
+        {
+          "args": "5",
+          "function": "itod",
+          "result": "1"
+        },
+        {
+          "args": "0",
+          "function": "itod",
+          "result": "1"
+        },
+        {
+          "args": "-5",
+          "function": "itod",
+          "result": "1"
+        },
+        {
+          "args": "5",
+          "function": "utod",
+          "result": "1"
+        },
+        {
+          "args": "0",
+          "function": "utod",
+          "result": "1"
+        },
+        {
+          "args": "one",
+          "function": "ftod",
+          "result": "1"
+        },
+        {
+          "args": "nought",
+          "function": "ftod",
+          "result": "1"
+        },
+        {
+          "args": "12.5",
+          "function": "atof",
+          "result": "1"
+        },
+        {
+          "args": "nothing",
+          "function": "atof",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

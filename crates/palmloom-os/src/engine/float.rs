@@ -361,9 +361,11 @@ impl Engine {
     }
 
     /// Writes a double's bits through the pointer that is the first
-    /// argument.
+    /// argument, left in A0, through which `CodeWarrior`'s code reads them
+    /// [measured: case:floatpointer].
     fn answer64(&mut self, bits: u64) -> Answer {
         let to = self.arg32(0)?;
+        self.cpu.registers.a[0] = to;
         self.write32(to, (bits >> 32) as u32)?;
         self.write32(to + 4, bits as u32)
     }

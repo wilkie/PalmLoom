@@ -9,7 +9,7 @@
 
 use super::events::Waiting;
 use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, NO_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
-use super::{Answer, Engine, fault};
+use super::{Answer, Engine, Stop, fault};
 
 /// The command character the command stroke makes.
 const COMMAND_KEY: u16 = 0x0106;
@@ -432,7 +432,7 @@ impl Engine {
 
     /// The date, the time, or both a space apart, now, in the formats the
     /// preferences choose.
-    fn date_time_stamp(&self, date: bool, time: bool) -> Result<String, super::Stop> {
+    fn date_time_stamp(&self, date: bool, time: bool) -> Result<String, Stop> {
         let seconds = self.seconds_now();
         let prefs = self.system_preferences();
         let mut parts = Vec::new();
@@ -570,7 +570,7 @@ impl Engine {
     /// to 23) names the one running, whose the key is [measured:
     /// case:buttonpress, its own, the Date Book's and a creator no program
     /// has]. Where the system goes next is not measured: the probe stays.
-    pub(super) fn hard_button(&mut self, hard: u8) -> Result<bool, super::Stop> {
+    pub(super) fn hard_button(&mut self, hard: u8) -> Result<bool, Stop> {
         let creator = self.choice(20 + hard);
         if creator == Some(u32::from_be_bytes(self.header.creator.0)) {
             return Ok(false);
@@ -722,8 +722,8 @@ impl Engine {
 
     /// `void ErrLongJump(ErrJumpBuf buf, Int16 result)`: the registers
     /// `ErrSetJump` kept put back, and it returns again, answering the
-    /// result [measured: case:errjump, by `ErrThrow`]. Out of code the
-    /// system called back, not measured.
+    /// result [measured: case:errjump, by `ErrThrow`], out of code the
+    /// system called back too [measured: case:errjumpout].
     pub(super) fn err_long_jump(&mut self) -> Answer {
         let (buffer, result) = (self.arg32(0)?, self.arg16(4)?);
         self.long_jump(buffer, result)
@@ -735,10 +735,19 @@ impl Engine {
             *long = self.read32(buffer + index * 4)?;
         }
         let target = longs[11];
+        // Out of code the system called, its routines that called it are
+        // left where they were, as their stack is.
+        let mut nested = false;
         let mut at = self.cpu.registers.sp();
         while at < target {
-            if matches!(self.read32(at)?, super::NESTED | super::CALLED_BACK) {
-                return fault("ErrLongJump out of code the system called: not measured");
+            match self.read32(at)? {
+                super::NESTED => nested = true,
+                super::CALLED_BACK => {
+                    if matches!(self.forms.waiting.pop(), None | Some(super::forms::Waiting::Launched { .. })) {
+                        return fault("ErrLongJump out of a program launched: not measured");
+                    }
+                }
+                _ => {}
             }
             at += 2;
         }
@@ -748,7 +757,7 @@ impl Engine {
         r.pc = longs[5];
         r.set_sp(target);
         r.d[0] = u32::from(result);
-        Ok(())
+        if nested { Err(Stop::Jumped) } else { Ok(()) }
     }
 
     /// `void ErrThrow(Int32 err)`: the latest `ErrTry` taken off the list
@@ -984,7 +993,7 @@ impl Engine {
             return Ok(());
         }
         let (compare, sought, other) = (self.arg32(8)?, self.arg32(12)?, self.arg32(16)?);
-        let ask = |engine: &mut Self, index: i64| -> Result<i16, super::Stop> {
+        let ask = |engine: &mut Self, index: i64| -> Result<i16, Stop> {
             let mut arguments = sought.to_be_bytes().to_vec();
             let element = i64::from(base) + index * width;
             arguments.extend_from_slice(&(element as u32).to_be_bytes());
@@ -1019,7 +1028,7 @@ impl Engine {
 
     /// The elements a sort is given and how many, none where there is
     /// nothing to sort.
-    fn elements(&mut self) -> Result<Option<(Elements, u32)>, super::Stop> {
+    fn elements(&mut self) -> Result<Option<(Elements, u32)>, Stop> {
         let count = u32::from(self.arg16(4)?);
         let elements = Elements {
             base: self.arg32(0)?,
@@ -1032,7 +1041,7 @@ impl Engine {
 
     /// The comparator's answer of two elements, `(void *, void *, Int32
     /// other)`.
-    fn compare_elements(&mut self, elements: &Elements, one: u32, two: u32) -> Result<i16, super::Stop> {
+    fn compare_elements(&mut self, elements: &Elements, one: u32, two: u32) -> Result<i16, Stop> {
         let mut arguments = Vec::with_capacity(12);
         for index in [one, two] {
             arguments.extend_from_slice(&(elements.base + index * elements.width).to_be_bytes());
@@ -1152,7 +1161,7 @@ impl Engine {
         self.insert_elements(elements, start, count)
     }
 
-    pub(super) fn bytes(&self, at: u32, count: u32) -> Result<Vec<u8>, super::Stop> {
+    pub(super) fn bytes(&self, at: u32, count: u32) -> Result<Vec<u8>, Stop> {
         (0..count).map(|index| self.byte(at + index)).collect()
     }
 }

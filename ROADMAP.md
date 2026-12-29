@@ -1851,6 +1851,17 @@ modelled. Next by that count are the beaming calls, `ExgAccept`, `ExgReceive`
 and `ExgSend`, in five programs; most others are later systems' calls, which a
 program asks the version before making.
 
+The 282 gathered programs, each tapped at random, stopped short in 28. Thirteen
+of those were replayed on the device, and what it does there was measured:
+an error thrown out of code the system called (`errjumpout`), a record asked of
+no database (`dmnil`), a resource looked for by its handle among databases open
+(`dmsearchopen`), floating-point answers read through A0 (`floatpointer`), and
+the interrupt registers (`intregs`), whose mask is kept but masks nothing. The
+system's own fatal errors, where known, are shown as the device shows them.
+Not settled: in one replay the fatal dialog's first look at a pen just down
+often found its last place, so that Reset was not let go of there; `fatalalert`
+never did, and whether that is the device or MAME is not known.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
