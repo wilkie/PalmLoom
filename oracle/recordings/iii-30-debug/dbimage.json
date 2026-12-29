@@ -1,0 +1,539 @@
+{
+  "case": "dbimage",
+  "caseHash": "sha256:8cf78b2b745b011aff17805ae731c331fdcecfbd77ef07c1f6eb8ca927c79ff4",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "records",
+          "function": "DmCreateDatabaseFromImage",
+          "result": "0"
+        },
+        {
+          "args": "records",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "Image One",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Image One",
+          "function": "attributes",
+          "result": "8"
+        },
+        {
+          "args": "Image One",
+          "function": "version",
+          "result": "7"
+        },
+        {
+          "args": "Image One",
+          "function": "created",
+          "result": "-1610612735"
+        },
+        {
+          "args": "Image One",
+          "function": "modified, the image's",
+          "result": "0"
+        },
+        {
+          "args": "Image One",
+          "function": "modified, now",
+          "result": "1"
+        },
+        {
+          "args": "Image One",
+          "function": "backed up",
+          "result": "-1610612733"
+        },
+        {
+          "args": "Image One",
+          "function": "modification",
+          "result": "41"
+        },
+        {
+          "args": "Image One",
+          "function": "kind",
+          "result": "1265200740"
+        },
+        {
+          "args": "Image One",
+          "function": "creator",
+          "result": "1884056881"
+        },
+        {
+          "args": "Image One",
+          "function": "size's records",
+          "result": "3"
+        },
+        {
+          "args": "Image One",
+          "function": "application information",
+          "result": "767778797A7B7C7D7E7F"
+        },
+        {
+          "args": "Image One",
+          "function": "entries",
+          "result": "3"
+        },
+        {
+          "args": "Image One 0",
+          "function": "record attributes",
+          "result": "65"
+        },
+        {
+          "args": "Image One 0",
+          "function": "unique",
+          "result": "257"
+        },
+        {
+          "args": "Image One 0",
+          "function": "bytes",
+          "result": "808182838485"
+        },
+        {
+          "args": "Image One 1",
+          "function": "record attributes",
+          "result": "195"
+        },
+        {
+          "args": "Image One 1",
+          "function": "unique",
+          "result": "259"
+        },
+        {
+          "args": "Image One 1",
+          "function": "bytes",
+          "result": "none"
+        },
+        {
+          "args": "Image One 2",
+          "function": "record attributes",
+          "result": "84"
+        },
+        {
+          "args": "Image One 2",
+          "function": "unique",
+          "result": "0"
+        },
+        {
+          "args": "Image One 2",
+          "function": "bytes",
+          "result": "898A8B8C8D8E8F909192939495"
+        },
+        {
+          "args": "Image One",
+          "function": "new's index",
+          "result": "3"
+        },
+        {
+          "args": "Image One",
+          "function": "new's unique",
+          "result": "1"
+        },
+        {
+          "args": "again",
+          "function": "DmCreateDatabaseFromImage",
+          "result": "537"
+        },
+        {
+          "args": "again",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "no seed",
+          "function": "DmCreateDatabaseFromImage",
+          "result": "0"
+        },
+        {
+          "args": "Image Two",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Image Two",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "Image Two",
+          "function": "version",
+          "result": "7"
+        },
+        {
+          "args": "Image Two",
+          "function": "created",
+          "result": "-1610612735"
+        },
+        {
+          "args": "Image Two",
+          "function": "modified, the image's",
+          "result": "1"
+        },
+        {
+          "args": "Image Two",
+          "function": "modified, now",
+          "result": "0"
+        },
+        {
+          "args": "Image Two",
+          "function": "backed up",
+          "result": "-1610612733"
+        },
+        {
+          "args": "Image Two",
+          "function": "modification",
+          "result": "41"
+        },
+        {
+          "args": "Image Two",
+          "function": "kind",
+          "result": "1265200740"
+        },
+        {
+          "args": "Image Two",
+          "function": "creator",
+          "result": "1884056881"
+        },
+        {
+          "args": "Image Two",
+          "function": "size's records",
+          "result": "2"
+        },
+        {
+          "args": "Image Two",
+          "function": "application information",
+          "result": "none"
+        },
+        {
+          "args": "Image Two",
+          "function": "entries",
+          "result": "2"
+        },
+        {
+          "args": "Image Two 0",
+          "function": "record attributes",
+          "result": "64"
+        },
+        {
+          "args": "Image Two 0",
+          "function": "unique",
+          "result": "0"
+        },
+        {
+          "args": "Image Two 0",
+          "function": "bytes",
+          "result": "00000000"
+        },
+        {
+          "args": "Image Two 1",
+          "function": "record attributes",
+          "result": "192"
+        },
+        {
+          "args": "Image Two 1",
+          "function": "unique",
+          "result": "0"
+        },
+        {
+          "args": "Image Two 1",
+          "function": "bytes",
+          "result": "none"
+        },
+        {
+          "args": "Image Two",
+          "function": "new's index",
+          "result": "2"
+        },
+        {
+          "args": "Image Two",
+          "function": "new's unique",
+          "result": "1"
+        },
+        {
+          "args": "none",
+          "function": "DmCreateDatabaseFromImage",
+          "result": "518"
+        },
+        {
+          "args": "Image Three",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Image Three",
+          "function": "attributes",
+          "result": "6"
+        },
+        {
+          "args": "Image Three",
+          "function": "version",
+          "result": "7"
+        },
+        {
+          "args": "Image Three",
+          "function": "created",
+          "result": "-1610612735"
+        },
+        {
+          "args": "Image Three",
+          "function": "modified, the image's",
+          "result": "1"
+        },
+        {
+          "args": "Image Three",
+          "function": "modified, now",
+          "result": "0"
+        },
+        {
+          "args": "Image Three",
+          "function": "backed up",
+          "result": "-1610612733"
+        },
+        {
+          "args": "Image Three",
+          "function": "modification",
+          "result": "41"
+        },
+        {
+          "args": "Image Three",
+          "function": "kind",
+          "result": "1265200740"
+        },
+        {
+          "args": "Image Three",
+          "function": "creator",
+          "result": "1884056881"
+        },
+        {
+          "args": "Image Three",
+          "function": "size's records",
+          "result": "0"
+        },
+        {
+          "args": "Image Three",
+          "function": "application information",
+          "result": "none"
+        },
+        {
+          "args": "Image Three",
+          "function": "entries",
+          "result": "0"
+        },
+        {
+          "args": "information",
+          "function": "DmCreateDatabaseFromImage",
+          "result": "0"
+        },
+        {
+          "args": "Image Five",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Image Five",
+          "function": "attributes",
+          "result": "4"
+        },
+        {
+          "args": "Image Five",
+          "function": "version",
+          "result": "7"
+        },
+        {
+          "args": "Image Five",
+          "function": "created",
+          "result": "-1610612735"
+        },
+        {
+          "args": "Image Five",
+          "function": "modified, the image's",
+          "result": "0"
+        },
+        {
+          "args": "Image Five",
+          "function": "modified, now",
+          "result": "1"
+        },
+        {
+          "args": "Image Five",
+          "function": "backed up",
+          "result": "-1610612733"
+        },
+        {
+          "args": "Image Five",
+          "function": "modification",
+          "result": "41"
+        },
+        {
+          "args": "Image Five",
+          "function": "kind",
+          "result": "1265200740"
+        },
+        {
+          "args": "Image Five",
+          "function": "creator",
+          "result": "1884056881"
+        },
+        {
+          "args": "Image Five",
+          "function": "size's records",
+          "result": "0"
+        },
+        {
+          "args": "Image Five",
+          "function": "application information",
+          "result": "5A5B5C5D5E5F"
+        },
+        {
+          "args": "Image Five",
+          "function": "entries",
+          "result": "0"
+        },
+        {
+          "args": "Image Five",
+          "function": "new's index",
+          "result": "0"
+        },
+        {
+          "args": "Image Five",
+          "function": "new's unique",
+          "result": "1"
+        },
+        {
+          "args": "resources",
+          "function": "DmCreateDatabaseFromImage",
+          "result": "0"
+        },
+        {
+          "args": "Image Four",
+          "function": "found",
+          "result": "1"
+        },
+        {
+          "args": "Image Four",
+          "function": "attributes",
+          "result": "1"
+        },
+        {
+          "args": "Image Four",
+          "function": "version",
+          "result": "7"
+        },
+        {
+          "args": "Image Four",
+          "function": "created",
+          "result": "-1610612735"
+        },
+        {
+          "args": "Image Four",
+          "function": "modified, the image's",
+          "result": "1"
+        },
+        {
+          "args": "Image Four",
+          "function": "modified, now",
+          "result": "0"
+        },
+        {
+          "args": "Image Four",
+          "function": "backed up",
+          "result": "-1610612733"
+        },
+        {
+          "args": "Image Four",
+          "function": "modification",
+          "result": "41"
+        },
+        {
+          "args": "Image Four",
+          "function": "kind",
+          "result": "1265200740"
+        },
+        {
+          "args": "Image Four",
+          "function": "creator",
+          "result": "1884056881"
+        },
+        {
+          "args": "Image Four",
+          "function": "size's records",
+          "result": "2"
+        },
+        {
+          "args": "Image Four",
+          "function": "application information",
+          "result": "none"
+        },
+        {
+          "args": "Image Four",
+          "function": "entries",
+          "result": "2"
+        },
+        {
+          "args": "Image Four 0",
+          "function": "type",
+          "result": "1951618130"
+        },
+        {
+          "args": "Image Four 0",
+          "function": "id",
+          "result": "1001"
+        },
+        {
+          "args": "Image Four 0",
+          "function": "bytes",
+          "result": "646566"
+        },
+        {
+          "args": "Image Four 1",
+          "function": "type",
+          "result": "1684108385"
+        },
+        {
+          "args": "Image Four 1",
+          "function": "id",
+          "result": "3"
+        },
+        {
+          "args": "Image Four 1",
+          "function": "bytes",
+          "result": "6768696A6B6C6D"
+        },
+        {
+          "args": "long name",
+          "function": "DmCreateDatabaseFromImage",
+          "result": "538"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

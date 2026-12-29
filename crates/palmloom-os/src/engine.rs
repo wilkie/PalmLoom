@@ -934,6 +934,18 @@ impl Engine {
             0xA1B9 => self.lst_make_item_visible(),
             0xA2DC => self.sys_create_panel_list(),
             0xA2DB => self.sys_create_data_base_list(),
+            0xA010 => self.mem_heap_free_by_owner_id(),
+            0xA07F => self.dm_create_database_from_image(),
+            0xA0B3 => self.with_arguments(&[0, 0], Self::sys_keyboard_dialog),
+            0xA101 => self.made_later(&[], 12, &[1, 0, 1, 0, 0, 0, 0, 0, 1, 0], Self::category_create_list),
+            0xA102 => self.made_later(&[], 8, &[0; 6], Self::category_free_list),
+            0xA106 => self.made_later(&[], 22, &[1, 0, 0, 0, 0, 0], Self::category_select),
+            0xA227 => {
+                let modal = self.window_modal(self.arg32(0)?)?;
+                self.answer_number(i32::from(modal))
+            }
+            0xA25A => self.made_later(&[0, 0], 16, &[], Self::select_day),
+            0xA29A => self.pwd_remove(),
             0xA03B => self.mem_debug_mode(),
             0xA091 => self.sys_set_a5(),
             // A kernel's address, the same on both ROMs [measured:
@@ -1372,6 +1384,38 @@ impl Engine {
     }
 
     // --- arguments: C's convention, on the stack, the first lowest -------
+
+    /// A call of the system's made with these arguments, as another of
+    /// its own makes it.
+    fn with_arguments(&mut self, arguments: &[u8], call: impl FnOnce(&mut Self) -> Answer) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let at = (sp - arguments.len() as u32) & !1;
+        self.write(at, arguments)?;
+        self.cpu.registers.set_sp(at);
+        let answer = call(self);
+        self.cpu.registers.set_sp(sp);
+        answer
+    }
+
+    /// A call as the first system had it, made as the later one: the first
+    /// bytes of its arguments between what goes before them and after
+    /// [read out: Palm III ROM 3.0 +$32890, +$328D2, +$32914, +$4954A;
+    /// measured: case:v10calls].
+    fn made_later(
+        &mut self,
+        before: &[u8],
+        kept: u32,
+        after: &[u8],
+        call: impl FnOnce(&mut Self) -> Answer,
+    ) -> Answer {
+        let sp = self.cpu.registers.sp();
+        let mut arguments = before.to_vec();
+        for offset in 0..kept {
+            arguments.push(self.byte(sp + offset)?);
+        }
+        arguments.extend_from_slice(after);
+        self.with_arguments(&arguments, call)
+    }
 
     fn arg16(&self, offset: u32) -> Result<u16, Stop> {
         self.read16(self.cpu.registers.sp() + offset)

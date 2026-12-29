@@ -1095,6 +1095,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `fieldvisible` | `FldMakeFullyVisible` of fields that show all their text and do not, and one tapped |
 | `penpoints` | Strokes read point by point from the pen's queue, half read, unread and let go of; Graffiti's store of points, to its hundred; `EvtWakeup`; and Graffiti turned off and on |
 | `hwrcalls` | Small calls to the hardware and the kernel: delays, the battery's level, interrupts masked, owners, the digitizer's points; and `EvtWakeup` before a button, a tap and a queued key |
+| `dbimage` | `DmCreateDatabaseFromImage`: records, resources, application information, a read-only image, a name taken or too long |
+| `v10calls` | The first system's category, day and keyboard calls; chunks freed by their owner; `PwdRemove`; `WinModal` |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

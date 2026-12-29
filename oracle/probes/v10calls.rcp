@@ -1,0 +1,12 @@
+// The form the v10calls probe works in: a category trigger, its list, and a
+// field for the keyboard.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Category"
+    POPUPTRIGGER "?" ID 1701 AT (160 0 AUTO AUTO) RIGHTANCHOR
+    LIST "" ID 1702 AT (86 1 72 AUTO) NONUSABLE VISIBLEITEMS 0
+    POPUPLIST ID 1701 1702
+    FIELD ID 1704 AT (10 40 100 12) EDITABLE UNDERLINED MAXCHARS 20
+END

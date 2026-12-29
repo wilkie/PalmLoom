@@ -1,0 +1,259 @@
+{
+  "case": "v10calls",
+  "caseHash": "sha256:20035b56a2c194ea406bb2443f4f5ae7abb811ff15c01672d2dc0f588ae15bb4",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "one",
+          "function": "MemPtrSetOwner",
+          "result": "0"
+        },
+        {
+          "args": "three",
+          "function": "MemPtrSetOwner",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "MemHeapFreeByOwnerID",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "freed",
+          "result": "416"
+        },
+        {
+          "args": "",
+          "function": "two's size",
+          "result": "200"
+        },
+        {
+          "args": "",
+          "function": "opened",
+          "result": "1"
+        },
+        {
+          "args": "all",
+          "function": "items",
+          "result": "4"
+        },
+        {
+          "args": "all",
+          "function": "selection",
+          "result": "1"
+        },
+        {
+          "args": "all",
+          "function": "height",
+          "result": "44"
+        },
+        {
+          "args": "all",
+          "function": "item",
+          "result": "All"
+        },
+        {
+          "args": "all",
+          "function": "item",
+          "result": "Business"
+        },
+        {
+          "args": "all",
+          "function": "item",
+          "result": "Personal"
+        },
+        {
+          "args": "all",
+          "function": "item",
+          "result": "Unfiled"
+        },
+        {
+          "args": "not all",
+          "function": "items",
+          "result": "3"
+        },
+        {
+          "args": "not all",
+          "function": "selection",
+          "result": "1"
+        },
+        {
+          "args": "not all",
+          "function": "height",
+          "result": "33"
+        },
+        {
+          "args": "not all",
+          "function": "item",
+          "result": "Business"
+        },
+        {
+          "args": "not all",
+          "function": "item",
+          "result": "Personal"
+        },
+        {
+          "args": "not all",
+          "function": "item",
+          "result": "Unfiled"
+        },
+        {
+          "args": "tap 100 20 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "select",
+          "function": "picture",
+          "result": "1000"
+        },
+        {
+          "args": "select",
+          "function": "drawn",
+          "result": "EB4BC99C 2158 0 0 159 57"
+        },
+        {
+          "args": "",
+          "function": "CategorySelectV10",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "category",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Business"
+        },
+        {
+          "args": "",
+          "function": "label",
+          "result": "Business"
+        },
+        {
+          "args": "selected",
+          "function": "drawn",
+          "result": "9CE83ECA 952 0 0 159 50"
+        },
+        {
+          "args": "tap 60 90 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "day",
+          "function": "picture",
+          "result": "1000"
+        },
+        {
+          "args": "day",
+          "function": "drawn",
+          "result": "76915436 5625 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "SelectDayV10",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "month",
+          "result": "3"
+        },
+        {
+          "args": "",
+          "function": "day",
+          "result": "10"
+        },
+        {
+          "args": "",
+          "function": "year",
+          "result": "1998"
+        },
+        {
+          "args": "day chosen",
+          "function": "drawn",
+          "result": "9CE83ECA 952 0 0 159 50"
+        },
+        {
+          "args": "tap 40 90 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 17 147 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "",
+          "function": "typed",
+          "result": "r"
+        },
+        {
+          "args": "none",
+          "function": "PwdExists",
+          "result": "0"
+        },
+        {
+          "args": "set",
+          "function": "PwdExists",
+          "result": "1"
+        },
+        {
+          "args": "removed",
+          "function": "PwdExists",
+          "result": "0"
+        },
+        {
+          "args": "removed again",
+          "function": "PwdExists",
+          "result": "0"
+        },
+        {
+          "args": "the form",
+          "function": "WinModal",
+          "result": "0"
+        },
+        {
+          "args": "modal",
+          "function": "WinModal",
+          "result": "1"
+        },
+        {
+          "args": "not",
+          "function": "WinModal",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

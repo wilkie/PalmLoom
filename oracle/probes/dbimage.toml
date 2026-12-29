@@ -1,0 +1,3 @@
+about = "Databases made from images in memory: records, resources, their application information, and images refused"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

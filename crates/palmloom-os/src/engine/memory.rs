@@ -542,6 +542,28 @@ impl Engine {
         Ok(())
     }
 
+    /// `Err MemHeapFreeByOwnerID(UInt16 heapID, UInt16 ownerID)`: every
+    /// chunk of the dynamic heap's of that owner freed, locked or not
+    /// [read out: Palm III ROM 3.0 +$9838; measured: case:v10calls]. The
+    /// storage heap's, not measured.
+    pub(super) fn mem_heap_free_by_owner_id(&mut self) -> Answer {
+        let (heap, owner) = (self.arg16(0)?, self.arg16(2)?);
+        if heap != 0 {
+            return fault(format!("MemHeapFreeByOwnerID of heap {heap}: not measured"));
+        }
+        let freed: Vec<u32> = self.heaps[DYNAMIC]
+            .chunks
+            .iter()
+            .filter(|(_, chunk)| u16::from(chunk.owner) == owner)
+            .map(|(&at, _)| at)
+            .collect();
+        for at in freed {
+            self.free(at, "MemHeapFreeByOwnerID")?;
+            self.heap_steps.push(HeapStep::Freed(at));
+        }
+        self.with_arguments(&heap.to_be_bytes(), Self::mem_heap_compact)
+    }
+
     /// `UInt32 MemPtrSize(MemPtr p)`: as it was asked for, not as it was
     /// rounded [measured: case:memory#ptr size].
     pub(super) fn mem_ptr_size(&mut self) -> Answer {

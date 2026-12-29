@@ -16,6 +16,7 @@ use super::{Answer, Engine, Stop, fault};
 
 /// The Data Manager's errors [measured: case:datamgr].
 const ERR_DATABASE_OPEN: u32 = 0x0205;
+const ERR_CANT_OPEN: u32 = 0x0206;
 const ERR_CANT_FIND: u32 = 0x0207;
 /// `dmErrResourceNotFound`.
 pub(super) const ERR_RESOURCE_NOT_FOUND: u32 = 0x0210;
@@ -27,6 +28,8 @@ const ERR_INDEX_OUT_OF_RANGE: u32 = 0x0202;
 
 /// A database's header attributes while it is open.
 const OPEN: u16 = 0x8000;
+/// `dmHdrAttrReadOnly`.
+const READ_ONLY: u16 = 0x0002;
 /// A record's attributes.
 const DELETE: u8 = 0x80;
 const DIRTY: u8 = 0x40;
@@ -270,6 +273,98 @@ impl Engine {
         self.dm_error(0)
     }
 
+    /// `Err DmCreateDatabaseFromImage(MemPtr bufferP)`: a database made of
+    /// a file's bytes in a chunk [read out: Palm III ROM 3.0 +$DF80;
+    /// measured: case:dbimage]. Its header is the image's, but the open
+    /// attribute and the ID seed, which is a new database's; modified now
+    /// where it has application information, else when the image says.
+    /// The records are as their entries have them, dirty and not busy, an
+    /// empty one left out. The application information ends where the sort
+    /// information or the first entry begins. One read-only cannot be
+    /// opened to be filled, and stays, empty. The name or its length
+    /// refused leaves the last error as it was.
+    pub(super) fn dm_create_database_from_image(&mut self) -> Answer {
+        const ENTRIES: u32 = 78;
+        let image = self.arg32(0)?;
+        self.mem_ptr_size()?;
+        let end = self.cpu.registers.d[0];
+        let name = self.string(image)?;
+        if name.is_empty() || name.len() >= NAME {
+            return self.answer_number(ERR_INVALID_NAME as i32);
+        }
+        if self.dm.databases.iter().any(|database| database.name == name) {
+            return self.answer_number(ERR_ALREADY_EXISTS as i32);
+        }
+        self.random_drawn(0);
+        self.dm.made += 1;
+        let attributes = self.read16(image + 32)? & !OPEN;
+        let mut database = Database {
+            id: self.dm.made * 2,
+            name,
+            creator: self.read32(image + 64)?,
+            kind: self.read32(image + 60)?,
+            modification: self.read32(image + 48)?,
+            records: Vec::new(),
+            opens: 0,
+            next_id: FIRST_ID,
+            app_info: None,
+            attributes,
+            version: self.read16(image + 34)?,
+            dates: [self.read32(image + 36)?, self.read32(image + 40)?, self.read32(image + 44)?],
+            resources: Vec::new(),
+            program_made: true,
+            baseline: 0,
+            header: None,
+        };
+        if attributes & READ_ONLY != 0 {
+            self.dm.databases.push(database);
+            return self.dm_error(ERR_CANT_OPEN);
+        }
+        let count = u32::from(self.read16(image + 76)?);
+        let resources = attributes & RESOURCE_DATABASE != 0;
+        let (size, place) = if resources { (10, 6) } else { (8, 0) };
+        let entry = |index: u32| image + ENTRIES + index * size;
+        let information = self.read32(image + 52)?;
+        if !resources && information != 0 {
+            let sort = self.read32(image + 56)?;
+            let after = if sort == 0 { self.read32(entry(0))? } else { sort };
+            database.app_info = Some(self.image_chunk(image, information, after)?);
+            database.dates[1] = self.seconds_now();
+        }
+        for index in 0..count {
+            let from = self.read32(entry(index) + place)?;
+            let until = if index + 1 < count { self.read32(entry(index + 1) + place)? } else { end };
+            if resources {
+                database.resources.push(Resource {
+                    kind: self.read32(entry(index))?,
+                    id: self.read16(entry(index) + 4)?,
+                    handle: self.image_chunk(image, from, until)?,
+                });
+            } else if from != until {
+                let word = self.read32(entry(index) + 4)?;
+                database.records.push(Record {
+                    attributes: word.to_be_bytes()[0] & !BUSY | DIRTY,
+                    unique: word & 0x00FF_FFFF,
+                    handle: Some(self.image_chunk(image, from, until)?),
+                });
+            }
+        }
+        self.dm.databases.push(database);
+        self.dm_error(0)
+    }
+
+    /// The bytes of an image from one offset to another, in a chunk of the
+    /// storage heap's.
+    fn image_chunk(&mut self, image: u32, from: u32, until: u32) -> Result<u32, Stop> {
+        let Some(size) = until.checked_sub(from).filter(|&size| size > 0) else {
+            return fault("an image whose entries are out of order or empty: not measured");
+        };
+        let bytes = (0..size)
+            .map(|index| self.byte(image + from + index))
+            .collect::<Result<Vec<_>, _>>()?;
+        self.installed_chunk(&bytes)
+    }
+
     /// `LocalID DmFindDatabase(UInt16 cardNo, const Char *nameP)`: nought,
     /// and the last error `dmErrCantFind`, where there is none.
     pub(super) fn dm_find_database(&mut self) -> Answer {
@@ -485,8 +580,11 @@ impl Engine {
         self.dm_error(0)
     }
 
+    /// `UInt16 DmNumRecords(DmOpenRef dbP)`: its records, or its resources
+    /// where it is of those [measured: case:dbimage].
     pub(super) fn dm_num_records(&mut self) -> Answer {
-        let count = self.opened(self.arg32(0)?)?.0.records.len();
+        let database = self.opened(self.arg32(0)?)?.0;
+        let count = database.records.len() + database.resources.len();
         self.cpu.registers.d[0] = count as u32;
         Ok(())
     }

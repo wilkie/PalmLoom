@@ -419,6 +419,12 @@ impl Engine {
         Ok(())
     }
 
+    /// `void PwdRemove(void)`: none set after [measured: case:v10calls].
+    pub(super) fn pwd_remove(&mut self) -> Answer {
+        self.prefs.password = None;
+        Ok(())
+    }
+
     /// `void PwdSet(Char *oldPassword, Char *newPassword)`: with none
     /// set, the new one set [measured: case:security#assigned]; over one,
     /// with the old given rightly, the new one set, or none where it is
