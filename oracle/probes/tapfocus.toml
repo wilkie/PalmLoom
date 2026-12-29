@@ -1,0 +1,3 @@
+about = "A form's objects tapped one after another: who has the focus, what is selected, a table's editing ended"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

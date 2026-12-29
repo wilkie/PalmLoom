@@ -1515,86 +1515,140 @@ impl Engine {
         x >= left && x < left + width && y >= top && y < top + height
     }
 
+    /// The first of a form's objects the pen is on: a control, a list, a
+    /// field or a scroll bar that is usable, a table wherever in its
+    /// bounds, rows there or not [read out: Palm III ROM 3.0 +$3E1EE;
+    /// measured: case:tapfocus#behind the table].
+    fn object_under(&mut self, form: u32, point: (i32, i32)) -> Result<Option<(u16, u8, u32)>, Stop> {
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            let hit = match kind {
+                CONTROL => {
+                    self.control_attr(at)? & USABLE != 0 && Self::contains(self.rect_at(at + 2)?, point)
+                }
+                LIST => {
+                    self.read16(at + 10)? & USABLE != 0 && Self::contains(self.rect_at(at + 2)?, point)
+                }
+                FIELD => self.field_usable_at(at, point)?,
+                TABLE => Self::contains(self.rect_at(at + 2)?, point),
+                SCROLL_BAR => self.scroll_bar_shown(at)? && Self::contains(self.rect_at(at)?, point),
+                _ => false,
+            };
+            if hit {
+                return Ok(Some((index, kind, at)));
+            }
+        }
+        Ok(None)
+    }
+
+    /// The pen down on a form: on an object, what had the focus lets go of
+    /// it, a field or a table takes the form's, and the object is given the
+    /// event; else on the title [read out: Palm III ROM 3.0 +$404AE to
+    /// +$405DA; measured: case:tapfocus].
     fn pen_down_on(&mut self, form: u32, event: u32) -> Result<bool, Stop> {
         let point = (
             i32::from(self.read16(event + 4)? as i16),
             i32::from(self.read16(event + 6)? as i16),
         );
-        for index in 0..self.object_count(form)? {
-            let (kind, at) = self.object(form, index)?;
-            let id = self.read16(at)?;
-            let mut data = id.to_be_bytes().to_vec();
-            data.extend_from_slice(&at.to_be_bytes());
-            match kind {
-                CONTROL
-                    if self.control_attr(at)? & USABLE != 0
-                        && Self::contains(self.rect_at(at + 2)?, point) =>
-                {
-                    let taken = self.control_pen_down(at, event)?;
-                    // A table editing lets its focus go first, its save
-                    // routine called [measured: case:tododetails, To Do's
-                    // Details tapped while its description is edited].
-                    let focus = self.read16(form + FOCUS)?;
-                    if focus != NO_ID
-                        && focus < self.object_count(form)?
-                        && let (TABLE, table) = self.object(form, focus)?
-                        && self.table_editing_field(table)?.is_some()
-                    {
-                        self.write16(form + FOCUS, NO_ID)?;
-                        self.release_table_focus(table, vec![Step::Answer(u32::from(taken))])?;
-                    }
-                    return Ok(taken);
-                }
-                // A field's `fldEnterEvent` is queued, and the pen's event
-                // said not handled [measured: case:fields#tap].
-                FIELD if self.field_usable_at(at, point)? => {
-                    self.enqueue_made_of(event, super::fields::FLD_ENTER, true, &data)?;
-                    return Ok(false);
-                }
-                LIST if self.read16(at + 10)? & USABLE != 0
-                    && Self::contains(self.rect_at(at + 2)?, point) =>
-                {
-                    return self.list_pen_down(at, event);
-                }
-                // A scroll bar showing [measured: case:scrollpen].
-                SCROLL_BAR if self.scroll_bar_shown(at)?
-                    && Self::contains(self.rect_at(at)?, point) =>
-                {
-                    let mut data = self.read16(at + 8)?.to_be_bytes().to_vec();
-                    data.extend_from_slice(&at.to_be_bytes());
-                    self.enqueue_made_of(event, super::scroll::SCL_ENTER, true, &data)?;
-                    return Ok(true);
-                }
-                // The table's item under the pen, after its id and
-                // pointer [measured: case:tables].
-                TABLE => {
-                    if Self::contains(self.rect_at(at + 2)?, point) {
-                        self.focus_on_table(form, index)?;
-                    }
-                    if let Some((row, column)) = self.table_under(at, point)? {
-                        return self.table_item_down(at, row, column, event).map(|()| true);
-                    }
-                }
-                TITLE => {
-                    // Before the title, its "i", where the form has help:
-                    // the pen followed, and, lifted on it, the Tips [read
-                    // out: +$3E4C0, +$40588; measured: case:helpevent].
-                    let help = self.read16(form + HELP)?;
-                    let wide = self.window_rectangles(form)?.0[2];
-                    if help != 0 && on_help(wide, point) {
-                        if self.help_held(wide)? {
-                            self.help(help)?;
-                        }
-                        return Ok(true);
-                    }
-                    if self.on_title(form, point)? {
-                        let id = self.read16(form + FORM_ID)?;
-                        self.enqueue_form_event(FRM_TITLE_ENTER, id)?;
-                        return Ok(true);
-                    }
-                }
-                _ => {}
+        let Some((index, kind, at)) = self.object_under(form, point)? else {
+            return self.pen_down_on_title(form, point);
+        };
+        let editing = self.leave_focus(form, index)?;
+        if matches!(kind, FIELD | TABLE) {
+            self.write16(form + FOCUS, index)?;
+        }
+        let taken = match kind {
+            CONTROL => self.control_pen_down(at, event)?,
+            LIST => self.list_pen_down(at, event)?,
+            // Its `fldEnterEvent` is queued, and the pen's event said not
+            // handled [measured: case:fields#tap].
+            FIELD => {
+                let mut data = self.read16(at)?.to_be_bytes().to_vec();
+                data.extend_from_slice(&at.to_be_bytes());
+                self.enqueue_made_of(event, super::fields::FLD_ENTER, true, &data)?;
+                false
             }
+            // The table's item under the pen, after its id and pointer
+            // [measured: case:tables].
+            TABLE => match self.table_under(at, point)? {
+                Some((row, column)) => {
+                    self.table_item_down(at, row, column, event)?;
+                    true
+                }
+                None => false,
+            },
+            // A scroll bar showing [measured: case:scrollpen].
+            _ => {
+                let mut data = self.read16(at + 8)?.to_be_bytes().to_vec();
+                data.extend_from_slice(&at.to_be_bytes());
+                self.enqueue_made_of(event, super::scroll::SCL_ENTER, true, &data)?;
+                true
+            }
+        };
+        // A table's save routine called [measured: case:tododetails, To
+        // Do's Details tapped while its description is edited].
+        if let Some(table) = editing {
+            self.release_table_focus(table, vec![Step::Answer(u32::from(taken))])?;
+        }
+        Ok(taken)
+    }
+
+    /// What has the active form's focus lets go of it for another object,
+    /// or none: a field given up for none, or for another field, its
+    /// selection then taken away; a table for any other, the form left
+    /// with none, and its editing for the caller to end [read out: Palm III
+    /// ROM 3.0 +$3D46E; measured: case:setfocus, case:tapfocus].
+    fn leave_focus(&mut self, form: u32, index: u16) -> Result<Option<u32>, Stop> {
+        let focus = self.read16(form + FOCUS)?;
+        if form != self.forms.active
+            || focus == index
+            || focus == NO_ID
+            || focus >= self.object_count(form)?
+        {
+            return Ok(None);
+        }
+        match self.object(form, focus)? {
+            (FIELD, field) => {
+                let to_field = self.focus_given(form, index)?.is_some();
+                if index == NO_ID || to_field {
+                    self.focus_field(None, Some(field))?;
+                }
+                if to_field {
+                    self.select_text(field, (0, 0))?;
+                }
+                Ok(None)
+            }
+            (TABLE, table) => {
+                self.write16(form + FOCUS, NO_ID)?;
+                Ok(Some(table))
+            }
+            _ => Ok(None),
+        }
+    }
+
+    /// The pen down on none of a form's objects: on its title, if it has
+    /// one, or before that its "i".
+    fn pen_down_on_title(&mut self, form: u32, point: (i32, i32)) -> Result<bool, Stop> {
+        let titled = (0..self.object_count(form)?)
+            .find(|&index| self.object(form, index).is_ok_and(|(kind, _)| kind == TITLE));
+        if titled.is_none() {
+            return Ok(false);
+        }
+        // Before the title, its "i", where the form has help:
+        // the pen followed, and, lifted on it, the Tips [read
+        // out: +$3E4C0, +$40588; measured: case:helpevent].
+        let help = self.read16(form + HELP)?;
+        let wide = self.window_rectangles(form)?.0[2];
+        if help != 0 && on_help(wide, point) {
+            if self.help_held(wide)? {
+                self.help(help)?;
+            }
+            return Ok(true);
+        }
+        if self.on_title(form, point)? {
+            let id = self.read16(form + FORM_ID)?;
+            self.enqueue_form_event(FRM_TITLE_ENTER, id)?;
+            return Ok(true);
         }
         Ok(false)
     }
@@ -3285,20 +3339,6 @@ impl Engine {
         Ok(())
     }
 
-    /// The pen put down on a table, on an item or none: the form's focus
-    /// its, a field that had it not let go of, its insertion point turning
-    /// still [read out: +$4050A, +$3D4D4; measured: case:tablefocus].
-    fn focus_on_table(&mut self, form: u32, index: u16) -> Answer {
-        let focus = self.read16(form + FOCUS)?;
-        if focus != NO_ID
-            && focus < self.object_count(form)?
-            && let (TABLE, _) = self.object(form, focus)?
-        {
-            return Ok(());
-        }
-        self.write16(form + FOCUS, index)
-    }
-
     /// `UInt16 FrmGetFocus(const FormType *formP)`: 65535 for none.
     pub(super) fn frm_get_focus(&mut self) -> Answer {
         let form = self.form_arg()?;
@@ -3316,28 +3356,8 @@ impl Engine {
     pub(super) fn frm_set_focus(&mut self) -> Answer {
         let form = self.form_arg()?;
         let index = self.arg16(4)?;
-        let focus = self.read16(form + FOCUS)?;
-        if form == self.forms.active
-            && focus != index
-            && focus != NO_ID
-            && focus < self.object_count(form)?
-        {
-            match self.object(form, focus)? {
-                (FIELD, field) => {
-                    let to_field = self.focus_given(form, index)?.is_some();
-                    if index == NO_ID || to_field {
-                        self.focus_field(None, Some(field))?;
-                    }
-                    if to_field {
-                        self.select_text(field, (0, 0))?;
-                    }
-                }
-                (TABLE, table) => {
-                    self.write16(form + FOCUS, NO_ID)?;
-                    return self.release_table_focus(table, vec![Step::Focus { form, index }]);
-                }
-                _ => {}
-            }
+        if let Some(table) = self.leave_focus(form, index)? {
+            return self.release_table_focus(table, vec![Step::Focus { form, index }]);
         }
         self.give_focus(form, index)
     }
