@@ -1,0 +1,3 @@
+about = "LstPopupList with the pen: arrows, drags between items, off the list, and held above and below it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

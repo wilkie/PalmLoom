@@ -261,6 +261,16 @@ enum PopupKey {
 /// A list's attributes' bit of the kind looked up by what is typed.
 const SEARCHED: u16 = 0x0400;
 
+/// What came of the pen put down on a list.
+enum Followed {
+    /// It was on an arrow.
+    Arrow,
+    /// It was lifted on that item, there.
+    Chosen(u16, (i32, i32)),
+    /// It was lifted off the items, there.
+    Left((i32, i32)),
+}
+
 impl Engine {
     fn form_arg(&self) -> Result<u32, Stop> {
         let form = self.arg32(0)?;
@@ -1912,13 +1922,31 @@ impl Engine {
     /// time [read out: Palm III ROM 3.0 +$41FD4; measured:
     /// case:listarrowtap].
     fn list_entered(&mut self, list: u32, event: u32) -> Result<bool, Stop> {
-        const REPEAT: u32 = 21;
-        const SOONER: u32 = 3;
-        if self.list_arrow_followed(list, event)? {
-            return Ok(true);
-        }
         let mut data = self.read16(list)?.to_be_bytes().to_vec();
         data.extend_from_slice(&list.to_be_bytes());
+        let put = (
+            i32::from(self.read16(event + 4)? as i16),
+            i32::from(self.read16(event + 6)? as i16),
+        );
+        match self.list_followed(list, put)? {
+            Followed::Arrow => {}
+            Followed::Chosen(item, point) => {
+                data.extend_from_slice(&item.to_be_bytes());
+                self.enqueue_lifted(event, LST_SELECT, &data, point)?;
+            }
+            Followed::Left(point) => self.enqueue_lifted(event, LST_EXIT, &data, point)?,
+        }
+        Ok(true)
+    }
+
+    /// The pen put down on a list followed till it is lifted, as
+    /// `list_entered` says.
+    fn list_followed(&mut self, list: u32, put: (i32, i32)) -> Result<Followed, Stop> {
+        const REPEAT: u32 = 21;
+        const SOONER: u32 = 3;
+        if self.list_arrow_followed(list, put)? {
+            return Ok(Followed::Arrow);
+        }
         let (line, rows) = self.list_rows(list)?;
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let first = self.read16(list + 20)?;
@@ -1928,6 +1956,7 @@ impl Engine {
         let mut delay = REPEAT;
         let mut since = self.events.ticks;
         loop {
+            self.pictures_taken(Some(self.events.ticks))?;
             let (point, down) = self.pen_followed()?;
             let (x, y) = point;
             if Self::contains([left, top, width, height.min(line * i32::from(rows))], point) {
@@ -1946,10 +1975,8 @@ impl Engine {
                 if !down {
                     let item = self.read16(list + 20)? + under;
                     self.write16(list + 18, item)?;
-                    data.extend_from_slice(&item.to_be_bytes());
                     self.track_pen();
-                    self.enqueue_lifted(event, LST_SELECT, &data, point)?;
-                    return Ok(true);
+                    return Ok(Followed::Chosen(item, point));
                 }
                 (delay, since) = (REPEAT, self.events.ticks);
             } else {
@@ -1991,8 +2018,7 @@ impl Engine {
                         self.invert_list_row(list, self.read16(list + 18)?)?;
                     }
                     self.track_pen();
-                    self.enqueue_lifted(event, LST_EXIT, &data, point)?;
-                    return Ok(true);
+                    return Ok(Followed::Left(point));
                 }
             }
             self.events.ticks += 1;
@@ -2020,13 +2046,12 @@ impl Engine {
     /// the list, no more; else followed till it is lifted, and lifted on
     /// the square, the list scrolled a row less than it shows [read out:
     /// Palm III ROM 3.0 +$41D12; measured: case:listarrowtap#arrows].
-    fn list_arrow_followed(&mut self, list: u32, event: u32) -> Result<bool, Stop> {
+    fn list_arrow_followed(&mut self, list: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
         const SIDE: i32 = 9;
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let (_, rows) = self.list_rows(list)?;
         let items = self.read16(list + 16)?;
-        let x = i32::from(self.read16(event + 4)? as i16);
-        let y = i32::from(self.read16(event + 6)? as i16) - top;
+        let y = y - top;
         let up = y < SIDE;
         if x <= left + width - SIDE || rows >= items || !up && y <= height - SIDE {
             return Ok(false);
@@ -2095,8 +2120,8 @@ impl Engine {
     /// [measured: case:popups]: the bits behind it saved, it in a window of
     /// its own with a popup frame, its items from its top, the current
     /// one's row inverted, all about it a pixel wide erased; the window active and drawn in, with no window
-    /// events, those the reference's own loop takes. The pen chooses an
-    /// item as it goes down; away from the list, none. The list goes, the
+    /// events, those the reference's own loop takes. The pen chooses the
+    /// item it is lifted on; away from the list, none. The list goes, the
     /// bits back, and the window before active again: the window events
     /// say the pen's point in the list's window.
     ///
@@ -2137,24 +2162,25 @@ impl Engine {
         self.draw_frame_of(window)?;
         let was_draw = self.draw;
         self.draw = window;
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        let items = self.read16(list + 16)?;
-        let mut first = self.read16(list + 20)?;
+        let first = self.read16(list + 20)?;
         self.draw_popup_items(list, [width, height], first)?;
+        // It at its window's corner while it is up [read out: Palm III ROM
+        // 3.0 +$424FC].
+        let placed = (self.read16(list + 2)?, self.read16(list + 4)?);
+        self.write16(list + 2, 0)?;
+        self.write16(list + 4, 0)?;
         let was_active = self.events.active;
         self.events.active = window;
         let kept = (self.read16(list + 18)?, first);
         let mut typed = Vec::new();
-        let mut picked = None;
-        let lifted = loop {
+        let chosen = loop {
             // What is queued before what the pen does.
             if let Some(key) = self.dequeue_key() {
                 match self.popup_key(list, key, &mut typed, [width, height])? {
                     PopupKey::Waits => continue,
-                    PopupKey::Chooses(item) => picked = Some(item),
-                    PopupKey::Closes => {}
+                    PopupKey::Chooses(item) => break Some(item),
+                    PopupKey::Closes => break None,
                 }
-                break None;
             }
             self.pictures_later()?;
             // The pen in the writing area, Graffiti: a letter left to the
@@ -2178,7 +2204,26 @@ impl Engine {
                 break None;
             }
             let Some(key) = self.button_next() else {
-                break Some(self.tap_later()?);
+                let (x, y) = self.tap_later()?;
+                let point = (i32::from(x) - left, i32::from(y) - top);
+                self.set_last_point((point.0 as i16, point.1 as i16));
+                // Off it, it closes as the pen goes down.
+                if !Self::contains([0, 0, width, height], point) {
+                    break None;
+                }
+                // The pen followed as in a form's list, an arrow leaving
+                // it up [read out: Palm III ROM 3.0 +$4254A; measured:
+                // case:popupdrag].
+                let (item, (x, y)) = match self.list_followed(list, point)? {
+                    Followed::Arrow => {
+                        self.take_pen_up();
+                        continue;
+                    }
+                    Followed::Chosen(item, point) => (Some(item), point),
+                    Followed::Left(point) => (None, point),
+                };
+                self.set_last_point((x as i16, y as i16));
+                break item;
             };
             // Date Book's hard button closes it, nothing chosen, and
             // goes on as a key, to launch Date Book [measured:
@@ -2189,15 +2234,8 @@ impl Engine {
             }
             self.enqueue_key([key, 0, 0x0008]);
         };
-        first = self.read16(list + 20)?;
-        let chosen = picked.or_else(|| {
-            let (x, y) = lifted?;
-            let (x, y) = (i32::from(x) - left, i32::from(y) - top);
-            self.set_last_point((x as i16, y as i16));
-            let item = i32::from(first) + y / line;
-            ((0..width).contains(&x) && (0..height).contains(&y) && item < i32::from(items))
-                .then_some(item as u16)
-        });
+        self.write16(list + 2, placed.0)?;
+        self.write16(list + 4, placed.1)?;
         self.forget_window(window)?;
         self.restore_bits(saved, (framed[0], framed[1]))?;
         self.draw = was_draw;

@@ -1,0 +1,298 @@
+{
+  "case": "popupdrag",
+  "caseHash": "sha256:b642d4192099884d8b7a2d5efd1852912e658a2fdb2aa36f244c5cdbda6395e8",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 96 90 after 400",
+          "function": "pen",
+          "result": "300",
+          "section": "arrows"
+        },
+        {
+          "args": "paged down",
+          "function": "picture",
+          "result": "1000",
+          "section": "arrows"
+        },
+        {
+          "args": "tap 96 54 after 1300",
+          "function": "pen",
+          "result": "300",
+          "section": "arrows"
+        },
+        {
+          "args": "paged up",
+          "function": "picture",
+          "result": "1900",
+          "section": "arrows"
+        },
+        {
+          "args": "tap 96 54 after 2200",
+          "function": "pen",
+          "result": "300",
+          "section": "arrows"
+        },
+        {
+          "args": "tap 60 66 after 2900",
+          "function": "pen",
+          "result": "300",
+          "section": "arrows"
+        },
+        {
+          "args": "paged down",
+          "function": "drawn",
+          "result": "E7B62642 1263 0 0 159 95",
+          "section": "arrows"
+        },
+        {
+          "args": "paged up",
+          "function": "drawn",
+          "result": "8F0D882D 1789 0 0 159 95",
+          "section": "arrows"
+        },
+        {
+          "args": "arrows, then an item",
+          "function": "LstPopupList",
+          "result": "1",
+          "section": "arrows"
+        },
+        {
+          "args": "arrows, then an item",
+          "function": "top item",
+          "result": "0",
+          "section": "arrows"
+        },
+        {
+          "args": "arrows, then an item",
+          "function": "selection",
+          "result": "1",
+          "section": "arrows"
+        },
+        {
+          "args": "arrows, then an item",
+          "function": "drawn",
+          "result": "F95E93B2 676 0 0 159 14",
+          "section": "arrows"
+        },
+        {
+          "args": "stroke 60,55 60,80 60,80 after 400",
+          "function": "pen",
+          "result": "500",
+          "section": "drags"
+        },
+        {
+          "args": "to another",
+          "function": "LstPopupList",
+          "result": "2",
+          "section": "drags"
+        },
+        {
+          "args": "to another",
+          "function": "top item",
+          "result": "0",
+          "section": "drags"
+        },
+        {
+          "args": "to another",
+          "function": "selection",
+          "result": "2",
+          "section": "drags"
+        },
+        {
+          "args": "to another",
+          "function": "drawn",
+          "result": "F95E93B2 676 0 0 159 14",
+          "section": "drags"
+        },
+        {
+          "args": "stroke 60,55 130,60 130,60 after 400",
+          "function": "pen",
+          "result": "500",
+          "section": "drags"
+        },
+        {
+          "args": "beside",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "drags"
+        },
+        {
+          "args": "beside",
+          "function": "top item",
+          "result": "0",
+          "section": "drags"
+        },
+        {
+          "args": "beside",
+          "function": "selection",
+          "result": "0",
+          "section": "drags"
+        },
+        {
+          "args": "beside",
+          "function": "drawn",
+          "result": "F95E93B2 676 0 0 159 14",
+          "section": "drags"
+        },
+        {
+          "args": "stroke 60,55 130,60 60,80 60,80 after 400",
+          "function": "pen",
+          "result": "700",
+          "section": "drags"
+        },
+        {
+          "args": "beside and back",
+          "function": "LstPopupList",
+          "result": "2",
+          "section": "drags"
+        },
+        {
+          "args": "beside and back",
+          "function": "top item",
+          "result": "0",
+          "section": "drags"
+        },
+        {
+          "args": "beside and back",
+          "function": "selection",
+          "result": "2",
+          "section": "drags"
+        },
+        {
+          "args": "beside and back",
+          "function": "drawn",
+          "result": "F95E93B2 676 0 0 159 14",
+          "section": "drags"
+        },
+        {
+          "args": "stroke 60,80 60,120 60,120 60,120 after 400",
+          "function": "pen",
+          "result": "1500",
+          "section": "held"
+        },
+        {
+          "args": "held below",
+          "function": "picture",
+          "result": "1500",
+          "section": "held"
+        },
+        {
+          "args": "held below",
+          "function": "drawn",
+          "result": "FBA24972 1753 0 0 159 95",
+          "section": "held"
+        },
+        {
+          "args": "below",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "held"
+        },
+        {
+          "args": "below",
+          "function": "top item",
+          "result": "0",
+          "section": "held"
+        },
+        {
+          "args": "below",
+          "function": "selection",
+          "result": "3",
+          "section": "held"
+        },
+        {
+          "args": "below",
+          "function": "drawn",
+          "result": "F95E93B2 676 0 0 159 14",
+          "section": "held"
+        },
+        {
+          "args": "stroke 60,80 60,120 60,120 60,70 60,70 after 400",
+          "function": "pen",
+          "result": "1500",
+          "section": "held"
+        },
+        {
+          "args": "below and back",
+          "function": "LstPopupList",
+          "result": "6",
+          "section": "held"
+        },
+        {
+          "args": "below and back",
+          "function": "top item",
+          "result": "5",
+          "section": "held"
+        },
+        {
+          "args": "below and back",
+          "function": "selection",
+          "result": "6",
+          "section": "held"
+        },
+        {
+          "args": "below and back",
+          "function": "drawn",
+          "result": "F95E93B2 676 0 0 159 14",
+          "section": "held"
+        },
+        {
+          "args": "stroke 60,55 60,30 60,30 60,30 after 400",
+          "function": "pen",
+          "result": "1500",
+          "section": "held"
+        },
+        {
+          "args": "above",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "held"
+        },
+        {
+          "args": "above",
+          "function": "top item",
+          "result": "6",
+          "section": "held"
+        },
+        {
+          "args": "above",
+          "function": "selection",
+          "result": "9",
+          "section": "held"
+        },
+        {
+          "args": "above",
+          "function": "drawn",
+          "result": "F95E93B2 676 0 0 159 14",
+          "section": "held"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
