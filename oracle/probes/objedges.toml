@@ -1,0 +1,3 @@
+about = "Bounds and positions of every type of a form's objects, read and set"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1,0 +1,219 @@
+{
+  "case": "objedges",
+  "caseHash": "sha256:fc4bec871583484fecd7dbfa6719473b8e345f4a03c828123e2d3caecc723b60",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "came 9",
+          "function": "bounds",
+          "result": "0 0 0 0 at -99 -99"
+        },
+        {
+          "args": "bounds set 9",
+          "function": "bounds",
+          "result": "0 0 0 0 at -99 -99"
+        },
+        {
+          "args": "position set 9",
+          "function": "bounds",
+          "result": "0 0 0 0 at -99 -99"
+        },
+        {
+          "args": "came 0",
+          "function": "bounds",
+          "result": "10 20 60 12 at 10 20"
+        },
+        {
+          "args": "bounds set 0",
+          "function": "bounds",
+          "result": "5 6 7 8 at 5 6"
+        },
+        {
+          "args": "position set 0",
+          "function": "bounds",
+          "result": "21 22 7 8 at 21 22"
+        },
+        {
+          "args": "came 1",
+          "function": "bounds",
+          "result": "10 140 30 12 at 10 140"
+        },
+        {
+          "args": "bounds set 1",
+          "function": "bounds",
+          "result": "5 6 7 8 at 5 6"
+        },
+        {
+          "args": "position set 1",
+          "function": "bounds",
+          "result": "21 22 7 8 at 21 22"
+        },
+        {
+          "args": "came 2",
+          "function": "bounds",
+          "result": "100 20 40 33 at 100 20"
+        },
+        {
+          "args": "bounds set 2",
+          "function": "bounds",
+          "result": "5 6 7 8 at 5 6"
+        },
+        {
+          "args": "position set 2",
+          "function": "bounds",
+          "result": "21 22 7 8 at 21 22"
+        },
+        {
+          "args": "came 3",
+          "function": "bounds",
+          "result": "10 60 50 22 at 10 60"
+        },
+        {
+          "args": "bounds set 3",
+          "function": "bounds",
+          "result": "5 6 7 8 at 5 6"
+        },
+        {
+          "args": "position set 3",
+          "function": "bounds",
+          "result": "21 22 7 8 at 21 22"
+        },
+        {
+          "args": "came 4",
+          "function": "bounds",
+          "result": "70 60 16 16 at 70 60"
+        },
+        {
+          "args": "bounds set 4",
+          "function": "bounds",
+          "result": "5 6 16 16 at 5 6"
+        },
+        {
+          "args": "position set 4",
+          "function": "bounds",
+          "result": "21 22 16 16 at 21 22"
+        },
+        {
+          "args": "came 8",
+          "function": "bounds",
+          "result": "10 40 22 11 at 10 40"
+        },
+        {
+          "args": "bounds set 8",
+          "function": "bounds",
+          "result": "5 6 22 11 at 5 6"
+        },
+        {
+          "args": "position set 8",
+          "function": "bounds",
+          "result": "21 22 22 11 at 21 22"
+        },
+        {
+          "args": "came 1",
+          "function": "bounds",
+          "result": "100 60 40 12 at 100 60"
+        },
+        {
+          "args": "bounds set 1",
+          "function": "bounds",
+          "result": "5 6 7 8 at 5 6"
+        },
+        {
+          "args": "position set 1",
+          "function": "bounds",
+          "result": "21 22 7 8 at 21 22"
+        },
+        {
+          "args": "came 10",
+          "function": "bounds",
+          "result": "0 0 0 0 at -99 -99"
+        },
+        {
+          "args": "bounds set 10",
+          "function": "bounds",
+          "result": "0 0 0 0 at -99 -99"
+        },
+        {
+          "args": "position set 10",
+          "function": "bounds",
+          "result": "0 0 0 0 at -99 -99"
+        },
+        {
+          "args": "came 11",
+          "function": "bounds",
+          "result": "140 145 19 10 at 140 145"
+        },
+        {
+          "args": "bounds set 11",
+          "function": "bounds",
+          "result": "5 6 19 10 at 5 6"
+        },
+        {
+          "args": "position set 11",
+          "function": "bounds",
+          "result": "21 22 19 10 at 21 22"
+        },
+        {
+          "args": "came 12",
+          "function": "bounds",
+          "result": "70 90 20 24 at 70 90"
+        },
+        {
+          "args": "bounds set 12",
+          "function": "bounds",
+          "result": "5 6 7 8 at 5 6"
+        },
+        {
+          "args": "position set 12",
+          "function": "bounds",
+          "result": "21 22 7 8 at 21 22"
+        },
+        {
+          "args": "came 13",
+          "function": "bounds",
+          "result": "150 20 7 60 at 150 20"
+        },
+        {
+          "args": "bounds set 13",
+          "function": "bounds",
+          "result": "5 6 7 8 at 5 6"
+        },
+        {
+          "args": "position set 13",
+          "function": "bounds",
+          "result": "21 22 7 8 at 21 22"
+        },
+        {
+          "args": "drawn 9",
+          "function": "bounds",
+          "result": "0 0 0 0 at -99 -99"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,10 @@
+// The form the lstselect probe scrolls lists in.
+
+FORM ID 2000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists"
+    LIST "One" "Two" "Three" "Four" "Five" "Six" "Seven" "Eight" "Nine" "Ten" ID 2001 AT (10 60 50 AUTO) VISIBLEITEMS 3
+    LIST "Ay" "Bee" ID 2002 AT (70 60 40 AUTO) VISIBLEITEMS 4
+    LIST "a" "b" "c" "d" "e" "f" "g" "h" ID 2003 AT (118 60 36 AUTO) VISIBLEITEMS 4
+END

@@ -725,10 +725,13 @@ impl Engine {
     }
 
     /// `void LstEraseList(ListType *listP)`: its bounds and its frame about
-    /// them erased [measured: case:traps36]. What it does to the list's
-    /// attributes, not measured.
+    /// them erased [measured: case:traps36], and it shown no more [read
+    /// out: Palm III ROM 3.0 +$41878; measured: case:lstselect#erased].
     pub(super) fn lst_erase_list(&mut self) -> Answer {
-        let [left, top, width, height] = self.rect_at(self.arg32(0)? + 2)?;
+        let list = self.arg32(0)?;
+        let attr = self.read16(list + 10)?;
+        self.write16(list + 10, attr & !LIST_DRAWN)?;
+        let [left, top, width, height] = self.rect_at(list + 2)?;
         self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
     }
 
@@ -768,7 +771,6 @@ impl Engine {
         let mut y = top;
         let mut item = first;
         while item < items && y + line <= top + height {
-            let selected = item == current;
             // A list its program draws: each item by its function, as a
             // popup list's, the current one's row inverted after, drawn
             // first or again [measured: case:prefshortcuts#launch,
@@ -778,9 +780,6 @@ impl Engine {
             } else {
                 let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
                 self.draw_text(font, &text, (left + 2, y), Ink::Paint)?;
-            }
-            if selected {
-                self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
             }
             y += line;
             item += 1;
@@ -804,6 +803,12 @@ impl Engine {
         // Its frame after, over an arrow's blank column past it
         // [measured: case:memocatfull#opened].
         self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
+        // The current item's row inverted last, an arrow in it too [read
+        // out: Palm III ROM 3.0 +$416D0; measured: case:lstselect#below].
+        if (first..item).contains(&current) {
+            let y = top + i32::from(current - first) * line;
+            self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
+        }
         // No rows high, its current item's row inverted below it all the
         // same, each time it is drawn [measured: case:listzero#drawn,
         // case:listzero#drawn again]. Its text, not drawn.
@@ -3137,47 +3142,65 @@ impl Engine {
 
     /// `void FrmGetObjectBounds(const FormType *formP, UInt16 objIndex,
     /// RectangleType *rP)`: a label's, its text's width and the font's
-    /// line; a title's, its rectangle, nought before and after it is drawn;
-    /// a popup's, nought; the Graffiti state indicator's, 19 by 10 from
-    /// where it is [measured: case:forms#form].
+    /// line; a title's and a popup's, nought, a title's though its bounds
+    /// were set; the Graffiti state indicator's, 19 by 10 from where it is
+    /// [measured: case:forms#form, case:objedges].
     pub(super) fn frm_get_object_bounds(&mut self) -> Answer {
         let form = self.form_arg()?;
-        let bounds = self.object_bounds(form, self.arg16(4)?)?;
+        let index = self.arg16(4)?;
+        let bounds = match self.object(form, index)?.0 {
+            TITLE | LINE | FRAME | RECTANGLE => [0; 4],
+            _ => self.object_bounds(form, index)?,
+        };
         self.write_rectangle(self.arg32(6)?, bounds)
     }
 
     /// `void FrmGetObjectPosition(const FormType *formP, UInt16 objIndex,
     /// Coord *x, Coord *y)`: where its bounds begin [measured:
-    /// case:dateprefs, the Date Book's Preferences].
+    /// case:dateprefs, the Date Book's Preferences]; of a title or a popup,
+    /// nothing written [measured: case:objedges], nor of a line, a frame
+    /// or a rectangle [read out: Palm III ROM 3.0 +$3E704].
     pub(super) fn frm_get_object_position(&mut self) -> Answer {
         let form = self.form_arg()?;
-        let [x, y, _, _] = self.object_bounds(form, self.arg16(4)?)?;
+        let index = self.arg16(4)?;
+        if let TITLE | POPUP | LINE | FRAME | RECTANGLE = self.object(form, index)?.0 {
+            return Ok(());
+        }
+        let [x, y, _, _] = self.object_bounds(form, index)?;
         self.out16(self.arg32(6)?, x as u16)?;
         self.out16(self.arg32(10)?, y as u16)
     }
 
     /// `void FrmSetObjectBounds(FormType *formP, UInt16 objIndex, const
     /// RectangleType *bounds)`: a field's, a control's, a list's, a
-    /// title's, a scroll bar's or a gadget's rectangle set, a bitmap's
-    /// place, nothing drawn [measured: case:objbounds;
+    /// table's, a title's, a scroll bar's or a gadget's rectangle set; a
+    /// bitmap's, a label's or the Graffiti state indicator's place; a
+    /// popup's nothing; nothing drawn [measured: case:objbounds,
+    /// case:objedges;
     /// case:datelookup, the Address Book's lookup sizing its title;
     /// case:launcherdelete, the Launcher's Delete its scroll bar].
-    /// Another's, not measured.
+    /// A line's, a frame's or a rectangle's, nothing [read out: Palm III
+    /// ROM 3.0 +$3E90C].
     pub(super) fn frm_set_object_bounds(&mut self) -> Answer {
         let form = self.form_arg()?;
         let index = self.arg16(4)?;
         let (l, t, w, h) = self.plain_rectangle(self.arg32(6)?)?;
         let (kind, at) = self.object(form, index)?;
         match kind {
-            FIELD | CONTROL | LIST => self.write_rectangle(at + 2, [l, t, w, h]),
+            FIELD | CONTROL | LIST | TABLE => self.write_rectangle(at + 2, [l, t, w, h]),
             TITLE | SCROLL_BAR => self.write_rectangle(at, [l, t, w, h]),
             // A gadget's rectangle; a bitmap's place only, its size its
             // picture's [measured: case:objbounds].
             GADGET => self.write_rectangle(at + 4, [l, t, w, h]),
-            BITMAP => {
+            BITMAP | LABEL => {
                 self.write16(at + 2, l as u16)?;
                 self.write16(at + 4, t as u16)
             }
+            GRAFFITI_STATE => {
+                self.write16(at, l as u16)?;
+                self.write16(at + 2, t as u16)
+            }
+            POPUP | LINE | FRAME | RECTANGLE => Ok(()),
             kind => fault(format!("FrmSetObjectBounds of an object of type {kind}: not measured")),
         }
     }
@@ -3185,14 +3208,17 @@ impl Engine {
     /// `void FrmSetObjectPosition(FormType *formP, UInt16 objIndex, Coord
     /// x, Coord y)`: where its bounds begin, as `FrmGetObjectPosition`
     /// reads it, nothing drawn [measured: case:hotsync#launch, HotSync
-    /// placing its objects before its form is drawn].
+    /// placing its objects before its form is drawn; case:objedges, each
+    /// type]; those it reads none of, left.
     pub(super) fn frm_set_object_position(&mut self) -> Answer {
         let form = self.form_arg()?;
         let (index, x, y) = (self.arg16(4)?, self.arg16(6)?, self.arg16(8)?);
         let (kind, at) = self.object(form, index)?;
         let offset = match kind {
-            FIELD | CONTROL | LIST | LABEL => 2,
+            FIELD | CONTROL | LIST | TABLE | BITMAP | LABEL => 2,
             GADGET => 4,
+            GRAFFITI_STATE | SCROLL_BAR => 0,
+            TITLE | POPUP | LINE | FRAME | RECTANGLE => return Ok(()),
             kind => return fault(format!("FrmSetObjectPosition of an object of type {kind}: not measured")),
         };
         self.write16(at + offset, x)?;
@@ -4736,23 +4762,33 @@ impl Engine {
 impl Engine {
     /// `void LstSetSelection(ListType *listP, Int16 itemNum)`: the item
     /// selected, -1 none [measured: case:tododetails, To Do's Details, its
-    /// lists not shown].
+    /// lists not shown]. Of a list shown, the old item's row is inverted
+    /// back [measured: case:expensemenus#purged, Expense's Purge
+    /// Categories after a purge] and the new one's inverted; one out of
+    /// view, the list is scrolled to have it first, or as near as its end
+    /// lets it, and drawn again [read out: Palm III ROM 3.0 +$418DA;
+    /// measured: case:lstselect].
     pub(super) fn lst_set_selection(&mut self) -> Answer {
         let list = self.arg32(0)?;
         let item = self.arg16(4)?;
-        let old = self.read16(list + 18)?;
+        let shown = self.read16(list + 10)? & (LIST_DRAWN | USABLE) == LIST_DRAWN | USABLE;
+        if shown {
+            self.invert_list_row(list, self.read16(list + 18)?)?;
+        }
         self.write16(list + 18, item)?;
-        if self.read16(list + 10)? & LIST_DRAWN == 0 || item == old {
+        if !shown || item == u16::MAX {
             return Ok(());
         }
-        // Shown, its selection let go of: the old item's row inverted
-        // back, where it shows [measured: case:expensemenus#purged,
-        // Expense's Purge Categories after a purge; its trace: one
-        // `WinInvertRectangle`]. Another item selected is not measured.
-        if item != u16::MAX {
-            return fault("LstSetSelection of an item of a list shown: not measured");
+        let [_, _, _, height] = self.rect_at(list + 2)?;
+        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let items = self.read16(list + 16)?;
+        let rows = u16::try_from(height / line).unwrap_or(0).min(items);
+        let first = self.read16(list + 20)?;
+        if item >= first && item < first + rows {
+            return self.invert_list_row(list, item);
         }
-        self.invert_list_row(list, old)
+        self.write16(list + 20, item.min(items - rows))?;
+        self.draw_list_inverting(list, true)
     }
 
     /// `void LstDrawList(ListType *listP)`: drawn in the draw window, as

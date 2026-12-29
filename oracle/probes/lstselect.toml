@@ -1,0 +1,3 @@
+about = "LstSetSelection of lists shown: in view, out of it, past the last, and one the program draws"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
