@@ -255,4 +255,39 @@ case = "corpus/bj11utaps"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "p0" }
 kind = "gap"
-reason = "The picture falls as the game draws a box while it starts, its window saved, frame and lines each some 0.05 of a tick apart: PalmLoom's calls there keep within 0.05 of a tick of the reference's (traced), and a picture asked for at a tick is not placed within it so finely."
+reason = "The picture falls as the game draws a box while it starts, its window saved, frame and lines each some 0.05 of a tick apart: PalmLoom's calls there keep within 0.05 of a tick of the reference's (traced), finer than its place within the tick is kept."
+
+[[gap]]
+case = "corpus/tjtaps"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p2" }
+kind = "gap"
+reason = "The game draws a row every 2,240 clocks, some 74 a tick, waiting in HwrDelay between them: PalmLoom's calls keep within 0.05 of a tick of the reference's before the picture, or half a tick (traced), a few rows of it."
+
+[[gap]]
+case = "corpus/tjtaps"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p8" }
+kind = "gap"
+reason = "The game draws a row every 2,240 clocks, some 74 a tick, waiting in HwrDelay between them: PalmLoom's calls keep within 0.05 of a tick of the reference's before the picture, or half a tick (traced), a few rows of it."
+
+[[gap]]
+case = "corpus/tjtaps"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p11" }
+kind = "gap"
+reason = "The game's frames keep within 0.8 of a tick of the reference's after 2,000 ticks (traced), gained in its loops of HwrDelay for 100 microseconds, and this picture falls so near a frame's drawing that the reference's shows another."
+
+[[gap]]
+case = "corpus/tjtaps"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p12" }
+kind = "gap"
+reason = "The game's frames keep within 0.8 of a tick of the reference's after 2,000 ticks (traced), gained in its loops of HwrDelay for 100 microseconds, and this picture falls so near a frame's drawing that the reference's shows another."
+
+[[gap]]
+case = "corpus/tjtaps"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p13" }
+kind = "gap"
+reason = "The game's frames keep within 0.8 of a tick of the reference's after 2,000 ticks (traced), gained in its loops of HwrDelay for 100 microseconds, and this picture falls so near a frame's drawing that the reference's shows another."

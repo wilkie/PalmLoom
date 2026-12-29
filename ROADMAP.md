@@ -1958,6 +1958,16 @@ A tap a program comes to late, in the middle of a frame, is lifted when
 the pen is, not as long after it is come to, and the digitizer read on the
 same ticks (`corpus/sabtaps`, from 3 of 10 pictures to all).
 
+`HwrDelay` waits on a timer that turns by itself every 249 clocks, so that
+a delay ends as it turns, and the system's interrupts take of a program
+what they do as the pen is noticed and as it is found lifted, and convert
+the battery then, whether or not the program has come to the tap. A
+picture is taken at the host's own moment within a tick, not as the tick
+is over: BM's and Spirals' all agree for it (`corpus/bmtaps`,
+`corpus/spiralstaps`), and the game tj's from 1 of 10 to 5
+(`corpus/tjtaps`). Not yet: tj's loop of delays gains on the device's some
+0.05 of a tick in twenty.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -1,0 +1,97 @@
+about = "The game tj played by taps for 23 seconds: it draws all the time, waiting in HwrDelay, and comes late to every tap"
+program = "game-tj"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [16, 146]
+
+[[timeline]]
+at = 3.2
+picture = "p0"
+
+[[timeline]]
+at = 3.5
+tap = [52, 137]
+
+[[timeline]]
+at = 5.0
+tap = [6, 73]
+
+[[timeline]]
+at = 6.2
+picture = "p2"
+
+[[timeline]]
+at = 6.5
+tap = [150, 146]
+
+[[timeline]]
+at = 8.0
+tap = [62, 44]
+
+[[timeline]]
+at = 9.2
+picture = "p4"
+
+[[timeline]]
+at = 9.5
+tap = [100, 8]
+
+[[timeline]]
+at = 11.0
+tap = [112, 146]
+
+[[timeline]]
+at = 12.2
+picture = "p6"
+
+[[timeline]]
+at = 12.5
+tap = [101, 126]
+
+[[timeline]]
+at = 14.0
+tap = [154, 71]
+
+[[timeline]]
+at = 15.2
+picture = "p8"
+
+[[timeline]]
+at = 15.5
+tap = [77, 146]
+
+[[timeline]]
+at = 17.0
+tap = [54, 94]
+
+[[timeline]]
+at = 18.2
+picture = "p10"
+
+[[timeline]]
+at = 18.5
+tap = [128, 63]
+
+[[timeline]]
+at = 19.7
+picture = "p11"
+
+[[timeline]]
+at = 20.0
+tap = [115, 146]
+
+[[timeline]]
+at = 21.2
+picture = "p12"
+
+[[timeline]]
+at = 21.5
+tap = [14, 41]
+
+[[timeline]]
+at = 22.7
+picture = "p13"

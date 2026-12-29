@@ -25,6 +25,11 @@ const PEN_MOVE: u16 = 3;
 /// case:pendrag, a scout of its times: every second tick].
 const MOVE_TICKS: u32 = 2;
 
+/// The clocks the system's interrupt takes of every tick, not in the
+/// program's own (`CYCLES_PER_TICK`): a hundredth of a second's 165,806
+/// but those.
+pub(super) const TICKS_OWN: u64 = 1_170;
+
 /// The clocks a read of the digitizer takes from a program woken by it:
 /// 159 fewer polls of 308 to the next tick [measured: case:waitpen].
 const DIGITIZER_CLOCKS: u64 = 49_000;
@@ -352,8 +357,9 @@ impl Drag {
 /// A step of a program case's timeline, at a tick.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Step {
-    /// A picture taken.
-    Picture { name: String, at: u32 },
+    /// A picture taken, at a tick and so many of the processor's clocks
+    /// into it.
+    Picture { name: String, at: u32, into: u64 },
     /// The pen put down at a point of the screen, and lifted so many ticks
     /// later.
     Tap { x: i16, y: i16, at: u32, held: u32 },
@@ -394,11 +400,13 @@ pub(super) enum Later {
         key: [u16; 3],
         at: u32,
     },
-    /// A picture, and when it is taken, in ticks.
+    /// A picture, and when it is taken: the tick, and the clocks into it,
+    /// where they are known.
     Picture {
         name: String,
         rows: bool,
         at: u32,
+        into: Option<u64>,
     },
 }
 
@@ -637,6 +645,7 @@ impl Engine {
                     name: args.to_string(),
                     rows: function == "picture rows",
                     at: self.events.ticks + ms / 10,
+                    into: None,
                 };
                 self.events.later.push_back(picture);
                 continue;
@@ -739,10 +748,11 @@ impl Engine {
     /// held so many.
     pub(super) fn timeline_step(&mut self, step: Step) {
         let later = match step {
-            Step::Picture { name, at } => Later::Picture {
+            Step::Picture { name, at, into } => Later::Picture {
                 name,
                 rows: false,
                 at,
+                into: Some(into),
             },
             Step::Tap { x, y, at, held } => Later::Tap {
                 x,
@@ -1018,6 +1028,43 @@ impl Engine {
         self.events
             .touch
             .is_some_and(|(_, _, until)| self.events.ticks < until)
+    }
+
+    /// When the pen goes down and is lifted that the program has not come
+    /// to yet: the system follows it all the same.
+    pub(super) fn pen_waiting(&self) -> impl Iterator<Item = (u32, u32)> + '_ {
+        self.events.later.iter().filter_map(|later| match later {
+            Later::Tap { at, ticks, .. } => Some((*at, at + ticks)),
+            Later::Stroke { at, ms, .. } => Some((*at, at + ms / 10)),
+            _ => None,
+        })
+    }
+
+    /// The clocks the system's interrupts take of this tick to notice the
+    /// pen put down, eight ticks before it is said to be, or to find it
+    /// lifted, in the last three reads before that is said: the digitizer
+    /// asked whether it is touched, not where [measured:
+    /// case:corpus/tjtaps, its delays of 20 milliseconds, traced, within
+    /// a thousand].
+    pub(super) fn pen_noticed(&self) -> u64 {
+        const NOTICED: u32 = 8;
+        let now = self.events.ticks;
+        let taken = self.events.presses.last().map(|&(down, up, _)| (down, up));
+        for (down, up) in self.pen_waiting().chain(taken) {
+            if down.checked_sub(NOTICED) == Some(now) {
+                return 9_900;
+            }
+            if now < down || !(now - down).is_multiple_of(MOVE_TICKS) {
+                continue;
+            }
+            match i64::from(up) - i64::from(now) {
+                3 | 4 => return 7_900,
+                1 | 2 => return 7_100,
+                -1 | 0 => return 9_000,
+                _ => {}
+            }
+        }
+        0
     }
 
     /// Whether the digitizer is read this tick: every second one from the
@@ -1674,7 +1721,7 @@ impl Engine {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
-                Later::Picture { name, rows, at } if at <= ticks => {
+                Later::Picture { name, rows, at, .. } if at <= ticks => {
                     let records = self.picture_records(&name, rows)?;
                     self.machine.sent.extend_from_slice(records.as_bytes());
                 }
@@ -1730,15 +1777,29 @@ impl Engine {
 
     /// The pictures due while a program works on, waiting for nothing,
     /// taken as they are due: a curve half drawn, as the host sees it. Not
-    /// within a line the program is sending, which the host waits out.
+    /// within a line the program is sending, which the host waits out. One
+    /// whose clocks into its tick are known is taken then, not as the tick
+    /// is over [measured: case:corpus/tjtaps].
     pub(super) fn pictures_meanwhile(&mut self) -> Answer {
         let now = self.events.ticks;
-        let due = |later: &Later| matches!(later, Later::Picture { at, .. } if *at < now);
+        let into = self.cpu.cycles.saturating_sub(self.cycles_counted) + TICKS_OWN;
+        let until = self.events.later.iter().filter_map(|later| match later {
+            Later::Picture { at, .. } if *at < now => Some(now - 1),
+            Later::Picture { at, into: Some(due), .. } if *at == now && *due <= into => Some(now),
+            _ => None,
+        });
+        let until = until.max();
         let between = self.machine.sent.last().is_none_or(|&byte| byte == b'\n');
-        if between && self.events.later.iter().any(due) {
-            self.pictures_taken(Some(now - 1))?;
+        if between && until.is_some() {
+            self.pictures_taken(until)?;
         }
         Ok(())
+    }
+
+    /// Whether a picture is to be taken within this tick.
+    pub(super) fn picture_now(&self) -> bool {
+        let now = self.events.ticks;
+        self.events.later.iter().any(|later| matches!(later, Later::Picture { at, .. } if *at == now))
     }
 
     /// The pictures asked for by a time, or all of them.
@@ -1818,7 +1879,7 @@ impl Engine {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
-                Later::Picture { name, rows, at } if until.is_none_or(|until| at <= until) => {
+                Later::Picture { name, rows, at, .. } if until.is_none_or(|until| at <= until) => {
                     let records = self.picture_records(&name, rows)?;
                     self.machine.sent.extend_from_slice(records.as_bytes());
                 }

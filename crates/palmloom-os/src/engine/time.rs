@@ -7,6 +7,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
+use super::events::TICKS_OWN;
 use super::{Answer, CYCLES_PER_TICK, Engine, fault};
 
 pub(super) const DAY: i64 = 86_400;
@@ -297,12 +298,18 @@ impl Engine {
         let now = self.events.ticks;
         let mut reads: Vec<u32> = Vec::new();
         let mut run = |at: u32| {
-            if at <= now && reads.last().is_none_or(|last| at - last >= BATTERY_AGAIN) {
+            if at <= now && reads.last().is_none_or(|last| at >= last + BATTERY_AGAIN) {
                 reads.push(at);
             }
         };
         let mut due = BATTERY_READ;
-        for &(down, lift, _) in &self.events.presses {
+        // Those a busy program has not come to yet with those it has
+        // [measured: case:corpus/tjtaps, its trace].
+        let waiting = self.pen_waiting().filter(|&(down, _)| down <= now);
+        let taken = self.events.presses.iter().map(|&(down, lift, _)| (down, lift));
+        let mut pens: Vec<(u32, u32)> = taken.chain(waiting).collect();
+        pens.sort_unstable();
+        for (down, lift) in pens {
             while due <= down.min(now) {
                 run(due);
                 due += BATTERY_AGAIN;
@@ -343,17 +350,48 @@ impl Engine {
     }
 
     /// `Err HwrDelay(UInt32 microseconds)`: a timer's turns of some 15
-    /// microseconds counted, none for fewer than 16 [read out: Palm III
-    /// ROM 3.0 +$4088; measured: case:hwrcalls].
+    /// microseconds counted, none for fewer than 15 [read out: Palm III
+    /// ROM 3.0 +$4086; measured: case:hwrcalls]. The timer turns on its
+    /// own, every 249 clocks, and the loop asks after it every 30, so that
+    /// a delay ends as it turns, however far into a turn it was asked for
+    /// [measured: case:corpus/tjtaps, 25,760 of a hundred microseconds,
+    /// 2,240 clocks apart or 2,480, traced].
     pub(super) fn hwr_delay(&mut self) -> Answer {
-        const TURN: u64 = 247;
-        const CALL: u64 = 380;
-        self.cpu.cycles += CALL;
+        // The timer's turn; in, to its flag's first clearing; from a
+        // clearing to the first look at the flag, from one look to the
+        // next, and from the look that finds it turned to the clearing
+        // after; and from the last of those out.
+        const TURN: u64 = 249;
+        const IN: u64 = 340;
+        const FIRST: u64 = 38;
+        const LOOK: u64 = 30;
+        const CLEAR: u64 = 32;
+        const OUT: u64 = 48;
         let asked = u64::from(self.arg32(0)?);
-        if asked >= 15 {
-            self.cpu.cycles += ((asked + (asked >> 4) + (asked >> 8)) >> 4) * TURN;
+        let turns = if asked < 15 { 0 } else { (asked + (asked >> 4) + (asked >> 8)) >> 4 };
+        // What the system does each tick is not in the program's clocks,
+        // and the timer turns on through it: the flag is up as the
+        // interrupt is over, whatever turns went by in it, but one lost.
+        let mut passed = u64::from(self.events.ticks) * TICKS_OWN;
+        let mut tick = self.cycles_counted + CYCLES_PER_TICK;
+        let mut cleared = self.cpu.cycles + IN;
+        for _ in 0..turns {
+            let turned = ((cleared + passed) / TURN + 1) * TURN - passed;
+            let looks = turned.saturating_sub(cleared + FIRST).div_ceil(LOOK);
+            let next = cleared + FIRST + looks * LOOK + CLEAR;
+            cleared = if next >= tick {
+                let resumed = tick.max(cleared) + LOOK / 2 + CLEAR;
+                tick += CYCLES_PER_TICK;
+                passed += TICKS_OWN;
+                resumed
+            } else {
+                next
+            };
         }
-        Ok(())
+        self.cpu.cycles = cleared + OUT;
+        // What the host sees meanwhile, before the program draws on.
+        self.spent();
+        self.pictures_meanwhile()
     }
 
     /// `Err HwrDockSignals(UInt16 *stateP)`: 1 [measured: case:hwrcalls].

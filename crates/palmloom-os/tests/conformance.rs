@@ -85,6 +85,12 @@ fn tick_at(frame: u64) -> u32 {
     ((frame_end(frame) - FIRST_TICK) * 100.0) as u32
 }
 
+/// The processor's clocks into that tick at that frame's end.
+fn into_tick(frame: u64) -> u64 {
+    const CLOCKS: f64 = 165_806.0;
+    (((frame_end(frame) - FIRST_TICK) * 100.0).fract() * CLOCKS) as u64
+}
+
 /// When the device takes a tap of the host's, its pen down at the end of
 /// that frame and held so many seconds: the tick, and for how many.
 ///
@@ -143,7 +149,7 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
         // The device's tick at that frame's end, when a picture is taken.
         let tick = tick_at(frame);
         if let Some(name) = step["picture"].as_str() {
-            engine.play(Step::Picture { name: name.to_string(), at: tick });
+            engine.play(Step::Picture { name: name.to_string(), at: tick, into: into_tick(frame) });
             pictures += 1;
         } else if let Some(point) = step["tap"].as_array() {
             let x = point[0].as_i64().ok_or("a tap with no x")? as i16;

@@ -506,10 +506,11 @@ impl Engine {
         const SLICE: u64 = 500;
         // With a line of the probe's begun, stopped soon after its end.
         const WRITING: u64 = 20;
+        // As with a picture to be taken this tick.
         let until = self.cpu.instructions + budget;
         while self.cpu.instructions < until {
             let pc = self.cpu.registers.pc;
-            let writing = self.machine.sent.len() > self.events.read;
+            let writing = self.machine.sent.len() > self.events.read || self.picture_now();
             let exit = self.cpu.run(&mut self.machine, if writing { WRITING } else { SLICE });
             self.spent();
             // What the probe has asked the host for, read as it is written,
@@ -583,6 +584,8 @@ impl Engine {
             self.cycles_counted -= self.checked();
             if self.digitizer_read() {
                 self.cycles_counted -= if self.dragged() { DRAGGED } else { HELD };
+            } else {
+                self.cycles_counted -= self.pen_noticed();
             }
         }
     }
