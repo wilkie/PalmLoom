@@ -1825,6 +1825,14 @@ already up goes back to where it was last taken. Not modelled: a pull-down
 wide enough to start left of the screen, whose text the device writes on the
 rows above's right end.
 
+Then the sorts, read against the ROM's code. `SysQSort` had been taken for an
+insertion sort, as its probe (`qsortties`) stopped at twelve elements: past
+that it is a quicksort, and equal elements change places (`sysqsort`).
+`SysInsertionSort` finds each place by halves, where PalmLoom exchanged
+neighbours. And both quicksorts give up a partition that exchanged only a few
+and sort it by insertion, so 32 records or more nearly in order come out as
+the device has them (`quicksort3`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

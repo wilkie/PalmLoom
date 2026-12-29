@@ -897,24 +897,18 @@ impl Engine {
     }
 }
 
-/// `SysInsertionSort`'s sort, and `SysQSort`'s, waiting on the program's
-/// comparator: the elements, the one being put in its place (`index`) and
-/// where it is now (`at`); for `SysQSort`, the bounds its place is being
-/// searched for between, where it is out of order.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct Insertion {
-    quick: bool,
-    search: Option<(i32, i32)>,
+/// The elements `SysInsertionSort` or `SysQSort` puts in order, the
+/// program's comparator and what it is given besides.
+struct Elements {
     base: u32,
-    count: u16,
     width: u32,
     compare: u32,
     other: u32,
-    index: u16,
-    at: u16,
-    resume: u32,
-    sp: u32,
 }
+
+/// The most elements `SysQSort` sorts by insertion [read out: Palm III ROM
+/// 3.0 +$19F20].
+const INSERTION_MOST: u32 = 12;
 
 impl Engine {
     /// `Char *SysGetOSVersionString(void)`: "v. 3.0", in a new chunk of
@@ -945,27 +939,29 @@ impl Engine {
     }
 
     /// `void SysInsertionSort(void *baseP, Int16 numOfElements, Int16
-    /// width, CmpFuncPtr comparF, Int32 other)`: stable, the comparator
-    /// called with an element and the one after it, `(void *, void *,
-    /// Int32 other)`, and the two swapped while it answers more than
-    /// nought. How many times the ROM's calls it, and in what order, is
-    /// not measured: a comparator that only compares sees no difference.
+    /// width, CmpFuncPtr comparF, Int32 other)`: a binary insertion sort,
+    /// stable, as `insert_elements` has it; of fewer than two elements, or
+    /// ones none wide, nothing [read out: Palm III ROM 3.0 +$19CEE,
+    /// +$19E80; measured: case:sysqsort#insertion].
     pub(super) fn sys_insertion_sort(&mut self) -> Answer {
-        self.sort_on_comparator("SysInsertionSort")
+        match self.elements()? {
+            Some((elements, count)) => self.insert_elements(&elements, 0, count),
+            None => Ok(()),
+        }
     }
 
     /// `void SysQSort(void *baseP, Int16 numOfElements, Int16 width,
-    /// CmpFuncPtr comparF, Int32 other)`: no quicksort, but a binary
-    /// insertion sort, stable. Each element is compared with the one
-    /// before it, `(before, it)`; where it is less, its place among those
-    /// before is searched for between the first and the one before it,
-    /// `(it, middle)` with the middle rounded down, going on after the
-    /// middle where it is not less and before it where it is, while the
-    /// bounds are apart; then compared with the one at the lower bound,
-    /// it goes in before that one where less, else after [measured:
-    /// case:qsortties, every comparison in order; case:expense].
+    /// CmpFuncPtr comparF, Int32 other)`: of twelve elements or fewer the
+    /// insertion sort, stable [measured: case:qsortties, every comparison
+    /// in order; case:expense]; of more a quicksort, not stable, that of
+    /// `DmQuickSort` but for the pivot, which where few were exchanged
+    /// changes places with none: the last found below goes first and the
+    /// rest up one [read out: +$19EFC; measured: case:sysqsort#quick].
     pub(super) fn sys_q_sort(&mut self) -> Answer {
-        self.sort_on_comparator("SysQSort")
+        match self.elements()? {
+            Some((elements, count)) => self.quick_elements(&elements, 0, count),
+            None => Ok(()),
+        }
     }
 
     /// `Boolean SysBinarySearch(void const *baseP, const Int16
@@ -1021,122 +1017,139 @@ impl Engine {
         Ok(())
     }
 
-    fn sort_on_comparator(&mut self, name: &str) -> Answer {
-        let (base, count) = (self.arg32(0)?, self.arg16(4)? as i16);
-        let width = self.arg16(6)? as i16;
-        let (compare, other) = (self.arg32(8)?, self.arg32(12)?);
-        if width <= 0 {
-            return fault(format!("{name} of elements {width} wide"));
-        }
-        let sort = Insertion {
-            quick: name == "SysQSort",
-            search: None,
-            base,
-            count: count.max(0) as u16,
-            width: width as u32,
-            compare,
-            other,
-            index: 1,
-            at: 1,
-            resume: self.cpu.registers.pc,
-            sp: self.cpu.registers.sp(),
+    /// The elements a sort is given and how many, none where there is
+    /// nothing to sort.
+    fn elements(&mut self) -> Result<Option<(Elements, u32)>, super::Stop> {
+        let count = u32::from(self.arg16(4)?);
+        let elements = Elements {
+            base: self.arg32(0)?,
+            width: u32::from(self.arg16(6)?),
+            compare: self.arg32(8)?,
+            other: self.arg32(12)?,
         };
-        self.insertion_on(sort)
+        Ok((elements.width != 0 && count >= 2).then_some((elements, count)))
     }
 
-    fn insertion_on(&mut self, mut sort: Insertion) -> Answer {
-        if sort.at == 0 {
-            sort.index += 1;
-            sort.at = sort.index;
+    /// The comparator's answer of two elements, `(void *, void *, Int32
+    /// other)`.
+    fn compare_elements(&mut self, elements: &Elements, one: u32, two: u32) -> Result<i16, super::Stop> {
+        let mut arguments = Vec::with_capacity(12);
+        for index in [one, two] {
+            arguments.extend_from_slice(&(elements.base + index * elements.width).to_be_bytes());
         }
-        if sort.index >= sort.count {
-            self.cpu.registers.pc = sort.resume;
-            self.cpu.registers.set_sp(sort.sp);
-            return Ok(());
+        arguments.extend_from_slice(&elements.other.to_be_bytes());
+        self.call_now(elements.compare, &arguments)?;
+        Ok(self.cpu.registers.d[0] as u16 as i16)
+    }
+
+    /// The last of elements `from` to `last` put first, the others up one.
+    fn last_first(&mut self, elements: &Elements, from: u32, last: u32) -> Answer {
+        let width = elements.width;
+        let at = elements.base + from * width;
+        let mut moved = self.bytes(elements.base + last * width, width)?;
+        moved.extend(self.bytes(at, (last - from) * width)?);
+        self.write(at, &moved)
+    }
+
+    fn swap_elements(&mut self, elements: &Elements, one: u32, two: u32) -> Answer {
+        let [one, two] = [one, two].map(|index| elements.base + index * elements.width);
+        let (first, second) = (self.bytes(one, elements.width)?, self.bytes(two, elements.width)?);
+        self.write(one, &second)?;
+        self.write(two, &first)
+    }
+
+    /// `count` elements from `start` put in order. Each is compared with
+    /// the one before it, `(before, it)`; where it is less, its place among
+    /// those before is searched for between the first and the one before
+    /// it, `(it, middle)` with the middle rounded down, going on after the
+    /// middle where it is not less and before it where it is, while the
+    /// bounds are apart; then compared with the one at the lower bound, it
+    /// goes in before that one where less, else after.
+    fn insert_elements(&mut self, elements: &Elements, start: u32, count: u32) -> Answer {
+        for index in start + 1..start + count {
+            if self.compare_elements(elements, index - 1, index)? <= 0 {
+                continue;
+            }
+            let (mut low, mut high) = (i64::from(start), i64::from(index) - 1);
+            while low < high {
+                let middle = i64::midpoint(low, high);
+                if self.compare_elements(elements, index, middle as u32)? < 0 {
+                    high = middle - 1;
+                } else {
+                    low = middle + 1;
+                }
+            }
+            let mut place = low as u32;
+            if self.compare_elements(elements, index, place)? >= 0 {
+                place += 1;
+            }
+            // A comparator at odds with itself may leave it past itself.
+            if place < index {
+                self.last_first(elements, place, index)?;
+            }
         }
-        let element = |index: u32| sort.base + index * sort.width;
-        let (first, second) = match sort.search {
-            Some((low, high)) => (
-                element(u32::from(sort.index)),
-                element(if low < high { i32::midpoint(low, high) } else { low } as u32),
-            ),
-            None => (element(u32::from(sort.at - 1)), element(u32::from(sort.at))),
-        };
-        let mut sp = sort.sp;
-        sp -= 4;
-        self.write32(sp, sort.other)?;
-        sp -= 4;
-        self.write32(sp, second)?;
-        sp -= 4;
-        self.write32(sp, first)?;
-        sp -= 4;
-        self.write32(sp, super::CALLED_BACK)?;
-        self.cpu.registers.set_sp(sp);
-        self.cpu.registers.pc = sort.compare;
-        self.forms
-            .waiting
-            .push(super::forms::Waiting::Inserting(Box::new(sort)));
         Ok(())
     }
 
-    /// The comparator has answered: the two swapped if out of order and
-    /// the element followed down, else the next element taken.
-    pub(super) fn insertion_called_back(&mut self, mut sort: Insertion) -> Answer {
-        let result = self.cpu.registers.d[0] as u16 as i16;
-        self.cpu.registers.pc = sort.resume;
-        self.cpu.registers.set_sp(sort.sp);
-        if sort.quick {
-            return self.searched(sort, result);
-        }
-        if result > 0 {
-            let before = sort.base + u32::from(sort.at - 1) * sort.width;
-            let after = before + sort.width;
-            let (a, b) = (
-                self.bytes(before, sort.width)?,
-                self.bytes(after, sort.width)?,
-            );
-            self.write(before, &b)?;
-            self.write(after, &a)?;
-            sort.at -= 1;
-        } else {
-            sort.at = 0;
-        }
-        self.insertion_on(sort)
-    }
-
-    /// `SysQSort`'s comparator has answered: an element in order left, one
-    /// out of order searched for its place and moved there.
-    fn searched(&mut self, mut sort: Insertion, result: i16) -> Answer {
-        let Some((mut low, mut high)) = sort.search else {
-            if result > 0 {
-                sort.search = Some((0, i32::from(sort.index) - 1));
-            } else {
-                sort.at = 0;
+    /// `count` elements from `start` put in order by `SysQSort`: as
+    /// `quick_sort` has the records', the smaller part first.
+    fn quick_elements(&mut self, elements: &Elements, mut start: u32, mut count: u32) -> Answer {
+        while count > INSERTION_MOST {
+            let end = start + count;
+            let (middle, apart) = (start + count / 2, count >> 4 | 1);
+            let (mut first, mut pivot, mut last) = (middle - apart, middle, middle + apart);
+            if self.compare_elements(elements, first, pivot)? > 0 {
+                std::mem::swap(&mut first, &mut pivot);
             }
-            return self.insertion_on(sort);
-        };
-        if low < high {
-            let middle = i32::midpoint(low, high);
-            if result < 0 {
-                high = middle - 1;
-            } else {
-                low = middle + 1;
+            if self.compare_elements(elements, pivot, last)? > 0 {
+                std::mem::swap(&mut pivot, &mut last);
             }
-            sort.search = Some((low, high));
-            return self.insertion_on(sort);
+            if self.compare_elements(elements, first, pivot)? > 0 {
+                pivot = first;
+            }
+            self.swap_elements(elements, start, pivot)?;
+            let (mut up, mut down, mut exchanged) = (start + 1, end - 1, 0);
+            loop {
+                while self.compare_elements(elements, up, start)? < 0 {
+                    up += 1;
+                    if up == end {
+                        return fault("SysQSort on a comparator at odds with itself: not measured");
+                    }
+                }
+                while self.compare_elements(elements, start, down)? < 0 {
+                    if down == start {
+                        return fault("SysQSort on a comparator at odds with itself: not measured");
+                    }
+                    down -= 1;
+                }
+                if up > down {
+                    break;
+                }
+                self.swap_elements(elements, up, down)?;
+                up += 1;
+                down -= 1;
+                exchanged += 1;
+            }
+            if exchanged > count >> 2 || down == pivot {
+                self.swap_elements(elements, start, down)?;
+            } else {
+                self.last_first(elements, start, down)?;
+            }
+            // A few exchanged: nearly in order, and all sorted by insertion
+            // [read out: +$1A124].
+            if (1..=count >> 5).contains(&exchanged) {
+                break;
+            }
+            let (below, above) = (down + 1 - start, end - up);
+            if below > above {
+                self.quick_elements(elements, up, above)?;
+                count = below;
+            } else {
+                self.quick_elements(elements, start, below)?;
+                (start, count) = (up, above);
+            }
         }
-        // The last comparison, with the one at `low`: in before it or after,
-        // those from there to it moved up one.
-        let width = sort.width;
-        let place = sort.base + (low as u32 + u32::from(result >= 0)) * width;
-        let it = sort.base + u32::from(sort.index) * width;
-        let moving = self.bytes(it, width)?;
-        let below = self.bytes(place, it - place)?;
-        self.write(place + width, &below)?;
-        self.write(place, &moving)?;
-        sort.search = None;
-        sort.at = 0;
-        self.insertion_on(sort)
+        self.insert_elements(elements, start, count)
     }
 
     pub(super) fn bytes(&self, at: u32, count: u32) -> Result<Vec<u8>, super::Stop> {

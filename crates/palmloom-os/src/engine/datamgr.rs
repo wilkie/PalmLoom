@@ -2265,6 +2265,10 @@ impl Engine {
     /// the pivot was; else it is moved to just before that one. The part
     /// from the first to that one and the part from the last found above
     /// are each sorted so, the smaller first, twelve or fewer by insertion.
+    /// But where a few were exchanged, one to a thirty-second of the
+    /// records, all of them are taken as nearly in order and sorted by
+    /// insertion, the parts not [read out: Palm III ROM 3.0 +$10D88;
+    /// measured: case:quicksort3].
     fn quick_sort(&mut self, sort: &mut Sorting, records: &mut [Record], mut low: usize, mut high: usize) -> Answer {
         loop {
             let count = high - low + 1;
@@ -2304,7 +2308,7 @@ impl Engine {
                 down -= 1;
             }
             // A part of every record, or of none below the pivot, cannot
-            // be: a sample not less than the pivot stops the first search,
+            // be but of a comparator at odds with itself: a sample not less than the pivot stops the first search,
             // and one not more stops the second.
             if down <= low || down >= high {
                 return fault("DmQuickSort of a part at an end: not measured");
@@ -2315,6 +2319,9 @@ impl Engine {
                 records[low..down].rotate_left(1);
             }
             sort.changes += 1;
+            if (1..=count >> 5).contains(&exchanged) {
+                return self.insertion_sort(sort, records, low, high + 1);
+            }
             if down - low < high + 1 - up {
                 self.quick_sort(sort, records, low, down)?;
                 low = up;

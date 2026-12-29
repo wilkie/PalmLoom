@@ -1,0 +1,3 @@
+about = "SysQSort of 12 to 300 elements and SysInsertionSort: their comparisons and the order after"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1,0 +1,664 @@
+{
+  "case": "quicksort3",
+  "caseHash": "sha256:0dad902121a70dbe39c3bd9a78bd0d27f8cab91f3ee679b9d50491e1c2d4548e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "31 1 0 ",
+          "function": "sorted",
+          "result": "0 111 -2102850403 15 "
+        },
+        {
+          "args": "31 1 0 ",
+          "function": "order hash",
+          "result": "650867699 "
+        },
+        {
+          "args": "31 1 0 ",
+          "function": "order",
+          "result": "\"!#$%&:()*,+-./0213456789;'<=>?"
+        },
+        {
+          "args": "31 2 0 ",
+          "function": "sorted",
+          "result": "0 110 589168468 17 "
+        },
+        {
+          "args": "31 2 0 ",
+          "function": "order hash",
+          "result": "1715302357 "
+        },
+        {
+          "args": "31 2 0 ",
+          "function": "order",
+          "result": "\"!#$%8'()*,+-./091345&762:;<=>?"
+        },
+        {
+          "args": "31 4 0 ",
+          "function": "sorted",
+          "result": "0 124 -1921057756 29 "
+        },
+        {
+          "args": "31 4 0 ",
+          "function": "order hash",
+          "result": "-755482325 "
+        },
+        {
+          "args": "31 4 0 ",
+          "function": "order",
+          "result": "0!5$%&()6*+,/.-#21?3487':;9=><\""
+        },
+        {
+          "args": "31 8 0 ",
+          "function": "sorted",
+          "result": "0 126 -2122239360 31 "
+        },
+        {
+          "args": "31 8 0 ",
+          "function": "order hash",
+          "result": "-680418791 "
+        },
+        {
+          "args": "31 8 0 ",
+          "function": "order",
+          "result": "0!\".$%)'(6-*2/&=#1543?8,9:;>+<7"
+        },
+        {
+          "args": "31 0 1 ",
+          "function": "sorted",
+          "result": "0 122 321101334 22 "
+        },
+        {
+          "args": "31 0 1 ",
+          "function": "order hash",
+          "result": "1687183597 "
+        },
+        {
+          "args": "31 0 1 ",
+          "function": "order",
+          "result": "\"#$%&'*)(+,-0/.321564978;<:>?=!"
+        },
+        {
+          "args": "31 0 2 ",
+          "function": "sorted",
+          "result": "0 112 1787131638 17 "
+        },
+        {
+          "args": "31 0 2 ",
+          "function": "order hash",
+          "result": "1062107539 "
+        },
+        {
+          "args": "31 0 2 ",
+          "function": "order",
+          "result": "!?\"#$%&'()+*,-.01/2345679:8;<=>"
+        },
+        {
+          "args": "32 1 0 ",
+          "function": "sorted",
+          "result": "0 80 -43115049 8 "
+        },
+        {
+          "args": "32 1 0 ",
+          "function": "order hash",
+          "result": "-214801520 "
+        },
+        {
+          "args": "32 1 0 ",
+          "function": "order",
+          "result": "!\"#$%&/)',+*(-.2103456789:;<=>?@"
+        },
+        {
+          "args": "32 2 0 ",
+          "function": "sorted",
+          "result": "0 109 780749137 14 "
+        },
+        {
+          "args": "32 2 0 ",
+          "function": "order hash",
+          "result": "-241918492 "
+        },
+        {
+          "args": "32 2 0 ",
+          "function": "order",
+          "result": "!\"#$%&)(':+,-./21034<6789;*5=>?@"
+        },
+        {
+          "args": "32 4 0 ",
+          "function": "sorted",
+          "result": "0 102 983976571 16 "
+        },
+        {
+          "args": "32 4 0 ",
+          "function": "order hash",
+          "result": "333664204 "
+        },
+        {
+          "args": "32 4 0 ",
+          "function": "order",
+          "result": "\"!#$%&'@)3,*60-12/54+.789:;<=>?("
+        },
+        {
+          "args": "32 8 0 ",
+          "function": "sorted",
+          "result": "0 118 532761110 25 "
+        },
+        {
+          "args": "32 8 0 ",
+          "function": "order hash",
+          "result": "1479287106 "
+        },
+        {
+          "args": "32 8 0 ",
+          "function": "order",
+          "result": "!\"#$%*)('6<+./-9125?4=,7>:;&038@"
+        },
+        {
+          "args": "32 0 1 ",
+          "function": "sorted",
+          "result": "0 128 1203950217 27 "
+        },
+        {
+          "args": "32 0 1 ",
+          "function": "order hash",
+          "result": "1216963952 "
+        },
+        {
+          "args": "32 0 1 ",
+          "function": "order",
+          "result": "\"#$%&')*(-,+/0.312564897<:;>?=!@"
+        },
+        {
+          "args": "32 0 2 ",
+          "function": "sorted",
+          "result": "0 122 1640227566 19 "
+        },
+        {
+          "args": "32 0 2 ",
+          "function": "order hash",
+          "result": "2014165876 "
+        },
+        {
+          "args": "32 0 2 ",
+          "function": "order",
+          "result": "\"@!#$%&'(*)+,-.1/02345679:8;<=>?"
+        },
+        {
+          "args": "40 1 0 ",
+          "function": "sorted",
+          "result": "0 135 -1328858547 14 "
+        },
+        {
+          "args": "40 1 0 ",
+          "function": "order hash",
+          "result": "-1857247438 "
+        },
+        {
+          "args": "40 1 0 ",
+          "function": "order",
+          "result": "\"!#$%&'()+,*-./0125436789:;<=>?A@BCDEFGH"
+        },
+        {
+          "args": "40 2 0 ",
+          "function": "sorted",
+          "result": "0 139 -118952879 16 "
+        },
+        {
+          "args": "40 2 0 ",
+          "function": "order hash",
+          "result": "795656392 "
+        },
+        {
+          "args": "40 2 0 ",
+          "function": "order",
+          "result": "!\"#$%&'(),*+-./0E2<546789:;3=>?A@BCD1FGH"
+        },
+        {
+          "args": "40 4 0 ",
+          "function": "sorted",
+          "result": "0 134 -978011550 19 "
+        },
+        {
+          "args": "40 4 0 ",
+          "function": "order hash",
+          "result": "-651045322 "
+        },
+        {
+          "args": "40 4 0 ",
+          "function": "order",
+          "result": "\".!$%&'9)8,+#-/21034567*B:;>=<?@A(CDEFGH"
+        },
+        {
+          "args": "40 8 0 ",
+          "function": "sorted",
+          "result": "0 169 1539149143 34 "
+        },
+        {
+          "args": "40 8 0 ",
+          "function": "order hash",
+          "result": "-543591998 "
+        },
+        {
+          "args": "40 8 0 ",
+          "function": "order",
+          "result": "\"!#G%&1,'($*94.)023:-876@;5>=<A?/BCDEF+H"
+        },
+        {
+          "args": "40 0 1 ",
+          "function": "sorted",
+          "result": "0 169 1943129926 22 "
+        },
+        {
+          "args": "40 0 1 ",
+          "function": "order hash",
+          "result": "-1554561526 "
+        },
+        {
+          "args": "40 0 1 ",
+          "function": "order",
+          "result": "\"#$%&'()*+,-./0123456897;<:>?=BA@EDCHGF!"
+        },
+        {
+          "args": "40 0 2 ",
+          "function": "sorted",
+          "result": "0 168 1412040227 26 "
+        },
+        {
+          "args": "40 0 2 ",
+          "function": "order hash",
+          "result": "-1003350348 "
+        },
+        {
+          "args": "40 0 2 ",
+          "function": "order",
+          "result": "\"H!#$%&'()*+-,./0123457689:;<=@>?ABCDEFG"
+        },
+        {
+          "args": "64 1 0 ",
+          "function": "sorted",
+          "result": "0 252 -1475917904 26 "
+        },
+        {
+          "args": "64 1 0 ",
+          "function": "order hash",
+          "result": "-997539906 "
+        },
+        {
+          "args": "64 1 0 ",
+          "function": "order",
+          "result": "\"!#$%&'()*,+-./120345L78:;9<=>A@?BCDEFGHIJK6MNOPQSRTUVWXYZ[\\]^_`"
+        },
+        {
+          "args": "64 2 0 ",
+          "function": "sorted",
+          "result": "0 135 2048562575 6 "
+        },
+        {
+          "args": "64 2 0 ",
+          "function": "order hash",
+          "result": "-551309156 "
+        },
+        {
+          "args": "64 2 0 ",
+          "function": "order",
+          "result": "/\"#$A&'()*+,!-.0123456789:;<>=?@%BCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
+        },
+        {
+          "args": "64 4 0 ",
+          "function": "sorted",
+          "result": "0 280 -1537142934 41 "
+        },
+        {
+          "args": "64 4 0 ",
+          "function": "order hash",
+          "result": "-1397121322 "
+        },
+        {
+          "args": "64 4 0 ",
+          "function": "order",
+          "result": "\"!#$S&'()*,+-./12057436R:;9<=>A@?PDBGFEJIHMLKCNOQ%8TUVWXYZ[\\]^_`"
+        },
+        {
+          "args": "64 8 0 ",
+          "function": "sorted",
+          "result": "0 275 -1901437407 45 "
+        },
+        {
+          "args": "64 8 0 ",
+          "function": "order hash",
+          "result": "259468270 "
+        },
+        {
+          "args": "64 8 0 ",
+          "function": "order",
+          "result": ">!\"&=%)8(,+*./-21054367';:9#$<K?ACOBFGEIJHML@DNPQRSTUV[YXWZ\\]^_`"
+        },
+        {
+          "args": "64 0 1 ",
+          "function": "sorted",
+          "result": "0 291 -1602097494 34 "
+        },
+        {
+          "args": "64 0 1 ",
+          "function": "order hash",
+          "result": "528943648 "
+        },
+        {
+          "args": "64 0 1 ",
+          "function": "order",
+          "result": "\"#$%&'()*+,-./0123456789:;<=>?@ABEDCHGFKJINMLPQOSTRVWUYZX\\][_`^!"
+        },
+        {
+          "args": "64 0 2 ",
+          "function": "sorted",
+          "result": "0 146 -2010646633 7 "
+        },
+        {
+          "args": "64 0 2 ",
+          "function": "order hash",
+          "result": "-269621088 "
+        },
+        {
+          "args": "64 0 2 ",
+          "function": "order",
+          "result": "!`\"#$%&'()*+,-./0123456789:;<=>?@BACDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"
+        },
+        {
+          "args": "90 1 0 ",
+          "function": "sorted",
+          "result": "0 247 -725711408 20 "
+        },
+        {
+          "args": "90 1 0 ",
+          "function": "order hash",
+          "result": "1998104393 "
+        },
+        {
+          "args": "90 1 0 ",
+          "function": "order",
+          "result": "\"!#$%&'()*>+./-210543876:;9,<=?@ABCDEFGHIJKLMNPOQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz"
+        },
+        {
+          "args": "90 2 0 ",
+          "function": "sorted",
+          "result": "0 224 237049248 13 "
+        },
+        {
+          "args": "90 2 0 ",
+          "function": "order hash",
+          "result": "591894063 "
+        },
+        {
+          "args": "90 2 0 ",
+          "function": "order",
+          "result": "\"!#$%&'()*+,b./0123456789:;<=>?@AMDBGFEJIHCKLNPOQRSTUVWXYZ[\\]^_`a-cdefghijklmnopqrstuvwxyz"
+        },
+        {
+          "args": "90 4 0 ",
+          "function": "sorted",
+          "result": "0 382 -282573730 43 "
+        },
+        {
+          "args": "90 4 0 ",
+          "function": "order hash",
+          "result": "1284128293 "
+        },
+        {
+          "args": "90 4 0 ",
+          "function": "order",
+          "result": "\"!#$%&'()*+,-./0125M3876:;9=><@A?DCBGFEJIH4KLNPOQRSTUVWXYZ[\\]^_`abcudhgfvkimnlpqostrejwxyz"
+        },
+        {
+          "args": "90 8 0 ",
+          "function": "sorted",
+          "result": "0 423 1039660871 55 "
+        },
+        {
+          "args": "90 8 0 ",
+          "function": "order hash",
+          "result": "-1314619055 "
+        },
+        {
+          "args": "90 8 0 ",
+          "function": "order",
+          "result": "\"!#&B$G'(*,+-.Z210N4567/9:;>=<?\\A%DC)EFJIHVLl3OPQRSUTKWXY@8[]^_ba`cdefghijknmMopqtsruvwxyz"
+        },
+        {
+          "args": "90 0 1 ",
+          "function": "sorted",
+          "result": "0 423 1777859464 45 "
+        },
+        {
+          "args": "90 0 1 ",
+          "function": "order hash",
+          "result": "-359644651 "
+        },
+        {
+          "args": "90 0 1 ",
+          "function": "order",
+          "result": "\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKNMLPQOSTRVWUYZX\\][_`^cbafedihglkjonmrqputsxwv!yz"
+        },
+        {
+          "args": "90 0 2 ",
+          "function": "sorted",
+          "result": "0 193 491504329 6 "
+        },
+        {
+          "args": "90 0 2 ",
+          "function": "order hash",
+          "result": "1944982567 "
+        },
+        {
+          "args": "90 0 2 ",
+          "function": "order",
+          "result": "!z\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLNMOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxy"
+        },
+        {
+          "args": "150 1 0 ",
+          "function": "sorted",
+          "result": "0 330 -213523181 8 "
+        },
+        {
+          "args": "150 1 0 ",
+          "function": "order hash",
+          "result": "-1532889389 "
+        },
+        {
+          "args": "150 1 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "150 2 0 ",
+          "function": "sorted",
+          "result": "0 451 -1784636370 41 "
+        },
+        {
+          "args": "150 2 0 ",
+          "function": "order hash",
+          "result": "1496264817 "
+        },
+        {
+          "args": "150 2 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "150 4 0 ",
+          "function": "sorted",
+          "result": "0 617 -930393220 66 "
+        },
+        {
+          "args": "150 4 0 ",
+          "function": "order hash",
+          "result": "-732728407 "
+        },
+        {
+          "args": "150 4 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "150 8 0 ",
+          "function": "sorted",
+          "result": "0 866 -401401938 106 "
+        },
+        {
+          "args": "150 8 0 ",
+          "function": "order hash",
+          "result": "1863017185 "
+        },
+        {
+          "args": "150 8 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "150 0 1 ",
+          "function": "sorted",
+          "result": "0 766 1955852630 75 "
+        },
+        {
+          "args": "150 0 1 ",
+          "function": "order hash",
+          "result": "1633868949 "
+        },
+        {
+          "args": "150 0 1 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "150 0 2 ",
+          "function": "sorted",
+          "result": "0 315 -553889031 6 "
+        },
+        {
+          "args": "150 0 2 ",
+          "function": "order hash",
+          "result": "2046958401 "
+        },
+        {
+          "args": "150 0 2 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "300 1 0 ",
+          "function": "sorted",
+          "result": "0 609 -314606302 5 "
+        },
+        {
+          "args": "300 1 0 ",
+          "function": "order hash",
+          "result": "-1522354602 "
+        },
+        {
+          "args": "300 1 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "300 2 0 ",
+          "function": "sorted",
+          "result": "0 620 509453075 7 "
+        },
+        {
+          "args": "300 2 0 ",
+          "function": "order hash",
+          "result": "-2068329874 "
+        },
+        {
+          "args": "300 2 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "300 4 0 ",
+          "function": "sorted",
+          "result": "0 677 117571604 18 "
+        },
+        {
+          "args": "300 4 0 ",
+          "function": "order hash",
+          "result": "395313050 "
+        },
+        {
+          "args": "300 4 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "300 8 0 ",
+          "function": "sorted",
+          "result": "0 2134 -847979222 242 "
+        },
+        {
+          "args": "300 8 0 ",
+          "function": "order hash",
+          "result": "-1845881744 "
+        },
+        {
+          "args": "300 8 0 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "300 0 1 ",
+          "function": "sorted",
+          "result": "0 1696 -2088315873 150 "
+        },
+        {
+          "args": "300 0 1 ",
+          "function": "order hash",
+          "result": "-1365646132 "
+        },
+        {
+          "args": "300 0 1 ",
+          "function": "order",
+          "result": ""
+        },
+        {
+          "args": "300 0 2 ",
+          "function": "sorted",
+          "result": "0 617 182934825 6 "
+        },
+        {
+          "args": "300 0 2 ",
+          "function": "order hash",
+          "result": "-648762434 "
+        },
+        {
+          "args": "300 0 2 ",
+          "function": "order",
+          "result": ""
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

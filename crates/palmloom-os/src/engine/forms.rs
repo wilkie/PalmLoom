@@ -212,8 +212,6 @@ pub(super) enum Waiting {
     },
     /// `DmFindSortPosition`, on the program's comparator.
     Sorting(Box<super::datamgr::Search>),
-    /// `SysInsertionSort`, on the program's comparator.
-    Inserting(Box<super::system::Insertion>),
 }
 
 /// What the engine keeps of forms.
@@ -1334,7 +1332,6 @@ impl Engine {
                 self.dialog_ended(form, (was, true), insertion, chosen)
             }
             Waiting::Sorting(search) => self.sorting_called_back(*search),
-            Waiting::Inserting(sort) => self.insertion_called_back(*sort),
         }
     }
 
