@@ -1118,6 +1118,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `tableelsewhere` | A table and a scroll bar drawn and changed in another window, erased or black, and `LstHandleEvent` of one list with another's event |
 | `listarrowtap` | A form's list taken by `LstHandleEvent`: its arrows tapped, the pen dragged to another item, beside the list, and below and above it, where it scrolls |
 | `popupdrag` | `LstPopupList` with the pen: its arrows tapped, a drag from item to item and off the list, and held above and below it, where it scrolls |
+| `memocatdrag` | Memo Pad's Edit Categories' list with the pen moved: to another item, off the list, held above and below it, off its arrow, and onto it from above |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

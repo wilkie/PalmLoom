@@ -1,0 +1,3 @@
+about = "Memo Pad's Edit Categories' list with the pen moved: to another item, off the list, held past it, and off its arrow"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

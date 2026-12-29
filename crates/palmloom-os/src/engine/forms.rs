@@ -1985,8 +1985,10 @@ impl Engine {
                 let end = if above { 0 } else { rows.saturating_sub(1) };
                 let waited = self.events.ticks - since;
                 // Not scrolled yet, the end's row inverted, if there are
-                // items past the top.
-                let mut kept = by && self.read16(list + 20)? != 0;
+                // items past it.
+                let first = self.read16(list + 20)?;
+                let more = if above { first != 0 } else { first + rows != self.read16(list + 16)? };
+                let mut kept = by && more;
                 if by && waited != 0 && waited > delay {
                     if shown {
                         self.invert_shown_row(list, row)?;
@@ -1997,6 +1999,13 @@ impl Engine {
                         self.invert_shown_row(list, end)?;
                         (row, shown) = (end, true);
                         delay = delay.saturating_sub(SOONER);
+                        // What scrolling an item takes: some 131,000 of a
+                        // list of 60 by 44, some 172,000 of one of 147 by
+                        // 99, the digitizer's reads apart, traced
+                        // (case:popupdrag, case:memocatdrag); between, a
+                        // line fitted.
+                        self.cpu.cycles += 121_000 + 26 * ((width / 8 + 1) * height) as u64;
+                        self.spent();
                         since = self.events.ticks;
                     }
                 } else if kept && row != end {
@@ -2578,34 +2587,20 @@ impl Engine {
         loop {
             self.pictures_later()?;
             let (x, y) = self.tap_later()?;
-            self.track_pen();
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.set_last_point((point.0 as i16, point.1 as i16));
-            // A tap on an item selects it [measured:
-            // case:memocatrename#selected].
-            let [list_left, list_top, list_width, list_height] = self.rect_at(list + 2)?;
-            if (list_left..list_left + list_width).contains(&point.0)
-                && (list_top..list_top + list_height).contains(&point.1)
-            {
-                // Its arrows page it, to its top or its end at most
-                // [measured: case:memocatpage#up, #down, #top].
-                if self.list_arrow_paged(list, point)? {
-                    self.take_pen_up();
-                    continue;
-                }
-                let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-                let row = (point.1 - list_top) / line + i32::from(self.read16(list + 20)?);
-                // Past its items, nothing [measured: case:memocatmerge#past,
-                // #past selected].
-                if row >= sorted.len() as i32 {
-                    self.take_pen_up();
-                    continue;
-                }
+            // The pen on the list followed as `LstHandleEvent` follows it:
+            // lifted on an item, that selected [measured:
+            // case:memocatrename#selected, case:memocatdrag]; its arrows
+            // page it, to its top or its end at most [measured:
+            // case:memocatpage#up, #down, #top]; past its items, nothing
+            // [measured: case:memocatmerge#past, #past selected].
+            if Self::contains(self.rect_at(list + 2)?, point) {
+                self.list_followed(list, point)?;
                 self.take_pen_up();
-                self.write16(list + 18, row as u16)?;
-                self.redraw_list(list)?;
                 continue;
             }
+            self.track_pen();
             // On nothing, nothing [measured: case:memocatmerge#nothing].
             let Some(button) = self.dialog_control_at(form, point)? else {
                 continue;
@@ -5241,36 +5236,6 @@ impl Engine {
         }
         let arrow = if up { LIST_UP_ARROW } else { LIST_DOWN_ARROW };
         self.draw_text(SYMBOL_FONT, &[arrow], (right, y), Ink::Invert)
-    }
-
-    /// A tap on a shown list's arrow, in the nine pixels square of its
-    /// corner: the list paged that way, a line less than those shown, to
-    /// its top or its end at most, and drawn again; whether it was one.
-    /// Where the arrow would be, at its top or its end, the tap taken,
-    /// nothing done [read out: +$41D12; measured: case:memocatpage#up,
-    /// #down, #top].
-    fn list_arrow_paged(&mut self, list: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
-        const SIDE: i32 = 9;
-        let [left, top, width, height] = self.rect_at(list + 2)?;
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        let shown = (height / line).max(1) as u16;
-        let items = self.read16(list + 16)?;
-        if x <= left + width - SIDE || items <= shown {
-            return Ok(false);
-        }
-        let first = self.read16(list + 20)?;
-        let to = if y - top < SIDE {
-            first.saturating_sub(shown - 1)
-        } else if y - top > height - SIDE {
-            (first + shown - 1).min(items - shown)
-        } else {
-            return Ok(false);
-        };
-        if to != first {
-            self.write16(list + 20, to)?;
-            self.redraw_list(list)?;
-        }
-        Ok(true)
     }
 
     /// A list's item among those shown, as `LstMakeItemVisible` makes it:
