@@ -2036,6 +2036,9 @@ costs the wrapping back to it, and `PhoneNumberLookup` its way to the Address
 Book (`corpus/sortkeys`, nine pictures of ten); a hard button a dialog or a
 menu took still has the battery read when it was pressed.
 
+Check boxes of a group, one tapped, have their boxes drawn again, not their
+bounds inverted as push buttons' are (`corpus/bmickeys`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

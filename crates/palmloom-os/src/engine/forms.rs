@@ -3869,10 +3869,14 @@ impl Engine {
     }
 
     /// A push button turned on or off where it is shown: its bounds
-    /// inverted.
+    /// inverted. A check box of a group, its box alone drawn as it now is
+    /// [measured: case:corpus/bmickeys, traced: `CtlSetValue` of each].
     fn invert_control(&mut self, control: u32) -> Answer {
         if self.control_attr(control)? & DRAWN == 0 {
             return Ok(());
+        }
+        if self.byte(control + CONTROL_STYLE)? == CHECKBOX {
+            return self.show_control_value(control);
         }
         let bounds = self.rect_at(control + 2)?;
         self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
