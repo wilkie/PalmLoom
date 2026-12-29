@@ -1,0 +1,3 @@
+about = "Text dragged over in a field, and a form's title's i, pictured while the pen is held"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

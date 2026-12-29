@@ -1582,7 +1582,7 @@ impl Engine {
                     let help = self.read16(form + HELP)?;
                     let wide = self.window_rectangles(form)?.0[2];
                     if help != 0 && on_help(wide, point) {
-                        if on_help(wide, self.lifted()?) {
+                        if self.help_held(wide)? {
                             self.help(help)?;
                         }
                         return Ok(true);
@@ -1597,6 +1597,27 @@ impl Engine {
             }
         }
         Ok(false)
+    }
+
+    /// The pen on a form's title's "i" followed till it is lifted: the "i"
+    /// inverted while the pen is on it. Whether it was lifted there [read
+    /// out: Palm III ROM 3.0 +$3E524; measured: case:heldselect#i].
+    fn help_held(&mut self, wide: i32) -> Result<bool, Stop> {
+        let mut on = false;
+        loop {
+            self.pictures_taken(Some(self.events.ticks))?;
+            let (point, down) = self.pen_followed()?;
+            let over = on_help(wide, point);
+            if (over && down) != on {
+                self.rectangle_in_draw([wide - 12, 0, 10, 10], 5, Mode::Invert)?;
+                on = !on;
+            }
+            if !down {
+                self.track_pen();
+                return Ok(over);
+            }
+            self.events.ticks += 1;
+        }
     }
 
     /// `Boolean FrmPointInTitle(const FormType *formP, Coord x, Coord y)`
@@ -3249,9 +3270,19 @@ impl Engine {
             return self.write16(form + FOCUS, index);
         }
         let before = self.focused_field(form)?;
+        let had = self.focus_given(form, self.read16(form + FOCUS)?)?;
         self.write16(form + FOCUS, index)?;
         let after = self.focused_field(form)?;
-        self.focus_field(after, before)
+        self.focus_field(after, before)?;
+        // From one of the form's fields to another, the first's selection
+        // taken away; to nothing, left [read out: Palm III ROM 3.0
+        // +$3D4C4 to +$3D4F6; measured: case:heldselect#one line].
+        if let (Some(before), Some(_)) = (had, self.focus_given(form, index)?)
+            && had != after
+        {
+            self.select_text(before, (0, 0))?;
+        }
+        Ok(())
     }
 
     /// The pen put down on a table, on an item or none: the form's focus
@@ -4530,8 +4561,7 @@ impl Engine {
         if self.made_fully_visible(field)? {
             return Ok(());
         }
-        let up = self.lifted()?;
-        self.field_dragged(field, point, up)
+        self.field_followed(field, point)
     }
 
     /// A hard button in a dialog: the page keys dropped [measured:

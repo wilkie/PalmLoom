@@ -1574,8 +1574,7 @@ impl Engine {
         }
         // Dragged, the text it went over selected, as a field's own
         // [measured: case:tododrag#selected].
-        let up = self.lifted()?;
-        self.field_dragged(field, point, up)
+        self.field_followed(field, point)
     }
 
     /// Whether an item's style is of text the table's field edits.

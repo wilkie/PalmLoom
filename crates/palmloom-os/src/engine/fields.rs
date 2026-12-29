@@ -1502,7 +1502,10 @@ impl Engine {
     pub(super) fn fld_set_selection(&mut self) -> Answer {
         let field = self.field_arg()?;
         self.fields.undo = None;
-        let (from, to) = (self.arg16(4)?, self.arg16(6)?);
+        self.select_text(field, (self.arg16(4)?, self.arg16(6)?))
+    }
+
+    pub(super) fn select_text(&mut self, field: u32, (from, to): (u16, u16)) -> Answer {
         // Where the field shows, the selection before inverted back and
         // this one inverted, nothing else drawn [read out: Palm III ROM
         // 3.0 +$36916; measured: case:drawelsewhere#FldSetSelection].
@@ -2483,6 +2486,47 @@ impl Engine {
         Ok(())
     }
 
+    /// The pen put down in a field followed till it is lifted, then as
+    /// `field_dragged` has it.
+    pub(super) fn field_followed(&mut self, field: u32, down: (i32, i32)) -> Answer {
+        self.read_pen_requests();
+        if !self.drag_timed().is_empty() {
+            self.selection_followed(field, down)?;
+        }
+        let up = self.lifted()?;
+        self.field_dragged(field, down, up)
+    }
+
+    /// The text from where the pen went down in a field to where it is
+    /// shown selected as it goes, the insertion point with it, till it is
+    /// lifted or leaves the field where that scrolls it [read out: Palm III
+    /// ROM 3.0 +$380EC to +$381A8; measured: case:heldselect]. What
+    /// scrolls is shown only as it is lifted, unlike the device.
+    fn selection_followed(&mut self, field: u32, down: (i32, i32)) -> Answer {
+        let anchor = self.offset_at(field, down)?;
+        let (_, top, _, height) = self.plain_rectangle(field + RECT)?;
+        let shape = self.shape(field)?;
+        let first = self.top_line(field);
+        let single = self.field_attr(field)? & SINGLE_LINE != 0;
+        let more = !single && first + shape.visible() < shape.starts.len();
+        let mut end = anchor;
+        loop {
+            self.pictures_taken(Some(self.events.ticks))?;
+            let (point, held) = self.pen_followed()?;
+            let (above, below) = (point.1 < top, point.1 >= top + height);
+            if !held || above && !single && first > 0 || below && more {
+                return Ok(());
+            }
+            let at = if above || below { end } else { self.offset_at(field, point)? };
+            if at != end {
+                end = at;
+                self.select_text(field, (anchor.min(end) as u16, anchor.max(end) as u16))?;
+                self.insertion_tapped(field, end, point)?;
+            }
+            self.events.ticks += 1;
+        }
+    }
+
     /// The pen put down in a field at a point and lifted at another: the
     /// text between their offsets selected, the insertion point where it
     /// was lifted, and the field drawn again; at the same offset, a tap
@@ -2529,7 +2573,12 @@ impl Engine {
             }
             return self.field_tapped(field, down);
         }
-        self.set_selection(field, (anchor.min(end) as u16, anchor.max(end) as u16))?;
+        // Shown so already.
+        let selected = (anchor.min(end) as u16, anchor.max(end) as u16);
+        if (first, last) == selected && usize::from(self.insertion(field)) == end {
+            return Ok(());
+        }
+        self.set_selection(field, selected)?;
         self.insertion_tapped(field, end, up)?;
         self.redraw_field(field)
     }
@@ -2855,8 +2904,7 @@ impl Engine {
                 i32::from(self.read16(event + 6)? as i16),
             );
             self.field_pressed(field, point)?;
-            let up = self.lifted()?;
-            self.field_dragged(field, point, up)?;
+            self.field_followed(field, point)?;
             self.cpu.registers.d[0] = 1;
             return Ok(());
         }
