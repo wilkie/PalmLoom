@@ -1,0 +1,99 @@
+{
+  "case": "aboutnone",
+  "caseHash": "sha256:c3babf6ca877f5d85eddab17909df197fd205d89a22e44a4064a7ea23deb5703",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "at launch",
+          "function": "enabled",
+          "result": "yes"
+        },
+        {
+          "args": "at launch",
+          "function": "drawn",
+          "result": "A9E55C20 21 2 2 6 6"
+        },
+        {
+          "args": "form without",
+          "function": "enabled",
+          "result": "no"
+        },
+        {
+          "args": "form without",
+          "function": "enabled",
+          "result": "yes"
+        },
+        {
+          "args": "form without",
+          "function": "drawn",
+          "result": "E536DF1C 833 0 0 159 126"
+        },
+        {
+          "args": "addr",
+          "function": "picture",
+          "result": "1500"
+        },
+        {
+          "args": "tap 80 145 after 2000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "addr",
+          "function": "drawn",
+          "result": "04969868 5578 0 0 159 159"
+        },
+        {
+          "args": "addr",
+          "function": "AbtShowAbout",
+          "result": "returned"
+        },
+        {
+          "args": "itself",
+          "function": "picture",
+          "result": "1500"
+        },
+        {
+          "args": "tap 80 145 after 2000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "itself",
+          "function": "drawn",
+          "result": "98FBDDCD 5578 0 0 159 159"
+        },
+        {
+          "args": "itself",
+          "function": "AbtShowAbout",
+          "result": "returned"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

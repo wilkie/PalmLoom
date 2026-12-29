@@ -1,0 +1,3 @@
+about = "AbtShowAbout of other programs, by their names or their databases, and of none, with a version of its own"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

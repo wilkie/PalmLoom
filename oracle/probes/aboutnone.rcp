@@ -1,0 +1,14 @@
+// A form with a Graffiti indicator, and one without.
+
+FORM ID 3990 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "With"
+    GRAFFITISTATEINDICATOR AT (100 120)
+END
+
+FORM ID 3991 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Without"
+END

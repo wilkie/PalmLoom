@@ -90,6 +90,9 @@ pub(super) struct GraffitiInput {
     /// until a form is made active; else it is the active form's, on while
     /// that is shown.
     pub(super) placed: Option<Placed>,
+    /// Where one was last, by a form gone since or a program, for one
+    /// turned on with none placed.
+    pub(super) last_place: (i32, i32),
     /// What `GsiSetShiftState` has a program's indicator show, a glyph of
     /// the symbol font, until Graffiti's own strokes change it.
     pub(super) state_set: Option<u8>,

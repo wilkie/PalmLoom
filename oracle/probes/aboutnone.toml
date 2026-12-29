@@ -1,0 +1,3 @@
+about = "AbtShowAbout of another program and of itself, by a program without a version, and the Graffiti indicator turned on with none placed"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

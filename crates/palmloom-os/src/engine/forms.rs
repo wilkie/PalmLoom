@@ -580,6 +580,7 @@ impl Engine {
             GRAFFITI_STATE => {
                 let (x, y) = (self.read16(at)? as i16, self.read16(at + 2)? as i16);
                 let mut place = (i32::from(x), i32::from(y));
+                self.events.graffiti.last_place = place;
                 if let Some((moved, on)) = &mut self.events.graffiti.placed {
                     if std::mem::replace(on, true) {
                         return Ok(());
@@ -926,7 +927,9 @@ impl Engine {
         self.draw = form;
         // A program's own indicator gone for the form's [read out:
         // +$3DD5C, +$3DE58; measured: case:gsicalls#active].
-        self.events.graffiti.placed = None;
+        if let Some((at, _)) = self.events.graffiti.placed.take() {
+            self.events.graffiti.last_place = at;
+        }
         // Its window made active as `WinSetActiveWindow` makes it: by the
         // enter the next `EvtGetEvent` gives, `WinGetActiveWindow` nil
         // until then at launch [measured: case:winfirst].
@@ -1031,13 +1034,11 @@ impl Engine {
     /// case:gsicalls#turned off].
     pub(super) fn gsi_enable(&mut self) -> Answer {
         let on = self.byte(self.cpu.registers.sp())? != 0;
-        let Some((at, _)) = self.indicator()? else {
-            return if on {
-                fault("GsiEnable of an indicator no form or program has placed: not measured")
-            } else {
-                Ok(())
-            };
-        };
+        // Placed by none, where the last was, a form gone's too, or the
+        // window's corner [measured: case:aboutnone#at launch, #form
+        // without].
+        let last = self.events.graffiti.last_place;
+        let at = self.indicator()?.map_or(last, |(at, _)| at);
         self.events.graffiti.placed = Some((at, on));
         self.draw_indicator()
     }
@@ -4812,20 +4813,38 @@ impl Engine {
     /// as a dialog and deleted, the program's name, its `tAIN` 1000, put
     /// in its title at the `%` and over its first label, and its version,
     /// its `tver` 1, in its second label after "v. " [measured:
-    /// case:datemenus#about, its trace]. The program asked about is the
-    /// one running; another is not measured.
+    /// case:datemenus#about, its trace]. The name is the program's asked
+    /// about, of any other, and its database's where it has no `tAIN`: To
+    /// Do's [measured: case:todoshow#about]; the version, though, is the
+    /// running program's, or where it has none, the System's string 11003
+    /// over the whole label. Of no program, nothing [read out: Palm III ROM
+    /// 3.0 +$5054E; measured: case:aboutother, case:aboutnone].
     pub(super) fn abt_show_about(&mut self) -> Answer {
         let creator = self.arg32(0)?;
-        if creator != u32::from_be_bytes(self.header.creator.0) {
-            return fault("AbtShowAbout of another program than the one running: not measured");
-        }
-        // Its name, or where it has none, its database's: To Do's
-        // [measured: case:todoshow#about].
-        let name = self
-            .resource(*b"tAIN", ABOUT_NAME)
-            .map_or_else(|| self.header.name.clone(), <[u8]>::to_vec);
-        let Some(version) = self.resource(*b"tver", ABOUT_VERSION).map(<[u8]>::to_vec) else {
-            return fault("AbtShowAbout of a program without its version");
+        let name = if creator == u32::from_be_bytes(self.header.creator.0) {
+            self.resource(*b"tAIN", ABOUT_NAME)
+                .map_or_else(|| self.header.name.clone(), <[u8]>::to_vec)
+        } else {
+            let program = u32::from_be_bytes(*b"appl");
+            let Some((id, _, _)) = self
+                .search_order()
+                .into_iter()
+                .find(|&(_, kind, of)| kind == program && of == creator)
+            else {
+                return Ok(());
+            };
+            match (self.rom_resource(id, *b"tAIN", ABOUT_NAME), self.rom_database(id)) {
+                (Some(name), _) => name,
+                (None, Some(database)) => database.name.clone(),
+                (None, None) => {
+                    return fault("AbtShowAbout of a program made in RAM: not measured");
+                }
+            }
+        };
+        let own = self.any_resource(*b"tver", ABOUT_VERSION);
+        let versioned = own.is_some();
+        let Some(version) = own.or_else(|| self.any_resource(*b"tSTR", ABOUT_NO_VERSION)) else {
+            return fault("AbtShowAbout: no version, nor the System's string for none");
         };
         let until_nul = |bytes: &[u8]| {
             bytes
@@ -4859,7 +4878,14 @@ impl Engine {
                         let Some(at) = text.iter().position(|&b| b == b' ') else {
                             return fault("AbtShowAbout's version without its space");
                         };
-                        (to + at as u32 + 1, version.clone())
+                        // As much of it as its place holds.
+                        let room = text.len() - at - 1;
+                        if versioned {
+                            let shown = version.iter().take(room).copied().collect();
+                            (to + at as u32 + 1, shown)
+                        } else {
+                            (to, version.clone())
+                        }
                     }
                 }
                 _ => continue,
@@ -4898,6 +4924,8 @@ impl Engine {
 const ABOUT_FORM: u16 = 11000;
 const ABOUT_NAME: u16 = 1000;
 const ABOUT_VERSION: u16 = 1;
+/// The System's string shown for a program without one.
+const ABOUT_NO_VERSION: u16 = 11003;
 
 /// The symbol font, and its character the upper shift shows.
 const SHIFT_FONT: u8 = 3;
