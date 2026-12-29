@@ -994,13 +994,22 @@ impl Engine {
         Ok(())
     }
 
+    /// `UInt16 MemDebugMode(void)`: the flags set [measured:
+    /// case:hwrcalls].
+    pub(super) fn mem_debug_mode(&mut self) -> Answer {
+        self.answer_number(i32::from(self.events.small.memory_checked))
+    }
+
     /// `Err MemSetDebugMode(UInt16 flags)`: none set, nought answered
-    /// [measured: case:traps38]. Flags set, not measured.
+    /// [measured: case:traps38]; `memDebugModeCheckOnChange` set, which
+    /// checks the heaps, kept and no more [measured: case:hwrcalls]. Other
+    /// flags, not measured.
     pub(super) fn mem_set_debug_mode(&mut self) -> Answer {
         let flags = self.arg16(0)?;
-        if flags != 0 {
+        if flags > 1 {
             return fault(format!("MemSetDebugMode of {flags:04X}: not measured"));
         }
+        self.events.small.memory_checked = flags == 1;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }

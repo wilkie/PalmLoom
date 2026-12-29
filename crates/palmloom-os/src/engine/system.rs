@@ -114,6 +114,43 @@ impl Engine {
         self.events.queue.iter().any(|event| event[..2] == APP_STOP.to_be_bytes())
     }
 
+    /// `UInt16 SysDisableInts(void)`: the processor's status as it was, its
+    /// interrupts masked [measured: case:hwrcalls]. The ticks go on here
+    /// where the device's stop.
+    pub(super) fn sys_disable_ints(&mut self) -> Answer {
+        let status = self.cpu.registers.sr;
+        self.cpu.registers.sr = status | 0x0700;
+        self.answer_number(i32::from(status))
+    }
+
+    /// `void SysRestoreStatus(UInt16 status)`.
+    pub(super) fn sys_restore_status(&mut self) -> Answer {
+        self.cpu.registers.sr = self.arg16(0)?;
+        Ok(())
+    }
+
+    /// `UInt32 SysSetA5(UInt32 newValue)`: A5 as it was [read out: Palm III
+    /// ROM 3.0 +$7CBC; measured: case:hwrcalls].
+    pub(super) fn sys_set_a5(&mut self) -> Answer {
+        let new = self.arg32(0)?;
+        let old = std::mem::replace(&mut self.cpu.registers.a[5], new);
+        self.cpu.registers.d[0] = old;
+        Ok(())
+    }
+
+    /// `UInt16 SysNewOwnerID(void)`: the next of the fifteen a chunk's
+    /// owner may be, the third the first a program has [measured:
+    /// case:hwrcalls]. Past them, the device's error [read out: Palm III
+    /// ROM 3.0 +$7C3E].
+    pub(super) fn sys_new_owner_id(&mut self) -> Answer {
+        const LAST: u16 = 15;
+        if self.events.small.owners + 3 > LAST {
+            return fault("SysNewOwnerID with none left: not measured");
+        }
+        self.events.small.owners += 1;
+        self.answer_number(i32::from(self.events.small.owners) + 2)
+    }
+
     /// `Boolean SysHandleEvent(EventPtr eventP)`.
     pub(super) fn sys_handle_event(&mut self) -> Answer {
         let event = self.arg32(0)?;

@@ -1,0 +1,3 @@
+about = "Small calls to the hardware and the system's kernel, and EvtWakeup before a key and a tap"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

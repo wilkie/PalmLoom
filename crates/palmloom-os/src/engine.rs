@@ -934,6 +934,25 @@ impl Engine {
             0xA1B9 => self.lst_make_item_visible(),
             0xA2DC => self.sys_create_panel_list(),
             0xA2DB => self.sys_create_data_base_list(),
+            0xA03B => self.mem_debug_mode(),
+            0xA091 => self.sys_set_a5(),
+            // A kernel's address, the same on both ROMs [measured:
+            // case:hwrcalls].
+            0xA09E => self.answer_number(96_512),
+            0xA0A3 => self.sys_new_owner_id(),
+            0xA0A5 => self.sys_disable_ints(),
+            0xA0A6 => self.sys_restore_status(),
+            0xA0FA => self.tim_get_alarm(),
+            0xA248 => self.hwr_battery_level(),
+            0xA249 => self.hwr_delay(),
+            0xA257 => self.hwr_dock_signals(),
+            // Plugged in, and a key's double taps are not kept [measured:
+            // case:hwrcalls].
+            0xA258 => self.answer_number(1),
+            0xA273 => self.pen_screen_to_raw(),
+            // `KeyResetDoubleTap`; and `HwrBacklight`, asked or set, of a
+            // device with none [measured: case:hwrcalls].
+            0xA2A3 | 0xA2EA => self.answer_number(0),
             0xA128 => self.evt_dequeue_pen_point(),
             0xA129 => self.evt_flush_next_pen_stroke(),
             0xA12F => self.evt_wakeup(),

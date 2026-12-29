@@ -308,6 +308,48 @@ impl Engine {
         }
     }
 
+    /// `UInt16 HwrBatteryLevel(void)`: what the emulator's battery reads
+    /// now, 175 the first time and 255 after [measured: case:hwrcalls].
+    /// Read with the pen used since the system's own last read, not
+    /// measured; nor what this read leaves for that one.
+    pub(super) fn hwr_battery_level(&mut self) -> Answer {
+        let now = self.events.ticks;
+        if self.events.presses.last().is_some_and(|&(_, lift)| lift + BATTERY_AFTER_PEN > now) {
+            return fault("HwrBatteryLevel soon after the pen: not measured");
+        }
+        let first = !std::mem::replace(&mut self.events.small.level_read, true);
+        self.answer_number(if first && self.battery_full().is_none() { 175 } else { 255 })
+    }
+
+    /// `Err HwrDelay(UInt32 microseconds)`: a timer's turns of some 15
+    /// microseconds counted, none for fewer than 16 [read out: Palm III
+    /// ROM 3.0 +$4088; measured: case:hwrcalls].
+    pub(super) fn hwr_delay(&mut self) -> Answer {
+        const TURN: u64 = 247;
+        const CALL: u64 = 380;
+        self.cpu.cycles += CALL;
+        let asked = u64::from(self.arg32(0)?);
+        if asked >= 15 {
+            self.cpu.cycles += ((asked + (asked >> 4) + (asked >> 8)) >> 4) * TURN;
+        }
+        Ok(())
+    }
+
+    /// `Err HwrDockSignals(UInt16 *stateP)`: 1 [measured: case:hwrcalls].
+    pub(super) fn hwr_dock_signals(&mut self) -> Answer {
+        self.write16(self.arg32(0)?, 1)?;
+        self.answer_number(0)
+    }
+
+    /// `UInt32 TimGetAlarm(void)`: nought, no alarm set [measured:
+    /// case:hwrcalls]. With one set, not measured.
+    pub(super) fn tim_get_alarm(&mut self) -> Answer {
+        if self.next_alarm_tick().is_some() {
+            return fault("TimGetAlarm with an alarm set: not measured");
+        }
+        self.answer_number(0)
+    }
+
     /// `UInt16 SysTicksPerSecond(void)`.
     pub(super) fn sys_ticks_per_second(&mut self) -> Answer {
         self.cpu.registers.d[0] = 100;

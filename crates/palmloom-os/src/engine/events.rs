@@ -128,6 +128,19 @@ impl GraffitiInput {
     }
 }
 
+/// What the system's small calls keep.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(super) struct Small {
+    /// `EvtWakeup` called, and no wait ended by the pen or a key since.
+    woken: bool,
+    /// Whether `HwrBatteryLevel` has read the battery.
+    pub(super) level_read: bool,
+    /// `memDebugModeCheckOnChange`, as `MemSetDebugMode` has it.
+    pub(super) memory_checked: bool,
+    /// How many owners `SysNewOwnerID` has given.
+    pub(super) owners: u16,
+}
+
 /// What is left of a pen's stroke for the system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum PenLeft {
@@ -195,6 +208,7 @@ pub(super) struct Events {
     /// The points of the stroke whose `penUpEvent` was given last, till
     /// the next event is asked for: what `EvtDequeuePenPoint` reads.
     drawn: Option<VecDeque<(i16, i16)>>,
+    pub(super) small: Small,
     /// A stroke over the display being drawn: its points, the tick it
     /// began, the ticks it takes, and the tick of its next move.
     drag: Option<Drag>,
@@ -387,6 +401,7 @@ impl Default for Events {
             later: VecDeque::new(),
             stroke: None,
             drawn: None,
+            small: Small::default(),
             drag: None,
             graffiti: GraffitiInput::default(),
             last_button: None,
@@ -1122,6 +1137,10 @@ impl Engine {
             return self.evt_get_event();
         };
         if timeout > 0 && self.wait_timed(timeout as u32)? {
+            if self.woken_first() {
+                let point = self.pen_here()?;
+                return self.write_pen_event(at, 0, point);
+            }
             return self.event_got(at, asked);
         }
         // Waiting for ever with the pen down, until it is lifted: before
@@ -1153,6 +1172,10 @@ impl Engine {
             if !self.woken_before_keys()? {
                 self.pictures_before_tap()?;
                 self.tap_now();
+            }
+            if self.woken_first() {
+                let point = self.pen_here()?;
+                return self.write_pen_event(at, 0, point);
             }
             return self.event_got(at, asked);
         }
@@ -1222,12 +1245,21 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether a `nilEvent` comes before the pen or the key that has ended
+    /// a wait: the first since `EvtWakeup` [read out: Palm III ROM 3.0
+    /// +$169DE; measured: case:hwrcalls].
+    fn woken_first(&mut self) -> bool {
+        let ended = !self.events.keys.is_empty() || self.pen_down_now() != self.events.said_down;
+        ended && std::mem::take(&mut self.events.small.woken)
+    }
+
     /// `Err EvtWakeup(void)`: nought, and the wait after it no shorter
-    /// [measured: case:penpoints#woken]. It wakes only a wait under way,
-    /// as an interrupt calls it, and there are none here; that a key or
-    /// the pen ending the next wait comes after a `nilEvent` then [read
-    /// out: Palm III ROM 3.0 +$169DE] is not kept.
+    /// [measured: case:penpoints], but the pen or a key that ends one
+    /// comes after a `nilEvent` (`woken_first`), however many waits later;
+    /// one queued already does not [measured: case:hwrcalls]. It ends only
+    /// a wait under way, as an interrupt calls it: there are none here.
     pub(super) fn evt_wakeup(&mut self) -> Answer {
+        self.events.small.woken = true;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -2210,11 +2242,31 @@ impl Engine {
 
     /// `Err PenRawToScreen(PointType *penP)`: x 255 less the digitizer's;
     /// y its step calibrated, as the pen's events give it (case:penraw); 0.
+    /// Kept to the screen, and nothing done where x is nought or less, the
+    /// pen up [read out: Palm III ROM 3.0 +$18F86; measured: case:hwrcalls].
     pub(super) fn pen_raw_to_screen(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let (x, y) = (i32::from(self.read16(at)? as i16), i32::from(self.read16(at + 2)? as i16));
-        self.write16(at, (255 - x) as u16)?;
-        self.write16(at + 2, calibrated(255 - y) as u16)?;
+        if x > 0 {
+            let across = (255 - x).max(0);
+            let down = calibrated((255 - y).max(0));
+            self.write16(at, if across > 160 { 159 } else { across as u16 })?;
+            self.write16(at + 2, if down > 216 { 215 } else { down as u16 })?;
+        }
+        self.answer_number(0)
+    }
+
+    /// `Err PenScreenToRaw(PointType *penP)`: the digitizer's point 256
+    /// less the screen's scaled, the scales' 256ths 256 across and 351
+    /// down, and one more; where x is nought or less, nothing done [read
+    /// out: Palm III ROM 3.0 +$19020; measured: case:hwrcalls]. Nought.
+    pub(super) fn pen_screen_to_raw(&mut self) -> Answer {
+        let at = self.arg32(0)?;
+        let (x, y) = (i32::from(self.read16(at)? as i16), i32::from(self.read16(at + 2)? as i16));
+        if x > 0 {
+            self.write16(at, (255 - x) as u16)?;
+            self.write16(at + 2, (255 - y * 256 / 351) as u16)?;
+        }
         self.answer_number(0)
     }
 
@@ -2238,11 +2290,11 @@ fn digitized(y: i32) -> i32 {
 /// The lowest row the system finds the pen on.
 const BOTTOM_ROW: i32 = 215;
 
-/// The digitizer's step `steps`, scaled and calibrated to a row: fitted to
-/// each row of the screen and of the silkscreen [measured: case:penrows,
-/// case:pensilk].
+/// The digitizer's step `steps`, scaled and calibrated to a row, 351
+/// 256ths [read out: Palm III ROM 3.0 +$18F86; measured: case:penrows,
+/// case:pensilk, each row of the screen and of the silkscreen].
 fn calibrated(steps: i32) -> i32 {
-    (steps * 137_120 + 49_680).div_euclid(100_000)
+    (steps * 351 + 128).div_euclid(256)
 }
 
 /// The digitizer's step a row was found at: each step a row of its own.

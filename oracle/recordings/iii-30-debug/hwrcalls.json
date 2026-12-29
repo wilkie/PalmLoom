@@ -1,0 +1,424 @@
+{
+  "case": "hwrcalls",
+  "caseHash": "sha256:18b607ead9355ff2706038c5fa0b50874d16766455343d34e043bc9e890ed57b",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "10 us, 1000 times",
+          "function": "HwrDelay",
+          "result": "2"
+        },
+        {
+          "args": "100 us, 1000 times",
+          "function": "HwrDelay",
+          "result": "11"
+        },
+        {
+          "args": "1000 us, 200 times",
+          "function": "HwrDelay",
+          "result": "20"
+        },
+        {
+          "args": "50000 us, 5 times",
+          "function": "HwrDelay",
+          "result": "25"
+        },
+        {
+          "args": "",
+          "function": "HwrBatteryLevel",
+          "result": "175"
+        },
+        {
+          "args": "asked",
+          "function": "HwrBacklight",
+          "result": "0"
+        },
+        {
+          "args": "on",
+          "function": "HwrBacklight",
+          "result": "0"
+        },
+        {
+          "args": "asked, on",
+          "function": "HwrBacklight",
+          "result": "0"
+        },
+        {
+          "args": "off",
+          "function": "HwrBacklight",
+          "result": "0"
+        },
+        {
+          "args": "asked, off",
+          "function": "HwrBacklight",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "HwrPluggedIn",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "HwrDockSignals",
+          "result": "0"
+        },
+        {
+          "args": "HwrDockSignals",
+          "function": "state",
+          "result": "1"
+        },
+        {
+          "args": "mask",
+          "function": "SysDisableInts",
+          "result": "0"
+        },
+        {
+          "args": "mask again",
+          "function": "SysDisableInts",
+          "result": "1792"
+        },
+        {
+          "args": "mask restored",
+          "function": "SysDisableInts",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "SysTaskID",
+          "result": "96512"
+        },
+        {
+          "args": "same",
+          "function": "SysSetA5",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "MemDebugMode",
+          "result": "0"
+        },
+        {
+          "args": "set",
+          "function": "MemDebugMode",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "KeyResetDoubleTap",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "TimGetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "SysNewOwnerID",
+          "result": "3"
+        },
+        {
+          "args": "",
+          "function": "SysNewOwnerID",
+          "result": "4"
+        },
+        {
+          "args": "",
+          "function": "SysNewOwnerID",
+          "result": "5"
+        },
+        {
+          "args": "0,0",
+          "function": "PenScreenToRaw",
+          "result": "0"
+        },
+        {
+          "args": "0,0",
+          "function": "raw",
+          "result": "0 0"
+        },
+        {
+          "args": "0,0",
+          "function": "back",
+          "result": "0 0"
+        },
+        {
+          "args": "1,1",
+          "function": "PenScreenToRaw",
+          "result": "0"
+        },
+        {
+          "args": "1,1",
+          "function": "raw",
+          "result": "254 255"
+        },
+        {
+          "args": "1,1",
+          "function": "back",
+          "result": "1 0"
+        },
+        {
+          "args": "80,80",
+          "function": "PenScreenToRaw",
+          "result": "0"
+        },
+        {
+          "args": "80,80",
+          "function": "raw",
+          "result": "175 197"
+        },
+        {
+          "args": "80,80",
+          "function": "back",
+          "result": "80 80"
+        },
+        {
+          "args": "159,219",
+          "function": "PenScreenToRaw",
+          "result": "0"
+        },
+        {
+          "args": "159,219",
+          "function": "raw",
+          "result": "96 96"
+        },
+        {
+          "args": "159,219",
+          "function": "back",
+          "result": "159 215"
+        },
+        {
+          "args": "-3,50",
+          "function": "PenScreenToRaw",
+          "result": "0"
+        },
+        {
+          "args": "-3,50",
+          "function": "raw",
+          "result": "-3 50"
+        },
+        {
+          "args": "-3,50",
+          "function": "back",
+          "result": "-3 50"
+        },
+        {
+          "args": "37,151",
+          "function": "PenScreenToRaw",
+          "result": "0"
+        },
+        {
+          "args": "37,151",
+          "function": "raw",
+          "result": "218 145"
+        },
+        {
+          "args": "37,151",
+          "function": "back",
+          "result": "37 151"
+        },
+        {
+          "args": "later",
+          "function": "HwrBatteryLevel",
+          "result": "255"
+        },
+        {
+          "args": "again",
+          "function": "HwrBatteryLevel",
+          "result": "255"
+        },
+        {
+          "args": "press down after 500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "button, woken",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "button, woken",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "button, woken",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "button, woken",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "button, woken",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "button, woken",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "button, woken",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "button, woken",
+          "function": "whole wait",
+          "result": "1"
+        },
+        {
+          "args": "tap 60 60 after 500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap, woken",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "tap, woken",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "tap, woken",
+          "function": "event",
+          "result": "1"
+        },
+        {
+          "args": "tap, woken",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "tap, woken",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "tap, woken",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "tap, woken",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "tap, woken",
+          "function": "whole wait",
+          "result": "1"
+        },
+        {
+          "args": "queued, woken",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "queued, woken",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "queued, woken",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "queued, woken",
+          "function": "whole wait",
+          "result": "1"
+        },
+        {
+          "args": "press up after 500",
+          "function": "button",
+          "result": "200"
+        },
+        {
+          "args": "button after",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "button after",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "button after",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "button after",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "button after",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "button after",
+          "function": "whole wait",
+          "result": "0"
+        },
+        {
+          "args": "button after",
+          "function": "event",
+          "result": "0"
+        },
+        {
+          "args": "button after",
+          "function": "whole wait",
+          "result": "1"
+        },
+        {
+          "args": "tapped",
+          "function": "HwrBatteryLevel",
+          "result": "255"
+        },
+        {
+          "args": "6 seconds on",
+          "function": "HwrBatteryLevel",
+          "result": "255"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
