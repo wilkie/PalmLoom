@@ -240,3 +240,10 @@ case = "penload"
 where = { function = "ticks", args = "pen dragged again" }
 kind = "gap"
 reason = "The second of two loops with the pen dragged takes the reference 95 ticks and PalmLoom 94, the first 94 on both: the digitizer's readings are taken at some 51,000 clocks every second tick, fitted to six loops that end within a tick of each other, and this one falls on the other side of a tick."
+
+[[gap]]
+case = "fieldbounds"
+where = { function = "lines" }
+kind = "gap"
+agree = "0/23"
+reason = "The reference keeps a field's lines, each one's start and length, in a chunk its FieldType points to, which this probe reads. PalmLoom keeps them in the engine and leaves the pointer nil: a program that reads the field's insides finds no lines. What is drawn from them agrees."

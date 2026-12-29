@@ -1,0 +1,3 @@
+about = "FldSetBounds and FrmSetObjectBounds of fields on the screen: taller, shorter, wider, moved"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

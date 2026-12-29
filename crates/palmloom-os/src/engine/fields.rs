@@ -108,6 +108,11 @@ pub(super) struct Fields {
     /// out: +$36D86], and the field's drawing, its text's height and its
     /// blank lines read the lines it has [measured: case:fieldtextptr].
     unlaid: std::collections::BTreeMap<u32, Option<Vec<(u16, u16)>>>,
+    /// Those of them whose lines `FldSetBounds` left, broken for the width
+    /// before: drawn so, all else done as though laid out again, which is
+    /// measured only of what `FldGetScrollValues` and
+    /// `FldGetVisibleLines` answer [measured: case:fieldbounds#wider].
+    rebound: std::collections::BTreeSet<u32>,
     /// The fields of more than one line laid out with text since they were
     /// made, which have lines: a form drawn makes none for a field with no
     /// text [measured: case:fieldtextptr#drawn, its blank lines after].
@@ -176,6 +181,14 @@ impl Shape {
             .unwrap_or(0)
     }
 
+    /// How long a line that begins at an offset is, broken for the width.
+    fn broken_at(&self, start: usize) -> usize {
+        let rest = self.text.get(start..).unwrap_or_default();
+        font::starts(usize::from(self.font), rest, self.bounds[2])
+            .and_then(|starts| starts.get(1).copied())
+            .unwrap_or(rest.len())
+    }
+
     fn line_text(&self, index: usize) -> &[u8] {
         let start = self.starts.get(index).copied().unwrap_or(0);
         let end = self
@@ -230,6 +243,7 @@ impl Engine {
     pub(super) fn forget_field(&mut self, field: u32) {
         self.fields.kept.remove(&field);
         self.fields.unlaid.remove(&field);
+        self.fields.rebound.remove(&field);
         self.fields.laid.remove(&field);
     }
 
@@ -254,7 +268,7 @@ impl Engine {
     }
 
     fn shape(&self, field: u32) -> Result<Shape, Stop> {
-        if self.fields.unlaid.contains_key(&field) {
+        if self.fields.unlaid.contains_key(&field) && !self.fields.rebound.contains(&field) {
             return super::fault(
                 "a field FldSetTextPtr gave text, its lines not laid out again, but drawn or measured: not measured",
             );
@@ -652,6 +666,15 @@ impl Engine {
     /// line's height; moved there, so drawn again where it is enabled
     /// [read out: +$3680E, +$34E6A to +$34EC8].
     fn place_insertion_point(&mut self, field: u32) -> Answer {
+        let line = self.shape(field)?.line;
+        self.insertion_height(line as i16);
+        self.move_insertion_point(field)
+    }
+
+    /// It put there as high as it was: only `FldGrabFocus` sets its height
+    /// [read out: Palm III ROM 3.0 +$3680E; measured: case:fields#XY, put
+    /// in a field without the focus, nothing seen of it].
+    fn move_insertion_point(&mut self, field: u32) -> Answer {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field));
         let line = self.insertion_line(field, &shape);
@@ -664,7 +687,6 @@ impl Engine {
         // case:rightfield#narrow, end].
         let left = left + self.right_by(field, &shape)?;
         let x = (left + (before - 1).min(width)).max(0) + i32::from(ox);
-        self.insertion_height(shape.line as i16);
         self.insertion_locate((x as i16, (top + row * shape.line + i32::from(oy)) as i16))
     }
 
@@ -750,7 +772,6 @@ impl Engine {
             };
             self.rectangle_in_draw([left, top, width, erased], 0, Mode::Erase)?;
         }
-        let (from, to) = self.selection(field)?;
         let mut y = top;
         let mut index = first;
         // A single line drawn though its font be taller than the field,
@@ -760,84 +781,95 @@ impl Engine {
         // the keyboard's field of a category's name, one line underlined].
         let single = attr & SINGLE_LINE != 0;
         while if single { index == first } else { y + shape.line <= top + height } {
-            if let Some(&(start, end)) = spans.get(index) {
-                let mut text = shape.text[start..end].to_vec();
-                if text.last() == Some(&b'\n') {
-                    text.pop();
-                }
-                // Not the spaces it ends with, which a right-justified line
-                // is not placed by [read out: Palm III ROM 3.0 +$33418 to
-                // +$3342E; measured: case:fieldagain#three right given].
-                while text.last() == Some(&b' ') {
-                    text.pop();
-                }
-                // Right-justified, it ends at the field's right
-                // [measured: case:calculator#first], each line where there
-                // are more; centered, it is at the left all the same
-                // [measured: case:fieldagain#one centered given, #three
-                // right given].
-                let x = if attr & JUSTIFICATION == RIGHT_ALIGN {
-                    left + width - font::line_width(usize::from(shape.font), &text)
-                } else {
-                    left
-                };
-                // A tab's run to its stop from the line's start, the text
-                // after it drawn from there [measured:
-                // case:keyboardlayouts#numbers].
-                let mut run = 0;
-                for part in text.split(|&c| c == b'\t') {
-                    if !part.is_empty() {
-                        self.draw_text_within(shape.bounds, shape.font, part, (x + run, y), Ink::Paint)?;
-                    }
-                    run = font::tab(run + font::line_width(usize::from(shape.font), part));
-                }
-            }
-            // A single line's underline clipped to the field too, as the
-            // ROM's drawing of a line clips a single line's to its bounds
-            // [read out: Palm III ROM 3.0 +$334DE]: none, where the
-            // field is shorter than its font's line [measured:
-            // case:corpus/hmaki#first, HMaki's score, 10 high].
-            let row = y + shape.line - 1;
-            if attr & UNDERLINED != 0 && (!single || row < top + height) {
-                self.rectangle_in_draw(
-                    [left, y + shape.line - 1, width, 1],
-                    0,
-                    // Its dots on the display's even columns, whatever the
-                    // row [measured: case:fields#empty, where the fields'
-                    // lefts are even, and case:todo#first, where To Do's
-                    // is 25 and its dots begin at 26; and
-                    // case:corpus/palmerro#first, Palm Error's dialog at
-                    // 5, its field's dots on the display's even columns].
-                    Mode::Dots {
-                        from: (-i32::from(self.draw_origin()?.0), y + shape.line - 1),
-                    },
-                )?;
-            }
-            // The selection inverted after the underline, which it inverts
-            // too [measured: case:fields#selected]; a line's linefeed too,
-            // as wide as the font has it [measured: case:memoclip#launch,
-            // a memo selected whole].
-            if let Some(&(start, end)) = spans.get(index) {
-                let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
-                if from < to {
-                    // One line's where its text is, right-justified; of
-                    // more, as though at the left. Kept to the field's
-                    // width [read out: Palm III ROM 3.0 +$3577C; measured:
-                    // case:fieldagain#one right selected, #three right
-                    // selected].
-                    let by = self.right_by(field, &shape)?;
-                    let x0 = by + font::line_width(usize::from(shape.font), &shape.text[start..from]);
-                    let x1 = by + font::line_width(usize::from(shape.font), &shape.text[start..to]);
-                    if x0 <= width {
-                        let across = x1.min(width) - x0;
-                        self.rectangle_in_draw([left + x0, y, across, shape.line], 0, Mode::Invert)?;
-                    }
-                }
-            }
+            self.draw_field_line(field, &shape, spans.get(index).copied(), y)?;
             y += shape.line;
             index += 1;
         }
         self.set_field_attr(field, VISIBLE, true)
+    }
+
+    /// One line of a field, from a row of the draw window: its text, its
+    /// underline and what of it is selected.
+    fn draw_field_line(&mut self, field: u32, shape: &Shape, span: Option<(usize, usize)>, y: i32) -> Answer {
+        let attr = self.field_attr(field)?;
+        let single = attr & SINGLE_LINE != 0;
+        let [left, top, width, height] = shape.bounds;
+        let (from, to) = self.selection(field)?;
+        if let Some((start, end)) = span {
+            let mut text = shape.text[start..end].to_vec();
+            if text.last() == Some(&b'\n') {
+                text.pop();
+            }
+            // Not the spaces it ends with, which a right-justified line
+            // is not placed by [read out: Palm III ROM 3.0 +$33418 to
+            // +$3342E; measured: case:fieldagain#three right given].
+            while text.last() == Some(&b' ') {
+                text.pop();
+            }
+            // Right-justified, it ends at the field's right
+            // [measured: case:calculator#first], each line where there
+            // are more; centered, it is at the left all the same
+            // [measured: case:fieldagain#one centered given, #three
+            // right given].
+            let x = if attr & JUSTIFICATION == RIGHT_ALIGN {
+                left + width - font::line_width(usize::from(shape.font), &text)
+            } else {
+                left
+            };
+            // A tab's run to its stop from the line's start, the text
+            // after it drawn from there [measured:
+            // case:keyboardlayouts#numbers].
+            let mut run = 0;
+            for part in text.split(|&c| c == b'\t') {
+                if !part.is_empty() {
+                    self.draw_text_within(shape.bounds, shape.font, part, (x + run, y), Ink::Paint)?;
+                }
+                run = font::tab(run + font::line_width(usize::from(shape.font), part));
+            }
+        }
+        // A single line's underline clipped to the field too, as the
+        // ROM's drawing of a line clips a single line's to its bounds
+        // [read out: Palm III ROM 3.0 +$334DE]: none, where the
+        // field is shorter than its font's line [measured:
+        // case:corpus/hmaki#first, HMaki's score, 10 high].
+        let row = y + shape.line - 1;
+        if attr & UNDERLINED != 0 && (!single || row < top + height) {
+            self.rectangle_in_draw(
+                [left, y + shape.line - 1, width, 1],
+                0,
+                // Its dots on the display's even columns, whatever the
+                // row [measured: case:fields#empty, where the fields'
+                // lefts are even, and case:todo#first, where To Do's
+                // is 25 and its dots begin at 26; and
+                // case:corpus/palmerro#first, Palm Error's dialog at
+                // 5, its field's dots on the display's even columns].
+                Mode::Dots {
+                    from: (-i32::from(self.draw_origin()?.0), y + shape.line - 1),
+                },
+            )?;
+        }
+        // The selection inverted after the underline, which it inverts
+        // too [measured: case:fields#selected]; a line's linefeed too,
+        // as wide as the font has it [measured: case:memoclip#launch,
+        // a memo selected whole].
+        if let Some((start, end)) = span {
+            let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
+            if from < to {
+                // One line's where its text is, right-justified; of
+                // more, as though at the left. Kept to the field's
+                // width [read out: Palm III ROM 3.0 +$3577C; measured:
+                // case:fieldagain#one right selected, #three right
+                // selected].
+                let by = self.right_by(field, shape)?;
+                let x0 = by + font::line_width(usize::from(shape.font), &shape.text[start..from]);
+                let x1 = by + font::line_width(usize::from(shape.font), &shape.text[start..to]);
+                if x0 <= width {
+                    let across = x1.min(width) - x0;
+                    self.rectangle_in_draw([left + x0, y, across, shape.line], 0, Mode::Invert)?;
+                }
+            }
+        }
+        Ok(())
     }
 
     /// A field drawn again where it is shown, in the active form's window.
@@ -879,7 +911,16 @@ impl Engine {
                 }
                 return Ok(());
             }
+            let rebound = self.fields.rebound.contains(&field);
             self.lay_out(field);
+            // Broken again from where its first line begins, though that
+            // be within a line of all its text [measured:
+            // case:fieldbounds#scrolled, recalculated].
+            if rebound {
+                let first = lines.iter().flatten().next().map_or(0, |line| line.0);
+                let again = self.broken_from(field, first)?;
+                self.keep_lines(field, &again)?;
+            }
         }
         let text = self.read32(field + TEXT)?;
         let length = if text == 0 { 0 } else { self.string(text)?.len() };
@@ -1237,6 +1278,14 @@ impl Engine {
             .collect::<Result<_, _>>()?;
         let done = self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &text, false)?;
         if done {
+            // The insertion point goes to a field without the focus too,
+            // and is turned on where that shows [read out: Palm III ROM
+            // 3.0 +$365E2, +$365FE; measured: case:fieldbounds#one].
+            let attr = self.field_attr(field)?;
+            if attr & HAS_FOCUS == 0 {
+                self.move_insertion_point(field)?;
+                self.insertion_enable(attr & VISIBLE != 0)?;
+            }
             self.queue_field_changed(field)?;
         }
         self.cpu.registers.d[0] = u32::from(done);
@@ -1302,6 +1351,7 @@ impl Engine {
             };
             self.fields.unlaid.insert(field, lines);
         }
+        self.fields.rebound.remove(&field);
         let length = if text == 0 {
             0
         } else {
@@ -1319,6 +1369,7 @@ impl Engine {
     /// left gone.
     fn lay_out(&mut self, field: u32) {
         self.fields.unlaid.remove(&field);
+        self.fields.rebound.remove(&field);
         self.fields.laid.insert(field);
     }
 
@@ -1467,7 +1518,13 @@ impl Engine {
         let field = self.field_arg()?;
         let was = self.top_line(field);
         self.fields.past_end.remove(&field);
-        self.set_insertion(field, self.arg16(4)?)?;
+        // Turned on after only where it was on before [read out: Palm III
+        // ROM 3.0 +$37078, +$370A8; measured: case:fieldbounds#focus].
+        let off = self.fields.keying || !self.inspt.enabled;
+        let keying = std::mem::replace(&mut self.fields.keying, off);
+        let set = self.set_insertion(field, self.arg16(4)?);
+        self.fields.keying = keying;
+        set?;
         // Its lines scrolled on the screen too, the focus not its [measured:
         // case:fieldagain#at 100].
         if self.top_line(field) != was {
@@ -1490,12 +1547,100 @@ impl Engine {
     }
 
     /// `void FldSetBounds(FieldType *fldP, const RectangleType *rect)`:
-    /// its rectangle, nothing drawn [measured: case:datepaste#pasted,
-    /// the table's field grown].
+    /// as `set_field_bounds`.
     pub(super) fn fld_set_bounds(&mut self) -> Answer {
         let field = self.field_arg()?;
         let (l, t, w, h) = self.plain_rectangle(self.arg32(4)?)?;
-        self.write_rectangle(field + RECT, [l, t, w, h])
+        self.set_field_bounds(field, [l, t, w, h])
+    }
+
+    /// A field's rectangle set. The lines it has stay as they are broken,
+    /// though it is wider; each more it now shows is broken after them,
+    /// and drawn, where the field shows, in the draw window. Nothing else
+    /// is drawn, nor what it was erased. The insertion point goes with
+    /// the field that has the focus [read out: Palm III ROM 3.0 +$369D0;
+    /// measured: case:fieldbounds; case:datepaste#pasted, a table's
+    /// field grown].
+    pub(super) fn set_field_bounds(&mut self, field: u32, bounds: [i32; 4]) -> Answer {
+        let single = self.field_attr(field)? & SINGLE_LINE != 0;
+        let mut lines = match self.fields.unlaid.get(&field) {
+            _ if single => None,
+            Some(lines) => lines.clone(),
+            None if self.fields.laid.contains(&field) || !self.field_text(field)?.is_empty() => {
+                Some(self.laid_lines(field)?)
+            }
+            None => None,
+        };
+        self.write_rectangle(field + RECT, bounds)?;
+        if let Some(lines) = &mut lines {
+            self.more_lines(field, lines)?;
+            if let Some(kept) = self.fields.unlaid.get_mut(&field) {
+                *kept = Some(lines.clone());
+            } else {
+                self.keep_lines(field, lines)?;
+            }
+        }
+        if self.field_attr(field)? & HAS_FOCUS == 0 {
+            return Ok(());
+        }
+        if self.insertion_shown(field)? {
+            return self.move_insertion_point(field);
+        }
+        // Out of sight, it is kept at the first line's start.
+        let (x, y) = self.draw_origin()?;
+        let (x, y) = (bounds[0] - 1 + i32::from(x), bounds[1] + i32::from(y));
+        self.insertion_locate((x.max(0) as i16, y as i16))
+    }
+
+    /// A field's lines kept as they are, where laying it out again from its
+    /// text's start would break them elsewhere; the first of them its top.
+    fn keep_lines(&mut self, field: u32, lines: &[(u16, u16)]) -> Answer {
+        if self.laid_lines(field)? == *lines {
+            return Ok(());
+        }
+        let first = lines.first().map_or(0, |line| usize::from(line.0));
+        let top = self.laid_shape(field)?.line_of(first);
+        self.set_top_line(field, top);
+        if self.laid_lines(field)? != *lines {
+            self.fields.rebound.insert(field);
+            self.fields.unlaid.insert(field, Some(lines.to_vec()));
+        }
+        Ok(())
+    }
+
+    /// The lines a field shows, broken from an offset on.
+    fn broken_from(&self, field: u32, start: u16) -> Result<Vec<(u16, u16)>, Stop> {
+        let shape = self.laid_shape(field)?;
+        let mut start = usize::from(start);
+        Ok((0..shape.visible())
+            .map(|_| {
+                let length = shape.broken_at(start);
+                let line = (start as u16, length as u16);
+                start += length;
+                line
+            })
+            .collect())
+    }
+
+    /// A field's lines made as many as it shows: those past its last let
+    /// go, or more broken from where they end, each drawn where it shows.
+    fn more_lines(&mut self, field: u32, lines: &mut Vec<(u16, u16)>) -> Answer {
+        let shape = self.laid_shape(field)?;
+        lines.truncate(shape.visible());
+        let [left, top, width, _] = shape.bounds;
+        let attr = self.field_attr(field)?;
+        while lines.len() < shape.visible() {
+            let start = lines.last().map_or(0, |&(start, length)| usize::from(start + length));
+            let length = shape.broken_at(start);
+            if attr & VISIBLE != 0 {
+                let y = top + lines.len() as i32 * shape.line;
+                let tall = shape.line - i32::from(attr & UNDERLINED != 0);
+                self.rectangle_in_draw([left, y, width, tall], 0, Mode::Erase)?;
+                self.draw_field_line(field, &shape, Some((start, start + length)), y)?;
+            }
+            lines.push((start as u16, length as u16));
+        }
+        Ok(())
     }
 
     /// A field grown to show its text: its first line shown again, the
@@ -1836,11 +1981,15 @@ impl Engine {
         {
             self.set_field_attr(field, HAS_FOCUS, true)?;
             self.events.graffiti.field_taken();
-            self.place_insertion_point(field)?;
-            // Enabled where the field is shown [read out: +$3683A], and
-            // nothing is selected [read out: +$35108].
-            if self.field_attr(field)? & VISIBLE != 0 && !self.has_selection(field)? {
-                self.insertion_enable(true)?;
+            // Put and turned on where it is on a line shown and nothing is
+            // selected, turned on where the field is shown [read out:
+            // Palm III ROM 3.0 +$36814 to +$3683A; measured:
+            // case:fieldbounds#focus].
+            if self.insertion_shown(field)? && !self.has_selection(field)? {
+                self.place_insertion_point(field)?;
+                if self.field_attr(field)? & VISIBLE != 0 {
+                    self.insertion_enable(true)?;
+                }
             }
             // The punctuation shift goes as a field takes the focus
             // [measured: case:addrpunct#edit, a tap in the Address View, then
@@ -2501,6 +2650,9 @@ impl Engine {
             self.write32(field + TEXT, 0)?;
             self.write16(field + LENGTH, 0)?;
             self.write16(field + BLOCK, 0)?;
+            // Its lines let go [read out: Palm III ROM 3.0 +$36C3C;
+            // measured: case:fieldbounds#none].
+            self.fields.laid.remove(&field);
         } else {
             let (_, size) = self.handle_chunk(handle)?;
             let at = self.lock_handle(handle)?;

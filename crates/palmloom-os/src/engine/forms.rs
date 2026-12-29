@@ -3372,7 +3372,9 @@ impl Engine {
         let (l, t, w, h) = self.plain_rectangle(self.arg32(6)?)?;
         let (kind, at) = self.object(form, index)?;
         match kind {
-            FIELD | CONTROL | LIST | TABLE => self.write_rectangle(at + 2, [l, t, w, h]),
+            // As `FldSetBounds` [measured: case:fieldbounds#form].
+            FIELD => self.set_field_bounds(at, [l, t, w, h]),
+            CONTROL | LIST | TABLE => self.write_rectangle(at + 2, [l, t, w, h]),
             TITLE | SCROLL_BAR => self.write_rectangle(at, [l, t, w, h]),
             // A gadget's rectangle; a bitmap's place only, its size its
             // picture's [measured: case:objbounds].
