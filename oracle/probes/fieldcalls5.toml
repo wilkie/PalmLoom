@@ -1,0 +1,3 @@
+about = "Field calls in a pseudo-random order, seed 42, on fields of several lines and of one, and all each field answers after every one"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

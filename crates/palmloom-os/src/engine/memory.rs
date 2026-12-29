@@ -663,6 +663,11 @@ impl Engine {
         self.resize(at, size, "a chunk's resize")
     }
 
+    /// The handle of the chunk at a pointer, if it has one.
+    pub(super) fn handle_of(&self, at: u32) -> Result<Option<u32>, Stop> {
+        Ok(self.chunk_at(at, "a chunk's handle")?.handle)
+    }
+
     /// The features' chunk made a size, the first of the heap's handles'.
     pub(super) fn resize_system_features(&mut self, size: u32) -> Result<u32, Stop> {
         let handle = self.heaps[DYNAMIC].handles() | HANDLE_BIT;

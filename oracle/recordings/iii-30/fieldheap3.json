@@ -1,0 +1,1824 @@
+{
+  "case": "fieldheap3",
+  "caseHash": "sha256:10e0a821fcd3db5ad069e20faf5526656c6660fc02de55021bf808162a621786",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 2 6 0 ",
+          "function": "FldInsert",
+          "result": "37 38 38 1 7488 20 7534 53534 49766 "
+        },
+        {
+          "args": "0 2 6 0 ",
+          "function": "heap",
+          "result": "+2232 46 0 1 2 40 +2278 28 0 1 2 44 "
+        },
+        {
+          "args": "1 1 0 0 ",
+          "function": "FldInsert",
+          "result": "1 2 2 1 7562 -1 0 53524 49766 "
+        },
+        {
+          "args": "1 1 0 0 ",
+          "function": "heap",
+          "result": "+2306 10 0 1 2 48 "
+        },
+        {
+          "args": "2 2 3 33 ",
+          "function": "FldRecalculateField",
+          "result": "37 38 38 1 7488 20 7534 53524 49766 "
+        },
+        {
+          "args": "2 2 3 33 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "3 0 7 0 ",
+          "function": "typed",
+          "result": "15 16 16 1 7572 20 7596 53376 52232 "
+        },
+        {
+          "args": "3 0 7 0 ",
+          "function": "heap",
+          "result": "+2316 24 0 1 2 52 +2340 28 0 1 2 56 +2368 66 0 1 2 60 +2434 30 0 1 2 64 "
+        },
+        {
+          "args": "4 1 3 1 ",
+          "function": "FldFreeMemory",
+          "result": "0 0 -1 -1 0 -1 0 53386 52232 "
+        },
+        {
+          "args": "4 1 3 1 ",
+          "function": "heap",
+          "result": "-2306 "
+        },
+        {
+          "args": "5 1 2 0 ",
+          "function": "FldSetBounds",
+          "result": "0 0 -1 -1 0 -1 0 53386 52232 "
+        },
+        {
+          "args": "5 1 2 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "6 2 3 15 ",
+          "function": "typed",
+          "result": "44 54 54 1 7624 20 7534 53370 52200 "
+        },
+        {
+          "args": "6 2 3 15 ",
+          "function": "heap",
+          "result": "-2232 -2368 -2434 +2232 30 0 1 2 60 +2368 62 0 1 2 40 +2430 66 0 1 2 48 "
+        },
+        {
+          "args": "7 2 7 11 ",
+          "function": "typed",
+          "result": "59 70 70 1 7624 20 7534 53354 52184 "
+        },
+        {
+          "args": "7 2 7 11 ",
+          "function": "heap",
+          "result": "-2368 -2430 +2368 78 0 1 2 40 +2446 66 0 1 2 48 "
+        },
+        {
+          "args": "8 1 0 0 ",
+          "function": "FldSetBounds",
+          "result": "0 0 -1 -1 0 -1 0 53354 52184 "
+        },
+        {
+          "args": "8 1 0 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "9 1 6 0 ",
+          "function": "FldSetFont",
+          "result": "0 0 -1 -1 0 -1 0 53354 52184 "
+        },
+        {
+          "args": "9 1 6 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "10 2 1 18 ",
+          "function": "typed",
+          "result": "62 70 70 1 7624 20 7534 53354 52184 "
+        },
+        {
+          "args": "10 2 1 18 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "11 1 6 0 ",
+          "function": "typed",
+          "result": "13 16 16 1 7488 -1 0 53330 52154 "
+        },
+        {
+          "args": "11 1 6 0 ",
+          "function": "heap",
+          "result": "-2232 -2446 +2232 24 0 1 2 48 +2446 66 0 1 2 60 +2512 30 0 1 2 64 "
+        },
+        {
+          "args": "12 1 2 0 ",
+          "function": "FldRecalculateField",
+          "result": "13 16 16 1 7488 -1 0 53330 52154 "
+        },
+        {
+          "args": "12 1 2 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "13 1 7 12 ",
+          "function": "typed",
+          "result": "28 32 32 1 7488 -1 0 53308 52154 "
+        },
+        {
+          "args": "13 1 7 12 ",
+          "function": "heap",
+          "result": "-2232 +2232 46 6 1 2 48 "
+        },
+        {
+          "args": "14 1 1 3 ",
+          "function": "FldDrawField",
+          "result": "28 32 32 1 7488 -1 0 53308 52154 "
+        },
+        {
+          "args": "14 1 1 3 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "15 2 7 11 ",
+          "function": "FldCompactText",
+          "result": "62 63 63 1 7624 20 7534 53308 52154 "
+        },
+        {
+          "args": "15 2 7 11 ",
+          "function": "heap",
+          "result": "-2368 +2368 78 7 1 2 40 "
+        },
+        {
+          "args": "16 2 2 35 ",
+          "function": "FldDelete",
+          "result": "39 63 63 1 7624 20 7534 53308 52154 "
+        },
+        {
+          "args": "16 2 2 35 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "17 0 5 13 ",
+          "function": "typed",
+          "result": "26 32 32 1 7702 20 7596 53292 52114 "
+        },
+        {
+          "args": "17 0 5 13 ",
+          "function": "heap",
+          "result": "-2316 -2446 -2512 +2446 40 0 1 2 52 +2486 66 0 1 2 60 +2552 30 0 1 2 64 "
+        },
+        {
+          "args": "18 0 1 21 ",
+          "function": "FldInsert",
+          "result": "33 34 34 1 7838 20 7596 53290 52072 "
+        },
+        {
+          "args": "18 0 1 21 ",
+          "function": "heap",
+          "result": "-2446 -2552 +2446 30 0 1 2 64 +2582 42 0 1 2 52 "
+        },
+        {
+          "args": "19 2 0 17 ",
+          "function": "typed",
+          "result": "40 63 63 1 7624 20 7534 53290 52072 "
+        },
+        {
+          "args": "19 2 0 17 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "20 0 6 2 ",
+          "function": "FldRecalculateField",
+          "result": "33 34 34 1 7838 20 7596 53386 52072 "
+        },
+        {
+          "args": "20 0 6 2 ",
+          "function": "heap",
+          "result": "-2446 -2486 "
+        },
+        {
+          "args": "21 2 2 4 ",
+          "function": "FldDelete",
+          "result": "29 63 63 1 7624 20 7534 53290 52072 "
+        },
+        {
+          "args": "21 2 2 4 ",
+          "function": "heap",
+          "result": "+2446 30 0 1 2 64 +2486 66 0 1 2 60 "
+        },
+        {
+          "args": "22 0 6 9 ",
+          "function": "FldInsert",
+          "result": "70 71 71 1 7838 20 7596 53252 52034 "
+        },
+        {
+          "args": "22 0 6 9 ",
+          "function": "heap",
+          "result": "-2582 +2582 80 1 1 2 52 "
+        },
+        {
+          "args": "23 0 2 36 ",
+          "function": "FldCompactText",
+          "result": "70 71 71 1 7838 20 7596 53252 52034 "
+        },
+        {
+          "args": "23 0 2 36 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "24 2 0 17 ",
+          "function": "typed",
+          "result": "30 63 63 1 7624 20 7534 53252 52034 "
+        },
+        {
+          "args": "24 2 0 17 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "25 2 2 16 ",
+          "function": "FldDelete",
+          "result": "21 63 63 1 7624 20 7534 53252 52034 "
+        },
+        {
+          "args": "25 2 2 16 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "26 0 7 36 ",
+          "function": "typed",
+          "result": "85 87 87 1 7838 20 7596 53236 52018 "
+        },
+        {
+          "args": "26 0 7 36 ",
+          "function": "heap",
+          "result": "-2582 +2582 96 1 1 2 52 "
+        },
+        {
+          "args": "27 1 2 9 ",
+          "function": "FldCompactText",
+          "result": "28 29 29 1 7488 -1 0 53244 52018 "
+        },
+        {
+          "args": "27 1 2 9 ",
+          "function": "heap",
+          "result": "-2232 +2232 38 1 1 2 48 "
+        },
+        {
+          "args": "28 0 5 84 ",
+          "function": "typed",
+          "result": "96 104 104 1 7838 20 7596 53228 52002 "
+        },
+        {
+          "args": "28 0 5 84 ",
+          "function": "heap",
+          "result": "-2582 +2582 112 0 1 2 52 "
+        },
+        {
+          "args": "29 2 4 15 ",
+          "function": "typed",
+          "result": "30 63 63 1 7624 20 7534 53228 52002 "
+        },
+        {
+          "args": "29 2 4 15 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "30 0 3 76 ",
+          "function": "FldInsert",
+          "result": "115 116 116 1 7838 20 7596 53216 51990 "
+        },
+        {
+          "args": "30 0 3 76 ",
+          "function": "heap",
+          "result": "-2582 +2582 124 0 1 2 52 "
+        },
+        {
+          "args": "31 0 0 31 ",
+          "function": "typed",
+          "result": "116 139 139 1 7838 20 7596 53192 51966 "
+        },
+        {
+          "args": "31 0 0 31 ",
+          "function": "heap",
+          "result": "-2582 +2582 148 1 1 2 52 "
+        },
+        {
+          "args": "32 2 3 25 ",
+          "function": "FldDrawField",
+          "result": "30 63 63 1 7624 20 7534 53192 51966 "
+        },
+        {
+          "args": "32 2 3 25 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "33 0 7 56 ",
+          "function": "typed",
+          "result": "131 139 139 1 7838 20 7596 53192 51966 "
+        },
+        {
+          "args": "33 0 7 56 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "34 0 5 108 ",
+          "function": "FldSetBounds",
+          "result": "131 139 139 1 7838 8 7596 53204 51966 "
+        },
+        {
+          "args": "34 0 5 108 ",
+          "function": "heap",
+          "result": "-2340 +2340 16 0 1 2 56 "
+        },
+        {
+          "args": "35 0 5 18 ",
+          "function": "FldInsert",
+          "result": "162 163 163 1 7838 8 7596 53180 51942 "
+        },
+        {
+          "args": "35 0 5 18 ",
+          "function": "heap",
+          "result": "-2582 +2582 172 1 1 2 52 "
+        },
+        {
+          "args": "36 0 3 82 ",
+          "function": "FldInsert",
+          "result": "181 182 182 1 7838 8 7596 53162 51924 "
+        },
+        {
+          "args": "36 0 3 82 ",
+          "function": "heap",
+          "result": "-2582 +2582 190 0 1 2 52 "
+        },
+        {
+          "args": "37 2 2 18 ",
+          "function": "typed",
+          "result": "35 63 63 1 7624 20 7534 53162 51924 "
+        },
+        {
+          "args": "37 2 2 18 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "38 2 4 10 ",
+          "function": "typed",
+          "result": "44 63 63 1 7624 20 7534 53162 51924 "
+        },
+        {
+          "args": "38 2 4 10 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "39 0 5 143 ",
+          "function": "FldInsert",
+          "result": "212 213 213 1 7838 8 7596 53130 51892 "
+        },
+        {
+          "args": "39 0 5 143 ",
+          "function": "heap",
+          "result": "-2582 +2582 222 1 1 2 52 "
+        },
+        {
+          "args": "40 0 3 193 ",
+          "function": "FldDelete",
+          "result": "207 213 213 1 7838 8 7596 53130 51892 "
+        },
+        {
+          "args": "40 0 3 193 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "41 0 4 48 ",
+          "function": "FldSetFont",
+          "result": "207 213 213 1 7838 8 7572 53122 51892 "
+        },
+        {
+          "args": "41 0 4 48 ",
+          "function": "heap",
+          "result": "-2340 +2316 24 8 1 2 56 "
+        },
+        {
+          "args": "42 0 2 53 ",
+          "function": "FldFreeMemory",
+          "result": "0 0 -1 -1 0 -1 0 53368 52114 "
+        },
+        {
+          "args": "42 0 2 53 ",
+          "function": "heap",
+          "result": "-2316 -2582 "
+        },
+        {
+          "args": "43 2 5 13 ",
+          "function": "typed",
+          "result": "55 63 63 1 7624 20 7534 53368 52144 "
+        },
+        {
+          "args": "43 2 5 13 ",
+          "function": "heap",
+          "result": "-2446 -2486 +2316 30 0 1 2 56 +2486 66 0 1 2 52 "
+        },
+        {
+          "args": "44 2 6 24 ",
+          "function": "typed",
+          "result": "68 79 79 1 7624 20 7534 53358 52174 "
+        },
+        {
+          "args": "44 2 6 24 ",
+          "function": "heap",
+          "result": "-2368 -2486 +2368 88 1 1 2 40 +2456 66 0 1 2 52 "
+        },
+        {
+          "args": "45 0 2 0 ",
+          "function": "FldCompactText",
+          "result": "0 0 -1 -1 0 -1 0 53358 52174 "
+        },
+        {
+          "args": "45 0 2 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "46 2 7 56 ",
+          "function": "FldRecalculateField",
+          "result": "68 79 79 1 7624 20 7534 53454 52240 "
+        },
+        {
+          "args": "46 2 7 56 ",
+          "function": "heap",
+          "result": "-2316 -2456 "
+        },
+        {
+          "args": "47 2 7 66 ",
+          "function": "typed",
+          "result": "83 95 95 1 7624 20 7534 53342 52158 "
+        },
+        {
+          "args": "47 2 7 66 ",
+          "function": "heap",
+          "result": "-2368 +2316 30 0 1 2 56 +2368 104 1 1 2 40 +2472 66 0 1 2 52 "
+        },
+        {
+          "args": "48 0 7 0 ",
+          "function": "typed",
+          "result": "15 16 16 1 7572 8 7596 53302 52128 "
+        },
+        {
+          "args": "48 0 7 0 ",
+          "function": "heap",
+          "result": "-2316 -2472 +2316 24 0 1 2 52 +2340 16 0 1 2 56 +2472 66 0 1 2 60 +2538 30 0 1 2 64 "
+        },
+        {
+          "args": "49 0 4 1 ",
+          "function": "FldSetBounds",
+          "result": "15 16 16 1 7572 4 7596 53302 52128 "
+        },
+        {
+          "args": "49 0 4 1 ",
+          "function": "heap",
+          "result": "-2340 +2340 16 4 1 2 56 "
+        },
+        {
+          "args": "50 0 2 8 ",
+          "function": "FldCompactText",
+          "result": "15 16 16 1 7572 4 7596 53302 52128 "
+        },
+        {
+          "args": "50 0 2 8 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "51 1 3 10 ",
+          "function": "typed",
+          "result": "35 45 45 1 7728 -1 0 53286 52104 "
+        },
+        {
+          "args": "51 1 3 10 ",
+          "function": "heap",
+          "result": "-2232 -2472 -2538 +2232 30 0 1 2 64 +2472 54 1 1 2 48 +2526 66 0 1 2 60 "
+        },
+        {
+          "args": "52 2 2 66 ",
+          "function": "typed",
+          "result": "88 95 95 1 7624 20 7534 53286 52104 "
+        },
+        {
+          "args": "52 2 2 66 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "53 0 5 9 ",
+          "function": "typed",
+          "result": "26 32 32 1 7488 4 7596 53264 52074 "
+        },
+        {
+          "args": "53 0 5 9 ",
+          "function": "heap",
+          "result": "-2232 -2316 +2232 46 6 1 2 52 +2592 30 0 1 2 64 "
+        },
+        {
+          "args": "54 0 4 10 ",
+          "function": "FldCompactText",
+          "result": "26 27 27 1 7488 4 7596 53274 52074 "
+        },
+        {
+          "args": "54 0 4 10 ",
+          "function": "heap",
+          "result": "-2232 +2232 36 1 1 2 52 "
+        },
+        {
+          "args": "55 1 4 34 ",
+          "function": "FldRecalculateField",
+          "result": "35 45 45 1 7728 -1 0 53274 52074 "
+        },
+        {
+          "args": "55 1 4 34 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "56 1 2 7 ",
+          "function": "FldCompactText",
+          "result": "35 36 36 1 7728 -1 0 53284 52074 "
+        },
+        {
+          "args": "56 1 2 7 ",
+          "function": "heap",
+          "result": "-2472 +2472 44 0 1 2 48 "
+        },
+        {
+          "args": "57 1 1 34 ",
+          "function": "FldSetTextHandle none",
+          "result": "0 0 -1 -1 0 -1 0 53328 52074 "
+        },
+        {
+          "args": "57 1 1 34 ",
+          "function": "heap",
+          "result": "-2472 "
+        },
+        {
+          "args": "58 2 1 6 ",
+          "function": "FldSetTextHandle",
+          "result": "3 6 6 1 7572 20 7534 53418 52074 "
+        },
+        {
+          "args": "58 2 1 6 ",
+          "function": "heap",
+          "result": "-2368 +2316 14 0 1 2 48 "
+        },
+        {
+          "args": "59 2 5 1 ",
+          "function": "FldSetTextHandle none",
+          "result": "0 0 -1 -1 0 -1 0 53460 52074 "
+        },
+        {
+          "args": "59 2 5 1 ",
+          "function": "heap",
+          "result": "-2278 -2316 "
+        },
+        {
+          "args": "60 0 3 13 ",
+          "function": "typed",
+          "result": "33 43 43 1 7488 4 7596 53444 52262 "
+        },
+        {
+          "args": "60 0 3 13 ",
+          "function": "heap",
+          "result": "-2232 -2526 -2592 +2232 52 1 1 2 52 +2284 30 0 1 2 44 +2368 66 0 1 2 40 "
+        },
+        {
+          "args": "61 2 2 0 ",
+          "function": "typed",
+          "result": "5 16 16 1 7540 20 7564 53388 52232 "
+        },
+        {
+          "args": "61 2 2 0 ",
+          "function": "heap",
+          "result": "-2284 -2368 +2284 24 0 1 2 40 +2308 32 4 1 2 44 +2368 66 0 1 2 48 +2434 30 0 1 2 60 "
+        },
+        {
+          "args": "62 0 5 3 ",
+          "function": "FldDrawField",
+          "result": "33 43 43 1 7488 4 7596 53388 52232 "
+        },
+        {
+          "args": "62 0 5 3 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "63 1 1 0 ",
+          "function": "FldInsert",
+          "result": "7 8 8 1 7720 -1 0 53372 52216 "
+        },
+        {
+          "args": "63 1 1 0 ",
+          "function": "heap",
+          "result": "+2464 16 0 1 2 64 "
+        },
+        {
+          "args": "64 2 0 0 ",
+          "function": "FldFreeMemory",
+          "result": "0 0 -1 -1 0 -1 0 53428 52216 "
+        },
+        {
+          "args": "64 2 0 0 ",
+          "function": "heap",
+          "result": "-2284 -2308 "
+        },
+        {
+          "args": "65 2 3 0 ",
+          "function": "typed",
+          "result": "7 16 16 1 7540 20 7564 53372 52216 "
+        },
+        {
+          "args": "65 2 3 0 ",
+          "function": "heap",
+          "result": "+2284 24 0 1 2 40 +2308 32 4 1 2 44 "
+        },
+        {
+          "args": "66 2 1 1 ",
+          "function": "typed",
+          "result": "10 16 16 1 7540 20 7564 53372 52216 "
+        },
+        {
+          "args": "66 2 1 1 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "67 0 2 29 ",
+          "function": "FldSetFont",
+          "result": "33 43 43 1 7488 4 7596 53370 52216 "
+        },
+        {
+          "args": "67 0 2 29 ",
+          "function": "heap",
+          "result": "-2340 -2368 -2434 +2340 12 0 1 2 48 +2352 66 0 1 2 56 +2418 36 0 1 2 60 "
+        },
+        {
+          "args": "68 0 3 0 ",
+          "function": "typed",
+          "result": "40 43 43 1 7488 4 7596 53370 52216 "
+        },
+        {
+          "args": "68 0 3 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "69 2 7 3 ",
+          "function": "FldInsert",
+          "result": "53 54 54 1 7736 20 7564 53332 52154 "
+        },
+        {
+          "args": "69 2 7 3 ",
+          "function": "heap",
+          "result": "-2284 +2480 62 0 1 2 40 "
+        },
+        {
+          "args": "70 1 2 7 ",
+          "function": "FldInsert",
+          "result": "20 21 21 1 7798 -1 0 53318 52124 "
+        },
+        {
+          "args": "70 1 2 7 ",
+          "function": "heap",
+          "result": "-2464 +2542 30 1 1 2 64 "
+        },
+        {
+          "args": "71 2 5 46 ",
+          "function": "typed",
+          "result": "64 70 70 1 7608 20 7564 53302 52124 "
+        },
+        {
+          "args": "71 2 5 46 ",
+          "function": "heap",
+          "result": "-2352 -2418 -2480 +2352 78 0 1 2 40 +2430 66 0 1 2 56 +2496 36 0 1 2 60 "
+        },
+        {
+          "args": "72 1 7 6 ",
+          "function": "FldDrawField",
+          "result": "20 21 21 1 7798 -1 0 53302 52124 "
+        },
+        {
+          "args": "72 1 7 6 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "73 1 2 18 ",
+          "function": "FldSetTextHandle none",
+          "result": "0 0 -1 -1 0 -1 0 53332 52154 "
+        },
+        {
+          "args": "73 1 2 18 ",
+          "function": "heap",
+          "result": "-2542 "
+        },
+        {
+          "args": "74 2 1 52 ",
+          "function": "FldSetTextHandle",
+          "result": "3 6 6 1 7540 20 7564 53396 52154 "
+        },
+        {
+          "args": "74 2 1 52 ",
+          "function": "heap",
+          "result": "-2352 +2284 14 0 1 2 64 "
+        },
+        {
+          "args": "75 2 3 3 ",
+          "function": "typed",
+          "result": "10 22 22 1 7608 20 7564 53380 52212 "
+        },
+        {
+          "args": "75 2 3 3 ",
+          "function": "heap",
+          "result": "-2284 -2430 -2496 +2352 30 0 1 2 64 +2382 66 0 1 2 40 +2448 36 0 1 2 56 "
+        },
+        {
+          "args": "76 0 1 13 ",
+          "function": "FldFreeMemory",
+          "result": "0 0 -1 -1 0 -1 0 53444 52212 "
+        },
+        {
+          "args": "76 0 1 13 ",
+          "function": "heap",
+          "result": "-2232 -2340 "
+        },
+        {
+          "args": "77 2 6 4 ",
+          "function": "FldInsert",
+          "result": "47 48 48 1 7674 20 7564 53418 52222 "
+        },
+        {
+          "args": "77 2 6 4 ",
+          "function": "heap",
+          "result": "-2352 -2382 -2448 +2232 66 0 1 2 40 +2382 36 0 1 2 48 +2418 56 0 1 2 64 "
+        },
+        {
+          "args": "78 2 3 24 ",
+          "function": "FldFreeMemory",
+          "result": "0 0 -1 -1 0 -1 0 53506 52278 "
+        },
+        {
+          "args": "78 2 3 24 ",
+          "function": "heap",
+          "result": "-2308 -2418 "
+        },
+        {
+          "args": "79 2 0 0 ",
+          "function": "typed",
+          "result": "1 16 16 1 7488 20 7512 53454 52310 "
+        },
+        {
+          "args": "79 2 0 0 ",
+          "function": "heap",
+          "result": "-2232 -2382 +2232 24 0 1 2 40 +2256 28 0 1 2 44 +2284 66 0 1 2 48 +2350 36 0 1 2 52 "
+        },
+        {
+          "args": "80 2 1 0 ",
+          "function": "FldInsert",
+          "result": "8 16 16 1 7488 20 7512 53454 52310 "
+        },
+        {
+          "args": "80 2 1 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "81 0 7 0 ",
+          "function": "FldDelete",
+          "result": "0 0 -1 -1 0 -1 0 53454 52310 "
+        },
+        {
+          "args": "81 0 7 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "82 2 2 5 ",
+          "function": "FldFreeMemory",
+          "result": "0 0 -1 -1 0 -1 0 53506 52310 "
+        },
+        {
+          "args": "82 2 2 5 ",
+          "function": "heap",
+          "result": "-2232 -2256 "
+        },
+        {
+          "args": "83 1 6 0 ",
+          "function": "FldInsert",
+          "result": "37 38 38 1 7642 -1 0 53460 52264 "
+        },
+        {
+          "args": "83 1 6 0 ",
+          "function": "heap",
+          "result": "-2284 -2350 +2284 66 0 1 2 40 +2350 36 0 1 2 44 +2386 46 0 1 2 48 "
+        },
+        {
+          "args": "84 2 5 0 ",
+          "function": "typed",
+          "result": "11 16 16 1 7488 20 7512 53408 52264 "
+        },
+        {
+          "args": "84 2 5 0 ",
+          "function": "heap",
+          "result": "-2284 -2350 +2232 24 0 1 2 40 +2256 28 0 1 2 44 +2284 66 0 1 2 52 +2350 36 0 1 2 56 "
+        },
+        {
+          "args": "85 2 6 10 ",
+          "function": "FrmSetFocus",
+          "result": "11 16 16 1 7488 20 7512 53408 52264 "
+        },
+        {
+          "args": "85 2 6 10 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "86 2 0 4 ",
+          "function": "typed",
+          "result": "12 16 16 1 7488 20 7512 53408 52264 "
+        },
+        {
+          "args": "86 2 0 4 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "87 2 2 7 ",
+          "function": "FldDelete",
+          "result": "7 16 16 1 7488 20 7512 53408 52264 "
+        },
+        {
+          "args": "87 2 2 7 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "88 1 4 0 ",
+          "function": "FldDrawField",
+          "result": "37 38 38 1 7642 -1 0 53408 52264 "
+        },
+        {
+          "args": "88 1 4 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "89 1 6 11 ",
+          "function": "FldDelete",
+          "result": "34 38 38 1 7642 -1 0 53408 52264 "
+        },
+        {
+          "args": "89 1 6 11 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "90 1 7 21 ",
+          "function": "FldDrawField",
+          "result": "34 38 38 1 7642 -1 0 53408 52264 "
+        },
+        {
+          "args": "90 1 7 21 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "91 0 0 0 ",
+          "function": "typed",
+          "result": "1 16 16 1 7540 4 7564 53372 52228 "
+        },
+        {
+          "args": "91 0 0 0 ",
+          "function": "heap",
+          "result": "-2284 -2350 +2284 24 0 1 2 52 +2308 12 0 1 2 56 +2320 66 0 1 2 60 +2432 36 0 1 2 64 "
+        },
+        {
+          "args": "92 2 4 7 ",
+          "function": "FldInsert",
+          "result": "32 33 33 1 7724 20 7512 53354 52186 "
+        },
+        {
+          "args": "92 2 4 7 ",
+          "function": "heap",
+          "result": "-2232 +2468 42 1 1 2 40 "
+        },
+        {
+          "args": "93 2 7 11 ",
+          "function": "FldDelete",
+          "result": "24 33 33 1 7724 20 7512 53354 52186 "
+        },
+        {
+          "args": "93 2 7 11 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "94 0 4 1 ",
+          "function": "FldSetBounds",
+          "result": "1 16 16 1 7540 4 7564 53354 52186 "
+        },
+        {
+          "args": "94 0 4 1 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "95 0 1 1 ",
+          "function": "FldSetFont",
+          "result": "1 16 16 1 7540 4 7488 53354 52186 "
+        },
+        {
+          "args": "95 0 1 1 ",
+          "function": "heap",
+          "result": "-2308 -2320 -2432 +2232 12 0 1 2 56 +2308 66 0 1 2 60 +2432 36 6 1 2 64 "
+        },
+        {
+          "args": "96 1 5 1 ",
+          "function": "FrmSetFocus",
+          "result": "34 38 38 1 7642 -1 0 53354 52186 "
+        },
+        {
+          "args": "96 1 5 1 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "97 2 2 15 ",
+          "function": "typed",
+          "result": "29 33 33 1 7724 20 7512 53354 52186 "
+        },
+        {
+          "args": "97 2 2 15 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "98 2 0 23 ",
+          "function": "FrmSetFocus",
+          "result": "29 33 33 1 7724 20 7512 53456 52186 "
+        },
+        {
+          "args": "98 2 0 23 ",
+          "function": "heap",
+          "result": "-2308 -2432 "
+        },
+        {
+          "args": "99 1 4 15 ",
+          "function": "typed",
+          "result": "43 54 54 1 7642 -1 0 53344 52156 "
+        },
+        {
+          "args": "99 1 4 15 ",
+          "function": "heap",
+          "result": "-2386 +2308 66 0 1 2 60 +2386 62 0 1 2 48 +2510 30 0 1 2 64 "
+        },
+        {
+          "args": "100 1 0 16 ",
+          "function": "typed",
+          "result": "44 54 54 1 7642 -1 0 53344 52156 "
+        },
+        {
+          "args": "100 1 0 16 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "101 2 5 16 ",
+          "function": "typed",
+          "result": "40 49 49 1 7724 20 7512 53328 52140 "
+        },
+        {
+          "args": "101 2 5 16 ",
+          "function": "heap",
+          "result": "-2468 -2510 +2468 58 1 1 2 40 +2526 30 0 1 2 64 "
+        },
+        {
+          "args": "102 2 1 3 ",
+          "function": "FldSetBounds",
+          "result": "40 49 49 1 7724 4 7512 53344 52140 "
+        },
+        {
+          "args": "102 2 1 3 ",
+          "function": "heap",
+          "result": "-2256 +2256 12 0 1 2 44 "
+        },
+        {
+          "args": "103 1 0 30 ",
+          "function": "FldRecalculateField",
+          "result": "44 54 54 1 7642 -1 0 53344 52140 "
+        },
+        {
+          "args": "103 1 0 30 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "104 2 3 11 ",
+          "function": "FldSetBounds",
+          "result": "40 49 49 1 7724 8 7512 53340 52140 "
+        },
+        {
+          "args": "104 2 3 11 ",
+          "function": "heap",
+          "result": "-2256 +2256 16 0 1 2 44 "
+        },
+        {
+          "args": "105 1 3 19 ",
+          "function": "FldSetFont",
+          "result": "44 54 54 1 7642 -1 0 53340 52140 "
+        },
+        {
+          "args": "105 1 3 19 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "106 1 5 20 ",
+          "function": "typed",
+          "result": "55 61 61 1 7642 -1 0 53332 52140 "
+        },
+        {
+          "args": "106 1 5 20 ",
+          "function": "heap",
+          "result": "-2386 +2386 70 1 1 2 48 "
+        },
+        {
+          "args": "107 2 3 25 ",
+          "function": "typed",
+          "result": "47 49 49 1 7724 8 7512 53332 52140 "
+        },
+        {
+          "args": "107 2 3 25 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "108 2 5 4 ",
+          "function": "FldDelete",
+          "result": "16 49 49 1 7724 8 7512 53332 52140 "
+        },
+        {
+          "args": "108 2 5 4 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "109 1 2 48 ",
+          "function": "typed",
+          "result": "60 61 61 1 7642 -1 0 53332 52140 "
+        },
+        {
+          "args": "109 1 2 48 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "110 2 3 12 ",
+          "function": "typed",
+          "result": "23 49 49 1 7724 8 7512 53332 52140 "
+        },
+        {
+          "args": "110 2 3 12 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "111 0 7 1 ",
+          "function": "typed",
+          "result": "16 32 32 1 7540 4 7488 53316 52104 "
+        },
+        {
+          "args": "111 0 7 1 ",
+          "function": "heap",
+          "result": "-2284 -2308 -2526 +2284 40 0 1 2 52 +2324 30 0 1 2 64 +2526 66 0 1 2 60 "
+        },
+        {
+          "args": "112 2 4 4 ",
+          "function": "typed",
+          "result": "32 49 49 1 7724 8 7512 53316 52104 "
+        },
+        {
+          "args": "112 2 4 4 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "113 1 5 57 ",
+          "function": "typed",
+          "result": "60 61 61 1 7642 -1 0 53316 52104 "
+        },
+        {
+          "args": "113 1 5 57 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "114 1 4 42 ",
+          "function": "FldDrawField",
+          "result": "60 61 61 1 7642 -1 0 53316 52104 "
+        },
+        {
+          "args": "114 1 4 42 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "115 0 3 10 ",
+          "function": "FldInsert",
+          "result": "35 36 36 1 7848 4 7488 53312 52060 "
+        },
+        {
+          "args": "115 0 3 10 ",
+          "function": "heap",
+          "result": "-2284 -2324 +2284 30 0 1 2 64 +2592 44 0 1 2 52 "
+        },
+        {
+          "args": "116 1 2 11 ",
+          "function": "FldDrawField",
+          "result": "60 61 61 1 7642 -1 0 53306 52060 "
+        },
+        {
+          "args": "116 1 2 11 ",
+          "function": "heap",
+          "result": "-2284 -2526 +2284 66 0 1 2 60 +2350 36 6 1 2 64 "
+        },
+        {
+          "args": "117 2 0 17 ",
+          "function": "typed",
+          "result": "33 49 49 1 7724 8 7512 53306 52060 "
+        },
+        {
+          "args": "117 2 0 17 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "118 1 2 48 ",
+          "function": "typed",
+          "result": "60 61 61 1 7642 -1 0 53306 52060 "
+        },
+        {
+          "args": "118 1 2 48 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "119 0 4 32 ",
+          "function": "typed",
+          "result": "44 52 52 1 7848 4 7488 53290 52044 "
+        },
+        {
+          "args": "119 0 4 32 ",
+          "function": "heap",
+          "result": "-2592 +2592 60 0 1 2 52 "
+        },
+        {
+          "args": "120 1 3 58 ",
+          "function": "FldInsert",
+          "result": "60 61 61 1 7642 -1 0 53290 52044 "
+        },
+        {
+          "args": "120 1 3 58 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "121 1 6 47 ",
+          "function": "typed",
+          "result": "60 61 61 1 7642 -1 0 53290 52044 "
+        },
+        {
+          "args": "121 1 6 47 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "122 2 0 11 ",
+          "function": "typed",
+          "result": "34 49 49 1 7724 8 7512 53290 52044 "
+        },
+        {
+          "args": "122 2 0 11 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "123 0 6 17 ",
+          "function": "FrmSetFocus",
+          "result": "44 52 52 1 7848 4 7488 53290 52044 "
+        },
+        {
+          "args": "123 0 6 17 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "124 0 0 18 ",
+          "function": "typed",
+          "result": "45 52 52 1 7848 4 7488 53290 52044 "
+        },
+        {
+          "args": "124 0 0 18 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "125 2 2 4 ",
+          "function": "FldCompactText",
+          "result": "34 35 35 1 7724 8 7512 53304 52044 "
+        },
+        {
+          "args": "125 2 2 4 ",
+          "function": "heap",
+          "result": "-2468 +2468 44 1 1 2 40 "
+        },
+        {
+          "args": "126 1 0 18 ",
+          "function": "FldSetFont",
+          "result": "60 61 61 1 7642 -1 0 53304 52044 "
+        },
+        {
+          "args": "126 1 0 18 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "127 0 3 23 ",
+          "function": "typed",
+          "result": "52 68 68 1 7848 4 7488 53288 52028 "
+        },
+        {
+          "args": "127 0 3 23 ",
+          "function": "heap",
+          "result": "-2592 +2592 76 0 1 2 52 "
+        },
+        {
+          "args": "128 0 6 46 ",
+          "function": "typed",
+          "result": "65 68 68 1 7848 4 7488 53288 52028 "
+        },
+        {
+          "args": "128 0 6 46 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "129 0 7 20 ",
+          "function": "FldDelete",
+          "result": "32 68 68 1 7848 4 7488 53288 52028 "
+        },
+        {
+          "args": "129 0 7 20 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "130 1 5 32 ",
+          "function": "typed",
+          "result": "60 61 61 1 7642 -1 0 53288 52028 "
+        },
+        {
+          "args": "130 1 5 32 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "131 0 6 2 ",
+          "function": "typed",
+          "result": "45 68 68 1 7848 4 7488 53288 52028 "
+        },
+        {
+          "args": "131 0 6 2 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "132 1 6 58 ",
+          "function": "FldInsert",
+          "result": "60 61 61 1 7642 -1 0 53288 52028 "
+        },
+        {
+          "args": "132 1 6 58 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "133 1 1 40 ",
+          "function": "FldSetTextHandle",
+          "result": "3 6 6 1 7768 -1 0 53344 52028 "
+        },
+        {
+          "args": "133 1 1 40 ",
+          "function": "heap",
+          "result": "-2386 +2512 14 0 1 2 68 "
+        },
+        {
+          "args": "134 2 4 26 ",
+          "function": "typed",
+          "result": "43 51 51 1 7540 8 7512 53334 52028 "
+        },
+        {
+          "args": "134 2 4 26 ",
+          "function": "heap",
+          "result": "-2284 -2350 -2468 +2284 60 1 1 2 40 +2344 66 0 1 2 48 +2410 30 0 1 2 60 "
+        },
+        {
+          "args": "135 0 3 32 ",
+          "function": "typed",
+          "result": "52 68 68 1 7848 4 7488 53334 52028 "
+        },
+        {
+          "args": "135 0 3 32 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "136 2 3 36 ",
+          "function": "FldInsert",
+          "result": "62 63 63 1 7696 8 7512 53322 52028 "
+        },
+        {
+          "args": "136 2 3 36 ",
+          "function": "heap",
+          "result": "-2284 -2410 +2284 30 0 1 2 60 +2440 72 1 1 2 40 "
+        },
+        {
+          "args": "137 1 6 1 ",
+          "function": "typed",
+          "result": "16 22 22 1 7768 -1 0 53306 52028 "
+        },
+        {
+          "args": "137 1 6 1 ",
+          "function": "heap",
+          "result": "-2512 +2512 30 0 1 2 68 "
+        },
+        {
+          "args": "138 0 1 15 ",
+          "function": "FldSetTextHandle",
+          "result": "3 6 6 1 7570 4 7488 53368 52104 "
+        },
+        {
+          "args": "138 0 1 15 ",
+          "function": "heap",
+          "result": "-2592 +2314 14 0 1 2 64 "
+        },
+        {
+          "args": "139 2 0 19 ",
+          "function": "FldSetFont",
+          "result": "62 63 63 1 7696 8 7512 53368 52104 "
+        },
+        {
+          "args": "139 2 0 19 ",
+          "function": "heap",
+          "result": "-2284 +2272 30 0 1 2 52 "
+        },
+        {
+          "args": "140 2 4 58 ",
+          "function": "typed",
+          "result": "71 79 79 1 7600 8 7512 53346 52104 "
+        },
+        {
+          "args": "140 2 4 58 ",
+          "function": "heap",
+          "result": "-2344 -2440 +2344 88 1 1 2 40 +2440 72 6 1 2 48 "
+        },
+        {
+          "args": "141 1 2 6 ",
+          "function": "FldDelete",
+          "result": "16 22 22 1 7768 -1 0 53346 52104 "
+        },
+        {
+          "args": "141 1 2 6 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "142 0 2 0 ",
+          "function": "FldDelete",
+          "result": "0 6 6 1 7570 4 7488 53346 52104 "
+        },
+        {
+          "args": "142 0 2 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "143 0 7 0 ",
+          "function": "typed",
+          "result": "15 22 22 1 7570 4 7488 53330 52104 "
+        },
+        {
+          "args": "143 0 7 0 ",
+          "function": "heap",
+          "result": "-2314 +2314 30 0 1 2 64 "
+        },
+        {
+          "args": "144 1 4 11 ",
+          "function": "FldInsert",
+          "result": "41 42 42 1 7768 -1 0 53310 52134 "
+        },
+        {
+          "args": "144 1 4 11 ",
+          "function": "heap",
+          "result": "-2512 +2512 50 0 1 2 68 "
+        },
+        {
+          "args": "145 0 7 1 ",
+          "function": "typed",
+          "result": "30 38 38 1 7696 4 7488 53294 52104 "
+        },
+        {
+          "args": "145 0 7 1 ",
+          "function": "heap",
+          "result": "-2272 -2314 -2440 +2272 72 6 1 2 48 +2440 46 0 1 2 64 +2562 30 0 1 2 52 "
+        },
+        {
+          "args": "146 0 1 24 ",
+          "function": "FldSetFont",
+          "result": "30 38 38 1 7696 4 7488 53294 52104 "
+        },
+        {
+          "args": "146 0 1 24 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "147 0 0 17 ",
+          "function": "FldCompactText",
+          "result": "30 31 31 1 7696 4 7488 53294 52104 "
+        },
+        {
+          "args": "147 0 0 17 ",
+          "function": "heap",
+          "result": "-2440 +2440 46 7 1 2 64 "
+        },
+        {
+          "args": "148 0 1 14 ",
+          "function": "typed",
+          "result": "33 47 47 1 7696 4 7488 53284 52104 "
+        },
+        {
+          "args": "148 0 1 14 ",
+          "function": "heap",
+          "result": "-2440 +2440 56 1 1 2 64 "
+        },
+        {
+          "args": "149 0 7 32 ",
+          "function": "FldRecalculateField",
+          "result": "33 47 47 1 7696 4 7488 53386 52134 "
+        },
+        {
+          "args": "149 0 7 32 ",
+          "function": "heap",
+          "result": "-2272 -2562 "
+        },
+        {
+          "args": "150 1 1 33 ",
+          "function": "FldSetTextHandle",
+          "result": "3 6 6 1 7528 -1 0 53422 52184 "
+        },
+        {
+          "args": "150 1 1 33 ",
+          "function": "heap",
+          "result": "-2512 +2272 14 0 1 2 48 "
+        },
+        {
+          "args": "151 1 5 0 ",
+          "function": "typed",
+          "result": "14 22 22 1 7528 -1 0 53310 52118 "
+        },
+        {
+          "args": "151 1 5 0 ",
+          "function": "heap",
+          "result": "-2272 +2272 30 0 1 2 48 +2302 30 0 1 2 60 +2512 66 0 1 2 52 "
+        },
+        {
+          "args": "152 0 6 2 ",
+          "function": "FldDelete",
+          "result": "33 47 47 1 7696 4 7488 53310 52118 "
+        },
+        {
+          "args": "152 0 6 2 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "153 0 5 28 ",
+          "function": "typed",
+          "result": "44 47 47 1 7696 4 7488 53310 52118 "
+        },
+        {
+          "args": "153 0 5 28 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "154 0 0 42 ",
+          "function": "FldCompactText",
+          "result": "44 45 45 1 7696 4 7488 53310 52118 "
+        },
+        {
+          "args": "154 0 0 42 ",
+          "function": "heap",
+          "result": "-2440 +2440 56 3 1 2 64 "
+        },
+        {
+          "args": "155 0 4 12 ",
+          "function": "FldDelete",
+          "result": "37 45 45 1 7696 4 7488 53310 52118 "
+        },
+        {
+          "args": "155 0 4 12 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "156 1 5 4 ",
+          "function": "typed",
+          "result": "25 38 38 1 7528 -1 0 53294 52088 "
+        },
+        {
+          "args": "156 1 5 4 ",
+          "function": "heap",
+          "result": "-2272 -2302 +2272 46 0 1 2 48 +2578 30 0 1 2 60 "
+        },
+        {
+          "args": "157 1 0 20 ",
+          "function": "typed",
+          "result": "26 38 38 1 7528 -1 0 53294 52088 "
+        },
+        {
+          "args": "157 1 0 20 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "158 2 5 55 ",
+          "function": "FldInsert",
+          "result": "102 103 103 1 7864 8 7512 53270 51976 "
+        },
+        {
+          "args": "158 2 5 55 ",
+          "function": "heap",
+          "result": "-2344 -2512 -2578 +2344 66 0 1 2 52 +2512 30 0 1 2 60 +2608 112 1 1 2 40 "
+        },
+        {
+          "args": "159 1 3 19 ",
+          "function": "typed",
+          "result": "33 38 38 1 7528 -1 0 53270 51976 "
+        },
+        {
+          "args": "159 1 3 19 ",
+          "function": "heap",
+          "result": "-2512 +2410 30 0 1 2 60 "
+        },
+        {
+          "args": "160 1 5 8 ",
+          "function": "FrmSetFocus",
+          "result": "33 38 38 1 7528 -1 0 53270 51976 "
+        },
+        {
+          "args": "160 1 5 8 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "161 2 4 67 ",
+          "function": "typed",
+          "result": "111 123 123 1 7864 8 7512 53250 51956 "
+        },
+        {
+          "args": "161 2 4 67 ",
+          "function": "heap",
+          "result": "-2608 +2608 132 1 1 2 40 "
+        },
+        {
+          "args": "162 1 2 30 ",
+          "function": "FldSetFont",
+          "result": "33 38 38 1 7528 -1 0 53244 51956 "
+        },
+        {
+          "args": "162 1 2 30 ",
+          "function": "heap",
+          "result": "-2410 +2512 36 0 1 2 60 "
+        },
+        {
+          "args": "163 0 7 10 ",
+          "function": "typed",
+          "result": "52 61 61 1 7696 4 7488 53230 51956 "
+        },
+        {
+          "args": "163 0 7 10 ",
+          "function": "heap",
+          "result": "-2440 -2512 +2440 70 1 1 2 64 +2510 36 0 1 2 60 "
+        },
+        {
+          "args": "164 2 7 56 ",
+          "function": "FldSetTextHandle",
+          "result": "21 36 36 1 7802 8 7512 53318 52088 "
+        },
+        {
+          "args": "164 2 7 56 ",
+          "function": "heap",
+          "result": "-2608 +2546 44 0 1 2 68 "
+        },
+        {
+          "args": "165 0 6 42 ",
+          "function": "typed",
+          "result": "65 77 77 1 7696 4 7488 53302 52052 "
+        },
+        {
+          "args": "165 0 6 42 ",
+          "function": "heap",
+          "result": "-2344 -2440 -2510 +2344 66 0 1 2 40 +2440 86 1 1 2 64 +2608 36 0 1 2 52 "
+        },
+        {
+          "args": "166 2 0 13 ",
+          "function": "FldDrawField",
+          "result": "21 36 36 1 7802 8 7512 53302 52052 "
+        },
+        {
+          "args": "166 2 0 13 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "167 0 3 18 ",
+          "function": "typed",
+          "result": "72 77 77 1 7696 4 7488 53302 52052 "
+        },
+        {
+          "args": "167 0 3 18 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "168 0 0 54 ",
+          "function": "FldCompactText",
+          "result": "72 73 73 1 7696 4 7488 53302 52052 "
+        },
+        {
+          "args": "168 0 0 54 ",
+          "function": "heap",
+          "result": "-2440 +2440 86 5 1 2 64 "
+        },
+        {
+          "args": "169 1 6 23 ",
+          "function": "typed",
+          "result": "46 54 54 1 7528 -1 0 53282 52088 "
+        },
+        {
+          "args": "169 1 6 23 ",
+          "function": "heap",
+          "result": "-2272 -2344 -2608 +2272 62 0 1 2 48 +2334 66 0 1 2 40 +2400 40 4 1 2 52 "
+        },
+        {
+          "args": "170 0 6 4 ",
+          "function": "FrmSetFocus",
+          "result": "72 73 73 1 7696 4 7488 53388 52088 "
+        },
+        {
+          "args": "170 0 6 4 ",
+          "function": "heap",
+          "result": "-2334 -2400 "
+        },
+        {
+          "args": "171 1 3 42 ",
+          "function": "FldDelete",
+          "result": "45 54 54 1 7528 -1 0 53388 52088 "
+        },
+        {
+          "args": "171 1 3 42 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "172 0 3 54 ",
+          "function": "typed",
+          "result": "79 89 89 1 7696 4 7488 53270 52088 "
+        },
+        {
+          "args": "172 0 3 54 ",
+          "function": "heap",
+          "result": "-2440 +2334 66 0 1 2 40 +2400 40 4 1 2 52 +2440 98 1 1 2 64 "
+        },
+        {
+          "args": "173 1 6 28 ",
+          "function": "FldDelete",
+          "result": "43 54 54 1 7528 -1 0 53270 52088 "
+        },
+        {
+          "args": "173 1 6 28 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "174 2 7 10 ",
+          "function": "typed",
+          "result": "36 52 52 1 7802 8 7512 53254 52090 "
+        },
+        {
+          "args": "174 2 7 10 ",
+          "function": "heap",
+          "result": "-2546 +2546 60 0 1 2 68 "
+        },
+        {
+          "args": "175 1 0 0 ",
+          "function": "typed",
+          "result": "44 54 54 1 7528 -1 0 53254 52090 "
+        },
+        {
+          "args": "175 1 0 0 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "176 0 1 52 ",
+          "function": "typed",
+          "result": "82 89 89 1 7696 4 7488 53254 52090 "
+        },
+        {
+          "args": "176 0 1 52 ",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "177 0 6 11 ",
+          "function": "FldFreeMemory",
+          "result": "0 0 -1 -1 0 -1 0 53364 52090 "
+        },
+        {
+          "args": "177 0 6 11 ",
+          "function": "heap",
+          "result": "-2232 -2440 "
+        },
+        {
+          "args": "",
+          "function": "FrmDeleteForm",
+          "result": "53740"
+        },
+        {
+          "args": "deleted",
+          "function": "heap",
+          "result": "-1418 -2256 -2272 -2546 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

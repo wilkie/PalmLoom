@@ -422,18 +422,22 @@ impl Engine {
     }
 
     pub(super) fn delete_form(&mut self, form: u32) -> Answer {
-        // A field of its with the focus lets go of it, and of Graffiti's
-        // shift [measured: case:expensewho#back, Expense's note written
-        // and closed; case:addrdelete#listed].
+        // Its fields' memory freed, the insertion point left as it is [read
+        // out: Palm III ROM 3.0 +$3CC3C; measured: case:fieldheap].
+        // Graffiti's shift goes where a field with the focus set it
+        // [measured: case:expensewho#back, Expense's note written and
+        // closed; case:addrdelete#listed].
         for index in 0..self.object_count(form)? {
             if let (FIELD, at) = self.object(form, index)? {
-                self.release_focus_of(at)?;
+                if self.graffiti_auto && self.field_attr(at)? & super::fields::HAS_FOCUS != 0 {
+                    self.graffiti[0] = false;
+                    self.set_upper_shift(false)?;
+                }
+                self.free_field_text(at)?;
             }
         }
-        let behind = self.read32(form + BITS_BEHIND)?;
-        if behind != 0 {
-            self.forget_window(behind)?;
-        }
+        // What it saved behind it, if it was not erased, stays in the heap
+        // [read out: +$3CC56; measured: case:fieldheap].
         self.forget_window(form)?;
         if self.forms.active == form {
             self.dispose_menu()?;

@@ -1,0 +1,3 @@
+about = "What 178 random calls on fields leave in the dynamic heap, chunk by chunk, seed 3"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

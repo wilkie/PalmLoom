@@ -1801,9 +1801,18 @@ with their bits; and the bits saved behind menus, dialogs and the insertion
 point, compressed as the device compresses them (`savedbits`). Saved bits
 less than sixteen across are never compressed, so the insertion point's
 turns take less than they were charged. Bits past a saved width not of whole
-words are the device's stack's, and not modelled. A field's chunks are not
-yet all as the device's: the first character typed makes one of sixteen
-bytes there, and its lines have a chunk of their own.
+words are the device's stack's, and not modelled.
+
+A field's memory is as well (`fieldheap`): a block for its text that grows
+by sixteen bytes or a fifth as it is typed in, a chunk for its lines, made
+and freed when the device does, though not what is in it, and the insertion
+point's saved bits, taken away and made again in the device's order. That
+order showed where the insertion point was wrong on the screen too: only
+taking the focus and setting the font change its height, a selection set
+draws it again, and in a field of one line it always shows. A form deleted
+frees its fields' text, which PalmLoom had left, and not the bits it saved
+behind it, which PalmLoom had freed. A field too short for one line reads
+past its lines on the device, and is not modelled.
 
 ## Risks
 
