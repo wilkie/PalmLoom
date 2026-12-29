@@ -862,8 +862,7 @@ impl Engine {
         // does after its tap: traced).
         self.woken_by_pen(at);
         self.events.drag = None;
-        self.events.touch = Some((x, y, self.events.ticks + ticks));
-self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
+        self.pressed((x, y), at, ticks);
         self.events.pen = (x, y, true);
         self.events.said_down = true;
         self.events.entered_for_pen = false;
@@ -1986,6 +1985,18 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
             .min()
     }
 
+    /// The pen put down at a tick, and held so many: come to late, the
+    /// program busy, it is lifted no later for that, and its digitizer
+    /// read on the same ticks [measured: case:corpus/sabtaps, its trace].
+    /// Lifted already, it is taken as down from now, to be said lifted at
+    /// once (`already_lifted`).
+    fn pressed(&mut self, (x, y): (i16, i16), at: u32, held: u32) {
+        let now = self.events.ticks;
+        let down = if at + held > now { at.min(now) } else { now };
+        self.events.touch = Some((x, y, down + held));
+        self.events.presses.push((down, down + held, x));
+    }
+
     /// The next tap or keys asked for, the time passing to them: the pen
     /// down, for `EvtGetEvent` to say, or the keys queued.
     fn tap_now(&mut self) {
@@ -1996,8 +2007,7 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.woken_by_pen(at);
                 self.events.drag = None;
-        self.events.touch = Some((x, y, self.events.ticks + ticks));
-self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
+                self.pressed((x, y), at, ticks);
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;
@@ -2083,8 +2093,7 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
             Some(Later::Tap { x, y, at, ticks }) => {
                 self.already_lifted(at + ticks);
                 self.events.drag = None;
-        self.events.touch = Some((x, y, self.events.ticks + ticks));
-self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
+                self.pressed((x, y), at, ticks);
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;

@@ -1954,6 +1954,10 @@ set further off than there are ticks goes off never, not a fault
 ticks again and again as they turn, comes out the device's only where the
 two keep within some hundredths of a tick.
 
+A tap a program comes to late, in the middle of a frame, is lifted when
+the pen is, not as long after it is come to, and the digitizer read on the
+same ticks (`corpus/sabtaps`, from 3 of 10 pictures to all).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
