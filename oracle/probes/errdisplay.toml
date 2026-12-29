@@ -1,0 +1,3 @@
+about = "ErrDisplayFileLineMsg: its text, the flags it sets, and SysReset called"
+configurations = ["iii-30"]
+timeout = 120

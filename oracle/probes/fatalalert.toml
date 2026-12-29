@@ -1,0 +1,3 @@
+about = "SysFatalAlert: its dialog, its button, and what it leaves"
+configurations = ["iii-30"]
+timeout = 120

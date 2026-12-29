@@ -1841,6 +1841,16 @@ answers that it is the ROM's, where PalmLoom could not find it. The clipboard's
 and the category trigger's calls of the later systems' headers are not in this
 ROM.
 
+What programs gathered from the archive call that PalmLoom had not was counted
+in their code: of 282, 228 can call `ErrDisplayFileLineMsg` and 12 `SysReset`.
+Both are kept, and `SysFatalAlert` between them (`errdisplay`, `fatalalert`): a
+program that finds something wrong shows the device's "Fatal Error" with its
+own words, and Reset ends the run as a reset, not as a trap not kept. What the
+Launcher does after a reset is not run. The debug ROM's dialog is another, not
+modelled. Next by that count are the beaming calls, `ExgAccept`, `ExgReceive`
+and `ExgSend`, in five programs; most others are later systems' calls, which a
+program asks the version before making.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

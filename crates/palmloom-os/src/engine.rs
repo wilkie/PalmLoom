@@ -29,6 +29,7 @@ pub use events::Step;
 mod features;
 mod find;
 mod fields;
+mod fatal;
 mod float;
 mod fpl;
 mod font;
@@ -138,6 +139,8 @@ pub(super) const SYS_UI_APP_SWITCH: u16 = 0xA0A7;
 /// `SysAppLauncherDialog`, which nothing PalmLoom does calls: patched, as
 /// Kids Pilot patches it, nothing follows.
 const SYS_APP_LAUNCHER_DIALOG: u16 = 0xA0B4;
+/// `SysReset`, which a fatal error ends in.
+pub(super) const SYS_RESET: u16 = 0xA08C;
 
 /// The address the table has for a trap that is the system's own.
 fn routine(selector: u16) -> u32 {
@@ -162,6 +165,8 @@ pub enum Stop {
     Returned,
     /// The budget of instructions was spent.
     Budget,
+    /// The device reset, by the program or a fatal error.
+    Reset,
     /// A trap that is not kept.
     Unimplemented { selector: u16, pc: u32 },
     /// Something the engine does not model, in words.
@@ -878,6 +883,9 @@ impl Engine {
             0xA15C => self.fld_set_usable(),
             0xA088 => self.err_exception_list(),
             0xA1D6 => self.tbl_set_row_selectable(),
+            0xA084 => self.err_display_file_line_msg(),
+            0xA08C => self.sys_reset(),
+            0xA0AD => self.sys_fatal_alert(),
             0xA085 => self.err_set_jump(),
             0xA086 => self.err_long_jump(),
             0xA087 => self.err_throw(),
@@ -1691,7 +1699,7 @@ impl Engine {
     /// measured.
     fn sys_set_trap_address(&mut self) -> Answer {
         let (selector, routine) = (self.arg16(0)?, self.arg32(2)?);
-        if !matches!(selector, WIN_ADD_WINDOW | SYS_UI_APP_SWITCH | SYS_APP_LAUNCHER_DIALOG) {
+        if !matches!(selector, WIN_ADD_WINDOW | SYS_UI_APP_SWITCH | SYS_APP_LAUNCHER_DIALOG | SYS_RESET) {
             return fault(format!("SysSetTrapAddress of {selector:04X}: not measured"));
         }
         let index = selector.wrapping_sub(traps::SYSTEM_BASE);

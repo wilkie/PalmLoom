@@ -608,10 +608,11 @@ impl Engine {
     }
 
     /// The dynamic heap as a program finds it, its stack yet to be made:
-    /// the system's chunks where they are.
+    /// the system's chunks where they are; and its flags of errors.
     pub(super) fn leave_system_chunks(&mut self) -> Answer {
         let held = |size, handle| Chunk { size, locks: 0, handle, spare: 0, owner: 0 };
         self.write16(HEAP, 0x8000)?;
+        self.write16(super::fatal::ERRORS, super::fatal::ERRORS_AT_START)?;
         self.write16(HEAP + 6, DYNAMIC_HANDLES as u16)?;
         let mut from = self.heaps[DYNAMIC].first();
         for (size, place) in SYSTEM_MOVABLE {

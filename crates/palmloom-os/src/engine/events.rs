@@ -1991,6 +1991,34 @@ impl Engine {
         self.enqueue(event)
     }
 
+    /// The pen's strokes that were only looked at as they came, left for
+    /// `EvtGetEvent` to give: each its going down, where it did, and its
+    /// lifting, at the point the pen is at now, its own two points the data
+    /// [measured: case:fatalalert#event].
+    pub(super) fn leave_strokes(&mut self, strokes: &[super::fatal::Stroke]) {
+        let (x, y, _) = self.events.pen;
+        self.events.touch = None;
+        self.events.said_down = false;
+        // Those left before are at that point too.
+        for event in self.events.queue.iter_mut().filter(|event| event[..2] == PEN_UP.to_be_bytes()) {
+            event[4..6].copy_from_slice(&x.to_be_bytes());
+            event[6..8].copy_from_slice(&y.to_be_bytes());
+        }
+        for &[start, end] in strokes {
+            for (kind, at) in [(PEN_DOWN, start), (PEN_UP, (x, y))] {
+                let mut event = [0; EVENT];
+                event[..2].copy_from_slice(&kind.to_be_bytes());
+                event[2] = u8::from(kind == PEN_DOWN);
+                let data = if kind == PEN_UP { [at, start, end] } else { [at, (0, 0), (0, 0)] };
+                for (offset, (x, y)) in [4, 8, 12].into_iter().zip(data) {
+                    event[offset..offset + 2].copy_from_slice(&x.to_be_bytes());
+                    event[offset + 2..offset + 4].copy_from_slice(&y.to_be_bytes());
+                }
+                self.events.queue.push_back(event);
+            }
+        }
+    }
+
     /// An event of a type, its data a form's id, the rest nought: as
     /// `FrmGotoForm` and `FrmPopupForm` queue them [measured: case:forms].
     pub(super) fn enqueue_form_event(&mut self, kind: u16, form: u16) -> Answer {
