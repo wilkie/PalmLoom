@@ -129,6 +129,8 @@ pub(super) enum Step {
     Erase([i32; 4]),
     /// The current font.
     Font(u8),
+    /// The indicators of a table's row edited inverted, or its selection.
+    Marked(u32),
     /// The row edited drawn again, its field put where it now is.
     Refit(u32),
     /// A text item's routine has loaded it to be edited.
@@ -151,8 +153,6 @@ pub(super) enum Step {
         event: u32,
         data: Vec<u8>,
     },
-    /// A rectangle of the draw window inverted: a selected item's.
-    Invert([i32; 4]),
     /// A form closed, as `frmCloseEvent` closes it: erased and deleted.
     Closed(u32),
     /// What the trap that waited answers, in D0.
@@ -326,13 +326,12 @@ impl Engine {
         Ok(found)
     }
 
-    /// Where an item not placed would be, as `TblGetItemBounds` reckons
-    /// it of any: below the usable rows from the top one to it, right of
+    /// Where an item is, or would be, as `TblGetItemBounds` reckons it: below the usable rows from the top one to it, right of
     /// the usable columns before it and their spaces; its column's width,
     /// and its row's height for text, else its font's line [read out:
     /// Palm III ROM 3.0 +$4E2C4, `TblGetItemBounds`]. Handy Shopper asks
     /// of a column not usable.
-    fn unplaced_item_bounds(&self, table: u32, row: u16, column: u16) -> Result<[i32; 4], Stop> {
+    fn bounds_of_item(&self, table: u32, row: u16, column: u16) -> Result<[i32; 4], Stop> {
         let [mut x, mut y, ..] = self.rect_at_table(table)?;
         for above in self.read16(table + TOP_ROW)?..row {
             if self.row_flag(table, above, ROW_USABLE)? {
@@ -407,18 +406,14 @@ impl Engine {
                     bounds: [x, y, wide, tall],
                 });
             }
-            // The item selected, drawn so [measured: case:addrdelete#listed,
-            // the Address Book's selection made before its form is drawn].
-            if self.read16(table + ATTR)? & SELECTED != 0
-                && self.read16(table + CURRENT_ROW)? == row
-            {
-                let current = self.read16(table + CURRENT_COLUMN)?;
-                if let Some(&(_, x, wide)) = columns.iter().find(|&&(column, _, _)| column == current) {
-                    let shown = self.highlight(table, row, current, [x, y, wide, tall])?;
-                    steps.push_back(Step::Invert(shown));
-                }
-            }
             steps.push_back(Step::Valid { table, row });
+        }
+        // Drawn whole, not again, what is edited or selected marked so
+        // after every row [read out: Palm III ROM 3.0 +$4DDF4, +$4DF92;
+        // measured: case:addrdelete#listed, the Address Book's selection
+        // made before its form is drawn; case:tblcalls].
+        if !invalid_only {
+            steps.push_back(Step::Marked(table));
         }
         if bottom < top + height {
             steps.push_back(Step::Erase([left, bottom, width, top + height - bottom]));
@@ -447,7 +442,6 @@ impl Engine {
                 Step::Object { form, kind, at } => self.draw_object(form, kind, at)?,
                 Step::Draw(window) => self.draw = window,
                 Step::Clip(clip) => self.clip_to(clip)?,
-                Step::Invert(bounds) => self.rectangle_in_draw(bounds, 0, Mode::Invert)?,
                 Step::Closed(form) => {
                     self.erase_form(form)?;
                     self.delete_form(form)?;
@@ -476,6 +470,7 @@ impl Engine {
                     }
                 }
                 Step::Refit(table) => self.refit_edited(table)?,
+                Step::Marked(table) => self.mark_current(table)?,
                 Step::Grabbed {
                     table,
                     row,
@@ -763,7 +758,10 @@ impl Engine {
         self.cpu.cycles += 10_000 + 5_700 * chars as u64;
         match self.byte(item)? {
             CHECKBOX_ITEM => {
-                self.draw_text(CHECK_FONT, &[u8::from(value != 0)], (x, y), Ink::Paint)
+                // A control as wide as its column, kept within it [read out:
+                // Palm III ROM 3.0 +$4CB3C; measured: case:tblcalls].
+                let (_, tall) = Self::measured(CHECK_FONT, b"")?;
+                self.draw_text_within([x, y, wide, tall], CHECK_FONT, &[u8::from(value != 0)], (x, y), Ink::Paint)
             }
             // A label in the standard font, whatever the item's own
             // [measured: case:tablefonts#open, labels bold, large and
@@ -776,9 +774,13 @@ impl Engine {
                 self.draw_text(font, &text, (x + wide - width, y), Ink::Paint)
             }
             NUMERIC_ITEM => {
-                let text = value.to_string().into_bytes();
+                // Without a sign; one wider than its column begins far off
+                // to the right, half of what is left as if without a sign
+                // too [read out: Palm III ROM 3.0 +$4C9DC, +$4CA1C].
+                let text = (value as u16).to_string().into_bytes();
                 let (width, _) = Self::measured(BOLD, &text)?;
-                self.draw_text(BOLD, &text, (x + (wide - width + 1) / 2, y), Ink::Paint)
+                let by = i32::from((wide - width + 1) as u16 >> 1);
+                self.draw_text(BOLD, &text, (i32::from((x + by) as i16), y), Ink::Paint)
             }
             DATE_ITEM => {
                 if value == -1 {
@@ -878,7 +880,8 @@ impl Engine {
         // moved up to another row].
         let row = self.read16(table + CURRENT_ROW)?;
         let edited = self.read16(table + ATTR)? & EDITING != 0
-            && self.item_bounds(table, row, 0)?.is_some()
+            && row >= self.read16(table + TOP_ROW)?
+            && self.row_flag(table, row, ROW_USABLE)?
             && self.row_flag(table, row, ROW_INVALID)?;
         if !edited {
             return self.draw_table_steps(table, true);
@@ -889,14 +892,27 @@ impl Engine {
         self.run_clipped(table, steps)
     }
 
+    /// What a table drawn whole is marked with: the indicators of the row
+    /// it edits, or else its selection.
+    fn mark_current(&mut self, table: u32) -> Answer {
+        let attr = self.read16(table + ATTR)?;
+        let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
+        if attr & EDITING != 0 {
+            self.invert_edit_indicators(table, row, column)
+        } else if attr & SELECTED != 0 {
+            let bounds = self.bounds_of_item(table, row, column)?;
+            self.rectangle_in_draw(bounds, 0, Mode::Invert)
+        } else {
+            Ok(())
+        }
+    }
+
     /// The indicators of the row edited inverted, the table's field given
     /// the item's bounds, and the insertion point on [read out: +$4DF96].
     fn refit_edited(&mut self, table: u32) -> Answer {
         let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
         self.invert_edit_indicators(table, row, column)?;
-        let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? else {
-            return fault("TblRedrawTable of the row edited, its column not shown: not measured");
-        };
+        let [x, y, wide, tall] = self.bounds_of_item(table, row, column)?;
         let wide = self.text_wide(self.item_at(table, row, column)?, wide)?;
         let field = table + TABLE_FIELD;
         self.write_rectangle(field + 2, [x, y, wide, tall])?;
@@ -945,11 +961,7 @@ impl Engine {
     pub(super) fn tbl_set_row_height(&mut self) -> Answer {
         let (table, row, height) = (self.table_arg()?, self.row_arg(4)?, self.arg16(6)?);
         let at = self.row_at(table, row)? + ROW_HEIGHT;
-        if self.read16(at)? != height {
-            self.write16(at, height)?;
-            self.set_row_flag(table, row, ROW_INVALID, true)?;
-        }
-        Ok(())
+        self.write16(at, height)
     }
 
     pub(super) fn tbl_set_item_int(&mut self) -> Answer {
@@ -1167,16 +1179,7 @@ impl Engine {
     /// RectangleType *rP)`: where it is drawn.
     pub(super) fn tbl_get_item_bounds(&mut self) -> Answer {
         let (table, row, column) = (self.table_arg()?, self.row_arg(4)?, self.arg16(6)?);
-        let Some(mut bounds) = self.item_bounds(table, row, column)? else {
-            let bounds = self.unplaced_item_bounds(table, row, column)?;
-            return self.write_rectangle(self.arg32(8)?, bounds);
-        };
-        // A row across the table's foot, cut at it; one under it, whole
-        // [measured: case:tablepartial, rows 5 and 6].
-        let [_, top, _, height] = self.rect_at_table(table)?;
-        if bounds[1] < top + height {
-            bounds[3] = bounds[3].min(top + height - bounds[1]);
-        }
+        let bounds = self.bounds_of_item(table, row, column)?;
         self.write_rectangle(self.arg32(8)?, bounds)
     }
 
@@ -1241,7 +1244,7 @@ impl Engine {
     }
 
     /// `void TblUnhighlightSelection(TableType *tableP)`: with nothing
-    /// selected, nothing; a selection's item inverted again,
+    /// selected, nothing; a selection's item inverted again, where shown,
     /// and nothing selected [measured: case:launchercat#pick,
     /// the Launcher's Category, a program's trigger chosen].
     pub(super) fn tbl_unhighlight_selection(&mut self) -> Answer {
@@ -1257,8 +1260,10 @@ impl Engine {
             return Ok(());
         }
         let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
-        let bounds = self.highlighted(table, row, column)?;
-        self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
+        if attr & VISIBLE != 0 {
+            let bounds = self.bounds_of_item(table, row, column)?;
+            self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
+        }
         self.write16(table + ATTR, attr & !SELECTED)
     }
 
@@ -1384,7 +1389,7 @@ impl Engine {
                 return Ok(false);
             }
         }
-        let shown = self.pressed_bounds(table, row, column, bounds)?;
+        let shown = self.pressed_bounds(table, row, column)?;
         if style == POPUP_ITEM {
             // The event made a pen's going down, for a control of the
             // item's; the pen beside that, at its left, nothing [read out:
@@ -1439,9 +1444,9 @@ impl Engine {
     /// popup's control, as wide as its label and 17, at its right
     /// [measured: case:tablehold#popup held, #note held]; of any other
     /// what its selection inverts.
-    fn pressed_bounds(&mut self, table: u32, row: u16, column: u16, bounds: [i32; 4]) -> Result<[i32; 4], Stop> {
+    fn pressed_bounds(&self, table: u32, row: u16, column: u16) -> Result<[i32; 4], Stop> {
         let item = self.item_at(table, row, column)?;
-        let [x, y, wide, tall] = self.highlight(table, row, column, bounds)?;
+        let [x, y, wide, tall] = self.bounds_of_item(table, row, column)?;
         let of_it = match self.byte(item)? {
             TEXT_NOTE_ITEM => return Ok([x + wide - NOTE_WIDE, y, NOTE_WIDE, NOTE_TALL]),
             POPUP_ITEM => {
@@ -1495,8 +1500,8 @@ impl Engine {
         let attr = self.read16(table + ATTR)?;
         if attr & SELECTED != 0 {
             let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
-            if let Some(before) = self.item_bounds(table, row, column)? {
-                let before = self.highlight(table, row, column, before)?;
+            if self.item_bounds(table, row, column)?.is_some() {
+                let before = self.bounds_of_item(table, row, column)?;
                 let inverted = self.rectangle_in_draw(before, 0, Mode::Invert);
                 inverted?;
             }
@@ -1693,9 +1698,7 @@ impl Engine {
             }
             before = spacing;
         }
-        let Some([_, top, _, _]) = self.item_bounds(table, row, column)? else {
-            return Ok(());
-        };
+        let [_, top, _, _] = self.bounds_of_item(table, row, column)?;
         if !begun {
             return Ok(());
         }
@@ -1736,9 +1739,6 @@ impl Engine {
             self.read16(slots + 4)?,
             self.read16(slots + 6)?,
         );
-        if self.item_bounds(table, row, column)?.is_none() {
-            return fault("TblGrabFocus of an item not shown");
-        }
         let field = table + TABLE_FIELD;
         if self.read32(field + super::fields::HANDLE)? != 0 || handle == 0 {
             // Its text the routine's own (`draw_loaded`), or no text, as an
@@ -2024,9 +2024,7 @@ impl Engine {
 impl Engine {
     /// `void TblInsertRow(TableType *tableP, Int16 row)`: the rows from it
     /// moved down one, attributes and items, the last let go; the row
-    /// inserted as the one there was, but invalid. What its attributes are
-    /// is not measured: To Do sets them all after [measured: case:todoedit,
-    /// its trace].
+    /// inserted as the one there was [measured: case:tblcalls].
     pub(super) fn tbl_insert_row(&mut self) -> Answer {
         let table = self.table_arg()?;
         let row = self.arg16(4)?;
@@ -2046,37 +2044,20 @@ impl Engine {
                 self.write(base + u32::from(to) * size, &bytes)?;
             }
         }
-        self.set_row_flag(table, row, ROW_INVALID, true)
+        // What is edited or selected moves with its row; nothing is said
+        // invalid [read out: Palm III ROM 3.0 +$4F132; measured:
+        // case:tblcalls2].
+        let current = self.read16(table + CURRENT_ROW)?;
+        if row < rows - 1 && row <= current && self.read16(table + ATTR)? & (EDITING | SELECTED) != 0 {
+            self.write16(table + CURRENT_ROW, current + 1)?;
+        }
+        Ok(())
     }
 }
 
 impl Engine {
     /// An item made the one selected, inverted, and the one selected before
     /// put back, in the window drawn in.
-    /// What of an item its selection inverts: its width, and from its
-    /// row's top its own font's line's height, whatever the row's height,
-    /// taller or shorter [measured: case:tabletall, rows of 11, 17, 24 and
-    /// 8, a label and a number; case:addrlabeltap#label, the Address
-    /// Book's rows of 17; case:tablefonts, bold 11, large 14, large bold
-    /// 15].
-    fn highlight(&mut self, table: u32, row: u16, column: u16, [x, y, wide, _]: [i32; 4]) -> Result<[i32; 4], Stop> {
-        let was = self.font;
-        self.font = self.byte(self.item_at(table, row, column)? + ITEM_FONT)?;
-        let tall = self.line_height();
-        self.font = was;
-        Ok([x, y, wide, tall?])
-    }
-
-    /// What selecting an item inverts, one not shown too, where
-    /// `TblGetItemBounds` says it would be [read out: Palm III ROM 3.0
-    /// +$4E49A; measured: case:tblhandle#row not usable, #below the foot].
-    fn highlighted(&mut self, table: u32, row: u16, column: u16) -> Result<[i32; 4], Stop> {
-        match self.item_bounds(table, row, column)? {
-            Some(bounds) => self.highlight(table, row, column, bounds),
-            None => self.unplaced_item_bounds(table, row, column),
-        }
-    }
-
     fn select_item(&mut self, table: u32, row: u16, column: u16) -> Answer {
         let attr = self.read16(table + ATTR)?;
         if attr & SELECTED != 0 {
@@ -2084,10 +2065,10 @@ impl Engine {
                 self.read16(table + CURRENT_ROW)?,
                 self.read16(table + CURRENT_COLUMN)?,
             );
-            let before = self.highlighted(table, before_row, before_column)?;
+            let before = self.bounds_of_item(table, before_row, before_column)?;
             self.rectangle_in_draw(before, 0, Mode::Invert)?;
         }
-        let shown = self.highlighted(table, row, column)?;
+        let shown = self.bounds_of_item(table, row, column)?;
         self.rectangle_in_draw(shown, 0, Mode::Invert)?;
         self.write16(table + CURRENT_ROW, row)?;
         self.write16(table + CURRENT_COLUMN, column)?;
@@ -2097,16 +2078,14 @@ impl Engine {
     /// `void TblSelectItem(TableType *tableP, Int16 row, Int16 column)`:
     /// the item selected as the pen selects it, in the active form
     /// [measured: case:addrlook, the Address Book's look-up]; of a table not
-    /// drawn yet, only said selected, drawn so when it is [measured:
-    /// case:addrdelete#listed]; one not shown too (`highlighted`).
+    /// shown, nothing [read out: Palm III ROM 3.0 +$4E4EA; measured:
+    /// case:tblcalls3]; one not shown too, where it would be.
     pub(super) fn tbl_select_item(&mut self) -> Answer {
         let table = self.table_arg()?;
         let (row, column) = (self.arg16(4)?, self.arg16(6)?);
         let attr = self.read16(table + ATTR)?;
         if attr & VISIBLE == 0 {
-            self.write16(table + CURRENT_ROW, row)?;
-            self.write16(table + CURRENT_COLUMN, column)?;
-            return self.write16(table + ATTR, attr | SELECTED);
+            return Ok(());
         }
         self.select_item(table, row, column)
     }

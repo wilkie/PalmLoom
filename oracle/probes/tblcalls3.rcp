@@ -1,0 +1,8 @@
+// The table a random sequence of calls works on.
+
+FORM ID 4010 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Table calls"
+    TABLE ID 4011 AT (5 20 145 90) ROWS 5 COLUMNS 5 COLUMNWIDTHS 14 20 35 45 20
+END

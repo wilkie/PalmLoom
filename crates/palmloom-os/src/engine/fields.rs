@@ -808,6 +808,7 @@ impl Engine {
         let [left, top, width, height] = shape.bounds;
         let (from, to) = self.selection(field)?;
         let mut written = (left, left);
+        let mut over = 0;
         if let Some((start, end)) = span {
             let mut text = shape.text[start..end].to_vec();
             if text.last() == Some(&b'\n') {
@@ -843,6 +844,7 @@ impl Engine {
                 // [read out: Palm III ROM 3.0 +$33646; measured:
                 // case:fieldcalls3].
                 let end = x + run + wide;
+                over = end - left;
                 written = (x, if end - left < width { end } else { end.min(left + width - 1) });
                 run = font::tab(run + wide);
             }
@@ -854,8 +856,12 @@ impl Engine {
         // case:corpus/hmaki#first, HMaki's score, 10 high].
         let row = y + shape.line - 1;
         if attr & UNDERLINED != 0 && (!single || row < top + height) {
+            // Of more lines, nothing clips it to the field: text just as
+            // wide, its last dot is one past, but right-justified [read out: Palm III ROM 3.0
+            // +$3365E; measured: case:tblcalls2].
+            let past = i32::from(!single && attr & JUSTIFICATION != RIGHT_ALIGN && over >= width) * (over + 1 - width);
             self.rectangle_in_draw(
-                [left, y + shape.line - 1, width, 1],
+                [left, row, width + past, 1],
                 0,
                 // Its dots on the display's even columns, whatever the
                 // row [measured: case:fields#empty, where the fields'

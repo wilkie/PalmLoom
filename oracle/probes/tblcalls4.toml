@@ -1,0 +1,3 @@
+about = "Table calls in a pseudo-random order, seed 10, on a table of five rows and five kinds of item, and all the table answers after every one"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

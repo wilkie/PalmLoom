@@ -1,0 +1,539 @@
+{
+  "case": "tblcalls4",
+  "caseHash": "sha256:c6ea3166964254320a46823efafb429d1ff9744db60266fb94423fd04a64f8e0",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "0F9B3488 1826 0 0 159 74"
+        },
+        {
+          "args": "0 1 4 3 ",
+          "function": "TblSetColumnSpacing",
+          "result": "- us-11 us-11 us-11 us-11 us-11 4 11 123 31 20 11 0 0 0 "
+        },
+        {
+          "args": "0 1 4 3 ",
+          "function": "drawn",
+          "result": "0F9B3488 1826 0 0 159 74"
+        },
+        {
+          "args": "1 2 4 2 ",
+          "function": "TblDrawTable",
+          "result": "- us-11 us-11 us-11 us-11 us-11 4 12 123 42 20 11 5 0 5 "
+        },
+        {
+          "args": "1 2 4 2 ",
+          "function": "drawn",
+          "result": "0F9B3488 1826 0 0 159 74"
+        },
+        {
+          "args": "2 0 0 25 ",
+          "function": "TblSetRowHeight",
+          "result": "- us-26 us-11 us-11 us-11 us-11 4 10 5 20 14 11 0 0 0 "
+        },
+        {
+          "args": "2 0 0 25 ",
+          "function": "drawn",
+          "result": "0F9B3488 1826 0 0 159 74"
+        },
+        {
+          "args": "3 1 1 15 ",
+          "function": "TblUnhighlightSelection",
+          "result": "- us-26 us-11 us-11 us-11 us-11 4 11 20 46 20 11 0 0 0 "
+        },
+        {
+          "args": "3 1 1 15 ",
+          "function": "drawn",
+          "result": "0F9B3488 1826 0 0 159 74"
+        },
+        {
+          "args": "4 2 1 17 ",
+          "function": "TblSetItemFont",
+          "result": "- us-26 us-11 us-11 us-11 us-11 4 12 20 57 20 14 0 0 0 "
+        },
+        {
+          "args": "4 2 1 17 ",
+          "function": "drawn",
+          "result": "0F9B3488 1826 0 0 159 74"
+        },
+        {
+          "args": "5 1 2 27 ",
+          "function": "TblRedrawTable",
+          "result": "- us-26 us-11 us-11 us-11 us-11 4 11 41 46 35 11 0 0 0 "
+        },
+        {
+          "args": "5 1 2 27 ",
+          "function": "drawn",
+          "result": "0F9B3488 1826 0 0 159 74"
+        },
+        {
+          "args": "6 4 2 26 ",
+          "function": "TblSelectItem",
+          "result": "4 2 - us-26 us-11 us-11 us-11 us-11 4 14 41 79 35 11 0 0 0 "
+        },
+        {
+          "args": "6 4 2 26 ",
+          "function": "drawn",
+          "result": "1710A680 2211 0 0 159 89"
+        },
+        {
+          "args": "7 4 1 5 ",
+          "function": "TblDrawTable",
+          "result": "4 2 - us-26 us-11 us-11 us-11 us-11 4 14 20 79 20 11 5 0 5 "
+        },
+        {
+          "args": "7 4 1 5 ",
+          "function": "drawn",
+          "result": "5945C03E 2551 0 0 159 89"
+        },
+        {
+          "args": "8 1 3 11 ",
+          "function": "TblSetRowStaticHeight",
+          "result": "4 2 - us-26 us-11 us-11 us-11 us-11 4 11 77 46 45 11 0 0 0 "
+        },
+        {
+          "args": "8 1 3 11 ",
+          "function": "drawn",
+          "result": "5945C03E 2551 0 0 159 89"
+        },
+        {
+          "args": "9 2 4 4 ",
+          "function": "TblRedrawTable",
+          "result": "4 2 - us-26 us-11 us-11 us-11 us-11 4 12 123 57 20 11 0 0 0 "
+        },
+        {
+          "args": "9 2 4 4 ",
+          "function": "drawn",
+          "result": "5945C03E 2551 0 0 159 89"
+        },
+        {
+          "args": "10 2 0 23 ",
+          "function": "TblSetItemInt",
+          "result": "4 2 - us-26 us-11 us-11 us-11 us-11 4 12 5 57 14 11 0 0 0 "
+        },
+        {
+          "args": "10 2 0 23 ",
+          "function": "drawn",
+          "result": "5945C03E 2551 0 0 159 89"
+        },
+        {
+          "args": "11 2 0 25 ",
+          "function": "TblRemoveRow",
+          "result": "4 2 - us-26 us-11 us-11 us-11 -si11 3 13 5 57 14 11 0 0 0 "
+        },
+        {
+          "args": "11 2 0 25 ",
+          "function": "drawn",
+          "result": "5945C03E 2551 0 0 159 89"
+        },
+        {
+          "args": "12 2 1 21 ",
+          "function": "TblSetRowSelectable",
+          "result": "4 2 - us-26 us-11 us-11 us-11 -si11 3 13 20 57 20 11 0 0 0 "
+        },
+        {
+          "args": "12 2 1 21 ",
+          "function": "drawn",
+          "result": "5945C03E 2551 0 0 159 89"
+        },
+        {
+          "args": "13 4 3 2 ",
+          "function": "TblRedrawTable",
+          "result": "4 2 - us-26 us-11 us-11 us-11 -si11 3 0 77 79 45 11 0 0 0 "
+        },
+        {
+          "args": "13 4 3 2 ",
+          "function": "drawn",
+          "result": "1B2A777F 2092 0 0 159 78"
+        },
+        {
+          "args": "14 4 3 29 ",
+          "function": "TblSetRowHeight",
+          "result": "4 2 - us-26 us-11 us-11 us-11 -si30 3 0 77 79 45 30 0 0 0 "
+        },
+        {
+          "args": "14 4 3 29 ",
+          "function": "drawn",
+          "result": "1B2A777F 2092 0 0 159 78"
+        },
+        {
+          "args": "15 1 1 28 ",
+          "function": "TblRedrawTable",
+          "result": "4 2 - us-26 us-11 us-11 us-11 -si30 3 11 20 46 20 11 0 0 0 "
+        },
+        {
+          "args": "15 1 1 28 ",
+          "function": "drawn",
+          "result": "1B2A777F 2092 0 0 159 78"
+        },
+        {
+          "args": "16 4 4 0 ",
+          "function": "TblSetItemInt",
+          "result": "4 2 - us-26 us-11 us-11 us-11 -si30 3 0 123 79 20 11 0 0 0 "
+        },
+        {
+          "args": "16 4 4 0 ",
+          "function": "drawn",
+          "result": "1B2A777F 2092 0 0 159 78"
+        },
+        {
+          "args": "17 1 3 29 ",
+          "function": "TblGrabFocus",
+          "result": "1 3 E us-26 us-11 us-11 us-11 -si30 3 11 77 46 45 11 1 0 0 "
+        },
+        {
+          "args": "17 1 3 29 ",
+          "function": "drawn",
+          "result": "231DC884 2577 0 0 159 78"
+        },
+        {
+          "args": "18 2 2 14 ",
+          "function": "TblSetRowStaticHeight",
+          "result": "1 3 E us-26 us-11 us-11 us-11 -si30 3 13 41 57 35 11 0 0 0 "
+        },
+        {
+          "args": "18 2 2 14 ",
+          "function": "drawn",
+          "result": "231DC884 2577 0 0 159 78"
+        },
+        {
+          "args": "19 1 3 27 ",
+          "function": "TblSetRowUsable",
+          "result": "1 3 E us-26 us-11 us-11 us-11 -si30 3 11 77 46 45 11 0 0 0 "
+        },
+        {
+          "args": "19 1 3 27 ",
+          "function": "drawn",
+          "result": "231DC884 2577 0 0 159 78"
+        },
+        {
+          "args": "20 4 1 20 ",
+          "function": "TblDrawTable",
+          "result": "1 3 E us-26 us-11 us-11 us-11 -si30 3 0 20 79 20 11 4 0 4 "
+        },
+        {
+          "args": "20 4 1 20 ",
+          "function": "drawn",
+          "result": "7E9C2B72 2415 0 0 159 78"
+        },
+        {
+          "args": "21 4 2 6 ",
+          "function": "no TblGrabFocus",
+          "result": "1 3 E us-26 us-11 us-11 us-11 -si30 3 0 41 79 35 11 0 0 0 "
+        },
+        {
+          "args": "21 4 2 6 ",
+          "function": "drawn",
+          "result": "7E9C2B72 2415 0 0 159 78"
+        },
+        {
+          "args": "22 0 2 18 ",
+          "function": "TblSetRowUsable",
+          "result": "1 3 E -s-26 us-11 us-11 us-11 -si30 3 10 41 20 35 11 0 0 0 "
+        },
+        {
+          "args": "22 0 2 18 ",
+          "function": "drawn",
+          "result": "7E9C2B72 2415 0 0 159 78"
+        },
+        {
+          "args": "23 3 0 3 ",
+          "function": "no TblGrabFocus",
+          "result": "1 3 E -s-26 us-11 us-11 us-11 -si30 3 14 5 42 14 11 0 0 0 "
+        },
+        {
+          "args": "23 3 0 3 ",
+          "function": "drawn",
+          "result": "7E9C2B72 2415 0 0 159 78"
+        },
+        {
+          "args": "24 2 4 21 ",
+          "function": "TblSetRowStaticHeight",
+          "result": "1 3 E -s-26 us-11 us-11 us-11 -si30 3 13 123 31 20 11 0 0 0 "
+        },
+        {
+          "args": "24 2 4 21 ",
+          "function": "drawn",
+          "result": "7E9C2B72 2415 0 0 159 78"
+        },
+        {
+          "args": "25 4 0 19 ",
+          "function": "TblSetColumnWidth",
+          "result": "1 3 E -s-26 us-11 us-11 us-11 -si30 3 0 5 53 24 11 0 0 0 "
+        },
+        {
+          "args": "25 4 0 19 ",
+          "function": "drawn",
+          "result": "7E9C2B72 2415 0 0 159 78"
+        },
+        {
+          "args": "26 3 4 4 ",
+          "function": "no TblGrabFocus",
+          "result": "1 3 E -s-26 us-11 us-11 us-11 -si30 3 14 133 42 20 11 0 0 0 "
+        },
+        {
+          "args": "26 3 4 4 ",
+          "function": "drawn",
+          "result": "7E9C2B72 2415 0 0 159 78"
+        },
+        {
+          "args": "27 1 2 7 ",
+          "function": "TblSelectItem",
+          "result": "1 2 E -s-26 us-11 us-11 us-11 -si30 3 11 51 20 35 11 0 0 0 "
+        },
+        {
+          "args": "27 1 2 7 ",
+          "function": "drawn",
+          "result": "2BCAF121 3027 0 0 159 78"
+        },
+        {
+          "args": "28 0 4 2 ",
+          "function": "TblSelectItem",
+          "result": "0 4 E -s-26 us-11 us-11 us-11 -si30 3 10 133 20 20 11 0 0 0 "
+        },
+        {
+          "args": "28 0 4 2 ",
+          "function": "drawn",
+          "result": "EA6EFF72 2974 0 0 159 78"
+        },
+        {
+          "args": "29 2 4 5 ",
+          "function": "TblInsertRow",
+          "result": "0 4 E -s-26 us-11 us-11 us-11 us-11 4 13 133 31 20 11 0 0 0 "
+        },
+        {
+          "args": "29 2 4 5 ",
+          "function": "drawn",
+          "result": "EA6EFF72 2974 0 0 159 78"
+        },
+        {
+          "args": "30 4 3 6 ",
+          "function": "no TblGrabFocus",
+          "result": "0 4 E -s-26 us-11 us-11 us-11 us-11 4 14 87 53 45 11 0 0 0 "
+        },
+        {
+          "args": "30 4 3 6 ",
+          "function": "drawn",
+          "result": "EA6EFF72 2974 0 0 159 78"
+        },
+        {
+          "args": "31 0 4 11 ",
+          "function": "TblUnhighlightSelection",
+          "result": "E -s-26 us-11 us-11 us-11 us-11 4 10 133 20 20 11 0 0 0 "
+        },
+        {
+          "args": "31 0 4 11 ",
+          "function": "drawn",
+          "result": "3FD6E7DA 2774 0 0 159 78"
+        },
+        {
+          "args": "32 4 4 10 ",
+          "function": "TblSetItemInt",
+          "result": "E -s-26 us-11 us-11 us-11 us-11 4 14 133 53 20 11 0 0 0 "
+        },
+        {
+          "args": "32 4 4 10 ",
+          "function": "drawn",
+          "result": "3FD6E7DA 2774 0 0 159 78"
+        },
+        {
+          "args": "33 2 3 18 ",
+          "function": "TblSetItemInt",
+          "result": "E -s-26 us-11 us-11 us-11 us-11 4 13 87 31 45 11 0 0 0 "
+        },
+        {
+          "args": "33 2 3 18 ",
+          "function": "drawn",
+          "result": "3FD6E7DA 2774 0 0 159 78"
+        },
+        {
+          "args": "34 2 0 9 ",
+          "function": "TblRedrawTable",
+          "result": "E -s-26 us-11 us-11 us-11 us-11 4 13 5 31 24 11 0 0 0 "
+        },
+        {
+          "args": "34 2 0 9 ",
+          "function": "drawn",
+          "result": "15FD7D2F 2439 0 0 159 63"
+        },
+        {
+          "args": "35 2 2 16 ",
+          "function": "TblMarkRowInvalid",
+          "result": "E -s-26 us-11 usi11 us-11 us-11 4 13 51 31 35 11 0 0 0 "
+        },
+        {
+          "args": "35 2 2 16 ",
+          "function": "drawn",
+          "result": "15FD7D2F 2439 0 0 159 63"
+        },
+        {
+          "args": "36 3 1 7 ",
+          "function": "TblSetColumnUsable",
+          "result": "E -s-26 us-11 usi11 us-11 us-11 4 13 30 42 20 11 0 0 0 "
+        },
+        {
+          "args": "36 3 1 7 ",
+          "function": "drawn",
+          "result": "15FD7D2F 2439 0 0 159 63"
+        },
+        {
+          "args": "37 0 1 25 ",
+          "function": "TblRedrawTable",
+          "result": "E -s-26 us-11 us-11 us-11 us-11 4 10 30 20 20 11 1 0 1 "
+        },
+        {
+          "args": "37 0 1 25 ",
+          "function": "drawn",
+          "result": "673781E8 2387 0 0 159 63"
+        },
+        {
+          "args": "38 3 4 20 ",
+          "function": "TblSetItemInt",
+          "result": "E -s-26 us-11 us-11 us-11 us-11 4 13 133 42 20 11 0 0 0 "
+        },
+        {
+          "args": "38 3 4 20 ",
+          "function": "drawn",
+          "result": "673781E8 2387 0 0 159 63"
+        },
+        {
+          "args": "39 0 2 10 ",
+          "function": "TblSetColumnWidth",
+          "result": "E -s-26 us-11 us-11 us-11 us-11 4 10 51 20 15 11 0 0 0 "
+        },
+        {
+          "args": "39 0 2 10 ",
+          "function": "drawn",
+          "result": "673781E8 2387 0 0 159 63"
+        },
+        {
+          "args": "40 0 3 7 ",
+          "function": "TblMarkTableInvalid",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 10 67 20 45 26 0 0 0 "
+        },
+        {
+          "args": "40 0 3 7 ",
+          "function": "drawn",
+          "result": "673781E8 2387 0 0 159 63"
+        },
+        {
+          "args": "41 4 2 27 ",
+          "function": "TblEraseTable",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 14 51 53 15 11 0 0 0 "
+        },
+        {
+          "args": "41 4 2 27 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "42 2 4 27 ",
+          "function": "no TblGrabFocus",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 13 113 31 20 11 0 0 0 "
+        },
+        {
+          "args": "42 2 4 27 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "43 3 1 24 ",
+          "function": "TblSetItemInt",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 13 30 42 20 11 0 0 0 "
+        },
+        {
+          "args": "43 3 1 24 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "44 2 0 29 ",
+          "function": "TblMarkTableInvalid",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 13 5 31 24 11 0 0 0 "
+        },
+        {
+          "args": "44 2 0 29 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "45 3 1 2 ",
+          "function": "TblSelectItem",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 13 30 42 20 11 0 0 0 "
+        },
+        {
+          "args": "45 3 1 2 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "46 1 1 8 ",
+          "function": "no TblGrabFocus",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 11 30 20 20 11 0 0 0 "
+        },
+        {
+          "args": "46 1 1 8 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "47 0 1 3 ",
+          "function": "TblReleaseFocus",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 10 30 20 20 11 0 0 0 "
+        },
+        {
+          "args": "47 0 1 3 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "48 3 3 2 ",
+          "function": "TblSelectItem",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 13 67 42 45 11 0 0 0 "
+        },
+        {
+          "args": "48 3 3 2 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        },
+        {
+          "args": "49 4 4 17 ",
+          "function": "TblSetColumnUsable",
+          "result": "E -si26 usi11 usi11 usi11 usi11 4 14 113 53 20 11 0 0 0 "
+        },
+        {
+          "args": "49 4 4 17 ",
+          "function": "drawn",
+          "result": "558CD9F3 891 0 0 159 14"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
