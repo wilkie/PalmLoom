@@ -1,0 +1,639 @@
+{
+  "case": "sclcalls2",
+  "caseHash": "sha256:e698cd62f9e89ef3788c39e1d8e8009637d1b549623ca04203ebf75c55a02f9d",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "4C0246CD 1060 0 0 159 138"
+        },
+        {
+          "args": "0 2 108 39 ",
+          "function": "penDownEvent",
+          "result": "1 32 4003 34 4003 50 10 33 4003 10 10 10 10 500 11 54272 0 "
+        },
+        {
+          "args": "0 2 108 39 ",
+          "function": "drawn",
+          "result": "C5CC6382 1062 0 0 159 138"
+        },
+        {
+          "args": "1 1 68 68 ",
+          "function": "penDownEvent",
+          "result": "0 0 0 0 5 49152 0 "
+        },
+        {
+          "args": "1 1 68 68 ",
+          "function": "drawn",
+          "result": "C5CC6382 1062 0 0 159 138"
+        },
+        {
+          "args": "2 1 10 -11 42 33 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 10 -11 42 33 53248 0 "
+        },
+        {
+          "args": "2 1 10 -11 42 33 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "3 1 ",
+          "function": "FrmShowObject",
+          "result": "-1 10 -11 42 33 53248 0 "
+        },
+        {
+          "args": "3 1 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "4 1 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 10 -11 42 33 53248 0 "
+        },
+        {
+          "args": "4 1 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "5 1 64 61 ",
+          "function": "penDownEvent",
+          "result": "1 32 4002 33 4002 10 10 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "5 1 64 61 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "6 2 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 10 10 500 11 54272 0 "
+        },
+        {
+          "args": "6 2 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "7 1 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "7 1 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "8 0 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 3 0 10 2 53248 0 "
+        },
+        {
+          "args": "8 0 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "9 1 60 63 ",
+          "function": "penDownEvent",
+          "result": "1 32 4002 33 4002 10 10 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "9 1 60 63 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "10 2 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 10 10 500 11 54272 0 "
+        },
+        {
+          "args": "10 2 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "11 1 62 41 ",
+          "function": "penDownEvent",
+          "result": "1 32 4002 33 4002 10 10 10 -11 42 33 53760 0 "
+        },
+        {
+          "args": "11 1 62 41 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "12 2 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 10 10 500 11 54272 0 "
+        },
+        {
+          "args": "12 2 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "13 0 28 133 ",
+          "function": "penDownEvent",
+          "result": "0 3 0 10 2 53248 0 "
+        },
+        {
+          "args": "13 0 28 133 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "14 2 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 10 10 500 11 54272 0 "
+        },
+        {
+          "args": "14 2 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "15 1 ",
+          "function": "FrmShowObject",
+          "result": "-1 10 -11 42 33 53760 0 "
+        },
+        {
+          "args": "15 1 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "16 1 60 59 ",
+          "function": "penDownEvent",
+          "result": "1 32 4002 33 4002 10 10 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "16 1 60 59 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "17 2 104 35 ",
+          "function": "penDownEvent",
+          "result": "1 32 4003 33 4003 10 10 10 10 500 11 54272 0 "
+        },
+        {
+          "args": "17 2 104 35 ",
+          "function": "drawn",
+          "result": "1FAB85FF 1148 0 0 159 138"
+        },
+        {
+          "args": "18 2 98 4 715 14 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 98 4 715 14 54272 0 "
+        },
+        {
+          "args": "18 2 98 4 715 14 ",
+          "function": "drawn",
+          "result": "DAD42B53 1146 0 0 159 138"
+        },
+        {
+          "args": "19 2 -3 -4 -3 17 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 -3 -4 -3 17 54272 0 "
+        },
+        {
+          "args": "19 2 -3 -4 -3 17 ",
+          "function": "drawn",
+          "result": "ED40FFF4 1281 0 0 159 138"
+        },
+        {
+          "args": "20 2 30 30 30 25 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 30 30 30 25 50176 0 "
+        },
+        {
+          "args": "20 2 30 30 30 25 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "21 2 106 70 ",
+          "function": "penDownEvent",
+          "result": "0 30 30 30 25 50176 0 "
+        },
+        {
+          "args": "21 2 106 70 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "22 1 ",
+          "function": "FrmHideObject",
+          "result": "-1 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "22 1 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "23 1 ",
+          "function": "FrmShowObject",
+          "result": "-1 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "23 1 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "24 2 ",
+          "function": "FrmDrawForm",
+          "result": "-1 30 30 30 25 50176 0 "
+        },
+        {
+          "args": "24 2 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "25 0 28 97 ",
+          "function": "penDownEvent",
+          "result": "0 3 0 10 2 53248 0 "
+        },
+        {
+          "args": "25 0 28 97 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "26 2 ",
+          "function": "FrmShowObject",
+          "result": "-1 30 30 30 25 50176 0 "
+        },
+        {
+          "args": "26 2 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "27 0 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 3 0 10 2 53248 0 "
+        },
+        {
+          "args": "27 0 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "28 2 104 29 ",
+          "function": "penDownEvent",
+          "result": "0 30 30 30 25 50176 0 "
+        },
+        {
+          "args": "28 2 104 29 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "29 1 68 70 ",
+          "function": "penDownEvent",
+          "result": "0 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "29 1 68 70 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "30 1 ",
+          "function": "FrmShowObject",
+          "result": "-1 10 -11 42 33 54016 0 "
+        },
+        {
+          "args": "30 1 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "31 0 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 3 0 10 2 53248 0 "
+        },
+        {
+          "args": "31 0 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "32 1 62 36 ",
+          "function": "penDownEvent",
+          "result": "1 32 4002 33 4002 10 10 10 -11 42 33 53760 0 "
+        },
+        {
+          "args": "32 1 62 36 ",
+          "function": "drawn",
+          "result": "A9912EB5 908 0 0 159 138"
+        },
+        {
+          "args": "33 1 82 32 104 35 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 82 32 104 35 53760 0 "
+        },
+        {
+          "args": "33 1 82 32 104 35 ",
+          "function": "drawn",
+          "result": "7C572D19 908 0 0 159 138"
+        },
+        {
+          "args": "34 0 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 3 0 10 2 53248 0 "
+        },
+        {
+          "args": "34 0 ",
+          "function": "drawn",
+          "result": "7C572D19 908 0 0 159 138"
+        },
+        {
+          "args": "35 2 105 63 ",
+          "function": "penDownEvent",
+          "result": "0 30 30 30 25 50176 0 "
+        },
+        {
+          "args": "35 2 105 63 ",
+          "function": "drawn",
+          "result": "7C572D19 908 0 0 159 138"
+        },
+        {
+          "args": "36 1 61 41 ",
+          "function": "penDownEvent",
+          "result": "1 32 4002 33 4002 82 82 82 32 104 35 53760 0 "
+        },
+        {
+          "args": "36 1 61 41 ",
+          "function": "drawn",
+          "result": "7C572D19 908 0 0 159 138"
+        },
+        {
+          "args": "37 1 ",
+          "function": "FrmShowObject",
+          "result": "-1 82 32 104 35 53760 0 "
+        },
+        {
+          "args": "37 1 ",
+          "function": "drawn",
+          "result": "7C572D19 908 0 0 159 138"
+        },
+        {
+          "args": "38 2 85 7 97 32 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 85 7 97 32 54272 0 "
+        },
+        {
+          "args": "38 2 85 7 97 32 ",
+          "function": "drawn",
+          "result": "AA022A96 1163 0 0 159 138"
+        },
+        {
+          "args": "39 0 22 110 ",
+          "function": "penDownEvent",
+          "result": "1 32 4001 33 4001 3 3 3 0 10 2 54016 0 "
+        },
+        {
+          "args": "39 0 22 110 ",
+          "function": "drawn",
+          "result": "AA022A96 1163 0 0 159 138"
+        },
+        {
+          "args": "40 1 10 10 10 14 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 10 10 10 14 49664 0 "
+        },
+        {
+          "args": "40 1 10 10 10 14 ",
+          "function": "drawn",
+          "result": "A5A3CF47 1077 0 0 159 138"
+        },
+        {
+          "args": "41 2 102 75 ",
+          "function": "penDownEvent",
+          "result": "1 32 4003 34 4003 85 7 33 4003 7 7 7 7 97 32 54272 0 "
+        },
+        {
+          "args": "41 2 102 75 ",
+          "function": "drawn",
+          "result": "DAECA83A 1080 0 0 159 138"
+        },
+        {
+          "args": "42 0 -18 -19 -13 33 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 -18 -19 -13 33 54016 0 "
+        },
+        {
+          "args": "42 0 -18 -19 -13 33 ",
+          "function": "drawn",
+          "result": "FA3CCC5B 1189 0 0 159 138"
+        },
+        {
+          "args": "43 1 19 4 22 19 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 19 4 22 19 53760 0 "
+        },
+        {
+          "args": "43 1 19 4 22 19 ",
+          "function": "drawn",
+          "result": "0D35FC30 1281 0 0 159 138"
+        },
+        {
+          "args": "44 1 ",
+          "function": "FrmDrawForm",
+          "result": "-1 19 4 22 19 53760 0 "
+        },
+        {
+          "args": "44 1 ",
+          "function": "drawn",
+          "result": "0D35FC30 1281 0 0 159 138"
+        },
+        {
+          "args": "45 0 55 31 58 3 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 55 31 58 3 54016 0 "
+        },
+        {
+          "args": "45 0 55 31 58 3 ",
+          "function": "drawn",
+          "result": "7F85ED48 1160 0 0 159 138"
+        },
+        {
+          "args": "46 2 110 50 ",
+          "function": "penDownEvent",
+          "result": "0 7 7 97 32 54272 0 "
+        },
+        {
+          "args": "46 2 110 50 ",
+          "function": "drawn",
+          "result": "7F85ED48 1160 0 0 159 138"
+        },
+        {
+          "args": "47 1 ",
+          "function": "SclDrawScrollBar",
+          "result": "-1 19 4 22 19 53760 0 "
+        },
+        {
+          "args": "47 1 ",
+          "function": "drawn",
+          "result": "7F85ED48 1160 0 0 159 138"
+        },
+        {
+          "args": "48 0 ",
+          "function": "FrmShowObject",
+          "result": "-1 55 31 58 3 54016 0 "
+        },
+        {
+          "args": "48 0 ",
+          "function": "drawn",
+          "result": "7F85ED48 1160 0 0 159 138"
+        },
+        {
+          "args": "49 2 -4 -10 0 37 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 -4 -10 0 37 54272 0 "
+        },
+        {
+          "args": "49 2 -4 -10 0 37 ",
+          "function": "drawn",
+          "result": "36337DB5 1245 0 0 159 138"
+        },
+        {
+          "args": "50 2 104 70 ",
+          "function": "penDownEvent",
+          "result": "1 32 4003 34 4003 -4 -10 33 4003 -10 -10 -10 -10 0 37 54272 0 "
+        },
+        {
+          "args": "50 2 104 70 ",
+          "function": "drawn",
+          "result": "2AC19976 1247 0 0 159 138"
+        },
+        {
+          "args": "51 1 8 -9 11 8 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 8 -9 11 8 53760 0 "
+        },
+        {
+          "args": "51 1 8 -9 11 8 ",
+          "function": "drawn",
+          "result": "07FDB781 1241 0 0 159 138"
+        },
+        {
+          "args": "52 2 ",
+          "function": "FrmHideObject",
+          "result": "-1 -10 -10 0 37 54272 0 "
+        },
+        {
+          "args": "52 2 ",
+          "function": "drawn",
+          "result": "07FDB781 1241 0 0 159 138"
+        },
+        {
+          "args": "53 0 24 72 ",
+          "function": "penDownEvent",
+          "result": "1 32 4001 33 4001 55 55 55 31 58 3 53760 0 "
+        },
+        {
+          "args": "53 0 24 72 ",
+          "function": "drawn",
+          "result": "07FDB781 1241 0 0 159 138"
+        },
+        {
+          "args": "54 0 ",
+          "function": "FrmShowObject",
+          "result": "-1 55 31 58 3 53760 0 "
+        },
+        {
+          "args": "54 0 ",
+          "function": "drawn",
+          "result": "07FDB781 1241 0 0 159 138"
+        },
+        {
+          "args": "55 0 -13 -16 -8 17 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 -13 -16 -8 17 53760 0 "
+        },
+        {
+          "args": "55 0 -13 -16 -8 17 ",
+          "function": "drawn",
+          "result": "DA849D59 1336 0 0 159 138"
+        },
+        {
+          "args": "56 2 106 22 ",
+          "function": "penDownEvent",
+          "result": "1 32 4003 33 4003 -10 -10 -10 -10 0 37 53248 0 "
+        },
+        {
+          "args": "56 2 106 22 ",
+          "function": "drawn",
+          "result": "DA849D59 1336 0 0 159 138"
+        },
+        {
+          "args": "57 1 9 1 10 19 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 9 1 10 19 53760 0 "
+        },
+        {
+          "args": "57 1 9 1 10 19 ",
+          "function": "drawn",
+          "result": "27C538A3 1349 0 0 159 138"
+        },
+        {
+          "args": "58 0 ",
+          "function": "FrmHideObject",
+          "result": "-1 -13 -16 -8 17 53760 0 "
+        },
+        {
+          "args": "58 0 ",
+          "function": "drawn",
+          "result": "27C538A3 1349 0 0 159 138"
+        },
+        {
+          "args": "59 2 26 26 36 0 ",
+          "function": "SclSetScrollBar",
+          "result": "-1 26 26 36 0 53248 0 "
+        },
+        {
+          "args": "59 2 26 26 36 0 ",
+          "function": "drawn",
+          "result": "6DA18725 1244 0 0 159 138"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

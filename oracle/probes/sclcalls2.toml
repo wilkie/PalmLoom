@@ -1,0 +1,3 @@
+about = "Sixty scroll bar calls in a pseudo-random order, the pen's events made with it up"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

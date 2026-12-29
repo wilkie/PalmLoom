@@ -1102,11 +1102,9 @@ impl Engine {
             0xA0E9 => self.fpl_sub(),
             0xA0EA => self.fpl_div(),
             // `SndPlaySystemSound`: PalmLoom has no sound yet; the
-            // Calculator's key click is heard, not seen. `MenuEraseStatus`:
-            // the status a command stroke shows, which PalmLoom never
-            // shows; none shown, nothing erased [measured:
-            // case:todoshow#about, To Do's About from its menu].
-            0xA234 | 0xA1C1 => Ok(()),
+            // Calculator's key click is heard, not seen.
+            0xA1C1 => self.menu_erase_status(),
+            0xA234 => Ok(()),
             0xA2AD => self.snd_play_smf(),
             0xA2D1 => self.pref_get_preference(),
             0xA2F9 => self.loc_get_number_separators(),

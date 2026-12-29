@@ -1915,6 +1915,11 @@ impl Engine {
         Ok(handle)
     }
 
+    /// Whether a window is one there is, none for nil.
+    pub(super) fn window_exists(&self, handle: u32) -> bool {
+        self.windows.iter().any(|window| window.handle == handle)
+    }
+
     /// A window on the display, made: its structure a chunk of its own.
     pub(super) fn new_window(&mut self, bounds: [i32; 4], frame: u16) -> Result<u32, Stop> {
         let handle = self.window_chunk()?;

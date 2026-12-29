@@ -16,8 +16,9 @@
 // The traps answer alike, some never failing.
 #![allow(clippy::unnecessary_wraps)]
 
-use super::events::EVENT;
+use super::events::{EVENT, WAKE_BY};
 use super::font::Ink;
+use super::memory::DYNAMIC;
 use super::window::Mode;
 use super::{Answer, Engine, Stop, fault};
 
@@ -25,11 +26,15 @@ use super::{Answer, Engine, Stop, fault};
 const BAR_WIN: u32 = 0;
 const BITS_BEHIND: u32 = 4;
 const SAVED_ACTIVE: u32 = 8;
+/// The bits behind the status shown, none nought.
+const STATUS_BITS: u32 = 12;
 const ATTR: u32 = 16;
 const CUR_MENU: u32 = 18;
 /// `noMenuSelection`: no pull-down current.
 const NO_MENU: u16 = 0xFFFF;
 const CUR_ITEM: u32 = 20;
+/// The tick the status was shown at.
+const STATUS_TICK: u32 = 22;
 const NUM_MENUS: u32 = 26;
 const MENUS: u32 = 28;
 const BAR_SIZE: u32 = 32;
@@ -58,10 +63,10 @@ const POPUP_FRAME: u16 = 0x0205;
 /// case:menus#menu key].
 const BAR_BOUNDS: [i32; 4] = [1, 1, 157, 12];
 
+const NIL: u16 = 0;
 const KEY_DOWN: u16 = 4;
 const PEN_DOWN: u16 = 1;
 const MENU_EVENT: u16 = 21;
-const COMMAND_KEY_MASK: u16 = 0x0008;
 const VCHR_MENU: u16 = 0x0105;
 const VCHR_COMMAND: u16 = 0x0106;
 
@@ -72,15 +77,15 @@ const COMMAND_STROKE: u8 = 0x9D;
 /// The status a command stroke shows, bottom left.
 const COMMAND_TEXT: &[u8] = b"Command:";
 const STATUS_AT: (i32, i32) = (1, 147);
+/// Fourteen rows, the saved bits' corner.
+const STATUS_BITS_AT: (i32, i32) = (0, 146);
 
 /// What the engine keeps of menus.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct Menus {
     /// The active menu bar's structure, once loaded.
     bar: u32,
-    /// The bits behind the status shown, and where they go back.
-    status: Option<(u32, (i32, i32))>,
-    /// The tick the status goes at, waited for.
+    /// The tick the status goes at, waited for by a dialog.
     status_until: Option<u32>,
     /// The menu to be loaded when next asked for in place of the active
     /// form's, by its resource's id, none nought: `MenuSetActiveMenu`'s of
@@ -144,12 +149,17 @@ impl Engine {
     }
 
     /// A menu bar loaded from its resource, made a structure in memory:
-    /// none where there is no such resource.
+    /// none where there is no such resource. A chunk of the dynamic heap,
+    /// locked, the program's [read out: Palm III ROM 3.0 +$48F88; measured:
+    /// case:menucalls].
     fn load_menu(&mut self, id: u16) -> Result<Option<u32>, Stop> {
         let Some(resource) = self.any_resource(*b"MBAR", id) else {
             return Ok(None);
         };
-        let bar = self.chunk(resource.len() as u32)?;
+        let Some(handle) = self.new_handle(DYNAMIC, resource.len() as u32)? else {
+            return fault("no room for a menu: not measured");
+        };
+        let bar = self.lock_handle(handle)?;
         self.write(bar, &resource)?;
         // The pull-downs follow the bar: what the resource has for where
         // they are is nought from PilRC and, from the ROM's compiler, a
@@ -184,37 +194,43 @@ impl Engine {
     /// `void MenuDispose(MenuBarType *menuP)`: one showing, the active one
     /// or not, gone from the screen, its pull-down's bits put back and then
     /// the bar's, whatever has been drawn since; the insertion point as it
-    /// was when it opened; and its windows deleted, none active where one
-    /// of them was. The active menu is as it was, this one even [read out:
-    /// Palm III ROM 3.0 +$4348A; measured: case:menuwhile]. Its memory is
-    /// kept, where the device frees it.
+    /// was when it opened; its status gone; its windows deleted, none
+    /// active where one of them was; and its memory freed. The active menu
+    /// is as it was, this one even [read out: Palm III ROM 3.0 +$4348A;
+    /// measured: case:menuwhile, case:menucalls].
     pub(super) fn menu_dispose(&mut self) -> Answer {
         let bar = self.arg32(0)?;
-        if bar == 0 {
-            return Ok(());
-        }
+        if bar == 0 { Ok(()) } else { self.dispose_of(bar) }
+    }
+
+    fn dispose_of(&mut self, bar: u32) -> Answer {
         let showing = self.bar_attr(bar)? & VISIBLE != 0;
-        let current = self.read16(bar + CUR_MENU)?;
-        let mut windows = vec![self.read32(bar + BAR_WIN)?];
-        if showing && current != NO_MENU {
-            windows.push(self.read32(self.pull_down(bar, current)? + MENU_WIN)?);
+        let mut windows = Vec::new();
+        for index in 0..self.menu_count(bar)? {
+            windows.push(self.read32(self.pull_down(bar, index)? + MENU_WIN)?);
         }
+        windows.push(self.read32(bar + BAR_WIN)?);
+        windows.retain(|&window| window != 0);
         let was = self.draw;
         if showing {
-            self.take_down(bar)?;
+            let current = self.read16(bar + CUR_MENU)?;
+            if current != NO_MENU {
+                let pull_down = self.pull_down(bar, current)?;
+                self.uncover_pull_down(pull_down)?;
+            }
+            self.restore_bits(self.read32(bar + BITS_BEHIND)?, Self::bar_corner())?;
             let insertion = self.bar_attr(bar)? & INSERTION != 0;
             self.insertion_enable(insertion)?;
         }
-        if bar == self.menus.bar {
-            self.erase_status()?;
+        self.erase_status_of(bar)?;
+        for &window in &windows {
+            self.forget_window(window)?;
         }
-        if showing {
-            self.draw = if windows.contains(&was) { self.display } else { was };
-            if windows.contains(&self.events.active) {
-                self.set_active_window(0);
-            }
+        self.draw = if windows.contains(&was) { self.display } else { was };
+        if windows.contains(&self.events.active) {
+            self.set_active_window(0);
         }
-        Ok(())
+        self.free(bar, "a menu disposed of")
     }
 
     /// Whether the active menu is showing.
@@ -226,19 +242,20 @@ impl Engine {
     /// The active form's menu let go of, as `FrmDeleteForm` lets go of it
     /// with `MenuDispose`: showing, its pull-down's bits put back and then
     /// the bar's, over whatever the form's erasing left [measured:
-    /// case:memomenu#after, Memo Pad stopped with its Options open]. Its
-    /// memory is kept. A status shown for it goes too, the bits under it
+    /// case:memomenu#after, Memo Pad stopped with its Options open]. A status shown for it goes too, the bits under it
     /// back before a dialog its item opens is drawn [measured:
     /// case:statusdialog].
     pub(super) fn dispose_menu(&mut self) -> Answer {
         let bar = std::mem::take(&mut self.menus.bar);
-        if bar != 0 {
-            self.erase_status()?;
+        if bar == 0 {
+            return Ok(());
         }
-        if bar != 0 && self.bar_attr(bar)? & VISIBLE != 0 {
+        self.menus.status_until = None;
+        self.erase_status_of(bar)?;
+        if self.bar_attr(bar)? & VISIBLE != 0 {
             self.close_menu(bar)?;
         }
-        Ok(())
+        self.free(bar, "a form's menu let go of")
     }
 
     /// `void FrmSetMenu(FormType *formP, UInt16 menuRscID)`: the form's
@@ -315,12 +332,12 @@ impl Engine {
         // The bar's a row more, under its shadow [read out: +$436A0;
         // measured: case:calcmenurow].
         framed[3] += 1;
+        let window = self.new_window(bounds, POPUP_FRAME)?;
         let saved = self.save_bits(if whole {
             framed
         } else {
             Self::behind_pull_down(bounds)
         })?;
-        let window = self.new_window(bounds, POPUP_FRAME)?;
         if whole {
             self.erase_on_display(framed)?;
         } else {
@@ -335,11 +352,13 @@ impl Engine {
         Ok((window, saved))
     }
 
-    /// What is saved behind a pull-down: its frame and shadow, and the
-    /// column and row more its erasing takes, put back when it goes
-    /// [measured: case:memomenu#after].
+    /// What is saved behind a pull-down: its frame and shadow, and a
+    /// column and row more all round but at the right and the bottom, the
+    /// bar's last row the first, put back when it goes [read out: Palm III
+    /// ROM 3.0 +$42C2A to +$42C42; measured: case:memomenu#after,
+    /// case:menucalls].
     fn behind_pull_down([left, top, width, height]: [i32; 4]) -> [i32; 4] {
-        [left - 2, top - 1, width + 5, height + 4]
+        [left - 2, top - 2, width + 5, height + 5]
     }
 
     /// The bar opened, and its current pull-down; they the draw window,
@@ -403,8 +422,14 @@ impl Engine {
         self.draw_frame_of(window)?;
         self.draw = window;
         self.draw_titles(bar)?;
+        let insertion = self.inspt.enabled;
+        self.set_bar_attr(bar, INSERTION, insertion)?;
+        self.insertion_enable(false)?;
+        self.write32(bar + SAVED_ACTIVE, self.events.active)?;
         let current = self.read16(bar + CUR_MENU)?;
-        if current != NO_MENU {
+        if current == NO_MENU {
+            self.activate_later(window);
+        } else {
             let pull_down = self.pull_down(bar, current)?;
             self.invert_title(bar, pull_down)?;
             let window = self.read32(pull_down + MENU_WIN)?;
@@ -412,8 +437,9 @@ impl Engine {
             self.draw_items(pull_down, window)?;
             self.draw = window;
             self.invert_chosen(bar, current)?;
+            self.activate_later(window);
         }
-        self.write32(bar + SAVED_ACTIVE, self.events.active)
+        Ok(())
     }
 
     /// The item chosen last, where the menu opens again on its pull-down:
@@ -447,12 +473,14 @@ impl Engine {
     /// [measured: case:menus#menu key, case:menus#Options].
     fn open_pull_down(&mut self, bar: u32, index: u16) -> Answer {
         let pull_down = self.pull_down(bar, index)?;
+        // Its title first: the row of the bar saved with what is behind
+        // has it inverted.
+        self.invert_title(bar, pull_down)?;
         let bounds = self.rect(pull_down + BOUNDS)?;
         let (window, saved) = self.open_menu_window(bounds, false)?;
         self.write32(pull_down + MENU_WIN, window)?;
         self.write32(pull_down + PULL_DOWN_BITS, saved)?;
-        self.draw_items(pull_down, window)?;
-        self.invert_title(bar, pull_down)
+        self.draw_items(pull_down, window)
     }
 
     /// A pull-down's title in the bar, inverted.
@@ -520,20 +548,35 @@ impl Engine {
         if window == 0 {
             return Ok(());
         }
+        self.uncover_pull_down(pull_down)?;
+        self.forget_window(window)?;
+        self.write32(pull_down + MENU_WIN, 0)?;
+        self.invert_title(bar, pull_down)
+    }
+
+    /// The bits behind a pull-down put back.
+    fn uncover_pull_down(&mut self, pull_down: u32) -> Answer {
         let bounds = self.rect(pull_down + BOUNDS)?;
         let [left, top, _, _] = Self::behind_pull_down(bounds);
-        self.forget_window(window)?;
-        self.restore_bits(self.read32(pull_down + PULL_DOWN_BITS)?, (left, top))?;
-        self.write32(pull_down + MENU_WIN, 0)?;
-        self.write32(pull_down + PULL_DOWN_BITS, 0)?;
-        self.invert_title(bar, pull_down)
+        self.restore_bits(self.read32(pull_down + PULL_DOWN_BITS)?, (left, top))
+    }
+
+    /// Where the bits behind the bar go back.
+    fn bar_corner() -> (i32, i32) {
+        let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, BAR_BOUNDS);
+        (left, top)
     }
 
     /// The menu gone: the bits behind it back, and the window that was
     /// active before it active again and drawn in.
     pub(super) fn close_menu(&mut self, bar: u32) -> Answer {
         self.take_down(bar)?;
-        let saved = self.read32(bar + SAVED_ACTIVE)?;
+        // One drawn again while it showed saved its own, gone now: none,
+        // where the device draws in the memory it had.
+        let mut saved = self.read32(bar + SAVED_ACTIVE)?;
+        if !self.window_exists(saved) {
+            saved = 0;
+        }
         // Its own enter not given yet: it goes active no more, the events
         // of both changes still to come.
         if let Some(opened) = self.events.activating.take_if(|&mut opened| opened != saved) {
@@ -543,7 +586,7 @@ impl Engine {
         if active != saved {
             self.change_window(active, saved, None);
         }
-        self.draw = saved;
+        self.draw = if saved == 0 { self.display } else { saved };
         let insertion = self.bar_attr(bar)? & INSERTION != 0;
         self.insertion_enable(insertion)
     }
@@ -555,19 +598,21 @@ impl Engine {
             self.close_pull_down(bar, current)?;
         }
         let window = self.read32(bar + BAR_WIN)?;
-        let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, BAR_BOUNDS);
+        self.restore_bits(self.read32(bar + BITS_BEHIND)?, Self::bar_corner())?;
         self.forget_window(window)?;
-        self.restore_bits(self.read32(bar + BITS_BEHIND)?, (left, top))?;
         self.write32(bar + BAR_WIN, 0)?;
-        self.write32(bar + BITS_BEHIND, 0)?;
         self.set_bar_attr(bar, VISIBLE, false)
     }
 
     /// The status a command stroke shows: its text, bold, white in a black
     /// box at the bottom left, three wider than it; the bits behind it
     /// saved [measured: case:menus#command stroke, case:menus#x after it].
-    fn show_status(&mut self, text: &[u8]) -> Answer {
-        self.erase_status()?;
+    fn show_status(&mut self, bar: u32, text: &[u8], ticks: u32) -> Answer {
+        self.write32(bar + STATUS_TICK, self.events.ticks)?;
+        self.menus.status_until = Some(self.events.ticks + ticks);
+        // `EvtGetEvent` waits no longer [read out: +$42882].
+        self.write32(WAKE_BY, self.events.ticks + ticks)?;
+        self.erase_status_of(bar)?;
         let (wide, _) = Self::measured(BOLD, text)?;
         let (left, top) = STATUS_AT;
         let bounds = [left, top, wide + 3, 13];
@@ -578,11 +623,11 @@ impl Engine {
             self.insertion_enable(false)?;
         }
         // Erased first from the column left of it and the row above it, to
-        // its right edge, and saved two columns wider [measured: case:graffiticommand#command, the
+        // its right edge, and saved as wide [measured: case:graffiticommand#command, the
         // buttons' tops under it erased; its trace: `WinSaveBits` of 55 by
         // 14 for "Command:", 59 for New Memo, then `WinEraseRectangle`].
-        let saved = self.save_bits([left - 1, top - 1, wide + 5, 14])?;
-        self.menus.status = Some((saved, (left - 1, top - 1)));
+        let saved = self.save_bits([left - 1, top - 1, wide + 4, 14])?;
+        self.write32(bar + STATUS_BITS, saved)?;
         let was = self.draw;
         self.draw = self.display;
         // Its corners kept, rounded as the box is [measured:
@@ -595,10 +640,27 @@ impl Engine {
         Ok(())
     }
 
+    /// `void MenuEraseStatus(MenuBarType *menuP)`: a menu's status taken
+    /// away, or for nil the active menu's [read out: +$429B8; measured:
+    /// case:menucalls].
+    pub(super) fn menu_erase_status(&mut self) -> Answer {
+        match self.arg32(0)? {
+            0 => self.erase_status(),
+            bar => self.erase_status_of(bar),
+        }
+    }
+
+    /// The active menu's status taken away.
     pub(super) fn erase_status(&mut self) -> Answer {
         self.menus.status_until = None;
-        if let Some((saved, at)) = self.menus.status.take() {
-            self.restore_bits(saved, at)?;
+        if self.menus.bar == 0 { Ok(()) } else { self.erase_status_of(self.menus.bar) }
+    }
+
+    fn erase_status_of(&mut self, bar: u32) -> Answer {
+        let saved = self.read32(bar + STATUS_BITS)?;
+        if saved != 0 {
+            self.restore_bits(saved, STATUS_BITS_AT)?;
+            self.write32(bar + STATUS_BITS, 0)?;
         }
         Ok(())
     }
@@ -615,16 +677,14 @@ impl Engine {
             return Ok(());
         };
         self.set_bar_attr(bar, COMMAND_PENDING, true)?;
-        self.show_status(COMMAND_TEXT)?;
-        self.menus.status_until = Some(self.events.ticks + COMMAND_TICKS);
-        Ok(())
+        self.show_status(bar, COMMAND_TEXT, COMMAND_TICKS)
     }
 
     /// Whether a dialog's command stroke waits for its letter; an item
     /// shown after one waits for none.
     pub(super) fn command_waits(&self) -> Result<bool, Stop> {
         let bar = self.menus.bar;
-        Ok(self.menus.status.is_some() && (bar == 0 || self.bar_attr(bar)? & COMMAND_PENDING != 0))
+        Ok(bar != 0 && self.read32(bar + STATUS_BITS)? != 0 && self.bar_attr(bar)? & COMMAND_PENDING != 0)
     }
 
     /// The letter after a dialog's command stroke: its menu's item, its
@@ -639,8 +699,7 @@ impl Engine {
             return Ok(None);
         };
         let text = self.string(self.read32(item + 4)?)?;
-        self.show_status(&text)?;
-        self.menus.status_until = Some(self.events.ticks + ITEM_TICKS);
+        self.show_status(bar, &text, ITEM_TICKS)?;
         self.read16(item).map(Some)
     }
 
@@ -710,106 +769,127 @@ impl Engine {
     pub(super) fn menu_handle_event(&mut self) -> Answer {
         let (given, event) = (self.arg32(0)?, self.arg32(4)?);
         let error = self.arg32(8)?;
-        let handled = self.menu_event(given, event)?;
-        if handled && error != 0 {
+        // No error first, handled or not, or no menu [read out: +$4377E;
+        // measured: case:menucalls].
+        if error != 0 {
             self.write16(error, 0)?;
         }
+        let handled = self.menu_event(given, event)?;
         self.cpu.registers.d[0] = u32::from(handled);
         Ok(())
     }
 
     /// A menu given is the one handled, though it is not made the active
-    /// menu [measured: case:menuinit]; none given, the form's.
+    /// menu [measured: case:menuinit]; none given, the active one, the
+    /// form's loaded for the menu key or the command stroke alone [read
+    /// out: +$43780 to +$437BA].
     fn menu_event(&mut self, given: u32, event: u32) -> Result<bool, Stop> {
-        let bar_or_form = |engine: &mut Self| -> Result<Option<u32>, Stop> {
-            if given != 0 { Ok(Some(given)) } else { engine.menu_bar() }
+        let kind = self.read16(event)?;
+        let chr = if kind == KEY_DOWN { self.read16(event + 8)? } else { 0 };
+        let bar = if given != 0 {
+            given
+        } else if chr == VCHR_MENU || chr == VCHR_COMMAND {
+            self.menu_bar()?.unwrap_or(0)
+        } else {
+            self.menus.bar
         };
-        match self.read16(event)? {
-            KEY_DOWN => {
-                let chr = self.read16(event + 8)?;
-                let modifiers = self.read16(event + 12)?;
-                if modifiers & COMMAND_KEY_MASK != 0 && chr == VCHR_MENU {
-                    let Some(bar) = bar_or_form(self)? else {
-                        return Ok(false);
-                    };
-                    // With it open, closed [read out: +$43876; measured:
-                    // case:menudrag#key].
-                    if self.bar_attr(bar)? & VISIBLE == 0 {
-                        self.open_menu(bar)?;
-                    } else {
-                        self.close_menu(bar)?;
-                    }
-                    return Ok(true);
-                }
-                let bar = if given != 0 { given } else { self.menus.bar };
-                // Any other key with the menu open: the menu closed, the
-                // bits behind it back, and the key left to the program
-                // [read out: +$43888; measured: case:menukey, Memo Pad's
-                // list's i making a new memo; case:menuback#erased, a
-                // backspace; case:menukeys#linefeed, #right; case:menupage,
-                // the scroll buttons].
-                if bar != 0 && self.bar_attr(bar)? & VISIBLE != 0 {
-                    self.close_menu(bar)?;
-                    return Ok(false);
-                }
-                // The command character, as the command stroke makes it,
-                // with no modifier [measured: case:graffitishifts].
-                if chr == VCHR_COMMAND {
-                    let Some(bar) = bar_or_form(self)? else {
-                        return Ok(false);
-                    };
-                    self.set_bar_attr(bar, COMMAND_PENDING, true)?;
-                    self.show_status(COMMAND_TEXT)?;
-                    self.menus.status_until = Some(self.events.ticks + COMMAND_TICKS);
-                    return Ok(true);
-                }
-                if bar == 0 || self.bar_attr(bar)? & COMMAND_PENDING == 0 {
-                    return Ok(false);
-                }
-                self.set_bar_attr(bar, COMMAND_PENDING, false)?;
-                match self.shortcut(bar, chr)? {
-                    Some((_, _, item)) => {
-                        let text = self.string(self.read32(item + 4)?)?;
-                        self.show_status(&text)?;
-                        self.menus.status_until = Some(self.events.ticks + ITEM_TICKS);
-                        self.queue_menu_event(self.read16(item)?)?;
-                    }
-                    None => self.erase_status()?,
-                }
-                Ok(true)
-            }
-            PEN_DOWN => {
-                let bar = if given != 0 { given } else { self.menus.bar };
-                // The pen down after the command stroke: "Command:" taken
-                // away, and the pen left to the form [measured:
-                // case:graffiticommand#tapped, its trace: `WinRestoreBits`
-                // in `MenuHandleEvent`, then the field's].
-                if bar != 0 && self.bar_attr(bar)? & COMMAND_PENDING != 0 {
-                    self.set_bar_attr(bar, COMMAND_PENDING, false)?;
-                    if self.bar_attr(bar)? & VISIBLE == 0 {
-                        self.erase_status()?;
-                        return Ok(false);
-                    }
-                    // The menu opened after it: "Command:" gone, and the
-                    // pen the menu's as ever, outside it closing it, on
-                    // the bar or an item as it does [measured:
-                    // case:addrcommandmenu#after, case:addrcommandmenu2#options,
-                    // #item].
-                    self.erase_status()?;
-                }
-                if bar == 0 || self.bar_attr(bar)? & VISIBLE == 0 {
-                    return Ok(false);
-                }
-                let (left, top) = self.active_origin()?;
-                let point = (
-                    i32::from(self.read16(event + 4)? as i16) + i32::from(left),
-                    i32::from(self.read16(event + 6)? as i16) + i32::from(top),
-                );
-                self.menu_pen(bar, point)?;
-                Ok(true)
+        if bar == 0 {
+            return Ok(false);
+        }
+        match kind {
+            KEY_DOWN => self.menu_key(bar, chr),
+            PEN_DOWN => self.menu_pen_down(bar, event),
+            NIL => {
+                self.menu_nil(bar)?;
+                Ok(false)
             }
             _ => Ok(false),
         }
+    }
+
+    /// Nothing come: the status gone when it has shown its time, a second
+    /// and a half waiting for a letter, else 0.9, "Command:" waited for no
+    /// longer [read out: +$43914 to +$43956; measured: case:menucalls].
+    fn menu_nil(&mut self, bar: u32) -> Answer {
+        let since = self.events.ticks.wrapping_sub(self.read32(bar + STATUS_TICK)?);
+        let pending = self.bar_attr(bar)? & COMMAND_PENDING != 0;
+        if since < if pending { COMMAND_TICKS } else { ITEM_TICKS } {
+            return Ok(());
+        }
+        self.set_bar_attr(bar, COMMAND_PENDING, false)?;
+        self.status_gone(bar)
+    }
+
+    /// A menu's status taken away, waited for no longer where it is the
+    /// active one's.
+    fn status_gone(&mut self, bar: u32) -> Answer {
+        if bar == self.menus.bar {
+            self.menus.status_until = None;
+        }
+        self.erase_status_of(bar)
+    }
+
+    fn menu_key(&mut self, bar: u32, chr: u16) -> Result<bool, Stop> {
+        let attr = self.bar_attr(bar)?;
+        // With it open, closed [read out: +$43876; measured:
+        // case:menudrag#key].
+        if chr == VCHR_MENU {
+            if attr & VISIBLE == 0 {
+                self.open_menu(bar)?;
+            } else {
+                self.close_menu(bar)?;
+            }
+            return Ok(true);
+        }
+        // Any other key with the menu open: the menu closed, the bits
+        // behind it back, and the key left to the program [read out:
+        // +$43888; measured: case:menukey, Memo Pad's list's i making a new
+        // memo; case:menuback#erased, a backspace; case:menukeys#linefeed,
+        // #right; case:menupage, the scroll buttons].
+        if attr & VISIBLE != 0 {
+            self.close_menu(bar)?;
+            return Ok(false);
+        }
+        // The command character, as the command stroke makes it, with no
+        // modifier [measured: case:graffitishifts].
+        if chr == VCHR_COMMAND {
+            self.set_bar_attr(bar, COMMAND_PENDING, true)?;
+            self.show_status(bar, COMMAND_TEXT, COMMAND_TICKS)?;
+            return Ok(true);
+        }
+        if attr & COMMAND_PENDING == 0 {
+            return Ok(false);
+        }
+        self.set_bar_attr(bar, COMMAND_PENDING, false)?;
+        self.status_gone(bar)?;
+        if let Some((_, _, item)) = self.shortcut(bar, chr)? {
+            self.queue_menu_event(self.read16(item)?)?;
+            let text = self.string(self.read32(item + 4)?)?;
+            self.show_status(bar, &text, ITEM_TICKS)?;
+        }
+        Ok(true)
+    }
+
+    /// The pen down with a menu not showing: a command waited for no
+    /// longer and the status gone, the pen left to the form [measured:
+    /// case:graffiticommand#tapped]. Showing, the menu's: in the bar's
+    /// window or the pull-down's as they take it, and elsewhere the menu
+    /// closed and the status gone, a command still waited for [read out:
+    /// +$437D2 to +$4384C; measured: case:addrcommandmenu,
+    /// case:addrcommandmenu2].
+    fn menu_pen_down(&mut self, bar: u32, event: u32) -> Result<bool, Stop> {
+        if self.bar_attr(bar)? & VISIBLE == 0 {
+            self.set_bar_attr(bar, COMMAND_PENDING, false)?;
+            self.status_gone(bar)?;
+            return Ok(false);
+        }
+        let (left, top) = self.active_origin()?;
+        let point = (
+            i32::from(self.read16(event + 4)? as i16) + i32::from(left),
+            i32::from(self.read16(event + 6)? as i16) + i32::from(top),
+        );
+        self.menu_pen(bar, point)?;
+        Ok(true)
     }
 
     /// A key a dialog takes, a character, its menu showing: closed first,
@@ -903,7 +983,8 @@ impl Engine {
             if !on_pull_down {
                 // The item chosen last still the one [measured:
                 // case:menudraw#outside].
-                return self.close_menu(bar);
+                self.close_menu(bar)?;
+                return self.status_gone(bar);
             }
         }
         let mut samples = self.drag_samples();
@@ -950,7 +1031,9 @@ impl Engine {
         }
         let item = match under {
             Under::Item(item) => item,
-            Under::Separator => return Ok(()),
+            // None chosen, the line the item it is on, minus two [read out:
+            // +$4302C, +$43180; measured: case:menucalls2].
+            Under::Separator => return self.write16(bar + CUR_ITEM, 0xFFFE),
             Under::Nothing => {
                 self.change_pull_down(bar, NO_MENU)?;
                 return self.bar_active(bar);

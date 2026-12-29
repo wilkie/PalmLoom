@@ -1,0 +1,40 @@
+// The menus a random sequence of calls works on, and a form with a field.
+
+MENU ID 4100
+BEGIN
+    PULLDOWN "Record"
+    BEGIN
+        MENUITEM "Delete Item..." ID 4101 "D"
+        MENUITEM "Attach Note" ID 4102 "A"
+        MENUITEM SEPARATOR
+        MENUITEM "Beam" ID 4104
+    END
+    PULLDOWN "Edit"
+    BEGIN
+        MENUITEM "Undo" ID 4111 "U"
+        MENUITEM "Cut" ID 4112 "X"
+    END
+    PULLDOWN "Options"
+    BEGIN
+        MENUITEM "Font..." ID 4121 "F"
+        MENUITEM "About Calls" ID 4122
+    END
+END
+
+MENU ID 4200
+BEGIN
+    PULLDOWN "One"
+    BEGIN
+        MENUITEM "Only" ID 4201 "O"
+    END
+END
+
+FORM ID 4000 AT (0 0 160 160)
+USABLE
+MENUID 4100
+BEGIN
+    TITLE "Calls"
+    FIELD ID 4001 AT (4 18 100 40) EDITABLE UNDERLINED MULTIPLELINES MAXCHARS 400
+    LABEL "Under the menu" ID 4002 AT (10 70)
+    BUTTON "Button" ID 4003 AT (100 142 AUTO AUTO)
+END

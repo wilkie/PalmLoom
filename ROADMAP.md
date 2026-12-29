@@ -1814,6 +1814,17 @@ frees its fields' text, which PalmLoom had left, and not the bits it saved
 behind it, which PalmLoom had freed. A field too short for one line reads
 past its lines on the device, and is not modelled.
 
+Then menus and scroll bars, by the same random calls (`menucalls`,
+`menucalls2`, `sclcalls2`). A menu bar is now a chunk of the program's heap,
+freed as it is disposed of, its windows with it, where PalmLoom kept it for
+ever. Each bar has a status of its own, taken away by `MenuHandleEvent` at a
+nil event, not by the wait for one, and `MenuEraseStatus` erases it, which
+did nothing. What a pull-down covers is saved from a row higher, and the
+status a column narrower. A scroll bar's car whose event comes with the pen
+already up goes back to where it was last taken. Not modelled: a pull-down
+wide enough to start left of the screen, whose text the device writes on the
+rows above's right end.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

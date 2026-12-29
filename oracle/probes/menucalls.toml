@@ -1,0 +1,3 @@
+about = "Sixty menu calls in a pseudo-random order, with the heap in use and the screen after each"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

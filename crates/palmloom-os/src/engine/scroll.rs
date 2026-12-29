@@ -31,6 +31,10 @@ const VALUE: u32 = 12;
 const MIN: u32 = 14;
 const MAX: u32 = 16;
 const PAGE: u32 = 18;
+/// How far down the car the pen took it, and how far down the track the
+/// car was then.
+const PEN_IN_CAR: u32 = 20;
+const TAKEN_AT: u32 = 22;
 /// The attributes: drawn by the form, and showing what it has to scroll.
 const USABLE: u16 = 0x8000;
 const VISIBLE: u16 = 0x4000;
@@ -211,7 +215,12 @@ impl Engine {
         let attr = self.read16(bar + ATTR)? & !PART;
         self.write16(bar + ATTR, attr | u16::from(part) << 8)?;
         if part == CAR {
-            let car_top = self.car_top(bar)?;
+            if !self.pen_down_now() {
+                return self.car_let_go(event, bar);
+            }
+            let BarParts { car_top, track_top, .. } = self.bar_parts(bar)?;
+            self.write16(bar + PEN_IN_CAR, (point.1 - car_top) as u16)?;
+            self.write16(bar + TAKEN_AT, (car_top - track_top) as u16)?;
             self.forms.car = Some((bar, point.1 - car_top, 0));
             let value = self.car_value(bar, point)?;
             self.forms.car = Some((bar, point.1 - car_top, value));
@@ -275,11 +284,6 @@ impl Engine {
         }
     }
 
-    /// Where a bar's car's top is, drawn, in the active window.
-    fn car_top(&mut self, bar: u32) -> Result<i32, Stop> {
-        Ok(self.bar_parts(bar)?.car_top)
-    }
-
     /// The value the car taken gives, the pen at a point of the active
     /// window: its top where the pen is, less how far down it the pen took
     /// it, through the track as the value through the range, rounded down,
@@ -300,6 +304,28 @@ impl Engine {
         let BarParts { track_top, track, car, .. } = self.bar_parts(bar)?;
         let value = ((y - taken - track_top) * (max - min)).div_euclid(track - car) + min;
         Ok(value.clamp(min, max) as i16)
+    }
+
+    /// The car's event come with the pen up already: the value where the car
+    /// was taken last, the minimum for one never taken, and a repeat if
+    /// that moves it, else the exit [read out: Palm III ROM 3.0 +$502FA,
+    /// +$5046E; measured: case:sclcalls2].
+    fn car_let_go(&mut self, event: u32, bar: u32) -> Result<bool, Stop> {
+        let [now, min, max] =
+            [VALUE, MIN, MAX].map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
+        let (now, min, max) = (now?, min?, max?);
+        let taken = i32::from(self.read16(bar + TAKEN_AT)? as i16);
+        let BarParts { track, car, .. } = self.bar_parts(bar)?;
+        if track == car {
+            return super::fault("a scroll bar's car as tall as its track let go: not measured");
+        }
+        let value = ((max - min) * taken / (track - car) + min).clamp(min, max);
+        let mut row = self.event_point(event)?.1;
+        if value == now {
+            return self.scroll_bar_exit(event, bar, row);
+        }
+        let point = self.settled(&mut row)?;
+        self.scroll_repeat(event, bar, (now as i16, value as i16), point)
     }
 
     /// The car taken: its value set to what the pen gives, if not what it
@@ -359,6 +385,13 @@ impl Engine {
         }
         self.read_pen_requests();
         let part = ((self.read16(bar + ATTR)? & PART) >> 8) as u8;
+        if part == CAR {
+            return if self.pen_down_now() {
+                super::fault("a car's repeat with it not taken, the pen down: not measured")
+            } else {
+                self.car_let_go(event, bar)
+            };
+        }
         let due = self.read32(event + 18)? + SCROLL_REPEAT;
         self.part_held(event, bar, part, due)
     }

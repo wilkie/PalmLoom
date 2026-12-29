@@ -249,7 +249,7 @@ struct Drag {
 /// Where a program puts the tick `EvtGetEvent` is to give it a `nilEvent`
 /// by, whatever its timeout, nought for none: the system's own, in low
 /// memory, as the Date Book writes it [read out: +$3330E].
-const WAKE_BY: u32 = 0x1D2;
+pub(super) const WAKE_BY: u32 = 0x1D2;
 
 /// The ticks here run this far behind the reference's from its power on,
 /// and the pen is seen going down this long after the host puts it down,
@@ -1182,16 +1182,6 @@ impl Engine {
             if self.alarm_before_tap()? {
                 return self.evt_get_event();
             }
-            // The menu's status going before the tap: gone then
-            // [measured: case:graffiticommand#new].
-            if let (Some(until), Some((_, tap))) = (self.status_until(), self.next_coming())
-                && until < tap
-            {
-                self.pictures_until(Some(until.saturating_sub(1)))?;
-                self.woken_at(until);
-                self.status_timed_out()?;
-                return self.evt_get_event();
-            }
             if !self.woken_before_keys()? {
                 self.pictures_before_tap()?;
                 self.tap_now();
@@ -1595,32 +1585,12 @@ impl Engine {
             let left = (wake.wrapping_sub(self.events.ticks) as i32).max(0);
             if timeout == -1 || timeout > left { left } else { timeout }
         };
-        if timeout > 0 && self.inspt.enabled && self.status_due(timeout as u32)? {
-            return Ok(None);
-        }
         Ok(Some(timeout))
     }
 
     /// Whether a picture is still asked for.
     fn pictures_waiting(&self) -> bool {
         self.events.later.iter().any(|later| matches!(later, Later::Picture { .. }))
-    }
-
-    /// The menu's status taken away while the program waits, where it
-    /// goes before the wait is out and before the next tap: whether so
-    /// [measured: case:graffiticommand#new].
-    fn status_due(&mut self, timeout: u32) -> Result<bool, super::Stop> {
-        let Some(until) = self.status_until() else {
-            return Ok(false);
-        };
-        let tap = self.next_coming().map(|(_, at)| at);
-        if until > self.events.ticks.wrapping_add(timeout) || tap.is_some_and(|tap| tap <= until) {
-            return Ok(false);
-        }
-        self.pictures_until(Some(until.saturating_sub(1)))?;
-        self.woken_at(until);
-        self.status_timed_out()?;
-        Ok(true)
     }
 
     /// The pictures asked for that are taken before the next tap, by
