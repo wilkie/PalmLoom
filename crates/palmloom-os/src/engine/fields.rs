@@ -2604,6 +2604,47 @@ impl Engine {
         Ok(())
     }
 
+    /// What `FldSetText` costs, in clocks: 22,400, and 240 for each line it
+    /// has room for past the first; with text, 1,700, 262 a character of
+    /// the lines shown and 740 a line past the first (one, two and nine
+    /// lines of room, 0 to 109 characters, drawn before or not, within 4
+    /// parts in a hundred: case:trapcost34); and
+    /// 8,900 more where it had no text before (Pocket Racer's three, 8,100
+    /// to 9,600, traced). With no handle, not measured apart: 15,200, what
+    /// five calls of six took in earlier traces.
+    pub(super) fn field_set_cost(&mut self) -> Result<f64, Stop> {
+        let (field, handle) = (self.field_arg()?, self.arg32(4)?);
+        let (offset, size) = (u32::from(self.arg16(8)?), u32::from(self.arg16(10)?));
+        let (_, _, width, height) = self.plain_rectangle(field + RECT)?;
+        let font = self.byte(field + FONT)?;
+        let (_, line) = Self::measured(font, b"")?;
+        let room = (height / line).max(1);
+        let base = 22_400.0 + 240.0 * f64::from(room - 1);
+        // A handle that is none is the call's to refuse.
+        let Ok((at, _)) = self.handle(handle, "FldSetText") else {
+            return Ok(15_200.0);
+        };
+        let first = if self.read32(field + HANDLE)? == 0 { 8_900.0 } else { 0.0 };
+        let base = base + first;
+        let mut text = Vec::new();
+        while (text.len() as u32) < size {
+            match self.byte(at + offset + text.len() as u32)? {
+                0 => break,
+                byte => text.push(byte),
+            }
+        }
+        if text.is_empty() {
+            return Ok(base);
+        }
+        let single = self.field_attr(field)? & SINGLE_LINE != 0;
+        let starts = if single { None } else { font::starts(usize::from(font), &text, width) };
+        let starts = starts.unwrap_or_else(|| vec![0]);
+        let chars = starts.get(room as usize).copied().unwrap_or(text.len());
+        let further = starts.len().min(room as usize).saturating_sub(1);
+        let count = |n: usize| f64::from(u32::try_from(n).unwrap_or(u32::MAX));
+        Ok(base + 1_700.0 + 262.0 * count(chars) + 740.0 * count(further))
+    }
+
     /// What `FldDrawField` costs, in clocks: its lines of text shown and
     /// their characters, and more underlined (a field 160 wide and 12
     /// lines high, 0 to 10 lines of 10 and 30 characters, each within a
@@ -2633,14 +2674,26 @@ impl Engine {
         let (base, line, char) = if self.field_attr(field)? & UNDERLINED != 0 {
             (25_900.0 + 19_145.0 * further, 5_500.0, 5_735.0)
         } else {
-            // Shown already, erased first: 19,100 with room for a line
-            // (TimePalm's eighteen, traced) and as trapcost22 has it with
-            // room for twelve; not shown, nothing erased, whatever the room
+            // Shown already, erased first: 15,000 with room for a line and
+            // 12,400 for each more (one, two and nine: case:trapcost34,
+            // twelve: case:trapcost22), more where its line is taller than
+            // it is, and so clipped: 3,500 (Tank!'s message, 149 wide, one
+            // traced), and in one narrow 6,000, but 1,010 a character less
+            // (its numbers of one to three digits, 17 wide, 30 traced,
+            // within 1,000; where between the widths it changes, not
+            // measured);
+            // not shown, nothing erased, whatever the room
             // (Salvo's and MSS's, traced, within 8,000).
-            let first = if attr & VISIBLE == 0 { 6_000.0 } else { 19_100.0 + 12_309.0 * further };
+            let short = attr & VISIBLE != 0 && shape.bounds[3] < shape.line;
+            let (clipped, less) = match (short, shape.bounds[2] < 40) {
+                (false, _) => (0.0, 0.0),
+                (true, false) => (3_500.0, 0.0),
+                (true, true) => (6_000.0, 1_010.0),
+            };
+            let first = if attr & VISIBLE == 0 { 6_000.0 } else { 15_000.0 + 12_400.0 * further + clipped };
             // A taller font's characters more: 9,540 of a line of 19
             // (Pong's and Taxi's scores, traced, within 1,700).
-            (first, 3_250.0, 5_700.0 + 480.0 * f64::from((shape.line - 11).max(0)))
+            (first, 3_600.0, 5_660.0 - less + 480.0 * f64::from((shape.line - 11).max(0)))
         };
         if shown == 0 && attr & VISIBLE == 0 {
             let plain = attr & UNDERLINED == 0;

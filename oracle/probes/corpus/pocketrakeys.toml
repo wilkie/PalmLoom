@@ -1,0 +1,114 @@
+about = "Pocket Racer: keys, taps and the scroll button while its road is drawn off the screen"
+program = "game-pocketra"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [123, 146]
+
+[[timeline]]
+at = 3.25
+button = "down"
+
+[[timeline]]
+at = 4.30
+picture = "p1"
+
+[[timeline]]
+at = 4.5
+tap = [22, 40]
+
+[[timeline]]
+at = 5.75
+tap = [97, 11]
+
+[[timeline]]
+at = 6.80
+picture = "p3"
+
+[[timeline]]
+at = 7.0
+tap = [28, 95]
+
+[[timeline]]
+at = 8.25
+button = "up"
+
+[[timeline]]
+at = 9.30
+picture = "p5"
+
+[[timeline]]
+at = 9.5
+button = "up"
+
+[[timeline]]
+at = 10.75
+keys = "."
+
+[[timeline]]
+at = 11.80
+picture = "p7"
+
+[[timeline]]
+at = 12.0
+tap = [23, 24]
+
+[[timeline]]
+at = 13.25
+tap = [140, 146]
+
+[[timeline]]
+at = 14.30
+picture = "p9"
+
+[[timeline]]
+at = 14.5
+button = "up"
+
+[[timeline]]
+at = 15.75
+tap = [85, 130]
+hold = 0.8
+
+[[timeline]]
+at = 16.80
+picture = "p11"
+
+[[timeline]]
+at = 17.0
+tap = [76, 146]
+
+[[timeline]]
+at = 18.25
+keys = "5"
+
+[[timeline]]
+at = 19.30
+picture = "p13"
+
+[[timeline]]
+at = 19.5
+tap = [63, 4]
+
+[[timeline]]
+at = 20.75
+tap = [136, 25]
+
+[[timeline]]
+at = 21.80
+picture = "p15"
+
+[[timeline]]
+at = 22.0
+tap = [61, 146]
+
+[[timeline]]
+at = 23.25
+tap = [105, 5]
+
+[[timeline]]
+at = 24.30
+picture = "p17"

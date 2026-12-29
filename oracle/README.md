@@ -1191,6 +1191,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dialogkeys` | Keys the host types while an alert, the Tips, the Graffiti help, a popup list, Set Date and the keyboard wait: dropped, typed, or left to the program |
 | `memocatkeys` | Keys the host types, the scroll button and writing while the category editor waits |
 | `trapcost32` | What `WinDrawBitmap` costs by where the bitmap is in memory, and outside the clip, and `FntGetFont` |
+| `trapcost33` | What `WinDrawBitmap` of small bitmaps costs, compressed and not, whole and partly off the display |
+| `trapcost34` | What `FldSetText` and `FldDrawField` cost by a field's lines and its text's |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

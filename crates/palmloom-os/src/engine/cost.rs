@@ -322,10 +322,8 @@ impl Engine {
     /// each traced: `StrCat` 690, 22 a character passed and 30 one copied
     /// (High 5, Blackjack and `BPM2Delay`, within 30); `StrCompare` 750 (7
     /// calls, 590 to 1,440), `RctSetRectangle` 350 (171) and
-    /// `TblMarkRowInvalid` 580 (53), the medians; `FldSetText` in a form
-    /// not yet drawn 15,200 (5 of 6; in one drawn not measured, and the
-    /// same charged).
-    fn small_cost(&self, selector: u16) -> Result<f64, super::Stop> {
+    /// `TblMarkRowInvalid` 580 (53), the medians.
+    fn small_cost(&mut self, selector: u16) -> Result<f64, super::Stop> {
         Ok(match selector {
             0xA0C6 => {
                 let (to, from) = (self.arg32(0)?, self.arg32(4)?);
@@ -338,7 +336,7 @@ impl Engine {
             0xA1D3 => 630.0,
             0xA18C => 10_500.0,
             0xA1DF => 580.0,
-            _ => 15_200.0,
+            _ => self.field_set_cost()?,
         })
     }
 
@@ -418,6 +416,15 @@ impl Engine {
             // CategoryGetName of all the categories, and of one.
             0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
             0xA158 => 19_360.0,
+            // FldGetTextHandle: the same in each of three programs (66
+            // calls, traced).
+            0xA153 => 270.0,
+            // FldSetTextPtr: 600, and 28 a character (81 calls in Tank!,
+            // of one to seven, traced).
+            0xA159 => match self.arg32(4)? {
+                0 => 600.0,
+                text => 600.0 + 28.0 * self.string_length(text)?,
+            },
             0xA179 => self.focus_cost()?,
             0xA13F | 0xA0C6 | 0xA0C8 | 0xA1C4 | 0xA1DF | 0xA1D3 | 0xA18C => self.small_cost(selector)?,
             0xA18B => 13_000.0,
@@ -590,52 +597,82 @@ impl Engine {
         if across <= 0 || down <= 0 {
             return Ok(7_110.0);
         }
-        let height = f64::from(height as i16).max(0.0);
+        // Only its rows on the display cost (10 by 16 and 16 by 21 partly
+        // below it, compressed and not: case:trapcost33).
+        let shown = f64::from(down) / f64::from(height as i16);
+        let height = f64::from(down);
+        let offscreen = self.drawing_offscreen()?;
+        let last = x + (width as i16).max(1) - 1;
+        let words = last.div_euclid(16) - x.div_euclid(16) + 1;
         if flags & 0x8000 != 0 {
-            // Compressed by rows: 11,920, and a row 968 and 115.9 a byte,
+            // Compressed by rows: 11,920 (a word
+            // across, 11,770, off the screen 11,430, or
+            // 11,310 where it spans two of the window's, and 340 less at row
+            // 0: Pocket Racer's, traced), and a row 968 and 115.9 a byte,
             // and 11.8 a byte that differs from the row above, which is
             // what the packed bytes hold past a flag byte for each eight
             // (64 and 128 across, 16 and 64 down, every byte differing
-            // and none past the first row: case:trapcost8).
+            // and none past the first row, at column 8: case:trapcost8). Of
+            // a word within one of the display's, 163 a row less (10 by 16
+            // at column 0, case:trapcost33, and at 1, 2, 6, 101 and 102,
+            // Pocket Racer's, traced).
             let groups = f64::from(row_bytes.div_ceil(8));
             let packed = f64::from(head[8]);
-            let differing = (packed - 2.0 - height * groups).max(0.0);
-            return Ok(11_920.0 + height * (968.0 + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
+            let differing = ((packed - 2.0) * shown - height * groups).max(0.0);
+            let row = if row_bytes <= 2 && words == 1 { 805.0 } else { 968.0 };
+            let part = match (row_bytes <= 2, offscreen, words) {
+                (true, false, _) => 11_770.0,
+                (true, true, 1) => 11_430.0,
+                (true, true, _) => 11_310.0,
+                _ => 11_920.0,
+            };
+            let part = if y == 0 { part - 340.0 } else { part };
+            return Ok(part + height * (row + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
         }
         let row_bytes = f64::from(row_bytes);
-        let offscreen = self.drawing_offscreen()?;
         let below_top = if y == 0 { 0.0 } else { 340.0 };
         // At a column a multiple of 16, about half: 10,610 and a row 91.75
         // and 15.9 a byte (8 by 8, 16 by 8 and 8 by 16 at column 0, row 0,
         // case:trapcost16; 64 by 32, 17,705, case:trapcost10; PAC's 8 by 8,
-        // at row 0 and, 340 more, 19 others, traced); off the screen 417
+        // at row 0 and, 340 more, 19 others, traced;
+        // 440 more at 48 and 150, case:trapcost33); off the screen 417
         // less (64 by 32 alone).
         if x % 16 == 0 {
             let part = if offscreen { 10_193.0 } else { 10_610.0 };
+            let below_top = if y == 0 { 0.0 } else { 440.0 };
             return Ok(part + below_top + height * (91.75 + 15.9 * row_bytes));
         }
         // A bitmap a word across, to the display, by the words of the
         // display a row of it spans: one, 11,529 and 247 a row (8 by 8 and
         // 8 by 16 at column 3), 589 less shifted by a whole byte (8 by 8 at
-        // column 8, traced in PAC, the rows' cost not measured apart); two, 10,700 and
-        // 442.5 a row for 16 across (16 by 8 at column 3, case:trapcost16,
-        // and 16 square at 8 8, case:trapcost3), 329 more for 8 across (at
-        // 75 and 76), its rows not measured apart; 330 more at a row other
+        // column 8, traced in PAC, the rows' cost not measured apart); two, 11,280 and
+        // 401 a row for 9 to 16 across, 70 more shifted by a whole byte
+        // and 130 less at a column in a word's
+        // first half (16 by 8 at column 3, case:trapcost16, 16 square at
+        // 8 8, case:trapcost3, and 4 to 21 rows of 10, 13 and 16 across at
+        // 5 and 10, case:trapcost33), 11,029 and 442.5 for 8 across (at 75
+        // and 76), its rows not measured apart; 330 more at a row other
         // than 0 (340 for PAC's, traced; 8 by 8 at 68, 72, 75 and 76, rows 0 and 68). Off the
-        // screen, not measured.
-        if row_bytes <= 2.0 && !offscreen {
-            let width = width as i16;
-            let last = x + width.max(1) - 1;
-            let words = last.div_euclid(16) - x.div_euclid(16) + 1;
-            let (part, row) = match (words, x % 8 == 0, width > 8) {
+        // screen, of two words 310 less (Pocket Racer's 10 by 16, traced),
+        // of others not measured.
+        let two = words > 1 && width > 8;
+        if row_bytes <= 2.0 && (two || !offscreen) {
+            let (part, row) = match (words, x % 8 == 0, two) {
                 (1, true, _) => (10_940.0, 247.0),
                 (1, false, _) => (11_529.0, 247.0),
                 (_, _, false) => (11_029.0, 442.5),
-                (_, _, true) => (10_700.0, 442.5),
+                (_, _, true) if x % 16 < 8 => (11_150.0, 401.0),
+                (_, true, true) => (11_350.0, 401.0),
+                (_, _, true) => (11_280.0, 401.0),
             };
-            return Ok(part + row * height + below_top);
+            let less = if offscreen { 310.0 } else { 0.0 };
+            return Ok(part + row * height + below_top - less);
         }
         let mut less = if offscreen { 118.4 * height } else { 0.0 };
+        // Its 10 by 16 within a word.
+        if offscreen && row_bytes <= 2.0 {
+            less += 280.0;
+        }
         // At column 3, 330 less than at 8, to either (only those two of
         // the columns not a multiple of 16 measured).
         if x % 8 != 0 {

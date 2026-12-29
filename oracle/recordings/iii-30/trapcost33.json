@@ -1,0 +1,164 @@
+{
+  "case": "trapcost33",
+  "caseHash": "sha256:c79772a1f455684e83c9a2fd307bf0ae520e800570de92fc3369c6f36dcba512",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "10 by 10 at 0 48",
+          "function": "ticks",
+          "result": "75"
+        },
+        {
+          "args": "10 by 10 at 5 48",
+          "function": "ticks",
+          "result": "87"
+        },
+        {
+          "args": "10 by 10 at 10 48",
+          "function": "ticks",
+          "result": "95"
+        },
+        {
+          "args": "13 by 15 at 0 48",
+          "function": "ticks",
+          "result": "79"
+        },
+        {
+          "args": "13 by 15 at 5 48",
+          "function": "ticks",
+          "result": "106"
+        },
+        {
+          "args": "13 by 15 at 10 48",
+          "function": "ticks",
+          "result": "107"
+        },
+        {
+          "args": "16 by 21 at 0 48",
+          "function": "ticks",
+          "result": "83"
+        },
+        {
+          "args": "16 by 21 at 5 48",
+          "function": "ticks",
+          "result": "121"
+        },
+        {
+          "args": "16 by 21 at 10 48",
+          "function": "ticks",
+          "result": "122"
+        },
+        {
+          "args": "16 by 21 at 0 150",
+          "function": "ticks",
+          "result": "75"
+        },
+        {
+          "args": "16 by 21 at 10 150",
+          "function": "ticks",
+          "result": "95"
+        },
+        {
+          "args": "10 by 16 at 10 48",
+          "function": "ticks",
+          "result": "110"
+        },
+        {
+          "args": "10 by 16 at 10 148",
+          "function": "ticks",
+          "result": "100"
+        },
+        {
+          "args": "10 by 16 at 10 156",
+          "function": "ticks",
+          "result": "81"
+        },
+        {
+          "args": "alike, at 0 48",
+          "function": "ticks",
+          "result": "173"
+        },
+        {
+          "args": "alike, at 10 48",
+          "function": "ticks",
+          "result": "188"
+        },
+        {
+          "args": "alike, at 110 48",
+          "function": "ticks",
+          "result": "188"
+        },
+        {
+          "args": "alike, at 10 148",
+          "function": "ticks",
+          "result": "159"
+        },
+        {
+          "args": "alike, at 10 156",
+          "function": "ticks",
+          "result": "101"
+        },
+        {
+          "args": "alike, at 10 160",
+          "function": "ticks",
+          "result": "43"
+        },
+        {
+          "args": "unlike, at 0 48",
+          "function": "ticks",
+          "result": "176"
+        },
+        {
+          "args": "unlike, at 10 48",
+          "function": "ticks",
+          "result": "190"
+        },
+        {
+          "args": "unlike, at 110 48",
+          "function": "ticks",
+          "result": "191"
+        },
+        {
+          "args": "unlike, at 10 148",
+          "function": "ticks",
+          "result": "161"
+        },
+        {
+          "args": "unlike, at 10 156",
+          "function": "ticks",
+          "result": "101"
+        },
+        {
+          "args": "unlike, at 10 160",
+          "function": "ticks",
+          "result": "43"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

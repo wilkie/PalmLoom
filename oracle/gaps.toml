@@ -319,3 +319,29 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "p15" }
 kind = "gap"
 reason = "The game's loop polls for events and draws at once, and PalmLoom's makes the reference's calls in their order for 8,400 calls and 1,450 ticks, falling 0.94 of a tick behind the reference's count (traced), some 100 clocks a call of several traps. A tap then comes on another turn of the loop, and the balloons are drawn otherwise."
+
+[[gap]]
+case = "trapcost22"
+where = { function = "ticks" }
+kind = "gap"
+agree = "10/13"
+reason = "Within a tick of 20 draws. The clocks of a character are PalmLoom's one figure for all, fitted to these and to trapcost34's; the reference's differ by the glyphs."
+
+[[gap]]
+case = "trapcost33"
+kind = "gap"
+agree = "20/26"
+reason = "Within a tick of 1,000 calls: the clocks are fitted to these by words and rows, not a rule read out."
+
+[[gap]]
+case = "trapcost34"
+kind = "gap"
+agree = "29/40"
+reason = "Within two ticks, but for ten lines given a field with room for nine, 184 of 500 calls for the reference's 178: the clocks are fitted by lines and characters, not a rule read out."
+
+[[gap]]
+case = "corpus/pocketrakeys"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p7" }
+kind = "gap"
+reason = "The road moves by the ticks the game's loop finds gone by, and PalmLoom's falls 0.35 of a tick behind the reference's count (traced), as its forms change and as it draws; at this picture, but not the four after it, a turn of the loop comes on the other side of a tick."

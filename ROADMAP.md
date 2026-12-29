@@ -2021,6 +2021,13 @@ copying knows one bit and two, and traps at any other, a "Fatal Exception"
 outside the clip is copied nowhere, and costs about three fifths of one shown
 (`trapcost32`).
 
+Only a bitmap's rows on the display cost anything, and a small one costs by
+the words of the display its rows span (`trapcost33`). `FldSetText` costs by
+the lines a field has room for and the characters it shows, and more the first
+time (`trapcost34`); it was charged one figure whatever it was given. A game
+that draws its road off the screen and a score a second is held to them, nine
+pictures of ten (`corpus/pocketrakeys`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
