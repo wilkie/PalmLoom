@@ -795,6 +795,7 @@ impl Engine {
         let single = attr & SINGLE_LINE != 0;
         let [left, top, width, height] = shape.bounds;
         let (from, to) = self.selection(field)?;
+        let mut written = (left, left);
         if let Some((start, end)) = span {
             let mut text = shape.text[start..end].to_vec();
             if text.last() == Some(&b'\n') {
@@ -824,7 +825,9 @@ impl Engine {
                 if !part.is_empty() {
                     self.draw_text_within(shape.bounds, shape.font, part, (x + run, y), Ink::Paint)?;
                 }
-                run = font::tab(run + font::line_width(usize::from(shape.font), part));
+                let wide = font::line_width(usize::from(shape.font), part);
+                written = (x, x + run + wide);
+                run = font::tab(run + wide);
             }
         }
         // A single line's underline clipped to the field too, as the
@@ -843,7 +846,12 @@ impl Engine {
                 // is 25 and its dots begin at 26; and
                 // case:corpus/palmerro#first, Palm Error's dialog at
                 // 5, its field's dots on the display's even columns].
+                // Under the text its characters', their tails left; past
+                // it `WinDrawGrayLine`'s, white between [read out: Palm III
+                // ROM 3.0 +$33650; measured: case:tableelsewhere#dates and
+                // text over black].
                 Mode::Dots {
+                    text: written,
                     from: (-i32::from(self.draw_origin()?.0), y + shape.line - 1),
                 },
             )?;

@@ -67,10 +67,12 @@ pub(super) enum Mode {
     Gray {
         from: (i32, i32),
     },
-    /// Black where the column and row, counted from a point, add to an even
-    /// number, and what was there elsewhere: a field's underline.
+    /// A field's underline: black where the column and row, counted from a
+    /// point, add to an even number; elsewhere what was there under its
+    /// text, from one column to another, and white past it.
     Dots {
         from: (i32, i32),
+        text: (i32, i32),
     },
     /// `WinDrawGrayLine`'s: black and white dots over what was there: the
     /// Date Book's week view draws its hours' lines over its days', which
@@ -697,8 +699,14 @@ impl Engine {
             // case:depthcopy#white on black].
             Mode::Invert => was ^ self.shade(0, window.depth),
             Mode::Fill => if pattern { dark } else { light },
-            Mode::Dots { from } => {
-                if (x - from.0 + y - from.1) % 2 == 0 { dark } else { was }
+            Mode::Dots { from, text } => {
+                if (x - from.0 + y - from.1) % 2 == 0 {
+                    dark
+                } else if (text.0..text.1).contains(&x) {
+                    was
+                } else {
+                    light
+                }
             }
             Mode::Gray { from } => {
                 if (x - from.0 + y - from.1) % 2 == 0 { dark } else { light }

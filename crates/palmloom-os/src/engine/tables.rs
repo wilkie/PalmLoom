@@ -120,8 +120,6 @@ pub(super) enum Step {
         row: u16,
         column: u16,
         bounds: [i32; 4],
-        /// Whether a custom item is erased before its routine draws it.
-        erased: bool,
     },
     /// A table's row drawn, so valid.
     Valid { table: u32, row: u16 },
@@ -382,6 +380,12 @@ impl Engine {
             if invalid_only && !self.row_flag(table, row, ROW_INVALID)? {
                 continue;
             }
+            // An invalid row erased first, the table's whole width; drawn
+            // whole, nothing [read out: Palm III ROM 3.0 +$4DF24, +$4DD98;
+            // measured: case:tableelsewhere#over black].
+            if invalid_only {
+                steps.push_back(Step::Erase([left, y, width, tall]));
+            }
             for &(column, x, wide) in &columns {
                 // Each item but a custom one or a check box leaves the font
                 // bold, a column's routine called with the font as the item
@@ -397,7 +401,6 @@ impl Engine {
                     row,
                     column,
                     bounds: [x, y, wide, tall],
-                    erased: restore,
                 });
             }
             // The item selected, drawn so [measured: case:addrdelete#listed,
@@ -493,18 +496,8 @@ impl Engine {
                     row,
                     column,
                     bounds,
-                    erased,
                 } => {
-                    // Erased first; but drawn by `TblDrawTable`, a custom
-                    // item is left to its routine to draw it all, what was
-                    // there staying where it does not [measured:
-                    // case:tablecustom#below]. A form's table and one
-                    // redrawn, erased [measured: case:memopage,
-                    // case:datedetails].
                     let item = self.item_at(table, row, column)?;
-                    if erased || self.byte(item)? != CUSTOM_ITEM {
-                        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
-                    }
                     if Self::is_text(self.byte(item)?) {
                         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
                         if routine == 0 {
@@ -777,12 +770,10 @@ impl Engine {
         }
     }
 
-    /// The table drawn in the active form's window, its routines called.
+    /// The table drawn where drawing is set [measured:
+    /// case:tableelsewhere], its routines called.
     fn draw_table_steps(&mut self, table: u32, invalid_only: bool) -> Answer {
-        let was = self.draw;
-        let mut steps = VecDeque::from([Step::Draw(self.forms.active)]);
-        steps.extend(self.table_steps(table, invalid_only, invalid_only)?);
-        steps.push_back(Step::Draw(was));
+        let steps = self.table_steps(table, invalid_only, invalid_only)?;
         self.run_steps(steps)
     }
 
@@ -819,11 +810,8 @@ impl Engine {
             return self.draw_table_steps(table, true);
         }
         self.insertion_enable(false)?;
-        let was = self.draw;
-        let mut steps = VecDeque::from([Step::Draw(self.forms.active)]);
-        steps.extend(self.table_steps(table, true, true)?);
+        let mut steps = self.table_steps(table, true, true)?;
         steps.push_back(Step::Refit(table));
-        steps.push_back(Step::Draw(was));
         self.run_steps(steps)
     }
 
@@ -1173,8 +1161,8 @@ impl Engine {
     }
 
     /// `void TblUnhighlightSelection(TableType *tableP)`: with nothing
-    /// selected, nothing; a selection's item inverted again, in the
-    /// active form, and nothing selected [measured: case:launchercat#pick,
+    /// selected, nothing; a selection's item inverted again,
+    /// and nothing selected [measured: case:launchercat#pick,
     /// the Launcher's Category, a program's trigger chosen].
     pub(super) fn tbl_unhighlight_selection(&mut self) -> Answer {
         let table = self.table_arg()?;
@@ -1190,8 +1178,7 @@ impl Engine {
         }
         let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
         let bounds = self.highlighted(table, row, column)?;
-        let inverted = self.rectangle_in_draw(bounds, 0, Mode::Invert);
-        inverted?;
+        self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
         self.write16(table + ATTR, attr & !SELECTED)
     }
 

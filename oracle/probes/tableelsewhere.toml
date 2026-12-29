@@ -1,0 +1,3 @@
+about = "Tables and scroll bars drawn and changed in another window, and LstHandleEvent of another list's event"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

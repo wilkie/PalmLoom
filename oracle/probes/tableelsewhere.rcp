@@ -1,0 +1,11 @@
+// The form whose table, scroll bar and lists the tableelsewhere probe uses.
+
+FORM ID 3200 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Tables"
+    TABLE ID 3201 AT (0 20 140 44) ROWS 4 COLUMNS 3 COLUMNWIDTHS 12 60 60
+    SCROLLBAR ID 3202 AT (150 20 7 44) USABLE VALUE 5 MIN 0 MAX 20 PAGESIZE 4
+    LIST "One" "Two" "Three" ID 3203 AT (5 75 50 AUTO) VISIBLEITEMS 3
+    LIST "Red" "Green" "Blue" ID 3204 AT (80 75 50 AUTO) VISIBLEITEMS 3
+END

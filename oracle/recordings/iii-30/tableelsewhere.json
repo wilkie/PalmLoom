@@ -1,0 +1,442 @@
+{
+  "case": "tableelsewhere",
+  "caseHash": "sha256:2f78e6e4e02fa6bff6651f6eb61914e1ffec07391d8d2da8307c1f56129b6019",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "TblDrawTable",
+          "function": "draws in",
+          "result": "the other",
+          "section": "table"
+        },
+        {
+          "args": "TblDrawTable",
+          "function": "drawn",
+          "result": "64051781 2914 0 0 159 108",
+          "section": "table"
+        },
+        {
+          "args": "TblDrawTable, other",
+          "function": "drawn",
+          "result": "A4163157 564 2 22 111 62",
+          "section": "table"
+        },
+        {
+          "args": "TblRedrawTable",
+          "function": "draws in",
+          "result": "the other",
+          "section": "table"
+        },
+        {
+          "args": "TblRedrawTable",
+          "function": "drawn",
+          "result": "64051781 2914 0 0 159 108",
+          "section": "table"
+        },
+        {
+          "args": "TblRedrawTable, other",
+          "function": "drawn",
+          "result": "505E84D3 137 2 32 110 40",
+          "section": "table"
+        },
+        {
+          "args": "TblSelectItem",
+          "function": "draws in",
+          "result": "the other",
+          "section": "table"
+        },
+        {
+          "args": "TblSelectItem",
+          "function": "drawn",
+          "result": "64051781 2914 0 0 159 108",
+          "section": "table"
+        },
+        {
+          "args": "TblSelectItem, other",
+          "function": "drawn",
+          "result": "29CBBD19 660 13 42 72 52",
+          "section": "table"
+        },
+        {
+          "args": "TblUnhighlightSelection",
+          "function": "draws in",
+          "result": "the other",
+          "section": "table"
+        },
+        {
+          "args": "TblUnhighlightSelection",
+          "function": "drawn",
+          "result": "29CBBD19 660 13 42 72 52",
+          "section": "table"
+        },
+        {
+          "args": "TblUnhighlightSelection, other",
+          "function": "drawn",
+          "result": "29CBBD19 660 13 42 72 52",
+          "section": "table"
+        },
+        {
+          "args": "TblEraseTable",
+          "function": "draws in",
+          "result": "the other",
+          "section": "table"
+        },
+        {
+          "args": "TblEraseTable",
+          "function": "drawn",
+          "result": "D5C68EA0 3277 0 0 159 108",
+          "section": "table"
+        },
+        {
+          "args": "TblEraseTable, other",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "table"
+        },
+        {
+          "args": "TblDrawTable over black",
+          "function": "draws in",
+          "result": "the other",
+          "section": "over black"
+        },
+        {
+          "args": "TblDrawTable over black",
+          "function": "drawn",
+          "result": "64051781 2914 0 0 159 108",
+          "section": "over black"
+        },
+        {
+          "args": "TblDrawTable over black, other",
+          "function": "drawn",
+          "result": "3341B6BC 23909 0 0 159 159",
+          "section": "over black"
+        },
+        {
+          "args": "TblRedrawTable over black",
+          "function": "draws in",
+          "result": "the other",
+          "section": "over black"
+        },
+        {
+          "args": "TblRedrawTable over black",
+          "function": "drawn",
+          "result": "7077FC5F 22207 0 0 159 159",
+          "section": "over black"
+        },
+        {
+          "args": "TblRedrawTable over black, other",
+          "function": "drawn",
+          "result": "836ACA4A 24197 0 0 159 159",
+          "section": "over black"
+        },
+        {
+          "args": "dates and text over black",
+          "function": "draws in",
+          "result": "the other",
+          "section": "over black"
+        },
+        {
+          "args": "dates and text over black",
+          "function": "drawn",
+          "result": "FB182971 21412 0 0 159 159",
+          "section": "over black"
+        },
+        {
+          "args": "dates and text over black, other",
+          "function": "drawn",
+          "result": "40D5E180 24092 0 0 159 159",
+          "section": "over black"
+        },
+        {
+          "args": "dates and text redrawn over black",
+          "function": "draws in",
+          "result": "the other",
+          "section": "over black"
+        },
+        {
+          "args": "dates and text redrawn over black",
+          "function": "drawn",
+          "result": "03E3AB63 22390 0 0 159 159",
+          "section": "over black"
+        },
+        {
+          "args": "dates and text redrawn over black, other",
+          "function": "drawn",
+          "result": "19461B22 19886 0 0 159 159",
+          "section": "over black"
+        },
+        {
+          "args": "SclDrawScrollBar",
+          "function": "draws in",
+          "result": "the other",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclDrawScrollBar",
+          "function": "drawn",
+          "result": "5A7051C1 18184 0 0 159 159",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclDrawScrollBar, other",
+          "function": "drawn",
+          "result": "593D0277 92 150 21 156 62",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclSetScrollBar",
+          "function": "draws in",
+          "result": "the other",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclSetScrollBar",
+          "function": "drawn",
+          "result": "51634961 2796 0 0 159 108",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclSetScrollBar, other",
+          "function": "drawn",
+          "result": "8AB9BF4D 92 150 21 156 62",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclSetScrollBar, nothing to scroll",
+          "function": "draws in",
+          "result": "the other",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclSetScrollBar, nothing to scroll",
+          "function": "drawn",
+          "result": "82E7F45B 2796 0 0 159 108",
+          "section": "scroll bar"
+        },
+        {
+          "args": "SclSetScrollBar, nothing to scroll, other",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "scroll bar"
+        },
+        {
+          "args": "tap 10 90 after 300",
+          "function": "pen",
+          "result": "500",
+          "section": "lists"
+        },
+        {
+          "args": "the first, its own",
+          "function": "down",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, its own",
+          "function": "usable, visible",
+          "result": "3",
+          "section": "lists"
+        },
+        {
+          "args": "the first, its own",
+          "function": "LstHandleEvent",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, its own",
+          "function": "selection of the first",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, its own",
+          "function": "selection of the second",
+          "result": "0",
+          "section": "lists"
+        },
+        {
+          "args": "the first, its own",
+          "function": "event",
+          "result": "12 3203 1 1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, its own",
+          "function": "drawn",
+          "result": "97333066 2710 0 0 159 108",
+          "section": "lists"
+        },
+        {
+          "args": "tap 10 100 after 300",
+          "function": "pen",
+          "result": "500",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the first",
+          "function": "down",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the first",
+          "function": "usable, visible",
+          "result": "3",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the first",
+          "function": "LstHandleEvent",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the first",
+          "function": "selection of the first",
+          "result": "2",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the first",
+          "function": "selection of the second",
+          "result": "0",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the first",
+          "function": "event",
+          "result": "12 3203 1 2",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the first",
+          "function": "drawn",
+          "result": "E3DE3AF5 2668 0 0 159 108",
+          "section": "lists"
+        },
+        {
+          "args": "tap 90 90 after 300",
+          "function": "pen",
+          "result": "500",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the second",
+          "function": "down",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the second",
+          "function": "usable, visible",
+          "result": "3",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the second",
+          "function": "LstHandleEvent",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the second",
+          "function": "selection of the first",
+          "result": "2",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the second",
+          "function": "selection of the second",
+          "result": "0",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the second",
+          "function": "event",
+          "result": "13 3203 1 0",
+          "section": "lists"
+        },
+        {
+          "args": "the first, the second's, pen in the second",
+          "function": "drawn",
+          "result": "E3DE3AF5 2668 0 0 159 108",
+          "section": "lists"
+        },
+        {
+          "args": "tap 90 100 after 300",
+          "function": "pen",
+          "result": "500",
+          "section": "lists"
+        },
+        {
+          "args": "the second, the first's, pen in the second",
+          "function": "down",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the second, the first's, pen in the second",
+          "function": "usable, visible",
+          "result": "3",
+          "section": "lists"
+        },
+        {
+          "args": "the second, the first's, pen in the second",
+          "function": "LstHandleEvent",
+          "result": "1",
+          "section": "lists"
+        },
+        {
+          "args": "the second, the first's, pen in the second",
+          "function": "selection of the first",
+          "result": "2",
+          "section": "lists"
+        },
+        {
+          "args": "the second, the first's, pen in the second",
+          "function": "selection of the second",
+          "result": "2",
+          "section": "lists"
+        },
+        {
+          "args": "the second, the first's, pen in the second",
+          "function": "event",
+          "result": "12 3204 1 2",
+          "section": "lists"
+        },
+        {
+          "args": "the second, the first's, pen in the second",
+          "function": "drawn",
+          "result": "CB5A0866 2658 0 0 159 108",
+          "section": "lists"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
