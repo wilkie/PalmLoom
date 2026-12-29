@@ -1,0 +1,3 @@
+about = "A stroke's points read from the pen's queue by the program itself, Graffiti's own store of points, and Graffiti turned off"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -56,6 +56,14 @@ pub(super) enum Waiting {
 
 }
 
+/// Whether Graffiti reads the strokes of the writing area.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub(super) enum Reading {
+    #[default]
+    On,
+    Off,
+}
+
 /// What Graffiti keeps between strokes.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct GraffitiInput {
@@ -85,6 +93,11 @@ pub(super) struct GraffitiInput {
     /// What `GsiSetShiftState` has a program's indicator show, a glyph of
     /// the symbol font, until Graffiti's own strokes change it.
     pub(super) state_set: Option<u8>,
+    /// Whether strokes are read, as `EvtEnableGraffiti` has it.
+    pub(super) reading: Reading,
+    /// The points a program has put in Graffiti's store since it emptied
+    /// it; none where it holds what the system's own strokes left.
+    points: Option<Vec<(i16, i16)>>,
 }
 
 /// Where Graffiti's state indicator is, and whether it is on.
@@ -96,6 +109,11 @@ impl GraffitiInput {
     /// +$1FD3A; measured: case:shiftleft].
     pub(super) fn field_changed(&mut self) {
         self.shortcut = None;
+    }
+
+    /// The store of points left with a stroke of the system's.
+    pub(super) fn system_points(&mut self) {
+        self.points = None;
     }
 
     /// A field given the focus, or tapped, `GrfSetState`: the extended
@@ -174,6 +192,9 @@ pub(super) struct Events {
     /// A Graffiti stroke the pen is drawing: its points on the digitizer,
     /// and how long it takes, in milliseconds.
     pub(super) stroke: Option<(Vec<(i16, i16)>, u32)>,
+    /// The points of the stroke whose `penUpEvent` was given last, till
+    /// the next event is asked for: what `EvtDequeuePenPoint` reads.
+    drawn: Option<VecDeque<(i16, i16)>>,
     /// A stroke over the display being drawn: its points, the tick it
     /// began, the ticks it takes, and the tick of its next move.
     drag: Option<Drag>,
@@ -365,6 +386,7 @@ impl Default for Events {
             read: 0,
             later: VecDeque::new(),
             stroke: None,
+            drawn: None,
             drag: None,
             graffiti: GraffitiInput::default(),
             last_button: None,
@@ -1014,6 +1036,9 @@ impl Engine {
         if self.events.pen_left == PenLeft::Stroke {
             self.events.pen_left = PenLeft::Nothing;
         }
+        // What is left of the last stroke let go of [read out: Palm III
+        // ROM 3.0 +$168C0; measured: case:penpoints].
+        self.events.drawn = None;
         // The insertion point turned first, where it is due [read out:
         // +$331F4].
         self.insertion_blink()?;
@@ -1142,10 +1167,133 @@ impl Engine {
         self.write_pen_event(at, 0, point)
     }
 
+    /// A stroke over the display as the pen's queue holds it: where the
+    /// digitizer found it at each sample, the same place twice running
+    /// kept once [read out: Palm III ROM 3.0 +$16D00; measured:
+    /// case:penpoints]. One in the writing area, not measured.
+    fn stroke_points(&self) -> Option<VecDeque<(i16, i16)>> {
+        if self.events.stroke.is_some() {
+            return None;
+        }
+        let mut points = vec![self.events.start];
+        if let Some(drag) = &self.events.drag {
+            points.extend((drag.down..drag.until).step_by(MOVE_TICKS as usize).map(|tick| drag.at(tick)));
+        }
+        points.dedup();
+        Some(points.into())
+    }
+
+    /// `Err EvtDequeuePenPoint(PointType *retP)`: the next point of the
+    /// stroke whose `penUpEvent` was just given, on the display, and -1,
+    /// -1 past its last; nought [measured: case:penpoints]. With no stroke
+    /// to read, the device's error [read out: Palm III ROM 3.0 +$17282].
+    pub(super) fn evt_dequeue_pen_point(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let Some(points) = &mut self.events.drawn else {
+            return fault("EvtDequeuePenPoint of no stroke, or one in the writing area: not measured");
+        };
+        let point = points.pop_front();
+        if point.is_none() {
+            self.stroke_let_go();
+        }
+        let (x, y) = point.unwrap_or((-1, -1));
+        self.write16(to, x as u16)?;
+        self.write16(to + 2, y as u16)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    fn stroke_let_go(&mut self) {
+        self.events.drawn = None;
+        if self.events.pen_left == PenLeft::Stroke {
+            self.events.pen_left = PenLeft::Nothing;
+        }
+    }
+
+    /// `Err EvtFlushNextPenStroke(void)`: the stroke just given let go of;
+    /// nought [measured: case:penpoints]. One the pen is drawing,
+    /// not measured.
+    pub(super) fn evt_flush_next_pen_stroke(&mut self) -> Answer {
+        if self.events.stroke.is_some() || self.events.drag.is_some() {
+            return fault("EvtFlushNextPenStroke with a stroke under way: not measured");
+        }
+        self.stroke_let_go();
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Err EvtWakeup(void)`: nought, and the wait after it no shorter
+    /// [measured: case:penpoints#woken]. It wakes only a wait under way,
+    /// as an interrupt calls it, and there are none here; that a key or
+    /// the pen ending the next wait comes after a `nilEvent` then [read
+    /// out: Palm III ROM 3.0 +$169DE] is not kept.
+    pub(super) fn evt_wakeup(&mut self) -> Answer {
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `void EvtEnableGraffiti(Boolean enable)`: strokes in the writing
+    /// area read or not [measured: case:penpoints].
+    pub(super) fn evt_enable_graffiti(&mut self) -> Answer {
+        let on = self.byte(self.cpu.registers.sp())? != 0;
+        self.events.graffiti.reading = if on { Reading::On } else { Reading::Off };
+        Ok(())
+    }
+
+    /// `Err GrfFlushPoints(void)`: Graffiti's store of points emptied.
+    pub(super) fn grf_flush_points(&mut self) -> Answer {
+        self.events.graffiti.points = Some(Vec::new());
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// `Err GrfAddPoint(PointType *pt)`: a point put in the store as it
+    /// is, a hundred at most, `grfErrPointBufferFull` past them [measured:
+    /// case:penpoints#full].
+    pub(super) fn grf_add_point(&mut self) -> Answer {
+        const MOST: usize = 100;
+        let at = self.arg32(0)?;
+        let point = (self.read16(at)? as i16, self.read16(at + 2)? as i16);
+        let points = self.graffiti_points()?;
+        let full = points.len() >= MOST;
+        if !full {
+            points.push(point);
+        }
+        self.cpu.registers.d[0] = if full { 0x1002 } else { 0 };
+        Ok(())
+    }
+
+    /// `Err GrfGetNumPoints(UInt16 *numPtsP)` [measured: case:penpoints].
+    pub(super) fn grf_get_num_points(&mut self) -> Answer {
+        let to = self.arg32(0)?;
+        let count = self.graffiti_points()?.len();
+        self.cpu.registers.d[0] = 0;
+        self.write16(to, count as u16)
+    }
+
+    /// `Err GrfGetPoint(UInt16 index, PointType *pointP)`: past the last,
+    /// nought, nought and `grfErrBadParam` [measured: case:penpoints#none].
+    pub(super) fn grf_get_point(&mut self) -> Answer {
+        let (index, to) = (self.arg16(0)?, self.arg32(2)?);
+        let found = self.graffiti_points()?.get(usize::from(index)).copied();
+        self.cpu.registers.d[0] = if found.is_some() { 0 } else { 0x1001 };
+        let (x, y) = found.unwrap_or((0, 0));
+        self.write16(to, x as u16)?;
+        self.write16(to + 2, y as u16)
+    }
+
+    fn graffiti_points(&mut self) -> Result<&mut Vec<(i16, i16)>, super::Stop> {
+        match &mut self.events.graffiti.points {
+            Some(points) => Ok(points),
+            None => fault("Graffiti's points, not a program's own: not measured"),
+        }
+    }
+
     /// A `penUpEvent` given: where the pen went down and where it came up.
     fn give_pen_up(&mut self, at: u32, (left, top): (i16, i16)) -> Answer {
         let (x, y, _) = self.events.pen;
         let point = (x - left, y - top);
+        self.events.drawn = self.stroke_points();
         self.events.last = point;
         self.events.said_down = false;
         self.events.touch = None;

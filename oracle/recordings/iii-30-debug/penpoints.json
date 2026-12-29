@@ -1,0 +1,712 @@
+{
+  "case": "penpoints",
+  "caseHash": "sha256:ead6463e563baf2ce4ee29706b3bc4c7fbf830cfadcb73c28a25c53738f61c91",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "tap"
+        },
+        {
+          "args": "tap",
+          "function": "penUpEvent",
+          "result": "60 44 60 44",
+          "section": "tap"
+        },
+        {
+          "args": "tap",
+          "function": "points",
+          "result": "60,44 -1,-1 ",
+          "section": "tap"
+        },
+        {
+          "args": "tap",
+          "function": "point count",
+          "result": "2",
+          "section": "tap"
+        },
+        {
+          "args": "tap",
+          "function": "error",
+          "result": "0",
+          "section": "tap"
+        },
+        {
+          "args": "stroke 20,40 120,40 after 100",
+          "function": "pen",
+          "result": "300",
+          "section": "across"
+        },
+        {
+          "args": "across",
+          "function": "penUpEvent",
+          "result": "20 40 120 40",
+          "section": "across"
+        },
+        {
+          "args": "across",
+          "function": "points",
+          "result": "20,40 26,40 31,40 42,40 48,40 53,40 59,40 64,40 76,40 81,40 87,40 92,40 98,40 109,40 114,40 120,40 -1,-1 ",
+          "section": "across"
+        },
+        {
+          "args": "across",
+          "function": "point count",
+          "result": "17",
+          "section": "across"
+        },
+        {
+          "args": "across",
+          "function": "error",
+          "result": "0",
+          "section": "across"
+        },
+        {
+          "args": "stroke 80,20 80,140 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "penUpEvent",
+          "result": "80 19 80 138",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "points",
+          "result": "80,19 80,23 80,27 80,36 80,40 80,44 80,47 80,51 80,59 80,63 80,67 80,71 80,75 80,84 80,88 80,90 80,95 80,99 80,107 80,111 80,115 80,119 80,123 80,132 80,134 80,138 -1,-1 ",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "point count",
+          "result": "27",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "error",
+          "result": "0",
+          "section": "down"
+        },
+        {
+          "args": "stroke 30,50 40,52 after 100",
+          "function": "pen",
+          "result": "400",
+          "section": "slow"
+        },
+        {
+          "args": "slow",
+          "function": "penUpEvent",
+          "result": "30 49 40 51",
+          "section": "slow"
+        },
+        {
+          "args": "slow",
+          "function": "points",
+          "result": "30,49 31,49 32,49 33,51 34,51 35,51 36,51 37,51 38,51 39,51 40,51 -1,-1 ",
+          "section": "slow"
+        },
+        {
+          "args": "slow",
+          "function": "point count",
+          "result": "12",
+          "section": "slow"
+        },
+        {
+          "args": "slow",
+          "function": "error",
+          "result": "0",
+          "section": "slow"
+        },
+        {
+          "args": "stroke 30,50 70,50 70,90 after 100",
+          "function": "pen",
+          "result": "300",
+          "section": "corner"
+        },
+        {
+          "args": "corner",
+          "function": "penUpEvent",
+          "result": "30 49 70 89",
+          "section": "corner"
+        },
+        {
+          "args": "corner",
+          "function": "points",
+          "result": "30,49 34,49 39,49 48,49 52,49 57,49 61,49 66,49 70,53 70,58 70,62 70,67 70,71 70,80 70,85 70,89 -1,-1 ",
+          "section": "corner"
+        },
+        {
+          "args": "corner",
+          "function": "point count",
+          "result": "17",
+          "section": "corner"
+        },
+        {
+          "args": "corner",
+          "function": "error",
+          "result": "0",
+          "section": "corner"
+        },
+        {
+          "args": "stroke 20,60 120,60 after 100",
+          "function": "pen",
+          "result": "300",
+          "section": "half read"
+        },
+        {
+          "args": "half read",
+          "function": "penUpEvent",
+          "result": "20 59 120 59",
+          "section": "half read"
+        },
+        {
+          "args": "half read",
+          "function": "points",
+          "result": "20,59 26,59 31,59 ",
+          "section": "half read"
+        },
+        {
+          "args": "half read",
+          "function": "point count",
+          "result": "3",
+          "section": "half read"
+        },
+        {
+          "args": "half read",
+          "function": "error",
+          "result": "0",
+          "section": "half read"
+        },
+        {
+          "args": "stroke 40,80 100,80 after 100",
+          "function": "pen",
+          "result": "200",
+          "section": "after half"
+        },
+        {
+          "args": "after half",
+          "function": "penUpEvent",
+          "result": "40 80 100 80",
+          "section": "after half"
+        },
+        {
+          "args": "after half",
+          "function": "points",
+          "result": "40,80 45,80 50,80 60,80 65,80 70,80 75,80 80,80 90,80 95,80 100,80 -1,-1 ",
+          "section": "after half"
+        },
+        {
+          "args": "after half",
+          "function": "point count",
+          "result": "12",
+          "section": "after half"
+        },
+        {
+          "args": "after half",
+          "function": "error",
+          "result": "0",
+          "section": "after half"
+        },
+        {
+          "args": "stroke 20,60 120,60 after 100",
+          "function": "pen",
+          "result": "300",
+          "section": "unread"
+        },
+        {
+          "args": "unread",
+          "function": "penUpEvent",
+          "result": "20 59 120 59",
+          "section": "unread"
+        },
+        {
+          "args": "stroke 40,90 100,90 after 100",
+          "function": "pen",
+          "result": "200",
+          "section": "after unread"
+        },
+        {
+          "args": "after unread",
+          "function": "penUpEvent",
+          "result": "40 89 100 89",
+          "section": "after unread"
+        },
+        {
+          "args": "after unread",
+          "function": "points",
+          "result": "40,89 45,89 50,89 60,89 65,89 70,89 75,89 80,89 90,89 95,89 100,89 -1,-1 ",
+          "section": "after unread"
+        },
+        {
+          "args": "after unread",
+          "function": "point count",
+          "result": "12",
+          "section": "after unread"
+        },
+        {
+          "args": "after unread",
+          "function": "error",
+          "result": "0",
+          "section": "after unread"
+        },
+        {
+          "args": "stroke 20,60 120,60 after 100",
+          "function": "pen",
+          "result": "300",
+          "section": "let go"
+        },
+        {
+          "args": "let go",
+          "function": "penUpEvent",
+          "result": "20 59 120 59",
+          "section": "let go"
+        },
+        {
+          "args": "let go",
+          "function": "EvtFlushNextPenStroke",
+          "result": "0",
+          "section": "let go"
+        },
+        {
+          "args": "stroke 40,100 100,100 after 100",
+          "function": "pen",
+          "result": "200",
+          "section": "after let go"
+        },
+        {
+          "args": "after let go",
+          "function": "penUpEvent",
+          "result": "40 99 100 99",
+          "section": "after let go"
+        },
+        {
+          "args": "after let go",
+          "function": "points",
+          "result": "40,99 45,99 50,99 60,99 65,99 70,99 75,99 80,99 90,99 95,99 100,99 -1,-1 ",
+          "section": "after let go"
+        },
+        {
+          "args": "after let go",
+          "function": "point count",
+          "result": "12",
+          "section": "after let go"
+        },
+        {
+          "args": "after let go",
+          "function": "error",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "first",
+          "function": "GrfFlushPoints",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "none",
+          "function": "GrfGetNumPoints",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "none",
+          "function": "count",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "none 0",
+          "function": "GrfGetPoint",
+          "result": "4097",
+          "section": "after let go"
+        },
+        {
+          "args": "none 0",
+          "function": "point",
+          "result": "0 0",
+          "section": "after let go"
+        },
+        {
+          "args": "one",
+          "function": "GrfAddPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "two",
+          "function": "GrfAddPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "the same",
+          "function": "GrfAddPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "three",
+          "function": "GrfGetNumPoints",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "three",
+          "function": "count",
+          "result": "3",
+          "section": "after let go"
+        },
+        {
+          "args": "three 0",
+          "function": "GrfGetPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "three 0",
+          "function": "point",
+          "result": "12 170",
+          "section": "after let go"
+        },
+        {
+          "args": "three 1",
+          "function": "GrfGetPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "three 1",
+          "function": "point",
+          "result": "-5 300",
+          "section": "after let go"
+        },
+        {
+          "args": "three 2",
+          "function": "GrfGetPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "three 2",
+          "function": "point",
+          "result": "-5 300",
+          "section": "after let go"
+        },
+        {
+          "args": "three 3",
+          "function": "GrfGetPoint",
+          "result": "4097",
+          "section": "after let go"
+        },
+        {
+          "args": "three 3",
+          "function": "point",
+          "result": "0 0",
+          "section": "after let go"
+        },
+        {
+          "args": "full",
+          "function": "GrfAddPoint",
+          "result": "4098",
+          "section": "after let go"
+        },
+        {
+          "args": "full",
+          "function": "GrfGetNumPoints",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "full",
+          "function": "count",
+          "result": "100",
+          "section": "after let go"
+        },
+        {
+          "args": "full 0",
+          "function": "GrfGetPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "full 0",
+          "function": "point",
+          "result": "12 170",
+          "section": "after let go"
+        },
+        {
+          "args": "full 1",
+          "function": "GrfGetPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "full 1",
+          "function": "point",
+          "result": "-5 300",
+          "section": "after let go"
+        },
+        {
+          "args": "full 2",
+          "function": "GrfGetPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "full 2",
+          "function": "point",
+          "result": "-5 300",
+          "section": "after let go"
+        },
+        {
+          "args": "full 3",
+          "function": "GrfGetPoint",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "full 3",
+          "function": "point",
+          "result": "0 300",
+          "section": "after let go"
+        },
+        {
+          "args": "after",
+          "function": "GrfFlushPoints",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "flushed",
+          "function": "GrfGetNumPoints",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "flushed",
+          "function": "count",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "flushed 0",
+          "function": "GrfGetPoint",
+          "result": "4097",
+          "section": "after let go"
+        },
+        {
+          "args": "flushed 0",
+          "function": "point",
+          "result": "0 0",
+          "section": "after let go"
+        },
+        {
+          "args": "",
+          "function": "EvtWakeup",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "woken",
+          "function": "event",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "woken",
+          "function": "at once",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "after",
+          "function": "event",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "after",
+          "function": "at once",
+          "result": "0",
+          "section": "after let go"
+        },
+        {
+          "args": "stroke 50,170 50,210 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "Graffiti on"
+        },
+        {
+          "args": "Graffiti on",
+          "function": "event",
+          "result": "1 0",
+          "section": "Graffiti on"
+        },
+        {
+          "args": "Graffiti on",
+          "function": "SysHandleEvent",
+          "result": "1",
+          "section": "Graffiti on"
+        },
+        {
+          "args": "Graffiti on",
+          "function": "event",
+          "result": "2 0",
+          "section": "Graffiti on"
+        },
+        {
+          "args": "Graffiti on",
+          "function": "SysHandleEvent",
+          "result": "1",
+          "section": "Graffiti on"
+        },
+        {
+          "args": "Graffiti on",
+          "function": "event",
+          "result": "4 105",
+          "section": "Graffiti on"
+        },
+        {
+          "args": "Graffiti on",
+          "function": "SysHandleEvent",
+          "result": "0",
+          "section": "Graffiti on"
+        },
+        {
+          "args": "stroke 50,170 50,210 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "Graffiti off"
+        },
+        {
+          "args": "Graffiti off",
+          "function": "event",
+          "result": "1 0",
+          "section": "Graffiti off"
+        },
+        {
+          "args": "Graffiti off",
+          "function": "SysHandleEvent",
+          "result": "1",
+          "section": "Graffiti off"
+        },
+        {
+          "args": "Graffiti off",
+          "function": "event",
+          "result": "2 0",
+          "section": "Graffiti off"
+        },
+        {
+          "args": "Graffiti off",
+          "function": "SysHandleEvent",
+          "result": "0",
+          "section": "Graffiti off"
+        },
+        {
+          "args": "tap 50 190 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "off tapped"
+        },
+        {
+          "args": "off tapped",
+          "function": "event",
+          "result": "1 0",
+          "section": "off tapped"
+        },
+        {
+          "args": "off tapped",
+          "function": "SysHandleEvent",
+          "result": "1",
+          "section": "off tapped"
+        },
+        {
+          "args": "off tapped",
+          "function": "event",
+          "result": "2 0",
+          "section": "off tapped"
+        },
+        {
+          "args": "off tapped",
+          "function": "SysHandleEvent",
+          "result": "0",
+          "section": "off tapped"
+        },
+        {
+          "args": "stroke 50,170 50,210 after 100",
+          "function": "pen",
+          "result": "1000",
+          "section": "on again"
+        },
+        {
+          "args": "on again",
+          "function": "event",
+          "result": "1 0",
+          "section": "on again"
+        },
+        {
+          "args": "on again",
+          "function": "SysHandleEvent",
+          "result": "1",
+          "section": "on again"
+        },
+        {
+          "args": "on again",
+          "function": "event",
+          "result": "2 0",
+          "section": "on again"
+        },
+        {
+          "args": "on again",
+          "function": "SysHandleEvent",
+          "result": "1",
+          "section": "on again"
+        },
+        {
+          "args": "on again",
+          "function": "event",
+          "result": "4 105",
+          "section": "on again"
+        },
+        {
+          "args": "on again",
+          "function": "SysHandleEvent",
+          "result": "0",
+          "section": "on again"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

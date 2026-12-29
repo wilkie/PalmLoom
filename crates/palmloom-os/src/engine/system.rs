@@ -133,6 +133,13 @@ impl Engine {
                 }
                 true
             }
+            // Turned off by `EvtEnableGraffiti`, neither a stroke nor a tap
+            // is read or handled [measured: case:penpoints].
+            PEN_UP if writes && self.events.graffiti.reading == super::events::Reading::Off => {
+                self.events.stroke = None;
+                self.events.graffiti.tapping = false;
+                false
+            }
             // A stroke in the writing area: the key it makes queued
             // [measured: case:graffiti, the reference's GrfProcessStroke
             // from here]. One begun on a keyboard button is Graffiti's, as
@@ -238,6 +245,7 @@ impl Engine {
     }
 
     fn stroke_taken(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
+        self.events.graffiti.system_points();
         self.cpu.cycles += super::graffiti::recognition_clocks(points, ms)?;
         let numbers = points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x));
         // After a P under the punctuation shift, a stroke in its half

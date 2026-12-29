@@ -1093,6 +1093,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `daycalls` | A month's days drawn by the program itself, by the day, the week and the month, and tapped and dragged over |
 | `tablestatic` | A table's text items typed in past their lines' ends, one in a row of static height |
 | `fieldvisible` | `FldMakeFullyVisible` of fields that show all their text and do not, and one tapped |
+| `penpoints` | Strokes read point by point from the pen's queue, half read, unread and let go of; Graffiti's store of points, to its hundred; `EvtWakeup`; and Graffiti turned off and on |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
