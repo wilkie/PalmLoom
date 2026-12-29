@@ -293,7 +293,7 @@ impl Engine {
     }
 
     /// The ticks the system has converted the battery at.
-    fn battery_reads(&self) -> Vec<u32> {
+    pub(super) fn battery_reads(&self) -> Vec<u32> {
         let now = self.events.ticks;
         let mut reads: Vec<u32> = Vec::new();
         let mut run = |at: u32| {
@@ -307,8 +307,8 @@ impl Engine {
                 run(due);
                 due += BATTERY_AGAIN;
             }
-            run(lift.saturating_add(1));
-            due = lift.saturating_add(1 + BATTERY_AGAIN);
+            run(lift);
+            due = lift.saturating_add(BATTERY_AGAIN);
         }
         while due <= now {
             run(due);
@@ -383,7 +383,7 @@ impl Engine {
 /// from the system's start, 140 ticks after the release ROM's probe is
 /// launched at 968 and 132 after the debug ROM's at 976 [measured:
 /// case:battery, sampled by a tick; case:launchticks].
-const BATTERY_READ: u32 = 1_108;
+const BATTERY_READ: u32 = 1_110;
 
 /// The ticks from one of the battery's reads to the next, 500 on both
 /// ROMs [measured: case:batteryagain, sampled by a tick].

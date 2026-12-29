@@ -1922,6 +1922,17 @@ second tick (80 taps traced; `corpus/nekotaps`). Invaders' first picture is
 the reference's with that, though its frames are still timed a hair short
 (`trapcost12`).
 
+Waits end where the device's do with the pen down: the digitizer's read,
+every second tick, is charged to a program woken by it as to one running
+(`waitpen`), and not once the pen is up, before the system says so. The
+battery's check, some 0.36 of a tick, is charged where the system makes
+it, as the pen is lifted if it was down when the check was due. BM's
+animation, a frame a tick, keeps the device's time through fourteen taps,
+its trace's calls within a third of a tick. Not yet: a picture taken at a
+point within a tick; and what a character typed in a field costs, some
+0.13 of a tick short, so that a note's insertion point blinks out of step
+(`todonotekey`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

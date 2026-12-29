@@ -563,30 +563,34 @@ impl Engine {
     /// of the 68000's a tick, its RAM and ROM read with no wait. The system's calls
     /// take no clocks here, though they take them on the reference.
     ///
-    /// Every 500 ticks, as the tick turns to one 110 past a multiple of
-    /// 500, the system's interrupt takes some 60,000 clocks more of that
-    /// tick (from 56,000 to 63,000; at ticks 1,110 to 3,110: case:trapcost12,
+    /// The system's interrupt takes some 60,000 clocks more of the tick it
+    /// converts the battery at, where it sums a block of memory too (from
+    /// 56,000 to 63,000; at ticks 1,110 to 3,110: case:trapcost12,
     /// case:trapcost13, case:trapcost24, traced, the tick placed by
-    /// case:launchticks). What it does then is not known.
+    /// case:launchticks), a program woken by that tick waiting for it as
+    /// well (BM at ticks 1,110 and, as the pen is lifted, 1,648: traced).
     ///
     /// The pen down, its interrupt reads the digitizer every second tick,
-    /// which takes some 51,000: a program's loop of 79 ticks 94, the pen
-    /// held or dragged [measured: case:penload].
+    /// which takes some 51,250, or 52,750 where it moves: a program's loop
+    /// of 79.6 ticks 94.3, the pen held, and 94.7, dragged [measured:
+    /// case:penload, traced].
     fn spent(&mut self) {
-        const READ: u64 = 51_000;
-        const EVERY: u32 = 500;
-        const AT: u32 = 110;
-        const TAKEN: u64 = 60_000;
+        const HELD: u64 = 51_250;
+        const DRAGGED: u64 = 52_750;
         while self.cpu.cycles - self.cycles_counted >= CYCLES_PER_TICK {
             self.cycles_counted += CYCLES_PER_TICK;
             self.events.ticks += 1;
-            if self.events.ticks % EVERY == AT {
-                self.cycles_counted -= TAKEN;
-            }
+            self.cycles_counted -= self.checked();
             if self.digitizer_read() {
-                self.cycles_counted -= READ;
+                self.cycles_counted -= if self.dragged() { DRAGGED } else { HELD };
             }
         }
+    }
+
+    /// The clocks the system's own check takes of this tick.
+    fn checked(&self) -> u64 {
+        const TAKEN: u64 = 60_000;
+        if self.battery_reads().last() == Some(&self.events.ticks) { TAKEN } else { 0 }
     }
 
     /// A routine called at its address, the table's or one

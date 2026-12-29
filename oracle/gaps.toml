@@ -157,7 +157,7 @@ reason = "The reference takes 8 ticks for 50 calls with the probe's forty handle
 case = "penload"
 where = { function = "ticks", args = "pen dragged again" }
 kind = "gap"
-reason = "The second of two loops with the pen dragged takes the reference 95 ticks and PalmLoom 94, the first 94 on both: the digitizer's readings are taken at some 51,000 clocks every second tick, fitted to six loops that end within a tick of each other, and this one falls on the other side of a tick."
+reason = "The second of two loops with the pen dragged takes the reference 95 ticks and PalmLoom 94, the first 94 on both: each takes the reference some 94.7, and which tick the second begins in, one the digitizer is read at or not, says which side of the last it ends."
 
 [[gap]]
 case = "fieldbounds"
@@ -249,3 +249,9 @@ case = "hotsyncmodem"
 where = { function = "drawn", args = "modem" }
 kind = "gap"
 reason = "The picture asked for 3.6 seconds on falls due as the probe ends, 53 ticks after HotSync does on both: a tick or so before the end in PalmLoom, which takes it, and after it on the reference, whose host has gone (traced)."
+
+[[gap]]
+case = "todonotekey"
+where = { function = "drawn", args = "written" }
+kind = "gap"
+reason = "The insertion point is shown where the reference has it hidden: each character typed takes the reference some 0.13 of a tick more than PalmLoom charges, so that the last of a burst, and the blinks counted from it, come some ticks sooner here (traced)."

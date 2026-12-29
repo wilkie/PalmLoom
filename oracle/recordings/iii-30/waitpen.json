@@ -1,0 +1,359 @@
+{
+  "case": "waitpen",
+  "caseHash": "sha256:3dbb9acf4aa283103b14317869a2ec2cf7052e29068f0eb36813ad28d62508f5",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 80 80 after 300",
+          "function": "pen",
+          "result": "2500"
+        },
+        {
+          "args": "nil 0",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 0",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 1",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 1",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 2",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 2",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 3",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 3",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 4",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 4",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 5",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 5",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 6",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 6",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 7",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 7",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 8",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 8",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 9",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 9",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 10",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 10",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 11",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 11",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 12",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 12",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 13",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 13",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 14",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 14",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 15",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 15",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 16",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 16",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 17",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 17",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 18",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 18",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 19",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 19",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 20",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 20",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 21",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 21",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 22",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 22",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 23",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 23",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 24",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 24",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 25",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 25",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 26",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 26",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 27",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 27",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 28",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "nil 28",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 29",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "nil 29",
+          "function": "fifties of polls",
+          "result": "7"
+        },
+        {
+          "args": "nil 30",
+          "function": "ticks",
+          "result": "3"
+        },
+        {
+          "args": "nil 30",
+          "function": "fifties of polls",
+          "result": "10"
+        },
+        {
+          "args": "nil 31",
+          "function": "ticks",
+          "result": "4"
+        },
+        {
+          "args": "nil 31",
+          "function": "fifties of polls",
+          "result": "10"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

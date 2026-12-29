@@ -1182,6 +1182,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `batteryplace` | `SysBatteryInfo`'s volts after taps in six places: 255 less the column the pen left, as the emulator's battery is read, smoothed by the system where it moves little |
 | `batterytaps` | The same with a tap every second and a half: read as the pen is lifted, once 500 ticks have passed since the last read |
 | `batterylevel` | `HwrBatteryLevel` soon after a tap, before and after the system's own read, and what `SysBatteryInfo` says after |
+| `waitpen` | How far into the tick a program goes on after `EvtGetEvent` waits with the pen held down |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

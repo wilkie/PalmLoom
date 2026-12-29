@@ -24,6 +24,10 @@ const PEN_MOVE: u16 = 3;
 /// The ticks from one of a drag's `penMoveEvent`s to the next [measured:
 /// case:pendrag, a scout of its times: every second tick].
 const MOVE_TICKS: u32 = 2;
+
+/// The clocks a read of the digitizer takes from a program woken by it:
+/// 159 fewer polls of 308 to the next tick [measured: case:waitpen].
+const DIGITIZER_CLOCKS: u64 = 49_000;
 /// The ticks the host holds a drag at its first point before it moves,
 /// and at its last before it lifts it (`oracle/host/record.lua`).
 const DWELL: u32 = 10;
@@ -768,7 +772,7 @@ impl Engine {
             let down = at;
             let drag = Drag::seen(points, down, ms / 10);
             let until = drag.until;
-            self.woken_at(self.events.ticks.max(down));
+            self.woken_by_pen(down);
             self.events.presses.push((down, until, left_at));
             self.events.touch = Some((x, digitized(i32::from(y)) as i16, until));
             self.events.pen = (x, digitized(i32::from(y)) as i16, true);
@@ -856,9 +860,7 @@ impl Engine {
         // Waited for: what was spent before it gone with the waiting
         // (Patience's dialog, its drawing charged, ends as the device's
         // does after its tap: traced).
-        if at > self.events.ticks {
-            self.woken_at(at);
-        }
+        self.woken_by_pen(at);
         self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
 self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
@@ -1024,18 +1026,22 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
     /// program is busy, too, from six ticks before it is said to be down:
     /// the interrupt that sees it eight before, which takes little, then
     /// each read (`PenGetRawPen` while Find searches, two traced).
+    /// The last three before it is said to be lifted find it up, and take
+    /// next to nothing (BM's taps: traced).
     pub(super) fn digitizer_read(&self) -> bool {
         const SETTLING: u32 = 6;
+        const LIFTING: u32 = 4;
         let now = self.events.ticks;
         let read = |down: u32| now.wrapping_sub(down).is_multiple_of(MOVE_TICKS);
-        self.pen_down_now() && self.events.presses.last().is_some_and(|&(down, _, _)| read(down))
+        let pressed = self.events.touch.is_some_and(|(_, _, until)| now < until.saturating_sub(LIFTING));
+        pressed && self.events.presses.last().is_some_and(|&(down, _, _)| read(down))
             || self.events.later.iter().any(|later| {
                 let (at, held) = match later {
                     Later::Tap { at, ticks, .. } => (*at, *ticks),
                     Later::Stroke { at, ms, .. } => (*at, ms / 10),
                     _ => return false,
                 };
-                now + SETTLING >= at && now < at + held && read(at)
+                now + SETTLING >= at && now + LIFTING < at + held && read(at)
             })
     }
 
@@ -1068,7 +1074,7 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
     pub(super) fn track_pen(&mut self) -> (i16, i16) {
         self.read_pen_requests();
         if let Some((_, _, until)) = self.events.touch {
-            self.events.ticks = self.events.ticks.max(until);
+            self.woken_at(self.events.ticks.max(until));
         }
         self.pen_dragged();
         let (x, y, _) = self.events.pen;
@@ -1435,7 +1441,7 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
         if next >= until || (timeout >= 0 && next > self.events.ticks.wrapping_add(timeout as u32)) {
             return Ok(false);
         }
-        self.events.ticks = self.events.ticks.max(next);
+        self.woken_at(self.events.ticks.max(next));
         if let Some(drag) = &mut self.events.drag {
             drag.next = self.events.ticks + MOVE_TICKS;
         }
@@ -1512,13 +1518,34 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
         self.woken_past(tick, 5_800);
     }
 
+    /// The processor woken by the pen's first point at the tick `tick`,
+    /// the digitizer read for it.
+    fn woken_by_pen(&mut self, tick: u32) {
+        if tick > self.events.ticks {
+            self.woken_after(tick, 5_800 + DIGITIZER_CLOCKS);
+        }
+    }
+
     /// The processor woken by the tick `tick`, going on `past` clocks past
-    /// its edge.
+    /// its edge, and past the digitizer's read where it is read then.
     fn woken_past(&mut self, tick: u32, past: u64) {
         if tick != self.events.ticks {
             self.events.ticks = tick;
-            self.cycles_counted = self.cpu.cycles.saturating_sub(past);
+            let read = if self.digitizer_read() { DIGITIZER_CLOCKS } else { 0 };
+            self.woken_after(tick, past + read);
         }
+    }
+
+    /// The program going on so many clocks past the tick's edge, and past
+    /// the system's own check where that is made then.
+    fn woken_after(&mut self, tick: u32, clocks: u64) {
+        self.events.ticks = tick;
+        self.cycles_counted = self.cpu.cycles.saturating_sub(clocks + self.checked());
+    }
+
+    /// Whether the pen is being dragged.
+    pub(super) fn dragged(&self) -> bool {
+        self.events.drag.is_some()
     }
 
     /// `UInt16 SysUIBusy(Boolean set, Boolean value)`: the flag, clear
@@ -1790,7 +1817,7 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
         });
         if let Some(until) = turn.into_iter().chain(self.next_waking()).min() {
             self.pictures_until(Some(until))?;
-            self.events.ticks = self.events.ticks.max(until);
+            self.woken_at(self.events.ticks.max(until));
         }
         // The pictures taken went from the list before it.
         let index = self
@@ -1930,7 +1957,7 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
         };
         match self.events.later.remove(index) {
             Some(Later::Tap { x, y, at, ticks }) => {
-                self.woken_at(self.events.ticks.max(at));
+                self.woken_by_pen(at);
                 self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
 self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
