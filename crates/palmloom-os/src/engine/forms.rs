@@ -4760,6 +4760,12 @@ impl Engine {
                 self.set_focus(form, index)?;
             }
         }
+        // Graffiti's shift set for it, a program's caps lock off [measured:
+        // case:corpus/flipfivekeys, its trace: `FldGrabFocus`,
+        // `GrfSetState`].
+        if given {
+            self.shift_if_empty(field)?;
+        }
         let since = self.insertion_since();
         self.field_pressed(field, point)?;
         if given {

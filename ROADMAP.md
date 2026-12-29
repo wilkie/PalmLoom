@@ -2039,6 +2039,10 @@ menu took still has the battery read when it was pressed.
 Check boxes of a group, one tapped, have their boxes drawn again, not their
 bounds inverted as push buttons' are (`corpus/bmickeys`).
 
+A form's field given the focus by a tap sets Graffiti's shift, as one given it
+any other way does, so a caps lock the program had set goes off
+(`corpus/flipfivekeys`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
