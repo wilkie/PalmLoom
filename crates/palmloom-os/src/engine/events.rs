@@ -138,7 +138,7 @@ pub(super) struct Small {
     /// `EvtWakeup` called, and no wait ended by the pen or a key since.
     woken: bool,
     /// Whether `HwrBatteryLevel` has read the battery.
-    pub(super) level_read: bool,
+    pub(super) level_reads: Vec<u32>,
     /// `memDebugModeCheckOnChange`, as `MemSetDebugMode` has it.
     pub(super) memory_checked: bool,
     /// What the ROM's card says of itself, for `MemCardInfo`.
@@ -195,9 +195,10 @@ pub(super) struct Events {
     /// the tick it is lifted at; whether an event has said it is down, and
     /// where it went down; how much of what the probe has written is read.
     touch: Option<(i16, i16, u32)>,
-    /// Every time the pen has been put down, the tick it went down and
-    /// the tick it was lifted, for the emulator's battery.
-    pub(super) presses: Vec<(u32, u32)>,
+    /// Every time the pen has been put down, the tick it went down, the
+    /// tick it was lifted and the column it left, for the emulator's
+    /// battery.
+    pub(super) presses: Vec<(u32, u32, i16)>,
     said_down: bool,
     /// Whether the window under the pen has been made active for it.
     entered_for_pen: bool,
@@ -710,7 +711,7 @@ impl Engine {
         }
         if let Some((x, y, ms)) = found {
             self.events.touch = Some((x, y, self.events.ticks + ms / 10));
-            self.events.presses.push((self.events.ticks, self.events.ticks + ms / 10));
+            self.events.presses.push((self.events.ticks, self.events.ticks + ms / 10, x));
             self.events.pen = (x, y, true);
         }
     }
@@ -757,6 +758,7 @@ impl Engine {
     /// `SysHandleEvent`.
     fn stroke_now(&mut self, points: Vec<(i16, i16)>, at: u32, ms: u32) {
         let (x, y) = points[0];
+        let left_at = points.last().map_or(x, |point| point.0);
         // Over the display, a drag: the pen down at its start, held there
         // `DWELL`, moved, held at its end `DWELL_END` and lifted, as the host
         // draws it [measured: case:pendrag].
@@ -767,7 +769,7 @@ impl Engine {
             let drag = Drag::seen(points, down, ms / 10);
             let until = drag.until;
             self.woken_at(self.events.ticks.max(down));
-            self.events.presses.push((down, until));
+            self.events.presses.push((down, until, left_at));
             self.events.touch = Some((x, digitized(i32::from(y)) as i16, until));
             self.events.pen = (x, digitized(i32::from(y)) as i16, true);
             self.events.said_down = false;
@@ -778,7 +780,7 @@ impl Engine {
         let y = digitized(i32::from(y)) as i16;
         let drawn = stroke_ticks(ms);
         self.woken_at(self.events.ticks.max(at + drawn));
-        self.events.presses.push((self.events.ticks - drawn, self.events.ticks));
+        self.events.presses.push((self.events.ticks - drawn, self.events.ticks, left_at));
         self.events.touch = Some((x, y, u32::MAX));
         self.events.pen = (x, y, true);
         self.events.said_down = false;
@@ -859,7 +861,7 @@ impl Engine {
         }
         self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
-                self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
+self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
         self.events.pen = (x, y, true);
         self.events.said_down = true;
         self.events.entered_for_pen = false;
@@ -1026,7 +1028,7 @@ impl Engine {
         const SETTLING: u32 = 6;
         let now = self.events.ticks;
         let read = |down: u32| now.wrapping_sub(down).is_multiple_of(MOVE_TICKS);
-        self.pen_down_now() && self.events.presses.last().is_some_and(|&(down, _)| read(down))
+        self.pen_down_now() && self.events.presses.last().is_some_and(|&(down, _, _)| read(down))
             || self.events.later.iter().any(|later| {
                 let (at, held) = match later {
                     Later::Tap { at, ticks, .. } => (*at, *ticks),
@@ -1726,8 +1728,8 @@ impl Engine {
         self.events
             .presses
             .iter()
-            .find(|&&(down, up)| down <= tick && tick < up)
-            .map_or(tick, |&(_, up)| up)
+            .find(|&&(down, up, _)| down <= tick && tick < up)
+            .map_or(tick, |&(_, up, _)| up)
     }
 
     /// Whether a picture is asked for by a tick.
@@ -1917,7 +1919,7 @@ impl Engine {
                 self.woken_at(self.events.ticks.max(at));
                 self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
-                self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
+self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;
@@ -2004,7 +2006,7 @@ impl Engine {
                 self.already_lifted(at + ticks);
                 self.events.drag = None;
         self.events.touch = Some((x, y, self.events.ticks + ticks));
-                self.events.presses.push((self.events.ticks, self.events.ticks + ticks));
+self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;

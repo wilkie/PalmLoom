@@ -241,7 +241,7 @@ impl Engine {
     /// *criticalThresholdP, Int16 *maxTicksP, SysBatteryKind *kindP,
     /// Boolean *pluggedIn, UInt8 *percentP)`, and `SysBatteryInfoV20`
     /// without the percent: what the emulator's battery read last
-    /// (`battery_full`); warning at 2.00, critical at 0.79, alkaline,
+    /// (`battery_volts`); warning at 2.00, critical at 0.79, alkaline,
     /// plugged in [measured: case:battery]. Max ticks the release ROM's,
     /// 5036; the debug ROM's are 5028. Set, not measured.
     pub(super) fn sys_battery_info(&mut self, percent: bool) -> Answer {
@@ -254,11 +254,8 @@ impl Engine {
                 self.write16(pointer, value)?;
             }
         }
-        let (volts, full) = match self.battery_full() {
-            None => (326, 100),
-            Some(false) => (224, 19),
-            Some(true) => (327, 100),
-        };
+        let volts = self.battery_volts();
+        let full = percent_of(volts);
         let mut bytes = vec![(14, 0u8), (18, 1)];
         if percent {
             bytes.push((22, full));
@@ -269,62 +266,80 @@ impl Engine {
                 self.write(pointer, &[value])?;
             }
         }
-        self.cpu.registers.d[0] = volts;
+        self.cpu.registers.d[0] = u32::from(volts);
         Ok(())
     }
 
-    /// What the emulator's battery read last: nothing yet, 2.24 volts and
-    /// 19 percent, or 3.27 and full. The emulator has no battery: a read
-    /// is answered with what the pen's last reading left, low after the
-    /// pen and full after a read with none since. The first read is at
-    /// `BATTERY_READ`, or five ticks after the pen is first lifted if that
-    /// is sooner, and low; each read after is `BATTERY_AGAIN` after the
-    /// last, or `BATTERY_AFTER_PEN` after the pen is lifted if it was down
-    /// before then; low if the pen was down since the last read, else
-    /// full [measured: case:battery, case:batteryagain, case:batterypen].
-    fn battery_full(&self) -> Option<bool> {
-        let now = self.events.ticks;
-        let presses = &self.events.presses;
-        let mut read = presses
-            .first()
-            .map_or(BATTERY_READ, |&(_, lift)| BATTERY_READ.min(lift + 5));
-        if now < read {
-            return None;
+    /// The emulator's battery, in hundredths of a volt, from the level the
+    /// system keeps [read out: Palm III ROM 3.0 +$623A to +$624C].
+    ///
+    /// The emulator has no battery: a conversion is answered with what the
+    /// pen's last left, 255 less its column, and with every bit set when
+    /// there is none since the last conversion [measured:
+    /// case:batteryplace]. The system's timer converts it `BATTERY_AGAIN`
+    /// after it last ran, and it runs as the pen is lifted too, but only
+    /// where as long has passed since the last conversion; a level within
+    /// 19 of the one kept moves it by an eighth, or by one [read out:
+    /// +$64626 to +$6472C; measured: case:batterytaps, case:batterypen,
+    /// case:batteryagain].
+    fn battery_volts(&self) -> u16 {
+        let mut kept = BATTERY_BOOT;
+        let mut last = None;
+        for at in self.battery_reads() {
+            kept = smoothed(kept, self.battery_converted(at, last));
+            last = Some(at);
         }
-        let mut full = false;
-        loop {
-            let mut next = read + BATTERY_AGAIN;
-            let mut touched = false;
-            loop {
-                let later = presses
-                    .iter()
-                    .filter(|&&(down, lift)| down < next && lift > read)
-                    .map(|&(_, lift)| lift + BATTERY_AFTER_PEN)
-                    .max();
-                match later {
-                    Some(later) if later > next => (next, touched) = (later, true),
-                    Some(_) => break touched = true,
-                    None => break,
-                }
+        (kept * 100 + 39) / 78
+    }
+
+    /// The ticks the system has converted the battery at.
+    fn battery_reads(&self) -> Vec<u32> {
+        let now = self.events.ticks;
+        let mut reads: Vec<u32> = Vec::new();
+        let mut run = |at: u32| {
+            if at <= now && reads.last().is_none_or(|last| at - last >= BATTERY_AGAIN) {
+                reads.push(at);
             }
-            if now < next {
-                return Some(full);
+        };
+        let mut due = BATTERY_READ;
+        for &(down, lift, _) in &self.events.presses {
+            while due <= down.min(now) {
+                run(due);
+                due += BATTERY_AGAIN;
             }
-            (read, full) = (next, !touched);
+            run(lift.saturating_add(1));
+            due = lift.saturating_add(1 + BATTERY_AGAIN);
+        }
+        while due <= now {
+            run(due);
+            due += BATTERY_AGAIN;
+        }
+        reads
+    }
+
+    /// What a conversion at a tick is answered with, the system's last one
+    /// at another: the pen's column since that and since the program's own
+    /// conversions, or every bit set; the first of all, the pen never
+    /// down, the emulator's pen where it starts, column 80.
+    fn battery_converted(&self, at: u32, last: Option<u32>) -> u16 {
+        let own = self.events.small.level_reads.iter().filter(|&&read| read < at).max();
+        let last = last.max(own.copied());
+        let pen = self.events.presses.iter().rev().find(|&&(down, _, _)| down < at);
+        match (pen, last) {
+            (Some(&(_, lift, x)), last) if last.is_none_or(|last| lift > last) => 255 - x.clamp(0, 255) as u16,
+            (None, None) => 175,
+            _ => 255,
         }
     }
 
-    /// `UInt16 HwrBatteryLevel(void)`: what the emulator's battery reads
-    /// now, 175 the first time and 255 after [measured: case:hwrcalls].
-    /// Read with the pen used since the system's own last read, not
-    /// measured; nor what this read leaves for that one.
+    /// `UInt16 HwrBatteryLevel(void)`: what the emulator's battery is
+    /// converted to now [measured: case:hwrcalls, case:batterylevel].
     pub(super) fn hwr_battery_level(&mut self) -> Answer {
         let now = self.events.ticks;
-        if self.events.presses.last().is_some_and(|&(_, lift)| lift + BATTERY_AFTER_PEN > now) {
-            return fault("HwrBatteryLevel soon after the pen: not measured");
-        }
-        let first = !std::mem::replace(&mut self.events.small.level_read, true);
-        self.answer_number(if first && self.battery_full().is_none() { 175 } else { 255 })
+        let system = self.battery_reads().last().copied();
+        let level = self.battery_converted(now, system);
+        self.events.small.level_reads.push(now);
+        self.answer_number(i32::from(level))
     }
 
     /// `Err HwrDelay(UInt32 microseconds)`: a timer's turns of some 15
@@ -374,9 +389,37 @@ const BATTERY_READ: u32 = 1_108;
 /// ROMs [measured: case:batteryagain, sampled by a tick].
 const BATTERY_AGAIN: u32 = 500;
 
-/// The ticks from the pen lifted to the battery's next read, 501 on both
-/// ROMs [measured: case:batterypen, sampled by a tick].
-const BATTERY_AFTER_PEN: u32 = 501;
+/// The level the system keeps from its start: 3.26 volts [measured:
+/// case:battery, before the first read].
+const BATTERY_BOOT: u16 = 254;
+
+/// The level kept, given a new one [read out: +$646AE to +$64722].
+fn smoothed(kept: u16, new: u16) -> u16 {
+    if new.abs_diff(kept) > 19 {
+        return new;
+    }
+    let mean = (7 * kept + new + 4) >> 3;
+    if mean != kept {
+        mean
+    } else if new > kept {
+        mean + 1
+    } else if new < kept {
+        mean - 1
+    } else {
+        mean
+    }
+}
+
+/// How full alkaline batteries are at so many hundredths of a volt: tens
+/// of percents between these, all from 90 on [read out: +$60A0 to +$61B0].
+fn percent_of(volts: u16) -> u8 {
+    const TENS: [u16; 11] = [160, 210, 225, 233, 238, 243, 248, 254, 262, 275, 300];
+    let volts = volts.clamp(TENS[0], TENS[10]);
+    let ten = TENS[1..10].iter().filter(|&&from| volts >= from).count();
+    let span = TENS[ten + 1] - TENS[ten];
+    let percent = ten as u16 * 10 + ((volts - TENS[ten]) * 10 + span / 2) / span;
+    if percent >= 90 { 100 } else { percent as u8 }
+}
 
 /// The seconds from 1904 to 1998, the year both references' clocks are in
 /// after their cold boot.

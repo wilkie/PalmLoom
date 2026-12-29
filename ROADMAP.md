@@ -1907,8 +1907,9 @@ never comes (`popupqueue`; Add Assistant). And a program that returns with
 none named after it is followed by the one that ran before it, on a screen,
 windows and events reset: for one installed, the General panel
 (`corpus/notabenequits`). The program before one of the ROM's own is not
-kept. Battery's voltage drifts on the device and stays in ours: not yet
-measured.
+kept. Battery's voltage drifts on the device: each read is answered with the
+column the pen left, and smoothed (`batteryplace`, `batterytaps`,
+`batterylevel`); its replay is the same now.
 
 ## Risks
 
