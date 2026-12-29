@@ -1492,15 +1492,17 @@ impl Engine {
     }
 
     /// `UInt16 DmPositionInCategory(DmOpenRef dbP, UInt16 index, UInt16
-    /// category)`: how many of the category are before the index.
+    /// category)`: how many of the category are before the index; of one
+    /// not in it, one less, where any are [read out: Palm III ROM 3.0
+    /// +$117D0; measured: case:dmcalls].
     pub(super) fn dm_position_in_category(&mut self) -> Answer {
         let (reference, index, category) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
-        let before = self
+        let through = self
             .category_indexes(reference, category)?
             .into_iter()
-            .filter(|&i| i < index)
+            .filter(|&i| i <= index)
             .count();
-        self.cpu.registers.d[0] = before as u32;
+        self.cpu.registers.d[0] = through.saturating_sub(1) as u32;
         Ok(())
     }
 
@@ -1820,8 +1822,6 @@ pub(super) struct Search {
     low: u16,
     high: u16,
     probe: u16,
-    /// Whether the record compared was found below a deleted one.
-    moved: bool,
     /// Past an equal record, going on through those equal.
     equal: bool,
     new_record: u32,
@@ -1954,9 +1954,10 @@ impl Engine {
     /// from the whole: the middle record, (low + high) / 2 with high past
     /// the last; less, it is the new high; more, the new low is past it;
     /// equal, the records after it are asked in turn until one is not, and
-    /// that is the place. A deleted record in the middle is passed over
-    /// for the nearest before it that is not [measured: case:sorting#search,
-    /// case:sorting#deleted]; none down to the low, the low is the place
+    /// that is the place. A deleted record in the middle is the new high,
+    /// as if it were more, and nothing asked [read out: Palm III ROM 3.0
+    /// +$10F64; measured: case:sorting#search, case:sorting#deleted]; none
+    /// but deleted down to the low, the low is the place
     /// [measured: case:sortdeleted, case:sortdeleted2]. The comparator is given the new record and
     /// its information, the other's and its own -- its attributes and ID
     /// -- the number asked, and the app info's handle.
@@ -1994,7 +1995,6 @@ impl Engine {
             low: 0,
             high,
             probe: 0,
-            moved: false,
             equal: false,
             new_record,
             new_info,
@@ -2027,20 +2027,14 @@ impl Engine {
         if search.low >= search.high {
             return self.search_done(&search, search.low);
         }
-        let middle = u16::midpoint(search.low, search.high);
-        let mut probe = middle;
-        while self.is_deleted(search.reference, probe)? {
-            // None but deleted from the middle to the search's low: the
-            // search ends, the place the low, nothing more asked
-            // [measured: case:sortdeleted, the low the first;
-            // case:sortdeleted2, "abbDe", the low moved up].
-            if probe <= search.low {
+        search.probe = u16::midpoint(search.low, search.high);
+        while self.is_deleted(search.reference, search.probe)? {
+            search.high = search.probe;
+            if search.low >= search.high {
                 return self.search_done(&search, search.low);
             }
-            probe -= 1;
+            search.probe = u16::midpoint(search.low, search.high);
         }
-        search.moved = probe != middle;
-        search.probe = probe;
         self.compare_with(search)
     }
 
@@ -2323,13 +2317,6 @@ impl Engine {
                 return self.search_done(&search, search.probe);
             }
             return self.search_on(search);
-        }
-        // Greater than a record below a deleted middle: the place just
-        // past it, nothing more asked, whatever is after it [measured:
-        // case:sortdeleted, "bDF"; case:sortdeleted2, "aCe", "acDe",
-        // "aCDe", records not deleted after].
-        if search.moved && result > 0 {
-            return self.search_done(&search, search.probe + 1);
         }
         match result.cmp(&0) {
             std::cmp::Ordering::Less => search.high = search.probe,

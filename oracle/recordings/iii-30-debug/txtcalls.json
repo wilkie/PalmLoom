@@ -1,0 +1,1534 @@
+{
+  "case": "txtcalls",
+  "caseHash": "sha256:ac7a359490533099a47de7631bcfb664f5e24ae35d953a794af5c64473505741",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "F100 7AE97A69694200 40957 17 0 ",
+          "function": "FntCharsInWidth",
+          "result": "5 1 1 "
+        },
+        {
+          "args": "0AE9202D5A7A697A326262614109396142F13900 2E00 2 0 3 ",
+          "function": "StrNCat",
+          "result": "2E002323232323232323232323232323232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "6D5769092E3961536100 2E45F16100 520144159 8 1 ",
+          "function": "DateAdjust",
+          "result": "6085 612B"
+        },
+        {
+          "args": "2E097A65E4320973577A326500 4C00 11019353 8 2 ",
+          "function": "StrIToH",
+          "result": "303041383234353900 "
+        },
+        {
+          "args": "6D6909692000 E4532E6D00 -7 23 0 ",
+          "function": "StrNCopy",
+          "result": "6D6909692000FEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFE23232323232323"
+        },
+        {
+          "args": "6145F1DF7A69693130536C20612D534C4C30656C570900 6900 281 14 0 ",
+          "function": "FntCharsInWidth",
+          "result": "66 16 0 "
+        },
+        {
+          "args": "733230422E450900 41F16C2D2C3200 23 16 2 ",
+          "function": "FntWordWrapReverseNLines",
+          "result": "1 0 "
+        },
+        {
+          "args": "61536C0A45C9C941612C0A31E45A4200 3100 -38892 8 0 ",
+          "function": "DateToDOWDMFormat",
+          "result": "53617420313220417567203139383900 "
+        },
+        {
+          "args": "C9E96920323100 616C206D00 13516012 6 2 ",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "2061572000 E4452E3200 -5687942 16 5 ",
+          "function": "StrToLower",
+          "result": "2061772000 "
+        },
+        {
+          "args": "2C424100 7A00 4345622 19 5 ",
+          "function": "TimAdjust",
+          "result": "001E003A0007000A000207B70001"
+        },
+        {
+          "args": "E47A396C575300 32310A692E0A395A20F100 729844026 16 4 ",
+          "function": "StrIToH",
+          "result": "324238303839334100 "
+        },
+        {
+          "args": "C92E09F16CDF3200 C96C4CF1E4200A00 -56 7 0 ",
+          "function": "DateToDOWDMFormat",
+          "result": "4D6F6E2041707220372C203139353200 "
+        },
+        {
+          "args": "6141620900 6200 3 8 3 ",
+          "function": "StrStr",
+          "result": "2 "
+        },
+        {
+          "args": "00 00 15 13 0 ",
+          "function": "StrLocalizeNumber",
+          "result": "313527313233273500 31352E3132332E3500 "
+        },
+        {
+          "args": "0AC96962E40A00 00 -96642 5 5 ",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "62695AE46C5731DF5A2D2D09C9E42E6200 00 -2 10 2 ",
+          "function": "TimAdjust",
+          "result": "000900320002000B000C07C90006"
+        },
+        {
+          "args": "577A692062697A53097AE46220733932E40A6D00 612E2D00 3 5 4 ",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "20E462C9E9C94C53657A2C3900 61412C6C00 -3 9 6 ",
+          "function": "StrAToI",
+          "result": "2D3361412C6C00 -3 "
+        },
+        {
+          "args": "575A6D304C7A65697A62655A69E4E92E6C326500 7A57DF2C0A00 -60170038 9 3 ",
+          "function": "StrCaselessCompare",
+          "result": "0 575A4D304C7A65697A62655A69E4E92E6C326500 "
+        },
+        {
+          "args": "6969C92C69DFE4654C092D2DE9625373316D00 6C2C69303200 604 18 4 ",
+          "function": "DateToDOWDMFormat",
+          "result": "5475652036372E332E3700 "
+        },
+        {
+          "args": "4CDF397300 6900 1035196098 1 1 ",
+          "function": "DateAdjust",
+          "result": "E2D1 E337"
+        },
+        {
+          "args": "6C325741C953456C6D092D2D62656C73574C2D6142C900 53655A00 -5 23 3 ",
+          "function": "DateSecondsToDate",
+          "result": "1046"
+        },
+        {
+          "args": "2045097A574C3220322EC9206C6C6D61576C00 4145C900 4 15 5 ",
+          "function": "StrPrintF",
+          "result": "347C20202031357C30303031357C30303030303030347C347C30303030303030347C4145C97C00 "
+        },
+        {
+          "args": "6D6D30614500 656900 -46173886 8 3 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "0A20306D2E2D0A304231736D69736C690AF16D41625300 42306D6D6500 -457209 18 3 ",
+          "function": "DateAdjust",
+          "result": "3043 3039"
+        },
+        {
+          "args": "2EC930F12D20E400 DF2D2E32322C2D4C696900 -52 20 3 ",
+          "function": "StrNCopy",
+          "result": "2EC930F12D20E400FEFEFEFEFEFEFEFEFEFEFEFE23232323232323232323"
+        },
+        {
+          "args": "316969322D4C325339DF2D3220F17A7A574C6CF100 092D312E20DF00 -48104 23 4 ",
+          "function": "StrNCat",
+          "result": "092D312E20DF316969322D4C325339DF2D3220F17A7A570023232323232323232323232323232323"
+        },
+        {
+          "args": "DFDF6209E9C9E90A42696CF1DF4C62DFE973694C00 C9734C5A302E4CF141DF00 7 5 1 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "F14CDF00 20455309316120E46100 185464 1 6 ",
+          "function": "DateSecondsToDate",
+          "result": "0023"
+        },
+        {
+          "args": "C9E4616C32DFE92045532C4C65E42C4500 2EE9393900 1343041430 11 0 ",
+          "function": "FntCharsInWidth",
+          "result": "51 12 0 "
+        },
+        {
+          "args": "6C20096D00 C932E4E900 334 22 5 ",
+          "function": "DateSecondsToDate",
+          "result": "0021"
+        },
+        {
+          "args": "6C612C204265E97AC909454CE92EF1652C4532694C4C00 626CF1E4422D5AC97300 -28 19 3 ",
+          "function": "StrLocalizeNumber",
+          "result": "2D32382C3132332C3500 2D32382E3132332E3500 "
+        },
+        {
+          "args": "6500 7A202E653200 -40544 7 0 ",
+          "function": "FntWordWrap",
+          "result": "7 "
+        },
+        {
+          "args": "39696261096C7A7309420A09E4F10A0A20093165202045F100 E9396CE4C900 -247557281 11 5 ",
+          "function": "DateDaysToDate",
+          "result": "2B8B"
+        },
+        {
+          "args": "62F1612D00 53E400 -2 17 5 ",
+          "function": "TimAdjust",
+          "result": "0028003000070010000107DA0006"
+        },
+        {
+          "args": "5362E42EC9650A096D0939423220F1E931533900 0A2C7ADF692EE42EF100 -226 4 2 ",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "0A736D390A30DF2000 F139E94261DF2C20DF6200 -105 2 4 ",
+          "function": "DayOfWeek",
+          "result": "4 31 11 "
+        },
+        {
+          "args": "73626D7353692E6D6DF100 4C4C69202CC90A203900 -59174580 4 1 ",
+          "function": "StrNCopy",
+          "result": "73626D732323232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "322CE400 6D00 789134 7 0 ",
+          "function": "FntCharsInWidth",
+          "result": "13 3 1 "
+        },
+        {
+          "args": "00 202D6C0A4CC900 42 4 4 ",
+          "function": "DateSecondsToDate",
+          "result": "0021"
+        },
+        {
+          "args": "2E616DE973F13900 32654C3269C90A2D207300 -27790571 6 6 ",
+          "function": "TimAdjust",
+          "result": "00350023001300160002078D0003"
+        },
+        {
+          "args": "F1DF0AF16553E95AE4E4E95A412D322E6D694539C900 4C39394CDFE45300 -1850440 6 2 ",
+          "function": "StrPrintF",
+          "result": "2D31353433327C20202020367C30303030367C46464646433342387C2D313835303434307C46464533433342387C4C39394CDFE4537C00 "
+        },
+        {
+          "args": "6C0A2E41324239534162E409202057693165622C00 2D30DF3139DF572C00 -234221 12 1 ",
+          "function": "Crc16CalcBlock",
+          "result": "27696 "
+        },
+        {
+          "args": "E469096D73416D5A09305369572000 202000 -7528412 0 3 ",
+          "function": "StrCaselessCompare",
+          "result": "0 E469096D73416D5A09305349572000 "
+        },
+        {
+          "args": "734100 20E4E909316900 1 8 0 ",
+          "function": "FntCharsWidth",
+          "result": "9 9 "
+        },
+        {
+          "args": "0A6CE9F12DF1F100 096909E4204C4C0900 17 18 2 ",
+          "function": "TimAdjust",
+          "result": "000E0034000C000B000307950002"
+        },
+        {
+          "args": "5345425A2CE96957F12EC9736241E4E400 F100 60180 19 0 ",
+          "function": "StrChr",
+          "result": "8 "
+        },
+        {
+          "args": "4CE95A616D0A5720E4610A732D690900 3000 32582861 16 0 ",
+          "function": "FntCharsInWidth",
+          "result": "29 5 0 "
+        },
+        {
+          "args": "7365614CDFF15345DF3069690A324C304C00 6C32E44C00 -1 13 0 ",
+          "function": "FntCharsInWidth",
+          "result": "54 12 0 "
+        },
+        {
+          "args": "E9E40A7A420900 326D094141692E5300 -3299089 12 6 ",
+          "function": "DateToAscii",
+          "result": "323031392E31322E3800 "
+        },
+        {
+          "args": "6120572D2C206C426932F120F1692031736C2020E42C4200 E42C310900 -4002 12 6 ",
+          "function": "TimSecondsToDateTime",
+          "result": "0022001500050006000207F80001"
+        },
+        {
+          "args": "6C6D6945C962652EF139E469315A530A3100 F12D652E00 9691 14 2 ",
+          "function": "TimAdjust",
+          "result": "001B000A000F001B000C07E90006"
+        },
+        {
+          "args": "20694CDF2CF100 69730900 639 5 4 ",
+          "function": "DateAdjust",
+          "result": "3554 36D0"
+        },
+        {
+          "args": "32455A30203139312E00 392C652000 250015 1 1 ",
+          "function": "Crc16CalcBlock",
+          "result": "1880 "
+        },
+        {
+          "args": "5A2C39C9096253E94C323200 315A202E3930206100 5904 2 4 ",
+          "function": "StrCaselessCompare",
+          "result": "0 5A2C39C9096253C94C323200 "
+        },
+        {
+          "args": "6232314C2D324C652D2D6220306165E97A00 5A694C41610A62322D00 441820 14 0 ",
+          "function": "StrNCopy",
+          "result": "6232314C2D324C652D2D6220306123232323232323232323232323232323"
+        },
+        {
+          "args": "7A094262DF426969536D31315A2C2D30096969E400 693262E400 -803 16 0 ",
+          "function": "StrChr",
+          "result": "6 "
+        },
+        {
+          "args": "0A42415A0AF14C615A6C4C2CE409DF6265F1DF00 2E20C9DF3900 9 10 6 ",
+          "function": "StrCaselessCompare",
+          "result": "0 0A42417A0AF14C615A6C4C2CE409DF6265F1DF00 "
+        },
+        {
+          "args": "2E202D6C00 E95330532E4C00 3975226 18 0 ",
+          "function": "FntCharsInWidth",
+          "result": "10 4 1 "
+        },
+        {
+          "args": "4532DF5757C945C9654269DF092042202C73E40900 695300 116 4 5 ",
+          "function": "StrNCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "2C73412EC941536C536CDFE930697353E95AF14500 2000 2158315 2 2 ",
+          "function": "TimSecondsToDateTime",
+          "result": "0037001F00170019000107700001"
+        },
+        {
+          "args": "6D732009207A0A5A2020E40953616253392041622E00 6C0A7A4CC939E42000 6 21 0 ",
+          "function": "StrAToI",
+          "result": "366C0A7A4CC939E42000 6 "
+        },
+        {
+          "args": "2C00 69C900 -485 15 4 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "732C2CDF6D0A570A4500 00 -44 17 2 ",
+          "function": "TimDateTimeToSeconds",
+          "result": "-735080734 41202 "
+        },
+        {
+          "args": "00 426D65E469E46900 -198519 17 5 ",
+          "function": "StrIToH",
+          "result": "464646434638383900 "
+        },
+        {
+          "args": "00 616D39E900 -1554 13 5 ",
+          "function": "DateAdjust",
+          "result": "7C9C 7AA9"
+        },
+        {
+          "args": "E9C932425A4C6D6D6200 E92E6D4242DF456900 -2247 4 5 ",
+          "function": "DateAdjust",
+          "result": "8253 80D1"
+        },
+        {
+          "args": "200A4C4CF10A737A093953422042616220312C6220C92E7A00 00 74 22 6 ",
+          "function": "TimAdjust",
+          "result": "003B002000080007000A07C30003"
+        },
+        {
+          "args": "413909E961692D2E7A31695A576231417A6C0A0A5A7A4500 65650900 -122885 11 0 ",
+          "function": "FntWordWrap",
+          "result": "19 "
+        },
+        {
+          "args": "20453041F16D65416C6C392042090A314C45F100 5769203242452E00 106946411 6 4 ",
+          "function": "DayOfWeek",
+          "result": "6 31 13 "
+        },
+        {
+          "args": "DFF12C697A2000 00 2273875 7 4 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "E92032204C696900 DF20395700 -23729507 15 6 ",
+          "function": "StrNCaselessCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "2020652D00 42572042394500 -102370 4 6 ",
+          "function": "DayOfWeek",
+          "result": "3 31 17 "
+        },
+        {
+          "args": "0A7A696C69E45A412073616200 53735A00 -1083 0 0 ",
+          "function": "Crc16CalcBlock",
+          "result": "1299 "
+        },
+        {
+          "args": "57F1320A39426D53C9E4E45A3245325741C96C3130F1C900 61326C20425300 -183 5 0 ",
+          "function": "FntWordWrap",
+          "result": "4 "
+        },
+        {
+          "args": "206C6D453162DF00 20094569576D00 30261194 0 6 ",
+          "function": "StrAToI",
+          "result": "20094569576D00 0 "
+        },
+        {
+          "args": "00 5AE94C3900 -32559007 15 2 ",
+          "function": "FntCharsInWidth",
+          "result": "0 0 1 "
+        },
+        {
+          "args": "2E6939E46C4245534532DF45E92032092D0900 6D2000 -765389901 5 5 ",
+          "function": "TimeToAscii",
+          "result": "32302E303100 "
+        },
+        {
+          "args": "C909537373E4C92E3220614C41652C69572D5A320900 F109205A3100 -6401 22 2 ",
+          "function": "FntCharsInWidth",
+          "result": "110 20 1 "
+        },
+        {
+          "args": "3200 4269DF6D6C732E393900 21800984 9 5 ",
+          "function": "StrNCaselessCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "736D206C30C932692C5A5765DF30616230305A73F12000 6962695A6C4500 46650 23 5 ",
+          "function": "TimAdjust",
+          "result": "00030033000A001B000B07AA0002"
+        },
+        {
+          "args": "4C0962696D30736D31656157312042537300 2042DFE43100 -180064 6 2 ",
+          "function": "DayOfWeek",
+          "result": "5 31 26 "
+        },
+        {
+          "args": "207A69DFE9306C617A09394500 32626100 -2346829 9 6 ",
+          "function": "TimeToAscii",
+          "result": "31303A353400 "
+        },
+        {
+          "args": "DFE92D73623245202CC9694CDF30DF092C2DC93100 094C2000 4006 12 4 ",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "39653265696200 E44C0900 -23 9 5 ",
+          "function": "TimAdjust",
+          "result": "002600340004000F000807A90002"
+        },
+        {
+          "args": "61E44C0A2D2D326D626C20622000 00 3272 22 2 ",
+          "function": "FntCharsInWidth",
+          "result": "17 3 0 "
+        },
+        {
+          "args": "0900 DF00 38465 15 6 ",
+          "function": "StrAToI",
+          "result": "3338343635DF00 38465 "
+        },
+        {
+          "args": "00 E45ADF4161316C536D2C00 59 7 0 ",
+          "function": "StrAToI",
+          "result": "3539E45ADF4161316C536D2C00 59 "
+        },
+        {
+          "args": "57456945613932312CE46900 00 5891 21 3 ",
+          "function": "StrPrintF",
+          "result": "353839317C20202032317C30303032317C30303030313730337C353839317C30303030313730337C7C00 "
+        },
+        {
+          "args": "6C2057C92D42E4E42D4230730A69736920DFE92C325A00 00 665 6 1 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "202D4C2C4C575A2069DF69396509DF2C20534500 45E46100 -987 7 2 ",
+          "function": "StrCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "61734162DF2D20F16500 00 515866 6 2 ",
+          "function": "DateDaysToDate",
+          "result": "3625"
+        },
+        {
+          "args": "39092D6973314120E46957536D322C09205300 F100 -57 10 6 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "4C69696D00 20C9207320453200 2077678124 10 4 ",
+          "function": "StrCaselessCompare",
+          "result": "0 6C69696D00 "
+        },
+        {
+          "args": "2C3253F153307A7353306200 62657A422020207A00 -8112575 11 6 ",
+          "function": "StrCaselessCompare",
+          "result": "0 2C3273F153307A7353306200 "
+        },
+        {
+          "args": "6939E94C20616209304520732C7A20E92C00 7A5A45325ADF6D53DF00 -198520 5 1 ",
+          "function": "FntCharsInWidth",
+          "result": "21 4 0 "
+        },
+        {
+          "args": "00 206945320A4500 -3009 17 6 ",
+          "function": "DayOfWeek",
+          "result": "6 31 27 "
+        },
+        {
+          "args": "4C00 2EC93945E40A00 32494550 12 0 ",
+          "function": "FntCharsInWidth",
+          "result": "5 1 1 "
+        },
+        {
+          "args": "E941E4304C420A69653900 200930397AF16DF173C900 -103 19 0 ",
+          "function": "FntCharsInWidth",
+          "result": "30 6 0 "
+        },
+        {
+          "args": "DF3030626C73DF736C302000 0A00 -12962375 20 4 ",
+          "function": "TimAdjust",
+          "result": "001500200016001B000907E80005"
+        },
+        {
+          "args": "6C2069F145422E395A0ADF6257316957315700 C9DFE9572D5A6162C94200 54859 7 1 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "00 E945E94CF142532C2E00 2 15 1 ",
+          "function": "FntCharsInWidth",
+          "result": "0 0 1 "
+        },
+        {
+          "args": "5A61570A424CE4577A09202C30534541615A0A00 00 14195 0 1 ",
+          "function": "StrIToA",
+          "result": "313431393500 "
+        },
+        {
+          "args": "C9623020C9693120202000 2CF1326961425700 3726465 11 4 ",
+          "function": "FntCharWidth",
+          "result": "5 11 0 11 12 "
+        },
+        {
+          "args": "0A20312C73536D39692D2020E94C693261202E00 DFC9394200 -1124521304 5 1 ",
+          "function": "FntCharWidth",
+          "result": "5 11 9 2 17 "
+        },
+        {
+          "args": "3269614162207A0A57304157204569456C697A00 570A4C2D0ADF32396D00 2973101 22 1 ",
+          "function": "StrLocalizeNumber",
+          "result": "32393733313031203132332C3500 323937333130312E3132332E3500 "
+        },
+        {
+          "args": "2D2DF12E3973094100 69C942C9734500 4015439 13 1 ",
+          "function": "FntCharsInWidth",
+          "result": "39 8 1 "
+        },
+        {
+          "args": "31E92C696C0A53424569F16C30304532C9E96565423200 09202D09732D6265732D00 13 2 5 ",
+          "function": "StrPrintF",
+          "result": "31337C20202020327C30303030327C30303030303030447C31337C30303030303030447C09202D09732D6265732D7C00 "
+        },
+        {
+          "args": "205A00 53E400 32316066 11 5 ",
+          "function": "StrNCopy",
+          "result": "205A00FEFEFEFEFEFEFEFE23232323232323232323232323232323232323"
+        },
+        {
+          "args": "2C4C0AE47A4CDF00 5300 -13 0 0 ",
+          "function": "DateDaysToDate",
+          "result": "D6F5"
+        },
+        {
+          "args": "5A0942696100 C900 -30324757 22 5 ",
+          "function": "TimSecondsToDateTime",
+          "result": "0027003700060014000207F70000"
+        },
+        {
+          "args": "313265736962693241202D0900 395700 125209 6 0 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "45DF5A2C20455AF153E400 392CF14C5300 -416 4 4 ",
+          "function": "StrNCopy",
+          "result": "45DF5A2C2323232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "095AE4E9DF3920C9692D4C6CDF426C57E94C2D5700 303130C96231DF00 -6071212 3 5 ",
+          "function": "StrIToH",
+          "result": "464641333543353400 "
+        },
+        {
+          "args": "E4206C6C6531395700 39572D42654C4100 -1293276680 15 0 ",
+          "function": "FntCharsWidth",
+          "result": "34 34 "
+        },
+        {
+          "args": "F1623939390A6141695A57612C00 2D73305A00 -1937616372 6 0 ",
+          "function": "FntCharsWidth",
+          "result": "64 64 "
+        },
+        {
+          "args": "4109C92000 6920E46C652C00 807 19 4 ",
+          "function": "StrPrintF",
+          "result": "3830377C20202031397C30303031397C30303030303332377C3830377C30303030303332377C6920E46C652C7C00 "
+        },
+        {
+          "args": "DF2E426C2E6C426500 3932732D2C4273622C00 -134 5 1 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "4C0965656C412CF12D207A4545C94C7A200AE47A00 2009E9C900 322 17 2 ",
+          "function": "FntCharsInWidth",
+          "result": "81 15 0 "
+        },
+        {
+          "args": "57396CDF39E42E6DE4532E62F17A73DF2C3100 735AC96557DFF100 -4087 10 1 ",
+          "function": "TimDateTimeToSeconds",
+          "result": "-1255845879 35175 "
+        },
+        {
+          "args": "39624C202E420A4231316900 42C9320A574C2D00 53 17 0 ",
+          "function": "StrToLower",
+          "result": "39626C202E620A6231316900 "
+        },
+        {
+          "args": "53DF4C307A6C39692EE4E900 00 -908831597 11 5 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "6939614C6953C95A4C324C6253692E0AE400 7A2C4200 -12146470 16 0 ",
+          "function": "FntCharsInWidth",
+          "result": "63 15 0 "
+        },
+        {
+          "args": "E9736141326D41F1DF0A416520417A616C3900 31456962656100 13029 18 0 ",
+          "function": "FntWordWrap",
+          "result": "10 "
+        },
+        {
+          "args": "6CDF412065323231300A6D4520E92D00 2E00 2 19 0 ",
+          "function": "TimDateTimeToSeconds",
+          "result": "-341575010 45756 "
+        },
+        {
+          "args": "5A42F1396553E439C92C20E9096D316C39206100 2C53576C0A2E4C452D7300 369299 5 2 ",
+          "function": "StrChr",
+          "result": "9 "
+        },
+        {
+          "args": "F1536D412D6265427353E96D53570A69F100 2DE4730A61DF626100 -13662 13 0 ",
+          "function": "FntWordWrap",
+          "result": "15 "
+        },
+        {
+          "args": "423165E941F10A09C9202C316C32C9537A626100 2EE42CE4615A6200 -252526 17 6 ",
+          "function": "DateToAscii",
+          "result": "34342F342F3700 "
+        },
+        {
+          "args": "6D4C30692030E469206D00 42200A7300 -179989872 22 5 ",
+          "function": "StrToLower",
+          "result": "6D6C30692030E469206D00 "
+        },
+        {
+          "args": "E9F1414C3069DFF16CF17A534C4C202000 7A57206D302C7300 132185 18 0 ",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "2D00 6D73096DC9202D00 56 7 2 ",
+          "function": "FntCharsWidth",
+          "result": "4 4 "
+        },
+        {
+          "args": "2CE97A6569092D00 7A7A3931692E626C3000 -33937 6 2 ",
+          "function": "StrIToH",
+          "result": "464646463742364600 "
+        },
+        {
+          "args": "5300 6D57200A3100 -181678 9 4 ",
+          "function": "TimDateTimeToSeconds",
+          "result": "-396328103 45123 "
+        },
+        {
+          "args": "20693961412E6969694209327A696562DF65C9650A00 426C0A20326D00 1213073048 8 5 ",
+          "function": "DayOfWeek",
+          "result": "1 30 1 "
+        },
+        {
+          "args": "0A537A41530A65E46973DF0A6CE9652C62732C5300 00 -123278016 3 5 ",
+          "function": "TimAdjust",
+          "result": "001900310005000F000807B50003"
+        },
+        {
+          "args": "53412D2C69DF4CDF2061C969F1454120E46509734100 0AF15369322000 5772399 1 3 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "DF2DF139425A692D2E2DDFE445692E62320A7A00 00 -4 0 4 ",
+          "function": "StrIToH",
+          "result": "464646464646464300 "
+        },
+        {
+          "args": "732C20093020652E3200 C9E900 -738450 2 4 ",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "6141C92E41314C2041C9652073427A314C00 205A6541304C09E4696200 4807211 12 2 ",
+          "function": "FntCharsInWidth",
+          "result": "57 9 0 "
+        },
+        {
+          "args": "57205A4173325A7300 0930C9C95300 -10 0 2 ",
+          "function": "DayOfWeek",
+          "result": "4 30 11 "
+        },
+        {
+          "args": "4C7A61E4456C6D6242200900 2E00 -6736 2 4 ",
+          "function": "DateToAscii",
+          "result": "31352E31322E323300 "
+        },
+        {
+          "args": "0A5A096245F1E45A426D42624C577A390A2C322D0900 00 -6653270 5 1 ",
+          "function": "StrCaselessCompare",
+          "result": "-1 2A5A096245F1E45A426D42624C577A390A2C322D0900 "
+        },
+        {
+          "args": "572C41E44C2C5A3920314C6D20DF00 00 0 23 6 ",
+          "function": "StrLocalizeNumber",
+          "result": "302C3132332C3500 302E3132332E3500 "
+        },
+        {
+          "args": "610ADF695A4C31696C2D4500 424C0A20F100 -3 2 3 ",
+          "function": "StrIToH",
+          "result": "464646464646464400 "
+        },
+        {
+          "args": "312D61090A6C65E92D61204169E4654230730961610A00 6D620AE9E4200A7A5700 131 15 5 ",
+          "function": "StrAToI",
+          "result": "3133316D620AE9E4200A7A5700 131 "
+        },
+        {
+          "args": "53532D6C0A2C422069572E304C65E90A6565693961F1206900 00 9621485 0 5 ",
+          "function": "StrAToI",
+          "result": "00 0 "
+        },
+        {
+          "args": "690A314C697A2E5A7373736D3062E40A6100 5A69206D00 -64840 13 0 ",
+          "function": "StrIToA",
+          "result": "2D363438343000 "
+        },
+        {
+          "args": "E9320A6C39C94C322E207AE9312E2DE4C9203200 324C00 79 4 5 ",
+          "function": "DateToDOWDMFormat",
+          "result": "5468752034362F352F323300 "
+        },
+        {
+          "args": "C9206CDF324242202C20DF61E9656900 533069324130696900 -52 19 6 ",
+          "function": "TimAdjust",
+          "result": "00090021000A0004000307D40004"
+        },
+        {
+          "args": "616153E4532E00 0A61DF0A0AE46100 30951078 7 4 ",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "F12C303100 00 0 5 0 ",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "00 65F13242452D392D6CE400 810241 16 0 ",
+          "function": "FntWordWrap",
+          "result": "10 "
+        },
+        {
+          "args": "6D6C6261E9206900 F15300 49 18 5 ",
+          "function": "StrToLower",
+          "result": "6D6C6261E9206900 "
+        },
+        {
+          "args": "7A456131572E32203200 00 -592456571 14 6 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "69532E457A69E9577A3169395700 4C4231E45720326900 -199 21 1 ",
+          "function": "TimeToAscii",
+          "result": "332E333500 "
+        },
+        {
+          "args": "656D6173E430624C575709207A694C650A6C65DF4C00 09E441E9E9207A6100 -1309994 2 0 ",
+          "function": "DateSecondsToDate",
+          "result": "1036"
+        },
+        {
+          "args": "6D656973E44141E9206500 426C6D32C9572C00 -68583 13 2 ",
+          "function": "TimSecondsToDateTime",
+          "result": "000D0019000B0005000207F80000"
+        },
+        {
+          "args": "203239310A6265202C57C939E95A6CF120576200 4200 1268 4 5 ",
+          "function": "StrNCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "6257E442200A7A695300 3100 -29171 19 0 ",
+          "function": "StrToLower",
+          "result": "6277E462200A7A697300 "
+        },
+        {
+          "args": "E9E47A69422D625300 E4DF306520690ADF5700 961488023 6 1 ",
+          "function": "FntCharsInWidth",
+          "result": "27 5 0 "
+        },
+        {
+          "args": "6931533900 57F100 7013252 14 0 ",
+          "function": "FntWordWrapReverseNLines",
+          "result": "1 0 "
+        },
+        {
+          "args": "69C953534561415A2D312009312E7A32656242E96900 20696D413131537A4500 2262 8 0 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "69316D42E945452C20302C5ADF535AE45A095A00 00 49 9 2 ",
+          "function": "DateAdjust",
+          "result": "98D8 990C"
+        },
+        {
+          "args": "4C00 31C9F1096DDFE96500 -3776 15 5 ",
+          "function": "DayOfWeek",
+          "result": "2 31 9 "
+        },
+        {
+          "args": "53E46961412D3200 616DF13000 -6653438 1 5 ",
+          "function": "TimAdjust",
+          "result": "0030000D00150013000B07850004"
+        },
+        {
+          "args": "20DFDF0A62F165DF654C00 C96C696900 4 11 6 ",
+          "function": "StrCaselessCompare",
+          "result": "0 20DFDF0A62D165DF654C00 "
+        },
+        {
+          "args": "6D730A315AE9416D396141E90965E461312C202E00 536900 -51632940 7 3 ",
+          "function": "StrIToA",
+          "result": "2D353136333239343000 "
+        },
+        {
+          "args": "73312DF120316C6C2E2C30656D5A534553575700 2CE46CE462426D00 5 10 0 ",
+          "function": "FntCharsWidth",
+          "result": "88 88 "
+        },
+        {
+          "args": "61DF617A69316D00 4573092D00 1468755036 18 4 ",
+          "function": "DateDaysToDate",
+          "result": "7305"
+        },
+        {
+          "args": "610A414C5A416D69E445C9312D00 C9390ADF61694200 28343784 1 6 ",
+          "function": "StrLocalizeNumber",
+          "result": "323833343337383427313233273500 32383334333738342E3132332E3500 "
+        },
+        {
+          "args": "202EC9452D4132696D314100 00 -4 9 4 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "5A537357F1736131313220E94C41653000 205A00 -121696 18 5 ",
+          "function": "StrNCat",
+          "result": "205A5A537357F1736131313220E94C41653000232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "732D2062C962697A204139C9622D3965E4733100 3161E92D00 4774448 11 3 ",
+          "function": "StrCaselessCompare",
+          "result": "-1 730D2062C962697A204139C9622D3965E4733100 "
+        },
+        {
+          "args": "327A0A4C32E9E4626539094C315A2E7341205A00 0A30090939536D5A5700 -399846 6 4 ",
+          "function": "DateSecondsToDate",
+          "result": "1041"
+        },
+        {
+          "args": "320A6C7A2EC94CF1696961535A4C695720F100 310942F100 826014086 10 0 ",
+          "function": "FntWordWrap",
+          "result": "2 "
+        },
+        {
+          "args": "20414100 2D623253F12DC9E92DDF00 839 12 2 ",
+          "function": "StrNCopy",
+          "result": "20414100FEFEFEFEFEFEFEFE232323232323232323232323232323232323"
+        },
+        {
+          "args": "3209DFE42000 45656200 -214256269 9 3 ",
+          "function": "StrLocalizeNumber",
+          "result": "2D32313432353632363927313233273500 2D3231343235363236392E3132332E3500 "
+        },
+        {
+          "args": "2E41E4390A57C930C93932535300 00 11421842 11 6 ",
+          "function": "StrIToH",
+          "result": "303041453438393200 "
+        },
+        {
+          "args": "69F169302D2E00 C96900 -1724956 1 2 ",
+          "function": "FntCharsInWidth",
+          "result": "3 1 0 "
+        },
+        {
+          "args": "61627300 00 1761123 7 3 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "395732452DE44100 206900 23905324 2 6 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "E92CE46553E439F12C5A324C6157DF7A6D6D00 20F120694200 -11287986 4 5 ",
+          "function": "FntCharWidth",
+          "result": "5 8 8 0 14 "
+        },
+        {
+          "args": "73692E7A61DF00 4532656200 -10347 4 2 ",
+          "function": "Crc16CalcBlock",
+          "result": "15246 "
+        },
+        {
+          "args": "315300 00 7 4 4 ",
+          "function": "StrNCat",
+          "result": "315300FEFE2323232323232323232323232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "202D694131F16D312CE4626120E97A097A2D6231C900 6C6541613130E47A00 -34 10 2 ",
+          "function": "TimAdjust",
+          "result": "001C00040000000C000707C80000"
+        },
+        {
+          "args": "7A45312E5A094509F100 4500 117 20 2 ",
+          "function": "DateSecondsToDate",
+          "result": "0021"
+        },
+        {
+          "args": "4500 F16531316C2E0900 73361289 19 0 ",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "69627A5709450A300A6C00 2000 -2034644 11 4 ",
+          "function": "StrIToA",
+          "result": "2D3230333436343400 "
+        },
+        {
+          "args": "73F1C9420A31DF6C696C307A2C65E431652D00 62DF305A6D0A5331E9F100 1359633 7 2 ",
+          "function": "StrIToH",
+          "result": "303031344246313100 "
+        },
+        {
+          "args": "390A0A45205A20625AE965392C69C90A00 3153DFF1450AE400 82896710 8 4 ",
+          "function": "DateToAscii",
+          "result": "3234204D6172203230313000 "
+        },
+        {
+          "args": "31326D392C5A6C657A53420920692EE962C945316C3200 62326D616D0900 -59 0 0 ",
+          "function": "StrPrintF",
+          "result": "2D35397C20202020307C30303030307C46464646464643357C2D35397C46464646464643357C62326D616D097C00 "
+        },
+        {
+          "args": "73E9E92E694100 32DFE9622D00 7 19 0 ",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "2C39DF6900 2E202E6909094520203900 -3142 1 4 ",
+          "function": "StrNCat",
+          "result": "2E202E69090945202039002323232323232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "20F16DE94C7AF12C324539202D00 20532D692DF100 51 3 0 ",
+          "function": "FntWordWrapReverseNLines",
+          "result": "4 1 "
+        },
+        {
+          "args": "2D73392D652DE46900 2D69204C7300 -3 5 0 ",
+          "function": "StrNCopy",
+          "result": "2D73392D6523232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "0942E44253622D41DF0A00 613032E9C94200 -9380188 6 6 ",
+          "function": "TimAdjust",
+          "result": "00190022000A0011000307B50006"
+        },
+        {
+          "args": "65206509315369694500 5A693900 128859 8 4 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "73692C5A62203030397A45392E09C93945DFF1422057C900 0A4531316C00 -13156 14 1 ",
+          "function": "StrIToH",
+          "result": "464646464343394300 "
+        },
+        {
+          "args": "00 6C4C2C0A6C69322E00 5358 13 5 ",
+          "function": "DateToDOWDMFormat",
+          "result": "54687520322F31342F333000 "
+        },
+        {
+          "args": "57F120302EDF2053E900 00 0 3 5 ",
+          "function": "StrNCopy",
+          "result": "57F120232323232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "396500 4500 5371923 7 1 ",
+          "function": "DayOfWeek",
+          "result": "0 31 14 "
+        },
+        {
+          "args": "2E00 5A00 1428 11 5 ",
+          "function": "Crc16CalcBlock",
+          "result": "52908 "
+        },
+        {
+          "args": "6D53F1620900 624569DF62456500 58 1 0 ",
+          "function": "FntCharsWidth",
+          "result": "25 40 "
+        },
+        {
+          "args": "73452C31E96D00 53E97369394100 822 18 4 ",
+          "function": "FntCharWidth",
+          "result": "5 11 0 11 12 "
+        },
+        {
+          "args": "6D416C20736DE473095A57416262096D2E695A733200 453200 1246 13 4 ",
+          "function": "StrNCat",
+          "result": "45326D416C20736DE473095A57002323232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "C9DF690A326D4C422041623961323932DF2C00 455AF1572E695300 -1743567 3 0 ",
+          "function": "FntWordWrapReverseNLines",
+          "result": "4 9 "
+        },
+        {
+          "args": "6DF16D00 E46DE92C390A20F100 123686 16 1 ",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "F12C73E9696D7A416C2C2C6C4C2D57536C315AF1E442416C00 DF427AE42D5A3969612000 2106578536 20 0 ",
+          "function": "TimAdjust",
+          "result": "000E0014000C001C000207DE0005"
+        },
+        {
+          "args": "2D6CF10A692EDF45692C39532000 2E622EDF00 4 12 0 ",
+          "function": "FntCharsInWidth",
+          "result": "11 3 0 "
+        },
+        {
+          "args": "6DC9DF32E9456C57613932205A426242E4C900 302C656D327AF1612000 170261541 5 0 ",
+          "function": "FntWordWrap",
+          "result": "9 "
+        },
+        {
+          "args": "73732E324CE42EF12E3969C9096C4139E96100 2E7A3065F1C900 -427489224 20 4 ",
+          "function": "StrCaselessCompare",
+          "result": "0 73532E324CE42EF12E3969C9096C4139E96100 "
+        },
+        {
+          "args": "E4E94269312030F1322C4565F1C9535A6569736269E42D2000 E4300A2CE42E3900 789840827 15 3 ",
+          "function": "TimAdjust",
+          "result": "0023003A000E000B000707710002"
+        },
+        {
+          "args": "696D0A692D20692C00 30615A6D62E45A2000 -499467 11 4 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "4C2C0ADF7A31534C3065F165E96D00 20422C2C4269392E00 -7151 10 4 ",
+          "function": "StrCaselessCompare",
+          "result": "0 4C2C0ADF5A31534C3065F165E96D00 "
+        },
+        {
+          "args": "4269732E426C0A657AE94C4109316C2C0A2E5331C9E900 612000 -90313164 4 0 ",
+          "function": "FntCharsWidth",
+          "result": "87 96 "
+        },
+        {
+          "args": "204200 690A20656120410ADF00 -447449827 11 2 ",
+          "function": "TimeToAscii",
+          "result": "31303A353000 "
+        },
+        {
+          "args": "205A575A2C614CF1C95A6953316C317A312C2D00 5A53452E53612C5A00 -241914 10 3 ",
+          "function": "StrNCaselessCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "5A2E7A322E610A5330F100 414100 -23073784 18 2 ",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "4C39E957C9C90ADF652C4161693100 5700 -111653306 6 0 ",
+          "function": "FntCharsInWidth",
+          "result": "27 5 0 "
+        },
+        {
+          "args": "53732E7A00 E92EDF00 -1611333448 17 2 ",
+          "function": "StrLocalizeNumber",
+          "result": "2D3136313133333334343827313233273500 2D313631313333333434382E3132332E3500 "
+        },
+        {
+          "args": "576920DF57DF30692032626900 00 -372190 5 2 ",
+          "function": "DateDaysToDate",
+          "result": "C04C"
+        },
+        {
+          "args": "20DF697A09097A6C69612D327A39E9623900 DF6DE93100 -52282410 19 2 ",
+          "function": "StrCaselessCompare",
+          "result": "1 20DF697A09097A6C69612D327A39E9621900 "
+        },
+        {
+          "args": "C9205A2DE97A41452D09617A53203031692D00 413142206900 -13 18 0 ",
+          "function": "FntWordWrapReverseNLines",
+          "result": "2 0 "
+        },
+        {
+          "args": "203245E4E920570A5300 09610AF1697A2C00 339976418 19 0 ",
+          "function": "StrLocalizeNumber",
+          "result": "3333393937363431382C3132332C3500 3333393937363431382E3132332E3500 "
+        },
+        {
+          "args": "317A695361DF41C97A31E4413200 697300 -1476402 12 1 ",
+          "function": "StrCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "C900 306D300A624100 12042163 7 5 ",
+          "function": "StrToLower",
+          "result": "C900 "
+        },
+        {
+          "args": "4562654C3953736230E9E40A6D626900 00 47594130 19 3 ",
+          "function": "StrLocalizeNumber",
+          "result": "34373539343133302C3132332C3500 34373539343133302E3132332E3500 "
+        },
+        {
+          "args": "42325AC9E93042E9F169E9E4415AE4E9697AC9206265456D00 00 86557 17 0 ",
+          "function": "FntCharsInWidth",
+          "result": "84 18 0 "
+        },
+        {
+          "args": "312E00 5300 1043471092 14 5 ",
+          "function": "DateToAscii",
+          "result": "31322F392F373800 "
+        },
+        {
+          "args": "2D73534C6C2EE96D53392D695A654162616200 32316D537A200A2000 -36 12 3 ",
+          "function": "DateToAscii",
+          "result": "313933362E31302E3300 "
+        },
+        {
+          "args": "454142696D09536CC94C692D6C69690961F1E900 E96500 -118569453 12 5 ",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "317A6C416D097ADF4269C92EDF41E43931326D4269F1575A00 696273322E3000 27961705 13 5 ",
+          "function": "DateToDOWDMFormat",
+          "result": "54687520332F31382F393900 "
+        },
+        {
+          "args": "DF6D735ADF423220626900 4165202E00 1583813126 16 2 ",
+          "function": "StrToLower",
+          "result": "DF6D737ADF623220626900 "
+        },
+        {
+          "args": "653245E9657339622C45422E6D4C5773DFE45300 6CE4652C00 291863 14 4 ",
+          "function": "TimAdjust",
+          "result": "002B0002000C0002000C07B70002"
+        },
+        {
+          "args": "53626C3173F16DE930610A00 532E692065203200 101 7 3 ",
+          "function": "DateSecondsToDate",
+          "result": "0021"
+        },
+        {
+          "args": "2E427A30E47A2E5A42315361535A4500 732045427373310A2D6C00 -1911 19 0 ",
+          "function": "StrIToA",
+          "result": "2D3139313100 "
+        },
+        {
+          "args": "31DF6565304C39F1316D326C45202C6965614C695300 2E2D00 1183509444 14 1 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "0A692032617A655A00 7A096C2E692D00 -63 4 4 ",
+          "function": "StrAToI",
+          "result": "7A096C2E692D00 0 "
+        },
+        {
+          "args": "DFE97309097A45696C5731690A302DE965537A692D3100 094169205300 -2754 20 0 ",
+          "function": "StrPrintF",
+          "result": "2D323735347C20202032307C30303032307C46464646463533457C2D323735347C46464646463533457C09416920537C00 "
+        },
+        {
+          "args": "6D5A2C2C5300 2E7A73C900 -1021269 0 4 ",
+          "function": "StrToLower",
+          "result": "6D7A2C2C7300 "
+        },
+        {
+          "args": "DFC92E624C202D093941207A2061E96557C942DF00 00 1061278 7 1 ",
+          "function": "TimSecondsToDateTime",
+          "result": "003A002F0006000D000107700003"
+        },
+        {
+          "args": "7A302045415369322D6DE9397A42095342616D7A00 45DF4C00 -3870 7 0 ",
+          "function": "StrIToA",
+          "result": "2D3338373000 "
+        },
+        {
+          "args": "6CC9DF316D2DDFF16139693900 F153C9416DDF5700 -2999545 14 0 ",
+          "function": "FntCharsInWidth",
+          "result": "57 12 1 "
+        },
+        {
+          "args": "5361E90A39E96945F173F1DFE47A6531574C69535300 6DF12C730A42653000 -9 21 0 ",
+          "function": "DateToDOWDMFormat",
+          "result": "547565203235204A756C203139373200 "
+        },
+        {
+          "args": "535AF1F1DF094C45422D4520E400 00 28 3 3 ",
+          "function": "StrChr",
+          "result": "13 "
+        },
+        {
+          "args": "200A6D6CDF00 DF4253315761DF0900 -367 18 0 ",
+          "function": "StrNCopy",
+          "result": "200A6D6CDF00FEFEFEFEFEFEFEFEFEFEFEFE232323232323232323232323"
+        },
+        {
+          "args": "2D57454C00 09695A6961F16145622000 33386589 21 4 ",
+          "function": "DateDaysToDate",
+          "result": "C865"
+        },
+        {
+          "args": "620AF1326C00 697361094200 11294505 15 4 ",
+          "function": "StrNCaselessCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "39694C53615ADFE9092C2E6C6D00 53E400 1819 1 4 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "0A0A655A0965327A2D4230F10A7A57E9612C2E00 09C9E4692E00 2650 12 0 ",
+          "function": "StrIToH",
+          "result": "303030303041354100 "
+        },
+        {
+          "args": "DF7A426D3931E4536200 41200AC9452CE900 -43457948 3 5 ",
+          "function": "TimAdjust",
+          "result": "0005000200100015000507E60006"
+        },
+        {
+          "args": "3169612D6C620A6165653062F10A206D6257202C2D00 61202E45096CE9C900 -97192444 16 4 ",
+          "function": "DayOfWeek",
+          "result": "5 30 26 "
+        },
+        {
+          "args": "4C626C4C206200 DFF1202DE900 -241 23 6 ",
+          "function": "TimSecondsToDateTime",
+          "result": "000F001800060006000207F80001"
+        },
+        {
+          "args": "39656C732CDF2D572CE4E92039206C00 C94500 -14 17 4 ",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "2D2D32575769417AE445456965E909E9092C6100 C96230C92E322C204C00 318 17 2 ",
+          "function": "FntCharsInWidth",
+          "result": "83 13 0 "
+        },
+        {
+          "args": "4C61F12D20E439E9204573305A207A692EDF2E4C00 E439655AC9302C65626900 -19806 0 0 ",
+          "function": "StrToLower",
+          "result": "6C61F12D20E439E9206573307A207A692EDF2E6C00 "
+        },
+        {
+          "args": "6C31C920317A620A392E00 2D00 1905601 3 1 ",
+          "function": "TimAdjust",
+          "result": "000E003200030007000C07BB0005"
+        },
+        {
+          "args": "DF2C20317A693931C945325369E4F1613065734131C96D6100 00 -37 9 5 ",
+          "function": "DateSecondsToDate",
+          "result": "1046"
+        },
+        {
+          "args": "00 00 -3852927 22 4 ",
+          "function": "DateAdjust",
+          "result": "0682 057A"
+        },
+        {
+          "args": "5ADF69C900 304CC900 -181 15 1 ",
+          "function": "FntCharsInWidth",
+          "result": "23 4 1 "
+        },
+        {
+          "args": "326DE93220732E00 2C00 4768 5 6 ",
+          "function": "DayOfWeek",
+          "result": "1 31 22 "
+        },
+        {
+          "args": "692E2C6C20316C57327A7A5AC9612000 53DF42653200 570705 21 0 ",
+          "function": "FntWordWrap",
+          "result": "35 "
+        },
+        {
+          "args": "6D5A0A5353692E2C312D2D41390A426C2DC92D456D7AE400 6D4C00 50363377 5 0 ",
+          "function": "FntCharsWidth",
+          "result": "104 104 "
+        },
+        {
+          "args": "2E32730A2039732E45302061C9306973DF206D452C6D00 F131737A00 28755 0 2 ",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "207A6D53E9622C7A695A57656D095A4500 00 -3 15 5 ",
+          "function": "StrNCat",
+          "result": "207A6D53E9622C7A695A57656D095A00232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "DF6C53DF2D6561E4532E4141533900 6500 -3117725 8 5 ",
+          "function": "StrNCaselessCompare",
+          "result": "1 "
+        },
+        {
+          "args": "31206500 61456100 -386 11 1 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "C9622C614509572020536932316C6900 6C5A00 145326376 13 6 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "4545530ADF206900 53202C6D6C00 121342 19 5 ",
+          "function": "StrAToI",
+          "result": "31323133343253202C6D6C00 121342 "
+        },
+        {
+          "args": "62697A2E2E42616C416CF15A6D0957204CDF7A316200 7365E94C737A00 -8104189 16 5 ",
+          "function": "DateToAscii",
+          "result": "32322D362D373400 "
+        },
+        {
+          "args": "42F139E969E9615A4100 0AF1E400 488075 6 0 ",
+          "function": "FntCharsInWidth",
+          "result": "27 6 0 "
+        },
+        {
+          "args": "39695AC94C6965202E00 E96C2069206900 -752094034 1 0 ",
+          "function": "FntCharsInWidth",
+          "result": "5 1 0 "
+        },
+        {
+          "args": "53207330733953F13042C94500 00 -616193 7 6 ",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "E47362205369610A00 C96D20C9326C624C2000 2010155 18 1 ",
+          "function": "FntWordWrap",
+          "result": "8 "
+        },
+        {
+          "args": "735700 DF6DC96D6500 85099105 9 2 ",
+          "function": "StrToLower",
+          "result": "737700 "
+        },
+        {
+          "args": "626D457A2CC9532D62E4620932E9202C69E9304269F1325300 3100 13955321 4 2 ",
+          "function": "StrIToA",
+          "result": "313339353533323100 "
+        },
+        {
+          "args": "20094C6520E4C9622E4C3900 E96C7A00 425 13 5 ",
+          "function": "DateAdjust",
+          "result": "807B 8095"
+        },
+        {
+          "args": "E9E47A3100 7A39095A4500 -14822827 12 4 ",
+          "function": "TimAdjust",
+          "result": "000A0038000C001D000907E00004"
+        },
+        {
+          "args": "F16DC97AC96D4500 E900 -5222 14 2 ",
+          "function": "StrNCat",
+          "result": "E9F16DC97AC96D4500FEFEFEFEFEFE23232323232323232323232323232323232323232323232323"
+        },
+        {
+          "args": "E4E9E400 00 -102945514 6 6 ",
+          "function": "DateToDOWDMFormat",
+          "result": "5765642032352D31302D323100 "
+        },
+        {
+          "args": "2E6D0A00 31690A00 -28121 10 4 ",
+          "function": "StrNCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "532E322D2D3220DFDF3100 2E4220206909F1202000 -4608 7 5 ",
+          "function": "StrCaselessCompare",
+          "result": "1 532E322D2D3200 "
+        },
+        {
+          "args": "0942C9F1413900 6909095700 -4461528 5 0 ",
+          "function": "StrPrintF",
+          "result": "2D353038307C20202020357C30303030357C46464646454332387C2D343436313532387C46464242454332387C690909577C00 "
+        },
+        {
+          "args": "39C96D3200 734C2E00 -1780 2 0 ",
+          "function": "FntCharsInWidth",
+          "result": "9 2 0 "
+        },
+        {
+          "args": "DF4200 2DC9F100 -3456 1 1 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "20206D39456C326253732C20C930C957615A627AF1416500 575A652D0A625300 10 12 0 ",
+          "function": "FntCharsInWidth",
+          "result": "60 15 0 "
+        },
+        {
+          "args": "61206C622D205A2E6C41DF00 5300 0 5 0 ",
+          "function": "TimAdjust",
+          "result": "002B0004000E0013000107E10004"
+        },
+        {
+          "args": "312CE469F17A45307A00 00 951 5 4 ",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "00 7A0A6CF1530945DF6200 11 13 5 ",
+          "function": "TimAdjust",
+          "result": "002F001F000B000C000107940005"
+        },
+        {
+          "args": "41326D2C4569092D45F1E92C4100 092C2E4C2C323200 -1290088210 22 0 ",
+          "function": "FntWordWrap",
+          "result": "27 "
+        },
+        {
+          "args": "69696C61E430622C32DF4542657300 39312E612C62090A00 -461288235 14 0 ",
+          "function": "FntWordWrap",
+          "result": "22 "
+        },
+        {
+          "args": "DF20F1735A576DE4F1096CE42E456C572D093100 392CDF31207A2C450900 94 12 2 ",
+          "function": "Crc16CalcBlock",
+          "result": "23365 "
+        },
+        {
+          "args": "3242627ADF7A61C962E4316D00 420900 0 19 4 ",
+          "function": "StrNCopy",
+          "result": "3242627ADF7A61C962E4316D00FEFEFEFEFEFE2323232323232323232323"
+        },
+        {
+          "args": "7331694C6500 00 10 23 6 ",
+          "function": "DateToAscii",
+          "result": "417072696C203139383800 "
+        },
+        {
+          "args": "736D0A696C31690A6D57694100 6C00 -447432 4 2 ",
+          "function": "DateAdjust",
+          "result": "9223 90B0"
+        },
+        {
+          "args": "5A5A615A6D20653065302C00 45532D65695330625300 -1695535640 23 5 ",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "F16D31095320423139737A626D7A2030624C39C9392EC900 2E535A652EF13020626D00 -443 16 4 ",
+          "function": "StrToLower",
+          "result": "F16D31097320623139737A626D7A2030626C39C9392EC900 "
+        },
+        {
+          "args": "4100 00 -10 8 5 ",
+          "function": "DateSecondsToDate",
+          "result": "1046"
+        },
+        {
+          "args": "45E4736D4C6D537A5300 C92E6CC9C97AE4655AE900 -56195 14 1 ",
+          "function": "DateToAscii",
+          "result": "342F31312F303700 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

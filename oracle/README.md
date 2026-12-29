@@ -1143,6 +1143,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `wincalls`, `wincalls2` | 55 drawing calls each in a pseudo-random order: lines, rectangles, frames, text, copies, scrolls, clips, patterns, in the form's window, a framed one and one off the screen; and the screen after every one |
 | `patternplace` | Where a pattern, a gray line and frame and an underline count their dots from, in windows at even and odd corners and off the screen; and text underlined over black |
 | `patternleft` | The pattern that lines, frames, text, a field, selector triggers and a form drawn in gray leave for the next fill |
+| `dmcalls`, `dmcalls2` | 120 data manager calls each in a pseudo-random order on one database's records: made, removed, deleted, archived, moved, resized, sorted, sought by category; and every record after each |
+| `txtcalls` | 300 string, font and date calls with pseudo-random arguments, and what each answers |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

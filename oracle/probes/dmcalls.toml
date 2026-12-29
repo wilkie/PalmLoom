@@ -1,0 +1,3 @@
+about = "120 data manager calls in a pseudo-random order, seed 1, on one database's records, and every record after each"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

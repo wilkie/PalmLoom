@@ -307,7 +307,7 @@ impl Engine {
     /// `void FntCharsInWidth(Char const *string, Int16 *stringWidthP,
     /// Int16 *stringLengthP, Boolean *fitWithinWidth)`: as many characters
     /// as fit, a tab as wide as its glyph, to a newline; spaces and tabs
-    /// at the end left out; and whether every character fitted
+    /// at the end left out; and whether every character but those fitted
     /// [measured: case:text#chars].
     pub(super) fn fnt_chars_in_width(&mut self) -> Answer {
         let (string, width_at, length_at, fits_at) = (
@@ -317,7 +317,7 @@ impl Engine {
             self.arg32(12)?,
         );
         let max = i32::from(self.read16(width_at)? as i16);
-        let length = u32::from(self.read16(length_at)?);
+        let length = i32::from(self.read16(length_at)? as i16).max(0) as u32;
         let mut text = self.text(string, Some(length))?;
         // The string ends at its NUL, whatever the length says: the
         // Address Book gives the width for the length, and its names fit
@@ -334,7 +334,16 @@ impl Engine {
             x += width(font, c);
             count += 1;
         }
-        let fits = count == text.len();
+        // What is left spaces and tabs alone, to the string's own end, it
+        // fits all the same [read out: Palm III ROM 3.0 +$38686; measured:
+        // case:txtcalls].
+        let fits = count as u32 == length || {
+            let mut rest = string + count as u32;
+            while matches!(self.byte(rest)?, SPACE | TAB) {
+                rest += 1;
+            }
+            self.byte(rest)? == 0
+        };
         while count > 0 && (text[count - 1] == SPACE || text[count - 1] == TAB) {
             count -= 1;
             x -= width(font, text[count]);
