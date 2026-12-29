@@ -2050,6 +2050,12 @@ and `PrefGetPreference` answers them so, though not the sound levels it sets
 Keys asked for twice while a program sleeps are both typed on the device now:
 the host lost the second (`corpus/tareaplskeys`).
 
+Three more programs tapped and typed at agree: a negative timeout but -1 has
+`EvtGetEvent` wait with the insertion point still (`corpus/scribkeys`);
+`FrmDeleteForm` leaves Graffiti's shift, which the form beneath shows
+(`corpus/checkkeys`); and a tap taken late in a field is a tap, wherever the
+pen has been since (`corpus/pconvkeys`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

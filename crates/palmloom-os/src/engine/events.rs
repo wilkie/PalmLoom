@@ -1353,7 +1353,14 @@ impl Engine {
             if self.woken_before_keys()? {
                 return self.event_got_keys_held(at, asked);
             }
-            self.pictures_before_tap()?;
+            // Still negative, a timeout has no turn of the insertion point
+            // to come: it is off, or the timeout is not -1, which alone is
+            // cut short for it. A program that pushes a word of -1 for its
+            // high half so waits with nothing blinking [read out: +$33302
+            // to +$3330C; measured: case:corpus/scribkeys].
+            self.spent();
+            let coming = self.next_coming().map(|(_, tick)| tick);
+            self.pictures_taken(coming)?;
             self.tap_now();
             if self.woken_first() {
                 let point = self.pen_here()?;
@@ -1563,7 +1570,9 @@ impl Engine {
         if waking <= at {
             return Ok(false);
         }
-        self.pictures_until(Some(waking))?;
+        // Nothing turns the insertion point in a wait for ever.
+        self.spent();
+        self.pictures_taken(Some(waking))?;
         self.woken_at(waking);
         Ok(true)
     }

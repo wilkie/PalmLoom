@@ -2840,8 +2840,13 @@ impl Engine {
         if !self.drag_timed().is_empty() {
             self.selection_followed(field, down)?;
         }
-        let up = self.lifted()?;
-        self.field_dragged(field, down, up)
+        // The pen is read only while it is down: a tap ends where it went
+        // down, wherever a later one has the pen by now, the program slow
+        // to take it [read out: +$38190 to +$381A8; measured:
+        // case:corpus/pconvkeys].
+        let dragged = !self.drag_timed().is_empty();
+        let lifted = self.lifted()?;
+        self.field_dragged(field, down, if dragged { lifted } else { down })
     }
 
     /// The text from where the pen went down in a field to where it is

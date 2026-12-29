@@ -1,0 +1,201 @@
+about = "Scribble: tapped and typed at, its insertion point still while it waits with a word of -1 for its timeout's high half"
+program = "game-scrib23"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.6
+tap = [37, 47]
+
+[[timeline]]
+at = 2.05
+tap = [60, 154]
+
+[[timeline]]
+at = 3.05
+tap = [130, 123]
+
+[[timeline]]
+at = 3.65
+tap = [60, 154]
+
+[[timeline]]
+at = 4.75
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+keys = "."
+
+[[timeline]]
+at = 5.7
+tap = [60, 154]
+
+[[timeline]]
+at = 6.7
+tap = [60, 154]
+
+[[timeline]]
+at = 7.3
+tap = [60, 154]
+
+[[timeline]]
+at = 8.55
+picture = "p1"
+
+[[timeline]]
+at = 8.75
+tap = [60, 154]
+
+[[timeline]]
+at = 9.5
+tap = [60, 154]
+
+[[timeline]]
+at = 10.1
+tap = [60, 154]
+
+[[timeline]]
+at = 10.85
+tap = [60, 154]
+
+[[timeline]]
+at = 11.95
+picture = "p2"
+
+[[timeline]]
+at = 12.15
+keys = "12"
+
+[[timeline]]
+at = 12.9
+tap = [60, 154]
+
+[[timeline]]
+at = 13.9
+tap = [60, 154]
+
+[[timeline]]
+at = 14.5
+tap = [14, 206]
+
+[[timeline]]
+at = 15.4
+tap = [51, 53]
+
+[[timeline]]
+at = 16.9
+picture = "p3"
+
+[[timeline]]
+at = 17.1
+tap = [60, 154]
+
+[[timeline]]
+at = 18.1
+tap = [60, 154]
+
+[[timeline]]
+at = 18.7
+keys = "0"
+
+[[timeline]]
+at = 19.7
+tap = [60, 154]
+
+[[timeline]]
+at = 20.65
+picture = "p4"
+
+[[timeline]]
+at = 20.85
+tap = [60, 154]
+
+[[timeline]]
+at = 21.85
+tap = [14, 206]
+
+[[timeline]]
+at = 22.75
+tap = [51, 31]
+
+[[timeline]]
+at = 23.75
+tap = [39, 72]
+
+[[timeline]]
+at = 24.35
+keys = "q"
+
+[[timeline]]
+at = 25.45
+picture = "p5"
+
+[[timeline]]
+at = 25.65
+keys = "5"
+
+[[timeline]]
+at = 26.1
+keys = "a"
+
+[[timeline]]
+at = 26.85
+tap = [60, 154]
+
+[[timeline]]
+at = 27.6
+tap = [60, 154]
+
+[[timeline]]
+at = 28.55
+picture = "p6"
+
+[[timeline]]
+at = 28.75
+button = "down"
+
+[[timeline]]
+at = 29.5
+tap = [14, 206]
+
+[[timeline]]
+at = 30.4
+tap = [75, 6]
+
+[[timeline]]
+at = 31.1
+tap = [81, 20]
+
+[[timeline]]
+at = 32.1
+tap = [86, 55]
+
+[[timeline]]
+at = 32.7
+tap = [87, 29]
+
+[[timeline]]
+at = 33.8
+picture = "p7"
+
+[[timeline]]
+at = 34.0
+tap = [60, 154]
+
+[[timeline]]
+at = 34.45
+keys = "12"
+
+[[timeline]]
+at = 34.9
+keys = "5"
+
+[[timeline]]
+at = 35.35
+tap = [60, 154]
+
+[[timeline]]
+at = 36.6
+picture = "p8"

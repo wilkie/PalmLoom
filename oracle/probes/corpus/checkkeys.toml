@@ -1,0 +1,217 @@
+about = "Checklist: its name's dialog closed, the shift its field set still shown by the form beneath"
+program = "game-check11"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.6
+tap = [14, 206]
+
+[[timeline]]
+at = 2.5
+tap = [51, 20]
+
+[[timeline]]
+at = 3.5
+tap = [134, 6]
+
+[[timeline]]
+at = 4.5
+tap = [82, 129]
+
+[[timeline]]
+at = 4.95
+tap = [14, 206]
+
+[[timeline]]
+at = 5.85
+tap = [51, 20]
+
+[[timeline]]
+at = 7.35
+picture = "p0"
+
+[[timeline]]
+at = 7.55
+tap = [152, 156]
+
+[[timeline]]
+at = 8.0
+tap = [82, 148]
+
+[[timeline]]
+at = 8.45
+tap = [35, 148]
+
+[[timeline]]
+at = 9.2
+tap = [14, 206]
+
+[[timeline]]
+at = 10.1
+tap = [81, 31]
+
+[[timeline]]
+at = 11.6
+picture = "p1"
+
+[[timeline]]
+at = 11.8
+tap = [82, 148]
+
+[[timeline]]
+at = 12.4
+tap = [80, 119]
+
+[[timeline]]
+at = 13.4
+tap = [14, 206]
+
+[[timeline]]
+at = 14.3
+tap = [14, 6]
+
+[[timeline]]
+at = 15.0
+tap = [20, 31]
+
+[[timeline]]
+at = 16.0
+tap = [14, 206]
+
+[[timeline]]
+at = 16.9
+tap = [20, 31]
+
+[[timeline]]
+at = 18.4
+picture = "p2"
+
+[[timeline]]
+at = 18.6
+tap = [17, 153]
+
+[[timeline]]
+at = 19.05
+tap = [51, 153]
+
+[[timeline]]
+at = 19.65
+tap = [24, 148]
+
+[[timeline]]
+at = 20.25
+tap = [63, 124]
+
+[[timeline]]
+at = 21.5
+picture = "p3"
+
+[[timeline]]
+at = 21.7
+tap = [104, 119]
+
+[[timeline]]
+at = 22.45
+tap = [17, 153]
+
+[[timeline]]
+at = 23.45
+tap = [136, 5]
+
+[[timeline]]
+at = 24.05
+keys = "."
+
+[[timeline]]
+at = 25.0
+picture = "p4"
+
+[[timeline]]
+at = 25.2
+tap = [14, 206]
+
+[[timeline]]
+at = 26.1
+tap = [51, 53]
+
+[[timeline]]
+at = 27.1
+tap = [15, 153]
+
+[[timeline]]
+at = 27.55
+tap = [80, 86]
+
+[[timeline]]
+at = 28.15
+tap = [136, 55]
+
+[[timeline]]
+at = 29.4
+picture = "p5"
+
+[[timeline]]
+at = 29.6
+tap = [66, 151]
+
+[[timeline]]
+at = 30.6
+tap = [21, 151]
+
+[[timeline]]
+at = 31.35
+tap = [82, 146]
+
+[[timeline]]
+at = 31.8
+tap = [15, 153]
+
+[[timeline]]
+at = 32.75
+picture = "p6"
+
+[[timeline]]
+at = 32.95
+tap = [21, 151]
+
+[[timeline]]
+at = 33.7
+tap = [80, 86]
+
+[[timeline]]
+at = 34.45
+tap = [92, 119]
+
+[[timeline]]
+at = 35.2
+keys = " "
+
+[[timeline]]
+at = 36.45
+picture = "p7"
+
+[[timeline]]
+at = 36.65
+tap = [144, 78]
+
+[[timeline]]
+at = 37.25
+button = "down"
+
+[[timeline]]
+at = 38.55
+tap = [14, 206]
+
+[[timeline]]
+at = 39.45
+tap = [81, 31]
+
+[[timeline]]
+at = 40.45
+tap = [92, 119]
+
+[[timeline]]
+at = 41.95
+picture = "p8"

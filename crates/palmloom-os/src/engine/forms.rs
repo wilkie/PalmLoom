@@ -440,15 +440,10 @@ impl Engine {
     pub(super) fn delete_form(&mut self, form: u32) -> Answer {
         // Its fields' memory freed, the insertion point left as it is [read
         // out: Palm III ROM 3.0 +$3CC3C; measured: case:fieldheap].
-        // Graffiti's shift goes where a field with the focus set it
-        // [measured: case:expensewho#back, Expense's note written and
-        // closed; case:addrdelete#listed].
+        // Graffiti's shift is left too, as a dialog's field set it [read
+        // out: +$3CBE6; measured: case:corpus/checkkeys].
         for index in 0..self.object_count(form)? {
             if let (FIELD, at) = self.object(form, index)? {
-                if self.graffiti_auto && self.field_attr(at)? & super::fields::HAS_FOCUS != 0 {
-                    self.graffiti[0] = false;
-                    self.set_upper_shift(false)?;
-                }
                 self.free_field_text(at)?;
             }
         }
@@ -1217,7 +1212,10 @@ impl Engine {
             self.set_focus(to, focus)?;
             self.shift_if_empty(field)?;
         }
-        Ok(())
+        // Its indicator on again and drawn, a shift the dialog's field set
+        // still on where the form's own takes no focus [read out: +$3DE6E,
+        // `GsiEnable`; measured: case:corpus/checkkeys].
+        self.indicator_again()
     }
 
     /// `void FrmCloseAllForms(void)`: each erased and deleted, no event
