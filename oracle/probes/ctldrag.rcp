@@ -1,0 +1,13 @@
+// The form whose controls the ctldrag probe's pen is held on.
+
+FORM ID 3500 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Held"
+    BUTTON "Button" ID 3501 AT (10 20 50 12)
+    CHECKBOX "Check" ID 3502 AT (90 20 50 12)
+    PUSHBUTTON "One" ID 3503 AT (10 50 30 12) GROUP 1
+    PUSHBUTTON "Two" ID 3504 AT (41 50 30 12) GROUP 1
+    SELECTORTRIGGER "Select" ID 3505 AT (90 50 50 12)
+    REPEATBUTTON "Repeat" ID 3506 AT (10 80 50 12)
+END

@@ -1,0 +1,3 @@
+about = "Controls of each kind with the pen held on them, slid off and back: how they show, and the events they queue"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

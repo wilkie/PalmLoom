@@ -1746,37 +1746,57 @@ impl Engine {
         data.extend_from_slice(&control.to_be_bytes());
         if style == REPEATING_BUTTON {
             self.read_pen_requests();
-            if self.pen_down_now() {
+            let (point, down) = self.pen_followed()?;
+            if down && Self::contains(framed, point) {
+                self.show_pressed(control, true)?;
                 data.extend_from_slice(&(self.events.entered + REPEAT_FIRST).to_be_bytes());
                 self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
                 return Ok(true);
             }
         }
-        let point = self.lifted()?;
-        // Lifted on its frame, it is on it still [read out: +$39278;
-        // measured: case:ctlhandle#edge frame, #edge past].
-        if !Self::contains(framed, point) {
+        // Shown pressed while the pen is on it, the frame with it, and
+        // as it was while it is off [read out: Palm III ROM 3.0 +$39278;
+        // measured: case:ctldrag; its frame: case:ctlhandle#edge frame,
+        // #edge past].
+        self.show_pressed(control, true)?;
+        let mut on = true;
+        let point = loop {
+            self.pictures_taken(Some(self.events.ticks))?;
+            let (point, down) = self.pen_followed()?;
+            let within = Self::contains(framed, point);
+            if within != on {
+                self.show_pressed(control, within)?;
+                on = within;
+            }
+            if !down {
+                break point;
+            }
+            // Come back on a repeating button, a repeat at once, timed as
+            // the first is.
+            if on && style == REPEATING_BUTTON {
+                let due = self.events.ticks + REPEAT_FIRST - 1;
+                data.extend_from_slice(&due.to_be_bytes());
+                self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
+                return Ok(true);
+            }
+            self.events.ticks += 1;
+        };
+        self.track_pen();
+        if !on {
             self.enqueue_lifted(event, CTL_EXIT, &data, point)?;
             return Ok(false);
         }
+        // A push button and a check box are left as they show, turned over
+        // [measured: case:mail#full; its trace: `CtlSetValue` of the other
+        // and `CtlHandleEvent` each invert; case:ctlhandle#lone again].
+        if style == PUSH_BUTTON || style == CHECKBOX {
+            let attr = self.control_attr(control)?;
+            self.set_control_attr(control, ON, attr & ON == 0)?;
+        } else {
+            self.show_pressed(control, false)?;
+        }
         if style == REPEATING_BUTTON {
             return Ok(false);
-        }
-        let attr = self.control_attr(control)?;
-        match style {
-            CHECKBOX => {
-                self.set_control_attr(control, ON, attr & ON == 0)?;
-                self.show_control_value(control)?;
-            }
-            // Turned over, inverted, not drawn again: what it is drawn
-            // over stays, as Mail's header buttons' bitmap [measured:
-            // case:mail#full; its trace: `CtlSetValue` of the other and
-            // `CtlHandleEvent` each invert; case:ctlhandle#lone again].
-            PUSH_BUTTON => {
-                self.set_control_attr(control, ON, attr & ON == 0)?;
-                self.invert_control(control)?;
-            }
-            _ => {}
         }
         let on = self.control_attr(control)? & ON != 0;
         data.extend_from_slice(&[u8::from(on), 0]);
@@ -1784,24 +1804,67 @@ impl Engine {
         Ok(true)
     }
 
-    /// A repeating button's repeat: the pen waited on to its time and
-    /// nine ticks after, and another repeat queued, timed then; the pen
-    /// lifted meanwhile, nothing, and not handled [measured:
-    /// case:tapsrepeat#repeat, #long, #short].
+    /// A control shown pressed, or let go of: a check box's box as it is
+    /// not, or as it is; any other inverted.
+    fn show_pressed(&mut self, control: u32, pressed: bool) -> Answer {
+        if self.byte(control + CONTROL_STYLE)? == CHECKBOX {
+            let on = self.control_attr(control)? & ON != 0;
+            let bounds = self.rect_at(control + 2)?;
+            return self.draw_mark(bounds, on != pressed);
+        }
+        self.show_control_value(control)
+    }
+
+    /// A repeating button's repeat, it shown pressed: the pen followed to
+    /// its time and nine ticks after, and another repeat queued, timed
+    /// then. The pen off it, it is let go of, and come back, pressed, the
+    /// nine ticks from then. Lifted on it, nothing, and not handled; off
+    /// it, its exit [read out: Palm III ROM 3.0 +$39302 to +$394AE;
+    /// measured: case:tapsrepeat#repeat, #long, #short, case:ctldrag].
     fn control_repeated(&mut self, event: u32) -> Result<bool, Stop> {
         let control = self.read32(event + 10)?;
-        let due = self.read32(event + 14)? + REPEAT_NEXT;
-        self.read_pen_requests();
-        if self.pen_up_by(due + PEN_SHORT) {
-            self.track_pen();
+        // Disabled or hidden by what it did, nothing: how it shows is left
+        // [read out: Palm III ROM 3.0 +$39248; measured:
+        // case:addrlabeltop#paged, the arrow at the last page].
+        if !self.control_live(control)? {
             return Ok(false);
         }
-        self.events.ticks = self.events.ticks.max(due);
+        let mut due = self.read32(event + 14)? + REPEAT_NEXT;
+        let framed = self.control_framed(control)?;
         let mut data = self.read16(control)?.to_be_bytes().to_vec();
         data.extend_from_slice(&control.to_be_bytes());
-        data.extend_from_slice(&self.events.ticks.to_be_bytes());
-        self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
-        Ok(true)
+        self.read_pen_requests();
+        // Of a tap, five ticks less.
+        let short = if self.drag_timed().is_empty() { PEN_SHORT } else { 0 };
+        let mut on = true;
+        loop {
+            self.pictures_taken(Some(self.events.ticks))?;
+            let (point, down) = self.pen_followed()?;
+            let within = Self::contains(framed, point);
+            if within != on {
+                self.show_pressed(control, within)?;
+                on = within;
+                due = self.events.ticks + REPEAT_NEXT;
+            }
+            if !down || on && short != 0 && self.pen_up_by(due + short) {
+                if let Some(until) = self.pen_until() {
+                    self.pictures_taken(Some(until.saturating_sub(1)))?;
+                }
+                self.track_pen();
+                if on {
+                    self.show_pressed(control, false)?;
+                } else {
+                    self.enqueue_lifted(event, CTL_EXIT, &data, point)?;
+                }
+                return Ok(false);
+            }
+            if on && self.events.ticks >= due {
+                data.extend_from_slice(&self.events.ticks.to_be_bytes());
+                self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
+                return Ok(true);
+            }
+            self.events.ticks += 1;
+        }
     }
 
     /// A repeating button of a dialog the pen went down on, followed till
