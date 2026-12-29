@@ -471,6 +471,7 @@ impl Engine {
     /// an enter event's, the one last exited, even after it is gone
     /// [measured: case:forms#goto, case:forms#popup, case:forms#again].
     pub(super) fn set_active_window(&mut self, window: u32) {
+        self.let_activation_go(window);
         let was = self.events.active;
         if was == window {
             return;
@@ -497,12 +498,29 @@ impl Engine {
 
     /// A window made the active one by the enter the next `EvtGetEvent`
     /// gives: its exit and enter to come, the active one as it was until
-    /// then.
+    /// then. One such alone is kept, the last asked for [read out: Palm III
+    /// ROM 3.0 +$4A3C2; measured: case:dialoghandler, a dialog done as the
+    /// form behind it is drawn].
     pub(super) fn activate_later(&mut self, window: u32) {
+        self.let_activation_go(window);
         let was = self.events.active;
         self.change_window(was, window, None);
         self.events.active = was;
         self.events.activating = Some(window);
+    }
+
+    /// What was to come of a window asked to be active before another was,
+    /// not to come; but the exit of one gone since does, for the other
+    /// [read out: Palm III ROM 3.0 +$4A3D2, +$4A766].
+    fn let_activation_go(&mut self, window: u32) {
+        if self.events.activating.take().is_none() {
+            return;
+        }
+        let gone = self.events.active == 0;
+        self.events.changes.retain_mut(|change| {
+            change.1 = window;
+            gone && change.0 == WIN_EXIT
+        });
     }
 
     /// The window events of a change, made whether or not the window is

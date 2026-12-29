@@ -190,6 +190,14 @@ pub(super) enum Waiting {
         sp: u32,
         steps: VecDeque<Step>,
     },
+    /// `FrmDoDialog`, on its loop: where the program resumes, the dialog,
+    /// the form active before, and the insertion point as it was.
+    Dialog {
+        resume: u32,
+        form: u32,
+        was: u32,
+        insertion: (bool, (i16, i16)),
+    },
     /// `SysAppLaunch`, on the program it runs: where the caller resumes,
     /// its stack, where the answer goes, and the caller's own.
     Launched {
@@ -408,6 +416,10 @@ impl Engine {
             self.dispose_menu()?;
             self.forms.active = 0;
             self.set_active_window(0);
+        } else if self.events.active == form && self.events.activating.is_some() {
+            // Its exit still to come [read out: Palm III ROM 3.0 +$4A762;
+            // measured: case:dialoghandler#event].
+            self.events.active = 0;
         }
         if let Some(index) = self.forms.open.iter().position(|&(at, _)| at == form) {
             self.forms.open.remove(index);
@@ -1304,6 +1316,11 @@ impl Engine {
                 program,
                 lookup,
             } => self.launched_returned(resume, sp, result, *program, lookup.map(|lookup| *lookup)),
+            Waiting::Dialog { resume, form, was, insertion } => {
+                self.cpu.registers.pc = resume;
+                let chosen = self.cpu.registers.d[0] as u16;
+                self.dialog_ended(form, (was, true), insertion, chosen)
+            }
             Waiting::Sorting(search) => self.sorting_called_back(*search),
             Waiting::Inserting(sort) => self.insertion_called_back(*sort),
         }
@@ -3811,10 +3828,43 @@ impl Engine {
     /// measured; one on nothing is taken whole. The Applications button
     /// ends it as its default button, and the `appStopEvent` it makes is
     /// queued for the program [measured: case:fontstop, To Do's Select
-    /// Font, its trace: `SysUIAppSwitch`, then `EvtAddEventToQueue`].
+    /// Font, its trace: `SysUIAppSwitch`, then `EvtAddEventToQueue`]. A
+    /// form with a handler gives it every event first, one it takes gone no
+    /// further, a button's `ctlSelectEvent` too [measured:
+    /// case:dialoghandler].
     pub(super) fn frm_do_dialog(&mut self) -> Answer {
         let form = self.form_arg()?;
-        self.do_dialog(form)
+        // The loop itself run, for its handler, or a table's routines, the
+        // program's own code, to be called from; the system's own dialogs
+        // are done by `do_dialog`.
+        let was = self.forms.active;
+        let insertion = self.insertion_kept();
+        self.leave_for_dialog()?;
+        self.make_form_active(form, true)?;
+        let resume = self.cpu.registers.pc;
+        self.forms.waiting.push(Waiting::Dialog { resume, form, was, insertion });
+        self.call(super::DIALOG_LOOP, &[form])
+    }
+
+    /// A dialog ended: it erased, the bits behind it put back, before the
+    /// form before is made active again [measured: case:memofont#launch,
+    /// its trace: `FrmEraseForm`, `WinRestoreBits`, `FrmSetActiveForm`],
+    /// and the button chosen answered. Its window is active at the
+    /// next `EvtGetEvent` where `later`.
+    fn dialog_ended(
+        &mut self,
+        form: u32,
+        (was, later): (u32, bool),
+        insertion: (bool, (i16, i16)),
+        chosen: u16,
+    ) -> Answer {
+        self.erase_form(form)?;
+        if was != 0 {
+            self.make_form_active(was, later)?;
+        }
+        self.insertion_put_back(insertion)?;
+        self.cpu.registers.d[0] = u32::from(chosen);
+        Ok(())
     }
 
     pub(super) fn do_dialog(&mut self, form: u32) -> Answer {
@@ -3845,16 +3895,7 @@ impl Engine {
         let Waited::Button(chosen) = self.dialog_wait(form, None)? else {
             return fault("a dialog waited on with no rectangle, a tap in it");
         };
-        // The dialog erased, the bits behind it put back, before the form
-        // before is made active again [measured: case:memofont#launch,
-        // its trace: FrmEraseForm, WinRestoreBits, FrmSetActiveForm].
-        self.erase_form(form)?;
-        if was != 0 {
-            self.make_form_active(was, false)?;
-        }
-        self.insertion_put_back(insertion)?;
-        self.cpu.registers.d[0] = u32::from(chosen);
-        Ok(())
+        self.dialog_ended(form, (was, false), insertion, chosen)
     }
 
     /// A dialog drawn waited on until one of its buttons is tapped, or the

@@ -94,6 +94,28 @@ const CALLED_BACK: u32 = ROM + 2 * (TRAPS as u32 + 2);
 /// Where the program's own code the engine runs to its end returns to
 /// (`call_now`).
 const NESTED: u32 = ROM + 2 * (TRAPS as u32 + 3);
+/// `FrmDoDialog`'s loop, for a form whose own code has a part in it, the
+/// engine's to be interrupted by that code at any of its calls.
+const DIALOG_LOOP: u32 = ROM + 2 * (TRAPS as u32 + 4);
+/// The loop, a function of the form: `FrmDrawForm`, where it is not shown,
+/// and `FrmSetFocus`; then each event `EvtGetEvent` gives, waited for, to
+/// the form's handler, where it has one, and unless that takes it to
+/// `SysHandleEvent`, `MenuHandleEvent` and `FrmHandleEvent`, the first that
+/// takes it. A button's `ctlSelectEvent` ends it, the button's id its
+/// answer; an `appStopEvent`, queued again, with the default button's
+/// [read out: Palm III ROM 3.0 +$3F21A, what it does; measured:
+/// case:dialoghandler].
+const DIALOG_LOOP_CODE: [u16; 83] = [
+    0x4E56, 0xFFE4, 0x48E7, 0x1030, 0x246E, 0x0008, 0x47EE, 0xFFE8, 0x082A, 0x0005,
+    0x002A, 0x6608, 0x2F0A, 0x4E4F, 0xA171, 0x588F, 0x3F2A, 0x0036, 0x2F0A, 0x4E4F,
+    0xA179, 0x5C8F, 0x4878, 0xFFFF, 0x2F0B, 0x4E4F, 0xA11D, 0x508F, 0x202A, 0x0032,
+    0x670C, 0x2F0B, 0x2040, 0x4E90, 0x588F, 0x4A00, 0x66E2, 0x2F0B, 0x4E4F, 0xA0A9,
+    0x588F, 0x4A00, 0x661E, 0x486E, 0xFFE4, 0x2F0B, 0x42A7, 0x4E4F, 0xA1BF, 0x4FEF,
+    0x000C, 0x4A00, 0x660A, 0x2F0B, 0x2F0A, 0x4E4F, 0xA17A, 0x508F, 0x0C53, 0x0016,
+    0x6716, 0x0C53, 0x0009, 0x66AC, 0x206B, 0x000A, 0x4A28, 0x0010, 0x66A2, 0x362B,
+    0x0008, 0x600C, 0x362A, 0x0038, 0x2F0B, 0x4E4F, 0xA11B, 0x588F, 0x3003, 0x4CDF,
+    0x0C08, 0x4E5E, 0x4E75,
+];
 
 /// Where low memory keeps the trap table's address, and where the table is
 /// [measured: oracle/README.md, "Launching a probe"].
@@ -298,7 +320,7 @@ impl Engine {
 
         let mut engine = Self {
             cpu: Cpu::default(),
-            machine: Machine::new(RAM, (0..TRAPS + 4).map(|word| 0xA000 | word).collect()),
+            machine: Machine::new(RAM, (0..TRAPS + 4).map(|word| 0xA000 | word).chain(DIALOG_LOOP_CODE).collect()),
             next: FIRST_CHUNK,
             heaps: memory::heaps(),
             dm: datamgr::DataManager::default(),
@@ -622,7 +644,10 @@ impl Engine {
         // where bit 11 is set, else the table's; the top four not looked
         // at, so 0x0306 is 0xA306, as Micro Trek calls it [read out: Palm
         // III ROM 3.0 +$88A, `TrapDispatcher`].
-        let selector = 0xA000 | (self.read16(at)? & 0x0FFF);
+        // The engine's own loop's traps are in its words, not RAM.
+        let own = at.checked_sub(ROM).and_then(|past| self.machine.engine.get(past as usize / 2)).copied();
+        let word = own.map_or_else(|| self.read16(at), Ok)?;
+        let selector = 0xA000 | (word & 0x0FFF);
         self.cpu.registers.set_sp(frame + 6);
         self.cpu.registers.sr = status;
         self.cpu.registers.pc = at + 2;
