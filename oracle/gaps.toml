@@ -71,7 +71,7 @@ case = "corpus/galax"
 configuration = "iii-30-install"
 kind = "gap"
 agree = "2/3"
-reason = "Started, Galax takes the processor's level-4 interrupt vector for its own and reads the DragonBall's registers itself (its interrupt mask at 0xFFFFF304, and 0xFFFFF404), which PalmLoom does not model: it stops there. The machinery spec's DragonBall devices would answer them."
+reason = "Started, Galax takes the processor's level-4 interrupt vector for its own and sets the DragonBall's interrupt mask and port D itself. PalmLoom keeps those registers, but sends no interrupt by the vector: the game makes no call of the system's after, and draws nothing. The machinery spec's DragonBall devices would send them."
 
 [[gap]]
 case = "heapplace"
@@ -84,13 +84,6 @@ case = "heapplace"
 where = { function = "place", args = "code 1" }
 kind = "gap"
 reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
-
-[[gap]]
-case = "corpus/balloon"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "The Mad Balloon's title, which it draws itself two bits a pixel and moves, is pictured two pixels from where the reference has it. It makes the reference's calls in the reference's order (traced); past FrmDrawForm, its save behind charged (trapcost18), it is 3.7 ticks the sooner, DmFindDatabase and DmNewRecord costing it nothing and DmCreateDatabase more than the reference spends, none of them measured here; and its frames, its own instructions drawing, come 0.024 of a tick a frame sooner than the reference's, 15 ticks over 260. Where its own instructions spend less than the reference's, not found."
 
 [[gap]]
 case = "corpus/daliclock"
@@ -144,24 +137,10 @@ kind = "gap"
 reason = "List sets its check box from preferences PrefGetAppPreferencesV10 does not find, so from whatever its buffer held before: memory the ROM's routines left, which PalmLoom's are not, and the box is checked on the reference, not here."
 
 [[gap]]
-case = "corpus/bpm2dly"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "BPM2Delay counts down eleven seconds by TimGetSeconds before it lets you go on; ten seconds after its launch the reference still waits two seconds, PalmLoom has done. Where PalmLoom's seconds turn over against its ticks is not the reference's."
-
-[[gap]]
 case = "handletable"
 where = { function = "handle apart", args = "record 144" }
 kind = "gap"
 reason = "The first table of handles' pointers made goes high in the storage heap in both, but PalmLoom models 512K of it where the reference's is the rest of the RAM, so it is nearer: the tables after it, 214 bytes apart in both, agree."
-
-[[gap]]
-case = "corpus/tank"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "The game's animation a step apart at this picture: over its first 820 calls PalmLoom's clock keeps within 0.2 of a tick of the reference's (both traced), then a wait of EvtGetEvent ends a tick later here. It agreed while larger errors of PalmLoom's call costs, a field drawn and a preference set, cancelled."
 
 [[gap]]
 case = "trapcost4"
@@ -193,3 +172,87 @@ where = { function = "lines" }
 kind = "gap"
 agree = "0/23"
 reason = "The reference keeps a field's lines, each one's start and length, in a chunk its FieldType points to, which this probe reads. PalmLoom keeps them in the engine and leaves the pointer nil: a program that reads the field's insides finds no lines. What is drawn from them agrees."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_div", args = "pi, a third" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 71 ticks and PalmLoom 69: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_flt", args = "pi, a third" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 13 ticks and PalmLoom 12: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_add", args = "a third, 5" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 30 ticks and PalmLoom 29: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_flt", args = "0, pi" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 12 ticks and PalmLoom 13: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_div", args = "pi, 1e-9" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 71 ticks and PalmLoom 69: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_flt", args = "pi, 1e-9" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 13 ticks and PalmLoom 12: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_add", args = "pi, -pi's next" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 34 ticks and PalmLoom 36: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_div", args = "pi, -pi's next" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 67 ticks and PalmLoom 69: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "f_add", args = "3, 5" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 20 ticks and PalmLoom 19: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "f_div", args = "pi, a third" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 33 ticks and PalmLoom 32: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "f_add", args = "0, pi" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 16 ticks and PalmLoom 15: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "d_itod", args = "3" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 25 ticks and PalmLoom 24: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "trapcost29"
+where = { function = "f_ftoi", args = "pi" }
+kind = "gap"
+reason = "Of 3,000 calls the reference takes 17 ticks and PalmLoom 16: its cost is fitted to thousands of operands (`float_clocks`), not counted step by step for these."
+
+[[gap]]
+case = "hotsyncmodem"
+where = { function = "drawn", args = "modem" }
+kind = "gap"
+reason = "The picture asked for 3.6 seconds on falls due as the probe ends, 53 ticks after HotSync does on both: a tick or so before the end in PalmLoom, which takes it, and after it on the reference, whose host has gone (traced)."

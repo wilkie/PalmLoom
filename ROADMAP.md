@@ -1862,6 +1862,18 @@ Not settled: in one replay the fatal dialog's first look at a pen just down
 often found its last place, so that Reset was not let go of there; `fatalalert`
 never did, and whether that is the device or MAME is not known.
 
+Spirals, a program that draws one by floating-point sums, showed what those
+cost: 43,156 calls of `FlpEmDispatch`, six seconds of the device's, which had
+cost PalmLoom nothing. The routine calls nothing else, so it was run by itself,
+over thousands of operands, on the same processor's model, which agrees with
+the device's clocks for the 57 measured (`trapcost29`), and its cost fitted to
+that (`float_clocks`): the whole curve now takes 608 ticks to the device's 610.
+A picture due while a program works on is taken then, half a curve and all, not
+when the program next waits; with it the first screens of The Mad Balloon,
+BPM2Delay and Tank! are the device's too. The port registers are kept
+(`portregs`, `portwrites`), and Froggy goes on; Galax does too, but waits for an
+interrupt by a vector of its own, which PalmLoom does not send.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

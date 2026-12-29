@@ -1166,6 +1166,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `floatpointer` | The floating-point routines that answer a double through a pointer leave that pointer in A0, where CodeWarrior's code reads it |
 | `errjumpout` | ErrThrow out of code the system called: a sort's comparator, a sort in one, a form's handler, and a sort in that; caught, and the same calls work after |
 | `dmsearchopen` | DmSearchResource by type and ID, and by handle, with two databases of resources open: the last opened first, then the other, then the program's |
+| `portregs` | The DragonBall's port registers as a program finds them, every byte, no button held; none changes in a tick |
+| `portwrites` | Port D's directions, pullups, polarity, interrupts and their edges are read back as written |
+| `trapcost29` | What `FlpEmDispatch`'s arithmetic costs, 3,000 of each, by its operands: a nought least, a double's quotient of fractions with every bit used most, some 3,800 clocks |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
@@ -1315,6 +1318,7 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `FldDrawField` | Plain, 5,900 and 13,509 for each line it has room for past the first; underlined, 25,900 and 19,145; empty and plain, 34,100 and 10,945; then its lines and characters as `trapcost22` has them |
 | `WinDrawGrayLine` | Across 6,570 and 1.4 a pixel; down 6,300 and 405; aslant 6,300 and 1,030 |
 | `PrefSetAppPreferences` | 232,100 set again, 342,100 the first time; V10's, 230,400 and 319,400 |
+| `FlpEmDispatch` | by its operands (`float_clocks`): a double's sum 1,000 to 2,000, product 1,000 to 3,300, quotient 1,000 to 3,850; `trapcost29` |
 | `WinSetClip`, `WinResetClip` | 2,278 and 524, their sum `trapcost11`'s |
 
 Those of one or a few programs (`FtrSet`, `SysLibLoad`, `DlkGetSyncInfo`,

@@ -149,6 +149,24 @@ const INTERRUPT_WORDS: [u16; 10] = [0x1800, 0, 0xFF6E, 0x80ED, 0x0091, 0x7F52, 0
 /// case:intregs]. What is masked comes all the same here.
 const MASK: u32 = 4;
 
+/// The ports' registers, bytes as Palm OS 3.0 leaves them with no button
+/// held [measured: case:portregs, both ROMs]. Port D's are the hard
+/// buttons', none ever held here, as `KeyCurrentState` answers.
+pub const PORTS: u32 = 0xFF_F400;
+#[rustfmt::skip]
+const PORT_BYTES: [u8; 74] = [
+    0, 0, 0, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0x46, 0, 0, 0x46, 0, 0, 0, 0, 0, 0, 0xFF, 0, 0x7F, 0x7F, 0, 0x7F,
+    0, 0, 0, 0x80, 0, 0, 0, 0, 0xFF, 0xDD, 0, 0xFF, 0, 0, 0, 0,
+    0xF8, 0x50, 0, 0xD8, 0, 0, 0, 0, 0x30, 0x10, 0, 0x30, 0, 0, 0, 0,
+    0xC0, 0, 0x3A, 0xC0, 0, 0, 0, 0, 0x50, 0x80,
+];
+/// Port D's registers but its data: its directions, pullups, polarity, and
+/// its buttons' interrupts and their edges, read back as written [measured:
+/// case:portwrites]. What they change of the buttons is not modelled, there
+/// being none held.
+const PORT_D_WRITTEN: [u32; 5] = [0x18, 0x1A, 0x1C, 0x1D, 0x1F];
+
 /// What the processor's bus reaches: RAM, the engine's own words where the
 /// ROM would be, the UART's register written, LSSA, the LCD controller's
 /// and the PWM's registers, and the timers' read. Anything else
@@ -169,6 +187,8 @@ pub struct Machine {
     pub pwm_control: (u16, bool),
     /// IMR, as written.
     pub interrupt_mask: [u8; 4],
+    /// The ports' registers, as written.
+    pub ports: [u8; 74],
     /// PWMP and PWMW, as written.
     pub pwm_period: [u16; 2],
 }
@@ -191,6 +211,7 @@ impl Machine {
             pwm_control: (PWM_WORDS[0], false),
             pwm_period: [PWM_WORDS[1], PWM_WORDS[2]],
             interrupt_mask: [0xFF, 0x6E, 0x80, 0xED],
+            ports: PORT_BYTES,
         }
     }
 }
@@ -214,6 +235,9 @@ impl macloom_m68k::Bus for Machine {
             }
             let word = INTERRUPT_WORDS[offset as usize / 2].to_be_bytes();
             return Ok(word[offset as usize % 2]);
+        }
+        if let Some(byte) = address.checked_sub(PORTS).and_then(|at| self.ports.get(at as usize)) {
+            return Ok(*byte);
         }
         if let Some(offset) = address.checked_sub(TIMERS).filter(|&offset| offset < 24) {
             let word = TIMER_WORDS[offset as usize / 2].to_be_bytes();
@@ -267,6 +291,10 @@ impl macloom_m68k::Bus for Machine {
             .and_then(|at| self.interrupt_mask.get_mut(at as usize))
         {
             *byte = value;
+            return Ok(());
+        }
+        if let Some(at) = address.checked_sub(PORTS).filter(|at| PORT_D_WRITTEN.contains(at)) {
+            self.ports[at as usize] = value;
             return Ok(());
         }
         if let Some(offset) = address.checked_sub(PWM).filter(|&offset| offset < 6) {

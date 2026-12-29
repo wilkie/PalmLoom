@@ -6,7 +6,7 @@
 //! checking the fit [measured: case:trapcost, case:trapcost2,
 //! case:trapcost3, case:trapcost4, case:trapcost5, case:trapcost6,
 //! case:trapcost7, case:trapcost8, case:trapcost17, case:trapcost19,
-//! case:trapcost28, the
+//! case:trapcost28, case:trapcost29, the
 //! loop's own clocks
 //! taken away]. A call not measured
 //! costs nothing here, as every call did before.
@@ -55,6 +55,7 @@ impl Engine {
                 let same = self.arg32(0)? == self.seconds_now();
                 if same { 58.9 * TICK } else { 59.0 * TICK - 6_000.0 }
             }
+            0xA306 => self.flp_em_cost()?,
             0xA0C2 => 669.0,
             // StrLen: 264 and 22 a character (0, 7 and 70 measured).
             0xA0C7 => 264.0 + 22.0 * self.string_length(self.arg32(0)?)?,

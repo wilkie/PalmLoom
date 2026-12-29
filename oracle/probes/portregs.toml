@@ -1,0 +1,3 @@
+about = "The port registers as a program finds them"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

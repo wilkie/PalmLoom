@@ -1,0 +1,3 @@
+about = "What the floating-point arithmetic costs, by its operands"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 200

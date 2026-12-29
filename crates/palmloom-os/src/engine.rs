@@ -31,6 +31,7 @@ mod find;
 mod fields;
 mod fatal;
 mod float;
+mod float_clocks;
 mod fpl;
 mod font;
 mod form_clocks;
@@ -509,6 +510,9 @@ impl Engine {
             // (oracle/host/record.lua).
             if self.machine.sent.len() > self.events.read {
                 self.read_pen_requests();
+            }
+            if let Err(stop) = self.pictures_meanwhile() {
+                return stop;
             }
             match exit {
                 Exit::Budget => {}

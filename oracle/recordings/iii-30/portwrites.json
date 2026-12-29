@@ -1,0 +1,59 @@
+{
+  "case": "portwrites",
+  "caseHash": "sha256:15d0becdf46bc7710c8b6663a8e8cb444d1d0a468898a75bcb147b12b14f06ba",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "00000018",
+          "function": "written 00, 55, back",
+          "result": "005500"
+        },
+        {
+          "args": "0000001A",
+          "function": "written 00, 55, back",
+          "result": "0055FF"
+        },
+        {
+          "args": "0000001C",
+          "function": "written 00, 55, back",
+          "result": "00557F"
+        },
+        {
+          "args": "0000001D",
+          "function": "written 00, 55, back",
+          "result": "00557F"
+        },
+        {
+          "args": "0000001F",
+          "function": "written 00, 55, back",
+          "result": "00557F"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

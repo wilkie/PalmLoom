@@ -1611,6 +1611,19 @@ impl Engine {
         self.pictures_taken(Some(tap))
     }
 
+    /// The pictures due while a program works on, waiting for nothing,
+    /// taken as they are due: a curve half drawn, as the host sees it. Not
+    /// within a line the program is sending, which the host waits out.
+    pub(super) fn pictures_meanwhile(&mut self) -> Answer {
+        let now = self.events.ticks;
+        let due = |later: &Later| matches!(later, Later::Picture { at, .. } if *at < now);
+        let between = self.machine.sent.last().is_none_or(|&byte| byte == b'\n');
+        if between && self.events.later.iter().any(due) {
+            self.pictures_taken(Some(now - 1))?;
+        }
+        Ok(())
+    }
+
     /// The pictures asked for by a time, or all of them.
     /// Where a time is given, the insertion point turned as it is due
     /// before then, each turn after the pictures before it: the system's
