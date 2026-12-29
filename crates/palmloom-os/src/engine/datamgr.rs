@@ -24,6 +24,7 @@ const ERR_UNIQUE_ID_NOT_FOUND: u32 = 0x0218;
 const ERR_ALREADY_EXISTS: u32 = 0x0219;
 const ERR_INVALID_NAME: u32 = 0x021A;
 const ERR_SEEK_FAILED: u32 = 0x0215;
+const ERR_RECORD_DELETED: u32 = 0x020A;
 const ERR_INDEX_OUT_OF_RANGE: u32 = 0x0202;
 
 /// A database's header attributes while it is open.
@@ -681,29 +682,37 @@ impl Engine {
         }
         // A query that finds its record leaves no last error: the Date
         // Book asks `DmGetLastErr` after one, an open that failed before
-        // [measured: case:dateedit#typed].
-        self.dm.last_error = 0;
+        // [measured: case:dateedit#typed]. One deleted leaves
+        // `dmErrRecordDeleted` [measured: case:dmedges].
         let (database, index) = self.record(reference, index)?;
         let record = &database.records[index];
-        let handle = if record.attributes & DELETE == 0 {
-            record.handle
+        let (handle, error) = if record.attributes & DELETE == 0 {
+            (record.handle, 0)
         } else {
-            None
+            (None, ERR_RECORD_DELETED)
         };
+        self.dm.last_error = error;
         self.cpu.registers.a[0] = handle.unwrap_or(0);
         Ok(())
     }
 
-    /// `MemHandle DmGetRecord(DmOpenRef dbP, UInt16 index)`: busy.
+    /// `MemHandle DmGetRecord(DmOpenRef dbP, UInt16 index)`: busy, and no
+    /// last error; of one deleted, nil and left as it was [measured:
+    /// case:dmedges]. One busy already stops the device [read out: Palm
+    /// III ROM 3.0 +$115F6].
     pub(super) fn dm_get_record(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
         let (database, index) = self.record(reference, index)?;
         let record = &mut database.records[index];
-        if record.attributes & BUSY != 0 {
-            return fault("DmGetRecord of a busy record: not measured");
-        }
-        record.attributes |= BUSY;
-        let handle = record.handle;
+        let handle = if record.attributes & DELETE != 0 {
+            None
+        } else if record.attributes & BUSY != 0 {
+            return fault("DmGetRecord of a busy record, which stops the device");
+        } else {
+            record.attributes |= BUSY;
+            record.handle
+        };
+        self.dm.last_error = 0;
         self.cpu.registers.a[0] = handle.unwrap_or(0);
         Ok(())
     }
@@ -1111,10 +1120,11 @@ impl Engine {
             return Ok((sizes, true));
         }
         for record in &database.records {
-            let Some(handle) = record.handle else {
-                return fault("DmDatabaseSize with a record deleted: not measured");
-            };
-            sizes.push(self.handle_size(handle)?);
+            // One deleted, its entry alone [measured: case:dmedges].
+            sizes.push(match record.handle {
+                Some(handle) => self.handle_size(handle)?,
+                None => 0,
+            });
         }
         Ok((sizes, false))
     }
@@ -1497,15 +1507,14 @@ impl Engine {
 
     /// `UInt16 CategoryFind(DmOpenRef db, Char *name)`: the index of the
     /// category of that name [measured: case:expensemenus#confirm,
-    /// Expense's purge of Unfiled]. None of it is not measured.
+    /// Expense's purge of Unfiled]; none of it, 255 [measured:
+    /// case:dmedges].
     pub(super) fn category_find(&mut self) -> Answer {
         let (reference, name) = (self.arg32(0)?, self.arg32(4)?);
         let name = self.string(name)?;
         let names = self.category_names(reference)?;
-        let Some(index) = names.iter().position(|label| *label == name) else {
-            return fault("CategoryFind of a name not a category's: not measured");
-        };
-        self.cpu.registers.d[0] = index as u32;
+        let index = names.iter().position(|label| *label == name);
+        self.cpu.registers.d[0] = index.map_or(255, |index| index as u32);
         Ok(())
     }
 
@@ -2512,6 +2521,7 @@ impl Engine {
         let Some(database) = self.database(id) else {
             return fault(format!("DmSetDatabaseInfo of {id:08x}: no database made"));
         };
+        let named = name.is_some();
         if let Some(name) = name {
             database.name = name;
         }
@@ -2521,21 +2531,22 @@ impl Engine {
         if let Some(version) = version {
             database.version = version;
         }
-        // Each call puts the modification number up by one, whatever it
-        // sets [measured: case:dbsetinfo]; one given is not measured.
-        if modification.is_some() {
-            return fault("DmSetDatabaseInfo of a modification number: not measured");
-        }
-        database.modification += 1;
+        // A modification number given kept; else one more, where anything
+        // but the modification and backup dates is set [read out: Palm III
+        // ROM 3.0 +$EC5E; measured: case:dbsetinfo, case:dmedges].
+        let changed = modification.is_none()
+            && (named || attributes.is_some() || version.is_some() || dates[0].is_some()
+                || app_info.is_some() || kind.is_some() || creator.is_some());
+        database.modification = modification.unwrap_or(database.modification + u32::from(changed));
         // The dates given kept; the modification date, where none is
-        // given, made now [measured: case:traps40, the creation date alone
-        // set].
+        // given and it is so changed, made now [measured: case:traps40,
+        // the creation date alone set].
         for (index, date) in dates.into_iter().enumerate() {
             if let Some(date) = date {
                 database.dates[index] = date;
             }
         }
-        if dates[1].is_none() {
+        if changed && dates[1].is_none() {
             database.dates[1] = now;
         }
         if let Some(local) = app_info {
@@ -2660,12 +2671,15 @@ impl Engine {
     }
 
     /// `MemHandle DmGetResourceIndex(DmOpenRef dbP, UInt16 index)`: of one
-    /// in RAM, its handle [measured: case:ramsystem].
+    /// in RAM, its handle [measured: case:ramsystem]; past the last, nil
+    /// and `dmErrIndexOutOfRange` [measured: case:dmedges].
     pub(super) fn dm_get_resource_index(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
         let Some(resource) = self.resources_of(reference, "DmGetResourceIndex")?.get(index).cloned()
         else {
-            return fault("DmGetResourceIndex past the last resource: not measured");
+            self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
         };
         self.cpu.registers.a[0] = resource.handle;
         Ok(())
@@ -2689,16 +2703,18 @@ impl Engine {
 
     /// `UInt16 DmFindResource(DmOpenRef dbP, DmResType resType, DmResID
     /// resID, MemHandle resH)`: of one in RAM, by type and ID, the index,
-    /// else -1 [measured: case:prefdbopen]. By handle, not measured.
+    /// else -1 [measured: case:prefdbopen]; or by its handle, where one is
+    /// given, whatever the type and ID [measured: case:dmedges].
     pub(super) fn dm_find_resource(&mut self) -> Answer {
         let (reference, kind, id) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
-        if self.arg32(10)? != 0 {
-            return fault("DmFindResource by handle: not measured");
-        }
+        let handle = self.arg32(10)?;
         let found = self
             .resources_of(reference, "DmFindResource")?
             .iter()
-            .position(|resource| resource.kind == kind && resource.id == id)
+            .position(|resource| match handle {
+                0 => resource.kind == kind && resource.id == id,
+                handle => resource.handle == handle,
+            })
             .map_or(0xFFFF, |index| index as u32);
         self.cpu.registers.d[0] = found;
         Ok(())

@@ -544,15 +544,14 @@ impl Engine {
     pub(super) fn find_str_in_str(&mut self) -> Answer {
         let text = self.string(self.arg32(0)?)?;
         let sought = self.string(self.arg32(4)?)?;
-        if sought.is_empty() {
-            return fault("FindStrInStr of nothing: not measured");
-        }
         let mapped: Vec<u8> = text
             .iter()
             .map(|&c| crate::collation::CASELESS[usize::from(c)])
             .collect();
         let found = (0..mapped.len()).find(|&start| {
-            (start == 0 || !super::chars::alphanumeric(text[start - 1]))
+            // Nothing sought is found nowhere [measured: case:dmedges].
+            !sought.is_empty()
+                && (start == 0 || !super::chars::alphanumeric(text[start - 1]))
                 && mapped[start..].starts_with(&sought)
         });
         let looked = found.unwrap_or(text.len()) as u64;

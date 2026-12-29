@@ -160,16 +160,19 @@ impl Engine {
         }
     }
 
-    /// `Int16 DaysInMonth(Int16 month, Int16 year)`.
+    /// `Int16 DaysInMonth(Int16 month, Int16 year)`. Of a month there is
+    /// none of, 30 or 31, as from August on [read out: Palm III ROM 3.0
+    /// +$44064; measured: case:dmedges].
     pub(super) fn days_in_month(&mut self) -> Answer {
         let (month, year) = (
             self.word(self.cpu.registers.sp())?,
             self.word(self.cpu.registers.sp() + 2)?,
         );
-        if !(1..=12).contains(&month) {
-            return fault(format!("DaysInMonth of month {month}: not measured"));
-        }
-        self.cpu.registers.d[0] = days_in(month, year) as u32;
+        self.cpu.registers.d[0] = match month {
+            1..=12 => days_in(month, year) as u32,
+            0 => 30,
+            month => 31 - (month as u32 & 1),
+        };
         Ok(())
     }
 

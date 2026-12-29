@@ -1,0 +1,384 @@
+{
+  "case": "dmedges",
+  "caseHash": "sha256:05ee26cfd62ae4955263e7a4cc6a210c1d039bdfa45359cbc5eef7dcb36d6982",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "resources",
+          "function": "DmCreateDatabase",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "DmGetResourceIndex",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "DmGetLastErr",
+          "result": "514"
+        },
+        {
+          "args": "past",
+          "function": "DmGetResourceIndex",
+          "result": "0"
+        },
+        {
+          "args": "index past",
+          "function": "DmGetLastErr",
+          "result": "514"
+        },
+        {
+          "args": "index found",
+          "function": "DmGetLastErr",
+          "result": "514"
+        },
+        {
+          "args": "by handle",
+          "function": "DmFindResource",
+          "result": "1"
+        },
+        {
+          "args": "by handle, another's type",
+          "function": "DmFindResource",
+          "result": "1"
+        },
+        {
+          "args": "by no resource's handle",
+          "function": "DmFindResource",
+          "result": "65535"
+        },
+        {
+          "args": "records",
+          "function": "DmCreateDatabase",
+          "result": "0"
+        },
+        {
+          "args": "four",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "four",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "four",
+          "function": "total",
+          "result": "210"
+        },
+        {
+          "args": "four",
+          "function": "data",
+          "result": "46"
+        },
+        {
+          "args": "1",
+          "function": "DmDeleteRecord",
+          "result": "0"
+        },
+        {
+          "args": "deleted",
+          "function": "attributes",
+          "result": "192"
+        },
+        {
+          "args": "one deleted",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "one deleted",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "one deleted",
+          "function": "total",
+          "result": "199"
+        },
+        {
+          "args": "one deleted",
+          "function": "data",
+          "result": "35"
+        },
+        {
+          "args": "deleted",
+          "function": "DmQueryRecord",
+          "result": "0"
+        },
+        {
+          "args": "query deleted",
+          "function": "DmGetLastErr",
+          "result": "522"
+        },
+        {
+          "args": "deleted",
+          "function": "DmGetRecord",
+          "result": "0"
+        },
+        {
+          "args": "get deleted",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "deleted, got",
+          "function": "attributes",
+          "result": "192"
+        },
+        {
+          "args": "query deleted again",
+          "function": "DmGetLastErr",
+          "result": "522"
+        },
+        {
+          "args": "2",
+          "function": "DmGetRecord",
+          "result": "1"
+        },
+        {
+          "args": "got",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "got",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "3",
+          "function": "DmArchiveRecord",
+          "result": "0"
+        },
+        {
+          "args": "archived",
+          "function": "attributes",
+          "result": "192"
+        },
+        {
+          "args": "archived",
+          "function": "DmGetRecord",
+          "result": "0"
+        },
+        {
+          "args": "archived, got",
+          "function": "attributes",
+          "result": "192"
+        },
+        {
+          "args": "archived",
+          "function": "DmQueryRecord",
+          "result": "0"
+        },
+        {
+          "args": "query archived",
+          "function": "DmGetLastErr",
+          "result": "522"
+        },
+        {
+          "args": "one archived",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "one archived",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "one archived",
+          "function": "total",
+          "result": "199"
+        },
+        {
+          "args": "one archived",
+          "function": "data",
+          "result": "35"
+        },
+        {
+          "args": "one removed",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "one removed",
+          "function": "records",
+          "result": "3"
+        },
+        {
+          "args": "one removed",
+          "function": "total",
+          "result": "169"
+        },
+        {
+          "args": "one removed",
+          "function": "data",
+          "result": "25"
+        },
+        {
+          "args": "set",
+          "function": "modification",
+          "result": "500"
+        },
+        {
+          "args": "set alone",
+          "function": "modification",
+          "result": "600"
+        },
+        {
+          "args": "set alone",
+          "function": "modified kept",
+          "result": "1"
+        },
+        {
+          "args": "with the version",
+          "function": "modification",
+          "result": "600"
+        },
+        {
+          "args": "with the version",
+          "function": "modified kept",
+          "result": "1"
+        },
+        {
+          "args": "the backup date set",
+          "function": "modification",
+          "result": "600"
+        },
+        {
+          "args": "the backup date set",
+          "function": "modified kept",
+          "result": "1"
+        },
+        {
+          "args": "Personal",
+          "function": "CategoryFind",
+          "result": "2"
+        },
+        {
+          "args": "none",
+          "function": "CategoryFind",
+          "result": "255"
+        },
+        {
+          "args": "personal",
+          "function": "CategoryFind",
+          "result": "255"
+        },
+        {
+          "args": "empty",
+          "function": "CategoryFind",
+          "result": "3"
+        },
+        {
+          "args": "nothing sought",
+          "function": "FindStrInStr",
+          "result": "0"
+        },
+        {
+          "args": "nothing sought",
+          "function": "position",
+          "result": "99"
+        },
+        {
+          "args": "nothing in nothing",
+          "function": "FindStrInStr",
+          "result": "0"
+        },
+        {
+          "args": "nothing in nothing",
+          "function": "position",
+          "result": "99"
+        },
+        {
+          "args": "-3",
+          "function": "DaysInMonth",
+          "result": "30"
+        },
+        {
+          "args": "-2",
+          "function": "DaysInMonth",
+          "result": "31"
+        },
+        {
+          "args": "-1",
+          "function": "DaysInMonth",
+          "result": "30"
+        },
+        {
+          "args": "0",
+          "function": "DaysInMonth",
+          "result": "30"
+        },
+        {
+          "args": "13",
+          "function": "DaysInMonth",
+          "result": "30"
+        },
+        {
+          "args": "14",
+          "function": "DaysInMonth",
+          "result": "31"
+        },
+        {
+          "args": "15",
+          "function": "DaysInMonth",
+          "result": "30"
+        },
+        {
+          "args": "16",
+          "function": "DaysInMonth",
+          "result": "31"
+        },
+        {
+          "args": "17",
+          "function": "DaysInMonth",
+          "result": "30"
+        },
+        {
+          "args": "18",
+          "function": "DaysInMonth",
+          "result": "31"
+        },
+        {
+          "args": "19",
+          "function": "DaysInMonth",
+          "result": "30"
+        },
+        {
+          "args": "20",
+          "function": "DaysInMonth",
+          "result": "31"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

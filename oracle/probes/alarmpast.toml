@@ -1,0 +1,3 @@
+about = "An alarm set for a time already gone, and for now"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

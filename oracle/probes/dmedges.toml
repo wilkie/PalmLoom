@@ -1,0 +1,3 @@
+about = "The data manager at its edges: past the last resource, deleted records, sizes with them, and dates and names of none"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

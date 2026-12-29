@@ -27,8 +27,8 @@ impl Engine {
     /// `Err AlmSetAlarm(UInt16 cardNo, LocalID dbID, UInt32 ref, UInt32
     /// alarmSeconds, Boolean quiet)`: the database's one alarm set, the
     /// one before replaced, or taken away with nought; no error [measured:
-    /// case:alarm]. An alarm not ahead of now, which would go off, and an
-    /// alarm going off, are not measured.
+    /// case:alarm]. One not ahead of now goes off as any does [measured:
+    /// case:alarmpast].
     pub(in super::super) fn alm_set_alarm(&mut self) -> Answer {
         let (card, db) = (self.arg16(0)?, self.arg32(2)?);
         let (reference, seconds) = (self.arg32(6)?, self.arg32(10)?);
@@ -37,8 +37,6 @@ impl Engine {
         }
         if seconds == 0 {
             self.alarms.set.remove(&db);
-        } else if seconds <= self.seconds_now() {
-            return fault("AlmSetAlarm of a time not ahead: not measured");
         } else {
             self.alarms.set.insert(db, (reference, seconds));
         }
