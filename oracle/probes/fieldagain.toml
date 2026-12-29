@@ -1,0 +1,3 @@
+about = "FldRecalculateField of a field scrolled or whose text changed under it, and fields centered and right-justified"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

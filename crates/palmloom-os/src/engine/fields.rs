@@ -267,7 +267,13 @@ impl Engine {
         let (l, t, w, h) = self.plain_rectangle(field + RECT)?;
         let font = self.byte(field + FONT)?;
         let (_, line) = Self::measured(font, b"")?;
-        let text = self.field_text(field)?;
+        // To its terminator, whatever length the field keeps [measured:
+        // case:fieldagain#shorter, #longer, written through its handle].
+        let text = match self.read32(field + TEXT)? {
+            0 => Vec::new(),
+            _ if self.read16(field + LENGTH)? == 0 => Vec::new(),
+            at => self.string(at)?,
+        };
         let starts = if text.is_empty() {
             Vec::new()
         } else if self.field_attr(field)? & SINGLE_LINE != 0 {
@@ -759,12 +765,21 @@ impl Engine {
                 if text.last() == Some(&b'\n') {
                     text.pop();
                 }
+                // Not the spaces it ends with, which a right-justified line
+                // is not placed by [read out: Palm III ROM 3.0 +$33418 to
+                // +$3342E; measured: case:fieldagain#three right given].
+                while text.last() == Some(&b' ') {
+                    text.pop();
+                }
                 // Right-justified, it ends at the field's right
-                // [measured: case:calculator#first]; centered, not measured.
-                let x = match attr & JUSTIFICATION {
-                    0 => left,
-                    RIGHT_ALIGN => left + width - font::line_width(usize::from(shape.font), &text),
-                    _ => return super::fault("a field centered: not measured"),
+                // [measured: case:calculator#first], each line where there
+                // are more; centered, it is at the left all the same
+                // [measured: case:fieldagain#one centered given, #three
+                // right given].
+                let x = if attr & JUSTIFICATION == RIGHT_ALIGN {
+                    left + width - font::line_width(usize::from(shape.font), &text)
+                } else {
+                    left
                 };
                 // A tab's run to its stop from the line's start, the text
                 // after it drawn from there [measured:
@@ -805,9 +820,18 @@ impl Engine {
             if let Some(&(start, end)) = spans.get(index) {
                 let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
                 if from < to {
-                    let x0 = font::line_width(usize::from(shape.font), &shape.text[start..from]);
-                    let x1 = font::line_width(usize::from(shape.font), &shape.text[start..to]);
-                    self.rectangle_in_draw([left + x0, y, x1 - x0, shape.line], 0, Mode::Invert)?;
+                    // One line's where its text is, right-justified; of
+                    // more, as though at the left. Kept to the field's
+                    // width [read out: Palm III ROM 3.0 +$3577C; measured:
+                    // case:fieldagain#one right selected, #three right
+                    // selected].
+                    let by = self.right_by(field, &shape)?;
+                    let x0 = by + font::line_width(usize::from(shape.font), &shape.text[start..from]);
+                    let x1 = by + font::line_width(usize::from(shape.font), &shape.text[start..to]);
+                    if x0 <= width {
+                        let across = x1.min(width) - x0;
+                        self.rectangle_in_draw([left + x0, y, across, shape.line], 0, Mode::Invert)?;
+                    }
                 }
             }
             y += shape.line;
@@ -832,9 +856,12 @@ impl Engine {
     /// Network panel calls it after `FldSetTextHandle`. A field of one
     /// line: nothing, not drawn even when asked. One of more lines, not
     /// scrolled, its text as it was given: nothing changed, and drawn when
-    /// asked [measured: case:fieldrecalc]. One scrolled, which the
-    /// reference moves the insertion point of to its first line shown, and
-    /// one whose text changed underneath it, are not measured.
+    /// asked [measured: case:fieldrecalc]. Its insertion point, where one
+    /// is shown, goes to the start of its first line shown, and is off
+    /// where it is drawn [read out: Palm III ROM 3.0 +$3677C to +$36794].
+    /// Its text changed underneath it, its lines are laid out again, and
+    /// the length it keeps is not [measured: case:fieldagain#shorter]; but
+    /// not drawn, or scrolled, its lines left are not measured.
     pub(super) fn fld_recalculate_field(&mut self) -> Answer {
         let field = self.field_arg()?;
         let redraw = self.byte(self.cpu.registers.sp() + 4)? != 0;
@@ -854,15 +881,21 @@ impl Engine {
             }
             self.lay_out(field);
         }
-        if self.top_line(field) != 0 {
-            return super::fault("FldRecalculateField of a field scrolled: not measured");
-        }
         let text = self.read32(field + TEXT)?;
         let length = if text == 0 { 0 } else { self.string(text)?.len() };
-        if length != usize::from(self.read16(field + LENGTH)?) {
-            return super::fault("FldRecalculateField of text changed: not measured");
+        let changed = length != usize::from(self.read16(field + LENGTH)?);
+        if changed && (!redraw || self.top_line(field) != 0) {
+            return super::fault("FldRecalculateField of text changed, not drawn or scrolled: not measured");
+        }
+        if !self.fields.past_end.contains_key(&field) && self.insertion_shown(field)? {
+            let top = self.top_line(field);
+            let start = self.laid_shape(field)?.starts.get(top).copied().unwrap_or(0);
+            self.fields.kept.insert(field, (start as u16, top as u16));
         }
         if redraw {
+            if self.field_attr(field)? & HAS_FOCUS != 0 {
+                self.insertion_enable(false)?;
+            }
             self.redraw_field(field)?;
         }
         Ok(())
@@ -1228,8 +1261,9 @@ impl Engine {
     }
 
     /// `void FldDelete(FieldType *fldP, UInt16 start, UInt16 end)`: the
-    /// insertion point where the text went, the selection left
-    /// [measured: case:fields#insert]; a `fldChangedEvent` queued, one a
+    /// insertion point where the text went, the selection empty where it
+    /// began [read out: Palm III ROM 3.0 +$35BB8; measured:
+    /// case:fields#insert, case:fieldagain#one centered deleted]; a `fldChangedEvent` queued, one a
     /// field has replaced: the Address Book's lookup takes its word out so,
     /// letter by letter, as nothing matches [measured:
     /// case:datelookup#lookup]. Of a field with no text of its own, nothing
@@ -1242,6 +1276,8 @@ impl Engine {
             return Ok(());
         }
         let before = self.shape(field)?.starts;
+        let (first, _) = self.selection(field)?;
+        self.set_selection(field, (first, first))?;
         self.take_out(field, usize::from(from), usize::from(to))?;
         if self.shown(field)? && from < to {
             let gone = usize::from(to - from);
@@ -1429,7 +1465,15 @@ impl Engine {
     /// to, the selection kept [measured: case:fldinsertion].
     pub(super) fn fld_set_ins_pt_position(&mut self) -> Answer {
         let field = self.field_arg()?;
-        self.set_insertion(field, self.arg16(4)?)
+        let was = self.top_line(field);
+        self.fields.past_end.remove(&field);
+        self.set_insertion(field, self.arg16(4)?)?;
+        // Its lines scrolled on the screen too, the focus not its [measured:
+        // case:fieldagain#at 100].
+        if self.top_line(field) != was {
+            self.redraw_field(field)?;
+        }
+        Ok(())
     }
 
     /// `Boolean FldDirty(const FieldType *fldP)`.
@@ -1561,7 +1605,9 @@ impl Engine {
 
     /// `UInt16 FldGetTextHeight(const FieldType *fldP)`: the lines shown
     /// that have text, one where none has [measured: case:fields#lines],
-    /// the empty line after a linefeed at the end not among them.
+    /// the empty line after a linefeed at the end not among them; none,
+    /// where a field that keeps a length has no text to lay out [read out:
+    /// Palm III ROM 3.0 +$377D6; measured: case:fieldagain#empty].
     pub(super) fn fld_get_text_height(&mut self) -> Answer {
         let field = self.field_arg()?;
         if let Some(lines) = self.fields.unlaid.get(&field).cloned() {
@@ -1588,7 +1634,8 @@ impl Engine {
         let last_empty = shape.starts.last() == Some(&shape.text.len())
             && !shape.text.is_empty()
             && self.top_line(field) + shown == shape.starts.len();
-        let lines = (shown - usize::from(last_empty)).max(1) as i32;
+        let gone = shape.text.is_empty() && self.read16(field + LENGTH)? != 0;
+        let lines = if gone { 0 } else { (shown - usize::from(last_empty)).max(1) as i32 };
         self.cpu.registers.d[0] = (lines * shape.line) as u32;
         Ok(())
     }
@@ -2487,6 +2534,7 @@ impl Engine {
         let last_page = shape.starts.len().saturating_sub(shape.visible());
         let line = shape.line_of(usize::from(position).min(shape.text.len())).min(last_page);
         let at = self.insertion(field);
+        let had = self.insertion_shown(field)?;
         // Drawn again where the line changes, or where `FldSetTextHandle`
         // has given it text since it was drawn, the line the same
         // [measured: case:memopage#memodown2, its trace: Memo Pad's next
@@ -2499,7 +2547,41 @@ impl Engine {
             self.field_scrolled(field)?;
             self.update_insertion(field)?;
         }
+        if self.field_attr(field)? & (HAS_FOCUS | SINGLE_LINE) == 0 && !shape.starts.is_empty() {
+            self.unfocused_scrolled(field, &shape, had)?;
+        }
         Ok(())
+    }
+
+    /// The insertion point of a field scrolled without the focus: where
+    /// the field keeps its empty selection, if that is shown; else, the
+    /// one it had shown lost, it and the selection whatever register D5
+    /// held, which the ROM means to have kept it in and has not [read out:
+    /// Palm III ROM 3.0 +$371FC, +$350F8 to +$3515E; measured:
+    /// case:fieldagain#scrolled].
+    fn unfocused_scrolled(&mut self, field: u32, shape: &Shape, had: bool) -> Answer {
+        let (first, last) = self.selection(field)?;
+        if first != last || self.fields.past_end.contains_key(&field) {
+            return Ok(());
+        }
+        let (top, end) = (self.top_line(field), shape.text.len());
+        let bottom = top + shape.visible();
+        let from = shape.starts.get(top).copied().unwrap_or(end);
+        let to = shape.starts.get(bottom).copied().unwrap_or(end);
+        let at = usize::from(first);
+        // At the last line's end, but past a linefeed.
+        let shown = at >= from && (at < to || at == to && (to == end || shape.text[to - 1] != b'\n'));
+        if shown {
+            return self.set_insertion(field, first);
+        }
+        if !had {
+            return Ok(());
+        }
+        let left = self.cpu.registers.d[5] as u16;
+        let kept = left.min(end as u16);
+        self.fields.kept.insert(field, (kept, top as u16));
+        self.fields.past_end.insert(field, (left, kept));
+        self.set_selection(field, (left, left))
     }
 
     /// `void FldReleaseFocus(FieldType *fldP)`: the insertion point off,
