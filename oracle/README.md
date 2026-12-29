@@ -1133,6 +1133,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `listheight` | A list's height set to fit and past the screen: where it is moved, and the item it is scrolled to; and by CategoryCreateList |
 | `aboutother` | AbtShowAbout of other programs, by their names or their databases, and of none, with a version of its own |
 | `aboutnone` | AbtShowAbout of another program and of itself, by a program without a version, and the Graffiti indicator turned on with none placed |
+| `ctlhide` | Controls of each kind erased, drawn, hidden, given a value and shown, usable or made not usable first |
+| `objhide` | Objects of each kind hidden and shown, their form drawn or not, and a group with none, one or several on given a selection in it or past it |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

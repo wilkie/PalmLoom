@@ -1,0 +1,3 @@
+about = "Objects of each kind hidden and shown, their form drawn or not, and a group with none, one or several on given a selection in it or past it"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

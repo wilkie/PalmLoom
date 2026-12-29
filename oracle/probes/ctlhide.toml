@@ -1,0 +1,3 @@
+about = "Controls of each kind erased, drawn, hidden, given a value and shown, usable or made not usable first"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

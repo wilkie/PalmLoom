@@ -1,0 +1,939 @@
+{
+  "case": "ctlhide",
+  "caseHash": "sha256:26b14ea643a9ff36aff2c0e01fcd21c2804c484e351e3a2b6194af748bd533c8",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3961",
+          "function": "attributes",
+          "result": "0000C800"
+        },
+        {
+          "args": "CtlEraseControl 3961",
+          "function": "drawn",
+          "result": "65220736 2352 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3961",
+          "function": "attributes",
+          "result": "0000E800"
+        },
+        {
+          "args": "CtlDrawControl 3961",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3961",
+          "function": "attributes",
+          "result": "00004800"
+        },
+        {
+          "args": "CtlHideControl 3961",
+          "function": "drawn",
+          "result": "65220736 2352 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3961",
+          "function": "attributes",
+          "result": "00004800"
+        },
+        {
+          "args": "CtlSetValue, hidden 3961",
+          "function": "drawn",
+          "result": "65220736 2352 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3961",
+          "function": "attributes",
+          "result": "0000E800"
+        },
+        {
+          "args": "CtlShowControl 3961",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3962",
+          "function": "attributes",
+          "result": "0000C800"
+        },
+        {
+          "args": "CtlEraseControl 3962",
+          "function": "drawn",
+          "result": "E8655C62 2351 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3962",
+          "function": "attributes",
+          "result": "0000E800"
+        },
+        {
+          "args": "CtlDrawControl 3962",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3962",
+          "function": "attributes",
+          "result": "00004800"
+        },
+        {
+          "args": "CtlHideControl 3962",
+          "function": "drawn",
+          "result": "E8655C62 2351 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3962",
+          "function": "attributes",
+          "result": "00004800"
+        },
+        {
+          "args": "CtlSetValue, hidden 3962",
+          "function": "drawn",
+          "result": "E8655C62 2351 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3962",
+          "function": "attributes",
+          "result": "0000E800"
+        },
+        {
+          "args": "CtlShowControl 3962",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3963",
+          "function": "attributes",
+          "result": "0000C900"
+        },
+        {
+          "args": "CtlEraseControl 3963",
+          "function": "drawn",
+          "result": "C94C2779 2321 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3963",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlDrawControl 3963",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3963",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlHideControl 3963",
+          "function": "drawn",
+          "result": "C94C2779 2321 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3963",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3963",
+          "function": "drawn",
+          "result": "C94C2779 2321 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3963",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3963",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3964",
+          "function": "attributes",
+          "result": "0000C900"
+        },
+        {
+          "args": "CtlEraseControl 3964",
+          "function": "drawn",
+          "result": "D8AADE5B 2308 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3964",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlDrawControl 3964",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3964",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlHideControl 3964",
+          "function": "drawn",
+          "result": "D8AADE5B 2308 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3964",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3964",
+          "function": "drawn",
+          "result": "D8AADE5B 2308 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3964",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3964",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3965",
+          "function": "attributes",
+          "result": "0000C900"
+        },
+        {
+          "args": "CtlEraseControl 3965",
+          "function": "drawn",
+          "result": "ADE17C11 2311 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3965",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlDrawControl 3965",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3965",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlHideControl 3965",
+          "function": "drawn",
+          "result": "ADE17C11 2311 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3965",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3965",
+          "function": "drawn",
+          "result": "ADE17C11 2311 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3965",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3965",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3966",
+          "function": "attributes",
+          "result": "0000C900"
+        },
+        {
+          "args": "CtlEraseControl 3966",
+          "function": "drawn",
+          "result": "CAFAEA35 2290 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3966",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlDrawControl 3966",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3966",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlHideControl 3966",
+          "function": "drawn",
+          "result": "CAFAEA35 2290 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3966",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3966",
+          "function": "drawn",
+          "result": "CAFAEA35 2290 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3966",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3966",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3967",
+          "function": "attributes",
+          "result": "0000C900"
+        },
+        {
+          "args": "CtlEraseControl 3967",
+          "function": "drawn",
+          "result": "DA23A6DC 2291 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3967",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlDrawControl 3967",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3967",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlHideControl 3967",
+          "function": "drawn",
+          "result": "DA23A6DC 2291 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3967",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3967",
+          "function": "drawn",
+          "result": "DA23A6DC 2291 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3967",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3967",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3968",
+          "function": "attributes",
+          "result": "0000C900"
+        },
+        {
+          "args": "CtlEraseControl 3968",
+          "function": "drawn",
+          "result": "A4ED17B7 2268 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3968",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlDrawControl 3968",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3968",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlHideControl 3968",
+          "function": "drawn",
+          "result": "A4ED17B7 2268 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3968",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3968",
+          "function": "drawn",
+          "result": "A4ED17B7 2268 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3968",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3968",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3969",
+          "function": "attributes",
+          "result": "0000C900"
+        },
+        {
+          "args": "CtlEraseControl 3969",
+          "function": "drawn",
+          "result": "BE955A92 2259 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3969",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlDrawControl 3969",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3969",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlHideControl 3969",
+          "function": "drawn",
+          "result": "BE955A92 2259 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3969",
+          "function": "attributes",
+          "result": "00004900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3969",
+          "function": "drawn",
+          "result": "BE955A92 2259 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3969",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3969",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3961",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlEraseControl 3961",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3961",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlDrawControl 3961",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3961",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlHideControl 3961",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3961",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlSetValue, hidden 3961",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3961",
+          "function": "attributes",
+          "result": "0000E800"
+        },
+        {
+          "args": "CtlShowControl 3961",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3962",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlEraseControl 3962",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3962",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlDrawControl 3962",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3962",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlHideControl 3962",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3962",
+          "function": "attributes",
+          "result": "00006800"
+        },
+        {
+          "args": "CtlSetValue, hidden 3962",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3962",
+          "function": "attributes",
+          "result": "0000E800"
+        },
+        {
+          "args": "CtlShowControl 3962",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3963",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlEraseControl 3963",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3963",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlDrawControl 3963",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3963",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlHideControl 3963",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3963",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3963",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3963",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3963",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3964",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlEraseControl 3964",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3964",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlDrawControl 3964",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3964",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlHideControl 3964",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3964",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3964",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3964",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3964",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3965",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlEraseControl 3965",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3965",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlDrawControl 3965",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3965",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlHideControl 3965",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3965",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3965",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3965",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3965",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3966",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlEraseControl 3966",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3966",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlDrawControl 3966",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3966",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlHideControl 3966",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3966",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3966",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3966",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3966",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3967",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlEraseControl 3967",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3967",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlDrawControl 3967",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3967",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlHideControl 3967",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3967",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3967",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3967",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3967",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3968",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlEraseControl 3968",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3968",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlDrawControl 3968",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3968",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlHideControl 3968",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3968",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3968",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3968",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3968",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlEraseControl 3969",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlEraseControl 3969",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlDrawControl 3969",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlDrawControl 3969",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlHideControl 3969",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlHideControl 3969",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlSetValue, hidden 3969",
+          "function": "attributes",
+          "result": "00006900"
+        },
+        {
+          "args": "CtlSetValue, hidden 3969",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        },
+        {
+          "args": "CtlShowControl 3969",
+          "function": "attributes",
+          "result": "0000E900"
+        },
+        {
+          "args": "CtlShowControl 3969",
+          "function": "drawn",
+          "result": "3B936669 2433 0 0 159 118"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1419,7 +1419,6 @@ impl Engine {
                 let control = self.read32(event + 10)?;
                 let text = self.selection_text(self.read32(event + 16)?, self.read16(event + 20)?)?;
                 self.erase_drawn_control(control)?;
-                self.set_control_attr(control, DRAWN, false)?;
                 self.set_label(control, text)?;
                 self.draw_control(control)?;
                 Ok(false)
@@ -3925,18 +3924,31 @@ impl Engine {
     }
 
     /// `void FrmSetControlGroupSelection(const FormType *formP, UInt8
-    /// groupNum, UInt16 controlID)`: that one on, the group's others off.
+    /// groupNum, UInt16 controlID)`: the first of the group on turned off,
+    /// no other, and that one turned on, of whichever group [read out: Palm
+    /// III ROM 3.0 +$3DF10; measured: case:objhide#two on, #of another
+    /// group].
     pub(super) fn frm_set_control_group_selection(&mut self) -> Answer {
         let form = self.form_arg()?;
         let group = self.byte(self.cpu.registers.sp() + 4)?;
         let id = self.arg16(6)?;
+        let mut on = None;
+        let mut chosen = None;
         for (_, control) in self.controls(form)? {
-            if self.byte(control + CONTROL_GROUP)? == group {
-                let on = self.read16(control)? == id;
-                self.set_control_value(control, on)?;
+            if on.is_none()
+                && self.byte(control + CONTROL_GROUP)? == group
+                && self.control_attr(control)? & ON != 0
+            {
+                on = Some(control);
+            }
+            if chosen.is_none() && self.read16(control)? == id {
+                chosen = Some(control);
             }
         }
-        Ok(())
+        if let Some(control) = on.filter(|_| on != chosen) {
+            self.set_control_value(control, false)?;
+        }
+        chosen.map_or(Ok(()), |control| self.set_control_value(control, true))
     }
 
     /// `UInt16 FrmGetControlGroupSelection(const FormType *formP, UInt8
@@ -4031,12 +4043,15 @@ impl Engine {
         Ok(())
     }
 
+    /// A control drawn erased, and not drawn; one not usable, or not
+    /// drawn, left as it is [read out: Palm III ROM 3.0 +$38CBC; measured:
+    /// case:ctlhide].
     fn erase_drawn_control(&mut self, control: u32) -> Answer {
-        if self.control_attr(control)? & DRAWN == 0 {
+        if self.control_attr(control)? & (DRAWN | USABLE) != DRAWN | USABLE {
             return Ok(());
         }
         self.erase_control(control)?;
-        Ok(())
+        self.set_control_attr(control, DRAWN, false)
     }
 
     /// `void CtlEraseControl(ControlType *controlP)`: a control drawn,
@@ -4045,8 +4060,7 @@ impl Engine {
     /// relabelled].
     pub(super) fn ctl_erase_control(&mut self) -> Answer {
         let control = self.arg32(0)?;
-        self.erase_drawn_control(control)?;
-        self.set_control_attr(control, DRAWN, false)
+        self.erase_drawn_control(control)
     }
 
     /// `void CtlDrawControl(ControlType *controlP)`: drawn as the form
@@ -4074,11 +4088,8 @@ impl Engine {
     /// [measured: case:ctlshow].
     pub(super) fn ctl_hide_control(&mut self) -> Answer {
         let control = self.arg32(0)?;
-        self.set_control_attr(control, USABLE, false)?;
-        if self.control_attr(control)? & DRAWN != 0 {
-            return self.ctl_erase_control();
-        }
-        Ok(())
+        self.erase_drawn_control(control)?;
+        self.set_control_attr(control, USABLE, false)
     }
 
     /// `Boolean CtlEnabled(const ControlType *controlP)`.
@@ -4127,11 +4138,10 @@ impl Engine {
 
     pub(super) fn set_object_usable(&mut self, form: u32, index: u16, usable: bool) -> Answer {
         let (kind, at) = self.object(form, index)?;
-        if kind == CONTROL && !usable && self.control_attr(at)? & DRAWN != 0 {
+        if kind == CONTROL && !usable {
             // A control hidden is erased; a list is not
             // [measured: case:forms#shown].
-            self.erase_control(at)?;
-            self.set_control_attr(at, DRAWN, false)?;
+            self.erase_drawn_control(at)?;
         }
         // A label shown, hidden: the rectangle its lines take erased
         // [measured: case:mailsync#filter, Mail's HotSync Options; its
@@ -4156,7 +4166,6 @@ impl Engine {
             CONTROL => CONTROL_ATTR,
             FIELD => 10,
             LABEL => 6,
-            GADGET => 2,
             BITMAP => {
                 // A bitmap hidden that was not usable, as the Address
                 // Book's record view hides its own [measured:
@@ -4174,7 +4183,8 @@ impl Engine {
                 0
             }
             // A list hidden is drawn all the same [measured:
-            // case:forms#shown].
+            // case:forms#shown]; it, a table, a gadget and a scroll bar
+            // left as they are [measured: case:objhide].
             _ => return Ok(()),
         };
         let attr = self.read16(at + offset)?;
