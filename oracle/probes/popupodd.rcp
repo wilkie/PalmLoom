@@ -1,0 +1,10 @@
+// The list the popupodd probe pops up.
+
+FORM ID 3985 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Popped"
+    LABEL "Text behind the list, all along the form" AUTOID AT (0 45)
+    LABEL "More text behind it, further down there" AUTOID AT (0 70)
+    LIST "a" "much too wide a text for this" "c" "d" "e" "f" "g" "h" ID 3986 AT (30 40 60 44) NONUSABLE VISIBLEITEMS 4
+END

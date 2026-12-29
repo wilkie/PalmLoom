@@ -1,0 +1,3 @@
+about = "Lists popped up as wide as the screen and nearly, past its edges, with texts too wide, no texts, the scroll bar attribute, a height no number of rows, and nothing current"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

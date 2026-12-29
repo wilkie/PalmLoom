@@ -778,27 +778,38 @@ impl Engine {
         }
         let attr = self.read16(at + 10)?;
         self.write16(at + 10, attr | LIST_DRAWN)?;
-        let function = self.read32(at + LIST_DRAW_FUNCTION)?;
-        let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
-        let font = self.byte(at + 22)?;
-        let (line, shown) = self.list_rows(at)?;
-        let items = self.read16(at + 16)?;
-        let first = self.read16(at + 20)?;
-        let table = self.read32(at + 12)?;
-        // Of no items and no rows high, nothing drawn [measured:
-        // case:listzero#drawn, LookAtMe's of no records]; nor of items with
-        // neither texts nor a function [read out: Palm III ROM 3.0 +$416EC;
-        // measured: case:listover#no texts].
-        if items == 0 && height <= 0 || items != 0 && table == 0 && function == 0 {
+        if self.list_undrawn(at)? {
             return Ok(());
         }
+        let bounds = self.rect_at(at + 2)?;
         if erased {
             self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         }
-        // Its frame first, what is in it kept within its bounds, as many
-        // rows as it holds of its first item on, past its last too
-        // [measured: case:listover#past its end].
         self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
+        self.draw_list_items(at)
+    }
+
+    /// Whether nothing of a list is drawn: of no items and no rows high
+    /// [measured: case:listzero#drawn, `LookAtMe`'s of no records]; and of
+    /// items with neither texts nor a function [read out: Palm III ROM 3.0
+    /// +$416EC; measured: case:listover#no texts].
+    fn list_undrawn(&self, at: u32) -> Result<bool, Stop> {
+        if self.read16(at + 16)? == 0 {
+            return Ok(self.rect_at(at + 2)?[3] <= 0);
+        }
+        Ok(self.read32(at + 12)? == 0 && self.read32(at + LIST_DRAW_FUNCTION)? == 0)
+    }
+
+    /// What is in a list's frame, in its form or popped up: kept within its
+    /// bounds, as many rows as it holds of its first item on, past its last
+    /// too [measured: case:listover#past its end].
+    fn draw_list_items(&mut self, at: u32) -> Answer {
+        let bounds @ [left, top, width, _] = self.rect_at(at + 2)?;
+        let function = self.read32(at + LIST_DRAW_FUNCTION)?;
+        let font = self.byte(at + 22)?;
+        let (line, shown) = self.list_rows(at)?;
+        let first = self.read16(at + 20)?;
+        let table = self.read32(at + 12)?;
         self.clipped_within(bounds, |engine| {
             for row in 0..shown {
                 let item = first.wrapping_add(row);
@@ -2268,7 +2279,10 @@ impl Engine {
         // A pixel in from the left and the top at least [read out:
         // +$4244C, +$4248E].
         let top = top.min(super::window::SCREEN - height - 2).max(1);
-        let left = left.min(super::window::SCREEN - width - 2).max(1);
+        // One moved left is two in at least [read out: Palm III ROM 3.0
+        // +$42476; measured: case:popupodd#160 wide].
+        let room = super::window::SCREEN - width - 2;
+        let left = if left > room { room.max(2) } else { left.max(1) };
         let bounds = [left, top, width, height];
         let [fl, ft, fw, fh] = Self::frames_rectangle(POPUP_FRAME, bounds);
         // A pixel more erased about the frame and its shadow
@@ -2276,17 +2290,24 @@ impl Engine {
         let framed = [fl - 1, ft - 1, fw + 2, fh + 2];
         let saved = self.save_bits(framed)?;
         let window = self.new_window(bounds, POPUP_FRAME)?;
-        self.erase_on_display(framed)?;
+        // One with nothing to draw is framed over what was there [measured:
+        // case:popupodd#no texts].
+        let undrawn = self.list_undrawn(list)?;
+        if !undrawn {
+            self.erase_on_display(framed)?;
+        }
         self.draw_frame_of(window)?;
         let was_draw = self.draw;
         self.draw = window;
-        let first = self.read16(list + 20)?;
-        self.draw_popup_items(list, [width, height], first)?;
         // It at its window's corner while it is up [read out: Palm III ROM
         // 3.0 +$424FC].
         let placed = (self.read16(list + 2)?, self.read16(list + 4)?);
         self.write16(list + 2, 0)?;
         self.write16(list + 4, 0)?;
+        let first = self.read16(list + 20)?;
+        if !undrawn {
+            self.draw_list_items(list)?;
+        }
         let was_active = self.events.active;
         self.events.active = window;
         let kept = (self.read16(list + 18)?, first);
@@ -2387,7 +2408,7 @@ impl Engine {
             return self.popup_typed(list, key as u8, typed, size);
         }
         let first = self.read16(list + 20)?;
-        let shown = self.popup_lines(list, size)?;
+        let shown = self.list_rows(list)?.1;
         let end = self.read16(list + 16)?.saturating_sub(shown);
         let page = shown.saturating_sub(1);
         let to = match key {
@@ -2403,15 +2424,9 @@ impl Engine {
         Ok(PopupKey::Waits)
     }
 
-    /// The lines a popup list shows: as many as it is high, or its items.
-    fn popup_lines(&self, list: u32, [_, height]: [i32; 2]) -> Result<u16, Stop> {
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        Ok(((height / line) as u16).min(self.read16(list + 16)?))
-    }
-
     fn popup_drawn_again(&mut self, list: u32, size: [i32; 2]) -> Answer {
         self.rectangle_in_draw([0, 0, size[0], size[1]], 0, Mode::Erase)?;
-        self.draw_popup_items(list, size, self.read16(list + 20)?)
+        self.draw_list_items(list)
     }
 
     /// A character typed over a popup list of the kind looked up by its
@@ -2451,7 +2466,7 @@ impl Engine {
         if item != selected {
             self.write16(list + 18, item)?;
             let first = self.read16(list + 20)?;
-            let shown = self.popup_lines(list, size)?;
+            let shown = self.list_rows(list)?.1;
             if item == NO_ID {
                 self.write16(list + 20, 0)?;
             } else if item < first || item >= first + shown {
@@ -2506,63 +2521,6 @@ impl Engine {
             }
         }
         Ok(None)
-    }
-
-    /// A popup list's items drawn from the first given, its arrows, and
-    /// the current item's row inverted where it shows.
-    fn draw_popup_items(&mut self, list: u32, [width, height]: [i32; 2], first: u16) -> Answer {
-        let font = self.byte(list + 22)?;
-        let (_, line) = Self::measured(font, b"")?;
-        let items = self.read16(list + 16)?;
-        let current = self.read16(list + 18)?;
-        let table = self.read32(list + 12)?;
-        // A list with a drawing function of its program's has each item
-        // drawn by it, given the item, its row and the list's texts, and
-        // the current item's row inverted after [measured: case:dateprefs,
-        // the Date Book's alarm sounds]. The row given it begins 2 in, as
-        // the system's own items are drawn [measured: case:dateprefs#sound,
-        // its text]; its width, the rest of the list, not measured.
-        let function = self.read32(list + LIST_DRAW_FUNCTION)?;
-        let (mut y, mut item) = (0, first);
-        let mut current_row = None;
-        while item < items && y + line <= height {
-            if function == 0 {
-                let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
-                self.draw_text(font, &text, (2, y), Ink::Paint)?;
-            } else {
-                self.draw_item_by_function(function, item, [2, y, width - 2, line], table)?;
-            }
-            if item == current {
-                current_row = Some(y);
-            }
-            y += line;
-            item += 1;
-        }
-        // Items below those shown: the symbol font's arrow, character 7,
-        // its cell a pixel past the list's right and on its bottom, and the
-        // cell's blank columns left past the list [measured:
-        // case:expensedetails#type, Expense's types]; items above, its
-        // arrow up, character 8, a pixel below its top [measured:
-        // case:expensetype#again, Expense's types from Lunch].
-        if first > 0 {
-            let (wide, _) = Self::measured(SYMBOL_FONT, &[LIST_UP_ARROW])?;
-            self.draw_text(SYMBOL_FONT, &[LIST_UP_ARROW], (width - wide + 1, 1), Ink::Paint)?;
-        }
-        if item < items {
-            let (wide, high) = Self::measured(SYMBOL_FONT, &[LIST_DOWN_ARROW])?;
-            self.draw_text(
-                SYMBOL_FONT,
-                &[LIST_DOWN_ARROW],
-                (width - wide + 1, height - high),
-                Ink::Paint,
-            )?;
-        }
-        // The current item's row inverted after the arrows, an arrow on it
-        // white [measured: case:expensetype#again].
-        if let Some(y) = current_row {
-            self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert)?;
-        }
-        Ok(())
     }
 
     /// `void ListDrawDataFuncType(Int16 itemNum, RectangleType *bounds,
