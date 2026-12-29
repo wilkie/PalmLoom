@@ -1,0 +1,294 @@
+{
+  "case": "heapcalls",
+  "caseHash": "sha256:ba6f8c36b4bc62e059ee20620e578424e480852259a0d659d0df17e227651b16",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "nothing",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmCreateDatabase",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmCreateDatabase resources",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmFindDatabase",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmOpenDatabase",
+          "function": "heap",
+          "result": "+72352 44 0 15 0 -1 +81092 24 2 15 0 -1 "
+        },
+        {
+          "args": "DmOpenDatabase two",
+          "function": "heap",
+          "result": "+72286 44 0 15 0 -1 +72330 22 0 15 0 -1 "
+        },
+        {
+          "args": "DmOpenDatabase one again",
+          "function": "heap",
+          "result": "+72264 22 0 15 0 -1 "
+        },
+        {
+          "args": "DmCloseDatabase again",
+          "function": "heap",
+          "result": "-72264 "
+        },
+        {
+          "args": "DmNewRecord",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmRemoveRecord",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmNewResource",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmGetResource locked",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmCloseDatabase two",
+          "function": "heap",
+          "result": "-72286 -72330 "
+        },
+        {
+          "args": "DmCloseDatabase one",
+          "function": "heap",
+          "result": "-72352 -81092 "
+        },
+        {
+          "args": "DmOpenDatabaseByTypeCreator",
+          "function": "heap",
+          "result": "+72352 44 0 15 0 -1 +81092 24 2 15 0 -1 "
+        },
+        {
+          "args": "DmCloseDatabase",
+          "function": "heap",
+          "result": "-72352 -81092 "
+        },
+        {
+          "args": "FtrSet",
+          "function": "heap",
+          "result": "-1354 +1354 76 0 0 0 12 "
+        },
+        {
+          "args": "FtrSet",
+          "function": "heap",
+          "result": "-1354 +1354 82 0 0 0 12 "
+        },
+        {
+          "args": "FtrSet",
+          "function": "heap",
+          "result": "-1354 +1354 88 0 0 0 12 "
+        },
+        {
+          "args": "FtrSet",
+          "function": "heap",
+          "result": "-1354 +1354 94 0 0 0 12 "
+        },
+        {
+          "args": "FtrSet",
+          "function": "heap",
+          "result": "-1354 +1354 100 0 0 0 12 "
+        },
+        {
+          "args": "FtrSet",
+          "function": "heap",
+          "result": "-1354 +1354 106 0 0 0 12 "
+        },
+        {
+          "args": "FtrSet again",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "FtrSet another's",
+          "function": "heap",
+          "result": "-1354 +1354 118 0 0 0 12 "
+        },
+        {
+          "args": "FtrSet another's",
+          "function": "heap",
+          "result": "-1354 +1354 124 0 0 0 12 "
+        },
+        {
+          "args": "FtrGet",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "FtrUnregister",
+          "function": "heap",
+          "result": "-1354 +1354 124 6 0 0 12 "
+        },
+        {
+          "args": "FtrUnregister",
+          "function": "heap",
+          "result": "-1354 +1354 112 0 0 0 12 "
+        },
+        {
+          "args": "FtrUnregister",
+          "function": "heap",
+          "result": "-1354 +1354 112 6 0 0 12 "
+        },
+        {
+          "args": "FtrUnregister",
+          "function": "heap",
+          "result": "-1354 +1354 100 0 0 0 12 "
+        },
+        {
+          "args": "FtrUnregister",
+          "function": "heap",
+          "result": "-1354 +1354 100 6 0 0 12 "
+        },
+        {
+          "args": "FtrUnregister",
+          "function": "heap",
+          "result": "-1354 +1354 82 0 0 0 12 "
+        },
+        {
+          "args": "FtrUnregister another's",
+          "function": "heap",
+          "result": "-1354 +1354 82 6 0 0 12 "
+        },
+        {
+          "args": "FtrUnregister another's",
+          "function": "heap",
+          "result": "-1354 +1354 64 0 0 0 12 "
+        },
+        {
+          "args": "ClipboardAddItem 10",
+          "function": "heap",
+          "result": "+1418 18 0 0 0 28 "
+        },
+        {
+          "args": "ClipboardAddItem 3",
+          "function": "heap",
+          "result": "-1418 +1418 12 1 0 0 28 "
+        },
+        {
+          "args": "ClipboardAddItem 0",
+          "function": "heap",
+          "result": "-1418 "
+        },
+        {
+          "args": "ClipboardAddItem bitmap",
+          "function": "heap",
+          "result": "+1418 18 0 0 0 28 "
+        },
+        {
+          "args": "PrefSetAppPreferences unsaved",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "PrefGetAppPreferences unsaved",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "PrefSetAppPreferences saved",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "PrefSetAppPreferences away",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "EvtGetEvent",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "EvtAddEventToQueue",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "WinCreateOffscreenWindow 40 20",
+          "function": "heap",
+          "result": "+1436 66 0 1 2 32 +1502 128 0 1 2 36 "
+        },
+        {
+          "args": "WinDeleteWindow",
+          "function": "heap",
+          "result": "-1436 -1502 "
+        },
+        {
+          "args": "WinSaveBits 30 30",
+          "function": "heap",
+          "result": "+1436 66 0 1 2 32 +1502 74 1 1 2 36 "
+        },
+        {
+          "args": "WinRestoreBits",
+          "function": "heap",
+          "result": "-1436 -1502 "
+        },
+        {
+          "args": "WinCreateWindow",
+          "function": "heap",
+          "result": "+72216 48 0 15 2 -1 "
+        },
+        {
+          "args": "WinDeleteWindow",
+          "function": "heap",
+          "result": "-72216 "
+        },
+        {
+          "args": "SndPlaySystemSound",
+          "function": "heap",
+          "result": ""
+        },
+        {
+          "args": "DmDeleteDatabase",
+          "function": "heap",
+          "result": ""
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

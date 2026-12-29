@@ -1,0 +1,1284 @@
+{
+  "case": "syscalls2",
+  "caseHash": "sha256:6f633ecaf78516002fa29f9e9abd29bf4e2599a1a2064ee9fae4b685f0b2988d",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 6 3 29 ",
+          "function": "CategoryFind",
+          "result": "255 |56412 53278 "
+        },
+        {
+          "args": "1 0 2 21 ",
+          "function": "ClipboardGetItem",
+          "result": "0 0 |56412 53278 "
+        },
+        {
+          "args": "2 3 1 49 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56412 53278 "
+        },
+        {
+          "args": "3 7 3 35 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56412 53278 "
+        },
+        {
+          "args": "4 3 0 31 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56412 53278 "
+        },
+        {
+          "args": "5 2 3 18 ",
+          "function": "FtrGet",
+          "result": "3074 |56412 53278 "
+        },
+        {
+          "args": "6 3 3 9 ",
+          "function": "CategoryGetNext",
+          "result": "3 |56412 53278 "
+        },
+        {
+          "args": "7 7 0 41 ",
+          "function": "FtrGet",
+          "result": "3074 |56412 53278 "
+        },
+        {
+          "args": "8 0 3 17 ",
+          "function": "CategorySetName",
+          "result": "0 |56412 53278 "
+        },
+        {
+          "args": "9 4 2 10 ",
+          "function": "CategorySetName",
+          "result": "0 |56412 53278 "
+        },
+        {
+          "args": "10 6 3 16 ",
+          "function": "FtrSet",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "11 6 2 6 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "12 4 0 15 ",
+          "function": "PrefGetAppPreferences",
+          "result": "15 EEEEEEEEEEEE -1 |56400 53266 "
+        },
+        {
+          "args": "13 2 0 47 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56400 53266 "
+        },
+        {
+          "args": "14 7 2 3 ",
+          "function": "EvtGetEvent",
+          "result": "7 3 24579 |56400 53266 "
+        },
+        {
+          "args": "15 7 1 36 ",
+          "function": "DmFindResource",
+          "result": "65535 |56400 53266 "
+        },
+        {
+          "args": "16 2 3 5 ",
+          "function": "PrefGetAppPreferences",
+          "result": "5 EEEEEEEEEEEE -1 |56400 53266 "
+        },
+        {
+          "args": "17 5 1 18 ",
+          "function": "PrefGetAppPreferences",
+          "result": "49 020202020202 2 |56400 53266 "
+        },
+        {
+          "args": "18 3 3 43 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "19 2 1 46 ",
+          "function": "CategoryGetName",
+          "result": "416C7068610000000000 0 |56400 53266 "
+        },
+        {
+          "args": "20 5 0 35 ",
+          "function": "EvtGetEvent",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "21 5 2 11 ",
+          "function": "DmFindResource",
+          "result": "65535 |56400 53266 "
+        },
+        {
+          "args": "22 6 1 43 ",
+          "function": "EvtGetEvent",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "23 2 2 36 ",
+          "function": "DmRemoveResource",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "24 0 1 7 ",
+          "function": "PrefGetAppPreferences",
+          "result": "7 EEEEEEEEEEEE -1 |56400 53266 "
+        },
+        {
+          "args": "25 2 0 10 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "26 2 3 24 ",
+          "function": "FtrSet",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "27 2 2 31 ",
+          "function": "PrefGetAppPreferences",
+          "result": "6 0B0B0B0B0B0B 11 |56400 53266 "
+        },
+        {
+          "args": "28 5 1 18 ",
+          "function": "PrefGetAppPreferences",
+          "result": "49 020202020202 2 |56400 53266 "
+        },
+        {
+          "args": "29 1 0 21 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56400 53266 "
+        },
+        {
+          "args": "30 2 3 33 ",
+          "function": "FtrGet",
+          "result": "26000 0 |56400 53266 "
+        },
+        {
+          "args": "31 5 0 8 ",
+          "function": "FtrSet",
+          "result": "0 |56388 53254 "
+        },
+        {
+          "args": "32 1 3 44 ",
+          "function": "FtrUnregister",
+          "result": "3074 |56388 53254 "
+        },
+        {
+          "args": "33 5 3 26 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56388 53254 "
+        },
+        {
+          "args": "34 1 1 1 ",
+          "function": "DmFindResourceType",
+          "result": "65535 |56388 53254 "
+        },
+        {
+          "args": "35 6 1 9 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56388 53254 "
+        },
+        {
+          "args": "36 4 3 41 ",
+          "function": "FtrGet",
+          "result": "26000 0 |56388 53254 "
+        },
+        {
+          "args": "37 0 2 18 ",
+          "function": "CategoryTruncateName",
+          "result": "42752E2E2E00737300EE 0 |56388 53254 "
+        },
+        {
+          "args": "38 2 0 47 ",
+          "function": "DmRemoveResource",
+          "result": "0 |56388 53254 "
+        },
+        {
+          "args": "39 7 1 21 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56388 53254 "
+        },
+        {
+          "args": "40 4 3 33 ",
+          "function": "DmNewResource",
+          "result": "1 |56388 53254 "
+        },
+        {
+          "args": "41 5 2 8 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56372 53238 "
+        },
+        {
+          "args": "42 0 3 48 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56372 53238 "
+        },
+        {
+          "args": "43 5 1 47 ",
+          "function": "CategoryGetName",
+          "result": "506572736F6E616C0000 0 |56372 53238 "
+        },
+        {
+          "args": "44 2 2 8 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56372 53238 "
+        },
+        {
+          "args": "45 0 0 2 ",
+          "function": "CategorySetName",
+          "result": "0 |56372 53238 "
+        },
+        {
+          "args": "46 7 0 11 ",
+          "function": "CategoryFind",
+          "result": "255 |56372 53238 "
+        },
+        {
+          "args": "47 2 0 5 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56372 53238 "
+        },
+        {
+          "args": "48 2 3 13 ",
+          "function": "ClipboardGetItem",
+          "result": "0 0 |56372 53238 "
+        },
+        {
+          "args": "49 3 1 32 ",
+          "function": "CategoryGetName",
+          "result": "62657461000000000000 0 |56372 53238 "
+        },
+        {
+          "args": "50 1 3 20 ",
+          "function": "CategoryTruncateName",
+          "result": "5065722E2E2E006C00EE 0 |56372 53238 "
+        },
+        {
+          "args": "51 0 0 35 ",
+          "function": "DmNewResource",
+          "result": "1 |56372 53238 "
+        },
+        {
+          "args": "52 6 2 24 ",
+          "function": "PrefGetAppPreferences",
+          "result": "6 0B0B0B0B0B0B 11 |56372 53238 "
+        },
+        {
+          "args": "53 2 2 23 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56356 53222 "
+        },
+        {
+          "args": "54 1 3 12 ",
+          "function": "DmNewResource",
+          "result": "1 |56356 53222 "
+        },
+        {
+          "args": "55 4 0 10 ",
+          "function": "DmNewResource",
+          "result": "1 |56356 53222 "
+        },
+        {
+          "args": "56 2 0 26 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56356 53222 "
+        },
+        {
+          "args": "57 7 0 13 ",
+          "function": "CategoryFind",
+          "result": "255 |56356 53222 "
+        },
+        {
+          "args": "58 2 2 29 ",
+          "function": "FtrSet",
+          "result": "0 |56350 53128 "
+        },
+        {
+          "args": "59 7 0 35 ",
+          "function": "EvtGetEvent",
+          "result": "2 56 24576 |56350 53128 "
+        },
+        {
+          "args": "60 1 2 25 ",
+          "function": "FtrSet",
+          "result": "0 |56344 53122 "
+        },
+        {
+          "args": "61 5 0 12 ",
+          "function": "CategorySetName",
+          "result": "0 |56344 53122 "
+        },
+        {
+          "args": "62 0 1 10 ",
+          "function": "FtrSet",
+          "result": "0 |56338 53116 "
+        },
+        {
+          "args": "63 7 1 33 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56338 53116 "
+        },
+        {
+          "args": "64 7 0 32 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "65 2 3 36 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "66 4 1 42 ",
+          "function": "DmFindResourceType",
+          "result": "65535 |56330 53116 "
+        },
+        {
+          "args": "67 3 2 8 ",
+          "function": "DmNewResource",
+          "result": "1 |56330 53116 "
+        },
+        {
+          "args": "68 4 3 43 ",
+          "function": "DmFindResourceType",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "69 2 3 31 ",
+          "function": "FtrGet",
+          "result": "26000 0 |56330 53116 "
+        },
+        {
+          "args": "70 5 2 33 ",
+          "function": "DmFindResource",
+          "result": "65535 |56330 53116 "
+        },
+        {
+          "args": "71 3 1 40 ",
+          "function": "CategorySetName",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "72 7 2 25 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "73 2 3 42 ",
+          "function": "DmNewResource",
+          "result": "1 |56330 53116 "
+        },
+        {
+          "args": "74 1 2 2 ",
+          "function": "FtrGet",
+          "result": "60000 0 |56330 53116 "
+        },
+        {
+          "args": "75 3 1 1 ",
+          "function": "EvtGetEvent",
+          "result": "6 35 24577 |56330 53116 "
+        },
+        {
+          "args": "76 1 0 13 ",
+          "function": "ClipboardGetItem",
+          "result": "32 32 109 1 |56330 53116 "
+        },
+        {
+          "args": "77 6 3 44 ",
+          "function": "CategorySetName",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "78 0 0 6 ",
+          "function": "CategoryTruncateName",
+          "result": "2E2E2E006E65737300EE 0 |56330 53116 "
+        },
+        {
+          "args": "79 2 0 48 ",
+          "function": "CategoryGetName",
+          "result": "416C7068610000000000 0 |56330 53116 "
+        },
+        {
+          "args": "80 2 0 18 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "81 4 1 40 ",
+          "function": "EvtGetEvent",
+          "result": "0 42 24579 |56330 53116 "
+        },
+        {
+          "args": "82 0 1 44 ",
+          "function": "FtrGet",
+          "result": "62000 0 |56330 53116 "
+        },
+        {
+          "args": "83 2 2 18 ",
+          "function": "EvtGetEvent",
+          "result": "2 47 24576 |56330 53116 "
+        },
+        {
+          "args": "84 1 2 33 ",
+          "function": "PrefGetAppPreferences",
+          "result": "25 484848484848 72 |56330 53116 "
+        },
+        {
+          "args": "85 7 2 45 ",
+          "function": "EvtGetEvent",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "86 6 0 18 ",
+          "function": "DmNewResource",
+          "result": "1 |56330 53116 "
+        },
+        {
+          "args": "87 5 3 5 ",
+          "function": "DmFindResource",
+          "result": "65535 |56330 53116 "
+        },
+        {
+          "args": "88 4 2 8 ",
+          "function": "CategorySetName",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "89 6 1 5 ",
+          "function": "CategoryGetName",
+          "result": "416C6C00000000000000 0 |56330 53116 "
+        },
+        {
+          "args": "90 7 3 34 ",
+          "function": "FtrGet",
+          "result": "3074 |56330 53116 "
+        },
+        {
+          "args": "91 2 0 49 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "92 4 0 29 ",
+          "function": "ClipboardGetItem",
+          "result": "32 32 109 1 |56330 53116 "
+        },
+        {
+          "args": "93 5 3 49 ",
+          "function": "CategorySetName",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "94 1 0 23 ",
+          "function": "FtrGetByIndex",
+          "result": "3074 |56330 53116 "
+        },
+        {
+          "args": "95 6 1 26 ",
+          "function": "ClipboardGetItem",
+          "result": "32 32 109 1 |56330 53116 "
+        },
+        {
+          "args": "96 6 1 41 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56330 53116 "
+        },
+        {
+          "args": "97 1 2 9 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56330 53116 "
+        },
+        {
+          "args": "98 0 0 13 ",
+          "function": "CategoryGetNext",
+          "result": "255 |56330 53116 "
+        },
+        {
+          "args": "99 4 0 27 ",
+          "function": "PrefGetAppPreferences",
+          "result": "18 505050505050 80 |56330 53116 "
+        },
+        {
+          "args": "100 0 0 38 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "101 5 1 14 ",
+          "function": "PrefGetAppPreferences",
+          "result": "21 272727272727 39 |56330 53116 "
+        },
+        {
+          "args": "102 1 1 45 ",
+          "function": "FtrGet",
+          "result": "3074 |56330 53116 "
+        },
+        {
+          "args": "103 6 0 15 ",
+          "function": "DmNewResource",
+          "result": "1 |56330 53116 "
+        },
+        {
+          "args": "104 4 3 7 ",
+          "function": "DmGet1Resource",
+          "result": "40 34 |56330 53116 "
+        },
+        {
+          "args": "105 6 3 32 ",
+          "function": "FtrGet",
+          "result": "26000 0 |56330 53116 "
+        },
+        {
+          "args": "106 5 1 18 ",
+          "function": "CategoryGetNext",
+          "result": "3 |56330 53116 "
+        },
+        {
+          "args": "107 7 3 26 ",
+          "function": "PrefGetAppPreferences",
+          "result": "26 212121212121 33 |56330 53116 "
+        },
+        {
+          "args": "108 5 1 43 ",
+          "function": "DmNewResource",
+          "result": "1 |56330 53116 "
+        },
+        {
+          "args": "109 7 0 4 ",
+          "function": "DmRemoveResource",
+          "result": "0 |56330 53116 "
+        },
+        {
+          "args": "110 3 3 35 ",
+          "function": "FtrSet",
+          "result": "0 |56324 53110 "
+        },
+        {
+          "args": "111 4 3 11 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56324 53110 "
+        },
+        {
+          "args": "112 6 0 10 ",
+          "function": "EvtGetEvent",
+          "result": "2 91 24576 |56324 53110 "
+        },
+        {
+          "args": "113 7 1 49 ",
+          "function": "FtrGetByIndex",
+          "result": "3074 |56324 53110 "
+        },
+        {
+          "args": "114 3 0 32 ",
+          "function": "CategorySetName",
+          "result": "0 |56324 53110 "
+        },
+        {
+          "args": "115 3 3 7 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56324 53110 "
+        },
+        {
+          "args": "116 2 2 37 ",
+          "function": "PrefGetAppPreferences",
+          "result": "6 0B0B0B0B0B0B 11 |56324 53110 "
+        },
+        {
+          "args": "117 0 1 38 ",
+          "function": "CategoryTruncateName",
+          "result": "427573696E65737300EE 0 |56324 53110 "
+        },
+        {
+          "args": "118 2 0 22 ",
+          "function": "FtrUnregister",
+          "result": "3074 |56324 53110 "
+        },
+        {
+          "args": "119 4 3 48 ",
+          "function": "FtrGetByIndex",
+          "result": "3074 |56324 53110 "
+        },
+        {
+          "args": "120 3 3 12 ",
+          "function": "FtrGetByIndex",
+          "result": "3074 |56324 53110 "
+        },
+        {
+          "args": "121 6 3 10 ",
+          "function": "PrefGetAppPreferences size",
+          "result": "11 111 |56324 53110 "
+        },
+        {
+          "args": "122 0 0 15 ",
+          "function": "PrefGetAppPreferences",
+          "result": "38 646464646464 100 |56324 53110 "
+        },
+        {
+          "args": "123 6 3 17 ",
+          "function": "DmFindResource",
+          "result": "65535 |56324 53110 "
+        },
+        {
+          "args": "124 0 1 38 ",
+          "function": "FtrSet",
+          "result": "0 |56324 53110 "
+        },
+        {
+          "args": "125 2 1 29 ",
+          "function": "CategoryGetName",
+          "result": "416C7068610000000000 0 |56324 53110 "
+        },
+        {
+          "args": "126 0 0 48 ",
+          "function": "DmNewResource",
+          "result": "1 |56324 53110 "
+        },
+        {
+          "args": "127 3 2 5 ",
+          "function": "CategoryGetNext",
+          "result": "3 |56324 53110 "
+        },
+        {
+          "args": "128 6 0 46 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56310 53110 "
+        },
+        {
+          "args": "129 7 0 32 ",
+          "function": "CategoryGetName",
+          "result": "506572736F6E616C0000 0 |56310 53110 "
+        },
+        {
+          "args": "130 6 1 10 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56346 53110 "
+        },
+        {
+          "args": "131 7 2 8 ",
+          "function": "FtrUnregister",
+          "result": "0 |56346 53110 "
+        },
+        {
+          "args": "132 7 2 19 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56346 53110 "
+        },
+        {
+          "args": "133 1 1 2 ",
+          "function": "FtrGetByIndex",
+          "result": "70737973 2 0 |56346 53110 "
+        },
+        {
+          "args": "134 5 0 2 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56354 53110 "
+        },
+        {
+          "args": "135 5 3 12 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56334 53110 "
+        },
+        {
+          "args": "136 7 3 36 ",
+          "function": "DmRemoveResource",
+          "result": "0 |56334 53110 "
+        },
+        {
+          "args": "137 6 2 15 ",
+          "function": "DmNewResource",
+          "result": "1 |56334 53110 "
+        },
+        {
+          "args": "138 1 2 9 ",
+          "function": "FtrSet",
+          "result": "0 |56334 53110 "
+        },
+        {
+          "args": "139 0 0 19 ",
+          "function": "EvtGetEvent",
+          "result": "0 |56334 53110 "
+        },
+        {
+          "args": "140 4 0 31 ",
+          "function": "DmNewResource",
+          "result": "1 |56334 53110 "
+        },
+        {
+          "args": "141 2 0 27 ",
+          "function": "CategoryTruncateName",
+          "result": "416C70686100EEEEEEEE 0 |56334 53110 "
+        },
+        {
+          "args": "142 3 2 42 ",
+          "function": "DmFindResource",
+          "result": "65535 |56334 53110 "
+        },
+        {
+          "args": "143 3 2 47 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56334 53110 "
+        },
+        {
+          "args": "144 2 2 4 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56334 53110 "
+        },
+        {
+          "args": "145 4 1 33 ",
+          "function": "DmFindResourceType",
+          "result": "6 |56334 53110 "
+        },
+        {
+          "args": "146 1 3 35 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56310 53110 "
+        },
+        {
+          "args": "147 3 2 36 ",
+          "function": "PrefGetAppPreferences",
+          "result": "47 8F8F8F8F8F8F 143 |56310 53110 "
+        },
+        {
+          "args": "148 4 2 39 ",
+          "function": "FtrGet",
+          "result": "58000 0 |56310 53110 "
+        },
+        {
+          "args": "149 3 3 27 ",
+          "function": "DmFindResource",
+          "result": "65535 |56310 53110 "
+        },
+        {
+          "args": "150 2 3 3 ",
+          "function": "PrefGetAppPreferences",
+          "result": "11 6F6F6FEEEEEE 111 |56310 53110 "
+        },
+        {
+          "args": "151 1 2 39 ",
+          "function": "PrefGetAppPreferences size",
+          "result": "47 143 |56310 53110 "
+        },
+        {
+          "args": "152 0 3 48 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56310 53110 "
+        },
+        {
+          "args": "153 6 0 20 ",
+          "function": "DmGet1Resource",
+          "result": "86 19 |56310 53110 "
+        },
+        {
+          "args": "154 5 2 33 ",
+          "function": "PrefGetAppPreferences",
+          "result": "47 8F8F8F8F8F8F 143 |56310 53110 "
+        },
+        {
+          "args": "155 2 2 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56310 53110 "
+        },
+        {
+          "args": "156 5 1 10 ",
+          "function": "FtrGetByIndex",
+          "result": "3074 |56310 53110 "
+        },
+        {
+          "args": "157 5 0 14 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56310 53110 "
+        },
+        {
+          "args": "158 0 2 12 ",
+          "function": "CategoryGetName",
+          "result": "427573696E6573730000 0 |56310 53110 "
+        },
+        {
+          "args": "159 5 3 25 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56320 53110 "
+        },
+        {
+          "args": "160 3 1 30 ",
+          "function": "CategoryGetName",
+          "result": "62657461000000000000 0 |56320 53110 "
+        },
+        {
+          "args": "161 5 3 28 ",
+          "function": "ClipboardGetItem",
+          "result": "25 25 100 1 |56320 53110 "
+        },
+        {
+          "args": "162 4 0 43 ",
+          "function": "FtrGet",
+          "result": "3074 |56320 53110 "
+        },
+        {
+          "args": "163 2 0 28 ",
+          "function": "FtrGet",
+          "result": "3074 |56320 53110 "
+        },
+        {
+          "args": "164 7 0 24 ",
+          "function": "DmNewResource",
+          "result": "0 |56320 53110 "
+        },
+        {
+          "args": "165 7 2 26 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56320 53110 "
+        },
+        {
+          "args": "166 6 1 33 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56320 53110 "
+        },
+        {
+          "args": "167 0 2 35 ",
+          "function": "DmNewResource",
+          "result": "0 |56320 53110 "
+        },
+        {
+          "args": "168 3 0 30 ",
+          "function": "EvtGetEvent",
+          "result": "2 144 24578 |56320 53110 "
+        },
+        {
+          "args": "169 0 1 30 ",
+          "function": "CategoryFind",
+          "result": "0 |56320 53110 "
+        },
+        {
+          "args": "170 6 0 13 ",
+          "function": "ClipboardGetItem",
+          "result": "2 2 101 1 |56320 53110 "
+        },
+        {
+          "args": "171 6 3 37 ",
+          "function": "CategoryGetNext",
+          "result": "255 |56320 53110 "
+        },
+        {
+          "args": "172 3 0 19 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56302 53110 "
+        },
+        {
+          "args": "173 1 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56302 53110 "
+        },
+        {
+          "args": "174 3 2 46 ",
+          "function": "CategoryTruncateName",
+          "result": "6265746100EEEEEEEEEE 0 |56302 53110 "
+        },
+        {
+          "args": "175 2 3 19 ",
+          "function": "PrefGetAppPreferences",
+          "result": "48 989898989898 152 |56302 53110 "
+        },
+        {
+          "args": "176 0 3 40 ",
+          "function": "FtrGet",
+          "result": "26000 0 |56302 53110 "
+        },
+        {
+          "args": "177 0 3 17 ",
+          "function": "FtrGetByIndex",
+          "result": "726E646D 1 0 |56302 53110 "
+        },
+        {
+          "args": "178 4 0 20 ",
+          "function": "DmNewResource",
+          "result": "0 |56302 53110 "
+        },
+        {
+          "args": "179 3 3 39 ",
+          "function": "FtrSet",
+          "result": "0 |56302 53110 "
+        },
+        {
+          "args": "180 1 1 5 ",
+          "function": "CategoryTruncateName",
+          "result": "2E2E2E006F6E616C00EE 0 |56302 53110 "
+        },
+        {
+          "args": "181 4 0 33 ",
+          "function": "CategoryGetName",
+          "result": "506572736F6E616C0000 0 |56302 53110 "
+        },
+        {
+          "args": "182 7 1 38 ",
+          "function": "CategoryTruncateName",
+          "result": "4D00EEEEEEEEEEEEEEEE 0 |56302 53110 "
+        },
+        {
+          "args": "183 1 2 32 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56302 53110 "
+        },
+        {
+          "args": "184 3 3 14 ",
+          "function": "DmNewResource",
+          "result": "0 |56302 53110 "
+        },
+        {
+          "args": "185 4 1 49 ",
+          "function": "EvtGetEvent",
+          "result": "7 165 24578 |56302 53110 "
+        },
+        {
+          "args": "186 5 1 40 ",
+          "function": "PrefGetAppPreferences size",
+          "result": "21 39 |56302 53110 "
+        },
+        {
+          "args": "187 3 2 12 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56310 53110 "
+        },
+        {
+          "args": "188 7 2 44 ",
+          "function": "DmFindResourceType",
+          "result": "65535 |56310 53110 "
+        },
+        {
+          "args": "189 0 1 21 ",
+          "function": "CategoryTruncateName",
+          "result": "4275732E2E2E007300EE 0 |56310 53110 "
+        },
+        {
+          "args": "190 3 3 22 ",
+          "function": "CategoryTruncateName",
+          "result": "6265746100EEEEEEEEEE 0 |56310 53110 "
+        },
+        {
+          "args": "191 0 2 18 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 9BEEEEEEEEEE 155 |56310 53110 "
+        },
+        {
+          "args": "192 4 0 9 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "193 5 2 14 ",
+          "function": "FtrGet",
+          "result": "138000 0 |56312 53110 "
+        },
+        {
+          "args": "194 1 2 25 ",
+          "function": "PrefGetAppPreferences size",
+          "result": "32 183 |56312 53110 "
+        },
+        {
+          "args": "195 6 2 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "196 0 0 47 ",
+          "function": "FtrUnregister",
+          "result": "3074 |56312 53110 "
+        },
+        {
+          "args": "197 3 1 30 ",
+          "function": "PrefGetAppPreferences",
+          "result": "21 272727272727 39 |56312 53110 "
+        },
+        {
+          "args": "198 7 0 6 ",
+          "function": "DmFindResource",
+          "result": "65535 |56312 53110 "
+        },
+        {
+          "args": "199 4 0 16 ",
+          "function": "EvtGetEvent",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "200 2 1 33 ",
+          "function": "CategoryGetName",
+          "result": "416C7068610000000000 0 |56312 53110 "
+        },
+        {
+          "args": "201 2 0 14 ",
+          "function": "PrefGetAppPreferences",
+          "result": "38 646464646464 100 |56312 53110 "
+        },
+        {
+          "args": "202 1 1 2 ",
+          "function": "FtrGet",
+          "result": "3074 |56312 53110 "
+        },
+        {
+          "args": "203 3 0 16 ",
+          "function": "CategoryFind",
+          "result": "3 |56312 53110 "
+        },
+        {
+          "args": "204 1 3 8 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "205 0 1 4 ",
+          "function": "FtrSet",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "206 1 0 33 ",
+          "function": "CategoryGetName",
+          "result": "00000000000000000000 0 |56312 53110 "
+        },
+        {
+          "args": "207 7 0 15 ",
+          "function": "FtrUnregister",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "208 5 3 30 ",
+          "function": "FtrSet",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "209 4 0 49 ",
+          "function": "FtrSet",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "210 5 3 41 ",
+          "function": "FtrSet",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "211 2 3 8 ",
+          "function": "DmNewResource",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "212 4 2 47 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "213 4 1 15 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "214 4 2 15 ",
+          "function": "PrefGetAppPreferences",
+          "result": "47 D4D4D4D4D4D4 212 |56312 53110 "
+        },
+        {
+          "args": "215 1 1 49 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "216 6 2 24 ",
+          "function": "DmRemoveResource",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "217 5 3 21 ",
+          "function": "FtrGet",
+          "result": "210000 0 |56312 53110 "
+        },
+        {
+          "args": "218 0 2 39 ",
+          "function": "DmRemoveResource",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "219 3 1 39 ",
+          "function": "DmGet1Resource",
+          "result": "-1 |56312 53110 "
+        },
+        {
+          "args": "220 4 0 46 ",
+          "function": "EvtGetEvent",
+          "result": "1 204 24579 |56312 53110 "
+        },
+        {
+          "args": "221 1 1 9 ",
+          "function": "DmRemoveResource",
+          "result": "0 |56312 53110 "
+        },
+        {
+          "args": "222 3 1 16 ",
+          "function": "DmNewResource",
+          "result": "1 |56312 53110 "
+        },
+        {
+          "args": "223 6 0 26 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56296 53110 "
+        },
+        {
+          "args": "224 7 0 31 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56296 53110 "
+        },
+        {
+          "args": "225 6 2 49 ",
+          "function": "FtrGetByIndex",
+          "result": "3074 |56296 53110 "
+        },
+        {
+          "args": "226 0 0 45 ",
+          "function": "DmFindResourceType",
+          "result": "1 |56296 53110 "
+        },
+        {
+          "args": "227 2 3 27 ",
+          "function": "EvtGetEvent",
+          "result": "0 |56296 53110 "
+        },
+        {
+          "args": "228 5 3 13 ",
+          "function": "CategoryTruncateName",
+          "result": "00EEEEEEEEEEEEEEEEEE 0 |56296 53110 "
+        },
+        {
+          "args": "229 4 2 1 ",
+          "function": "FtrGetByIndex",
+          "result": "70737973 5 0 |56296 53110 "
+        },
+        {
+          "args": "230 7 3 25 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56296 53110 "
+        },
+        {
+          "args": "231 5 0 16 ",
+          "function": "DmFindResource",
+          "result": "65535 |56296 53110 "
+        },
+        {
+          "args": "232 3 3 9 ",
+          "function": "CategoryFind",
+          "result": "3 |56296 53110 "
+        },
+        {
+          "args": "233 6 0 23 ",
+          "function": "ClipboardGetItem",
+          "result": "26 26 112 1 |56296 53110 "
+        },
+        {
+          "args": "234 2 3 20 ",
+          "function": "FtrSet",
+          "result": "0 |56296 53110 "
+        },
+        {
+          "args": "235 1 2 17 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56296 53110 "
+        },
+        {
+          "args": "236 2 1 12 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56296 53110 "
+        },
+        {
+          "args": "237 7 3 16 ",
+          "function": "ClipboardAddItem",
+          "result": "0 |56306 53110 "
+        },
+        {
+          "args": "238 5 0 17 ",
+          "function": "FtrGet",
+          "result": "3074 |56306 53110 "
+        },
+        {
+          "args": "239 1 1 27 ",
+          "function": "DmFindResourceType",
+          "result": "7 |56306 53110 "
+        },
+        {
+          "args": "240 7 2 23 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56306 53110 "
+        },
+        {
+          "args": "241 2 1 6 ",
+          "function": "EvtAddEventToQueue",
+          "result": "0 |56306 53110 "
+        },
+        {
+          "args": "242 2 0 24 ",
+          "function": "CategorySetName",
+          "result": "0 |56306 53110 "
+        },
+        {
+          "args": "243 7 3 29 ",
+          "function": "CategoryGetName",
+          "result": "506572736F6E616C0000 0 |56306 53110 "
+        },
+        {
+          "args": "244 4 0 42 ",
+          "function": "FtrUnregister",
+          "result": "0 |56306 53110 "
+        },
+        {
+          "args": "245 7 3 32 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56306 53110 "
+        },
+        {
+          "args": "246 0 0 47 ",
+          "function": "PrefGetAppPreferences",
+          "result": "38 646464646464 100 |56306 53110 "
+        },
+        {
+          "args": "247 0 0 40 ",
+          "function": "FtrGet",
+          "result": "3074 |56306 53110 "
+        },
+        {
+          "args": "248 6 0 41 ",
+          "function": "CategoryTruncateName",
+          "result": "616C70686100EEEEEEEE 0 |56306 53110 "
+        },
+        {
+          "args": "249 2 2 48 ",
+          "function": "PrefSetAppPreferences",
+          "result": "0 |56306 53110 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

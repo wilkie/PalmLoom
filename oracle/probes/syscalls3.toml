@@ -1,0 +1,3 @@
+about = "250 calls in a pseudo-random order, seed 1, of preferences, features, the clipboard, resources, categories and the event queue, and the heap after each"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

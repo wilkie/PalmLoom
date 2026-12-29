@@ -200,6 +200,8 @@ pub struct Engine {
     /// where the device keeps their bits compressed, how many of their
     /// lines, and the bytes of those that differ from the line above.
     saved: std::collections::BTreeMap<u32, Option<(i32, i32)>>,
+    /// Room to expand a window's compressed bits in, and its size.
+    expansion: (u32, u32),
     /// The command, parameter block and flags the running program was
     /// launched with, as `SysAppStartup` gives them.
     launch: (u16, u32, u16),
@@ -323,6 +325,7 @@ impl Engine {
             got: std::collections::BTreeMap::new(),
             resource_locks: std::collections::BTreeMap::new(),
             saved: std::collections::BTreeMap::new(),
+            expansion: (0, 0),
             running: None, switching: None,
             display: 0,
             screen: 0,

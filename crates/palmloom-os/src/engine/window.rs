@@ -14,6 +14,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 
+use super::memory::DYNAMIC;
 use super::{Answer, Engine, Stop, fault, save_clocks};
 
 /// The display, in pixels each way [measured: case:draw#window].
@@ -22,6 +23,18 @@ pub(super) const SCREEN: i32 = 160;
 const ROW_BYTES: i32 = SCREEN / 8;
 /// `WindowType`'s size.
 pub(super) const WINDOW: u32 = 40;
+
+/// A window off the screen's bitmap, after its structure: where its bits
+/// are, its size, its rows' bytes, its depth and its flags.
+const BITMAP: u32 = 18;
+/// Where a window's structure says its bitmap is.
+const WINDOW_BITMAP: u32 = 26;
+/// What saving bits costs in clocks, the lines and differing bytes they
+/// compress to if they do, and those.
+type Saving = (f64, Option<(i32, i32)>, Vec<u8>);
+
+/// The flag, of a bitmap, of bits kept compressed.
+const COMPRESSED: u16 = 0x2000;
 /// `windowFlags`: off the screen, modal, focusable [measured:
 /// case:copy#offscreen].
 const OFFSCREEN: u16 = 0x4000;
@@ -1161,7 +1174,7 @@ impl Engine {
             0
         });
         let error = self.arg32(10)?;
-        let handle = self.chunk(WINDOW)?;
+        let handle = self.window_chunk()?;
         let window = Window {
             handle,
             bits: self.screen,
@@ -1189,12 +1202,30 @@ impl Engine {
     }
 
     /// A window off the screen of a size, white, at the display's depth
-    /// [measured: case:gray#copies]. Its rows are a whole number of words,
-    /// which no probe sees.
-    fn offscreen(&mut self, width: i32, height: i32) -> Result<Window, Stop> {
+    /// [measured: case:gray#copies]. Its rows are a whole number of words.
+    /// The structure, its bitmap after it, and the bits are chunks of the
+    /// dynamic heap by handle, locked [read out: Palm III ROM 3.0 +$4A616;
+    /// measured: case:heapcalls#WinCreateOffscreenWindow]; none where
+    /// there is no room for them [read out: +$4A64C].
+    fn offscreen(&mut self, width: i32, height: i32) -> Result<Option<Window>, Stop> {
         let row_bytes = (width * self.depth + 15) / 16 * 2;
-        let bits = self.chunk((row_bytes * height.max(0)) as u32)?;
-        let handle = self.chunk(WINDOW)?;
+        let Some(structure) = self.new_handle(DYNAMIC, WINDOW + BITMAP)? else {
+            return Ok(None);
+        };
+        let size = u32::from((row_bytes * height) as u16);
+        let Some(held) = self.new_handle(DYNAMIC, size)? else {
+            self.free_handle(structure)?;
+            return Ok(None);
+        };
+        let handle = self.lock_handle(structure)?;
+        self.write(handle, &[0; (WINDOW + BITMAP) as usize])?;
+        let bits = self.lock_handle(held)?;
+        let bitmap = handle + WINDOW;
+        self.write32(handle + WINDOW_BITMAP, bitmap)?;
+        self.write32(bitmap, bits)?;
+        for (at, value) in [(4, width), (6, height), (8, row_bytes), (10, self.depth << 8)] {
+            self.write16(bitmap + at, value as u16)?;
+        }
         let window = Window {
             handle,
             bits,
@@ -1214,7 +1245,7 @@ impl Engine {
             depth: self.depth,
         };
         self.make_window(window, OFFSCREEN, (0, 0))?;
-        Ok(window)
+        Ok(Some(window))
     }
 
     /// `WinHandle WinCreateOffscreenWindow(Coord width, Coord height,
@@ -1226,7 +1257,7 @@ impl Engine {
         if error != 0 {
             self.write16(error, 0)?;
         }
-        self.cpu.registers.a[0] = window.handle;
+        self.cpu.registers.a[0] = window.map_or(0, |window| window.handle);
         Ok(())
     }
 
@@ -1262,7 +1293,16 @@ impl Engine {
         if self.draw == window.handle {
             self.draw = self.display;
         }
-        Ok(())
+        // Its bits and then its structure, where they are chunks of their
+        // own [read out: Palm III ROM 3.0 +$4A7BC, +$4A7EC].
+        if window.offscreen {
+            self.free(window.bits, "a window's bits")?;
+        }
+        // A form's own chunk goes with the form.
+        if self.forms.open.iter().any(|&(form, _)| form == window.handle) {
+            return Ok(());
+        }
+        self.free(window.handle, "a window")
     }
 
     /// `WinHandle WinSetDrawWindow(WinHandle winHandle)`: the one before.
@@ -1455,6 +1495,7 @@ impl Engine {
         let at = (self.coord(12)?, self.coord(14)?);
         // An enum is a byte, in the high half of its word.
         let mode = u16::from(self.byte(self.cpu.registers.sp() + 16)?);
+        let from = self.expanded(from)?;
         self.copy(from, to, [left, top, width, height], at, mode)
     }
 
@@ -1514,13 +1555,31 @@ impl Engine {
     /// The display's bits in a rectangle, kept in a window off the screen,
     /// and the processor's time the device spends compressing them, a line
     /// at a time, charged (`save_cost`).
-    pub(super) fn save_bits(&mut self, [left, top, width, height]: [i32; 4]) -> Result<u32, Stop> {
-        let saved = self.offscreen(width, height)?;
+    pub(super) fn save_bits(&mut self, bounds: [i32; 4]) -> Result<u32, Stop> {
+        match self.saved_bits(bounds)? {
+            0 => fault("the bits behind something kept with no room for them: not measured"),
+            saved => Ok(saved),
+        }
+    }
+
+    /// `save_bits`, or nil with no room. Bits it compresses are left as
+    /// they compress, in a chunk no bigger than they are [read out: Palm
+    /// III ROM 3.0 +$4AA44; measured: case:heapcalls#WinSaveBits].
+    fn saved_bits(&mut self, [left, top, width, height]: [i32; 4]) -> Result<u32, Stop> {
+        let Some(saved) = self.offscreen(width, height)? else {
+            return Ok(0);
+        };
         let display = self.window(self.display)?;
+        self.write16(saved.bits, 0)?;
         self.copy(display, saved, [left, top, width, height], (0, 0), 0)?;
-        let (clocks, compressed) = self.save_cost(&saved, (left, top), display.height)?;
+        let (clocks, compressed, packed) = self.save_cost(&saved, (left, top), display.height)?;
         self.cpu.cycles += clocks as u64;
         self.saved.insert(saved.handle, compressed);
+        if compressed.is_some() {
+            self.write(saved.bits, &packed)?;
+            self.resize_chunk(saved.bits, packed.len() as u32)?;
+            self.write16(saved.handle + WINDOW + 12, COMPRESSED)?;
+        }
         Ok(saved.handle)
     }
 
@@ -1529,51 +1588,98 @@ impl Engine {
     pub(super) fn restore_bits(&mut self, handle: u32, at: (i32, i32)) -> Answer {
         let saved = self.window(handle)?;
         let display = self.window(self.display)?;
+        let whole = self.expanded(saved)?;
         let compressed = self.saved.remove(&handle).flatten();
         let clocks = self.restore_cost(&saved, compressed, at, display.height)?;
         self.cpu.cycles += clocks as u64;
-        self.copy(saved, display, [0, 0, saved.width, saved.height], at, 0)?;
+        self.copy(whole, display, [0, 0, saved.width, saved.height], at, 0)?;
         self.delete_window(saved, false)
     }
 
-    /// How the device compresses the display's bits saved from a point,
-    /// a line of a saved window's bytes, `row_bytes`, at a time: how many lines it
-    /// compresses before it gives up, if it does, and the bytes of those
-    /// past the first that differ from the line above. Its
-    /// lines hold whole words of the display's bits, those past the
-    /// window's width too, and nought past the display's. After each line
-    /// it gives up where the bytes it has written and two lines of the
-    /// most it could write, their bytes and a byte of flags for each eight
-    /// of them, are more than the bits' own (160 lines by 160 of every
-    /// byte differing compressed 138 times, by 80 132, by 40 136, by 16
-    /// 105, and 160 by 80 68 times and by 20 16 [measured:
-    /// case:trapcost18]).
-    fn compression(&self, (left, top): (i32, i32), row_bytes: i32, lines: i32) -> Result<(i32, i32, bool), Stop> {
+    /// A window as it is to copy from: one whose bits are kept compressed,
+    /// with them whole, in room kept for it.
+    fn expanded(&mut self, window: Window) -> Result<Window, Stop> {
+        let Some(Some((lines, _))) = self.saved.get(&window.handle).copied() else {
+            return Ok(window);
+        };
+        let row_bytes = usize::try_from(window.row_bytes).unwrap_or(0);
+        let mut whole = vec![0u8; row_bytes * usize::try_from(window.height).unwrap_or(0)];
+        let mut at = window.bits + 2;
+        for line in 0..usize::try_from(lines).unwrap_or(0) {
+            for group in (0..row_bytes).step_by(8) {
+                let which = self.byte(at)?;
+                at += 1;
+                for index in group..(group + 8).min(row_bytes) {
+                    let to = line * row_bytes + index;
+                    if which & (0x80 >> (index - group)) != 0 {
+                        whole[to] = self.byte(at)?;
+                        at += 1;
+                    } else if line > 0 {
+                        whole[to] = whole[to - row_bytes];
+                    }
+                }
+            }
+        }
+        if self.expansion.1 < whole.len() as u32 {
+            self.expansion = (self.chunk(whole.len() as u32)?, whole.len() as u32);
+        }
+        let bits = self.expansion.0;
+        self.write(bits, &whole)?;
+        Ok(Window { bits, ..window })
+    }
+
+    /// How the device compresses the display's bits saved from a point into
+    /// a window of a width, its lines of `row_bytes`: how many lines it
+    /// compresses, the bytes of those past the first that differ from the
+    /// line above, and what it writes, if it does not give up. That is its
+    /// size, and for each line a byte of flags for each eight of its bytes
+    /// and those that differ from the line above, the first line's all
+    /// [read out: Palm III ROM 3.0 +$F50; measured: case:savedbits#bits].
+    /// After each line it gives up where that is as long as the lines but
+    /// two are [read out: +$3A9F2]: 160 lines by 160 of every byte
+    /// differing compressed 138 times, by 80 132, by 40 136, by 16 105, and
+    /// 160 by 80 68 times and by 20 16 [measured: case:trapcost18].
+    ///
+    /// Bits past the width are those of two lines' buffers in turn, on the
+    /// device's stack, whatever was there; most often one byte differs
+    /// between them [measured: case:heapcalls#WinSaveBits;
+    /// case:trapcost18, traced], and here the last bit always does.
+    fn compression(&self, (left, top): (i32, i32), width: i32, row_bytes: i32, lines: i32) -> Result<(i32, i32, Option<Vec<u8>>), Stop> {
         let display = self.window(self.display)?;
-        let flags = (row_bytes + 7) / 8;
         let per_byte = 8 / display.depth;
         let mut above = vec![0u8; usize::try_from(row_bytes).unwrap_or(0)];
-        let (mut differing, mut written) = (0i32, 0i32);
+        let mut differing = 0i32;
+        let mut packed = vec![0u8; 2];
         for y in 0..lines {
-            let mut line = 0;
+            let mut which = 0;
             for (index, before) in above.iter_mut().enumerate() {
                 let mut byte = 0u8;
                 for pixel in 0..per_byte {
-                    let x = left + index as i32 * per_byte + pixel;
-                    byte = byte << display.depth | self.pixel(&display, x, top + y)?;
+                    let x = index as i32 * per_byte + pixel;
+                    let value = if x < width { self.pixel(&display, left + x, top + y)? } else { 0 };
+                    byte = byte << display.depth | value;
                 }
-                line += i32::from(byte != *before);
+                if index as i32 == row_bytes - 1 && width * display.depth % 16 != 0 {
+                    byte |= (y % 2) as u8;
+                }
+                if index % 8 == 0 {
+                    which = packed.len();
+                    packed.push(0);
+                }
+                if y == 0 || byte != *before {
+                    packed[which] |= 0x80 >> (index % 8);
+                    packed.push(byte);
+                    differing += i32::from(y > 0);
+                }
                 *before = byte;
             }
-            if y > 0 {
-                differing += line;
-            }
-            written += line + flags;
-            if written + 2 * (row_bytes + flags) > row_bytes * lines {
-                return Ok((y + 1, differing, true));
+            if packed.len() as i32 >= (lines - 2) * row_bytes {
+                return Ok((y + 1, differing, None));
             }
         }
-        Ok((lines, differing, false))
+        let size = packed.len() as u16;
+        packed[..2].copy_from_slice(&size.to_be_bytes());
+        Ok((lines, differing, Some(packed)))
     }
 
     /// What saving bits from a point of the display costs the device in
@@ -1587,7 +1693,7 @@ impl Engine {
     /// up (`compression`); where it gives up, and from above the display or
     /// left of it, it keeps the bits as they are. Its clocks are read out
     /// (`save_clocks`).
-    fn save_cost(&self, saved: &Window, (left, top): (i32, i32), screen: i32) -> Result<(f64, Option<(i32, i32)>), Stop> {
+    fn save_cost(&self, saved: &Window, (left, top): (i32, i32), screen: i32) -> Result<Saving, Stop> {
         let mut save = save_clocks::Save {
             left,
             top,
@@ -1600,16 +1706,19 @@ impl Engine {
             differing: 0,
             gave_up: true,
         };
-        if left >= 0 && top >= 0 {
+        let mut packed = Vec::new();
+        // Nor does it compress less than sixteen across [read out: Palm III
+        // ROM 3.0 +$39B02; measured: case:savedbits#bitmap, 2 across].
+        if left >= 0 && top >= 0 && saved.width.min(screen - left) >= 16 {
             let lines = ((top + saved.height).min(screen) - top).max(0);
-            let (compressed, differing, gave_up) = self.compression((left, top), saved.row_bytes, lines)?;
-            let width = saved.width.min(screen - left);
+            let (compressed, differing, bytes) = self.compression((left, top), saved.width.min(screen - left), saved.row_bytes, lines)?;
             save.compressed = compressed;
-            save.differing = save_clocks::compressed_differing(differing, compressed, saved.row_bytes, width);
-            save.gave_up = gave_up;
+            save.differing = differing;
+            save.gave_up = bytes.is_none();
+            packed = bytes.unwrap_or_default();
         }
         let clocks = save_clocks::save_clocks(&save);
-        Ok((clocks, if save.gave_up { None } else { Some((save.compressed, save.differing)) }))
+        Ok((clocks, if save.gave_up { None } else { Some((save.compressed, save.differing)) }, packed))
     }
 
     /// What restoring saved bits to a point of the display costs the
@@ -1795,9 +1904,20 @@ impl Engine {
         Ok(records)
     }
 
+    /// A chunk for a window on the display's structure, of the dynamic heap
+    /// by pointer [read out: Palm III ROM 3.0 +$4A534; measured:
+    /// case:heapcalls#WinCreateWindow].
+    fn window_chunk(&mut self) -> Result<u32, Stop> {
+        let Some(handle) = self.new_chunk(DYNAMIC, WINDOW, None) else {
+            return fault("a window with no room: not measured");
+        };
+        self.write(handle, &[0; WINDOW as usize])?;
+        Ok(handle)
+    }
+
     /// A window on the display, made: its structure a chunk of its own.
     pub(super) fn new_window(&mut self, bounds: [i32; 4], frame: u16) -> Result<u32, Stop> {
-        let handle = self.chunk(WINDOW)?;
+        let handle = self.window_chunk()?;
         self.write_rectangle(handle + 10, bounds)?;
         self.write16(handle + 30, frame)?;
         self.make_form_window(handle, 0)?;
@@ -1814,13 +1934,12 @@ impl Engine {
     /// a window off the screen with the display's bits in it.
     pub(super) fn win_save_bits(&mut self) -> Answer {
         let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
-        let handle = self.save_bits([left, top, width, height])?;
-        let saved = self.window(handle)?;
+        let handle = self.saved_bits([left, top, width, height])?;
         let error = self.arg32(4)?;
         if error != 0 {
             self.write16(error, 0)?;
         }
-        self.cpu.registers.a[0] = saved.handle;
+        self.cpu.registers.a[0] = handle;
         Ok(())
     }
 

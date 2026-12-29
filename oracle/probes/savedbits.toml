@@ -1,0 +1,3 @@
+about = "What WinSaveBits keeps: the bytes and the bitmap of blank and drawn screens"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

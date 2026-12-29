@@ -84,11 +84,18 @@ const FIRST_SOUGHT_CLOCKS: [u64; 2] = [115_000, 45_000];
 /// comes in the order and is passed over (case:findsearching, traced).
 const SEEK_CLOCKS: u64 = 291_000;
 /// Find's own form closed, what was under it put back, and its preferences
-/// read, before the program saves its data, beyond what ours charges: 4.9
-/// ticks from the pen lifted off OK, ours' 2.7 (the same).
-const CLOSED_CLOCKS: u64 = 365_000;
-/// The results' form made and drawn, beyond what ours charges (the same).
-const RESULTS_CLOCKS: u64 = 350_000;
+/// read, before the program saves its data, beyond what ours charges: 4.57
+/// ticks from what was under it put back until the results' form saves what
+/// is under it (case:findbusy, traced).
+const CLOSED_CLOCKS: u64 = 521_000;
+/// And where the program has a field with the focus, taken back and let go
+/// of, Graffiti's state set each time: 6.1 ticks (case:findsearching,
+/// traced).
+const FOCUSED_CLOCKS: u64 = 127_000;
+/// The results' form made and drawn, beyond what ours charges: 10.4 ticks
+/// from then until the first heading, 16.6 with another search first (the
+/// two).
+const RESULTS_CLOCKS: u64 = 179_000;
 /// And `FindDrawHeader`: 0.343 ticks of Memos, 0.478 of Addresses, 0.543
 /// of To Do Items and 0.598 of Mail Messages (traced), so by its title's
 /// characters; the first tenth of a tick or so before it draws.
@@ -118,6 +125,9 @@ impl Engine {
         }
         let caller = self.running.unwrap_or(SELF);
         self.cpu.cycles += CLOSED_CLOCKS;
+        if self.insertion_kept().0 {
+            self.cpu.cycles += FOCUSED_CLOCKS;
+        }
         self.launch_now(caller, SAVE_DATA, 0)?;
 
         let before = self.forms.active;

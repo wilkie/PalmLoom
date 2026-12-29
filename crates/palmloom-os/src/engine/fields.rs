@@ -340,6 +340,12 @@ impl Engine {
             };
             handle = made;
             self.write32(field + HANDLE, handle)?;
+            // The first character typed into a field with none makes its
+            // text's chunk and its lines', 12,790 and 12,961 clocks more
+            // than another (case:fieldtapshift, traced).
+            if typed {
+                self.cpu.cycles += 25_751;
+            }
             self.write16(field + BLOCK, size as u16)?;
         } else if block < needed {
             let locked = self.fields.locked.contains(&(field, handle));
@@ -1297,6 +1303,7 @@ impl Engine {
             return super::fault("ClipboardAddItem with no room: not measured");
         };
         let (chunk, _) = self.handle_chunk(handle)?;
+        self.set_owner(chunk, 0)?;
         self.write(chunk, item)?;
         self.fields.clipboard[slot] = Some((handle, length));
         Ok(())

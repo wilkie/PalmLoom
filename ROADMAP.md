@@ -1794,6 +1794,17 @@ the device has it, header and all, through 2,000 random calls and more
 (`memcalls`, `memcalls2`, `memcalls3`). The storage heap follows the same
 rules, but does not hold the databases the device's does.
 
+What the system keeps there is there too (`heapcalls`): two chunks for a
+database open, and a reference more for each other open of it; the table of
+features, which grows as they are set; windows, and those off the screen
+with their bits; and the bits saved behind menus, dialogs and the insertion
+point, compressed as the device compresses them (`savedbits`). Saved bits
+less than sixteen across are never compressed, so the insertion point's
+turns take less than they were charged. Bits past a saved width not of whole
+words are the device's stack's, and not modelled. A field's chunks are not
+yet all as the device's: the first character typed makes one of sixteen
+bytes there, and its lines have a chunk of their own.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

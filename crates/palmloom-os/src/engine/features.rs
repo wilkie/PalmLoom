@@ -65,13 +65,20 @@ impl Engine {
     /// case:smalledges#FtrGet].
     pub(super) fn ftr_set(&mut self) -> Answer {
         let (creator, number, value) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
-        match self
+        if let Some(feature) = self
             .features
             .iter_mut()
             .find(|(c, n, _)| (*c, *n) == (creator, number))
         {
-            Some(feature) => feature.2 = value,
-            None => self.features.push((creator, number, value)),
+            feature.2 = value;
+        } else {
+            // After the last of its creator's, a new creator's after all
+            // [read out: Palm III ROM 3.0 +$CD94; measured:
+            // case:syscalls2#FtrGetByIndex].
+            let last = self.features.iter().rposition(|feature| feature.0 == creator);
+            let at = last.map_or(self.features.len(), |last| last + 1);
+            self.features.insert(at, (creator, number, value));
+            self.resize_features()?;
         }
         self.answer_err(0)
     }
@@ -88,10 +95,23 @@ impl Engine {
         match found {
             Some(index) => {
                 self.features.remove(index);
+                self.resize_features()?;
                 self.answer_err(0)
             }
             None => self.answer_err(ERR_NO_SUCH_FEATURE),
         }
+    }
+
+    /// The features' chunk, by the last of the system's handles, made the
+    /// size they take: two bytes, six for each creator and six for each of
+    /// its features [measured: case:heapcalls#FtrSet].
+    fn resize_features(&mut self) -> Answer {
+        let creators: std::collections::BTreeSet<u32> = self.features.iter().map(|feature| feature.0).collect();
+        let size = 2 + 6 * (creators.len() + self.features.len()) as u32;
+        if self.resize_system_features(size)? != 0 {
+            return super::fault("a feature set with no room: not measured");
+        }
+        Ok(())
     }
 
     /// `Err FtrGetByIndex(UInt16 index, Boolean romTable, UInt32

@@ -107,23 +107,10 @@ pub(super) struct Save {
     pub(super) display_rows: i32,
     pub(super) screen: i32,
     /// The lines compressed, and the bytes of them past the first that
-    /// differ from the line before (`compressed_differing`).
+    /// differ from the line before.
     pub(super) compressed: i32,
     pub(super) differing: i32,
     pub(super) gave_up: bool,
-}
-
-/// The bytes past the first line that `ScrCompressScanLine` finds
-/// differing: those of the pixels that differ, and a byte of each line
-/// where the width on the display is not of whole words, which the
-/// line's buffers keep as they were (40 across at 0 and at 60, and 30 at
-/// 130, one a line: case:trapcost18, case:savebeyond, traced). What the
-/// buffers keep is the heap's: 100 across at 0,130 keeps none differing,
-/// 60 at 100,100 three, so this is not always so.
-pub(super) fn compressed_differing(differing: i32, lines: i32, row_bytes: i32, width: i32) -> i32 {
-    let later = (lines - 1).max(0);
-    let kept = i32::from(width % 16 != 0);
-    (differing + kept * later).min(row_bytes * later)
 }
 
 /// A span of the display, from `at` of `size`, as much as the display
@@ -176,7 +163,7 @@ pub(super) fn save_clocks(save: &Save) -> f64 {
 }
 
 /// `WinRestoreBits`' clocks, of bits kept compressed, `Some` of the
-/// lines and their differing bytes as `compressed_differing` gives them,
+/// lines and their differing bytes as the save found them,
 /// or as they are. Left of the display or above it, its rest 17,118 and
 /// 17,120, both 17,230, and the copy as any.
 pub(super) fn restore_clocks(at: (i32, i32), size: (i32, i32), (row_bytes, display_rows, screen): (i32, i32, i32), compressed: Option<(i32, i32)>) -> f64 {

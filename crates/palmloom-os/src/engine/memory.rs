@@ -658,6 +658,17 @@ impl Engine {
         Ok(())
     }
 
+    /// A chunk made a size, that never grows.
+    pub(super) fn resize_chunk(&mut self, at: u32, size: u32) -> Result<u32, Stop> {
+        self.resize(at, size, "a chunk's resize")
+    }
+
+    /// The features' chunk made a size, the first of the heap's handles'.
+    pub(super) fn resize_system_features(&mut self, size: u32) -> Result<u32, Stop> {
+        let handle = self.heaps[DYNAMIC].handles() | HANDLE_BIT;
+        self.resize_handle(handle, size)
+    }
+
     /// A handle's chunk unlocked once.
     pub(super) fn unlock_handle(&mut self, handle: u32) -> Answer {
         let (at, _) = self.handle_chunk(handle)?;

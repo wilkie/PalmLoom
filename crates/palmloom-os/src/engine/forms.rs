@@ -220,7 +220,7 @@ pub(super) enum Waiting {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct Forms {
     /// The forms there are, the latest first, and each one's size.
-    open: Vec<(u32, u32)>,
+    pub(super) open: Vec<(u32, u32)>,
     pub(super) active: u32,
     pub(super) waiting: Vec<Waiting>,
     /// A scroll bar's car the pen has taken: the bar, how far down the car

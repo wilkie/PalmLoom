@@ -144,6 +144,9 @@ pub(super) struct DataManager {
     /// The ROM's databases open, by reference: a program's own, opened
     /// for its resources.
     rom_open: BTreeMap<u32, u32>,
+    /// What the system keeps of each open database, by reference: the
+    /// database and its chunks.
+    kept: BTreeMap<u32, (u32, Vec<u32>)>,
     /// Every database open, by reference, in the order opened: the last
     /// is where `DmGet1Resource` looks.
     pub(super) order: Vec<u32>,
@@ -443,6 +446,51 @@ impl Engine {
         self.dm_error(0)
     }
 
+    /// A new open database's reference, a chunk of 14 bytes of the dynamic
+    /// heap's top, the system's own; and for the database's first, 36
+    /// bytes more of what the system keeps of it, and for one in the ROM
+    /// the places of its records, four bytes each [read out: Palm III ROM
+    /// 3.0 +$F25E, +$F32E, +$F45E; measured: case:heapcalls#DmOpenDatabase].
+    fn new_reference(&mut self, id: u32) -> Result<u32, Stop> {
+        let kept = |engine: &mut Self, size: u32| {
+            let Some(at) = engine.new_chunk(super::memory::DYNAMIC, size, None) else {
+                return fault("DmOpenDatabase with no room: not measured");
+            };
+            engine.write(at, &vec![0; size as usize])?;
+            engine.set_owner(at, 0)?;
+            Ok(at)
+        };
+        let reference = kept(self, 14)?;
+        let before = (self.dm.kept.values()).find(|(open, _)| *open == id).map(|(_, held)| held.clone());
+        let system = self.dm.before.iter().any(|&(open, _)| self.reference_of(open) == Some(id));
+        let held = match before {
+            Some(held) => held,
+            None if system => Vec::new(),
+            None => {
+                let mut held = vec![kept(self, 36)?];
+                if let Some(entries) = self.rom_entries(id) {
+                    held.push(kept(self, entries * 4)?);
+                }
+                held
+            }
+        };
+        self.dm.kept.insert(reference, (id, held));
+        Ok(reference)
+    }
+
+    /// The database a reference is to.
+    fn reference_of(&self, reference: u32) -> Option<u32> {
+        self.rom_opened(reference).or_else(|| self.dm.open.get(&reference).map(|&(id, _)| id))
+    }
+
+    /// How many records or resources a database of the ROM's has.
+    fn rom_entries(&self, id: u32) -> Option<u32> {
+        let database = self.rom_database(id)?;
+        // Its header's count, after 76 bytes of it, in the file.
+        let count = database.file.get(76..78)?;
+        Some(u32::from(u16::from_be_bytes([count[0], count[1]])))
+    }
+
     /// `DmOpenRef DmOpenDatabase(UInt16 cardNo, LocalID dbID, UInt16
     /// mode)`.
     pub(super) fn dm_open_database(&mut self) -> Answer {
@@ -454,7 +502,7 @@ impl Engine {
             if mode & 0x0002 != 0 {
                 return fault("a ROM's database opened to write");
             }
-            let reference = self.chunk(8)?;
+            let reference = self.new_reference(id)?;
             self.dm.rom_open.insert(reference, id);
             self.dm.order.push(reference);
             self.cpu.registers.a[0] = reference;
@@ -473,7 +521,7 @@ impl Engine {
             ));
         };
         database.opens += 1;
-        let reference = self.chunk(8)?;
+        let reference = self.new_reference(id)?;
         self.dm.open.insert(reference, (id, mode));
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
@@ -484,11 +532,22 @@ impl Engine {
     pub(super) fn dm_close_database(&mut self) -> Answer {
         let reference = self.arg32(0)?;
         self.dm.order.retain(|&open| open != reference);
-        if self.dm.rom_open.remove(&reference).is_some() {
-            return self.dm_error(0);
+        if self.dm.rom_open.remove(&reference).is_none() {
+            self.opened(reference)?.0.opens -= 1;
+            self.dm.open.remove(&reference);
         }
-        self.opened(reference)?.0.opens -= 1;
-        self.dm.open.remove(&reference);
+        // Its last open: the ROM's records' places and what is kept of it
+        // freed, then the reference.
+        if let Some((_, held)) = self.dm.kept.remove(&reference) {
+            let next = (self.dm.order.iter().copied())
+                .find(|other| self.dm.kept.get(other).is_some_and(|(_, theirs)| *theirs == held));
+            if next.is_none() {
+                for chunk in held.into_iter().rev() {
+                    self.free(chunk, "an open database's")?;
+                }
+            }
+            self.free(reference, "an open database's reference")?;
+        }
         self.dm_error(0)
     }
 
@@ -1382,7 +1441,7 @@ impl Engine {
             return fault(format!("{id:08x}: no such database"));
         };
         database.opens += 1;
-        let reference = self.chunk(8)?;
+        let reference = self.new_reference(id)?;
         self.dm.open.insert(reference, (id, mode));
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
@@ -1540,12 +1599,17 @@ impl Engine {
             .map(|(at, name)| (order(&name), at))
             .collect();
         named.sort();
+        // Found by its name, the first of any alike, and each after it the
+        // first category of its name [read out: +$31F0E, +$31F3C;
+        // measured: case:syscalls#CategoryGetNext].
+        let first = |key: &[u8]| named.iter().find(|(other, _)| other == key).map(|&(_, at)| at);
         let from = if index == ALL_CATEGORIES {
             0
         } else {
-            named.iter().position(|&(_, at)| at == index).map_or(named.len(), |at| at + 1)
+            let key = named.iter().find(|&&(_, at)| at == index).map(|(key, _)| key);
+            key.and_then(|key| named.iter().position(|(other, _)| other == key)).map_or(named.len(), |at| at + 1)
         };
-        for &(_, at) in &named[from..] {
+        for at in named[from..].iter().filter_map(|(key, _)| first(key)) {
             if !self.category_indexes(reference, at)?.is_empty() {
                 self.dm.last_error = 0;
                 self.cpu.registers.d[0] = u32::from(at);
@@ -2740,7 +2804,7 @@ impl Engine {
         }
         database.opens += 1;
         let id = database.id;
-        let reference = self.chunk(8)?;
+        let reference = self.new_reference(id)?;
         self.dm.open.insert(reference, (id, READ_WRITE));
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
@@ -2844,6 +2908,22 @@ impl Engine {
         self.write(at, bytes)?;
         self.dm.databases[index].modification += 1;
         Ok(true)
+    }
+
+    /// A program's preference taken out of a preferences' database, if it
+    /// is there, and a change counted, as `DmRemoveResource` does.
+    pub(super) fn remove_app_preference(&mut self, saved: bool, creator: u32, id: u16) -> Answer {
+        let name = if saved { SAVED_PREFERENCES } else { UNSAVED_PREFERENCES };
+        let Some(database) = self.dm.databases.iter_mut().find(|database| database.name == name) else {
+            return Ok(());
+        };
+        let found = (database.resources.iter()).position(|resource| resource.kind == creator && resource.id == id);
+        let Some(at) = found else {
+            return Ok(());
+        };
+        let handle = database.resources.remove(at).handle;
+        database.modification += 1;
+        self.free_handle(handle)
     }
 
     /// Bytes of the system's preferences written over Saved Preferences'

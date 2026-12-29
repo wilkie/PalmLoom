@@ -211,6 +211,12 @@ impl Engine {
         let (creator, id, version) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
         let (prefs, size) = (self.arg32(8)?, self.arg16(12)?);
         let saved = self.byte(self.cpu.registers.sp() + 14)? != 0;
+        // None given, or no bytes: any kept taken away [read out: Palm III
+        // ROM 3.0 +$1DCC6; measured: case:syscalls#PrefGetAppPreferences].
+        if prefs == 0 || size == 0 {
+            self.prefs.set.remove(&(creator, id, saved));
+            return self.remove_app_preference(saved, creator, id);
+        }
         let bytes = (0..u32::from(size))
             .map(|index| self.byte(prefs + index))
             .collect::<Result<Vec<_>, _>>()?;
