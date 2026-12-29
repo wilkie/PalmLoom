@@ -1,0 +1,13 @@
+// The controls the ctlunusable probe changes once they are not usable.
+
+FORM ID 4020 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Unusable"
+    BUTTON "Button" ID 4021 AT (4 20 50 12)
+    PUSHBUTTON "One" ID 4022 AT (4 40 40 12) GROUP 1
+    REPEATBUTTON "Again" ID 4023 AT (4 60 40 12)
+    CHECKBOX "Check" ID 4024 AT (4 80 50 12)
+    POPUPTRIGGER "Popup" ID 4025 AT (80 20 45 12) LEFTANCHOR
+    SELECTORTRIGGER "Select" ID 4026 AT (80 40 45 12) LEFTANCHOR
+END

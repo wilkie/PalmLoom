@@ -1139,6 +1139,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `popupodd` | Lists popped up as wide as the screen and nearly, past its edges, with texts too wide, no texts, the scroll bar attribute, a height no number of rows, and nothing current |
 | `fieldcalls`, `fieldcalls2`, `fieldcalls3`, `fieldcalls4` | 60 field calls each in a pseudo-random order, on fields of several lines and of one: text put in, deleted, cut, pasted and undone, selected, scrolled, its font changed, the focus given and taken; what every one leaves, and the screen |
 | `tblcalls`, `tblcalls2`, `tblcalls3`, `tblcalls4` | 50 table calls each in a pseudo-random order, on a table of five rows and five kinds of item: rows put in, taken out and marked, items selected and edited, columns and heights changed, the table drawn, redrawn and erased; what every one leaves, and the screen |
+| `ctlunusable` | Controls of six kinds drawn and then made not usable: given another label, a value, drawn and erased |
+| `wincalls`, `wincalls2` | 55 drawing calls each in a pseudo-random order: lines, rectangles, frames, text, copies, scrolls, clips, patterns, in the form's window, a framed one and one off the screen; and the screen after every one |
+| `patternplace` | Where a pattern, a gray line and frame and an underline count their dots from, in windows at even and odd corners and off the screen; and text underlined over black |
+| `patternleft` | The pattern that lines, frames, text, a field, selector triggers and a form drawn in gray leave for the next fill |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

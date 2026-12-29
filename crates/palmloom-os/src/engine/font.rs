@@ -568,10 +568,9 @@ impl Engine {
     /// 16]. Painting makes it white, or black inverted, and draws the
     /// glyphs in it; erasing and inverting touch the glyph's pixels alone
     /// [measured: case:glyphs#modes]. An underline, gray or solid, is
-    /// every other pixel of the rectangle's last row, from its second,
-    /// under painted and erased text
-    /// [measured: case:glyphs#underline]; under inverted text it is not
-    /// measured, and not drawn.
+    /// black on the even columns of the bits drawn in, in the rectangle's
+    /// last row, over what painted, erased and inverted text alike leave
+    /// there [measured: case:glyphs#underline, case:patternplace].
     fn win_chars(&mut self, ink: Ink) -> Answer {
         let length = i32::from(self.arg16(4)? as i16).max(0) as u32;
         let text = self.text(self.arg32(0)?, Some(length))?;
@@ -661,9 +660,9 @@ impl Engine {
             }
             pen += advance;
         }
-        if self.underline != 0 && ink != Ink::Invert {
+        if self.underline != 0 {
             let y = top + height - 1;
-            for x in (left + 1..left + wide).step_by(2) {
+            for x in (left..left + wide).filter(|&x| window.even(x)) {
                 self.plot_in(&window, clip, x, y, Mode::Draw)?;
             }
         }

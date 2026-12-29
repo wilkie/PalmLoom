@@ -859,6 +859,7 @@ impl Engine {
             // Of more lines, nothing clips it to the field: text just as
             // wide, its last dot is one past, but right-justified [read out: Palm III ROM 3.0
             // +$3365E; measured: case:tblcalls2].
+            self.leave_gray_row();
             let past = i32::from(!single && attr & JUSTIFICATION != RIGHT_ALIGN && over >= width) * (over + 1 - width);
             self.rectangle_in_draw(
                 [left, row, width + past, 1],

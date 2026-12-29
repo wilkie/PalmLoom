@@ -1,0 +1,11 @@
+// The form the patternleft probe draws, a thing in gray at a time.
+
+FORM ID 4060 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Pattern left"
+    FIELD ID 4061 AT (10 20 60 12) EDITABLE UNDERLINED MAXCHARS 20
+    SELECTORTRIGGER "Even" ID 4062 AT (10 40 40 12) LEFTANCHOR
+    SELECTORTRIGGER "Odd" ID 4063 AT (11 60 40 12) LEFTANCHOR
+    BUTTON "Button" ID 4064 AT (10 80 40 12)
+END

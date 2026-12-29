@@ -1,0 +1,3 @@
+about = "Where a pattern, a gray frame and a gray underline count their dots from: the display, the window or the shape"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

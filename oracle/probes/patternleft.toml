@@ -1,0 +1,3 @@
+about = "The pattern that drawing in gray leaves for the next fill: lines, frames, a field and a selector trigger"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

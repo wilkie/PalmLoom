@@ -1,0 +1,7 @@
+// The form whose window a random sequence of drawing calls works on.
+
+FORM ID 4040 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Window calls"
+END

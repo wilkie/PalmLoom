@@ -1,0 +1,3 @@
+about = "Controls drawn and then made not usable, given another label, a value, drawn and erased"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

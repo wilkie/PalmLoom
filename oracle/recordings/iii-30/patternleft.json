@@ -1,0 +1,174 @@
+{
+  "case": "patternleft",
+  "caseHash": "sha256:59d9dea17882ba7c63fde37c66b0cbfc570a72f5d87af1aaa90875205b2115a9",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "gray row",
+          "function": "WinGetPattern",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "gray column",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray slope",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray frame, odd",
+          "function": "WinGetPattern",
+          "result": "55AA55AA55AA55AA"
+        },
+        {
+          "args": "gray frame, even",
+          "function": "WinGetPattern",
+          "result": "AA55AA55AA55AA55"
+        },
+        {
+          "args": "frame",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray text",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "field",
+          "function": "WinGetPattern",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "selector, even",
+          "function": "WinGetPattern",
+          "result": "AA55AA55AA55AA55"
+        },
+        {
+          "args": "selector, odd",
+          "function": "WinGetPattern",
+          "result": "55AA55AA55AA55AA"
+        },
+        {
+          "args": "button",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "fill",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray point",
+          "function": "WinGetPattern",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "form",
+          "function": "WinGetPattern",
+          "result": "55AA55AA55AA55AA"
+        },
+        {
+          "args": "gray row",
+          "function": "WinGetPattern",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "gray column",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray slope",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray frame, odd",
+          "function": "WinGetPattern",
+          "result": "AA55AA55AA55AA55"
+        },
+        {
+          "args": "gray frame, even",
+          "function": "WinGetPattern",
+          "result": "55AA55AA55AA55AA"
+        },
+        {
+          "args": "frame",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray text",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "field",
+          "function": "WinGetPattern",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "selector, even",
+          "function": "WinGetPattern",
+          "result": "55AA55AA55AA55AA"
+        },
+        {
+          "args": "selector, odd",
+          "function": "WinGetPattern",
+          "result": "AA55AA55AA55AA55"
+        },
+        {
+          "args": "button",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "fill",
+          "function": "WinGetPattern",
+          "result": "8844221180402010"
+        },
+        {
+          "args": "gray point",
+          "function": "WinGetPattern",
+          "result": "AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "form",
+          "function": "WinGetPattern",
+          "result": "55AA55AA55AA55AA"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

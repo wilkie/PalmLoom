@@ -1,0 +1,7 @@
+// The form the patternplace probe draws over.
+
+FORM ID 4050 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Pattern place"
+END

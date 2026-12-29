@@ -1,0 +1,289 @@
+{
+  "case": "patternplace",
+  "caseHash": "sha256:016a386401e4f3b01b9291a5f5b38b4cc60f12a478b3723e3e214c004c3c045e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "rectangle form",
+          "function": "drawn",
+          "result": "72D711EB 1170 0 0 159 31"
+        },
+        {
+          "args": "rectangle window",
+          "function": "drawn",
+          "result": "8F413196 1172 0 0 159 92"
+        },
+        {
+          "args": "rectangle off",
+          "function": "drawn",
+          "result": "9E323FFB 1170 0 0 159 81"
+        },
+        {
+          "args": "round form",
+          "function": "drawn",
+          "result": "E449B114 1164 0 0 159 31"
+        },
+        {
+          "args": "round window",
+          "function": "drawn",
+          "result": "8E92B04D 1169 0 0 159 92"
+        },
+        {
+          "args": "round off",
+          "function": "drawn",
+          "result": "A4419BB7 1164 0 0 159 81"
+        },
+        {
+          "args": "slope form",
+          "function": "drawn",
+          "result": "C6FAC207 1091 0 0 159 39"
+        },
+        {
+          "args": "slope window",
+          "function": "drawn",
+          "result": "775B5DA9 1091 0 0 159 98"
+        },
+        {
+          "args": "slope off",
+          "function": "drawn",
+          "result": "F462F25A 1091 0 0 159 89"
+        },
+        {
+          "args": "row form",
+          "function": "drawn",
+          "result": "DF5D8FB0 1086 0 0 159 23"
+        },
+        {
+          "args": "row window",
+          "function": "drawn",
+          "result": "AE3BBF1A 1089 0 0 159 84"
+        },
+        {
+          "args": "row off",
+          "function": "drawn",
+          "result": "B6D4EE88 1086 0 0 159 73"
+        },
+        {
+          "args": "gray frame form",
+          "function": "drawn",
+          "result": "C2BCF75B 1178 0 0 159 32"
+        },
+        {
+          "args": "gray frame window",
+          "function": "drawn",
+          "result": "9302A5DA 1178 0 0 159 93"
+        },
+        {
+          "args": "gray frame off",
+          "function": "drawn",
+          "result": "116C314D 1178 0 0 159 82"
+        },
+        {
+          "args": "gray slope form",
+          "function": "drawn",
+          "result": "60EFE013 1112 0 0 159 39"
+        },
+        {
+          "args": "gray slope window",
+          "function": "drawn",
+          "result": "024F405C 1112 0 0 159 100"
+        },
+        {
+          "args": "gray slope off",
+          "function": "drawn",
+          "result": "5598F1BD 1112 0 0 159 89"
+        },
+        {
+          "args": "gray row form",
+          "function": "drawn",
+          "result": "7139D61F 1108 0 0 159 23"
+        },
+        {
+          "args": "gray row window",
+          "function": "drawn",
+          "result": "EB4549B6 1108 0 0 159 84"
+        },
+        {
+          "args": "gray row off",
+          "function": "drawn",
+          "result": "938F0F7D 1108 0 0 159 73"
+        },
+        {
+          "args": "gray column form",
+          "function": "drawn",
+          "result": "421D609D 1108 0 0 159 37"
+        },
+        {
+          "args": "gray column window",
+          "function": "drawn",
+          "result": "12D6EB50 1108 0 0 159 98"
+        },
+        {
+          "args": "gray column off",
+          "function": "drawn",
+          "result": "40A4AA48 1108 0 0 159 87"
+        },
+        {
+          "args": "gray drawn form",
+          "function": "drawn",
+          "result": "652F00A3 1202 0 0 159 33"
+        },
+        {
+          "args": "gray drawn window",
+          "function": "drawn",
+          "result": "62FA827D 1202 0 0 159 94"
+        },
+        {
+          "args": "gray drawn off",
+          "function": "drawn",
+          "result": "7E7341D3 1202 0 0 159 83"
+        },
+        {
+          "args": "gray erased form",
+          "function": "drawn",
+          "result": "24C89CC2 1098 0 0 159 33"
+        },
+        {
+          "args": "gray erased window",
+          "function": "drawn",
+          "result": "F87D89B1 1098 0 0 159 94"
+        },
+        {
+          "args": "gray erased off",
+          "function": "drawn",
+          "result": "CE7BA6DD 1098 0 0 159 83"
+        },
+        {
+          "args": "gray inverted form",
+          "function": "drawn",
+          "result": "652F00A3 1202 0 0 159 33"
+        },
+        {
+          "args": "gray inverted window",
+          "function": "drawn",
+          "result": "62FA827D 1202 0 0 159 94"
+        },
+        {
+          "args": "gray inverted off",
+          "function": "drawn",
+          "result": "7E7341D3 1202 0 0 159 83"
+        },
+        {
+          "args": "solid drawn form",
+          "function": "drawn",
+          "result": "652F00A3 1202 0 0 159 33"
+        },
+        {
+          "args": "solid drawn window",
+          "function": "drawn",
+          "result": "62FA827D 1202 0 0 159 94"
+        },
+        {
+          "args": "solid drawn off",
+          "function": "drawn",
+          "result": "7E7341D3 1202 0 0 159 83"
+        },
+        {
+          "args": "solid erased form",
+          "function": "drawn",
+          "result": "24C89CC2 1098 0 0 159 33"
+        },
+        {
+          "args": "solid erased window",
+          "function": "drawn",
+          "result": "F87D89B1 1098 0 0 159 94"
+        },
+        {
+          "args": "solid erased off",
+          "function": "drawn",
+          "result": "CE7BA6DD 1098 0 0 159 83"
+        },
+        {
+          "args": "solid inverted form",
+          "function": "drawn",
+          "result": "652F00A3 1202 0 0 159 33"
+        },
+        {
+          "args": "solid inverted window",
+          "function": "drawn",
+          "result": "62FA827D 1202 0 0 159 94"
+        },
+        {
+          "args": "solid inverted off",
+          "function": "drawn",
+          "result": "7E7341D3 1202 0 0 159 83"
+        },
+        {
+          "args": "inverted on black form",
+          "function": "drawn",
+          "result": "784AC7D8 1670 0 0 159 36"
+        },
+        {
+          "args": "inverted on black window",
+          "function": "drawn",
+          "result": "293BD19C 1670 0 0 159 97"
+        },
+        {
+          "args": "inverted on black off",
+          "function": "drawn",
+          "result": "A0B69F7A 1670 0 0 159 86"
+        },
+        {
+          "args": "erased on black form",
+          "function": "drawn",
+          "result": "CC95EA20 1638 0 0 159 36"
+        },
+        {
+          "args": "erased on black window",
+          "function": "drawn",
+          "result": "5ED589E9 1638 0 0 159 97"
+        },
+        {
+          "args": "erased on black off",
+          "function": "drawn",
+          "result": "623F3C11 1638 0 0 159 86"
+        },
+        {
+          "args": "drawn on black form",
+          "function": "drawn",
+          "result": "F05F5DBD 1458 0 0 159 36"
+        },
+        {
+          "args": "drawn on black window",
+          "function": "drawn",
+          "result": "96473372 1458 0 0 159 97"
+        },
+        {
+          "args": "drawn on black off",
+          "function": "drawn",
+          "result": "6EF6B4C2 1458 0 0 159 86"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

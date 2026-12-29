@@ -3974,7 +3974,8 @@ impl Engine {
         // drawn [read out: Palm III ROM 3.0 +$38FA2, `CtlSetLabel`]: Power
         // Converter Pro's buttons relabelled keep the title's line by
         // their frames' corners [measured: case:corpus/pconvpro#first].
-        if self.control_attr(control)? & DRAWN == 0 {
+        // One not usable is left as it was [measured: case:ctlunusable].
+        if !shown {
             return Ok(());
         }
         let bounds = self.rect_at(control + 2)?;

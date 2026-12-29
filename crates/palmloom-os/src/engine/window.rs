@@ -15,7 +15,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 
 use super::{Answer, Engine, Stop, fault, save_clocks};
-use crate::corners::{FILL, OUTER};
 
 /// The display, in pixels each way [measured: case:draw#window].
 pub(super) const SCREEN: i32 = 160;
@@ -104,64 +103,132 @@ pub(super) const WHOLE: Bounds = Bounds {
     bottom: SCREEN,
 };
 
-/// The rows of a rectangle with rounded corners, each with how far in
-/// from both sides it begins.
-///
-/// A corner of diameter `d` is drawn only on a rectangle at least `2d - 1`
-/// wide; the rows between the corners are drawn whole, and where the
-/// rectangle is too short for both corners, the rows between where the
-/// one would end and the other begin, even past the rectangle: a square of
-/// one pixel with a corner diameter of 7 is four rows of it
-/// [measured: case:corners#band, case:corners#small].
-fn rounded(table: &[u8], width: i32, height: i32, diameter: usize) -> Vec<(i32, i32)> {
-    if width <= 0 || height <= 0 {
-        return Vec::new();
+/// A filled rectangle's pixels, rounded, and how many times each is drawn:
+/// two inverted twice are as they were.
+fn filled([left, top, width, height]: [i32; 4], corner: u16) -> BTreeMap<(i32, i32), u32> {
+    if corner == 0 {
+        return (top..top + height)
+            .flat_map(|y| (left..left + width).map(move |x| ((x, y), 1)))
+            .collect();
     }
-    let n = table.len() as i32;
-    let mut rows = BTreeMap::new();
-    for y in n.min(height - n)..n.max(height - n) {
-        rows.insert(y, 0);
+    let mut arc = Arc::new([left, top, width, height], i32::from(corner));
+    let mut times = Times::default();
+    // Its middle; where the corners leave less than no rows for it, those
+    // from its last back [measured: case:wincalls, a height of nought;
+    // case:corners#small].
+    let (from, tall) = (arc.north - arc.along, arc.south - arc.north + 2 * arc.along + 1);
+    let rows = if tall < 0 { from + tall..from } else { from..from + tall };
+    for y in rows {
+        times.block(left, y, width, 1);
     }
-    if width >= 2 * diameter as i32 - 1 {
-        for (i, &inset) in table.iter().enumerate() {
-            for y in [i as i32, height - 1 - i as i32] {
-                let at = rows.entry(y).or_insert(i32::MAX);
-                *at = (*at).min(i32::from(inset));
+    if arc.east < arc.west {
+        return times.0;
+    }
+    let mut from = arc.along + 1;
+    while arc.out > arc.along {
+        arc.step();
+        if arc.along > arc.out {
+            continue;
+        }
+        if arc.error >= 0 {
+            for y in [arc.north - arc.out, arc.south + arc.out] {
+                times.line((arc.west - from + 1, y), (arc.east + from - 1, y));
+            }
+            from = arc.along + 1;
+        }
+        if arc.along != arc.out {
+            for y in [arc.north - arc.along, arc.south + arc.along] {
+                times.line((arc.west - arc.out + 1, y), (arc.east + arc.out - 1, y));
             }
         }
     }
-    rows.into_iter().collect()
+    times.0
 }
 
-fn table(tables: &'static [&'static [u8]], diameter: u16) -> Result<&'static [u8], Stop> {
-    tables.get(usize::from(diameter)).copied().map_or_else(
-        || {
-            fault(format!(
-                "a corner diameter of {diameter}: none measured past 40"
-            ))
-        },
-        Ok,
-    )
+/// How many times each pixel is drawn.
+#[derive(Default)]
+struct Times(BTreeMap<(i32, i32), u32>);
+
+impl Times {
+    fn block(&mut self, x: i32, y: i32, w: i32, h: i32) {
+        for at in (y..y + h).flat_map(|y| (x..x + w).map(move |x| (x, y))) {
+            *self.0.entry(at).or_insert(0) += 1;
+        }
+    }
+
+    /// A row or a column between two ends, whichever is first.
+    fn line(&mut self, (x0, y0): (i32, i32), (x1, y1): (i32, i32)) {
+        self.block(x0.min(x1), y0.min(y1), (x1 - x0).abs() + 1, (y1 - y0).abs() + 1);
+    }
 }
 
-/// A filled rectangle's pixels, rounded.
-fn filled(
-    left: i32,
-    top: i32,
-    width: i32,
-    height: i32,
-    diameter: u16,
-) -> Result<BTreeSet<(i32, i32)>, Stop> {
-    let shape = rounded(
-        table(&FILL, diameter)?,
-        width,
-        height,
-        usize::from(diameter),
-    );
-    Ok(shape
-        .into_iter()
-        .flat_map(|(y, inset)| (inset..width - inset).map(move |x| (left + x, top + y)))
-        .collect())
+/// The arc of a round corner as the device steps along it, to where it
+/// turns, and the corners' centers, in the rectangle a pixel larger each
+/// way [read out: Palm III ROM 3.0 +$4B7AC].
+struct Arc {
+    west: i32,
+    north: i32,
+    east: i32,
+    south: i32,
+    along: i32,
+    out: i32,
+    error: i32,
+    straight: i32,
+    turn: i32,
+}
+
+impl Arc {
+    fn new([left, top, width, height]: [i32; 4], corner: i32) -> Self {
+        let mut arc = Self {
+            west: left - 1 + corner,
+            north: top - 1 + corner,
+            east: left + width - corner,
+            south: top + height - corner,
+            along: 0,
+            out: corner,
+            error: 1 - corner,
+            straight: 3,
+            turn: 5 - 2 * corner,
+        };
+        while arc.out > arc.along && arc.error < 0 {
+            arc.step();
+        }
+        arc
+    }
+
+    fn step(&mut self) {
+        self.along += 1;
+        if self.error < 0 {
+            self.error += self.straight;
+            self.turn += 2;
+        } else {
+            self.error += self.turn;
+            self.turn += 4;
+            self.out -= 1;
+        }
+        self.straight += 2;
+    }
+}
+
+/// A rectangle cut to a clip, as the device cuts it, the clip's right and
+/// bottom its last column and row [read out: Palm III ROM 3.0 +$4AEA0,
+/// `WinClipRectangle`].
+fn cut_to(clip: Bounds, [mut x, mut y, mut width, mut height]: [i32; 4]) -> [i32; 4] {
+    let (right, bottom) = (clip.right - 1, clip.bottom - 1);
+    if x < clip.left {
+        width = (width - (clip.left - x)).max(0);
+        x = clip.left;
+    } else if x > right {
+        (x, width) = (right, 0);
+    }
+    if y < clip.top {
+        height = (height - (clip.top - y)).max(0);
+        y = clip.top;
+    } else if y > bottom {
+        // Its width none, and not its height.
+        (y, width) = (bottom, 0);
+    }
+    [x, y, width.min(right + 1 - x), height.min(bottom + 1 - y)]
 }
 
 /// A frame word's parts: corner diameter, 3D, shadow, width.
@@ -182,11 +249,6 @@ fn frame_parts(frame: u16) -> (u16, bool, i32, i32) {
 /// pixel at the corner between. A 3D frame with square corners is its
 /// right and bottom sides alone; with round ones, an ordinary frame. A 3D
 /// frame wider than one is not measured, and drawn as one.
-///
-/// A frame about a rectangle too narrow for its corners, as a filled one's
-/// are reckoned, is square: a round frame about two pixels is a box of
-/// four [measured: case:draw#frames drawn]. That one case is all that
-/// measured it.
 fn framed(
     frame: u16,
     left: i32,
@@ -195,11 +257,6 @@ fn framed(
     height: i32,
 ) -> Result<BTreeSet<(i32, i32)>, Stop> {
     let (corner, three_d, shadow, wide) = frame_parts(frame);
-    let corner = if width < 2 * i32::from(corner) - 1 {
-        0
-    } else {
-        corner
-    };
     let (right, bottom) = (left + width - 1, top + height - 1);
     let mut pixels = BTreeSet::new();
     if three_d && corner == 0 {
@@ -208,15 +265,16 @@ fn framed(
             pixels.extend((left..=right).map(|x| (x, bottom + 1)));
         }
     } else if wide > 0 {
-        let (w, h) = (width + 2 * wide, height + 2 * wide);
-        let outside = rounded(table(&OUTER, corner)?, w, h, usize::from(corner));
-        let inside = filled(left, top, width, height, corner)?;
-        for (y, inset) in outside {
-            for x in inset..w - inset {
-                let at = (left - wide + x, top - wide + y);
-                if !inside.contains(&at) {
-                    pixels.insert(at);
-                }
+        if corner > 0 {
+            pixels.extend(round_frame([left, top, width, height], i32::from(corner), wide).into_keys());
+        } else {
+            for y in top - wide..top + height + wide {
+                let inside = (top..top + height).contains(&y);
+                pixels.extend(
+                    (left - wide..left + width + wide)
+                        .filter(|x| !inside || !(left..left + width).contains(x))
+                        .map(|x| (x, y)),
+                );
             }
         }
     }
@@ -236,63 +294,39 @@ fn framed(
 /// rectangle: four lines a pixel of its width, then for each step of the
 /// corner's arc eight blocks, which overlap where the arc turns [read
 /// out: +$4B7AC; measured: case:invertframe#round].
-fn round_frame((left, top, width, height): (i32, i32, i32, i32), corner: i32, wide: i32) -> BTreeMap<(i32, i32), u32> {
-    let mut times = BTreeMap::new();
-    let mut block = |x: i32, y: i32, w: i32, h: i32| {
-        for at in (y..y + h).flat_map(|y| (x..x + w).map(move |x| (x, y))) {
-            *times.entry(at).or_insert(0) += 1;
-        }
-    };
-    // The arcs' centers, in the rectangle a pixel larger each way.
-    let (west, north) = (left - 1 + corner, top - 1 + corner);
-    let (east, south) = (left + width - corner, top + height - corner);
-    let (mut along, mut out) = (0, corner);
-    let (mut error, mut straight, mut turn) = (1 - corner, 3, 5 - 2 * corner);
-    while out > along && error < 0 {
-        error += straight;
-        straight += 2;
-        turn += 2;
-        along += 1;
-    }
-    let reach = along + wide - 1;
-    let (across, down) = (east - west + 2 * reach + 1, south - north + 2 * reach + 1);
+fn round_frame(rectangle: [i32; 4], corner: i32, wide: i32) -> BTreeMap<(i32, i32), u32> {
+    let mut times = Times::default();
+    let mut arc = Arc::new(rectangle, corner);
+    let Arc { west, north, east, south, .. } = arc;
+    let reach = arc.along + wide - 1;
     for k in corner..corner + wide {
-        block(west - reach, north - k, across, 1);
-        block(west - k, north - reach, 1, down);
-        block(east + k, north - reach, 1, down);
-        block(west - reach, south + k, across, 1);
+        times.line((west - reach, north - k), (east + reach, north - k));
+        times.line((west - k, north - reach), (west - k, south + reach));
+        times.line((east + k, north - reach), (east + k, south + reach));
+        times.line((west - reach, south + k), (east + reach, south + k));
     }
     if east < west {
-        return times;
+        return times.0;
     }
-    let mut from = along + 1;
-    while out > along {
-        along += 1;
-        if error < 0 {
-            error += straight;
-            turn += 2;
-        } else {
-            error += turn;
-            turn += 4;
-            out -= 1;
-        }
-        straight += 2;
-        if error < 0 {
+    let mut from = arc.along + 1;
+    while arc.out > arc.along {
+        arc.step();
+        if arc.error < 0 {
             continue;
         }
-        let long = along - from + wide;
-        let (far, near) = (along + wide - 1, out + wide - 1);
-        block(east + out, north - far, wide, long);
-        block(east + from, north - near, long, wide);
-        block(west - far, north - near, long, wide);
-        block(west - near, north - far, wide, long);
-        block(west - near, south + from, wide, long);
-        block(west - far, south + out, long, wide);
-        block(east + from, south + out, long, wide);
-        block(east + out, south + from, wide, long);
-        from = along + 1;
+        let long = arc.along - from + wide;
+        let (far, near) = (arc.along + wide - 1, arc.out + wide - 1);
+        times.block(east + arc.out, north - far, wide, long);
+        times.block(east + from, north - near, long, wide);
+        times.block(west - far, north - near, long, wide);
+        times.block(west - near, north - far, wide, long);
+        times.block(west - near, south + from, wide, long);
+        times.block(west - far, south + arc.out, long, wide);
+        times.block(east + from, south + arc.out, long, wide);
+        times.block(east + arc.out, south + from, wide, long);
+        from = arc.along + 1;
     }
-    times
+    times.0
 }
 
 /// A line's pixels: its ends first brought inside the clip along it, each
@@ -460,6 +494,11 @@ impl Window {
                 (8 - self.depth - x * self.depth % 8) as u8,
             )
         })
+    }
+
+    /// Whether a column of it is even in its bits.
+    pub(super) fn even(&self, x: i32) -> bool {
+        (x + self.origin.0) % 2 == 0
     }
 
     /// Its black: every bit of a pixel set.
@@ -666,8 +705,10 @@ impl Engine {
         self.write(at, &[was & !mask | (value << shift) & mask])
     }
 
-    /// A pixel drawn in a window, within a clip. The pattern is the
-    /// window's, from its corner (on the display, measured; elsewhere not).
+    /// A pixel drawn in a window, within a clip. The pattern, and a gray
+    /// line's dots, are counted in the bits it is drawn in, the display's
+    /// or a window's off the screen, not from the window's corner
+    /// [measured: case:patternplace].
     pub(super) fn plot_in(
         &mut self,
         window: &Window,
@@ -680,7 +721,8 @@ impl Engine {
             return Ok(());
         }
         let was = self.pixel(window, x, y)?;
-        let pattern = self.pattern[y.rem_euclid(8) as usize] & (0x80 >> x.rem_euclid(8)) != 0;
+        let (across, down) = (x + window.origin.0, y + window.origin.1);
+        let pattern = self.pattern[down.rem_euclid(8) as usize] & (0x80 >> across.rem_euclid(8)) != 0;
         // Black at two bits is every bit set: gray lines, frames and
         // patterns are black and white dots still [measured: case:gray#shapes].
         let black = window.black();
@@ -713,9 +755,9 @@ impl Engine {
             }
             Mode::GrayLine { slope } => {
                 let even = match slope {
-                    Slope::Row => x % 2 == 0,
-                    Slope::Column => (x + y).rem_euclid(2) == 0,
-                    Slope::Other => (x + y) % 2 == 0,
+                    Slope::Row => across % 2 == 0,
+                    Slope::Column => (across + down).rem_euclid(2) == 0,
+                    Slope::Other => (across + down) % 2 == 0,
                 };
                 if even { dark } else { light }
             }
@@ -804,12 +846,17 @@ impl Engine {
     }
     /// `WinDrawGrayLine`. One along a row leaves its dots the pattern, for
     /// whatever is filled next [read out: Palm III ROM 3.0 +$4B6C8;
-    /// measured: case:depthcopy#over black at one 2, `WinFillLine` after].
+    /// measured: case:depthcopy#over black at one 2, `WinFillLine` after;
+    /// case:patternleft].
     pub(super) fn win_draw_gray_line(&mut self) -> Answer {
         if self.coord(2)? == self.coord(6)? {
-            self.pattern = [0xAA; 8];
+            self.leave_gray_row();
         }
         self.win_line(Mode::GrayLine { slope: Slope::Other })
+    }
+    /// The pattern a gray row leaves, a field's underline too.
+    pub(super) fn leave_gray_row(&mut self) {
+        self.pattern = [0xAA; 8];
     }
     pub(super) fn win_erase_line(&mut self) -> Answer {
         self.win_line(Mode::Erase)
@@ -824,8 +871,7 @@ impl Engine {
     /// The four rectangle traps: `(RectangleType *rP, UInt16 cornerDiam)`.
     fn win_rectangle(&mut self, mode: Mode) -> Answer {
         let (left, top, width, height) = self.drawn_rectangle(self.arg32(0)?)?;
-        let pixels = filled(left, top, width, height, self.arg16(4)?)?;
-        self.plot_all(pixels, mode)
+        self.rectangle_in_draw([left, top, width, height], self.arg16(4)?, mode)
     }
 
     /// A line drawn in the draw window, between its ends, within its clip.
@@ -842,25 +888,34 @@ impl Engine {
     /// A rectangle drawn in the draw window, rounded.
     pub(super) fn rectangle_in_draw(
         &mut self,
-        [l, t, w, h]: [i32; 4],
+        bounds: [i32; 4],
         diameter: u16,
         mode: Mode,
     ) -> Answer {
-        let pixels = filled(l, t, w, h, diameter)?;
+        let once = matches!(mode, Mode::Invert);
+        let pixels = filled(bounds, diameter)
+            .into_iter()
+            .filter_map(|(at, times)| (!once || times % 2 == 1).then_some(at));
         self.plot_all(pixels, mode)
     }
 
     /// A frame drawn about a rectangle in the draw window; a gray one's
-    /// dots counted from the rectangle's corner.
+    /// dots counted from the rectangle's corner, and left the pattern for
+    /// whatever is filled next [read out: Palm III ROM 3.0 +$4BD90;
+    /// measured: case:patternleft].
     pub(super) fn frame_in_draw(
         &mut self,
         frame: u16,
         [l, t, w, h]: [i32; 4],
         mode: Mode,
     ) -> Answer {
-        let mode = match mode {
-            Mode::Gray { .. } => Mode::Gray { from: (l, t) },
-            mode => mode,
+        let mode = if matches!(mode, Mode::Gray { .. }) {
+            let (across, down) = self.window(self.draw)?.origin;
+            let even = (l + across + t + down) % 2 == 0;
+            self.pattern = std::array::from_fn(|row| if (row % 2 == 0) == even { 0xAA } else { 0x55 });
+            Mode::Gray { from: (l, t) }
+        } else {
+            mode
         };
         let pixels = framed(frame, l, t, w, h)?;
         self.plot_all(pixels, mode)
@@ -882,12 +937,7 @@ impl Engine {
     /// The frame traps: `(FrameType frame, RectangleType *rP)`.
     fn win_frame(&mut self, mode: Mode) -> Answer {
         let (left, top, width, height) = self.drawn_rectangle(self.arg32(2)?)?;
-        let mode = match mode {
-            Mode::Gray { .. } => Mode::Gray { from: (left, top) },
-            mode => mode,
-        };
-        let pixels = framed(self.arg16(0)?, left, top, width, height)?;
-        self.plot_all(pixels, mode)
+        self.frame_in_draw(self.arg16(0)?, [left, top, width, height], mode)
     }
 
     pub(super) fn win_draw_rectangle_frame(&mut self) -> Answer {
@@ -907,13 +957,12 @@ impl Engine {
     /// But where a round corner's blocks overlap: a pixel inverted twice
     /// is as it was.
     pub(super) fn win_invert_rectangle_frame(&mut self) -> Answer {
-        let rectangle = self.drawn_rectangle(self.arg32(2)?)?;
-        let (left, top, width, height) = rectangle;
+        let (left, top, width, height) = self.drawn_rectangle(self.arg32(2)?)?;
         let frame = self.arg16(0)?;
         let mut pixels = framed(frame, left, top, width, height)?;
         let (corner, _, _, wide) = frame_parts(frame);
         if corner > 0 && wide > 0 {
-            for (at, times) in round_frame(rectangle, i32::from(corner), wide) {
+            for (at, times) in round_frame([left, top, width, height], i32::from(corner), wide) {
                 if times % 2 == 0 {
                     pixels.remove(&at);
                 }
@@ -959,8 +1008,7 @@ impl Engine {
     }
 
     /// `void WinSetClip(const RectangleType *rP)`: the clip, within the
-    /// window [measured: case:draw#clip, case:copy#window]. Past the window
-    /// is not measured.
+    /// window [measured: case:draw#clip, case:copy#window].
     pub(super) fn win_set_clip(&mut self) -> Answer {
         let (left, top, width, height) = self.drawn_rectangle(self.arg32(0)?)?;
         self.clip_to([left, top, width, height])
@@ -969,12 +1017,11 @@ impl Engine {
     /// The draw window's clip made a rectangle, within the window.
     pub(super) fn clip_to(&mut self, [left, top, width, height]: [i32; 4]) -> Answer {
         let window = self.drawn_in()?;
-        let clip = Bounds {
-            left: left.max(0),
-            top: top.max(0),
-            right: (left + width).min(window.width),
-            bottom: (top + height).min(window.height),
-        };
+        // One wholly past it, its last column or row [read out: Palm III
+        // ROM 3.0 +$4ADB8; measured: case:wincalls2].
+        let whole = Bounds { left: 0, top: 0, right: window.width, bottom: window.height };
+        let [left, top, width, height] = cut_to(whole, [left, top, width, height]);
+        let clip = Bounds { left, top, right: left + width, bottom: top + height };
         self.set_clip(window.handle, clip)
     }
 
@@ -1037,26 +1084,8 @@ impl Engine {
     pub(super) fn win_clip_rectangle(&mut self) -> Answer {
         let clip = self.drawn_in()?.clip;
         let at = self.arg32(0)?;
-        let [mut x, mut y, mut width, mut height] = self.rect_at(at)?;
-        // As the device cuts it, the clip's right and bottom its last
-        // column and row.
-        let (right, bottom) = (clip.right - 1, clip.bottom - 1);
-        if x < clip.left {
-            width = (width - (clip.left - x)).max(0);
-            x = clip.left;
-        } else if x > right {
-            (x, width) = (right, 0);
-        }
-        if y < clip.top {
-            height = (height - (clip.top - y)).max(0);
-            y = clip.top;
-        } else if y > bottom {
-            // Its width none, and not its height.
-            (y, width) = (bottom, 0);
-        }
-        width = width.min(right + 1 - x);
-        height = height.min(bottom + 1 - y);
-        self.write_rectangle(at, [x, y, width, height])
+        let cut = cut_to(clip, self.rect_at(at)?);
+        self.write_rectangle(at, cut)
     }
 
     /// `void WinGetWindowBounds(RectangleType *rP)`: the draw window's,
@@ -1959,20 +1988,4 @@ pub(super) struct Copied {
     pub(super) to: i32,
     pub(super) from: i32,
     pub(super) offscreen: bool,
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// What the device draws of a round frame is the shape measured of it.
-    #[test]
-    fn a_round_frame_is_its_shape() {
-        for frame in [0x0101, 0x0201, 0x0302, 0x0401, 0x0702] {
-            let (corner, _, _, wide) = frame_parts(frame);
-            let shape = framed(frame, 20, 50, 41, 30).expect("a frame measured");
-            let drawn = round_frame((20, 50, 41, 30), i32::from(corner), wide);
-            assert_eq!(drawn.into_keys().collect::<BTreeSet<_>>(), shape, "{frame:04x}");
-        }
-    }
 }
