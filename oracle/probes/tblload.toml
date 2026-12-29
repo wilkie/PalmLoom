@@ -1,0 +1,3 @@
+about = "A table's text items whose load routine is none, fails, gives nothing or sets the field itself: drawn, grabbed and tapped"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

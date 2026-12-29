@@ -24,9 +24,9 @@ use super::{Answer, Engine, Stop};
 // `FieldType`'s fields.
 const RECT: u32 = 2;
 const ATTR: u32 = 10;
-const TEXT: u32 = 12;
-const HANDLE: u32 = 16;
-const LENGTH: u32 = 24;
+pub(super) const TEXT: u32 = 12;
+pub(super) const HANDLE: u32 = 16;
+pub(super) const LENGTH: u32 = 24;
 const BLOCK: u32 = 26;
 const MAX_CHARS: u32 = 28;
 const SELECTION_FIRST: u32 = 30;

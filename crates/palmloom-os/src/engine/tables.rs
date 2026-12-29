@@ -481,7 +481,18 @@ impl Engine {
                     row,
                     column,
                     slots,
-                } => self.grabbed(table, row, column, slots)?,
+                } => {
+                    // A tap's routine answering an error: nothing edited
+                    // [read out: Palm III ROM 3.0 +$4D836; measured:
+                    // case:tblload#an error, text tapped].
+                    let failed = self.read32(self.column_at(table, column)? + COLUMN_LOAD)? != 0
+                        && self.cpu.registers.d[0] & 0xFFFF != 0;
+                    if failed && matches!(steps.front(), Some(Step::Tapped { .. })) {
+                        steps.pop_front();
+                    } else {
+                        self.grabbed(table, row, column, slots)?;
+                    }
+                }
                 Step::Saved { table, row, column } => {
                     let changed = self.cpu.registers.d[0] & 0xFF != 0;
                     self.saved(table, row, column)?;
@@ -518,9 +529,6 @@ impl Engine {
                     let item = self.item_at(table, row, column)?;
                     if Self::is_text(self.byte(item)?) {
                         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
-                        if routine == 0 {
-                            return fault("a text item without a routine to load it");
-                        }
                         return self.call_loading(routine, table, row, column, bounds, steps);
                     }
                     if self.byte(item)? == CUSTOM_ITEM {
@@ -598,6 +606,8 @@ impl Engine {
 
     /// A text item's routine called to load it, editable or not, the steps
     /// after it waiting; the slots it answers in are just under the stack.
+    /// Without one, the field has no text [read out: Palm III ROM 3.0
+    /// +$4C8AA; measured: case:tblload].
     fn call_load_routine(
         &mut self,
         routine: u32,
@@ -623,6 +633,18 @@ impl Engine {
         };
         let fixed = self.row_flag(table, row, ROW_STATIC)?;
         self.ready_table_field(field, fixed)?;
+        if editable {
+            self.release_field_text(field)?;
+            let item = self.item_at(table, row, column)?;
+            if let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? {
+                let wide = self.text_wide(item, wide)?;
+                self.write_rectangle(field + 2, [x, y, wide, tall])?;
+            }
+            self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;
+        }
+        if routine == 0 {
+            return self.run_steps(steps);
+        }
         for word in [field, slots + 6, slots + 4, slots] {
             at -= 4;
             self.write32(at, word)?;
@@ -666,10 +688,20 @@ impl Engine {
         );
         let note = self.byte(item)? == TEXT_NOTE_ITEM;
         let text_wide = self.text_wide(item, wide)?;
+        // The routine may have given the field its text itself, which what
+        // it answers does not change [read out: Palm III ROM 3.0 +$4C8E0;
+        // measured: case:tblload#its own].
+        let field = slots - FIELD_SIZE;
+        let own = self.read32(field + super::fields::HANDLE)?;
         // Without a handle, the field drawn empty: its underline all the
         // same [measured: case:datebook#first, the Date Book's empty
         // hours].
-        let (text, length) = if handle == 0 {
+        let (text, length) = if own != 0 {
+            (
+                self.read32(field + super::fields::TEXT)?,
+                self.read16(field + super::fields::LENGTH)?,
+            )
+        } else if handle == 0 {
             (0, 0)
         } else {
             let (chunk, _) = self.handle(handle, "a table's text")?;
@@ -1541,9 +1573,6 @@ impl Engine {
             return fault("a text item tapped while the table edits another: not measured");
         }
         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
-        if routine == 0 {
-            return fault("a text item tapped without a routine to load it");
-        }
         let slots = self.cpu.registers.sp() - 8;
         let steps = VecDeque::from([
             Step::Grabbed {
@@ -1683,16 +1712,12 @@ impl Engine {
         let table = self.table_arg()?;
         let (row, column) = (self.arg16(4)?, self.arg16(6)?);
         if self.read16(table + ATTR)? & EDITING != 0 {
-            return fault("TblGrabFocus of a table editing already: not measured");
+            return fault("TblGrabFocus of a table editing already: the device's fatal error [read out: Palm III ROM 3.0 +$4F8FC]");
         }
-        let item = self.item_at(table, row, column)?;
-        if !Self::is_text(self.byte(item)?) {
-            return fault("TblGrabFocus of an item not text: not measured");
-        }
+        // Any item, a number too, though `TblReleaseFocus` lets go only of
+        // a text [read out: Palm III ROM 3.0 +$4F914; measured:
+        // case:tblload#a handle, number].
         let routine = self.read32(self.column_at(table, column)? + COLUMN_LOAD)?;
-        if routine == 0 {
-            return fault("TblGrabFocus of a text item without a routine to load it");
-        }
         let slots = self.cpu.registers.sp() - 8;
         let steps = VecDeque::from([Step::Grabbed {
             table,
@@ -1703,24 +1728,22 @@ impl Engine {
         self.call_load_routine(routine, table, row, column, true, steps)
     }
 
+    /// A text loaded to be edited, its routine's error, if any, not heeded
+    /// [measured: case:tblload#an error, text].
     fn grabbed(&mut self, table: u32, row: u16, column: u16, slots: u32) -> Answer {
-        let item = self.item_at(table, row, column)?;
         let (handle, offset, size) = (
             self.read32(slots)?,
             self.read16(slots + 4)?,
             self.read16(slots + 6)?,
         );
-        let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? else {
+        if self.item_bounds(table, row, column)?.is_none() {
             return fault("TblGrabFocus of an item not shown");
-        };
-        let wide = self.text_wide(item, wide)?;
+        }
         let field = table + TABLE_FIELD;
-        self.write_rectangle(field + 2, [x, y, wide, tall])?;
-        self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;
-        if handle == 0 {
-            // No text, as an empty new address's last name: the field has
-            // none, shown [measured: case:addredit].
-            self.release_field_text(field)?;
+        if self.read32(field + super::fields::HANDLE)? != 0 || handle == 0 {
+            // Its text the routine's own (`draw_loaded`), or no text, as an
+            // empty new address's last name: the field shown [measured:
+            // case:addredit].
             self.show_field(field)?;
         } else {
             self.set_field_text_at(field, handle, u32::from(offset), size)?;

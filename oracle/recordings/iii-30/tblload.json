@@ -1,0 +1,705 @@
+{
+  "case": "tblload",
+  "caseHash": "sha256:2dca5b4eb40d791b41cd288c29e2bd9a7c9086682ca8a1cc33ee763bbbe20518",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "9913723D 1360 0 0 159 62"
+        },
+        {
+          "args": "a handle",
+          "function": "drawn",
+          "result": "9913723D 1360 0 0 159 62",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle",
+          "function": "table",
+          "result": "12 --",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine",
+          "function": "table",
+          "result": "0 E- -0.0 0 -",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text",
+          "function": "table",
+          "result": "1 E- -5.5 5 T",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, number",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, number",
+          "function": "table",
+          "result": "1 E- -5.5 5 T",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, number, let go",
+          "function": "table",
+          "result": "0 E- -5.5 5 T",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, number, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, note",
+          "function": "drawn",
+          "result": "9913723D 1360 0 0 159 62",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, note",
+          "function": "table",
+          "result": "1 E- -5.5 5 T",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, note, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "a handle"
+        },
+        {
+          "args": "tap 10 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine tapped",
+          "function": "event",
+          "result": "1",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine tapped",
+          "function": "event",
+          "result": "18",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine tapped",
+          "function": "event",
+          "result": "19",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine tapped",
+          "function": "event",
+          "result": "2",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, no routine tapped",
+          "function": "table",
+          "result": "0 EI F0.0 0 -",
+          "section": "a handle"
+        },
+        {
+          "args": "tap 50 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text tapped",
+          "function": "event",
+          "result": "1",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text tapped",
+          "function": "event",
+          "result": "18",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text tapped",
+          "function": "event",
+          "result": "19",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text tapped",
+          "function": "event",
+          "result": "2",
+          "section": "a handle"
+        },
+        {
+          "args": "a handle, text tapped",
+          "function": "table",
+          "result": "1 EI F1.1 5 T",
+          "section": "a handle"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "a handle"
+        },
+        {
+          "args": "nothing",
+          "function": "drawn",
+          "result": "445B5369 1012 0 0 159 62",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing",
+          "function": "table",
+          "result": "6 --",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine",
+          "function": "drawn",
+          "result": "C44460BD 1294 0 0 159 62",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine",
+          "function": "table",
+          "result": "0 E- -0.0 0 -",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text",
+          "function": "drawn",
+          "result": "C44460BD 1294 0 0 159 62",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text",
+          "function": "table",
+          "result": "1 E- -0.0 0 -",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, number",
+          "function": "drawn",
+          "result": "C44460BD 1294 0 0 159 62",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, number",
+          "function": "table",
+          "result": "1 E- -0.0 0 -",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, number, let go",
+          "function": "table",
+          "result": "0 E- -0.0 0 -",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, number, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, note",
+          "function": "drawn",
+          "result": "445B5369 1012 0 0 159 62",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, note",
+          "function": "table",
+          "result": "1 E- -0.0 0 -",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, note, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "nothing"
+        },
+        {
+          "args": "tap 10 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine tapped",
+          "function": "event",
+          "result": "1",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine tapped",
+          "function": "event",
+          "result": "18",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine tapped",
+          "function": "event",
+          "result": "19",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine tapped",
+          "function": "event",
+          "result": "2",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, no routine tapped",
+          "function": "table",
+          "result": "0 EI F0.0 0 -",
+          "section": "nothing"
+        },
+        {
+          "args": "tap 50 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text tapped",
+          "function": "event",
+          "result": "1",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text tapped",
+          "function": "event",
+          "result": "18",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text tapped",
+          "function": "event",
+          "result": "19",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text tapped",
+          "function": "event",
+          "result": "2",
+          "section": "nothing"
+        },
+        {
+          "args": "nothing, text tapped",
+          "function": "table",
+          "result": "1 EI F0.0 0 -",
+          "section": "nothing"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "C44460BD 1294 0 0 159 62",
+          "section": "nothing"
+        },
+        {
+          "args": "an error",
+          "function": "drawn",
+          "result": "9913723D 1360 0 0 159 62",
+          "section": "an error"
+        },
+        {
+          "args": "an error",
+          "function": "table",
+          "result": "6 --",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine",
+          "function": "table",
+          "result": "0 E- -0.0 0 -",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "an error"
+        },
+        {
+          "args": "an error, text",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "an error"
+        },
+        {
+          "args": "an error, text",
+          "function": "table",
+          "result": "1 E- -5.5 5 T",
+          "section": "an error"
+        },
+        {
+          "args": "an error, text, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "an error"
+        },
+        {
+          "args": "an error, number",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "an error"
+        },
+        {
+          "args": "an error, number",
+          "function": "table",
+          "result": "1 E- -5.5 5 T",
+          "section": "an error"
+        },
+        {
+          "args": "an error, number, let go",
+          "function": "table",
+          "result": "0 E- -5.5 5 T",
+          "section": "an error"
+        },
+        {
+          "args": "an error, number, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "an error"
+        },
+        {
+          "args": "an error, note",
+          "function": "drawn",
+          "result": "9913723D 1360 0 0 159 62",
+          "section": "an error"
+        },
+        {
+          "args": "an error, note",
+          "function": "table",
+          "result": "1 E- -5.5 5 T",
+          "section": "an error"
+        },
+        {
+          "args": "an error, note, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "an error"
+        },
+        {
+          "args": "tap 10 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine tapped",
+          "function": "event",
+          "result": "1",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine tapped",
+          "function": "event",
+          "result": "18",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine tapped",
+          "function": "event",
+          "result": "19",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine tapped",
+          "function": "event",
+          "result": "2",
+          "section": "an error"
+        },
+        {
+          "args": "an error, no routine tapped",
+          "function": "table",
+          "result": "0 EI F0.0 0 -",
+          "section": "an error"
+        },
+        {
+          "args": "tap 50 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "an error"
+        },
+        {
+          "args": "an error, text tapped",
+          "function": "event",
+          "result": "1",
+          "section": "an error"
+        },
+        {
+          "args": "an error, text tapped",
+          "function": "event",
+          "result": "18",
+          "section": "an error"
+        },
+        {
+          "args": "an error, text tapped",
+          "function": "event",
+          "result": "2",
+          "section": "an error"
+        },
+        {
+          "args": "an error, text tapped",
+          "function": "table",
+          "result": "1 --",
+          "section": "an error"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "190C41E9 1642 0 0 159 62",
+          "section": "an error"
+        },
+        {
+          "args": "its own",
+          "function": "drawn",
+          "result": "5713704C 1240 0 0 159 62",
+          "section": "its own"
+        },
+        {
+          "args": "its own",
+          "function": "table",
+          "result": "6 --",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine",
+          "function": "drawn",
+          "result": "D70C4398 1522 0 0 159 62",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine",
+          "function": "table",
+          "result": "0 E- -0.0 0 -",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text",
+          "function": "drawn",
+          "result": "D70C4398 1522 0 0 159 62",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text",
+          "function": "table",
+          "result": "1 E- -3.3 3 O",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "its own"
+        },
+        {
+          "args": "its own, number",
+          "function": "drawn",
+          "result": "D70C4398 1522 0 0 159 62",
+          "section": "its own"
+        },
+        {
+          "args": "its own, number",
+          "function": "table",
+          "result": "1 E- -3.3 3 O",
+          "section": "its own"
+        },
+        {
+          "args": "its own, number, let go",
+          "function": "table",
+          "result": "0 E- -3.3 3 O",
+          "section": "its own"
+        },
+        {
+          "args": "its own, number, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "its own"
+        },
+        {
+          "args": "its own, note",
+          "function": "drawn",
+          "result": "5713704C 1240 0 0 159 62",
+          "section": "its own"
+        },
+        {
+          "args": "its own, note",
+          "function": "table",
+          "result": "1 E- -3.3 3 O",
+          "section": "its own"
+        },
+        {
+          "args": "its own, note, let go",
+          "function": "table",
+          "result": "0 --",
+          "section": "its own"
+        },
+        {
+          "args": "tap 10 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine tapped",
+          "function": "event",
+          "result": "1",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine tapped",
+          "function": "event",
+          "result": "18",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine tapped",
+          "function": "event",
+          "result": "19",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine tapped",
+          "function": "event",
+          "result": "2",
+          "section": "its own"
+        },
+        {
+          "args": "its own, no routine tapped",
+          "function": "table",
+          "result": "0 EI F0.0 0 -",
+          "section": "its own"
+        },
+        {
+          "args": "tap 50 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text tapped",
+          "function": "event",
+          "result": "1",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text tapped",
+          "function": "event",
+          "result": "18",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text tapped",
+          "function": "event",
+          "result": "19",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text tapped",
+          "function": "event",
+          "result": "2",
+          "section": "its own"
+        },
+        {
+          "args": "its own, text tapped",
+          "function": "table",
+          "result": "1 EI F1.1 3 O",
+          "section": "its own"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "D70C4398 1522 0 0 159 62",
+          "section": "its own"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
