@@ -576,13 +576,23 @@ impl Engine {
     /// which takes some 51,250, or 52,750 where it moves: a program's loop
     /// of 79.6 ticks 94.3, the pen held, and 94.7, dragged [measured:
     /// case:penload, traced].
+    ///
+    /// A hard button pressed or let go, its interrupt looks at the keys at
+    /// this tick and the four after, 7,000 each (Balloon's loop, one press,
+    /// some 28,800 more over the press and four of them, 7,500 over the
+    /// fifth: traced).
     fn spent(&mut self) {
+        const KEYS_READ: u64 = 7_000;
         const HELD: u64 = 51_250;
         const DRAGGED: u64 = 52_750;
         while self.cpu.cycles - self.cycles_counted >= CYCLES_PER_TICK {
             self.cycles_counted += CYCLES_PER_TICK;
             self.events.ticks += 1;
             self.cycles_counted -= self.checked();
+            let ticks = self.events.ticks;
+            if self.button_keys().iter().any(|&at| (at..at + 5).contains(&ticks)) {
+                self.cycles_counted -= KEYS_READ;
+            }
             if self.digitizer_read() {
                 self.cycles_counted -= if self.dragged() { DRAGGED } else { HELD };
             } else {

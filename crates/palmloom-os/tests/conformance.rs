@@ -160,7 +160,7 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
             engine.play(Step::Keys { text: text.as_bytes().to_vec(), at: tick, into: into_tick(frame) });
         } else if let Some(name) = step["button"].as_str() {
             let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
-            if !engine.play(Step::Button { name: name.to_string(), at: tick + 1, held }) {
+            if !engine.play(Step::Button { name: name.to_string(), at: tick + 1, early: 165_806 - into_tick(frame), held }) {
                 return Err(format!("a hard button the engine does not press: {name}"));
             }
         } else {

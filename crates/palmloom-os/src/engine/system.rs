@@ -920,11 +920,20 @@ impl Engine {
 }
 
 impl Engine {
-    /// `UInt32 KeyCurrentState(void)`: the hard keys held down, none, as
-    /// the host presses none.
-    #[allow(clippy::unnecessary_wraps)]
+    /// `UInt32 KeyCurrentState(void)`: the hard buttons down as it is
+    /// called, a bit each, the scroll button's `up` 2 and `down` 4
+    /// [measured: case:corpus/gravkeys, its menu's arrow moved by `down`;
+    /// read out: Palm III ROM 3.0 +$1DF28, +$1DFE6 to +$1E004].
     pub(super) fn key_current_state(&mut self) -> Answer {
-        self.cpu.registers.d[0] = 0;
+        let mut state = 0;
+        for character in self.buttons_down() {
+            state |= match character {
+                0x0B => 2,
+                0x0C => 4,
+                _ => return fault("KeyCurrentState with a button but the scroll button down: not measured"),
+            };
+        }
+        self.cpu.registers.d[0] = state;
         Ok(())
     }
 

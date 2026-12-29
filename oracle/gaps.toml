@@ -305,3 +305,17 @@ configuration = "iii-30"
 kind = "gap"
 agree = "1/13"
 reason = "Within 2.1 parts in a hundred. The reference's two halves, the same calls of the same bitmap two bytes apart, differ by up to four ticks of 320 and by as much the other way when run in a form's window, so what makes the difference is not where the bitmap is, and is not found. PalmLoom's costs are between these and what the reference spends in PAC (traced), 1 to 3 parts in a hundred less, and give trapcost10 and trapcost16 exactly."
+
+[[gap]]
+case = "corpus/balloonkeys"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p9" }
+kind = "gap"
+reason = "The game's loop polls for events and draws at once, and PalmLoom's makes the reference's calls in their order for 8,400 calls and 1,450 ticks, falling 0.94 of a tick behind the reference's count (traced), some 100 clocks a call of several traps. A tap then comes on another turn of the loop, and the balloons are drawn otherwise."
+
+[[gap]]
+case = "corpus/balloonkeys"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p15" }
+kind = "gap"
+reason = "The game's loop polls for events and draws at once, and PalmLoom's makes the reference's calls in their order for 8,400 calls and 1,450 ticks, falling 0.94 of a tick behind the reference's count (traced), some 100 clocks a call of several traps. A tap then comes on another turn of the loop, and the balloons are drawn otherwise."

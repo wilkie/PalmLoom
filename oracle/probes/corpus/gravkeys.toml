@@ -1,0 +1,114 @@
+about = "Grav: keys typed and the scroll button pressed while its menu polls KeyCurrentState"
+program = "game-grav"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [77, 111]
+
+[[timeline]]
+at = 3.25
+keys = "Hi"
+
+[[timeline]]
+at = 4.30
+picture = "p1"
+
+[[timeline]]
+at = 4.5
+keys = "x\ny"
+
+[[timeline]]
+at = 5.75
+keys = "Hi"
+
+[[timeline]]
+at = 6.80
+picture = "p3"
+
+[[timeline]]
+at = 7.0
+keys = "Hi"
+
+[[timeline]]
+at = 8.25
+tap = [5, 146]
+
+[[timeline]]
+at = 9.30
+picture = "p5"
+
+[[timeline]]
+at = 9.5
+tap = [22, 118]
+
+[[timeline]]
+at = 10.75
+tap = [66, 25]
+hold = 0.8
+
+[[timeline]]
+at = 11.80
+picture = "p7"
+
+[[timeline]]
+at = 12.0
+keys = "x\ny"
+
+[[timeline]]
+at = 13.25
+tap = [143, 138]
+
+[[timeline]]
+at = 14.30
+picture = "p9"
+
+[[timeline]]
+at = 14.5
+button = "down"
+
+[[timeline]]
+at = 15.75
+button = "up"
+
+[[timeline]]
+at = 16.80
+picture = "p11"
+
+[[timeline]]
+at = 17.0
+tap = [48, 146]
+
+[[timeline]]
+at = 18.25
+keys = "q"
+
+[[timeline]]
+at = 19.30
+picture = "p13"
+
+[[timeline]]
+at = 19.5
+tap = [96, 72]
+
+[[timeline]]
+at = 20.75
+button = "down"
+
+[[timeline]]
+at = 21.80
+picture = "p15"
+
+[[timeline]]
+at = 22.0
+button = "down"
+
+[[timeline]]
+at = 23.25
+tap = [149, 111]
+
+[[timeline]]
+at = 24.30
+picture = "p17"

@@ -208,6 +208,9 @@ pub(super) struct Events {
     /// tick it was lifted and the column it left, for the emulator's
     /// battery.
     pub(super) presses: Vec<(u32, u32, i16)>,
+    /// The hard buttons pressed so far: the character of each, the tick it
+    /// went down so many clocks before, and the ticks it was held.
+    pub(super) button_presses: Vec<(u16, u32, u64, u32)>,
     said_down: bool,
     /// Whether the window under the pen has been made active for it.
     entered_for_pen: bool,
@@ -366,8 +369,9 @@ pub enum Step {
     /// Keys typed, their characters queued at a tick and so many of the
     /// processor's clocks into it.
     Keys { text: Vec<u8>, at: u32, into: u64 },
-    /// A hard button pressed at a tick, by its name, and held so many.
-    Button { name: String, at: u32, held: u32 },
+    /// A hard button pressed so many of the processor's clocks before a
+    /// tick, by its name, and held so many ticks.
+    Button { name: String, at: u32, early: u64, held: u32 },
 }
 
 /// A probe's request for later (`oracle/host/record.lua`).
@@ -394,17 +398,20 @@ pub(super) enum Later {
         into: u64,
     },
     /// A hard button the host presses: its key's character, when it goes
-    /// down and how long it is held, in ticks.
+    /// down, so many clocks before a tick, and how long it is held, in
+    /// ticks.
     Button {
         character: u16,
         at: u32,
+        early: u64,
         held: u32,
     },
-    /// A key the system queues of itself, and when, in ticks: a hard
-    /// button's as it is let go.
+    /// A key the system queues of itself, and when, so many clocks before
+    /// a tick: a hard button's as it is let go.
     Key {
         key: [u16; 3],
         at: u32,
+        early: u64,
     },
     /// A picture, and when it is taken: the tick, and the clocks into it,
     /// where they are known.
@@ -431,6 +438,7 @@ impl Default for Events {
             active: 0,
             exited: 0,
             activating: None,
+            button_presses: Vec::new(),
             changes: VecDeque::new(),
             touch: None,
             presses: Vec::new(),
@@ -769,11 +777,11 @@ impl Engine {
                 ticks: held,
             },
             Step::Keys { text, at, into } => Later::Keys { text, at, into },
-            Step::Button { name, at, held } => {
+            Step::Button { name, at, early, held } => {
                 let Some(character) = button_character(&name) else {
                     return false;
                 };
-                Later::Button { character, at, held }
+                Later::Button { character, at, early, held }
             }
         };
         self.events.later.push_back(later);
@@ -1198,8 +1206,19 @@ impl Engine {
         const AT_ONCE: u64 = 7_362;
         let (at, timeout, before) = (self.arg32(0)?, self.arg32(4)?, self.events.ticks);
         self.evt_get_event()?;
-        if timeout != 0 && self.events.ticks == before && matches!(self.read16(at)?, PEN_DOWN | PEN_UP) {
+        let kind = self.read16(at)?;
+        if timeout != 0 && self.events.ticks == before && matches!(kind, PEN_DOWN | PEN_UP) {
             self.cpu.cycles += AT_ONCE;
+        }
+        // A key's takes 1,762 less, 5,991 with the program's own (16 of
+        // three programs', traced).
+        if self.events.ticks == before && kind == KEY_DOWN {
+            const KEY_LESS: u64 = 1_762;
+            if timeout == 0 {
+                self.cpu.cycles = self.cpu.cycles.saturating_sub(KEY_LESS);
+            } else {
+                self.cpu.cycles += AT_ONCE - KEY_LESS;
+            }
         }
         Ok(())
     }
@@ -2070,7 +2089,7 @@ impl Engine {
             return None;
         }
         match self.events.later.remove(index) {
-            Some(Later::Button { character, at, held }) => {
+            Some(Later::Button { character, at, held, .. }) => {
                 self.events.ticks = self.events.ticks.max(at + held);
                 Some(character)
             }
@@ -2193,12 +2212,12 @@ impl Engine {
                 self.type_keys(&text);
             }
             Some(Later::Stroke { points, at, ms }) => self.stroke_now(points, at, ms),
-            Some(Later::Button { character, at, held }) => {
-                self.events.ticks = self.events.ticks.max(at);
-                self.press_button(character, at, held);
+            Some(Later::Button { character, at, early, held }) => {
+                self.woken_by_key(at, early);
+                self.press_button(character, at, early, held);
             }
-            Some(Later::Key { key, at }) => {
-                self.events.ticks = self.events.ticks.max(at);
+            Some(Later::Key { key, at, early }) => {
+                self.woken_by_key(at, early);
                 self.enqueue_key(key);
             }
             _ => {}
@@ -2217,12 +2236,28 @@ impl Engine {
     /// down, and again as it is let go with the auto-repeat modifier too;
     /// as it goes down, with auto-repeat's too where the button pressed
     /// last, a second before, was this one [measured: case:buttonpress].
-    fn press_button(&mut self, character: u16, at: u32, held: u32) {
+    fn press_button(&mut self, character: u16, at: u32, early: u64, held: u32) {
+        self.events.button_presses.push((character, at, early, held));
         let again = self.events.last_button.replace(character) == Some(character);
         let modifiers = if again { COMMAND | AUTO_REPEAT } else { COMMAND };
         self.enqueue_key([character, 0, modifiers]);
         let key = [character, 0, COMMAND | AUTO_REPEAT];
-        self.events.later.push_back(Later::Key { key, at: at + held });
+        self.events.later.push_back(Later::Key { key, at: at + held, early });
+    }
+
+    /// The processor woken by a hard button's key, so many clocks before a
+    /// tick: the program goes on 14,047 clocks after (11 of four
+    /// programs', every one of them, traced), not at the tick.
+    fn woken_by_key(&mut self, at: u32, early: u64) {
+        const AWAKE: u64 = 14_000;
+        if early == 0 || at <= self.events.ticks {
+            self.events.ticks = self.events.ticks.max(at);
+            return;
+        }
+        self.events.ticks = at - 1;
+        let into = (CYCLES_PER_TICK + AWAKE).saturating_sub(early);
+        self.cycles_counted = self.cpu.cycles.saturating_sub(into);
+        self.spent();
     }
 
 
@@ -2251,9 +2286,9 @@ impl Engine {
                 Later::Keys { text, at, into } if at < ticks || (at == ticks && into <= now) => {
                     self.type_keys(&text);
                 }
-                Later::Key { key, at } if at <= ticks => self.enqueue_key(key),
-                Later::Button { character, at, held } if at <= ticks => {
-                    self.press_button(character, at, held);
+                Later::Key { key, at, .. } if at <= ticks => self.enqueue_key(key),
+                Later::Button { character, at, early, held } if at <= ticks => {
+                    self.press_button(character, at, early, held);
                 }
                 Later::Stroke { at, .. } | Later::Tap { at, .. }
                     if at <= ticks && pen.is_none() && free =>
@@ -2279,6 +2314,41 @@ impl Engine {
             }
             _ => {}
         }
+    }
+
+    /// The hard buttons pressed, and those of a press the program has not
+    /// come to with them.
+    fn buttons(&self) -> impl Iterator<Item = (u16, u32, u64, u32)> + '_ {
+        let coming = self.events.later.iter().filter_map(|later| match *later {
+            Later::Button { character, at, early, held } => Some((character, at, early, held)),
+            _ => None,
+        });
+        self.events.button_presses.iter().copied().chain(coming)
+    }
+
+    /// The ticks the hard buttons' keys come at, as each goes down and as
+    /// it is let go.
+    pub(super) fn button_keys(&self) -> Vec<u32> {
+        self.buttons().flat_map(|(_, at, _, held)| [at, at + held]).collect()
+    }
+
+    /// The characters of the hard buttons down now, as the system keeps
+    /// them: from the interrupt each gives as it goes down till a fifth
+    /// tick running finds it up [read out: Palm III ROM 3.0 +$1E1C0 to
+    /// +$1E1F2]. The emulator's port reads as up however long it is held,
+    /// and its letting go gives the interrupt again, so it is down twice,
+    /// for five ticks each [measured: case:corpus/gravkeys, its trace].
+    pub(super) fn buttons_down(&mut self) -> Vec<u16> {
+        self.read_pen_requests();
+        let into = self.cpu.cycles.saturating_sub(self.cycles_counted);
+        let clocks = |tick: u32| u64::from(tick) * CYCLES_PER_TICK;
+        let now = clocks(self.events.ticks) + into;
+        self.buttons()
+            .filter(|&(_, at, early, held)| {
+                [at, at + held].into_iter().any(|from| now + early >= clocks(from) && now < clocks(from + 4))
+            })
+            .map(|(character, ..)| character)
+            .collect()
     }
 
     /// The stroke the pen has drawn, taken: its points and milliseconds,
@@ -2685,7 +2755,7 @@ fn button_request(args: &str, ms: u32, ticks: u32) -> Option<Later> {
     let (button, after) = args.strip_prefix("press ")?.split_once(" after ")?;
     let after = after.parse::<u32>().ok()?;
     let character = button_character(button)?;
-    Some(Later::Button { character, at: ticks + after / 10, held: ms / 10 })
+    Some(Later::Button { character, at: ticks + after / 10, early: 0, held: ms / 10 })
 }
 
 /// The character of a hard button's key, by the host's name for it, where

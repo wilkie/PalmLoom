@@ -2007,7 +2007,11 @@ to wake it, never. The window made active again as the Tips closes has its exit
 and enter given to the program (`corpus/tinylifekeys`). Typed while a program
 sleeps, they come after the event of what wakes it (`corpus/calconvekeys`). A
 field taking the focus lets go of any shift, a program's own too, unless it
-shifts itself and is empty (`corpus/gemhuntkeys`). The category editor
+shifts itself and is empty (`corpus/gemhuntkeys`). A hard button's key ends a
+wait where it falls within a tick; `KeyCurrentState` has the button down for
+five ticks as it is pressed and five more as it is let go, the emulator's port
+reading as up between (`corpus/gravkeys`); and the press has the battery
+converted and costs its interrupts (`corpus/balloonkeys`). The category editor
 types what it is given, and pages its list at the scroll buttons
 (`memocatkeys`).
 

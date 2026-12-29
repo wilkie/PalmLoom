@@ -307,15 +307,21 @@ impl Engine {
         // [measured: case:corpus/tjtaps, its trace].
         let waiting = self.pen_waiting().filter(|&(down, _)| down <= now);
         let taken = self.events.presses.iter().map(|&(down, lift, _)| (down, lift));
-        let mut pens: Vec<(u32, u32)> = taken.chain(waiting).collect();
-        pens.sort_unstable();
-        for (down, lift) in pens {
+        // A hard button's key has it run, and the timer goes on as it was
+        // [measured: case:corpus/balloonkeys, its trace].
+        let buttons = self.button_keys().into_iter().filter(|&at| at <= now);
+        let pens = taken.chain(waiting).map(|(down, lift)| (down, lift, true));
+        let mut ran: Vec<(u32, u32, bool)> = pens.chain(buttons.map(|at| (at, at, false))).collect();
+        ran.sort_unstable();
+        for (down, lift, pen) in ran {
             while due <= down.min(now) {
                 run(due);
                 due += BATTERY_AGAIN;
             }
             run(lift);
-            due = lift.saturating_add(BATTERY_AGAIN);
+            if pen {
+                due = lift.saturating_add(BATTERY_AGAIN);
+            }
         }
         while due <= now {
             run(due);

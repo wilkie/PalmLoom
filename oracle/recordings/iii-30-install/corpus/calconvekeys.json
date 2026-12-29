@@ -1,5 +1,5 @@
 {
-  "case": "corpus/scoutlocal_calconve",
+  "case": "corpus/calconvekeys",
   "caseHash": "sha256:251188ac17f799a6ec414850c6135e6949f7bbeb2aa4131ae81aebd53d4220d1",
   "configuration": "iii-30-install",
   "observations": {

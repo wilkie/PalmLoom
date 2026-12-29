@@ -1,5 +1,5 @@
 {
-  "case": "corpus/scoutlocal_gemhunt",
+  "case": "corpus/gemhuntkeys",
   "caseHash": "sha256:5e299f735e4e285756b6fc31eee1bcff66830861864522b2ec5c56a06ea40815",
   "configuration": "iii-30-install",
   "observations": {
