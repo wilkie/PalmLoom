@@ -1,0 +1,3 @@
+about = "A field a drag scrolls, pictured while the pen is held outside it and back within"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

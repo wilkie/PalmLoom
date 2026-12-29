@@ -1123,6 +1123,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `ctldrag` | A button, check box, push buttons, selector trigger and repeating button with the pen held on them, slid off and back: how they show, and the events they queue |
 | `tablehold` | A table's check box, label, number, date, popup, custom item and note with the pen held on them, slid off and back: how they show, and the events queued |
 | `heldselect` | Text dragged over in fields, one after another, and a form's title's "i", pictured while the pen is held |
+| `heldscroll` | A field of ninety lines a drag scrolls, pictured while the pen is held below and above it and back within |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

@@ -1689,6 +1689,11 @@ impl Engine {
             .map_or(tick, |&(_, up)| up)
     }
 
+    /// Whether a picture is asked for by a tick.
+    pub(super) fn picture_due(&self, till: u32) -> bool {
+        self.events.later.iter().any(|later| matches!(later, Later::Picture { at, .. } if *at <= till))
+    }
+
     pub(super) fn pictures_taken(&mut self, until: Option<u32>) -> Answer {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {

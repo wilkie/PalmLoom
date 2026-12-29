@@ -2499,9 +2499,9 @@ impl Engine {
 
     /// The text from where the pen went down in a field to where it is
     /// shown selected as it goes, the insertion point with it, till it is
-    /// lifted or leaves the field where that scrolls it [read out: Palm III
-    /// ROM 3.0 +$380EC to +$381A8; measured: case:heldselect]. What
-    /// scrolls is shown only as it is lifted, unlike the device.
+    /// lifted or leaves the field where that scrolls it, which
+    /// `dragged_scrolling` shows [read out: Palm III ROM 3.0 +$380EC to
+    /// +$381A8; measured: case:heldselect].
     fn selection_followed(&mut self, field: u32, down: (i32, i32)) -> Answer {
         let anchor = self.offset_at(field, down)?;
         let (_, top, _, height) = self.plain_rectangle(field + RECT)?;
@@ -2622,6 +2622,9 @@ impl Engine {
         let mut now = 0.0_f64;
         for (tick, (x, y)) in samples {
             let point = (x - left, y - over);
+            if scrolled {
+                self.scrolled_shown(field, (anchor, until), shown, tick)?;
+            }
             let next = f64::from(tick + 2);
             // None read once it is found lifted, four ticks before the end.
             now = now.max(f64::from(tick)) + if tick + 2 < last { READ } else { 0.0 };
@@ -2634,6 +2637,9 @@ impl Engine {
             }
             let above = point.1 < top;
             while now < next && if above { shown > 0 } else { shown + visible < total } {
+                if scrolled {
+                    self.scrolled_shown(field, (anchor, until), shown, now as u32)?;
+                }
                 shown = if above { shown - 1 } else { shown + 1 };
                 until = line_start(if above { shown } else { shown + visible });
                 scrolled = true;
@@ -2653,6 +2659,24 @@ impl Engine {
             self.queue_field_changed(field)?;
         }
         Ok(true)
+    }
+
+    /// A field a drag scrolls as it shows till a tick, its text selected
+    /// from where the drag began: drawn only where a picture is due by
+    /// then [measured: case:heldscroll].
+    fn scrolled_shown(&mut self, field: u32, (from, to): (usize, usize), top: usize, till: u32) -> Answer {
+        if !self.picture_due(till) {
+            return Ok(());
+        }
+        let kept = self.fields.kept.get(&field).copied();
+        self.set_top_line(field, top);
+        self.set_selection(field, (from.min(to) as u16, from.max(to) as u16))?;
+        self.redraw_field(field)?;
+        self.pictures_taken(Some(till))?;
+        if let Some(kept) = kept {
+            self.fields.kept.insert(field, kept);
+        }
+        Ok(())
     }
 
     fn set_top_line(&mut self, field: u32, top: usize) {

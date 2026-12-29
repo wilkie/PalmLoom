@@ -1,0 +1,8 @@
+// The form whose field the heldscroll probe scrolls.
+
+FORM ID 3720 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Dragged"
+    FIELD ID 3722 AT (10 40 100 44) UNDERLINED MAXCHARS 800 EDITABLE MULTIPLELINES
+END
