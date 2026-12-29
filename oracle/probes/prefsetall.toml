@@ -1,0 +1,3 @@
+about = "PrefSetPreferences changing Auto-off, the formats, the sound levels and the country, and the choices PrefGetPreference then answers"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

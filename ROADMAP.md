@@ -2043,6 +2043,10 @@ A form's field given the focus by a tap sets Graffiti's shift, as one given it
 any other way does, so a caps lock the program had set goes off
 (`corpus/flipfivekeys`).
 
+`PrefSetPreferences` changes the country, the formats and Auto-off as well,
+and `PrefGetPreference` answers them so, though not the sound levels it sets
+(`prefsetall`); a clock of the corpus stopped at it before.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

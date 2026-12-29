@@ -1,0 +1,549 @@
+{
+  "case": "prefsetall",
+  "caseHash": "sha256:74b06c9e137e122461d6380a698ddafbde22504626b374791c6df21d81a38213",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "preferences",
+          "result": "000417000700010002000000000000000000"
+        },
+        {
+          "args": "before 1",
+          "function": "choice",
+          "result": "23"
+        },
+        {
+          "args": "before 2",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 3",
+          "function": "choice",
+          "result": "7"
+        },
+        {
+          "args": "before 4",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 5",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "before 6",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 7",
+          "function": "choice",
+          "result": "2"
+        },
+        {
+          "args": "before 8",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 9",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 10",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 11",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 12",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before 13",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "before",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "before",
+          "function": "alarm volume",
+          "result": "64"
+        },
+        {
+          "args": "auto-off",
+          "function": "preferences",
+          "result": "000417000700010003000000000000000000"
+        },
+        {
+          "args": "auto-off 1",
+          "function": "choice",
+          "result": "23"
+        },
+        {
+          "args": "auto-off 2",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 3",
+          "function": "choice",
+          "result": "7"
+        },
+        {
+          "args": "auto-off 4",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 5",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "auto-off 6",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 7",
+          "function": "choice",
+          "result": "3"
+        },
+        {
+          "args": "auto-off 8",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 9",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 10",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 11",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 12",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off 13",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "auto-off",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "auto-off",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "auto-off",
+          "function": "alarm volume",
+          "result": "64"
+        },
+        {
+          "args": "120",
+          "function": "auto-off time",
+          "result": "120"
+        },
+        {
+          "args": "formats",
+          "function": "preferences",
+          "result": "000417010801020103000000000000000000"
+        },
+        {
+          "args": "formats 1",
+          "function": "choice",
+          "result": "23"
+        },
+        {
+          "args": "formats 2",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "formats 3",
+          "function": "choice",
+          "result": "8"
+        },
+        {
+          "args": "formats 4",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "formats 5",
+          "function": "choice",
+          "result": "2"
+        },
+        {
+          "args": "formats 6",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "formats 7",
+          "function": "choice",
+          "result": "3"
+        },
+        {
+          "args": "formats 8",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "formats 9",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "formats 10",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "formats 11",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "formats 12",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "formats 13",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "formats",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "formats",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "formats",
+          "function": "alarm volume",
+          "result": "64"
+        },
+        {
+          "args": "levels",
+          "function": "preferences",
+          "result": "000417010801020103010101000000000000"
+        },
+        {
+          "args": "levels 1",
+          "function": "choice",
+          "result": "23"
+        },
+        {
+          "args": "levels 2",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "levels 3",
+          "function": "choice",
+          "result": "8"
+        },
+        {
+          "args": "levels 4",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "levels 5",
+          "function": "choice",
+          "result": "2"
+        },
+        {
+          "args": "levels 6",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "levels 7",
+          "function": "choice",
+          "result": "3"
+        },
+        {
+          "args": "levels 8",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "levels 9",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "levels 10",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "levels 11",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "levels 12",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "levels 13",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "levels",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "levels",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "levels",
+          "function": "alarm volume",
+          "result": "64"
+        },
+        {
+          "args": "country",
+          "function": "preferences",
+          "result": "000405010801020103010101000000000000"
+        },
+        {
+          "args": "country 1",
+          "function": "choice",
+          "result": "5"
+        },
+        {
+          "args": "country 2",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "country 3",
+          "function": "choice",
+          "result": "8"
+        },
+        {
+          "args": "country 4",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "country 5",
+          "function": "choice",
+          "result": "2"
+        },
+        {
+          "args": "country 6",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "country 7",
+          "function": "choice",
+          "result": "3"
+        },
+        {
+          "args": "country 8",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "country 9",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "country 10",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "country 11",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "country 12",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "country 13",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "country",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "country",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "country",
+          "function": "alarm volume",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "preferences",
+          "result": "000417000700010002000000000000000000"
+        },
+        {
+          "args": "back 1",
+          "function": "choice",
+          "result": "23"
+        },
+        {
+          "args": "back 2",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 3",
+          "function": "choice",
+          "result": "7"
+        },
+        {
+          "args": "back 4",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 5",
+          "function": "choice",
+          "result": "1"
+        },
+        {
+          "args": "back 6",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 7",
+          "function": "choice",
+          "result": "2"
+        },
+        {
+          "args": "back 8",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 9",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 10",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 11",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 12",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back 13",
+          "function": "choice",
+          "result": "0"
+        },
+        {
+          "args": "back",
+          "function": "system volume",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "game volume",
+          "result": "64"
+        },
+        {
+          "args": "back",
+          "function": "alarm volume",
+          "result": "64"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

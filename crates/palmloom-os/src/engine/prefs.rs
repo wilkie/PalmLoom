@@ -81,6 +81,9 @@ const AUTO_OFF_SECONDS: u16 = 120;
 /// formats, bytes 3, 4, 6 and 7 [measured: case:prefset].
 const CHANGED: [(u8, usize); 6] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7)];
 
+/// The country's choice, `prefCountry`, byte 2.
+const COUNTRY: u8 = 1;
+
 impl Engine {
     /// Whether a program has set any preference that the preferences'
     /// databases do not follow. The system's eighteen bytes, the hard
@@ -96,6 +99,7 @@ impl Engine {
                 || CREATOR_CHOICES.contains(choice)
                 || VOLUME_CHOICES.contains(choice)
                 || (8..=10).contains(choice)
+                || *choice == COUNTRY
         };
         self.prefs.password.is_some() || !self.prefs.choices.keys().all(followed)
     }
@@ -140,17 +144,24 @@ impl Engine {
     /// `void PrefSetPreferences(SystemPreferencesPtr p)`: the eighteen
     /// bytes `PrefGetPreferences` gives, kept for it to give again
     /// [measured: case:security, the Security program's private records
-    /// shown and hidden]. The formats, which the rest of PalmLoom takes as
-    /// they are after a reset, changed is not measured.
+    /// shown and hidden]. The country, the formats and Auto-off changed,
+    /// `PrefGetPreference` answers them so; the sound levels, it does not,
+    /// nor is `SysSetAutoOffTime`'s time changed [measured:
+    /// case:prefsetall]. The version changed is not measured.
     pub(super) fn pref_set_preferences(&mut self) -> Answer {
         let at = self.arg32(0)?;
         let mut system = [0; 18];
         for (index, byte) in system.iter_mut().enumerate() {
             *byte = self.byte(at + index as u32)?;
         }
-        let current = self.prefs.system.unwrap_or(SYSTEM);
-        if system[..12] != current[..12] {
-            return fault("PrefSetPreferences changing the formats: not measured");
+        if system[..2] != self.system_preferences()[..2] {
+            return fault("PrefSetPreferences changing the version: not measured");
+        }
+        for (choice, at) in [(COUNTRY, 2)].into_iter().chain(CHANGED) {
+            let value = u32::from(system[at]);
+            if self.choice(choice) != Some(value) {
+                self.prefs.choices.insert(choice, value);
+            }
         }
         self.set_system(system)
     }
