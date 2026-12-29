@@ -1,0 +1,3 @@
+about = "How long each of the system's sounds holds the program"
+configurations = ["iii-30"]
+timeout = 100

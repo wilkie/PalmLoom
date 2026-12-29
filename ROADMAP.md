@@ -1988,6 +1988,16 @@ The fatal dialog asks `EvtGetPen` in a loop, which never turns the insertion
 point: it stays as the dialog found it, shown or not, where PalmLoom had it
 blink on beside the error (`corpus/rulingstaps`).
 
+The system's alarm sound holds a program for its three times two tones, 180
+ticks (`systemsound`): `alosbig` shows its alert only then
+(`corpus/alosbigtaps`). A pen come down on none of a form's objects is looked
+for among them all, and its title measured, a tenth of a tick for a dozen
+(`trapcost31`); with that, a pen's event given at once charged as a poll is, and
+a field a pixel too short for its line charged for the line it shows, Tank!
+keeps the device's ticks (`corpus/tanktaps`). Not measured: what an object the
+pen is on then costs, and a table's, a scroll bar's, a dialog's title's and
+the help's own part of the search.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -547,6 +547,11 @@ impl Engine {
         Ok(())
     }
 
+    /// The alarm's volume, as set or as the reset leaves it.
+    pub(super) fn alarm_volume(&self) -> u16 {
+        self.prefs.volumes.unwrap_or(VOLUMES)[0]
+    }
+
     /// `UInt16 SysSetAutoOffTime(UInt16 seconds)`: the seconds kept, and
     /// those before answered [measured: case:prefset]. PalmLoom does not
     /// turn itself off.

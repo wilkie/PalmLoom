@@ -2617,12 +2617,16 @@ impl Engine {
         }
         let shape = self.laid_shape(field)?;
         let (top, spans) = self.drawn_lines(field, &shape)?;
-        let shown = spans.len().saturating_sub(top).min(shape.visible());
+        // One too short for its line shows it all the same (Tank!'s, 10
+        // high of a font of 11, traced); one of no height, as a table's
+        // text is laid out in before it is drawn, none.
+        let room = shape.visible().max(usize::from(shape.bounds[3] > 0));
+        let shown = spans.len().saturating_sub(top).min(room);
         let chars: usize = spans[top..top + shown]
             .iter()
             .map(|&(start, end)| end - start - usize::from(end > start && shape.text[end - 1] == b'\n'))
             .sum();
-        let further = count(shape.visible().saturating_sub(1));
+        let further = count(room.saturating_sub(1));
         let (base, line, char) = if self.field_attr(field)? & UNDERLINED != 0 {
             (25_900.0 + 19_145.0 * further, 5_500.0, 5_735.0)
         } else {
@@ -2635,16 +2639,9 @@ impl Engine {
             // (Pong's and Taxi's scores, traced, within 1,700).
             (first, 3_250.0, 5_700.0 + 480.0 * f64::from((shape.line - 11).max(0)))
         };
-        // Plain and empty, 34,100 with room for a line (Tank!'s eight,
-        // traced) and 154,500 with room for twelve (case:trapcost22).
-        if shown == 0 {
-            let first = attr & VISIBLE == 0;
-            return Ok(match (attr & UNDERLINED == 0, first) {
-                (true, false) => 34_100.0 + 10_945.0 * further,
-                (true, true) => 11_600.0 + 10_945.0 * further,
-                (false, false) => base,
-                (false, true) => base - 7_250.0,
-            });
+        if shown == 0 && attr & VISIBLE == 0 {
+            let plain = attr & UNDERLINED == 0;
+            return Ok(if plain { 11_600.0 + 10_945.0 * further } else { base - 7_250.0 });
         }
         Ok(base + line * count(shown) + char * count(chars))
     }

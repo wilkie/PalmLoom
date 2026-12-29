@@ -68,7 +68,7 @@ pub(super) const TITLE: u8 = 9;
 const POPUP: u8 = 10;
 const GRAFFITI_STATE: u8 = 11;
 const GADGET: u8 = 12;
-const SCROLL_BAR: u8 = 13;
+pub(super) const SCROLL_BAR: u8 = 13;
 
 // `ControlType`: its attributes, their bits, and its style.
 pub(super) const CONTROL_TEXT: u32 = 10;
@@ -1604,7 +1604,9 @@ impl Engine {
             i32::from(self.read16(event + 4)? as i16),
             i32::from(self.read16(event + 6)? as i16),
         );
-        let Some((index, kind, at)) = self.object_under(form, point)? else {
+        let under = self.object_under(form, point)?;
+        self.charge_passed(form, point, under.map(|(index, ..)| index))?;
+        let Some((index, kind, at)) = under else {
             return self.pen_down_on_title(form, point);
         };
         let editing = self.leave_focus(form, index)?;

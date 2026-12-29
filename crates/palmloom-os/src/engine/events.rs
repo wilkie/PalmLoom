@@ -1175,6 +1175,19 @@ impl Engine {
         self.write32(at + 12, exited)
     }
 
+    /// `EvtGetEvent` as a program asks it: the pen's event given at once
+    /// takes 7,713 clocks with the program's own (Tank!'s, traced), which
+    /// `charge` counts only where the program waits for nothing.
+    pub(super) fn evt_get_event_asked(&mut self) -> Answer {
+        const AT_ONCE: u64 = 7_362;
+        let (at, timeout, before) = (self.arg32(0)?, self.arg32(4)?, self.events.ticks);
+        self.evt_get_event()?;
+        if timeout != 0 && self.events.ticks == before && matches!(self.read16(at)?, PEN_DOWN | PEN_UP) {
+            self.cpu.cycles += AT_ONCE;
+        }
+        Ok(())
+    }
+
     /// `void EvtGetEvent(EventType *event, Int32 timeout)`: a window event
     /// first, if the active window has changed; else the queue's first,
     /// whole but for its point, made the active window's; else a key, as

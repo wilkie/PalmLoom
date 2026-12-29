@@ -894,7 +894,7 @@ impl Engine {
             0xA0FC => self.tim_seconds_to_date_time(),
             0xA0FD => self.tim_date_time_to_seconds(),
             0xA0FE => self.tim_adjust(),
-            0xA11D => self.evt_get_event(),
+            0xA11D => self.evt_get_event_asked(),
             0xA11B => self.evt_add_event_to_queue(),
             0xA11C => self.evt_copy_event(),
             0xA11E => self.evt_get_pen(),
@@ -1160,10 +1160,8 @@ impl Engine {
             0xA0E8 => self.fpl_add(),
             0xA0E9 => self.fpl_sub(),
             0xA0EA => self.fpl_div(),
-            // `SndPlaySystemSound`: PalmLoom has no sound yet; the
-            // Calculator's key click is heard, not seen.
             0xA1C1 => self.menu_erase_status(),
-            0xA234 => Ok(()),
+            0xA234 => self.snd_play_system_sound(),
             0xA2AD => self.snd_play_smf(),
             0xA2EB => self.dm_database_protect(),
             0xA2F1 => self.enc_digest_md5(),

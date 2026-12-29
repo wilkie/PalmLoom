@@ -145,6 +145,30 @@ impl Engine {
         Ok(())
     }
 
+    /// `void SndPlaySystemSound(SndSysBeepType beepID)`: the alarm is three
+    /// times a tone of 100 milliseconds and one of 400, at the alarm's
+    /// volume, 15 ticks between, all waited out; the others are not waited
+    /// for [read out: Palm III ROM 3.0 +$1ABB6; measured:
+    /// case:systemsound]. None is heard.
+    pub(super) fn snd_play_system_sound(&mut self) -> Answer {
+        const ALARM: u8 = 5;
+        const TIMES: u32 = 3;
+        if (self.arg16(0)? >> 8) as u8 != ALARM {
+            return Ok(());
+        }
+        let heard = self.alarm_volume() >= 2;
+        for time in 0..TIMES {
+            if time > 0 {
+                self.wait_ticks(15)?;
+            }
+            if heard {
+                self.sounded_for(10);
+                self.sounded_for(40);
+            }
+        }
+        Ok(())
+    }
+
     /// `Err SndPlaySmf(void *chanP, SndSmfCmdEnum cmd, UInt8 *smfP,
     /// SndSmfOptionsType *selP, SndSmfChanRangeType *chanRangeP,
     /// SndSmfCallbacksType *callbacksP, Boolean bNoWait)`: the program held

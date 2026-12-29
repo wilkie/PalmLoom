@@ -31,6 +31,59 @@ pub(super) struct Live {
 }
 
 impl Engine {
+    /// Charges `FrmHandleEvent` of a pen come down for the objects it looks
+    /// at: each asked its kind, those the pen can be on whether they are
+    /// usable, and those whether it is in their rectangle, up to the one
+    /// it is on; on none, the title, looked for among them all again and
+    /// its text measured [read out: Palm III ROM 3.0 +$3E1EE, +$3FA4E;
+    /// measured: case:trapcost31, its trace]. A table's and a scroll bar's
+    /// are taken as a list's, a dialog's title as another's, and the
+    /// form's help costs nothing: none of the four measured. What the
+    /// object does with it is not charged.
+    pub(super) fn charge_passed(&mut self, form: u32, (x, y): (i32, i32), on: Option<u16>) -> Answer {
+        use super::forms::{CONTROL, FIELD, LIST, SCROLL_BAR, TITLE, USABLE};
+        use super::tables::TABLE;
+        const CALL: u32 = 940;
+        let count = self.object_count(form)?;
+        let mut clocks = CALL;
+        for index in 0..on.map_or(count, |on| on + 1) {
+            let (kind, at) = self.object(form, index)?;
+            let (usable, left, more) = match kind {
+                CONTROL => (self.control_attr(at)? & USABLE != 0, at + 2, 0_u32),
+                LIST => (self.read16(at + 10)? & USABLE != 0, at + 2, 17),
+                FIELD => (self.read16(at + 10)? & USABLE != 0, at + 2, 28),
+                TABLE => (true, at + 2, 17),
+                SCROLL_BAR => (true, at, 17),
+                _ => {
+                    clocks += 429;
+                    continue;
+                }
+            };
+            clocks += match usable {
+                false => 700,
+                // Left of it, the rectangle's first test says so; above
+                // it, the second.
+                true if x < i32::from(self.read16(left)? as i16) => 1_174 + more,
+                true if y < i32::from(self.read16(left + 2)? as i16) => 1_190 + more,
+                true => 1_222 + more,
+            };
+        }
+        if on.is_none() {
+            clocks += 602;
+            for index in 0..count {
+                let (kind, at) = self.object(form, index)?;
+                if kind == TITLE {
+                    let length = self.string(self.read32(at + 8)?)?.len() as u32;
+                    clocks += if length == 0 { 0 } else { 3_218 + 212 * length };
+                    break;
+                }
+                clocks += 357;
+            }
+        }
+        self.cpu.cycles += u64::from(clocks);
+        Ok(())
+    }
+
     /// Charges a call of the system's its clocks, before it is answered:
     /// its arguments as the program gave them.
     ///

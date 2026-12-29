@@ -1,0 +1,97 @@
+about = "The game alosbig tapped: the alarm sound waited out before its alert"
+program = "game-alosbig"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [8, 146]
+
+[[timeline]]
+at = 3.2
+picture = "p0"
+
+[[timeline]]
+at = 3.5
+tap = [35, 58]
+
+[[timeline]]
+at = 5.0
+tap = [111, 81]
+
+[[timeline]]
+at = 6.2
+picture = "p2"
+
+[[timeline]]
+at = 6.5
+tap = [16, 146]
+
+[[timeline]]
+at = 8.0
+tap = [57, 111]
+
+[[timeline]]
+at = 9.2
+picture = "p4"
+
+[[timeline]]
+at = 9.5
+tap = [100, 40]
+
+[[timeline]]
+at = 11.0
+tap = [48, 146]
+
+[[timeline]]
+at = 12.2
+picture = "p6"
+
+[[timeline]]
+at = 12.5
+tap = [15, 68]
+
+[[timeline]]
+at = 14.0
+tap = [79, 140]
+
+[[timeline]]
+at = 15.2
+picture = "p8"
+
+[[timeline]]
+at = 15.5
+tap = [157, 146]
+
+[[timeline]]
+at = 17.0
+tap = [134, 118]
+
+[[timeline]]
+at = 18.2
+picture = "p10"
+
+[[timeline]]
+at = 18.5
+tap = [30, 157]
+
+[[timeline]]
+at = 19.7
+picture = "p11"
+
+[[timeline]]
+at = 20.0
+tap = [9, 146]
+
+[[timeline]]
+at = 21.2
+picture = "p12"
+
+[[timeline]]
+at = 21.5
+tap = [29, 114]
+
+[[timeline]]
+at = 22.7
+picture = "p13"
