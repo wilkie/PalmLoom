@@ -35,6 +35,8 @@ const MENUS: u32 = 28;
 const BAR_SIZE: u32 = 32;
 const VISIBLE: u16 = 0x8000;
 const COMMAND_PENDING: u16 = 0x4000;
+/// The insertion point was enabled when it opened.
+const INSERTION: u16 = 0x2000;
 
 // `MenuPullDownType`, and `MenuItemType`.
 const PULL_DOWN: u32 = 34;
@@ -80,9 +82,6 @@ pub(super) struct Menus {
     status: Option<(u32, (i32, i32))>,
     /// The tick the status goes at, waited for.
     status_until: Option<u32>,
-    /// Whether the insertion point was enabled as the menu opened, to be
-    /// again as it closes.
-    insertion: bool,
     /// The menu to be loaded when next asked for in place of the active
     /// form's, by its resource's id, none nought: `MenuSetActiveMenu`'s of
     /// nil, and `MenuSetActiveMenuRscID`'s.
@@ -175,23 +174,45 @@ impl Engine {
     pub(super) fn menu_init(&mut self) -> Answer {
         let id = self.arg16(0)?;
         let Some(bar) = self.load_menu(id)? else {
-            return fault(format!("MenuInit of menu {id}, none such: not measured"));
+            // Fatal on the device [read out: Palm III ROM 3.0 +$48F5A].
+            return fault(format!("MenuInit of menu {id}: no such menu"));
         };
         self.cpu.registers.a[0] = bar;
         Ok(())
     }
 
-    /// `void MenuDispose(MenuBarType *menuP)`: the active menu let go of as
-    /// a form's is; another, not showing, left; its memory kept. No menu
-    /// is active after [measured: case:menuinit]; one showing, not the
-    /// active one, is not measured.
+    /// `void MenuDispose(MenuBarType *menuP)`: one showing, the active one
+    /// or not, gone from the screen, its pull-down's bits put back and then
+    /// the bar's, whatever has been drawn since; the insertion point as it
+    /// was when it opened; and its windows deleted, none active where one
+    /// of them was. The active menu is as it was, this one even [read out:
+    /// Palm III ROM 3.0 +$4348A; measured: case:menuwhile]. Its memory is
+    /// kept, where the device frees it.
     pub(super) fn menu_dispose(&mut self) -> Answer {
         let bar = self.arg32(0)?;
-        if bar == self.menus.bar {
-            return self.dispose_menu();
+        if bar == 0 {
+            return Ok(());
         }
-        if bar != 0 && self.bar_attr(bar)? & VISIBLE != 0 {
-            return fault("MenuDispose of a menu showing, not the active one: not measured");
+        let showing = self.bar_attr(bar)? & VISIBLE != 0;
+        let current = self.read16(bar + CUR_MENU)?;
+        let mut windows = vec![self.read32(bar + BAR_WIN)?];
+        if showing && current != NO_MENU {
+            windows.push(self.read32(self.pull_down(bar, current)? + MENU_WIN)?);
+        }
+        let was = self.draw;
+        if showing {
+            self.take_down(bar)?;
+            let insertion = self.bar_attr(bar)? & INSERTION != 0;
+            self.insertion_enable(insertion)?;
+        }
+        if bar == self.menus.bar {
+            self.erase_status()?;
+        }
+        if showing {
+            self.draw = if windows.contains(&was) { self.display } else { was };
+            if windows.contains(&self.events.active) {
+                self.set_active_window(0);
+            }
         }
         Ok(())
     }
@@ -239,14 +260,12 @@ impl Engine {
     /// given, no menu is active, and the menu key opens none, the active
     /// form's menu not loaded again [measured: case:menusetactive#after
     /// nil]; a menu given, the key opens it [measured:
-    /// case:menusetactive#after own]. Another menu set while the active
-    /// one shows is not measured.
+    /// case:menusetactive#after own]. One showing is left on the screen,
+    /// and the menu key opens the other over it [read out: Palm III ROM
+    /// 3.0 +$435B4; measured: case:menuwhile#set].
     pub(super) fn menu_set_active_menu(&mut self) -> Answer {
         let menu = self.arg32(0)?;
         let was = self.menus.bar;
-        if was != 0 && was != menu && self.bar_attr(was)? & VISIBLE != 0 {
-            return fault("MenuSetActiveMenu while the active menu shows: not measured");
-        }
         self.menus.bar = menu;
         self.menus.set = (menu == 0).then_some(0);
         self.cpu.registers.a[0] = was;
@@ -255,13 +274,9 @@ impl Engine {
 
     /// `void MenuSetActiveMenuRscID(UInt16 resourceId)`: no menu active,
     /// and that one loaded when next asked for [read out: Palm III ROM 3.0
-    /// +$435E4; measured: case:latemenu]. While the active one shows, not
-    /// measured.
+    /// +$435E4; measured: case:latemenu]; one showing left on the screen
+    /// [measured: case:menuwhile#resource].
     pub(super) fn menu_set_active_menu_rsc_id(&mut self) -> Answer {
-        let was = self.menus.bar;
-        if was != 0 && self.bar_attr(was)? & VISIBLE != 0 {
-            return fault("MenuSetActiveMenuRscID while the active menu shows: not measured");
-        }
         self.menus.bar = 0;
         self.menus.set = Some(self.arg16(0)?);
         Ok(())
@@ -333,7 +348,8 @@ impl Engine {
     /// The insertion point taken away while it shows, and put back as it
     /// closes [read out: +$4362C, +$42FAA].
     fn open_menu(&mut self, bar: u32) -> Answer {
-        self.menus.insertion = self.inspt.enabled;
+        let insertion = self.inspt.enabled;
+        self.set_bar_attr(bar, INSERTION, insertion)?;
         self.insertion_enable(false)?;
         let (window, saved) = self.open_menu_window(BAR_BOUNDS, true)?;
         self.write32(bar + BAR_WIN, window)?;
@@ -373,22 +389,30 @@ impl Engine {
     }
 
     /// `void MenuDrawMenu(MenuBarType *menuP)`: the menu opened as the menu
-    /// key opens it, on the pull-down it was left on. One showing, no
-    /// pull-down open: its frame and titles drawn again where they are,
-    /// nothing under them erased [read out: +$43610; measured:
-    /// case:menudraw].
+    /// key opens it, on the pull-down it was left on. One showing: its
+    /// frame and titles drawn again where they are, nothing under them
+    /// erased, and so its pull-down, where one shows, whose title, already
+    /// inverted, is so again but for its letters' cells [read out: +$43610;
+    /// measured: case:menudraw, case:menuwhile#again].
     pub(super) fn menu_draw_menu(&mut self) -> Answer {
         let bar = self.arg32(0)?;
         if self.bar_attr(bar)? & VISIBLE == 0 {
             return self.open_menu(bar);
         }
-        if self.read16(bar + CUR_MENU)? != NO_MENU {
-            return fault("MenuDrawMenu of a menu showing a pull-down: not measured");
-        }
         let window = self.read32(bar + BAR_WIN)?;
         self.draw_frame_of(window)?;
         self.draw = window;
         self.draw_titles(bar)?;
+        let current = self.read16(bar + CUR_MENU)?;
+        if current != NO_MENU {
+            let pull_down = self.pull_down(bar, current)?;
+            self.invert_title(bar, pull_down)?;
+            let window = self.read32(pull_down + MENU_WIN)?;
+            self.draw_frame_of(window)?;
+            self.draw_items(pull_down, window)?;
+            self.draw = window;
+            self.invert_chosen(bar, current)?;
+        }
         self.write32(bar + SAVED_ACTIVE, self.events.active)
     }
 
@@ -423,10 +447,27 @@ impl Engine {
     /// [measured: case:menus#menu key, case:menus#Options].
     fn open_pull_down(&mut self, bar: u32, index: u16) -> Answer {
         let pull_down = self.pull_down(bar, index)?;
-        let bounds @ [_, _, width, _] = self.rect(pull_down + BOUNDS)?;
+        let bounds = self.rect(pull_down + BOUNDS)?;
         let (window, saved) = self.open_menu_window(bounds, false)?;
         self.write32(pull_down + MENU_WIN, window)?;
         self.write32(pull_down + PULL_DOWN_BITS, saved)?;
+        self.draw_items(pull_down, window)?;
+        self.invert_title(bar, pull_down)
+    }
+
+    /// A pull-down's title in the bar, inverted.
+    fn invert_title(&mut self, bar: u32, pull_down: u32) -> Answer {
+        let was = self.draw;
+        self.draw = self.read32(bar + BAR_WIN)?;
+        let title = self.rect(pull_down + TITLE_BOUNDS)?;
+        self.rectangle_in_draw(title, 0, Mode::Invert)?;
+        self.draw = was;
+        Ok(())
+    }
+
+    /// A pull-down's items, in its window.
+    fn draw_items(&mut self, pull_down: u32, window: u32) -> Answer {
+        let bounds @ [_, _, width, _] = self.rect(pull_down + BOUNDS)?;
         let was = self.draw;
         self.draw = window;
         // The shortcuts' letters in a column as far in from the right as
@@ -467,9 +508,6 @@ impl Engine {
             }
             y += Self::measured(STANDARD, b"")?.1;
         }
-        self.draw = self.read32(bar + BAR_WIN)?;
-        let title = self.rect(pull_down + TITLE_BOUNDS)?;
-        self.rectangle_in_draw(title, 0, Mode::Invert)?;
         self.draw = was;
         Ok(())
     }
@@ -488,28 +526,13 @@ impl Engine {
         self.restore_bits(self.read32(pull_down + PULL_DOWN_BITS)?, (left, top))?;
         self.write32(pull_down + MENU_WIN, 0)?;
         self.write32(pull_down + PULL_DOWN_BITS, 0)?;
-        let was = self.draw;
-        self.draw = self.read32(bar + BAR_WIN)?;
-        let title = self.rect(pull_down + TITLE_BOUNDS)?;
-        self.rectangle_in_draw(title, 0, Mode::Invert)?;
-        self.draw = was;
-        Ok(())
+        self.invert_title(bar, pull_down)
     }
 
     /// The menu gone: the bits behind it back, and the window that was
     /// active before it active again and drawn in.
     pub(super) fn close_menu(&mut self, bar: u32) -> Answer {
-        let current = self.read16(bar + CUR_MENU)?;
-        if current != NO_MENU {
-            self.close_pull_down(bar, current)?;
-        }
-        let window = self.read32(bar + BAR_WIN)?;
-        let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, BAR_BOUNDS);
-        self.forget_window(window)?;
-        self.restore_bits(self.read32(bar + BITS_BEHIND)?, (left, top))?;
-        self.write32(bar + BAR_WIN, 0)?;
-        self.write32(bar + BITS_BEHIND, 0)?;
-        self.set_bar_attr(bar, VISIBLE, false)?;
+        self.take_down(bar)?;
         let saved = self.read32(bar + SAVED_ACTIVE)?;
         // Its own enter not given yet: it goes active no more, the events
         // of both changes still to come.
@@ -521,8 +544,23 @@ impl Engine {
             self.change_window(active, saved, None);
         }
         self.draw = saved;
-        let insertion = std::mem::take(&mut self.menus.insertion);
+        let insertion = self.bar_attr(bar)? & INSERTION != 0;
         self.insertion_enable(insertion)
+    }
+
+    /// A menu showing taken from the screen, its pull-down first.
+    fn take_down(&mut self, bar: u32) -> Answer {
+        let current = self.read16(bar + CUR_MENU)?;
+        if current != NO_MENU {
+            self.close_pull_down(bar, current)?;
+        }
+        let window = self.read32(bar + BAR_WIN)?;
+        let [left, top, _, _] = Self::frames_rectangle(POPUP_FRAME, BAR_BOUNDS);
+        self.forget_window(window)?;
+        self.restore_bits(self.read32(bar + BITS_BEHIND)?, (left, top))?;
+        self.write32(bar + BAR_WIN, 0)?;
+        self.write32(bar + BITS_BEHIND, 0)?;
+        self.set_bar_attr(bar, VISIBLE, false)
     }
 
     /// The status a command stroke shows: its text, bold, white in a black
