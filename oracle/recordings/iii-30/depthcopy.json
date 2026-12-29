@@ -1,0 +1,1264 @@
+{
+  "case": "depthcopy",
+  "caseHash": "sha256:caacc6d71d6c705bd5d8e8c27de5e0d0a1dd6db0c5ea09579983d4583c160ddb",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "dark on light at two 0",
+          "function": "row",
+          "result": "AA55AA550999999826666400",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 1",
+          "function": "row",
+          "result": "AA55AA550000000010000800",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 2",
+          "function": "row",
+          "result": "AA55AA550999999820000400",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 3",
+          "function": "row",
+          "result": "AA55AA550000000010000800",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 4",
+          "function": "row",
+          "result": "55AA55AA0000000020000400",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 5",
+          "function": "row",
+          "result": "55AA55AA0000000019999800",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 6",
+          "function": "row",
+          "result": "000000000000000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 7",
+          "function": "row",
+          "result": "AAAAAAAAAAAAAAA800000000",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at two 8",
+          "function": "row",
+          "result": "00000000002AAAA000000000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 0",
+          "function": "row",
+          "result": "00FF00FF033333300CCCCC00",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 1",
+          "function": "row",
+          "result": "00FF00FF0000000030000000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 2",
+          "function": "row",
+          "result": "00FF00FF0333333000000C00",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 3",
+          "function": "row",
+          "result": "00FF00FF0000000030000000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 4",
+          "function": "row",
+          "result": "FF00FF000000000000000C00",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 5",
+          "function": "row",
+          "result": "FF00FF000000000033333000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 6",
+          "function": "row",
+          "result": "000000000000000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 7",
+          "function": "row",
+          "result": "000000000000000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at two 8",
+          "function": "row",
+          "result": "000000000000000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 0",
+          "function": "row",
+          "result": "F33333FFFCCCCCCFFCFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 1",
+          "function": "row",
+          "result": "CFFFFFFFFFFFFFFFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 2",
+          "function": "row",
+          "result": "FFFFF3FFFCCCCCCFFCFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 3",
+          "function": "row",
+          "result": "CFFFFFFFFFFFFFFFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 4",
+          "function": "row",
+          "result": "FFFFF3FFFFFFFFFFFCFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 5",
+          "function": "row",
+          "result": "CCCCCFFFFFFFFFFFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 6",
+          "function": "row",
+          "result": "FFFFFFFFFFFFFFFFFCFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at two 7",
+          "function": "row",
+          "result": "FFFFFFFFFFFFFFFFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 0",
+          "function": "row",
+          "result": "F0F02AAA5540",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 1",
+          "function": "row",
+          "result": "F0F000000020",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 2",
+          "function": "row",
+          "result": "F0F02AAA4000",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 3",
+          "function": "row",
+          "result": "F0F000000020",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 4",
+          "function": "row",
+          "result": "0F0F00004000",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 5",
+          "function": "row",
+          "result": "0F0F00002AA0",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 6",
+          "function": "row",
+          "result": "000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 7",
+          "function": "row",
+          "result": "FFFFFFFE0000",
+          "section": "colours"
+        },
+        {
+          "args": "dark on light at one 8",
+          "function": "row",
+          "result": "000007FC0000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 0",
+          "function": "row",
+          "result": "F0F02AAA5540",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 1",
+          "function": "row",
+          "result": "F0F000000020",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 2",
+          "function": "row",
+          "result": "F0F02AAA4000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 3",
+          "function": "row",
+          "result": "F0F000000020",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 4",
+          "function": "row",
+          "result": "0F0F00004000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 5",
+          "function": "row",
+          "result": "0F0F00002AA0",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 6",
+          "function": "row",
+          "result": "000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 7",
+          "function": "row",
+          "result": "000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "white on black at one 8",
+          "function": "row",
+          "result": "000000000000",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 0",
+          "function": "row",
+          "result": "D55FEAABEFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 1",
+          "function": "row",
+          "result": "BFFFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 2",
+          "function": "row",
+          "result": "FFDFEAABEFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 3",
+          "function": "row",
+          "result": "BFFFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 4",
+          "function": "row",
+          "result": "FFDFFFFFEFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 5",
+          "function": "row",
+          "result": "AABFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 6",
+          "function": "row",
+          "result": "FFFFFFFFEFFF",
+          "section": "colours"
+        },
+        {
+          "args": "over black at one 7",
+          "function": "row",
+          "result": "FFFFFFFFFFFF",
+          "section": "colours"
+        },
+        {
+          "args": "bitmap at one 0",
+          "function": "row",
+          "result": "00FF001FE000",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmap at one 1",
+          "function": "row",
+          "result": "33CC06798033",
+          "section": "bitmap"
+        },
+        {
+          "args": "bitmap at one 2",
+          "function": "row",
+          "result": "FF001FE000FF",
+          "section": "bitmap"
+        },
+        {
+          "args": "down paint at one 0",
+          "function": "row",
+          "result": "00FF00E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "down paint at one 1",
+          "function": "row",
+          "result": "33CC00E6799F",
+          "section": "down"
+        },
+        {
+          "args": "down paint at one 2",
+          "function": "row",
+          "result": "FF0000FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down erase at one 0",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down erase at one 1",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down erase at one 2",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down mask at one 0",
+          "function": "row",
+          "result": "000000FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down mask at one 1",
+          "function": "row",
+          "result": "000000F9867F",
+          "section": "down"
+        },
+        {
+          "args": "down mask at one 2",
+          "function": "row",
+          "result": "000000E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "down invert at one 0",
+          "function": "row",
+          "result": "00FF00FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down invert at one 1",
+          "function": "row",
+          "result": "33CC00F9867F",
+          "section": "down"
+        },
+        {
+          "args": "down invert at one 2",
+          "function": "row",
+          "result": "FF0000E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "down overlay at one 0",
+          "function": "row",
+          "result": "00FF00FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down overlay at one 1",
+          "function": "row",
+          "result": "33CC00FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down overlay at one 2",
+          "function": "row",
+          "result": "FF0000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down inverse at one 0",
+          "function": "row",
+          "result": "FF0000FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down inverse at one 1",
+          "function": "row",
+          "result": "CC3300F9867F",
+          "section": "down"
+        },
+        {
+          "args": "down inverse at one 2",
+          "function": "row",
+          "result": "00FF00E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 paint at one 0",
+          "function": "row",
+          "result": "001FE0FC03FF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 paint at one 1",
+          "function": "row",
+          "result": "067980FCCF33",
+          "section": "down"
+        },
+        {
+          "args": "down 3 paint at one 2",
+          "function": "row",
+          "result": "1FE000FFFC03",
+          "section": "down"
+        },
+        {
+          "args": "down 3 erase at one 0",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 erase at one 1",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 erase at one 2",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 mask at one 0",
+          "function": "row",
+          "result": "000000FFFC03",
+          "section": "down"
+        },
+        {
+          "args": "down 3 mask at one 1",
+          "function": "row",
+          "result": "000000FF30CF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 mask at one 2",
+          "function": "row",
+          "result": "000000FC03FF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 invert at one 0",
+          "function": "row",
+          "result": "001FE0FFFC03",
+          "section": "down"
+        },
+        {
+          "args": "down 3 invert at one 1",
+          "function": "row",
+          "result": "067980FF30CF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 invert at one 2",
+          "function": "row",
+          "result": "1FE000FC03FF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 overlay at one 0",
+          "function": "row",
+          "result": "001FE0FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 overlay at one 1",
+          "function": "row",
+          "result": "067980FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 overlay at one 2",
+          "function": "row",
+          "result": "1FE000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 inverse at one 0",
+          "function": "row",
+          "result": "1FE000FFFC03",
+          "section": "down"
+        },
+        {
+          "args": "down 3 inverse at one 1",
+          "function": "row",
+          "result": "198660FF30CF",
+          "section": "down"
+        },
+        {
+          "args": "down 3 inverse at one 2",
+          "function": "row",
+          "result": "001FE0FC03FF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured paint at one 0",
+          "function": "row",
+          "result": "00FF00E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured paint at one 1",
+          "function": "row",
+          "result": "33CC00E6799F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured paint at one 2",
+          "function": "row",
+          "result": "FF0000FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured erase at one 0",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured erase at one 1",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured erase at one 2",
+          "function": "row",
+          "result": "000000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured mask at one 0",
+          "function": "row",
+          "result": "000000FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured mask at one 1",
+          "function": "row",
+          "result": "000000F9867F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured mask at one 2",
+          "function": "row",
+          "result": "000000E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured invert at one 0",
+          "function": "row",
+          "result": "00FF00FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured invert at one 1",
+          "function": "row",
+          "result": "33CC00F9867F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured invert at one 2",
+          "function": "row",
+          "result": "FF0000E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured overlay at one 0",
+          "function": "row",
+          "result": "00FF00FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured overlay at one 1",
+          "function": "row",
+          "result": "33CC00FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured overlay at one 2",
+          "function": "row",
+          "result": "FF0000FFFFFF",
+          "section": "down"
+        },
+        {
+          "args": "down coloured inverse at one 0",
+          "function": "row",
+          "result": "FF0000FFE01F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured inverse at one 1",
+          "function": "row",
+          "result": "CC3300F9867F",
+          "section": "down"
+        },
+        {
+          "args": "down coloured inverse at one 2",
+          "function": "row",
+          "result": "00FF00E01FFF",
+          "section": "down"
+        },
+        {
+          "args": "up paint at two 0",
+          "function": "row",
+          "result": "FFFF00000000FFFFFC0003FF",
+          "section": "up"
+        },
+        {
+          "args": "up paint at two 1",
+          "function": "row",
+          "result": "CCCCF0F00000FF3333C3C3FF",
+          "section": "up"
+        },
+        {
+          "args": "up paint at two 2",
+          "function": "row",
+          "result": "00FF0F330000FC03FC3CCFFF",
+          "section": "up"
+        },
+        {
+          "args": "up erase at two 0",
+          "function": "row",
+          "result": "000000000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up erase at two 1",
+          "function": "row",
+          "result": "000000000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up erase at two 2",
+          "function": "row",
+          "result": "000000000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up mask at two 0",
+          "function": "row",
+          "result": "000000000000FC0003FFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up mask at two 1",
+          "function": "row",
+          "result": "000000000000FCCCCC3C3FFF",
+          "section": "up"
+        },
+        {
+          "args": "up mask at two 2",
+          "function": "row",
+          "result": "000000000000FFFC03C333FF",
+          "section": "up"
+        },
+        {
+          "args": "up invert at two 0",
+          "function": "row",
+          "result": "FFFF00000000FC0003FFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up invert at two 1",
+          "function": "row",
+          "result": "CCCCF0F00000FCCCCC3C3FFF",
+          "section": "up"
+        },
+        {
+          "args": "up invert at two 2",
+          "function": "row",
+          "result": "00FF0F330000FFFC03C333FF",
+          "section": "up"
+        },
+        {
+          "args": "up overlay at two 0",
+          "function": "row",
+          "result": "FFFF00000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up overlay at two 1",
+          "function": "row",
+          "result": "CCCCF0F00000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up overlay at two 2",
+          "function": "row",
+          "result": "00FF0F330000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up inverse at two 0",
+          "function": "row",
+          "result": "0000FFFF0000FC0003FFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up inverse at two 1",
+          "function": "row",
+          "result": "33330F0F0000FCCCCC3C3FFF",
+          "section": "up"
+        },
+        {
+          "args": "up inverse at two 2",
+          "function": "row",
+          "result": "FF00F0CC0000FFFC03C333FF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 paint at two 0",
+          "function": "row",
+          "result": "03FFFC000000FFFFFFF0000F",
+          "section": "up"
+        },
+        {
+          "args": "up 3 paint at two 1",
+          "function": "row",
+          "result": "033333C3C000FFFCCCCF0F0F",
+          "section": "up"
+        },
+        {
+          "args": "up 3 paint at two 2",
+          "function": "row",
+          "result": "0003FC3CCC00FFF00FF0F33F",
+          "section": "up"
+        },
+        {
+          "args": "up 3 erase at two 0",
+          "function": "row",
+          "result": "000000000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 erase at two 1",
+          "function": "row",
+          "result": "000000000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 erase at two 2",
+          "function": "row",
+          "result": "000000000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 mask at two 0",
+          "function": "row",
+          "result": "000000000000FFF0000FFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 mask at two 1",
+          "function": "row",
+          "result": "000000000000FFF33330F0FF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 mask at two 2",
+          "function": "row",
+          "result": "000000000000FFFFF00F0CCF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 invert at two 0",
+          "function": "row",
+          "result": "03FFFC000000FFF0000FFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 invert at two 1",
+          "function": "row",
+          "result": "033333C3C000FFF33330F0FF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 invert at two 2",
+          "function": "row",
+          "result": "0003FC3CCC00FFFFF00F0CCF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 overlay at two 0",
+          "function": "row",
+          "result": "03FFFC000000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 overlay at two 1",
+          "function": "row",
+          "result": "033333C3C000FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 overlay at two 2",
+          "function": "row",
+          "result": "0003FC3CCC00FFFFFFFFFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 inverse at two 0",
+          "function": "row",
+          "result": "000003FFFC00FFF0000FFFFF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 inverse at two 1",
+          "function": "row",
+          "result": "00CCCC3C3C00FFF33330F0FF",
+          "section": "up"
+        },
+        {
+          "args": "up 3 inverse at two 2",
+          "function": "row",
+          "result": "03FC03C33000FFFFF00F0CCF",
+          "section": "up"
+        },
+        {
+          "args": "up coloured paint at two 0",
+          "function": "row",
+          "result": "AAAA55555555AAAAA95556AA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured paint at two 1",
+          "function": "row",
+          "result": "9999A5A55555AA66669696AA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured paint at two 2",
+          "function": "row",
+          "result": "55AA5A665555A956A9699AAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured erase at two 0",
+          "function": "row",
+          "result": "555555555555AAAAAAAAAAAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured erase at two 1",
+          "function": "row",
+          "result": "555555555555AAAAAAAAAAAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured erase at two 2",
+          "function": "row",
+          "result": "555555555555AAAAAAAAAAAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured mask at two 0",
+          "function": "row",
+          "result": "555500005555A80002AAAAAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured mask at two 1",
+          "function": "row",
+          "result": "444450505555A88888282AAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured mask at two 2",
+          "function": "row",
+          "result": "005505115555AAA8028222AA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured invert at two 0",
+          "function": "row",
+          "result": "FFFF00005555A80003FFFEAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured invert at two 1",
+          "function": "row",
+          "result": "CCCCF0F05555A8CCCC3C3EAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured invert at two 2",
+          "function": "row",
+          "result": "00FF0F335555ABFC03C332AA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured overlay at two 0",
+          "function": "row",
+          "result": "FFFF55555555AAAAABFFFEAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured overlay at two 1",
+          "function": "row",
+          "result": "DDDDF5F55555AAEEEEBEBEAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured overlay at two 2",
+          "function": "row",
+          "result": "55FF5F775555ABFEABEBBAAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured inverse at two 0",
+          "function": "row",
+          "result": "5555AAAA5555A95556AAAAAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured inverse at two 1",
+          "function": "row",
+          "result": "66665A5A5555A99999696AAA",
+          "section": "up"
+        },
+        {
+          "args": "up coloured inverse at two 2",
+          "function": "row",
+          "result": "AA55A5995555AAA9569666AA",
+          "section": "up"
+        },
+        {
+          "args": "made",
+          "function": "WinGetWindowExtent x",
+          "result": "24",
+          "section": "bounds"
+        },
+        {
+          "args": "made",
+          "function": "WinGetWindowExtent y",
+          "result": "8",
+          "section": "bounds"
+        },
+        {
+          "args": "made",
+          "function": "WinGetWindowBounds",
+          "result": "0000000000180008",
+          "section": "bounds"
+        },
+        {
+          "args": "made",
+          "function": "WinGetClip",
+          "result": "0000000000180008",
+          "section": "bounds"
+        },
+        {
+          "args": "made",
+          "function": "WinWindowToDisplayPt x",
+          "result": "1",
+          "section": "bounds"
+        },
+        {
+          "args": "made",
+          "function": "WinWindowToDisplayPt y",
+          "result": "1",
+          "section": "bounds"
+        },
+        {
+          "args": "made",
+          "function": "window",
+          "result": "00180008........400000000000001800080000000000170007",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds set",
+          "function": "WinGetWindowExtent x",
+          "result": "12",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds set",
+          "function": "WinGetWindowExtent y",
+          "result": "4",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds set",
+          "function": "WinGetWindowBounds",
+          "result": "00050001000C0004",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds set",
+          "function": "WinGetClip",
+          "result": "0000000000180008",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds set",
+          "function": "WinWindowToDisplayPt x",
+          "result": "6",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds set",
+          "function": "WinWindowToDisplayPt y",
+          "result": "2",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds set",
+          "function": "window",
+          "result": "00180008........400000050001000C00040000000000170007",
+          "section": "bounds"
+        },
+        {
+          "args": "clip reset",
+          "function": "WinGetWindowExtent x",
+          "result": "12",
+          "section": "bounds"
+        },
+        {
+          "args": "clip reset",
+          "function": "WinGetWindowExtent y",
+          "result": "4",
+          "section": "bounds"
+        },
+        {
+          "args": "clip reset",
+          "function": "WinGetWindowBounds",
+          "result": "00050001000C0004",
+          "section": "bounds"
+        },
+        {
+          "args": "clip reset",
+          "function": "WinGetClip",
+          "result": "00000000000C0004",
+          "section": "bounds"
+        },
+        {
+          "args": "clip reset",
+          "function": "WinWindowToDisplayPt x",
+          "result": "6",
+          "section": "bounds"
+        },
+        {
+          "args": "clip reset",
+          "function": "WinWindowToDisplayPt y",
+          "result": "2",
+          "section": "bounds"
+        },
+        {
+          "args": "clip reset",
+          "function": "window",
+          "result": "00180008........400000050001000C000400000000000B0003",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 0",
+          "function": "row",
+          "result": "598000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 1",
+          "function": "row",
+          "result": "FFF000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 2",
+          "function": "row",
+          "result": "FFF000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 3",
+          "function": "row",
+          "result": "000000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 4",
+          "function": "row",
+          "result": "000000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 5",
+          "function": "row",
+          "result": "000000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 6",
+          "function": "row",
+          "result": "000000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "bounds at one 7",
+          "function": "row",
+          "result": "000000000000",
+          "section": "bounds"
+        },
+        {
+          "args": "initialized",
+          "function": "WinGetWindowExtent x",
+          "result": "12",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized",
+          "function": "WinGetWindowExtent y",
+          "result": "4",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized",
+          "function": "WinGetWindowBounds",
+          "result": "00050001000C0004",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized",
+          "function": "WinGetClip",
+          "result": "00000000000C0004",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized",
+          "function": "WinWindowToDisplayPt x",
+          "result": "6",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized",
+          "function": "WinWindowToDisplayPt y",
+          "result": "2",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized",
+          "function": "window",
+          "result": "00A000A0........400000050001000C000400000000000B0003",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized at one 0",
+          "function": "row",
+          "result": "000000000000",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized at one 1",
+          "function": "row",
+          "result": "000000000000",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized at one 2",
+          "function": "row",
+          "result": "07FF80000000",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized at one 3",
+          "function": "row",
+          "result": "000000000000",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized at one 4",
+          "function": "row",
+          "result": "000000000000",
+          "section": "initialized"
+        },
+        {
+          "args": "initialized at one 5",
+          "function": "row",
+          "result": "000000000000",
+          "section": "initialized"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

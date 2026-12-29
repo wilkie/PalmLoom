@@ -57,13 +57,19 @@ pub(super) enum Mode {
     Invert,
     /// The pattern's pixel, black or white.
     Fill,
-    /// Black where the column and row add to an even number, and nothing
-    /// elsewhere [measured: case:draw#gray]. The column and row are the
+    /// Black where the column and row add to an even number, and white
+    /// elsewhere, whatever was there [measured: case:draw#gray;
+    /// case:depthcopy#over black]. The column and row are the
     /// window's for a line, and counted from the rectangle's corner for a
     /// frame: a frame about (110, 45) has the other half of the pixels to
     /// one about (30, 30) [measured: case:draw#frames drawn,
     /// case:corners#gray frame].
     Gray {
+        from: (i32, i32),
+    },
+    /// Black where the column and row, counted from a point, add to an even
+    /// number, and what was there elsewhere: a field's underline.
+    Dots {
         from: (i32, i32),
     },
     /// `WinDrawGrayLine`'s: black and white dots over what was there: the
@@ -401,6 +407,9 @@ pub(super) struct Window {
     origin: (i32, i32),
     width: i32,
     height: i32,
+    /// How many columns and rows its bits are: what it was made, whatever
+    /// bounds it is given after, or the display's.
+    size: (i32, i32),
     /// Its clip, in its own coordinates.
     pub(super) clip: Bounds,
     frame: u16,
@@ -442,11 +451,7 @@ impl Window {
     /// its bits.
     fn at(&self, x: i32, y: i32) -> Option<(u32, u8)> {
         let (x, y) = (x + self.origin.0, y + self.origin.1);
-        let (columns, rows) = if self.offscreen {
-            (self.width, self.height)
-        } else {
-            (SCREEN, SCREEN)
-        };
+        let (columns, rows) = self.size;
         (x >= 0 && y >= 0 && x < columns && y < rows).then(|| {
             (
                 self.bits + (y * self.row_bytes + x * self.depth / 8) as u32,
@@ -500,6 +505,7 @@ impl Engine {
             clip: WHOLE,
             frame: 0,
             offscreen: false,
+            size: (SCREEN, SCREEN),
             depth: 1,
         };
         self.draw = self.display;
@@ -676,29 +682,37 @@ impl Engine {
         // Black at two bits is every bit set: gray lines, frames and
         // patterns are black and white dots still [measured: case:gray#shapes].
         let black = window.black();
-        if self.colors != DEFAULT_COLORS && matches!(mode, Mode::Fill | Mode::Gray { .. } | Mode::GrayLine { .. }) {
-            return fault("a pattern or gray drawn in colours WinSetColors set: not measured");
-        }
+        // In WinSetColors' colours at two bits, and at one not [measured:
+        // case:depthcopy#dark on light, #white on black].
+        let (dark, light) = if window.depth == 1 {
+            (black, 0)
+        } else {
+            (self.shade(0, window.depth), self.shade(1, window.depth))
+        };
         let value = match mode {
-            Mode::Draw => Some(self.shade(0, window.depth)),
-            Mode::Value(value) => Some(value & black),
-            Mode::Erase => Some(self.shade(1, window.depth)),
-            Mode::Invert => Some(was ^ black),
-            Mode::Fill => Some(if pattern { black } else { 0 }),
-            Mode::Gray { from } => ((x - from.0 + y - from.1) % 2 == 0).then_some(black),
+            Mode::Draw => self.shade(0, window.depth),
+            Mode::Value(value) => value & black,
+            Mode::Erase => self.shade(1, window.depth),
+            // By the foreground: nothing, where that is white [measured:
+            // case:depthcopy#white on black].
+            Mode::Invert => was ^ self.shade(0, window.depth),
+            Mode::Fill => if pattern { dark } else { light },
+            Mode::Dots { from } => {
+                if (x - from.0 + y - from.1) % 2 == 0 { dark } else { was }
+            }
+            Mode::Gray { from } => {
+                if (x - from.0 + y - from.1) % 2 == 0 { dark } else { light }
+            }
             Mode::GrayLine { slope } => {
                 let even = match slope {
                     Slope::Row => x % 2 == 0,
                     Slope::Column => (x + y).rem_euclid(2) == 0,
                     Slope::Other => (x + y) % 2 == 0,
                 };
-                Some(if even { black } else { 0 })
+                if even { dark } else { light }
             }
         };
-        match value {
-            Some(value) => self.set_pixel(window, x, y, value),
-            None => Ok(()),
-        }
+        self.set_pixel(window, x, y, value)
     }
 
     fn plot_all(&mut self, pixels: impl IntoIterator<Item = (i32, i32)>, mode: Mode) -> Answer {
@@ -780,7 +794,13 @@ impl Engine {
     pub(super) fn win_draw_line(&mut self) -> Answer {
         self.win_line(Mode::Draw)
     }
+    /// `WinDrawGrayLine`. One along a row leaves its dots the pattern, for
+    /// whatever is filled next [read out: Palm III ROM 3.0 +$4B6C8;
+    /// measured: case:depthcopy#over black at one 2, `WinFillLine` after].
     pub(super) fn win_draw_gray_line(&mut self) -> Answer {
+        if self.coord(2)? == self.coord(6)? {
+            self.pattern = [0xAA; 8];
+        }
         self.win_line(Mode::GrayLine { slope: Slope::Other })
     }
     pub(super) fn win_erase_line(&mut self) -> Answer {
@@ -943,12 +963,17 @@ impl Engine {
     /// `void WinInitializeWindow(WinHandle winHandle)`: the window's
     /// display the screen's, and its clip the whole window again [read
     /// out: Palm III ROM 3.0 +$4A832; measured: case:traps39, a form's
-    /// window, its first ten bytes as they were]. Of a window off the
-    /// screen, not measured.
+    /// window, its first ten bytes as they were]. One off the screen is
+    /// drawn on the display from then, where its bounds are [measured:
+    /// case:depthcopy#initialized].
     pub(super) fn win_initialize_window(&mut self) -> Answer {
         let window = self.window(self.arg32(0)?)?;
-        if window.offscreen {
-            return fault("WinInitializeWindow of a window off the screen: not measured");
+        let (bits, depth) = (self.screen, self.depth);
+        for kept in &mut self.windows {
+            if kept.handle == window.handle {
+                (kept.bits, kept.depth, kept.size) = (bits, depth, (SCREEN, SCREEN));
+                kept.row_bytes = ROW_BYTES * depth;
+            }
         }
         self.write16(window.handle, SCREEN as u16)?;
         self.write16(window.handle + 2, SCREEN as u16)?;
@@ -1016,20 +1041,11 @@ impl Engine {
         self.write_rectangle(at, [x, y, width, height])
     }
 
-    /// Where a window is on the display: its corner, or none off it.
-    fn corner(window: &Window) -> (i32, i32) {
-        if window.offscreen {
-            (0, 0)
-        } else {
-            window.origin
-        }
-    }
-
     /// `void WinGetWindowBounds(RectangleType *rP)`: the draw window's,
     /// on the display [measured: case:copy#window].
     pub(super) fn win_get_window_bounds(&mut self) -> Answer {
         let window = self.drawn_in()?;
-        let (x, y) = Self::corner(&window);
+        let (x, y) = window.origin;
         let at = self.arg32(0)?;
         self.write_rectangle(at, [x, y, window.width, window.height])
     }
@@ -1038,12 +1054,14 @@ impl Engine {
     /// *rP)`: a window's bounds on the display others, nothing drawn and its
     /// clip as it was; of one showing, the device's error [read out: Palm
     /// III ROM 3.0 +$4AC4E; measured: case:latemenu#moved]. One off the
-    /// screen, not measured.
+    /// screen alike, its corner then where in its bits it is drawn
+    /// [measured: case:depthcopy#bounds set].
     pub(super) fn win_set_window_bounds(&mut self) -> Answer {
         let handle = self.arg32(0)?;
         let (left, top, width, height) = self.plain_rectangle(self.arg32(4)?)?;
-        if self.window(handle)?.offscreen || self.read16(handle + 8)? & 0x0400 != 0 {
-            return fault("WinSetWindowBounds of a window off the screen or showing: not measured");
+        self.window(handle)?;
+        if self.read16(handle + 8)? & 0x0400 != 0 {
+            return fault("WinSetWindowBounds of a window showing: the device's error");
         }
         for window in &mut self.windows {
             if window.handle == handle {
@@ -1071,7 +1089,7 @@ impl Engine {
     /// `WinWindowToDisplayPt` and `WinDisplayToWindowPt`, `(Coord *x,
     /// Coord *y)`: by the draw window's corner [measured: case:copy#window].
     pub(super) fn win_point(&mut self, to_display: bool) -> Answer {
-        let (x, y) = Self::corner(&self.drawn_in()?);
+        let (x, y) = self.drawn_in()?.origin;
         let sign = if to_display { 1 } else { -1 };
         for (at, by) in [(self.arg32(0)?, x), (self.arg32(4)?, y)] {
             let was = i32::from(self.read16(at)? as i16);
@@ -1112,6 +1130,7 @@ impl Engine {
             },
             frame,
             offscreen: false,
+            size: (SCREEN, SCREEN),
             depth: self.depth,
         };
         self.make_window(window, flags, (left, top))?;
@@ -1144,6 +1163,7 @@ impl Engine {
             },
             frame: 0,
             offscreen: true,
+            size: (width, height),
             depth: self.depth,
         };
         self.make_window(window, OFFSCREEN, (0, 0))?;
@@ -1277,7 +1297,7 @@ impl Engine {
     /// [measured: case:copy#window].
     pub(super) fn win_get_window_frame_rect(&mut self) -> Answer {
         let window = self.window(self.arg32(0)?)?;
-        let (x, y) = Self::corner(&window);
+        let (x, y) = window.origin;
         let framed = Self::frames_rectangle(window.frame, [x, y, window.width, window.height]);
         self.write_rectangle(self.arg32(4)?, framed)
     }
@@ -1296,9 +1316,15 @@ impl Engine {
         at: (i32, i32),
         mode: u16,
     ) -> Answer {
-        if from.depth != to.depth {
-            return fault("a copy between depths: not measured");
-        }
+        // Between depths, a source's pixel made the destination's first: of
+        // one bit, the foreground or the background; of two, black where it
+        // is one of the two darker [measured: case:depthcopy].
+        let shades = [self.shade(1, to.depth), self.shade(0, to.depth)];
+        let converted = |pixel: u8| match (from.depth, to.depth) {
+            (1, 2) => shades[usize::from(pixel)],
+            (2, 1) => pixel >> 1,
+            _ => pixel,
+        };
         let within = |clip: &Bounds, x: i32, y: i32| {
             x >= clip.left && x < clip.right && y >= clip.top && y < clip.bottom
         };
@@ -1306,7 +1332,7 @@ impl Engine {
         for y in 0..height {
             for x in 0..width {
                 let (sx, sy) = (left + x, top + y);
-                source.push(if within(&from.clip, sx, sy) { Some(self.pixel(&from, sx, sy)?) } else { None });
+                source.push(if within(&from.clip, sx, sy) { Some(converted(self.pixel(&from, sx, sy)?)) } else { None });
             }
         }
         let clip = to.clip;
@@ -1596,6 +1622,7 @@ impl Engine {
             },
             frame,
             offscreen: false,
+            size: (SCREEN, SCREEN),
             depth: self.depth,
         };
         self.make_window(window, flags, (left, top))
@@ -1604,7 +1631,7 @@ impl Engine {
     /// A window's bounds on the display, and its frame's rectangle.
     pub(super) fn window_rectangles(&self, handle: u32) -> Result<([i32; 4], [i32; 4]), Stop> {
         let window = self.window(handle)?;
-        let (x, y) = Self::corner(&window);
+        let (x, y) = window.origin;
         let bounds = [x, y, window.width, window.height];
         Ok((bounds, Self::frames_rectangle(window.frame, bounds)))
     }
@@ -1764,8 +1791,8 @@ impl Engine {
     /// for each eight of its bytes, a bit for each that differs from the
     /// row above, and those bytes [measured: case:copy#bitmaps]. At two
     /// bits, one bit's black is black, and two bits' pixels are as they
-    /// are [measured: case:gray#bitmaps]; two bits drawn at one is not
-    /// measured.
+    /// are [measured: case:gray#bitmaps]; two bits drawn at one, the two
+    /// darker are black [measured: case:depthcopy#bitmap].
     pub(super) fn win_draw_bitmap(&mut self) -> Answer {
         let bitmap = self.arg32(0)?;
         let (x, y) = (self.coord(4)?, self.coord(6)?);
@@ -1775,11 +1802,8 @@ impl Engine {
         // A version 0 bitmap's depth is nought: one bit.
         let (flags, depth) = (field(6)?, self.byte(bitmap + 8)?.max(1));
         let window = self.drawn_in()?;
-        if !(depth == 1 || i32::from(depth) == window.depth) {
-            return fault(format!(
-                "a bitmap of {depth} bits a pixel at {}: not measured",
-                window.depth
-            ));
+        if depth > 2 {
+            return fault(format!("a bitmap of {depth} bits a pixel: not measured"));
         }
         let depth = i32::from(depth);
         let mut rows = Vec::new();
@@ -1821,6 +1845,7 @@ impl Engine {
                     (1, _, 1) => Mode::Value(value),
                     (1, 1, _) => Mode::Draw,
                     (1, _, _) => Mode::Erase,
+                    (2, _, 1) => Mode::Value(value >> 1),
                     _ => Mode::Value(value),
                 };
                 self.plot_in(&window, window.clip, x + column, y + row as i32, mode)?;

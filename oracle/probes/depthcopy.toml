@@ -1,0 +1,3 @@
+about = "Copies and bitmaps between one bit a pixel and two, patterns and gray in set colours, and off-screen windows given other bounds"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

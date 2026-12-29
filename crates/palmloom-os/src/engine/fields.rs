@@ -793,7 +793,7 @@ impl Engine {
                     // is 25 and its dots begin at 26; and
                     // case:corpus/palmerro#first, Palm Error's dialog at
                     // 5, its field's dots on the display's even columns].
-                    Mode::Gray {
+                    Mode::Dots {
                         from: (-i32::from(self.draw_origin()?.0), y + shape.line - 1),
                     },
                 )?;
