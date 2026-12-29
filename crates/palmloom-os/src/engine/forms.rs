@@ -86,6 +86,9 @@ const LEFT_ANCHOR: u16 = 0x0800;
 pub(super) const DRAWN: u16 = 0x2000;
 /// `ListAttrType`'s visible bit: set once a list is drawn.
 const LIST_DRAWN: u16 = 0x2000;
+/// A list with a scroll bar, which shows no arrows [read out: Palm III ROM
+/// 3.0 +$40E76; measured: case:listover#scroll bar].
+const LIST_SCROLL_BAR: u16 = 0x0800;
 /// `ListType`'s `drawItemsCallback`, the program's own drawing of its
 /// items [documented: `List.h`].
 const LIST_DRAW_FUNCTION: u32 = 28;
@@ -773,73 +776,52 @@ impl Engine {
         if self.read16(at + 10)? & USABLE == 0 {
             return Ok(());
         }
+        let attr = self.read16(at + 10)?;
+        self.write16(at + 10, attr | LIST_DRAWN)?;
         let function = self.read32(at + LIST_DRAW_FUNCTION)?;
         let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
         let font = self.byte(at + 22)?;
-        let (_, line) = Self::measured(font, b"")?;
+        let (line, shown) = self.list_rows(at)?;
         let items = self.read16(at + 16)?;
-        let current = self.read16(at + 18)?;
         let first = self.read16(at + 20)?;
         let table = self.read32(at + 12)?;
         // Of no items and no rows high, nothing drawn [measured:
-        // case:listzero#drawn, LookAtMe's of no records].
-        if items == 0 && height == 0 {
-            let attr = self.read16(at + 10)?;
-            return self.write16(at + 10, attr | LIST_DRAWN);
+        // case:listzero#drawn, LookAtMe's of no records]; nor of items with
+        // neither texts nor a function [read out: Palm III ROM 3.0 +$416EC;
+        // measured: case:listover#no texts].
+        if items == 0 && height <= 0 || items != 0 && table == 0 && function == 0 {
+            return Ok(());
         }
         if erased {
             self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         }
-        let mut y = top;
-        let mut item = first;
-        while item < items && y + line <= top + height {
-            // A list its program draws: each item by its function, as a
-            // popup list's, the current one's row inverted after, drawn
-            // first or again [measured: case:prefshortcuts#launch,
-            // case:prefshortcuts#cancelled].
-            if function != 0 {
-                self.draw_item_by_function(function, item, [left + 2, y, width - 2, line], table)?;
-            } else {
-                let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
-                self.draw_text(font, &text, (left + 2, y), Ink::Paint)?;
-            }
-            y += line;
-            item += 1;
-        }
-        // Items past those shown: an arrow, a box of nine erased at the
-        // list's right and its glyph inverted over it, a column to its
-        // left [read out: Palm III ROM 3.0 +$40E6A and +$40F0E,
-        // `InvertScrollUpIndicator` and `InvertScrollDownIndicator`;
-        // measured: case:memocatfull#opened, Edit Categories' list at its
-        // last page, its arrow up; case:traps38#drawn again].
-        let right = left + width - 10;
-        if first > 0 {
-            self.rectangle_in_draw([right + 1, top + 1, 9, 9], 0, Mode::Erase)?;
-            self.draw_text(SYMBOL_FONT, &[LIST_UP_ARROW], (right, top + 1), Ink::Invert)?;
-        }
-        if item < items {
-            let y = top + height - 10;
-            self.rectangle_in_draw([right + 1, y, 9, 9], 0, Mode::Erase)?;
-            self.draw_text(SYMBOL_FONT, &[LIST_DOWN_ARROW], (right, y), Ink::Invert)?;
-        }
-        // Its frame after, over an arrow's blank column past it
-        // [measured: case:memocatfull#opened].
+        // Its frame first, what is in it kept within its bounds, as many
+        // rows as it holds of its first item on, past its last too
+        // [measured: case:listover#past its end].
         self.frame_in_draw(SIMPLE_FRAME, bounds, Mode::Draw)?;
-        // The current item's row inverted last, an arrow in it too [read
-        // out: Palm III ROM 3.0 +$416D0; measured: case:lstselect#below].
-        if (first..item).contains(&current) {
-            let y = top + i32::from(current - first) * line;
-            self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
-        }
-        // No rows high, its current item's row inverted below it all the
-        // same, each time it is drawn [measured: case:listzero#drawn,
-        // case:listzero#drawn again]. Its text, not drawn.
-        if height == 0 && current >= first && current < items && function == 0 {
-            let y = top + i32::from(current - first) * line;
-            self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)?;
-        }
-        let attr = self.read16(at + 10)?;
-        self.write16(at + 10, attr | LIST_DRAWN)
+        self.clipped_within(bounds, |engine| {
+            for row in 0..shown {
+                let item = first.wrapping_add(row);
+                let y = top + i32::from(row) * line;
+                // A list its program draws: each item by its function, as a
+                // popup list's, the current one's row inverted after, drawn
+                // first or again [measured: case:prefshortcuts#launch,
+                // case:prefshortcuts#cancelled].
+                if function != 0 {
+                    engine.draw_item_by_function(function, item, [left + 2, y, width - 2, line], table)?;
+                } else {
+                    let text = engine.string(engine.read32(table + u32::from(item) * 4)?)?;
+                    engine.draw_text(font, &text, (left + 2, y), Ink::Paint)?;
+                }
+            }
+            Ok(())
+        })?;
+        // Its arrows, over its frame, then the current item's row inverted,
+        // an arrow in it too [read out: Palm III ROM 3.0 +$41826; measured:
+        // case:lstselect#below].
+        self.list_arrow(at, true, true)?;
+        self.list_arrow(at, false, true)?;
+        self.invert_list_row(at, self.read16(at + 18)?)
     }
 
     /// `void FrmEraseForm(FormType *formP)`: the bits behind it back, where
@@ -5383,11 +5365,7 @@ impl Engine {
     pub(super) fn lst_set_top_item(&mut self) -> Answer {
         let list = self.arg32(0)?;
         let item = self.arg16(4)?;
-        let height = self.rect_at(list + 2)?[3];
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        let shown = (height / line).max(1) as u16;
-        let items = self.read16(list + 16)?;
-        self.write16(list + 20, item.min(items.saturating_sub(shown)))
+        self.set_top_item(list, item)
     }
 
     /// `Int16 LstGetVisibleItems(const ListType *listP)`: the rows its
@@ -5465,8 +5443,12 @@ impl Engine {
         let [left, top, width, height] = self.rect_at(list + 2)?;
         let (_, shown) = self.list_rows(list)?;
         let first = self.read16(list + 20)?;
-        let past = if up { first != 0 } else { first + shown != self.read16(list + 16)? };
-        if !past {
+        let past = if up {
+            first != 0
+        } else {
+            first.wrapping_add(shown) != self.read16(list + 16)?
+        };
+        if !past || self.read16(list + 10)? & LIST_SCROLL_BAR != 0 {
             return Ok(());
         }
         let right = left + width - 10;
@@ -5481,31 +5463,32 @@ impl Engine {
     /// A list's item among those shown, as `LstMakeItemVisible` makes it:
     /// none, 0xFFFF, its last page.
     fn make_item_visible(&mut self, list: u32, item: u16) -> Answer {
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        let [_, _, _, height] = self.rect_at(list + 2)?;
-        let shown = (height / line).max(1) as u16;
+        let (_, shown) = self.list_rows(list)?;
         let first = self.read16(list + 20)?;
-        if item < first {
-            self.write16(list + 20, item)?;
-        } else if item >= first + shown {
-            let items = self.read16(list + 16)?;
-            self.write16(list + 20, item.min(items.saturating_sub(shown)))?;
+        if item < first || item >= first.wrapping_add(shown) {
+            self.set_top_item(list, item)?;
         }
         Ok(())
     }
 
-    /// A shown list's row of that item inverted, where it shows.
+    fn set_top_item(&mut self, list: u32, item: u16) -> Answer {
+        let (_, shown) = self.list_rows(list)?;
+        let items = self.read16(list + 16)?;
+        self.write16(list + 20, item.min(items - shown))
+    }
+
+    /// A list's row of that item inverted, where it shows; of a list with
+    /// no rows, whose last shown is before its first, any from its first,
+    /// each time it is drawn [read out: Palm III ROM 3.0 +$40C32, +$40E00;
+    /// measured: case:listzero#drawn, case:listzero#drawn again].
     fn invert_list_row(&mut self, list: u32, item: u16) -> Answer {
-        let [left, top, width, height] = self.rect_at(list + 2)?;
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
+        let [left, top, width, _] = self.rect_at(list + 2)?;
+        let (line, shown) = self.list_rows(list)?;
         let first = self.read16(list + 20)?;
-        if item < first || item >= self.read16(list + 16)? {
+        if item == u16::MAX || item < first || item > first.wrapping_add(shown).wrapping_sub(1) {
             return Ok(());
         }
         let y = top + i32::from(item - first) * line;
-        if y + line > top + height {
-            return Ok(());
-        }
         self.rectangle_in_draw([left, y, width, line], 0, Mode::Invert)
     }
 

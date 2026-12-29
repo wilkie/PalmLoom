@@ -1,0 +1,8 @@
+// The list the listover probe draws.
+
+FORM ID 3980 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Over"
+    LIST "a" "much too wide a text for this" "c" "d" "e" "f" "g" "h" ID 3981 AT (30 40 60 44) VISIBLEITEMS 4
+END

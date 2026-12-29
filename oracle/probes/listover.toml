@@ -1,0 +1,3 @@
+about = "Lists drawn over lines, once and again: with texts too wide, a height that is no number of rows, no texts, a draw function, the scroll bar attribute, scrolled past, and scrolled by LstScrollList"
+configurations = ["iii-30"]
+timeout = 300
