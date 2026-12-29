@@ -277,7 +277,7 @@ answer: 11 ticks later to 154 resources, 12 from 204 to 354, 13 at 404
 A **program case** (retroracle's `SPEC.md`, 6.5) is a sidecar in
 `probes/corpus` that names its program, media in `oracle.toml` fetched
 and held to its SHA-256, the files it comes `with`, and a timeline: its
-pictures, its taps. The program writes no records; the host's are its
+pictures, its taps, keys typed and the scroll buttons. The program writes no records; the host's are its
 records, its pictures as the timeline asks them and taken by checksum
 alone (a picture's rows would be the program's own art, and are not
 committed), and its end once the last step is past.
@@ -1188,6 +1188,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `queryresource` | `DmQueryRecord` of a database of resources: the first resource's type taken for its record's place, a handle to nothing and no error; past the last, nil and `dmErrIndexOutOfRange` |
 | `systemsound` | `SndPlaySystemSound` of each sound: the alarm holds the program 180 ticks, the others none |
 | `trapcost31` | What `FrmHandleEvent` of a pen on none of a form's objects costs, by the objects' kinds and the title |
+| `dialogkeys` | Keys the host types while an alert, the Tips, the Graffiti help, a popup list, Set Date and the keyboard wait: dropped, typed, or left to the program |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |

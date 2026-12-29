@@ -363,6 +363,10 @@ pub enum Step {
     /// The pen put down at a point of the screen, and lifted so many ticks
     /// later.
     Tap { x: i16, y: i16, at: u32, held: u32 },
+    /// Keys typed, their characters queued at a tick.
+    Keys { text: Vec<u8>, at: u32 },
+    /// A hard button pressed at a tick, by its name, and held so many.
+    Button { name: String, at: u32, held: u32 },
 }
 
 /// A probe's request for later (`oracle/host/record.lua`).
@@ -744,9 +748,10 @@ impl Engine {
     }
 
     /// A step of a program case's timeline, as the host plays it
-    /// (`oracle/host/record.lua`): a picture taken, or a tap, at a tick,
-    /// held so many.
-    pub(super) fn timeline_step(&mut self, step: Step) {
+    /// (`oracle/host/record.lua`): a picture taken, keys typed, or a tap
+    /// or a hard button at a tick, held so many. Whether it is a step
+    /// played here: a hard button but those measured is not.
+    pub(super) fn timeline_step(&mut self, step: Step) -> bool {
         let later = match step {
             Step::Picture { name, at, into } => Later::Picture {
                 name,
@@ -760,8 +765,16 @@ impl Engine {
                 at,
                 ticks: held,
             },
+            Step::Keys { text, at } => Later::Keys { text, at },
+            Step::Button { name, at, held } => {
+                let Some(character) = button_character(&name) else {
+                    return false;
+                };
+                Later::Button { character, at, held }
+            }
         };
         self.events.later.push_back(later);
+        true
     }
 
     /// A stroke drawn, its time passed: the pen down at its start, as the
@@ -1307,6 +1320,7 @@ impl Engine {
             self.woken_at(until);
             return self.evt_get_event();
         }
+        self.keys_slept_through(timeout);
         // Waiting for ever, the screen is as it will be until the pen: the
         // pictures asked for are taken, and the next tap asked for comes
         // [measured: case:memopad#launch].
@@ -1495,6 +1509,24 @@ impl Engine {
             self.write16(at + 8 + index as u32 * 2, word as u16)?;
         }
         Ok(())
+    }
+
+    /// Keys the host types with nothing to wake the device are never
+    /// queued: it types as the system next calls `EvtGetEvent` or
+    /// `InsPtCheckBlink`, and asleep, no insertion point turning, it calls
+    /// neither [measured: case:corpus/tinylifekeys, its trace].
+    fn keys_slept_through(&mut self, timeout: i32) {
+        if timeout >= 0
+            || self.next_waking().is_some()
+            || self.insertion_due().is_some()
+            || self.alarms.any_set()
+        {
+            return;
+        }
+        let now = self.events.ticks;
+        self.events
+            .later
+            .retain(|later| !matches!(later, Later::Keys { at, .. } if *at > now));
     }
 
     /// Keys the host types while the program waits for ever, queued as
@@ -1942,6 +1974,40 @@ impl Engine {
             }
             _ => Ok(None),
         }
+    }
+
+    /// The keys typed, where they come next for a dialog of the system's
+    /// that waits inside a call: whether they did. The host queues them
+    /// as the system next calls `EvtGetEvent` or `InsPtCheckBlink`: where
+    /// an insertion point turns, as `keys_next` has them; where none
+    /// does, only once what ends the wait is taken, so a tap that ends
+    /// the dialog leaves them to the program [measured: case:dialogkeys].
+    /// Until then they are put off to it, and nothing else typed
+    /// meanwhile: the host types one text at a time.
+    pub(super) fn keys_typed(&mut self) -> Result<bool, super::Stop> {
+        self.read_pen_requests();
+        let Some((index, at)) = self.next_coming() else {
+            return Ok(false);
+        };
+        if !matches!(self.events.later.get(index), Some(Later::Keys { .. })) {
+            return Ok(false);
+        }
+        if self.insertion_due().is_none() {
+            let typed = self.events.later.remove(index);
+            if at <= self.events.ticks {
+                if let Some(Later::Keys { text, .. }) = typed {
+                    self.type_keys(&text);
+                }
+            } else if let (Some(Later::Keys { text, .. }), Some(waking)) = (typed, self.next_waking()) {
+                self.events
+                    .later
+                    .retain(|later| !matches!(later, Later::Keys { at, .. } if *at <= waking));
+                self.events.later.push_back(Later::Keys { text, at: waking });
+            }
+        } else if let Some(text) = self.keys_next()? {
+            self.type_keys(&text);
+        }
+        Ok(true)
     }
 
     /// The keys of the `keyDownEvent`s in the event queue, taken from it.
@@ -2579,11 +2645,17 @@ fn step_of(row: i32) -> i32 {
 fn button_request(args: &str, ms: u32, ticks: u32) -> Option<Later> {
     let (button, after) = args.strip_prefix("press ")?.split_once(" after ")?;
     let after = after.parse::<u32>().ok()?;
-    let character = match button {
-        "1" => HARD_KEYS,
-        "up" => PAGE_UP,
-        "down" => PAGE_DOWN,
-        _ => return None,
-    };
+    let character = button_character(button)?;
     Some(Later::Button { character, at: ticks + after / 10, held: ms / 10 })
+}
+
+/// The character of a hard button's key, by the host's name for it, where
+/// it is measured.
+fn button_character(button: &str) -> Option<u16> {
+    match button {
+        "1" => Some(HARD_KEYS),
+        "up" => Some(PAGE_UP),
+        "down" => Some(PAGE_DOWN),
+        _ => None,
+    }
 }

@@ -467,9 +467,10 @@ impl Engine {
         self.cpu.cycles += past;
     }
 
-    /// A step of a program case's timeline, played as the host plays it.
-    pub fn play(&mut self, step: Step) {
-        self.timeline_step(step);
+    /// A step of a program case's timeline, played as the host plays it:
+    /// whether it is one played here.
+    pub fn play(&mut self, step: Step) -> bool {
+        self.timeline_step(step)
     }
 
     /// The tick the program was launched at.

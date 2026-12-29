@@ -291,3 +291,10 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "p13" }
 kind = "gap"
 reason = "The game's frames keep within 0.8 of a tick of the reference's after 2,000 ticks (traced), gained in its loops of HwrDelay for 100 microseconds, and this picture falls so near a frame's drawing that the reference's shows another."
+
+[[gap]]
+case = "corpus/tinylifekeys"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p17" }
+kind = "gap"
+reason = "Two pixels: the game copies to its form a window off the screen it never cleared, only erased with round corners, which leave the four at its corners as WinCreateOffscreenWindow's memory had them, and what the reference's heap last held there is not kept."

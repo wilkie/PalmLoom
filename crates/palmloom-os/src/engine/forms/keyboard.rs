@@ -151,6 +151,13 @@ impl Engine {
         self.insertion_enable(true)?;
         // Its own loop, until Done.
         loop {
+            // Keys typed go into its text [measured: case:dialogkeys].
+            if self.keys_typed()? {
+                for [key, _, _] in self.keys_queued() {
+                    self.field_key(field, key)?;
+                }
+                continue;
+            }
             self.pictures_later()?;
             // Graffiti written does nothing [measured: case:keyboardwrite,
             // a tap, a stroke and N's after the keyboard opened].

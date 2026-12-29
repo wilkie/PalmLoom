@@ -30,6 +30,7 @@ impl Engine {
             return Ok(false);
         }
         self.help(help)?;
+        self.events_taken_by_dialog();
         if self.stop_queued() {
             return fault("Applications tapped in the Tips of a system dialog: not measured");
         }
@@ -88,6 +89,11 @@ impl Engine {
         // corner under the lower arrow white].
         self.help_scrollers(form, field, (up, down))?;
         loop {
+            // Keys typed, dropped [measured: case:dialogkeys].
+            if self.keys_typed()? {
+                self.keys_queued();
+                continue;
+            }
             self.pictures_later()?;
             if let Some(key) = self.button_next() {
                 // As it goes down, and again as it is let go [measured:
@@ -153,15 +159,19 @@ impl Engine {
                 break;
             }
         }
+        // The window events of its leaving are the program's to take, or
+        // the dialog's it is over [measured: case:corpus/tinylifekeys, its
+        // trace].
+        self.events_taken_by_dialog();
         self.erase_form(form)?;
         self.delete_form(form)?;
-        if active != 0 {
+        if active == 0 {
+            self.set_active_window(window);
+        } else {
             self.set_active_form(active)?;
         }
         self.draw = draw;
-        self.set_active_window(window);
         self.insertion_enable(insertion)?;
-        self.events_taken_by_dialog();
         Ok(())
     }
 

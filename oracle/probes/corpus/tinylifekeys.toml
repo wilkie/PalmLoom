@@ -1,0 +1,117 @@
+about = "TinyLife: its Tips up, keys typed that it drops, and one typed with the device asleep, never had"
+program = "game-tinylife"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.0
+tap = [83, 13]
+
+[[timeline]]
+at = 3.25
+keys = "12"
+
+[[timeline]]
+at = 4.30
+picture = "p1"
+
+[[timeline]]
+at = 4.5
+tap = [156, 6]
+
+[[timeline]]
+at = 5.75
+tap = [12, 8]
+
+[[timeline]]
+at = 6.80
+picture = "p3"
+
+[[timeline]]
+at = 7.0
+tap = [148, 146]
+
+[[timeline]]
+at = 8.25
+tap = [132, 118]
+
+[[timeline]]
+at = 9.30
+picture = "p5"
+
+[[timeline]]
+at = 9.5
+tap = [37, 85]
+
+[[timeline]]
+at = 10.75
+tap = [17, 74]
+
+[[timeline]]
+at = 11.80
+picture = "p7"
+
+[[timeline]]
+at = 12.0
+tap = [96, 136]
+
+[[timeline]]
+at = 13.25
+tap = [32, 116]
+hold = 0.8
+
+[[timeline]]
+at = 14.30
+picture = "p9"
+
+[[timeline]]
+at = 14.5
+tap = [64, 17]
+hold = 0.8
+
+[[timeline]]
+at = 15.75
+tap = [51, 109]
+
+[[timeline]]
+at = 16.80
+picture = "p11"
+
+[[timeline]]
+at = 17.0
+tap = [46, 132]
+hold = 0.8
+
+[[timeline]]
+at = 18.25
+tap = [27, 103]
+
+[[timeline]]
+at = 19.30
+picture = "p13"
+
+[[timeline]]
+at = 19.5
+tap = [118, 28]
+hold = 0.8
+
+[[timeline]]
+at = 20.75
+tap = [15, 9]
+
+[[timeline]]
+at = 21.80
+picture = "p15"
+
+[[timeline]]
+at = 22.0
+tap = [24, 146]
+
+[[timeline]]
+at = 23.25
+keys = "a"
+
+[[timeline]]
+at = 24.30
+picture = "p17"

@@ -156,6 +156,13 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
             let y = point[1].as_i64().ok_or("a tap with no y")? as i16;
             let (at, held) = pen_seen(frame, step["hold"].as_f64().unwrap_or(0.3));
             engine.play(Step::Tap { x, y, at, held });
+        } else if let Some(text) = step["keys"].as_str() {
+            engine.play(Step::Keys { text: text.as_bytes().to_vec(), at: tick + 1 });
+        } else if let Some(name) = step["button"].as_str() {
+            let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
+            if !engine.play(Step::Button { name: name.to_string(), at: tick + 1, held }) {
+                return Err(format!("a hard button the engine does not press: {name}"));
+            }
         } else {
             return Err(format!("a step of the timeline the engine does not play: {step}"));
         }

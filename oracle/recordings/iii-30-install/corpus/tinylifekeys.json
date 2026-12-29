@@ -1,0 +1,246 @@
+{
+  "case": "corpus/tinylifekeys",
+  "caseHash": "sha256:90853109497788bf01d6b4f2fac723fc8218363ed6f69dc25217f978d861e8e0",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "966"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p7",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p9",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p11",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p13",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p15",
+          "function": "drawn",
+          "result": "D07A6539 7064 0 0 159 159"
+        },
+        {
+          "args": "p17",
+          "function": "drawn",
+          "result": "9CFCAE06 553 0 142 159 158"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 2.0,
+      "tap": [
+        83,
+        13
+      ]
+    },
+    {
+      "at": 3.25,
+      "keys": "12"
+    },
+    {
+      "at": 4.3,
+      "picture": "p1"
+    },
+    {
+      "at": 4.5,
+      "tap": [
+        156,
+        6
+      ]
+    },
+    {
+      "at": 5.75,
+      "tap": [
+        12,
+        8
+      ]
+    },
+    {
+      "at": 6.8,
+      "picture": "p3"
+    },
+    {
+      "at": 7.0,
+      "tap": [
+        148,
+        146
+      ]
+    },
+    {
+      "at": 8.25,
+      "tap": [
+        132,
+        118
+      ]
+    },
+    {
+      "at": 9.3,
+      "picture": "p5"
+    },
+    {
+      "at": 9.5,
+      "tap": [
+        37,
+        85
+      ]
+    },
+    {
+      "at": 10.75,
+      "tap": [
+        17,
+        74
+      ]
+    },
+    {
+      "at": 11.8,
+      "picture": "p7"
+    },
+    {
+      "at": 12.0,
+      "tap": [
+        96,
+        136
+      ]
+    },
+    {
+      "at": 13.25,
+      "hold": 0.8,
+      "tap": [
+        32,
+        116
+      ]
+    },
+    {
+      "at": 14.3,
+      "picture": "p9"
+    },
+    {
+      "at": 14.5,
+      "hold": 0.8,
+      "tap": [
+        64,
+        17
+      ]
+    },
+    {
+      "at": 15.75,
+      "tap": [
+        51,
+        109
+      ]
+    },
+    {
+      "at": 16.8,
+      "picture": "p11"
+    },
+    {
+      "at": 17.0,
+      "hold": 0.8,
+      "tap": [
+        46,
+        132
+      ]
+    },
+    {
+      "at": 18.25,
+      "tap": [
+        27,
+        103
+      ]
+    },
+    {
+      "at": 19.3,
+      "picture": "p13"
+    },
+    {
+      "at": 19.5,
+      "hold": 0.8,
+      "tap": [
+        118,
+        28
+      ]
+    },
+    {
+      "at": 20.75,
+      "tap": [
+        15,
+        9
+      ]
+    },
+    {
+      "at": 21.8,
+      "picture": "p15"
+    },
+    {
+      "at": 22.0,
+      "tap": [
+        24,
+        146
+      ]
+    },
+    {
+      "at": 23.25,
+      "keys": "a"
+    },
+    {
+      "at": 24.3,
+      "picture": "p17"
+    }
+  ]
+}

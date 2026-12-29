@@ -2408,6 +2408,9 @@ impl Engine {
                     PopupKey::Closes => break None,
                 }
             }
+            if self.keys_typed()? {
+                continue;
+            }
             self.pictures_later()?;
             // The pen in the writing area, Graffiti: a letter left to the
             // list, dropped where it looks none up [measured:
@@ -4618,7 +4621,7 @@ impl Engine {
     }
 
     /// The keys queued, taken.
-    fn keys_queued(&mut self) -> Vec<[u16; 3]> {
+    pub(super) fn keys_queued(&mut self) -> Vec<[u16; 3]> {
         std::iter::from_fn(|| self.dequeue_key()).collect()
     }
 
@@ -4633,6 +4636,13 @@ impl Engine {
         queued.extend(self.keys_queued());
         if !queued.is_empty() {
             return Ok(Next::Keys(queued));
+        }
+        // Keys typed [measured: case:dialogkeys].
+        while self.keys_typed()? {
+            let typed = self.keys_queued();
+            if !typed.is_empty() {
+                return Ok(Next::Keys(typed));
+            }
         }
         self.pictures_later()?;
         if let Some(key) = self.button_next() {
@@ -4664,11 +4674,16 @@ impl Engine {
     /// case:findcommand2#typed; case:memocatedit#named, a category's
     /// name].
     fn dialog_typed(&mut self, form: u32) -> Result<bool, Stop> {
+        let Some(field) = self.focused_field(form)? else {
+            // With none, dropped [measured: case:dialogkeys].
+            let typed = self.keys_typed()?;
+            if typed {
+                self.keys_queued();
+            }
+            return Ok(typed);
+        };
         let Some(text) = self.keys_next()? else {
             return Ok(false);
-        };
-        let Some(field) = self.focused_field(form)? else {
-            return fault("keys typed into a dialog with no field: not measured");
         };
         // Queued, then taken one by one: a key handled sees the rest still
         // waiting [measured: case:memocatmerge#typed, its trace:

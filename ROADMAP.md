@@ -1998,6 +1998,15 @@ keeps the device's ticks (`corpus/tanktaps`). Not measured: what an object the
 pen is on then costs, and a table's, a scroll bar's, a dialog's title's and
 the help's own part of the search.
 
+A program case's timeline plays keys and the hard buttons measured too, as the
+host does. Keys it types are queued as the system next calls `EvtGetEvent` or
+`InsPtCheckBlink`: in a dialog with no insertion point turning, once the next
+tap is taken, so one that ends the dialog leaves them to the program, and any
+other has the dialog drop them (`dialogkeys`); with the device asleep and nothing
+to wake it, never. The window made active again as the Tips closes has its exit
+and enter given to the program (`corpus/tinylifekeys`). Not measured: keys typed
+in the category editor.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

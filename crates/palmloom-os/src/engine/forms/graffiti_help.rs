@@ -59,6 +59,11 @@ impl Engine {
         self.draw_form(form)?;
         self.cpu.cycles = self.cpu.cycles.max(opened + (OPENING * TICK) as u64);
         loop {
+            // Keys typed, dropped [measured: case:dialogkeys].
+            if self.keys_typed()? {
+                self.keys_queued();
+                continue;
+            }
             self.pictures_later()?;
             if let Some(key) = self.button_next() {
                 // Its key as it goes down, and again as it is let go
