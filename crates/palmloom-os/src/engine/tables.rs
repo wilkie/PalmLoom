@@ -482,7 +482,19 @@ impl Engine {
                     column,
                     slots,
                 } => self.grabbed(table, row, column, slots)?,
-                Step::Saved { table, row, column } => self.saved(table, row, column)?,
+                Step::Saved { table, row, column } => {
+                    let changed = self.cpu.registers.d[0] & 0xFF != 0;
+                    self.saved(table, row, column)?;
+                    // Its answer true, the rows it said invalid drawn
+                    // [read out: Palm III ROM 3.0 +$4D70A; measured:
+                    // case:tblrelease#answered true].
+                    if changed && self.read16(table + ATTR)? & VISIBLE != 0 {
+                        let invalid = self.table_steps(table, true, true)?;
+                        let mut more = self.clipped(table, invalid)?;
+                        more.extend(steps);
+                        steps = more;
+                    }
+                }
                 Step::Tapped {
                     form,
                     table,
@@ -790,7 +802,12 @@ impl Engine {
     /// place of the program's though that be smaller, and then as it was
     /// [read out: Palm III ROM 3.0 +$4DE98, +$4E038; measured:
     /// case:tableclip].
-    fn run_clipped(&mut self, table: u32, mut steps: VecDeque<Step>) -> Answer {
+    fn run_clipped(&mut self, table: u32, steps: VecDeque<Step>) -> Answer {
+        let steps = self.clipped(table, steps)?;
+        self.run_steps(steps)
+    }
+
+    fn clipped(&mut self, table: u32, mut steps: VecDeque<Step>) -> Result<VecDeque<Step>, Stop> {
         let clip = self.drawing_clip()?;
         self.clip_to(self.rect_at_table(table)?)?;
         steps.push_back(Step::Clip([
@@ -799,7 +816,7 @@ impl Engine {
             clip.right - clip.left,
             clip.bottom - clip.top,
         ]));
-        self.run_steps(steps)
+        Ok(steps)
     }
 
     // --- the traps ----------------------------------------------------
@@ -874,7 +891,13 @@ impl Engine {
     pub(super) fn tbl_set_item_style(&mut self) -> Answer {
         let item = self.item_at(self.table_arg()?, self.row_arg(4)?, self.arg16(6)?)?;
         let style = self.byte(self.cpu.registers.sp() + 8)?;
-        self.write(item, &[style])
+        self.write(item, &[style])?;
+        // Its column shows editing or not by it: of text, not [read out:
+        // Palm III ROM 3.0 +$4E814; measured: case:tblrelease#as they
+        // come].
+        let flags = self.column_at(self.table_arg()?, self.arg16(6)?)? + COLUMN_FLAGS;
+        let was = self.read16(flags)? & !COLUMN_EDIT_INDICATOR;
+        self.write16(flags, if Self::is_text(style) { was } else { was | COLUMN_EDIT_INDICATOR })
     }
 
     /// `void TblSetItemFont(TableType *tableP, Int16 row, Int16 column,
@@ -1613,36 +1636,41 @@ impl Engine {
         Ok((self.read16(table + ATTR)? & EDITING != 0).then_some(table + TABLE_FIELD))
     }
 
-    /// The items of a row in the columns that show editing, but the one
-    /// edited, inverted as one, from the first's left to the last's right,
-    /// its corners round [measured: case:dateedit#typed, the Date Book's
-    /// time inverted while its description is edited: it turns column 0's
-    /// indicator off, and its description's column, on as every column's
-    /// is, is not inverted; case:todoedit#typed, To Do's checkbox and
-    /// priority in one].
-    fn invert_edit_indicators(&mut self, table: u32, row: u16, edited: u16) -> Answer {
-        let mut span: Option<[i32; 4]> = None;
-        for column in 0..self.read16(table + COLUMNS)? {
-            let at = self.column_at(table, column)?;
-            if column == edited || self.read16(at + COLUMN_FLAGS)? & COLUMN_EDIT_INDICATOR == 0 {
-                continue;
+    /// The first run of usable columns that show editing inverted as one in
+    /// a row, eleven high from its top, its corners round. It is counted
+    /// from the window's left, not the table's, and past its last column by
+    /// that one's spacing where no other usable one follows [read out: Palm
+    /// III ROM 3.0 +$4D526; measured: case:tblrelease; case:dateedit#typed,
+    /// the Date Book's time while its description is edited;
+    /// case:todoedit#typed, To Do's checkbox and priority in one].
+    fn invert_edit_indicators(&mut self, table: u32, row: u16, column: u16) -> Answer {
+        const TALL: i32 = 11;
+        let (mut left, mut wide, mut before, mut begun) = (0, 0, 0, false);
+        for shown in 0..self.read16(table + COLUMNS)? {
+            let at = self.column_at(table, shown)?;
+            let flags = self.read16(at + COLUMN_FLAGS)?;
+            let spacing = i32::from(self.read16(at + COLUMN_SPACING)? as i16);
+            let whole = i32::from(self.read16(at)? as i16) + spacing;
+            if flags & COLUMN_USABLE != 0 {
+                if flags & COLUMN_EDIT_INDICATOR != 0 {
+                    begun = true;
+                    wide += whole;
+                } else if begun {
+                    wide -= before;
+                    break;
+                } else {
+                    left += whole;
+                }
             }
-            if let Some(mut bounds) = self.item_bounds(table, row, column)? {
-                // One line of the item's font, in a row taller [measured:
-                // case:addredit, the Address Book's label].
-                let font = self.byte(self.item_at(table, row, column)? + ITEM_FONT)?;
-                let (_, line) = Self::measured(font, b"")?;
-                bounds[3] = bounds[3].min(line);
-                span = Some(match span {
-                    None => bounds,
-                    Some([x, y, _, height]) => [x, y, bounds[0] + bounds[2] - x, height],
-                });
-            }
+            before = spacing;
         }
-        let Some(span) = span else {
+        let Some([_, top, _, _]) = self.item_bounds(table, row, column)? else {
             return Ok(());
         };
-        self.rectangle_in_draw(span, EDIT_INDICATOR_CORNER, Mode::Invert)
+        if !begun {
+            return Ok(());
+        }
+        self.rectangle_in_draw([left, top, wide, TALL], EDIT_INDICATOR_CORNER, Mode::Invert)
     }
 
     /// `void TblGrabFocus(TableType *tableP, Int16 row, Int16 column)`: a
@@ -1930,15 +1958,6 @@ impl Engine {
         if !Self::is_text(self.byte(self.item_at(table, row, column)?)?) {
             return self.run_steps(then.into());
         }
-        // Its text selected: the selection let go of, drawn without it
-        // [measured: case:tododrag#other row, To Do's description dragged
-        // over, then another row tapped]. Where it is kept, not measured:
-        // its end taken.
-        let (first, last) = self.selection(field)?;
-        if first != last {
-            self.set_selection(field, (last, last))?;
-            self.redraw_field(field)?;
-        }
         self.compact_field(field)?;
         let routine = self.read32(self.column_at(table, column)? + COLUMN_SAVE)?;
         if routine == 0 {
@@ -1965,9 +1984,13 @@ impl Engine {
         Ok(())
     }
 
+    /// A table's text let go of, its save routine, if any, having seen it
+    /// as it was, its selection too [read out: Palm III ROM 3.0 +$4D6DA;
+    /// measured: case:tblrelease#selected, case:tododrag#other row].
     fn saved(&mut self, table: u32, row: u16, column: u16) -> Answer {
         let field = table + TABLE_FIELD;
         self.release_focus_of(field)?;
+        self.select_text(field, (0, 0))?;
         self.invert_edit_indicators(table, row, column)?;
         self.release_field_text(field)?;
         let attr = self.read16(table + ATTR)?;

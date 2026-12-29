@@ -1,0 +1,3 @@
+about = "A table's text edited and let go: what is inverted beside it, what the save routine sees, and what its answer does"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

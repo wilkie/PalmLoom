@@ -1,0 +1,8 @@
+// The form whose table the tblrelease probe edits.
+
+FORM ID 3780 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Released"
+    TABLE ID 3781 AT (20 30 130 60) ROWS 3 COLUMNS 5 COLUMNWIDTHS 16 20 16 40 20
+END

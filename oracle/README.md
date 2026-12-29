@@ -1126,6 +1126,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `heldscroll` | A field of ninety lines a drag scrolls, pictured while the pen is held below and above it and back within |
 | `setfocus` | `FrmSetFocus` given a form's fields, button, list, label, table and none, one after another, and of a form not active: who has the focus, what is selected |
 | `tapfocus` | A form's objects tapped after a field or a table's text has the focus: who has it, what is selected, the text saved; a button behind a table's empty part |
+| `tblrelease` | A table's text edited and let go: the columns inverted beside it, what its save routine sees, and what its answer does |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
 | `fielddragscroll` | A field of four lines given ninety, the pen dragged from within it to below it, twice, above it, below and back, and below by its last lines: the scroll position, the selection and the insertion point after each |
