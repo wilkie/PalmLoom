@@ -1911,6 +1911,10 @@ kept. Battery's voltage drifts on the device: each read is answered with the
 column the pen left, and smoothed (`batteryplace`, `batterytaps`,
 `batterylevel`); its replay is the same now.
 
+`SysSleep` turns the device off, its screen left as it is, and the pen does
+not wake it (`corpus/lockmeoff`); what keys, buttons or an alarm do then is
+not measured.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

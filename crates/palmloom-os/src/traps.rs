@@ -207,6 +207,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA0AF, "SysResSemaphoreDelete", 4),
     kept_trap(0xA0B0, "SysResSemaphoreReserve", 12),
     kept_trap(0xA0B1, "SysResSemaphoreRelease", 4),
+    kept_trap(0xA0B2, "SysSleep", 4),
     kept_trap(0xA0B3, "SysKeyboardDialogV10", 0),
     kept_trap(0xA0B6, "SysBatteryInfoV20", 22),
     kept_trap(0xA0B8, "SysLibRemove", 2),

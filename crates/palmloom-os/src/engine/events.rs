@@ -1737,6 +1737,20 @@ self.events.presses.push((self.events.ticks, self.events.ticks + ticks, x));
         self.events.later.iter().any(|later| matches!(later, Later::Picture { at, .. } if *at <= till))
     }
 
+    /// `void SysSleep(Boolean untilReset, Boolean emergency)`: the device
+    /// off, its screen's bits left as they are and nothing run any more.
+    /// The pen does not wake it [measured: case:corpus/lockmeoff, its
+    /// trace: no call after `PenSleep`]. What keys, the buttons or an alarm
+    /// would do then is not measured.
+    pub(super) fn sys_sleep(&mut self) -> Answer {
+        let waking = |later: &Later| !matches!(later, Later::Picture { .. } | Later::Tap { .. } | Later::Stroke { .. });
+        if self.alarms.any_set() || self.events.later.iter().any(waking) {
+            return fault("SysSleep with an alarm set or a key to come: not measured");
+        }
+        self.pictures_taken(None)?;
+        fault("SysSleep: the device is off, and nothing asked for wakes it")
+    }
+
     pub(super) fn pictures_taken(&mut self, until: Option<u32>) -> Answer {
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {

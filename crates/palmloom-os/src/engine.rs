@@ -875,6 +875,7 @@ impl Engine {
             0xA0AF => self.sys_res_semaphore(Semaphore::Delete),
             0xA0B0 => self.sys_res_semaphore(Semaphore::Reserve),
             0xA0B1 => self.sys_res_semaphore(Semaphore::Release),
+            0xA0B2 => self.sys_sleep(),
             0xA0F6 => self.tim_set_seconds(),
             0xA0BA => self.sys_lib_find(),
             0xA0C0 => self.sys_set_auto_off_time(),

@@ -23,6 +23,12 @@ pub(super) struct Alarms {
     shown: Vec<(u32, u32, u32)>,
 }
 
+impl Alarms {
+    pub(super) fn any_set(&self) -> bool {
+        !self.set.is_empty()
+    }
+}
+
 impl Engine {
     /// `Err AlmSetAlarm(UInt16 cardNo, LocalID dbID, UInt32 ref, UInt32
     /// alarmSeconds, Boolean quiet)`: the database's one alarm set, the
