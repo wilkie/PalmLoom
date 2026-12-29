@@ -1,0 +1,14 @@
+// The form whose objects the drawelsewhere probe draws in another window.
+
+FORM ID 3100 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Elsewhere"
+    BUTTON "Press" ID 3101 AT (5 20 36 12)
+    CHECKBOX "Check" ID 3102 AT (50 20 AUTO 12) CHECKED
+    POPUPTRIGGER "Pick" ID 3103 AT (100 20 AUTO 12)
+    LIST "One" "Two" "Three" "Four" "Five" ID 3104 AT (5 40 50 AUTO) VISIBLEITEMS 3
+    FIELD ID 3105 AT (70 40 60 12) EDITABLE UNDERLINED MAXCHARS 20
+    LABEL "Label" ID 3106 AT (70 55)
+    BUTTON "Hidden" ID 3107 AT (100 55 36 12) NONUSABLE
+END

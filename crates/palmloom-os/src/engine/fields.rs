@@ -853,34 +853,58 @@ impl Engine {
         // as wide as the font has it [measured: case:memoclip#launch,
         // a memo selected whole].
         if let Some((start, end)) = span {
-            let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
-            if from < to {
-                // One line's where its text is, right-justified; of
-                // more, as though at the left. Kept to the field's
-                // width [read out: Palm III ROM 3.0 +$3577C; measured:
-                // case:fieldagain#one right selected, #three right
-                // selected].
-                let by = self.right_by(field, shape)?;
-                let x0 = by + font::line_width(usize::from(shape.font), &shape.text[start..from]);
-                let x1 = by + font::line_width(usize::from(shape.font), &shape.text[start..to]);
-                if x0 <= width {
-                    let across = x1.min(width) - x0;
-                    self.rectangle_in_draw([left + x0, y, across, shape.line], 0, Mode::Invert)?;
-                }
-            }
+            self.invert_selected(field, shape, (start, end), (from, to), y)?;
         }
         Ok(())
     }
 
-    /// A field drawn again where it is shown, in the active form's window.
-    pub(super) fn redraw_field(&mut self, field: u32) -> Answer {
-        if self.field_attr(field)? & VISIBLE == 0 || self.forms.active == 0 {
+    /// What of a line from `start` to `end` is selected, inverted.
+    fn invert_selected(
+        &mut self,
+        field: u32,
+        shape: &Shape,
+        (start, end): (usize, usize),
+        (from, to): (u16, u16),
+        y: i32,
+    ) -> Answer {
+        let (from, to) = (usize::from(from).max(start), usize::from(to).min(end));
+        if from >= to {
             return Ok(());
         }
-        let was = self.draw;
-        self.draw = self.forms.active;
+        // One line's where its text is, right-justified; of more, as
+        // though at the left. Kept to the field's width [read out: Palm
+        // III ROM 3.0 +$3577C; measured: case:fieldagain#one right
+        // selected, #three right selected].
+        let [left, _, width, _] = shape.bounds;
+        let by = self.right_by(field, shape)?;
+        let x0 = by + font::line_width(usize::from(shape.font), &shape.text[start..from]);
+        let x1 = by + font::line_width(usize::from(shape.font), &shape.text[start..to]);
+        if x0 <= width {
+            let across = x1.min(width) - x0;
+            self.rectangle_in_draw([left + x0, y, across, shape.line], 0, Mode::Invert)?;
+        }
+        Ok(())
+    }
+
+    /// A field's selection inverted where it shows, over what is drawn.
+    fn invert_selection(&mut self, field: u32) -> Answer {
+        let shape = self.laid_shape(field)?;
+        let (first, spans) = self.drawn_lines(field, &shape)?;
+        let range = self.selection(field)?;
+        let mut y = shape.bounds[1];
+        for &span in spans.iter().skip(first).take(shape.visible().max(1)) {
+            self.invert_selected(field, &shape, span, range, y)?;
+            y += shape.line;
+        }
+        Ok(())
+    }
+
+    /// A field drawn again where it is shown.
+    pub(super) fn redraw_field(&mut self, field: u32) -> Answer {
+        if self.field_attr(field)? & VISIBLE == 0 {
+            return Ok(());
+        }
         self.draw_field_erasing(field)?;
-        self.draw = was;
         Ok(())
     }
 
@@ -1470,8 +1494,20 @@ impl Engine {
     pub(super) fn fld_set_selection(&mut self) -> Answer {
         let field = self.field_arg()?;
         self.fields.undo = None;
-        self.set_selection(field, (self.arg16(4)?, self.arg16(6)?))?;
-        self.redraw_field(field)
+        let (from, to) = (self.arg16(4)?, self.arg16(6)?);
+        // Where the field shows, the selection before inverted back and
+        // this one inverted, nothing else drawn [read out: Palm III ROM
+        // 3.0 +$36916; measured: case:drawelsewhere#FldSetSelection].
+        if self.field_attr(field)? & VISIBLE == 0 {
+            return self.set_selection(field, (from, to));
+        }
+        self.invert_selection(field)?;
+        self.set_selection(field, (from.min(to), from.max(to)))?;
+        self.invert_selection(field)?;
+        if from == to && self.has_focus(field)? {
+            self.insertion_enable(true)?;
+        }
+        Ok(())
     }
 
     /// `UInt16 FldGetInsPtPosition(const FieldType *fldP)`: past the

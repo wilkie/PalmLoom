@@ -1,0 +1,3 @@
+about = "A form's objects drawn, erased and changed with drawing set to another window"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

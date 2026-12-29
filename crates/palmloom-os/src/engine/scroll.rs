@@ -76,14 +76,10 @@ impl Engine {
             same &= self.read16(bar + field)? == word as u16;
             self.write16(bar + field, word as u16)?;
         }
-        if same || self.read16(bar + ATTR)? & VISIBLE == 0 || self.forms.active == 0 {
+        if same || self.read16(bar + ATTR)? & VISIBLE == 0 {
             return Ok(());
         }
-        let was = self.draw;
-        self.draw = self.forms.active;
-        let drawn = self.draw_scroll_bar(bar);
-        self.draw = was;
-        drawn
+        self.draw_scroll_bar(bar)
     }
 
     /// `SclSetScrollBar`'s clocks: of a bar shown that it changes, drawn
@@ -97,7 +93,7 @@ impl Engine {
         for (field, word) in [VALUE, MIN, MAX, PAGE].into_iter().zip(asked) {
             same &= self.read16(bar + field)? == word;
         }
-        if same || max <= min || self.read16(bar + ATTR)? & VISIBLE == 0 || self.forms.active == 0 {
+        if same || max <= min || self.read16(bar + ATTR)? & VISIBLE == 0 {
             return Ok(0.0);
         }
         let [_, _, _, height] = self.rect_at(bar)?;
@@ -338,10 +334,7 @@ impl Engine {
         point: (i32, i32),
     ) -> Result<bool, Stop> {
         self.write16(bar + VALUE, value as u16)?;
-        let saved = self.draw;
-        self.draw = self.forms.active;
         let drawn = self.draw_scroll_bar(bar);
-        self.draw = saved;
         drawn?;
         let mut data = self.read16(bar + 8)?.to_be_bytes().to_vec();
         data.extend_from_slice(&bar.to_be_bytes());

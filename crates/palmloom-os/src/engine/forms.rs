@@ -713,11 +713,7 @@ impl Engine {
                 // rows, its label within their columns too, past them not
                 // drawn, its mark not [measured: case:checkshort#drawn, 8 to
                 // 12 high; Palmtration's of 10 wide, its mark past them].
-                let mark = [u8::from(on)];
-                let (box_wide, box_line) = Self::measured(CHECK_FONT, &mark)?;
-                let glyph = (left, top + (height - box_line) / 2);
-                let rows = [left, top, width.max(box_wide), height];
-                self.draw_text_within(rows, CHECK_FONT, &mark, glyph, Ink::Paint)?;
+                self.draw_mark(bounds, on)?;
                 self.draw_text_within(bounds, font, &text, (left + 17, centered.1), Ink::Paint)
             }
             POPUP_TRIGGER => {
@@ -1428,7 +1424,7 @@ impl Engine {
                 self.set_label(control, text)?;
                 Ok(false)
             }
-            LST_ENTER => self.list_entered(event),
+            LST_ENTER => self.list_entered(self.read32(event + 10)?, event),
             super::scroll::SCL_ENTER => self.scroll_bar_entered(event),
             super::scroll::SCL_REPEAT => self.scroll_bar_repeated(event),
             TBL_ENTER => self.table_entered(form, event),
@@ -1760,7 +1756,7 @@ impl Engine {
         match style {
             CHECKBOX => {
                 self.set_control_attr(control, ON, attr & ON == 0)?;
-                self.redraw_control(control, false)?;
+                self.show_control_value(control)?;
             }
             // Turned over, inverted, not drawn again: what it is drawn
             // over stays, as Mail's header buttons' bitmap [measured:
@@ -1868,9 +1864,10 @@ impl Engine {
 
     /// `Boolean LstHandleEvent(ListType *listP, const EventType *eventP)`:
     /// a `penDownEvent` in it makes a `lstEnterEvent`, and any list's
-    /// `lstEnterEvent` follows the pen; nothing else is handled, nor
-    /// anything of one not usable and drawn [read out: +$41F46; measured:
-    /// case:ctlhandle#direct list].
+    /// `lstEnterEvent` follows the pen in this one, which the event it
+    /// queues names [read out: Palm III ROM 3.0 +$41FD4, +$4238E]; nothing
+    /// else is handled, nor anything of one not usable and drawn [read
+    /// out: +$41F46; measured: case:ctlhandle#direct list].
     pub(super) fn lst_handle_event(&mut self) -> Answer {
         let (list, event) = (self.arg32(0)?, self.arg32(4)?);
         let handled = match self.read16(event)? {
@@ -1883,10 +1880,7 @@ impl Engine {
                     && self.list_pen_down(list, event)?
             }
             LST_ENTER if self.list_live(list)? => {
-                if self.read32(event + 10)? != list {
-                    return fault("LstHandleEvent: another list's lstEnterEvent: not measured");
-                }
-                self.list_entered(event)?
+                self.list_entered(list, event)?
             }
             _ => false,
         };
@@ -1909,8 +1903,7 @@ impl Engine {
         Ok(true)
     }
 
-    fn list_entered(&mut self, event: u32) -> Result<bool, Stop> {
-        let list = self.read32(event + 10)?;
+    fn list_entered(&mut self, list: u32, event: u32) -> Result<bool, Stop> {
         let point = self.lifted()?;
         let [_, top, _, _] = self.rect_at(list + 2)?;
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
@@ -2978,16 +2971,9 @@ impl Engine {
         Ok(())
     }
 
-    /// A list drawn again, in the active form's window.
+    /// A list drawn again, where drawing is set to.
     fn redraw_list(&mut self, list: u32) -> Answer {
-        if self.forms.active == 0 {
-            return Ok(());
-        }
-        let was = self.draw;
-        self.draw = self.forms.active;
-        self.draw_list_inverting(list, true)?;
-        self.draw = was;
-        Ok(())
+        self.draw_list_inverting(list, true)
     }
 
     /// The active form left for an alert or a dialog: where its focus is
@@ -3279,16 +3265,12 @@ impl Engine {
         let drawn = self.read16(form + ATTR)? & VISIBLE != 0 && self.read16(at + 6)? & USABLE != 0;
         let text = self.string(self.arg32(6)?)?;
         let to = self.read32(at + 10)?;
-        let was = self.draw;
         // On a form drawn, the new text drawn over the old, nothing erased
         // [measured: case:dategoto#chosen, its trace: only `WinDrawChars`].
         self.write(to, &text)?;
         self.write(to + text.len() as u32, &[0])?;
         if drawn {
-            self.draw = form;
-            let done = self.draw_object(form, LABEL, at);
-            self.draw = was;
-            return done;
+            return self.draw_object(form, LABEL, at);
         }
         Ok(())
     }
@@ -3474,33 +3456,26 @@ impl Engine {
 
     // --- controls -----------------------------------------------------
 
-    /// A control drawn again where it has been drawn, in the active form's
-    /// window: a value or a label changed [measured: case:forms#controls].
+    /// A control drawn again where it has been drawn: a value or a label changed [measured: case:forms#controls].
     fn redraw_control(&mut self, control: u32, erase: bool) -> Answer {
-        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+        if self.control_attr(control)? & DRAWN == 0 {
             return Ok(());
         }
-        let was = self.draw;
-        self.draw = self.forms.active;
         if erase {
             self.erase_control(control)?;
         }
         self.draw_control(control)?;
-        self.draw = was;
         Ok(())
     }
 
     /// A push button turned on or off where it is shown: its bounds
     /// inverted.
     fn invert_control(&mut self, control: u32) -> Answer {
-        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+        if self.control_attr(control)? & DRAWN == 0 {
             return Ok(());
         }
-        let was = self.draw;
-        self.draw = self.forms.active;
         let bounds = self.rect_at(control + 2)?;
         self.rectangle_in_draw(bounds, 0, Mode::Invert)?;
-        self.draw = was;
         Ok(())
     }
 
@@ -3579,10 +3554,36 @@ impl Engine {
             return Ok(());
         }
         self.set_control_attr(control, ON, on)?;
-        if self.byte(control + CONTROL_STYLE)? == PUSH_BUTTON {
-            return self.invert_control(control);
+        self.show_control_value(control)
+    }
+
+    /// A control shown turned on or off, where it is drawn: a check box's
+    /// box alone, not its label; any other inverted, within its frame's
+    /// corners a button [read out: Palm III ROM 3.0 +$39544; measured:
+    /// case:drawelsewhere#CtlSetValue].
+    fn show_control_value(&mut self, control: u32) -> Answer {
+        let attr = self.control_attr(control)?;
+        if attr & DRAWN == 0 {
+            return Ok(());
         }
-        self.redraw_control(control, false)
+        let bounds = self.rect_at(control + 2)?;
+        match self.byte(control + CONTROL_STYLE)? {
+            CHECKBOX => self.draw_mark(bounds, attr & ON != 0),
+            BUTTON | REPEATING_BUTTON => {
+                let corner = self.control_frame(control)? >> 8;
+                self.rectangle_in_draw(bounds, corner, Mode::Invert)
+            }
+            _ => self.rectangle_in_draw(bounds, 0, Mode::Invert),
+        }
+    }
+
+    /// A check box's box, as it is on or off, in a control's bounds.
+    fn draw_mark(&mut self, [left, top, width, height]: [i32; 4], on: bool) -> Answer {
+        let mark = [u8::from(on)];
+        let (box_wide, box_line) = Self::measured(CHECK_FONT, &mark)?;
+        let glyph = (left, top + (height - box_line) / 2);
+        let rows = [left, top, width.max(box_wide), height];
+        self.draw_text_within(rows, CHECK_FONT, &mark, glyph, Ink::Paint)
     }
 
     /// `Int16 FrmGetControlValue(const FormType *formP, UInt16
@@ -3687,26 +3688,20 @@ impl Engine {
         // drawn [read out: Palm III ROM 3.0 +$38FA2, `CtlSetLabel`]: Power
         // Converter Pro's buttons relabelled keep the title's line by
         // their frames' corners [measured: case:corpus/pconvpro#first].
-        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+        if self.control_attr(control)? & DRAWN == 0 {
             return Ok(());
         }
-        let was = self.draw;
-        self.draw = self.forms.active;
         let bounds = self.rect_at(control + 2)?;
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         self.draw_control(control)?;
-        self.draw = was;
         Ok(())
     }
 
     fn erase_drawn_control(&mut self, control: u32) -> Answer {
-        if self.control_attr(control)? & DRAWN == 0 || self.forms.active == 0 {
+        if self.control_attr(control)? & DRAWN == 0 {
             return Ok(());
         }
-        let was = self.draw;
-        self.draw = self.forms.active;
         self.erase_control(control)?;
-        self.draw = was;
         Ok(())
     }
 
@@ -3720,17 +3715,14 @@ impl Engine {
         self.set_control_attr(control, DRAWN, false)
     }
 
-    /// `void CtlDrawControl(ControlType *controlP)`: drawn in the active
-    /// form, as the form draws it [measured: case:dateprefs#chosen].
+    /// `void CtlDrawControl(ControlType *controlP)`: drawn as the form
+    /// draws it [measured: case:dateprefs#chosen], but in the window
+    /// drawing is set to, whichever that is and with no form active too,
+    /// as every control, list, field, label and title is drawn, erased or
+    /// changed [measured: case:drawelsewhere].
     pub(super) fn ctl_draw_control(&mut self) -> Answer {
         let control = self.arg32(0)?;
-        if self.forms.active == 0 {
-            return fault("CtlDrawControl without a form: not measured");
-        }
-        let was = self.draw;
-        self.draw = self.forms.active;
         self.draw_control(control)?;
-        self.draw = was;
         Ok(())
     }
 
@@ -3804,10 +3796,7 @@ impl Engine {
         if kind == CONTROL && !usable && self.control_attr(at)? & DRAWN != 0 {
             // A control hidden is erased; a list is not
             // [measured: case:forms#shown].
-            let was = self.draw;
-            self.draw = form;
             self.erase_control(at)?;
-            self.draw = was;
             self.set_control_attr(at, DRAWN, false)?;
         }
         // A label shown, hidden: the rectangle its lines take erased
@@ -3818,16 +3807,13 @@ impl Engine {
             && self.read16(at + 6)? & USABLE != 0
             && self.read16(form + ATTR)? & VISIBLE != 0
         {
-            self.erase_label(form, at)?;
+            self.erase_label(at)?;
         }
         // A field of a form drawn, hidden: erased, and the focus taken from
         // it where it has it, the form's still on it [read out: Palm III
         // ROM 3.0 +$3DA92; measured: case:showfocus].
         if kind == FIELD && !usable && self.read16(form + ATTR)? & VISIBLE != 0 {
-            let was = self.draw;
-            self.draw = form;
             self.erase_field(at)?;
-            self.draw = was;
             if self.read16(form + FOCUS)? == index {
                 self.focus_field(None, Some(at))?;
             }
@@ -3848,10 +3834,7 @@ impl Engine {
                     && self.read16(form + ATTR)? & VISIBLE != 0
                 {
                     let bounds = self.object_bounds(form, index)?;
-                    let was = self.draw;
-                    self.draw = form;
                     self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
-                    self.draw = was;
                     return Ok(());
                 }
                 0
@@ -3870,10 +3853,7 @@ impl Engine {
             },
         )?;
         if usable && self.read16(form + ATTR)? & VISIBLE != 0 {
-            let was = self.draw;
-            self.draw = form;
             self.draw_object(form, kind, at)?;
-            self.draw = was;
             // The field the form's focus is on takes it again, its
             // insertion point drawn [read out: Palm III ROM 3.0 +$3DBB2;
             // measured: case:showfocus].
@@ -3888,7 +3868,7 @@ impl Engine {
 
 impl Engine {
     /// A label's lines erased, as wide as the widest.
-    fn erase_label(&mut self, form: u32, at: u32) -> Answer {
+    fn erase_label(&mut self, at: u32) -> Answer {
         let (x, y) = (self.read16(at + 2)? as i16, self.read16(at + 4)? as i16);
         let text = self.string(self.read32(at + 10)?)?;
         let font = self.byte(at + 8)?;
@@ -3899,10 +3879,7 @@ impl Engine {
             wide = wide.max(Self::measured(font, part)?.0);
             lines += 1;
         }
-        let was = self.draw;
-        self.draw = form;
         self.rectangle_in_draw([i32::from(x), i32::from(y), wide, lines * line], 0, Mode::Erase)?;
-        self.draw = was;
         Ok(())
     }
 
@@ -4756,11 +4733,8 @@ impl Engine {
             if attr & USABLE == 0 {
                 self.set_object_usable(form, index, true)?;
             } else if changed && self.read16(form + ATTR)? & VISIBLE != 0 {
-                let was = self.draw;
-                self.draw = form;
                 self.erase_control(at)?;
                 self.draw_control(at)?;
-                self.draw = was;
             }
         }
         Ok(())

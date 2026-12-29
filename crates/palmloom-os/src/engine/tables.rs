@@ -849,10 +849,7 @@ impl Engine {
     pub(super) fn tbl_erase_table(&mut self) -> Answer {
         let table = self.table_arg()?;
         let bounds = self.rect_at_table(table)?;
-        let was = self.draw;
-        self.draw = self.forms.active;
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
-        self.draw = was;
         let attr = self.read16(table + ATTR)?;
         self.write16(table + ATTR, attr & !(VISIBLE | SELECTED))
     }
@@ -1193,10 +1190,7 @@ impl Engine {
         }
         let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
         let bounds = self.highlighted(table, row, column)?;
-        let was = self.draw;
-        self.draw = self.forms.active;
         let inverted = self.rectangle_in_draw(bounds, 0, Mode::Invert);
-        self.draw = was;
         inverted?;
         self.write16(table + ATTR, attr & !SELECTED)
     }
@@ -1335,15 +1329,13 @@ impl Engine {
             return Ok(false);
         }
         if style == POPUP_ITEM {
-            return self.popup_entered(form, item, bounds, event, &data);
+            return self.popup_entered(item, bounds, event, &data);
         }
         // A time item tapped: a selection before taken away, nothing
         // selected, and nothing queued [measured: case:tabletime#time].
         if off || style == TIME_ITEM {
-            return self.table_exited(form, table, event, &data, off);
+            return self.table_exited(table, event, &data, off);
         }
-        let was = self.draw;
-        self.draw = form;
         if style == CHECKBOX_ITEM {
             let value = self.read16(item + ITEM_INT)?;
             self.write16(item + ITEM_INT, u16::from(value == 0))?;
@@ -1352,7 +1344,6 @@ impl Engine {
         } else {
             self.select_item(table, row, column)?;
         }
-        self.draw = was;
         self.enqueue_made_of(event, TBL_SELECT, false, &data)?;
         Ok(false)
     }
@@ -1361,16 +1352,13 @@ impl Engine {
     /// nothing selected, the item selected before put back, its row and
     /// column kept, and a `tblExitEvent` queued; not handled [measured:
     /// case:tabledrag, #label then off the label selected before].
-    fn table_exited(&mut self, form: u32, table: u32, event: u32, data: &[u8], exit: bool) -> Result<bool, Stop> {
+    fn table_exited(&mut self, table: u32, event: u32, data: &[u8], exit: bool) -> Result<bool, Stop> {
         let attr = self.read16(table + ATTR)?;
         if attr & SELECTED != 0 {
             let (row, column) = (self.read16(table + CURRENT_ROW)?, self.read16(table + CURRENT_COLUMN)?);
             if let Some(before) = self.item_bounds(table, row, column)? {
                 let before = self.highlight(table, row, column, before)?;
-                let was = self.draw;
-                self.draw = form;
                 let inverted = self.rectangle_in_draw(before, 0, Mode::Invert);
-                self.draw = was;
                 inverted?;
             }
             self.write16(table + ATTR, attr & !SELECTED)?;
@@ -1391,7 +1379,6 @@ impl Engine {
     /// case:addrlabel#away].
     fn popup_entered(
         &mut self,
-        form: u32,
         item: u32,
         bounds: [i32; 4],
         event: u32,
@@ -1408,11 +1395,8 @@ impl Engine {
             return Ok(false);
         };
         self.write16(item + ITEM_INT, chosen)?;
-        let was = self.draw;
-        self.draw = form;
         self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
         self.draw_item(item, bounds)?;
-        self.draw = was;
         self.enqueue_made_of(event, TBL_SELECT, false, data)?;
         Ok(false)
     }
@@ -1575,11 +1559,7 @@ impl Engine {
         let Some(span) = span else {
             return Ok(());
         };
-        let was = self.draw;
-        self.draw = self.forms.active;
-        let drawn = self.rectangle_in_draw(span, EDIT_INDICATOR_CORNER, Mode::Invert);
-        self.draw = was;
-        drawn
+        self.rectangle_in_draw(span, EDIT_INDICATOR_CORNER, Mode::Invert)
     }
 
     /// `void TblGrabFocus(TableType *tableP, Int16 row, Int16 column)`: a
@@ -1999,10 +1979,6 @@ impl Engine {
             self.write16(table + CURRENT_COLUMN, column)?;
             return self.write16(table + ATTR, attr | SELECTED);
         }
-        let was = self.draw;
-        self.draw = self.forms.active;
-        let selected = self.select_item(table, row, column);
-        self.draw = was;
-        selected
+        self.select_item(table, row, column)
     }
 }
