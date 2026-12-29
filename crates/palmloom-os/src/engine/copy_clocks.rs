@@ -450,8 +450,9 @@ pub(super) fn paint_copy(from: (i32, i32), to: (i32, i32), size: (i32, i32), (fr
 
 /// A glyph copied as `ScrDrawChars` copies each: made ready as a
 /// rectangle is, then painted by the shifted rows even where nothing is to
-/// shift, from the font's bits, which lie past the window's.
-pub(super) fn glyph_copy(from_x: i32, to_x: i32, width: i32, height: i32) -> u32 {
+/// shift, from the font's bits, which lie past the window's; in another
+/// mode, by that mode's.
+pub(super) fn glyph_copy(from_x: i32, to_x: i32, width: i32, height: i32, mode: u8) -> u32 {
     let row = words(to_x, width);
     let copy = Copy {
         from_x,
@@ -463,14 +464,14 @@ pub(super) fn glyph_copy(from_x: i32, to_x: i32, width: i32, height: i32) -> u32
         from_rows: 0,
         to_rows: 0,
         way: Way::Before,
-        mode: 0,
+        mode,
     };
     let mut right = 16 + (to_x & 15) - (from_x & 15);
     let over = right > 16;
     if over {
         right -= 16;
     }
-    ready(&copy, row) + shifted(height as u32, row, right as u32, over, 0)
+    ready(&copy, row) + shifted(height as u32, row, right as u32, over, mode)
 }
 
 #[cfg(test)]

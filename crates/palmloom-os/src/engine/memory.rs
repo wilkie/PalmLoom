@@ -281,6 +281,14 @@ impl Heap {
         holes
     }
 
+    /// Its chunks and free runs, all of which are passed to find a fixed
+    /// one's place from its top: with fewer than four runs the reference
+    /// takes as long as with four, why not known (the game reddog's
+    /// calls, traced).
+    pub(super) fn walked(&self) -> usize {
+        self.chunks.len() + self.holes().len().max(4)
+    }
+
     /// Whether a free run ends where this address is.
     fn free_before(&self, at: u32) -> bool {
         let used = self.chunks.range(..at).next_back();

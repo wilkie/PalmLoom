@@ -11,6 +11,8 @@
 //! taken away]. A call not measured
 //! costs nothing here, as every call did before.
 
+use super::frame_clocks::corner_clocks;
+use super::text_clocks::{ERASE, INVERT, INVERTED, PAINT};
 use super::{Answer, Engine, TICK};
 
 /// What `FrmHandleEvent` of a nil event costs, `FrmDispatchEvent`'s form's
@@ -22,8 +24,6 @@ pub(super) const NIL_HANDLED: f64 = 770.0;
 /// What the program has made and not let go of, for what the next costs.
 #[derive(Debug, Default)]
 pub(super) struct Live {
-    /// The chunks of `MemPtrNew`, less those of `MemChunkFree`.
-    chunks: u32,
     /// The windows of `WinCreateOffscreenWindow`, less `WinDeleteWindow`'s.
     windows: u32,
     /// The handles of `MemHandleNew`, less `MemHandleFree`'s.
@@ -75,7 +75,10 @@ impl Engine {
             0xA21A => self.invert_cost()?,
             0xA2B6 => self.scroll_bar_cost()?,
             // WinDrawChars: read out (`text_clocks`).
-            0xA220 => self.chars_cost()?,
+            0xA220 => self.chars_cost(PAINT)?,
+            0xA221 => self.chars_cost(ERASE)?,
+            0xA222 => self.chars_cost(INVERT)?,
+            0xA22A => self.chars_cost(INVERTED)?,
             0xA218 | 0xA219 => self.rectangle_cost(selector == 0xA219)?,
             // WinSetClip and WinResetClip: 2,000 of each in turn, 35 ticks
             // (case:trapcost11), shared between them as Sigma's 134 of
@@ -96,18 +99,17 @@ impl Engine {
             // MemHandleLock with MemHandleUnlock 9,553: halved between the
             // two, how the pair is split not measured.
             0xA021 | 0xA022 => 4_776.0,
-            // MemPtrNew: 8,606, and 70.5 for each chunk made before it and
-            // not yet freed, as a game's start-up makes many; MemChunkFree
-            // 5,250 (200, 400 and 800 chunks of 16 bytes in a run, 18, 55
-            // and 178 ticks to make, 6, 12 and 25 to free, and 60 in 3).
+            // MemPtrNew: 8,400, and 70.5 for each chunk and free run of the
+            // heap past the 44 a program starts with, all passed to find
+            // its place (the 442 of the game reddog, traced, the heap's
+            // here within three of what each passed); MemChunkFree 5,250
+            // (200, 400 and 800 chunks of 16 bytes in a run, 18, 55 and 178
+            // ticks to make, 6, 12 and 25 to free, and 60 in 3).
             0xA013 => {
-                self.live.chunks += 1;
-                8_400.0 + 70.5 * f64::from(self.live.chunks - 1)
+                let walked = u32::try_from(self.heaps[0].walked()).unwrap_or(u32::MAX);
+                8_400.0 + 70.5 * (f64::from(walked) - 44.0)
             }
-            0xA012 => {
-                self.live.chunks = self.live.chunks.saturating_sub(1);
-                5_150.0
-            }
+            0xA012 => 5_150.0,
             // WinCreateOffscreenWindow: 23,400 and 600 for each made before
             // it and not deleted, whatever its size; WinDeleteWindow
             // 13,900 (16 square, 100 in a run, 32 ticks to make and 8 to
@@ -391,8 +393,8 @@ impl Engine {
 
     /// `WinDrawChars`: read out where it can be (`text_clocks`), fitted
     /// where it cannot.
-    fn chars_cost(&self) -> Result<f64, super::Stop> {
-        match self.text_clocks()? {
+    fn chars_cost(&self, mode: u8) -> Result<f64, super::Stop> {
+        match self.text_clocks(mode)? {
             Some(clocks) => Ok(clocks),
             None => self.chars_fitted(),
         }
@@ -426,11 +428,18 @@ impl Engine {
         Ok(3_738.4 + characters * (5_440.6 - 0.859 * characters) - 4_677.0 * hidden)
     }
 
-    /// `WinFillRectangle`: 6,752, and a row 485.9 and 1.236 a column (40
-    /// by 20, 40 by 80 and 160 by 20, of the black pattern).
+    /// `WinFillRectangle`: 6,720, and a row 471.2 and 21.5 a word of the
+    /// window's it is in (40 by 20, 40 by 80 and 160 by 20,
+    /// case:trapcost3; 16 by 16 and 64, and 64 by 16), whatever the
+    /// pattern; its round corners 1.26 of those drawn at 3 and 1.28 at 8
+    /// (case:trapcost30), between and past them on the same line.
     fn fill_cost(&self) -> Result<f64, super::Stop> {
-        let (width, height) = self.extent(self.arg32(0)?)?;
-        Ok(6_752.0 + height * (485.9 + 1.236 * width))
+        let (rectangle, corner) = (self.arg32(0)?, self.arg16(4)?);
+        let (width, height) = self.extent(rectangle)?;
+        let within = f64::from(self.read16(rectangle)? % 16);
+        let words = ((within + width) / 16.0).ceil();
+        let corners = (1.248 + 0.004 * f64::from(corner)) * corner_clocks(corner);
+        Ok(6_720.0 + height * (471.2 + 21.5 * words) + corners)
     }
 
     /// `WinCopyRectangle`: read out where it can be (`copy_clocks`), fitted

@@ -1,0 +1,259 @@
+{
+  "case": "trapcost30",
+  "caseHash": "sha256:81723c47a6d644e9562b65f8ac1db1e68aa2210794812ddec062d55e2cd5b804",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "1",
+          "function": "WinDrawChars",
+          "result": "16"
+        },
+        {
+          "args": "1",
+          "function": "WinEraseChars",
+          "result": "16"
+        },
+        {
+          "args": "1",
+          "function": "WinInvertChars",
+          "result": "16"
+        },
+        {
+          "args": "1",
+          "function": "WinDrawInvertedChars",
+          "result": "17"
+        },
+        {
+          "args": "5",
+          "function": "WinDrawChars",
+          "result": "61"
+        },
+        {
+          "args": "5",
+          "function": "WinEraseChars",
+          "result": "56"
+        },
+        {
+          "args": "5",
+          "function": "WinInvertChars",
+          "result": "56"
+        },
+        {
+          "args": "5",
+          "function": "WinDrawInvertedChars",
+          "result": "59"
+        },
+        {
+          "args": "10",
+          "function": "WinDrawChars",
+          "result": "108"
+        },
+        {
+          "args": "10",
+          "function": "WinEraseChars",
+          "result": "100"
+        },
+        {
+          "args": "10",
+          "function": "WinInvertChars",
+          "result": "100"
+        },
+        {
+          "args": "10",
+          "function": "WinDrawInvertedChars",
+          "result": "106"
+        },
+        {
+          "args": "20",
+          "function": "WinDrawChars",
+          "result": "210"
+        },
+        {
+          "args": "20",
+          "function": "WinEraseChars",
+          "result": "194"
+        },
+        {
+          "args": "20",
+          "function": "WinInvertChars",
+          "result": "194"
+        },
+        {
+          "args": "20",
+          "function": "WinDrawInvertedChars",
+          "result": "207"
+        },
+        {
+          "args": "10 at 11",
+          "function": "WinDrawChars",
+          "result": "106"
+        },
+        {
+          "args": "10 at 11",
+          "function": "WinEraseChars",
+          "result": "100"
+        },
+        {
+          "args": "10 at 11",
+          "function": "WinInvertChars",
+          "result": "100"
+        },
+        {
+          "args": "10 at 11",
+          "function": "WinDrawInvertedChars",
+          "result": "106"
+        },
+        {
+          "args": "10 spaces",
+          "function": "WinDrawChars",
+          "result": "97"
+        },
+        {
+          "args": "10 spaces",
+          "function": "WinEraseChars",
+          "result": "97"
+        },
+        {
+          "args": "10 spaces",
+          "function": "WinInvertChars",
+          "result": "96"
+        },
+        {
+          "args": "10 spaces",
+          "function": "WinDrawInvertedChars",
+          "result": "101"
+        },
+        {
+          "args": "10 hidden",
+          "function": "WinDrawChars",
+          "result": "6"
+        },
+        {
+          "args": "10 hidden",
+          "function": "WinEraseChars",
+          "result": "6"
+        },
+        {
+          "args": "10 hidden",
+          "function": "WinInvertChars",
+          "result": "6"
+        },
+        {
+          "args": "10 hidden",
+          "function": "WinDrawInvertedChars",
+          "result": "6"
+        },
+        {
+          "args": "10 large",
+          "function": "WinDrawChars",
+          "result": "124"
+        },
+        {
+          "args": "10 large",
+          "function": "WinEraseChars",
+          "result": "116"
+        },
+        {
+          "args": "10 large",
+          "function": "WinInvertChars",
+          "result": "116"
+        },
+        {
+          "args": "10 large",
+          "function": "WinDrawInvertedChars",
+          "result": "124"
+        },
+        {
+          "args": "16 by 16",
+          "function": "WinFillRectangle",
+          "result": "18"
+        },
+        {
+          "args": "16 by 64",
+          "function": "WinFillRectangle",
+          "result": "48"
+        },
+        {
+          "args": "64 by 16",
+          "function": "WinFillRectangle",
+          "result": "19"
+        },
+        {
+          "args": "64 by 16 at 11",
+          "function": "WinFillRectangle",
+          "result": "19"
+        },
+        {
+          "args": "64 by 16, gray",
+          "function": "WinFillRectangle",
+          "result": "19"
+        },
+        {
+          "args": "64 by 16, dots",
+          "function": "WinFillRectangle",
+          "result": "19"
+        },
+        {
+          "args": "16 by 16, corner 3",
+          "function": "WinFillRectangle",
+          "result": "35"
+        },
+        {
+          "args": "16 by 64, corner 3",
+          "function": "WinFillRectangle",
+          "result": "65"
+        },
+        {
+          "args": "64 by 16, corner 3",
+          "function": "WinFillRectangle",
+          "result": "36"
+        },
+        {
+          "args": "64 by 16, corner 3, at 11",
+          "function": "WinFillRectangle",
+          "result": "36"
+        },
+        {
+          "args": "64 by 16, corner 3, gray",
+          "function": "WinFillRectangle",
+          "result": "36"
+        },
+        {
+          "args": "64 by 32, corner 8",
+          "function": "WinFillRectangle",
+          "result": "103"
+        },
+        {
+          "args": "64 by 32, corner 3",
+          "function": "WinFillRectangle",
+          "result": "47"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

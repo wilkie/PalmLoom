@@ -1945,6 +1945,15 @@ the tick's edge, as `SysTaskDelay` waits (`corpus/invaderstaps`), and
 `SclSetScrollBar` costs by the rows of gray and of car it draws
 (`trapcost28`, `todonotekey`).
 
+`WinEraseChars`, `WinInvertChars` and `WinDrawInvertedChars` cost what the
+device's do, and `WinFillRectangle` its round corners (`trapcost30`);
+`MemPtrNew` a part for every chunk and free run of the heap, not the
+program's own alone; and an alert half a tick more to put away. An alarm
+set further off than there are ticks goes off never, not a fault
+(`corpus/al-v15taps`). Not yet: the game reddog's shuffle, seeded from the
+ticks again and again as they turn, comes out the device's only where the
+two keep within some hundredths of a tick.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

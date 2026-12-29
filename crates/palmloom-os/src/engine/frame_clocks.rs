@@ -21,7 +21,7 @@ const CORNERS: [(f64, f64); 9] = [
 ];
 
 /// What a round corner adds, by its radius.
-fn corner_clocks(radius: u16) -> f64 {
+pub(super) fn corner_clocks(radius: u16) -> f64 {
     let radius = f64::from(radius);
     let part = CORNERS.windows(2).find(|pair| radius <= pair[1].0);
     part.map_or(CORNERS[8].1, |pair| {

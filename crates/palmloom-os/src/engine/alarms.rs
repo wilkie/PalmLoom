@@ -92,7 +92,8 @@ impl Engine {
         Ok(true)
     }
 
-    /// The tick the next alarm goes off at, where one is set.
+    /// The tick the next alarm goes off at, where one is set: none for one
+    /// past the last tick there is, as the game al-v15 sets.
     pub(in super::super) fn next_alarm_tick(&self) -> Option<u32> {
         let at = self.alarms.set.values().map(|&(_, at)| at).min()?;
         let ahead = at.saturating_sub(self.seconds_now());
@@ -102,7 +103,7 @@ impl Engine {
         // At the second's turn: the ticks to the next whole second, then
         // a hundred a second.
         let to_second = 100 - self.events.ticks % 100;
-        Some(self.events.ticks + to_second + (ahead - 1) * 100)
+        (ahead - 1).checked_mul(100)?.checked_add(self.events.ticks)?.checked_add(to_second)
     }
 
     /// Waiting for ever, an alarm due before the next tap gone off first

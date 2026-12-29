@@ -1,0 +1,3 @@
+about = "Text erased and inverted, and rectangles filled, timed"
+configurations = ["iii-30"]
+timeout = 300

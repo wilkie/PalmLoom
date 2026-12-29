@@ -27,6 +27,13 @@ const TRAP: u32 = INSTRUCTION + 174;
 /// `FntWordWrap` of no characters [read out: +$387AE].
 const WRAP: u32 = 356;
 
+/// The modes text is copied in: drawn, erased, inverted, and drawn white
+/// on black.
+pub(super) const PAINT: u8 = 0;
+pub(super) const ERASE: u8 = 2;
+pub(super) const INVERT: u8 = 3;
+pub(super) const INVERTED: u8 = 5;
+
 /// `WinDrawChars` of no characters: in and out again.
 const NONE: u32 = 616;
 
@@ -85,6 +92,8 @@ struct Place {
     clip: [i32; 4],
     origin: (i32, i32),
     row_bytes: i32,
+    /// The mode the glyphs are copied in.
+    mode: u8,
 }
 
 /// The font's: its line's height, its glyphs' and their bytes a row.
@@ -180,16 +189,16 @@ fn clocks(text: &[Char], (x, y): (i32, i32), font: &Font, place: &Place) -> u32 
         k -= 56;
     }
     let rows = font.line - above - below;
-    k + drawn(chars, (from + place.origin.0, last - from + 1), hidden, rows)
+    k + drawn(chars, (from + place.origin.0, last - from + 1), hidden, (rows, place.mode))
 }
 
 /// `ScrDrawChars`' two loops: while columns are hidden (+$39D62), and
 /// after (+$39E02). `room` is the columns there are for the text.
-fn drawn(chars: &[Char], (mut at, mut room): (i32, i32), mut hidden: i32, rows: i32) -> u32 {
+fn drawn(chars: &[Char], (mut at, mut room): (i32, i32), mut hidden: i32, (rows, mode): (i32, u8)) -> u32 {
     let mut chars = chars.iter();
     let mut k = 0;
     let mut drawing = |c: &Char, skipped: i32, columns: i32, room: &mut i32| {
-        let clocks = 160 + glyph_copy(c.start + skipped, at, columns, rows);
+        let clocks = 160 + glyph_copy(c.start + skipped, at, columns, rows, mode);
         at += columns;
         *room -= columns;
         clocks
@@ -365,15 +374,18 @@ impl Engine {
         let Some(chars) = glyphs? else { return Ok(None) };
         let header = self.header_of(font)?;
         let font = Font { line: line?, tall: i32::from(header[7]), row_bytes: i32::from(header[12]) * 2 };
-        let place = Place { clip: [0, 0, 159, 159], origin, row_bytes: 20 };
+        let place = Place { clip: [0, 0, 159, 159], origin, row_bytes: 20, mode: PAINT };
         Ok(Some(f64::from(clocks(&chars, at, &font, &place) - INSTRUCTION)))
     }
 
-    /// `WinDrawChars`' clocks, read out; None where they are not, for
+    /// `WinDrawChars`' clocks, and by its mode `WinEraseChars`',
+    /// `WinInvertChars`' and `WinDrawInvertedChars`' [read out: +$4B354 to
+    /// +$4B3EC; measured:
+    /// case:trapcost30], read out; None where they are not, for
     /// `chars_fitted`: underlined, or in a bitmap of more than one bit a
     /// pixel. A font a program defined is taken to lie past the window's
     /// bits, as the ROM's do, not measured.
-    pub(super) fn text_clocks(&self) -> Result<Option<f64>, Stop> {
+    pub(super) fn text_clocks(&self, mode: u8) -> Result<Option<f64>, Stop> {
         let window = self.drawn_in()?;
         if window.depth() != 1 || self.underlined() {
             return Ok(None);
@@ -395,6 +407,7 @@ impl Engine {
             clip: [clip.left, clip.top, clip.right - 1, clip.bottom - 1],
             origin: window.origin(),
             row_bytes: window.row_bytes(),
+            mode,
         };
         let at = (self.coord(6)?, self.coord(8)?);
         Ok(Some(f64::from(clocks(&text, at, &font, &place) - INSTRUCTION)))
@@ -420,7 +433,7 @@ mod tests {
     fn calls_as_traced() {
         let font = Font { line: 11, tall: 11, row_bytes: 146 };
         let draw = |glyphs: &[(i32, i32)], at, clip| {
-            let place = Place { clip, origin: (0, 0), row_bytes: 20 };
+            let place = Place { clip, origin: (0, 0), row_bytes: 20, mode: 0 };
             clocks(&chars(glyphs), at, &font, &place)
         };
         let whole = [0, 0, 159, 159];

@@ -63,6 +63,12 @@ fn message_height(message: &[u8]) -> Result<i32, Stop> {
     Ok((starts.len().min(MOST_LINES) as i32 * line).max(MESSAGE_LEAST))
 }
 
+/// An alert's closing past its window's `WinRestoreBits`: its button let go
+/// of, and its form, its text and what they are held in freed: 0.50 to
+/// 0.55 of a tick (case:alertwide, case:alerttrail and the game reddog's,
+/// ten traced).
+const CLOSED_CLOCKS: u64 = 86_000;
+
 impl Engine {
     /// `UInt16 FrmAlert(UInt16 alertId)`: the button tapped, from the left.
     pub(super) fn frm_alert(&mut self) -> Answer {
@@ -122,6 +128,7 @@ impl Engine {
         let changes = self.events.changes_to_come();
         self.queued_characters_taken();
         self.do_dialog(form)?;
+        self.cpu.cycles += CLOSED_CLOCKS;
         let chosen = self.cpu.registers.d[0] - u32::from(FIRST_BUTTON);
         self.free_field_text(field)?;
         self.delete_form(form)?;
