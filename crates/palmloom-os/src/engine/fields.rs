@@ -56,7 +56,7 @@ const HAS_SCROLL_BAR: u16 = 0x0004;
 pub(super) const FLD_ENTER: u16 = 15;
 
 /// `GrfFieldChange`'s clocks, 0.24 of a tick: called as a field is tapped,
-/// and as one loses the focus [read out: +$36856, +$38006]
+/// and as one loses the focus [read out: +$3805E, +$368B6]
 /// (case:corpus/fiveohontaps, traced).
 const CHANGED_CLOCKS: f64 = 40_000.0;
 const KEY_DOWN_EVENT: u16 = 4;
