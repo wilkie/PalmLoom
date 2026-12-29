@@ -61,6 +61,49 @@ fn installed(recording: &Recording) -> Option<u32> {
     first.result.parse().ok()
 }
 
+/// The seconds from the emulator's start to the device's tick zero, as the
+/// installer's wait for a tick's edge shows it.
+const FIRST_TICK: f64 = 2.2725;
+
+/// The time the emulator's frame of that number ends, sixty a second, in
+/// the double the host sees.
+#[expect(clippy::cast_precision_loss, reason = "the host's times are doubles")]
+fn frame_end(frame: u64) -> f64 {
+    const SECOND: u128 = 1_000_000_000_000_000_000;
+    let attoseconds = u128::from(frame) * 16_666_666_666_666_666;
+    (attoseconds / SECOND) as f64 + (attoseconds % SECOND) as f64 * 1e-18
+}
+
+/// The frame at whose end the host does a step so many seconds after the
+/// tick its program was launched at: the first past its time.
+fn frame_of(launched: u32, after: f64) -> u64 {
+    ((f64::from(launched) / 100.0 + FIRST_TICK + after) * 60.0).ceil() as u64
+}
+
+/// When the device takes a tap of the host's, its pen down at the end of
+/// that frame and held so many seconds: the tick, and for how many.
+///
+/// The host lifts it at the first frame that passes the hold: at 0.3
+/// seconds, 18 frames, the times' rounding decides whether that is the
+/// eighteenth or the nineteenth, so it is done here in the host's own
+/// doubles. The device takes the first point at the tick some 8 after, and
+/// finds the pen lifted at one of its looks every second tick, 3.6 after
+/// or more. (The delays are fitted to the traces of 80 taps in six
+/// programs' replays, each tap's two ticks the same.)
+fn pen_seen(down: u64, hold: f64) -> (u32, u32) {
+    let first = FIRST_TICK * 100.0;
+    let mut up = down + 1;
+    while frame_end(up) < frame_end(down) + hold {
+        up += 1;
+    }
+    let taken = (frame_end(down) * 100.0 + 8.25 - first).ceil() as u32;
+    let mut ticks = 4;
+    while f64::from(taken + ticks) + first < frame_end(up) * 100.0 + 3.91 {
+        ticks += 2;
+    }
+    (taken, ticks)
+}
+
 /// A case run on the engine, as on a configuration: how it stopped, and
 /// what it wrote, the host's records with it.
 fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Stop, Vec<u8>), String> {
@@ -95,21 +138,17 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
     let at = installed.ok_or("a program case not installed")?;
     let mut pictures = 0;
     for step in &recording.timeline {
-        let tick = at + (step["at"].as_f64().ok_or("a step with no time")? * 100.0).round() as u32;
+        let frame = frame_of(at, step["at"].as_f64().ok_or("a step with no time")?);
+        // The device's tick at that frame's end, when a picture is taken.
+        let tick = (frame_end(frame) * 100.0 - FIRST_TICK * 100.0) as u32;
         if let Some(name) = step["picture"].as_str() {
             engine.play(Step::Picture { name: name.to_string(), at: tick });
             pictures += 1;
         } else if let Some(point) = step["tap"].as_array() {
-            let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
             let x = point[0].as_i64().ok_or("a tap with no x")? as i16;
             let y = point[1].as_i64().ok_or("a tap with no y")? as i16;
-            // The host's pen is down at the step's time and up its hold
-            // after; the device takes its first point 9.27 ticks later
-            // (0.0927 s, traced in four programs' taps eleven seconds after
-            // their launch) and its lifting 5 or 6 ticks after the host
-            // lifts it (Patience's dialog, a tap held 0.3 s, ends 35.65
-            // ticks after the step's time: traced).
-            engine.play(Step::Tap { x, y, at: tick + 9, held: held.saturating_sub(4) });
+            let (at, held) = pen_seen(frame, step["hold"].as_f64().unwrap_or(0.3));
+            engine.play(Step::Tap { x, y, at, held });
         } else {
             return Err(format!("a step of the timeline the engine does not play: {step}"));
         }

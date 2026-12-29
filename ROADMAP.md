@@ -1915,6 +1915,13 @@ column the pen left, and smoothed (`batteryplace`, `batterytaps`,
 not wake it (`corpus/lockmeoff`); what keys, buttons or an alarm do then is
 not measured.
 
+The replays' taps and pictures come at the host's frames now, not at
+offsets the same for every tap: a hold of 0.3 seconds is 18 of its frames
+or 19 by the rounding of its doubles, and the device looks at the pen every
+second tick (80 taps traced; `corpus/nekotaps`). Invaders' first picture is
+the reference's with that, though its frames are still timed a hair short
+(`trapcost12`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
