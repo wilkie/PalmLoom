@@ -2047,6 +2047,9 @@ any other way does, so a caps lock the program had set goes off
 and `PrefGetPreference` answers them so, though not the sound levels it sets
 (`prefsetall`); a clock of the corpus stopped at it before.
 
+Keys asked for twice while a program sleeps are both typed on the device now:
+the host lost the second (`corpus/tareaplskeys`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

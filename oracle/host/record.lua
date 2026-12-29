@@ -407,11 +407,18 @@ local function inject()
 end
 
 -- Keys typed: the code, in 68000 machine code, for each routine, and the
--- routines' entries answered with jumps to it until it begins.
+-- routines' entries answered with jumps to it until it begins. Keys asked
+-- for while others wait, the program asleep and calling nothing, wait for
+-- those to be queued.
 local typings = 0
 local typing = nil
-local function type_keys(text)
-  assert(not typing, "keys asked for while others wait")
+local waiting = {}
+local type_keys
+function type_keys(text)
+  if typing then
+    waiting[#waiting + 1] = text
+    return
+  end
   local base = TYPING + typings * TYPING_SIZE
   local typed = base + TYPED_AT
   typings = typings + 1
@@ -454,6 +461,7 @@ local function type_keys(text)
     for index = 1, entries do typing[index]:remove() end
     typing = nil
     log("keys: %q queued, at %.3fs", text, machine.time:as_double())
+    if #waiting > 0 then type_keys(table.remove(waiting, 1)) end
   end)
 end
 
