@@ -69,25 +69,25 @@ const EOF: u16 = 5648;
 const NOT_STREAM: u16 = 5649;
 
 // The system calls the ROM's make.
-const DM_CLOSE_DATABASE: u16 = 0xA04A;
-const DM_CREATE_DATABASE: u16 = 0xA041;
-const DM_DATABASE_INFO: u16 = 0xA046;
-const DM_DELETE_DATABASE: u16 = 0xA042;
-const DM_FIND_DATABASE: u16 = 0xA045;
-const DM_GET_LAST_ERR: u16 = 0xA04E;
-const DM_NEW_RECORD: u16 = 0xA055;
-const DM_NUM_RECORDS: u16 = 0xA04F;
-const DM_OPEN_DATABASE: u16 = 0xA049;
-const DM_OPEN_DATABASE_INFO: u16 = 0xA04C;
-const DM_QUERY_RECORD: u16 = 0xA05B;
-const DM_RELEASE_RECORD: u16 = 0xA05E;
-const DM_REMOVE_RECORD: u16 = 0xA056;
-const DM_RESIZE_RECORD: u16 = 0xA05D;
-const DM_SET_DATABASE_INFO: u16 = 0xA047;
-const DM_WRITE: u16 = 0xA076;
-const MEM_CHUNK_FREE: u16 = 0xA012;
-const MEM_MOVE: u16 = 0xA026;
-const MEM_PTR_SET_OWNER: u16 = 0xA01B;
+pub(super) const DM_CLOSE_DATABASE: u16 = 0xA04A;
+pub(super) const DM_CREATE_DATABASE: u16 = 0xA041;
+pub(super) const DM_DATABASE_INFO: u16 = 0xA046;
+pub(super) const DM_DELETE_DATABASE: u16 = 0xA042;
+pub(super) const DM_FIND_DATABASE: u16 = 0xA045;
+pub(super) const DM_GET_LAST_ERR: u16 = 0xA04E;
+pub(super) const DM_NEW_RECORD: u16 = 0xA055;
+pub(super) const DM_NUM_RECORDS: u16 = 0xA04F;
+pub(super) const DM_OPEN_DATABASE: u16 = 0xA049;
+pub(super) const DM_OPEN_DATABASE_INFO: u16 = 0xA04C;
+pub(super) const DM_QUERY_RECORD: u16 = 0xA05B;
+pub(super) const DM_RELEASE_RECORD: u16 = 0xA05E;
+pub(super) const DM_REMOVE_RECORD: u16 = 0xA056;
+pub(super) const DM_RESIZE_RECORD: u16 = 0xA05D;
+pub(super) const DM_SET_DATABASE_INFO: u16 = 0xA047;
+pub(super) const DM_WRITE: u16 = 0xA076;
+pub(super) const MEM_CHUNK_FREE: u16 = 0xA012;
+pub(super) const MEM_MOVE: u16 = 0xA026;
+pub(super) const MEM_PTR_SET_OWNER: u16 = 0xA01B;
 const SYS_CUR_APP_DATABASE: u16 = 0xA0AC;
 
 /// `dmHdrAttrStream`.
@@ -98,36 +98,36 @@ const LOCALS: u32 = 64;
 
 /// A call's arguments, as they are pushed.
 #[derive(Default)]
-struct Pushed(Vec<u8>);
+pub(super) struct Pushed(pub(super) Vec<u8>);
 
 impl Pushed {
-    fn word(mut self, value: u16) -> Self {
+    pub(super) fn word(mut self, value: u16) -> Self {
         self.0.extend(value.to_be_bytes());
         self
     }
 
-    fn long(mut self, value: u32) -> Self {
+    pub(super) fn long(mut self, value: u32) -> Self {
         self.0.extend(value.to_be_bytes());
         self
     }
 
     /// A byte, in the first of a word.
-    fn byte(self, value: u8) -> Self {
+    pub(super) fn byte(self, value: u8) -> Self {
         self.word(u16::from(value) << 8)
     }
 }
 
-fn pushed() -> Pushed {
+pub(super) fn pushed() -> Pushed {
     Pushed::default()
 }
 
 /// What a stream's routine comes to: its answer, or its error.
-type Done<T> = Result<Result<T, u16>, Stop>;
+pub(super) type Done<T> = Result<Result<T, u16>, Stop>;
 
 impl Engine {
     /// The system's own routine asked, as this one's would ask it: D0 and
     /// A0 after.
-    fn ask(&mut self, selector: u16, arguments: &Pushed) -> Result<(u32, u32), Stop> {
+    pub(super) fn ask(&mut self, selector: u16, arguments: &Pushed) -> Result<(u32, u32), Stop> {
         let (sp, pc) = (self.cpu.registers.sp(), self.cpu.registers.pc);
         let frame = sp - LOCALS - arguments.0.len() as u32;
         self.write(frame, &arguments.0)?;

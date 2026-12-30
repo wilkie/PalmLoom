@@ -2214,6 +2214,14 @@ corpus first: the Exchange Manager's receiving (`ExgAccept`, `ExgReceive`,
 `ExgSend`), and what vexed22 asks of a stream sent as a database
 (`ExgDBRead`).
 
+`ExgDBWrite` and `ExgDBRead` are done (`exgdb`): a database written as a file's
+image through a program's routine and read back, call for call as the ROM does
+it, one that only sorts losing its block on the way as it does there. The probe
+found three things of the Data Manager's: a database's information blocks are
+freed with it, one changed is dated when it is closed, and one of no name is
+refused. The sort information block is kept now too. Next the Exchange
+Manager's receiving.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

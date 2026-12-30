@@ -1,0 +1,669 @@
+{
+  "case": "exgdb",
+  "caseHash": "sha256:6bfb6b2081ae5506cef60e613d340f76368bc18b4b7fee874bfb74877ecd2d5c",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "nothing in it",
+          "function": "ExgDBWrite",
+          "result": "0 80 3"
+        },
+        {
+          "args": "nothing in it",
+          "function": "sizes",
+          "result": "72 6 2 "
+        },
+        {
+          "args": "nothing in it",
+          "function": "image: name",
+          "result": "504C696D61676500"
+        },
+        {
+          "args": "nothing in it",
+          "function": "image: attributes and version",
+          "result": "00000000"
+        },
+        {
+          "args": "nothing in it",
+          "function": "image: number to seed",
+          "result": "00000000000000000000000044415441504C706200000000"
+        },
+        {
+          "args": "nothing in it",
+          "function": "image: list",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "nothing in it",
+          "function": "image: the rest",
+          "result": "1922"
+        },
+        {
+          "args": "while it is open",
+          "function": "ExgDBWrite",
+          "result": "0 5847 16"
+        },
+        {
+          "args": "while it is open",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1100 21 10 2500 1024 40 1024 "
+        },
+        {
+          "args": "of records",
+          "function": "ExgDBWrite",
+          "result": "0 5847 16"
+        },
+        {
+          "args": "of records",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1100 21 10 2500 1024 40 1024 "
+        },
+        {
+          "args": "of records",
+          "function": "image: name",
+          "result": "504C696D61676500"
+        },
+        {
+          "args": "of records",
+          "function": "image: attributes and version",
+          "result": "00280003"
+        },
+        {
+          "args": "of records",
+          "function": "image: number to seed",
+          "result": "0000002800000080000004CC44415441504C706200000000"
+        },
+        {
+          "args": "of records",
+          "function": "image: list",
+          "result": "000000000006000004E100000001000004EB1200000200000EAF40000003000012AFC4000004000012AFC5000005000012D706000006"
+        },
+        {
+          "args": "of records",
+          "function": "image: the rest",
+          "result": "-1764915228"
+        },
+        {
+          "args": "over the old one",
+          "function": "ExgDBRead",
+          "result": "0 1 1 5847 20"
+        },
+        {
+          "args": "over the old one",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1024 76 21 10 1024 1024 452 1024 40 1024 1024 "
+        },
+        {
+          "args": "over the old one",
+          "function": "header",
+          "result": "PLimage 40 3 1000000 now 3000000 62 44415441504C7062"
+        },
+        {
+          "args": "over the old one",
+          "function": "information",
+          "result": "1100 -1856099258"
+        },
+        {
+          "args": "over the old one",
+          "function": "sort information",
+          "result": "21 1490235381"
+        },
+        {
+          "args": "over the old one 0",
+          "function": "entry",
+          "result": "0 1 10 -294554727"
+        },
+        {
+          "args": "over the old one 1",
+          "function": "entry",
+          "result": "18 2 2500 470802926"
+        },
+        {
+          "args": "over the old one 2",
+          "function": "entry",
+          "result": "64 3 1024 432595968"
+        },
+        {
+          "args": "over the old one 3",
+          "function": "entry",
+          "result": "196 4 none"
+        },
+        {
+          "args": "over the old one 4",
+          "function": "entry",
+          "result": "197 5 40 -1366662908"
+        },
+        {
+          "args": "over the old one 5",
+          "function": "entry",
+          "result": "6 6 1024 -242719488"
+        },
+        {
+          "args": "",
+          "function": "there already",
+          "result": "3 0 1 PLimage"
+        },
+        {
+          "args": "one there, and to stay",
+          "function": "ExgDBRead",
+          "result": "0 0 0 72 1"
+        },
+        {
+          "args": "one there, and to stay",
+          "function": "sizes",
+          "result": "72 "
+        },
+        {
+          "args": "",
+          "function": "there already",
+          "result": "3 0 1 PLimage"
+        },
+        {
+          "args": "one there, and to go",
+          "function": "ExgDBRead",
+          "result": "0 1 1 5847 20"
+        },
+        {
+          "args": "one there, and to go",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1024 76 21 10 1024 1024 452 1024 40 1024 1024 "
+        },
+        {
+          "args": "one there, and to go",
+          "function": "header",
+          "result": "PLimage 40 3 0 now 0 62 44415441504C7062"
+        },
+        {
+          "args": "one there, and to go",
+          "function": "information",
+          "result": "1100 -1856099258"
+        },
+        {
+          "args": "one there, and to go",
+          "function": "sort information",
+          "result": "21 1490235381"
+        },
+        {
+          "args": "one there, and to go 0",
+          "function": "entry",
+          "result": "0 1 10 -294554727"
+        },
+        {
+          "args": "one there, and to go 1",
+          "function": "entry",
+          "result": "18 2 2500 470802926"
+        },
+        {
+          "args": "one there, and to go 2",
+          "function": "entry",
+          "result": "64 3 1024 432595968"
+        },
+        {
+          "args": "one there, and to go 3",
+          "function": "entry",
+          "result": "196 4 none"
+        },
+        {
+          "args": "one there, and to go 4",
+          "function": "entry",
+          "result": "197 5 40 -1366662908"
+        },
+        {
+          "args": "one there, and to go 5",
+          "function": "entry",
+          "result": "6 6 1024 -242719488"
+        },
+        {
+          "args": "700 at a time",
+          "function": "ExgDBRead",
+          "result": "0 1 1 5847 22"
+        },
+        {
+          "args": "700 at a time",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1024 400 21 10 1024 1024 1024 400 1024 40 1024 1024 1024 "
+        },
+        {
+          "args": "700 at a time",
+          "function": "header",
+          "result": "PLimage 40 3 1000000 now 3000000 63 44415441504C7062"
+        },
+        {
+          "args": "700 at a time",
+          "function": "information",
+          "result": "1100 0"
+        },
+        {
+          "args": "700 at a time",
+          "function": "sort information",
+          "result": "21 0"
+        },
+        {
+          "args": "700 at a time 0",
+          "function": "entry",
+          "result": "0 1 10 0"
+        },
+        {
+          "args": "700 at a time 1",
+          "function": "entry",
+          "result": "18 2 2500 0"
+        },
+        {
+          "args": "700 at a time 2",
+          "function": "entry",
+          "result": "64 3 1024 0"
+        },
+        {
+          "args": "700 at a time 3",
+          "function": "entry",
+          "result": "196 4 none"
+        },
+        {
+          "args": "700 at a time 4",
+          "function": "entry",
+          "result": "197 5 40 0"
+        },
+        {
+          "args": "700 at a time 5",
+          "function": "entry",
+          "result": "6 6 1348 0"
+        },
+        {
+          "args": "1",
+          "function": "ExgDBRead",
+          "result": "78 0 9 0 1"
+        },
+        {
+          "args": "1",
+          "function": "sizes",
+          "result": "72 "
+        },
+        {
+          "args": "2",
+          "function": "ExgDBRead",
+          "result": "78 0 1 72 2"
+        },
+        {
+          "args": "2",
+          "function": "sizes",
+          "result": "72 6 "
+        },
+        {
+          "args": "3",
+          "function": "ExgDBRead",
+          "result": "78 0 1 78 3"
+        },
+        {
+          "args": "3",
+          "function": "sizes",
+          "result": "72 6 8 "
+        },
+        {
+          "args": "4",
+          "function": "ExgDBRead",
+          "result": "78 0 1 86 4"
+        },
+        {
+          "args": "4",
+          "function": "sizes",
+          "result": "72 6 8 8 "
+        },
+        {
+          "args": "8",
+          "function": "ExgDBRead",
+          "result": "78 0 1 118 8"
+        },
+        {
+          "args": "8",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 "
+        },
+        {
+          "args": "12",
+          "function": "ExgDBRead",
+          "result": "78 0 1 1228 12"
+        },
+        {
+          "args": "12",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1024 76 21 "
+        },
+        {
+          "args": "16",
+          "function": "ExgDBRead",
+          "result": "78 0 1 3307 16"
+        },
+        {
+          "args": "16",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1024 76 21 10 1024 1024 452 "
+        },
+        {
+          "args": "20",
+          "function": "ExgDBRead",
+          "result": "78 0 1 5847 20"
+        },
+        {
+          "args": "20",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1024 76 21 10 1024 1024 452 1024 40 1024 1024 "
+        },
+        {
+          "args": "",
+          "function": "there after an error",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "ExgDBRead",
+          "result": "0 1 1 5847 20"
+        },
+        {
+          "args": "again",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 1024 76 21 10 1024 1024 452 1024 40 1024 1024 "
+        },
+        {
+          "args": "sort block alone",
+          "function": "ExgDBWrite",
+          "result": "0 4747 15"
+        },
+        {
+          "args": "sort block alone",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 21 10 2500 1024 40 1024 "
+        },
+        {
+          "args": "sort block alone",
+          "function": "ExgDBRead",
+          "result": "0 1 0 4747 18"
+        },
+        {
+          "args": "sort block alone",
+          "function": "sizes",
+          "result": "72 6 8 8 8 8 8 8 2 10 1024 1024 452 1024 40 1024 1024 1024 "
+        },
+        {
+          "args": "sort block alone",
+          "function": "header",
+          "result": "PLimage 0 1 1000000 now 3000000 61 44415441504C7062"
+        },
+        {
+          "args": "sort block alone",
+          "function": "information",
+          "result": "none"
+        },
+        {
+          "args": "sort block alone",
+          "function": "sort information",
+          "result": "none"
+        },
+        {
+          "args": "sort block alone 0",
+          "function": "entry",
+          "result": "0 1 10 2015863775"
+        },
+        {
+          "args": "sort block alone 1",
+          "function": "entry",
+          "result": "18 2 2500 735883727"
+        },
+        {
+          "args": "sort block alone 2",
+          "function": "entry",
+          "result": "64 3 1024 634790367"
+        },
+        {
+          "args": "sort block alone 3",
+          "function": "entry",
+          "result": "196 4 none"
+        },
+        {
+          "args": "sort block alone 4",
+          "function": "entry",
+          "result": "197 5 40 799706921"
+        },
+        {
+          "args": "sort block alone 5",
+          "function": "entry",
+          "result": "6 6 1045 -1548285494"
+        },
+        {
+          "args": "a block and no records",
+          "function": "ExgDBWrite",
+          "result": "0 1580 4"
+        },
+        {
+          "args": "a block and no records",
+          "function": "sizes",
+          "result": "72 6 2 1500 "
+        },
+        {
+          "args": "a block and no records",
+          "function": "ExgDBRead",
+          "result": "0 1 0 1580 6"
+        },
+        {
+          "args": "a block and no records",
+          "function": "sizes",
+          "result": "72 6 2 1024 1024 1024 "
+        },
+        {
+          "args": "a block and no records",
+          "function": "header",
+          "result": "PLimage 0 1 1000000 now 3000000 53 44415441504C7062"
+        },
+        {
+          "args": "a block and no records",
+          "function": "information",
+          "result": "1500 673619142"
+        },
+        {
+          "args": "a block and no records",
+          "function": "sort information",
+          "result": "none"
+        },
+        {
+          "args": "1",
+          "function": "ExgDBWrite",
+          "result": "77 0 1"
+        },
+        {
+          "args": "1",
+          "function": "sizes",
+          "result": "72 "
+        },
+        {
+          "args": "2",
+          "function": "ExgDBWrite",
+          "result": "77 72 2"
+        },
+        {
+          "args": "2",
+          "function": "sizes",
+          "result": "72 6 "
+        },
+        {
+          "args": "3",
+          "function": "ExgDBWrite",
+          "result": "77 78 3"
+        },
+        {
+          "args": "3",
+          "function": "sizes",
+          "result": "72 6 2 "
+        },
+        {
+          "args": "of resources",
+          "function": "ExgDBWrite",
+          "result": "0 3129 9"
+        },
+        {
+          "args": "of resources",
+          "function": "sizes",
+          "result": "72 6 10 10 10 2 12 3000 7 "
+        },
+        {
+          "args": "of resources",
+          "function": "image: name",
+          "result": "504C72657300"
+        },
+        {
+          "args": "of resources",
+          "function": "image: attributes and version",
+          "result": "00010001"
+        },
+        {
+          "args": "of resources",
+          "function": "image: number to seed",
+          "result": "00000028000000000000000044415441504C706200000000"
+        },
+        {
+          "args": "of resources",
+          "function": "image: list",
+          "result": "0000000000036161616103E80000006E6262626200010000007A61616161000200000C32"
+        },
+        {
+          "args": "of resources",
+          "function": "image: the rest",
+          "result": "-2048918398"
+        },
+        {
+          "args": "of resources",
+          "function": "ExgDBRead",
+          "result": "0 1 0 3129 12"
+        },
+        {
+          "args": "of resources",
+          "function": "sizes",
+          "result": "72 6 10 10 10 2 12 1024 1024 952 1024 1024 "
+        },
+        {
+          "args": "of resources",
+          "function": "header",
+          "result": "PLres 1 1 0 now 0 44 44415441504C7062"
+        },
+        {
+          "args": "of resources",
+          "function": "information",
+          "result": "none"
+        },
+        {
+          "args": "of resources",
+          "function": "sort information",
+          "result": "none"
+        },
+        {
+          "args": "of resources 0",
+          "function": "entry",
+          "result": "61616161 1000 12 1215513804"
+        },
+        {
+          "args": "of resources 1",
+          "function": "entry",
+          "result": "62626262 1 3000 440064696"
+        },
+        {
+          "args": "of resources 2",
+          "function": "entry",
+          "result": "61616161 2 7 2066031868"
+        },
+        {
+          "args": "none of the name",
+          "function": "ExgDBWrite",
+          "result": "519 0 0"
+        },
+        {
+          "args": "none of the name",
+          "function": "sizes",
+          "result": ""
+        },
+        {
+          "args": "a name of 32",
+          "function": "ExgDBRead",
+          "result": "521 0 0 72 1"
+        },
+        {
+          "args": "a name of 32",
+          "function": "sizes",
+          "result": "72 "
+        },
+        {
+          "args": "a name of 31",
+          "function": "ExgDBRead",
+          "result": "0 1 0 80 3"
+        },
+        {
+          "args": "a name of 31",
+          "function": "sizes",
+          "result": "72 6 2 "
+        },
+        {
+          "args": "a name of 31",
+          "function": "header",
+          "result": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn 0 0 0 0 0 0 0000000000000000"
+        },
+        {
+          "args": "a name of 31",
+          "function": "information",
+          "result": "none"
+        },
+        {
+          "args": "a name of 31",
+          "function": "sort information",
+          "result": "none"
+        },
+        {
+          "args": "no name",
+          "function": "ExgDBRead",
+          "result": "538 0 0 72 1"
+        },
+        {
+          "args": "no name",
+          "function": "sizes",
+          "result": "72 "
+        },
+        {
+          "args": "neither block",
+          "function": "freed",
+          "result": "88"
+        },
+        {
+          "args": "the first block",
+          "function": "freed",
+          "result": "1096"
+        },
+        {
+          "args": "both blocks",
+          "function": "freed",
+          "result": "2104"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -25,6 +25,7 @@ mod datamgr;
 mod encrypt;
 mod library;
 mod events;
+mod exgdb;
 pub use events::Step;
 mod features;
 mod find;
@@ -1002,6 +1003,8 @@ impl Engine {
             0xA32F => self.frm_new_label(),
             0xA330 => self.frm_new_bitmap(),
             0xA331 => self.frm_new_gadget(),
+            0xA342 => self.exg_db_read(),
+            0xA343 => self.exg_db_write(),
             0xA345 => self.frm_remove_object(),
             0xA332 => self.file_open(),
             0xA333 => self.file_close(),

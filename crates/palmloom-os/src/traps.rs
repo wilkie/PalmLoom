@@ -707,6 +707,8 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA33C, "SysGetAppInfo", 8),
     kept_trap(0xA33E, "ScrDisplayMode", 18),
     kept_trap(0xA340, "HwrGetROMToken", 14),
+    kept_trap(0xA342, "ExgDBRead", 24),
+    kept_trap(0xA343, "ExgDBWrite", 18),
     kept_trap(0xA345, "FrmRemoveObject", 6),
 ];
 

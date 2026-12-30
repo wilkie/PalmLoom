@@ -115,6 +115,8 @@ struct Database {
     next_id: u32,
     /// The app info's handle, if it has one.
     app_info: Option<u32>,
+    /// The sort info's, likewise.
+    sort_info: Option<u32>,
     /// The header's attributes, but for open, and version, as
     /// `DmSetDatabaseInfo` leaves them.
     attributes: u16,
@@ -142,6 +144,8 @@ pub(super) struct DataManager {
     databases: Vec<Database>,
     /// An open database's reference: its database's ID, and the mode.
     open: BTreeMap<u32, (u32, u16)>,
+    /// The modification number of each when it was opened, by reference.
+    numbers: BTreeMap<u32, u32>,
     made: u32,
     last_error: u32,
     /// Chunks of the storage heap of no record: made by `DmNewHandle`,
@@ -255,7 +259,8 @@ impl Engine {
         // Of resources, its attribute so and none in it [measured:
         // case:dbheap].
         let resources = self.byte(self.cpu.registers.sp() + 14)? != 0;
-        if name.len() >= NAME {
+        // [read out: Palm III ROM 3.0 +$DCFC; measured: case:exgdb]
+        if name.is_empty() || name.len() >= NAME {
             return self.dm_error(ERR_INVALID_NAME);
         }
         if self
@@ -283,6 +288,7 @@ impl Engine {
             opens: 0,
             next_id: FIRST_ID,
             app_info: None,
+            sort_info: None,
             attributes: if resources { RESOURCE_DATABASE } else { 0 },
             version: 0,
             dates: [now, now, 0],
@@ -330,6 +336,7 @@ impl Engine {
             opens: 0,
             next_id: FIRST_ID,
             app_info: None,
+            sort_info: None,
             attributes,
             version: self.read16(image + 34)?,
             dates: [self.read32(image + 36)?, self.read32(image + 40)?, self.read32(image + 44)?],
@@ -479,6 +486,11 @@ impl Engine {
         for resource in &database.resources {
             self.free_handle(resource.handle)?;
         }
+        // Its information blocks after [read out: +$E42C to +$E47A;
+        // measured: case:exgdb].
+        for handle in [database.app_info, database.sort_info].into_iter().flatten() {
+            self.free_handle(handle)?;
+        }
         self.dm_error(0)
     }
 
@@ -582,6 +594,13 @@ impl Engine {
         Ok(reference)
     }
 
+    /// A database's reference kept, and its modification number then.
+    fn keep_open(&mut self, reference: u32, id: u32, mode: u16) {
+        let number = self.database(id).map_or(0, |database| database.modification);
+        self.dm.open.insert(reference, (id, mode));
+        self.dm.numbers.insert(reference, number);
+    }
+
     /// The database a reference is to.
     fn reference_of(&self, reference: u32) -> Option<u32> {
         self.rom_opened(reference).or_else(|| self.dm.open.get(&reference).map(|&(id, _)| id))
@@ -621,7 +640,7 @@ impl Engine {
         };
         database.opens += 1;
         let reference = self.new_reference(id)?;
-        self.dm.open.insert(reference, (id, mode));
+        self.keep_open(reference, id, mode);
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
         Ok(())
@@ -660,7 +679,14 @@ impl Engine {
         self.dm.order.retain(|&open| open != reference);
         self.dm.to_write.remove(&reference);
         if self.dm.rom_open.remove(&reference).is_none() {
-            self.opened(reference)?.0.opens -= 1;
+            let (number, now) = (self.dm.numbers.remove(&reference), self.seconds_now());
+            let (database, mode) = self.opened(reference)?;
+            database.opens -= 1;
+            // Open to be written, and changed since: modified now [read
+            // out: Palm III ROM 3.0 +$F75E; measured: case:exgdb].
+            if mode & 0x0002 != 0 && number.is_some_and(|number| number != database.modification) {
+                database.dates[1] = now;
+            }
             self.dm.open.remove(&reference);
         }
         // Its last open: the ROM's records' places and what is kept of it
@@ -732,7 +758,7 @@ impl Engine {
             database.dates[2],
             database.modification,
             database.app_info.map_or(0, local_id),
-            0,
+            database.sort_info.map_or(0, local_id),
             database.kind,
             database.creator,
         ];
@@ -1274,7 +1300,8 @@ impl Engine {
                 self.dm
                     .databases
                     .iter()
-                    .filter_map(|database| database.app_info),
+                    .flat_map(|database| [database.app_info, database.sort_info])
+                    .flatten(),
             )
             // A resource in RAM's as well [measured: case:resedit].
             .chain(
@@ -1508,6 +1535,7 @@ impl Engine {
             opens: 0,
             next_id: FIRST_ID,
             app_info,
+            sort_info: None,
             attributes: parsed.header.attributes & !OPEN,
             version: parsed.header.version,
             dates: [now, now, 0],
@@ -1591,6 +1619,7 @@ impl Engine {
             opens: 0,
             next_id,
             app_info,
+            sort_info: None,
             // The image's attributes but open, as NetworkDB's has it, and
             // its dates, but modified when made [measured: case:ramcontents,
             // LauncherDB's backup attribute, each one's dates].
@@ -1655,7 +1684,7 @@ impl Engine {
         };
         database.opens += 1;
         let reference = self.new_reference(id)?;
-        self.dm.open.insert(reference, (id, mode));
+        self.keep_open(reference, id, mode);
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
         Ok(())
@@ -2221,7 +2250,7 @@ impl Engine {
             Record {
                 attributes: DIRTY,
                 unique: database.next_id,
-                handle: Some(handle),
+                handle: (handle != 0).then_some(handle),
             },
         );
         database.next_id += 1;
@@ -2759,17 +2788,13 @@ impl Engine {
     /// UInt32 *modDateP, UInt32 *bckUpDateP, UInt32 *modNumP, LocalID
     /// *appInfoIDP, LocalID *sortInfoIDP, UInt32 *typeP, UInt32
     /// *creatorP)`: of a database made, what is given, and its
-    /// modification number up by one. Its sort info is not kept, and not
-    /// measured.
+    /// modification number up by one.
     pub(super) fn dm_set_database_info(&mut self) -> Answer {
         let id = self.arg32(2)?;
         if id == 0 {
             return no_header();
         }
         let pointer = |engine: &Self, offset: u32| engine.arg32(offset);
-        if pointer(self, 38)? != 0 {
-            return fault("DmSetDatabaseInfo of sort info: not measured");
-        }
         let name = match pointer(self, 6)? {
             0 => None,
             at => Some(self.string(at)?),
@@ -2788,18 +2813,16 @@ impl Engine {
         };
         let (attributes, version) = (word(self, 10)?, word(self, 14)?);
         let (modification, app_info) = (long(self, 30)?, long(self, 34)?);
+        let sort_info = long(self, 38)?;
         let (kind, creator) = (long(self, 42)?, long(self, 46)?);
         let dates = [long(self, 18)?, long(self, 22)?, long(self, 26)?];
         let now = self.seconds_now();
-        if let Some(local) = app_info
-            && local != 0
-            && !self.dm.loose.contains(&(local & !1))
-        {
-            return fault(format!(
-                "DmSetDatabaseInfo of app info {local:08x}: no chunk of DmNewHandle's"
-            ));
-        }
-        if let Some(local) = app_info {
+        for local in [app_info, sort_info].into_iter().flatten() {
+            if local != 0 && !self.dm.loose.contains(&(local & !1)) {
+                return fault(format!(
+                    "DmSetDatabaseInfo of an information block {local:08x}: no chunk of DmNewHandle's"
+                ));
+            }
             self.forget_loose(local & !1);
         }
         let Some(database) = self.database(id) else {
@@ -2820,7 +2843,7 @@ impl Engine {
         // ROM 3.0 +$EC5E; measured: case:dbsetinfo, case:dmedges].
         let changed = modification.is_none()
             && (named || attributes.is_some() || version.is_some() || dates[0].is_some()
-                || app_info.is_some() || kind.is_some() || creator.is_some());
+                || app_info.is_some() || sort_info.is_some() || kind.is_some() || creator.is_some());
         database.modification = modification.unwrap_or(database.modification + u32::from(changed));
         // The dates given kept; the modification date, where none is
         // given and it is so changed, made now [measured: case:traps40,
@@ -2835,6 +2858,9 @@ impl Engine {
         }
         if let Some(local) = app_info {
             database.app_info = (local != 0).then_some(local & !1);
+        }
+        if let Some(local) = sort_info {
+            database.sort_info = (local != 0).then_some(local & !1);
         }
         if let Some(kind) = kind {
             database.kind = kind;
@@ -2886,6 +2912,7 @@ impl Engine {
             opens: u16::from(made.kept_open),
             next_id: FIRST_ID,
             app_info: None,
+            sort_info: None,
             attributes: made.attributes,
             version: made.version,
             dates: made.dates,
@@ -3454,6 +3481,7 @@ impl Engine {
             opens: 0,
             next_id,
             app_info: None,
+            sort_info: None,
             attributes,
             version: 0,
             dates: [0; 3],
