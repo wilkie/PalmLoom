@@ -1,0 +1,181 @@
+about = "Palm Deuces tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-deuces"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [63, 59]
+
+[[timeline]]
+at = 2.60
+tap = [47, 136]
+
+[[timeline]]
+at = 3.20
+tap = [18, 136]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+keys = "a"
+
+[[timeline]]
+at = 5.35
+tap = [14, 206]
+
+[[timeline]]
+at = 6.25
+tap = [45, 6]
+
+[[timeline]]
+at = 6.95
+tap = [81, 53]
+
+[[timeline]]
+at = 7.95
+tap = [18, 136]
+
+[[timeline]]
+at = 9.30
+picture = "p1"
+
+[[timeline]]
+at = 9.50
+tap = [14, 206]
+
+[[timeline]]
+at = 10.40
+tap = [75, 6]
+
+[[timeline]]
+at = 11.10
+tap = [81, 31]
+
+[[timeline]]
+at = 12.10
+button = "down"
+
+[[timeline]]
+at = 12.85
+tap = [87, 136]
+
+[[timeline]]
+at = 13.95
+picture = "p2"
+
+[[timeline]]
+at = 14.15
+button = "up"
+
+[[timeline]]
+at = 14.90
+tap = [18, 136]
+
+[[timeline]]
+at = 15.65
+tap = [50, 136]
+
+[[timeline]]
+at = 16.60
+picture = "p3"
+
+[[timeline]]
+at = 16.80
+keys = "a"
+
+[[timeline]]
+at = 17.40
+tap = [18, 136]
+
+[[timeline]]
+at = 18.00
+tap = [15, 136]
+
+[[timeline]]
+at = 19.10
+picture = "p4"
+
+[[timeline]]
+at = 19.30
+tap = [14, 206]
+
+[[timeline]]
+at = 20.20
+tap = [75, 6]
+
+[[timeline]]
+at = 20.90
+tap = [20, 42]
+
+[[timeline]]
+at = 21.90
+tap = [50, 136]
+
+[[timeline]]
+at = 22.90
+tap = [50, 136]
+
+[[timeline]]
+at = 23.85
+picture = "p5"
+
+[[timeline]]
+at = 24.05
+keys = "12"
+
+[[timeline]]
+at = 24.65
+tap = [18, 136]
+
+[[timeline]]
+at = 25.65
+tap = [14, 206]
+
+[[timeline]]
+at = 26.55
+tap = [45, 6]
+
+[[timeline]]
+at = 27.25
+tap = [20, 53]
+
+[[timeline]]
+at = 28.60
+picture = "p6"
+
+[[timeline]]
+at = 28.80
+tap = [80, 31]
+
+[[timeline]]
+at = 29.40
+tap = [15, 136]
+
+[[timeline]]
+at = 30.00
+tap = [127, 45]
+
+[[timeline]]
+at = 30.95
+picture = "p7"
+
+[[timeline]]
+at = 31.15
+tap = [15, 136]
+
+[[timeline]]
+at = 31.90
+tap = [87, 136]
+
+[[timeline]]
+at = 32.90
+tap = [15, 136]
+
+[[timeline]]
+at = 34.00
+picture = "p8"

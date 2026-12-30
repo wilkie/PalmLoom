@@ -1,0 +1,165 @@
+about = "DMoney tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-dmoney"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [62, 52]
+
+[[timeline]]
+at = 2.60
+keys = "Hi"
+
+[[timeline]]
+at = 3.20
+keys = "a"
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [105, 128]
+
+[[timeline]]
+at = 5.10
+tap = [69, 150]
+
+[[timeline]]
+at = 5.85
+tap = [80, 24]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [69, 137]
+
+[[timeline]]
+at = 8.00
+tap = [120, 88]
+
+[[timeline]]
+at = 8.60
+button = "up"
+
+[[timeline]]
+at = 9.70
+picture = "p2"
+
+[[timeline]]
+at = 9.90
+tap = [79, 66]
+
+[[timeline]]
+at = 10.50
+tap = [108, 37]
+
+[[timeline]]
+at = 11.50
+keys = "."
+
+[[timeline]]
+at = 12.45
+picture = "p3"
+
+[[timeline]]
+at = 12.65
+tap = [80, 24]
+
+[[timeline]]
+at = 13.40
+tap = [69, 124]
+
+[[timeline]]
+at = 14.40
+tap = [97, 143]
+
+[[timeline]]
+at = 15.75
+picture = "p4"
+
+[[timeline]]
+at = 15.95
+tap = [69, 150]
+
+[[timeline]]
+at = 16.70
+tap = [120, 114]
+
+[[timeline]]
+at = 17.45
+tap = [14, 206]
+
+[[timeline]]
+at = 18.35
+tap = [75, 6]
+
+[[timeline]]
+at = 19.05
+tap = [81, 20]
+
+[[timeline]]
+at = 20.40
+picture = "p5"
+
+[[timeline]]
+at = 20.60
+tap = [80, 24]
+
+[[timeline]]
+at = 21.60
+tap = [69, 137]
+
+[[timeline]]
+at = 22.35
+tap = [83, 107]
+
+[[timeline]]
+at = 23.45
+picture = "p6"
+
+[[timeline]]
+at = 23.65
+tap = [69, 150]
+
+[[timeline]]
+at = 24.40
+tap = [14, 206]
+
+[[timeline]]
+at = 25.30
+tap = [75, 6]
+
+[[timeline]]
+at = 26.00
+tap = [81, 53]
+
+[[timeline]]
+at = 27.00
+tap = [75, 89]
+
+[[timeline]]
+at = 28.35
+picture = "p7"
+
+[[timeline]]
+at = 28.55
+tap = [76, 89]
+
+[[timeline]]
+at = 29.30
+tap = [69, 150]
+
+[[timeline]]
+at = 29.90
+tap = [62, 52]
+
+[[timeline]]
+at = 31.25
+picture = "p8"

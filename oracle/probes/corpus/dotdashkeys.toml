@@ -1,0 +1,149 @@
+about = "DotDash tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-dotdash"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [80, 149]
+
+[[timeline]]
+at = 2.80
+tap = [65, 136]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [33, 134]
+
+[[timeline]]
+at = 5.10
+tap = [36, 144]
+
+[[timeline]]
+at = 6.10
+tap = [118, 124]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.25
+keys = "q"
+
+[[timeline]]
+at = 7.85
+tap = [36, 144]
+
+[[timeline]]
+at = 8.60
+tap = [50, 77]
+
+[[timeline]]
+at = 9.70
+picture = "p2"
+
+[[timeline]]
+at = 9.90
+button = "down"
+
+[[timeline]]
+at = 10.65
+tap = [118, 124]
+
+[[timeline]]
+at = 11.25
+tap = [26, 89]
+
+[[timeline]]
+at = 12.20
+picture = "p3"
+
+[[timeline]]
+at = 12.40
+tap = [106, 117]
+
+[[timeline]]
+at = 13.15
+tap = [125, 134]
+
+[[timeline]]
+at = 13.90
+tap = [118, 124]
+
+[[timeline]]
+at = 15.25
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [144, 107]
+
+[[timeline]]
+at = 16.45
+tap = [32, 118]
+
+[[timeline]]
+at = 17.20
+tap = [126, 136]
+
+[[timeline]]
+at = 18.30
+picture = "p5"
+
+[[timeline]]
+at = 18.50
+keys = "7"
+
+[[timeline]]
+at = 19.10
+tap = [154, 83]
+
+[[timeline]]
+at = 19.85
+tap = [23, 28]
+
+[[timeline]]
+at = 20.80
+picture = "p6"
+
+[[timeline]]
+at = 21.00
+tap = [23, 28]
+
+[[timeline]]
+at = 21.75
+tap = [10, 117]
+
+[[timeline]]
+at = 22.35
+tap = [33, 134]
+
+[[timeline]]
+at = 23.45
+picture = "p7"
+
+[[timeline]]
+at = 23.65
+keys = "x\ny"
+
+[[timeline]]
+at = 24.25
+tap = [118, 97]
+
+[[timeline]]
+at = 25.00
+tap = [125, 134]
+
+[[timeline]]
+at = 26.10
+picture = "p8"

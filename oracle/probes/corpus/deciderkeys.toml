@@ -1,0 +1,97 @@
+about = "Decider tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "x\ny"
+
+[[timeline]]
+at = 2.20
+keys = "a"
+
+[[timeline]]
+at = 2.80
+tap = [14, 206]
+
+[[timeline]]
+at = 3.70
+tap = [15, 6]
+
+[[timeline]]
+at = 4.40
+tap = [81, 31]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [80, 147]
+
+[[timeline]]
+at = 6.70
+tap = [80, 147]
+
+[[timeline]]
+at = 7.30
+tap = [80, 147]
+
+[[timeline]]
+at = 8.40
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+tap = [80, 147]
+
+[[timeline]]
+at = 9.20
+tap = [80, 147]
+
+[[timeline]]
+at = 9.80
+tap = [80, 147]
+
+[[timeline]]
+at = 10.90
+picture = "p2"
+
+[[timeline]]
+at = 11.10
+tap = [80, 147]
+
+[[timeline]]
+at = 12.10
+tap = [80, 147]
+
+[[timeline]]
+at = 13.10
+tap = [80, 147]
+
+[[timeline]]
+at = 14.20
+picture = "p3"
+
+[[timeline]]
+at = 14.40
+tap = [80, 147]
+
+[[timeline]]
+at = 15.40
+tap = [14, 206]
+
+[[timeline]]
+at = 16.30
+tap = [15, 6]
+
+[[timeline]]
+at = 17.00
+tap = [51, 20]
+
+[[timeline]]
+at = 18.95
+picture = "p4"

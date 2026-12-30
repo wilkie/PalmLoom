@@ -1,0 +1,173 @@
+about = "dates tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-dates"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [146, 106]
+
+[[timeline]]
+at = 2.20
+button = "up"
+
+[[timeline]]
+at = 2.95
+tap = [97, 62]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [46, 84]
+
+[[timeline]]
+at = 5.10
+tap = [46, 61]
+
+[[timeline]]
+at = 5.70
+tap = [129, 41]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 6.85
+tap = [149, 41]
+
+[[timeline]]
+at = 7.60
+tap = [14, 206]
+
+[[timeline]]
+at = 8.50
+tap = [15, 6]
+
+[[timeline]]
+at = 9.20
+tap = [51, 53]
+
+[[timeline]]
+at = 10.20
+keys = "q"
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.35
+tap = [14, 206]
+
+[[timeline]]
+at = 12.25
+tap = [45, 6]
+
+[[timeline]]
+at = 12.95
+tap = [51, 31]
+
+[[timeline]]
+at = 13.95
+tap = [97, 41]
+
+[[timeline]]
+at = 14.70
+tap = [62, 77]
+
+[[timeline]]
+at = 15.80
+picture = "p3"
+
+[[timeline]]
+at = 16.00
+button = "down"
+
+[[timeline]]
+at = 16.75
+button = "up"
+
+[[timeline]]
+at = 17.50
+tap = [147, 87]
+
+[[timeline]]
+at = 18.85
+picture = "p4"
+
+[[timeline]]
+at = 19.05
+button = "up"
+
+[[timeline]]
+at = 19.80
+tap = [97, 41]
+
+[[timeline]]
+at = 20.40
+tap = [14, 206]
+
+[[timeline]]
+at = 21.30
+tap = [45, 6]
+
+[[timeline]]
+at = 22.00
+tap = [20, 31]
+
+[[timeline]]
+at = 23.35
+picture = "p5"
+
+[[timeline]]
+at = 23.55
+tap = [131, 87]
+
+[[timeline]]
+at = 24.55
+tap = [149, 41]
+
+[[timeline]]
+at = 25.15
+tap = [146, 106]
+
+[[timeline]]
+at = 26.25
+picture = "p6"
+
+[[timeline]]
+at = 26.45
+tap = [78, 143]
+
+[[timeline]]
+at = 27.45
+tap = [131, 143]
+
+[[timeline]]
+at = 28.20
+button = "up"
+
+[[timeline]]
+at = 29.30
+picture = "p7"
+
+[[timeline]]
+at = 29.50
+tap = [86, 31]
+
+[[timeline]]
+at = 30.50
+keys = "."
+
+[[timeline]]
+at = 31.10
+tap = [12, 61]
+
+[[timeline]]
+at = 32.05
+picture = "p8"

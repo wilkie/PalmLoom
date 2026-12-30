@@ -1,0 +1,173 @@
+about = "Daleks tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-daleks"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [133, 146]
+
+[[timeline]]
+at = 2.60
+tap = [86, 150]
+
+[[timeline]]
+at = 3.20
+tap = [133, 146]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+button = "down"
+
+[[timeline]]
+at = 5.25
+tap = [14, 206]
+
+[[timeline]]
+at = 6.15
+tap = [15, 6]
+
+[[timeline]]
+at = 6.85
+tap = [51, 42]
+
+[[timeline]]
+at = 7.85
+tap = [133, 146]
+
+[[timeline]]
+at = 8.95
+picture = "p1"
+
+[[timeline]]
+at = 9.15
+tap = [54, 109]
+
+[[timeline]]
+at = 9.90
+tap = [86, 5]
+
+[[timeline]]
+at = 10.90
+tap = [123, 111]
+
+[[timeline]]
+at = 12.25
+picture = "p2"
+
+[[timeline]]
+at = 12.45
+tap = [133, 146]
+
+[[timeline]]
+at = 13.20
+tap = [133, 146]
+
+[[timeline]]
+at = 14.20
+keys = "7"
+
+[[timeline]]
+at = 15.15
+picture = "p3"
+
+[[timeline]]
+at = 15.35
+tap = [133, 146]
+
+[[timeline]]
+at = 16.10
+keys = "12"
+
+[[timeline]]
+at = 16.70
+tap = [112, 121]
+
+[[timeline]]
+at = 17.65
+picture = "p4"
+
+[[timeline]]
+at = 17.85
+tap = [86, 5]
+
+[[timeline]]
+at = 18.60
+tap = [133, 146]
+
+[[timeline]]
+at = 19.20
+tap = [86, 5]
+
+[[timeline]]
+at = 20.30
+picture = "p5"
+
+[[timeline]]
+at = 20.50
+tap = [21, 21]
+
+[[timeline]]
+at = 21.10
+tap = [23, 5]
+
+[[timeline]]
+at = 21.85
+tap = [133, 146]
+
+[[timeline]]
+at = 22.80
+picture = "p6"
+
+[[timeline]]
+at = 23.00
+tap = [133, 146]
+
+[[timeline]]
+at = 23.60
+tap = [23, 5]
+
+[[timeline]]
+at = 24.20
+tap = [14, 206]
+
+[[timeline]]
+at = 25.10
+tap = [75, 6]
+
+[[timeline]]
+at = 25.80
+tap = [20, 42]
+
+[[timeline]]
+at = 27.15
+picture = "p7"
+
+[[timeline]]
+at = 27.35
+keys = "12"
+
+[[timeline]]
+at = 27.95
+keys = "a"
+
+[[timeline]]
+at = 28.55
+tap = [14, 206]
+
+[[timeline]]
+at = 29.45
+tap = [45, 6]
+
+[[timeline]]
+at = 30.15
+tap = [51, 20]
+
+[[timeline]]
+at = 31.50
+picture = "p8"

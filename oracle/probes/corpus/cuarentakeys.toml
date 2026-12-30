@@ -1,0 +1,173 @@
+about = "Cuarenta tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-cuarenta"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [116, 61]
+
+[[timeline]]
+at = 2.20
+tap = [109, 133]
+
+[[timeline]]
+at = 2.80
+tap = [60, 119]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [109, 133]
+
+[[timeline]]
+at = 4.70
+button = "down"
+
+[[timeline]]
+at = 5.45
+tap = [70, 148]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [147, 133]
+
+[[timeline]]
+at = 7.75
+tap = [26, 148]
+
+[[timeline]]
+at = 8.50
+tap = [26, 148]
+
+[[timeline]]
+at = 9.60
+picture = "p2"
+
+[[timeline]]
+at = 9.80
+tap = [14, 206]
+
+[[timeline]]
+at = 10.70
+tap = [45, 6]
+
+[[timeline]]
+at = 11.40
+tap = [20, 20]
+
+[[timeline]]
+at = 12.40
+tap = [44, 68]
+
+[[timeline]]
+at = 13.40
+tap = [96, 148]
+
+[[timeline]]
+at = 14.35
+picture = "p3"
+
+[[timeline]]
+at = 14.55
+tap = [109, 133]
+
+[[timeline]]
+at = 15.15
+tap = [70, 148]
+
+[[timeline]]
+at = 15.90
+tap = [109, 133]
+
+[[timeline]]
+at = 16.85
+picture = "p4"
+
+[[timeline]]
+at = 17.05
+tap = [31, 77]
+
+[[timeline]]
+at = 17.80
+tap = [109, 133]
+
+[[timeline]]
+at = 18.40
+tap = [10, 109]
+
+[[timeline]]
+at = 19.50
+picture = "p5"
+
+[[timeline]]
+at = 19.70
+tap = [44, 68]
+
+[[timeline]]
+at = 20.45
+tap = [76, 137]
+
+[[timeline]]
+at = 21.20
+tap = [137, 100]
+
+[[timeline]]
+at = 22.15
+picture = "p6"
+
+[[timeline]]
+at = 22.35
+tap = [109, 133]
+
+[[timeline]]
+at = 23.10
+tap = [127, 122]
+
+[[timeline]]
+at = 23.70
+tap = [14, 206]
+
+[[timeline]]
+at = 24.60
+tap = [75, 6]
+
+[[timeline]]
+at = 25.30
+tap = [20, 42]
+
+[[timeline]]
+at = 26.65
+picture = "p7"
+
+[[timeline]]
+at = 26.85
+tap = [97, 91]
+
+[[timeline]]
+at = 27.85
+tap = [14, 206]
+
+[[timeline]]
+at = 28.75
+tap = [15, 6]
+
+[[timeline]]
+at = 29.45
+tap = [20, 20]
+
+[[timeline]]
+at = 30.45
+tap = [66, 148]
+
+[[timeline]]
+at = 31.55
+picture = "p8"

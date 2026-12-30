@@ -840,6 +840,11 @@ impl Engine {
         if heap != 0 {
             return fault(format!("MemHeapFreeByOwnerID of heap {heap}: not measured"));
         }
+        self.free_owned(owner)?;
+        self.with_arguments(&heap.to_be_bytes(), Self::mem_heap_compact)
+    }
+
+    fn free_owned(&mut self, owner: u16) -> Answer {
         let freed: Vec<u32> = self.heaps[DYNAMIC]
             .chunks
             .iter()
@@ -849,7 +854,17 @@ impl Engine {
         for at in freed {
             self.free(at, "MemHeapFreeByOwnerID")?;
         }
-        self.with_arguments(&heap.to_be_bytes(), Self::mem_heap_compact)
+        Ok(())
+    }
+
+    /// What a program that has returned leaves in the dynamic heap taken
+    /// away before another is run: all it owned, the heap made compact, and
+    /// its globals [read out: Palm III ROM 3.0's `SysAppExit`, +$7AD2 to
+    /// +$7BD4; measured: case:corpus/buttonsround, traced].
+    pub(super) fn free_program(&mut self, globals: u32) -> Answer {
+        self.free_owned(u16::from(OWNER))?;
+        self.compact(DYNAMIC)?;
+        self.free(globals, "a program's globals")
     }
 
     /// `UInt32 MemPtrSize(MemPtr p)`: as it was asked for, not as it was

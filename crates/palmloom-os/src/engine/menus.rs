@@ -693,7 +693,12 @@ impl Engine {
         if self.menus.bar == 0 { Ok(()) } else { self.erase_status_of(self.menus.bar) }
     }
 
+    /// Of an odd address, as The Decision Maker gives `MenuEraseStatus` 1,
+    /// an address error [measured: case:corpus/deciderkeys].
     fn erase_status_of(&mut self, bar: u32) -> Answer {
+        if bar & 1 != 0 {
+            return Err(Stop::Fatal { file: "", line: 0, message: "Fatal Exception" });
+        }
         let saved = self.read32(bar + STATUS_BITS)?;
         if saved != 0 {
             self.restore_bits(saved, STATUS_BITS_AT)?;

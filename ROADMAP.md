@@ -2083,6 +2083,18 @@ second deal, seeded from the ticks: PalmLoom reached it a tick early. Impactor
 has no such case: paused, its gate is an animation's frame apart from the
 device's, as PAC is.
 
+Twenty-nine more agree, Cribbage to EEToolKit. The Applications button, the
+Calculator's and the Date Book's now go to their own programs, by the
+preferences that name them, where every one had gone to the General panel
+(`corpus/ct1_4b2keys`, `corpus/buttonsround`); buttons 2 to 4 crash the
+reference's emulator, and stay refused. A program that has returned leaves
+nothing of its own in the dynamic heap, and the next one's globals start
+cleared. An odd pointer given `MenuEraseStatus` is a fatal exception
+(`corpus/deciderkeys`). `WinScrollRectangle` was free, and Erace ran at twice
+its pace: it costs what its copy does (`trapcost35`). Direct Link opens the
+Net library for a call, which PalmLoom does not, and has no such case; nor
+have Eight Ball and Erace, an animation's frame and a clock's second apart.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

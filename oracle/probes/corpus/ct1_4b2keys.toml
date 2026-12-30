@@ -1,0 +1,165 @@
+about = "Call Tracker tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-ct1-4b2"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [135, 113]
+
+[[timeline]]
+at = 2.35
+keys = "q"
+
+[[timeline]]
+at = 2.95
+tap = [119, 106]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [13, 24]
+
+[[timeline]]
+at = 5.25
+tap = [140, 184]
+
+[[timeline]]
+at = 6.25
+tap = [106, 101]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [77, 48]
+
+[[timeline]]
+at = 8.15
+tap = [127, 156]
+
+[[timeline]]
+at = 8.90
+button = "down"
+
+[[timeline]]
+at = 10.00
+picture = "p2"
+
+[[timeline]]
+at = 10.20
+tap = [139, 132]
+
+[[timeline]]
+at = 10.95
+button = "down"
+
+[[timeline]]
+at = 11.70
+tap = [119, 80]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.25
+keys = "x\ny"
+
+[[timeline]]
+at = 13.85
+button = "down"
+
+[[timeline]]
+at = 14.60
+button = "up"
+
+[[timeline]]
+at = 15.70
+picture = "p4"
+
+[[timeline]]
+at = 15.90
+tap = [119, 106]
+
+[[timeline]]
+at = 16.90
+tap = [130, 147]
+
+[[timeline]]
+at = 17.50
+tap = [68, 132]
+
+[[timeline]]
+at = 18.85
+picture = "p5"
+
+[[timeline]]
+at = 19.05
+tap = [14, 206]
+
+[[timeline]]
+at = 19.95
+tap = [45, 6]
+
+[[timeline]]
+at = 20.65
+tap = [51, 42]
+
+[[timeline]]
+at = 21.65
+tap = [116, 123]
+
+[[timeline]]
+at = 22.65
+tap = [14, 206]
+
+[[timeline]]
+at = 23.55
+tap = [45, 6]
+
+[[timeline]]
+at = 24.25
+tap = [51, 20]
+
+[[timeline]]
+at = 25.60
+picture = "p6"
+
+[[timeline]]
+at = 25.80
+tap = [25, 149]
+
+[[timeline]]
+at = 26.80
+button = "up"
+
+[[timeline]]
+at = 27.55
+button = "up"
+
+[[timeline]]
+at = 28.65
+picture = "p7"
+
+[[timeline]]
+at = 28.85
+tap = [131, 120]
+
+[[timeline]]
+at = 29.60
+tap = [55, 123]
+
+[[timeline]]
+at = 30.20
+keys = "12"
+
+[[timeline]]
+at = 31.15
+picture = "p8"

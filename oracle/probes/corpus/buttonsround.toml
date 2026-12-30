@@ -1,0 +1,53 @@
+about = "The Decision Maker left by the Applications button, and the system gone round by the Calculator's and the Date Book's buttons"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.40
+picture = "p0"
+
+[[timeline]]
+at = 4.70
+tap = [146, 178]
+
+[[timeline]]
+at = 7.50
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+button = "1"
+
+[[timeline]]
+at = 10.60
+picture = "p2"
+
+[[timeline]]
+at = 10.90
+tap = [14, 178]
+
+[[timeline]]
+at = 13.70
+picture = "p3"
+
+[[timeline]]
+at = 14.00
+button = "1"
+
+[[timeline]]
+at = 16.80
+picture = "p4"
+
+[[timeline]]
+at = 17.10
+tap = [146, 178]
+
+[[timeline]]
+at = 19.90
+picture = "p5"

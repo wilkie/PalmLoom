@@ -33,6 +33,9 @@ const TRAP: u32 = 34 + 176;
 /// `WinSetDrawWindow` three times, `RctSetRectangle`).
 const WRAPPER: u32 = 4_780 - 2 * CLIP_ALONE;
 
+/// `WinScrollRectangle`'s own, past the copy's.
+const SCROLL: f64 = 2_130.0;
+
 /// `WinClipRectangle` clipping nothing.
 const CLIP_ALONE: u32 = 348;
 
@@ -344,14 +347,42 @@ impl Engine {
     /// `WinCopyRectangle`'s clocks, read out; None where it is not, for
     /// `copy_fitted`.
     pub(super) fn copy_clocks(&self) -> Result<Option<f64>, Stop> {
-        let (from_handle, to_handle) = (self.arg32(0)?, self.arg32(4)?);
+        let rectangle = self.plain_rectangle(self.arg32(8)?)?;
+        let at = (self.coord(12)?, self.coord(14)?);
+        let mode = self.byte(self.cpu.registers.sp() + 16)?;
+        self.copy_clocks_of((self.arg32(0)?, self.arg32(4)?), rectangle, at, mode)
+    }
+
+    /// `WinScrollRectangle`'s: `WinCopyRectangle`'s, of what stays of the
+    /// rectangle within the draw window, and its own [read out: Palm III
+    /// ROM 3.0 +$4AF86; measured: case:trapcost35]. None as `copy_clocks`,
+    /// or of no such way.
+    pub(super) fn scroll_clocks(&self) -> Result<Option<f64>, Stop> {
+        let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
+        let way = self.byte(self.cpu.registers.sp() + 4)?;
+        let by = self.coord(6)?;
+        let (rectangle, at) = match way {
+            0 => ((left, top + by, width, height - by), (left, top)),
+            1 => ((left, top, width, height - by), (left, top + by)),
+            2 => ((left + by, top, width - by, height), (left, top)),
+            3 => ((left, top, width - by, height), (left + by, top)),
+            _ => return Ok(None),
+        };
+        let copy = self.copy_clocks_of((0, 0), rectangle, at, 0)?;
+        Ok(copy.map(|clocks| SCROLL + clocks))
+    }
+
+    fn copy_clocks_of(
+        &self,
+        (from_handle, to_handle): (u32, u32),
+        (left, top, width, height): (i32, i32, i32, i32),
+        (at_x, at_y): (i32, i32),
+        mode: u8,
+    ) -> Result<Option<f64>, Stop> {
         let (from, to) = (self.window_of(from_handle)?, self.window_of(to_handle)?);
         if from.depth() != 1 || to.depth() != 1 {
             return Ok(None);
         }
-        let (left, top, width, height) = self.plain_rectangle(self.arg32(8)?)?;
-        let (at_x, at_y) = (self.coord(12)?, self.coord(14)?);
-        let mode = self.byte(self.cpu.registers.sp() + 16)?;
         let mut k = WRAPPER + 2 * u32::from(from_handle == 0) + 2 * u32::from(to_handle == 0);
         let mut source = Rect { x: left, y: top, w: width, h: height };
         k += clip(&mut source, &from);

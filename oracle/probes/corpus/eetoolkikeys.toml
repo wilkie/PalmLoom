@@ -1,0 +1,165 @@
+about = "eetoolki tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-eetoolki"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 31]
+
+[[timeline]]
+at = 4.20
+tap = [45, 128]
+
+[[timeline]]
+at = 4.95
+tap = [100, 84]
+
+[[timeline]]
+at = 6.30
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [98, 35]
+
+[[timeline]]
+at = 7.50
+tap = [100, 108]
+
+[[timeline]]
+at = 8.25
+tap = [133, 128]
+
+[[timeline]]
+at = 9.35
+picture = "p1"
+
+[[timeline]]
+at = 9.55
+tap = [58, 38]
+
+[[timeline]]
+at = 10.55
+button = "up"
+
+[[timeline]]
+at = 11.30
+tap = [137, 55]
+
+[[timeline]]
+at = 12.40
+picture = "p2"
+
+[[timeline]]
+at = 12.60
+tap = [151, 6]
+
+[[timeline]]
+at = 13.20
+tap = [114, 78]
+
+[[timeline]]
+at = 13.95
+tap = [14, 206]
+
+[[timeline]]
+at = 14.85
+tap = [75, 6]
+
+[[timeline]]
+at = 15.55
+tap = [81, 42]
+
+[[timeline]]
+at = 16.90
+picture = "p3"
+
+[[timeline]]
+at = 17.10
+tap = [74, 71]
+
+[[timeline]]
+at = 17.70
+keys = "x\ny"
+
+[[timeline]]
+at = 18.30
+tap = [99, 95]
+
+[[timeline]]
+at = 19.40
+picture = "p4"
+
+[[timeline]]
+at = 19.60
+button = "down"
+
+[[timeline]]
+at = 20.35
+keys = "12"
+
+[[timeline]]
+at = 20.95
+keys = "q"
+
+[[timeline]]
+at = 21.90
+picture = "p5"
+
+[[timeline]]
+at = 22.10
+tap = [116, 89]
+
+[[timeline]]
+at = 23.10
+tap = [58, 70]
+
+[[timeline]]
+at = 24.10
+tap = [78, 62]
+
+[[timeline]]
+at = 25.20
+picture = "p6"
+
+[[timeline]]
+at = 25.40
+button = "down"
+
+[[timeline]]
+at = 26.15
+keys = "x\ny"
+
+[[timeline]]
+at = 26.75
+tap = [58, 38]
+
+[[timeline]]
+at = 27.70
+picture = "p7"
+
+[[timeline]]
+at = 27.90
+tap = [58, 7]
+
+[[timeline]]
+at = 28.50
+tap = [58, 38]
+
+[[timeline]]
+at = 29.10
+tap = [121, 77]
+
+[[timeline]]
+at = 30.05
+picture = "p8"

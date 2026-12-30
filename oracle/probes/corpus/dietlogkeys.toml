@@ -1,0 +1,165 @@
+about = "Dietlog tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-dietlog"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "."
+
+[[timeline]]
+at = 2.20
+tap = [16, 110]
+
+[[timeline]]
+at = 2.95
+tap = [114, 106]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+button = "up"
+
+[[timeline]]
+at = 5.25
+tap = [136, 149]
+
+[[timeline]]
+at = 6.25
+keys = "a"
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [18, 152]
+
+[[timeline]]
+at = 8.15
+keys = "q"
+
+[[timeline]]
+at = 8.75
+tap = [147, 74]
+
+[[timeline]]
+at = 9.70
+picture = "p2"
+
+[[timeline]]
+at = 9.90
+tap = [14, 206]
+
+[[timeline]]
+at = 10.80
+tap = [75, 6]
+
+[[timeline]]
+at = 11.50
+tap = [51, 31]
+
+[[timeline]]
+at = 12.50
+tap = [53, 115]
+
+[[timeline]]
+at = 13.50
+keys = "Hi"
+
+[[timeline]]
+at = 14.45
+picture = "p3"
+
+[[timeline]]
+at = 14.65
+tap = [24, 100]
+
+[[timeline]]
+at = 15.25
+tap = [127, 136]
+
+[[timeline]]
+at = 15.85
+tap = [77, 68]
+
+[[timeline]]
+at = 16.95
+picture = "p4"
+
+[[timeline]]
+at = 17.15
+button = "down"
+
+[[timeline]]
+at = 17.90
+tap = [132, 47]
+
+[[timeline]]
+at = 18.50
+tap = [134, 139]
+
+[[timeline]]
+at = 19.60
+picture = "p5"
+
+[[timeline]]
+at = 19.80
+tap = [59, 62]
+
+[[timeline]]
+at = 20.40
+tap = [14, 206]
+
+[[timeline]]
+at = 21.30
+tap = [75, 6]
+
+[[timeline]]
+at = 22.00
+tap = [81, 31]
+
+[[timeline]]
+at = 23.00
+tap = [18, 152]
+
+[[timeline]]
+at = 24.35
+picture = "p6"
+
+[[timeline]]
+at = 24.55
+tap = [106, 124]
+
+[[timeline]]
+at = 25.30
+tap = [127, 24]
+
+[[timeline]]
+at = 25.90
+tap = [62, 137]
+
+[[timeline]]
+at = 26.85
+picture = "p7"
+
+[[timeline]]
+at = 27.05
+tap = [85, 24]
+
+[[timeline]]
+at = 28.05
+tap = [110, 38]
+
+[[timeline]]
+at = 29.05
+tap = [5, 120]
+
+[[timeline]]
+at = 30.15
+picture = "p8"

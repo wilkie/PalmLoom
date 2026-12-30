@@ -23,6 +23,10 @@ const LAUNCH: u16 = 0x0108;
 const COMMAND: u16 = 0x0008;
 /// The Calculator button's key.
 const CALCULATOR: u16 = 0x010B;
+/// The preferences naming the Calculator's button's program and the
+/// Applications button's.
+const CALCULATOR_CHOICE: u8 = 24;
+const LAUNCHER_CHOICE: u8 = 26;
 
 /// Below the screen is the silkscreen.
 const SILKSCREEN: i16 = 160;
@@ -218,15 +222,14 @@ impl Engine {
                 let (key, modifiers) = (self.read16(event + 8)?, self.read16(event + 12)?);
                 // The Calculator's button as Applications': the program
                 // running asked to stop [measured: case:launcher, the
-                // Launcher stopped]. Where the system goes next is not
-                // measured: the probe stays.
+                // Launcher stopped], and the button's run after it.
                 // The Applications' key is the Launcher's own while it
                 // runs: it shows the next category [measured:
                 // case:launcherprefs#next].
                 let launch = modifiers & COMMAND != 0
                     && (key == LAUNCH && !self.launcher_runs() || key == CALCULATOR && !self.calculator_runs());
                 if launch {
-                    self.system_switch()?;
+                    self.system_switch(if key == LAUNCH { LAUNCHER_CHOICE } else { CALCULATOR_CHOICE })?;
                     self.enqueue_form_event(APP_STOP, 0)?;
                 }
                 let hard = key.wrapping_sub(super::events::HARD_KEYS);
@@ -584,7 +587,7 @@ impl Engine {
     /// runs: its key is then the program's, as a hard button's is [read
     /// out: +$6E60, +$6F56; measured: case:calctwice].
     fn calculator_runs(&self) -> bool {
-        self.choice(24) == Some(u32::from_be_bytes(self.header.creator.0))
+        self.choice(CALCULATOR_CHOICE) == Some(u32::from_be_bytes(self.header.creator.0))
     }
 
     /// Whether the pen on the silkscreen's Applications or Calculator
@@ -604,22 +607,30 @@ impl Engine {
     /// program asked to stop, unless the button's preference (choices 20
     /// to 23) names the one running, whose the key is [measured:
     /// case:buttonpress, its own, the Date Book's and a creator no program
-    /// has]. Where the system goes next is not measured: the probe stays.
+    /// has]. The preference's program is run after it.
     pub(super) fn hard_button(&mut self, hard: u8) -> Result<bool, Stop> {
-        let creator = self.choice(20 + hard);
-        if creator == Some(u32::from_be_bytes(self.header.creator.0)) {
+        let choice = 20 + hard;
+        if self.choice(choice) == Some(u32::from_be_bytes(self.header.creator.0)) {
             return Ok(false);
         }
-        self.system_switch()?;
+        self.system_switch(choice)?;
         self.enqueue_form_event(APP_STOP, 0)?;
         Ok(true)
     }
 
     /// The system switching programs itself, by `SysUIAppSwitch`: with it
-    /// patched, as Kids Pilot patches it, not measured.
-    fn system_switch(&mut self) -> Answer {
+    /// patched, as Kids Pilot patches it, not measured. The application a
+    /// preference names by its creator is run as the one running returns
+    /// [measured: case:corpus/buttonsround]; a probe's end is its
+    /// recording's, and one that is not the ROM's is not measured.
+    fn system_switch(&mut self, choice: u8) -> Answer {
         if self.patched(super::SYS_UI_APP_SWITCH)?.is_some() {
             return fault("the system switching programs, SysUIAppSwitch patched: not measured");
+        }
+        if self.installed && let Some(creator) = self.choice(choice) {
+            let kind = [*b"appl", creator.to_be_bytes()].concat();
+            let next = self.rom_databases.iter().find(|database| database.file.get(60..68) == Some(&kind));
+            self.switching = next.map(|database| (database.id, 0));
         }
         Ok(())
     }

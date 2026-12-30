@@ -1,0 +1,165 @@
+about = "Rolling Cubes tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-cube"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [58, 24]
+
+[[timeline]]
+at = 2.35
+tap = [23, 51]
+
+[[timeline]]
+at = 2.95
+tap = [106, 98]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [21, 70]
+
+[[timeline]]
+at = 5.25
+tap = [14, 206]
+
+[[timeline]]
+at = 6.15
+tap = [75, 6]
+
+[[timeline]]
+at = 6.85
+tap = [81, 42]
+
+[[timeline]]
+at = 7.85
+tap = [5, 34]
+
+[[timeline]]
+at = 8.95
+picture = "p1"
+
+[[timeline]]
+at = 9.15
+tap = [130, 60]
+
+[[timeline]]
+at = 10.15
+tap = [103, 135]
+
+[[timeline]]
+at = 11.15
+tap = [86, 49]
+
+[[timeline]]
+at = 12.50
+picture = "p2"
+
+[[timeline]]
+at = 12.70
+keys = "x\ny"
+
+[[timeline]]
+at = 13.30
+tap = [53, 87]
+
+[[timeline]]
+at = 13.90
+button = "up"
+
+[[timeline]]
+at = 15.00
+picture = "p3"
+
+[[timeline]]
+at = 15.20
+keys = "a"
+
+[[timeline]]
+at = 15.80
+tap = [14, 206]
+
+[[timeline]]
+at = 16.70
+tap = [45, 6]
+
+[[timeline]]
+at = 17.40
+tap = [81, 20]
+
+[[timeline]]
+at = 18.40
+button = "down"
+
+[[timeline]]
+at = 19.50
+picture = "p4"
+
+[[timeline]]
+at = 19.70
+tap = [145, 146]
+
+[[timeline]]
+at = 20.30
+tap = [76, 65]
+
+[[timeline]]
+at = 21.30
+tap = [31, 71]
+
+[[timeline]]
+at = 22.40
+picture = "p5"
+
+[[timeline]]
+at = 22.60
+button = "down"
+
+[[timeline]]
+at = 23.35
+tap = [73, 78]
+
+[[timeline]]
+at = 24.35
+tap = [59, 84]
+
+[[timeline]]
+at = 25.70
+picture = "p6"
+
+[[timeline]]
+at = 25.90
+button = "up"
+
+[[timeline]]
+at = 26.65
+keys = "."
+
+[[timeline]]
+at = 27.25
+keys = "x\ny"
+
+[[timeline]]
+at = 28.20
+picture = "p7"
+
+[[timeline]]
+at = 28.40
+button = "up"
+
+[[timeline]]
+at = 29.15
+keys = "a"
+
+[[timeline]]
+at = 29.75
+button = "up"
+
+[[timeline]]
+at = 30.85
+picture = "p8"

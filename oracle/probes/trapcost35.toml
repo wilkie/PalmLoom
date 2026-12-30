@@ -1,0 +1,3 @@
+about = "WinScrollRectangle each way, shifted and not, emptied and clipped, timed"
+configurations = ["iii-30"]
+timeout = 900

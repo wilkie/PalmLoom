@@ -1618,6 +1618,9 @@ impl Engine {
             return fault(format!("globals of {} bytes: no room in the dynamic heap", below + above));
         };
         self.set_owner(globals, 0)?;
+        // Cleared, whatever a program before left there [read out: Palm III
+        // ROM 3.0 +$7A04; measured: case:corpus/buttonsround, traced].
+        self.write(globals, &vec![0; (below + above) as usize])?;
         let a5 = globals + below;
         if let Some(data) = self.resource(*b"data", 0).map(<[u8]>::to_vec) {
             self.unpack_data(&data, a5)?;
@@ -2196,6 +2199,9 @@ impl Engine {
     /// The events the one before left are not the new one's: its
     /// `appStopEvent`, never read, does not stop it.
     fn switch_program(&mut self, (id, command): (u32, u16)) -> Answer {
+        if self.app_info != 0 {
+            self.free_program(self.read32(self.app_info + 24)?)?;
+        }
         self.ui_reset()?;
         let (_, entry) = self.enter_program(id, (command, 0, LAUNCH_FLAGS))?;
         let top = self.stack_top;

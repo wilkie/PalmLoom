@@ -1,0 +1,173 @@
+about = "Desdemona tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-dsdemona"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+tap = [112, 75]
+
+[[timeline]]
+at = 2.95
+keys = "7"
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [39, 88]
+
+[[timeline]]
+at = 4.70
+tap = [148, 92]
+
+[[timeline]]
+at = 5.70
+tap = [39, 88]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+keys = "."
+
+[[timeline]]
+at = 7.60
+tap = [112, 59]
+
+[[timeline]]
+at = 8.35
+tap = [148, 128]
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.50
+tap = [46, 104]
+
+[[timeline]]
+at = 10.10
+tap = [95, 64]
+
+[[timeline]]
+at = 10.70
+button = "up"
+
+[[timeline]]
+at = 11.80
+picture = "p3"
+
+[[timeline]]
+at = 12.00
+tap = [135, 151]
+
+[[timeline]]
+at = 13.00
+tap = [88, 54]
+
+[[timeline]]
+at = 14.00
+tap = [39, 88]
+
+[[timeline]]
+at = 14.95
+picture = "p4"
+
+[[timeline]]
+at = 15.15
+tap = [112, 143]
+
+[[timeline]]
+at = 16.15
+tap = [14, 206]
+
+[[timeline]]
+at = 17.05
+tap = [15, 6]
+
+[[timeline]]
+at = 17.75
+tap = [51, 53]
+
+[[timeline]]
+at = 18.75
+tap = [14, 206]
+
+[[timeline]]
+at = 19.65
+tap = [45, 6]
+
+[[timeline]]
+at = 20.35
+tap = [20, 42]
+
+[[timeline]]
+at = 21.70
+picture = "p5"
+
+[[timeline]]
+at = 21.90
+tap = [14, 206]
+
+[[timeline]]
+at = 22.80
+tap = [15, 6]
+
+[[timeline]]
+at = 23.50
+tap = [51, 53]
+
+[[timeline]]
+at = 24.50
+tap = [112, 143]
+
+[[timeline]]
+at = 25.10
+tap = [89, 44]
+
+[[timeline]]
+at = 26.20
+picture = "p6"
+
+[[timeline]]
+at = 26.40
+tap = [25, 147]
+
+[[timeline]]
+at = 27.15
+keys = "7"
+
+[[timeline]]
+at = 27.75
+keys = "Hi"
+
+[[timeline]]
+at = 28.70
+picture = "p7"
+
+[[timeline]]
+at = 28.90
+tap = [8, 149]
+
+[[timeline]]
+at = 29.90
+tap = [112, 75]
+
+[[timeline]]
+at = 30.50
+tap = [88, 38]
+
+[[timeline]]
+at = 31.45
+picture = "p8"

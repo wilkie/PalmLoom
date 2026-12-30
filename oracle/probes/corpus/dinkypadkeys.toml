@@ -1,0 +1,197 @@
+about = "dinkypad tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-dinkypad"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [70, 153]
+
+[[timeline]]
+at = 2.60
+tap = [96, 153]
+
+[[timeline]]
+at = 3.60
+keys = "7"
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [14, 206]
+
+[[timeline]]
+at = 5.65
+tap = [75, 6]
+
+[[timeline]]
+at = 6.35
+tap = [20, 31]
+
+[[timeline]]
+at = 7.35
+keys = "."
+
+[[timeline]]
+at = 7.95
+tap = [14, 206]
+
+[[timeline]]
+at = 8.85
+tap = [45, 6]
+
+[[timeline]]
+at = 9.55
+tap = [81, 42]
+
+[[timeline]]
+at = 10.90
+picture = "p1"
+
+[[timeline]]
+at = 11.10
+tap = [16, 153]
+
+[[timeline]]
+at = 11.70
+tap = [96, 153]
+
+[[timeline]]
+at = 12.70
+keys = "12"
+
+[[timeline]]
+at = 13.65
+picture = "p2"
+
+[[timeline]]
+at = 13.85
+tap = [16, 153]
+
+[[timeline]]
+at = 14.85
+tap = [153, 156]
+
+[[timeline]]
+at = 15.85
+tap = [14, 206]
+
+[[timeline]]
+at = 16.75
+tap = [75, 6]
+
+[[timeline]]
+at = 17.45
+tap = [51, 20]
+
+[[timeline]]
+at = 18.80
+picture = "p3"
+
+[[timeline]]
+at = 19.00
+tap = [64, 153]
+
+[[timeline]]
+at = 19.75
+tap = [14, 206]
+
+[[timeline]]
+at = 20.65
+tap = [75, 6]
+
+[[timeline]]
+at = 21.35
+tap = [20, 53]
+
+[[timeline]]
+at = 22.35
+keys = "12"
+
+[[timeline]]
+at = 23.30
+picture = "p4"
+
+[[timeline]]
+at = 23.50
+tap = [55, 153]
+
+[[timeline]]
+at = 24.10
+tap = [42, 153]
+
+[[timeline]]
+at = 24.85
+tap = [24, 94]
+
+[[timeline]]
+at = 25.80
+picture = "p5"
+
+[[timeline]]
+at = 26.00
+button = "up"
+
+[[timeline]]
+at = 26.75
+tap = [14, 206]
+
+[[timeline]]
+at = 27.65
+tap = [45, 6]
+
+[[timeline]]
+at = 28.35
+tap = [81, 31]
+
+[[timeline]]
+at = 29.35
+keys = "q"
+
+[[timeline]]
+at = 30.30
+picture = "p6"
+
+[[timeline]]
+at = 30.50
+tap = [42, 153]
+
+[[timeline]]
+at = 31.25
+tap = [14, 206]
+
+[[timeline]]
+at = 32.15
+tap = [75, 6]
+
+[[timeline]]
+at = 32.85
+tap = [81, 53]
+
+[[timeline]]
+at = 33.85
+tap = [126, 153]
+
+[[timeline]]
+at = 35.20
+picture = "p7"
+
+[[timeline]]
+at = 35.40
+tap = [70, 153]
+
+[[timeline]]
+at = 36.15
+tap = [108, 117]
+
+[[timeline]]
+at = 36.75
+tap = [96, 153]
+
+[[timeline]]
+at = 37.85
+picture = "p8"

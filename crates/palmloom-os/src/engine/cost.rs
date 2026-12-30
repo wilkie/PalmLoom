@@ -147,6 +147,8 @@ impl Engine {
             0xA0DF => 637_200.0,
             0xA30F => 340_600.0,
             0xA209 => self.copy_cost()?,
+            // Of another depth than one bit a pixel, not measured.
+            0xA20A => self.scroll_clocks()?.unwrap_or(0.0),
             0xA213 => self.line_cost()?,
             0xA226 => self.bitmap_cost()?,
             // MemHandleLock with MemHandleUnlock 9,553: halved between the

@@ -1,0 +1,173 @@
+about = "DiveLog tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-divelog"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [20, 54]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [45, 6]
+
+[[timeline]]
+at = 3.80
+tap = [20, 31]
+
+[[timeline]]
+at = 4.80
+tap = [100, 90]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [61, 124]
+
+[[timeline]]
+at = 6.70
+tap = [16, 80]
+
+[[timeline]]
+at = 7.45
+tap = [137, 6]
+
+[[timeline]]
+at = 8.40
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+tap = [125, 97]
+
+[[timeline]]
+at = 9.35
+tap = [154, 63]
+
+[[timeline]]
+at = 10.10
+tap = [125, 83]
+
+[[timeline]]
+at = 11.05
+picture = "p2"
+
+[[timeline]]
+at = 11.25
+button = "up"
+
+[[timeline]]
+at = 12.00
+keys = "q"
+
+[[timeline]]
+at = 12.60
+tap = [47, 97]
+
+[[timeline]]
+at = 13.95
+picture = "p3"
+
+[[timeline]]
+at = 14.15
+tap = [139, 38]
+
+[[timeline]]
+at = 14.75
+tap = [118, 53]
+
+[[timeline]]
+at = 15.35
+tap = [154, 63]
+
+[[timeline]]
+at = 16.30
+picture = "p4"
+
+[[timeline]]
+at = 16.50
+tap = [122, 112]
+
+[[timeline]]
+at = 17.10
+tap = [133, 105]
+
+[[timeline]]
+at = 17.70
+tap = [14, 206]
+
+[[timeline]]
+at = 18.60
+tap = [15, 6]
+
+[[timeline]]
+at = 19.30
+tap = [81, 53]
+
+[[timeline]]
+at = 20.65
+picture = "p5"
+
+[[timeline]]
+at = 20.85
+keys = "q"
+
+[[timeline]]
+at = 21.45
+tap = [14, 206]
+
+[[timeline]]
+at = 22.35
+tap = [45, 6]
+
+[[timeline]]
+at = 23.05
+tap = [81, 42]
+
+[[timeline]]
+at = 24.05
+tap = [20, 152]
+
+[[timeline]]
+at = 25.00
+picture = "p6"
+
+[[timeline]]
+at = 25.20
+button = "down"
+
+[[timeline]]
+at = 25.95
+tap = [38, 131]
+
+[[timeline]]
+at = 26.70
+tap = [68, 146]
+
+[[timeline]]
+at = 28.05
+picture = "p7"
+
+[[timeline]]
+at = 28.25
+tap = [19, 147]
+
+[[timeline]]
+at = 29.25
+tap = [137, 6]
+
+[[timeline]]
+at = 30.25
+tap = [133, 19]
+
+[[timeline]]
+at = 31.60
+picture = "p8"

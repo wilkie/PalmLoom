@@ -383,3 +383,9 @@ case = "lowmem"
 where = { function = "vector", args = "47" }
 kind = "gap"
 reason = "TRAP #15's vector is the dispatcher's address, and PalmLoom's dispatcher is elsewhere than the ROM's: its top half, which FrmGetFormId of nil answers, is the same."
+
+[[gap]]
+case = "trapcost35"
+where = { function = "ticks", args = "32 by 16 down 16" }
+kind = "gap"
+reason = "A rectangle scrolled by its own depth, nothing left to copy: the reference takes 39 ticks for a thousand calls and PalmLoom 40. WinCopyRectangle's clocks are read out for this path too, and some hundred of them, of 6,500, are counted that the reference does not spend; which is not found."

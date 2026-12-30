@@ -1200,6 +1200,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost32` | What `WinDrawBitmap` costs by where the bitmap is in memory, and outside the clip, and `FntGetFont` |
 | `trapcost33` | What `WinDrawBitmap` of small bitmaps costs, compressed and not, whole and partly off the display |
 | `trapcost34` | What `FldSetText` and `FldDrawField` cost by a field's lines and its text's |
+| `trapcost35` | What `WinScrollRectangle` costs each way, shifted and not, with nothing left to move, and clipped |
 | `prefsetall` | `PrefSetPreferences` changing the country, the formats, Auto-off and the sound levels, and what `PrefGetPreference` then answers |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
 | `datetitle` | The Date Book's title tapped shows the time, and the date again a second and a half after, for which it asks `EvtGetEvent` to wake it |
@@ -1352,6 +1353,7 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `PrefSetAppPreferences` | 232,100 set again, 342,100 the first time; V10's, 230,400 and 319,400 |
 | `FlpEmDispatch` | by its operands (`float_clocks`): a double's sum 1,000 to 2,000, product 1,000 to 3,300, quotient 1,000 to 3,850; `trapcost29` |
 | `WinSetClip`, `WinResetClip` | 2,278 and 524, their sum `trapcost11`'s |
+| `WinScrollRectangle` | 2,130, and `WinCopyRectangle`'s of what stays, within the draw window; `trapcost35` |
 
 Those of one or a few programs (`FtrSet`, `SysLibLoad`, `DlkGetSyncInfo`,
 `MenuInit` and others) are charged their median, whatever they turn on not

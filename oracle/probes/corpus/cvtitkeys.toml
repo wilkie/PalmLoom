@@ -1,0 +1,197 @@
+about = "Convert-It tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-cvtit"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [123, 71]
+
+[[timeline]]
+at = 2.20
+tap = [47, 38]
+
+[[timeline]]
+at = 2.80
+tap = [14, 206]
+
+[[timeline]]
+at = 3.70
+tap = [15, 6]
+
+[[timeline]]
+at = 4.40
+tap = [81, 42]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [107, 7]
+
+[[timeline]]
+at = 6.95
+tap = [101, 66]
+
+[[timeline]]
+at = 7.95
+tap = [129, 89]
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [118, 143]
+
+[[timeline]]
+at = 10.00
+tap = [98, 98]
+
+[[timeline]]
+at = 11.00
+tap = [14, 206]
+
+[[timeline]]
+at = 11.90
+tap = [75, 6]
+
+[[timeline]]
+at = 12.60
+tap = [20, 31]
+
+[[timeline]]
+at = 13.95
+picture = "p2"
+
+[[timeline]]
+at = 14.15
+tap = [28, 146]
+
+[[timeline]]
+at = 14.90
+tap = [47, 68]
+
+[[timeline]]
+at = 15.90
+tap = [47, 68]
+
+[[timeline]]
+at = 17.00
+picture = "p3"
+
+[[timeline]]
+at = 17.20
+tap = [47, 38]
+
+[[timeline]]
+at = 17.80
+tap = [14, 206]
+
+[[timeline]]
+at = 18.70
+tap = [75, 6]
+
+[[timeline]]
+at = 19.40
+tap = [20, 42]
+
+[[timeline]]
+at = 20.40
+tap = [47, 68]
+
+[[timeline]]
+at = 21.75
+picture = "p4"
+
+[[timeline]]
+at = 21.95
+tap = [14, 206]
+
+[[timeline]]
+at = 22.85
+tap = [45, 6]
+
+[[timeline]]
+at = 23.55
+tap = [51, 20]
+
+[[timeline]]
+at = 24.55
+tap = [123, 53]
+
+[[timeline]]
+at = 25.30
+tap = [47, 38]
+
+[[timeline]]
+at = 26.25
+picture = "p5"
+
+[[timeline]]
+at = 26.45
+tap = [47, 68]
+
+[[timeline]]
+at = 27.20
+tap = [97, 108]
+
+[[timeline]]
+at = 27.95
+tap = [139, 70]
+
+[[timeline]]
+at = 29.30
+picture = "p6"
+
+[[timeline]]
+at = 29.50
+tap = [123, 71]
+
+[[timeline]]
+at = 30.25
+tap = [14, 206]
+
+[[timeline]]
+at = 31.15
+tap = [75, 6]
+
+[[timeline]]
+at = 31.85
+tap = [20, 20]
+
+[[timeline]]
+at = 32.85
+tap = [14, 206]
+
+[[timeline]]
+at = 33.75
+tap = [75, 6]
+
+[[timeline]]
+at = 34.45
+tap = [20, 20]
+
+[[timeline]]
+at = 35.80
+picture = "p7"
+
+[[timeline]]
+at = 36.00
+tap = [36, 53]
+
+[[timeline]]
+at = 36.75
+button = "up"
+
+[[timeline]]
+at = 37.50
+tap = [107, 42]
+
+[[timeline]]
+at = 38.85
+picture = "p8"
