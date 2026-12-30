@@ -1,0 +1,3 @@
+about = "The Exchange Manager's calls with no infrared hardware and no ExgPut before"
+configurations = ["iii-30"]
+timeout = 300

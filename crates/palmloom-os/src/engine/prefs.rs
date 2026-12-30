@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use super::{Answer, Engine, fault};
+use super::{Answer, Engine, fatal, fault};
 
 /// What `PrefGetPreferences` writes after a reset: version 4, the United
 /// States, and the formats and settings of a new device; eighteen bytes,
@@ -349,32 +349,65 @@ impl Engine {
     /// hardware: the socket's library 2, the alert that says so, Talt
     /// 11740, and when it is let go of, exgErrNotSupported's 0x1502
     /// [measured: case:exgput, its trace: `SysUIBusy`, `FrmAlert`].
+    /// `ExgConnect` and `ExgAccept` the same [measured: case:exgcalls].
     pub(super) fn exg_put(&mut self) -> Answer {
-        let socket = self.arg32(0)?;
-        self.write16(socket, IR_LIBRARY)?;
+        self.exg_socket()?;
         self.alert(NO_INFRARED, [0; 3])?;
         self.answer_number(EXG_NOT_SUPPORTED)
     }
 
-    /// `Err ExgDisconnect(ExgSocketPtr socketP, Err error)` after a
-    /// failed `ExgPut`: Talt 11730, which asks whether to turn beam
-    /// receiving on; No, and its error answered [measured: case:exgput].
-    /// Yes, or another error, not measured.
+    /// A socket of no library given the infrared one; one of another, not
+    /// measured.
+    fn exg_socket(&mut self) -> Answer {
+        let socket = self.arg32(0)?;
+        match self.read16(socket)? {
+            0 => self.write16(socket, IR_LIBRARY),
+            IR_LIBRARY => Ok(()),
+            library => fault(format!("a socket of library {library}: not measured")),
+        }
+    }
+
+    /// `Err ExgGet(ExgSocketPtr socketP)`, with no infrared hardware and
+    /// nothing put: no error [measured: case:exgcalls].
+    pub(super) fn exg_get(&mut self) -> Answer {
+        self.exg_socket()?;
+        self.answer_number(0)
+    }
+
+    /// `UInt32 ExgSend(ExgSocketPtr socketP, const void *bufP, const
+    /// UInt32 bufLen, Err *err)` and `ExgReceive`, of a socket never
+    /// connected: nothing moved, and exgMemError's 0x1501 [measured:
+    /// case:exgcalls].
+    pub(super) fn exg_moved(&mut self) -> Answer {
+        self.exg_socket()?;
+        self.write16(self.arg32(12)?, EXG_MEMORY)?;
+        self.answer_number(0)
+    }
+
+    /// `Err ExgDisconnect(ExgSocketPtr socketP, Err error)` of a socket
+    /// never connected, as after a failed `ExgPut`: Talt 11730, which asks
+    /// whether to turn beam receiving on; No, and its error answered
+    /// [measured: case:exgput, case:exgcalls]. Yes, not measured. With no
+    /// error, a fatal one [measured: case:exgcalls].
     pub(super) fn exg_disconnect(&mut self) -> Answer {
-        if self.arg16(4)? != EXG_NOT_SUPPORTED as u16 {
-            return fault("ExgDisconnect but after a failed ExgPut: not measured");
+        self.exg_socket()?;
+        let error = self.arg16(4)?;
+        if error == 0 {
+            return fatal("OBEXMain.c", 82, "No OBEX Globals");
         }
         self.alert(RECEIVE_OFF, [0; 3])?;
         if self.cpu.registers.d[0] & 0xFFFF != 1 {
             return fault("ExgDisconnect's alert answered Yes: not measured");
         }
-        self.answer_number(EXG_NOT_SUPPORTED)
+        self.answer_number(i32::from(error))
     }
 }
 
 /// The infrared library's reference number, which `ExgPut` writes in a
 /// socket [measured: case:exgput#after].
 const IR_LIBRARY: u16 = 2;
+/// `exgMemError`.
+const EXG_MEMORY: u16 = 0x1501;
 /// `exgErrNotSupported`.
 const EXG_NOT_SUPPORTED: i32 = 0x1502;
 /// The alerts of beaming with no infrared hardware, and of receiving off.

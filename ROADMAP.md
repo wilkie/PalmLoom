@@ -2222,6 +2222,15 @@ freed with it, one changed is dated when it is closed, and one of no name is
 refused. The sort information block is kept now too. Next the Exchange
 Manager's receiving.
 
+The Exchange Manager's `ExgConnect`, `ExgAccept`, `ExgGet`, `ExgSend` and
+`ExgReceive` answer as a Palm III with no infrared hardware does (`exgcalls`):
+the alert that says so, or nothing moved. `ExgControl` is not to be done: 3.0's
+table has `ExgNotifyReceive` in its place. Of the calls from `ExgInit` to the
+table's end, what is left is the `Imc` calls (text of vCards), the `Prg`
+progress dialogs, and the small ones: `WinValidateHandle`, `FrmValidatePtr`,
+`WinMoveWindowAddr`, `FrmAddSpaceForObject`, `SysGetStackInfo`,
+`HwrLCDGetDepth`; the reserved ones end in a fatal error, SystemMgr.c line 103.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
