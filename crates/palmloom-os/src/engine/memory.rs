@@ -421,6 +421,10 @@ impl Engine {
         &mut self.heaps[index]
     }
 
+    pub(super) fn is_chunk(&self, at: u32) -> bool {
+        self.heap_of(at).is_some_and(|index| self.heaps[index].chunks.contains_key(&at))
+    }
+
     fn chunk_at(&self, at: u32, asked: &str) -> Result<Chunk, Stop> {
         // [measured: case:pastcalls, each that is given a pointer]
         if at == 0 {

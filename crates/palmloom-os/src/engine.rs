@@ -151,6 +151,9 @@ pub(super) const SYS_RESET: u16 = 0xA08C;
 /// fatal errors.
 pub(super) const ERR_DISPLAY: u16 = 0xA084;
 
+/// A program to be run next: its database, the command and the block.
+type Switch = (u32, u16, u32);
+
 /// The address the table has for a trap that is the system's own.
 fn routine(selector: u16) -> u32 {
     ROUTINES + u32::from(selector - traps::SYSTEM_BASE) * 2
@@ -245,7 +248,10 @@ pub struct Engine {
     running: Option<u32>,
     /// The ROM's program `SysUIAppSwitch` asked for, run when the one
     /// running returns.
-    switching: Option<(u32, u16)>,
+    switching: Option<Switch>,
+    /// The program the last switch left, which is run again where one
+    /// returns with none named.
+    left: Option<u32>,
     /// Whether the program was installed and launched, not a probe
     /// injected: the program before it follows it.
     installed: bool,
@@ -376,7 +382,7 @@ impl Engine {
             resource_locks: std::collections::BTreeMap::new(),
             saved: std::collections::BTreeMap::new(),
             expansion: (0, 0),
-            running: None, switching: None, installed: false,
+            running: None, switching: None, left: None, installed: false,
             display: 0,
             screen: 0,
             font: 0,
@@ -565,7 +571,12 @@ impl Engine {
                     Err(stop) => return stop,
                 },
                 Exit::ALine(_) if self.cpu.registers.pc == RETURNED => {
-                    let Some(next) = self.switching.take().or_else(|| self.before()) else {
+                    let next = if let Some(next) = self.switching.take() {
+                        self.left = Some(self.running.unwrap_or(launched::SELF));
+                        next
+                    } else if let Some(next) = self.before() {
+                        next
+                    } else {
                         return Stop::Returned;
                     };
                     if let Err(stop) = self.switch_program(next) {
@@ -2232,19 +2243,22 @@ impl Engine {
     }
 
     /// The program run when one returns with none named after it: the one
-    /// that ran before it, launched normally, or by command 14 where it is
-    /// a panel [read out: Palm III ROM 3.0 +$64D32 to +$64DA6]. Before a
+    /// the last switch left, launched normally, or by command 14 where it
+    /// is a panel [read out: Palm III ROM 3.0 +$64D32 to +$64DA6]. Before a
     /// program installed that is the General panel, which the device starts
     /// with [measured: case:corpus/notabenequits]. A probe's end is its
-    /// recording's, and what ran before a program of the ROM's is not kept.
-    fn before(&self) -> Option<(u32, u16)> {
+    /// recording's.
+    fn before(&self) -> Option<Switch> {
         const PANEL_CALLED: u16 = 14;
-        if !self.installed || self.running.is_some() {
+        if !self.installed {
             return None;
         }
+        let kind = |database: &rom::RomDatabase| database.file.get(60..64).map(<[u8]>::to_vec);
         let general = (self.rom_databases.iter())
-            .find(|database| database.file.get(60..68) == Some(b"panlgnrl".as_slice()))?;
-        Some((general.id, PANEL_CALLED))
+            .find(|database| database.file.get(60..68) == Some(b"panlgnrl".as_slice()));
+        let id = self.left.or(general.map(|database| database.id))?;
+        let panel = self.rom_database(id).and_then(kind).as_deref() == Some(b"panl".as_slice());
+        Some((id, if panel { PANEL_CALLED } else { 0 }, 0))
     }
 
     /// `UIReset`, which `SysAppStartup` calls for a program launched for
@@ -2270,12 +2284,25 @@ impl Engine {
     /// on the stack the one before had, returning where it did.
     /// The events the one before left are not the new one's: its
     /// `appStopEvent`, never read, does not stop it.
-    fn switch_program(&mut self, (id, command): (u32, u16)) -> Answer {
+    /// The one installed is run again as at first, its globals new.
+    /// The block of the one before is freed once it is done with, and this
+    /// one's kept till it is.
+    fn switch_program(&mut self, (id, command, block): Switch) -> Answer {
+        let done = self.launch.1;
         if self.app_info != 0 {
             self.free_program(self.read32(self.app_info + 24)?)?;
         }
+        if done != 0 && self.is_chunk(done) {
+            self.free(done, "a launch's block")?;
+        }
         self.ui_reset()?;
-        let (_, entry) = self.enter_program(id, (command, 0, LAUNCH_FLAGS))?;
+        let launch = (command, block, LAUNCH_FLAGS);
+        let entry = if id == launched::SELF {
+            self.enter_own(launch);
+            self.probe_entry
+        } else {
+            self.enter_program(id, launch)?.1
+        };
         let top = self.stack_top;
         self.cpu.registers.set_sp(top - 8);
         self.write32(top - 8, RETURNED)?;

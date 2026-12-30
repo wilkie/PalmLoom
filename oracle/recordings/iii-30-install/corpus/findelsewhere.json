@@ -1,0 +1,116 @@
+{
+  "case": "corpus/findelsewhere",
+  "caseHash": "sha256:93f25e61e54869a82de252759af6d5fd5f90942ed0b681b0be0e661e1e3712c6",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "results",
+          "function": "drawn",
+          "result": "11A29DB5 5780 0 0 159 159"
+        },
+        {
+          "args": "match",
+          "function": "drawn",
+          "result": "583E3C08 5042 0 0 159 159"
+        },
+        {
+          "args": "launcher",
+          "function": "drawn",
+          "result": "08AACAE4 4560 0 0 159 157"
+        },
+        {
+          "args": "again",
+          "function": "drawn",
+          "result": "9DAF41F6 5321 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        146,
+        206
+      ]
+    },
+    {
+      "at": 3.6,
+      "keys": "Palm"
+    },
+    {
+      "at": 5.6,
+      "tap": [
+        20,
+        150
+      ]
+    },
+    {
+      "at": 9.6,
+      "picture": "results"
+    },
+    {
+      "at": 9.9,
+      "tap": [
+        60,
+        50
+      ]
+    },
+    {
+      "at": 13.4,
+      "picture": "match"
+    },
+    {
+      "at": 13.7,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 16.5,
+      "picture": "launcher"
+    },
+    {
+      "at": 16.8,
+      "tap": [
+        24,
+        68
+      ]
+    },
+    {
+      "at": 19.6,
+      "picture": "again"
+    }
+  ]
+}

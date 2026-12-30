@@ -148,6 +148,8 @@ pub(super) struct DataManager {
     databases: Vec<Database>,
     /// An open database's reference: its database's ID, and the mode.
     open: BTreeMap<u32, (u32, u16)>,
+    /// What the references closed were of.
+    closed: BTreeMap<u32, (u32, u16)>,
     /// The modification number of each when it was opened, by reference.
     numbers: BTreeMap<u32, u32>,
     made: u32,
@@ -214,12 +216,17 @@ impl Engine {
     }
 
     /// The database an open reference is of, and the mode it was opened in.
+    /// One closed is read all the same while its chunk, freed, still holds
+    /// what it did: Jail's records are, and To Do Plus asks of it, as each
+    /// is left [measured: case:corpus/jail12again,
+    /// case:corpus/todoplusagain].
     fn opened(&mut self, reference: u32) -> Result<(&mut Database, u16), Stop> {
-        let Some(&(id, mode)) = self.dm.open.get(&reference) else {
-            return fault(format!("{reference:08x} is no open database"));
-        };
-        let database = self.database(id).expect("an open database is there");
-        Ok((database, mode))
+        let closed = if self.is_chunk(reference) { None } else { self.dm.closed.get(&reference) };
+        let found = self.dm.open.get(&reference).or(closed).copied();
+        match found.and_then(|(id, mode)| Some((self.database(id)?, mode))) {
+            Some(opened) => Ok(opened),
+            None => fault(format!("{reference:08x} is no open database")),
+        }
     }
 
     /// The database and index of a record asked of, which must be there:
@@ -683,6 +690,10 @@ impl Engine {
         self.dm.order.retain(|&open| open != reference);
         self.dm.to_write.remove(&reference);
         if self.dm.rom_open.remove(&reference).is_none() {
+            let Some(&was) = self.dm.open.get(&reference) else {
+                return fault(format!("{reference:08x} closed is no open database"));
+            };
+            self.dm.closed.insert(reference, was);
             let (number, now) = (self.dm.numbers.remove(&reference), self.seconds_now());
             let (database, mode) = self.opened(reference)?;
             database.opens -= 1;

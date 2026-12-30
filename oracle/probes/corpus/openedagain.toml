@@ -1,0 +1,69 @@
+about = "The Decision Maker left for the Launcher and opened again from it, twice, once after the Date Book"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 80]
+
+[[timeline]]
+at = 4.40
+picture = "used"
+
+[[timeline]]
+at = 4.70
+tap = [14, 178]
+
+[[timeline]]
+at = 7.50
+picture = "launcher"
+
+[[timeline]]
+at = 7.80
+tap = [24, 68]
+
+[[timeline]]
+at = 10.60
+picture = "again"
+
+[[timeline]]
+at = 10.90
+tap = [80, 80]
+
+[[timeline]]
+at = 13.70
+picture = "used again"
+
+[[timeline]]
+at = 14.00
+button = "1"
+
+[[timeline]]
+at = 16.80
+picture = "date book"
+
+[[timeline]]
+at = 17.10
+tap = [14, 178]
+
+[[timeline]]
+at = 19.90
+picture = "launcher again"
+
+[[timeline]]
+at = 20.20
+tap = [24, 68]
+
+[[timeline]]
+at = 23.00
+picture = "third"
+
+[[timeline]]
+at = 23.30
+tap = [146, 178]
+
+[[timeline]]
+at = 26.10
+picture = "calculator"

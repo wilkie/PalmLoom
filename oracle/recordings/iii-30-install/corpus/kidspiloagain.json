@@ -1,0 +1,105 @@
+{
+  "case": "corpus/kidspiloagain",
+  "caseHash": "sha256:b4187bd9d6167b1ad90aac156b064b2c4b26e5d44389400e4a26512488b9f5cb",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "963"
+        },
+        {
+          "args": "first",
+          "function": "drawn",
+          "result": "E19089BF 1567 0 0 159 85"
+        },
+        {
+          "args": "launcher",
+          "function": "drawn",
+          "result": "E19089BF 1567 0 0 159 85"
+        },
+        {
+          "args": "again",
+          "function": "drawn",
+          "result": "E19089BF 1567 0 0 159 85"
+        },
+        {
+          "args": "third",
+          "function": "drawn",
+          "result": "E19089BF 1567 0 0 159 85"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 4.0,
+      "picture": "first"
+    },
+    {
+      "at": 4.3,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 7.1,
+      "picture": "launcher"
+    },
+    {
+      "at": 7.4,
+      "tap": [
+        126,
+        67
+      ]
+    },
+    {
+      "at": 11.4,
+      "picture": "again"
+    },
+    {
+      "at": 11.7,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 14.5,
+      "tap": [
+        126,
+        67
+      ]
+    },
+    {
+      "at": 18.5,
+      "picture": "third"
+    }
+  ]
+}

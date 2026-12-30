@@ -192,7 +192,7 @@ impl Engine {
             if super::super::system::on_applications(x, y) || super::super::system::on_calculator(x, y) {
                 self.track_pen();
                 self.take_pen_up();
-                self.enqueue_app_stop()?;
+                self.left_by_button(x, y)?;
                 break;
             }
             if self.keyboard_arrow(form, field, (up, down), point)? {

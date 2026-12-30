@@ -2180,6 +2180,16 @@ impl Engine {
         match self.events.later.remove(index) {
             Some(Later::Button { character, at, early, held }) => {
                 self.events.button_presses.push((character, at, early, held));
+                // One that launches a program ends the dialog as it goes
+                // down; its key as it is let go comes to whatever runs by
+                // then, the Date Book turned to its week by it [measured:
+                // case:corpus/dialogleft].
+                if character == HARD_KEYS {
+                    self.events.ticks = self.events.ticks.max(at);
+                    let key = [character, 0, COMMAND | AUTO_REPEAT];
+                    self.events.later.push_back(Later::Key { key, at: at + held, early });
+                    return Some((character, 1));
+                }
                 self.events.ticks = self.events.ticks.max(at + held);
                 Some((character, 2))
             }

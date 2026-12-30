@@ -1,0 +1,37 @@
+about = "dates.prc left for the Launcher and opened again from it, twice"
+program = "game-dates"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 4.00
+picture = "first"
+
+[[timeline]]
+at = 4.30
+tap = [14, 178]
+
+[[timeline]]
+at = 7.10
+picture = "launcher"
+
+[[timeline]]
+at = 7.40
+tap = [24, 67]
+
+[[timeline]]
+at = 11.40
+picture = "again"
+
+[[timeline]]
+at = 11.70
+tap = [14, 178]
+
+[[timeline]]
+at = 14.50
+tap = [24, 67]
+
+[[timeline]]
+at = 18.50
+picture = "third"

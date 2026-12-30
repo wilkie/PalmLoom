@@ -1,0 +1,45 @@
+about = "Find over the Decision Maker, a match of the Address Book tapped, and the Decision Maker opened again"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [146, 206]
+
+[[timeline]]
+at = 3.60
+keys = "Palm"
+
+[[timeline]]
+at = 5.60
+tap = [20, 150]
+
+[[timeline]]
+at = 9.60
+picture = "results"
+
+[[timeline]]
+at = 9.90
+tap = [60, 50]
+
+[[timeline]]
+at = 13.40
+picture = "match"
+
+[[timeline]]
+at = 13.70
+tap = [14, 178]
+
+[[timeline]]
+at = 16.50
+picture = "launcher"
+
+[[timeline]]
+at = 16.80
+tap = [24, 68]
+
+[[timeline]]
+at = 19.60
+picture = "again"

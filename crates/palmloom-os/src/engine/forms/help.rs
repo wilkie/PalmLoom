@@ -158,7 +158,7 @@ impl Engine {
                 self.take_pen_up();
             }
             if leaves == Some(true) {
-                self.enqueue_app_stop()?;
+                self.left_by_button(x, y)?;
                 break;
             }
             if self.dialog_control_at(form, point)? == Some(done) {

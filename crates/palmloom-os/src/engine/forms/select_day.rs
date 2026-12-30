@@ -121,7 +121,7 @@ impl Engine {
             if let Some(leaves) = self.button_leaves(x, y) {
                 self.take_pen_up();
                 if leaves {
-                    self.enqueue_app_stop()?;
+                    self.left_by_button(x, y)?;
                     break (false, point);
                 }
                 continue;

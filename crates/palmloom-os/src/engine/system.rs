@@ -258,8 +258,7 @@ impl Engine {
                 let launch = modifiers & COMMAND != 0
                     && (key == LAUNCH && !self.launcher_runs() || key == CALCULATOR && !self.calculator_runs());
                 if launch {
-                    self.system_switch(if key == LAUNCH { LAUNCHER_CHOICE } else { CALCULATOR_CHOICE })?;
-                    self.enqueue_form_event(APP_STOP, 0)?;
+                    self.system_switch(if key == LAUNCH { LAUNCHER_CHOICE } else { CALCULATOR_CHOICE }, 0)?;
                 }
                 let hard = key.wrapping_sub(super::events::HARD_KEYS);
                 if key == super::alarms::ALARM_KEY && modifiers & COMMAND != 0 {
@@ -749,7 +748,7 @@ impl Engine {
         const SYS_SLEEP: u16 = 0xA0B2;
         if modifiers & NOTIFIED != 0 {
             let creator = self.read32(event + 8)?;
-            if let Some(id) = self.rom_application(creator) {
+            if let Some(id) = self.application(creator) {
                 self.launch_now(id, NOTIFY, event)?;
             }
             return Ok(true);
@@ -773,9 +772,8 @@ impl Engine {
                 self.ask(SYS_SLEEP, &super::streams::pushed().word(0))?;
             }
             0x0112 => {
-                if let Some(id) = self.rom_application(u32::from_be_bytes(*b"secr")) {
-                    self.switched_to(Some((id, LOCK)))?;
-                    self.enqueue_form_event(APP_STOP, 0)?;
+                if let Some(id) = self.application(u32::from_be_bytes(*b"secr")) {
+                    self.switched_to((id, LOCK, 0))?;
                 }
             }
             0x0209 | 0x020A => {
@@ -785,9 +783,8 @@ impl Engine {
                     return Ok(false);
                 }
                 // The command `HotSync`'s alone.
-                let command = if creator == u32::from_be_bytes(*b"sync") { command } else { 0 };
-                self.switched_to(self.rom_application(creator).map(|id| (id, command)))?;
-                self.enqueue_form_event(APP_STOP, 0)?;
+                let theirs = creator == u32::from_be_bytes(*b"sync") || self.application(creator).is_none();
+                self.system_switch(choice, if theirs { command } else { 0 })?;
             }
             _ => return Ok(false),
         }
@@ -800,8 +797,12 @@ impl Engine {
         Ok(matches!(key, RONAMATIC | 0x010F | 0x0113) && self.system_key(0, key, COMMAND)?)
     }
 
-    /// The ROM's application of a creator.
-    fn rom_application(&self, creator: u32) -> Option<u32> {
+    /// The application of a creator: the one installed, or the ROM's.
+    fn application(&self, creator: u32) -> Option<u32> {
+        let own = &self.own.0;
+        if self.installed && own.kind.0 == *b"appl" && own.creator.0 == creator.to_be_bytes() {
+            return Some(super::launched::SELF);
+        }
         let kind = [*b"appl", creator.to_be_bytes()].concat();
         let found = self.rom_databases.iter().find(|database| database.file.get(60..68) == Some(&kind));
         found.map(|database| database.id)
@@ -817,26 +818,59 @@ impl Engine {
         if self.choice(choice) == u32::from_be_bytes(self.header.creator.0) {
             return Ok(false);
         }
-        self.system_switch(choice)?;
-        self.enqueue_form_event(APP_STOP, 0)?;
+        self.system_switch(choice, 0)?;
         Ok(true)
     }
 
-    /// The system switching programs itself, by `SysUIAppSwitch`: with it
-    /// patched, as Kids Pilot patches it, not measured. The application a
-    /// preference names by its creator is run as the one running returns
-    /// [measured: case:corpus/buttonsround]; a probe's end is its
-    /// recording's, and one that is not the ROM's is not measured.
-    fn system_switch(&mut self, choice: u8) -> Answer {
-        self.switched_to(self.rom_application(self.choice(choice)).map(|id| (id, 0)))
+    /// Applications or the Calculator's button, tapped with a dialog up:
+    /// the program asked to stop, and the button's run after it.
+    pub(super) fn left_by_button(&mut self, x: i16, y: i16) -> Answer {
+        self.system_switch(if on_applications(x, y) { LAUNCHER_CHOICE } else { CALCULATOR_CHOICE }, 0)
     }
 
-    fn switched_to(&mut self, next: Option<(u32, u16)>) -> Answer {
-        if self.patched(super::SYS_UI_APP_SWITCH)?.is_some() {
-            return fault("the system switching programs, SysUIAppSwitch patched: not measured");
+    /// The system switching programs itself, to the application a
+    /// preference names by its creator [measured:
+    /// case:corpus/buttonsround]; where no application has it, the
+    /// button's own of the ROM's, and else Preferences [read out: Palm III
+    /// ROM 3.0 +$6F62 to +$7076].
+    fn system_switch(&mut self, choice: u8, command: u16) -> Answer {
+        let own = match choice {
+            20 => b"date",
+            21 => b"addr",
+            22 => b"todo",
+            23 => b"memo",
+            CALCULATOR_CHOICE => b"calc",
+            LAUNCHER_CHOICE => b"lnch",
+            _ => b"sync",
+        };
+        let named = self.application(self.choice(choice)).or_else(|| self.application(u32::from_be_bytes(*own)));
+        let to = named.map(|id| (id, command, 0));
+        match to.or_else(|| Some((self.application(u32::from_be_bytes(*b"pref"))?, 0, 0))) {
+            Some(to) => self.switched_to(to),
+            None => self.enqueue_app_stop(),
+        }
+    }
+
+    /// `SysUIAppSwitch` as the system calls it, a program's patch of it
+    /// called in its place, as Kids Pilot's is [measured:
+    /// case:corpus/kidspiloagain]. A probe's end is its recording's.
+    pub(super) fn switched_to(&mut self, (id, command, block): super::Switch) -> Answer {
+        if let Some(patch) = self.patched(super::SYS_UI_APP_SWITCH)? {
+            let arguments = super::streams::pushed().word(0).long(id).word(command).long(block);
+            return self.call_now(patch, &arguments.0).map(|_| ());
         }
         if self.installed {
-            self.switching = next;
+            self.switch_named((id, command, block))?;
+        }
+        self.enqueue_app_stop()
+    }
+
+    /// The program to be run next, the block of one named before it freed.
+    fn switch_named(&mut self, to: super::Switch) -> Answer {
+        if let Some((_, _, block)) = self.switching.replace(to)
+            && block != 0
+        {
+            self.free(block, "a launch's block")?;
         }
         Ok(())
     }
@@ -1540,16 +1574,19 @@ impl Engine {
     /// given and no block, is run when the one running returns
     /// (`switch_program`), as Sort's Memo Pad, and Alarm Bee's Preferences,
     /// which goes on to its General panel with command 13 [measured:
-    /// case:corpus/sort#first, case:corpus/alarmbee#first]; another, or a
-    /// block, is not measured, and the run ends where the program returns.
+    /// case:corpus/sort#first, case:corpus/alarmbee#first]; so is the
+    /// program installed, from the Launcher [measured:
+    /// case:corpus/openedagain]. With another the run ends where the
+    /// program returns.
     pub(super) fn sys_ui_app_switch(&mut self) -> Answer {
         let card = self.arg16(0)?;
         if card != 0 {
             return fault(format!("SysUIAppSwitch on card {card}: there is one card"));
         }
         let (id, command, block) = (self.arg32(2)?, self.arg16(6)?, self.arg32(8)?);
-        if block == 0 && self.rom_database(id).is_some() {
-            self.switching = Some((id, command));
+        let known = self.rom_database(id).is_some() && (self.installed || block == 0);
+        if known || self.installed && id == super::launched::SELF {
+            self.switch_named((id, command, block))?;
         }
         self.enqueue_app_stop()?;
         self.cpu.registers.d[0] = 0;

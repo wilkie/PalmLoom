@@ -2814,7 +2814,7 @@ impl Engine {
             self.track_pen();
             if self.button_leaves(x, y) == Some(true) {
                 self.take_pen_up();
-                self.enqueue_app_stop()?;
+                self.left_by_button(x, y)?;
                 break;
             }
             // On nothing, nothing [measured: case:memocatmerge#nothing].
@@ -4682,7 +4682,7 @@ impl Engine {
                 // Its menu, open, is let go of with the dialog, once that
                 // is erased: the bits behind the menu, the dialog's top in
                 // them, back over the form [measured: case:findmenuleft].
-                self.enqueue_app_stop()?;
+                self.left_by_button(x, y)?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);
             }
             if let Some([l, t, w, h]) = within
@@ -4864,17 +4864,12 @@ impl Engine {
 
     /// Whether keys hold the first hard button's, whose program is asked
     /// for: the dialog then ends, `appStopEvent` queued, and the key as
-    /// the button is let go left to the program [measured:
-    /// case:pickerkeys].
+    /// the button is let go comes to the program [measured:
+    /// case:pickerkeys]. The running program's own, dropped as any key is.
     fn picker_left(&mut self, keys: &[[u16; 3]]) -> Result<bool, Stop> {
         const HARD: u16 = super::events::HARD_KEYS;
         let pressed = keys.iter().any(|&[key, _, modifiers]| key == HARD && modifiers & 0x0008 != 0);
-        // The running program's own button, dropped as any key is.
-        if !pressed || !self.hard_button(0)? {
-            return Ok(false);
-        }
-        self.enqueue_key([HARD, 0, 0x0008]);
-        Ok(true)
+        Ok(pressed && self.hard_button(0)?)
     }
 
     /// Keys the host types, into the field with the focus, when they come

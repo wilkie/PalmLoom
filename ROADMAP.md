@@ -2297,8 +2297,18 @@ corner opens the keyboard, over a dialog too (`syskeys`, `dialogup`).
 `SysHandleEvent` takes the rest of its keys: the backlight's, power's, the
 lock's and HotSync's, an application's by its creator, and a library's. Power's
 and the lock's own ends are read, not recorded. The keyboard's key is `0x0109`;
-the batch of the keyboards had it as `0x010F`, which is Graffiti Help's. Next
-more of the refusals.
+the batch of the keyboards had it as `0x010F`, which is Graffiti Help's.
+
+The program installed is run again from the Launcher, where the run ended
+(`openedagain`, and ten more of the corpus named `...again`): left and opened
+twice in PalmLoom alone, 286 of the 288 programs go on. The two that stop are
+App Man, whose windows it deletes itself, and iRogue, which frees what it never
+set. Applications or the Calculator's button tapped over a dialog goes to its
+program, where it went to the General panel (`dialogleft`), a match of another
+program's in Find's results to that program (`findelsewhere`), and a program
+that returns with none named after it to the one last left. A database's
+reference is read after it is closed, as Jail and To Do Plus do, and Kids
+Pilot's patch of `SysUIAppSwitch` is called. Next more of the refusals.
 
 ## Risks
 

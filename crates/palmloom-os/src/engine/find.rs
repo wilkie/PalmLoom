@@ -390,12 +390,9 @@ impl Engine {
     /// another program: nothing launched and nothing written, but the
     /// program that called Find asked to stop, its `appStopEvent` queued
     /// after the results' window is left and before the pen's lifting
-    /// [measured: case:findother]; where the system goes next, the other
-    /// program to go to its match, is not measured: the case stays.
+    /// [measured: case:findother], and the other run next, to go to its
+    /// match.
     fn go_to_match(&mut self, found: u32, length: u16, go_to: u32) -> Answer {
-        if self.byte(found + 6)? == 0 {
-            return self.enqueue_form_event(super::system::APP_STOP, 0);
-        }
         let mut block = length.to_be_bytes().to_vec();
         block.extend_from_slice(&self.read16(found + 8)?.to_be_bytes());
         for offset in [10, 14, 16, 18, 20] {
@@ -404,12 +401,22 @@ impl Engine {
                 block.push(self.byte(found + offset + at)?);
             }
         }
+        let program = self.read32(found + 2)?;
+        // Another program's: switched to, the same its block, the system's
+        // own [read out: Palm III ROM 3.0 +$46286 to +$4631C].
+        if self.byte(found + 6)? == 0 {
+            let Some(at) = self.new_chunk(super::memory::DYNAMIC, block.len() as u32, None) else {
+                return Ok(());
+            };
+            self.set_owner(at, 0)?;
+            self.write(at, &block)?;
+            return self.switched_to((program, GO_TO, at));
+        }
         // Find told nowhere, opened by the silkscreen's button: the program
         // launched the same, nothing written [measured: case:findsilk, the probe given its match].
         if go_to != 0 {
             self.write(go_to, &block)?;
         }
-        let program = self.read32(found + 2)?;
         let sp = self.cpu.registers.sp();
         let at = (sp - block.len() as u32) & !1;
         self.write(at, &block)?;

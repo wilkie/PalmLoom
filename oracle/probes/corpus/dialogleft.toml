@@ -1,0 +1,61 @@
+about = "Find opened over the Decision Maker and left by the Applications button, by the Calculator button, and the keyboard key of the first hard button"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [146, 206]
+
+[[timeline]]
+at = 3.60
+picture = "find"
+
+[[timeline]]
+at = 3.90
+tap = [14, 178]
+
+[[timeline]]
+at = 6.70
+picture = "launcher"
+
+[[timeline]]
+at = 7.00
+tap = [24, 68]
+
+[[timeline]]
+at = 9.80
+picture = "again"
+
+[[timeline]]
+at = 10.10
+tap = [146, 206]
+
+[[timeline]]
+at = 12.10
+tap = [146, 178]
+
+[[timeline]]
+at = 14.90
+picture = "calculator"
+
+[[timeline]]
+at = 15.20
+tap = [14, 178]
+
+[[timeline]]
+at = 18.00
+tap = [24, 68]
+
+[[timeline]]
+at = 20.80
+tap = [146, 206]
+
+[[timeline]]
+at = 22.80
+button = "1"
+
+[[timeline]]
+at = 25.60
+picture = "date book"
