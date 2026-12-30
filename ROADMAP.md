@@ -2067,7 +2067,9 @@ The long at A5 is the system's pointer to the program's `SysAppInfoType`, and
 every look for a resource goes by it (`appinfoptr`). PalmLoom kept it outside
 the guest; it is there now, so Rot13 Code, which encodes an empty field's nil
 text over its own globals, stops at its next menu as the device does
-(`corpus/rot13ckeys`).
+(`corpus/rot13ckeys`). PiMC, tapped and typed at, agrees
+(`corpus/pimckeys`), and so does text whose characters show one column or row
+at the clip's edges, or in a clip that small (`textedge2`).
 
 ## Risks
 

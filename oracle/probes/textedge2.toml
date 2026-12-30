@@ -1,0 +1,3 @@
+about = "Text slid over each edge of the clip, a character showing one column or row, in three fonts; and in clips one to three columns wide or rows high"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
