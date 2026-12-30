@@ -169,17 +169,15 @@ impl Engine {
             // [measured: case:findheading#heading, #empty].
             let waited = loop {
                 let next = match tapped.take() {
-                    Some(point) => {
-                        self.track_pen();
-                        Waited::Within(point)
-                    }
+                    Some(point) => Waited::Within(point),
                     None => self.dialog_wait(form, Some(lines))?,
                 };
                 match next {
                     // Lifted off the match it went down on, none chosen
                     // [read out: +$4D100; measured: case:finddrag].
-                    Waited::Within((_, y)) => {
-                        let chosen = self.match_at(table, params, y)?;
+                    Waited::Within(point) => {
+                        let chosen = self.match_at(table, params, point.1)?;
+                        self.match_held(form, table, point, chosen.is_some())?;
                         if let Some(chosen) = chosen
                             && self.lifted_within(form, table, params, lines)? == Some(chosen)
                         {
@@ -379,6 +377,28 @@ impl Engine {
         self.write16(params + NUM_MATCHES, 0)?;
         self.write16(params + LINE_NUMBER, 0)?;
         self.write(params + MORE, &[0])
+    }
+
+    /// The pen put down on the results followed till it is lifted: the
+    /// line it is on, a match's, inverted while it is on that [read out:
+    /// +$4D138; measured: case:corpus/heldkeyboard].
+    fn match_held(&mut self, form: u32, table: u32, point: (i32, i32), matched: bool) -> Answer {
+        let mut line = [0; 4];
+        for row in 0..MAX_FINDS {
+            let rect = self.row_rectangle(table, row)?;
+            if matched && Self::contains(rect, point) {
+                line = rect;
+                break;
+            }
+        }
+        self.held_over(
+            form,
+            point,
+            None,
+            |at| Self::contains(line, at).then_some(0),
+            |engine, _| engine.rectangle_in_draw(line, 0, Mode::Invert),
+        )?;
+        Ok(())
     }
 
     /// The match a drag was lifted on, or a tap was on.

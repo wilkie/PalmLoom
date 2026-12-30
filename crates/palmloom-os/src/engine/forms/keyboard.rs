@@ -216,15 +216,13 @@ impl Engine {
                 }
                 continue;
             };
-            // Its own does nothing [measured: case:keyboardswitch#own];
+            // Its own does nothing [measured: case:keyboardswitch#own] but
+            // put the shift or cap off [measured: case:corpus/heldkeyboard];
             // another, with the shift or cap on, puts it off, its layout
             // drawn plain and plain when it is back [measured:
             // case:keyboardswitch#numbers, #letters, #typed, a lower-case
             // q; #cap numbers, #cap typed].
-            if next == board {
-                continue;
-            }
-            self.switch_board(&layouts, (buttons[board].1, buttons[next].1), board, next)?;
+            self.switch_board(&layouts, (buttons[board].1, buttons[next].1), (board, next), state)?;
             board = next;
             state = Modifier::None;
         }
@@ -524,7 +522,7 @@ impl Engine {
             }
         }
         let Some((index, enabled)) = self.help_arrow_at(form, (up, down), point)? else {
-            self.track_pen();
+            self.dialog_held(form, point)?;
             return Ok(false);
         };
         // Gray, nothing [measured: case:keyboardarrows#gray]; held, a line
@@ -576,8 +574,18 @@ impl Engine {
     }
 
     /// Another push button's layout: the one on before off, the other
-    /// on, the layout before erased block by block, the other's drawn.
-    fn switch_board(&mut self, layouts: &[u8], (off, on): (u32, u32), board: usize, next: usize) -> Answer {
+    /// on, the layout before erased block by block, the other's drawn. Its
+    /// own, its labels drawn plain where the shift or cap was on.
+    fn switch_board(
+        &mut self,
+        layouts: &[u8],
+        (off, on): (u32, u32),
+        (board, next): (usize, usize),
+        state: Modifier,
+    ) -> Answer {
+        if next == board {
+            return if state == Modifier::None { Ok(()) } else { self.draw_labels(layouts, board, Modifier::None) };
+        }
         self.set_control_value(off, false)?;
         self.set_control_value(on, true)?;
         for &header in BOARDS[board] {

@@ -1,0 +1,321 @@
+about = "Mail pictured with the pen held: a row, a message's scroll bar and buttons, Reply, Details"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [24, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+stroke = [[60, 25], [60, 80]]
+over = 1.5
+
+[[timeline]]
+at = 10.02
+picture = "p2"
+
+[[timeline]]
+at = 11.15
+picture = "p3"
+
+[[timeline]]
+at = 11.50
+stroke = [[60, 25], [60, 25]]
+over = 1.2
+
+[[timeline]]
+at = 12.15
+picture = "p4"
+
+[[timeline]]
+at = 13.65
+picture = "p5"
+
+[[timeline]]
+at = 14.00
+stroke = [[156, 135], [156, 135]]
+over = 1.2
+
+[[timeline]]
+at = 16.50
+stroke = [[156, 30], [156, 90]]
+over = 1.5
+
+[[timeline]]
+at = 17.82
+picture = "p8"
+
+[[timeline]]
+at = 18.95
+picture = "p9"
+
+[[timeline]]
+at = 19.30
+stroke = [[60, 153], [60, 153]]
+over = 1.2
+
+[[timeline]]
+at = 19.95
+picture = "p10"
+
+[[timeline]]
+at = 21.45
+picture = "p11"
+
+[[timeline]]
+at = 21.80
+stroke = [[100, 87], [100, 87]]
+over = 1.2
+
+[[timeline]]
+at = 22.45
+picture = "p12"
+
+[[timeline]]
+at = 23.95
+picture = "p13"
+
+[[timeline]]
+at = 24.30
+stroke = [[78, 87], [130, 87]]
+over = 1.5
+
+[[timeline]]
+at = 25.62
+picture = "p14"
+
+[[timeline]]
+at = 26.75
+picture = "p15"
+
+[[timeline]]
+at = 27.10
+stroke = [[14, 109], [14, 109]]
+over = 1.2
+
+[[timeline]]
+at = 27.75
+picture = "p16"
+
+[[timeline]]
+at = 29.25
+picture = "p17"
+
+[[timeline]]
+at = 29.60
+stroke = [[14, 122], [80, 135]]
+over = 1.5
+
+[[timeline]]
+at = 30.92
+picture = "p18"
+
+[[timeline]]
+at = 32.05
+picture = "p19"
+
+[[timeline]]
+at = 32.40
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 33.05
+picture = "p20"
+
+[[timeline]]
+at = 34.55
+picture = "p21"
+
+[[timeline]]
+at = 34.90
+stroke = [[12, 23], [12, 23]]
+over = 1.2
+
+[[timeline]]
+at = 35.55
+picture = "p22"
+
+[[timeline]]
+at = 37.05
+picture = "p23"
+
+[[timeline]]
+at = 37.40
+stroke = [[60, 153], [60, 100]]
+over = 1.5
+
+[[timeline]]
+at = 38.72
+picture = "p24"
+
+[[timeline]]
+at = 40.10
+picture = "p25"
+
+[[timeline]]
+at = 40.20
+stroke = [[20, 153], [20, 153]]
+over = 1.2
+
+[[timeline]]
+at = 40.85
+picture = "p26"
+
+[[timeline]]
+at = 42.35
+picture = "p27"
+
+[[timeline]]
+at = 42.70
+stroke = [[12, 45], [12, 45]]
+over = 1.2
+
+[[timeline]]
+at = 43.35
+picture = "p28"
+
+[[timeline]]
+at = 44.85
+picture = "p29"
+
+[[timeline]]
+at = 45.00
+stroke = [[20, 153], [20, 153]]
+over = 1.2
+
+[[timeline]]
+at = 45.65
+picture = "p30"
+
+[[timeline]]
+at = 47.15
+picture = "p31"
+
+[[timeline]]
+at = 47.50
+stroke = [[95, 153], [95, 153]]
+over = 1.2
+
+[[timeline]]
+at = 48.15
+picture = "p32"
+
+[[timeline]]
+at = 49.65
+picture = "p33"
+
+[[timeline]]
+at = 50.00
+stroke = [[60, 60], [60, 60]]
+over = 1.2
+
+[[timeline]]
+at = 50.65
+picture = "p34"
+
+[[timeline]]
+at = 52.15
+picture = "p35"
+
+[[timeline]]
+at = 52.50
+stroke = [[60, 80], [60, 80]]
+over = 1.2
+
+[[timeline]]
+at = 53.15
+picture = "p36"
+
+[[timeline]]
+at = 54.65
+picture = "p37"
+
+[[timeline]]
+at = 55.00
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 55.65
+picture = "p38"
+
+[[timeline]]
+at = 57.15
+picture = "p39"
+
+[[timeline]]
+at = 57.50
+stroke = [[60, 153], [60, 153]]
+over = 1.2
+
+[[timeline]]
+at = 58.15
+picture = "p40"
+
+[[timeline]]
+at = 59.65
+picture = "p41"
+
+[[timeline]]
+at = 60.00
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 60.65
+picture = "p42"
+
+[[timeline]]
+at = 62.15
+picture = "p43"
+
+[[timeline]]
+at = 62.50
+stroke = [[145, 7], [145, 7]]
+over = 1.2
+
+[[timeline]]
+at = 63.15
+picture = "p44"
+
+[[timeline]]
+at = 64.65
+picture = "p45"
+
+[[timeline]]
+at = 65.00
+stroke = [[145, 30], [145, 30]]
+over = 1.2
+
+[[timeline]]
+at = 67.30
+picture = "p47"
+
+[[timeline]]
+at = 67.50
+stroke = [[50, 153], [50, 153]]
+over = 1.2
+
+[[timeline]]
+at = 68.15
+picture = "p48"
+
+[[timeline]]
+at = 69.65
+picture = "p49"

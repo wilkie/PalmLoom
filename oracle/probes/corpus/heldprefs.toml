@@ -1,0 +1,346 @@
+about = "Preferences pictured with the pen held: the panels' list, and each panel's lists and boxes"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [126, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+stroke = [[97, 72], [97, 72]]
+over = 1.2
+
+[[timeline]]
+at = 9.35
+picture = "p2"
+
+[[timeline]]
+at = 10.85
+picture = "p3"
+
+[[timeline]]
+at = 11.20
+stroke = [[100, 90], [100, 90]]
+over = 1.2
+
+[[timeline]]
+at = 11.85
+picture = "p4"
+
+[[timeline]]
+at = 13.35
+picture = "p5"
+
+[[timeline]]
+at = 13.70
+stroke = [[97, 90], [97, 90]]
+over = 1.2
+
+[[timeline]]
+at = 14.35
+picture = "p6"
+
+[[timeline]]
+at = 15.85
+picture = "p7"
+
+[[timeline]]
+at = 16.20
+stroke = [[100, 90], [100, 101]]
+over = 1.5
+
+[[timeline]]
+at = 17.52
+picture = "p8"
+
+[[timeline]]
+at = 18.65
+picture = "p9"
+
+[[timeline]]
+at = 19.00
+stroke = [[110, 35], [110, 35]]
+over = 1.2
+
+[[timeline]]
+at = 19.65
+picture = "p10"
+
+[[timeline]]
+at = 21.15
+picture = "p11"
+
+[[timeline]]
+at = 21.50
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 22.15
+picture = "p12"
+
+[[timeline]]
+at = 23.65
+picture = "p13"
+
+[[timeline]]
+at = 24.00
+stroke = [[110, 54], [110, 54]]
+over = 1.2
+
+[[timeline]]
+at = 24.65
+picture = "p14"
+
+[[timeline]]
+at = 26.15
+picture = "p15"
+
+[[timeline]]
+at = 26.50
+stroke = [[60, 147], [60, 147]]
+over = 1.2
+
+[[timeline]]
+at = 27.15
+picture = "p16"
+
+[[timeline]]
+at = 28.65
+picture = "p17"
+
+[[timeline]]
+at = 29.00
+stroke = [[140, 7], [140, 7]]
+over = 1.2
+
+[[timeline]]
+at = 29.65
+picture = "p18"
+
+[[timeline]]
+at = 31.15
+picture = "p19"
+
+[[timeline]]
+at = 31.50
+stroke = [[130, 40], [130, 7]]
+over = 1.5
+
+[[timeline]]
+at = 32.82
+picture = "p20"
+
+[[timeline]]
+at = 34.25
+picture = "p21"
+
+[[timeline]]
+at = 34.30
+stroke = [[80, 45], [80, 45]]
+over = 1.2
+
+[[timeline]]
+at = 34.95
+picture = "p22"
+
+[[timeline]]
+at = 36.45
+picture = "p23"
+
+[[timeline]]
+at = 36.80
+stroke = [[80, 60], [80, 60]]
+over = 1.2
+
+[[timeline]]
+at = 37.45
+picture = "p24"
+
+[[timeline]]
+at = 38.95
+picture = "p25"
+
+[[timeline]]
+at = 39.30
+stroke = [[20, 153], [20, 153]]
+over = 1.2
+
+[[timeline]]
+at = 39.95
+picture = "p26"
+
+[[timeline]]
+at = 41.45
+picture = "p27"
+
+[[timeline]]
+at = 41.80
+stroke = [[140, 7], [140, 7]]
+over = 1.2
+
+[[timeline]]
+at = 42.45
+picture = "p28"
+
+[[timeline]]
+at = 43.95
+picture = "p29"
+
+[[timeline]]
+at = 44.30
+stroke = [[130, 29], [130, 29]]
+over = 1.2
+
+[[timeline]]
+at = 44.95
+picture = "p30"
+
+[[timeline]]
+at = 46.45
+picture = "p31"
+
+[[timeline]]
+at = 46.80
+stroke = [[90, 40], [90, 40]]
+over = 1.2
+
+[[timeline]]
+at = 47.45
+picture = "p32"
+
+[[timeline]]
+at = 48.95
+picture = "p33"
+
+[[timeline]]
+at = 49.30
+stroke = [[90, 60], [90, 60]]
+over = 1.2
+
+[[timeline]]
+at = 49.95
+picture = "p34"
+
+[[timeline]]
+at = 51.45
+picture = "p35"
+
+[[timeline]]
+at = 51.80
+stroke = [[140, 7], [140, 7]]
+over = 1.2
+
+[[timeline]]
+at = 52.45
+picture = "p36"
+
+[[timeline]]
+at = 53.95
+picture = "p37"
+
+[[timeline]]
+at = 54.30
+stroke = [[130, 51], [130, 51]]
+over = 1.2
+
+[[timeline]]
+at = 54.95
+picture = "p38"
+
+[[timeline]]
+at = 56.45
+picture = "p39"
+
+[[timeline]]
+at = 56.80
+stroke = [[90, 50], [90, 50]]
+over = 1.2
+
+[[timeline]]
+at = 57.45
+picture = "p40"
+
+[[timeline]]
+at = 58.95
+picture = "p41"
+
+[[timeline]]
+at = 59.30
+stroke = [[90, 60], [90, 60]]
+over = 1.2
+
+[[timeline]]
+at = 59.95
+picture = "p42"
+
+[[timeline]]
+at = 61.45
+picture = "p43"
+
+[[timeline]]
+at = 61.80
+stroke = [[140, 7], [140, 7]]
+over = 1.2
+
+[[timeline]]
+at = 62.45
+picture = "p44"
+
+[[timeline]]
+at = 63.95
+picture = "p45"
+
+[[timeline]]
+at = 64.30
+stroke = [[130, 84], [130, 84]]
+over = 1.2
+
+[[timeline]]
+at = 64.95
+picture = "p46"
+
+[[timeline]]
+at = 66.75
+picture = "p47"
+
+[[timeline]]
+at = 66.80
+stroke = [[40, 40], [40, 80]]
+over = 1.5
+
+[[timeline]]
+at = 68.12
+picture = "p48"
+
+[[timeline]]
+at = 69.25
+picture = "p49"
+
+[[timeline]]
+at = 69.60
+stroke = [[50, 153], [50, 153]]
+over = 1.2
+
+[[timeline]]
+at = 70.25
+picture = "p50"
+
+[[timeline]]
+at = 71.75
+picture = "p51"

@@ -146,6 +146,13 @@ fn time_typed(typed: &mut Vec<u8>, key: u8, twelve_hours: bool, from: i32) -> Op
     Some((hour, minute))
 }
 
+/// A list's arrow's square, up or down, at the right of its first row or
+/// its last.
+fn arrow_square([left, top, width, height]: [i32; 4], up: bool) -> [i32; 4] {
+    let y = if up { top } else { top + height - ARROW_SIDE };
+    [left + width - ARROW_SIDE, y, ARROW_SIDE, ARROW_SIDE]
+}
+
 impl Times {
     /// The lists' rows chosen, those of the time being set, the hours'
     /// list with its hour in it, as `LstSetSelection` has it [read out:
@@ -416,8 +423,18 @@ impl Engine {
                 && point.0 > left + width - ARROW_SIDE
                 && (down < ARROW_SIDE && times.top > 0
                     || down > height - ARROW_SIDE && times.top + height / line < 24);
+            // The square inverted, as any list's is.
             if arrow {
-                break;
+                let square = arrow_square(bounds, down < ARROW_SIDE);
+                return self
+                    .held_over(
+                        form,
+                        point,
+                        None,
+                        |at| Self::contains(square, at).then_some(0),
+                        |engine, _| engine.rectangle_in_draw(square, 0, Mode::Invert),
+                    )
+                    .map(|_| ());
             }
             let rows = height / line;
             let chosen = chosen.filter(|row| (0..rows).contains(row));
@@ -478,7 +495,9 @@ impl Engine {
                     None
                 };
                 if let Some(to) = to {
-                    if to != times.top {
+                    // Lifted off its square, nothing [read out: +$41EB2].
+                    let square = arrow_square(bounds, y - top < ARROW_SIDE);
+                    if to != times.top && dragged.is_none_or(|up| Self::contains(square, up)) {
                         times.top = to;
                         self.draw_time_lists(form, times)?;
                     }

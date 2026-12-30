@@ -1,0 +1,202 @@
+about = "Security pictured with the pen held: Hide and Show, the password's box, its keys"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [24, 135]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+stroke = [[140, 35], [140, 35]]
+over = 1.2
+
+[[timeline]]
+at = 9.35
+picture = "p2"
+
+[[timeline]]
+at = 10.85
+picture = "p3"
+
+[[timeline]]
+at = 11.20
+stroke = [[20, 147], [80, 80]]
+over = 1.5
+
+[[timeline]]
+at = 12.52
+picture = "p4"
+
+[[timeline]]
+at = 13.65
+picture = "p5"
+
+[[timeline]]
+at = 14.00
+stroke = [[60, 147], [60, 147]]
+over = 1.2
+
+[[timeline]]
+at = 14.65
+picture = "p6"
+
+[[timeline]]
+at = 16.15
+picture = "p7"
+
+[[timeline]]
+at = 16.50
+stroke = [[107, 35], [107, 35]]
+over = 1.2
+
+[[timeline]]
+at = 17.15
+picture = "p8"
+
+[[timeline]]
+at = 18.65
+picture = "p9"
+
+[[timeline]]
+at = 19.00
+stroke = [[120, 57], [120, 57]]
+over = 1.2
+
+[[timeline]]
+at = 19.65
+picture = "p10"
+
+[[timeline]]
+at = 21.15
+picture = "p11"
+
+[[timeline]]
+at = 21.50
+keys = "ab"
+
+[[timeline]]
+at = 23.05
+stroke = [[60, 147], [60, 147]]
+over = 1.2
+
+[[timeline]]
+at = 24.10
+picture = "p12"
+
+[[timeline]]
+at = 25.35
+picture = "p13"
+
+[[timeline]]
+at = 25.70
+stroke = [[120, 57], [120, 57]]
+over = 1.2
+
+[[timeline]]
+at = 26.35
+picture = "p14"
+
+[[timeline]]
+at = 27.85
+picture = "p15"
+
+[[timeline]]
+at = 28.20
+keys = "ab"
+
+[[timeline]]
+at = 29.75
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 30.80
+picture = "p16"
+
+[[timeline]]
+at = 32.05
+picture = "p17"
+
+[[timeline]]
+at = 32.40
+keys = "ab"
+
+[[timeline]]
+at = 34.10
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 34.75
+picture = "p18"
+
+[[timeline]]
+at = 36.25
+picture = "p19"
+
+[[timeline]]
+at = 36.60
+stroke = [[80, 80], [80, 80]]
+over = 1.2
+
+[[timeline]]
+at = 37.25
+picture = "p20"
+
+[[timeline]]
+at = 38.75
+picture = "p21"
+
+[[timeline]]
+at = 39.10
+stroke = [[80, 132], [80, 60]]
+over = 1.5
+
+[[timeline]]
+at = 40.42
+picture = "p22"
+
+[[timeline]]
+at = 41.55
+picture = "p23"
+
+[[timeline]]
+at = 41.90
+stroke = [[80, 132], [80, 132]]
+over = 1.2
+
+[[timeline]]
+at = 42.55
+picture = "p24"
+
+[[timeline]]
+at = 44.05
+picture = "p25"
+
+[[timeline]]
+at = 44.40
+stroke = [[60, 147], [60, 147]]
+over = 1.2
+
+[[timeline]]
+at = 45.05
+picture = "p26"
+
+[[timeline]]
+at = 46.55
+picture = "p27"

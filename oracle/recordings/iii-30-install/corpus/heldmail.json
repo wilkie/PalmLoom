@@ -1,0 +1,814 @@
+{
+  "case": "corpus/heldmail",
+  "caseHash": "sha256:c5c90010c5bec2ce8b443fc28a4ebf029fa3928c0a7dddfbe7f6108a22d98019",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "44E9B67B 4448 0 0 159 157"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "B4215901 1276 0 0 159 159"
+        },
+        {
+          "args": "p2",
+          "function": "drawn",
+          "result": "B4215901 1276 0 0 159 159"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "B4215901 1276 0 0 159 159"
+        },
+        {
+          "args": "p4",
+          "function": "drawn",
+          "result": "F0C4D000 2570 0 0 159 159"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "F8AFF1B7 3249 0 0 159 158"
+        },
+        {
+          "args": "p8",
+          "function": "drawn",
+          "result": "F8AFF1B7 3249 0 0 159 158"
+        },
+        {
+          "args": "p9",
+          "function": "drawn",
+          "result": "F8AFF1B7 3249 0 0 159 158"
+        },
+        {
+          "args": "p10",
+          "function": "drawn",
+          "result": "E9504AF5 3551 0 0 159 158"
+        },
+        {
+          "args": "p11",
+          "function": "drawn",
+          "result": "4B8C6FC1 6067 0 0 159 159"
+        },
+        {
+          "args": "p12",
+          "function": "drawn",
+          "result": "41CE3D45 5961 0 0 159 159"
+        },
+        {
+          "args": "p13",
+          "function": "drawn",
+          "result": "41CE3D45 5961 0 0 159 159"
+        },
+        {
+          "args": "p14",
+          "function": "drawn",
+          "result": "AFD8343C 5761 0 0 159 159"
+        },
+        {
+          "args": "p15",
+          "function": "drawn",
+          "result": "41CE3D45 5961 0 0 159 159"
+        },
+        {
+          "args": "p16",
+          "function": "drawn",
+          "result": "130268DE 5944 0 0 159 159"
+        },
+        {
+          "args": "p17",
+          "function": "drawn",
+          "result": "130268DE 5944 0 0 159 159"
+        },
+        {
+          "args": "p18",
+          "function": "drawn",
+          "result": "130268DE 5944 0 0 159 159"
+        },
+        {
+          "args": "p19",
+          "function": "drawn",
+          "result": "130268DE 5944 0 0 159 159"
+        },
+        {
+          "args": "p20",
+          "function": "drawn",
+          "result": "7FAC7B4C 6320 0 0 159 159"
+        },
+        {
+          "args": "p21",
+          "function": "drawn",
+          "result": "4F9AB4B3 2998 0 0 159 159"
+        },
+        {
+          "args": "p22",
+          "function": "drawn",
+          "result": "93EDC862 2981 0 0 159 159"
+        },
+        {
+          "args": "p23",
+          "function": "drawn",
+          "result": "66D00500 2015 0 0 159 158"
+        },
+        {
+          "args": "p24",
+          "function": "drawn",
+          "result": "B4498442 1994 0 0 159 158"
+        },
+        {
+          "args": "p25",
+          "function": "drawn",
+          "result": "B4498442 1994 0 0 159 158"
+        },
+        {
+          "args": "p26",
+          "function": "drawn",
+          "result": "C6D60EEA 2244 0 0 159 158"
+        },
+        {
+          "args": "p27",
+          "function": "drawn",
+          "result": "4F9AB4B3 2998 0 0 159 159"
+        },
+        {
+          "args": "p28",
+          "function": "drawn",
+          "result": "E8698833 2987 0 0 159 159"
+        },
+        {
+          "args": "p29",
+          "function": "drawn",
+          "result": "9BFF57BB 1691 0 0 159 158"
+        },
+        {
+          "args": "p30",
+          "function": "drawn",
+          "result": "3F016BBE 1920 0 0 159 158"
+        },
+        {
+          "args": "p31",
+          "function": "drawn",
+          "result": "7C6BABBA 3004 0 0 159 159"
+        },
+        {
+          "args": "p32",
+          "function": "drawn",
+          "result": "2E2D08CE 3054 0 0 159 159"
+        },
+        {
+          "args": "p33",
+          "function": "drawn",
+          "result": "448281CC 5436 0 0 159 159"
+        },
+        {
+          "args": "p34",
+          "function": "drawn",
+          "result": "DC86A6FC 7597 0 0 159 159"
+        },
+        {
+          "args": "p35",
+          "function": "drawn",
+          "result": "DC86A6FC 7597 0 0 159 159"
+        },
+        {
+          "args": "p36",
+          "function": "drawn",
+          "result": "DC86A6FC 7597 0 0 159 159"
+        },
+        {
+          "args": "p37",
+          "function": "drawn",
+          "result": "DC86A6FC 7597 0 0 159 159"
+        },
+        {
+          "args": "p38",
+          "function": "drawn",
+          "result": "8EEA3901 7997 0 0 159 159"
+        },
+        {
+          "args": "p39",
+          "function": "drawn",
+          "result": "448281CC 5436 0 0 159 159"
+        },
+        {
+          "args": "p40",
+          "function": "drawn",
+          "result": "FEF4D515 5728 0 0 159 159"
+        },
+        {
+          "args": "p41",
+          "function": "drawn",
+          "result": "7C6BABBA 3004 0 0 159 159"
+        },
+        {
+          "args": "p42",
+          "function": "drawn",
+          "result": "7C6BABBA 3004 0 0 159 159"
+        },
+        {
+          "args": "p43",
+          "function": "drawn",
+          "result": "3061295C 2983 0 0 159 159"
+        },
+        {
+          "args": "p44",
+          "function": "drawn",
+          "result": "3061295C 2983 0 0 159 159"
+        },
+        {
+          "args": "p45",
+          "function": "drawn",
+          "result": "7C6BABBA 3004 0 0 159 159"
+        },
+        {
+          "args": "p47",
+          "function": "drawn",
+          "result": "85F88BF0 2977 0 0 159 159"
+        },
+        {
+          "args": "p48",
+          "function": "drawn",
+          "result": "9CD8D877 3032 0 0 159 159"
+        },
+        {
+          "args": "p49",
+          "function": "drawn",
+          "result": "7C084727 5597 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "picture": "p0"
+    },
+    {
+      "at": 4.95,
+      "tap": [
+        24,
+        100
+      ]
+    },
+    {
+      "at": 8.35,
+      "picture": "p1"
+    },
+    {
+      "at": 8.7,
+      "over": 1.5,
+      "stroke": [
+        [
+          60,
+          25
+        ],
+        [
+          60,
+          80
+        ]
+      ]
+    },
+    {
+      "at": 10.02,
+      "picture": "p2"
+    },
+    {
+      "at": 11.15,
+      "picture": "p3"
+    },
+    {
+      "at": 11.5,
+      "over": 1.2,
+      "stroke": [
+        [
+          60,
+          25
+        ],
+        [
+          60,
+          25
+        ]
+      ]
+    },
+    {
+      "at": 12.15,
+      "picture": "p4"
+    },
+    {
+      "at": 13.65,
+      "picture": "p5"
+    },
+    {
+      "at": 14.0,
+      "over": 1.2,
+      "stroke": [
+        [
+          156,
+          135
+        ],
+        [
+          156,
+          135
+        ]
+      ]
+    },
+    {
+      "at": 16.5,
+      "over": 1.5,
+      "stroke": [
+        [
+          156,
+          30
+        ],
+        [
+          156,
+          90
+        ]
+      ]
+    },
+    {
+      "at": 17.82,
+      "picture": "p8"
+    },
+    {
+      "at": 18.95,
+      "picture": "p9"
+    },
+    {
+      "at": 19.3,
+      "over": 1.2,
+      "stroke": [
+        [
+          60,
+          153
+        ],
+        [
+          60,
+          153
+        ]
+      ]
+    },
+    {
+      "at": 19.95,
+      "picture": "p10"
+    },
+    {
+      "at": 21.45,
+      "picture": "p11"
+    },
+    {
+      "at": 21.8,
+      "over": 1.2,
+      "stroke": [
+        [
+          100,
+          87
+        ],
+        [
+          100,
+          87
+        ]
+      ]
+    },
+    {
+      "at": 22.45,
+      "picture": "p12"
+    },
+    {
+      "at": 23.95,
+      "picture": "p13"
+    },
+    {
+      "at": 24.3,
+      "over": 1.5,
+      "stroke": [
+        [
+          78,
+          87
+        ],
+        [
+          130,
+          87
+        ]
+      ]
+    },
+    {
+      "at": 25.62,
+      "picture": "p14"
+    },
+    {
+      "at": 26.75,
+      "picture": "p15"
+    },
+    {
+      "at": 27.1,
+      "over": 1.2,
+      "stroke": [
+        [
+          14,
+          109
+        ],
+        [
+          14,
+          109
+        ]
+      ]
+    },
+    {
+      "at": 27.75,
+      "picture": "p16"
+    },
+    {
+      "at": 29.25,
+      "picture": "p17"
+    },
+    {
+      "at": 29.6,
+      "over": 1.5,
+      "stroke": [
+        [
+          14,
+          122
+        ],
+        [
+          80,
+          135
+        ]
+      ]
+    },
+    {
+      "at": 30.92,
+      "picture": "p18"
+    },
+    {
+      "at": 32.05,
+      "picture": "p19"
+    },
+    {
+      "at": 32.4,
+      "over": 1.2,
+      "stroke": [
+        [
+          20,
+          147
+        ],
+        [
+          20,
+          147
+        ]
+      ]
+    },
+    {
+      "at": 33.05,
+      "picture": "p20"
+    },
+    {
+      "at": 34.55,
+      "picture": "p21"
+    },
+    {
+      "at": 34.9,
+      "over": 1.2,
+      "stroke": [
+        [
+          12,
+          23
+        ],
+        [
+          12,
+          23
+        ]
+      ]
+    },
+    {
+      "at": 35.55,
+      "picture": "p22"
+    },
+    {
+      "at": 37.05,
+      "picture": "p23"
+    },
+    {
+      "at": 37.4,
+      "over": 1.5,
+      "stroke": [
+        [
+          60,
+          153
+        ],
+        [
+          60,
+          100
+        ]
+      ]
+    },
+    {
+      "at": 38.72,
+      "picture": "p24"
+    },
+    {
+      "at": 40.1,
+      "picture": "p25"
+    },
+    {
+      "at": 40.2,
+      "over": 1.2,
+      "stroke": [
+        [
+          20,
+          153
+        ],
+        [
+          20,
+          153
+        ]
+      ]
+    },
+    {
+      "at": 40.85,
+      "picture": "p26"
+    },
+    {
+      "at": 42.35,
+      "picture": "p27"
+    },
+    {
+      "at": 42.7,
+      "over": 1.2,
+      "stroke": [
+        [
+          12,
+          45
+        ],
+        [
+          12,
+          45
+        ]
+      ]
+    },
+    {
+      "at": 43.35,
+      "picture": "p28"
+    },
+    {
+      "at": 44.85,
+      "picture": "p29"
+    },
+    {
+      "at": 45.0,
+      "over": 1.2,
+      "stroke": [
+        [
+          20,
+          153
+        ],
+        [
+          20,
+          153
+        ]
+      ]
+    },
+    {
+      "at": 45.65,
+      "picture": "p30"
+    },
+    {
+      "at": 47.15,
+      "picture": "p31"
+    },
+    {
+      "at": 47.5,
+      "over": 1.2,
+      "stroke": [
+        [
+          95,
+          153
+        ],
+        [
+          95,
+          153
+        ]
+      ]
+    },
+    {
+      "at": 48.15,
+      "picture": "p32"
+    },
+    {
+      "at": 49.65,
+      "picture": "p33"
+    },
+    {
+      "at": 50.0,
+      "over": 1.2,
+      "stroke": [
+        [
+          60,
+          60
+        ],
+        [
+          60,
+          60
+        ]
+      ]
+    },
+    {
+      "at": 50.65,
+      "picture": "p34"
+    },
+    {
+      "at": 52.15,
+      "picture": "p35"
+    },
+    {
+      "at": 52.5,
+      "over": 1.2,
+      "stroke": [
+        [
+          60,
+          80
+        ],
+        [
+          60,
+          80
+        ]
+      ]
+    },
+    {
+      "at": 53.15,
+      "picture": "p36"
+    },
+    {
+      "at": 54.65,
+      "picture": "p37"
+    },
+    {
+      "at": 55.0,
+      "over": 1.2,
+      "stroke": [
+        [
+          20,
+          147
+        ],
+        [
+          20,
+          147
+        ]
+      ]
+    },
+    {
+      "at": 55.65,
+      "picture": "p38"
+    },
+    {
+      "at": 57.15,
+      "picture": "p39"
+    },
+    {
+      "at": 57.5,
+      "over": 1.2,
+      "stroke": [
+        [
+          60,
+          153
+        ],
+        [
+          60,
+          153
+        ]
+      ]
+    },
+    {
+      "at": 58.15,
+      "picture": "p40"
+    },
+    {
+      "at": 59.65,
+      "picture": "p41"
+    },
+    {
+      "at": 60.0,
+      "over": 1.2,
+      "stroke": [
+        [
+          20,
+          147
+        ],
+        [
+          20,
+          147
+        ]
+      ]
+    },
+    {
+      "at": 60.65,
+      "picture": "p42"
+    },
+    {
+      "at": 62.15,
+      "picture": "p43"
+    },
+    {
+      "at": 62.5,
+      "over": 1.2,
+      "stroke": [
+        [
+          145,
+          7
+        ],
+        [
+          145,
+          7
+        ]
+      ]
+    },
+    {
+      "at": 63.15,
+      "picture": "p44"
+    },
+    {
+      "at": 64.65,
+      "picture": "p45"
+    },
+    {
+      "at": 65.0,
+      "over": 1.2,
+      "stroke": [
+        [
+          145,
+          30
+        ],
+        [
+          145,
+          30
+        ]
+      ]
+    },
+    {
+      "at": 67.3,
+      "picture": "p47"
+    },
+    {
+      "at": 67.5,
+      "over": 1.2,
+      "stroke": [
+        [
+          50,
+          153
+        ],
+        [
+          50,
+          153
+        ]
+      ]
+    },
+    {
+      "at": 68.15,
+      "picture": "p48"
+    },
+    {
+      "at": 69.65,
+      "picture": "p49"
+    }
+  ]
+}

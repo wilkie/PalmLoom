@@ -2431,6 +2431,16 @@ inverted. That undid a case that had agreed by luck: AlphaQ, coming late to
 taps on its menu, finds the pen where the last tap was, off the menu, and
 chooses nothing; ours had chosen Pause.
 
+Seven more walks with the pen held (`heldexpense` to `heldtime`) went through
+Expense, Mail, Security, Preferences, HotSync, the keyboard, Find and the time
+picker. A list's scroll arrow is inverted while the pen is on it, and the list
+scrolls only as it lifts there; so with the hours of the time picker, which are
+no list here. A match of Find's is inverted while held, and the keyboard's
+buttons are. The keyboard's own layout tapped again puts its cap off. One
+difference was a tie and no fault: the pen lifted five hundred ticks to the
+tick after the battery was last read, and the device read it a hair too soon to
+count. The walk was moved by a fifth of a second.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

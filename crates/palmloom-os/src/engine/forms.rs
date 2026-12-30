@@ -2405,7 +2405,27 @@ impl Engine {
             return Ok(true);
         }
         let square = [left + width - SIDE, if up { top } else { top + height - SIDE }, SIDE, SIDE];
-        let point = self.lifted()?;
+        // The square inverted while the pen is on it, and the list scrolled
+        // once it is lifted there [measured: case:corpus/heldexpense].
+        self.rectangle_in_draw(square, 0, Mode::Invert)?;
+        let mut on = true;
+        let point = loop {
+            self.pictures_taken(Some(self.events.ticks))?;
+            let (point, down) = self.pen_followed()?;
+            let within = Self::contains(square, point);
+            if within != on {
+                self.rectangle_in_draw(square, 0, Mode::Invert)?;
+                on = within;
+            }
+            if !down {
+                break point;
+            }
+            self.events.ticks += 1;
+        };
+        self.track_pen();
+        if on {
+            self.rectangle_in_draw(square, 0, Mode::Invert)?;
+        }
         if Self::contains(square, point) {
             self.scroll_list(list, up, rows.saturating_sub(1))?;
         }
@@ -4754,6 +4774,10 @@ impl Engine {
                 self.field_entered(form, field, point)?;
                 continue;
             }
+            // In the rectangle given, the pen left to the caller to follow.
+            if within.is_some_and(|within| Self::contains(within, point)) {
+                return Ok(Waited::Within(point));
+            }
             // Outside its window, or in it on none of its controls: the
             // pen not followed, and the insertion point turning still
             // while it is down [measured: case:findoutside].
@@ -4778,12 +4802,6 @@ impl Engine {
                 // them, back over the form [measured: case:findmenuleft].
                 self.left_by_button(x, y)?;
                 break (self.read16(form + DEFAULT_BUTTON)?, point);
-            }
-            if let Some([l, t, w, h]) = within
-                && (l..l + w).contains(&point.0)
-                && (t..t + h).contains(&point.1)
-            {
-                return Ok(Waited::Within(point));
             }
             // The title's "i", where the form has help: its Tips
             // [measured: case:formhelp#long tips].

@@ -1,0 +1,225 @@
+about = "The keyboard and Find's results pictured with the pen held: keys, shift, the layouts, a match"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "palm"
+
+[[timeline]]
+at = 12.75
+tap = [80, 100]
+
+[[timeline]]
+at = 14.75
+tap = [14, 206]
+
+[[timeline]]
+at = 16.05
+picture = "p3"
+
+[[timeline]]
+at = 16.40
+tap = [60, 7]
+
+[[timeline]]
+at = 18.40
+picture = "p4"
+
+[[timeline]]
+at = 18.75
+stroke = [[70, 75], [70, 75]]
+over = 1.2
+
+[[timeline]]
+at = 19.40
+picture = "p5"
+
+[[timeline]]
+at = 20.90
+picture = "p6"
+
+[[timeline]]
+at = 21.25
+stroke = [[40, 90], [40, 90]]
+over = 1.2
+
+[[timeline]]
+at = 21.90
+picture = "p7"
+
+[[timeline]]
+at = 23.40
+picture = "p8"
+
+[[timeline]]
+at = 23.75
+stroke = [[40, 90], [100, 90]]
+over = 1.5
+
+[[timeline]]
+at = 25.07
+picture = "p9"
+
+[[timeline]]
+at = 26.20
+picture = "p10"
+
+[[timeline]]
+at = 26.55
+stroke = [[10, 118], [10, 118]]
+over = 1.2
+
+[[timeline]]
+at = 27.20
+picture = "p11"
+
+[[timeline]]
+at = 28.70
+picture = "p12"
+
+[[timeline]]
+at = 29.05
+stroke = [[40, 90], [40, 90]]
+over = 1.2
+
+[[timeline]]
+at = 29.70
+picture = "p13"
+
+[[timeline]]
+at = 31.20
+picture = "p14"
+
+[[timeline]]
+at = 31.55
+stroke = [[60, 147], [60, 147]]
+over = 1.2
+
+[[timeline]]
+at = 32.20
+picture = "p15"
+
+[[timeline]]
+at = 33.70
+picture = "p16"
+
+[[timeline]]
+at = 34.05
+stroke = [[100, 147], [100, 147]]
+over = 1.2
+
+[[timeline]]
+at = 34.70
+picture = "p17"
+
+[[timeline]]
+at = 36.20
+picture = "p18"
+
+[[timeline]]
+at = 36.55
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 37.20
+picture = "p19"
+
+[[timeline]]
+at = 38.70
+picture = "p20"
+
+[[timeline]]
+at = 39.05
+tap = [146, 206]
+
+[[timeline]]
+at = 41.05
+picture = "p21"
+
+[[timeline]]
+at = 41.40
+keys = "palm"
+
+[[timeline]]
+at = 43.10
+tap = [80, 60]
+
+[[timeline]]
+at = 45.10
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 45.75
+picture = "p22"
+
+[[timeline]]
+at = 47.25
+picture = "p23"
+
+[[timeline]]
+at = 50.60
+stroke = [[60, 50], [60, 94]]
+over = 1.5
+
+[[timeline]]
+at = 51.92
+picture = "p24"
+
+[[timeline]]
+at = 53.05
+picture = "p25"
+
+[[timeline]]
+at = 53.40
+stroke = [[60, 61], [60, 135]]
+over = 1.5
+
+[[timeline]]
+at = 54.72
+picture = "p26"
+
+[[timeline]]
+at = 55.85
+picture = "p27"
+
+[[timeline]]
+at = 56.20
+stroke = [[60, 61], [60, 61]]
+over = 1.2
+
+[[timeline]]
+at = 56.85
+picture = "p28"
+
+[[timeline]]
+at = 58.35
+picture = "p29"
