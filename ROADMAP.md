@@ -2459,6 +2459,11 @@ country's and language's features set; from 2 the volumes; from 3 the last six
 bytes; a later version is only put back to 4. A library removed twice answers
 no error, and one of the reference -1 a parameter error.
 
+And `numlock` set Graffiti's state with num lock on. The ROM has a glyph for
+it, and `GrfSetState` never shows it: num lock puts caps lock off, the shift
+puts both off, and the indicator is blank for num lock alone. The pen's queue
+read with no stroke in it ends in the device's "Pen q out of sync".
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

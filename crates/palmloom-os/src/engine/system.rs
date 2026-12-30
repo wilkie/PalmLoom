@@ -1076,22 +1076,29 @@ impl Engine {
         self.long_jump(head + 4, 1)
     }
 
-    /// `void GrfSetState(Boolean capsLock, Boolean numLock, Boolean
+    /// `Err GrfSetState(Boolean capsLock, Boolean numLock, Boolean
     /// upperShift)`: caps lock and the shift as given, the upper shift
     /// marked as set by itself, and the mark kept where it is not set
     /// [measured: case:grfstate, case:grfstate2, as `GrfGetState` reads
     /// them]. Memo Pad sets the shift for a new memo; the reference's
     /// screen shows nothing of it after keys [measured:
-    /// case:memoedit#launch].
+    /// case:memoedit#launch]. Nought always [read out: +$1FED4; measured:
+    /// case:numlock].
     pub(super) fn grf_set_state(&mut self) -> Answer {
         let sp = self.cpu.registers.sp();
         let state = [self.byte(sp)?, self.byte(sp + 2)?, self.byte(sp + 4)?];
-        self.graffiti_state_set(state.map(|flag| flag != 0))
+        self.graffiti_state_set(state.map(|flag| flag != 0))?;
+        self.nought()
     }
 
     /// Caps lock, num lock and the upper shift set, as `GrfSetState` sets
-    /// them.
+    /// them: num lock puts caps lock off, the shift with it both, and num
+    /// lock is not shown [measured: case:numlock].
     pub(super) fn graffiti_state_set(&mut self, state: [bool; 3]) -> Answer {
+        let state = match state {
+            [_, true, shift] => [false, !shift, shift],
+            state => state,
+        };
         self.events.graffiti.swallows = None;
         // The punctuation shift goes, and its dot [measured:
         // case:writingedge, `GrfGetState` after].
@@ -1107,9 +1114,6 @@ impl Engine {
         let was = if numbered && was.is_none() { Some(NO_SHIFT) } else { was };
         let set = self.events.graffiti.state_set.is_some();
         if now != was || set || self.events.graffiti.extended_shown {
-            if self.graffiti[1] {
-                return fault("GrfSetState of num lock, its indicator: not measured");
-            }
             self.show_graffiti_state(was, now)?;
         }
         Ok(())

@@ -1432,11 +1432,15 @@ impl Engine {
     /// `Err EvtDequeuePenPoint(PointType *retP)`: the next point of the
     /// stroke whose `penUpEvent` was just given, on the display, and -1,
     /// -1 past its last; nought [measured: case:penpoints]. With no stroke
-    /// to read, the device's error [read out: Palm III ROM 3.0 +$17282].
+    /// to read, the device's error [read out: Palm III ROM 3.0 +$17282;
+    /// measured: case:numlock].
     pub(super) fn evt_dequeue_pen_point(&mut self) -> Answer {
         let to = self.arg32(0)?;
         let Some(points) = &mut self.events.drawn else {
-            return fault("EvtDequeuePenPoint of no stroke, or one in the writing area: not measured");
+            if self.events.touch.is_some() || self.events.stroke.is_some() || self.events.graffiti.tapping {
+                return fault("EvtDequeuePenPoint of a stroke in the writing area: not measured");
+            }
+            return fatal("SysEvtMgr.c", 1218, "Pen q out of sync");
         };
         let point = points.pop_front();
         if point.is_none() {
