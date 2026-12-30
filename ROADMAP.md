@@ -2464,6 +2464,14 @@ it, and `GrfSetState` never shows it: num lock puts caps lock off, the shift
 puts both off, and the indicator is blank for num lock alone. The pen's queue
 read with no stroke in it ends in the device's "Pen q out of sync".
 
+Four walks (`crossdialog`, `crossfind`, `crosslist`, `crossmenu`) dragged the
+pen between the buttons below the screen, and on and off them, with Memo Pad's
+Details, Find, a category list and a menu open. All but Find agreed at once. In
+the system's own dialogs ours knew no stroke begun on one of those buttons: it
+passed it over and took the tap after it before its time. The device waits it
+out, the insertion point's turn put off till the pen lifts, and nothing comes
+of it unless it ends on the button it began on.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

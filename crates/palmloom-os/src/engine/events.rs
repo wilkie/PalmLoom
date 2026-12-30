@@ -930,6 +930,9 @@ impl Engine {
     /// was.
     pub(super) fn writing_later(&mut self, read: bool) -> Result<bool, super::Stop> {
         self.read_pen_requests();
+        if self.button_stroke_later()? {
+            return Ok(true);
+        }
         let writing = |x: i16, y: i16| y >= 160 && (27..133).contains(&x);
         let Some(index) = self
             .events
@@ -965,6 +968,46 @@ impl Engine {
             }
             _ => {}
         }
+        Ok(true)
+    }
+
+    /// The next step of the pen, where it is a stroke begun on one of the
+    /// silkscreen's buttons: lifted on the same one, it is a tap there, left
+    /// to be taken as one; anywhere else, it is waited out and nothing comes
+    /// of it [read out: +$16AB4; measured: case:corpus/crossfind]. Whether
+    /// it was waited out.
+    fn button_stroke_later(&mut self) -> Result<bool, super::Stop> {
+        let next = self
+            .events
+            .later
+            .iter()
+            .position(|later| matches!(later, Later::Tap { .. } | Later::Stroke { .. }));
+        let Some(index) = next else {
+            return Ok(false);
+        };
+        let Some(Later::Stroke { points, at, ms }) = self.events.later.get(index) else {
+            return Ok(false);
+        };
+        let (at, ticks) = (*at, stroke_ticks(*ms));
+        let (Some(&(x, y)), Some(&(last_x, last_y))) = (points.first(), points.last()) else {
+            return Ok(false);
+        };
+        let Some(button) = super::system::silkscreen_button(x, y) else {
+            return Ok(false);
+        };
+        if super::system::silkscreen_button(last_x, last_y) == Some(button) {
+            self.events.later[index] = Later::Tap { x, y, at, ticks };
+            return Ok(false);
+        }
+        self.events.later.remove(index);
+        self.pictures_until(Some(at))?;
+        self.events.presses.push((at, at + ticks, last_x));
+        let lifted = self.events.ticks.max(at) + ticks;
+        // The pictures of it held, the insertion point not turning till it
+        // is lifted.
+        self.pictures_taken(Some(lifted.saturating_sub(1)))?;
+        self.woken_at(lifted);
+        self.blink_overdue()?;
         Ok(true)
     }
 

@@ -1,0 +1,165 @@
+about = "The pen dragged between the buttons below the screen, and on and off them, with Memo Pad's Details open"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 20]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [55, 153]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+stroke = [[14, 206], [60, 206]]
+over = 1.5
+
+[[timeline]]
+at = 14.72
+picture = "p4"
+
+[[timeline]]
+at = 15.85
+picture = "p5"
+
+[[timeline]]
+at = 16.20
+stroke = [[14, 178], [14, 206]]
+over = 1.5
+
+[[timeline]]
+at = 17.52
+picture = "p6"
+
+[[timeline]]
+at = 18.65
+picture = "p7"
+
+[[timeline]]
+at = 19.00
+stroke = [[14, 206], [14, 178]]
+over = 1.5
+
+[[timeline]]
+at = 20.32
+picture = "p8"
+
+[[timeline]]
+at = 21.45
+picture = "p9"
+
+[[timeline]]
+at = 21.80
+stroke = [[146, 206], [146, 178]]
+over = 1.5
+
+[[timeline]]
+at = 23.12
+picture = "p10"
+
+[[timeline]]
+at = 24.25
+picture = "p11"
+
+[[timeline]]
+at = 24.60
+stroke = [[80, 60], [14, 178]]
+over = 1.5
+
+[[timeline]]
+at = 25.92
+picture = "p12"
+
+[[timeline]]
+at = 27.05
+picture = "p13"
+
+[[timeline]]
+at = 27.40
+stroke = [[14, 178], [80, 60]]
+over = 1.5
+
+[[timeline]]
+at = 28.72
+picture = "p14"
+
+[[timeline]]
+at = 29.85
+picture = "p15"
+
+[[timeline]]
+at = 30.20
+stroke = [[60, 206], [14, 206]]
+over = 1.5
+
+[[timeline]]
+at = 31.52
+picture = "p16"
+
+[[timeline]]
+at = 32.65
+picture = "p17"
+
+[[timeline]]
+at = 33.00
+stroke = [[146, 178], [80, 178]]
+over = 1.5
+
+[[timeline]]
+at = 34.32
+picture = "p18"
+
+[[timeline]]
+at = 35.45
+picture = "p19"
+
+[[timeline]]
+at = 35.80
+tap = [60, 150]
+
+[[timeline]]
+at = 37.80
+picture = "p20"
+
+[[timeline]]
+at = 38.15
+tap = [146, 206]
+
+[[timeline]]
+at = 40.15
+picture = "p21"
+
+[[timeline]]
+at = 40.50
+tap = [100, 60]
+
+[[timeline]]
+at = 42.50
+picture = "p22"
