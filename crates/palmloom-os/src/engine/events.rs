@@ -537,7 +537,11 @@ impl Engine {
     /// case:winactive, an off-screen window and a form's].
     pub(super) fn win_set_active_window(&mut self) -> Answer {
         let window = self.window_handle(self.arg32(0)?)?;
-        if window == self.events.active {
+        if window == 0 && self.events.active == 0 {
+            // None, where there is none: nothing to come of it [read out:
+            // Palm III ROM 3.0 +$4A3E4].
+            self.let_activation_go(0);
+        } else if window == self.events.active {
             self.events.changes.push_back((WIN_ENTER, window, 0, None));
             self.events.activating = Some(window);
         } else {
@@ -585,6 +589,14 @@ impl Engine {
             self.events.exited = was;
         }
         if window != 0 {
+            // The exit of one deleted, still to come, says the window made
+            // active since [read out: Palm III ROM 3.0 +$4A762, +$4A3DE;
+            // measured: case:forms#returned].
+            for change in &mut self.events.changes {
+                if change.0 == WIN_EXIT && change.1 == 0 {
+                    change.1 = window;
+                }
+            }
             let exited = self.events.exited;
             let point = points.map(|points| points[1]);
             self.events

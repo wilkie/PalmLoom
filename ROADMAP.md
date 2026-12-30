@@ -2238,6 +2238,13 @@ device shows, no longer a refusal. Of the table's end there are left the `Prg`
 progress dialogs, `ExgInit` and `ExgNotifyReceive`, and two the form's own code
 alone calls.
 
+The progress dialogs are done (`progress`): `PrgStartDialog`,
+`PrgUpdateDialog`, `PrgHandleEvent` and `PrgStopDialog`, with the program's own
+text routine called for each stage. The probe found one thing of the windows':
+a deleted window that was the active one leaves none active, and its exit
+event, still to come, names whichever is made active next. Next the older
+public traps still missing, then the refusals not measured.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

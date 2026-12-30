@@ -471,6 +471,10 @@ impl Engine {
             // Its exit still to come [read out: Palm III ROM 3.0 +$4A762;
             // measured: case:dialoghandler#event].
             self.events.active = 0;
+        } else if self.events.active == form {
+            // Not the active form, but its window the active one: none is
+            // now [read out: +$4A762; measured: case:progress].
+            self.set_active_window(0);
         }
         if let Some(index) = self.forms.open.iter().position(|&(at, _)| at == form) {
             self.forms.open.remove(index);

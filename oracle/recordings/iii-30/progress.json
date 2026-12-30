@@ -1,0 +1,244 @@
+{
+  "case": "progress",
+  "caseHash": "sha256:268499bcdd1085d2ada08cd7d06c6e26470021655922a0619184ed87fad2543e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "a title",
+          "function": "PrgStartDialog",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "its chunk",
+          "result": "210"
+        },
+        {
+          "args": "started",
+          "function": "drawn",
+          "result": "17459037 2843 0 74 159 159"
+        },
+        {
+          "args": "1",
+          "function": "text",
+          "result": "1 128 0 0 32 0 "
+        },
+        {
+          "args": "stage 1",
+          "function": "drawn",
+          "result": "79BEBA10 3020 0 74 159 159"
+        },
+        {
+          "args": "stage 2 not yet drawn",
+          "function": "drawn",
+          "result": "79BEBA10 3020 0 74 159 159"
+        },
+        {
+          "args": "2",
+          "function": "text",
+          "result": "2 128 0 0 32 0 a note"
+        },
+        {
+          "args": "stage 2",
+          "function": "PrgHandleEvent",
+          "result": "2"
+        },
+        {
+          "args": "stage 2",
+          "function": "drawn",
+          "result": "E8A86286 4083 0 74 159 159"
+        },
+        {
+          "args": "3",
+          "function": "text",
+          "result": "2 128 0 10007 32 0 another"
+        },
+        {
+          "args": "another note",
+          "function": "drawn",
+          "result": "18DD932B 4120 0 74 159 159"
+        },
+        {
+          "args": "4",
+          "function": "text",
+          "result": "3 128 0 10007 32 0 "
+        },
+        {
+          "args": "lines",
+          "function": "drawn",
+          "result": "81282097 3265 0 74 159 159"
+        },
+        {
+          "args": "5",
+          "function": "text",
+          "result": "4 128 0 10007 32 0 "
+        },
+        {
+          "args": "text not changed",
+          "function": "drawn",
+          "result": "81282097 3265 0 74 159 159"
+        },
+        {
+          "args": "6",
+          "function": "text",
+          "result": "1 128 0 10007 32 0 "
+        },
+        {
+          "args": "7",
+          "function": "text",
+          "result": "1 128 0 10007 48 0 "
+        },
+        {
+          "args": "none, timed out",
+          "function": "PrgHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "text",
+          "result": "1 128 0 10007 96 0 "
+        },
+        {
+          "args": "details",
+          "function": "PrgHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "270",
+          "function": "PrgHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "276",
+          "function": "PrgHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "a",
+          "function": "PrgHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "keys",
+          "function": "drawn",
+          "result": "DB1CFA9A 3152 0 74 159 159"
+        },
+        {
+          "args": "9",
+          "function": "text",
+          "result": "1 128 0 10007 224 0 "
+        },
+        {
+          "args": "cancel",
+          "function": "PrgHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "cancelled",
+          "function": "drawn",
+          "result": "12D6F28F 3000 0 74 159 159"
+        },
+        {
+          "args": "cancelled",
+          "function": "PrgHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "10",
+          "function": "text",
+          "result": "1 128 0 10007 224 0 "
+        },
+        {
+          "args": "cancel again",
+          "function": "PrgHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "stopped",
+          "function": "drawn",
+          "result": "103A9967 73 20 102 45 108"
+        },
+        {
+          "args": "no title",
+          "function": "drawn",
+          "result": "A3C67E8E 2685 0 74 159 159"
+        },
+        {
+          "args": "11",
+          "function": "text",
+          "result": "1 128 5377 0 32 0 "
+        },
+        {
+          "args": "an error",
+          "function": "drawn",
+          "result": "3207976F 2832 0 74 159 159"
+        },
+        {
+          "args": "tap 80 146 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "after an error, waited",
+          "function": "PrgStopDialog",
+          "result": "1"
+        },
+        {
+          "args": "stopped after an error",
+          "function": "drawn",
+          "result": "103A9967 73 20 102 45 108"
+        },
+        {
+          "args": "12",
+          "function": "text",
+          "result": "9 128 5378 0 32 0 "
+        },
+        {
+          "args": "the system's text of an error",
+          "function": "drawn",
+          "result": "FA9BFE3B 3490 0 74 159 159"
+        },
+        {
+          "args": "ok after an error",
+          "function": "PrgHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "stopped by force",
+          "function": "drawn",
+          "result": "103A9967 73 20 102 45 108"
+        },
+        {
+          "args": "nil",
+          "function": "PrgHandleEvent",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

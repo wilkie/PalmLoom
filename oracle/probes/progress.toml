@@ -1,0 +1,3 @@
+about = "The progress dialogs: started, updated, cancelled, timed out, ended in an error, stopped"
+configurations = ["iii-30"]
+timeout = 200

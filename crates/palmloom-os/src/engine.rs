@@ -46,6 +46,7 @@ mod lookup;
 mod memory;
 mod menus;
 mod prefs;
+mod progress;
 mod printf;
 mod cost;
 mod reset;
@@ -1006,6 +1007,10 @@ impl Engine {
             0xA342 => self.exg_db_read(),
             0xA343 => self.exg_db_write(),
             0xA345 => self.frm_remove_object(),
+            0xA312 => self.prg_start_dialog(),
+            0xA313 => self.prg_stop_dialog(),
+            0xA314 => self.prg_update_dialog(),
+            0xA315 => self.prg_handle_event(),
             0xA316 => self.imc_read_no_semicolon(),
             0xA317 => self.imc_read_quotable(),
             0xA318 => self.imc_read_parameter(),
