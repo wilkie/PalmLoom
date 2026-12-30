@@ -1,0 +1,189 @@
+about = "ALARM: its help up as it starts, tapped till it is done"
+program = "game-al-v15"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 20]
+
+[[timeline]]
+at = 4.20
+tap = [130, 18]
+
+[[timeline]]
+at = 5.20
+tap = [157, 18]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [14, 206]
+
+[[timeline]]
+at = 7.25
+tap = [15, 6]
+
+[[timeline]]
+at = 7.95
+tap = [51, 31]
+
+[[timeline]]
+at = 8.95
+tap = [14, 206]
+
+[[timeline]]
+at = 9.85
+tap = [75, 6]
+
+[[timeline]]
+at = 10.55
+tap = [81, 20]
+
+[[timeline]]
+at = 11.55
+tap = [14, 206]
+
+[[timeline]]
+at = 12.45
+tap = [15, 6]
+
+[[timeline]]
+at = 13.15
+tap = [51, 31]
+
+[[timeline]]
+at = 14.35
+picture = "p1"
+
+[[timeline]]
+at = 14.70
+tap = [59, 66]
+
+[[timeline]]
+at = 15.45
+tap = [103, 30]
+
+[[timeline]]
+at = 16.05
+keys = "x\ny"
+
+[[timeline]]
+at = 16.85
+picture = "p2"
+
+[[timeline]]
+at = 17.20
+tap = [142, 42]
+
+[[timeline]]
+at = 17.80
+tap = [103, 102]
+
+[[timeline]]
+at = 18.40
+tap = [154, 102]
+
+[[timeline]]
+at = 19.35
+picture = "p3"
+
+[[timeline]]
+at = 19.70
+button = "up"
+
+[[timeline]]
+at = 20.45
+keys = "Hi"
+
+[[timeline]]
+at = 21.05
+tap = [6, 150]
+
+[[timeline]]
+at = 21.85
+picture = "p4"
+
+[[timeline]]
+at = 22.20
+tap = [154, 126]
+
+[[timeline]]
+at = 22.95
+keys = "Hi"
+
+[[timeline]]
+at = 23.55
+tap = [142, 30]
+
+[[timeline]]
+at = 24.75
+picture = "p5"
+
+[[timeline]]
+at = 25.10
+tap = [142, 114]
+
+[[timeline]]
+at = 25.70
+tap = [142, 102]
+
+[[timeline]]
+at = 26.70
+tap = [157, 18]
+
+[[timeline]]
+at = 27.65
+picture = "p6"
+
+[[timeline]]
+at = 28.00
+tap = [80, 151]
+
+[[timeline]]
+at = 29.00
+tap = [14, 206]
+
+[[timeline]]
+at = 29.90
+tap = [75, 6]
+
+[[timeline]]
+at = 30.60
+tap = [20, 20]
+
+[[timeline]]
+at = 31.60
+tap = [103, 42]
+
+[[timeline]]
+at = 32.40
+picture = "p7"
+
+[[timeline]]
+at = 32.75
+keys = "x\ny"
+
+[[timeline]]
+at = 33.35
+tap = [6, 150]
+
+[[timeline]]
+at = 34.35
+tap = [24, 151]
+
+[[timeline]]
+at = 35.55
+picture = "p8"

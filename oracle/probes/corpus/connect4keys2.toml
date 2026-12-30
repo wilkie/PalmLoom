@@ -1,0 +1,157 @@
+about = "Connect 4: tapped and typed at, a second play"
+program = "game-connect4"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 73]
+
+[[timeline]]
+at = 2.35
+tap = [39, 149]
+
+[[timeline]]
+at = 2.95
+keys = "x\ny"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [123, 149]
+
+[[timeline]]
+at = 4.85
+tap = [80, 143]
+
+[[timeline]]
+at = 5.60
+tap = [18, 149]
+
+[[timeline]]
+at = 6.40
+picture = "p1"
+
+[[timeline]]
+at = 6.75
+button = "down"
+
+[[timeline]]
+at = 7.50
+tap = [60, 149]
+
+[[timeline]]
+at = 8.25
+button = "down"
+
+[[timeline]]
+at = 9.20
+picture = "p2"
+
+[[timeline]]
+at = 9.55
+tap = [102, 149]
+
+[[timeline]]
+at = 10.30
+tap = [60, 149]
+
+[[timeline]]
+at = 11.05
+tap = [95, 62]
+
+[[timeline]]
+at = 12.25
+picture = "p3"
+
+[[timeline]]
+at = 12.60
+tap = [24, 151]
+
+[[timeline]]
+at = 13.20
+tap = [18, 149]
+
+[[timeline]]
+at = 13.95
+tap = [61, 53]
+
+[[timeline]]
+at = 14.75
+picture = "p4"
+
+[[timeline]]
+at = 15.10
+tap = [60, 149]
+
+[[timeline]]
+at = 16.10
+button = "up"
+
+[[timeline]]
+at = 16.85
+tap = [132, 56]
+
+[[timeline]]
+at = 17.65
+picture = "p5"
+
+[[timeline]]
+at = 18.00
+tap = [14, 206]
+
+[[timeline]]
+at = 18.90
+tap = [45, 6]
+
+[[timeline]]
+at = 19.60
+tap = [51, 42]
+
+[[timeline]]
+at = 20.60
+tap = [16, 151]
+
+[[timeline]]
+at = 21.35
+keys = "7"
+
+[[timeline]]
+at = 22.15
+picture = "p6"
+
+[[timeline]]
+at = 22.50
+tap = [16, 151]
+
+[[timeline]]
+at = 23.50
+tap = [60, 149]
+
+[[timeline]]
+at = 24.25
+tap = [61, 101]
+
+[[timeline]]
+at = 25.45
+picture = "p7"
+
+[[timeline]]
+at = 25.80
+tap = [144, 149]
+
+[[timeline]]
+at = 26.40
+tap = [81, 149]
+
+[[timeline]]
+at = 27.40
+tap = [60, 149]
+
+[[timeline]]
+at = 28.20
+picture = "p8"

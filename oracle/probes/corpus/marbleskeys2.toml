@@ -1,0 +1,165 @@
+about = "Marbles: tapped and typed at, a second play"
+program = "game-marbles"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [149, 58]
+
+[[timeline]]
+at = 2.20
+tap = [75, 118]
+
+[[timeline]]
+at = 2.80
+tap = [59, 122]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+button = "up"
+
+[[timeline]]
+at = 5.10
+tap = [97, 45]
+
+[[timeline]]
+at = 5.85
+tap = [24, 151]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [57, 120]
+
+[[timeline]]
+at = 8.40
+tap = [123, 34]
+
+[[timeline]]
+at = 9.15
+tap = [14, 206]
+
+[[timeline]]
+at = 10.05
+tap = [15, 6]
+
+[[timeline]]
+at = 10.75
+tap = [51, 42]
+
+[[timeline]]
+at = 11.95
+picture = "p2"
+
+[[timeline]]
+at = 12.30
+tap = [39, 152]
+
+[[timeline]]
+at = 13.30
+tap = [153, 56]
+
+[[timeline]]
+at = 13.90
+tap = [130, 95]
+
+[[timeline]]
+at = 14.85
+picture = "p3"
+
+[[timeline]]
+at = 15.20
+tap = [81, 62]
+
+[[timeline]]
+at = 15.95
+keys = "x\ny"
+
+[[timeline]]
+at = 16.55
+tap = [40, 152]
+
+[[timeline]]
+at = 17.75
+picture = "p4"
+
+[[timeline]]
+at = 18.10
+tap = [101, 19]
+
+[[timeline]]
+at = 18.70
+tap = [117, 123]
+
+[[timeline]]
+at = 19.45
+tap = [80, 143]
+
+[[timeline]]
+at = 20.25
+picture = "p5"
+
+[[timeline]]
+at = 20.60
+button = "up"
+
+[[timeline]]
+at = 21.35
+tap = [9, 62]
+
+[[timeline]]
+at = 22.35
+tap = [140, 115]
+
+[[timeline]]
+at = 23.15
+picture = "p6"
+
+[[timeline]]
+at = 23.50
+tap = [14, 206]
+
+[[timeline]]
+at = 24.40
+tap = [75, 6]
+
+[[timeline]]
+at = 25.10
+tap = [81, 53]
+
+[[timeline]]
+at = 26.10
+tap = [131, 68]
+
+[[timeline]]
+at = 27.10
+tap = [50, 98]
+
+[[timeline]]
+at = 27.90
+picture = "p7"
+
+[[timeline]]
+at = 28.25
+tap = [75, 143]
+
+[[timeline]]
+at = 29.00
+tap = [24, 146]
+
+[[timeline]]
+at = 30.00
+tap = [119, 85]
+
+[[timeline]]
+at = 30.95
+picture = "p8"

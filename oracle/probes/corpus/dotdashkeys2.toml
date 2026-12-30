@@ -1,0 +1,157 @@
+about = "DotDash: tapped and typed at, a second play"
+program = "game-dotdash"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 151]
+
+[[timeline]]
+at = 2.35
+tap = [33, 134]
+
+[[timeline]]
+at = 3.10
+tap = [14, 206]
+
+[[timeline]]
+at = 4.00
+tap = [45, 6]
+
+[[timeline]]
+at = 4.70
+tap = [20, 53]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [36, 144]
+
+[[timeline]]
+at = 7.25
+tap = [39, 124]
+
+[[timeline]]
+at = 7.85
+keys = "."
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [52, 115]
+
+[[timeline]]
+at = 9.75
+tap = [118, 124]
+
+[[timeline]]
+at = 10.75
+tap = [50, 77]
+
+[[timeline]]
+at = 11.70
+picture = "p2"
+
+[[timeline]]
+at = 12.05
+tap = [36, 144]
+
+[[timeline]]
+at = 12.80
+tap = [127, 96]
+
+[[timeline]]
+at = 13.40
+tap = [63, 77]
+
+[[timeline]]
+at = 14.60
+picture = "p3"
+
+[[timeline]]
+at = 14.95
+tap = [16, 151]
+
+[[timeline]]
+at = 15.95
+tap = [76, 77]
+
+[[timeline]]
+at = 16.55
+tap = [115, 77]
+
+[[timeline]]
+at = 17.35
+picture = "p4"
+
+[[timeline]]
+at = 17.70
+tap = [50, 77]
+
+[[timeline]]
+at = 18.45
+tap = [125, 149]
+
+[[timeline]]
+at = 19.45
+tap = [36, 106]
+
+[[timeline]]
+at = 20.25
+picture = "p5"
+
+[[timeline]]
+at = 20.60
+tap = [125, 149]
+
+[[timeline]]
+at = 21.60
+tap = [138, 28]
+
+[[timeline]]
+at = 22.35
+tap = [92, 38]
+
+[[timeline]]
+at = 23.30
+picture = "p6"
+
+[[timeline]]
+at = 23.65
+tap = [63, 77]
+
+[[timeline]]
+at = 24.40
+button = "up"
+
+[[timeline]]
+at = 25.15
+tap = [126, 61]
+
+[[timeline]]
+at = 25.95
+picture = "p7"
+
+[[timeline]]
+at = 26.30
+tap = [80, 143]
+
+[[timeline]]
+at = 27.05
+tap = [37, 77]
+
+[[timeline]]
+at = 27.65
+tap = [89, 77]
+
+[[timeline]]
+at = 28.45
+picture = "p8"

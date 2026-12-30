@@ -1,0 +1,169 @@
+about = "High5: tapped and typed at, a second play"
+program = "game-high5"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [21, 55]
+
+[[timeline]]
+at = 2.60
+tap = [81, 55]
+
+[[timeline]]
+at = 3.35
+tap = [141, 55]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [139, 88]
+
+[[timeline]]
+at = 5.65
+tap = [14, 206]
+
+[[timeline]]
+at = 6.55
+tap = [15, 6]
+
+[[timeline]]
+at = 7.25
+tap = [51, 31]
+
+[[timeline]]
+at = 8.25
+tap = [76, 148]
+
+[[timeline]]
+at = 9.45
+picture = "p1"
+
+[[timeline]]
+at = 9.80
+keys = "q"
+
+[[timeline]]
+at = 10.40
+tap = [79, 73]
+
+[[timeline]]
+at = 11.15
+tap = [24, 151]
+
+[[timeline]]
+at = 11.95
+picture = "p2"
+
+[[timeline]]
+at = 12.30
+tap = [141, 55]
+
+[[timeline]]
+at = 13.30
+tap = [42, 150]
+
+[[timeline]]
+at = 13.90
+tap = [76, 148]
+
+[[timeline]]
+at = 14.85
+picture = "p3"
+
+[[timeline]]
+at = 15.20
+tap = [80, 151]
+
+[[timeline]]
+at = 15.95
+tap = [79, 73]
+
+[[timeline]]
+at = 16.70
+tap = [21, 55]
+
+[[timeline]]
+at = 17.65
+picture = "p4"
+
+[[timeline]]
+at = 18.00
+tap = [59, 44]
+
+[[timeline]]
+at = 19.00
+tap = [51, 55]
+
+[[timeline]]
+at = 19.60
+tap = [79, 73]
+
+[[timeline]]
+at = 20.90
+tap = [24, 151]
+
+[[timeline]]
+at = 21.65
+button = "down"
+
+[[timeline]]
+at = 22.40
+keys = "."
+
+[[timeline]]
+at = 23.20
+picture = "p6"
+
+[[timeline]]
+at = 23.55
+keys = "Hi"
+
+[[timeline]]
+at = 24.15
+tap = [80, 143]
+
+[[timeline]]
+at = 24.90
+tap = [14, 206]
+
+[[timeline]]
+at = 25.80
+tap = [15, 6]
+
+[[timeline]]
+at = 26.50
+tap = [51, 53]
+
+[[timeline]]
+at = 27.70
+picture = "p7"
+
+[[timeline]]
+at = 28.05
+tap = [14, 206]
+
+[[timeline]]
+at = 28.95
+tap = [15, 6]
+
+[[timeline]]
+at = 29.65
+tap = [20, 53]
+
+[[timeline]]
+at = 30.65
+tap = [141, 55]
+
+[[timeline]]
+at = 31.40
+keys = "12"
+
+[[timeline]]
+at = 32.20
+picture = "p8"

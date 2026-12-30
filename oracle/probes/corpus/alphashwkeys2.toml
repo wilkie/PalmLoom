@@ -1,0 +1,137 @@
+about = "AlphaQ: tapped and typed at, a second play"
+program = "game-alphashw"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [50, 92]
+
+[[timeline]]
+at = 2.60
+tap = [127, 92]
+
+[[timeline]]
+at = 3.60
+tap = [24, 151]
+
+[[timeline]]
+at = 4.40
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [42, 41]
+
+[[timeline]]
+at = 5.75
+keys = "."
+
+[[timeline]]
+at = 6.35
+tap = [50, 92]
+
+[[timeline]]
+at = 7.15
+picture = "p1"
+
+[[timeline]]
+at = 7.50
+tap = [50, 92]
+
+[[timeline]]
+at = 8.25
+tap = [127, 92]
+
+[[timeline]]
+at = 9.25
+tap = [50, 92]
+
+[[timeline]]
+at = 10.45
+picture = "p2"
+
+[[timeline]]
+at = 10.80
+tap = [50, 92]
+
+[[timeline]]
+at = 11.80
+tap = [50, 92]
+
+[[timeline]]
+at = 12.55
+tap = [80, 143]
+
+[[timeline]]
+at = 13.35
+picture = "p3"
+
+[[timeline]]
+at = 13.70
+tap = [127, 92]
+
+[[timeline]]
+at = 14.45
+tap = [127, 92]
+
+[[timeline]]
+at = 15.20
+tap = [14, 206]
+
+[[timeline]]
+at = 16.10
+tap = [75, 6]
+
+[[timeline]]
+at = 16.80
+tap = [51, 53]
+
+[[timeline]]
+at = 18.35
+tap = [50, 92]
+
+[[timeline]]
+at = 19.35
+keys = "a"
+
+[[timeline]]
+at = 19.95
+tap = [80, 151]
+
+[[timeline]]
+at = 21.50
+keys = "12"
+
+[[timeline]]
+at = 22.10
+tap = [127, 92]
+
+[[timeline]]
+at = 23.10
+tap = [127, 92]
+
+[[timeline]]
+at = 24.65
+tap = [127, 92]
+
+[[timeline]]
+at = 25.65
+tap = [16, 151]
+
+[[timeline]]
+at = 26.65
+tap = [120, 134]
+
+[[timeline]]
+at = 27.80
+tap = [127, 92]
+
+[[timeline]]
+at = 28.55
+tap = [16, 151]
+
+[[timeline]]
+at = 29.15
+keys = "."

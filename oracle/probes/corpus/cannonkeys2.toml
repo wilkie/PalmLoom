@@ -1,0 +1,181 @@
+about = "Cannon: tapped and typed at, a second play"
+program = "game-cannon"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "x\ny"
+
+[[timeline]]
+at = 2.20
+tap = [117, 131]
+
+[[timeline]]
+at = 3.20
+tap = [14, 206]
+
+[[timeline]]
+at = 4.10
+tap = [75, 6]
+
+[[timeline]]
+at = 4.80
+tap = [81, 53]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+keys = "7"
+
+[[timeline]]
+at = 6.95
+tap = [102, 131]
+
+[[timeline]]
+at = 7.55
+tap = [128, 26]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [80, 143]
+
+[[timeline]]
+at = 9.30
+tap = [102, 131]
+
+[[timeline]]
+at = 9.90
+keys = "x\ny"
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [14, 206]
+
+[[timeline]]
+at = 11.95
+tap = [45, 6]
+
+[[timeline]]
+at = 12.65
+tap = [51, 20]
+
+[[timeline]]
+at = 13.65
+keys = "7"
+
+[[timeline]]
+at = 14.25
+tap = [117, 131]
+
+[[timeline]]
+at = 15.45
+picture = "p3"
+
+[[timeline]]
+at = 15.80
+button = "up"
+
+[[timeline]]
+at = 16.55
+tap = [80, 143]
+
+[[timeline]]
+at = 17.15
+tap = [117, 114]
+
+[[timeline]]
+at = 17.95
+picture = "p4"
+
+[[timeline]]
+at = 18.30
+tap = [14, 206]
+
+[[timeline]]
+at = 19.20
+tap = [75, 6]
+
+[[timeline]]
+at = 19.90
+tap = [20, 20]
+
+[[timeline]]
+at = 20.90
+tap = [20, 123]
+
+[[timeline]]
+at = 21.65
+tap = [117, 122]
+
+[[timeline]]
+at = 22.85
+picture = "p5"
+
+[[timeline]]
+at = 23.20
+tap = [14, 206]
+
+[[timeline]]
+at = 24.10
+tap = [15, 6]
+
+[[timeline]]
+at = 24.80
+tap = [51, 20]
+
+[[timeline]]
+at = 25.80
+button = "down"
+
+[[timeline]]
+at = 26.55
+tap = [117, 122]
+
+[[timeline]]
+at = 27.50
+picture = "p6"
+
+[[timeline]]
+at = 27.85
+tap = [16, 151]
+
+[[timeline]]
+at = 28.60
+tap = [16, 151]
+
+[[timeline]]
+at = 29.20
+tap = [80, 151]
+
+[[timeline]]
+at = 30.40
+picture = "p7"
+
+[[timeline]]
+at = 30.75
+tap = [83, 147]
+
+[[timeline]]
+at = 31.75
+keys = "."
+
+[[timeline]]
+at = 32.35
+tap = [117, 122]
+
+[[timeline]]
+at = 33.55
+picture = "p8"

@@ -1,0 +1,181 @@
+about = "appldbfa(: tapped and typed at, a second play"
+program = "game-fax014a"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [26, 146]
+
+[[timeline]]
+at = 2.20
+tap = [33, 27]
+
+[[timeline]]
+at = 2.80
+tap = [26, 146]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [54, 25]
+
+[[timeline]]
+at = 4.70
+tap = [96, 103]
+
+[[timeline]]
+at = 5.45
+tap = [136, 35]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+button = "up"
+
+[[timeline]]
+at = 7.75
+tap = [67, 65]
+
+[[timeline]]
+at = 8.35
+keys = "."
+
+[[timeline]]
+at = 9.15
+picture = "p2"
+
+[[timeline]]
+at = 9.50
+tap = [105, 120]
+
+[[timeline]]
+at = 10.50
+tap = [14, 206]
+
+[[timeline]]
+at = 11.40
+tap = [45, 6]
+
+[[timeline]]
+at = 12.10
+tap = [81, 20]
+
+[[timeline]]
+at = 13.10
+tap = [16, 151]
+
+[[timeline]]
+at = 14.30
+picture = "p3"
+
+[[timeline]]
+at = 14.65
+tap = [144, 25]
+
+[[timeline]]
+at = 15.65
+tap = [14, 206]
+
+[[timeline]]
+at = 16.55
+tap = [15, 6]
+
+[[timeline]]
+at = 17.25
+tap = [20, 31]
+
+[[timeline]]
+at = 18.25
+keys = "7"
+
+[[timeline]]
+at = 19.05
+picture = "p4"
+
+[[timeline]]
+at = 19.40
+tap = [26, 146]
+
+[[timeline]]
+at = 20.15
+tap = [23, 150]
+
+[[timeline]]
+at = 20.75
+tap = [14, 206]
+
+[[timeline]]
+at = 21.65
+tap = [45, 6]
+
+[[timeline]]
+at = 22.35
+tap = [20, 42]
+
+[[timeline]]
+at = 23.55
+picture = "p5"
+
+[[timeline]]
+at = 23.90
+keys = "Hi"
+
+[[timeline]]
+at = 24.50
+tap = [75, 71]
+
+[[timeline]]
+at = 25.10
+tap = [21, 35]
+
+[[timeline]]
+at = 26.05
+picture = "p6"
+
+[[timeline]]
+at = 26.40
+tap = [14, 206]
+
+[[timeline]]
+at = 27.30
+tap = [45, 6]
+
+[[timeline]]
+at = 28.00
+tap = [20, 20]
+
+[[timeline]]
+at = 29.00
+keys = "12"
+
+[[timeline]]
+at = 29.60
+button = "up"
+
+[[timeline]]
+at = 30.55
+picture = "p7"
+
+[[timeline]]
+at = 30.90
+tap = [76, 61]
+
+[[timeline]]
+at = 31.90
+tap = [24, 118]
+
+[[timeline]]
+at = 32.90
+tap = [75, 71]
+
+[[timeline]]
+at = 33.85
+picture = "p8"

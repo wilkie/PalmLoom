@@ -37,6 +37,8 @@ const WRITING_RIGHT: i16 = 133;
 /// four rows above is taken, and nothing made of it [measured:
 /// case:writingedge].
 pub(super) const WRITING_TOP: i16 = 164;
+/// `lowBatteryChr`, the battery to be looked at.
+const LOW_BATTERY: u16 = 0x0101;
 /// The Find button's key, `vchrFind`.
 const FIND: u16 = 0x010A;
 /// The writing area's keyboard buttons, in its lower corners: each one's
@@ -235,6 +237,11 @@ impl Engine {
                 let hard = key.wrapping_sub(super::events::HARD_KEYS);
                 if key == super::alarms::ALARM_KEY && modifiers & COMMAND != 0 {
                     self.alarms_shown()?;
+                    true
+                } else if key == LOW_BATTERY && modifiers & COMMAND != 0 {
+                    // The battery looked at, and not low: taken, whoever
+                    // queued it [read out: Palm III ROM 3.0 +$6EDC;
+                    // measured: case:corpus/alcalckeys2].
                     true
                 } else if key == FIND && modifiers & COMMAND != 0 {
                     self.find(0)?;

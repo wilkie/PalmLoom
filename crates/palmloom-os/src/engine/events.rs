@@ -2092,8 +2092,8 @@ impl Engine {
     /// an insertion point turns, as `keys_next` has them; where none
     /// does, only once what ends the wait is taken, so a tap that ends
     /// the dialog leaves them to the program [measured: case:dialogkeys].
-    /// Until then they are put off to it, and nothing else typed
-    /// meanwhile: the host types one text at a time.
+    /// Until then they are put off to it, and what else is asked for
+    /// meanwhile typed with them [measured: case:corpus/bmickeys2].
     pub(super) fn keys_typed(&mut self) -> Result<bool, super::Stop> {
         self.read_pen_requests();
         let Some((index, at)) = self.next_coming() else {
@@ -2109,9 +2109,17 @@ impl Engine {
                     self.type_keys(&text);
                 }
             } else if let (Some(Later::Keys { text, .. }), Some(waking)) = (typed, self.next_waking()) {
-                self.events
-                    .later
-                    .retain(|later| !matches!(later, Later::Keys { at, .. } if *at <= waking));
+                let mut held = vec![(at, text)];
+                let mut kept = VecDeque::new();
+                while let Some(later) = self.events.later.pop_front() {
+                    match later {
+                        Later::Keys { text, at, .. } if at <= waking => held.push((at, text)),
+                        other => kept.push_back(other),
+                    }
+                }
+                self.events.later = kept;
+                held.sort_by_key(|&(at, _)| at);
+                let text = held.into_iter().flat_map(|(_, text)| text).collect();
                 self.events.later.push_back(Later::Keys { text, at: waking, into: 0 });
             }
         } else if let Some(text) = self.keys_next()? {

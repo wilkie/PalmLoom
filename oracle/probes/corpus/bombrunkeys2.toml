@@ -1,0 +1,149 @@
+about = "BombRun: tapped and typed at, a second play"
+program = "game-bombrun"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+button = "down"
+
+[[timeline]]
+at = 3.10
+button = "down"
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.40
+button = "down"
+
+[[timeline]]
+at = 5.15
+button = "down"
+
+[[timeline]]
+at = 5.90
+tap = [43, 124]
+
+[[timeline]]
+at = 6.70
+picture = "p1"
+
+[[timeline]]
+at = 7.05
+tap = [116, 79]
+
+[[timeline]]
+at = 8.05
+tap = [80, 143]
+
+[[timeline]]
+at = 8.65
+button = "up"
+
+[[timeline]]
+at = 9.90
+picture = "p2"
+
+[[timeline]]
+at = 10.25
+button = "up"
+
+[[timeline]]
+at = 10.70
+tap = [93, 120]
+
+[[timeline]]
+at = 11.70
+button = "down"
+
+[[timeline]]
+at = 12.95
+picture = "p3"
+
+[[timeline]]
+at = 13.30
+button = "down"
+
+[[timeline]]
+at = 13.75
+button = "up"
+
+[[timeline]]
+at = 14.50
+tap = [130, 135]
+
+[[timeline]]
+at = 15.45
+picture = "p4"
+
+[[timeline]]
+at = 15.80
+button = "up"
+
+[[timeline]]
+at = 16.25
+button = "down"
+
+[[timeline]]
+at = 17.00
+button = "up"
+
+[[timeline]]
+at = 18.25
+picture = "p5"
+
+[[timeline]]
+at = 18.60
+tap = [57, 62]
+
+[[timeline]]
+at = 19.20
+button = "up"
+
+[[timeline]]
+at = 19.95
+button = "down"
+
+[[timeline]]
+at = 20.90
+picture = "p6"
+
+[[timeline]]
+at = 21.25
+button = "down"
+
+[[timeline]]
+at = 22.00
+button = "up"
+
+[[timeline]]
+at = 22.75
+button = "up"
+
+[[timeline]]
+at = 23.40
+picture = "p7"
+
+[[timeline]]
+at = 23.75
+tap = [114, 58]
+
+[[timeline]]
+at = 24.50
+button = "down"
+
+[[timeline]]
+at = 24.95
+button = "down"
+
+[[timeline]]
+at = 25.90
+picture = "p8"

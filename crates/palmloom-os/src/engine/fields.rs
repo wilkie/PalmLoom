@@ -1710,6 +1710,10 @@ impl Engine {
         }
         self.lay_out(field);
         self.write(field + FONT, &[font])?;
+        if self.field_attr(field)? & VISIBLE != 0 {
+            self.rectangle_in_draw(old.bounds, 0, Mode::Erase)?;
+        }
+        self.linefeed_looked_for(field)?;
         // Its lines' chunk another [read out: +$36E6C].
         if self.read32(field + LINES)? != 0 {
             self.free_lines(field)?;
@@ -1718,14 +1722,38 @@ impl Engine {
         let shape = self.shape(field)?;
         let top = shape.line_of(from).min(shape.starts.len().saturating_sub(shape.visible()));
         self.fields.kept.insert(field, (at, top as u16));
-        if self.field_attr(field)? & VISIBLE != 0 {
-            self.rectangle_in_draw(shape.bounds, 0, Mode::Erase)?;
-        }
         self.redraw_field(field)?;
         if self.field_attr(field)? & HAS_FOCUS != 0 {
             self.insertion_height(shape.line as i16);
         }
         self.insertion_restored(field, had, at)
+    }
+
+    /// The clocks `FldSetFont` takes of a field with text and no lines
+    /// kept, a single line's: where its first begins is read through the
+    /// nil pointer to them, the word at 0, and the linefeed before that
+    /// looked for back through what memory there is, up to 64 KB. The
+    /// device comes on one some fifteen ticks back, in the heap's free
+    /// memory, left by what ran before; that byte is not kept here, only
+    /// where it was in the one program measured [read out: Palm III ROM 3.0 +$36E58, +$34522, eleven
+    /// words a byte; measured: case:corpus/calconvekeys2, traced].
+    fn linefeed_looked_for(&mut self, field: u32) -> Answer {
+        const CLOCKS_A_BYTE: u64 = 44;
+        const LEFT_THERE: u32 = 0x3D60;
+        let text = self.read32(field + TEXT)?;
+        if text == 0 || self.read32(field + LINES)? != 0 {
+            return Ok(());
+        }
+        let from = self.read16(0)?;
+        let looked = (0..u32::from(from).saturating_sub(1))
+            .rev()
+            .take_while(|&at| text + at != LEFT_THERE && self.byte(text + at).is_ok_and(|byte| byte != b'\n'))
+            .count();
+        self.cpu.cycles += looked as u64 * CLOCKS_A_BYTE;
+        // Long enough for a picture to be asked for meanwhile, the field
+        // erased.
+        self.spent();
+        self.pictures_taken(Some(self.events.ticks))
     }
 
     /// `void FldGetSelection(const FieldType *fldP, UInt16 *startPosition,

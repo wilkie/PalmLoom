@@ -1,0 +1,165 @@
+about = "AlCalc: tapped and typed at, a second play"
+program = "game-alcalc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [113, 91]
+
+[[timeline]]
+at = 2.35
+tap = [80, 146]
+
+[[timeline]]
+at = 2.95
+tap = [143, 72]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [14, 206]
+
+[[timeline]]
+at = 5.15
+tap = [15, 6]
+
+[[timeline]]
+at = 5.85
+tap = [51, 20]
+
+[[timeline]]
+at = 6.85
+button = "down"
+
+[[timeline]]
+at = 7.60
+tap = [83, 115]
+
+[[timeline]]
+at = 8.40
+picture = "p1"
+
+[[timeline]]
+at = 8.75
+tap = [23, 91]
+
+[[timeline]]
+at = 9.75
+tap = [80, 151]
+
+[[timeline]]
+at = 10.35
+tap = [113, 110]
+
+[[timeline]]
+at = 11.55
+picture = "p2"
+
+[[timeline]]
+at = 11.90
+keys = "."
+
+[[timeline]]
+at = 12.50
+tap = [83, 91]
+
+[[timeline]]
+at = 13.10
+tap = [24, 151]
+
+[[timeline]]
+at = 14.05
+picture = "p3"
+
+[[timeline]]
+at = 14.40
+tap = [113, 129]
+
+[[timeline]]
+at = 15.15
+tap = [113, 110]
+
+[[timeline]]
+at = 15.90
+tap = [80, 143]
+
+[[timeline]]
+at = 16.85
+picture = "p4"
+
+[[timeline]]
+at = 17.20
+tap = [126, 146]
+
+[[timeline]]
+at = 17.80
+keys = "q"
+
+[[timeline]]
+at = 18.40
+tap = [58, 58]
+
+[[timeline]]
+at = 19.35
+picture = "p5"
+
+[[timeline]]
+at = 19.70
+tap = [83, 129]
+
+[[timeline]]
+at = 20.70
+tap = [113, 53]
+
+[[timeline]]
+at = 21.70
+tap = [14, 206]
+
+[[timeline]]
+at = 22.60
+tap = [15, 6]
+
+[[timeline]]
+at = 23.30
+tap = [51, 20]
+
+[[timeline]]
+at = 24.50
+picture = "p6"
+
+[[timeline]]
+at = 24.85
+tap = [109, 53]
+
+[[timeline]]
+at = 25.85
+tap = [143, 53]
+
+[[timeline]]
+at = 26.60
+tap = [142, 13]
+
+[[timeline]]
+at = 27.80
+picture = "p7"
+
+[[timeline]]
+at = 28.15
+tap = [113, 110]
+
+[[timeline]]
+at = 29.15
+tap = [53, 115]
+
+[[timeline]]
+at = 29.90
+keys = "q"
+
+[[timeline]]
+at = 30.70
+picture = "p8"

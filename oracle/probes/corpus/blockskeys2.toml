@@ -1,0 +1,141 @@
+about = "Blocks: tapped and typed at, a second play"
+program = "game-blocks"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.65
+button = "down"
+
+[[timeline]]
+at = 3.70
+button = "up"
+
+[[timeline]]
+at = 4.35
+picture = "p0"
+
+[[timeline]]
+at = 4.70
+tap = [80, 148]
+
+[[timeline]]
+at = 5.30
+tap = [80, 148]
+
+[[timeline]]
+at = 6.05
+button = "down"
+
+[[timeline]]
+at = 7.00
+picture = "p1"
+
+[[timeline]]
+at = 7.35
+button = "down"
+
+[[timeline]]
+at = 8.40
+button = "down"
+
+[[timeline]]
+at = 9.15
+button = "down"
+
+[[timeline]]
+at = 10.45
+button = "up"
+
+[[timeline]]
+at = 10.90
+tap = [144, 149]
+
+[[timeline]]
+at = 11.50
+button = "down"
+
+[[timeline]]
+at = 12.45
+picture = "p3"
+
+[[timeline]]
+at = 12.80
+button = "down"
+
+[[timeline]]
+at = 13.55
+button = "down"
+
+[[timeline]]
+at = 14.60
+button = "up"
+
+[[timeline]]
+at = 15.25
+picture = "p4"
+
+[[timeline]]
+at = 15.60
+tap = [80, 148]
+
+[[timeline]]
+at = 16.35
+button = "up"
+
+[[timeline]]
+at = 17.10
+button = "down"
+
+[[timeline]]
+at = 18.40
+button = "down"
+
+[[timeline]]
+at = 19.45
+button = "down"
+
+[[timeline]]
+at = 20.20
+button = "up"
+
+[[timeline]]
+at = 21.45
+picture = "p6"
+
+[[timeline]]
+at = 21.80
+button = "down"
+
+[[timeline]]
+at = 22.85
+button = "down"
+
+[[timeline]]
+at = 23.60
+button = "down"
+
+[[timeline]]
+at = 24.55
+picture = "p7"
+
+[[timeline]]
+at = 24.90
+button = "down"
+
+[[timeline]]
+at = 25.95
+button = "down"
+
+[[timeline]]
+at = 27.00
+button = "down"
+
+[[timeline]]
+at = 28.25
+picture = "p8"

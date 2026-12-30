@@ -1,0 +1,173 @@
+about = "FlipFive: tapped and typed at, a second play"
+program = "game-flipfive"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [43, 71]
+
+[[timeline]]
+at = 2.20
+tap = [50, 146]
+
+[[timeline]]
+at = 3.20
+tap = [89, 55]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [14, 206]
+
+[[timeline]]
+at = 5.25
+tap = [45, 6]
+
+[[timeline]]
+at = 5.95
+tap = [81, 42]
+
+[[timeline]]
+at = 6.95
+keys = "."
+
+[[timeline]]
+at = 7.55
+tap = [152, 155]
+
+[[timeline]]
+at = 8.50
+picture = "p1"
+
+[[timeline]]
+at = 8.85
+keys = "x\ny"
+
+[[timeline]]
+at = 9.45
+tap = [152, 155]
+
+[[timeline]]
+at = 10.45
+tap = [77, 153]
+
+[[timeline]]
+at = 11.65
+picture = "p2"
+
+[[timeline]]
+at = 12.00
+tap = [14, 206]
+
+[[timeline]]
+at = 12.90
+tap = [75, 6]
+
+[[timeline]]
+at = 13.60
+tap = [81, 20]
+
+[[timeline]]
+at = 14.60
+keys = "x\ny"
+
+[[timeline]]
+at = 15.20
+tap = [152, 155]
+
+[[timeline]]
+at = 16.00
+picture = "p3"
+
+[[timeline]]
+at = 16.35
+tap = [127, 103]
+
+[[timeline]]
+at = 16.95
+tap = [16, 151]
+
+[[timeline]]
+at = 17.70
+tap = [24, 151]
+
+[[timeline]]
+at = 18.50
+picture = "p4"
+
+[[timeline]]
+at = 18.85
+tap = [66, 123]
+
+[[timeline]]
+at = 19.85
+tap = [50, 146]
+
+[[timeline]]
+at = 20.85
+tap = [66, 123]
+
+[[timeline]]
+at = 22.05
+picture = "p5"
+
+[[timeline]]
+at = 22.40
+tap = [152, 155]
+
+[[timeline]]
+at = 23.40
+button = "down"
+
+[[timeline]]
+at = 24.15
+tap = [50, 146]
+
+[[timeline]]
+at = 24.95
+picture = "p6"
+
+[[timeline]]
+at = 25.30
+keys = "7"
+
+[[timeline]]
+at = 25.90
+tap = [152, 155]
+
+[[timeline]]
+at = 26.90
+tap = [50, 146]
+
+[[timeline]]
+at = 28.10
+picture = "p7"
+
+[[timeline]]
+at = 28.45
+tap = [125, 111]
+
+[[timeline]]
+at = 29.45
+tap = [80, 143]
+
+[[timeline]]
+at = 30.45
+tap = [14, 206]
+
+[[timeline]]
+at = 31.35
+tap = [45, 6]
+
+[[timeline]]
+at = 32.05
+tap = [20, 31]
+
+[[timeline]]
+at = 33.25
+picture = "p8"

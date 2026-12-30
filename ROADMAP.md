@@ -2185,6 +2185,14 @@ does not matter to a device turned off (`corpus/lockmebuttons`). Three alerts
 were the device's already (`corpus/rulingsassert`, `corpus/highwayrow`,
 `corpus/pconvlitindex`).
 
+A second play of the programs that show the most, for what differs and not for
+what stops. Keys typed while a popup list waits are all kept for the program
+(`corpus/bmickeys2`); the pen is followed on a menu's bar until it lifts, and
+`SysHandleEvent` takes the low battery's key (`corpus/alcalckeys2`); and
+`FldSetFont` of a single line's field looks through 64 KB for a linefeed, as
+the ROM's reads its lines through a nil pointer (`corpus/calconvekeys2`). Of
+thirty-two programs played so, the second sixteen show nothing new.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

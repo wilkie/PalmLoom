@@ -1067,6 +1067,9 @@ impl Engine {
             }
         }
         if on_bar {
+            // Followed until it is lifted [measured:
+            // case:corpus/alcalckeys2, its trace].
+            self.track_pen();
             // The title of the pull-down open: it closed, the bar left, and
             // none current, so that the menu opens again without one
             // [measured: case:datemenus#title, #reopened].

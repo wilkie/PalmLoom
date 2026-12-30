@@ -42,6 +42,10 @@ const CONFIGURATION: &str = "iii-30";
 /// The configuration whose host installs the program and its files.
 const INSTALLED: &str = "iii-30-install";
 const BUDGET: u64 = 500_000_000;
+/// How much is run between looks at whether all is done: little, as a program
+/// may then wait millions of ticks at a time, each wait but a few of its
+/// instructions.
+const RUN: u64 = 5_000;
 
 fn oracle() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../oracle")
@@ -168,10 +172,14 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
         }
     }
     let mut spent = 0;
+    let (mut seen, mut taken) = (0, 0);
     let stop = loop {
-        let stop = engine.run(1_000_000);
-        spent += 1_000_000;
-        let taken = engine.machine.sent.windows(6).filter(|window| window == b"drawn\t").count();
+        let stop = engine.run(RUN);
+        spent += RUN;
+        if engine.machine.sent.len() != seen {
+            seen = engine.machine.sent.len();
+            taken = engine.machine.sent.windows(6).filter(|window| window == b"drawn\t").count();
+        }
         if taken >= pictures {
             host.push_str(&String::from_utf8_lossy(&engine.machine.sent));
             host.push_str(&wire::end());

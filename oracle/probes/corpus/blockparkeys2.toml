@@ -1,0 +1,173 @@
+about = "BlockParty: tapped and typed at, a second play"
+program = "game-blockpar"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [45, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 53]
+
+[[timeline]]
+at = 4.20
+tap = [80, 143]
+
+[[timeline]]
+at = 5.20
+tap = [32, 146]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [32, 146]
+
+[[timeline]]
+at = 6.95
+tap = [16, 151]
+
+[[timeline]]
+at = 7.95
+keys = "a"
+
+[[timeline]]
+at = 8.75
+picture = "p1"
+
+[[timeline]]
+at = 9.10
+tap = [116, 78]
+
+[[timeline]]
+at = 9.85
+tap = [32, 146]
+
+[[timeline]]
+at = 10.45
+tap = [80, 143]
+
+[[timeline]]
+at = 11.25
+picture = "p2"
+
+[[timeline]]
+at = 11.60
+tap = [32, 146]
+
+[[timeline]]
+at = 12.60
+tap = [24, 151]
+
+[[timeline]]
+at = 13.20
+tap = [47, 148]
+
+[[timeline]]
+at = 14.00
+picture = "p3"
+
+[[timeline]]
+at = 14.35
+tap = [32, 146]
+
+[[timeline]]
+at = 14.95
+keys = "12"
+
+[[timeline]]
+at = 15.55
+tap = [79, 138]
+
+[[timeline]]
+at = 16.75
+picture = "p4"
+
+[[timeline]]
+at = 17.10
+tap = [32, 146]
+
+[[timeline]]
+at = 17.70
+tap = [14, 206]
+
+[[timeline]]
+at = 18.60
+tap = [15, 6]
+
+[[timeline]]
+at = 19.30
+tap = [20, 53]
+
+[[timeline]]
+at = 20.30
+button = "down"
+
+[[timeline]]
+at = 21.25
+picture = "p5"
+
+[[timeline]]
+at = 21.60
+tap = [32, 146]
+
+[[timeline]]
+at = 22.20
+tap = [32, 146]
+
+[[timeline]]
+at = 22.95
+tap = [32, 146]
+
+[[timeline]]
+at = 24.15
+picture = "p6"
+
+[[timeline]]
+at = 24.50
+tap = [80, 143]
+
+[[timeline]]
+at = 25.10
+tap = [32, 146]
+
+[[timeline]]
+at = 25.85
+tap = [104, 75]
+
+[[timeline]]
+at = 26.80
+picture = "p7"
+
+[[timeline]]
+at = 27.15
+tap = [32, 146]
+
+[[timeline]]
+at = 27.75
+tap = [79, 106]
+
+[[timeline]]
+at = 28.50
+tap = [14, 206]
+
+[[timeline]]
+at = 29.40
+tap = [45, 6]
+
+[[timeline]]
+at = 30.10
+tap = [81, 42]
+
+[[timeline]]
+at = 31.30
+picture = "p8"

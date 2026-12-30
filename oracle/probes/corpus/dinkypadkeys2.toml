@@ -1,0 +1,173 @@
+about = "dinkypad: tapped and typed at, a second play"
+program = "game-dinkypad"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [109, 112]
+
+[[timeline]]
+at = 2.60
+tap = [42, 153]
+
+[[timeline]]
+at = 3.60
+keys = "12"
+
+[[timeline]]
+at = 4.40
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [16, 151]
+
+[[timeline]]
+at = 5.35
+tap = [153, 156]
+
+[[timeline]]
+at = 6.10
+tap = [16, 151]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [120, 127]
+
+[[timeline]]
+at = 8.40
+tap = [55, 153]
+
+[[timeline]]
+at = 9.00
+tap = [23, 148]
+
+[[timeline]]
+at = 9.95
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+tap = [16, 153]
+
+[[timeline]]
+at = 11.05
+tap = [126, 153]
+
+[[timeline]]
+at = 11.65
+tap = [126, 153]
+
+[[timeline]]
+at = 12.60
+picture = "p3"
+
+[[timeline]]
+at = 12.95
+tap = [108, 117]
+
+[[timeline]]
+at = 13.55
+tap = [16, 153]
+
+[[timeline]]
+at = 14.15
+tap = [96, 153]
+
+[[timeline]]
+at = 14.95
+picture = "p4"
+
+[[timeline]]
+at = 15.30
+button = "down"
+
+[[timeline]]
+at = 16.05
+tap = [14, 206]
+
+[[timeline]]
+at = 16.95
+tap = [75, 6]
+
+[[timeline]]
+at = 17.65
+tap = [20, 53]
+
+[[timeline]]
+at = 18.65
+keys = "x\ny"
+
+[[timeline]]
+at = 19.45
+picture = "p5"
+
+[[timeline]]
+at = 19.80
+tap = [126, 153]
+
+[[timeline]]
+at = 20.40
+tap = [14, 206]
+
+[[timeline]]
+at = 21.30
+tap = [75, 6]
+
+[[timeline]]
+at = 22.00
+tap = [51, 31]
+
+[[timeline]]
+at = 23.00
+button = "up"
+
+[[timeline]]
+at = 23.95
+picture = "p6"
+
+[[timeline]]
+at = 24.30
+tap = [14, 206]
+
+[[timeline]]
+at = 25.20
+tap = [75, 6]
+
+[[timeline]]
+at = 25.90
+tap = [20, 20]
+
+[[timeline]]
+at = 26.90
+button = "up"
+
+[[timeline]]
+at = 27.65
+tap = [145, 99]
+
+[[timeline]]
+at = 28.45
+picture = "p7"
+
+[[timeline]]
+at = 28.80
+tap = [108, 117]
+
+[[timeline]]
+at = 29.40
+tap = [151, 102]
+
+[[timeline]]
+at = 30.15
+tap = [16, 151]
+
+[[timeline]]
+at = 31.35
+picture = "p8"

@@ -1,0 +1,173 @@
+about = "Match 15: tapped and typed at, a second play"
+program = "game-fifteen"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [60, 61]
+
+[[timeline]]
+at = 2.35
+tap = [15, 151]
+
+[[timeline]]
+at = 3.10
+tap = [14, 206]
+
+[[timeline]]
+at = 4.00
+tap = [45, 6]
+
+[[timeline]]
+at = 4.70
+tap = [81, 53]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+button = "up"
+
+[[timeline]]
+at = 7.00
+tap = [72, 22]
+
+[[timeline]]
+at = 8.00
+tap = [15, 151]
+
+[[timeline]]
+at = 8.95
+picture = "p1"
+
+[[timeline]]
+at = 9.30
+tap = [15, 151]
+
+[[timeline]]
+at = 9.90
+tap = [16, 151]
+
+[[timeline]]
+at = 10.90
+tap = [15, 151]
+
+[[timeline]]
+at = 11.85
+picture = "p2"
+
+[[timeline]]
+at = 12.20
+tap = [15, 151]
+
+[[timeline]]
+at = 12.80
+tap = [15, 151]
+
+[[timeline]]
+at = 13.80
+tap = [74, 31]
+
+[[timeline]]
+at = 14.75
+picture = "p3"
+
+[[timeline]]
+at = 15.10
+button = "up"
+
+[[timeline]]
+at = 15.85
+tap = [80, 143]
+
+[[timeline]]
+at = 16.45
+tap = [15, 151]
+
+[[timeline]]
+at = 17.40
+picture = "p4"
+
+[[timeline]]
+at = 17.75
+tap = [85, 90]
+
+[[timeline]]
+at = 18.75
+tap = [14, 206]
+
+[[timeline]]
+at = 19.65
+tap = [45, 6]
+
+[[timeline]]
+at = 20.35
+tap = [81, 20]
+
+[[timeline]]
+at = 21.35
+tap = [15, 151]
+
+[[timeline]]
+at = 22.55
+picture = "p5"
+
+[[timeline]]
+at = 22.90
+keys = "12"
+
+[[timeline]]
+at = 23.50
+tap = [15, 151]
+
+[[timeline]]
+at = 24.25
+tap = [15, 151]
+
+[[timeline]]
+at = 25.20
+picture = "p6"
+
+[[timeline]]
+at = 25.55
+tap = [14, 206]
+
+[[timeline]]
+at = 26.45
+tap = [45, 6]
+
+[[timeline]]
+at = 27.15
+tap = [81, 42]
+
+[[timeline]]
+at = 28.15
+tap = [76, 51]
+
+[[timeline]]
+at = 28.90
+tap = [15, 151]
+
+[[timeline]]
+at = 29.85
+picture = "p7"
+
+[[timeline]]
+at = 30.20
+tap = [80, 143]
+
+[[timeline]]
+at = 30.95
+tap = [15, 151]
+
+[[timeline]]
+at = 31.55
+tap = [16, 151]
+
+[[timeline]]
+at = 32.75
+picture = "p8"
