@@ -1,0 +1,181 @@
+about = "pSNK tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-psnk"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 143]
+
+[[timeline]]
+at = 2.60
+tap = [114, 61]
+
+[[timeline]]
+at = 3.60
+button = "up"
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+button = "up"
+
+[[timeline]]
+at = 5.65
+tap = [14, 206]
+
+[[timeline]]
+at = 6.55
+tap = [75, 6]
+
+[[timeline]]
+at = 7.25
+tap = [51, 42]
+
+[[timeline]]
+at = 8.25
+tap = [89, 86]
+
+[[timeline]]
+at = 9.20
+picture = "p1"
+
+[[timeline]]
+at = 9.55
+tap = [14, 206]
+
+[[timeline]]
+at = 10.45
+tap = [75, 6]
+
+[[timeline]]
+at = 11.15
+tap = [20, 42]
+
+[[timeline]]
+at = 12.15
+tap = [24, 151]
+
+[[timeline]]
+at = 13.15
+tap = [64, 86]
+
+[[timeline]]
+at = 14.35
+picture = "p2"
+
+[[timeline]]
+at = 14.70
+tap = [89, 111]
+
+[[timeline]]
+at = 15.45
+keys = "Hi"
+
+[[timeline]]
+at = 16.05
+button = "up"
+
+[[timeline]]
+at = 17.00
+picture = "p3"
+
+[[timeline]]
+at = 17.35
+tap = [80, 143]
+
+[[timeline]]
+at = 17.95
+tap = [114, 61]
+
+[[timeline]]
+at = 18.70
+tap = [64, 86]
+
+[[timeline]]
+at = 19.65
+picture = "p4"
+
+[[timeline]]
+at = 20.00
+tap = [39, 111]
+
+[[timeline]]
+at = 20.60
+tap = [14, 206]
+
+[[timeline]]
+at = 21.50
+tap = [45, 6]
+
+[[timeline]]
+at = 22.20
+tap = [51, 20]
+
+[[timeline]]
+at = 23.20
+tap = [130, 154]
+
+[[timeline]]
+at = 24.00
+picture = "p5"
+
+[[timeline]]
+at = 24.35
+keys = "a"
+
+[[timeline]]
+at = 24.95
+tap = [14, 206]
+
+[[timeline]]
+at = 25.85
+tap = [15, 6]
+
+[[timeline]]
+at = 26.55
+tap = [51, 31]
+
+[[timeline]]
+at = 27.55
+tap = [16, 151]
+
+[[timeline]]
+at = 28.35
+picture = "p6"
+
+[[timeline]]
+at = 28.70
+tap = [89, 86]
+
+[[timeline]]
+at = 29.45
+tap = [64, 111]
+
+[[timeline]]
+at = 30.05
+tap = [89, 61]
+
+[[timeline]]
+at = 30.85
+picture = "p7"
+
+[[timeline]]
+at = 31.20
+tap = [38, 86]
+
+[[timeline]]
+at = 31.80
+tap = [114, 61]
+
+[[timeline]]
+at = 32.40
+keys = "a"
+
+[[timeline]]
+at = 33.20
+picture = "p8"

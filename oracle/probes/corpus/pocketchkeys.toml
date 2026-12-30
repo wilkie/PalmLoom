@@ -1,0 +1,181 @@
+about = "PocketChess tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-pocketch"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [82, 41]
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [75, 6]
+
+[[timeline]]
+at = 3.95
+tap = [51, 53]
+
+[[timeline]]
+at = 4.95
+tap = [107, 106]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [14, 206]
+
+[[timeline]]
+at = 7.00
+tap = [75, 6]
+
+[[timeline]]
+at = 7.70
+tap = [81, 42]
+
+[[timeline]]
+at = 8.70
+tap = [90, 106]
+
+[[timeline]]
+at = 9.30
+button = "down"
+
+[[timeline]]
+at = 10.25
+picture = "p1"
+
+[[timeline]]
+at = 10.60
+tap = [16, 151]
+
+[[timeline]]
+at = 11.35
+button = "down"
+
+[[timeline]]
+at = 12.10
+tap = [47, 128]
+
+[[timeline]]
+at = 13.05
+picture = "p2"
+
+[[timeline]]
+at = 13.40
+keys = "Hi"
+
+[[timeline]]
+at = 14.00
+tap = [14, 206]
+
+[[timeline]]
+at = 14.90
+tap = [75, 6]
+
+[[timeline]]
+at = 15.60
+tap = [20, 42]
+
+[[timeline]]
+at = 16.60
+tap = [82, 54]
+
+[[timeline]]
+at = 17.40
+picture = "p3"
+
+[[timeline]]
+at = 17.75
+tap = [82, 41]
+
+[[timeline]]
+at = 18.35
+tap = [80, 143]
+
+[[timeline]]
+at = 18.95
+keys = "q"
+
+[[timeline]]
+at = 19.75
+picture = "p4"
+
+[[timeline]]
+at = 20.10
+button = "down"
+
+[[timeline]]
+at = 20.85
+tap = [82, 54]
+
+[[timeline]]
+at = 21.85
+keys = "x\ny"
+
+[[timeline]]
+at = 22.65
+picture = "p5"
+
+[[timeline]]
+at = 23.00
+tap = [62, 148]
+
+[[timeline]]
+at = 23.75
+keys = "Hi"
+
+[[timeline]]
+at = 24.35
+tap = [82, 41]
+
+[[timeline]]
+at = 25.55
+picture = "p6"
+
+[[timeline]]
+at = 25.90
+tap = [56, 106]
+
+[[timeline]]
+at = 26.90
+tap = [14, 206]
+
+[[timeline]]
+at = 27.80
+tap = [75, 6]
+
+[[timeline]]
+at = 28.50
+tap = [81, 53]
+
+[[timeline]]
+at = 29.50
+tap = [99, 98]
+
+[[timeline]]
+at = 30.30
+picture = "p7"
+
+[[timeline]]
+at = 30.65
+tap = [82, 67]
+
+[[timeline]]
+at = 31.25
+tap = [22, 106]
+
+[[timeline]]
+at = 32.25
+tap = [31, 74]
+
+[[timeline]]
+at = 33.20
+picture = "p8"

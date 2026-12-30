@@ -1,0 +1,173 @@
+about = "Patience tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-patience"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 20]
+
+[[timeline]]
+at = 4.20
+tap = [28, 144]
+
+[[timeline]]
+at = 4.80
+tap = [102, 128]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [98, 24]
+
+[[timeline]]
+at = 6.95
+tap = [102, 128]
+
+[[timeline]]
+at = 7.95
+tap = [14, 206]
+
+[[timeline]]
+at = 8.85
+tap = [75, 6]
+
+[[timeline]]
+at = 9.55
+tap = [81, 42]
+
+[[timeline]]
+at = 10.75
+picture = "p1"
+
+[[timeline]]
+at = 11.10
+tap = [16, 151]
+
+[[timeline]]
+at = 11.70
+tap = [133, 149]
+
+[[timeline]]
+at = 12.70
+tap = [130, 162]
+
+[[timeline]]
+at = 13.65
+picture = "p2"
+
+[[timeline]]
+at = 14.00
+tap = [28, 144]
+
+[[timeline]]
+at = 14.75
+tap = [34, 37]
+
+[[timeline]]
+at = 15.35
+button = "down"
+
+[[timeline]]
+at = 16.30
+picture = "p3"
+
+[[timeline]]
+at = 16.65
+keys = "Hi"
+
+[[timeline]]
+at = 17.25
+keys = "12"
+
+[[timeline]]
+at = 17.85
+button = "up"
+
+[[timeline]]
+at = 18.80
+picture = "p4"
+
+[[timeline]]
+at = 19.15
+tap = [14, 206]
+
+[[timeline]]
+at = 20.05
+tap = [75, 6]
+
+[[timeline]]
+at = 20.75
+tap = [51, 31]
+
+[[timeline]]
+at = 21.75
+tap = [78, 148]
+
+[[timeline]]
+at = 22.35
+tap = [67, 127]
+
+[[timeline]]
+at = 23.15
+picture = "p5"
+
+[[timeline]]
+at = 23.50
+tap = [28, 148]
+
+[[timeline]]
+at = 24.50
+tap = [131, 148]
+
+[[timeline]]
+at = 25.25
+keys = "Hi"
+
+[[timeline]]
+at = 26.05
+picture = "p6"
+
+[[timeline]]
+at = 26.40
+tap = [36, 46]
+
+[[timeline]]
+at = 27.00
+tap = [38, 74]
+
+[[timeline]]
+at = 28.00
+keys = "q"
+
+[[timeline]]
+at = 28.80
+picture = "p7"
+
+[[timeline]]
+at = 29.15
+tap = [151, 146]
+
+[[timeline]]
+at = 29.90
+keys = "q"
+
+[[timeline]]
+at = 30.50
+tap = [16, 151]
+
+[[timeline]]
+at = 31.70
+picture = "p8"

@@ -1,0 +1,149 @@
+about = "PregCalc tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-pregcalc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.65
+button = "up"
+
+[[timeline]]
+at = 3.10
+tap = [56, 30]
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.40
+button = "down"
+
+[[timeline]]
+at = 5.15
+button = "down"
+
+[[timeline]]
+at = 6.20
+button = "up"
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+button = "down"
+
+[[timeline]]
+at = 8.25
+button = "up"
+
+[[timeline]]
+at = 8.70
+tap = [71, 56]
+
+[[timeline]]
+at = 9.65
+picture = "p2"
+
+[[timeline]]
+at = 10.00
+button = "down"
+
+[[timeline]]
+at = 11.05
+tap = [130, 58]
+
+[[timeline]]
+at = 11.65
+button = "down"
+
+[[timeline]]
+at = 12.30
+picture = "p3"
+
+[[timeline]]
+at = 12.65
+tap = [73, 67]
+
+[[timeline]]
+at = 13.65
+button = "down"
+
+[[timeline]]
+at = 14.10
+button = "down"
+
+[[timeline]]
+at = 15.35
+picture = "p4"
+
+[[timeline]]
+at = 15.70
+button = "down"
+
+[[timeline]]
+at = 16.45
+button = "down"
+
+[[timeline]]
+at = 17.20
+tap = [53, 56]
+
+[[timeline]]
+at = 18.40
+picture = "p5"
+
+[[timeline]]
+at = 18.75
+button = "down"
+
+[[timeline]]
+at = 19.50
+button = "down"
+
+[[timeline]]
+at = 20.25
+tap = [16, 151]
+
+[[timeline]]
+at = 21.45
+picture = "p6"
+
+[[timeline]]
+at = 21.80
+button = "down"
+
+[[timeline]]
+at = 22.25
+button = "down"
+
+[[timeline]]
+at = 22.70
+tap = [88, 78]
+
+[[timeline]]
+at = 23.90
+picture = "p7"
+
+[[timeline]]
+at = 24.25
+button = "down"
+
+[[timeline]]
+at = 25.00
+tap = [53, 56]
+
+[[timeline]]
+at = 25.60
+tap = [139, 116]
+
+[[timeline]]
+at = 26.55
+picture = "p8"

@@ -1,0 +1,149 @@
+about = "PalmDraw tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-palmdraw"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.05
+button = "up"
+
+[[timeline]]
+at = 3.10
+button = "up"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [115, 56]
+
+[[timeline]]
+at = 4.70
+tap = [16, 151]
+
+[[timeline]]
+at = 5.70
+tap = [86, 85]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [99, 149]
+
+[[timeline]]
+at = 7.60
+tap = [96, 156]
+
+[[timeline]]
+at = 8.60
+button = "down"
+
+[[timeline]]
+at = 9.85
+picture = "p2"
+
+[[timeline]]
+at = 10.20
+tap = [87, 113]
+
+[[timeline]]
+at = 10.80
+tap = [53, 151]
+
+[[timeline]]
+at = 11.40
+tap = [24, 151]
+
+[[timeline]]
+at = 12.20
+picture = "p3"
+
+[[timeline]]
+at = 12.55
+button = "up"
+
+[[timeline]]
+at = 13.30
+button = "up"
+
+[[timeline]]
+at = 14.05
+button = "down"
+
+[[timeline]]
+at = 14.70
+picture = "p4"
+
+[[timeline]]
+at = 15.05
+button = "up"
+
+[[timeline]]
+at = 15.50
+button = "down"
+
+[[timeline]]
+at = 16.25
+button = "down"
+
+[[timeline]]
+at = 16.90
+picture = "p5"
+
+[[timeline]]
+at = 17.25
+tap = [93, 141]
+
+[[timeline]]
+at = 18.00
+button = "down"
+
+[[timeline]]
+at = 18.75
+button = "up"
+
+[[timeline]]
+at = 19.70
+picture = "p6"
+
+[[timeline]]
+at = 20.05
+tap = [121, 81]
+
+[[timeline]]
+at = 21.05
+tap = [80, 118]
+
+[[timeline]]
+at = 21.65
+keys = "7"
+
+[[timeline]]
+at = 22.45
+picture = "p7"
+
+[[timeline]]
+at = 22.80
+tap = [123, 119]
+
+[[timeline]]
+at = 23.55
+button = "up"
+
+[[timeline]]
+at = 24.60
+tap = [15, 146]
+
+[[timeline]]
+at = 25.55
+picture = "p8"

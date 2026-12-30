@@ -2109,6 +2109,17 @@ our 66K, are gaps. Fire Escape, Galax 2.2, Froggy and Missile Command have no
 such case: moving games, and Froggy waits, as Galax does, for an interrupt
 PalmLoom does not send.
 
+Thirty-five more agree, PocketNote to Reversi, and two plays that stopped here
+and not on the device: a form's memory is still read once it is deleted, by
+Patience's rules (`corpus/patienceabout`) and Pikoban's options
+(`corpus/pikobanoptions`). A form closed gives its focus to none, and
+Graffiti's shift goes with it (`corpus/pbcigarkeys`). `FrmDoDialog` draws only
+a form not shown already, and a field that has the focus keeps the shift its
+program set (`corpus/qmat131dkeys`). PocketNote, Pipe, Plumb and Puzzle leave
+out one picture each, of an animation or a deal the tick seeds. Protractor,
+Pong, Reptoids and Red Dog have no such case, for the same reason, nor has
+PilotHack, which shows the system's own memory.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

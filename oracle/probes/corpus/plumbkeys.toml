@@ -1,0 +1,153 @@
+about = "Plumb tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-plumb"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 56]
+
+[[timeline]]
+at = 2.35
+tap = [70, 56]
+
+[[timeline]]
+at = 2.95
+tap = [80, 151]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [103, 124]
+
+[[timeline]]
+at = 5.25
+tap = [14, 206]
+
+[[timeline]]
+at = 6.15
+tap = [75, 6]
+
+[[timeline]]
+at = 6.85
+tap = [51, 31]
+
+[[timeline]]
+at = 7.85
+tap = [24, 151]
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [80, 151]
+
+[[timeline]]
+at = 9.60
+keys = "."
+
+[[timeline]]
+at = 10.20
+tap = [149, 56]
+
+[[timeline]]
+at = 11.00
+picture = "p2"
+
+[[timeline]]
+at = 11.35
+tap = [153, 148]
+
+[[timeline]]
+at = 11.95
+tap = [153, 156]
+
+[[timeline]]
+at = 12.70
+tap = [149, 56]
+
+[[timeline]]
+at = 13.50
+picture = "p3"
+
+[[timeline]]
+at = 13.85
+tap = [12, 114]
+
+[[timeline]]
+at = 14.45
+tap = [153, 156]
+
+[[timeline]]
+at = 15.05
+tap = [107, 126]
+
+[[timeline]]
+at = 15.85
+picture = "p4"
+
+[[timeline]]
+at = 16.20
+button = "down"
+
+[[timeline]]
+at = 16.95
+tap = [153, 156]
+
+[[timeline]]
+at = 17.55
+tap = [24, 151]
+
+[[timeline]]
+at = 18.70
+keys = "q"
+
+[[timeline]]
+at = 19.30
+tap = [69, 125]
+
+[[timeline]]
+at = 19.90
+tap = [149, 56]
+
+[[timeline]]
+at = 20.70
+picture = "p6"
+
+[[timeline]]
+at = 21.05
+tap = [24, 151]
+
+[[timeline]]
+at = 22.05
+tap = [24, 56]
+
+[[timeline]]
+at = 23.05
+tap = [28, 56]
+
+[[timeline]]
+at = 24.00
+picture = "p7"
+
+[[timeline]]
+at = 24.35
+tap = [85, 99]
+
+[[timeline]]
+at = 24.95
+tap = [153, 156]
+
+[[timeline]]
+at = 25.70
+keys = "7"
+
+[[timeline]]
+at = 26.50
+picture = "p8"

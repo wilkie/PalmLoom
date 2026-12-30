@@ -233,6 +233,8 @@ pub(super) enum Waiting {
 pub(super) struct Forms {
     /// The forms there are, the latest first, and each one's size.
     pub(super) open: Vec<(u32, u32)>,
+    /// Where one was, deleted, till another is there.
+    deleted: std::collections::BTreeSet<u32>,
     pub(super) active: u32,
     pub(super) waiting: Vec<Waiting>,
     /// A scroll bar's car the pen has taken: the bar, how far down the car
@@ -294,6 +296,13 @@ impl Engine {
         } else {
             fault(format!("{form:08X}: no form"))
         }
+    }
+
+    /// A form, or one deleted already, its memory read as it was left:
+    /// the ROM asks for none that is open.
+    fn form_or_deleted(&self) -> Result<u32, Stop> {
+        let form = self.arg32(0)?;
+        if self.forms.deleted.contains(&form) { Ok(form) } else { self.form_arg() }
     }
 
     pub(super) fn object_count(&self, form: u32) -> Result<u16, Stop> {
@@ -402,6 +411,7 @@ impl Engine {
         let flags = self.read16(form + WINDOW_FLAGS)?;
         self.make_form_window(form, flags)?;
         self.forms.open.insert(0, (form, size));
+        self.forms.deleted.remove(&form);
         Ok(form)
     }
 
@@ -463,6 +473,7 @@ impl Engine {
         if let Some(index) = self.forms.open.iter().position(|&(at, _)| at == form) {
             self.forms.open.remove(index);
             self.free_form_chunk(form)?;
+            self.forms.deleted.insert(form);
         }
         Ok(())
     }
@@ -982,6 +993,9 @@ impl Engine {
             && form != 0
             && self.read16(form + ATTR)? & VISIBLE != 0
             && let Some(field) = self.focused_field(form)?
+            // Not one that has it: the shift set since stays [read out:
+            // +$367EC; measured: case:corpus/qmat131dkeys, its trace].
+            && !self.has_focus(field)?
         {
             self.focus_field(Some(field), None)?;
             self.shift_if_empty(field)?;
@@ -1283,7 +1297,9 @@ impl Engine {
         if self.arg32(0)? == 0 {
             return self.write32(HANDLER, self.arg32(4)?);
         }
-        let form = self.form_arg()?;
+        // One deleted too: Patience deletes its rules' form, then sets its
+        // handler to none [measured: case:corpus/patienceabout].
+        let form = self.form_or_deleted()?;
         self.write32(form + HANDLER, self.arg32(4)?)
     }
 
@@ -1464,6 +1480,11 @@ impl Engine {
                         .release_table_focus(table, vec![Step::Closed(form), Step::Answer(1)])
                         .map(|()| true);
                 }
+                // Its focus given to none, Graffiti's shift with it
+                // [measured: case:corpus/pbcigarkeys, its trace:
+                // `FrmSetFocus`, `FrmEraseForm`, `FrmDeleteForm`].
+                self.leave_focus(form, NO_ID)?;
+                self.write16(form + FOCUS, NO_ID)?;
                 self.erase_form(form)?;
                 self.delete_form(form)?;
                 Ok(true)
@@ -3601,7 +3622,7 @@ impl Engine {
         if self.arg32(0)? == 0 {
             return self.nought();
         }
-        let form = self.form_arg()?;
+        let form = self.form_or_deleted()?;
         self.cpu.registers.d[0] = u32::from(self.object_count(form)?);
         Ok(())
     }
@@ -3609,7 +3630,7 @@ impl Engine {
     /// `FormObjectKind FrmGetObjectType(const FormType *formP, UInt16
     /// objIndex)`.
     pub(super) fn frm_get_object_type(&mut self) -> Answer {
-        let form = self.form_arg()?;
+        let form = self.form_or_deleted()?;
         let (kind, _) = self.object(form, self.arg16(4)?)?;
         self.cpu.registers.d[0] = u32::from(kind);
         Ok(())
@@ -3619,7 +3640,7 @@ impl Engine {
     /// title's, a popup's and the Graffiti state indicator's is 65535
     /// [measured: case:forms#form].
     pub(super) fn frm_get_object_id(&mut self) -> Answer {
-        let form = self.form_arg()?;
+        let form = self.form_or_deleted()?;
         let id = self.object_id(form, self.arg16(4)?)?;
         self.cpu.registers.d[0] = u32::from(id);
         Ok(())
@@ -3629,7 +3650,7 @@ impl Engine {
     /// first of that id, 65535 the title's; an id not in the form is a
     /// fatal error [measured: case:forms#form].
     pub(super) fn frm_get_object_index(&mut self) -> Answer {
-        let form = self.form_arg()?;
+        let form = self.form_or_deleted()?;
         let index = self.object_index(form, self.arg16(4)?)?;
         self.cpu.registers.d[0] = u32::from(index);
         Ok(())
@@ -3705,7 +3726,7 @@ impl Engine {
 
     /// `void *FrmGetObjectPtr(const FormType *formP, UInt16 objIndex)`.
     pub(super) fn frm_get_object_ptr(&mut self) -> Answer {
-        let form = self.form_arg()?;
+        let form = self.form_or_deleted()?;
         let (_, at) = self.object(form, self.arg16(4)?)?;
         self.cpu.registers.a[0] = at;
         Ok(())
@@ -3997,7 +4018,7 @@ impl Engine {
     /// `Int16 FrmGetControlValue(const FormType *formP, UInt16
     /// controlID)`, which is the object's index.
     pub(super) fn frm_get_control_value(&mut self) -> Answer {
-        let form = self.form_arg()?;
+        let form = self.form_or_deleted()?;
         let (_, control) = self.object(form, self.arg16(4)?)?;
         let on = self.control_attr(control)? & ON != 0;
         self.cpu.registers.d[0] = u32::from(on);
@@ -4045,7 +4066,9 @@ impl Engine {
     /// groupNum)`: the index of the group's control that is on
     /// [measured: case:forms#controls], else 255 [measured: case:taps].
     pub(super) fn frm_get_control_group_selection(&mut self) -> Answer {
-        let form = self.form_arg()?;
+        // Of a form deleted, as it was: Pikoban's options, asked for once
+        // they are closed [measured: case:corpus/pikobanoptions].
+        let form = self.form_or_deleted()?;
         let group = self.byte(self.cpu.registers.sp() + 4)?;
         let mut selected = 0xFF;
         for (index, control) in self.controls(form)? {
@@ -4413,9 +4436,12 @@ impl Engine {
         self.make_form_active(form, false)?;
         let waiting = self.forms.waiting.len();
         // Drawn in the time `FrmDrawForm` takes [measured:
-        // case:dialogblink].
-        self.cpu.cycles += self.form_clocks(form)? as u64;
-        self.draw_form(form)?;
+        // case:dialogblink], where it is not shown already [read out:
+        // +$3F238; measured: case:corpus/qmat131dkeys, its trace].
+        if self.read16(form + ATTR)? & VISIBLE == 0 {
+            self.cpu.cycles += self.form_clocks(form)? as u64;
+            self.draw_form(form)?;
+        }
         if self.forms.waiting.len() != waiting {
             return fault("FrmDoDialog of a form whose drawing calls the program: not measured");
         }
@@ -4423,7 +4449,9 @@ impl Engine {
         // and Graffiti's shift set for it [measured: case:memocatedit#named,
         // the shift's arrow; its trace: `FrmDrawForm`, `FrmSetFocus`,
         // `FldGrabFocus`, `GrfSetState`].
-        if let Some(field) = self.focused_field(form)? {
+        if let Some(field) = self.focused_field(form)?
+            && !self.has_focus(field)?
+        {
             let focus = self.read16(form + FOCUS)?;
             self.write16(form + FOCUS, NO_ID)?;
             self.set_focus(form, focus)?;

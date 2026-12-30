@@ -1,0 +1,153 @@
+about = "Puzzle tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-puzzle"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.20
+tap = [131, 130]
+
+[[timeline]]
+at = 3.20
+tap = [29, 130]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+keys = "q"
+
+[[timeline]]
+at = 4.95
+tap = [80, 151]
+
+[[timeline]]
+at = 5.55
+tap = [80, 130]
+
+[[timeline]]
+at = 6.85
+tap = [80, 151]
+
+[[timeline]]
+at = 7.45
+tap = [84, 40]
+
+[[timeline]]
+at = 8.45
+tap = [131, 130]
+
+[[timeline]]
+at = 9.65
+picture = "p2"
+
+[[timeline]]
+at = 10.00
+tap = [29, 130]
+
+[[timeline]]
+at = 11.00
+tap = [80, 151]
+
+[[timeline]]
+at = 12.00
+button = "down"
+
+[[timeline]]
+at = 12.95
+picture = "p3"
+
+[[timeline]]
+at = 13.30
+tap = [115, 112]
+
+[[timeline]]
+at = 13.90
+keys = "7"
+
+[[timeline]]
+at = 14.50
+tap = [42, 53]
+
+[[timeline]]
+at = 15.70
+picture = "p4"
+
+[[timeline]]
+at = 16.05
+tap = [84, 40]
+
+[[timeline]]
+at = 16.80
+tap = [84, 40]
+
+[[timeline]]
+at = 17.80
+tap = [131, 130]
+
+[[timeline]]
+at = 18.75
+picture = "p5"
+
+[[timeline]]
+at = 19.10
+tap = [80, 130]
+
+[[timeline]]
+at = 20.10
+tap = [14, 206]
+
+[[timeline]]
+at = 21.00
+tap = [15, 6]
+
+[[timeline]]
+at = 21.70
+tap = [20, 20]
+
+[[timeline]]
+at = 22.70
+tap = [16, 151]
+
+[[timeline]]
+at = 23.65
+picture = "p6"
+
+[[timeline]]
+at = 24.00
+tap = [84, 40]
+
+[[timeline]]
+at = 24.60
+button = "up"
+
+[[timeline]]
+at = 25.35
+tap = [131, 130]
+
+[[timeline]]
+at = 26.55
+picture = "p7"
+
+[[timeline]]
+at = 26.90
+tap = [20, 109]
+
+[[timeline]]
+at = 27.65
+keys = "a"
+
+[[timeline]]
+at = 28.25
+keys = "7"
+
+[[timeline]]
+at = 29.05
+picture = "p8"

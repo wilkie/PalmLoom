@@ -1,0 +1,173 @@
+about = "pintcalc tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-pintcalc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [70, 15]
+
+[[timeline]]
+at = 2.20
+tap = [70, 87]
+
+[[timeline]]
+at = 3.20
+tap = [14, 206]
+
+[[timeline]]
+at = 4.10
+tap = [45, 6]
+
+[[timeline]]
+at = 4.80
+tap = [20, 31]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [80, 151]
+
+[[timeline]]
+at = 7.10
+keys = "."
+
+[[timeline]]
+at = 7.70
+tap = [96, 87]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+keys = "Hi"
+
+[[timeline]]
+at = 9.85
+tap = [24, 151]
+
+[[timeline]]
+at = 10.45
+tap = [148, 103]
+
+[[timeline]]
+at = 11.65
+picture = "p2"
+
+[[timeline]]
+at = 12.00
+tap = [148, 87]
+
+[[timeline]]
+at = 12.60
+tap = [24, 151]
+
+[[timeline]]
+at = 13.20
+tap = [24, 151]
+
+[[timeline]]
+at = 14.40
+picture = "p3"
+
+[[timeline]]
+at = 14.75
+tap = [96, 71]
+
+[[timeline]]
+at = 15.75
+tap = [96, 87]
+
+[[timeline]]
+at = 16.50
+keys = "Hi"
+
+[[timeline]]
+at = 17.30
+picture = "p4"
+
+[[timeline]]
+at = 17.65
+keys = "."
+
+[[timeline]]
+at = 18.25
+tap = [70, 103]
+
+[[timeline]]
+at = 19.25
+tap = [70, 87]
+
+[[timeline]]
+at = 20.05
+picture = "p5"
+
+[[timeline]]
+at = 20.40
+tap = [148, 103]
+
+[[timeline]]
+at = 21.40
+tap = [14, 206]
+
+[[timeline]]
+at = 22.30
+tap = [75, 6]
+
+[[timeline]]
+at = 23.00
+tap = [81, 42]
+
+[[timeline]]
+at = 24.00
+tap = [40, 136]
+
+[[timeline]]
+at = 24.95
+picture = "p6"
+
+[[timeline]]
+at = 25.30
+tap = [34, 117]
+
+[[timeline]]
+at = 25.90
+tap = [122, 103]
+
+[[timeline]]
+at = 26.90
+keys = "."
+
+[[timeline]]
+at = 27.70
+picture = "p7"
+
+[[timeline]]
+at = 28.05
+tap = [40, 70]
+
+[[timeline]]
+at = 29.05
+tap = [14, 206]
+
+[[timeline]]
+at = 29.95
+tap = [75, 6]
+
+[[timeline]]
+at = 30.65
+tap = [51, 31]
+
+[[timeline]]
+at = 31.65
+tap = [80, 143]
+
+[[timeline]]
+at = 32.45
+picture = "p8"

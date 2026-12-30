@@ -1,0 +1,149 @@
+about = "Convertor tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-pconvlit"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.65
+button = "down"
+
+[[timeline]]
+at = 3.10
+button = "down"
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.40
+tap = [135, 67]
+
+[[timeline]]
+at = 5.15
+tap = [56, 37]
+
+[[timeline]]
+at = 5.90
+tap = [135, 52]
+
+[[timeline]]
+at = 6.70
+picture = "p1"
+
+[[timeline]]
+at = 7.05
+tap = [135, 112]
+
+[[timeline]]
+at = 7.80
+button = "down"
+
+[[timeline]]
+at = 8.25
+button = "down"
+
+[[timeline]]
+at = 9.50
+picture = "p2"
+
+[[timeline]]
+at = 9.85
+tap = [116, 103]
+
+[[timeline]]
+at = 10.45
+tap = [135, 97]
+
+[[timeline]]
+at = 11.05
+tap = [80, 143]
+
+[[timeline]]
+at = 12.25
+picture = "p3"
+
+[[timeline]]
+at = 12.60
+button = "down"
+
+[[timeline]]
+at = 13.05
+tap = [135, 142]
+
+[[timeline]]
+at = 13.80
+button = "down"
+
+[[timeline]]
+at = 14.45
+picture = "p4"
+
+[[timeline]]
+at = 14.80
+button = "down"
+
+[[timeline]]
+at = 15.85
+tap = [135, 97]
+
+[[timeline]]
+at = 16.60
+tap = [18, 36]
+
+[[timeline]]
+at = 17.80
+picture = "p5"
+
+[[timeline]]
+at = 18.15
+button = "up"
+
+[[timeline]]
+at = 18.90
+button = "down"
+
+[[timeline]]
+at = 19.35
+button = "down"
+
+[[timeline]]
+at = 20.30
+picture = "p6"
+
+[[timeline]]
+at = 20.65
+tap = [135, 22]
+
+[[timeline]]
+at = 21.25
+button = "down"
+
+[[timeline]]
+at = 22.30
+button = "down"
+
+[[timeline]]
+at = 23.55
+picture = "p7"
+
+[[timeline]]
+at = 23.90
+button = "down"
+
+[[timeline]]
+at = 24.95
+button = "down"
+
+[[timeline]]
+at = 25.40
+tap = [135, 52]
+
+[[timeline]]
+at = 26.20
+picture = "p8"

@@ -1,0 +1,181 @@
+about = "Patience: its rules read and closed, whose form it uses once deleted"
+program = "game-patience"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [45, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 31]
+
+[[timeline]]
+at = 4.20
+tap = [135, 123]
+
+[[timeline]]
+at = 4.95
+tap = [78, 148]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [24, 151]
+
+[[timeline]]
+at = 7.00
+keys = "Hi"
+
+[[timeline]]
+at = 7.60
+tap = [16, 151]
+
+[[timeline]]
+at = 8.55
+picture = "p1"
+
+[[timeline]]
+at = 8.90
+keys = "x\ny"
+
+[[timeline]]
+at = 9.50
+tap = [16, 151]
+
+[[timeline]]
+at = 10.10
+keys = "."
+
+[[timeline]]
+at = 10.90
+picture = "p2"
+
+[[timeline]]
+at = 11.25
+tap = [24, 148]
+
+[[timeline]]
+at = 11.85
+tap = [83, 117]
+
+[[timeline]]
+at = 12.85
+button = "down"
+
+[[timeline]]
+at = 13.80
+picture = "p3"
+
+[[timeline]]
+at = 14.15
+button = "down"
+
+[[timeline]]
+at = 14.90
+tap = [102, 128]
+
+[[timeline]]
+at = 15.50
+tap = [14, 206]
+
+[[timeline]]
+at = 16.40
+tap = [75, 6]
+
+[[timeline]]
+at = 17.10
+tap = [81, 20]
+
+[[timeline]]
+at = 18.30
+picture = "p4"
+
+[[timeline]]
+at = 18.65
+tap = [102, 128]
+
+[[timeline]]
+at = 19.40
+tap = [53, 71]
+
+[[timeline]]
+at = 20.40
+tap = [14, 206]
+
+[[timeline]]
+at = 21.30
+tap = [75, 6]
+
+[[timeline]]
+at = 22.00
+tap = [51, 31]
+
+[[timeline]]
+at = 23.20
+picture = "p5"
+
+[[timeline]]
+at = 23.55
+tap = [24, 148]
+
+[[timeline]]
+at = 24.15
+keys = "a"
+
+[[timeline]]
+at = 24.75
+keys = "a"
+
+[[timeline]]
+at = 25.55
+picture = "p6"
+
+[[timeline]]
+at = 25.90
+tap = [80, 143]
+
+[[timeline]]
+at = 26.50
+tap = [78, 148]
+
+[[timeline]]
+at = 27.25
+tap = [14, 206]
+
+[[timeline]]
+at = 28.15
+tap = [15, 6]
+
+[[timeline]]
+at = 28.85
+tap = [20, 31]
+
+[[timeline]]
+at = 30.05
+picture = "p7"
+
+[[timeline]]
+at = 30.40
+tap = [24, 148]
+
+[[timeline]]
+at = 31.00
+tap = [16, 151]
+
+[[timeline]]
+at = 32.00
+tap = [131, 148]
+
+[[timeline]]
+at = 32.95
+picture = "p8"

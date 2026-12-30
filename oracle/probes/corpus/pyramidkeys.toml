@@ -1,0 +1,149 @@
+about = "Pyramid tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-pyramid"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+button = "down"
+
+[[timeline]]
+at = 3.10
+tap = [56, 148]
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.40
+button = "up"
+
+[[timeline]]
+at = 4.85
+button = "up"
+
+[[timeline]]
+at = 5.60
+tap = [95, 115]
+
+[[timeline]]
+at = 6.40
+picture = "p1"
+
+[[timeline]]
+at = 6.75
+tap = [147, 95]
+
+[[timeline]]
+at = 7.35
+button = "up"
+
+[[timeline]]
+at = 8.10
+button = "down"
+
+[[timeline]]
+at = 8.75
+picture = "p2"
+
+[[timeline]]
+at = 9.10
+button = "down"
+
+[[timeline]]
+at = 10.15
+tap = [80, 149]
+
+[[timeline]]
+at = 11.15
+button = "down"
+
+[[timeline]]
+at = 11.80
+picture = "p3"
+
+[[timeline]]
+at = 12.15
+button = "up"
+
+[[timeline]]
+at = 12.90
+button = "down"
+
+[[timeline]]
+at = 13.35
+button = "up"
+
+[[timeline]]
+at = 14.30
+picture = "p4"
+
+[[timeline]]
+at = 14.65
+button = "down"
+
+[[timeline]]
+at = 15.40
+button = "up"
+
+[[timeline]]
+at = 16.15
+button = "up"
+
+[[timeline]]
+at = 17.40
+picture = "p5"
+
+[[timeline]]
+at = 17.75
+button = "up"
+
+[[timeline]]
+at = 18.80
+tap = [80, 149]
+
+[[timeline]]
+at = 19.40
+button = "down"
+
+[[timeline]]
+at = 20.05
+picture = "p6"
+
+[[timeline]]
+at = 20.40
+button = "down"
+
+[[timeline]]
+at = 21.15
+tap = [121, 115]
+
+[[timeline]]
+at = 22.15
+button = "down"
+
+[[timeline]]
+at = 23.10
+picture = "p7"
+
+[[timeline]]
+at = 23.45
+button = "up"
+
+[[timeline]]
+at = 24.50
+button = "down"
+
+[[timeline]]
+at = 25.55
+tap = [137, 130]
+
+[[timeline]]
+at = 26.75
+picture = "p8"
