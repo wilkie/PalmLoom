@@ -572,6 +572,12 @@ impl Engine {
                         return stop;
                     }
                 }
+                // An exception of the processor's the system has no use
+                // for, a division by nought: "Fatal Exception" [read out:
+                // +$9318, +$9378; measured: case:corpus/sbattlezero].
+                Exit::Host(_) if VECTORS[2..13].iter().any(|&(_, at)| at == self.cpu.registers.pc) => {
+                    return Stop::Fatal { file: "", line: 0, message: "Fatal Exception" };
+                }
                 exit => {
                     let at = self.cpu.registers.pc;
                     return Stop::Fault(format!("{exit:?} at {at:08x}, in a run from {pc:08x}"));
@@ -1053,6 +1059,9 @@ impl Engine {
             0xA0B3 => self.with_arguments(&[0, 0], Self::sys_keyboard_dialog),
             0xA101 => self.made_later(&[], 12, &[1, 0, 1, 0, 0, 0, 0, 0, 1, 0], Self::category_create_list),
             0xA102 => self.made_later(&[], 8, &[0; 6], Self::category_free_list),
+            0xA105 => self.category_edit_asked(false, false),
+            0xA2C5 => self.category_edit_asked(true, false),
+            0xA322 => self.category_edit_asked(true, true),
             0xA106 => self.made_later(&[], 22, &[1, 0, 0, 0, 0, 0], Self::category_select),
             0xA227 => {
                 let modal = self.window_modal(self.arg32(0)?)?;

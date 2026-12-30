@@ -1,0 +1,165 @@
+about = "ScratchPad: a form popped up over another as that is asked to be drawn again"
+program = "game-scratchp"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [99, 120]
+
+[[timeline]]
+at = 2.60
+tap = [116, 150]
+
+[[timeline]]
+at = 3.35
+tap = [21, 150]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+button = "up"
+
+[[timeline]]
+at = 5.40
+tap = [116, 150]
+
+[[timeline]]
+at = 6.40
+tap = [14, 206]
+
+[[timeline]]
+at = 7.30
+tap = [45, 6]
+
+[[timeline]]
+at = 8.00
+tap = [51, 20]
+
+[[timeline]]
+at = 9.20
+picture = "p1"
+
+[[timeline]]
+at = 9.55
+tap = [116, 150]
+
+[[timeline]]
+at = 10.15
+tap = [16, 151]
+
+[[timeline]]
+at = 10.90
+keys = "Hi"
+
+[[timeline]]
+at = 11.70
+picture = "p2"
+
+[[timeline]]
+at = 12.05
+tap = [80, 151]
+
+[[timeline]]
+at = 12.80
+tap = [21, 150]
+
+[[timeline]]
+at = 13.55
+tap = [80, 123]
+
+[[timeline]]
+at = 14.50
+picture = "p3"
+
+[[timeline]]
+at = 14.85
+tap = [80, 123]
+
+[[timeline]]
+at = 15.45
+tap = [24, 151]
+
+[[timeline]]
+at = 16.45
+tap = [80, 150]
+
+[[timeline]]
+at = 17.25
+picture = "p4"
+
+[[timeline]]
+at = 17.60
+tap = [80, 150]
+
+[[timeline]]
+at = 18.60
+tap = [14, 206]
+
+[[timeline]]
+at = 19.50
+tap = [45, 6]
+
+[[timeline]]
+at = 20.20
+tap = [51, 31]
+
+[[timeline]]
+at = 21.20
+tap = [55, 150]
+
+[[timeline]]
+at = 22.40
+picture = "p5"
+
+[[timeline]]
+at = 22.75
+tap = [21, 150]
+
+[[timeline]]
+at = 23.50
+button = "down"
+
+[[timeline]]
+at = 24.25
+tap = [61, 61]
+
+[[timeline]]
+at = 25.20
+picture = "p6"
+
+[[timeline]]
+at = 25.55
+tap = [130, 134]
+
+[[timeline]]
+at = 26.15
+tap = [21, 150]
+
+[[timeline]]
+at = 26.90
+tap = [80, 143]
+
+[[timeline]]
+at = 28.10
+picture = "p7"
+
+[[timeline]]
+at = 28.45
+tap = [80, 150]
+
+[[timeline]]
+at = 29.20
+tap = [55, 150]
+
+[[timeline]]
+at = 29.95
+tap = [21, 150]
+
+[[timeline]]
+at = 31.15
+picture = "p8"

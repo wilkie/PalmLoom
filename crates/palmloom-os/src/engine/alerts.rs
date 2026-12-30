@@ -25,8 +25,12 @@ const FIRST_ICON: u16 = 10004;
 // as the screen but for its frame, and stands on the screen's bottom.
 const LEFT: i32 = 2;
 const WIDTH: i32 = 156;
-const ICON_AT: (i32, i32) = (8, 19);
-const MESSAGE_AT: (i32, i32) = (32, 19);
+const ICON_LEFT: i32 = 8;
+const MESSAGE_LEFT: i32 = 32;
+/// The icon and the message begin so far below a line of the font set as
+/// the alert is asked for, whatever its title's is [read out: +$3EFE8;
+/// measured: case:corpus/tenpinkeys, the large font set].
+const BELOW_TITLE: i32 = 8;
 /// The message's field is as wide as this, and its lines wrap at it: somewhere from 122 to 123, by the
 /// messages that wrap [measured: case:alerts#error; case:datedetails, the
 /// Date Book's Private alert, a line of 122].
@@ -120,7 +124,8 @@ impl Engine {
             };
             message = replace(&message, &[b'^', b'1' + index as u8], &with);
         }
-        let made = Self::alert_form(kind, help, default, &title, &message, &buttons)?;
+        let from = self.line_height()? + BELOW_TITLE;
+        let made = Self::alert_form(from, kind, help, default, &title, &message, &buttons)?;
         let form = self.form_made_of(&made)?;
         let (_, field) = self.object(form, MESSAGE_INDEX)?;
         self.set_field_text(field, &message, false)?;
@@ -143,8 +148,10 @@ impl Engine {
         Ok(())
     }
 
-    /// An alert's form, laid out as a `tFRM` is.
+    /// An alert's form, laid out as a `tFRM` is, its icon and message from
+    /// a row.
     fn alert_form(
+        from: i32,
         kind: u16,
         help: u16,
         default: u16,
@@ -157,11 +164,11 @@ impl Engine {
             (TITLE, [vec![0; 12], text_of(title)].concat()),
             (
                 BITMAP,
-                words(&[USABLE, ICON_AT.0 as u16, ICON_AT.1 as u16, FIRST_ICON + kind]),
+                words(&[USABLE, ICON_LEFT as u16, from as u16, FIRST_ICON + kind]),
             ),
-            (FIELD, super::fields::fixed_field(MESSAGE_ID, [MESSAGE_AT.0, MESSAGE_AT.1, MESSAGE_WIDTH, height], BOLD)),
+            (FIELD, super::fields::fixed_field(MESSAGE_ID, [MESSAGE_LEFT, from, MESSAGE_WIDTH, height], BOLD)),
         ];
-        let top = MESSAGE_AT.1 + height + ABOVE_BUTTONS;
+        let top = from + height + ABOVE_BUTTONS;
         let mut left = BUTTON_LEFT;
         for (index, label) in buttons.iter().enumerate() {
             let (wide, _) = Self::measured(STANDARD, label)?;

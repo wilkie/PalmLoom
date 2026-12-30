@@ -126,6 +126,7 @@ const POPUP_FRAME: u16 = 0x0205;
 // The events a form is sent.
 const FRM_LOAD: u16 = 0x17;
 const FRM_OPEN: u16 = 0x18;
+const FRM_GOTO: u16 = 0x19;
 const FRM_UPDATE: u16 = 0x1A;
 const MENU_EVENT: u16 = 21;
 const FRM_CLOSE: u16 = 0x1C;
@@ -1326,8 +1327,11 @@ impl Engine {
         self.cpu.registers.a[3] = a3;
     }
 
-    /// `Boolean FrmDispatchEvent(EventType *eventP)`: to the form a form
-    /// event names, else the active form; its handler first, and
+    /// `Boolean FrmDispatchEvent(EventType *eventP)`: to the form a
+    /// `frmOpenEvent` or a `frmGotoEvent` names, else the active form, an
+    /// update's or a close's too [read out: +$3F6A0;
+    /// measured: case:corpus/scratchppopup, the update of the form a
+    /// popup came over given the popup]; its handler first, and
     /// `FrmHandleEvent` where that does not handle it. A form without a
     /// handler is a fatal error [measured: case:forms#again]; no form at
     /// all, nothing handles it.
@@ -1335,8 +1339,9 @@ impl Engine {
         let event = self.arg32(0)?;
         let kind = self.read16(event)?;
         let mut form = self.forms.active;
-        if (FRM_LOAD..=FRM_CLOSE).contains(&kind) {
+        if (FRM_OPEN..=FRM_GOTO).contains(&kind) {
             let id = self.read16(event + 8)?;
+            form = 0;
             for &(at, _) in &self.forms.open {
                 if self.read16(at + FORM_ID)? == id {
                     form = at;
@@ -2723,14 +2728,17 @@ impl Engine {
     /// name to the first category without one, as `set_category` does;
     /// the list then made again, the new one selected. Rename and Delete
     /// are as `category_button` says. OK ends it, the form erased and
-    /// gone, the one before active again.
+    /// gone, the one before active again. Answers whether the category it
+    /// was given was changed, and what it is after: renamed, or merged
+    /// into or from, the one it went to; deleted, 0 [read out: +$31FFC].
     fn category_edit(
         &mut self,
         reference: u32,
         uneditable: usize,
         title: &[u8],
-        current: u16,
-    ) -> Answer {
+        mut current: u16,
+    ) -> Result<(bool, u16), Stop> {
+        let mut changed = false;
         let before = self.forms.active;
         self.init_form(Self::EDIT_CATEGORIES_FORM)?;
         let form = self.cpu.registers.a[0];
@@ -2796,8 +2804,19 @@ impl Engine {
             let buttons = [new, rename, delete];
             let index = match self.category_button(reference, uneditable, button, buttons, selected)? {
                 Edited::Unchanged => continue,
-                Edited::Named(index) => Some(index),
-                Edited::Deleted => None,
+                Edited::Made(index) => Some(index),
+                Edited::Renamed(was, now) => {
+                    if [was, now].contains(&usize::from(current)) {
+                        (changed, current) = (true, now as u16);
+                    }
+                    Some(now)
+                }
+                Edited::Deleted(was) => {
+                    if usize::from(current) == was {
+                        (changed, current) = (true, 0);
+                    }
+                    None
+                }
             };
             let names = self.category_names(reference)?;
             sorted = Self::sorted_editable(&names, uneditable);
@@ -2823,6 +2842,26 @@ impl Engine {
         if before != 0 {
             self.set_active_form(before)?;
         }
+        Ok((changed, current))
+    }
+
+    /// `Boolean CategoryEdit(DmOpenRef db, UInt16 *category, UInt32
+    /// titleStrID, UInt8 numUneditableCategories)`, and as it was before:
+    /// without the last, one uneditable; without the title either, the
+    /// System's [read out: +$3285E; measured: case:corpus/todoplusedit].
+    pub(super) fn category_edit_asked(&mut self, titled: bool, counted: bool) -> Answer {
+        let (reference, category_at) = (self.arg32(0)?, self.arg32(4)?);
+        let id = if titled { self.arg32(8)? } else { u32::from(Self::DEFAULT_EDITING_STRING) };
+        let uneditable = if counted { usize::from(self.byte(self.cpu.registers.sp() + 12)?) } else { 1 };
+        let text = u16::try_from(id).ok().filter(|&id| id != 0).and_then(|id| self.any_resource(*b"tSTR", id));
+        let Some(text) = text else {
+            return fault(format!("CategoryEdit's title {id}: not measured"));
+        };
+        let title: Vec<u8> = text.iter().take_while(|&&byte| byte != 0).copied().collect();
+        let current = self.read16(category_at)?;
+        let (changed, category) = self.category_edit(reference, uneditable, &title, current)?;
+        self.write16(category_at, category)?;
+        self.cpu.registers.d[0] = u32::from(changed);
         Ok(())
     }
 
@@ -2916,7 +2955,7 @@ impl Engine {
                 return Ok(Edited::Unchanged);
             }
             self.set_category(reference, index, &name, 2)?;
-            Ok(Edited::Named(index))
+            Ok(Edited::Made(index))
         } else if button == rename {
             // The name dialog given the category's name, all of it
             // selected [measured: case:memocatrename#renaming].
@@ -2946,10 +2985,10 @@ impl Engine {
                     return Ok(Edited::Unchanged);
                 }
                 self.merge_category(reference, usize::from(index), into)?;
-                return Ok(Edited::Named(into));
+                return Ok(Edited::Renamed(usize::from(index), into));
             }
             self.set_category(reference, usize::from(index), &name, 1)?;
-            Ok(Edited::Named(usize::from(index)))
+            Ok(Edited::Renamed(usize::from(index), usize::from(index)))
         } else if button == delete {
             // A category with no records deleted without asking, and none
             // selected after [measured: case:memocatrename#deleted]; one
@@ -2967,7 +3006,7 @@ impl Engine {
                 }
             }
             self.delete_category(reference, usize::from(index))?;
-            Ok(Edited::Deleted)
+            Ok(Edited::Deleted(usize::from(index)))
         } else {
             fault("an Edit Categories button not known")
         }
@@ -3187,15 +3226,24 @@ impl Engine {
         };
         let (text, category) = items[usize::from(chosen)].clone();
         let Some(category) = category else {
-            // The list let go of, and the categories edited; the category
-            // and the trigger left as they were [measured:
+            // The list let go of, and the categories edited [measured:
             // case:memocatedit, its trace: `CategoryEdit`, then
-            // `CategoryFreeList`].
+            // `CategoryFreeList`]; the category what it is after, its name
+            // the trigger's, but for All and the first, whose trigger is
+            // left [read out: +$32662 to +$32690].
             self.write32(list + 12, 0)?;
             self.free(chunk, "CategoryFreeList")?;
             let title = items[usize::from(chosen)].0.clone();
-            self.category_edit(reference, uneditable, &title, current)?;
-            self.cpu.registers.d[0] = 1;
+            let (changed, category) = self.category_edit(reference, uneditable, &title, current)?;
+            if current != ALL_CATEGORIES && current != 0 {
+                let names = self.category_names(reference)?;
+                let name = names.get(usize::from(category)).cloned().unwrap_or_default();
+                self.write(name_at, &name)?;
+                self.write(name_at + name.len() as u32, &[0])?;
+                self.set_category_label(control, name_at)?;
+            }
+            self.write16(category_at, category)?;
+            self.cpu.registers.d[0] = u32::from(changed);
             return Ok(());
         };
         self.write(name_at, &text)?;
@@ -4478,6 +4526,11 @@ impl Engine {
             // "Command:" going before what comes next, the pictures due
             // before it taken first [measured: case:findcommand#timeout].
             self.read_pen_requests();
+            // With no insertion point to turn, as in a field whose text is
+            // selected, asleep [measured: case:corpus/todoplusedit].
+            if !self.inspt.enabled {
+                self.keys_slept_through(-1);
+            }
             if let (Some(until), Some((_, next))) = (self.status_until(), self.next_coming())
                 && until < next
             {
@@ -5396,10 +5449,13 @@ impl Engine {
 enum Edited {
     /// All left as it was.
     Unchanged,
-    /// A category given a name, to be selected after.
-    Named(usize),
+    /// A new category, to be selected after.
+    Made(usize),
+    /// A category renamed, or merged into another: which, and the one to
+    /// be selected after.
+    Renamed(usize, usize),
     /// A category deleted, none selected after.
-    Deleted,
+    Deleted(usize),
 }
 
 impl Engine {

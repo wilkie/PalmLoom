@@ -1,0 +1,181 @@
+about = "TenPin tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-tenpin"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+keys = "x\ny"
+
+[[timeline]]
+at = 2.95
+tap = [81, 146]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+button = "up"
+
+[[timeline]]
+at = 5.25
+tap = [16, 151]
+
+[[timeline]]
+at = 5.85
+tap = [6, 61]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [14, 206]
+
+[[timeline]]
+at = 8.30
+tap = [45, 6]
+
+[[timeline]]
+at = 9.00
+tap = [51, 31]
+
+[[timeline]]
+at = 10.00
+tap = [80, 151]
+
+[[timeline]]
+at = 10.60
+tap = [81, 146]
+
+[[timeline]]
+at = 11.80
+picture = "p2"
+
+[[timeline]]
+at = 12.15
+button = "up"
+
+[[timeline]]
+at = 12.90
+tap = [16, 151]
+
+[[timeline]]
+at = 13.65
+tap = [142, 151]
+
+[[timeline]]
+at = 14.45
+picture = "p3"
+
+[[timeline]]
+at = 14.80
+keys = "a"
+
+[[timeline]]
+at = 15.40
+tap = [135, 33]
+
+[[timeline]]
+at = 16.00
+tap = [81, 146]
+
+[[timeline]]
+at = 16.95
+picture = "p4"
+
+[[timeline]]
+at = 17.30
+tap = [81, 146]
+
+[[timeline]]
+at = 18.05
+tap = [81, 146]
+
+[[timeline]]
+at = 18.65
+tap = [81, 146]
+
+[[timeline]]
+at = 19.60
+picture = "p5"
+
+[[timeline]]
+at = 19.95
+tap = [14, 206]
+
+[[timeline]]
+at = 20.85
+tap = [45, 6]
+
+[[timeline]]
+at = 21.55
+tap = [51, 53]
+
+[[timeline]]
+at = 22.55
+tap = [24, 151]
+
+[[timeline]]
+at = 23.55
+tap = [142, 151]
+
+[[timeline]]
+at = 24.50
+picture = "p6"
+
+[[timeline]]
+at = 24.85
+tap = [14, 206]
+
+[[timeline]]
+at = 25.75
+tap = [45, 6]
+
+[[timeline]]
+at = 26.45
+tap = [81, 20]
+
+[[timeline]]
+at = 27.45
+tap = [80, 151]
+
+[[timeline]]
+at = 28.45
+button = "up"
+
+[[timeline]]
+at = 29.40
+picture = "p7"
+
+[[timeline]]
+at = 29.75
+tap = [14, 206]
+
+[[timeline]]
+at = 30.65
+tap = [45, 6]
+
+[[timeline]]
+at = 31.35
+tap = [81, 42]
+
+[[timeline]]
+at = 32.35
+tap = [99, 58]
+
+[[timeline]]
+at = 32.95
+keys = "q"
+
+[[timeline]]
+at = 33.75
+picture = "p8"

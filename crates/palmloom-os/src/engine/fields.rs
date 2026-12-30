@@ -3552,20 +3552,16 @@ impl Engine {
         self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | size)
     }
 
-    /// A field on the stack drawn with a text item's text: its bounds the
-    /// item's, its font the item's, its text the program's, and after, its
+    /// A field on the stack drawn with a text item's text: its bounds and
+    /// font as they are, its text the program's, and after, its
     /// text let go [measured: case:todo#first, its trace: `FldSetText`,
     /// `FldDrawField`, `FldSetTextHandle` of none].
     pub(super) fn draw_table_text(
         &mut self,
         field: u32,
-        bounds: [i32; 4],
-        font: u8,
         text: u32,
         length: u16,
     ) -> Answer {
-        self.write_rectangle(field + RECT, bounds)?;
-        self.write(field + FONT, &[font])?;
         self.write32(field + TEXT, text)?;
         self.write16(field + LENGTH, length)?;
         self.fields.kept.remove(&field);

@@ -2116,9 +2116,26 @@ Patience's rules (`corpus/patienceabout`) and Pikoban's options
 Graffiti's shift goes with it (`corpus/pbcigarkeys`). `FrmDoDialog` draws only
 a form not shown already, and a field that has the focus keeps the shift its
 program set (`corpus/qmat131dkeys`). PocketNote, Pipe, Plumb and Puzzle leave
-out one picture each, of an animation or a deal the tick seeds. Protractor,
-Pong, Reptoids and Red Dog have no such case, for the same reason, nor has
+out one picture each, of an animation or a deal the tick seeds. Pong,
+Reptoids and Red Dog have no such case, for the same reason, nor has
 PilotHack, which shows the system's own memory.
+
+Thirty-two more agree, Revmaster to Tronic, and Palm Angle with them, and
+three plays that stopped here and not on the device. A scroll button held as
+the Tips opened pages them once and does not end them
+(`corpus/pa_v10keys`, `corpus/ti_v20keys`). An alert's message begins below a
+line of the font set as it is asked for (`corpus/tenpinkeys`).
+`FrmDispatchEvent` gives only an open or a go-to event to the form it names,
+all others to the active form (`corpus/scratchppopup`). `CategoryEdit` is
+there in its three forms, and says whether the category it was given changed
+(`corpus/todoplusedit`). A table's text is drawn in the bounds its load
+routine leaves its field (`corpus/todopluskeys`). Preferences lists the
+program installed among those a button may start
+(`corpus/spacetraderkeys`). A program that divides by zero, or takes any
+other exception it has no vector of its own for, shows "Fatal Exception"
+(`corpus/sbattlezero`). Road, StarBattle and TimeZone leave out the pictures of an
+animation and of an insertion point that moves between fields; StockCalc's
+title is drawn at random, and it has no such case.
 
 ## Risks
 

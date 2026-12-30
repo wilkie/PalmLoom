@@ -95,10 +95,10 @@ impl Engine {
                 continue;
             }
             self.pictures_later()?;
-            if let Some(key) = self.button_next() {
+            if let Some((key, times)) = self.button_keys_next() {
                 // As it goes down, and again as it is let go [measured:
                 // case:tipspages#button down, #button up].
-                for _ in 0..2 {
+                for _ in 0..times {
                     match key {
                         PAGE_UP | PAGE_DOWN => self.help_page(form, field, (up, down), key == PAGE_DOWN)?,
                         _ => return fault(format!("the Tips given key {key:#x}: not measured")),

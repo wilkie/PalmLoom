@@ -1,0 +1,165 @@
+about = "BattleShip tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-ship"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [130, 151]
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [75, 6]
+
+[[timeline]]
+at = 3.95
+tap = [81, 31]
+
+[[timeline]]
+at = 4.95
+button = "down"
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [30, 151]
+
+[[timeline]]
+at = 7.00
+tap = [24, 151]
+
+[[timeline]]
+at = 7.75
+tap = [28, 145]
+
+[[timeline]]
+at = 8.70
+picture = "p1"
+
+[[timeline]]
+at = 9.05
+tap = [33, 75]
+
+[[timeline]]
+at = 10.05
+tap = [80, 151]
+
+[[timeline]]
+at = 10.65
+tap = [80, 151]
+
+[[timeline]]
+at = 11.45
+picture = "p2"
+
+[[timeline]]
+at = 11.80
+tap = [30, 151]
+
+[[timeline]]
+at = 12.55
+button = "up"
+
+[[timeline]]
+at = 13.30
+tap = [130, 151]
+
+[[timeline]]
+at = 14.10
+picture = "p3"
+
+[[timeline]]
+at = 14.45
+tap = [30, 151]
+
+[[timeline]]
+at = 15.20
+tap = [92, 110]
+
+[[timeline]]
+at = 16.20
+tap = [126, 145]
+
+[[timeline]]
+at = 17.15
+picture = "p4"
+
+[[timeline]]
+at = 17.50
+tap = [130, 151]
+
+[[timeline]]
+at = 18.10
+tap = [100, 40]
+
+[[timeline]]
+at = 19.10
+tap = [14, 206]
+
+[[timeline]]
+at = 20.00
+tap = [15, 6]
+
+[[timeline]]
+at = 20.70
+tap = [20, 42]
+
+[[timeline]]
+at = 21.90
+picture = "p5"
+
+[[timeline]]
+at = 22.25
+tap = [24, 151]
+
+[[timeline]]
+at = 22.85
+tap = [130, 151]
+
+[[timeline]]
+at = 23.85
+tap = [24, 151]
+
+[[timeline]]
+at = 24.65
+picture = "p6"
+
+[[timeline]]
+at = 25.00
+tap = [46, 145]
+
+[[timeline]]
+at = 25.75
+tap = [80, 151]
+
+[[timeline]]
+at = 26.50
+tap = [30, 151]
+
+[[timeline]]
+at = 27.70
+picture = "p7"
+
+[[timeline]]
+at = 28.05
+tap = [24, 151]
+
+[[timeline]]
+at = 28.65
+tap = [49, 40]
+
+[[timeline]]
+at = 29.65
+keys = "7"
+
+[[timeline]]
+at = 30.45
+picture = "p8"

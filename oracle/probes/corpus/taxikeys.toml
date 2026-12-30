@@ -1,0 +1,181 @@
+about = "Taxi tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-taxi"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [66, 84]
+
+[[timeline]]
+at = 2.60
+tap = [93, 95]
+
+[[timeline]]
+at = 3.35
+tap = [14, 206]
+
+[[timeline]]
+at = 4.25
+tap = [75, 6]
+
+[[timeline]]
+at = 4.95
+tap = [81, 42]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [82, 66]
+
+[[timeline]]
+at = 7.25
+tap = [16, 151]
+
+[[timeline]]
+at = 7.85
+keys = "x\ny"
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [24, 151]
+
+[[timeline]]
+at = 9.60
+tap = [93, 95]
+
+[[timeline]]
+at = 10.35
+tap = [59, 103]
+
+[[timeline]]
+at = 11.55
+picture = "p2"
+
+[[timeline]]
+at = 11.90
+tap = [93, 95]
+
+[[timeline]]
+at = 12.90
+tap = [82, 66]
+
+[[timeline]]
+at = 13.50
+tap = [66, 84]
+
+[[timeline]]
+at = 14.30
+picture = "p3"
+
+[[timeline]]
+at = 14.65
+tap = [117, 33]
+
+[[timeline]]
+at = 15.65
+tap = [14, 206]
+
+[[timeline]]
+at = 16.55
+tap = [15, 6]
+
+[[timeline]]
+at = 17.25
+tap = [51, 31]
+
+[[timeline]]
+at = 18.25
+tap = [82, 66]
+
+[[timeline]]
+at = 19.05
+picture = "p4"
+
+[[timeline]]
+at = 19.40
+tap = [14, 206]
+
+[[timeline]]
+at = 20.30
+tap = [15, 6]
+
+[[timeline]]
+at = 21.00
+tap = [51, 53]
+
+[[timeline]]
+at = 22.00
+tap = [66, 84]
+
+[[timeline]]
+at = 22.60
+keys = "Hi"
+
+[[timeline]]
+at = 23.40
+picture = "p5"
+
+[[timeline]]
+at = 23.75
+tap = [82, 66]
+
+[[timeline]]
+at = 24.50
+tap = [82, 66]
+
+[[timeline]]
+at = 25.25
+tap = [82, 66]
+
+[[timeline]]
+at = 26.05
+picture = "p6"
+
+[[timeline]]
+at = 26.40
+tap = [93, 95]
+
+[[timeline]]
+at = 27.15
+keys = "q"
+
+[[timeline]]
+at = 27.75
+tap = [14, 206]
+
+[[timeline]]
+at = 28.65
+tap = [15, 6]
+
+[[timeline]]
+at = 29.35
+tap = [20, 42]
+
+[[timeline]]
+at = 30.55
+picture = "p7"
+
+[[timeline]]
+at = 30.90
+button = "down"
+
+[[timeline]]
+at = 31.65
+keys = "."
+
+[[timeline]]
+at = 32.25
+tap = [115, 20]
+
+[[timeline]]
+at = 33.05
+picture = "p8"

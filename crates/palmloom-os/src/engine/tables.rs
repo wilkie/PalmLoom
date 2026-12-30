@@ -643,11 +643,14 @@ impl Engine {
             bounds,
             slots,
         });
-        self.call_load_routine(routine, table, row, column, false, steps)
+        self.call_load_routine(routine, table, row, column, Some(bounds), steps)
     }
 
-    /// A text item's routine called to load it, editable or not, the steps
-    /// after it waiting; the slots it answers in are just under the stack.
+    /// A text item's routine called to load it, to be drawn in bounds or,
+    /// without them, edited, the steps after it waiting; the field given the
+    /// item's bounds and font before, which the routine may change
+    /// [measured: case:corpus/todopluskeys, made narrower for an icon at
+    /// its right]; the slots it answers in are just under the stack.
     /// Without one, the field has no text [read out: Palm III ROM 3.0
     /// +$4C8AA; measured: case:tblload].
     fn call_load_routine(
@@ -656,9 +659,10 @@ impl Engine {
         table: u32,
         row: u16,
         column: u16,
-        editable: bool,
+        drawn: Option<[i32; 4]>,
         steps: VecDeque<Step>,
     ) -> Answer {
+        let editable = drawn.is_none();
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let slots = sp - 8;
         self.write(slots, &[0; 8])?;
@@ -677,13 +681,17 @@ impl Engine {
         self.ready_table_field(field, fixed)?;
         if editable {
             self.release_field_text(field)?;
-            let item = self.item_at(table, row, column)?;
-            if let Some([x, y, wide, tall]) = self.item_bounds(table, row, column)? {
-                let wide = self.text_wide(item, wide)?;
-                self.write_rectangle(field + 2, [x, y, wide, tall])?;
-            }
-            self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;
         }
+        let item = self.item_at(table, row, column)?;
+        let bounds = match drawn {
+            None => self.item_bounds(table, row, column)?,
+            drawn => drawn,
+        };
+        if let Some([x, y, wide, tall]) = bounds {
+            let wide = self.text_wide(item, wide)?;
+            self.write_rectangle(field + 2, [x, y, wide, tall])?;
+        }
+        self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;
         if routine == 0 {
             return self.run_steps(steps);
         }
@@ -719,7 +727,7 @@ impl Engine {
         table: u32,
         row: u16,
         column: u16,
-        [x, y, wide, tall]: [i32; 4],
+        [x, y, wide, _]: [i32; 4],
         slots: u32,
     ) -> Answer {
         let item = self.item_at(table, row, column)?;
@@ -729,7 +737,6 @@ impl Engine {
             self.read16(slots + 6)?,
         );
         let note = self.byte(item)? == TEXT_NOTE_ITEM;
-        let text_wide = self.text_wide(item, wide)?;
         // The routine may have given the field its text itself, which what
         // it answers does not change [read out: Palm III ROM 3.0 +$4C8E0;
         // measured: case:tblload#its own].
@@ -754,17 +761,10 @@ impl Engine {
             }
             (text, length)
         };
-        let font = self.byte(item + ITEM_FONT)?;
         // Besides its drawing, the field given the text and let go of it
         // (the Address Book's edit view, its rows traced).
         self.cpu.cycles += 46_000;
-        self.draw_table_text(
-            slots - FIELD_SIZE,
-            [x, y, text_wide, tall],
-            font,
-            text,
-            length,
-        )?;
+        self.draw_table_text(field, text, length)?;
         // The stack left clear of it.
         self.write(slots - FIELD_SIZE, &[0; FIELD_SIZE as usize])?;
         if note {
@@ -1642,7 +1642,7 @@ impl Engine {
             },
             Step::Answer(0),
         ]);
-        self.call_load_routine(routine, table, row, column, true, steps)?;
+        self.call_load_routine(routine, table, row, column, None, steps)?;
         Ok(false)
     }
 
@@ -1776,7 +1776,7 @@ impl Engine {
             column,
             slots,
         }]);
-        self.call_load_routine(routine, table, row, column, true, steps)
+        self.call_load_routine(routine, table, row, column, None, steps)
     }
 
     /// A text loaded to be edited, its routine's error, if any, not heeded

@@ -1,0 +1,29 @@
+about = "StarBattle: divided by zero, the device saying Fatal Exception"
+program = "game-sbattle"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [79, 129]
+
+[[timeline]]
+at = 3.10
+tap = [14, 206]
+
+[[timeline]]
+at = 4.00
+tap = [45, 6]
+
+[[timeline]]
+at = 4.70
+tap = [51, 31]
+
+[[timeline]]
+at = 5.90
+picture = "p0"

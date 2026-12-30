@@ -1,0 +1,165 @@
+about = "Salvo tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-salvo"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [111, 52]
+
+[[timeline]]
+at = 2.95
+tap = [120, 6]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [120, 26]
+
+[[timeline]]
+at = 5.25
+tap = [120, 87]
+
+[[timeline]]
+at = 5.85
+tap = [80, 151]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [101, 158]
+
+[[timeline]]
+at = 8.40
+tap = [16, 151]
+
+[[timeline]]
+at = 9.15
+keys = "Hi"
+
+[[timeline]]
+at = 9.95
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+keys = "x\ny"
+
+[[timeline]]
+at = 10.90
+tap = [120, 56]
+
+[[timeline]]
+at = 11.65
+tap = [120, 106]
+
+[[timeline]]
+at = 12.60
+picture = "p3"
+
+[[timeline]]
+at = 12.95
+tap = [73, 136]
+
+[[timeline]]
+at = 13.95
+button = "up"
+
+[[timeline]]
+at = 14.70
+tap = [14, 206]
+
+[[timeline]]
+at = 15.60
+tap = [15, 6]
+
+[[timeline]]
+at = 16.30
+tap = [20, 31]
+
+[[timeline]]
+at = 17.50
+picture = "p4"
+
+[[timeline]]
+at = 17.85
+tap = [120, 41]
+
+[[timeline]]
+at = 18.85
+tap = [120, 106]
+
+[[timeline]]
+at = 19.45
+tap = [80, 151]
+
+[[timeline]]
+at = 20.65
+picture = "p5"
+
+[[timeline]]
+at = 21.00
+keys = "a"
+
+[[timeline]]
+at = 21.60
+keys = "a"
+
+[[timeline]]
+at = 22.20
+tap = [120, 26]
+
+[[timeline]]
+at = 23.15
+picture = "p6"
+
+[[timeline]]
+at = 23.50
+tap = [120, 71]
+
+[[timeline]]
+at = 24.10
+tap = [80, 151]
+
+[[timeline]]
+at = 24.70
+tap = [141, 126]
+
+[[timeline]]
+at = 25.50
+picture = "p7"
+
+[[timeline]]
+at = 25.85
+tap = [45, 51]
+
+[[timeline]]
+at = 26.45
+tap = [14, 206]
+
+[[timeline]]
+at = 27.35
+tap = [45, 6]
+
+[[timeline]]
+at = 28.05
+tap = [81, 20]
+
+[[timeline]]
+at = 29.05
+tap = [120, 86]
+
+[[timeline]]
+at = 30.00
+picture = "p8"

@@ -1,0 +1,201 @@
+about = "Road tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-road"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 31]
+
+[[timeline]]
+at = 4.20
+tap = [14, 206]
+
+[[timeline]]
+at = 5.10
+tap = [45, 6]
+
+[[timeline]]
+at = 5.80
+tap = [81, 20]
+
+[[timeline]]
+at = 6.80
+tap = [80, 151]
+
+[[timeline]]
+at = 7.60
+picture = "p0"
+
+[[timeline]]
+at = 7.95
+tap = [123, 115]
+
+[[timeline]]
+at = 8.70
+tap = [80, 151]
+
+[[timeline]]
+at = 9.30
+keys = "12"
+
+[[timeline]]
+at = 10.10
+picture = "p1"
+
+[[timeline]]
+at = 10.45
+tap = [14, 206]
+
+[[timeline]]
+at = 11.35
+tap = [75, 6]
+
+[[timeline]]
+at = 12.05
+tap = [81, 53]
+
+[[timeline]]
+at = 13.05
+tap = [75, 59]
+
+[[timeline]]
+at = 13.80
+tap = [123, 59]
+
+[[timeline]]
+at = 15.10
+tap = [14, 206]
+
+[[timeline]]
+at = 16.00
+tap = [45, 6]
+
+[[timeline]]
+at = 16.70
+tap = [20, 42]
+
+[[timeline]]
+at = 17.70
+tap = [75, 115]
+
+[[timeline]]
+at = 18.30
+tap = [14, 206]
+
+[[timeline]]
+at = 19.20
+tap = [45, 6]
+
+[[timeline]]
+at = 19.90
+tap = [20, 20]
+
+[[timeline]]
+at = 21.10
+picture = "p3"
+
+[[timeline]]
+at = 21.45
+keys = "7"
+
+[[timeline]]
+at = 22.05
+tap = [14, 206]
+
+[[timeline]]
+at = 22.95
+tap = [15, 6]
+
+[[timeline]]
+at = 23.65
+tap = [51, 31]
+
+[[timeline]]
+at = 24.65
+tap = [28, 59]
+
+[[timeline]]
+at = 25.60
+picture = "p4"
+
+[[timeline]]
+at = 25.95
+tap = [16, 151]
+
+[[timeline]]
+at = 26.70
+keys = "x\ny"
+
+[[timeline]]
+at = 27.30
+button = "up"
+
+[[timeline]]
+at = 28.25
+picture = "p5"
+
+[[timeline]]
+at = 28.60
+tap = [75, 115]
+
+[[timeline]]
+at = 29.20
+tap = [75, 59]
+
+[[timeline]]
+at = 29.95
+tap = [43, 78]
+
+[[timeline]]
+at = 30.75
+picture = "p6"
+
+[[timeline]]
+at = 31.10
+tap = [27, 115]
+
+[[timeline]]
+at = 32.10
+button = "down"
+
+[[timeline]]
+at = 32.85
+tap = [14, 206]
+
+[[timeline]]
+at = 33.75
+tap = [45, 6]
+
+[[timeline]]
+at = 34.45
+tap = [20, 20]
+
+[[timeline]]
+at = 35.65
+picture = "p7"
+
+[[timeline]]
+at = 36.00
+tap = [28, 59]
+
+[[timeline]]
+at = 36.75
+button = "down"
+
+[[timeline]]
+at = 37.50
+tap = [75, 59]
+
+[[timeline]]
+at = 38.70
+picture = "p8"

@@ -1,0 +1,189 @@
+about = "TIMER tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-ti-v20"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [61, 122]
+
+[[timeline]]
+at = 2.35
+tap = [12, 117]
+
+[[timeline]]
+at = 3.35
+tap = [46, 134]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [14, 206]
+
+[[timeline]]
+at = 5.80
+tap = [75, 6]
+
+[[timeline]]
+at = 6.50
+tap = [51, 31]
+
+[[timeline]]
+at = 7.50
+tap = [14, 206]
+
+[[timeline]]
+at = 8.40
+tap = [15, 6]
+
+[[timeline]]
+at = 9.10
+tap = [81, 31]
+
+[[timeline]]
+at = 10.10
+tap = [16, 151]
+
+[[timeline]]
+at = 11.05
+picture = "p1"
+
+[[timeline]]
+at = 11.40
+tap = [24, 151]
+
+[[timeline]]
+at = 12.40
+tap = [63, 134]
+
+[[timeline]]
+at = 13.00
+tap = [16, 151]
+
+[[timeline]]
+at = 13.95
+picture = "p2"
+
+[[timeline]]
+at = 14.30
+tap = [101, 110]
+
+[[timeline]]
+at = 15.30
+keys = "a"
+
+[[timeline]]
+at = 15.90
+keys = "12"
+
+[[timeline]]
+at = 16.70
+picture = "p3"
+
+[[timeline]]
+at = 17.05
+tap = [80, 117]
+
+[[timeline]]
+at = 17.65
+tap = [16, 151]
+
+[[timeline]]
+at = 18.40
+button = "down"
+
+[[timeline]]
+at = 19.35
+picture = "p4"
+
+[[timeline]]
+at = 19.70
+tap = [114, 134]
+
+[[timeline]]
+at = 20.30
+tap = [14, 206]
+
+[[timeline]]
+at = 21.20
+tap = [45, 6]
+
+[[timeline]]
+at = 21.90
+tap = [20, 31]
+
+[[timeline]]
+at = 22.90
+tap = [80, 151]
+
+[[timeline]]
+at = 24.10
+picture = "p5"
+
+[[timeline]]
+at = 24.45
+button = "up"
+
+[[timeline]]
+at = 25.20
+tap = [152, 99]
+
+[[timeline]]
+at = 26.20
+tap = [24, 151]
+
+[[timeline]]
+at = 27.00
+picture = "p6"
+
+[[timeline]]
+at = 27.35
+tap = [14, 206]
+
+[[timeline]]
+at = 28.25
+tap = [15, 6]
+
+[[timeline]]
+at = 28.95
+tap = [20, 31]
+
+[[timeline]]
+at = 29.95
+tap = [16, 151]
+
+[[timeline]]
+at = 30.55
+tap = [14, 206]
+
+[[timeline]]
+at = 31.45
+tap = [75, 6]
+
+[[timeline]]
+at = 32.15
+tap = [20, 20]
+
+[[timeline]]
+at = 33.35
+picture = "p7"
+
+[[timeline]]
+at = 33.70
+keys = "12"
+
+[[timeline]]
+at = 34.30
+tap = [16, 151]
+
+[[timeline]]
+at = 34.90
+keys = "a"
+
+[[timeline]]
+at = 35.70
+picture = "p8"

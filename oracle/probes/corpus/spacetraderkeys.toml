@@ -1,0 +1,165 @@
+about = "Space Trader tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-spacetrader"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 20]
+
+[[timeline]]
+at = 4.20
+tap = [80, 143]
+
+[[timeline]]
+at = 4.95
+tap = [120, 116]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [36, 75]
+
+[[timeline]]
+at = 6.85
+tap = [17, 142]
+
+[[timeline]]
+at = 7.45
+keys = "x\ny"
+
+[[timeline]]
+at = 8.25
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+tap = [80, 151]
+
+[[timeline]]
+at = 9.35
+keys = "Hi"
+
+[[timeline]]
+at = 9.95
+tap = [110, 96]
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.50
+button = "down"
+
+[[timeline]]
+at = 12.25
+button = "up"
+
+[[timeline]]
+at = 13.00
+tap = [56, 94]
+
+[[timeline]]
+at = 13.80
+picture = "p3"
+
+[[timeline]]
+at = 14.15
+tap = [95, 101]
+
+[[timeline]]
+at = 14.75
+tap = [36, 125]
+
+[[timeline]]
+at = 15.35
+tap = [140, 6]
+
+[[timeline]]
+at = 16.55
+picture = "p4"
+
+[[timeline]]
+at = 16.90
+tap = [127, 6]
+
+[[timeline]]
+at = 17.50
+tap = [116, 47]
+
+[[timeline]]
+at = 18.50
+button = "up"
+
+[[timeline]]
+at = 19.45
+picture = "p5"
+
+[[timeline]]
+at = 19.80
+tap = [141, 60]
+
+[[timeline]]
+at = 20.55
+tap = [93, 23]
+
+[[timeline]]
+at = 21.55
+tap = [80, 143]
+
+[[timeline]]
+at = 22.75
+picture = "p6"
+
+[[timeline]]
+at = 23.10
+tap = [47, 146]
+
+[[timeline]]
+at = 24.10
+tap = [36, 125]
+
+[[timeline]]
+at = 25.10
+tap = [68, 48]
+
+[[timeline]]
+at = 25.90
+picture = "p7"
+
+[[timeline]]
+at = 26.25
+tap = [14, 206]
+
+[[timeline]]
+at = 27.15
+tap = [15, 6]
+
+[[timeline]]
+at = 27.85
+tap = [81, 53]
+
+[[timeline]]
+at = 28.85
+tap = [107, 136]
+
+[[timeline]]
+at = 29.45
+tap = [95, 91]
+
+[[timeline]]
+at = 30.65
+picture = "p8"

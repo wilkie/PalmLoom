@@ -168,7 +168,9 @@ impl Engine {
     /// up: each database of the type, and of the creator unless it is
     /// nought, named by its `tAIN` 1000 where it has one -- Calc, Prefs,
     /// Applications -- and in the order `StrCompare` gives the names, the
-    /// probe running among them [measured: case:dblist#named]. Not looked
+    /// program installed among them [measured: case:dblist#named], whatever
+    /// runs, as Preferences lists it for a button [measured:
+    /// `case:corpus/spacetraderkeys`]. Not looked
     /// up, of one, as HotSync's of 'htal' [measured: case:dblist#htal];
     /// of more, their order is not measured. Of none, not so, the count
     /// nought and the list a handle already freed [read out: Palm III ROM
@@ -182,9 +184,13 @@ impl Engine {
         }
         let creator = (creator != 0).then_some(creator.to_be_bytes());
         let mut found = self.listed_databases(kind, creator, lookup)?;
-        let own = self.own_header();
+        let (own, resources) = &*self.own;
         if own.kind.0 == kind && creator.is_none_or(|creator| own.creator.0 == creator) {
-            let name = own.name.clone();
+            let called = resources.iter().find(|(kind, id, _)| lookup && kind.0 == *b"tAIN" && *id == 1000);
+            let name = called.map_or_else(
+                || own.name.clone(),
+                |(.., text)| text.split(|&byte| byte == 0).next().unwrap_or(&[]).to_vec(),
+            );
             found.push((name, super::launched::SELF, own.creator.0, own.kind.0, own.version));
         }
         let value = |text: &[u8], at: usize| {
@@ -213,19 +219,6 @@ impl Engine {
             return fault("SysCreateDataBaseList, not looked up, of more than one: not measured");
         }
         self.list_databases(&found, count_at, handle_at)
-    }
-
-    /// The header of the program the probe is, under any that
-    /// `SysAppLaunch` runs.
-    fn own_header(&self) -> &palmloom_pdb::Header {
-        self.forms
-            .waiting
-            .iter()
-            .find_map(|waiting| match waiting {
-                super::forms::Waiting::Launched { program, .. } => Some(&program.header),
-                _ => None,
-            })
-            .unwrap_or(&self.header)
     }
 
     /// The ROM's databases of a type, and of a creator where one is given:

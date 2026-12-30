@@ -1548,7 +1548,7 @@ impl Engine {
     /// one enabled turn, the timeout negative still: only -1 is cut short
     /// for it [read out: +$33302 to +$3330C; measured:
     /// `case:corpus/ms_v15keys`, its trace, waiting for $FFFF0002].
-    fn keys_slept_through(&mut self, timeout: i32) {
+    pub(super) fn keys_slept_through(&mut self, timeout: i32) {
         if timeout >= 0 || self.next_waking().is_some() || self.alarms.any_set() {
             return;
         }
@@ -2108,16 +2108,28 @@ impl Engine {
     /// time passing to it, for a dialog that waits inside a call; its key
     /// as it is let go is the dialog's too.
     pub(super) fn button_next(&mut self) -> Option<u16> {
+        self.button_keys_next().map(|(character, _)| character)
+    }
+
+    /// The same, and how many keys it gives: one as it goes down and one
+    /// as it is let go, or the last alone, of a button that was down as
+    /// the dialog opened [measured: `case:corpus/pa_v10keys`, its trace:
+    /// `FrmHelp` for a scroll button's first key, paged by its second].
+    pub(super) fn button_keys_next(&mut self) -> Option<(u16, u32)> {
         self.read_pen_requests();
         let (index, _) = self.next_coming()?;
-        if !matches!(self.events.later.get(index), Some(Later::Button { .. })) {
+        if !matches!(self.events.later.get(index), Some(Later::Button { .. } | Later::Key { .. })) {
             return None;
         }
         match self.events.later.remove(index) {
             Some(Later::Button { character, at, early, held }) => {
                 self.events.button_presses.push((character, at, early, held));
                 self.events.ticks = self.events.ticks.max(at + held);
-                Some(character)
+                Some((character, 2))
+            }
+            Some(Later::Key { key: [character, ..], at, .. }) => {
+                self.events.ticks = self.events.ticks.max(at);
+                Some((character, 1))
             }
             _ => None,
         }

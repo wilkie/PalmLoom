@@ -1,0 +1,181 @@
+about = "RollEm tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-rollem"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [45, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 53]
+
+[[timeline]]
+at = 4.20
+tap = [108, 57]
+
+[[timeline]]
+at = 5.20
+tap = [58, 57]
+
+[[timeline]]
+at = 6.40
+picture = "p0"
+
+[[timeline]]
+at = 6.75
+tap = [80, 151]
+
+[[timeline]]
+at = 7.35
+tap = [130, 152]
+
+[[timeline]]
+at = 8.10
+tap = [58, 57]
+
+[[timeline]]
+at = 9.30
+picture = "p1"
+
+[[timeline]]
+at = 9.65
+tap = [58, 57]
+
+[[timeline]]
+at = 10.40
+tap = [58, 57]
+
+[[timeline]]
+at = 11.00
+tap = [14, 206]
+
+[[timeline]]
+at = 11.90
+tap = [75, 6]
+
+[[timeline]]
+at = 12.60
+tap = [51, 53]
+
+[[timeline]]
+at = 13.80
+picture = "p2"
+
+[[timeline]]
+at = 14.15
+tap = [80, 143]
+
+[[timeline]]
+at = 14.90
+tap = [117, 153]
+
+[[timeline]]
+at = 15.50
+tap = [58, 57]
+
+[[timeline]]
+at = 16.30
+picture = "p3"
+
+[[timeline]]
+at = 16.65
+tap = [14, 206]
+
+[[timeline]]
+at = 17.55
+tap = [75, 6]
+
+[[timeline]]
+at = 18.25
+tap = [81, 53]
+
+[[timeline]]
+at = 19.25
+tap = [58, 57]
+
+[[timeline]]
+at = 20.00
+tap = [24, 151]
+
+[[timeline]]
+at = 20.80
+picture = "p4"
+
+[[timeline]]
+at = 21.15
+tap = [75, 141]
+
+[[timeline]]
+at = 21.75
+tap = [117, 170]
+
+[[timeline]]
+at = 22.75
+tap = [14, 206]
+
+[[timeline]]
+at = 23.65
+tap = [45, 6]
+
+[[timeline]]
+at = 24.35
+tap = [81, 42]
+
+[[timeline]]
+at = 25.55
+picture = "p5"
+
+[[timeline]]
+at = 25.90
+tap = [130, 152]
+
+[[timeline]]
+at = 26.90
+tap = [16, 151]
+
+[[timeline]]
+at = 27.90
+keys = "q"
+
+[[timeline]]
+at = 28.70
+picture = "p6"
+
+[[timeline]]
+at = 29.05
+tap = [24, 151]
+
+[[timeline]]
+at = 30.05
+tap = [108, 57]
+
+[[timeline]]
+at = 30.80
+keys = "q"
+
+[[timeline]]
+at = 31.60
+picture = "p7"
+
+[[timeline]]
+at = 31.95
+tap = [119, 140]
+
+[[timeline]]
+at = 32.70
+tap = [16, 151]
+
+[[timeline]]
+at = 33.70
+tap = [132, 34]
+
+[[timeline]]
+at = 34.50
+picture = "p8"

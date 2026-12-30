@@ -1,0 +1,157 @@
+about = "StarBattle tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-sbattle"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [67, 80]
+
+[[timeline]]
+at = 2.35
+tap = [110, 77]
+
+[[timeline]]
+at = 3.35
+tap = [80, 143]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [80, 151]
+
+[[timeline]]
+at = 5.25
+tap = [92, 80]
+
+[[timeline]]
+at = 6.00
+tap = [14, 206]
+
+[[timeline]]
+at = 6.90
+tap = [75, 6]
+
+[[timeline]]
+at = 7.60
+tap = [51, 20]
+
+[[timeline]]
+at = 8.80
+picture = "p1"
+
+[[timeline]]
+at = 9.15
+tap = [15, 142]
+
+[[timeline]]
+at = 9.90
+tap = [42, 80]
+
+[[timeline]]
+at = 10.50
+keys = "x\ny"
+
+[[timeline]]
+at = 11.30
+picture = "p2"
+
+[[timeline]]
+at = 11.65
+tap = [103, 135]
+
+[[timeline]]
+at = 12.65
+tap = [42, 80]
+
+[[timeline]]
+at = 13.25
+tap = [79, 129]
+
+[[timeline]]
+at = 14.20
+picture = "p3"
+
+[[timeline]]
+at = 14.55
+keys = "12"
+
+[[timeline]]
+at = 15.15
+tap = [16, 151]
+
+[[timeline]]
+at = 15.75
+keys = "a"
+
+[[timeline]]
+at = 16.55
+picture = "p4"
+
+[[timeline]]
+at = 16.90
+tap = [16, 151]
+
+[[timeline]]
+at = 17.90
+tap = [14, 98]
+
+[[timeline]]
+at = 18.50
+keys = "."
+
+[[timeline]]
+at = 19.30
+picture = "p5"
+
+[[timeline]]
+at = 19.65
+keys = "a"
+
+[[timeline]]
+at = 20.25
+tap = [94, 150]
+
+[[timeline]]
+at = 20.85
+tap = [79, 129]
+
+[[timeline]]
+at = 21.65
+picture = "p6"
+
+[[timeline]]
+at = 22.00
+tap = [16, 151]
+
+[[timeline]]
+at = 23.00
+tap = [114, 72]
+
+[[timeline]]
+at = 24.00
+tap = [14, 206]
+
+[[timeline]]
+at = 24.90
+tap = [75, 6]
+
+[[timeline]]
+at = 25.60
+tap = [81, 31]
+
+[[timeline]]
+at = 27.15
+keys = "x\ny"
+
+[[timeline]]
+at = 27.75
+tap = [80, 151]
+
+[[timeline]]
+at = 28.75
+tap = [92, 80]

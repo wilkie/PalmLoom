@@ -1,0 +1,197 @@
+about = "ANGLE tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-pa-v10"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [143, 7]
+
+[[timeline]]
+at = 3.10
+tap = [143, 7]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [9, 153]
+
+[[timeline]]
+at = 5.65
+button = "down"
+
+[[timeline]]
+at = 6.40
+tap = [14, 206]
+
+[[timeline]]
+at = 7.30
+tap = [15, 6]
+
+[[timeline]]
+at = 8.00
+tap = [20, 31]
+
+[[timeline]]
+at = 9.20
+picture = "p1"
+
+[[timeline]]
+at = 9.55
+tap = [24, 151]
+
+[[timeline]]
+at = 10.55
+tap = [80, 151]
+
+[[timeline]]
+at = 11.30
+keys = "a"
+
+[[timeline]]
+at = 12.10
+picture = "p2"
+
+[[timeline]]
+at = 12.45
+tap = [14, 206]
+
+[[timeline]]
+at = 13.35
+tap = [45, 6]
+
+[[timeline]]
+at = 14.05
+tap = [81, 53]
+
+[[timeline]]
+at = 15.05
+tap = [143, 151]
+
+[[timeline]]
+at = 16.05
+tap = [14, 206]
+
+[[timeline]]
+at = 16.95
+tap = [45, 6]
+
+[[timeline]]
+at = 17.65
+tap = [81, 20]
+
+[[timeline]]
+at = 18.85
+picture = "p3"
+
+[[timeline]]
+at = 19.20
+tap = [9, 153]
+
+[[timeline]]
+at = 19.80
+tap = [9, 153]
+
+[[timeline]]
+at = 20.80
+keys = "Hi"
+
+[[timeline]]
+at = 21.60
+picture = "p4"
+
+[[timeline]]
+at = 21.95
+keys = "a"
+
+[[timeline]]
+at = 22.55
+tap = [80, 151]
+
+[[timeline]]
+at = 23.30
+tap = [16, 151]
+
+[[timeline]]
+at = 24.50
+picture = "p5"
+
+[[timeline]]
+at = 24.85
+tap = [137, 135]
+
+[[timeline]]
+at = 25.85
+tap = [143, 151]
+
+[[timeline]]
+at = 26.85
+tap = [14, 206]
+
+[[timeline]]
+at = 27.75
+tap = [75, 6]
+
+[[timeline]]
+at = 28.45
+tap = [81, 20]
+
+[[timeline]]
+at = 29.65
+picture = "p6"
+
+[[timeline]]
+at = 30.00
+tap = [24, 151]
+
+[[timeline]]
+at = 31.00
+tap = [14, 206]
+
+[[timeline]]
+at = 31.90
+tap = [15, 6]
+
+[[timeline]]
+at = 32.60
+tap = [51, 42]
+
+[[timeline]]
+at = 33.60
+tap = [99, 32]
+
+[[timeline]]
+at = 34.55
+picture = "p7"
+
+[[timeline]]
+at = 34.90
+tap = [112, 63]
+
+[[timeline]]
+at = 35.65
+tap = [14, 206]
+
+[[timeline]]
+at = 36.55
+tap = [45, 6]
+
+[[timeline]]
+at = 37.25
+tap = [51, 20]
+
+[[timeline]]
+at = 38.25
+tap = [9, 153]
+
+[[timeline]]
+at = 39.05
+picture = "p8"

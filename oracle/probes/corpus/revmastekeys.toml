@@ -1,0 +1,205 @@
+about = "RevMaster tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-revmaste"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 31]
+
+[[timeline]]
+at = 4.20
+keys = "12"
+
+[[timeline]]
+at = 4.80
+tap = [14, 206]
+
+[[timeline]]
+at = 5.70
+tap = [15, 6]
+
+[[timeline]]
+at = 6.40
+tap = [81, 31]
+
+[[timeline]]
+at = 7.60
+picture = "p0"
+
+[[timeline]]
+at = 7.95
+tap = [132, 90]
+
+[[timeline]]
+at = 8.55
+tap = [124, 79]
+
+[[timeline]]
+at = 9.55
+button = "up"
+
+[[timeline]]
+at = 10.50
+picture = "p1"
+
+[[timeline]]
+at = 10.85
+tap = [124, 43]
+
+[[timeline]]
+at = 11.85
+keys = "q"
+
+[[timeline]]
+at = 12.45
+keys = "a"
+
+[[timeline]]
+at = 13.25
+picture = "p2"
+
+[[timeline]]
+at = 13.60
+tap = [124, 79]
+
+[[timeline]]
+at = 14.35
+tap = [14, 206]
+
+[[timeline]]
+at = 15.25
+tap = [75, 6]
+
+[[timeline]]
+at = 15.95
+tap = [81, 53]
+
+[[timeline]]
+at = 16.95
+tap = [16, 151]
+
+[[timeline]]
+at = 18.15
+picture = "p3"
+
+[[timeline]]
+at = 18.50
+keys = "a"
+
+[[timeline]]
+at = 19.10
+tap = [14, 206]
+
+[[timeline]]
+at = 20.00
+tap = [75, 6]
+
+[[timeline]]
+at = 20.70
+tap = [81, 31]
+
+[[timeline]]
+at = 21.70
+tap = [124, 27]
+
+[[timeline]]
+at = 22.50
+picture = "p4"
+
+[[timeline]]
+at = 22.85
+keys = "q"
+
+[[timeline]]
+at = 23.45
+tap = [50, 139]
+
+[[timeline]]
+at = 24.05
+tap = [14, 206]
+
+[[timeline]]
+at = 24.95
+tap = [75, 6]
+
+[[timeline]]
+at = 25.65
+tap = [51, 53]
+
+[[timeline]]
+at = 26.85
+picture = "p5"
+
+[[timeline]]
+at = 27.20
+tap = [22, 137]
+
+[[timeline]]
+at = 28.20
+tap = [126, 106]
+
+[[timeline]]
+at = 28.80
+keys = "q"
+
+[[timeline]]
+at = 29.60
+picture = "p6"
+
+[[timeline]]
+at = 29.95
+tap = [22, 43]
+
+[[timeline]]
+at = 30.95
+tap = [124, 27]
+
+[[timeline]]
+at = 31.70
+tap = [14, 206]
+
+[[timeline]]
+at = 32.60
+tap = [45, 6]
+
+[[timeline]]
+at = 33.30
+tap = [51, 31]
+
+[[timeline]]
+at = 34.50
+picture = "p7"
+
+[[timeline]]
+at = 34.85
+tap = [130, 22]
+
+[[timeline]]
+at = 35.45
+button = "up"
+
+[[timeline]]
+at = 36.20
+tap = [14, 206]
+
+[[timeline]]
+at = 37.10
+tap = [15, 6]
+
+[[timeline]]
+at = 37.80
+tap = [81, 53]
+
+[[timeline]]
+at = 39.00
+picture = "p8"
