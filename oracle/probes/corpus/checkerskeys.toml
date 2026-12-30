@@ -1,0 +1,157 @@
+about = "Checkers tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-checkers"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [120, 100]
+
+[[timeline]]
+at = 2.35
+tap = [143, 145]
+
+[[timeline]]
+at = 3.10
+tap = [130, 124]
+
+[[timeline]]
+at = 4.45
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+keys = "x\ny"
+
+[[timeline]]
+at = 5.25
+tap = [123, 18]
+
+[[timeline]]
+at = 5.85
+tap = [9, 58]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [94, 88]
+
+[[timeline]]
+at = 8.40
+tap = [123, 142]
+
+[[timeline]]
+at = 9.15
+tap = [41, 155]
+
+[[timeline]]
+at = 10.50
+picture = "p2"
+
+[[timeline]]
+at = 10.70
+tap = [10, 47]
+
+[[timeline]]
+at = 11.45
+tap = [66, 31]
+
+[[timeline]]
+at = 12.05
+tap = [19, 127]
+
+[[timeline]]
+at = 13.00
+picture = "p3"
+
+[[timeline]]
+at = 13.20
+keys = "a"
+
+[[timeline]]
+at = 13.80
+tap = [34, 34]
+
+[[timeline]]
+at = 14.80
+tap = [65, 80]
+
+[[timeline]]
+at = 15.90
+picture = "p4"
+
+[[timeline]]
+at = 16.10
+tap = [146, 142]
+
+[[timeline]]
+at = 16.70
+keys = "."
+
+[[timeline]]
+at = 17.30
+button = "down"
+
+[[timeline]]
+at = 18.40
+picture = "p5"
+
+[[timeline]]
+at = 18.60
+tap = [146, 93]
+
+[[timeline]]
+at = 19.35
+tap = [102, 140]
+
+[[timeline]]
+at = 19.95
+tap = [14, 206]
+
+[[timeline]]
+at = 20.85
+tap = [15, 6]
+
+[[timeline]]
+at = 21.55
+tap = [20, 31]
+
+[[timeline]]
+at = 22.90
+picture = "p6"
+
+[[timeline]]
+at = 23.10
+tap = [73, 109]
+
+[[timeline]]
+at = 23.85
+tap = [132, 85]
+
+[[timeline]]
+at = 24.60
+tap = [153, 77]
+
+[[timeline]]
+at = 25.95
+picture = "p7"
+
+[[timeline]]
+at = 26.15
+tap = [24, 47]
+
+[[timeline]]
+at = 26.75
+tap = [17, 54]
+
+[[timeline]]
+at = 27.75
+tap = [103, 19]
+
+[[timeline]]
+at = 28.85
+picture = "p8"

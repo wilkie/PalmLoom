@@ -1,0 +1,149 @@
+about = "BoulderMan tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-bm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [93, 147]
+
+[[timeline]]
+at = 2.20
+tap = [34, 30]
+
+[[timeline]]
+at = 2.95
+tap = [44, 22]
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+button = "down"
+
+[[timeline]]
+at = 5.30
+tap = [100, 90]
+
+[[timeline]]
+at = 5.90
+button = "down"
+
+[[timeline]]
+at = 6.70
+picture = "p1"
+
+[[timeline]]
+at = 6.90
+tap = [31, 128]
+
+[[timeline]]
+at = 7.65
+button = "down"
+
+[[timeline]]
+at = 8.70
+tap = [5, 58]
+
+[[timeline]]
+at = 9.80
+picture = "p2"
+
+[[timeline]]
+at = 10.00
+tap = [77, 27]
+
+[[timeline]]
+at = 10.75
+button = "up"
+
+[[timeline]]
+at = 11.50
+tap = [109, 60]
+
+[[timeline]]
+at = 12.85
+picture = "p3"
+
+[[timeline]]
+at = 13.05
+button = "up"
+
+[[timeline]]
+at = 13.80
+button = "up"
+
+[[timeline]]
+at = 14.25
+button = "down"
+
+[[timeline]]
+at = 15.35
+picture = "p4"
+
+[[timeline]]
+at = 15.55
+button = "up"
+
+[[timeline]]
+at = 16.30
+button = "down"
+
+[[timeline]]
+at = 17.05
+button = "up"
+
+[[timeline]]
+at = 18.15
+picture = "p5"
+
+[[timeline]]
+at = 18.35
+button = "down"
+
+[[timeline]]
+at = 18.80
+button = "down"
+
+[[timeline]]
+at = 19.25
+button = "down"
+
+[[timeline]]
+at = 20.35
+picture = "p6"
+
+[[timeline]]
+at = 20.55
+tap = [143, 26]
+
+[[timeline]]
+at = 21.15
+button = "up"
+
+[[timeline]]
+at = 21.60
+tap = [130, 66]
+
+[[timeline]]
+at = 22.70
+picture = "p7"
+
+[[timeline]]
+at = 22.90
+button = "down"
+
+[[timeline]]
+at = 23.95
+tap = [103, 145]
+
+[[timeline]]
+at = 24.70
+tap = [5, 149]
+
+[[timeline]]
+at = 25.80
+picture = "p8"

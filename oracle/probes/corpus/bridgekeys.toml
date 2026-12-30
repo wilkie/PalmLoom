@@ -1,0 +1,141 @@
+about = "Bridge tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-bridge"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [146, 7]
+
+[[timeline]]
+at = 2.20
+tap = [68, 147]
+
+[[timeline]]
+at = 2.80
+tap = [68, 147]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [118, 7]
+
+[[timeline]]
+at = 4.95
+tap = [111, 91]
+
+[[timeline]]
+at = 5.55
+keys = "q"
+
+[[timeline]]
+at = 6.50
+picture = "p1"
+
+[[timeline]]
+at = 6.70
+tap = [146, 7]
+
+[[timeline]]
+at = 7.30
+tap = [90, 114]
+
+[[timeline]]
+at = 8.05
+tap = [68, 7]
+
+[[timeline]]
+at = 9.00
+picture = "p2"
+
+[[timeline]]
+at = 9.20
+button = "down"
+
+[[timeline]]
+at = 9.95
+tap = [102, 140]
+
+[[timeline]]
+at = 10.55
+tap = [118, 7]
+
+[[timeline]]
+at = 11.65
+picture = "p3"
+
+[[timeline]]
+at = 11.85
+tap = [113, 110]
+
+[[timeline]]
+at = 12.45
+tap = [125, 112]
+
+[[timeline]]
+at = 13.45
+tap = [136, 114]
+
+[[timeline]]
+at = 14.80
+picture = "p4"
+
+[[timeline]]
+at = 15.00
+tap = [14, 206]
+
+[[timeline]]
+at = 15.90
+tap = [45, 6]
+
+[[timeline]]
+at = 16.60
+tap = [51, 53]
+
+[[timeline]]
+at = 17.60
+tap = [90, 85]
+
+[[timeline]]
+at = 18.60
+tap = [68, 7]
+
+[[timeline]]
+at = 19.95
+picture = "p5"
+
+[[timeline]]
+at = 20.15
+tap = [116, 43]
+
+[[timeline]]
+at = 20.90
+tap = [72, 114]
+
+[[timeline]]
+at = 21.65
+keys = "q"
+
+[[timeline]]
+at = 22.60
+picture = "p6"
+
+[[timeline]]
+at = 22.80
+tap = [118, 7]
+
+[[timeline]]
+at = 23.80
+tap = [68, 7]
+
+[[timeline]]
+at = 24.40
+tap = [107, 42]
+
+[[timeline]]
+at = 25.50
+picture = "p7"

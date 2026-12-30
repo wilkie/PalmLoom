@@ -1,0 +1,173 @@
+about = "AlCalc tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-alcalc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [126, 146]
+
+[[timeline]]
+at = 2.20
+tap = [113, 148]
+
+[[timeline]]
+at = 2.80
+tap = [14, 206]
+
+[[timeline]]
+at = 3.70
+tap = [15, 6]
+
+[[timeline]]
+at = 4.40
+tap = [20, 31]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [14, 206]
+
+[[timeline]]
+at = 6.85
+tap = [75, 6]
+
+[[timeline]]
+at = 7.55
+tap = [81, 42]
+
+[[timeline]]
+at = 8.55
+tap = [126, 146]
+
+[[timeline]]
+at = 9.15
+keys = "."
+
+[[timeline]]
+at = 10.10
+picture = "p1"
+
+[[timeline]]
+at = 10.30
+tap = [23, 86]
+
+[[timeline]]
+at = 11.30
+tap = [23, 53]
+
+[[timeline]]
+at = 11.90
+tap = [113, 129]
+
+[[timeline]]
+at = 13.00
+picture = "p2"
+
+[[timeline]]
+at = 13.20
+tap = [83, 129]
+
+[[timeline]]
+at = 14.20
+tap = [23, 115]
+
+[[timeline]]
+at = 14.95
+tap = [113, 129]
+
+[[timeline]]
+at = 16.30
+picture = "p3"
+
+[[timeline]]
+at = 16.50
+tap = [23, 129]
+
+[[timeline]]
+at = 17.10
+tap = [83, 110]
+
+[[timeline]]
+at = 17.70
+tap = [83, 57]
+
+[[timeline]]
+at = 18.80
+picture = "p4"
+
+[[timeline]]
+at = 19.00
+tap = [113, 72]
+
+[[timeline]]
+at = 19.60
+tap = [113, 91]
+
+[[timeline]]
+at = 20.35
+tap = [23, 57]
+
+[[timeline]]
+at = 21.70
+picture = "p5"
+
+[[timeline]]
+at = 21.90
+tap = [136, 104]
+
+[[timeline]]
+at = 22.50
+tap = [14, 206]
+
+[[timeline]]
+at = 23.40
+tap = [75, 6]
+
+[[timeline]]
+at = 24.10
+tap = [81, 42]
+
+[[timeline]]
+at = 25.10
+tap = [53, 148]
+
+[[timeline]]
+at = 26.20
+picture = "p6"
+
+[[timeline]]
+at = 26.40
+button = "up"
+
+[[timeline]]
+at = 27.15
+keys = "a"
+
+[[timeline]]
+at = 27.75
+button = "down"
+
+[[timeline]]
+at = 28.85
+picture = "p7"
+
+[[timeline]]
+at = 29.05
+tap = [113, 72]
+
+[[timeline]]
+at = 30.05
+tap = [87, 72]
+
+[[timeline]]
+at = 30.65
+tap = [83, 148]
+
+[[timeline]]
+at = 32.00
+picture = "p8"

@@ -1,0 +1,149 @@
+about = "Highway tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-highway"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+button = "down"
+
+[[timeline]]
+at = 2.80
+button = "down"
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.80
+tap = [117, 28]
+
+[[timeline]]
+at = 4.80
+button = "down"
+
+[[timeline]]
+at = 5.25
+button = "up"
+
+[[timeline]]
+at = 6.35
+picture = "p1"
+
+[[timeline]]
+at = 6.55
+tap = [12, 5]
+
+[[timeline]]
+at = 7.30
+tap = [140, 111]
+
+[[timeline]]
+at = 7.90
+button = "down"
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.50
+tap = [126, 53]
+
+[[timeline]]
+at = 10.50
+button = "down"
+
+[[timeline]]
+at = 11.25
+tap = [83, 24]
+
+[[timeline]]
+at = 12.60
+picture = "p3"
+
+[[timeline]]
+at = 12.80
+button = "down"
+
+[[timeline]]
+at = 13.25
+tap = [59, 46]
+
+[[timeline]]
+at = 13.85
+button = "up"
+
+[[timeline]]
+at = 14.65
+picture = "p4"
+
+[[timeline]]
+at = 14.85
+button = "down"
+
+[[timeline]]
+at = 15.90
+tap = [152, 132]
+
+[[timeline]]
+at = 16.50
+button = "up"
+
+[[timeline]]
+at = 17.60
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [61, 123]
+
+[[timeline]]
+at = 18.80
+tap = [83, 24]
+
+[[timeline]]
+at = 19.40
+button = "up"
+
+[[timeline]]
+at = 20.50
+picture = "p6"
+
+[[timeline]]
+at = 20.70
+tap = [65, 144]
+
+[[timeline]]
+at = 21.45
+button = "up"
+
+[[timeline]]
+at = 22.20
+tap = [152, 111]
+
+[[timeline]]
+at = 23.15
+picture = "p7"
+
+[[timeline]]
+at = 23.35
+tap = [90, 91]
+
+[[timeline]]
+at = 23.95
+button = "down"
+
+[[timeline]]
+at = 25.00
+button = "down"
+
+[[timeline]]
+at = 26.10
+picture = "p8"

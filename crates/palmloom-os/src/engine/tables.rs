@@ -73,6 +73,26 @@ const ITEM_FONT: u32 = 1;
 const ITEM_INT: u32 = 2;
 const ITEM_PTR: u32 = 4;
 
+const GRAB_FOCUS: u16 = 0xA1ED;
+/// The retail ROM's own checks: of an item, its column and, a line of its
+/// source on, its row; of a row; and of a column: each routine by its trap,
+/// and the line of `Table.c` its alert tells. `TblGrabFocus` looks whether
+/// the table has the focus first [read out: Palm III ROM 3.0's `Tbl`
+/// routines; measured: case:corpus/highwaykeys, a row of -1].
+const ITEM_CHECKS: [(u16, u16); 9] = [
+    (0xA1CD, 1801), (0xA1CE, 1894), (0xA1CF, 1937), (0xA1D0, 1969), (0xA1EE, 2000),
+    (0xA1D1, 2030), (0xA31E, 2068), (0xA31F, 2096), (0xA1ED, 3172),
+];
+const ROW_CHECKS: [(u16, u16); 15] = [
+    (0xA1E6, 2124), (0xA1D3, 2153), (0xA2E5, 2184), (0xA1D6, 2248), (0xA1D7, 2276),
+    (0xA1DD, 2381), (0xA1DE, 2408), (0xA1F3, 2436), (0xA1F4, 2465), (0xA1E4, 2492),
+    (0xA1DF, 2521), (0xA1E2, 2583), (0xA1E3, 2629), (0xA1EB, 2767), (0xA1DB, 2794),
+];
+const COLUMN_CHECKS: [(u16, u16); 8] = [
+    (0xA1DC, 2820), (0xA1EC, 2848), (0xA1F1, 2873), (0xA1F5, 2901), (0xA1EA, 2929),
+    (0xA1D5, 2991), (0xA1D8, 3031), (0xA1D9, 3066),
+];
+
 // Items' styles.
 const CHECKBOX_ITEM: u8 = 0;
 const CUSTOM_ITEM: u8 = 1;
@@ -194,6 +214,33 @@ impl Engine {
             let flags = column_attrs + column * COLUMN_SIZE + COLUMN_FLAGS;
             let was = self.read16(flags)?;
             self.write16(flags, was | COLUMN_EDIT_INDICATOR)?;
+        }
+        Ok(())
+    }
+
+    /// The alert a table routine gives of a row or a column the table has
+    /// not, each told as a number without a sign.
+    pub(super) fn table_checks(&self, selector: u16) -> Answer {
+        // Focus looked at before them.
+        if selector == GRAB_FOCUS && self.read16(self.arg32(0)? + ATTR)? & EDITING != 0 {
+            return Ok(());
+        }
+        let line = |checks: &[(u16, u16)]| checks.iter().find(|check| check.0 == selector).map(|check| check.1);
+        let past = |offset: u32, field: u32| -> Result<bool, Stop> {
+            Ok(u32::from(self.arg16(offset)?) >= self.count(self.arg32(0)?, field)?)
+        };
+        let checks = [
+            (line(&ITEM_CHECKS), 6, COLUMNS),
+            (line(&ITEM_CHECKS).map(|line| line + 1), 4, ROWS),
+            (line(&ROW_CHECKS), 4, ROWS),
+            (line(&COLUMN_CHECKS), 4, COLUMNS),
+        ];
+        for (line, offset, field) in checks {
+            if let Some(line) = line
+                && past(offset, field)?
+            {
+                return super::fatal("Table.c", line, "Invalid parameter");
+            }
         }
         Ok(())
     }

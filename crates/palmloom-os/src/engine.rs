@@ -809,6 +809,7 @@ impl Engine {
             let more = self.told(selector);
             eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.3}{more}");
         }
+        self.table_checks(selector)?;
         self.charge(selector)?;
         if selector == SYS_UNIMPLEMENTED {
             return fault(format!(

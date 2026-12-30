@@ -1,0 +1,181 @@
+about = "BlackBox tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-blackbox"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [151, 139]
+
+[[timeline]]
+at = 2.60
+tap = [14, 206]
+
+[[timeline]]
+at = 3.50
+tap = [15, 6]
+
+[[timeline]]
+at = 4.20
+tap = [81, 42]
+
+[[timeline]]
+at = 5.20
+tap = [16, 151]
+
+[[timeline]]
+at = 6.30
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+keys = "Hi"
+
+[[timeline]]
+at = 7.10
+tap = [16, 151]
+
+[[timeline]]
+at = 7.85
+tap = [53, 151]
+
+[[timeline]]
+at = 8.80
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [53, 151]
+
+[[timeline]]
+at = 9.60
+keys = "Hi"
+
+[[timeline]]
+at = 10.20
+tap = [14, 206]
+
+[[timeline]]
+at = 11.10
+tap = [75, 6]
+
+[[timeline]]
+at = 11.80
+tap = [51, 53]
+
+[[timeline]]
+at = 13.15
+picture = "p2"
+
+[[timeline]]
+at = 13.35
+tap = [53, 151]
+
+[[timeline]]
+at = 14.35
+tap = [55, 73]
+
+[[timeline]]
+at = 15.35
+tap = [16, 151]
+
+[[timeline]]
+at = 16.70
+picture = "p3"
+
+[[timeline]]
+at = 16.90
+tap = [53, 151]
+
+[[timeline]]
+at = 17.50
+tap = [124, 21]
+
+[[timeline]]
+at = 18.50
+keys = "x\ny"
+
+[[timeline]]
+at = 19.45
+picture = "p4"
+
+[[timeline]]
+at = 19.65
+tap = [16, 151]
+
+[[timeline]]
+at = 20.25
+tap = [16, 151]
+
+[[timeline]]
+at = 21.25
+tap = [16, 151]
+
+[[timeline]]
+at = 22.20
+picture = "p5"
+
+[[timeline]]
+at = 22.40
+tap = [14, 206]
+
+[[timeline]]
+at = 23.30
+tap = [15, 6]
+
+[[timeline]]
+at = 24.00
+tap = [81, 31]
+
+[[timeline]]
+at = 25.00
+tap = [16, 151]
+
+[[timeline]]
+at = 26.00
+tap = [77, 52]
+
+[[timeline]]
+at = 27.35
+picture = "p6"
+
+[[timeline]]
+at = 27.55
+keys = "7"
+
+[[timeline]]
+at = 28.15
+tap = [14, 206]
+
+[[timeline]]
+at = 29.05
+tap = [45, 6]
+
+[[timeline]]
+at = 29.75
+tap = [51, 31]
+
+[[timeline]]
+at = 30.75
+tap = [16, 151]
+
+[[timeline]]
+at = 32.10
+picture = "p7"
+
+[[timeline]]
+at = 32.30
+tap = [53, 151]
+
+[[timeline]]
+at = 32.90
+tap = [53, 151]
+
+[[timeline]]
+at = 33.90
+tap = [53, 151]
+
+[[timeline]]
+at = 35.00
+picture = "p8"

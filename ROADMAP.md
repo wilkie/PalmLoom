@@ -2071,6 +2071,18 @@ text over its own globals, stops at its next menu as the device does
 (`corpus/pimckeys`), and so does text whose characters show one column or row
 at the clip's edges, or in a clip that small (`textedge2`).
 
+Twenty-two programs of the corpus that had only their first screen held have
+been tapped and typed at too, by a seeded play of taps, menus, keys and
+buttons (`corpus/bmkeys`, `corpus/highwaykeys` and those beside them). Two
+differences came of it. The table routines check the column and row they are
+given and stop at a fatal alert, which Highway runs into with a row of -1;
+their lines of `Table.c` are read out of the ROM. And a menu left with its bar
+alone, no pull-down open, stays when the pen goes down anywhere else: it
+closed (`corpus/bmeterkeys`). Of the others, Bridge's case ends before its
+second deal, seeded from the ticks: PalmLoom reached it a tick early. Impactor
+has no such case: paused, its gate is an animation's frame apart from the
+device's, as PAC is.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

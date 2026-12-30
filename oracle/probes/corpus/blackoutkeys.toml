@@ -1,0 +1,165 @@
+about = "Blackout tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-blackout"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [131, 148]
+
+[[timeline]]
+at = 2.60
+keys = "7"
+
+[[timeline]]
+at = 3.20
+tap = [81, 148]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [131, 148]
+
+[[timeline]]
+at = 5.50
+tap = [131, 108]
+
+[[timeline]]
+at = 6.25
+tap = [81, 148]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [81, 148]
+
+[[timeline]]
+at = 8.40
+tap = [74, 148]
+
+[[timeline]]
+at = 9.00
+tap = [25, 148]
+
+[[timeline]]
+at = 10.35
+picture = "p2"
+
+[[timeline]]
+at = 10.55
+tap = [81, 148]
+
+[[timeline]]
+at = 11.15
+tap = [14, 206]
+
+[[timeline]]
+at = 12.05
+tap = [15, 6]
+
+[[timeline]]
+at = 12.75
+tap = [20, 31]
+
+[[timeline]]
+at = 13.75
+tap = [99, 126]
+
+[[timeline]]
+at = 14.85
+picture = "p3"
+
+[[timeline]]
+at = 15.05
+keys = "x\ny"
+
+[[timeline]]
+at = 15.65
+tap = [131, 129]
+
+[[timeline]]
+at = 16.25
+button = "down"
+
+[[timeline]]
+at = 17.35
+picture = "p4"
+
+[[timeline]]
+at = 17.55
+tap = [131, 148]
+
+[[timeline]]
+at = 18.30
+button = "up"
+
+[[timeline]]
+at = 19.05
+tap = [109, 91]
+
+[[timeline]]
+at = 20.15
+picture = "p5"
+
+[[timeline]]
+at = 20.35
+tap = [14, 206]
+
+[[timeline]]
+at = 21.25
+tap = [45, 6]
+
+[[timeline]]
+at = 21.95
+tap = [81, 42]
+
+[[timeline]]
+at = 22.95
+tap = [25, 148]
+
+[[timeline]]
+at = 23.70
+tap = [81, 148]
+
+[[timeline]]
+at = 24.80
+picture = "p6"
+
+[[timeline]]
+at = 25.00
+tap = [81, 148]
+
+[[timeline]]
+at = 25.75
+tap = [70, 148]
+
+[[timeline]]
+at = 26.50
+tap = [81, 148]
+
+[[timeline]]
+at = 27.60
+picture = "p7"
+
+[[timeline]]
+at = 27.80
+tap = [81, 148]
+
+[[timeline]]
+at = 28.40
+button = "down"
+
+[[timeline]]
+at = 29.15
+button = "down"
+
+[[timeline]]
+at = 30.25
+picture = "p8"

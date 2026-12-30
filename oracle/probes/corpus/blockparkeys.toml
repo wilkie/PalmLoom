@@ -1,0 +1,173 @@
+about = "BlockParty tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-blockpar"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [32, 146]
+
+[[timeline]]
+at = 2.20
+tap = [116, 78]
+
+[[timeline]]
+at = 3.20
+tap = [32, 146]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [150, 67]
+
+[[timeline]]
+at = 5.75
+tap = [32, 146]
+
+[[timeline]]
+at = 6.35
+tap = [32, 146]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.65
+tap = [89, 39]
+
+[[timeline]]
+at = 8.65
+keys = "a"
+
+[[timeline]]
+at = 9.25
+tap = [32, 146]
+
+[[timeline]]
+at = 10.60
+picture = "p2"
+
+[[timeline]]
+at = 10.80
+tap = [79, 138]
+
+[[timeline]]
+at = 11.55
+keys = "."
+
+[[timeline]]
+at = 12.15
+tap = [139, 98]
+
+[[timeline]]
+at = 13.25
+picture = "p3"
+
+[[timeline]]
+at = 13.45
+tap = [32, 146]
+
+[[timeline]]
+at = 14.45
+tap = [14, 206]
+
+[[timeline]]
+at = 15.35
+tap = [15, 6]
+
+[[timeline]]
+at = 16.05
+tap = [81, 53]
+
+[[timeline]]
+at = 17.05
+tap = [100, 78]
+
+[[timeline]]
+at = 18.00
+picture = "p4"
+
+[[timeline]]
+at = 18.20
+tap = [122, 122]
+
+[[timeline]]
+at = 18.95
+tap = [32, 146]
+
+[[timeline]]
+at = 19.70
+tap = [32, 146]
+
+[[timeline]]
+at = 20.80
+picture = "p5"
+
+[[timeline]]
+at = 21.00
+tap = [100, 78]
+
+[[timeline]]
+at = 22.00
+keys = "."
+
+[[timeline]]
+at = 22.60
+tap = [32, 146]
+
+[[timeline]]
+at = 23.95
+picture = "p6"
+
+[[timeline]]
+at = 24.15
+tap = [136, 30]
+
+[[timeline]]
+at = 24.90
+tap = [14, 206]
+
+[[timeline]]
+at = 25.80
+tap = [15, 6]
+
+[[timeline]]
+at = 26.50
+tap = [20, 53]
+
+[[timeline]]
+at = 27.50
+tap = [67, 31]
+
+[[timeline]]
+at = 28.60
+picture = "p7"
+
+[[timeline]]
+at = 28.80
+tap = [14, 206]
+
+[[timeline]]
+at = 29.70
+tap = [45, 6]
+
+[[timeline]]
+at = 30.40
+tap = [51, 53]
+
+[[timeline]]
+at = 31.40
+tap = [32, 146]
+
+[[timeline]]
+at = 32.15
+tap = [32, 146]
+
+[[timeline]]
+at = 33.10
+picture = "p8"

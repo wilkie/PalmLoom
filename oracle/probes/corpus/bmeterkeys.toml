@@ -1,0 +1,173 @@
+about = "BMeter tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-bmeter"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 42]
+
+[[timeline]]
+at = 4.20
+tap = [135, 114]
+
+[[timeline]]
+at = 5.20
+keys = "."
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [34, 114]
+
+[[timeline]]
+at = 6.95
+button = "down"
+
+[[timeline]]
+at = 7.70
+tap = [107, 49]
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 8.85
+tap = [123, 114]
+
+[[timeline]]
+at = 9.45
+tap = [135, 114]
+
+[[timeline]]
+at = 10.05
+button = "up"
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.35
+tap = [73, 130]
+
+[[timeline]]
+at = 12.10
+tap = [73, 130]
+
+[[timeline]]
+at = 12.70
+tap = [123, 67]
+
+[[timeline]]
+at = 13.80
+picture = "p3"
+
+[[timeline]]
+at = 14.00
+tap = [14, 206]
+
+[[timeline]]
+at = 14.90
+tap = [45, 6]
+
+[[timeline]]
+at = 15.60
+tap = [51, 20]
+
+[[timeline]]
+at = 16.60
+tap = [34, 67]
+
+[[timeline]]
+at = 17.60
+keys = "Hi"
+
+[[timeline]]
+at = 18.55
+picture = "p4"
+
+[[timeline]]
+at = 18.75
+tap = [78, 28]
+
+[[timeline]]
+at = 19.50
+tap = [34, 53]
+
+[[timeline]]
+at = 20.50
+tap = [37, 124]
+
+[[timeline]]
+at = 21.60
+picture = "p5"
+
+[[timeline]]
+at = 21.80
+tap = [73, 130]
+
+[[timeline]]
+at = 22.80
+tap = [34, 67]
+
+[[timeline]]
+at = 23.40
+tap = [123, 67]
+
+[[timeline]]
+at = 24.75
+picture = "p6"
+
+[[timeline]]
+at = 24.95
+tap = [34, 114]
+
+[[timeline]]
+at = 25.55
+button = "up"
+
+[[timeline]]
+at = 26.30
+tap = [14, 206]
+
+[[timeline]]
+at = 27.20
+tap = [45, 6]
+
+[[timeline]]
+at = 27.90
+tap = [51, 53]
+
+[[timeline]]
+at = 29.25
+picture = "p7"
+
+[[timeline]]
+at = 29.45
+tap = [123, 67]
+
+[[timeline]]
+at = 30.20
+tap = [123, 67]
+
+[[timeline]]
+at = 30.80
+button = "up"
+
+[[timeline]]
+at = 31.90
+picture = "p8"

@@ -1002,7 +1002,8 @@ impl Engine {
         if to == NO_MENU { Ok(()) } else { self.open_pull_down(bar, to) }
     }
 
-    /// The pen down with the menu open: outside it, it closes. On the bar,
+    /// The pen down with a pull-down open: outside it and the bar, the menu
+    /// closes; with none open, it stays [measured: case:corpus/bmeterkeys]. On the bar,
     /// the title under the pen has its pull-down open, on none no
     /// pull-down is, and off the bar down from the title the pen is the
     /// pull-down's; lifted on the title whose pull-down was open as it went
@@ -1013,7 +1014,10 @@ impl Engine {
     /// case:mailmenus#bar, case:menudrag].
     fn menu_pen(&mut self, bar: u32, point: (i32, i32)) -> Answer {
         let mut current = self.read16(bar + CUR_MENU)?;
-        let mut on_bar = inside(BAR_BOUNDS, point);
+        // The bar left alone is the active window, and the pen is its
+        // wherever it goes down: the menu stays [read out: +$437EA].
+        let alone = current == NO_MENU && self.events.active == self.read32(bar + BAR_WIN)?;
+        let mut on_bar = alone || inside(BAR_BOUNDS, point);
         if !on_bar {
             let on_pull_down =
                 current != NO_MENU && inside(self.rect(self.pull_down(bar, current)? + BOUNDS)?, point);

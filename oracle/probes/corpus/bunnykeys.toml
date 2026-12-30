@@ -1,0 +1,173 @@
+about = "Bunny tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-bunny"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [141, 153]
+
+[[timeline]]
+at = 2.35
+tap = [14, 153]
+
+[[timeline]]
+at = 3.35
+keys = "a"
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+button = "down"
+
+[[timeline]]
+at = 5.25
+tap = [14, 153]
+
+[[timeline]]
+at = 5.85
+tap = [14, 206]
+
+[[timeline]]
+at = 6.75
+tap = [75, 6]
+
+[[timeline]]
+at = 7.45
+tap = [81, 53]
+
+[[timeline]]
+at = 8.80
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [19, 44]
+
+[[timeline]]
+at = 10.00
+tap = [141, 153]
+
+[[timeline]]
+at = 10.60
+tap = [14, 153]
+
+[[timeline]]
+at = 11.55
+picture = "p2"
+
+[[timeline]]
+at = 11.75
+tap = [14, 206]
+
+[[timeline]]
+at = 12.65
+tap = [45, 6]
+
+[[timeline]]
+at = 13.35
+tap = [20, 31]
+
+[[timeline]]
+at = 14.35
+tap = [141, 153]
+
+[[timeline]]
+at = 14.95
+tap = [141, 153]
+
+[[timeline]]
+at = 16.30
+picture = "p3"
+
+[[timeline]]
+at = 16.50
+tap = [79, 65]
+
+[[timeline]]
+at = 17.10
+tap = [14, 153]
+
+[[timeline]]
+at = 18.10
+tap = [141, 153]
+
+[[timeline]]
+at = 19.45
+picture = "p4"
+
+[[timeline]]
+at = 19.65
+tap = [14, 153]
+
+[[timeline]]
+at = 20.65
+tap = [14, 206]
+
+[[timeline]]
+at = 21.55
+tap = [75, 6]
+
+[[timeline]]
+at = 22.25
+tap = [51, 20]
+
+[[timeline]]
+at = 23.25
+keys = "q"
+
+[[timeline]]
+at = 24.20
+picture = "p5"
+
+[[timeline]]
+at = 24.40
+tap = [141, 153]
+
+[[timeline]]
+at = 25.00
+tap = [30, 128]
+
+[[timeline]]
+at = 25.60
+keys = "7"
+
+[[timeline]]
+at = 26.55
+picture = "p6"
+
+[[timeline]]
+at = 26.75
+tap = [14, 153]
+
+[[timeline]]
+at = 27.50
+tap = [141, 153]
+
+[[timeline]]
+at = 28.10
+tap = [14, 153]
+
+[[timeline]]
+at = 29.05
+picture = "p7"
+
+[[timeline]]
+at = 29.25
+button = "up"
+
+[[timeline]]
+at = 30.00
+tap = [21, 153]
+
+[[timeline]]
+at = 30.60
+keys = "a"
+
+[[timeline]]
+at = 31.55
+picture = "p8"
