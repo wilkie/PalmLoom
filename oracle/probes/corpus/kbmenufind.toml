@@ -1,0 +1,145 @@
+about = "The keyboard over Find's field, and its own menu there"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [146, 206]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Palm"
+
+[[timeline]]
+at = 12.75
+tap = [35, 212]
+
+[[timeline]]
+at = 14.75
+picture = "p3"
+
+[[timeline]]
+at = 15.10
+tap = [14, 206]
+
+[[timeline]]
+at = 16.40
+picture = "p4"
+
+[[timeline]]
+at = 16.75
+tap = [20, 66]
+
+[[timeline]]
+at = 18.75
+picture = "p5"
+
+[[timeline]]
+at = 19.10
+tap = [14, 206]
+
+[[timeline]]
+at = 20.40
+picture = "p6"
+
+[[timeline]]
+at = 20.75
+tap = [20, 44]
+
+[[timeline]]
+at = 22.75
+picture = "p7"
+
+[[timeline]]
+at = 23.10
+tap = [60, 100]
+
+[[timeline]]
+at = 25.10
+picture = "p8"
+
+[[timeline]]
+at = 25.45
+tap = [14, 206]
+
+[[timeline]]
+at = 26.75
+picture = "p9"
+
+[[timeline]]
+at = 27.10
+tap = [20, 55]
+
+[[timeline]]
+at = 29.10
+picture = "p10"
+
+[[timeline]]
+at = 29.45
+tap = [14, 206]
+
+[[timeline]]
+at = 30.75
+picture = "p11"
+
+[[timeline]]
+at = 31.10
+tap = [80, 100]
+
+[[timeline]]
+at = 33.10
+picture = "p12"
+
+[[timeline]]
+at = 33.45
+tap = [25, 150]
+
+[[timeline]]
+at = 35.45
+picture = "p13"
+
+[[timeline]]
+at = 35.80
+tap = [14, 206]
+
+[[timeline]]
+at = 37.10
+picture = "p14"
+
+[[timeline]]
+at = 37.45
+tap = [80, 60]
+
+[[timeline]]
+at = 39.45
+picture = "p15"
+
+[[timeline]]
+at = 39.80
+tap = [60, 147]
+
+[[timeline]]
+at = 41.80
+picture = "p16"

@@ -951,8 +951,11 @@ impl Engine {
         match self.events.later.remove(index) {
             Some(Later::Stroke { points, at, ms }) => {
                 let left_at = points.last().map_or(0, |&(x, _)| x);
+                self.pictures_until(Some(at))?;
                 self.events.presses.push((at, at + stroke_ticks(ms), left_at));
-                self.woken_at(self.events.ticks.max(at) + stroke_ticks(ms));
+                let lifted = self.events.ticks.max(at) + stroke_ticks(ms);
+                self.pictures_taken(Some(lifted.saturating_sub(1)))?;
+                self.woken_at(lifted);
                 self.blink_overdue()?;
                 if read && points.first().is_some_and(|&(_, y)| written(digitized(i32::from(y)) as i16)) {
                     self.graffiti_stroke(&points, ms)?;

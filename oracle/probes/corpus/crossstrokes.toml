@@ -1,0 +1,144 @@
+about = "Graffiti Help open, the pen dragged between the buttons below the screen and between them and its own"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 20]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+stroke = [[60, 206], [60, 30]]
+over = 1.5
+
+[[timeline]]
+at = 12.37
+picture = "p3"
+
+[[timeline]]
+at = 13.50
+picture = "p4"
+
+[[timeline]]
+at = 13.85
+stroke = [[14, 206], [60, 206]]
+over = 1.5
+
+[[timeline]]
+at = 15.17
+picture = "p5"
+
+[[timeline]]
+at = 16.30
+picture = "p6"
+
+[[timeline]]
+at = 16.65
+stroke = [[14, 178], [146, 178]]
+over = 1.5
+
+[[timeline]]
+at = 17.97
+picture = "p7"
+
+[[timeline]]
+at = 19.10
+picture = "p8"
+
+[[timeline]]
+at = 19.45
+stroke = [[146, 206], [14, 206]]
+over = 1.5
+
+[[timeline]]
+at = 20.77
+picture = "p9"
+
+[[timeline]]
+at = 21.90
+picture = "p10"
+
+[[timeline]]
+at = 22.25
+stroke = [[25, 150], [14, 178]]
+over = 1.5
+
+[[timeline]]
+at = 23.57
+picture = "p11"
+
+[[timeline]]
+at = 24.70
+picture = "p12"
+
+[[timeline]]
+at = 25.05
+stroke = [[14, 178], [25, 150]]
+over = 1.5
+
+[[timeline]]
+at = 26.37
+picture = "p13"
+
+[[timeline]]
+at = 27.50
+picture = "p14"
+
+[[timeline]]
+at = 27.85
+stroke = [[152, 152], [146, 178]]
+over = 1.5
+
+[[timeline]]
+at = 29.17
+picture = "p15"
+
+[[timeline]]
+at = 30.30
+picture = "p16"
+
+[[timeline]]
+at = 30.65
+tap = [146, 206]
+
+[[timeline]]
+at = 32.65
+picture = "p17"
+
+[[timeline]]
+at = 33.00
+tap = [14, 206]
+
+[[timeline]]
+at = 35.00
+picture = "p18"
+
+[[timeline]]
+at = 35.35
+tap = [25, 150]
+
+[[timeline]]
+at = 37.35
+picture = "p19"

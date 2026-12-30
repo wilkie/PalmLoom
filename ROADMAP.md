@@ -2472,6 +2472,21 @@ passed it over and took the tap after it before its time. The device waits it
 out, the insertion point's turn put off till the pen lifts, and nothing comes
 of it unless it ends on the button it began on.
 
+The same strokes over the time picker, the date picker, the keyboard, Tips and
+Graffiti Help (`crosstime`, `crossdate`, `crosskeyboard`, `crosshelp`,
+`crossstrokes`) found two things more. The picker's hours, held below or above,
+scroll an hour at a time as any list does, and stay scrolled. And the keyboard
+has a menu of its own, Edit's without the keyboard and Graffiti's help, which
+the button below the screen opens and a tap elsewhere closes; ours had taken
+that tap for Done.
+
+That menu walked through (`kbmenuitems`, `kbmenuother`, `kbmenuwrite`,
+`kbmenufind`): its items are numbered from 100, not as the system's Edit menu.
+A dialog's menu opens and closes as the pen is lifted from the Menu button, not
+as it is put down; a scroll button closes the keyboard's, and pages its text
+still; and where the pen put down elsewhere closes one, the insertion point
+goes on turning under the pen held.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

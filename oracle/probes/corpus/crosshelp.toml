@@ -1,0 +1,142 @@
+about = "A dialog's Tips open, the pen dragged between the buttons below the screen and between them and its own"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 20]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [55, 153]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [152, 91]
+
+[[timeline]]
+at = 15.40
+picture = "p4"
+
+[[timeline]]
+at = 15.75
+stroke = [[14, 206], [60, 206]]
+over = 1.5
+
+[[timeline]]
+at = 17.07
+picture = "p5"
+
+[[timeline]]
+at = 18.20
+picture = "p6"
+
+[[timeline]]
+at = 18.55
+stroke = [[14, 178], [146, 178]]
+over = 1.5
+
+[[timeline]]
+at = 19.87
+picture = "p7"
+
+[[timeline]]
+at = 21.00
+picture = "p8"
+
+[[timeline]]
+at = 21.35
+stroke = [[146, 206], [14, 206]]
+over = 1.5
+
+[[timeline]]
+at = 22.67
+picture = "p9"
+
+[[timeline]]
+at = 23.80
+picture = "p10"
+
+[[timeline]]
+at = 24.15
+stroke = [[20, 150], [14, 178]]
+over = 1.5
+
+[[timeline]]
+at = 25.47
+picture = "p11"
+
+[[timeline]]
+at = 26.60
+picture = "p12"
+
+[[timeline]]
+at = 26.95
+stroke = [[14, 178], [20, 150]]
+over = 1.5
+
+[[timeline]]
+at = 28.27
+picture = "p13"
+
+[[timeline]]
+at = 29.40
+picture = "p14"
+
+[[timeline]]
+at = 29.75
+tap = [146, 206]
+
+[[timeline]]
+at = 31.75
+picture = "p15"
+
+[[timeline]]
+at = 32.10
+tap = [14, 206]
+
+[[timeline]]
+at = 34.10
+picture = "p16"
+
+[[timeline]]
+at = 34.45
+tap = [25, 150]
+
+[[timeline]]
+at = 36.45
+picture = "p17"
+
+[[timeline]]
+at = 36.80
+tap = [60, 150]
+
+[[timeline]]
+at = 38.80
+picture = "p18"

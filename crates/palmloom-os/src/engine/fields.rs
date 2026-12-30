@@ -3445,7 +3445,7 @@ impl Engine {
 
 /// The system's Edit menu's commands, as a form takes them for its field
 /// with the focus.
-const EDIT_UNDO: u16 = 10000;
+pub(super) const EDIT_UNDO: u16 = 10000;
 const EDIT_CUT: u16 = 10001;
 const EDIT_COPY: u16 = 10002;
 const EDIT_PASTE: u16 = 10003;

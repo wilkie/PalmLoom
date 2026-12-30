@@ -1,0 +1,217 @@
+about = "The keyboard's own menu open, and the other buttons pressed with it; the program's own menu before and after"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Alpha beta"
+
+[[timeline]]
+at = 12.75
+tap = [14, 206]
+
+[[timeline]]
+at = 14.05
+picture = "p3"
+
+[[timeline]]
+at = 14.40
+tap = [80, 100]
+
+[[timeline]]
+at = 16.40
+picture = "p4"
+
+[[timeline]]
+at = 16.75
+tap = [35, 212]
+
+[[timeline]]
+at = 18.75
+picture = "p5"
+
+[[timeline]]
+at = 19.10
+tap = [14, 206]
+
+[[timeline]]
+at = 20.40
+picture = "p6"
+
+[[timeline]]
+at = 20.75
+tap = [14, 206]
+
+[[timeline]]
+at = 22.05
+picture = "p7"
+
+[[timeline]]
+at = 22.40
+tap = [14, 206]
+
+[[timeline]]
+at = 23.70
+picture = "p8"
+
+[[timeline]]
+at = 24.05
+tap = [146, 206]
+
+[[timeline]]
+at = 26.05
+picture = "p9"
+
+[[timeline]]
+at = 26.40
+tap = [60, 100]
+
+[[timeline]]
+at = 28.40
+picture = "p10"
+
+[[timeline]]
+at = 28.75
+tap = [14, 206]
+
+[[timeline]]
+at = 30.05
+picture = "p11"
+
+[[timeline]]
+at = 30.40
+button = "up"
+
+[[timeline]]
+at = 31.80
+picture = "p12"
+
+[[timeline]]
+at = 32.15
+tap = [14, 206]
+
+[[timeline]]
+at = 33.45
+picture = "p13"
+
+[[timeline]]
+at = 33.80
+button = "down"
+
+[[timeline]]
+at = 35.20
+picture = "p14"
+
+[[timeline]]
+at = 35.55
+tap = [14, 206]
+
+[[timeline]]
+at = 36.85
+picture = "p15"
+
+[[timeline]]
+at = 37.20
+tap = [122, 212]
+
+[[timeline]]
+at = 39.20
+picture = "p16"
+
+[[timeline]]
+at = 39.55
+tap = [80, 60]
+
+[[timeline]]
+at = 41.55
+picture = "p17"
+
+[[timeline]]
+at = 41.90
+tap = [14, 206]
+
+[[timeline]]
+at = 43.20
+picture = "p18"
+
+[[timeline]]
+at = 43.55
+tap = [80, 100]
+
+[[timeline]]
+at = 45.55
+picture = "p19"
+
+[[timeline]]
+at = 45.90
+tap = [90, 150]
+
+[[timeline]]
+at = 47.90
+picture = "p20"
+
+[[timeline]]
+at = 48.25
+tap = [14, 206]
+
+[[timeline]]
+at = 49.55
+picture = "p21"
+
+[[timeline]]
+at = 49.90
+tap = [60, 100]
+
+[[timeline]]
+at = 51.90
+picture = "p22"
+
+[[timeline]]
+at = 52.25
+tap = [25, 150]
+
+[[timeline]]
+at = 54.25
+picture = "p23"
+
+[[timeline]]
+at = 54.60
+tap = [14, 206]
+
+[[timeline]]
+at = 55.90
+picture = "p24"
+
+[[timeline]]
+at = 56.25
+tap = [80, 100]
+
+[[timeline]]
+at = 58.25
+picture = "p25"

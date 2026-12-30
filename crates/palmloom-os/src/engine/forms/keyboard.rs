@@ -173,6 +173,9 @@ impl Engine {
                 continue;
             }
             let (x, y) = self.tap_later()?;
+            if self.keyboard_menu(form, field, (up, down), (x, y))? {
+                continue;
+            }
             let ([left, top, width, height], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
             // A pixel left of its window, its row's first key; further
@@ -234,6 +237,35 @@ impl Engine {
         let (_, _, total) = self.field_lines(field)?;
         self.cpu.cycles += CLOSING_CLOCKS + CLOSING_LINE_CLOCKS * total.saturating_sub(1) as u64;
         self.keyboard_closed((form, field), (active, original), draw, shifted)
+    }
+
+    /// A tap its own menu takes, Edit's without the keyboard, and whether
+    /// it was [measured: case:corpus/crosskeyboard]: its text changed by
+    /// an item, the arrows as it is now [read out: +$4710E].
+    fn keyboard_menu(
+        &mut self,
+        form: u32,
+        field: u32,
+        arrows: (u16, u16),
+        tapped: (i16, i16),
+    ) -> Result<bool, super::super::Stop> {
+        if !self.dialog_menu(form, tapped)? {
+            return Ok(false);
+        }
+        if !self.menu_showing()? {
+            let (top, visible, total) = self.field_lines(field)?;
+            self.update_scrollers(form, arrows, (top > 0, top + visible < total))?;
+        }
+        Ok(true)
+    }
+
+    /// An item of a dialog's menu, the keyboard's own numbered from 100,
+    /// Undo to Select All, as the system's Edit menu numbers it [read out:
+    /// Palm III ROM 3.0 +$4724A; measured: case:corpus/kbmenuitems].
+    pub(super) fn keyboard_item(&self, form: u32, item: u16) -> Result<u16, super::super::Stop> {
+        const ITEMS: std::ops::RangeInclusive<u16> = 100..=104;
+        let own = self.read16(form + super::FORM_ID)? == FORM && ITEMS.contains(&item);
+        Ok(if own { item - ITEMS.start() + super::super::fields::EDIT_UNDO } else { item })
     }
 
     /// Applications, or the Calculator's button, tapped, the program asked
@@ -486,6 +518,9 @@ impl Engine {
         if key != PAGE_UP && key != PAGE_DOWN {
             return self.button_ends(key);
         }
+        // Its menu showing, closed, the key its form's still [measured:
+        // case:corpus/kbmenuother, its trace].
+        self.menu_left_by_key()?;
         let (top, visible, total) = self.field_lines(field)?;
         let downward = key == PAGE_DOWN;
         let room = if downward { total.saturating_sub(top + visible) } else { top };

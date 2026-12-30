@@ -1,0 +1,167 @@
+about = "Shortcuts written over the keyboard, and its menu open as they are"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Alpha beta"
+
+[[timeline]]
+at = 12.75
+tap = [35, 212]
+
+[[timeline]]
+at = 14.75
+picture = "p3"
+
+[[timeline]]
+at = 15.10
+stroke = [[40, 208], [70, 180]]
+over = 1.5
+
+[[timeline]]
+at = 16.42
+picture = "p4"
+
+[[timeline]]
+at = 17.55
+picture = "p5"
+
+[[timeline]]
+at = 17.90
+stroke = [[60, 206], [60, 180]]
+over = 1.5
+
+[[timeline]]
+at = 19.22
+picture = "p6"
+
+[[timeline]]
+at = 20.35
+picture = "p7"
+
+[[timeline]]
+at = 20.70
+tap = [14, 206]
+
+[[timeline]]
+at = 22.00
+picture = "p8"
+
+[[timeline]]
+at = 22.35
+stroke = [[40, 208], [70, 180]]
+over = 1.5
+
+[[timeline]]
+at = 23.67
+picture = "p9"
+
+[[timeline]]
+at = 24.80
+picture = "p10"
+
+[[timeline]]
+at = 25.15
+tap = [100, 100]
+
+[[timeline]]
+at = 27.15
+picture = "p11"
+
+[[timeline]]
+at = 27.50
+tap = [14, 206]
+
+[[timeline]]
+at = 28.80
+picture = "p12"
+
+[[timeline]]
+at = 29.15
+stroke = [[60, 100], [60, 100]]
+over = 1.2
+
+[[timeline]]
+at = 29.80
+picture = "p13"
+
+[[timeline]]
+at = 31.30
+picture = "p14"
+
+[[timeline]]
+at = 31.65
+tap = [14, 206]
+
+[[timeline]]
+at = 32.95
+picture = "p15"
+
+[[timeline]]
+at = 33.30
+stroke = [[20, 6], [20, 44]]
+over = 1.5
+
+[[timeline]]
+at = 34.62
+picture = "p16"
+
+[[timeline]]
+at = 35.75
+picture = "p17"
+
+[[timeline]]
+at = 36.10
+tap = [14, 206]
+
+[[timeline]]
+at = 37.40
+picture = "p18"
+
+[[timeline]]
+at = 37.75
+stroke = [[20, 22], [100, 100]]
+over = 1.5
+
+[[timeline]]
+at = 39.07
+picture = "p19"
+
+[[timeline]]
+at = 40.20
+picture = "p20"
+
+[[timeline]]
+at = 40.55
+tap = [25, 150]
+
+[[timeline]]
+at = 42.55
+picture = "p21"

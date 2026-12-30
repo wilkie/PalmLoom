@@ -409,7 +409,7 @@ impl Engine {
     /// list, the row under it inverted in place of the one chosen, the
     /// times as they were till then; else as over any dialog's controls
     /// [measured: case:corpus/helddate].
-    fn select_time_held(&mut self, form: u32, times: &Times, point: (i32, i32)) -> Answer {
+    fn select_time_held(&mut self, form: u32, times: &mut Times, point: (i32, i32)) -> Answer {
         let line = Self::measured(BOLD, b"")?.1;
         for (list, chosen) in [(HOURS, times.chosen[0].map(|hour| hour - times.top)), (MINUTES, times.chosen[1])] {
             let at = self.time_control(form, list)?;
@@ -436,6 +436,9 @@ impl Engine {
                     )
                     .map(|_| ());
             }
+            if list == HOURS {
+                return self.hours_followed(form, times, bounds);
+            }
             let rows = height / line;
             let chosen = chosen.filter(|row| (0..rows).contains(row));
             return self
@@ -451,6 +454,74 @@ impl Engine {
                 .map(|_| ());
         }
         self.dialog_held(form, point).map(|_| ())
+    }
+
+    /// The pen put down on the hours followed till it is lifted, as on any
+    /// list (`list_followed`): held above or below them they scroll, an
+    /// hour at a time, and stay so [read out: +$41FD4; measured:
+    /// case:corpus/crosstime]. Shown at the end as they were at first, but
+    /// for that.
+    fn hours_followed(&mut self, form: u32, times: &mut Times, bounds: [i32; 4]) -> Answer {
+        const REPEAT: u32 = 21;
+        const SOONER: u32 = 3;
+        let was = std::mem::replace(&mut self.draw, form);
+        let [left, top, width, height] = bounds;
+        let line = Self::measured(BOLD, b"")?.1;
+        let rows = height / line;
+        let invert = |engine: &mut Self, row: Option<i32>| match row {
+            Some(row) => engine.rectangle_in_draw([left, top + row * line, width, line], 0, Mode::Invert),
+            None => Ok(()),
+        };
+        let chosen = |times: &Times| times.chosen[0].map(|hour| hour - times.top).filter(|row| (0..rows).contains(row));
+        // The row under the pen inverted; none yet, the hour chosen is.
+        let (mut shown, mut selected) = (chosen(times), true);
+        let (mut delay, mut since) = (REPEAT, self.events.ticks);
+        loop {
+            self.pictures_taken(Some(self.events.ticks))?;
+            let ((x, y), down) = self.pen_followed()?;
+            let above = y < top;
+            let end = if above { 0 } else { rows - 1 };
+            let more = if above { times.top > 0 } else { times.top + rows < 24 };
+            let by = x > left && x <= left + width && (above || y >= top + height);
+            let to = if Self::contains([left, top, width, rows * line], (x, y)) {
+                (delay, since) = (REPEAT, self.events.ticks);
+                selected = false;
+                Some((y - top) / line)
+            } else if by && more {
+                if self.events.ticks - since > delay {
+                    times.top += if above { -1 } else { 1 };
+                    let hour = times.chosen[0].filter(|_| !selected);
+                    if hour.is_some() {
+                        times.chosen[0] = None;
+                    }
+                    let drawn = self.draw_time_lists(form, times);
+                    times.chosen[0] = times.chosen[0].or(hour);
+                    drawn?;
+                    shown = None;
+                    (delay, since) = (delay.saturating_sub(SOONER), self.events.ticks);
+                }
+                selected = false;
+                Some(end)
+            } else {
+                None
+            };
+            if to != shown && !selected {
+                invert(self, shown)?;
+                invert(self, to)?;
+                shown = to;
+            }
+            if !down {
+                break;
+            }
+            self.events.ticks += 1;
+        }
+        self.track_pen();
+        if !selected {
+            invert(self, shown)?;
+            invert(self, chosen(times))?;
+        }
+        self.draw = was;
+        Ok(())
     }
 
     /// A tap in the dialog: whether it is done, and if so whether OK.

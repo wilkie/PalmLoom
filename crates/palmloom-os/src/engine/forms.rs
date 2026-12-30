@@ -4922,6 +4922,11 @@ impl Engine {
         if !self.menu_tapped(point)? {
             return Ok(false);
         }
+        // Closed by the pen put down off it, which nothing follows: the
+        // insertion point turns on [measured: case:corpus/kbmenuwrite].
+        if !self.menu_showing()? {
+            self.blink_until_lifted()?;
+        }
         self.track_pen();
         let chosen = (queued..self.events.queue.len())
             .find(|&index| self.events.queue[index][..2] == MENU_EVENT.to_be_bytes());
@@ -4934,6 +4939,7 @@ impl Engine {
 
     /// An item of a dialog's menu done to the field with the focus.
     fn dialog_item(&mut self, form: u32, item: u16) -> Answer {
+        let item = self.keyboard_item(form, item)?;
         if let Some(field) = self.focused_field(form)?
             && !self.edit_menu_command(field, item)?
         {

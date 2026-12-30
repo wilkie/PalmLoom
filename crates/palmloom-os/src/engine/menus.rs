@@ -955,11 +955,14 @@ impl Engine {
     /// A tap on the display that the active form's menu takes: on the
     /// silkscreen's Menu, it opened where the form has one; with it open,
     /// any above the silkscreen, and Menu again closes it, its key
-    /// `MenuHandleEvent`'s as over a form.
+    /// `MenuHandleEvent`'s as over a form. The button's key comes as the
+    /// pen is lifted from it, and the menu opens or closes then [measured:
+    /// case:corpus/kbmenuother, its trace].
     pub(super) fn menu_tapped(&mut self, (x, y): (i16, i16)) -> Result<bool, Stop> {
         let on_menu = super::system::on_menu(x, y);
         if self.menu_showing()? {
             if on_menu {
+                self.menu_button_lifted()?;
                 self.close_menu(self.menus.bar)?;
             } else {
                 self.menu_pen(self.menus.bar, (i32::from(x), i32::from(y)))?;
@@ -972,8 +975,19 @@ impl Engine {
         let Some(bar) = self.menu_bar()? else {
             return Ok(false);
         };
+        self.menu_button_lifted()?;
         self.open_menu(bar)?;
         Ok(true)
+    }
+
+    /// The pen followed till it is lifted from the silkscreen's Menu, the
+    /// pictures due before then taken.
+    fn menu_button_lifted(&mut self) -> Answer {
+        if let Some(until) = self.pen_until() {
+            self.pictures_taken(Some(until.saturating_sub(1)))?;
+        }
+        self.track_pen();
+        Ok(())
     }
 
     /// The title of the bar at a point in it.
