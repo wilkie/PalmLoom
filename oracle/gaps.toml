@@ -130,6 +130,22 @@ kind = "gap"
 reason = "List sets its check box from preferences PrefGetAppPreferencesV10 does not find, so from whatever its buffer held before: memory the ROM's routines left, which PalmLoom's are not, and the box is checked on the reference, not here."
 
 [[gap]]
+case = "corpus/listkeys"
+configuration = "iii-30-install"
+where = { function = "drawn" }
+kind = "gap"
+agree = "4/9"
+reason = "The check box of corpus/list's gap: List sets it from what its buffer held before, on the pictures it shows on."
+
+[[gap]]
+case = "corpus/fpsutpr3keys"
+configuration = "iii-30-install"
+where = { function = "drawn" }
+kind = "gap"
+agree = "0/9"
+reason = "The memory it says is used is 65K on the reference and 66K here: 66,824 bytes and 67,754, of which PalmLoom's dynamic heap has 1,582 fewer free and its storage heap 652 more. What holds them is not found. The rest of its screens agree."
+
+[[gap]]
 case = "handletable"
 where = { function = "handle apart", args = "record 144" }
 kind = "gap"

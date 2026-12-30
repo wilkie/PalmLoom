@@ -1,0 +1,205 @@
+about = "FreeCell 1.0 tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-freecell"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [7, 67]
+
+[[timeline]]
+at = 2.60
+keys = "Hi"
+
+[[timeline]]
+at = 3.20
+tap = [40, 66]
+
+[[timeline]]
+at = 4.40
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [14, 206]
+
+[[timeline]]
+at = 5.65
+tap = [15, 6]
+
+[[timeline]]
+at = 6.35
+tap = [20, 53]
+
+[[timeline]]
+at = 7.35
+tap = [14, 206]
+
+[[timeline]]
+at = 8.25
+tap = [45, 6]
+
+[[timeline]]
+at = 8.95
+tap = [51, 53]
+
+[[timeline]]
+at = 9.95
+button = "up"
+
+[[timeline]]
+at = 10.90
+picture = "p1"
+
+[[timeline]]
+at = 11.25
+tap = [14, 206]
+
+[[timeline]]
+at = 12.15
+tap = [75, 6]
+
+[[timeline]]
+at = 12.85
+tap = [20, 53]
+
+[[timeline]]
+at = 13.85
+tap = [63, 43]
+
+[[timeline]]
+at = 14.45
+tap = [80, 66]
+
+[[timeline]]
+at = 15.40
+picture = "p2"
+
+[[timeline]]
+at = 15.75
+tap = [124, 137]
+
+[[timeline]]
+at = 16.35
+keys = "x\ny"
+
+[[timeline]]
+at = 16.95
+tap = [40, 66]
+
+[[timeline]]
+at = 17.90
+picture = "p3"
+
+[[timeline]]
+at = 18.25
+tap = [34, 86]
+
+[[timeline]]
+at = 19.25
+tap = [80, 66]
+
+[[timeline]]
+at = 19.85
+tap = [80, 66]
+
+[[timeline]]
+at = 20.80
+picture = "p4"
+
+[[timeline]]
+at = 21.15
+tap = [80, 46]
+
+[[timeline]]
+at = 21.75
+tap = [80, 66]
+
+[[timeline]]
+at = 22.50
+tap = [14, 206]
+
+[[timeline]]
+at = 23.40
+tap = [15, 6]
+
+[[timeline]]
+at = 24.10
+tap = [81, 31]
+
+[[timeline]]
+at = 25.30
+picture = "p5"
+
+[[timeline]]
+at = 25.65
+tap = [44, 31]
+
+[[timeline]]
+at = 26.25
+tap = [80, 66]
+
+[[timeline]]
+at = 27.25
+tap = [40, 66]
+
+[[timeline]]
+at = 28.05
+picture = "p6"
+
+[[timeline]]
+at = 28.40
+tap = [14, 206]
+
+[[timeline]]
+at = 29.30
+tap = [15, 6]
+
+[[timeline]]
+at = 30.00
+tap = [81, 53]
+
+[[timeline]]
+at = 31.00
+keys = "7"
+
+[[timeline]]
+at = 31.60
+tap = [43, 115]
+
+[[timeline]]
+at = 32.55
+picture = "p7"
+
+[[timeline]]
+at = 32.90
+tap = [14, 206]
+
+[[timeline]]
+at = 33.80
+tap = [75, 6]
+
+[[timeline]]
+at = 34.50
+tap = [51, 31]
+
+[[timeline]]
+at = 35.50
+tap = [14, 206]
+
+[[timeline]]
+at = 36.40
+tap = [15, 6]
+
+[[timeline]]
+at = 37.10
+tap = [81, 42]
+
+[[timeline]]
+at = 38.10
+keys = "x\ny"
+
+[[timeline]]
+at = 38.90
+picture = "p8"

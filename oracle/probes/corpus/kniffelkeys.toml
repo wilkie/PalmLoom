@@ -1,0 +1,165 @@
+about = "Kniffel tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-kniffel"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [137, 30]
+
+[[timeline]]
+at = 2.20
+keys = "Hi"
+
+[[timeline]]
+at = 2.80
+tap = [82, 114]
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+tap = [88, 155]
+
+[[timeline]]
+at = 4.70
+tap = [66, 83]
+
+[[timeline]]
+at = 5.45
+tap = [137, 30]
+
+[[timeline]]
+at = 6.25
+picture = "p1"
+
+[[timeline]]
+at = 6.60
+tap = [136, 75]
+
+[[timeline]]
+at = 7.35
+tap = [140, 46]
+
+[[timeline]]
+at = 7.95
+tap = [53, 124]
+
+[[timeline]]
+at = 9.15
+picture = "p2"
+
+[[timeline]]
+at = 9.50
+tap = [114, 141]
+
+[[timeline]]
+at = 10.50
+tap = [136, 63]
+
+[[timeline]]
+at = 11.10
+tap = [14, 206]
+
+[[timeline]]
+at = 12.00
+tap = [75, 6]
+
+[[timeline]]
+at = 12.70
+tap = [81, 31]
+
+[[timeline]]
+at = 13.90
+picture = "p3"
+
+[[timeline]]
+at = 14.25
+tap = [92, 142]
+
+[[timeline]]
+at = 14.85
+tap = [137, 30]
+
+[[timeline]]
+at = 15.45
+tap = [137, 30]
+
+[[timeline]]
+at = 16.25
+picture = "p4"
+
+[[timeline]]
+at = 16.60
+tap = [114, 141]
+
+[[timeline]]
+at = 17.60
+keys = "a"
+
+[[timeline]]
+at = 18.20
+tap = [137, 30]
+
+[[timeline]]
+at = 19.15
+picture = "p5"
+
+[[timeline]]
+at = 19.50
+tap = [136, 75]
+
+[[timeline]]
+at = 20.50
+tap = [104, 46]
+
+[[timeline]]
+at = 21.25
+tap = [96, 120]
+
+[[timeline]]
+at = 22.05
+picture = "p6"
+
+[[timeline]]
+at = 22.40
+tap = [137, 30]
+
+[[timeline]]
+at = 23.00
+tap = [116, 46]
+
+[[timeline]]
+at = 24.00
+tap = [14, 206]
+
+[[timeline]]
+at = 24.90
+tap = [15, 6]
+
+[[timeline]]
+at = 25.60
+tap = [81, 20]
+
+[[timeline]]
+at = 26.80
+picture = "p7"
+
+[[timeline]]
+at = 27.15
+tap = [128, 46]
+
+[[timeline]]
+at = 28.15
+tap = [137, 30]
+
+[[timeline]]
+at = 29.15
+tap = [137, 30]
+
+[[timeline]]
+at = 30.35
+picture = "p8"

@@ -1,0 +1,173 @@
+about = "Memory tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-memory"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [40, 82]
+
+[[timeline]]
+at = 2.60
+tap = [126, 91]
+
+[[timeline]]
+at = 3.35
+keys = "a"
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [107, 120]
+
+[[timeline]]
+at = 5.25
+tap = [104, 91]
+
+[[timeline]]
+at = 5.85
+tap = [88, 40]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [60, 125]
+
+[[timeline]]
+at = 8.15
+tap = [14, 206]
+
+[[timeline]]
+at = 9.05
+tap = [75, 6]
+
+[[timeline]]
+at = 9.75
+tap = [81, 42]
+
+[[timeline]]
+at = 10.75
+tap = [149, 26]
+
+[[timeline]]
+at = 11.95
+picture = "p2"
+
+[[timeline]]
+at = 12.30
+keys = "7"
+
+[[timeline]]
+at = 12.90
+tap = [83, 64]
+
+[[timeline]]
+at = 13.90
+keys = "a"
+
+[[timeline]]
+at = 14.70
+picture = "p3"
+
+[[timeline]]
+at = 15.05
+tap = [14, 206]
+
+[[timeline]]
+at = 15.95
+tap = [45, 6]
+
+[[timeline]]
+at = 16.65
+tap = [51, 31]
+
+[[timeline]]
+at = 17.65
+tap = [133, 155]
+
+[[timeline]]
+at = 18.40
+tap = [14, 206]
+
+[[timeline]]
+at = 19.30
+tap = [75, 6]
+
+[[timeline]]
+at = 20.00
+tap = [20, 42]
+
+[[timeline]]
+at = 21.20
+picture = "p4"
+
+[[timeline]]
+at = 21.55
+button = "up"
+
+[[timeline]]
+at = 22.30
+tap = [38, 69]
+
+[[timeline]]
+at = 23.30
+tap = [39, 90]
+
+[[timeline]]
+at = 24.10
+picture = "p5"
+
+[[timeline]]
+at = 24.45
+tap = [85, 44]
+
+[[timeline]]
+at = 25.05
+tap = [80, 151]
+
+[[timeline]]
+at = 25.80
+tap = [124, 28]
+
+[[timeline]]
+at = 26.60
+picture = "p6"
+
+[[timeline]]
+at = 26.95
+tap = [75, 24]
+
+[[timeline]]
+at = 27.55
+tap = [39, 41]
+
+[[timeline]]
+at = 28.55
+tap = [16, 151]
+
+[[timeline]]
+at = 29.75
+picture = "p7"
+
+[[timeline]]
+at = 30.10
+tap = [95, 155]
+
+[[timeline]]
+at = 30.85
+tap = [131, 101]
+
+[[timeline]]
+at = 31.85
+tap = [27, 155]
+
+[[timeline]]
+at = 32.80
+picture = "p8"

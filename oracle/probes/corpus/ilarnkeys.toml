@@ -1,0 +1,173 @@
+about = "iLarn 0.25 tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-ilarn"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [135, 47]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [75, 6]
+
+[[timeline]]
+at = 3.80
+tap = [51, 53]
+
+[[timeline]]
+at = 4.80
+tap = [96, 98]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [80, 151]
+
+[[timeline]]
+at = 6.85
+tap = [14, 206]
+
+[[timeline]]
+at = 7.75
+tap = [45, 6]
+
+[[timeline]]
+at = 8.45
+tap = [81, 42]
+
+[[timeline]]
+at = 9.45
+tap = [119, 123]
+
+[[timeline]]
+at = 10.65
+picture = "p1"
+
+[[timeline]]
+at = 11.00
+button = "up"
+
+[[timeline]]
+at = 11.75
+button = "down"
+
+[[timeline]]
+at = 12.50
+tap = [80, 143]
+
+[[timeline]]
+at = 13.70
+picture = "p2"
+
+[[timeline]]
+at = 14.05
+tap = [63, 49]
+
+[[timeline]]
+at = 15.05
+tap = [41, 139]
+
+[[timeline]]
+at = 15.80
+tap = [64, 37]
+
+[[timeline]]
+at = 16.60
+picture = "p3"
+
+[[timeline]]
+at = 16.95
+tap = [14, 206]
+
+[[timeline]]
+at = 17.85
+tap = [45, 6]
+
+[[timeline]]
+at = 18.55
+tap = [81, 20]
+
+[[timeline]]
+at = 19.55
+tap = [80, 143]
+
+[[timeline]]
+at = 20.30
+tap = [60, 149]
+
+[[timeline]]
+at = 21.50
+picture = "p4"
+
+[[timeline]]
+at = 21.85
+button = "down"
+
+[[timeline]]
+at = 22.60
+tap = [119, 139]
+
+[[timeline]]
+at = 23.60
+tap = [65, 149]
+
+[[timeline]]
+at = 24.80
+picture = "p5"
+
+[[timeline]]
+at = 25.15
+tap = [119, 123]
+
+[[timeline]]
+at = 25.90
+keys = "."
+
+[[timeline]]
+at = 26.50
+tap = [96, 98]
+
+[[timeline]]
+at = 27.45
+picture = "p6"
+
+[[timeline]]
+at = 27.80
+tap = [150, 149]
+
+[[timeline]]
+at = 28.80
+button = "down"
+
+[[timeline]]
+at = 29.55
+tap = [35, 66]
+
+[[timeline]]
+at = 30.50
+picture = "p7"
+
+[[timeline]]
+at = 30.85
+keys = "x\ny"
+
+[[timeline]]
+at = 31.45
+tap = [16, 151]
+
+[[timeline]]
+at = 32.20
+tap = [35, 66]
+
+[[timeline]]
+at = 33.00
+picture = "p8"

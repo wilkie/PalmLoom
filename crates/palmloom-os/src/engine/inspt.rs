@@ -149,6 +149,16 @@ impl Engine {
         std::mem::replace(&mut self.inspt.enabled, enabled)
     }
 
+    /// Its blink, begun at this tick, begun so many clocks before instead.
+    pub(super) fn insertion_earlier(&mut self, clocks: u64) {
+        if !self.inspt.enabled || self.inspt.last != self.events.ticks {
+            return;
+        }
+        let into = self.cpu.cycles - self.cycles_counted;
+        let ticks = clocks.saturating_sub(into).div_ceil(super::CYCLES_PER_TICK);
+        self.inspt.last = self.inspt.last.wrapping_sub(ticks as u32);
+    }
+
     /// The tick of its next turn, where it is enabled.
     pub(super) fn insertion_due(&self) -> Option<u32> {
         self.inspt.enabled.then(|| self.inspt.last.wrapping_add(BLINK_TICKS))

@@ -1,0 +1,173 @@
+about = "iRogue 1.1.0 tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-irogue"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [32, 39]
+
+[[timeline]]
+at = 2.60
+tap = [79, 118]
+
+[[timeline]]
+at = 3.35
+tap = [32, 39]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [119, 118]
+
+[[timeline]]
+at = 5.50
+tap = [23, 147]
+
+[[timeline]]
+at = 6.50
+tap = [14, 206]
+
+[[timeline]]
+at = 7.40
+tap = [15, 6]
+
+[[timeline]]
+at = 8.10
+tap = [51, 53]
+
+[[timeline]]
+at = 9.30
+picture = "p1"
+
+[[timeline]]
+at = 9.65
+tap = [37, 142]
+
+[[timeline]]
+at = 10.40
+tap = [26, 149]
+
+[[timeline]]
+at = 11.15
+tap = [39, 118]
+
+[[timeline]]
+at = 12.10
+picture = "p2"
+
+[[timeline]]
+at = 12.45
+tap = [14, 206]
+
+[[timeline]]
+at = 13.35
+tap = [15, 6]
+
+[[timeline]]
+at = 14.05
+tap = [81, 20]
+
+[[timeline]]
+at = 15.05
+button = "up"
+
+[[timeline]]
+at = 15.80
+tap = [119, 118]
+
+[[timeline]]
+at = 16.75
+picture = "p3"
+
+[[timeline]]
+at = 17.10
+tap = [79, 88]
+
+[[timeline]]
+at = 17.85
+tap = [79, 118]
+
+[[timeline]]
+at = 18.85
+tap = [21, 149]
+
+[[timeline]]
+at = 19.65
+picture = "p4"
+
+[[timeline]]
+at = 20.00
+tap = [24, 149]
+
+[[timeline]]
+at = 21.00
+tap = [124, 149]
+
+[[timeline]]
+at = 21.60
+tap = [73, 149]
+
+[[timeline]]
+at = 22.55
+picture = "p5"
+
+[[timeline]]
+at = 22.90
+keys = "Hi"
+
+[[timeline]]
+at = 23.50
+tap = [39, 118]
+
+[[timeline]]
+at = 24.10
+tap = [24, 149]
+
+[[timeline]]
+at = 25.30
+picture = "p6"
+
+[[timeline]]
+at = 25.65
+tap = [109, 113]
+
+[[timeline]]
+at = 26.25
+tap = [39, 88]
+
+[[timeline]]
+at = 26.85
+button = "up"
+
+[[timeline]]
+at = 27.80
+picture = "p7"
+
+[[timeline]]
+at = 28.15
+button = "down"
+
+[[timeline]]
+at = 28.90
+tap = [37, 142]
+
+[[timeline]]
+at = 29.65
+tap = [14, 206]
+
+[[timeline]]
+at = 30.55
+tap = [45, 6]
+
+[[timeline]]
+at = 31.25
+tap = [81, 31]
+
+[[timeline]]
+at = 32.45
+picture = "p8"

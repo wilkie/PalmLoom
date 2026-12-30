@@ -1,0 +1,173 @@
+about = "KidsPilot tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-kidspilo"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [18, 31]
+
+[[timeline]]
+at = 2.35
+tap = [151, 6]
+
+[[timeline]]
+at = 3.10
+tap = [14, 206]
+
+[[timeline]]
+at = 4.00
+tap = [75, 6]
+
+[[timeline]]
+at = 4.70
+tap = [51, 42]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [133, 150]
+
+[[timeline]]
+at = 6.85
+tap = [11, 33]
+
+[[timeline]]
+at = 7.60
+tap = [151, 6]
+
+[[timeline]]
+at = 8.40
+picture = "p1"
+
+[[timeline]]
+at = 8.75
+tap = [133, 150]
+
+[[timeline]]
+at = 9.35
+tap = [71, 150]
+
+[[timeline]]
+at = 9.95
+tap = [117, 53]
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.50
+tap = [136, 92]
+
+[[timeline]]
+at = 12.25
+tap = [151, 6]
+
+[[timeline]]
+at = 13.00
+tap = [34, 75]
+
+[[timeline]]
+at = 13.95
+picture = "p3"
+
+[[timeline]]
+at = 14.30
+keys = "q"
+
+[[timeline]]
+at = 14.90
+tap = [9, 72]
+
+[[timeline]]
+at = 15.65
+tap = [71, 150]
+
+[[timeline]]
+at = 16.85
+picture = "p4"
+
+[[timeline]]
+at = 17.20
+tap = [24, 150]
+
+[[timeline]]
+at = 17.80
+tap = [151, 6]
+
+[[timeline]]
+at = 18.40
+tap = [127, 102]
+
+[[timeline]]
+at = 19.35
+picture = "p5"
+
+[[timeline]]
+at = 19.70
+tap = [133, 150]
+
+[[timeline]]
+at = 20.30
+button = "down"
+
+[[timeline]]
+at = 21.05
+tap = [14, 206]
+
+[[timeline]]
+at = 21.95
+tap = [75, 6]
+
+[[timeline]]
+at = 22.65
+tap = [20, 53]
+
+[[timeline]]
+at = 23.85
+picture = "p6"
+
+[[timeline]]
+at = 24.20
+tap = [133, 150]
+
+[[timeline]]
+at = 24.80
+tap = [14, 206]
+
+[[timeline]]
+at = 25.70
+tap = [75, 6]
+
+[[timeline]]
+at = 26.40
+tap = [51, 42]
+
+[[timeline]]
+at = 27.40
+tap = [71, 150]
+
+[[timeline]]
+at = 28.20
+picture = "p7"
+
+[[timeline]]
+at = 28.55
+tap = [130, 66]
+
+[[timeline]]
+at = 29.15
+tap = [133, 150]
+
+[[timeline]]
+at = 29.90
+tap = [118, 98]
+
+[[timeline]]
+at = 30.70
+picture = "p8"

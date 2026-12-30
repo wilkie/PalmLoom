@@ -1,0 +1,165 @@
+about = "Food tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-food"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+button = "up"
+
+[[timeline]]
+at = 3.10
+tap = [14, 206]
+
+[[timeline]]
+at = 4.00
+tap = [75, 6]
+
+[[timeline]]
+at = 4.70
+tap = [81, 31]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [62, 31]
+
+[[timeline]]
+at = 7.25
+tap = [24, 74]
+
+[[timeline]]
+at = 8.25
+tap = [41, 153]
+
+[[timeline]]
+at = 9.45
+picture = "p1"
+
+[[timeline]]
+at = 9.80
+tap = [118, 153]
+
+[[timeline]]
+at = 10.80
+tap = [57, 112]
+
+[[timeline]]
+at = 11.80
+tap = [117, 82]
+
+[[timeline]]
+at = 12.75
+picture = "p2"
+
+[[timeline]]
+at = 13.10
+tap = [43, 120]
+
+[[timeline]]
+at = 14.10
+tap = [88, 23]
+
+[[timeline]]
+at = 15.10
+button = "down"
+
+[[timeline]]
+at = 16.05
+picture = "p3"
+
+[[timeline]]
+at = 16.40
+tap = [44, 133]
+
+[[timeline]]
+at = 17.40
+keys = "q"
+
+[[timeline]]
+at = 18.00
+tap = [41, 76]
+
+[[timeline]]
+at = 18.95
+picture = "p4"
+
+[[timeline]]
+at = 19.30
+keys = "Hi"
+
+[[timeline]]
+at = 19.90
+button = "up"
+
+[[timeline]]
+at = 20.65
+tap = [14, 206]
+
+[[timeline]]
+at = 21.55
+tap = [45, 6]
+
+[[timeline]]
+at = 22.25
+tap = [81, 20]
+
+[[timeline]]
+at = 23.45
+picture = "p5"
+
+[[timeline]]
+at = 23.80
+tap = [118, 141]
+
+[[timeline]]
+at = 24.55
+tap = [118, 153]
+
+[[timeline]]
+at = 25.30
+tap = [41, 153]
+
+[[timeline]]
+at = 26.25
+picture = "p6"
+
+[[timeline]]
+at = 26.60
+tap = [36, 94]
+
+[[timeline]]
+at = 27.35
+keys = "q"
+
+[[timeline]]
+at = 27.95
+tap = [115, 112]
+
+[[timeline]]
+at = 29.15
+picture = "p7"
+
+[[timeline]]
+at = 29.50
+tap = [53, 67]
+
+[[timeline]]
+at = 30.25
+tap = [118, 153]
+
+[[timeline]]
+at = 31.00
+tap = [145, 146]
+
+[[timeline]]
+at = 31.95
+picture = "p8"

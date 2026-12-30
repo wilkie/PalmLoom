@@ -2095,6 +2095,20 @@ its pace: it costs what its copy does (`trapcost35`). Direct Link opens the
 Net library for a call, which PalmLoom does not, and has no such case; nor
 have Eight Ball and Erace, an animation's frame and a clock's second apart.
 
+Seventy-six more, Euchre to Overload, are tapped and typed at, and seventy-four
+agree throughout. Each play is now the one of twenty that shows the most
+pictures in PalmLoom, as some earlier ones never left an alert; six recorded
+before were played again so. `EvtFlushPenQueue` throws away a tap made and
+lifted while the program was busy (`corpus/finlinekeys`). A tap in a
+right-justified field finds its place from where the text begins
+(`corpus/offsettokeys`). Keys typed while a program waits with a negative
+timeout that is not -1 stay untyped, its insertion point not turning, and
+`FrmDrawForm` begins that point's blink as it draws the field, not as it ends
+(`corpus/ms_v15keys`). List's check box and FPS Utility's memory used, 65K for
+our 66K, are gaps. Fire Escape, Galax 2.2, Froggy and Missile Command have no
+such case: moving games, and Froggy waits, as Galax does, for an interrupt
+PalmLoom does not send.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

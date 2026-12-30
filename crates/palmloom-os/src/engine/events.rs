@@ -1544,13 +1544,12 @@ impl Engine {
     /// Keys the host types with nothing to wake the device are never
     /// queued: it types as the system next calls `EvtGetEvent` or
     /// `InsPtCheckBlink`, and asleep, no insertion point turning, it calls
-    /// neither [measured: case:corpus/tinylifekeys, its trace].
+    /// neither [measured: case:corpus/tinylifekeys, its trace]. Nor does
+    /// one enabled turn, the timeout negative still: only -1 is cut short
+    /// for it [read out: +$33302 to +$3330C; measured:
+    /// `case:corpus/ms_v15keys`, its trace, waiting for $FFFF0002].
     fn keys_slept_through(&mut self, timeout: i32) {
-        if timeout >= 0
-            || self.next_waking().is_some()
-            || self.insertion_due().is_some()
-            || self.alarms.any_set()
-        {
+        if timeout >= 0 || self.next_waking().is_some() || self.alarms.any_set() {
             return;
         }
         let now = self.events.ticks;
@@ -1741,13 +1740,30 @@ impl Engine {
     }
 
     /// `Err EvtFlushPenQueue(void)`: nought [measured: case:pencalib], as
-    /// the Digitizer panel asks after its last tap. PalmLoom keeps no queue
-    /// of the pen's points: a tap comes when it is asked for. One flushed
-    /// while a stroke is under way, not measured.
+    /// the Digitizer panel asks after its last tap. A tap or a stroke made
+    /// and lifted while the program was busy is gone, as 4 In Line's are
+    /// while it thinks [measured: case:corpus/finlinekeys, traced]. One the
+    /// pen is still down in is left whole, and one flushed while a stroke
+    /// is under way is refused, neither measured.
     pub(super) fn evt_flush_pen_queue(&mut self) -> Answer {
         if self.events.stroke.is_some() {
             return fault("EvtFlushPenQueue with a stroke under way: not measured");
         }
+        let now = self.events.ticks;
+        let mut lifted = Vec::new();
+        self.events.later.retain(|later| {
+            let (down, up, x) = match later {
+                Later::Tap { x, at, ticks, .. } => (*at, at + ticks, *x),
+                Later::Stroke { points, at, ms } => (*at, at + ms / 10, points.last().map_or(0, |point| point.0)),
+                _ => return true,
+            };
+            if up <= now {
+                lifted.push((down, up, x));
+            }
+            up > now
+        });
+        // The battery's converted all the same as each was lifted.
+        self.events.presses.extend(lifted);
         self.cpu.registers.d[0] = 0;
         Ok(())
     }

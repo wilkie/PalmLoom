@@ -1,0 +1,205 @@
+about = "4 In Line tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-finline"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 42]
+
+[[timeline]]
+at = 4.20
+button = "up"
+
+[[timeline]]
+at = 4.95
+tap = [14, 206]
+
+[[timeline]]
+at = 5.85
+tap = [75, 6]
+
+[[timeline]]
+at = 6.55
+tap = [51, 42]
+
+[[timeline]]
+at = 7.75
+picture = "p0"
+
+[[timeline]]
+at = 8.10
+button = "up"
+
+[[timeline]]
+at = 8.85
+tap = [14, 206]
+
+[[timeline]]
+at = 9.75
+tap = [45, 6]
+
+[[timeline]]
+at = 10.45
+tap = [81, 53]
+
+[[timeline]]
+at = 11.45
+keys = "12"
+
+[[timeline]]
+at = 12.25
+picture = "p1"
+
+[[timeline]]
+at = 12.60
+tap = [14, 206]
+
+[[timeline]]
+at = 13.50
+tap = [45, 6]
+
+[[timeline]]
+at = 14.20
+tap = [51, 20]
+
+[[timeline]]
+at = 15.20
+tap = [14, 206]
+
+[[timeline]]
+at = 16.10
+tap = [75, 6]
+
+[[timeline]]
+at = 16.80
+tap = [81, 53]
+
+[[timeline]]
+at = 17.80
+button = "down"
+
+[[timeline]]
+at = 18.75
+picture = "p2"
+
+[[timeline]]
+at = 19.10
+keys = "x\ny"
+
+[[timeline]]
+at = 19.70
+tap = [62, 106]
+
+[[timeline]]
+at = 20.70
+tap = [79, 140]
+
+[[timeline]]
+at = 21.90
+picture = "p3"
+
+[[timeline]]
+at = 22.25
+tap = [79, 140]
+
+[[timeline]]
+at = 22.85
+tap = [79, 140]
+
+[[timeline]]
+at = 23.85
+tap = [135, 51]
+
+[[timeline]]
+at = 25.05
+picture = "p4"
+
+[[timeline]]
+at = 25.40
+tap = [79, 140]
+
+[[timeline]]
+at = 26.00
+tap = [14, 206]
+
+[[timeline]]
+at = 26.90
+tap = [75, 6]
+
+[[timeline]]
+at = 27.60
+tap = [20, 42]
+
+[[timeline]]
+at = 28.60
+tap = [145, 82]
+
+[[timeline]]
+at = 29.55
+picture = "p5"
+
+[[timeline]]
+at = 29.90
+tap = [76, 143]
+
+[[timeline]]
+at = 30.90
+tap = [79, 140]
+
+[[timeline]]
+at = 31.90
+tap = [14, 206]
+
+[[timeline]]
+at = 32.80
+tap = [75, 6]
+
+[[timeline]]
+at = 33.50
+tap = [51, 53]
+
+[[timeline]]
+at = 34.70
+picture = "p6"
+
+[[timeline]]
+at = 35.05
+tap = [79, 140]
+
+[[timeline]]
+at = 35.65
+tap = [79, 140]
+
+[[timeline]]
+at = 36.65
+tap = [79, 140]
+
+[[timeline]]
+at = 37.45
+picture = "p7"
+
+[[timeline]]
+at = 37.80
+tap = [139, 135]
+
+[[timeline]]
+at = 38.40
+tap = [79, 140]
+
+[[timeline]]
+at = 39.15
+tap = [145, 101]
+
+[[timeline]]
+at = 40.35
+picture = "p8"

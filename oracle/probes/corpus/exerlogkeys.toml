@@ -1,0 +1,181 @@
+about = "Exerlog tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-exerlog"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [104, 35]
+
+[[timeline]]
+at = 2.35
+tap = [88, 19]
+
+[[timeline]]
+at = 2.95
+tap = [63, 118]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+button = "down"
+
+[[timeline]]
+at = 5.25
+tap = [51, 48]
+
+[[timeline]]
+at = 6.25
+tap = [63, 92]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+tap = [17, 135]
+
+[[timeline]]
+at = 8.80
+tap = [14, 206]
+
+[[timeline]]
+at = 9.70
+tap = [15, 6]
+
+[[timeline]]
+at = 10.40
+tap = [81, 42]
+
+[[timeline]]
+at = 11.40
+tap = [39, 84]
+
+[[timeline]]
+at = 12.20
+picture = "p2"
+
+[[timeline]]
+at = 12.55
+tap = [79, 80]
+
+[[timeline]]
+at = 13.30
+tap = [132, 151]
+
+[[timeline]]
+at = 14.30
+tap = [12, 73]
+
+[[timeline]]
+at = 15.50
+picture = "p3"
+
+[[timeline]]
+at = 15.85
+tap = [91, 39]
+
+[[timeline]]
+at = 16.60
+tap = [41, 21]
+
+[[timeline]]
+at = 17.20
+tap = [24, 149]
+
+[[timeline]]
+at = 18.15
+picture = "p4"
+
+[[timeline]]
+at = 18.50
+tap = [14, 206]
+
+[[timeline]]
+at = 19.40
+tap = [15, 6]
+
+[[timeline]]
+at = 20.10
+tap = [51, 20]
+
+[[timeline]]
+at = 21.10
+tap = [14, 206]
+
+[[timeline]]
+at = 22.00
+tap = [45, 6]
+
+[[timeline]]
+at = 22.70
+tap = [81, 20]
+
+[[timeline]]
+at = 23.70
+tap = [64, 150]
+
+[[timeline]]
+at = 24.90
+picture = "p5"
+
+[[timeline]]
+at = 25.25
+tap = [81, 52]
+
+[[timeline]]
+at = 26.00
+tap = [14, 206]
+
+[[timeline]]
+at = 26.90
+tap = [15, 6]
+
+[[timeline]]
+at = 27.60
+tap = [20, 31]
+
+[[timeline]]
+at = 28.60
+tap = [22, 44]
+
+[[timeline]]
+at = 29.40
+picture = "p6"
+
+[[timeline]]
+at = 29.75
+tap = [31, 118]
+
+[[timeline]]
+at = 30.35
+button = "down"
+
+[[timeline]]
+at = 31.10
+button = "up"
+
+[[timeline]]
+at = 32.05
+picture = "p7"
+
+[[timeline]]
+at = 32.40
+tap = [63, 80]
+
+[[timeline]]
+at = 33.40
+button = "up"
+
+[[timeline]]
+at = 34.15
+tap = [31, 106]
+
+[[timeline]]
+at = 35.35
+picture = "p8"

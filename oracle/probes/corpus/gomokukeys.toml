@@ -1,0 +1,181 @@
+about = "GoMoku tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-gomoku"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [25, 147]
+
+[[timeline]]
+at = 2.60
+tap = [25, 147]
+
+[[timeline]]
+at = 3.20
+tap = [15, 106]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [25, 147]
+
+[[timeline]]
+at = 5.35
+tap = [23, 68]
+
+[[timeline]]
+at = 6.35
+tap = [14, 206]
+
+[[timeline]]
+at = 7.25
+tap = [15, 6]
+
+[[timeline]]
+at = 7.95
+tap = [81, 42]
+
+[[timeline]]
+at = 9.15
+picture = "p1"
+
+[[timeline]]
+at = 9.50
+tap = [25, 147]
+
+[[timeline]]
+at = 10.10
+tap = [25, 147]
+
+[[timeline]]
+at = 10.70
+tap = [14, 206]
+
+[[timeline]]
+at = 11.60
+tap = [75, 6]
+
+[[timeline]]
+at = 12.30
+tap = [20, 31]
+
+[[timeline]]
+at = 13.50
+picture = "p2"
+
+[[timeline]]
+at = 13.85
+tap = [25, 147]
+
+[[timeline]]
+at = 14.45
+tap = [25, 147]
+
+[[timeline]]
+at = 15.05
+tap = [25, 147]
+
+[[timeline]]
+at = 16.25
+picture = "p3"
+
+[[timeline]]
+at = 16.60
+tap = [25, 147]
+
+[[timeline]]
+at = 17.35
+tap = [25, 147]
+
+[[timeline]]
+at = 17.95
+tap = [28, 19]
+
+[[timeline]]
+at = 19.15
+picture = "p4"
+
+[[timeline]]
+at = 19.50
+tap = [25, 147]
+
+[[timeline]]
+at = 20.25
+tap = [25, 147]
+
+[[timeline]]
+at = 21.00
+tap = [14, 206]
+
+[[timeline]]
+at = 21.90
+tap = [15, 6]
+
+[[timeline]]
+at = 22.60
+tap = [81, 53]
+
+[[timeline]]
+at = 23.80
+picture = "p5"
+
+[[timeline]]
+at = 24.15
+tap = [25, 147]
+
+[[timeline]]
+at = 25.15
+tap = [14, 206]
+
+[[timeline]]
+at = 26.05
+tap = [75, 6]
+
+[[timeline]]
+at = 26.75
+tap = [81, 31]
+
+[[timeline]]
+at = 27.75
+tap = [25, 147]
+
+[[timeline]]
+at = 28.55
+picture = "p6"
+
+[[timeline]]
+at = 28.90
+button = "up"
+
+[[timeline]]
+at = 29.65
+tap = [16, 77]
+
+[[timeline]]
+at = 30.65
+tap = [25, 147]
+
+[[timeline]]
+at = 31.60
+picture = "p7"
+
+[[timeline]]
+at = 31.95
+tap = [46, 150]
+
+[[timeline]]
+at = 32.95
+tap = [25, 147]
+
+[[timeline]]
+at = 33.95
+tap = [25, 147]
+
+[[timeline]]
+at = 34.90
+picture = "p8"

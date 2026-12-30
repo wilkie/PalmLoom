@@ -1,0 +1,173 @@
+about = "Flytrap tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-flytrap"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [98, 120]
+
+[[timeline]]
+at = 2.35
+tap = [98, 120]
+
+[[timeline]]
+at = 2.95
+tap = [14, 206]
+
+[[timeline]]
+at = 3.85
+tap = [15, 6]
+
+[[timeline]]
+at = 4.55
+tap = [81, 53]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [65, 130]
+
+[[timeline]]
+at = 6.70
+keys = "7"
+
+[[timeline]]
+at = 7.30
+tap = [137, 114]
+
+[[timeline]]
+at = 8.25
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+tap = [82, 113]
+
+[[timeline]]
+at = 9.20
+tap = [14, 206]
+
+[[timeline]]
+at = 10.10
+tap = [75, 6]
+
+[[timeline]]
+at = 10.80
+tap = [81, 20]
+
+[[timeline]]
+at = 11.80
+keys = "q"
+
+[[timeline]]
+at = 12.60
+picture = "p2"
+
+[[timeline]]
+at = 12.95
+tap = [141, 73]
+
+[[timeline]]
+at = 13.55
+tap = [32, 101]
+
+[[timeline]]
+at = 14.15
+tap = [70, 103]
+
+[[timeline]]
+at = 14.95
+picture = "p3"
+
+[[timeline]]
+at = 15.30
+button = "up"
+
+[[timeline]]
+at = 16.05
+tap = [77, 143]
+
+[[timeline]]
+at = 16.80
+tap = [98, 120]
+
+[[timeline]]
+at = 18.00
+picture = "p4"
+
+[[timeline]]
+at = 18.35
+tap = [108, 99]
+
+[[timeline]]
+at = 18.95
+tap = [14, 206]
+
+[[timeline]]
+at = 19.85
+tap = [75, 6]
+
+[[timeline]]
+at = 20.55
+tap = [81, 53]
+
+[[timeline]]
+at = 21.55
+tap = [140, 84]
+
+[[timeline]]
+at = 22.75
+picture = "p5"
+
+[[timeline]]
+at = 23.10
+tap = [31, 142]
+
+[[timeline]]
+at = 23.85
+tap = [144, 123]
+
+[[timeline]]
+at = 24.60
+tap = [27, 145]
+
+[[timeline]]
+at = 25.55
+picture = "p6"
+
+[[timeline]]
+at = 25.90
+tap = [70, 103]
+
+[[timeline]]
+at = 26.90
+button = "up"
+
+[[timeline]]
+at = 27.65
+tap = [77, 143]
+
+[[timeline]]
+at = 28.45
+picture = "p7"
+
+[[timeline]]
+at = 28.80
+tap = [73, 120]
+
+[[timeline]]
+at = 29.80
+keys = "12"
+
+[[timeline]]
+at = 30.40
+tap = [129, 120]
+
+[[timeline]]
+at = 31.35
+picture = "p8"

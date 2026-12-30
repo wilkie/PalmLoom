@@ -1,0 +1,181 @@
+about = "OffsetTool tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-offsetto"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [94, 152]
+
+[[timeline]]
+at = 2.60
+button = "up"
+
+[[timeline]]
+at = 3.35
+tap = [139, 155]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [21, 149]
+
+[[timeline]]
+at = 5.10
+tap = [17, 152]
+
+[[timeline]]
+at = 6.10
+tap = [111, 29]
+
+[[timeline]]
+at = 6.90
+picture = "p1"
+
+[[timeline]]
+at = 7.25
+tap = [14, 206]
+
+[[timeline]]
+at = 8.15
+tap = [45, 6]
+
+[[timeline]]
+at = 8.85
+tap = [51, 53]
+
+[[timeline]]
+at = 9.85
+keys = "a"
+
+[[timeline]]
+at = 10.45
+tap = [14, 206]
+
+[[timeline]]
+at = 11.35
+tap = [15, 6]
+
+[[timeline]]
+at = 12.05
+tap = [81, 42]
+
+[[timeline]]
+at = 13.25
+picture = "p2"
+
+[[timeline]]
+at = 13.60
+tap = [48, 22]
+
+[[timeline]]
+at = 14.60
+tap = [24, 151]
+
+[[timeline]]
+at = 15.20
+tap = [24, 151]
+
+[[timeline]]
+at = 16.40
+picture = "p3"
+
+[[timeline]]
+at = 16.75
+tap = [139, 147]
+
+[[timeline]]
+at = 17.75
+tap = [7, 28]
+
+[[timeline]]
+at = 18.35
+tap = [16, 151]
+
+[[timeline]]
+at = 19.15
+picture = "p4"
+
+[[timeline]]
+at = 19.50
+keys = "x\ny"
+
+[[timeline]]
+at = 20.10
+tap = [48, 22]
+
+[[timeline]]
+at = 20.70
+keys = "12"
+
+[[timeline]]
+at = 21.50
+picture = "p5"
+
+[[timeline]]
+at = 21.85
+tap = [17, 152]
+
+[[timeline]]
+at = 22.85
+tap = [17, 152]
+
+[[timeline]]
+at = 23.85
+tap = [145, 22]
+
+[[timeline]]
+at = 24.65
+picture = "p6"
+
+[[timeline]]
+at = 25.00
+tap = [103, 103]
+
+[[timeline]]
+at = 26.00
+tap = [123, 47]
+
+[[timeline]]
+at = 26.75
+tap = [139, 147]
+
+[[timeline]]
+at = 27.95
+picture = "p7"
+
+[[timeline]]
+at = 28.30
+tap = [14, 206]
+
+[[timeline]]
+at = 29.20
+tap = [45, 6]
+
+[[timeline]]
+at = 29.90
+tap = [51, 53]
+
+[[timeline]]
+at = 30.90
+keys = "7"
+
+[[timeline]]
+at = 31.50
+tap = [14, 206]
+
+[[timeline]]
+at = 32.40
+tap = [15, 6]
+
+[[timeline]]
+at = 33.10
+tap = [20, 53]
+
+[[timeline]]
+at = 34.30
+picture = "p8"

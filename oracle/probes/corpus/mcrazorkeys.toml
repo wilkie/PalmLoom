@@ -1,0 +1,189 @@
+about = "McRazor tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-mcrazor"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 151]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [15, 6]
+
+[[timeline]]
+at = 3.80
+tap = [20, 20]
+
+[[timeline]]
+at = 4.80
+tap = [147, 55]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [79, 70]
+
+[[timeline]]
+at = 6.70
+button = "down"
+
+[[timeline]]
+at = 7.45
+tap = [24, 151]
+
+[[timeline]]
+at = 8.25
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+tap = [14, 206]
+
+[[timeline]]
+at = 9.50
+tap = [45, 6]
+
+[[timeline]]
+at = 10.20
+tap = [51, 42]
+
+[[timeline]]
+at = 11.20
+tap = [79, 70]
+
+[[timeline]]
+at = 11.95
+tap = [80, 151]
+
+[[timeline]]
+at = 13.15
+picture = "p2"
+
+[[timeline]]
+at = 13.50
+tap = [79, 70]
+
+[[timeline]]
+at = 14.50
+tap = [14, 206]
+
+[[timeline]]
+at = 15.40
+tap = [15, 6]
+
+[[timeline]]
+at = 16.10
+tap = [81, 31]
+
+[[timeline]]
+at = 17.10
+tap = [79, 70]
+
+[[timeline]]
+at = 18.30
+picture = "p3"
+
+[[timeline]]
+at = 18.65
+keys = "Hi"
+
+[[timeline]]
+at = 19.25
+tap = [47, 61]
+
+[[timeline]]
+at = 20.00
+tap = [80, 143]
+
+[[timeline]]
+at = 21.20
+picture = "p4"
+
+[[timeline]]
+at = 21.55
+tap = [79, 70]
+
+[[timeline]]
+at = 22.15
+button = "down"
+
+[[timeline]]
+at = 22.90
+tap = [79, 97]
+
+[[timeline]]
+at = 23.70
+picture = "p5"
+
+[[timeline]]
+at = 24.05
+tap = [79, 70]
+
+[[timeline]]
+at = 25.05
+tap = [16, 151]
+
+[[timeline]]
+at = 25.80
+keys = "7"
+
+[[timeline]]
+at = 26.60
+picture = "p6"
+
+[[timeline]]
+at = 26.95
+tap = [79, 70]
+
+[[timeline]]
+at = 27.55
+keys = "Hi"
+
+[[timeline]]
+at = 28.15
+tap = [144, 120]
+
+[[timeline]]
+at = 29.35
+picture = "p7"
+
+[[timeline]]
+at = 29.70
+tap = [14, 206]
+
+[[timeline]]
+at = 30.60
+tap = [15, 6]
+
+[[timeline]]
+at = 31.30
+tap = [51, 31]
+
+[[timeline]]
+at = 32.30
+tap = [79, 70]
+
+[[timeline]]
+at = 33.05
+tap = [14, 206]
+
+[[timeline]]
+at = 33.95
+tap = [75, 6]
+
+[[timeline]]
+at = 34.65
+tap = [20, 42]
+
+[[timeline]]
+at = 35.85
+picture = "p8"

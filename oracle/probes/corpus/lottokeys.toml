@@ -1,0 +1,173 @@
+about = "Lotto tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-lotto"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 145]
+
+[[timeline]]
+at = 2.20
+tap = [72, 146]
+
+[[timeline]]
+at = 2.95
+tap = [80, 123]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [80, 145]
+
+[[timeline]]
+at = 5.10
+tap = [100, 113]
+
+[[timeline]]
+at = 6.10
+tap = [14, 206]
+
+[[timeline]]
+at = 7.00
+tap = [45, 6]
+
+[[timeline]]
+at = 7.70
+tap = [51, 20]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [85, 86]
+
+[[timeline]]
+at = 9.85
+tap = [14, 206]
+
+[[timeline]]
+at = 10.75
+tap = [15, 6]
+
+[[timeline]]
+at = 11.45
+tap = [51, 31]
+
+[[timeline]]
+at = 12.45
+tap = [80, 123]
+
+[[timeline]]
+at = 13.40
+picture = "p2"
+
+[[timeline]]
+at = 13.75
+tap = [137, 43]
+
+[[timeline]]
+at = 14.35
+tap = [100, 113]
+
+[[timeline]]
+at = 14.95
+tap = [80, 145]
+
+[[timeline]]
+at = 15.90
+picture = "p3"
+
+[[timeline]]
+at = 16.25
+tap = [80, 123]
+
+[[timeline]]
+at = 17.00
+tap = [80, 123]
+
+[[timeline]]
+at = 18.00
+button = "down"
+
+[[timeline]]
+at = 18.95
+picture = "p4"
+
+[[timeline]]
+at = 19.30
+tap = [80, 123]
+
+[[timeline]]
+at = 20.05
+tap = [100, 113]
+
+[[timeline]]
+at = 21.05
+tap = [91, 106]
+
+[[timeline]]
+at = 22.00
+picture = "p5"
+
+[[timeline]]
+at = 22.35
+tap = [19, 146]
+
+[[timeline]]
+at = 23.35
+tap = [100, 113]
+
+[[timeline]]
+at = 24.35
+tap = [80, 123]
+
+[[timeline]]
+at = 25.55
+picture = "p6"
+
+[[timeline]]
+at = 25.90
+tap = [14, 206]
+
+[[timeline]]
+at = 26.80
+tap = [15, 6]
+
+[[timeline]]
+at = 27.50
+tap = [51, 20]
+
+[[timeline]]
+at = 28.50
+button = "down"
+
+[[timeline]]
+at = 29.25
+tap = [91, 106]
+
+[[timeline]]
+at = 30.20
+picture = "p7"
+
+[[timeline]]
+at = 30.55
+tap = [80, 145]
+
+[[timeline]]
+at = 31.55
+tap = [99, 42]
+
+[[timeline]]
+at = 32.55
+tap = [80, 145]
+
+[[timeline]]
+at = 33.35
+picture = "p8"

@@ -1,0 +1,173 @@
+about = "applpicq tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-icq"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [147, 26]
+
+[[timeline]]
+at = 3.35
+tap = [153, 156]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+button = "down"
+
+[[timeline]]
+at = 5.40
+tap = [105, 120]
+
+[[timeline]]
+at = 6.00
+tap = [61, 26]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.55
+tap = [134, 26]
+
+[[timeline]]
+at = 8.15
+tap = [134, 101]
+
+[[timeline]]
+at = 8.90
+tap = [14, 206]
+
+[[timeline]]
+at = 9.80
+tap = [45, 6]
+
+[[timeline]]
+at = 10.50
+tap = [20, 31]
+
+[[timeline]]
+at = 11.70
+picture = "p2"
+
+[[timeline]]
+at = 12.05
+keys = "a"
+
+[[timeline]]
+at = 12.65
+tap = [82, 82]
+
+[[timeline]]
+at = 13.65
+tap = [123, 146]
+
+[[timeline]]
+at = 14.60
+picture = "p3"
+
+[[timeline]]
+at = 14.95
+button = "down"
+
+[[timeline]]
+at = 15.70
+tap = [90, 94]
+
+[[timeline]]
+at = 16.30
+keys = "7"
+
+[[timeline]]
+at = 17.10
+picture = "p4"
+
+[[timeline]]
+at = 17.45
+tap = [61, 132]
+
+[[timeline]]
+at = 18.45
+tap = [153, 156]
+
+[[timeline]]
+at = 19.05
+tap = [28, 153]
+
+[[timeline]]
+at = 20.00
+picture = "p5"
+
+[[timeline]]
+at = 20.35
+tap = [98, 100]
+
+[[timeline]]
+at = 21.35
+button = "down"
+
+[[timeline]]
+at = 22.10
+tap = [157, 50]
+
+[[timeline]]
+at = 23.05
+picture = "p6"
+
+[[timeline]]
+at = 23.40
+tap = [14, 206]
+
+[[timeline]]
+at = 24.30
+tap = [45, 6]
+
+[[timeline]]
+at = 25.00
+tap = [20, 42]
+
+[[timeline]]
+at = 26.00
+tap = [71, 76]
+
+[[timeline]]
+at = 26.75
+tap = [153, 148]
+
+[[timeline]]
+at = 27.70
+picture = "p7"
+
+[[timeline]]
+at = 28.05
+tap = [28, 91]
+
+[[timeline]]
+at = 28.80
+tap = [25, 153]
+
+[[timeline]]
+at = 29.55
+tap = [14, 206]
+
+[[timeline]]
+at = 30.45
+tap = [75, 6]
+
+[[timeline]]
+at = 31.15
+tap = [51, 53]
+
+[[timeline]]
+at = 32.35
+picture = "p8"

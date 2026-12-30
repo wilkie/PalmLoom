@@ -1,0 +1,173 @@
+about = "Pocket Life tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-life"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "."
+
+[[timeline]]
+at = 2.20
+button = "up"
+
+[[timeline]]
+at = 2.95
+tap = [12, 154]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [14, 206]
+
+[[timeline]]
+at = 5.00
+tap = [45, 6]
+
+[[timeline]]
+at = 5.70
+tap = [51, 31]
+
+[[timeline]]
+at = 6.70
+tap = [91, 121]
+
+[[timeline]]
+at = 7.70
+tap = [76, 119]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [117, 154]
+
+[[timeline]]
+at = 10.25
+tap = [60, 154]
+
+[[timeline]]
+at = 11.25
+tap = [60, 154]
+
+[[timeline]]
+at = 12.45
+picture = "p2"
+
+[[timeline]]
+at = 12.80
+tap = [88, 154]
+
+[[timeline]]
+at = 13.40
+tap = [60, 154]
+
+[[timeline]]
+at = 14.15
+tap = [117, 154]
+
+[[timeline]]
+at = 15.35
+picture = "p3"
+
+[[timeline]]
+at = 15.70
+tap = [12, 154]
+
+[[timeline]]
+at = 16.30
+tap = [117, 154]
+
+[[timeline]]
+at = 16.90
+tap = [60, 154]
+
+[[timeline]]
+at = 17.70
+picture = "p4"
+
+[[timeline]]
+at = 18.05
+tap = [60, 154]
+
+[[timeline]]
+at = 18.65
+tap = [146, 154]
+
+[[timeline]]
+at = 19.40
+tap = [60, 154]
+
+[[timeline]]
+at = 20.20
+picture = "p5"
+
+[[timeline]]
+at = 20.55
+tap = [60, 154]
+
+[[timeline]]
+at = 21.55
+tap = [146, 154]
+
+[[timeline]]
+at = 22.55
+button = "down"
+
+[[timeline]]
+at = 23.50
+picture = "p6"
+
+[[timeline]]
+at = 23.85
+tap = [155, 126]
+
+[[timeline]]
+at = 24.45
+tap = [14, 206]
+
+[[timeline]]
+at = 25.35
+tap = [45, 6]
+
+[[timeline]]
+at = 26.05
+tap = [20, 42]
+
+[[timeline]]
+at = 27.05
+tap = [117, 154]
+
+[[timeline]]
+at = 27.85
+picture = "p7"
+
+[[timeline]]
+at = 28.20
+button = "down"
+
+[[timeline]]
+at = 28.95
+button = "down"
+
+[[timeline]]
+at = 29.70
+tap = [14, 206]
+
+[[timeline]]
+at = 30.60
+tap = [75, 6]
+
+[[timeline]]
+at = 31.30
+tap = [20, 53]
+
+[[timeline]]
+at = 32.50
+picture = "p8"

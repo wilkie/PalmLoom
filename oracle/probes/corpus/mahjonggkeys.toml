@@ -1,0 +1,181 @@
+about = "MahJongg tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-mahjongg"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [61, 148]
+
+[[timeline]]
+at = 2.35
+tap = [43, 118]
+
+[[timeline]]
+at = 2.95
+tap = [14, 206]
+
+[[timeline]]
+at = 3.85
+tap = [45, 6]
+
+[[timeline]]
+at = 4.55
+tap = [81, 31]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [137, 70]
+
+[[timeline]]
+at = 7.10
+tap = [132, 148]
+
+[[timeline]]
+at = 7.85
+tap = [92, 55]
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.40
+tap = [43, 98]
+
+[[timeline]]
+at = 10.40
+tap = [24, 148]
+
+[[timeline]]
+at = 11.15
+keys = "7"
+
+[[timeline]]
+at = 11.95
+picture = "p2"
+
+[[timeline]]
+at = 12.30
+tap = [43, 118]
+
+[[timeline]]
+at = 13.30
+button = "down"
+
+[[timeline]]
+at = 14.05
+tap = [65, 36]
+
+[[timeline]]
+at = 15.00
+picture = "p3"
+
+[[timeline]]
+at = 15.35
+button = "down"
+
+[[timeline]]
+at = 16.10
+tap = [24, 148]
+
+[[timeline]]
+at = 16.70
+tap = [14, 206]
+
+[[timeline]]
+at = 17.60
+tap = [75, 6]
+
+[[timeline]]
+at = 18.30
+tap = [81, 31]
+
+[[timeline]]
+at = 19.50
+picture = "p4"
+
+[[timeline]]
+at = 19.85
+tap = [43, 118]
+
+[[timeline]]
+at = 20.85
+tap = [39, 54]
+
+[[timeline]]
+at = 21.85
+tap = [14, 206]
+
+[[timeline]]
+at = 22.75
+tap = [45, 6]
+
+[[timeline]]
+at = 23.45
+tap = [51, 53]
+
+[[timeline]]
+at = 24.65
+picture = "p5"
+
+[[timeline]]
+at = 25.00
+tap = [57, 148]
+
+[[timeline]]
+at = 25.75
+tap = [57, 148]
+
+[[timeline]]
+at = 26.75
+keys = "7"
+
+[[timeline]]
+at = 27.55
+picture = "p6"
+
+[[timeline]]
+at = 27.90
+tap = [14, 206]
+
+[[timeline]]
+at = 28.80
+tap = [15, 6]
+
+[[timeline]]
+at = 29.50
+tap = [51, 20]
+
+[[timeline]]
+at = 30.50
+tap = [67, 96]
+
+[[timeline]]
+at = 31.50
+tap = [39, 54]
+
+[[timeline]]
+at = 32.30
+picture = "p7"
+
+[[timeline]]
+at = 32.65
+keys = "7"
+
+[[timeline]]
+at = 33.25
+tap = [65, 36]
+
+[[timeline]]
+at = 34.00
+tap = [39, 54]
+
+[[timeline]]
+at = 35.20
+picture = "p8"

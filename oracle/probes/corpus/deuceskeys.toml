@@ -6,176 +6,144 @@ timeout = 390
 
 [[timeline]]
 at = 1.60
-tap = [63, 59]
-
-[[timeline]]
-at = 2.60
-tap = [47, 136]
-
-[[timeline]]
-at = 3.20
-tap = [18, 136]
-
-[[timeline]]
-at = 4.55
-picture = "p0"
-
-[[timeline]]
-at = 4.75
-keys = "a"
-
-[[timeline]]
-at = 5.35
-tap = [14, 206]
-
-[[timeline]]
-at = 6.25
-tap = [45, 6]
-
-[[timeline]]
-at = 6.95
-tap = [81, 53]
-
-[[timeline]]
-at = 7.95
-tap = [18, 136]
-
-[[timeline]]
-at = 9.30
-picture = "p1"
-
-[[timeline]]
-at = 9.50
-tap = [14, 206]
-
-[[timeline]]
-at = 10.40
-tap = [75, 6]
-
-[[timeline]]
-at = 11.10
-tap = [81, 31]
-
-[[timeline]]
-at = 12.10
 button = "down"
 
 [[timeline]]
-at = 12.85
-tap = [87, 136]
+at = 2.65
+button = "up"
 
 [[timeline]]
-at = 13.95
+at = 3.40
+tap = [50, 136]
+
+[[timeline]]
+at = 4.35
+picture = "p0"
+
+[[timeline]]
+at = 4.70
+button = "down"
+
+[[timeline]]
+at = 5.45
+button = "down"
+
+[[timeline]]
+at = 5.90
+button = "up"
+
+[[timeline]]
+at = 6.85
+picture = "p1"
+
+[[timeline]]
+at = 7.20
+button = "down"
+
+[[timeline]]
+at = 7.65
+button = "up"
+
+[[timeline]]
+at = 8.70
+button = "down"
+
+[[timeline]]
+at = 9.65
 picture = "p2"
 
 [[timeline]]
-at = 14.15
+at = 10.00
+button = "down"
+
+[[timeline]]
+at = 10.75
+tap = [24, 151]
+
+[[timeline]]
+at = 11.35
+tap = [131, 136]
+
+[[timeline]]
+at = 12.55
+picture = "p3"
+
+[[timeline]]
+at = 12.90
+button = "up"
+
+[[timeline]]
+at = 13.65
+tap = [18, 136]
+
+[[timeline]]
+at = 14.25
 button = "up"
 
 [[timeline]]
 at = 14.90
-tap = [18, 136]
-
-[[timeline]]
-at = 15.65
-tap = [50, 136]
-
-[[timeline]]
-at = 16.60
-picture = "p3"
-
-[[timeline]]
-at = 16.80
-keys = "a"
-
-[[timeline]]
-at = 17.40
-tap = [18, 136]
-
-[[timeline]]
-at = 18.00
-tap = [15, 136]
-
-[[timeline]]
-at = 19.10
 picture = "p4"
 
 [[timeline]]
-at = 19.30
-tap = [14, 206]
+at = 15.25
+button = "up"
 
 [[timeline]]
-at = 20.20
-tap = [75, 6]
+at = 15.70
+button = "down"
 
 [[timeline]]
-at = 20.90
-tap = [20, 42]
+at = 16.15
+button = "down"
 
 [[timeline]]
-at = 21.90
-tap = [50, 136]
-
-[[timeline]]
-at = 22.90
-tap = [50, 136]
-
-[[timeline]]
-at = 23.85
+at = 17.10
 picture = "p5"
 
 [[timeline]]
-at = 24.05
-keys = "12"
+at = 17.45
+button = "down"
 
 [[timeline]]
-at = 24.65
+at = 17.90
+tap = [16, 151]
+
+[[timeline]]
+at = 18.50
 tap = [18, 136]
 
 [[timeline]]
-at = 25.65
-tap = [14, 206]
-
-[[timeline]]
-at = 26.55
-tap = [45, 6]
-
-[[timeline]]
-at = 27.25
-tap = [20, 53]
-
-[[timeline]]
-at = 28.60
+at = 19.70
 picture = "p6"
 
 [[timeline]]
-at = 28.80
+at = 20.05
+button = "up"
+
+[[timeline]]
+at = 20.80
 tap = [80, 31]
 
 [[timeline]]
-at = 29.40
-tap = [15, 136]
+at = 21.80
+button = "down"
 
 [[timeline]]
-at = 30.00
-tap = [127, 45]
-
-[[timeline]]
-at = 30.95
+at = 22.45
 picture = "p7"
 
 [[timeline]]
-at = 31.15
-tap = [15, 136]
+at = 22.80
+button = "up"
 
 [[timeline]]
-at = 31.90
+at = 23.25
 tap = [87, 136]
 
 [[timeline]]
-at = 32.90
-tap = [15, 136]
+at = 24.00
+button = "up"
 
 [[timeline]]
-at = 34.00
+at = 25.25
 picture = "p8"

@@ -1,0 +1,165 @@
+about = "MAM tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-mam"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "7"
+
+[[timeline]]
+at = 2.20
+tap = [48, 136]
+
+[[timeline]]
+at = 2.95
+tap = [43, 133]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [68, 66]
+
+[[timeline]]
+at = 4.70
+tap = [48, 108]
+
+[[timeline]]
+at = 5.45
+tap = [68, 66]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [49, 134]
+
+[[timeline]]
+at = 8.00
+tap = [33, 126]
+
+[[timeline]]
+at = 8.60
+tap = [22, 151]
+
+[[timeline]]
+at = 9.80
+picture = "p2"
+
+[[timeline]]
+at = 10.15
+tap = [101, 53]
+
+[[timeline]]
+at = 10.90
+keys = "12"
+
+[[timeline]]
+at = 11.50
+tap = [94, 120]
+
+[[timeline]]
+at = 12.45
+picture = "p3"
+
+[[timeline]]
+at = 12.80
+tap = [114, 146]
+
+[[timeline]]
+at = 13.40
+button = "up"
+
+[[timeline]]
+at = 14.15
+tap = [50, 146]
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [68, 66]
+
+[[timeline]]
+at = 16.05
+keys = "a"
+
+[[timeline]]
+at = 16.65
+tap = [96, 147]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [14, 206]
+
+[[timeline]]
+at = 18.70
+tap = [15, 6]
+
+[[timeline]]
+at = 19.40
+tap = [20, 42]
+
+[[timeline]]
+at = 20.40
+tap = [71, 151]
+
+[[timeline]]
+at = 21.00
+tap = [14, 206]
+
+[[timeline]]
+at = 21.90
+tap = [75, 6]
+
+[[timeline]]
+at = 22.60
+tap = [51, 42]
+
+[[timeline]]
+at = 23.80
+picture = "p6"
+
+[[timeline]]
+at = 24.15
+button = "down"
+
+[[timeline]]
+at = 24.90
+tap = [71, 151]
+
+[[timeline]]
+at = 25.65
+keys = "q"
+
+[[timeline]]
+at = 26.45
+picture = "p7"
+
+[[timeline]]
+at = 26.80
+tap = [100, 92]
+
+[[timeline]]
+at = 27.40
+tap = [38, 24]
+
+[[timeline]]
+at = 28.15
+tap = [138, 25]
+
+[[timeline]]
+at = 29.10
+picture = "p8"

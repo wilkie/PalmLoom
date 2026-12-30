@@ -1,0 +1,149 @@
+about = "MoonMan tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-moonman"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+button = "down"
+
+[[timeline]]
+at = 2.80
+button = "down"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+button = "up"
+
+[[timeline]]
+at = 4.85
+tap = [41, 90]
+
+[[timeline]]
+at = 5.60
+tap = [21, 146]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [82, 85]
+
+[[timeline]]
+at = 8.15
+button = "up"
+
+[[timeline]]
+at = 8.90
+button = "down"
+
+[[timeline]]
+at = 10.15
+picture = "p2"
+
+[[timeline]]
+at = 10.50
+button = "up"
+
+[[timeline]]
+at = 11.25
+button = "up"
+
+[[timeline]]
+at = 12.00
+tap = [80, 151]
+
+[[timeline]]
+at = 12.95
+picture = "p3"
+
+[[timeline]]
+at = 13.30
+button = "down"
+
+[[timeline]]
+at = 13.75
+button = "down"
+
+[[timeline]]
+at = 14.80
+button = "down"
+
+[[timeline]]
+at = 16.05
+picture = "p4"
+
+[[timeline]]
+at = 16.40
+button = "down"
+
+[[timeline]]
+at = 16.85
+button = "up"
+
+[[timeline]]
+at = 17.90
+button = "up"
+
+[[timeline]]
+at = 18.55
+picture = "p5"
+
+[[timeline]]
+at = 18.90
+button = "down"
+
+[[timeline]]
+at = 19.35
+tap = [21, 146]
+
+[[timeline]]
+at = 20.35
+tap = [16, 151]
+
+[[timeline]]
+at = 21.55
+picture = "p6"
+
+[[timeline]]
+at = 21.90
+button = "down"
+
+[[timeline]]
+at = 22.95
+button = "down"
+
+[[timeline]]
+at = 23.40
+button = "down"
+
+[[timeline]]
+at = 24.65
+picture = "p7"
+
+[[timeline]]
+at = 25.00
+button = "up"
+
+[[timeline]]
+at = 25.75
+button = "down"
+
+[[timeline]]
+at = 26.80
+tap = [119, 84]
+
+[[timeline]]
+at = 28.00
+picture = "p8"

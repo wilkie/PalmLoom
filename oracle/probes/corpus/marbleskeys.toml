@@ -1,0 +1,197 @@
+about = "Marbles tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-marbles"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 53]
+
+[[timeline]]
+at = 4.20
+tap = [43, 98]
+
+[[timeline]]
+at = 5.20
+tap = [14, 206]
+
+[[timeline]]
+at = 6.10
+tap = [75, 6]
+
+[[timeline]]
+at = 6.80
+tap = [81, 20]
+
+[[timeline]]
+at = 8.00
+picture = "p0"
+
+[[timeline]]
+at = 8.35
+tap = [134, 22]
+
+[[timeline]]
+at = 9.35
+tap = [122, 134]
+
+[[timeline]]
+at = 10.35
+tap = [14, 206]
+
+[[timeline]]
+at = 11.25
+tap = [75, 6]
+
+[[timeline]]
+at = 11.95
+tap = [20, 31]
+
+[[timeline]]
+at = 13.15
+picture = "p1"
+
+[[timeline]]
+at = 13.50
+keys = "12"
+
+[[timeline]]
+at = 14.10
+tap = [73, 128]
+
+[[timeline]]
+at = 15.10
+tap = [91, 55]
+
+[[timeline]]
+at = 16.30
+picture = "p2"
+
+[[timeline]]
+at = 16.65
+tap = [56, 59]
+
+[[timeline]]
+at = 17.40
+tap = [108, 83]
+
+[[timeline]]
+at = 18.40
+tap = [48, 19]
+
+[[timeline]]
+at = 19.35
+picture = "p3"
+
+[[timeline]]
+at = 19.70
+button = "down"
+
+[[timeline]]
+at = 20.45
+keys = "Hi"
+
+[[timeline]]
+at = 21.05
+tap = [14, 206]
+
+[[timeline]]
+at = 21.95
+tap = [75, 6]
+
+[[timeline]]
+at = 22.65
+tap = [51, 53]
+
+[[timeline]]
+at = 23.85
+picture = "p4"
+
+[[timeline]]
+at = 24.20
+tap = [97, 125]
+
+[[timeline]]
+at = 25.20
+tap = [14, 206]
+
+[[timeline]]
+at = 26.10
+tap = [45, 6]
+
+[[timeline]]
+at = 26.80
+tap = [81, 20]
+
+[[timeline]]
+at = 27.80
+tap = [29, 64]
+
+[[timeline]]
+at = 29.00
+picture = "p5"
+
+[[timeline]]
+at = 29.35
+tap = [136, 51]
+
+[[timeline]]
+at = 30.10
+tap = [14, 206]
+
+[[timeline]]
+at = 31.00
+tap = [45, 6]
+
+[[timeline]]
+at = 31.70
+tap = [20, 53]
+
+[[timeline]]
+at = 32.70
+tap = [31, 52]
+
+[[timeline]]
+at = 33.90
+picture = "p6"
+
+[[timeline]]
+at = 34.25
+tap = [117, 43]
+
+[[timeline]]
+at = 34.85
+tap = [137, 132]
+
+[[timeline]]
+at = 35.45
+tap = [110, 143]
+
+[[timeline]]
+at = 36.65
+picture = "p7"
+
+[[timeline]]
+at = 37.00
+tap = [42, 48]
+
+[[timeline]]
+at = 37.60
+tap = [18, 128]
+
+[[timeline]]
+at = 38.60
+button = "up"
+
+[[timeline]]
+at = 39.55
+picture = "p8"

@@ -1,0 +1,157 @@
+about = "Mind Master tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-mindmast"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [45, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 53]
+
+[[timeline]]
+at = 4.20
+button = "up"
+
+[[timeline]]
+at = 4.95
+tap = [80, 151]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [120, 145]
+
+[[timeline]]
+at = 7.10
+tap = [80, 151]
+
+[[timeline]]
+at = 8.10
+tap = [120, 145]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [80, 151]
+
+[[timeline]]
+at = 10.25
+tap = [145, 145]
+
+[[timeline]]
+at = 11.25
+tap = [70, 145]
+
+[[timeline]]
+at = 12.45
+picture = "p2"
+
+[[timeline]]
+at = 12.80
+tap = [77, 70]
+
+[[timeline]]
+at = 13.40
+keys = "a"
+
+[[timeline]]
+at = 14.00
+tap = [80, 143]
+
+[[timeline]]
+at = 14.95
+picture = "p3"
+
+[[timeline]]
+at = 15.30
+tap = [120, 145]
+
+[[timeline]]
+at = 16.05
+button = "down"
+
+[[timeline]]
+at = 16.80
+button = "up"
+
+[[timeline]]
+at = 17.75
+picture = "p4"
+
+[[timeline]]
+at = 18.10
+tap = [120, 145]
+
+[[timeline]]
+at = 18.70
+tap = [117, 120]
+
+[[timeline]]
+at = 19.30
+button = "down"
+
+[[timeline]]
+at = 20.25
+picture = "p5"
+
+[[timeline]]
+at = 20.60
+keys = "x\ny"
+
+[[timeline]]
+at = 21.20
+tap = [5, 25]
+
+[[timeline]]
+at = 21.80
+tap = [145, 145]
+
+[[timeline]]
+at = 23.00
+picture = "p6"
+
+[[timeline]]
+at = 23.35
+tap = [120, 145]
+
+[[timeline]]
+at = 23.95
+tap = [95, 145]
+
+[[timeline]]
+at = 24.70
+tap = [145, 145]
+
+[[timeline]]
+at = 25.65
+picture = "p7"
+
+[[timeline]]
+at = 26.00
+keys = "7"
+
+[[timeline]]
+at = 26.60
+keys = "q"
+
+[[timeline]]
+at = 27.20
+keys = "7"
+
+[[timeline]]
+at = 28.00
+picture = "p8"

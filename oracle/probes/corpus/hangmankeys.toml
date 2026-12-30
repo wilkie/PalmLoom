@@ -1,0 +1,173 @@
+about = "Hangman tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-hangman"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [60, 133]
+
+[[timeline]]
+at = 2.35
+tap = [124, 127]
+
+[[timeline]]
+at = 3.10
+tap = [91, 32]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [95, 39]
+
+[[timeline]]
+at = 5.65
+tap = [14, 206]
+
+[[timeline]]
+at = 6.55
+tap = [15, 6]
+
+[[timeline]]
+at = 7.25
+tap = [51, 31]
+
+[[timeline]]
+at = 8.25
+button = "up"
+
+[[timeline]]
+at = 9.20
+picture = "p1"
+
+[[timeline]]
+at = 9.55
+button = "up"
+
+[[timeline]]
+at = 10.30
+tap = [41, 115]
+
+[[timeline]]
+at = 10.90
+tap = [14, 206]
+
+[[timeline]]
+at = 11.80
+tap = [45, 6]
+
+[[timeline]]
+at = 12.50
+tap = [51, 53]
+
+[[timeline]]
+at = 13.70
+picture = "p2"
+
+[[timeline]]
+at = 14.05
+tap = [142, 146]
+
+[[timeline]]
+at = 14.65
+button = "up"
+
+[[timeline]]
+at = 15.40
+tap = [22, 151]
+
+[[timeline]]
+at = 16.60
+picture = "p3"
+
+[[timeline]]
+at = 16.95
+tap = [53, 120]
+
+[[timeline]]
+at = 17.95
+keys = "12"
+
+[[timeline]]
+at = 18.55
+tap = [106, 21]
+
+[[timeline]]
+at = 19.75
+picture = "p4"
+
+[[timeline]]
+at = 20.10
+tap = [97, 132]
+
+[[timeline]]
+at = 21.10
+keys = "q"
+
+[[timeline]]
+at = 21.70
+tap = [98, 123]
+
+[[timeline]]
+at = 22.50
+picture = "p5"
+
+[[timeline]]
+at = 22.85
+tap = [96, 84]
+
+[[timeline]]
+at = 23.60
+tap = [43, 126]
+
+[[timeline]]
+at = 24.60
+button = "down"
+
+[[timeline]]
+at = 25.55
+picture = "p6"
+
+[[timeline]]
+at = 25.90
+tap = [14, 206]
+
+[[timeline]]
+at = 26.80
+tap = [45, 6]
+
+[[timeline]]
+at = 27.50
+tap = [51, 31]
+
+[[timeline]]
+at = 28.50
+tap = [107, 135]
+
+[[timeline]]
+at = 29.25
+tap = [142, 35]
+
+[[timeline]]
+at = 30.20
+picture = "p7"
+
+[[timeline]]
+at = 30.55
+tap = [68, 134]
+
+[[timeline]]
+at = 31.15
+tap = [119, 133]
+
+[[timeline]]
+at = 31.75
+keys = "Hi"
+
+[[timeline]]
+at = 32.55
+picture = "p8"

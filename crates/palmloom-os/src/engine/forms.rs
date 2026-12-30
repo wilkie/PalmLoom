@@ -472,7 +472,12 @@ impl Engine {
     /// objects drawn; and it visible.
     pub(super) fn frm_draw_form(&mut self) -> Answer {
         let form = self.form_arg()?;
-        self.draw_form(form)
+        let after = self.clocks_after_focus(form)?;
+        self.draw_form(form)?;
+        if let Some(clocks) = after {
+            self.insertion_earlier(clocks as u64);
+        }
+        Ok(())
     }
 
     pub(super) fn draw_form(&mut self, form: u32) -> Answer {

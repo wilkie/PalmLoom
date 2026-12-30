@@ -1,0 +1,165 @@
+about = "MakiGame tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-maki"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [77, 6]
+
+[[timeline]]
+at = 2.20
+tap = [20, 146]
+
+[[timeline]]
+at = 3.20
+tap = [20, 147]
+
+[[timeline]]
+at = 4.40
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [77, 6]
+
+[[timeline]]
+at = 5.75
+tap = [77, 6]
+
+[[timeline]]
+at = 6.35
+tap = [18, 45]
+
+[[timeline]]
+at = 7.15
+picture = "p1"
+
+[[timeline]]
+at = 7.50
+tap = [14, 206]
+
+[[timeline]]
+at = 8.40
+tap = [75, 6]
+
+[[timeline]]
+at = 9.10
+tap = [81, 53]
+
+[[timeline]]
+at = 10.10
+keys = "a"
+
+[[timeline]]
+at = 10.70
+tap = [36, 46]
+
+[[timeline]]
+at = 11.90
+picture = "p2"
+
+[[timeline]]
+at = 12.25
+tap = [77, 6]
+
+[[timeline]]
+at = 13.25
+tap = [77, 6]
+
+[[timeline]]
+at = 13.85
+tap = [77, 6]
+
+[[timeline]]
+at = 14.65
+picture = "p3"
+
+[[timeline]]
+at = 15.00
+keys = "."
+
+[[timeline]]
+at = 15.60
+tap = [80, 148]
+
+[[timeline]]
+at = 16.35
+keys = "Hi"
+
+[[timeline]]
+at = 17.15
+picture = "p4"
+
+[[timeline]]
+at = 17.50
+tap = [77, 6]
+
+[[timeline]]
+at = 18.50
+tap = [77, 6]
+
+[[timeline]]
+at = 19.10
+tap = [80, 148]
+
+[[timeline]]
+at = 19.90
+picture = "p5"
+
+[[timeline]]
+at = 20.25
+button = "down"
+
+[[timeline]]
+at = 21.00
+button = "up"
+
+[[timeline]]
+at = 21.75
+tap = [77, 6]
+
+[[timeline]]
+at = 22.55
+picture = "p6"
+
+[[timeline]]
+at = 22.90
+tap = [78, 124]
+
+[[timeline]]
+at = 23.50
+tap = [77, 6]
+
+[[timeline]]
+at = 24.25
+tap = [77, 6]
+
+[[timeline]]
+at = 25.45
+picture = "p7"
+
+[[timeline]]
+at = 25.80
+tap = [14, 206]
+
+[[timeline]]
+at = 26.70
+tap = [75, 6]
+
+[[timeline]]
+at = 27.40
+tap = [20, 20]
+
+[[timeline]]
+at = 28.40
+keys = "Hi"
+
+[[timeline]]
+at = 29.00
+tap = [77, 6]
+
+[[timeline]]
+at = 30.20
+picture = "p8"

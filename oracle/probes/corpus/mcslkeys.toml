@@ -1,0 +1,173 @@
+about = "Cross St. tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-mcsl"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [105, 56]
+
+[[timeline]]
+at = 2.20
+keys = "x\ny"
+
+[[timeline]]
+at = 2.80
+keys = "q"
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+tap = [115, 25]
+
+[[timeline]]
+at = 4.95
+tap = [16, 151]
+
+[[timeline]]
+at = 5.70
+tap = [95, 136]
+
+[[timeline]]
+at = 6.90
+picture = "p1"
+
+[[timeline]]
+at = 7.25
+tap = [72, 21]
+
+[[timeline]]
+at = 8.25
+tap = [95, 136]
+
+[[timeline]]
+at = 9.25
+tap = [72, 21]
+
+[[timeline]]
+at = 10.45
+picture = "p2"
+
+[[timeline]]
+at = 10.80
+button = "up"
+
+[[timeline]]
+at = 11.55
+tap = [80, 143]
+
+[[timeline]]
+at = 12.15
+tap = [24, 151]
+
+[[timeline]]
+at = 13.10
+picture = "p3"
+
+[[timeline]]
+at = 13.45
+tap = [14, 206]
+
+[[timeline]]
+at = 14.35
+tap = [75, 6]
+
+[[timeline]]
+at = 15.05
+tap = [51, 31]
+
+[[timeline]]
+at = 16.05
+keys = "Hi"
+
+[[timeline]]
+at = 16.65
+tap = [105, 56]
+
+[[timeline]]
+at = 17.60
+picture = "p4"
+
+[[timeline]]
+at = 17.95
+tap = [120, 40]
+
+[[timeline]]
+at = 18.55
+tap = [14, 206]
+
+[[timeline]]
+at = 19.45
+tap = [15, 6]
+
+[[timeline]]
+at = 20.15
+tap = [81, 53]
+
+[[timeline]]
+at = 21.15
+tap = [24, 151]
+
+[[timeline]]
+at = 22.35
+picture = "p5"
+
+[[timeline]]
+at = 22.70
+tap = [92, 32]
+
+[[timeline]]
+at = 23.45
+tap = [72, 21]
+
+[[timeline]]
+at = 24.20
+tap = [80, 151]
+
+[[timeline]]
+at = 25.00
+picture = "p6"
+
+[[timeline]]
+at = 25.35
+tap = [95, 136]
+
+[[timeline]]
+at = 26.10
+tap = [28, 31]
+
+[[timeline]]
+at = 26.85
+tap = [105, 56]
+
+[[timeline]]
+at = 27.80
+picture = "p7"
+
+[[timeline]]
+at = 28.15
+tap = [80, 110]
+
+[[timeline]]
+at = 28.90
+tap = [80, 96]
+
+[[timeline]]
+at = 29.65
+tap = [14, 206]
+
+[[timeline]]
+at = 30.55
+tap = [45, 6]
+
+[[timeline]]
+at = 31.25
+tap = [81, 31]
+
+[[timeline]]
+at = 32.45
+picture = "p8"

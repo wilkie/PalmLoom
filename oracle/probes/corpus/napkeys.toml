@@ -1,0 +1,165 @@
+about = "applSG00 tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-nap"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 20]
+
+[[timeline]]
+at = 4.20
+tap = [46, 136]
+
+[[timeline]]
+at = 5.20
+tap = [46, 136]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [112, 136]
+
+[[timeline]]
+at = 6.95
+tap = [107, 7]
+
+[[timeline]]
+at = 7.95
+tap = [133, 117]
+
+[[timeline]]
+at = 8.75
+picture = "p1"
+
+[[timeline]]
+at = 9.10
+tap = [46, 136]
+
+[[timeline]]
+at = 9.85
+tap = [97, 26]
+
+[[timeline]]
+at = 10.45
+tap = [7, 137]
+
+[[timeline]]
+at = 11.40
+picture = "p2"
+
+[[timeline]]
+at = 11.75
+button = "down"
+
+[[timeline]]
+at = 12.50
+tap = [80, 32]
+
+[[timeline]]
+at = 13.25
+keys = "Hi"
+
+[[timeline]]
+at = 14.05
+picture = "p3"
+
+[[timeline]]
+at = 14.40
+tap = [35, 130]
+
+[[timeline]]
+at = 15.40
+tap = [29, 151]
+
+[[timeline]]
+at = 16.00
+tap = [83, 135]
+
+[[timeline]]
+at = 16.95
+picture = "p4"
+
+[[timeline]]
+at = 17.30
+tap = [84, 117]
+
+[[timeline]]
+at = 18.05
+tap = [112, 136]
+
+[[timeline]]
+at = 18.80
+tap = [70, 117]
+
+[[timeline]]
+at = 20.00
+picture = "p5"
+
+[[timeline]]
+at = 20.35
+tap = [133, 19]
+
+[[timeline]]
+at = 20.95
+tap = [125, 7]
+
+[[timeline]]
+at = 21.70
+tap = [101, 117]
+
+[[timeline]]
+at = 22.50
+picture = "p6"
+
+[[timeline]]
+at = 22.85
+keys = "x\ny"
+
+[[timeline]]
+at = 23.45
+tap = [98, 119]
+
+[[timeline]]
+at = 24.05
+tap = [101, 117]
+
+[[timeline]]
+at = 24.85
+picture = "p7"
+
+[[timeline]]
+at = 25.20
+tap = [14, 206]
+
+[[timeline]]
+at = 26.10
+tap = [15, 6]
+
+[[timeline]]
+at = 26.80
+tap = [51, 42]
+
+[[timeline]]
+at = 27.80
+tap = [127, 25]
+
+[[timeline]]
+at = 28.40
+button = "down"
+
+[[timeline]]
+at = 29.35
+picture = "p8"

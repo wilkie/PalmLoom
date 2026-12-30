@@ -1,0 +1,165 @@
+about = "MorseCode tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-morse"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [46, 97]
+
+[[timeline]]
+at = 2.60
+tap = [43, 121]
+
+[[timeline]]
+at = 3.20
+tap = [32, 21]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [45, 123]
+
+[[timeline]]
+at = 4.95
+tap = [14, 206]
+
+[[timeline]]
+at = 5.85
+tap = [45, 6]
+
+[[timeline]]
+at = 6.55
+tap = [20, 42]
+
+[[timeline]]
+at = 7.55
+tap = [54, 93]
+
+[[timeline]]
+at = 8.75
+picture = "p1"
+
+[[timeline]]
+at = 9.10
+keys = "Hi"
+
+[[timeline]]
+at = 9.70
+tap = [80, 151]
+
+[[timeline]]
+at = 10.30
+tap = [81, 133]
+
+[[timeline]]
+at = 11.10
+picture = "p2"
+
+[[timeline]]
+at = 11.45
+tap = [98, 52]
+
+[[timeline]]
+at = 12.45
+tap = [130, 86]
+
+[[timeline]]
+at = 13.20
+tap = [62, 98]
+
+[[timeline]]
+at = 14.40
+picture = "p3"
+
+[[timeline]]
+at = 14.75
+tap = [134, 48]
+
+[[timeline]]
+at = 15.35
+keys = "a"
+
+[[timeline]]
+at = 15.95
+tap = [130, 86]
+
+[[timeline]]
+at = 16.75
+picture = "p4"
+
+[[timeline]]
+at = 17.10
+tap = [16, 151]
+
+[[timeline]]
+at = 17.70
+keys = "q"
+
+[[timeline]]
+at = 18.30
+tap = [56, 108]
+
+[[timeline]]
+at = 19.10
+picture = "p5"
+
+[[timeline]]
+at = 19.45
+tap = [14, 206]
+
+[[timeline]]
+at = 20.35
+tap = [45, 6]
+
+[[timeline]]
+at = 21.05
+tap = [20, 42]
+
+[[timeline]]
+at = 22.05
+tap = [80, 143]
+
+[[timeline]]
+at = 23.05
+tap = [130, 86]
+
+[[timeline]]
+at = 24.25
+picture = "p6"
+
+[[timeline]]
+at = 24.60
+tap = [73, 59]
+
+[[timeline]]
+at = 25.35
+tap = [46, 97]
+
+[[timeline]]
+at = 26.10
+tap = [130, 86]
+
+[[timeline]]
+at = 27.05
+picture = "p7"
+
+[[timeline]]
+at = 27.40
+keys = "12"
+
+[[timeline]]
+at = 28.00
+tap = [130, 86]
+
+[[timeline]]
+at = 28.75
+tap = [46, 97]
+
+[[timeline]]
+at = 29.95
+picture = "p8"

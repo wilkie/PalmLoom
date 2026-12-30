@@ -81,6 +81,27 @@ impl Engine {
         Ok(clocks)
     }
 
+    /// What the objects after the field that has the focus cost, where the
+    /// insertion point is on in it: its blink is counted from where the
+    /// field is drawn, not from the form's end [measured:
+    /// `case:corpus/ms_v15keys`, its trace: 1.3 ticks into a `FrmDrawForm`
+    /// of 7.6].
+    pub(super) fn clocks_after_focus(&mut self, form: u32) -> Result<Option<f64>, Stop> {
+        if self.insertion_due().is_none() {
+            return Ok(None);
+        }
+        let mut after = None;
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            if let Some(clocks) = after {
+                after = Some(clocks + self.object_clocks(form, kind, at)?);
+            } else if kind == FIELD && self.has_focus(at)? {
+                after = Some(0.0);
+            }
+        }
+        Ok(after)
+    }
+
     /// An object of a form, drawn with it.
     fn object_clocks(&mut self, form: u32, kind: u8, at: u32) -> Result<f64, Stop> {
         let ([left, top, width, _], _) = self.window_rectangles(form)?;

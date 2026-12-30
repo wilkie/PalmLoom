@@ -1,0 +1,173 @@
+about = "Overload tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-overload"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 31]
+
+[[timeline]]
+at = 4.20
+tap = [80, 143]
+
+[[timeline]]
+at = 5.20
+tap = [52, 114]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+button = "down"
+
+[[timeline]]
+at = 7.25
+tap = [57, 149]
+
+[[timeline]]
+at = 8.00
+button = "up"
+
+[[timeline]]
+at = 8.95
+picture = "p1"
+
+[[timeline]]
+at = 9.30
+tap = [22, 89]
+
+[[timeline]]
+at = 9.90
+keys = "."
+
+[[timeline]]
+at = 10.50
+button = "down"
+
+[[timeline]]
+at = 11.45
+picture = "p2"
+
+[[timeline]]
+at = 11.80
+button = "up"
+
+[[timeline]]
+at = 12.55
+tap = [115, 99]
+
+[[timeline]]
+at = 13.55
+tap = [60, 128]
+
+[[timeline]]
+at = 14.35
+picture = "p3"
+
+[[timeline]]
+at = 14.70
+tap = [12, 120]
+
+[[timeline]]
+at = 15.30
+keys = "x\ny"
+
+[[timeline]]
+at = 15.90
+tap = [14, 206]
+
+[[timeline]]
+at = 16.80
+tap = [15, 6]
+
+[[timeline]]
+at = 17.50
+tap = [20, 31]
+
+[[timeline]]
+at = 18.70
+picture = "p4"
+
+[[timeline]]
+at = 19.05
+tap = [141, 99]
+
+[[timeline]]
+at = 19.80
+tap = [60, 128]
+
+[[timeline]]
+at = 20.80
+tap = [60, 128]
+
+[[timeline]]
+at = 21.75
+picture = "p5"
+
+[[timeline]]
+at = 22.10
+tap = [80, 151]
+
+[[timeline]]
+at = 22.85
+tap = [18, 146]
+
+[[timeline]]
+at = 23.85
+tap = [111, 77]
+
+[[timeline]]
+at = 24.65
+picture = "p6"
+
+[[timeline]]
+at = 25.00
+tap = [80, 151]
+
+[[timeline]]
+at = 25.60
+tap = [80, 151]
+
+[[timeline]]
+at = 26.35
+tap = [14, 206]
+
+[[timeline]]
+at = 27.25
+tap = [45, 6]
+
+[[timeline]]
+at = 27.95
+tap = [20, 42]
+
+[[timeline]]
+at = 29.15
+picture = "p7"
+
+[[timeline]]
+at = 29.50
+tap = [80, 151]
+
+[[timeline]]
+at = 30.10
+tap = [54, 146]
+
+[[timeline]]
+at = 30.70
+tap = [115, 84]
+
+[[timeline]]
+at = 31.50
+picture = "p8"

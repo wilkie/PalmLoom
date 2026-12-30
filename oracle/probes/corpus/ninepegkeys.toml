@@ -1,0 +1,173 @@
+about = "9 Peg tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-ninepeg"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.60
+tap = [79, 121]
+
+[[timeline]]
+at = 3.35
+tap = [14, 206]
+
+[[timeline]]
+at = 4.25
+tap = [15, 6]
+
+[[timeline]]
+at = 4.95
+tap = [81, 20]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [80, 151]
+
+[[timeline]]
+at = 7.50
+tap = [79, 121]
+
+[[timeline]]
+at = 8.25
+button = "up"
+
+[[timeline]]
+at = 9.20
+picture = "p1"
+
+[[timeline]]
+at = 9.55
+keys = "x\ny"
+
+[[timeline]]
+at = 10.15
+tap = [85, 56]
+
+[[timeline]]
+at = 10.90
+tap = [79, 121]
+
+[[timeline]]
+at = 11.85
+picture = "p2"
+
+[[timeline]]
+at = 12.20
+keys = "."
+
+[[timeline]]
+at = 12.80
+tap = [118, 27]
+
+[[timeline]]
+at = 13.80
+tap = [79, 121]
+
+[[timeline]]
+at = 14.60
+picture = "p3"
+
+[[timeline]]
+at = 14.95
+tap = [79, 121]
+
+[[timeline]]
+at = 15.95
+tap = [79, 88]
+
+[[timeline]]
+at = 16.55
+tap = [79, 121]
+
+[[timeline]]
+at = 17.35
+picture = "p4"
+
+[[timeline]]
+at = 17.70
+tap = [79, 121]
+
+[[timeline]]
+at = 18.45
+tap = [79, 121]
+
+[[timeline]]
+at = 19.05
+tap = [79, 121]
+
+[[timeline]]
+at = 19.85
+picture = "p5"
+
+[[timeline]]
+at = 20.20
+tap = [14, 206]
+
+[[timeline]]
+at = 21.10
+tap = [75, 6]
+
+[[timeline]]
+at = 21.80
+tap = [51, 20]
+
+[[timeline]]
+at = 22.80
+tap = [94, 34]
+
+[[timeline]]
+at = 23.80
+tap = [14, 206]
+
+[[timeline]]
+at = 24.70
+tap = [15, 6]
+
+[[timeline]]
+at = 25.40
+tap = [20, 31]
+
+[[timeline]]
+at = 26.60
+picture = "p6"
+
+[[timeline]]
+at = 26.95
+tap = [115, 129]
+
+[[timeline]]
+at = 27.55
+tap = [79, 121]
+
+[[timeline]]
+at = 28.15
+tap = [79, 121]
+
+[[timeline]]
+at = 29.10
+picture = "p7"
+
+[[timeline]]
+at = 29.45
+tap = [155, 152]
+
+[[timeline]]
+at = 30.45
+tap = [79, 121]
+
+[[timeline]]
+at = 31.20
+tap = [79, 121]
+
+[[timeline]]
+at = 32.00
+picture = "p8"

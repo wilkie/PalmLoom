@@ -1,0 +1,181 @@
+about = "HandFaxUS Demo tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-hf104-de"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [125, 28]
+
+[[timeline]]
+at = 2.35
+tap = [135, 38]
+
+[[timeline]]
+at = 2.95
+tap = [55, 38]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [88, 52]
+
+[[timeline]]
+at = 5.10
+tap = [30, 126]
+
+[[timeline]]
+at = 5.70
+keys = "q"
+
+[[timeline]]
+at = 6.50
+picture = "p1"
+
+[[timeline]]
+at = 6.85
+tap = [87, 148]
+
+[[timeline]]
+at = 7.45
+tap = [70, 100]
+
+[[timeline]]
+at = 8.45
+tap = [20, 102]
+
+[[timeline]]
+at = 9.65
+picture = "p2"
+
+[[timeline]]
+at = 10.00
+tap = [34, 115]
+
+[[timeline]]
+at = 10.60
+tap = [14, 206]
+
+[[timeline]]
+at = 11.50
+tap = [15, 6]
+
+[[timeline]]
+at = 12.20
+tap = [81, 31]
+
+[[timeline]]
+at = 13.20
+tap = [64, 134]
+
+[[timeline]]
+at = 14.00
+picture = "p3"
+
+[[timeline]]
+at = 14.35
+tap = [98, 21]
+
+[[timeline]]
+at = 15.10
+tap = [55, 38]
+
+[[timeline]]
+at = 15.85
+tap = [14, 206]
+
+[[timeline]]
+at = 16.75
+tap = [75, 6]
+
+[[timeline]]
+at = 17.45
+tap = [20, 53]
+
+[[timeline]]
+at = 18.65
+picture = "p4"
+
+[[timeline]]
+at = 19.00
+tap = [70, 100]
+
+[[timeline]]
+at = 19.75
+tap = [61, 31]
+
+[[timeline]]
+at = 20.75
+tap = [131, 76]
+
+[[timeline]]
+at = 21.70
+picture = "p5"
+
+[[timeline]]
+at = 22.05
+tap = [14, 206]
+
+[[timeline]]
+at = 22.95
+tap = [45, 6]
+
+[[timeline]]
+at = 23.65
+tap = [51, 20]
+
+[[timeline]]
+at = 24.65
+tap = [99, 27]
+
+[[timeline]]
+at = 25.40
+tap = [14, 206]
+
+[[timeline]]
+at = 26.30
+tap = [75, 6]
+
+[[timeline]]
+at = 27.00
+tap = [51, 31]
+
+[[timeline]]
+at = 28.20
+picture = "p6"
+
+[[timeline]]
+at = 28.55
+tap = [135, 53]
+
+[[timeline]]
+at = 29.15
+tap = [135, 38]
+
+[[timeline]]
+at = 30.15
+tap = [131, 65]
+
+[[timeline]]
+at = 31.35
+picture = "p7"
+
+[[timeline]]
+at = 31.70
+tap = [25, 148]
+
+[[timeline]]
+at = 32.30
+tap = [25, 148]
+
+[[timeline]]
+at = 33.05
+keys = "."
+
+[[timeline]]
+at = 33.85
+picture = "p8"

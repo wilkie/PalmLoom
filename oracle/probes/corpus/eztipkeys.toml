@@ -1,0 +1,165 @@
+about = "EZTip tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-eztip"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [94, 94]
+
+[[timeline]]
+at = 2.20
+tap = [47, 153]
+
+[[timeline]]
+at = 2.80
+keys = "."
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+tap = [94, 94]
+
+[[timeline]]
+at = 4.55
+tap = [97, 142]
+
+[[timeline]]
+at = 5.15
+tap = [128, 45]
+
+[[timeline]]
+at = 6.35
+picture = "p1"
+
+[[timeline]]
+at = 6.70
+tap = [95, 103]
+
+[[timeline]]
+at = 7.45
+tap = [128, 80]
+
+[[timeline]]
+at = 8.20
+tap = [90, 83]
+
+[[timeline]]
+at = 9.15
+picture = "p2"
+
+[[timeline]]
+at = 9.50
+tap = [146, 49]
+
+[[timeline]]
+at = 10.50
+tap = [48, 81]
+
+[[timeline]]
+at = 11.25
+tap = [36, 133]
+
+[[timeline]]
+at = 12.20
+picture = "p3"
+
+[[timeline]]
+at = 12.55
+tap = [152, 148]
+
+[[timeline]]
+at = 13.30
+tap = [15, 153]
+
+[[timeline]]
+at = 14.05
+tap = [22, 150]
+
+[[timeline]]
+at = 15.25
+picture = "p4"
+
+[[timeline]]
+at = 15.60
+tap = [15, 153]
+
+[[timeline]]
+at = 16.60
+tap = [140, 135]
+
+[[timeline]]
+at = 17.60
+tap = [20, 68]
+
+[[timeline]]
+at = 18.80
+picture = "p5"
+
+[[timeline]]
+at = 19.15
+tap = [78, 25]
+
+[[timeline]]
+at = 19.90
+tap = [117, 111]
+
+[[timeline]]
+at = 20.90
+keys = "7"
+
+[[timeline]]
+at = 21.70
+picture = "p6"
+
+[[timeline]]
+at = 22.05
+tap = [72, 115]
+
+[[timeline]]
+at = 22.80
+tap = [78, 95]
+
+[[timeline]]
+at = 23.40
+keys = "7"
+
+[[timeline]]
+at = 24.20
+picture = "p7"
+
+[[timeline]]
+at = 24.55
+tap = [14, 206]
+
+[[timeline]]
+at = 25.45
+tap = [45, 6]
+
+[[timeline]]
+at = 26.15
+tap = [20, 31]
+
+[[timeline]]
+at = 27.15
+tap = [14, 206]
+
+[[timeline]]
+at = 28.05
+tap = [75, 6]
+
+[[timeline]]
+at = 28.75
+tap = [81, 53]
+
+[[timeline]]
+at = 29.75
+tap = [88, 153]
+
+[[timeline]]
+at = 30.95
+picture = "p8"

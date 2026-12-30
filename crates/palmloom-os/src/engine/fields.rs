@@ -2762,7 +2762,9 @@ impl Engine {
     /// The offset of the text the pen at a point of the window is at: the
     /// nearer edge of the character under it, in the line of its row; a
     /// row past the text's last line, the text's end [measured:
-    /// case:fieldselect#across, #below].
+    /// case:fieldselect#across, #below]. A right-justified line's from
+    /// where its text begins, left of that its start [read out: +$36FC8
+    /// to +$36FF6; measured: case:corpus/offsettokeys].
     fn offset_at(&mut self, field: u32, (x, y): (i32, i32)) -> Result<usize, Stop> {
         let shape = self.shape(field)?;
         let [left, top, _, _] = shape.bounds;
@@ -2772,6 +2774,7 @@ impl Engine {
             return Ok(shape.text.len());
         }
         let mut at = shape.starts.get(line).copied().unwrap_or(0);
+        let left = left + self.right_by(field, &shape)?;
         let mut edge = left;
         for &c in shape.line_text(line) {
             // A tab as wide as its run to its stop, as it is drawn; a tap

@@ -1,0 +1,173 @@
+about = "JFile tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-jfile"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [78, 152]
+
+[[timeline]]
+at = 2.80
+tap = [152, 156]
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+tap = [104, 152]
+
+[[timeline]]
+at = 4.55
+tap = [119, 42]
+
+[[timeline]]
+at = 5.15
+tap = [38, 130]
+
+[[timeline]]
+at = 6.35
+picture = "p1"
+
+[[timeline]]
+at = 6.70
+tap = [28, 121]
+
+[[timeline]]
+at = 7.30
+tap = [16, 152]
+
+[[timeline]]
+at = 8.30
+tap = [14, 206]
+
+[[timeline]]
+at = 9.20
+tap = [45, 6]
+
+[[timeline]]
+at = 9.90
+tap = [81, 20]
+
+[[timeline]]
+at = 11.10
+picture = "p2"
+
+[[timeline]]
+at = 11.45
+tap = [152, 148]
+
+[[timeline]]
+at = 12.20
+tap = [14, 206]
+
+[[timeline]]
+at = 13.10
+tap = [15, 6]
+
+[[timeline]]
+at = 13.80
+tap = [81, 20]
+
+[[timeline]]
+at = 14.80
+tap = [61, 108]
+
+[[timeline]]
+at = 16.00
+picture = "p3"
+
+[[timeline]]
+at = 16.35
+tap = [14, 206]
+
+[[timeline]]
+at = 17.25
+tap = [75, 6]
+
+[[timeline]]
+at = 17.95
+tap = [20, 53]
+
+[[timeline]]
+at = 18.95
+tap = [152, 156]
+
+[[timeline]]
+at = 19.55
+tap = [61, 107]
+
+[[timeline]]
+at = 20.50
+picture = "p4"
+
+[[timeline]]
+at = 20.85
+keys = "12"
+
+[[timeline]]
+at = 21.45
+tap = [16, 152]
+
+[[timeline]]
+at = 22.20
+tap = [121, 138]
+
+[[timeline]]
+at = 23.00
+picture = "p5"
+
+[[timeline]]
+at = 23.35
+keys = "q"
+
+[[timeline]]
+at = 23.95
+tap = [47, 123]
+
+[[timeline]]
+at = 24.55
+tap = [91, 113]
+
+[[timeline]]
+at = 25.75
+picture = "p6"
+
+[[timeline]]
+at = 26.10
+tap = [16, 152]
+
+[[timeline]]
+at = 26.85
+tap = [84, 72]
+
+[[timeline]]
+at = 27.60
+tap = [108, 152]
+
+[[timeline]]
+at = 28.55
+picture = "p7"
+
+[[timeline]]
+at = 28.90
+tap = [152, 156]
+
+[[timeline]]
+at = 29.50
+tap = [60, 60]
+
+[[timeline]]
+at = 30.25
+tap = [104, 152]
+
+[[timeline]]
+at = 31.45
+picture = "p8"

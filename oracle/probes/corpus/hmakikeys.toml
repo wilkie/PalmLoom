@@ -1,0 +1,197 @@
+about = "HMaki tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-hmaki"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [135, 6]
+
+[[timeline]]
+at = 2.20
+tap = [57, 118]
+
+[[timeline]]
+at = 2.80
+tap = [84, 135]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [135, 6]
+
+[[timeline]]
+at = 5.35
+tap = [14, 206]
+
+[[timeline]]
+at = 6.25
+tap = [15, 6]
+
+[[timeline]]
+at = 6.95
+tap = [81, 20]
+
+[[timeline]]
+at = 7.95
+tap = [135, 6]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+keys = "."
+
+[[timeline]]
+at = 9.85
+keys = "a"
+
+[[timeline]]
+at = 10.45
+tap = [42, 29]
+
+[[timeline]]
+at = 11.25
+picture = "p2"
+
+[[timeline]]
+at = 11.60
+keys = "7"
+
+[[timeline]]
+at = 12.20
+tap = [14, 206]
+
+[[timeline]]
+at = 13.10
+tap = [15, 6]
+
+[[timeline]]
+at = 13.80
+tap = [51, 53]
+
+[[timeline]]
+at = 14.80
+keys = "x\ny"
+
+[[timeline]]
+at = 15.60
+picture = "p3"
+
+[[timeline]]
+at = 15.95
+tap = [14, 206]
+
+[[timeline]]
+at = 16.85
+tap = [15, 6]
+
+[[timeline]]
+at = 17.55
+tap = [51, 53]
+
+[[timeline]]
+at = 18.55
+tap = [135, 6]
+
+[[timeline]]
+at = 19.55
+keys = "a"
+
+[[timeline]]
+at = 20.35
+picture = "p4"
+
+[[timeline]]
+at = 20.70
+tap = [72, 135]
+
+[[timeline]]
+at = 21.30
+tap = [14, 206]
+
+[[timeline]]
+at = 22.20
+tap = [75, 6]
+
+[[timeline]]
+at = 22.90
+tap = [51, 31]
+
+[[timeline]]
+at = 23.90
+tap = [135, 6]
+
+[[timeline]]
+at = 24.85
+picture = "p5"
+
+[[timeline]]
+at = 25.20
+tap = [126, 95]
+
+[[timeline]]
+at = 26.20
+tap = [14, 206]
+
+[[timeline]]
+at = 27.10
+tap = [45, 6]
+
+[[timeline]]
+at = 27.80
+tap = [51, 53]
+
+[[timeline]]
+at = 28.80
+keys = "q"
+
+[[timeline]]
+at = 29.60
+picture = "p6"
+
+[[timeline]]
+at = 29.95
+tap = [14, 206]
+
+[[timeline]]
+at = 30.85
+tap = [75, 6]
+
+[[timeline]]
+at = 31.55
+tap = [81, 53]
+
+[[timeline]]
+at = 32.55
+tap = [49, 146]
+
+[[timeline]]
+at = 33.30
+tap = [135, 6]
+
+[[timeline]]
+at = 34.50
+picture = "p7"
+
+[[timeline]]
+at = 34.85
+tap = [135, 6]
+
+[[timeline]]
+at = 35.45
+tap = [28, 148]
+
+[[timeline]]
+at = 36.05
+keys = "Hi"
+
+[[timeline]]
+at = 36.85
+picture = "p8"

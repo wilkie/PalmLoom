@@ -1,0 +1,173 @@
+about = "FiveSeeds tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-fiveches"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [79, 151]
+
+[[timeline]]
+at = 2.20
+tap = [79, 151]
+
+[[timeline]]
+at = 2.80
+button = "up"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [79, 151]
+
+[[timeline]]
+at = 5.10
+tap = [79, 151]
+
+[[timeline]]
+at = 5.70
+keys = "x\ny"
+
+[[timeline]]
+at = 6.50
+picture = "p1"
+
+[[timeline]]
+at = 6.85
+keys = "a"
+
+[[timeline]]
+at = 7.45
+tap = [16, 135]
+
+[[timeline]]
+at = 8.05
+tap = [14, 206]
+
+[[timeline]]
+at = 8.95
+tap = [45, 6]
+
+[[timeline]]
+at = 9.65
+tap = [81, 31]
+
+[[timeline]]
+at = 10.85
+picture = "p2"
+
+[[timeline]]
+at = 11.20
+tap = [79, 151]
+
+[[timeline]]
+at = 12.20
+tap = [79, 151]
+
+[[timeline]]
+at = 13.20
+tap = [79, 151]
+
+[[timeline]]
+at = 14.40
+picture = "p3"
+
+[[timeline]]
+at = 14.75
+tap = [79, 151]
+
+[[timeline]]
+at = 15.50
+tap = [60, 22]
+
+[[timeline]]
+at = 16.50
+tap = [79, 151]
+
+[[timeline]]
+at = 17.70
+picture = "p4"
+
+[[timeline]]
+at = 18.05
+tap = [79, 151]
+
+[[timeline]]
+at = 18.65
+tap = [79, 151]
+
+[[timeline]]
+at = 19.65
+tap = [79, 151]
+
+[[timeline]]
+at = 20.60
+picture = "p5"
+
+[[timeline]]
+at = 20.95
+tap = [79, 151]
+
+[[timeline]]
+at = 21.70
+tap = [14, 206]
+
+[[timeline]]
+at = 22.60
+tap = [15, 6]
+
+[[timeline]]
+at = 23.30
+tap = [20, 42]
+
+[[timeline]]
+at = 24.30
+keys = "a"
+
+[[timeline]]
+at = 25.10
+picture = "p6"
+
+[[timeline]]
+at = 25.45
+tap = [79, 151]
+
+[[timeline]]
+at = 26.20
+tap = [79, 151]
+
+[[timeline]]
+at = 27.20
+tap = [14, 206]
+
+[[timeline]]
+at = 28.10
+tap = [45, 6]
+
+[[timeline]]
+at = 28.80
+tap = [81, 20]
+
+[[timeline]]
+at = 30.00
+picture = "p7"
+
+[[timeline]]
+at = 30.35
+tap = [79, 151]
+
+[[timeline]]
+at = 31.35
+tap = [79, 151]
+
+[[timeline]]
+at = 32.10
+tap = [4, 138]
+
+[[timeline]]
+at = 32.90
+picture = "p8"

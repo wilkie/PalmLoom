@@ -1,0 +1,165 @@
+about = "Money tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-money92"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [25, 147]
+
+[[timeline]]
+at = 2.60
+tap = [24, 151]
+
+[[timeline]]
+at = 3.35
+tap = [113, 147]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+button = "up"
+
+[[timeline]]
+at = 5.40
+tap = [40, 69]
+
+[[timeline]]
+at = 6.40
+tap = [14, 206]
+
+[[timeline]]
+at = 7.30
+tap = [45, 6]
+
+[[timeline]]
+at = 8.00
+tap = [51, 31]
+
+[[timeline]]
+at = 9.20
+picture = "p1"
+
+[[timeline]]
+at = 9.55
+tap = [94, 110]
+
+[[timeline]]
+at = 10.15
+tap = [69, 125]
+
+[[timeline]]
+at = 11.15
+tap = [16, 153]
+
+[[timeline]]
+at = 12.10
+picture = "p2"
+
+[[timeline]]
+at = 12.45
+tap = [69, 125]
+
+[[timeline]]
+at = 13.05
+tap = [113, 147]
+
+[[timeline]]
+at = 14.05
+tap = [25, 147]
+
+[[timeline]]
+at = 15.00
+picture = "p3"
+
+[[timeline]]
+at = 15.35
+tap = [94, 110]
+
+[[timeline]]
+at = 15.95
+tap = [80, 143]
+
+[[timeline]]
+at = 16.55
+tap = [24, 151]
+
+[[timeline]]
+at = 17.35
+picture = "p4"
+
+[[timeline]]
+at = 17.70
+tap = [69, 125]
+
+[[timeline]]
+at = 18.45
+tap = [14, 206]
+
+[[timeline]]
+at = 19.35
+tap = [45, 6]
+
+[[timeline]]
+at = 20.05
+tap = [51, 53]
+
+[[timeline]]
+at = 21.05
+tap = [124, 75]
+
+[[timeline]]
+at = 22.00
+picture = "p5"
+
+[[timeline]]
+at = 22.35
+tap = [16, 151]
+
+[[timeline]]
+at = 23.35
+button = "down"
+
+[[timeline]]
+at = 24.10
+keys = "12"
+
+[[timeline]]
+at = 24.90
+picture = "p6"
+
+[[timeline]]
+at = 25.25
+tap = [80, 143]
+
+[[timeline]]
+at = 25.85
+tap = [113, 147]
+
+[[timeline]]
+at = 26.45
+tap = [16, 151]
+
+[[timeline]]
+at = 27.25
+picture = "p7"
+
+[[timeline]]
+at = 27.60
+tap = [127, 97]
+
+[[timeline]]
+at = 28.60
+tap = [80, 151]
+
+[[timeline]]
+at = 29.60
+tap = [24, 151]
+
+[[timeline]]
+at = 30.80
+picture = "p8"

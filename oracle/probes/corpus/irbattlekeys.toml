@@ -1,0 +1,181 @@
+about = "IRBattleship tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-irbattle"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+keys = "q"
+
+[[timeline]]
+at = 2.95
+tap = [146, 48]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [36, 87]
+
+[[timeline]]
+at = 4.85
+tap = [19, 109]
+
+[[timeline]]
+at = 5.85
+tap = [14, 206]
+
+[[timeline]]
+at = 6.75
+tap = [45, 6]
+
+[[timeline]]
+at = 7.45
+tap = [81, 53]
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [146, 33]
+
+[[timeline]]
+at = 10.00
+tap = [146, 70]
+
+[[timeline]]
+at = 10.60
+tap = [14, 206]
+
+[[timeline]]
+at = 11.50
+tap = [15, 6]
+
+[[timeline]]
+at = 12.20
+tap = [20, 53]
+
+[[timeline]]
+at = 13.40
+picture = "p2"
+
+[[timeline]]
+at = 13.75
+tap = [146, 33]
+
+[[timeline]]
+at = 14.50
+tap = [146, 10]
+
+[[timeline]]
+at = 15.25
+tap = [117, 149]
+
+[[timeline]]
+at = 16.20
+picture = "p3"
+
+[[timeline]]
+at = 16.55
+tap = [14, 206]
+
+[[timeline]]
+at = 17.45
+tap = [15, 6]
+
+[[timeline]]
+at = 18.15
+tap = [81, 20]
+
+[[timeline]]
+at = 19.15
+tap = [117, 149]
+
+[[timeline]]
+at = 19.90
+tap = [51, 89]
+
+[[timeline]]
+at = 20.85
+picture = "p4"
+
+[[timeline]]
+at = 21.20
+tap = [14, 206]
+
+[[timeline]]
+at = 22.10
+tap = [45, 6]
+
+[[timeline]]
+at = 22.80
+tap = [20, 20]
+
+[[timeline]]
+at = 23.80
+tap = [146, 33]
+
+[[timeline]]
+at = 24.55
+button = "up"
+
+[[timeline]]
+at = 25.50
+picture = "p5"
+
+[[timeline]]
+at = 25.85
+tap = [67, 43]
+
+[[timeline]]
+at = 26.45
+tap = [140, 93]
+
+[[timeline]]
+at = 27.20
+tap = [153, 93]
+
+[[timeline]]
+at = 28.00
+picture = "p6"
+
+[[timeline]]
+at = 28.35
+keys = "12"
+
+[[timeline]]
+at = 28.95
+tap = [146, 48]
+
+[[timeline]]
+at = 29.95
+keys = "."
+
+[[timeline]]
+at = 30.75
+picture = "p7"
+
+[[timeline]]
+at = 31.10
+tap = [140, 93]
+
+[[timeline]]
+at = 31.85
+tap = [153, 93]
+
+[[timeline]]
+at = 32.85
+tap = [140, 93]
+
+[[timeline]]
+at = 34.05
+picture = "p8"
