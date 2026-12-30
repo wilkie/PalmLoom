@@ -15,6 +15,23 @@ use super::{Answer, Engine, fault};
 /// A database listed: its name, ID, creator, type and version.
 type Listed = (Vec<u8>, u32, [u8; 4], [u8; 4], u16);
 
+/// The bytes of a `SysDBListItemType`.
+const ITEM: u32 = 52;
+
+/// The name a ROM's database's `tAIN` 1000 gives it, if it has one.
+fn rom_named(database: &RomDatabase) -> Result<Option<Vec<u8>>, super::Stop> {
+    let Ok(parsed) = palmloom_pdb::Database::parse(&database.file) else {
+        return fault("a ROM's database that does not read");
+    };
+    let palmloom_pdb::Entries::Resources(resources) = &parsed.entries else {
+        return Ok(None);
+    };
+    let called = resources
+        .iter()
+        .find(|resource| resource.kind.0 == *b"tAIN" && resource.id == 1000);
+    Ok(called.map(|text| text.data.split(|&byte| byte == 0).next().unwrap_or(&[]).to_vec()))
+}
+
 /// The card header's `bigROMOffset`: where in the card the image begins.
 const BIG_ROM_OFFSET: usize = 104;
 /// The storage header, after the card header's 0x100 bytes.
@@ -164,44 +181,29 @@ impl Engine {
     }
 
     /// `Boolean SysCreateDataBaseList(UInt32 type, UInt32 creator, UInt16
-    /// *dbCount, MemHandle *dbIDs, Boolean lookupName)`, its names looked
-    /// up: each database of the type, and of the creator unless it is
-    /// nought, named by its `tAIN` 1000 where it has one -- Calc, Prefs,
-    /// Applications -- and in the order `StrCompare` gives the names, the
-    /// program installed among them [measured: case:dblist#named], whatever
-    /// runs, as Preferences lists it for a button [measured:
-    /// `case:corpus/spacetraderkeys`]. Not looked
-    /// up, of one, as HotSync's of 'htal' [measured: case:dblist#htal];
-    /// of more, their order is not measured. Of none, not so, the count
-    /// nought and the list a handle already freed [read out: Palm III ROM
-    /// 3.0 +$886A; measured: case:smalledges#none].
+    /// *dbCount, MemHandle *dbIDs, Boolean lookupName)`: every database of
+    /// the type and of the creator, nought for any, whatever runs, as
+    /// Preferences lists them for a button [measured:
+    /// `case:corpus/spacetraderkeys`], sorted by their creators' places
+    /// apart, of which only the low word is looked at. Of a type and no
+    /// creator, only one of two neighbours with the same creator is kept.
+    /// Names looked up, each is named by its `tAIN` 1000 where it has one
+    /// -- Calc, Prefs, Applications -- and they are sorted again by
+    /// `StrCompare` [read out: Palm III ROM 3.0 +$860A; measured:
+    /// case:dblist, case:dblistall]. Of none, not so, the count nought and
+    /// the list a handle already freed [read out: +$886A; measured:
+    /// case:smalledges#none].
     pub(super) fn sys_create_data_base_list(&mut self) -> Answer {
-        let (kind, creator) = (self.arg32(0)?.to_be_bytes(), self.arg32(4)?);
+        let (kind, creator) = (self.arg32(0)?, self.arg32(4)?);
         let (count_at, handle_at) = (self.arg32(8)?, self.arg32(12)?);
         let lookup = self.byte(self.cpu.registers.sp() + 16)? != 0;
-        if self.made_of_kind(u32::from_be_bytes(kind)) {
-            return fault("SysCreateDataBaseList with a database made among them: not measured");
+        let mut found = Vec::new();
+        for (id, its_kind, its_creator) in self.search_order() {
+            if (kind == 0 || its_kind == kind) && (creator == 0 || its_creator == creator) {
+                let (name, version) = self.listed_name(id, false)?;
+                found.push((name, id, its_creator.to_be_bytes(), its_kind.to_be_bytes(), version));
+            }
         }
-        let creator = (creator != 0).then_some(creator.to_be_bytes());
-        let mut found = self.listed_databases(kind, creator, lookup)?;
-        let (own, resources) = &*self.own;
-        if own.kind.0 == kind && creator.is_none_or(|creator| own.creator.0 == creator) {
-            let called = resources.iter().find(|(kind, id, _)| lookup && kind.0 == *b"tAIN" && *id == 1000);
-            let name = called.map_or_else(
-                || own.name.clone(),
-                |(.., text)| text.split(|&byte| byte == 0).next().unwrap_or(&[]).to_vec(),
-            );
-            found.push((name, super::launched::SELF, own.creator.0, own.kind.0, own.version));
-        }
-        let value = |text: &[u8], at: usize| {
-            text.get(at).map_or(0, |byte| crate::collation::VALUE[usize::from(*byte)])
-        };
-        found.sort_by(|(one, ..), (other, ..)| {
-            (0..=one.len().max(other.len()))
-                .map(|at| value(one, at).cmp(&value(other, at)))
-                .find(|order| order.is_ne())
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
         if found.is_empty() {
             const ROOM: u32 = 16 * 52;
             let Some(handle) = self.new_handle(super::memory::DYNAMIC, ROOM)? else {
@@ -213,12 +215,67 @@ impl Engine {
             self.cpu.registers.d[0] = 0;
             return Ok(());
         }
-        if !lookup && found.len() > 1 {
-            // Of 'panl', eight, not in the directory's order nor their
-            // names' nor their headers': not understood.
-            return fault("SysCreateDataBaseList, not looked up, of more than one: not measured");
+        self.sort_listed(&mut found, super::system::Compare::Creators)?;
+        if kind != 0 && creator == 0 {
+            // From the last but one back [read out: +$8720].
+            for index in (0..found.len() - 1).rev() {
+                let (one, other) = (&found[index], &found[index + 1]);
+                if one.2 == other.2 {
+                    let in_ram = self.rom_database(one.1).is_none();
+                    let first = one.4 > other.4 || one.4 == other.4 && in_ram;
+                    found.remove(index + usize::from(first));
+                }
+            }
+        }
+        if lookup {
+            for listed in &mut found {
+                listed.0 = self.listed_name(listed.1, true)?.0;
+            }
+            self.sort_listed(&mut found, super::system::Compare::Names)?;
         }
         self.list_databases(&found, count_at, handle_at)
+    }
+
+    /// Databases listed put in the order `SysQSort` leaves them in.
+    fn sort_listed(&mut self, found: &mut Vec<Listed>, by: super::system::Compare) -> Answer {
+        let size = found.len() as u32 * ITEM;
+        let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
+            return fault("no room for a list of databases");
+        };
+        let at = self.read32(handle)?;
+        self.write_listed(found, at)?;
+        self.sort_items(at, ITEM, found.len() as u32, by)?;
+        let mut sorted = Vec::with_capacity(found.len());
+        for index in 0..found.len() as u32 {
+            let id = self.read32(at + index * ITEM + 42)?;
+            sorted.extend(found.iter().find(|listed| listed.1 == id).cloned());
+        }
+        *found = sorted;
+        self.free_handle(handle)
+    }
+
+    /// A database's name, its `tAIN` 1000's where `named` and it has one,
+    /// and its version.
+    fn listed_name(&self, id: u32, named: bool) -> Result<(Vec<u8>, u16), super::Stop> {
+        let until_end = |text: &[u8]| text.split(|&byte| byte == 0).next().unwrap_or(&[]).to_vec();
+        if let Some(database) = self.rom_database(id) {
+            let version = database.file.get(34..36).map_or(0, |b| u16::from_be_bytes([b[0], b[1]]));
+            let name = if named { rom_named(database)? } else { None };
+            return Ok((name.unwrap_or_else(|| database.name.clone()), version));
+        }
+        if id == super::launched::SELF {
+            let (own, resources) = &*self.own;
+            let called = resources.iter().find(|(kind, id, _)| named && kind.0 == *b"tAIN" && *id == 1000);
+            let name = called.map_or_else(|| own.name.clone(), |(.., text)| until_end(text));
+            return Ok((name, own.version));
+        }
+        let Some((name, version, called)) = self.made_listed(id) else {
+            return fault("a database listed that is not there");
+        };
+        match called {
+            Some(handle) if named => Ok((self.string(self.read32(handle)?)?, version)),
+            _ => Ok((name, version)),
+        }
     }
 
     /// The ROM's databases of a type, and of a creator where one is given:
@@ -241,16 +298,7 @@ impl Engine {
             }
             let mut name = database.name.clone();
             if named {
-                let Ok(parsed) = palmloom_pdb::Database::parse(&database.file) else {
-                    return fault("a ROM's database that does not read");
-                };
-                if let palmloom_pdb::Entries::Resources(resources) = &parsed.entries
-                    && let Some(text) = resources
-                        .iter()
-                        .find(|resource| resource.kind.0 == *b"tAIN" && resource.id == 1000)
-                {
-                    name = text.data.split(|&byte| byte == 0).next().unwrap_or(&[]).to_vec();
-                }
+                name = rom_named(database)?.unwrap_or(name);
             }
             let version = u16::from_be_bytes([header[34], header[35]]);
             found.push((name, database.id, four(64), four(60), version));
@@ -263,13 +311,20 @@ impl Engine {
     /// the version, the ID, card 0 and no icon; its count written, and
     /// true [measured: case:panellist, case:dblist].
     fn list_databases(&mut self, found: &[Listed], count_at: u32, handle_at: u32) -> Answer {
-        const ITEM: u32 = 52;
         let size = found.len() as u32 * ITEM;
         let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
             return fault("no room for a list of databases");
         };
         let at = self.read32(handle)?;
-        self.write(at, &vec![0; size as usize])?;
+        self.write_listed(found, at)?;
+        self.write16(count_at, found.len() as u16)?;
+        self.write32(handle_at, handle)?;
+        self.cpu.registers.d[0] = 1;
+        Ok(())
+    }
+
+    fn write_listed(&mut self, found: &[Listed], at: u32) -> Answer {
+        self.write(at, &vec![0; found.len() * ITEM as usize])?;
         for (index, (name, id, creator, kind, version)) in found.iter().enumerate() {
             let item = at + index as u32 * ITEM;
             self.write(item, name)?;
@@ -278,9 +333,6 @@ impl Engine {
             self.write16(item + 40, *version)?;
             self.write32(item + 42, *id)?;
         }
-        self.write16(count_at, found.len() as u16)?;
-        self.write32(handle_at, handle)?;
-        self.cpu.registers.d[0] = 1;
         Ok(())
     }
 

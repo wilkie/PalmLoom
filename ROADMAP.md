@@ -2405,6 +2405,13 @@ off the low battery's key has its own key first, and the battery's is left
 in the key queue, which a program's start does not empty, for the program
 the button runs. Ours had the alert come up in the program left.
 
+Back to what was refused as not measured. `SysCreateDataBaseList` of more
+than one database, its names not looked up, gave an order nothing explained:
+it is `SysQSort`'s by the difference of two creators, of which the comparator
+answers the low word alone. Of a type and no creator, only one of two
+neighbours with the same creator is listed, the later version, or of two
+alike in RAM the first (`dblistall`, all of it at the first attempt).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

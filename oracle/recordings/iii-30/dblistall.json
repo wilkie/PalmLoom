@@ -1,0 +1,760 @@
+{
+  "case": "dblistall",
+  "caseHash": "sha256:cdf216b9c08b5d0927a55d442a2c4189b59552837c0e346ef3caf179774ae47e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "8",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "416",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Network",
+          "section": "panels"
+        },
+        {
+          "args": "Network",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Buttons",
+          "section": "panels"
+        },
+        {
+          "args": "Buttons",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "General",
+          "section": "panels"
+        },
+        {
+          "args": "General",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Owner",
+          "section": "panels"
+        },
+        {
+          "args": "Owner",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Formats",
+          "section": "panels"
+        },
+        {
+          "args": "Formats",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Digitizer",
+          "section": "panels"
+        },
+        {
+          "args": "Digitizer",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Modem",
+          "section": "panels"
+        },
+        {
+          "args": "Modem",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "ShortCuts",
+          "section": "panels"
+        },
+        {
+          "args": "ShortCuts",
+          "function": "version",
+          "result": "1",
+          "section": "panels"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "12",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "624",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Date Book",
+          "section": "applications"
+        },
+        {
+          "args": "Date Book",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Expense",
+          "section": "applications"
+        },
+        {
+          "args": "Expense",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "dblistall",
+          "section": "applications"
+        },
+        {
+          "args": "dblistall",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "HotSync",
+          "section": "applications"
+        },
+        {
+          "args": "HotSync",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Memo Pad",
+          "section": "applications"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Calculator",
+          "section": "applications"
+        },
+        {
+          "args": "Calculator",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Mail",
+          "section": "applications"
+        },
+        {
+          "args": "Mail",
+          "function": "version",
+          "result": "2",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Preferences",
+          "section": "applications"
+        },
+        {
+          "args": "Preferences",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Address Book",
+          "section": "applications"
+        },
+        {
+          "args": "Address Book",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "To Do List",
+          "section": "applications"
+        },
+        {
+          "args": "To Do List",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Security",
+          "section": "applications"
+        },
+        {
+          "args": "Security",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Launcher",
+          "section": "applications"
+        },
+        {
+          "args": "Launcher",
+          "function": "version",
+          "result": "1",
+          "section": "applications"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "6",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "312",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Unsaved Preferences",
+          "section": "psys"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "version",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Saved Preferences",
+          "section": "psys"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "version",
+          "result": "0",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "System MIDI Sounds",
+          "section": "psys"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "version",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "System",
+          "section": "psys"
+        },
+        {
+          "args": "System",
+          "function": "version",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "AMX",
+          "section": "psys"
+        },
+        {
+          "args": "AMX",
+          "function": "version",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "UIAppShell",
+          "section": "psys"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "version",
+          "result": "1",
+          "section": "psys"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "6",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "312",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "AMX",
+          "section": "psys looked up"
+        },
+        {
+          "args": "AMX",
+          "function": "version",
+          "result": "1",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Saved Preferences",
+          "section": "psys looked up"
+        },
+        {
+          "args": "Saved Preferences",
+          "function": "version",
+          "result": "0",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "System",
+          "section": "psys looked up"
+        },
+        {
+          "args": "System",
+          "function": "version",
+          "result": "1",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "System MIDI Sounds",
+          "section": "psys looked up"
+        },
+        {
+          "args": "System MIDI Sounds",
+          "function": "version",
+          "result": "1",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "UIAppShell",
+          "section": "psys looked up"
+        },
+        {
+          "args": "UIAppShell",
+          "function": "version",
+          "result": "1",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Unsaved Preferences",
+          "section": "psys looked up"
+        },
+        {
+          "args": "Unsaved Preferences",
+          "function": "version",
+          "result": "0",
+          "section": "psys looked up"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "0",
+          "section": "none"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "0",
+          "section": "none"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "made"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "4",
+          "section": "made"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "208",
+          "section": "made"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "fox",
+          "section": "made"
+        },
+        {
+          "args": "fox",
+          "function": "version",
+          "result": "1",
+          "section": "made"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "dog",
+          "section": "made"
+        },
+        {
+          "args": "dog",
+          "function": "version",
+          "result": "5",
+          "section": "made"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Cat",
+          "section": "made"
+        },
+        {
+          "args": "Cat",
+          "function": "version",
+          "result": "2",
+          "section": "made"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "ant",
+          "section": "made"
+        },
+        {
+          "args": "ant",
+          "function": "version",
+          "result": "3",
+          "section": "made"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "made looked up"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "4",
+          "section": "made looked up"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "208",
+          "section": "made looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "ant",
+          "section": "made looked up"
+        },
+        {
+          "args": "ant",
+          "function": "version",
+          "result": "3",
+          "section": "made looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Cat",
+          "section": "made looked up"
+        },
+        {
+          "args": "Cat",
+          "function": "version",
+          "result": "2",
+          "section": "made looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "dog",
+          "section": "made looked up"
+        },
+        {
+          "args": "dog",
+          "function": "version",
+          "result": "5",
+          "section": "made looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "fox",
+          "section": "made looked up"
+        },
+        {
+          "args": "fox",
+          "function": "version",
+          "result": "1",
+          "section": "made looked up"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "made of a creator"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "2",
+          "section": "made of a creator"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "104",
+          "section": "made of a creator"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Bee",
+          "section": "made of a creator"
+        },
+        {
+          "args": "Bee",
+          "function": "version",
+          "result": "1",
+          "section": "made of a creator"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Cat",
+          "section": "made of a creator"
+        },
+        {
+          "args": "Cat",
+          "function": "version",
+          "result": "2",
+          "section": "made of a creator"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "made of a creator looked up"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "2",
+          "section": "made of a creator looked up"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "104",
+          "section": "made of a creator looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "dog",
+          "section": "made of a creator looked up"
+        },
+        {
+          "args": "dog",
+          "function": "version",
+          "result": "5",
+          "section": "made of a creator looked up"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Eel",
+          "section": "made of a creator looked up"
+        },
+        {
+          "args": "Eel",
+          "function": "version",
+          "result": "5",
+          "section": "made of a creator looked up"
+        },
+        {
+          "args": "",
+          "function": "made",
+          "result": "1",
+          "section": "any of a creator"
+        },
+        {
+          "args": "",
+          "function": "count",
+          "result": "2",
+          "section": "any of a creator"
+        },
+        {
+          "args": "",
+          "function": "size",
+          "result": "104",
+          "section": "any of a creator"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Bee",
+          "section": "any of a creator"
+        },
+        {
+          "args": "Bee",
+          "function": "version",
+          "result": "1",
+          "section": "any of a creator"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Cat",
+          "section": "any of a creator"
+        },
+        {
+          "args": "Cat",
+          "function": "version",
+          "result": "2",
+          "section": "any of a creator"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

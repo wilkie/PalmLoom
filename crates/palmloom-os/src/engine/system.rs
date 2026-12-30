@@ -1263,12 +1263,23 @@ impl Engine {
     }
 }
 
+/// What two elements are compared by: a program's routine, or the
+/// system's own for `SysCreateDataBaseList`, the second's creator less the
+/// first's, its low word alone [read out: Palm III ROM 3.0 +$85A6], or
+/// `StrCompare` of their names [read out: +$85DC].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Compare {
+    Program(u32),
+    Creators,
+    Names,
+}
+
 /// The elements `SysInsertionSort` or `SysQSort` puts in order, the
 /// program's comparator and what it is given besides.
 struct Elements {
     base: u32,
     width: u32,
-    compare: u32,
+    compare: Compare,
     other: u32,
 }
 
@@ -1383,6 +1394,13 @@ impl Engine {
         Ok(())
     }
 
+    /// `count` elements sorted as `SysQSort` sorts them, by a comparator of
+    /// the system's.
+    pub(super) fn sort_items(&mut self, base: u32, width: u32, count: u32, compare: Compare) -> Answer {
+        let elements = Elements { base, width, compare, other: 0 };
+        if count < 2 { Ok(()) } else { self.quick_elements(&elements, 0, count) }
+    }
+
     /// The elements a sort is given and how many, none where there is
     /// nothing to sort.
     fn elements(&mut self) -> Result<Option<(Elements, u32)>, Stop> {
@@ -1390,7 +1408,7 @@ impl Engine {
         let elements = Elements {
             base: self.arg32(0)?,
             width: u32::from(self.arg16(6)?),
-            compare: self.arg32(8)?,
+            compare: Compare::Program(self.arg32(8)?),
             other: self.arg32(12)?,
         };
         Ok((elements.width != 0 && count >= 2).then_some((elements, count)))
@@ -1399,12 +1417,29 @@ impl Engine {
     /// The comparator's answer of two elements, `(void *, void *, Int32
     /// other)`.
     fn compare_elements(&mut self, elements: &Elements, one: u32, two: u32) -> Result<i16, Stop> {
+        let [first, second] = [one, two].map(|index| elements.base + index * elements.width);
+        let compare = match elements.compare {
+            Compare::Program(compare) => compare,
+            Compare::Creators => {
+                let apart = self.read32(second + 32)?.wrapping_sub(self.read32(first + 32)?);
+                return Ok(apart as u16 as i16);
+            }
+            Compare::Names => {
+                let (first, second) = (self.string(first)?, self.string(second)?);
+                let value = |text: &[u8], at: usize| {
+                    text.get(at).map_or(0, |byte| i16::from(crate::collation::VALUE[usize::from(*byte)]))
+                };
+                return Ok((0..=first.len().max(second.len()))
+                    .map(|at| value(&first, at) - value(&second, at))
+                    .find(|apart| *apart != 0)
+                    .unwrap_or(0));
+            }
+        };
         let mut arguments = Vec::with_capacity(12);
-        for index in [one, two] {
-            arguments.extend_from_slice(&(elements.base + index * elements.width).to_be_bytes());
+        for value in [first, second, elements.other] {
+            arguments.extend_from_slice(&value.to_be_bytes());
         }
-        arguments.extend_from_slice(&elements.other.to_be_bytes());
-        self.call_now(elements.compare, &arguments)?;
+        self.call_now(compare, &arguments)?;
         Ok(self.cpu.registers.d[0] as u16 as i16)
     }
 

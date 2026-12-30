@@ -2712,11 +2712,6 @@ impl Engine {
 }
 
 impl Engine {
-    /// Whether a database a program made is of that type.
-    pub(super) fn made_of_kind(&self, kind: u32) -> bool {
-        self.dm.databases.iter().any(|database| database.kind == kind)
-    }
-
     /// `Err DmGetNextDatabaseByTypeCreator(Boolean newSearch,
     /// DmSearchStatePtr stateInfoP, UInt32 type, UInt32 creator, Boolean
     /// onlyLatestVers, UInt16 *cardNoP, LocalID *dbIDP)`: the databases
@@ -2807,6 +2802,17 @@ impl Engine {
             }
         };
         9_275.0 + MORE * before + 15_800.0
+    }
+
+    /// A made database's name, version and `tAIN` 1000's handle, if it has
+    /// one.
+    pub(super) fn made_listed(&self, id: u32) -> Option<(Vec<u8>, u16, Option<u32>)> {
+        let database = self.dm.databases.iter().find(|database| database.id == id)?;
+        let called = database
+            .resources
+            .iter()
+            .find(|resource| resource.kind == u32::from_be_bytes(*b"tAIN") && resource.id == 1000);
+        Some((database.name.clone(), database.version, called.map(|resource| resource.handle)))
     }
 
     /// Every database, as `DmGetNextDatabaseByTypeCreator` goes through
