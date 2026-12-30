@@ -2137,6 +2137,30 @@ other exception it has no vector of its own for, shows "Fatal Exception"
 animation and of an insertion point that moves between fields; StockCalc's
 title is drawn at random, and it has no such case.
 
+Seventeen more agree, Tyranny to ZipCoder, and two plays that stopped here and
+not on the device. A field of a single line, drawn again, erases that line's
+rows alone, however tall it is (`corpus/zdockeys`). Low memory has the Event
+Manager's queue at `$1C4`, where a program written for an older System looks
+for the pen (`corpus/ypfilekeys`). Keys the reference's host types while a
+program sleeps for a time come after the tap that wakes it
+(`corpus/wtskeys`). A nil handle locked is "Invalid handle"
+(`corpus/zipcodernil`), and the Serial Library takes a buffer once closed
+(`corpus/vt100closed`). Tyranny leaves out a picture of a missile's flight;
+YahtC shakes its dice as many times as the tick says, and U-Boat shows two
+pictures in every play: neither has such a case.
+
+The last fifteen on the list agree, 3D Demo to Dali Clock, and Caviste, which
+stopped here in every play; with them, two plays that stopped here and not on
+the device. A list a program draws has its own font set for each item
+(`corpus/biotablekeys`). `DmWrite` writes any chunk with a handle, the dynamic
+heap's too (`corpus/cavist-ekeys`), a nil chunk freed is "Nil Ptr"
+(`corpus/apphacknil`), and the scroll buttons do not wake a device turned off
+(`corpus/appmanoff`). Left out are pictures of what moves by the tick (AlphaQ's
+ships, Big Clip's marquee, Dali Clock's digits, a page of BackGammon
+being wiped in), and Caviste's form showing memory it never set. AppMan
+switches to a program it never found, by what is on the stack, and is not
+modelled.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

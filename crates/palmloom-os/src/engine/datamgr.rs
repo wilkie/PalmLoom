@@ -1232,7 +1232,10 @@ impl Engine {
                     return None;
                 }
                 self.resource_size_at(pointer).ok().flatten()
-            });
+            })
+            // Any chunk with a handle, the dynamic heap's too [read out:
+            // Palm III ROM 3.0 +$11FEC; measured: case:corpus/cavist-ekeys].
+            .or_else(|| self.movable_chunk_size(pointer));
         match inside {
             Some(size) if offset.checked_add(count).is_some_and(|end| end <= size) => {
                 Ok(pointer + offset)

@@ -1,0 +1,181 @@
+about = "AppMan tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-appman"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 53]
+
+[[timeline]]
+at = 4.20
+tap = [16, 151]
+
+[[timeline]]
+at = 4.80
+tap = [24, 151]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [96, 100]
+
+[[timeline]]
+at = 6.95
+tap = [80, 143]
+
+[[timeline]]
+at = 7.70
+keys = "."
+
+[[timeline]]
+at = 8.50
+picture = "p1"
+
+[[timeline]]
+at = 8.85
+tap = [14, 206]
+
+[[timeline]]
+at = 9.75
+tap = [45, 6]
+
+[[timeline]]
+at = 10.45
+tap = [51, 42]
+
+[[timeline]]
+at = 11.45
+tap = [155, 7]
+
+[[timeline]]
+at = 12.20
+tap = [14, 206]
+
+[[timeline]]
+at = 13.10
+tap = [15, 6]
+
+[[timeline]]
+at = 13.80
+tap = [81, 42]
+
+[[timeline]]
+at = 15.00
+picture = "p2"
+
+[[timeline]]
+at = 15.35
+tap = [75, 154]
+
+[[timeline]]
+at = 16.10
+tap = [104, 119]
+
+[[timeline]]
+at = 16.70
+tap = [14, 206]
+
+[[timeline]]
+at = 17.60
+tap = [45, 6]
+
+[[timeline]]
+at = 18.30
+tap = [51, 20]
+
+[[timeline]]
+at = 19.50
+picture = "p3"
+
+[[timeline]]
+at = 19.85
+tap = [101, 154]
+
+[[timeline]]
+at = 20.45
+keys = "Hi"
+
+[[timeline]]
+at = 21.05
+tap = [153, 154]
+
+[[timeline]]
+at = 21.85
+picture = "p4"
+
+[[timeline]]
+at = 22.20
+tap = [75, 154]
+
+[[timeline]]
+at = 22.95
+tap = [75, 154]
+
+[[timeline]]
+at = 23.70
+tap = [153, 154]
+
+[[timeline]]
+at = 24.65
+picture = "p5"
+
+[[timeline]]
+at = 25.00
+tap = [27, 154]
+
+[[timeline]]
+at = 26.00
+tap = [24, 151]
+
+[[timeline]]
+at = 26.75
+tap = [106, 28]
+
+[[timeline]]
+at = 27.55
+picture = "p6"
+
+[[timeline]]
+at = 27.90
+tap = [147, 56]
+
+[[timeline]]
+at = 28.65
+tap = [80, 143]
+
+[[timeline]]
+at = 29.25
+tap = [24, 151]
+
+[[timeline]]
+at = 30.45
+picture = "p7"
+
+[[timeline]]
+at = 30.80
+button = "down"
+
+[[timeline]]
+at = 31.55
+button = "up"
+
+[[timeline]]
+at = 32.30
+tap = [16, 151]
+
+[[timeline]]
+at = 33.10
+picture = "p8"

@@ -1,0 +1,145 @@
+about = "Dali Clock tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-daliclock"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 143]
+
+[[timeline]]
+at = 2.20
+tap = [24, 151]
+
+[[timeline]]
+at = 3.20
+tap = [99, 35]
+
+[[timeline]]
+at = 4.75
+button = "up"
+
+[[timeline]]
+at = 5.50
+tap = [83, 119]
+
+[[timeline]]
+at = 6.25
+tap = [24, 151]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+tap = [80, 143]
+
+[[timeline]]
+at = 8.40
+tap = [79, 148]
+
+[[timeline]]
+at = 9.00
+tap = [79, 148]
+
+[[timeline]]
+at = 10.15
+tap = [79, 148]
+
+[[timeline]]
+at = 10.75
+tap = [114, 103]
+
+[[timeline]]
+at = 11.50
+tap = [99, 35]
+
+[[timeline]]
+at = 12.80
+keys = "Hi"
+
+[[timeline]]
+at = 13.40
+tap = [14, 206]
+
+[[timeline]]
+at = 14.30
+tap = [75, 6]
+
+[[timeline]]
+at = 15.00
+tap = [51, 53]
+
+[[timeline]]
+at = 16.00
+tap = [79, 148]
+
+[[timeline]]
+at = 17.30
+tap = [79, 148]
+
+[[timeline]]
+at = 18.05
+tap = [80, 151]
+
+[[timeline]]
+at = 18.80
+tap = [99, 23]
+
+[[timeline]]
+at = 20.00
+picture = "p5"
+
+[[timeline]]
+at = 20.35
+tap = [114, 65]
+
+[[timeline]]
+at = 21.35
+button = "down"
+
+[[timeline]]
+at = 22.10
+tap = [105, 63]
+
+[[timeline]]
+at = 23.65
+tap = [142, 152]
+
+[[timeline]]
+at = 24.40
+tap = [116, 75]
+
+[[timeline]]
+at = 25.00
+tap = [79, 148]
+
+[[timeline]]
+at = 25.95
+picture = "p7"
+
+[[timeline]]
+at = 26.30
+button = "up"
+
+[[timeline]]
+at = 27.05
+tap = [16, 151]
+
+[[timeline]]
+at = 27.65
+tap = [14, 206]
+
+[[timeline]]
+at = 28.55
+tap = [15, 6]
+
+[[timeline]]
+at = 29.25
+tap = [51, 31]
+
+[[timeline]]
+at = 30.45
+picture = "p8"

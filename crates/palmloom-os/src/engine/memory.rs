@@ -420,6 +420,12 @@ impl Engine {
         found.ok_or_else(|| Stop::Fault(format!("{asked} of {at:08x}, which is no chunk")))
     }
 
+    /// The size of the chunk at a pointer, where it has a handle.
+    pub(super) fn movable_chunk_size(&self, at: u32) -> Option<u32> {
+        let chunk = self.chunk_at(at, "").ok()?;
+        chunk.handle.map(|_| chunk.size)
+    }
+
     /// What a local ID names: a handle, where it is odd, and a chunk's
     /// pointer, where it is even and the chunk is of no handle; whether it
     /// is a handle, and the handle or pointer [measured: case:traps40].
@@ -827,6 +833,10 @@ impl Engine {
     /// `Err MemChunkFree(MemPtr chunkDataP)`, which `MemPtrFree` is.
     pub(super) fn mem_chunk_free(&mut self) -> Answer {
         let at = self.arg32(0)?;
+        // [measured: case:corpus/apphacknil]
+        if at == 0 {
+            return fatal("MemoryMgrNew.c", 4000, "Nil Ptr");
+        }
         self.free(at, "MemChunkFree")?;
         Ok(())
     }
@@ -1110,8 +1120,9 @@ impl Engine {
         }
         // What is no handle, and nothing on the bus: read as nought, and a
         // fatal error [read out: Palm III ROM 3.0 +$B1BC; measured:
-        // case:corpus/databasetaps].
-        if NOTHING.contains(&(self.arg32(0)? & palmloom_machine::ADDRESS_MASK)) {
+        // case:corpus/databasetaps]; nil too, whose ones at address 0 are
+        // no chunk's [measured: case:corpus/zipcodernil].
+        if self.arg32(0)? == 0 || NOTHING.contains(&(self.arg32(0)? & palmloom_machine::ADDRESS_MASK)) {
             return fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         }
         let at = self.lock_handle(self.arg32(0)?)?;

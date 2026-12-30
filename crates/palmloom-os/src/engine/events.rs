@@ -1326,6 +1326,13 @@ impl Engine {
         let Some(timeout) = self.blink_wait(timeout)? else {
             return self.evt_get_event();
         };
+        // A tap or a button that ends a wait with a time comes before keys
+        // asked for in it, the device asleep: they are typed as this is
+        // next called [measured: case:corpus/wtskeys, its trace, a wait of
+        // 500 ticks].
+        if timeout > 0 && self.woken_within(timeout as u32) && self.woken_before_keys()? {
+            return self.event_got_keys_held(at, asked);
+        }
         if timeout > 0 && self.wait_timed(timeout as u32)? {
             if self.woken_first() {
                 let point = self.pen_here()?;
@@ -1556,6 +1563,17 @@ impl Engine {
         self.events
             .later
             .retain(|later| !matches!(later, Later::Keys { at, .. } if *at > now));
+    }
+
+    /// Whether the next tap or button comes in a wait of so many ticks,
+    /// before the pen down is lifted and any alarm.
+    fn woken_within(&mut self, timeout: u32) -> bool {
+        let now = self.events.ticks;
+        self.tap_waiting()
+            && self.events.touch.is_none_or(|(_, _, until)| until <= now)
+            && self.next_waking().is_some_and(|waking| {
+                waking <= now.wrapping_add(timeout) && self.next_alarm_tick().is_none_or(|alarm| waking < alarm)
+            })
     }
 
     /// Keys the host types while the program waits for ever, queued as
@@ -1989,10 +2007,16 @@ impl Engine {
     /// `void SysSleep(Boolean untilReset, Boolean emergency)`: the device
     /// off, its screen's bits left as they are and nothing run any more.
     /// The pen does not wake it [measured: case:corpus/lockmeoff, its
-    /// trace: no call after `PenSleep`]. What keys, the buttons or an alarm
-    /// would do then is not measured.
+    /// trace: no call after `PenSleep`], nor do the scroll buttons, and
+    /// keys are typed only as an event is asked for [measured:
+    /// case:corpus/appmanoff]. What the other buttons or an alarm would do
+    /// then is not measured.
     pub(super) fn sys_sleep(&mut self) -> Answer {
-        let waking = |later: &Later| !matches!(later, Later::Picture { .. } | Later::Tap { .. } | Later::Stroke { .. });
+        let waking = |later: &Later| match later {
+            Later::Button { character, .. } => !matches!(*character, PAGE_UP | PAGE_DOWN),
+            Later::Key { .. } => true,
+            Later::Picture { .. } | Later::Tap { .. } | Later::Stroke { .. } | Later::Keys { .. } => false,
+        };
         if self.alarms.any_set() || self.events.later.iter().any(waking) {
             return fault("SysSleep with an alarm set or a key to come: not measured");
         }

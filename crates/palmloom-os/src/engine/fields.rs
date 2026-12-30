@@ -855,7 +855,12 @@ impl Engine {
         let (first, spans) = self.drawn_lines(field, &shape)?;
         let [left, top, width, height] = shape.bounds;
         if attr & VISIBLE != 0 {
-            let erased = if height < shape.line {
+            // A single line's rows alone, though the field be taller [read
+            // out: Palm III ROM 3.0 +$3347A; measured:
+            // case:corpus/zdockeys, a check box under the field left].
+            let erased = if attr & SINGLE_LINE != 0 {
+                height.min(shape.line)
+            } else if height < shape.line {
                 height
             } else {
                 height / shape.line * shape.line

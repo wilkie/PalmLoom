@@ -1,0 +1,149 @@
+about = "3D Demo tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-3ddemo"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.60
+button = "up"
+
+[[timeline]]
+at = 3.65
+button = "down"
+
+[[timeline]]
+at = 4.90
+picture = "p0"
+
+[[timeline]]
+at = 5.25
+button = "down"
+
+[[timeline]]
+at = 6.00
+tap = [82, 144]
+
+[[timeline]]
+at = 6.60
+button = "up"
+
+[[timeline]]
+at = 7.25
+picture = "p1"
+
+[[timeline]]
+at = 7.60
+button = "up"
+
+[[timeline]]
+at = 8.65
+button = "down"
+
+[[timeline]]
+at = 9.70
+button = "up"
+
+[[timeline]]
+at = 10.65
+picture = "p2"
+
+[[timeline]]
+at = 11.00
+button = "down"
+
+[[timeline]]
+at = 11.75
+button = "down"
+
+[[timeline]]
+at = 12.80
+keys = "7"
+
+[[timeline]]
+at = 13.60
+picture = "p3"
+
+[[timeline]]
+at = 13.95
+button = "down"
+
+[[timeline]]
+at = 15.00
+button = "up"
+
+[[timeline]]
+at = 15.75
+tap = [48, 31]
+
+[[timeline]]
+at = 16.95
+picture = "p4"
+
+[[timeline]]
+at = 17.30
+button = "down"
+
+[[timeline]]
+at = 18.35
+button = "down"
+
+[[timeline]]
+at = 19.10
+button = "up"
+
+[[timeline]]
+at = 20.05
+picture = "p5"
+
+[[timeline]]
+at = 20.40
+button = "down"
+
+[[timeline]]
+at = 21.45
+button = "down"
+
+[[timeline]]
+at = 22.50
+button = "down"
+
+[[timeline]]
+at = 23.15
+picture = "p6"
+
+[[timeline]]
+at = 23.50
+button = "down"
+
+[[timeline]]
+at = 24.25
+button = "down"
+
+[[timeline]]
+at = 25.30
+button = "down"
+
+[[timeline]]
+at = 25.95
+picture = "p7"
+
+[[timeline]]
+at = 26.30
+button = "down"
+
+[[timeline]]
+at = 27.05
+tap = [82, 144]
+
+[[timeline]]
+at = 27.80
+tap = [82, 144]
+
+[[timeline]]
+at = 28.75
+picture = "p8"

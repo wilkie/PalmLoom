@@ -50,6 +50,10 @@ impl Engine {
         let error = match selector {
             0xA801 => self.ser_open()?,
             0xA802 => self.ser_close()?,
+            // SerSetReceiveBuffer once closed: the globals written though
+            // let go of, and no error [read out: +$541F8; measured:
+            // case:corpus/vt100closed].
+            0xA811 if self.serial.is_none() => 0,
             _ if self.serial.is_none() => {
                 return fault(format!("the Serial Library's trap {selector:04X}, not open: not measured"));
             }

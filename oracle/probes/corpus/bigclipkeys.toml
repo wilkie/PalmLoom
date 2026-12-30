@@ -1,0 +1,141 @@
+about = "bigclip tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-bigclip"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 144]
+
+[[timeline]]
+at = 2.20
+tap = [147, 133]
+
+[[timeline]]
+at = 3.20
+tap = [80, 151]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [80, 151]
+
+[[timeline]]
+at = 5.25
+tap = [16, 144]
+
+[[timeline]]
+at = 5.85
+tap = [16, 144]
+
+[[timeline]]
+at = 7.15
+tap = [145, 144]
+
+[[timeline]]
+at = 7.75
+tap = [29, 61]
+
+[[timeline]]
+at = 8.75
+keys = "x\ny"
+
+[[timeline]]
+at = 9.55
+picture = "p2"
+
+[[timeline]]
+at = 9.90
+button = "down"
+
+[[timeline]]
+at = 10.65
+button = "down"
+
+[[timeline]]
+at = 11.40
+tap = [91, 144]
+
+[[timeline]]
+at = 12.70
+tap = [132, 101]
+
+[[timeline]]
+at = 13.45
+tap = [145, 144]
+
+[[timeline]]
+at = 14.20
+tap = [14, 206]
+
+[[timeline]]
+at = 15.10
+tap = [45, 6]
+
+[[timeline]]
+at = 15.80
+tap = [20, 42]
+
+[[timeline]]
+at = 17.35
+tap = [16, 144]
+
+[[timeline]]
+at = 18.10
+tap = [116, 144]
+
+[[timeline]]
+at = 18.70
+tap = [116, 144]
+
+[[timeline]]
+at = 19.50
+picture = "p5"
+
+[[timeline]]
+at = 19.85
+tap = [145, 144]
+
+[[timeline]]
+at = 20.60
+tap = [66, 144]
+
+[[timeline]]
+at = 21.35
+tap = [16, 144]
+
+[[timeline]]
+at = 22.15
+picture = "p6"
+
+[[timeline]]
+at = 22.50
+keys = "x\ny"
+
+[[timeline]]
+at = 23.10
+tap = [29, 61]
+
+[[timeline]]
+at = 24.10
+tap = [91, 144]
+
+[[timeline]]
+at = 25.40
+button = "down"
+
+[[timeline]]
+at = 26.15
+tap = [116, 144]
+
+[[timeline]]
+at = 27.15
+tap = [66, 144]
+
+[[timeline]]
+at = 28.35
+picture = "p8"

@@ -1,0 +1,157 @@
+about = "ZipCoder tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-zipcoder"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "."
+
+[[timeline]]
+at = 2.20
+button = "up"
+
+[[timeline]]
+at = 2.95
+keys = "7"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [13, 22]
+
+[[timeline]]
+at = 5.10
+tap = [31, 153]
+
+[[timeline]]
+at = 5.70
+keys = "q"
+
+[[timeline]]
+at = 6.50
+picture = "p1"
+
+[[timeline]]
+at = 6.85
+tap = [114, 153]
+
+[[timeline]]
+at = 7.45
+tap = [130, 22]
+
+[[timeline]]
+at = 8.45
+tap = [50, 121]
+
+[[timeline]]
+at = 9.65
+picture = "p2"
+
+[[timeline]]
+at = 10.00
+tap = [31, 153]
+
+[[timeline]]
+at = 11.00
+tap = [97, 148]
+
+[[timeline]]
+at = 12.00
+tap = [14, 206]
+
+[[timeline]]
+at = 12.90
+tap = [45, 6]
+
+[[timeline]]
+at = 13.60
+tap = [20, 31]
+
+[[timeline]]
+at = 14.80
+picture = "p3"
+
+[[timeline]]
+at = 15.15
+tap = [31, 153]
+
+[[timeline]]
+at = 15.90
+tap = [80, 151]
+
+[[timeline]]
+at = 16.50
+tap = [104, 7]
+
+[[timeline]]
+at = 17.30
+picture = "p4"
+
+[[timeline]]
+at = 17.65
+tap = [130, 22]
+
+[[timeline]]
+at = 18.25
+tap = [154, 7]
+
+[[timeline]]
+at = 19.25
+tap = [80, 143]
+
+[[timeline]]
+at = 20.45
+picture = "p5"
+
+[[timeline]]
+at = 20.80
+tap = [154, 7]
+
+[[timeline]]
+at = 21.80
+tap = [104, 7]
+
+[[timeline]]
+at = 22.40
+tap = [79, 22]
+
+[[timeline]]
+at = 23.60
+picture = "p6"
+
+[[timeline]]
+at = 23.95
+tap = [125, 119]
+
+[[timeline]]
+at = 24.95
+keys = "Hi"
+
+[[timeline]]
+at = 25.55
+tap = [97, 148]
+
+[[timeline]]
+at = 26.35
+picture = "p7"
+
+[[timeline]]
+at = 26.70
+tap = [24, 151]
+
+[[timeline]]
+at = 27.45
+tap = [9, 151]
+
+[[timeline]]
+at = 28.20
+button = "up"
+
+[[timeline]]
+at = 29.15
+picture = "p8"

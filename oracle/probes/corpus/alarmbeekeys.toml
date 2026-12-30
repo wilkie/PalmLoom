@@ -1,0 +1,173 @@
+about = "AlarmBeep tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-alarmbee"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [6, 98]
+
+[[timeline]]
+at = 2.35
+button = "up"
+
+[[timeline]]
+at = 3.10
+tap = [80, 151]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [42, 83]
+
+[[timeline]]
+at = 5.25
+tap = [14, 206]
+
+[[timeline]]
+at = 6.15
+tap = [45, 6]
+
+[[timeline]]
+at = 6.85
+tap = [20, 53]
+
+[[timeline]]
+at = 7.85
+tap = [48, 136]
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.40
+tap = [27, 88]
+
+[[timeline]]
+at = 10.00
+tap = [97, 101]
+
+[[timeline]]
+at = 10.60
+tap = [80, 151]
+
+[[timeline]]
+at = 11.55
+picture = "p2"
+
+[[timeline]]
+at = 11.90
+tap = [121, 47]
+
+[[timeline]]
+at = 12.90
+keys = "a"
+
+[[timeline]]
+at = 13.50
+tap = [55, 134]
+
+[[timeline]]
+at = 14.45
+picture = "p3"
+
+[[timeline]]
+at = 14.80
+tap = [54, 154]
+
+[[timeline]]
+at = 15.80
+tap = [46, 48]
+
+[[timeline]]
+at = 16.55
+tap = [123, 26]
+
+[[timeline]]
+at = 17.35
+picture = "p4"
+
+[[timeline]]
+at = 17.70
+tap = [14, 206]
+
+[[timeline]]
+at = 18.60
+tap = [75, 6]
+
+[[timeline]]
+at = 19.30
+tap = [20, 31]
+
+[[timeline]]
+at = 20.30
+button = "up"
+
+[[timeline]]
+at = 21.05
+keys = "x\ny"
+
+[[timeline]]
+at = 21.85
+picture = "p5"
+
+[[timeline]]
+at = 22.20
+tap = [24, 151]
+
+[[timeline]]
+at = 23.20
+tap = [68, 23]
+
+[[timeline]]
+at = 23.95
+tap = [108, 116]
+
+[[timeline]]
+at = 25.15
+picture = "p6"
+
+[[timeline]]
+at = 25.50
+keys = "."
+
+[[timeline]]
+at = 26.10
+tap = [24, 151]
+
+[[timeline]]
+at = 26.85
+tap = [80, 151]
+
+[[timeline]]
+at = 27.65
+picture = "p7"
+
+[[timeline]]
+at = 28.00
+tap = [27, 148]
+
+[[timeline]]
+at = 28.60
+tap = [24, 151]
+
+[[timeline]]
+at = 29.35
+tap = [14, 206]
+
+[[timeline]]
+at = 30.25
+tap = [15, 6]
+
+[[timeline]]
+at = 30.95
+tap = [81, 53]
+
+[[timeline]]
+at = 32.15
+picture = "p8"

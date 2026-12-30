@@ -1,0 +1,165 @@
+about = "Wheel tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-wheel"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 42]
+
+[[timeline]]
+at = 4.20
+tap = [22, 146]
+
+[[timeline]]
+at = 4.80
+keys = "7"
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [92, 129]
+
+[[timeline]]
+at = 6.55
+tap = [40, 66]
+
+[[timeline]]
+at = 7.30
+tap = [24, 151]
+
+[[timeline]]
+at = 8.10
+picture = "p1"
+
+[[timeline]]
+at = 8.45
+tap = [14, 206]
+
+[[timeline]]
+at = 9.35
+tap = [15, 6]
+
+[[timeline]]
+at = 10.05
+tap = [81, 53]
+
+[[timeline]]
+at = 11.05
+tap = [22, 146]
+
+[[timeline]]
+at = 11.65
+tap = [22, 146]
+
+[[timeline]]
+at = 12.45
+picture = "p2"
+
+[[timeline]]
+at = 12.80
+tap = [43, 124]
+
+[[timeline]]
+at = 13.40
+tap = [133, 148]
+
+[[timeline]]
+at = 14.15
+tap = [67, 77]
+
+[[timeline]]
+at = 14.95
+picture = "p3"
+
+[[timeline]]
+at = 15.30
+tap = [127, 120]
+
+[[timeline]]
+at = 16.05
+tap = [55, 61]
+
+[[timeline]]
+at = 16.65
+tap = [53, 138]
+
+[[timeline]]
+at = 17.85
+picture = "p4"
+
+[[timeline]]
+at = 18.20
+tap = [26, 66]
+
+[[timeline]]
+at = 18.95
+tap = [22, 146]
+
+[[timeline]]
+at = 19.55
+tap = [22, 146]
+
+[[timeline]]
+at = 20.75
+picture = "p5"
+
+[[timeline]]
+at = 21.10
+keys = "x\ny"
+
+[[timeline]]
+at = 21.70
+tap = [22, 146]
+
+[[timeline]]
+at = 22.45
+tap = [78, 129]
+
+[[timeline]]
+at = 23.65
+picture = "p6"
+
+[[timeline]]
+at = 24.00
+tap = [24, 151]
+
+[[timeline]]
+at = 24.75
+tap = [22, 146]
+
+[[timeline]]
+at = 25.75
+button = "up"
+
+[[timeline]]
+at = 26.70
+picture = "p7"
+
+[[timeline]]
+at = 27.05
+tap = [80, 151]
+
+[[timeline]]
+at = 27.65
+tap = [31, 131]
+
+[[timeline]]
+at = 28.65
+tap = [142, 124]
+
+[[timeline]]
+at = 29.85
+picture = "p8"

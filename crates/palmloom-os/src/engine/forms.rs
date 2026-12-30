@@ -857,7 +857,7 @@ impl Engine {
                 // first or again [measured: case:prefshortcuts#launch,
                 // case:prefshortcuts#cancelled].
                 if function != 0 {
-                    engine.draw_item_by_function(function, item, [left + 2, y, width - 2, line], table)?;
+                    engine.draw_item_by_function(function, font, item, [left + 2, y, width - 2, line], table)?;
                 } else {
                     let text = engine.string(engine.read32(table + u32::from(item) * 4)?)?;
                     engine.draw_text(font, &text, (left + 2, y), Ink::Paint)?;
@@ -2645,10 +2645,12 @@ impl Engine {
 
     /// `void ListDrawDataFuncType(Int16 itemNum, RectangleType *bounds,
     /// Char **itemsText)`, the program's, called for an item: its bounds
-    /// below the stack.
+    /// below the stack, the list's font the one set [read out: Palm III
+    /// ROM 3.0 +$41764; measured: case:corpus/biotablekeys].
     fn draw_item_by_function(
         &mut self,
         function: u32,
+        font: u8,
         item: u16,
         bounds: [i32; 4],
         table: u32,
@@ -2660,7 +2662,9 @@ impl Engine {
         let mut arguments = item.to_be_bytes().to_vec();
         arguments.extend_from_slice(&rectangle.to_be_bytes());
         arguments.extend_from_slice(&table.to_be_bytes());
+        let before = std::mem::replace(&mut self.font, font);
         self.call_now(function, &arguments)?;
+        self.font = before;
         self.cpu.registers.set_sp(sp);
         Ok(())
     }
@@ -5649,7 +5653,7 @@ impl Engine {
         for item in from..from + moved {
             let y = top + (i32::from(item) - i32::from(first)) * line;
             if function != 0 {
-                self.draw_item_by_function(function, item, [x + 2, y, width - 2, line], table)?;
+                self.draw_item_by_function(function, font, item, [x + 2, y, width - 2, line], table)?;
             } else {
                 let text = self.string(self.read32(table + u32::from(item) * 4)?)?;
                 self.draw_text(font, &text, (x + 2, y), Ink::Paint)?;

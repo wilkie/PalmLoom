@@ -1,0 +1,165 @@
+about = "vexed22.prc tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-vexed22"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+tap = [121, 148]
+
+[[timeline]]
+at = 3.35
+tap = [14, 206]
+
+[[timeline]]
+at = 4.25
+tap = [45, 6]
+
+[[timeline]]
+at = 4.95
+tap = [51, 20]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [121, 148]
+
+[[timeline]]
+at = 7.25
+tap = [24, 148]
+
+[[timeline]]
+at = 8.25
+keys = "x\ny"
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.40
+tap = [81, 127]
+
+[[timeline]]
+at = 10.00
+tap = [121, 148]
+
+[[timeline]]
+at = 10.60
+tap = [92, 146]
+
+[[timeline]]
+at = 11.40
+picture = "p2"
+
+[[timeline]]
+at = 11.75
+button = "up"
+
+[[timeline]]
+at = 12.50
+tap = [72, 129]
+
+[[timeline]]
+at = 13.10
+tap = [68, 146]
+
+[[timeline]]
+at = 14.30
+picture = "p3"
+
+[[timeline]]
+at = 14.65
+keys = "Hi"
+
+[[timeline]]
+at = 15.25
+tap = [65, 148]
+
+[[timeline]]
+at = 15.85
+tap = [34, 74]
+
+[[timeline]]
+at = 17.05
+picture = "p4"
+
+[[timeline]]
+at = 17.40
+button = "up"
+
+[[timeline]]
+at = 18.15
+button = "down"
+
+[[timeline]]
+at = 18.90
+tap = [121, 148]
+
+[[timeline]]
+at = 19.85
+picture = "p5"
+
+[[timeline]]
+at = 20.20
+tap = [99, 125]
+
+[[timeline]]
+at = 21.20
+tap = [68, 146]
+
+[[timeline]]
+at = 21.80
+tap = [14, 206]
+
+[[timeline]]
+at = 22.70
+tap = [15, 6]
+
+[[timeline]]
+at = 23.40
+tap = [81, 53]
+
+[[timeline]]
+at = 24.60
+picture = "p6"
+
+[[timeline]]
+at = 24.95
+tap = [139, 146]
+
+[[timeline]]
+at = 25.70
+tap = [139, 146]
+
+[[timeline]]
+at = 26.70
+tap = [109, 120]
+
+[[timeline]]
+at = 27.50
+picture = "p7"
+
+[[timeline]]
+at = 27.85
+tap = [66, 147]
+
+[[timeline]]
+at = 28.85
+keys = "q"
+
+[[timeline]]
+at = 29.45
+tap = [24, 147]
+
+[[timeline]]
+at = 30.40
+picture = "p8"

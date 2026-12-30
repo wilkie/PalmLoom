@@ -1,0 +1,149 @@
+about = "Crosswords tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-xwords"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [47, 52]
+
+[[timeline]]
+at = 2.20
+button = "down"
+
+[[timeline]]
+at = 2.95
+button = "down"
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+button = "down"
+
+[[timeline]]
+at = 5.00
+button = "up"
+
+[[timeline]]
+at = 5.75
+button = "down"
+
+[[timeline]]
+at = 6.70
+picture = "p1"
+
+[[timeline]]
+at = 7.05
+button = "down"
+
+[[timeline]]
+at = 7.80
+keys = "."
+
+[[timeline]]
+at = 8.40
+button = "down"
+
+[[timeline]]
+at = 9.35
+picture = "p2"
+
+[[timeline]]
+at = 9.70
+button = "down"
+
+[[timeline]]
+at = 10.45
+tap = [61, 124]
+
+[[timeline]]
+at = 11.45
+button = "down"
+
+[[timeline]]
+at = 12.70
+picture = "p3"
+
+[[timeline]]
+at = 13.05
+button = "up"
+
+[[timeline]]
+at = 14.10
+button = "up"
+
+[[timeline]]
+at = 15.15
+button = "up"
+
+[[timeline]]
+at = 16.10
+picture = "p4"
+
+[[timeline]]
+at = 16.45
+tap = [135, 52]
+
+[[timeline]]
+at = 17.20
+keys = "x\ny"
+
+[[timeline]]
+at = 17.80
+button = "down"
+
+[[timeline]]
+at = 18.75
+picture = "p5"
+
+[[timeline]]
+at = 19.10
+button = "down"
+
+[[timeline]]
+at = 19.85
+button = "down"
+
+[[timeline]]
+at = 20.60
+button = "up"
+
+[[timeline]]
+at = 21.25
+picture = "p6"
+
+[[timeline]]
+at = 21.60
+button = "down"
+
+[[timeline]]
+at = 22.65
+button = "down"
+
+[[timeline]]
+at = 23.70
+button = "down"
+
+[[timeline]]
+at = 24.95
+picture = "p7"
+
+[[timeline]]
+at = 25.30
+button = "down"
+
+[[timeline]]
+at = 25.75
+button = "down"
+
+[[timeline]]
+at = 26.80
+tap = [101, 147]
+
+[[timeline]]
+at = 28.00
+picture = "p8"

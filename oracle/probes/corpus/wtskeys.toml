@@ -1,0 +1,165 @@
+about = "WtS 1.2 tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-wts"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [140, 26]
+
+[[timeline]]
+at = 2.35
+tap = [140, 26]
+
+[[timeline]]
+at = 3.10
+tap = [56, 148]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+button = "down"
+
+[[timeline]]
+at = 5.00
+tap = [70, 113]
+
+[[timeline]]
+at = 5.60
+tap = [16, 151]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [83, 147]
+
+[[timeline]]
+at = 8.15
+keys = "x\ny"
+
+[[timeline]]
+at = 8.75
+tap = [56, 148]
+
+[[timeline]]
+at = 9.55
+picture = "p2"
+
+[[timeline]]
+at = 9.90
+tap = [14, 206]
+
+[[timeline]]
+at = 10.80
+tap = [15, 6]
+
+[[timeline]]
+at = 11.50
+tap = [81, 53]
+
+[[timeline]]
+at = 12.50
+keys = "x\ny"
+
+[[timeline]]
+at = 13.10
+tap = [60, 26]
+
+[[timeline]]
+at = 13.90
+picture = "p3"
+
+[[timeline]]
+at = 14.25
+tap = [31, 60]
+
+[[timeline]]
+at = 15.00
+tap = [60, 26]
+
+[[timeline]]
+at = 15.75
+tap = [83, 147]
+
+[[timeline]]
+at = 16.70
+picture = "p4"
+
+[[timeline]]
+at = 17.05
+tap = [83, 147]
+
+[[timeline]]
+at = 18.05
+button = "down"
+
+[[timeline]]
+at = 18.80
+tap = [40, 59]
+
+[[timeline]]
+at = 19.60
+picture = "p5"
+
+[[timeline]]
+at = 19.95
+tap = [77, 43]
+
+[[timeline]]
+at = 20.70
+tap = [145, 30]
+
+[[timeline]]
+at = 21.70
+tap = [14, 206]
+
+[[timeline]]
+at = 22.60
+tap = [45, 6]
+
+[[timeline]]
+at = 23.30
+tap = [81, 20]
+
+[[timeline]]
+at = 24.50
+picture = "p6"
+
+[[timeline]]
+at = 24.85
+tap = [56, 148]
+
+[[timeline]]
+at = 25.60
+button = "down"
+
+[[timeline]]
+at = 26.35
+tap = [14, 88]
+
+[[timeline]]
+at = 27.30
+picture = "p7"
+
+[[timeline]]
+at = 27.65
+keys = "q"
+
+[[timeline]]
+at = 28.25
+tap = [56, 148]
+
+[[timeline]]
+at = 29.25
+tap = [39, 87]
+
+[[timeline]]
+at = 30.45
+picture = "p8"

@@ -1,0 +1,185 @@
+about = "Tyranny tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-tyranny2"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.35
+tap = [80, 107]
+
+[[timeline]]
+at = 2.95
+tap = [14, 206]
+
+[[timeline]]
+at = 3.85
+tap = [45, 6]
+
+[[timeline]]
+at = 4.55
+tap = [20, 53]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+button = "up"
+
+[[timeline]]
+at = 6.85
+button = "down"
+
+[[timeline]]
+at = 7.60
+tap = [80, 107]
+
+[[timeline]]
+at = 8.55
+picture = "p1"
+
+[[timeline]]
+at = 8.90
+keys = "12"
+
+[[timeline]]
+at = 9.50
+tap = [14, 206]
+
+[[timeline]]
+at = 10.40
+tap = [45, 6]
+
+[[timeline]]
+at = 11.10
+tap = [51, 53]
+
+[[timeline]]
+at = 12.10
+keys = "q"
+
+[[timeline]]
+at = 13.25
+tap = [80, 107]
+
+[[timeline]]
+at = 14.00
+tap = [94, 72]
+
+[[timeline]]
+at = 14.75
+tap = [80, 107]
+
+[[timeline]]
+at = 15.70
+picture = "p3"
+
+[[timeline]]
+at = 16.05
+tap = [80, 107]
+
+[[timeline]]
+at = 16.80
+tap = [80, 107]
+
+[[timeline]]
+at = 17.55
+keys = "7"
+
+[[timeline]]
+at = 18.35
+picture = "p4"
+
+[[timeline]]
+at = 18.70
+keys = "7"
+
+[[timeline]]
+at = 19.30
+tap = [118, 78]
+
+[[timeline]]
+at = 19.90
+tap = [24, 151]
+
+[[timeline]]
+at = 20.70
+picture = "p5"
+
+[[timeline]]
+at = 21.05
+tap = [14, 206]
+
+[[timeline]]
+at = 21.95
+tap = [15, 6]
+
+[[timeline]]
+at = 22.65
+tap = [51, 20]
+
+[[timeline]]
+at = 23.65
+button = "down"
+
+[[timeline]]
+at = 24.40
+tap = [14, 206]
+
+[[timeline]]
+at = 25.30
+tap = [75, 6]
+
+[[timeline]]
+at = 26.00
+tap = [81, 42]
+
+[[timeline]]
+at = 27.20
+picture = "p6"
+
+[[timeline]]
+at = 27.55
+keys = "x\ny"
+
+[[timeline]]
+at = 28.15
+tap = [80, 107]
+
+[[timeline]]
+at = 28.90
+tap = [14, 206]
+
+[[timeline]]
+at = 29.80
+tap = [45, 6]
+
+[[timeline]]
+at = 30.50
+tap = [20, 42]
+
+[[timeline]]
+at = 31.70
+picture = "p7"
+
+[[timeline]]
+at = 32.05
+tap = [80, 107]
+
+[[timeline]]
+at = 32.80
+tap = [80, 107]
+
+[[timeline]]
+at = 33.40
+keys = "12"
+
+[[timeline]]
+at = 34.20
+picture = "p8"

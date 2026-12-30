@@ -1,0 +1,117 @@
+about = "ZipCoder: a record there is none of deleted, its nil handle locked, the alert that shows"
+program = "game-zipcoder"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.05
+button = "down"
+
+[[timeline]]
+at = 2.80
+button = "down"
+
+[[timeline]]
+at = 3.45
+picture = "p0"
+
+[[timeline]]
+at = 3.80
+button = "down"
+
+[[timeline]]
+at = 4.85
+tap = [13, 22]
+
+[[timeline]]
+at = 5.85
+keys = "q"
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+button = "up"
+
+[[timeline]]
+at = 7.75
+button = "down"
+
+[[timeline]]
+at = 8.80
+button = "up"
+
+[[timeline]]
+at = 10.05
+picture = "p2"
+
+[[timeline]]
+at = 10.40
+keys = "q"
+
+[[timeline]]
+at = 11.00
+button = "down"
+
+[[timeline]]
+at = 11.75
+button = "up"
+
+[[timeline]]
+at = 12.70
+picture = "p3"
+
+[[timeline]]
+at = 13.05
+button = "down"
+
+[[timeline]]
+at = 13.50
+button = "down"
+
+[[timeline]]
+at = 14.25
+button = "down"
+
+[[timeline]]
+at = 15.50
+picture = "p4"
+
+[[timeline]]
+at = 15.85
+button = "up"
+
+[[timeline]]
+at = 16.30
+tap = [114, 133]
+
+[[timeline]]
+at = 16.90
+button = "down"
+
+[[timeline]]
+at = 17.85
+picture = "p5"
+
+[[timeline]]
+at = 18.20
+tap = [24, 151]
+
+[[timeline]]
+at = 18.95
+tap = [130, 22]
+
+[[timeline]]
+at = 19.70
+button = "down"
+
+[[timeline]]
+at = 20.65
+picture = "p6"

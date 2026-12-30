@@ -500,6 +500,11 @@ impl Engine {
         }
         self.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
         self.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
+        // Where the Event Manager's queue is, from a System before where
+        // the pen last was: read as that by YP File [measured:
+        // case:lowmem#globals 448; case:corpus/ypfilekeys].
+        self.write32(0x1C0, 0x00FF_FFFF)?;
+        self.write32(0x1C4, 0x0001_3864)?;
         for index in 0..TRAPS {
             let selector = traps::SYSTEM_BASE + index;
             let is = if UNIMPLEMENTED.contains(&selector) { SYS_UNIMPLEMENTED } else { selector };

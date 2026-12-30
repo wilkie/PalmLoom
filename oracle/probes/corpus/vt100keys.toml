@@ -1,0 +1,173 @@
+about = "vt100 tapped and typed at, its menus opened and the scroll button pressed"
+program = "game-vt100"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [122, 155]
+
+[[timeline]]
+at = 2.20
+tap = [114, 144]
+
+[[timeline]]
+at = 2.95
+tap = [84, 143]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [32, 155]
+
+[[timeline]]
+at = 5.10
+tap = [14, 206]
+
+[[timeline]]
+at = 6.00
+tap = [45, 6]
+
+[[timeline]]
+at = 6.70
+tap = [20, 42]
+
+[[timeline]]
+at = 7.70
+tap = [14, 206]
+
+[[timeline]]
+at = 8.60
+tap = [15, 6]
+
+[[timeline]]
+at = 9.30
+tap = [20, 31]
+
+[[timeline]]
+at = 10.50
+picture = "p1"
+
+[[timeline]]
+at = 10.85
+tap = [141, 155]
+
+[[timeline]]
+at = 11.45
+tap = [4, 149]
+
+[[timeline]]
+at = 12.45
+tap = [118, 48]
+
+[[timeline]]
+at = 13.25
+picture = "p2"
+
+[[timeline]]
+at = 13.60
+button = "up"
+
+[[timeline]]
+at = 14.35
+tap = [14, 206]
+
+[[timeline]]
+at = 15.25
+tap = [75, 6]
+
+[[timeline]]
+at = 15.95
+tap = [81, 31]
+
+[[timeline]]
+at = 16.95
+keys = "."
+
+[[timeline]]
+at = 17.75
+picture = "p3"
+
+[[timeline]]
+at = 18.10
+keys = "12"
+
+[[timeline]]
+at = 18.70
+keys = "Hi"
+
+[[timeline]]
+at = 19.30
+tap = [35, 59]
+
+[[timeline]]
+at = 20.10
+picture = "p4"
+
+[[timeline]]
+at = 20.45
+tap = [122, 155]
+
+[[timeline]]
+at = 21.05
+tap = [141, 155]
+
+[[timeline]]
+at = 21.80
+tap = [52, 131]
+
+[[timeline]]
+at = 23.00
+picture = "p5"
+
+[[timeline]]
+at = 23.35
+tap = [117, 47]
+
+[[timeline]]
+at = 23.95
+tap = [103, 155]
+
+[[timeline]]
+at = 24.70
+tap = [74, 101]
+
+[[timeline]]
+at = 25.50
+picture = "p6"
+
+[[timeline]]
+at = 25.85
+keys = "12"
+
+[[timeline]]
+at = 26.45
+tap = [66, 146]
+
+[[timeline]]
+at = 27.05
+tap = [103, 155]
+
+[[timeline]]
+at = 28.00
+picture = "p7"
+
+[[timeline]]
+at = 28.35
+tap = [6, 62]
+
+[[timeline]]
+at = 28.95
+tap = [24, 57]
+
+[[timeline]]
+at = 29.55
+tap = [141, 155]
+
+[[timeline]]
+at = 30.35
+picture = "p8"
