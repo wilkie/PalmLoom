@@ -1,0 +1,197 @@
+about = "Formats set for France, seen in the Date Book, To Do List, Expense and Calculator"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [126, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [130, 7]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [130, 29]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [100, 25]
+
+[[timeline]]
+at = 15.40
+picture = "p4"
+
+[[timeline]]
+at = 15.75
+tap = [153, 5]
+
+[[timeline]]
+at = 17.75
+picture = "p5"
+
+[[timeline]]
+at = 18.10
+tap = [100, 80]
+
+[[timeline]]
+at = 20.10
+picture = "p6"
+
+[[timeline]]
+at = 20.45
+tap = [14, 178]
+
+[[timeline]]
+at = 23.85
+picture = "p7"
+
+[[timeline]]
+at = 24.20
+tap = [126, 30]
+
+[[timeline]]
+at = 27.60
+picture = "p8"
+
+[[timeline]]
+at = 27.95
+tap = [60, 40]
+
+[[timeline]]
+at = 29.95
+picture = "p9"
+
+[[timeline]]
+at = 30.30
+tap = [88, 153]
+
+[[timeline]]
+at = 32.30
+picture = "p10"
+
+[[timeline]]
+at = 32.65
+tap = [80, 63]
+
+[[timeline]]
+at = 34.65
+picture = "p11"
+
+[[timeline]]
+at = 35.00
+tap = [60, 147]
+
+[[timeline]]
+at = 37.00
+picture = "p12"
+
+[[timeline]]
+at = 37.35
+tap = [60, 147]
+
+[[timeline]]
+at = 39.35
+picture = "p13"
+
+[[timeline]]
+at = 39.70
+tap = [17, 153]
+
+[[timeline]]
+at = 41.70
+picture = "p14"
+
+[[timeline]]
+at = 42.05
+tap = [27, 153]
+
+[[timeline]]
+at = 44.05
+picture = "p15"
+
+[[timeline]]
+at = 44.40
+tap = [14, 178]
+
+[[timeline]]
+at = 47.40
+picture = "p16"
+
+[[timeline]]
+at = 47.75
+tap = [75, 135]
+
+[[timeline]]
+at = 51.15
+picture = "p17"
+
+[[timeline]]
+at = 51.50
+tap = [60, 20]
+
+[[timeline]]
+at = 53.50
+picture = "p18"
+
+[[timeline]]
+at = 53.85
+tap = [50, 153]
+
+[[timeline]]
+at = 55.85
+picture = "p19"
+
+[[timeline]]
+at = 56.20
+tap = [80, 95]
+
+[[timeline]]
+at = 58.20
+picture = "p20"
+
+[[timeline]]
+at = 58.55
+tap = [14, 178]
+
+[[timeline]]
+at = 61.55
+picture = "p21"
+
+[[timeline]]
+at = 61.90
+tap = [75, 65]
+
+[[timeline]]
+at = 65.30
+picture = "p22"
+
+[[timeline]]
+at = 65.65
+tap = [20, 153]
+
+[[timeline]]
+at = 67.65
+picture = "p23"

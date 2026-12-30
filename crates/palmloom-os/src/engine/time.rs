@@ -406,7 +406,9 @@ impl Engine {
     }
 
     /// Waiting for ever, the low battery's key come before the next tap:
-    /// whether it did.
+    /// whether it did. One a hard button sets off comes after the button's,
+    /// to the program it runs [measured: case:corpus/dialogsleft, its
+    /// trace].
     pub(super) fn battery_key_before_tap(&mut self) -> bool {
         let Some((_, tap)) = self.next_coming() else {
             return false;
@@ -414,6 +416,9 @@ impl Engine {
         let Some(at) = self.battery_key_by(tap) else {
             return false;
         };
+        if at == tap && self.button_keys().contains(&at) {
+            return false;
+        }
         self.events.ticks = self.events.ticks.max(at);
         self.battery_key_due()
     }

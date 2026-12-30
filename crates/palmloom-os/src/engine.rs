@@ -2291,11 +2291,12 @@ impl Engine {
     /// `UIReset`, which `SysAppStartup` calls for a program launched for
     /// its screen: the last one's windows, forms, menu, insertion point,
     /// events and keys forgotten, and the display drawn in and erased
-    /// [read out: Palm III ROM 3.0 +$46470 to +$464DE].
+    /// [read out: Palm III ROM 3.0 +$46470 to +$464DE]. The clipboard
+    /// stays [measured: case:corpus/clipround].
     fn ui_reset(&mut self) -> Answer {
         self.events.reset();
         self.forms = forms::Forms::default();
-        self.fields = fields::Fields::default();
+        self.fields.reset();
         self.inspt = inspt::InsPt::default();
         self.menus = menus::Menus::default();
         self.key_mask = u32::MAX;

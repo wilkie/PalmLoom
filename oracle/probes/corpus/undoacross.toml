@@ -1,0 +1,157 @@
+about = "Undo asked for in another program than the change was made in"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Zebra"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [14, 206]
+
+[[timeline]]
+at = 14.40
+picture = "p4"
+
+[[timeline]]
+at = 14.75
+tap = [60, 7]
+
+[[timeline]]
+at = 16.75
+picture = "p5"
+
+[[timeline]]
+at = 17.10
+tap = [60, 64]
+
+[[timeline]]
+at = 19.10
+picture = "p6"
+
+[[timeline]]
+at = 19.45
+tap = [14, 206]
+
+[[timeline]]
+at = 20.75
+picture = "p7"
+
+[[timeline]]
+at = 21.10
+tap = [60, 7]
+
+[[timeline]]
+at = 23.10
+picture = "p8"
+
+[[timeline]]
+at = 23.45
+tap = [60, 31]
+
+[[timeline]]
+at = 25.45
+picture = "p9"
+
+[[timeline]]
+at = 25.80
+tap = [14, 178]
+
+[[timeline]]
+at = 28.80
+picture = "p10"
+
+[[timeline]]
+at = 29.15
+tap = [24, 30]
+
+[[timeline]]
+at = 32.55
+picture = "p11"
+
+[[timeline]]
+at = 32.90
+tap = [114, 153]
+
+[[timeline]]
+at = 34.90
+picture = "p12"
+
+[[timeline]]
+at = 35.25
+tap = [14, 206]
+
+[[timeline]]
+at = 36.55
+picture = "p13"
+
+[[timeline]]
+at = 36.90
+tap = [60, 7]
+
+[[timeline]]
+at = 38.90
+picture = "p14"
+
+[[timeline]]
+at = 39.25
+tap = [60, 20]
+
+[[timeline]]
+at = 41.25
+picture = "p15"
+
+[[timeline]]
+at = 41.60
+tap = [14, 206]
+
+[[timeline]]
+at = 42.90
+picture = "p16"
+
+[[timeline]]
+at = 43.25
+tap = [60, 7]
+
+[[timeline]]
+at = 45.25
+picture = "p17"
+
+[[timeline]]
+at = 45.60
+tap = [60, 53]
+
+[[timeline]]
+at = 47.60
+picture = "p18"

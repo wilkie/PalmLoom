@@ -1,0 +1,133 @@
+about = "To Do List: an item checked off and purged; the Date Book's old events purged"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 135]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [6, 20]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [14, 206]
+
+[[timeline]]
+at = 12.35
+picture = "p3"
+
+[[timeline]]
+at = 12.70
+tap = [20, 53]
+
+[[timeline]]
+at = 14.70
+picture = "p4"
+
+[[timeline]]
+at = 15.05
+tap = [20, 147]
+
+[[timeline]]
+at = 17.05
+picture = "p5"
+
+[[timeline]]
+at = 17.40
+tap = [6, 20]
+
+[[timeline]]
+at = 19.40
+picture = "p6"
+
+[[timeline]]
+at = 19.75
+tap = [14, 206]
+
+[[timeline]]
+at = 21.05
+picture = "p7"
+
+[[timeline]]
+at = 21.40
+tap = [20, 53]
+
+[[timeline]]
+at = 23.40
+picture = "p8"
+
+[[timeline]]
+at = 23.75
+tap = [20, 147]
+
+[[timeline]]
+at = 25.75
+picture = "p9"
+
+[[timeline]]
+at = 26.10
+tap = [14, 178]
+
+[[timeline]]
+at = 29.10
+picture = "p10"
+
+[[timeline]]
+at = 29.45
+tap = [126, 30]
+
+[[timeline]]
+at = 32.85
+picture = "p11"
+
+[[timeline]]
+at = 33.20
+tap = [14, 206]
+
+[[timeline]]
+at = 34.50
+picture = "p12"
+
+[[timeline]]
+at = 34.85
+tap = [20, 64]
+
+[[timeline]]
+at = 36.85
+picture = "p13"
+
+[[timeline]]
+at = 37.20
+tap = [80, 100]
+
+[[timeline]]
+at = 39.20
+picture = "p14"
+
+[[timeline]]
+at = 39.55
+tap = [20, 147]
+
+[[timeline]]
+at = 41.55
+picture = "p15"

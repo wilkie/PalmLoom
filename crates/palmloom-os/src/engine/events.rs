@@ -243,13 +243,15 @@ pub(super) struct Events {
 }
 
 impl Events {
-    /// The events, keys and windows' changes of the program before
-    /// forgotten; the pen, the clock and what the host will do stay.
+    /// The events and windows' changes of the program before forgotten;
+    /// the pen, the clock and what the host will do stay, and the keys not
+    /// yet taken, a queue of their own [read out: Palm III ROM 3.0 +$32F1A,
+    /// `EvtInitialize`; measured: case:corpus/dialogsleft, the low
+    /// battery's key come after a hard button's].
     pub(super) fn reset(&mut self) {
         let new = Self::default();
         self.queue.clear();
         self.ids.clear();
-        self.keys.clear();
         self.changes.clear();
         (self.active, self.exited, self.activating) = (new.active, new.exited, None);
     }
@@ -945,6 +947,8 @@ impl Engine {
         let written = |y: i16| y >= super::system::WRITING_TOP;
         match self.events.later.remove(index) {
             Some(Later::Stroke { points, at, ms }) => {
+                let left_at = points.last().map_or(0, |&(x, _)| x);
+                self.events.presses.push((at, at + stroke_ticks(ms), left_at));
                 self.woken_at(self.events.ticks.max(at) + stroke_ticks(ms));
                 self.blink_overdue()?;
                 if read && points.first().is_some_and(|&(_, y)| written(digitized(i32::from(y)) as i16)) {
@@ -952,6 +956,7 @@ impl Engine {
                 }
             }
             Some(Later::Tap { x, y, at, ticks }) => {
+                self.events.presses.push((at, at + ticks, x));
                 self.woken_at(self.events.ticks.max(at) + ticks);
                 self.blink_overdue()?;
                 if read && written(y) {
@@ -982,6 +987,9 @@ impl Engine {
             return Ok(None);
         };
         self.events.later.remove(index);
+        // The battery is read by it as by any other [measured:
+        // case:corpus/formatsround].
+        self.events.presses.push((at, at + ticks, x));
         self.woken_at(self.events.ticks.max(at) + ticks);
         self.blink_overdue()?;
         Ok(Some(key))

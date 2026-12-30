@@ -1,0 +1,109 @@
+about = "Categories: the Launcher's remembered, Memo Pad's and the To Do List's their own"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [145, 7]
+
+[[timeline]]
+at = 6.95
+picture = "p1"
+
+[[timeline]]
+at = 7.30
+tap = [145, 30]
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.65
+tap = [75, 100]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [140, 7]
+
+[[timeline]]
+at = 15.40
+picture = "p4"
+
+[[timeline]]
+at = 15.75
+tap = [140, 18]
+
+[[timeline]]
+at = 17.75
+picture = "p5"
+
+[[timeline]]
+at = 18.10
+tap = [14, 178]
+
+[[timeline]]
+at = 21.10
+picture = "p6"
+
+[[timeline]]
+at = 21.45
+tap = [75, 65]
+
+[[timeline]]
+at = 24.85
+picture = "p7"
+
+[[timeline]]
+at = 25.20
+tap = [14, 178]
+
+[[timeline]]
+at = 28.20
+picture = "p8"
+
+[[timeline]]
+at = 28.55
+tap = [24, 65]
+
+[[timeline]]
+at = 31.95
+picture = "p9"
+
+[[timeline]]
+at = 32.30
+tap = [14, 178]
+
+[[timeline]]
+at = 35.30
+picture = "p10"
+
+[[timeline]]
+at = 35.65
+tap = [145, 7]
+
+[[timeline]]
+at = 37.65
+picture = "p11"
+
+[[timeline]]
+at = 38.00
+tap = [145, 52]
+
+[[timeline]]
+at = 40.00
+picture = "p12"

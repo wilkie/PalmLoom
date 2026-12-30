@@ -1,0 +1,101 @@
+about = "The installed program left and opened again, by its icon, three times"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [24, 65]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [80, 60]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [14, 178]
+
+[[timeline]]
+at = 14.05
+picture = "p3"
+
+[[timeline]]
+at = 14.40
+tap = [24, 65]
+
+[[timeline]]
+at = 17.80
+picture = "p4"
+
+[[timeline]]
+at = 18.15
+tap = [80, 20]
+
+[[timeline]]
+at = 20.15
+picture = "p5"
+
+[[timeline]]
+at = 20.50
+tap = [14, 206]
+
+[[timeline]]
+at = 21.80
+picture = "p6"
+
+[[timeline]]
+at = 22.15
+tap = [14, 178]
+
+[[timeline]]
+at = 25.15
+picture = "p7"
+
+[[timeline]]
+at = 25.50
+tap = [24, 65]
+
+[[timeline]]
+at = 28.90
+picture = "p8"
+
+[[timeline]]
+at = 29.25
+tap = [146, 178]
+
+[[timeline]]
+at = 32.25
+picture = "p9"
+
+[[timeline]]
+at = 32.60
+tap = [14, 178]
+
+[[timeline]]
+at = 35.60
+picture = "p10"
+
+[[timeline]]
+at = 35.95
+tap = [24, 65]
+
+[[timeline]]
+at = 39.35
+picture = "p11"

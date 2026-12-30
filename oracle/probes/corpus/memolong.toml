@@ -1,0 +1,173 @@
+about = "Memo Pad: a memo scrolled, a word selected, cut and undone, gone to its bottom and top"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 20]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+button = "down"
+
+[[timeline]]
+at = 12.45
+picture = "p3"
+
+[[timeline]]
+at = 12.80
+tap = [153, 120]
+
+[[timeline]]
+at = 14.80
+picture = "p4"
+
+[[timeline]]
+at = 15.15
+tap = [60, 60]
+
+[[timeline]]
+at = 17.15
+picture = "p5"
+
+[[timeline]]
+at = 17.50
+tap = [14, 206]
+
+[[timeline]]
+at = 18.80
+picture = "p6"
+
+[[timeline]]
+at = 19.15
+tap = [60, 7]
+
+[[timeline]]
+at = 21.15
+picture = "p7"
+
+[[timeline]]
+at = 21.50
+tap = [60, 97]
+
+[[timeline]]
+at = 23.50
+picture = "p8"
+
+[[timeline]]
+at = 23.85
+tap = [14, 206]
+
+[[timeline]]
+at = 25.15
+picture = "p9"
+
+[[timeline]]
+at = 25.50
+tap = [60, 7]
+
+[[timeline]]
+at = 27.50
+picture = "p10"
+
+[[timeline]]
+at = 27.85
+tap = [60, 31]
+
+[[timeline]]
+at = 29.85
+picture = "p11"
+
+[[timeline]]
+at = 30.20
+tap = [14, 206]
+
+[[timeline]]
+at = 31.50
+picture = "p12"
+
+[[timeline]]
+at = 31.85
+tap = [60, 7]
+
+[[timeline]]
+at = 33.85
+picture = "p13"
+
+[[timeline]]
+at = 34.20
+tap = [60, 20]
+
+[[timeline]]
+at = 36.20
+picture = "p14"
+
+[[timeline]]
+at = 36.55
+tap = [14, 206]
+
+[[timeline]]
+at = 37.85
+picture = "p15"
+
+[[timeline]]
+at = 38.20
+tap = [95, 7]
+
+[[timeline]]
+at = 40.20
+picture = "p16"
+
+[[timeline]]
+at = 40.55
+tap = [100, 42]
+
+[[timeline]]
+at = 42.55
+picture = "p17"
+
+[[timeline]]
+at = 42.90
+tap = [14, 206]
+
+[[timeline]]
+at = 44.20
+picture = "p18"
+
+[[timeline]]
+at = 44.55
+tap = [95, 7]
+
+[[timeline]]
+at = 46.55
+picture = "p19"
+
+[[timeline]]
+at = 46.90
+tap = [100, 31]
+
+[[timeline]]
+at = 48.90
+picture = "p20"

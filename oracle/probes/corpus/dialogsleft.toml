@@ -1,0 +1,149 @@
+about = "Dialogs left by the Applications button, the Calculator's and a hard one, and gone back to"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 20]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [60, 153]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [14, 178]
+
+[[timeline]]
+at = 16.40
+picture = "p4"
+
+[[timeline]]
+at = 16.75
+tap = [75, 100]
+
+[[timeline]]
+at = 20.15
+picture = "p5"
+
+[[timeline]]
+at = 20.50
+tap = [60, 153]
+
+[[timeline]]
+at = 22.50
+picture = "p6"
+
+[[timeline]]
+at = 22.85
+tap = [146, 178]
+
+[[timeline]]
+at = 25.85
+picture = "p7"
+
+[[timeline]]
+at = 26.20
+tap = [14, 178]
+
+[[timeline]]
+at = 29.20
+picture = "p8"
+
+[[timeline]]
+at = 29.55
+tap = [126, 30]
+
+[[timeline]]
+at = 32.95
+picture = "p9"
+
+[[timeline]]
+at = 33.30
+tap = [50, 153]
+
+[[timeline]]
+at = 35.30
+picture = "p10"
+
+[[timeline]]
+at = 35.65
+button = "1"
+
+[[timeline]]
+at = 38.65
+picture = "p11"
+
+[[timeline]]
+at = 39.00
+tap = [50, 153]
+
+[[timeline]]
+at = 41.00
+picture = "p12"
+
+[[timeline]]
+at = 41.35
+tap = [14, 178]
+
+[[timeline]]
+at = 44.35
+picture = "p13"
+
+[[timeline]]
+at = 44.70
+tap = [75, 135]
+
+[[timeline]]
+at = 48.10
+picture = "p14"
+
+[[timeline]]
+at = 48.45
+tap = [110, 153]
+
+[[timeline]]
+at = 50.45
+picture = "p15"
+
+[[timeline]]
+at = 50.80
+button = "1"
+
+[[timeline]]
+at = 53.80
+picture = "p16"
+
+[[timeline]]
+at = 54.15
+tap = [14, 178]
+
+[[timeline]]
+at = 57.15
+picture = "p17"

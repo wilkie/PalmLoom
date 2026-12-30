@@ -1,0 +1,173 @@
+about = "To Do List: more items than the page holds, scrolled by the arrows and the buttons"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 135]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+keys = "Item A"
+
+[[timeline]]
+at = 12.40
+tap = [20, 153]
+
+[[timeline]]
+at = 14.40
+keys = "Item B"
+
+[[timeline]]
+at = 16.10
+tap = [20, 153]
+
+[[timeline]]
+at = 18.10
+keys = "Item C"
+
+[[timeline]]
+at = 19.80
+tap = [20, 153]
+
+[[timeline]]
+at = 21.80
+keys = "Item D"
+
+[[timeline]]
+at = 23.50
+tap = [20, 153]
+
+[[timeline]]
+at = 25.50
+keys = "Item E"
+
+[[timeline]]
+at = 27.20
+tap = [20, 153]
+
+[[timeline]]
+at = 29.20
+keys = "Item F"
+
+[[timeline]]
+at = 30.90
+tap = [20, 153]
+
+[[timeline]]
+at = 32.90
+keys = "Item G"
+
+[[timeline]]
+at = 34.60
+tap = [20, 153]
+
+[[timeline]]
+at = 36.60
+keys = "Item H"
+
+[[timeline]]
+at = 38.30
+tap = [20, 153]
+
+[[timeline]]
+at = 40.30
+keys = "Item I"
+
+[[timeline]]
+at = 42.00
+tap = [20, 153]
+
+[[timeline]]
+at = 44.00
+keys = "Item J"
+
+[[timeline]]
+at = 45.70
+tap = [20, 153]
+
+[[timeline]]
+at = 47.70
+keys = "Item K"
+
+[[timeline]]
+at = 49.40
+tap = [20, 153]
+
+[[timeline]]
+at = 51.40
+keys = "Item L"
+
+[[timeline]]
+at = 53.10
+tap = [20, 153]
+
+[[timeline]]
+at = 55.10
+keys = "Item M"
+
+[[timeline]]
+at = 56.80
+tap = [100, 153]
+
+[[timeline]]
+at = 58.80
+picture = "p2"
+
+[[timeline]]
+at = 59.15
+tap = [60, 147]
+
+[[timeline]]
+at = 61.15
+picture = "p3"
+
+[[timeline]]
+at = 61.50
+button = "up"
+
+[[timeline]]
+at = 62.90
+picture = "p4"
+
+[[timeline]]
+at = 63.25
+button = "up"
+
+[[timeline]]
+at = 64.65
+picture = "p5"
+
+[[timeline]]
+at = 65.00
+button = "down"
+
+[[timeline]]
+at = 66.40
+picture = "p6"
+
+[[timeline]]
+at = 66.75
+tap = [152, 155]
+
+[[timeline]]
+at = 68.75
+picture = "p7"

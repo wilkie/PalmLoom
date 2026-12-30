@@ -220,6 +220,13 @@ pub(super) fn fixed_field(id: u16, [x, y, wide, tall]: [i32; 4], font: u8) -> Ve
     field
 }
 
+impl Fields {
+    /// Another program run: all forgotten but the clipboard.
+    pub(super) fn reset(&mut self) {
+        *self = Self { clipboard: self.clipboard, ..Self::default() };
+    }
+}
+
 impl Engine {
     /// `void FldSetUsable(FieldType *fldP, Boolean usable)`: its usable bit,
     /// and nothing drawn or erased, the field drawn as it was [measured:

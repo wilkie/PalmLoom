@@ -1,0 +1,141 @@
+about = "Date Book: days gone to by the week's letters and arrows, events across midnight"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [126, 30]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 130]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Late"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [88, 153]
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [80, 63]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [124, 147]
+
+[[timeline]]
+at = 19.80
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+tap = [124, 147]
+
+[[timeline]]
+at = 22.15
+picture = "p7"
+
+[[timeline]]
+at = 22.50
+tap = [60, 105]
+
+[[timeline]]
+at = 24.50
+picture = "p8"
+
+[[timeline]]
+at = 24.85
+tap = [20, 147]
+
+[[timeline]]
+at = 26.85
+picture = "p9"
+
+[[timeline]]
+at = 27.20
+tap = [20, 147]
+
+[[timeline]]
+at = 29.20
+picture = "p10"
+
+[[timeline]]
+at = 29.55
+tap = [94, 7]
+
+[[timeline]]
+at = 31.55
+picture = "p11"
+
+[[timeline]]
+at = 31.90
+tap = [80, 7]
+
+[[timeline]]
+at = 33.90
+picture = "p12"
+
+[[timeline]]
+at = 34.25
+button = "down"
+
+[[timeline]]
+at = 35.65
+picture = "p13"
+
+[[timeline]]
+at = 36.00
+button = "up"
+
+[[timeline]]
+at = 37.40
+picture = "p14"
+
+[[timeline]]
+at = 37.75
+tap = [110, 153]
+
+[[timeline]]
+at = 39.75
+picture = "p15"
+
+[[timeline]]
+at = 40.10
+tap = [60, 130]
+
+[[timeline]]
+at = 42.10
+picture = "p16"

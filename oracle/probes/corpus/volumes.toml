@@ -1,0 +1,109 @@
+about = "Preferences' General: the sounds, the time before turning off, the clock set, and the Launcher after"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [126, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [100, 61]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [100, 72]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [100, 79]
+
+[[timeline]]
+at = 15.40
+picture = "p4"
+
+[[timeline]]
+at = 15.75
+tap = [100, 90]
+
+[[timeline]]
+at = 17.75
+picture = "p5"
+
+[[timeline]]
+at = 18.10
+tap = [100, 35]
+
+[[timeline]]
+at = 20.10
+picture = "p6"
+
+[[timeline]]
+at = 20.45
+tap = [90, 60]
+
+[[timeline]]
+at = 22.45
+picture = "p7"
+
+[[timeline]]
+at = 22.80
+tap = [90, 70]
+
+[[timeline]]
+at = 24.80
+picture = "p8"
+
+[[timeline]]
+at = 25.15
+tap = [20, 147]
+
+[[timeline]]
+at = 27.15
+picture = "p9"
+
+[[timeline]]
+at = 27.50
+tap = [100, 53]
+
+[[timeline]]
+at = 29.50
+picture = "p10"
+
+[[timeline]]
+at = 29.85
+tap = [60, 80]
+
+[[timeline]]
+at = 31.85
+picture = "p11"
+
+[[timeline]]
+at = 32.20
+tap = [14, 178]
+
+[[timeline]]
+at = 35.20
+picture = "p12"

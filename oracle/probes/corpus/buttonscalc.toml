@@ -1,0 +1,109 @@
+about = "The Calculator's and Find's buttons given to other programs"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [126, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [130, 7]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [130, 7]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [110, 100]
+
+[[timeline]]
+at = 15.40
+picture = "p4"
+
+[[timeline]]
+at = 15.75
+tap = [110, 80]
+
+[[timeline]]
+at = 17.75
+picture = "p5"
+
+[[timeline]]
+at = 18.10
+tap = [146, 178]
+
+[[timeline]]
+at = 21.10
+picture = "p6"
+
+[[timeline]]
+at = 21.45
+tap = [14, 178]
+
+[[timeline]]
+at = 24.45
+picture = "p7"
+
+[[timeline]]
+at = 24.80
+tap = [75, 65]
+
+[[timeline]]
+at = 28.20
+picture = "p8"
+
+[[timeline]]
+at = 28.55
+button = "1"
+
+[[timeline]]
+at = 31.55
+picture = "p9"
+
+[[timeline]]
+at = 31.90
+tap = [146, 178]
+
+[[timeline]]
+at = 34.90
+picture = "p10"
+
+[[timeline]]
+at = 35.25
+tap = [146, 206]
+
+[[timeline]]
+at = 37.25
+picture = "p11"
+
+[[timeline]]
+at = 37.60
+button = "1"
+
+[[timeline]]
+at = 40.60
+picture = "p12"

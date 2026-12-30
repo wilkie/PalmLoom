@@ -2390,6 +2390,21 @@ So did nine more at the first attempt: `datenote`, `dateprefs`,
 `addrmenus`, `todoprefs`, `shortcuts`, `networkpanel`, `memofont`,
 `mailprefs` and `calcmenus`.
 
+What one program leaves another was next. The clipboard went with the fields
+as another program was run, so that a sum copied in the Calculator could not
+be pasted in Memo Pad (`clipround`): it stays, as `UIReset` leaves it. A tap
+that closed a popup list from the silkscreen, or was made in the writing
+area over one, was not among the presses the battery is read by, and the
+Launcher's gauge after it was the one of the tap before (`formatsround`).
+Agreed at once: `findgoto`, `lookupround`, `buttonscalc`, `archivepurge`,
+`weekstart`, and of longer rounds `todolong`, `volumes`, `catmerge`,
+`addrlong`, `dayscroll`, `memolong` and `securityhide`; and of one program
+giving way to another `undoacross`, `deletedbutton`, `reopened`, `menuleft`,
+`catacross` and `homeagain`. `dialogsleft` did not: a hard button that sets
+off the low battery's key has its own key first, and the battery's is left
+in the key queue, which a program's start does not empty, for the program
+the button runs. Ours had the alert come up in the program left.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

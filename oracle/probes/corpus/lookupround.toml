@@ -1,0 +1,85 @@
+about = "Phone Lookup from Memo Pad: a name of the Address Book added to a memo"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Call"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [14, 206]
+
+[[timeline]]
+at = 14.40
+picture = "p4"
+
+[[timeline]]
+at = 14.75
+tap = [95, 7]
+
+[[timeline]]
+at = 16.75
+picture = "p5"
+
+[[timeline]]
+at = 17.10
+tap = [100, 53]
+
+[[timeline]]
+at = 19.10
+picture = "p6"
+
+[[timeline]]
+at = 19.45
+tap = [60, 30]
+
+[[timeline]]
+at = 21.45
+picture = "p7"
+
+[[timeline]]
+at = 21.80
+tap = [90, 153]
+
+[[timeline]]
+at = 23.80
+picture = "p8"
+
+[[timeline]]
+at = 24.15
+tap = [20, 153]
+
+[[timeline]]
+at = 26.15
+picture = "p9"
