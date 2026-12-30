@@ -2412,6 +2412,15 @@ answers the low word alone. Of a type and no creator, only one of two
 neighbours with the same creator is listed, the later version, or of two
 alike in RAM the first (`dblistall`, all of it at the first attempt).
 
+Reading what a scroll bar wider than high would need found what every bar
+lacked: its arrow is black while the pen holds it, and was not here. No probe
+had pictured one so. `barheld` does, on the arrow, off it and past the last
+value; and bars wider than high, which the ROM half knows: both arrows point
+down, the lines beside the car are erased above and below it, and an empty
+stretch of the track, four columns less than none, is filled leftwards over
+what is there. Pictures due while a car is dragged are taken before it moves
+on.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -792,7 +792,8 @@ impl Engine {
 
     /// A `RectangleType` from memory: left, top, width, height. A
     /// negative height is the rectangle that far above [measured:
-    /// case:draw#rectangles]; a negative width, alike, is not measured.
+    /// case:draw#rectangles]; a negative width, that far to the left
+    /// [measured: case:barheld, a scroll bar's own].
     fn drawn_rectangle(&self, at: u32) -> Result<(i32, i32, i32, i32), Stop> {
         let (mut left, mut top, mut width, mut height) = self.plain_rectangle(at)?;
         if width < 0 {

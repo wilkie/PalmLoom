@@ -39,6 +39,8 @@ const TAKEN_AT: u32 = 22;
 const USABLE: u16 = 0x8000;
 const VISIBLE: u16 = 0x4000;
 const SHOWN: u16 = 0x1000;
+/// Of the attributes, the pen on the part it went down on: an arrow black.
+const PRESSED: u16 = 0x2000;
 /// Of the attributes, the part the pen went down on.
 const PART: u16 = 0x0F00;
 const ARROW_UP: u8 = 0;
@@ -49,7 +51,8 @@ const CAR: u8 = 4;
 /// The fewest rows a car has.
 const LEAST_CAR: i32 = 10;
 
-/// Where a scroll bar's parts are, in rows of the window.
+/// Where a scroll bar's parts are, in rows of the window, or in columns of
+/// one no higher than it is wide.
 struct BarParts {
     arrow: i32,
     track_top: i32,
@@ -60,9 +63,10 @@ struct BarParts {
 
 impl BarParts {
     /// The parts of a bar of those bounds: its value, least, most and page.
-    fn of([_, top, wide, height]: [i32; 4], [value, min, max, page]: [i32; 4]) -> Self {
-        let arrow = wide / 2 + 3;
-        let track = height - 2 * arrow;
+    fn of([left, top, wide, height]: [i32; 4], [value, min, max, page]: [i32; 4]) -> Self {
+        let (top, long) = if wide > height { (left, wide) } else { (top, height) };
+        let arrow = wide.min(height) / 2 + 3;
+        let track = long - 2 * arrow;
         let car = (track * page / (max - min + page)).max(LEAST_CAR);
         let along = if max == min { 0 } else { (track - car) * (value - min) / (max - min) };
         Self { arrow, track_top: top + arrow, track, car, car_top: top + arrow + along }
@@ -179,17 +183,13 @@ impl Engine {
         Ok(self.read16(bar + ATTR)? & (VISIBLE | SHOWN) == VISIBLE | SHOWN)
     }
 
-    /// A vertical bar's parts, as the ROM sizes them [read out: Palm III
+    /// A bar's parts, along its longer side, as the ROM sizes them [read out: Palm III
     /// ROM 3.0 +$4FA36 to +$4FC10, its `GetArrowLen`, `GetDragLen`,
-    /// `GetCarLen` and `GetCarPos`]: each arrow half its width and three
+    /// `GetCarLen` and `GetCarPos`]: each arrow half its shorter side and three
     /// rows, the track the rest; the car the page's share of the track, ten
     /// rows at least, and where it is the value's share of what is left.
-    /// One wider than it is high is not measured.
     fn bar_parts(&mut self, bar: u32) -> Result<BarParts, Stop> {
-        let bounds @ [_, _, wide, height] = self.rect_at(bar)?;
-        if wide > height {
-            return super::fault("a scroll bar wider than it is high: not measured");
-        }
+        let bounds = self.rect_at(bar)?;
         let [value, min, max, page] = [VALUE, MIN, MAX, PAGE]
             .map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
         Ok(BarParts::of(bounds, [value?, min?, max?, page?]))
@@ -198,16 +198,39 @@ impl Engine {
     /// The bounds of a bar's part, in the active window: its arrows, the
     /// track above and below the car, or the car [read out: +$4FC18].
     fn part_bounds(&mut self, bar: u32, part: u8) -> Result<[i32; 4], Stop> {
-        let [left, top, wide, _] = self.rect_at(bar)?;
+        let [left, top, wide, height] = self.rect_at(bar)?;
         let BarParts { arrow, track_top, track, car, car_top } = self.bar_parts(bar)?;
         let (from, tall) = match part {
-            ARROW_UP => (top, arrow),
+            ARROW_UP => (track_top - arrow, arrow),
             ARROW_DOWN => (track_top + track, arrow),
             PAGE_UP => (track_top, car_top - track_top),
             PAGE_DOWN => (car_top + car, track_top + track - car_top - car),
             _ => (car_top, car),
         };
-        Ok([left, from, wide, tall])
+        Ok(if wide > height { [from, top, tall, height] } else { [left, from, wide, tall] })
+    }
+
+    /// Where a point is along a bar: its row, or its column in one wider
+    /// than high.
+    fn along(&self, bar: u32, (x, y): (i32, i32)) -> Result<i32, Stop> {
+        let [_, _, wide, height] = self.rect_at(bar)?;
+        Ok(if wide > height { x } else { y })
+    }
+
+    /// The pen come on or gone off the part it holds: an arrow inverted
+    /// [read out: Palm III ROM 3.0 +$503A6 to +$50414, `InvertRegion`;
+    /// measured: case:barheld].
+    fn press_part(&mut self, bar: u32, part: u8, on: bool) -> Answer {
+        let attr = self.read16(bar + ATTR)?;
+        if (attr & PRESSED != 0) == on {
+            return Ok(());
+        }
+        self.write16(bar + ATTR, attr ^ PRESSED)?;
+        if part > ARROW_DOWN {
+            return Ok(());
+        }
+        let bounds = self.part_bounds(bar, part)?;
+        self.rectangle_in_draw(bounds, 0, Mode::Invert)
     }
 
     /// `sclEnterEvent`: the part under the pen kept as the bar's own, and
@@ -223,18 +246,19 @@ impl Engine {
         while part < CAR && !Self::contains(self.part_bounds(bar, part)?, point) {
             part += 1;
         }
-        let attr = self.read16(bar + ATTR)? & !PART;
+        let attr = self.read16(bar + ATTR)? & !(PART | PRESSED);
         self.write16(bar + ATTR, attr | u16::from(part) << 8)?;
         if part == CAR {
             if !self.pen_down_now() {
                 return self.car_let_go(event, bar);
             }
             let BarParts { car_top, track_top, .. } = self.bar_parts(bar)?;
-            self.write16(bar + PEN_IN_CAR, (point.1 - car_top) as u16)?;
+            let along = self.along(bar, point)?;
+            self.write16(bar + PEN_IN_CAR, (along - car_top) as u16)?;
             self.write16(bar + TAKEN_AT, (car_top - track_top) as u16)?;
-            self.forms.car = Some((bar, point.1 - car_top, 0));
+            self.forms.car = Some((bar, along - car_top, 0));
             let value = self.car_value(bar, point)?;
-            self.forms.car = Some((bar, point.1 - car_top, value));
+            self.forms.car = Some((bar, along - car_top, value));
             return self.car_moved(event, bar, value);
         }
         let now = self.events.ticks;
@@ -268,8 +292,13 @@ impl Engine {
     /// [read out: +$50298 to +$50506; measured: case:scrollparts].
     fn part_held(&mut self, event: u32, bar: u32, part: u8, due: u32) -> Result<bool, Stop> {
         let [left, top, wide, tall] = self.part_bounds(bar, part)?;
-        let by = if part == ARROW_UP || part == ARROW_DOWN { 10 } else { 0 };
-        let near = [left - 10, top - by, wide + 20, tall + 2 * by];
+        let [_, _, whole, height] = self.rect_at(bar)?;
+        let (over, down) = match part {
+            ARROW_UP | ARROW_DOWN => (10, 10),
+            _ if whole > height => (0, 10),
+            _ => (10, 0),
+        };
+        let near = [left - over, top - down, wide + 2 * over, tall + 2 * down];
         let page = i32::from(self.read16(bar + PAGE)? as i16);
         let step = match part {
             ARROW_UP => -1,
@@ -288,7 +317,10 @@ impl Engine {
             if self.pen_up_by(due + short) || self.pen_up_by(self.events.ticks) {
                 return self.scroll_bar_exit(event, bar, row);
             }
-            if self.events.ticks >= due && moved != value && Self::contains(near, point) {
+            let on = Self::contains(near, point);
+            self.pictures_taken(Some(self.events.ticks.saturating_sub(1)))?;
+            self.press_part(bar, part, on)?;
+            if self.events.ticks >= due && moved != value && on {
                 return self.scroll_repeat(event, bar, (value, moved), point);
             }
             self.events.ticks += 1;
@@ -307,13 +339,17 @@ impl Engine {
             return Ok(self.read16(bar + VALUE)? as i16);
         };
         let [left, top, wide, height] = self.rect_at(bar)?;
-        if x < left - 10 || x >= left + wide + 10 || y < top - 10 || y >= top + height + 10 {
+        let on = Self::contains([left - 10, top - 10, wide + 20, height + 20], (x, y));
+        // On it, drawn again without its arrows [read out: +$503B4 and
+        // +$500B4; measured: case:barheld#car, the track over them].
+        self.press_part(bar, CAR, on)?;
+        if !on {
             return Ok(save);
         }
         let [min, max] = [MIN, MAX].map(|field| self.read16(bar + field).map(|word| i32::from(word as i16)));
         let (min, max) = (min?, max?);
         let BarParts { track_top, track, car, .. } = self.bar_parts(bar)?;
-        let value = ((y - taken - track_top) * (max - min)).div_euclid(track - car) + min;
+        let value = ((self.along(bar, (x, y))? - taken - track_top) * (max - min)).div_euclid(track - car) + min;
         Ok(value.clamp(min, max) as i16)
     }
 
@@ -356,6 +392,8 @@ impl Engine {
                 return self.scroll_bar_exit(event, bar, point.1);
             }
             self.events.ticks += 2;
+            // The pictures due before the car next moves.
+            self.pictures_taken(Some(self.events.ticks.saturating_sub(1)))?;
             point = self.settled(&mut point.1)?;
             value = self.car_value(bar, point)?;
         }
@@ -410,7 +448,12 @@ impl Engine {
     /// The pen waited on to be lifted, and the exit queued, of the value
     /// as it is, twice, and the point it was lifted at, its row settled.
     fn scroll_bar_exit(&mut self, event: u32, bar: u32, row: i32) -> Result<bool, Stop> {
+        if let Some(until) = self.pen_until() {
+            self.pictures_taken(Some(until.saturating_sub(1)))?;
+        }
         self.track_pen();
+        let part = ((self.read16(bar + ATTR)? & PART) >> 8) as u8;
+        self.press_part(bar, part, false)?;
         let mut row = row;
         let point = self.settled(&mut row)?;
         let value = self.read16(bar + VALUE)?;
@@ -447,15 +490,30 @@ impl Engine {
         // is left [read out: +$4FE5E and +$4FE9C, `DrawPageScrollRegion`
         // and `DrawScrollCar`; measured: case:sclcalls#something].
         let BarParts { arrow, track_top, track, car, car_top } = self.bar_parts(bar)?;
+        let across = wide > height;
+        let pressed = attr & PRESSED != 0;
+        if across && !pressed {
+            // Both arrows down: of one wider than high the system draws no
+            // others [read out: +$500CA to +$50108; measured: case:barheld].
+            for from in [left, track_top + track] {
+                for row in 0..height - 2 {
+                    let line = [from + arrow / 2 - row, top + height - 2 - row, 2 * row + 1, 1];
+                    self.rectangle_in_draw(line, 0, Mode::Draw)?;
+                }
+            }
+        }
         let middle = left + wide / 2;
         let bottom = top + height - 1;
-        for row in 0..arrow - 2 {
+        for row in 0..if across || pressed { 0 } else { arrow - 2 } {
             self.rectangle_in_draw([middle - row, top + 1 + row, 2 * row + 1, 1], 0, Mode::Draw)?;
             self.rectangle_in_draw(
                 [middle - row, bottom - 1 - row, 2 * row + 1, 1],
                 0,
                 Mode::Draw,
             )?;
+        }
+        if across {
+            return self.draw_car_across(bar);
         }
         let gray = [left + 2, track_top, wide - 4, track];
         self.rectangle_in_draw(gray, 0, Mode::Erase)?;
@@ -467,5 +525,28 @@ impl Engine {
             }
         }
         self.rectangle_in_draw([left + 2, car_top, wide - 4, car], 0, Mode::Draw)
+    }
+    /// The track and car of a bar wider than high: each in from its ends by
+    /// two columns, as a higher one's is, and the lines about the car
+    /// erased above and below it all the same.
+    fn draw_car_across(&mut self, bar: u32) -> Answer {
+        for part in [PAGE_UP, PAGE_DOWN] {
+            let [left, top, wide, height] = self.part_bounds(bar, part)?;
+            // One of fewer than four columns, or none, is filled back from
+            // where it would begin [measured: case:barheld].
+            let (from, across) = (left + 2, wide - 4);
+            let gray = [from.min(from + across), top, across.abs(), height];
+            self.rectangle_in_draw(gray, 0, Mode::Erase)?;
+            self.rectangle_in_draw(gray, 0, Mode::Gray { from: (0, 1) })?;
+        }
+        let [value, min, max] = [VALUE, MIN, MAX].map(|field| self.read16(bar + field).map(|word| word as i16));
+        let (value, min, max) = (value?, min?, max?);
+        let [left, top, wide, height] = self.part_bounds(bar, CAR)?;
+        for (apart, row) in [(value > min, top - 1), (value < max, top + height)] {
+            if apart {
+                self.rectangle_in_draw([left + 2, row, wide - 4, 1], 0, Mode::Erase)?;
+            }
+        }
+        self.rectangle_in_draw([left + 2, top, wide - 4, height], 0, Mode::Draw)
     }
 }

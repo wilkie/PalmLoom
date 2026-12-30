@@ -1,0 +1,10 @@
+// The form the barheld probe works in: a scroll bar where Memo Pad's edit
+// view has one, and two wider than high.
+
+FORM ID 1900 AT (0 0 160 160)
+USABLE
+BEGIN
+    SCROLLBAR ID 1901 AT (153 19 7 119) VALUE 0 MIN 0 MAX 0 PAGESIZE 10
+    SCROLLBAR ID 1902 AT (10 40 100 7) VALUE 0 MIN 0 MAX 0 PAGESIZE 10
+    SCROLLBAR ID 1903 AT (10 70 121 12) VALUE 0 MIN 0 MAX 0 PAGESIZE 10
+END

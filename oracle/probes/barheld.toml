@@ -1,0 +1,3 @@
+about = "Scroll bars pictured while the pen holds them, and bars wider than high"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300
