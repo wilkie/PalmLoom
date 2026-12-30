@@ -986,6 +986,7 @@ impl Engine {
             0xA085 => self.err_set_jump(),
             0xA086 => self.err_long_jump(),
             0xA087 => self.err_throw(),
+            0xA33B => self.frm_active_state(),
             0xA33C => self.sys_get_app_info(),
             0xA305 => self.flp_dispatch(),
             0xA306 => self.flp_em_dispatch(),

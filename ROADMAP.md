@@ -2171,6 +2171,20 @@ debugger's console (`corpus/fpsutpr3console`); and a table asked for an item
 past its columns is the same alert (`corpus/todoplustable`). PilHack, which
 looks at all of memory, still stops where it asks for what is not modelled.
 
+Three thousand more plays stop short in eleven, all run on the device since.
+`WinDrawBitmap` draws the bitmap of a family that is as deep as the window, and
+text's gray underline at two bits is one light gray line
+(`corpus/loderunnerstate`, whose program keeps the active form's state with the
+trap at `A33B`). A table's row that is not selectable takes no pen
+(`corpus/jfileclosed`). `PrefSetPreference` hides private records
+(`corpus/lockmehidden`) and takes the older levels of sound
+(`corpus/plumbquiet`); `PenCalibrate` refuses points that do not increase both
+ways (`corpus/spacetradercalib`); the object with the focus of a form with none
+is a pointer that cannot be read (`corpus/ipcalcfocus`); and an alarm for later
+does not matter to a device turned off (`corpus/lockmebuttons`). Three alerts
+were the device's already (`corpus/rulingsassert`, `corpus/highwayrow`,
+`corpus/pconvlitindex`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

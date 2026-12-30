@@ -703,7 +703,7 @@ impl Engine {
         Ok(())
     }
 
-    fn pixel(&self, window: &Window, x: i32, y: i32) -> Result<u8, Stop> {
+    pub(super) fn pixel(&self, window: &Window, x: i32, y: i32) -> Result<u8, Stop> {
         match window.at(x, y) {
             Some((at, shift)) => Ok(self.byte(at)? >> shift & window.black()),
             None => Ok(0),
@@ -1966,16 +1966,16 @@ impl Engine {
     /// darker are black [measured: case:depthcopy#bitmap].
     pub(super) fn win_draw_bitmap(&mut self) -> Answer {
         let bitmap = self.arg32(0)?;
-        let (x, y) = (self.coord(4)?, self.coord(6)?);
-        let mut head = [0; 10];
-        for (at, byte) in (0..).zip(&mut head) {
-            *byte = self.byte(bitmap + at)?;
-        }
-        self.draw_bitmap(head, (x, y), &|engine, at| engine.byte(bitmap + at))
+        let at = (self.coord(4)?, self.coord(6)?);
+        self.draw_bitmap(at, &|engine, at| engine.byte(bitmap + at))
     }
 
-    /// A bitmap drawn at a point of the draw window, its header's first
-    /// ten bytes given, and any byte of it by its place: its bits after
+    /// A bitmap drawn at a point of the draw window, any byte of it given
+    /// by its place. Of a family, the one of the window's depth is drawn,
+    /// each telling at +10 how many fours of bytes on the next is: the
+    /// last where all are of fewer bits, but the first where one of more
+    /// is come to before it [read out: Palm III ROM 3.0 +$4BECA; measured:
+    /// case:corpus/loderunnerstate, one bit and two]. Its bits are after
     /// its header, and after the color table one may have, a word of its
     /// entries, four bytes each [read out: Palm III ROM 3.0 +$4BF36]. Of a
     /// depth but one bit or two, and any of it in the clip, the system's
@@ -1983,17 +1983,38 @@ impl Engine {
     /// measured: case:corpus/loderunnerserial, one of eight bits].
     pub(super) fn draw_bitmap(
         &mut self,
-        head: [u8; 10],
         (x, y): (i32, i32),
         byte: &dyn Fn(&Self, u32) -> Result<u8, Stop>,
     ) -> Answer {
+        let window = self.drawn_in()?;
+        let mut from = 0;
+        loop {
+            // A version 0 bitmap has no depth, nor one after it.
+            let depth = i32::from(byte(self, from + 8)?);
+            if byte(self, from + 9)? == 0 || depth == window.depth {
+                break;
+            }
+            if depth > window.depth {
+                from = 0;
+                break;
+            }
+            let next = u16::from_be_bytes([byte(self, from + 10)?, byte(self, from + 11)?]);
+            if next == 0 {
+                break;
+            }
+            from += u32::from(next) * 4;
+        }
+        let byte = |engine: &Self, at: u32| byte(engine, from + at);
+        let mut head = [0; 10];
+        for (at, shown) in (0..).zip(&mut head) {
+            *shown = byte(self, at)?;
+        }
         let word = |at: usize| u16::from_be_bytes([head[at], head[at + 1]]);
         let (width, height) = (i32::from(word(0) as i16), i32::from(word(2) as i16));
         let row_bytes = u32::from(word(4));
         let flags = word(6);
         // A version 0 bitmap has no depth: one bit.
         let depth = if head[9] == 0 { 1 } else { i32::from(head[8]) };
-        let window = self.drawn_in()?;
         if !(1..=2).contains(&depth) {
             let clip = window.clip;
             let across = clip.right.min(x + width) - clip.left.max(x);

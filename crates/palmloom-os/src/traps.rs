@@ -687,6 +687,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA323, "SysGetOSVersionString", 0),
     kept_trap(0xA324, "SysBatteryInfo", 26),
     kept_trap(0xA325, "SysUIBusy", 4),
+    kept_trap(0xA33B, "FrmActiveState", 6),
     kept_trap(0xA33C, "SysGetAppInfo", 8),
     kept_trap(0xA33E, "ScrDisplayMode", 18),
     kept_trap(0xA340, "HwrGetROMToken", 14),

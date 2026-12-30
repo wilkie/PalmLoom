@@ -1,0 +1,169 @@
+about = "Plumb: the game's sound turned off"
+program = "game-plumb"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+tap = [70, 56]
+
+[[timeline]]
+at = 3.35
+keys = "."
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [69, 125]
+
+[[timeline]]
+at = 5.50
+button = "down"
+
+[[timeline]]
+at = 6.25
+tap = [24, 56]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+tap = [70, 56]
+
+[[timeline]]
+at = 8.80
+tap = [63, 43]
+
+[[timeline]]
+at = 9.55
+tap = [149, 56]
+
+[[timeline]]
+at = 11.10
+tap = [80, 143]
+
+[[timeline]]
+at = 11.70
+tap = [153, 156]
+
+[[timeline]]
+at = 12.30
+tap = [116, 56]
+
+[[timeline]]
+at = 13.25
+picture = "p3"
+
+[[timeline]]
+at = 13.60
+tap = [98, 87]
+
+[[timeline]]
+at = 14.35
+keys = "a"
+
+[[timeline]]
+at = 14.95
+tap = [24, 56]
+
+[[timeline]]
+at = 15.90
+picture = "p4"
+
+[[timeline]]
+at = 16.25
+tap = [137, 112]
+
+[[timeline]]
+at = 16.85
+keys = "a"
+
+[[timeline]]
+at = 17.45
+tap = [14, 206]
+
+[[timeline]]
+at = 18.35
+tap = [15, 6]
+
+[[timeline]]
+at = 19.05
+tap = [81, 42]
+
+[[timeline]]
+at = 20.25
+picture = "p5"
+
+[[timeline]]
+at = 20.60
+tap = [132, 145]
+
+[[timeline]]
+at = 21.20
+tap = [149, 56]
+
+[[timeline]]
+at = 21.80
+tap = [24, 56]
+
+[[timeline]]
+at = 23.00
+picture = "p6"
+
+[[timeline]]
+at = 23.35
+tap = [14, 206]
+
+[[timeline]]
+at = 24.25
+tap = [15, 6]
+
+[[timeline]]
+at = 24.95
+tap = [51, 42]
+
+[[timeline]]
+at = 25.95
+tap = [89, 49]
+
+[[timeline]]
+at = 26.70
+tap = [14, 206]
+
+[[timeline]]
+at = 27.60
+tap = [45, 6]
+
+[[timeline]]
+at = 28.30
+tap = [51, 53]
+
+[[timeline]]
+at = 29.50
+picture = "p7"
+
+[[timeline]]
+at = 29.85
+tap = [80, 143]
+
+[[timeline]]
+at = 30.45
+tap = [80, 143]
+
+[[timeline]]
+at = 31.45
+tap = [69, 125]
+
+[[timeline]]
+at = 32.65
+picture = "p8"

@@ -3777,7 +3777,18 @@ impl Engine {
     /// `void *FrmGetObjectPtr(const FormType *formP, UInt16 objIndex)`.
     pub(super) fn frm_get_object_ptr(&mut self) -> Answer {
         let form = self.form_or_deleted()?;
-        let (_, at) = self.object(form, self.arg16(4)?)?;
+        let index = self.arg16(4)?;
+        // Of 65535, no object with the focus, no count is checked: whatever
+        // is far past the form's objects, on the device a pointer that
+        // cannot be read, the fatal exception the program's own as it reads
+        // it [read out: Palm III ROM 3.0 +$3D84C; measured:
+        // case:corpus/ipcalcfocus]. That is all that is known of it, so an
+        // odd one here.
+        if index == NO_ID {
+            self.cpu.registers.a[0] = u32::MAX;
+            return Ok(());
+        }
+        let (_, at) = self.object(form, index)?;
         self.cpu.registers.a[0] = at;
         Ok(())
     }
@@ -4388,6 +4399,48 @@ impl Engine {
             lines += 1;
         }
         self.rectangle_in_draw([i32::from(x), i32::from(y), wide, lines * line], 0, Mode::Erase)?;
+        Ok(())
+    }
+
+    /// `Err FrmActiveState(FormActiveStateType *stateP, Boolean save)`: the
+    /// insertion point, on or not and where, and the active form, or with
+    /// none the draw and active windows, kept or put back; its first byte
+    /// 0x55 [read out: Palm III ROM 3.0 +$403AA; measured:
+    /// case:corpus/loderunnerstate].
+    pub(super) fn frm_active_state(&mut self) -> Answer {
+        const KEPT: u8 = 0x55;
+        let state = self.arg32(0)?;
+        let save = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        if state == 0 {
+            return super::fatal("Form.c", 4923, "null ptr arg");
+        }
+        if save {
+            let (enabled, (x, y)) = self.insertion_kept();
+            self.write(state, &[KEPT, u8::from(enabled)])?;
+            self.write16(state + 6, x as u16)?;
+            self.write16(state + 8, y as u16)?;
+            self.write32(state + 2, self.forms.active)?;
+            if self.forms.active == 0 {
+                self.win_get_draw_window()?;
+                self.write32(state + 10, self.cpu.registers.a[0])?;
+                self.win_get_active_window()?;
+                self.write32(state + 14, self.cpu.registers.a[0])?;
+            }
+        } else {
+            if self.byte(state)? != KEPT {
+                return super::fatal("Form.c", 4952, "invalid state passed");
+            }
+            self.insertion_locate((self.read16(state + 6)? as i16, self.read16(state + 8)? as i16))?;
+            let form = self.read32(state + 2)?;
+            if form == 0 {
+                self.with_arguments(&self.read32(state + 10)?.to_be_bytes(), Self::win_set_draw_window)?;
+                self.with_arguments(&self.read32(state + 14)?.to_be_bytes(), Self::win_set_active_window)?;
+            } else {
+                self.with_arguments(&form.to_be_bytes(), Self::frm_set_active_form)?;
+            }
+            self.insertion_enable(self.byte(state + 1)? != 0)?;
+        }
+        self.cpu.registers.d[0] = 0;
         Ok(())
     }
 

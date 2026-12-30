@@ -78,8 +78,10 @@ const AUTO_OFF_SECONDS: u16 = 120;
 /// The choices `PrefSetPreference` is measured changing, each with its
 /// byte of the system's preferences: `prefAutoOffDuration`, byte 8;
 /// `prefWeekStartDay`, byte 5; the date, long date, time and number
-/// formats, bytes 3, 4, 6 and 7 [measured: case:prefset].
-const CHANGED: [(u8, usize); 6] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7)];
+/// formats, bytes 3, 4, 6 and 7 [measured: case:prefset]; private records
+/// hidden and the device locked, bytes 12 and 13 [read out: Palm III ROM
+/// 3.0 +$1D9E8; measured: case:corpus/lockmehidden].
+const CHANGED: [(u8, usize); 8] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7), (11, 12), (12, 13)];
 
 /// The country's choice, `prefCountry`, byte 2.
 const COUNTRY: u8 = 1;
@@ -518,6 +520,16 @@ impl Engine {
             let mut system = self.system_preferences();
             system[9 + index] = level;
             return self.set_system(system);
+        }
+        // A level of an older System's: its volume, 64 where the level is
+        // nought and else none, the level's own byte left [read out: Palm
+        // III ROM 3.0 +$1D9A6; measured: case:corpus/plumbquiet].
+        if let 8..=10 = choice {
+            let index = choice - 8;
+            let amplitude = if value as u8 == 0 { 64_u16 } else { 0 };
+            self.prefs.choices.insert(VOLUME_CHOICES[usize::from(index)], u32::from(amplitude));
+            self.prefs.choices.insert(choice, u32::from(amplitude == 0));
+            return self.write_saved_system(62 + 2 * u32::from(index), &amplitude.to_be_bytes());
         }
         let Ok(byte) = u8::try_from(value) else {
             return fault(format!("PrefSetPreference({choice}, {value}): not measured"));

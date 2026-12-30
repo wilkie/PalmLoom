@@ -581,7 +581,9 @@ impl Engine {
     /// [measured: case:glyphs#modes]. An underline, gray or solid, is
     /// black on the even columns of the bits drawn in, in the rectangle's
     /// last row, over what painted, erased and inverted text alike leave
-    /// there [measured: case:glyphs#underline, case:patternplace].
+    /// there [measured: case:glyphs#underline, case:patternplace]; at two
+    /// bits, the lighter gray all along, a glyph's black kept [read out: Palm III ROM 3.0
+    /// +$39EAC; measured: case:corpus/loderunnerstate].
     fn win_chars(&mut self, ink: Ink) -> Answer {
         let length = i32::from(self.arg16(4)? as i16).max(0) as u32;
         let text = self.text(self.arg32(0)?, Some(length))?;
@@ -673,8 +675,17 @@ impl Engine {
         }
         if self.underline != 0 {
             let y = top + height - 1;
-            for x in (left..left + wide).filter(|&x| window.even(x)) {
-                self.plot_in(&window, clip, x, y, Mode::Draw)?;
+            if window.depth() == 1 {
+                for x in (left..left + wide).filter(|&x| window.even(x)) {
+                    self.plot_in(&window, clip, x, y, Mode::Draw)?;
+                }
+            } else {
+                for x in left..left + wide {
+                    if clip.left <= x && x < clip.right && clip.top <= y && y < clip.bottom {
+                        let was = self.pixel(&window, x, y)?;
+                        self.plot_in(&window, clip, x, y, Mode::Value(was | 1))?;
+                    }
+                }
             }
         }
         Ok(())

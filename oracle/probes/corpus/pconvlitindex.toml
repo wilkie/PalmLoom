@@ -1,0 +1,125 @@
+about = "Convertor: an object asked for its form does not have, the alert that shows"
+program = "game-pconvlit"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "."
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [45, 6]
+
+[[timeline]]
+at = 3.80
+tap = [20, 53]
+
+[[timeline]]
+at = 4.80
+tap = [24, 151]
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [135, 7]
+
+[[timeline]]
+at = 6.70
+tap = [24, 151]
+
+[[timeline]]
+at = 7.70
+tap = [14, 206]
+
+[[timeline]]
+at = 8.60
+tap = [45, 6]
+
+[[timeline]]
+at = 9.30
+tap = [20, 20]
+
+[[timeline]]
+at = 10.50
+picture = "p1"
+
+[[timeline]]
+at = 10.85
+tap = [56, 37]
+
+[[timeline]]
+at = 11.60
+tap = [135, 37]
+
+[[timeline]]
+at = 12.20
+tap = [135, 7]
+
+[[timeline]]
+at = 13.00
+picture = "p2"
+
+[[timeline]]
+at = 13.35
+button = "down"
+
+[[timeline]]
+at = 14.10
+button = "down"
+
+[[timeline]]
+at = 14.85
+tap = [135, 82]
+
+[[timeline]]
+at = 16.05
+picture = "p3"
+
+[[timeline]]
+at = 16.40
+tap = [16, 151]
+
+[[timeline]]
+at = 17.15
+tap = [24, 151]
+
+[[timeline]]
+at = 18.15
+tap = [14, 206]
+
+[[timeline]]
+at = 19.05
+tap = [15, 6]
+
+[[timeline]]
+at = 19.75
+tap = [20, 42]
+
+[[timeline]]
+at = 20.95
+picture = "p4"
+
+[[timeline]]
+at = 21.30
+tap = [56, 112]
+
+[[timeline]]
+at = 21.90
+keys = "x\ny"
+
+[[timeline]]
+at = 22.50
+keys = "7"
+
+[[timeline]]
+at = 23.30
+picture = "p5"

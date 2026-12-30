@@ -1378,6 +1378,11 @@ impl Engine {
         let Some((row, column)) = self.item_under(table, point)? else {
             return Ok(None);
         };
+        // A row not selectable takes no pen [read out: Palm III ROM 3.0
+        // +$4CFAE; measured: case:corpus/jfileclosed].
+        if !self.row_flag(table, row, ROW_SELECTABLE)? {
+            return Ok(None);
+        }
         // Below its highlight, in its row, a label, a number or a popup:
         // not on it, nothing selected or popped up, nothing queued, and
         // the selection before kept [measured: case:tablelabeltap#11,

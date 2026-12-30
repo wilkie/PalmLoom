@@ -1,0 +1,205 @@
+about = "Space Trader: the digitizer calibrated by taps in no order"
+program = "game-spacetrader"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 151]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [45, 6]
+
+[[timeline]]
+at = 3.80
+tap = [20, 42]
+
+[[timeline]]
+at = 4.80
+tap = [14, 206]
+
+[[timeline]]
+at = 5.70
+tap = [15, 6]
+
+[[timeline]]
+at = 6.40
+tap = [20, 53]
+
+[[timeline]]
+at = 7.60
+picture = "p0"
+
+[[timeline]]
+at = 7.95
+tap = [26, 147]
+
+[[timeline]]
+at = 8.95
+tap = [87, 124]
+
+[[timeline]]
+at = 9.95
+tap = [113, 140]
+
+[[timeline]]
+at = 10.75
+picture = "p1"
+
+[[timeline]]
+at = 11.10
+tap = [14, 206]
+
+[[timeline]]
+at = 12.00
+tap = [75, 6]
+
+[[timeline]]
+at = 12.70
+tap = [81, 53]
+
+[[timeline]]
+at = 13.70
+tap = [36, 125]
+
+[[timeline]]
+at = 14.30
+tap = [36, 125]
+
+[[timeline]]
+at = 15.50
+picture = "p2"
+
+[[timeline]]
+at = 15.85
+tap = [140, 6]
+
+[[timeline]]
+at = 16.60
+tap = [109, 22]
+
+[[timeline]]
+at = 17.35
+tap = [151, 31]
+
+[[timeline]]
+at = 18.30
+picture = "p3"
+
+[[timeline]]
+at = 18.65
+tap = [36, 100]
+
+[[timeline]]
+at = 19.25
+tap = [36, 75]
+
+[[timeline]]
+at = 19.85
+tap = [135, 148]
+
+[[timeline]]
+at = 20.80
+picture = "p4"
+
+[[timeline]]
+at = 21.15
+tap = [14, 206]
+
+[[timeline]]
+at = 22.05
+tap = [15, 6]
+
+[[timeline]]
+at = 22.75
+tap = [51, 31]
+
+[[timeline]]
+at = 23.75
+tap = [18, 153]
+
+[[timeline]]
+at = 24.50
+button = "down"
+
+[[timeline]]
+at = 25.45
+picture = "p5"
+
+[[timeline]]
+at = 25.80
+tap = [136, 148]
+
+[[timeline]]
+at = 26.80
+tap = [36, 125]
+
+[[timeline]]
+at = 27.55
+tap = [152, 147]
+
+[[timeline]]
+at = 28.35
+picture = "p6"
+
+[[timeline]]
+at = 28.70
+tap = [26, 147]
+
+[[timeline]]
+at = 29.70
+tap = [14, 206]
+
+[[timeline]]
+at = 30.60
+tap = [15, 6]
+
+[[timeline]]
+at = 31.30
+tap = [20, 53]
+
+[[timeline]]
+at = 32.30
+tap = [16, 151]
+
+[[timeline]]
+at = 33.10
+picture = "p7"
+
+[[timeline]]
+at = 33.45
+tap = [14, 206]
+
+[[timeline]]
+at = 34.35
+tap = [45, 6]
+
+[[timeline]]
+at = 35.05
+tap = [81, 31]
+
+[[timeline]]
+at = 36.05
+tap = [14, 206]
+
+[[timeline]]
+at = 36.95
+tap = [15, 6]
+
+[[timeline]]
+at = 37.65
+tap = [20, 53]
+
+[[timeline]]
+at = 38.65
+tap = [153, 6]
+
+[[timeline]]
+at = 39.60
+picture = "p8"

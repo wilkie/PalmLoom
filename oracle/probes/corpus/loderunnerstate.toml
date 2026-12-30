@@ -1,0 +1,189 @@
+about = "Lode Runner: the active form's state kept and put back round a dialog of its own"
+program = "game-loderunner"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [106, 77]
+
+[[timeline]]
+at = 2.60
+tap = [80, 146]
+
+[[timeline]]
+at = 3.60
+tap = [14, 206]
+
+[[timeline]]
+at = 4.50
+tap = [45, 6]
+
+[[timeline]]
+at = 5.20
+tap = [20, 20]
+
+[[timeline]]
+at = 6.40
+picture = "p0"
+
+[[timeline]]
+at = 6.75
+tap = [80, 146]
+
+[[timeline]]
+at = 7.75
+tap = [14, 206]
+
+[[timeline]]
+at = 8.65
+tap = [15, 6]
+
+[[timeline]]
+at = 9.35
+tap = [51, 53]
+
+[[timeline]]
+at = 10.35
+tap = [90, 75]
+
+[[timeline]]
+at = 11.15
+picture = "p1"
+
+[[timeline]]
+at = 11.50
+tap = [80, 146]
+
+[[timeline]]
+at = 12.10
+tap = [75, 124]
+
+[[timeline]]
+at = 12.70
+tap = [14, 206]
+
+[[timeline]]
+at = 13.60
+tap = [15, 6]
+
+[[timeline]]
+at = 14.30
+tap = [81, 31]
+
+[[timeline]]
+at = 15.50
+picture = "p2"
+
+[[timeline]]
+at = 15.85
+tap = [80, 143]
+
+[[timeline]]
+at = 16.85
+tap = [80, 146]
+
+[[timeline]]
+at = 17.60
+tap = [80, 146]
+
+[[timeline]]
+at = 18.80
+picture = "p3"
+
+[[timeline]]
+at = 19.15
+tap = [14, 206]
+
+[[timeline]]
+at = 20.05
+tap = [45, 6]
+
+[[timeline]]
+at = 20.75
+tap = [81, 20]
+
+[[timeline]]
+at = 21.75
+tap = [80, 146]
+
+[[timeline]]
+at = 22.50
+tap = [121, 122]
+
+[[timeline]]
+at = 23.45
+picture = "p4"
+
+[[timeline]]
+at = 23.80
+tap = [52, 146]
+
+[[timeline]]
+at = 24.40
+keys = "."
+
+[[timeline]]
+at = 25.00
+tap = [80, 146]
+
+[[timeline]]
+at = 25.95
+picture = "p5"
+
+[[timeline]]
+at = 26.30
+button = "down"
+
+[[timeline]]
+at = 27.05
+tap = [106, 106]
+
+[[timeline]]
+at = 27.65
+tap = [123, 100]
+
+[[timeline]]
+at = 28.60
+picture = "p6"
+
+[[timeline]]
+at = 28.95
+button = "up"
+
+[[timeline]]
+at = 29.70
+tap = [80, 146]
+
+[[timeline]]
+at = 30.30
+tap = [132, 76]
+
+[[timeline]]
+at = 31.10
+picture = "p7"
+
+[[timeline]]
+at = 31.45
+tap = [80, 146]
+
+[[timeline]]
+at = 32.05
+tap = [146, 86]
+
+[[timeline]]
+at = 32.65
+tap = [14, 206]
+
+[[timeline]]
+at = 33.55
+tap = [75, 6]
+
+[[timeline]]
+at = 34.25
+tap = [51, 31]
+
+[[timeline]]
+at = 35.45
+picture = "p8"

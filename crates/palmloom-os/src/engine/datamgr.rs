@@ -635,6 +635,10 @@ impl Engine {
     /// `Err DmCloseDatabase(DmOpenRef dbP)`.
     pub(super) fn dm_close_database(&mut self) -> Answer {
         let reference = self.arg32(0)?;
+        // [read out: Palm III ROM 3.0 +$F732]
+        if reference == 0 {
+            return fatal("DataMgr.c", 2281, "Err closing DB");
+        }
         self.dm.order.retain(|&open| open != reference);
         self.dm.to_write.remove(&reference);
         if self.dm.rom_open.remove(&reference).is_none() {

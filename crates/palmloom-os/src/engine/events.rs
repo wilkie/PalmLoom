@@ -1795,9 +1795,10 @@ impl Engine {
 
     /// `Err PenCalibrate(PointType *digTopLeftP, PointType *digBotRightP,
     /// PointType *scrTopLeftP, PointType *scrBotRightP)`: the digitizer's
-    /// points increasing, top left to bottom right, nought; decreasing,
-    /// -1 [measured: case:pencalib, the Digitizer panel's taps]. Otherwise,
-    /// not measured. PalmLoom's taps are the screen's points, whatever the
+    /// points increasing both ways, top left to bottom right, nought;
+    /// otherwise -1 [read out: Palm III ROM 3.0 +$18DFA; measured:
+    /// case:pencalib, the Digitizer panel's taps;
+    /// case:corpus/spacetradercalib]. PalmLoom's taps are the screen's points, whatever the
     /// calibration.
     pub(super) fn pen_calibrate(&mut self) -> Answer {
         let point = |engine: &Self, at: u32| -> Result<(i16, i16), super::Stop> {
@@ -1807,10 +1808,8 @@ impl Engine {
         let bottom_right = point(self, self.arg32(4)?)?;
         self.cpu.registers.d[0] = if bottom_right.0 > top_left.0 && bottom_right.1 > top_left.1 {
             0
-        } else if bottom_right.0 < top_left.0 && bottom_right.1 < top_left.1 {
-            0xFFFF
         } else {
-            return fault("PenCalibrate of points neither increasing nor decreasing: not measured");
+            0xFFFF
         };
         Ok(())
     }
@@ -2014,10 +2013,17 @@ impl Engine {
     pub(super) fn sys_sleep(&mut self) -> Answer {
         let waking = |later: &Later| match later {
             Later::Button { character, .. } => !matches!(*character, PAGE_UP | PAGE_DOWN),
-            Later::Key { .. } => true,
+            Later::Key { key: [character, ..], .. } => !matches!(*character, PAGE_UP | PAGE_DOWN),
             Later::Picture { .. } | Later::Tap { .. } | Later::Stroke { .. } | Later::Keys { .. } => false,
         };
-        if self.alarms.any_set() || self.events.later.iter().any(waking) {
+        let last = self.events.later.iter().map(|later| match later {
+            Later::Picture { at, .. } => *at,
+            _ => 0,
+        });
+        // An alarm for after all that is asked for changes nothing seen
+        // [measured: case:corpus/lockmebuttons].
+        let till = last.max().unwrap_or(0).saturating_sub(self.events.ticks) / 100 + 1;
+        if self.alarms.any_by(self.seconds_now().saturating_add(till)) || self.events.later.iter().any(waking) {
             return fault("SysSleep with an alarm set or a key to come: not measured");
         }
         self.pictures_taken(None)?;

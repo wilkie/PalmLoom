@@ -1,0 +1,85 @@
+about = "Magic Rulings: its own check failed, the alert that shows"
+program = "game-rulings"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [28, 56]
+
+[[timeline]]
+at = 2.60
+button = "up"
+
+[[timeline]]
+at = 3.35
+keys = "x\ny"
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [24, 151]
+
+[[timeline]]
+at = 5.50
+tap = [14, 206]
+
+[[timeline]]
+at = 6.40
+tap = [75, 6]
+
+[[timeline]]
+at = 7.10
+tap = [20, 31]
+
+[[timeline]]
+at = 8.10
+tap = [78, 108]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [132, 12]
+
+[[timeline]]
+at = 10.25
+tap = [71, 12]
+
+[[timeline]]
+at = 11.25
+keys = "7"
+
+[[timeline]]
+at = 12.05
+picture = "p2"
+
+[[timeline]]
+at = 12.40
+tap = [132, 12]
+
+[[timeline]]
+at = 13.15
+tap = [14, 206]
+
+[[timeline]]
+at = 14.05
+tap = [15, 6]
+
+[[timeline]]
+at = 14.75
+tap = [81, 20]
+
+[[timeline]]
+at = 15.75
+tap = [155, 133]
+
+[[timeline]]
+at = 16.95
+picture = "p3"

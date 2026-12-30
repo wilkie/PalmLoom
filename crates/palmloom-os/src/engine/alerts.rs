@@ -184,10 +184,7 @@ impl Engine {
 
     /// A bitmap of a resource's, drawn as `WinDrawBitmap` draws one.
     pub(super) fn draw_bitmap_bytes(&mut self, icon: &[u8], point: (i32, i32)) -> Answer {
-        let Some(head) = icon.first_chunk::<10>() else {
-            return fault("a bitmap shorter than its header");
-        };
-        self.draw_bitmap(*head, point, &|_, at| {
+        self.draw_bitmap(point, &|_, at| {
             icon.get(at as usize)
                 .copied()
                 .ok_or_else(|| Stop::Fault("a bitmap shorter than its rows".to_string()))

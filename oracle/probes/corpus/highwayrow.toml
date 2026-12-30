@@ -1,0 +1,21 @@
+about = "Highway: the data asked for of no row, the alert that shows"
+program = "game-highway"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.60
+button = "down"
+
+[[timeline]]
+at = 3.05
+button = "down"
+
+[[timeline]]
+at = 4.00
+picture = "p0"
