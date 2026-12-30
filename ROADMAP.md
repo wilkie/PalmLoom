@@ -2245,6 +2245,17 @@ a deleted window that was the active one leaves none active, and its exit
 event, still to come, names whichever is made active next. Next the older
 public traps still missing, then the refusals not measured.
 
+The Graffiti shortcuts can be changed (`macrocalls`): `GrfAddMacro`,
+`GrfDeleteMacro` and `GrfGetAndExpandMacro`, the table read from and kept in
+`Graffiti ShortCuts` as the ROM keeps it, to the byte. `GrfGetMacro` cuts an
+expansion to its room, and has an error of its own for a name that only begins
+another's. `SysBatteryInfo` sets its thresholds and counts its ticks down, and
+`SysBatteryDialog` is done; so is what follows from them (`lowbattery`): a
+minute after the start the system queues the low battery's key, whatever the
+battery. Of the public traps there are left `WinRemoveWindow` and
+`EvtEnqueuePenPoint`, which the system alone calls. Next the refusals not
+measured.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

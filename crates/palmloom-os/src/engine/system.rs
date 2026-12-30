@@ -38,7 +38,7 @@ const WRITING_RIGHT: i16 = 133;
 /// case:writingedge].
 pub(super) const WRITING_TOP: i16 = 164;
 /// `lowBatteryChr`, the battery to be looked at.
-const LOW_BATTERY: u16 = 0x0101;
+pub(super) const LOW_BATTERY: u16 = 0x0101;
 /// The Find button's key, `vchrFind`.
 const FIND: u16 = 0x010A;
 /// The writing area's keyboard buttons, in its lower corners: each one's
@@ -239,9 +239,10 @@ impl Engine {
                     self.alarms_shown()?;
                     true
                 } else if key == LOW_BATTERY && modifiers & COMMAND != 0 {
-                    // The battery looked at, and not low: taken, whoever
-                    // queued it [read out: Palm III ROM 3.0 +$6EDC;
-                    // measured: case:corpus/alcalckeys2].
+                    // The battery looked at: taken, whoever queued it [read
+                    // out: Palm III ROM 3.0 +$6EDC; measured:
+                    // case:corpus/alcalckeys2, case:lowbattery].
+                    self.sys_battery_dialog()?;
                     true
                 } else if key == FIND && modifiers & COMMAND != 0 {
                     self.find(0)?;
@@ -477,7 +478,7 @@ impl Engine {
 
     /// The date, the time, or both a space apart, now, in the formats the
     /// preferences choose.
-    fn date_time_stamp(&self, date: bool, time: bool) -> Result<String, Stop> {
+    pub(super) fn date_time_stamp(&self, date: bool, time: bool) -> Result<String, Stop> {
         let seconds = self.seconds_now();
         let prefs = self.system_preferences();
         let mut parts = Vec::new();
@@ -503,30 +504,18 @@ impl Engine {
     /// format the preferences choose [measured: case:graffitishortcut, ds's
     /// 1/1/98]; @TS, the time in theirs, and @DTS, the date, a space and the
     /// time [measured: case:graffitishortcut3, 2:02 am]; any other but one
-    /// beginning with @ or with 1, a key in hexadecimal, its characters
+    /// beginning with 1, a key in hexadecimal, its characters
     /// [measured: case:graffitishortcut, lu, br and me]. The keys, the .1 to
     /// .7, .x, .t, .i and .s, are not measured.
     fn expand_shortcut(&mut self, expansion: &[u8]) -> Answer {
-        let stamp = match expansion {
-            b"@DS" => Some((true, false)),
-            b"@TS" => Some((false, true)),
-            b"@DTS" => Some((true, true)),
-            _ => None,
-        };
-        if let Some((date, time)) = stamp {
-            let text = self.date_time_stamp(date, time)?;
-            for byte in text.bytes() {
-                self.enqueue_key([u16::from(byte), 0, 0]);
-            }
-            return Ok(());
-        }
-        if matches!(expansion.first(), Some(&0x01 | &b'@')) {
+        if expansion.first() == Some(&0x01) {
             return fault(format!(
                 "a shortcut's expansion {:?}: not measured",
                 String::from_utf8_lossy(expansion)
             ));
         }
-        for &byte in expansion {
+        let expansion = self.stamps_put_in(expansion)?;
+        for &byte in &expansion {
             self.enqueue_key([u16::from(byte), 0, 0]);
         }
         Ok(())

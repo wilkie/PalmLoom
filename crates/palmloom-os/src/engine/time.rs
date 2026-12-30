@@ -242,24 +242,50 @@ impl Engine {
     /// *criticalThresholdP, Int16 *maxTicksP, SysBatteryKind *kindP,
     /// Boolean *pluggedIn, UInt8 *percentP)`, and `SysBatteryInfoV20`
     /// without the percent: what the emulator's battery read last
-    /// (`battery_volts`); warning at 2.00, critical at 0.79, alkaline,
-    /// plugged in [measured: case:battery]. Max ticks the release ROM's,
-    /// 5036; the debug ROM's are 5028. Set, not measured.
+    /// (`battery_volts`), plugged in, and the thresholds, those given set
+    /// first where they are to be; each volt kept as a level of 78 a
+    /// hundred, and the ticks one less each tick [read out: Palm III ROM
+    /// 3.0 +$61D2, +$644F8; measured: case:battery, case:macrocalls].
     pub(super) fn sys_battery_info(&mut self, percent: bool) -> Answer {
-        if self.byte(self.cpu.registers.sp())? != 0 {
-            return fault("SysBatteryInfo set: not measured");
+        let set = self.byte(self.cpu.registers.sp())? != 0;
+        let mut pointers = [0; 4];
+        for (index, pointer) in pointers.iter_mut().enumerate() {
+            *pointer = self.arg32(2 + index as u32 * 4)?;
         }
-        for (at, value) in [(2, 200u16), (6, 79), (10, 5036)] {
-            let pointer = self.arg32(at)?;
+        let [warning, critical, ticks, kind] = pointers;
+        let now = self.events.ticks;
+        if set {
+            let level = |volts: u16| ((u32::from(volts) * 78 + 50) as u16 / 100) as u8;
+            if warning != 0 {
+                self.events.small.battery.warning = level(self.read16(warning)?);
+            }
+            if critical != 0 {
+                self.events.small.battery.critical = level(self.read16(critical)?);
+            }
+            if ticks != 0 {
+                self.events.small.battery.ticks = (self.read16(ticks)? as i16, now);
+            }
+            if kind != 0 {
+                self.events.small.battery.kind = self.byte(kind)?;
+            }
+        }
+        let battery = self.events.small.battery;
+        let volts = |level: u8| (u16::from(level) * 100 + 39) / 78;
+        let (count, from) = battery.ticks;
+        let left = count.wrapping_sub(now.wrapping_sub(from) as i16);
+        for (pointer, value) in [
+            (warning, volts(battery.warning)),
+            (critical, volts(battery.critical)),
+            (ticks, left as u16),
+        ] {
             if pointer != 0 {
                 self.write16(pointer, value)?;
             }
         }
-        let volts = self.battery_volts();
-        let full = percent_of(volts);
-        let mut bytes = vec![(14, 0u8), (18, 1)];
+        let now_volts = self.battery_volts();
+        let mut bytes = vec![(14, battery.kind), (18, 1)];
         if percent {
-            bytes.push((22, full));
+            bytes.push((22, percent_of(now_volts, battery.kind)));
         }
         for (at, value) in bytes {
             let pointer = self.arg32(at)?;
@@ -267,8 +293,74 @@ impl Engine {
                 self.write(pointer, &[value])?;
             }
         }
-        self.cpu.registers.d[0] = u32::from(volts);
+        self.cpu.registers.d[0] = u32::from(now_volts);
         Ok(())
+    }
+
+    /// `void SysBatteryDialog(void)`: the system's alert of a battery low,
+    /// or very low, where it is; and the thresholds and ticks for the next
+    /// time [read out: Palm III ROM 3.0 +$43C6E; measured:
+    /// case:macrocalls, case:lowbattery, a full one].
+    pub(super) fn sys_battery_dialog(&mut self) -> Answer {
+        const FRM_ALERT: u16 = 0xA192;
+        const VERY_LOW: u16 = 10003;
+        const LOW: u16 = 10002;
+        let volts = self.battery_volts();
+        if volts < 210 {
+            let alert = if volts < 180 { VERY_LOW } else { LOW };
+            self.ask(FRM_ALERT, &super::streams::pushed().word(alert))?;
+        }
+        // The levels of 0.01, 1.80 and 2.10 volts.
+        let (warning, ticks) = match volts {
+            ..180 => (1, 18_000),
+            180..=190 => (140, 60_000_u16 as i16),
+            191..=220 => (140, 18_000),
+            _ => (164, i16::MAX),
+        };
+        self.events.small.battery.warning = warning;
+        self.events.small.battery.ticks = (ticks, self.events.ticks);
+        Ok(())
+    }
+
+    /// The tick by `until` at which the system's timer queues the low
+    /// battery's key, if it does: the first it runs at with the ticks run
+    /// out, or the battery under its warning, and 6,000 gone since the
+    /// last [read out: +$64746 to +$64792; measured: case:lowbattery].
+    pub(super) fn battery_key_by(&self, until: u32) -> Option<u32> {
+        let battery = self.events.small.battery;
+        let (count, from) = battery.ticks;
+        let out = i64::from(from) + i64::from(count) + 1;
+        let since = i64::from(battery.asked) + i64::from(BATTERY_EACH) + 1;
+        let first = out.max(since);
+        if first > i64::from(until) {
+            return None;
+        }
+        self.timer_runs(until).into_iter().find(|&at| i64::from(at) >= first)
+    }
+
+    /// The low battery's key queued, if it is due: whether it was.
+    pub(super) fn battery_key_due(&mut self) -> bool {
+        let now = self.events.ticks;
+        let Some(at) = self.battery_key_by(now) else {
+            return false;
+        };
+        self.events.small.battery.asked = at;
+        self.events.small.battery.ticks = (BATTERY_EACH as i16, at);
+        self.enqueue_key([super::system::LOW_BATTERY, 0, super::events::COMMAND]);
+        true
+    }
+
+    /// Waiting for ever, the low battery's key come before the next tap:
+    /// whether it did.
+    pub(super) fn battery_key_before_tap(&mut self) -> bool {
+        let Some((_, tap)) = self.next_coming() else {
+            return false;
+        };
+        let Some(at) = self.battery_key_by(tap) else {
+            return false;
+        };
+        self.events.ticks = self.events.ticks.max(at);
+        self.battery_key_due()
     }
 
     /// The emulator's battery, in hundredths of a volt, from the level the
@@ -295,11 +387,21 @@ impl Engine {
 
     /// The ticks the system has converted the battery at.
     pub(super) fn battery_reads(&self) -> Vec<u32> {
-        let now = self.events.ticks;
         let mut reads: Vec<u32> = Vec::new();
-        let mut run = |at: u32| {
-            if at <= now && reads.last().is_none_or(|last| at >= last + BATTERY_AGAIN) {
+        for at in self.timer_runs(self.events.ticks) {
+            if reads.last().is_none_or(|last| at >= last + BATTERY_AGAIN) {
                 reads.push(at);
+            }
+        }
+        reads
+    }
+
+    /// The ticks by `now` the system's timer runs at.
+    fn timer_runs(&self, now: u32) -> Vec<u32> {
+        let mut runs: Vec<u32> = Vec::new();
+        let mut run = |at: u32| {
+            if at <= now {
+                runs.push(at);
             }
         };
         let mut due = BATTERY_READ;
@@ -327,7 +429,7 @@ impl Engine {
             run(due);
             due += BATTERY_AGAIN;
         }
-        reads
+        runs
     }
 
     /// What a conversion at a tick is answered with, the system's last one
@@ -453,15 +555,62 @@ fn smoothed(kept: u16, new: u16) -> u16 {
     }
 }
 
-/// How full alkaline batteries are at so many hundredths of a volt: tens
-/// of percents between these, all from 90 on [read out: +$60A0 to +$61B0].
-fn percent_of(volts: u16) -> u8 {
-    const TENS: [u16; 11] = [160, 210, 225, 233, 238, 243, 248, 254, 262, 275, 300];
-    let volts = volts.clamp(TENS[0], TENS[10]);
-    let ten = TENS[1..10].iter().filter(|&&from| volts >= from).count();
-    let span = TENS[ten + 1] - TENS[ten];
-    let percent = ten as u16 * 10 + ((volts - TENS[ten]) * 10 + span / 2) / span;
+/// How full batteries of a kind are at so many hundredths of a volt:
+/// between these, all from 90 percent on. Alkaline (0), tens of percents;
+/// Nickel-cadmium (1), by steps of its own; any other, from 1.60 to 3.00 alike
+/// [read out: +$5FE6 to +$61B0].
+fn percent_of(volts: u16, kind: u8) -> u8 {
+    const ALKALINE: [(u16, u16); 11] = [
+        (160, 0),
+        (210, 10),
+        (225, 20),
+        (233, 30),
+        (238, 40),
+        (243, 50),
+        (248, 60),
+        (254, 70),
+        (262, 80),
+        (275, 90),
+        (300, 100),
+    ];
+    const NICAD: [(u16, u16); 7] = [(200, 0), (225, 5), (230, 10), (235, 20), (240, 60), (250, 90), (260, 100)];
+    const OTHER: [(u16, u16); 2] = [(160, 0), (300, 100)];
+    // Up to a step and with it, nickel-cadmium's; up to it alone, the alkaline's.
+    let (steps, with): (&[(u16, u16)], bool) = match kind {
+        0 => (&ALKALINE, false),
+        1 => (&NICAD, true),
+        _ => (&OTHER, false),
+    };
+    let last = steps.len() - 1;
+    let volts = volts.clamp(steps[0].0, steps[last].0);
+    let step = steps[1..last].iter().filter(|&&(from, _)| if with { volts > from } else { volts >= from }).count();
+    let ((from, low), (to, high)) = (steps[step], steps[step + 1]);
+    let span = to - from;
+    let percent = low + ((volts - from) * (high - low) + span / 2) / span;
     if percent >= 90 { 100 } else { percent as u8 }
+}
+
+/// The ticks the battery is asked about at the least after, and those it
+/// has at the start.
+const BATTERY_EACH: u32 = 6_000;
+
+/// What the system keeps of the battery: the levels it warns at and sleeps
+/// at, the ticks till it asks and the tick they were counted from, the
+/// kind, and the tick it last asked.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct Battery {
+    warning: u8,
+    critical: u8,
+    ticks: (i16, u32),
+    kind: u8,
+    asked: u32,
+}
+
+impl Default for Battery {
+    /// 2.00 and 0.79 volts, alkaline [measured: case:battery].
+    fn default() -> Self {
+        Self { warning: 156, critical: 62, ticks: (BATTERY_EACH as i16, 0), kind: 0, asked: 0 }
+    }
 }
 
 /// The seconds from 1904 to 1998, the year both references' clocks are in

@@ -629,31 +629,25 @@ pub(super) fn recognize(
 /// A shortcut: its name and its expansion.
 pub(super) type Shortcut = (Vec<u8>, Vec<u8>);
 
-/// The shortcuts the reset gives: the System's default image of Graffiti
-/// `ShortCuts`, `dflt` 10000, its `macr` 10000. That resource is a word,
-/// then where its table is; the table a count, then for each shortcut
-/// where its name is, its expansion's length, and where its expansion is
-/// [measured: case:macros, the fifteen in that order].
-fn rom_macros(image: &[u8]) -> Result<Vec<Shortcut>, Stop> {
-    let Ok(parsed) = palmloom_pdb::Database::parse(image) else {
-        return fault("the shortcuts' image does not read");
-    };
-    let palmloom_pdb::Entries::Resources(resources) = &parsed.entries else {
-        return fault("the shortcuts' image is not of resources");
-    };
-    let Some(table) = resources
-        .iter()
-        .find(|resource| resource.kind.0 == *b"macr" && resource.id == 10000)
-        .map(|resource| resource.data)
-    else {
-        return fault("the shortcuts' image has no macr 10000");
-    };
-    let word = |at: usize| {
-        table
-            .get(at..at + 2)
-            .map(|bytes| usize::from(u16::from_be_bytes([bytes[0], bytes[1]])))
-            .ok_or_else(|| Stop::Fault("the shortcuts' table ends early".into()))
-    };
+/// A word of the shortcuts' table.
+fn table_word(table: &[u8], at: usize) -> Result<usize, Stop> {
+    table
+        .get(at..at + 2)
+        .map(|bytes| usize::from(u16::from_be_bytes([bytes[0], bytes[1]])))
+        .ok_or_else(|| Stop::Fault("the shortcuts' table ends early".into()))
+}
+
+fn set_table_word(table: &mut [u8], at: usize, value: usize) {
+    table[at..at + 2].copy_from_slice(&(value as u16).to_be_bytes());
+}
+
+/// The shortcuts of their table, `macr` 10000 of Graffiti `ShortCuts`: a
+/// word, then where its entries are; a count, then for each shortcut where
+/// its name is, its expansion's length, and where its expansion is
+/// [measured: case:macros, the image's fifteen in that order and the
+/// reset's three].
+fn shortcuts_of(table: &[u8]) -> Result<Vec<Shortcut>, Stop> {
+    let word = |at: usize| table_word(table, at);
     let start = word(2)?;
     let mut macros = Vec::new();
     for index in 0..word(start)? {
@@ -667,6 +661,65 @@ fn rom_macros(image: &[u8]) -> Result<Vec<Shortcut>, Stop> {
         macros.push((name, expansion.to_vec()));
     }
     Ok(macros)
+}
+
+/// A shortcut added to the table: its name and its expansion, each to an
+/// even place, the byte that takes left as it was, put where the entries
+/// are, and those moved past them [read out: Palm III ROM 3.0 +$25BC6;
+/// measured: case:macrocalls, the table's bytes].
+fn shortcut_added(table: &mut Vec<u8>, name: &[u8], expansion: &[u8]) -> Result<(), Stop> {
+    let start = table_word(table, 2)?;
+    let count = table_word(table, start)?;
+    let end = start + 2 + count * 6;
+    let name_room = (name.len() + 1).next_multiple_of(2);
+    let moved = name_room + expansion.len().next_multiple_of(2);
+    if end > table.len() {
+        return fault("the shortcuts' table ends early");
+    }
+    table.resize(end + moved + 6, 0);
+    table.copy_within(start..end, start + moved);
+    let entry = end + moved;
+    set_table_word(table, entry, start);
+    set_table_word(table, entry + 2, expansion.len());
+    set_table_word(table, entry + 4, start + name_room);
+    table[start..start + name.len()].copy_from_slice(name);
+    table[start + name.len()] = 0;
+    table[start + name_room..start + name_room + expansion.len()].copy_from_slice(expansion);
+    set_table_word(table, start + moved, count + 1);
+    set_table_word(table, 2, start + moved);
+    Ok(())
+}
+
+/// The shortcut of an index taken out of the table, what is after its name
+/// and its expansion moved down over them [read out: Palm III ROM 3.0
+/// +$259DE; measured: case:macrocalls, the table's bytes].
+fn shortcut_deleted(table: &mut Vec<u8>, index: usize) -> Result<(), Stop> {
+    let start = table_word(table, 2)?;
+    let count = table_word(table, start)?;
+    let entry = start + 2 + index * 6;
+    let (name, length, data) =
+        (table_word(table, entry)?, table_word(table, entry + 2)?, table_word(table, entry + 4)?);
+    let named = table.get(name..).unwrap_or(&[]).iter().take_while(|&&byte| byte != 0).count() + 1;
+    let (name_room, data_room) = (named.next_multiple_of(2), length.next_multiple_of(2));
+    if data < name + name_room || data + data_room > start || start + 2 + count * 6 > table.len() {
+        return fault("a shortcut's expansion before its name");
+    }
+    for other in 0..count {
+        for at in [start + 2 + other * 6, start + 6 + other * 6] {
+            let place = table_word(table, at)?;
+            let less = if place > name { name_room } else { 0 } + if place > data { data_room } else { 0 };
+            set_table_word(table, at, place - less);
+        }
+    }
+    table.drain(data..data + data_room);
+    table.drain(name..name + name_room);
+    let start = start - name_room - data_room;
+    set_table_word(table, 2, start);
+    set_table_word(table, start, count - 1);
+    let entry = start + 2 + index * 6;
+    table.drain(entry..entry + 6);
+    table.truncate(start + 2 + (count - 1) * 6);
+    Ok(())
 }
 
 /// The shortcuts the reset adds after the image's: `.t`, its expansion
@@ -719,28 +772,69 @@ pub(super) fn reset_shortcuts(table: &[u8]) -> Option<Vec<u8>> {
     Some(data)
 }
 
-/// `grfErrMacroNotFound`.
-const MACRO_NOT_FOUND: u32 = 0x1006;
+/// What `GrfGetMacro` answers of a name that is only the beginning of
+/// another's [read out: Palm III ROM 3.0 +$25962 to +$25976, +$20894;
+/// measured: case:macrocalls].
+const ERR_MACRO_BEGUN: u32 = 0x1081;
 
 impl super::Engine {
-    /// The shortcuts, their names and expansions, as the reset left them.
-    pub(super) fn macros(&self) -> Result<Vec<Shortcut>, Stop> {
-        let Some(image) = self.any_resource(*b"dflt", 10000) else {
-            return fault("no default image of the shortcuts");
+    /// The bytes of the shortcuts' table.
+    fn shortcuts_table(&self) -> Result<(u32, Vec<u8>), Stop> {
+        let Some(handle) = self.shortcuts_handle() else {
+            return fault("no table of the shortcuts");
         };
-        let mut macros = rom_macros(&image)?;
-        macros.extend(ADDED.iter().map(|(name, expansion)| (name.to_vec(), expansion.to_vec())));
-        Ok(macros)
+        let (at, size) = self.handle_chunk(handle)?;
+        Ok((handle, self.bytes(at, size)?))
+    }
+
+    /// The table as it now is, in its database.
+    fn set_shortcuts_table(&mut self, handle: u32, table: &[u8]) -> super::Answer {
+        if self.resize_handle(handle, table.len() as u32)? != 0 {
+            return fault("the shortcuts' table with no room to grow: not measured");
+        }
+        let (at, _) = self.handle_chunk(handle)?;
+        self.write(at, table)?;
+        self.shortcuts_changed();
+        self.answer_number(0)
+    }
+
+    /// The shortcuts, their names and expansions, as they now are.
+    pub(super) fn macros(&self) -> Result<Vec<Shortcut>, Stop> {
+        shortcuts_of(&self.shortcuts_table()?.1)
+    }
+
+    /// `Err GrfAddMacro(const Char *nameP, UInt8 *macroDataP, UInt16
+    /// dataLen)`: after the last, whether or not there is one of the name
+    /// [measured: case:macrocalls].
+    pub(super) fn grf_add_macro(&mut self) -> super::Answer {
+        let name = self.string(self.arg32(0)?)?;
+        let expansion = self.bytes(self.arg32(4)?, u32::from(self.arg16(8)?))?;
+        let (handle, mut table) = self.shortcuts_table()?;
+        shortcut_added(&mut table, &name, &expansion)?;
+        self.set_shortcuts_table(handle, &table)
+    }
+
+    /// `Err GrfDeleteMacro(UInt16 index)`: past the last,
+    /// `grfErrMacroNotFound` [measured: case:macrocalls].
+    pub(super) fn grf_delete_macro(&mut self) -> super::Answer {
+        let index = usize::from(self.arg16(0)?);
+        let (handle, mut table) = self.shortcuts_table()?;
+        if index >= shortcuts_of(&table)?.len() {
+            self.cpu.registers.d[0] = ERR_MACRO_NOT_FOUND;
+            return Ok(());
+        }
+        shortcut_deleted(&mut table, index)?;
+        self.set_shortcuts_table(handle, &table)
     }
 
     /// `Err GrfGetMacroName(UInt16 index, Char *nameP)`: the name of the
-    /// shortcut of that index, as the reset left them [measured:
-    /// case:macros]; past the last, `grfErrMacroNotFound`.
+    /// shortcut of that index [measured: case:macros]; past the last,
+    /// `grfErrMacroNotFound`.
     pub(super) fn grf_get_macro_name(&mut self) -> super::Answer {
         let (index, to) = (self.arg16(0)?, self.arg32(2)?);
         let macros = self.macros()?;
         let Some((name, _)) = macros.get(usize::from(index)) else {
-            self.cpu.registers.d[0] = MACRO_NOT_FOUND;
+            self.cpu.registers.d[0] = ERR_MACRO_NOT_FOUND;
             return Ok(());
         };
         self.set_string(to, name)?;
@@ -749,24 +843,78 @@ impl super::Engine {
     }
 
     /// `Err GrfGetMacro(Char *nameP, UInt8 *macroDataP, UInt16
-    /// *dataLenP)`: the expansion of the shortcut of that name, and its
-    /// length [measured: case:macros]. Of a name there is none of, an error,
-    /// and nothing written [measured: case:pastends]; with too little room,
-    /// not measured.
+    /// *dataLenP)`: the expansion of the first shortcut of that name, as
+    /// much as there is room for, and that length [measured: case:macros,
+    /// case:macrocalls]. Of a name there is none of, an error, and nothing
+    /// written [measured: case:pastends].
     pub(super) fn grf_get_macro(&mut self) -> super::Answer {
-        let name = self.string(self.arg32(0)?)?;
-        let (to, length_at) = (self.arg32(4)?, self.arg32(8)?);
+        let (name, to, length_at) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+        self.cpu.registers.d[0] = self.macro_got(name, to, length_at)?;
+        Ok(())
+    }
+
+    fn macro_got(&mut self, name: u32, to: u32, length_at: u32) -> Result<u32, Stop> {
+        let name = self.string(name)?;
         let macros = self.macros()?;
         let Some((_, expansion)) = macros.iter().find(|(found, _)| *found == name) else {
-            self.cpu.registers.d[0] = ERR_MACRO_NOT_FOUND;
-            return Ok(());
+            let begun = macros.iter().any(|(found, _)| found.starts_with(&name));
+            return Ok(if begun { ERR_MACRO_BEGUN } else { ERR_MACRO_NOT_FOUND });
         };
-        if usize::from(self.read16(length_at)?) < expansion.len() {
-            return fault("GrfGetMacro with too little room: not measured");
+        let length = expansion.len().min(usize::from(self.read16(length_at)?));
+        self.write(to, &expansion[..length])?;
+        self.write16(length_at, length as u16)?;
+        Ok(0)
+    }
+
+    /// `Err GrfGetAndExpandMacro(Char *nameP, UInt8 *macroDataP, UInt16
+    /// *dataLenP)`: the same, the stamps of one beginning with @ put in,
+    /// and a terminator [read out: Palm III ROM 3.0 +$20274; measured:
+    /// case:macrocalls].
+    pub(super) fn grf_get_and_expand_macro(&mut self) -> super::Answer {
+        let (name, to, length_at) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
+        self.write(to, &[0])?;
+        let error = self.macro_got(name, to, length_at)?;
+        if error == 0 {
+            let got = self.bytes(to, u32::from(self.read16(length_at)?))?;
+            if got.first() == Some(&b'@') {
+                let expanded = self.stamps_put_in(&got)?;
+                self.set_string(to, &expanded)?;
+                self.write16(length_at, expanded.len() as u16)?;
+            } else if got.is_empty() {
+                self.write(to, &[0])?;
+            }
         }
-        self.write(to, expansion)?;
-        self.write16(length_at, expansion.len() as u16)?;
-        self.cpu.registers.d[0] = 0;
+        self.cpu.registers.d[0] = error;
         Ok(())
+    }
+
+    /// An expansion as it is typed: of one beginning with @, the rest, its
+    /// first D or DS the date and its first T or TS the time, a space
+    /// between two together; any other, itself [read out: Palm III ROM 3.0
+    /// +$200F8; measured: case:macrocalls].
+    pub(super) fn stamps_put_in(&self, expansion: &[u8]) -> Result<Vec<u8>, Stop> {
+        let Some(text) = expansion.strip_prefix(b"@") else {
+            return Ok(expansion.to_vec());
+        };
+        let (mut out, mut dated, mut timed) = (Vec::new(), false, false);
+        let mut at = 0;
+        while let Some(&byte) = text.get(at) {
+            at += 1;
+            let (date, time) = (byte == b'D' && !dated, byte == b'T' && !timed);
+            if !date && !time {
+                out.push(byte);
+                continue;
+            }
+            out.extend(self.date_time_stamp(date, time)?.bytes());
+            dated |= date;
+            timed |= time;
+            if text.get(at) == Some(&b'S') {
+                at += 1;
+            }
+            if text.get(at) == Some(if date { &b'T' } else { &b'D' }) {
+                out.push(b' ');
+            }
+        }
+        Ok(out)
     }
 }

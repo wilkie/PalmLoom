@@ -148,6 +148,8 @@ pub(super) struct Small {
     woken: bool,
     /// Whether `HwrBatteryLevel` has read the battery.
     pub(super) level_reads: Vec<u32>,
+    /// The battery's thresholds and what goes with them.
+    pub(super) battery: super::time::Battery,
     /// `memDebugModeCheckOnChange`, as `MemSetDebugMode` has it.
     pub(super) memory_checked: bool,
     /// What the ROM's card says of itself, for `MemCardInfo`.
@@ -260,7 +262,7 @@ impl Events {
 pub(super) const HARD_KEYS: u16 = 0x0204;
 pub(super) const PAGE_UP: u16 = 0x000B;
 pub(super) const PAGE_DOWN: u16 = 0x000C;
-const COMMAND: u16 = 0x0008;
+pub(super) const COMMAND: u16 = 0x0008;
 const AUTO_REPEAT: u16 = 0x0080;
 
 /// A stroke over the display, a drag, being drawn.
@@ -1289,6 +1291,7 @@ impl Engine {
         self.pictures_due()?;
         self.keys_due();
         self.pen_dragged();
+        self.battery_key_due();
         // The keys queued before anything of the pen's [read out: Palm III
         // ROM 3.0 +$16906; measured: case:delaytap#keys].
         if let Some(key) = self.events.keys.pop_front() {
@@ -1366,7 +1369,7 @@ impl Engine {
         // pictures asked for are taken, and the next tap asked for comes
         // [measured: case:memopad#launch].
         if timeout < 0 && self.tap_waiting() {
-            if self.alarm_before_tap()? {
+            if self.alarm_before_tap()? || self.battery_key_before_tap() {
                 return self.evt_get_event();
             }
             if self.woken_before_keys()? {
@@ -1584,7 +1587,9 @@ impl Engine {
         self.tap_waiting()
             && self.events.touch.is_none_or(|(_, _, until)| until <= now)
             && self.next_waking().is_some_and(|waking| {
-                waking <= now.wrapping_add(timeout) && self.next_alarm_tick().is_none_or(|alarm| waking < alarm)
+                waking <= now.wrapping_add(timeout)
+                    && self.next_alarm_tick().is_none_or(|alarm| waking < alarm)
+                    && self.battery_key_by(waking).is_none()
             })
     }
 
@@ -1668,6 +1673,8 @@ impl Engine {
         // An alarm due before the time is out goes off then.
         let mut until = read.wrapping_add(timeout);
         until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));
+        // The low battery's key too [measured: case:lowbattery].
+        until = self.battery_key_by(until).map_or(until, |key| key.max(self.events.ticks));
         // The pen lifted before the time is out comes then, its event
         // the wait's, not a nil event (MineSweeper's square, a tap held
         // 0.3 s within a wait of a second: traced).
@@ -1704,7 +1711,8 @@ impl Engine {
         // [measured: case:waitwake, TimGetTicks called 511 times before
         // the next tick turns].
         self.woken_past(until, 7_056);
-        Ok(self.alarms_due()? || lifting)
+        let key = self.battery_key_due();
+        Ok(self.alarms_due()? || key || lifting)
     }
 
     /// The processor woken by the tick `tick`: what was spent into the

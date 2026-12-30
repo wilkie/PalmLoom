@@ -1258,6 +1258,25 @@ impl Engine {
         Ok(())
     }
 
+    /// The Graffiti shortcuts' table, as the system keeps it.
+    pub(super) fn shortcuts_handle(&self) -> Option<u32> {
+        let database = self.dm.databases.iter().find(|database| database.name == b"Graffiti ShortCuts")?;
+        let table = database.resources.iter().find(|resource| resource.kind == u32::from_be_bytes(*b"macr") && resource.id == 10000);
+        Some(table?.handle)
+    }
+
+    /// The shortcuts changed: a change counted, and dated [measured:
+    /// case:macrocalls].
+    pub(super) fn shortcuts_changed(&mut self) {
+        let now = self.seconds_now();
+        if let Some(database) =
+            self.dm.databases.iter_mut().find(|database| database.name == b"Graffiti ShortCuts")
+        {
+            database.modification += 1;
+            database.dates[1] = now;
+        }
+    }
+
     /// `Err DmArchiveRecord(DmOpenRef dbP, UInt16 index)`: the record kept
     /// and its chunk, marked deleted and dirty, busy as it was: Memo Pad's
     /// memo archived while it has it is busy after [measured:

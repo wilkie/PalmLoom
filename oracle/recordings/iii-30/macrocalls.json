@@ -1,0 +1,324 @@
+{
+  "case": "macrocalls",
+  "caseHash": "sha256:9a1048842b19ae36c0f0ffad0ec8bd1eb970f4794af2946b8487a5922c063342",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "at first",
+          "function": "table",
+          "result": "34 1 324 126290385 214 18"
+        },
+        {
+          "args": "zz 20",
+          "function": "GrfGetMacro",
+          "result": "4102 20 "
+        },
+        {
+          "args": "d 20",
+          "function": "GrfGetMacro",
+          "result": "4225 20 -1910302490"
+        },
+        {
+          "args": " 20",
+          "function": "GrfGetMacro",
+          "result": "4225 20 -1910302490"
+        },
+        {
+          "args": "ds 1",
+          "function": "GrfGetMacro",
+          "result": "0 1 @"
+        },
+        {
+          "args": "ds 0",
+          "function": "GrfGetMacro",
+          "result": "0 0 -1910302490"
+        },
+        {
+          "args": "zz",
+          "function": "GrfAddMacro",
+          "result": "0"
+        },
+        {
+          "args": "zz added",
+          "function": "table",
+          "result": "35 1 340 1573962029 224 19"
+        },
+        {
+          "args": "zz 20",
+          "function": "GrfGetMacro",
+          "result": "0 5 Hello"
+        },
+        {
+          "args": "zz 3",
+          "function": "GrfGetMacro",
+          "result": "0 3 Hel"
+        },
+        {
+          "args": "18",
+          "function": "GrfGetMacroName",
+          "result": "0"
+        },
+        {
+          "args": "18",
+          "function": "name",
+          "result": "zz"
+        },
+        {
+          "args": "19",
+          "function": "GrfGetMacroName",
+          "result": "4102"
+        },
+        {
+          "args": "19",
+          "function": "name",
+          "result": "-"
+        },
+        {
+          "args": "zebra",
+          "function": "GrfAddMacro",
+          "result": "0"
+        },
+        {
+          "args": "zz again",
+          "function": "GrfAddMacro",
+          "result": "0"
+        },
+        {
+          "args": "nothing",
+          "function": "GrfAddMacro",
+          "result": "0"
+        },
+        {
+          "args": "three more",
+          "function": "table",
+          "result": "38 1 384 -1882164257 250 22"
+        },
+        {
+          "args": "zz 20",
+          "function": "GrfGetMacro",
+          "result": "0 5 Hello"
+        },
+        {
+          "args": "zebra 20",
+          "function": "GrfGetMacro",
+          "result": "0 6 stripe"
+        },
+        {
+          "args": "zebr 20",
+          "function": "GrfGetMacro",
+          "result": "4225 20 "
+        },
+        {
+          "args": "zn 20",
+          "function": "GrfGetMacro",
+          "result": "0 0 "
+        },
+        {
+          "args": "stamps",
+          "function": "GrfAddMacro",
+          "result": "0"
+        },
+        {
+          "args": "stamps",
+          "function": "GrfAddMacro",
+          "result": "0"
+        },
+        {
+          "args": "zs",
+          "function": "GrfGetAndExpandMacro",
+          "result": "0 14 1/1/98 2:02 am"
+        },
+        {
+          "args": "zt",
+          "function": "GrfGetAndExpandMacro",
+          "result": "0 10 at 2:02 am"
+        },
+        {
+          "args": "ds",
+          "function": "GrfGetAndExpandMacro",
+          "result": "0 6 1/1/98"
+        },
+        {
+          "args": "ts",
+          "function": "GrfGetAndExpandMacro",
+          "result": "0 7 2:02 am"
+        },
+        {
+          "args": "zz",
+          "function": "GrfGetAndExpandMacro",
+          "result": "0 5 Hello"
+        },
+        {
+          "args": "zn",
+          "function": "GrfGetAndExpandMacro",
+          "result": "0 0 "
+        },
+        {
+          "args": "zq",
+          "function": "GrfGetAndExpandMacro",
+          "result": "4102 80 "
+        },
+        {
+          "args": "past the last",
+          "function": "GrfDeleteMacro",
+          "result": "4102"
+        },
+        {
+          "args": "18",
+          "function": "GrfDeleteMacro",
+          "result": "0"
+        },
+        {
+          "args": "18 deleted",
+          "function": "table",
+          "result": "41 1 398 -96829843 258 23"
+        },
+        {
+          "args": "zz 20",
+          "function": "GrfGetMacro",
+          "result": "0 6 Second"
+        },
+        {
+          "args": "the last",
+          "function": "GrfDeleteMacro",
+          "result": "0"
+        },
+        {
+          "args": "the last deleted",
+          "function": "table",
+          "result": "42 1 382 -1453285653 248 22"
+        },
+        {
+          "args": "0",
+          "function": "GrfDeleteMacro",
+          "result": "0"
+        },
+        {
+          "args": "0 deleted",
+          "function": "table",
+          "result": "43 1 358 -1781903811 230 21"
+        },
+        {
+          "args": "ds 20",
+          "function": "GrfGetMacro",
+          "result": "0 3 -1916902033"
+        },
+        {
+          "args": "18",
+          "function": "GrfGetMacroName",
+          "result": "0"
+        },
+        {
+          "args": "18",
+          "function": "name",
+          "result": "zz"
+        },
+        {
+          "args": "20",
+          "function": "GrfGetMacroName",
+          "result": "0"
+        },
+        {
+          "args": "20",
+          "function": "name",
+          "result": "zs"
+        },
+        {
+          "args": "21",
+          "function": "GrfGetMacroName",
+          "result": "4102"
+        },
+        {
+          "args": "21",
+          "function": "name",
+          "result": "-"
+        },
+        {
+          "args": "after",
+          "function": "GrfAddMacro",
+          "result": "0"
+        },
+        {
+          "args": "one added after",
+          "function": "table",
+          "result": "44 1 374 -632417440 240 22"
+        },
+        {
+          "args": "zx 20",
+          "function": "GrfGetMacro",
+          "result": "0 5 after"
+        },
+        {
+          "args": "at first",
+          "function": "SysBatteryInfo",
+          "result": "200 79 25 0"
+        },
+        {
+          "args": "set",
+          "function": "SysBatteryInfo",
+          "result": "1"
+        },
+        {
+          "args": "warning as set",
+          "function": "SysBatteryInfo",
+          "result": "190"
+        },
+        {
+          "args": "critical as set",
+          "function": "SysBatteryInfo",
+          "result": "100"
+        },
+        {
+          "args": "set",
+          "function": "SysBatteryInfo",
+          "result": "190 100 7 1"
+        },
+        {
+          "args": "one set",
+          "function": "SysBatteryInfo",
+          "result": "1"
+        },
+        {
+          "args": "one set",
+          "function": "SysBatteryInfo",
+          "result": "205 100 6 1"
+        },
+        {
+          "args": "",
+          "function": "SysBatteryDialog",
+          "result": "0"
+        },
+        {
+          "args": "after its dialog",
+          "function": "SysBatteryInfo",
+          "result": "210 100 164 1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
