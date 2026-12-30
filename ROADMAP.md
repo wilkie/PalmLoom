@@ -2265,6 +2265,13 @@ chunk's header is written before it as the dynamic heap's are. `ErrThrow` with
 no `ErrTry` and `FrmReturnToForm` with no form end in their alerts, read from
 the ROM. Next more of the same.
 
+The system's preferences are one block now, Saved Preferences' `psys` 0, and
+every choice a place in it (`prefall`): `PrefGetPreference` and
+`PrefSetPreference` read and write there, for all thirty-seven, so a program
+that changes the block itself changes them too. A number format there is none
+of has the first's separators. An alarm come due in `SysTaskDelay` waits for
+the next `EvtGetEvent` (`alarmdelay`). Next more of the refusals.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

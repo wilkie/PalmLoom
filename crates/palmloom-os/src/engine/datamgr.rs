@@ -3291,21 +3291,20 @@ impl Engine {
     }
 
     /// Bytes of the system's preferences written over Saved Preferences'
-    /// `psys` 0 from an offset, in place, no change counted, as
-    /// `set_system` says; nothing where there is none.
-    pub(super) fn write_saved_system(&mut self, offset: u32, bytes: &[u8]) -> Answer {
-        let Some(database) = self.preferences_database(true) else {
-            return Ok(());
-        };
-        let Some(resource) = database
-            .resources
-            .iter()
-            .find(|resource| resource.kind == u32::from_be_bytes(*b"psys") && resource.id == 0)
-        else {
-            return Ok(());
-        };
-        let (at, _) = self.handle_chunk(resource.handle)?;
-        self.write(at + offset, bytes)
+    /// `psys` 0 from an offset, in place, no change counted; nothing where
+    /// there is none.
+    pub(super) fn write_saved_system(&mut self, offset: usize, bytes: &[u8]) -> Answer {
+        match self.saved_system() {
+            Some(at) => self.write(at + offset as u32, bytes),
+            None => Ok(()),
+        }
+    }
+
+    /// Where Saved Preferences' `psys` 0 is.
+    pub(super) fn saved_system(&self) -> Option<u32> {
+        let resources = &self.preferences_database(true)?.resources;
+        let found = resources.iter().find(|resource| resource.kind == u32::from_be_bytes(*b"psys") && resource.id == 0)?;
+        self.handle_chunk(found.handle).ok().map(|(at, _)| at)
     }
 
     fn preferences_database(&self, saved: bool) -> Option<&Database> {

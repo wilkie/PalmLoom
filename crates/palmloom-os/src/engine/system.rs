@@ -583,7 +583,7 @@ impl Engine {
     /// runs: its key is then the program's, as a hard button's is [read
     /// out: +$6E60, +$6F56; measured: case:calctwice].
     fn calculator_runs(&self) -> bool {
-        self.choice(CALCULATOR_CHOICE) == Some(u32::from_be_bytes(self.header.creator.0))
+        self.choice(CALCULATOR_CHOICE) == u32::from_be_bytes(self.header.creator.0)
     }
 
     /// Whether the pen on the silkscreen's Applications or Calculator
@@ -606,7 +606,7 @@ impl Engine {
     /// has]. The preference's program is run after it.
     pub(super) fn hard_button(&mut self, hard: u8) -> Result<bool, Stop> {
         let choice = 20 + hard;
-        if self.choice(choice) == Some(u32::from_be_bytes(self.header.creator.0)) {
+        if self.choice(choice) == u32::from_be_bytes(self.header.creator.0) {
             return Ok(false);
         }
         self.system_switch(choice)?;
@@ -623,8 +623,8 @@ impl Engine {
         if self.patched(super::SYS_UI_APP_SWITCH)?.is_some() {
             return fault("the system switching programs, SysUIAppSwitch patched: not measured");
         }
-        if self.installed && let Some(creator) = self.choice(choice) {
-            let kind = [*b"appl", creator.to_be_bytes()].concat();
+        if self.installed {
+            let kind = [*b"appl", self.choice(choice).to_be_bytes()].concat();
             let next = self.rom_databases.iter().find(|database| database.file.get(60..68) == Some(&kind));
             self.switching = next.map(|database| (database.id, 0));
         }

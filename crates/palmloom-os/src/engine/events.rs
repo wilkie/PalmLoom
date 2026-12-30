@@ -1837,7 +1837,8 @@ impl Engine {
     /// `Err SysTaskDelay(Int32 delay)`: the ticks passed, answered nought
     /// [measured: case:batteryagain]; the pen and keys that come meanwhile
     /// wait for whoever asks after [measured: case:delaytap]. An alarm due
-    /// meanwhile, not measured.
+    /// meanwhile goes off as events are next asked for [measured:
+    /// case:alarmdelay].
     pub(super) fn sys_task_delay(&mut self) -> Answer {
         let delay = self.arg32(0)? as i32;
         let Ok(delay) = u32::try_from(delay) else {
@@ -1851,9 +1852,6 @@ impl Engine {
     /// Ticks waited out, the program asleep.
     pub(super) fn wait_ticks(&mut self, delay: u32) -> Answer {
         let until = self.events.ticks.wrapping_add(delay);
-        if self.next_alarm_tick().is_some_and(|alarm| alarm <= until) {
-            return fault("SysTaskDelay with an alarm meanwhile: not measured");
-        }
         // The program going on 5,822 clocks past the tick's edge after a
         // tick's delay, and 4,600 after 2 to 12 [measured: case:waitwake,
         // TimGetTicks called 515 and 519 times before the next tick turns].

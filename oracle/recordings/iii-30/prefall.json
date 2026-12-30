@@ -1,0 +1,774 @@
+{
+  "case": "prefall",
+  "caseHash": "sha256:4e88663d75a43393026dd935919958901b034e75fa86b311a99aebe8e3c042ad",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "at first",
+          "function": "block",
+          "result": "0004170007000100020000000000000000000000000004740100010F6461746561646472746F"
+        },
+        {
+          "args": "at first",
+          "function": "block's rest",
+          "result": "646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238"
+        },
+        {
+          "args": "0",
+          "function": "PrefGetPreference",
+          "result": "4"
+        },
+        {
+          "args": "1",
+          "function": "PrefGetPreference",
+          "result": "23"
+        },
+        {
+          "args": "2",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "PrefGetPreference",
+          "result": "7"
+        },
+        {
+          "args": "4",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "5",
+          "function": "PrefGetPreference",
+          "result": "1"
+        },
+        {
+          "args": "6",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "7",
+          "function": "PrefGetPreference",
+          "result": "2"
+        },
+        {
+          "args": "8",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "9",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "11",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "12",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "13",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "14",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "15",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "16",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "17",
+          "function": "PrefGetPreference",
+          "result": "1140"
+        },
+        {
+          "args": "18",
+          "function": "PrefGetPreference",
+          "result": "1"
+        },
+        {
+          "args": "19",
+          "function": "PrefGetPreference",
+          "result": "271"
+        },
+        {
+          "args": "20",
+          "function": "PrefGetPreference",
+          "result": "1684108389"
+        },
+        {
+          "args": "21",
+          "function": "PrefGetPreference",
+          "result": "1633969266"
+        },
+        {
+          "args": "22",
+          "function": "PrefGetPreference",
+          "result": "1953457263"
+        },
+        {
+          "args": "23",
+          "function": "PrefGetPreference",
+          "result": "1835363695"
+        },
+        {
+          "args": "24",
+          "function": "PrefGetPreference",
+          "result": "1667329123"
+        },
+        {
+          "args": "25",
+          "function": "PrefGetPreference",
+          "result": "1937337955"
+        },
+        {
+          "args": "26",
+          "function": "PrefGetPreference",
+          "result": "1819173736"
+        },
+        {
+          "args": "27",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "28",
+          "function": "PrefGetPreference",
+          "result": "1937337955"
+        },
+        {
+          "args": "29",
+          "function": "PrefGetPreference",
+          "result": "1"
+        },
+        {
+          "args": "30",
+          "function": "PrefGetPreference",
+          "result": "64"
+        },
+        {
+          "args": "31",
+          "function": "PrefGetPreference",
+          "result": "64"
+        },
+        {
+          "args": "32",
+          "function": "PrefGetPreference",
+          "result": "64"
+        },
+        {
+          "args": "33",
+          "function": "PrefGetPreference",
+          "result": "1"
+        },
+        {
+          "args": "34",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "35",
+          "function": "PrefGetPreference",
+          "result": "10000"
+        },
+        {
+          "args": "36",
+          "function": "PrefGetPreference",
+          "result": "1966289464"
+        },
+        {
+          "args": "37",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "38",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "39",
+          "function": "PrefGetPreference",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "set",
+          "result": "5"
+        },
+        {
+          "args": "2",
+          "function": "set",
+          "result": "1"
+        },
+        {
+          "args": "3",
+          "function": "set",
+          "result": "8"
+        },
+        {
+          "args": "4",
+          "function": "set",
+          "result": "1"
+        },
+        {
+          "args": "5",
+          "function": "set",
+          "result": "3"
+        },
+        {
+          "args": "6",
+          "function": "set",
+          "result": "2"
+        },
+        {
+          "args": "7",
+          "function": "set",
+          "result": "3"
+        },
+        {
+          "args": "8",
+          "function": "set",
+          "result": "1"
+        },
+        {
+          "args": "9",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "11",
+          "function": "set",
+          "result": "1"
+        },
+        {
+          "args": "12",
+          "function": "set",
+          "result": "1"
+        },
+        {
+          "args": "13",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "14",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "15",
+          "function": "set",
+          "result": "9"
+        },
+        {
+          "args": "16",
+          "function": "set",
+          "result": "2"
+        },
+        {
+          "args": "17",
+          "function": "set",
+          "result": "305419896"
+        },
+        {
+          "args": "18",
+          "function": "set",
+          "result": "6"
+        },
+        {
+          "args": "19",
+          "function": "set",
+          "result": "8738"
+        },
+        {
+          "args": "20",
+          "function": "set",
+          "result": "1633771873"
+        },
+        {
+          "args": "21",
+          "function": "set",
+          "result": "1650614882"
+        },
+        {
+          "args": "22",
+          "function": "set",
+          "result": "1667457891"
+        },
+        {
+          "args": "23",
+          "function": "set",
+          "result": "1684300900"
+        },
+        {
+          "args": "24",
+          "function": "set",
+          "result": "1701143909"
+        },
+        {
+          "args": "25",
+          "function": "set",
+          "result": "1717986918"
+        },
+        {
+          "args": "26",
+          "function": "set",
+          "result": "1734829927"
+        },
+        {
+          "args": "27",
+          "function": "set",
+          "result": "2"
+        },
+        {
+          "args": "28",
+          "function": "set",
+          "result": "1768515945"
+        },
+        {
+          "args": "29",
+          "function": "set",
+          "result": "1"
+        },
+        {
+          "args": "30",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "31",
+          "function": "set",
+          "result": "33"
+        },
+        {
+          "args": "32",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "33",
+          "function": "set",
+          "result": "2"
+        },
+        {
+          "args": "34",
+          "function": "set",
+          "result": "3"
+        },
+        {
+          "args": "35",
+          "function": "set",
+          "result": "17476"
+        },
+        {
+          "args": "36",
+          "function": "set",
+          "result": "1432778632"
+        },
+        {
+          "args": "37",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "38",
+          "function": "set",
+          "result": "0"
+        },
+        {
+          "args": "each set",
+          "function": "block",
+          "result": "0004050108010302030100000101000000020900123456780600222261616161626262626363"
+        },
+        {
+          "args": "each set",
+          "function": "block's rest",
+          "result": "6363646464646565656566666666676767676969696901000000002100000203444455667788"
+        },
+        {
+          "args": "0",
+          "function": "after all",
+          "result": "4"
+        },
+        {
+          "args": "1",
+          "function": "after all",
+          "result": "5"
+        },
+        {
+          "args": "2",
+          "function": "after all",
+          "result": "1"
+        },
+        {
+          "args": "3",
+          "function": "after all",
+          "result": "8"
+        },
+        {
+          "args": "4",
+          "function": "after all",
+          "result": "1"
+        },
+        {
+          "args": "5",
+          "function": "after all",
+          "result": "3"
+        },
+        {
+          "args": "6",
+          "function": "after all",
+          "result": "2"
+        },
+        {
+          "args": "7",
+          "function": "after all",
+          "result": "3"
+        },
+        {
+          "args": "8",
+          "function": "after all",
+          "result": "1"
+        },
+        {
+          "args": "9",
+          "function": "after all",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "after all",
+          "result": "1"
+        },
+        {
+          "args": "11",
+          "function": "after all",
+          "result": "1"
+        },
+        {
+          "args": "12",
+          "function": "after all",
+          "result": "1"
+        },
+        {
+          "args": "13",
+          "function": "after all",
+          "result": "0"
+        },
+        {
+          "args": "14",
+          "function": "after all",
+          "result": "0"
+        },
+        {
+          "args": "15",
+          "function": "after all",
+          "result": "9"
+        },
+        {
+          "args": "16",
+          "function": "after all",
+          "result": "2"
+        },
+        {
+          "args": "17",
+          "function": "after all",
+          "result": "305419896"
+        },
+        {
+          "args": "18",
+          "function": "after all",
+          "result": "6"
+        },
+        {
+          "args": "19",
+          "function": "after all",
+          "result": "8738"
+        },
+        {
+          "args": "20",
+          "function": "after all",
+          "result": "1633771873"
+        },
+        {
+          "args": "21",
+          "function": "after all",
+          "result": "1650614882"
+        },
+        {
+          "args": "22",
+          "function": "after all",
+          "result": "1667457891"
+        },
+        {
+          "args": "23",
+          "function": "after all",
+          "result": "1684300900"
+        },
+        {
+          "args": "24",
+          "function": "after all",
+          "result": "1701143909"
+        },
+        {
+          "args": "25",
+          "function": "after all",
+          "result": "1717986918"
+        },
+        {
+          "args": "26",
+          "function": "after all",
+          "result": "1734829927"
+        },
+        {
+          "args": "27",
+          "function": "after all",
+          "result": "2"
+        },
+        {
+          "args": "28",
+          "function": "after all",
+          "result": "1768515945"
+        },
+        {
+          "args": "29",
+          "function": "after all",
+          "result": "1"
+        },
+        {
+          "args": "30",
+          "function": "after all",
+          "result": "0"
+        },
+        {
+          "args": "31",
+          "function": "after all",
+          "result": "33"
+        },
+        {
+          "args": "32",
+          "function": "after all",
+          "result": "0"
+        },
+        {
+          "args": "33",
+          "function": "after all",
+          "result": "2"
+        },
+        {
+          "args": "34",
+          "function": "after all",
+          "result": "3"
+        },
+        {
+          "args": "35",
+          "function": "after all",
+          "result": "17476"
+        },
+        {
+          "args": "36",
+          "function": "after all",
+          "result": "1432778632"
+        },
+        {
+          "args": "",
+          "function": "PrefGetPreferences",
+          "result": "000405010801030203010000010100000002"
+        },
+        {
+          "args": "the first part set",
+          "function": "block",
+          "result": "0004020300010203000102030001020300010900123456780600222261616161626262626363"
+        },
+        {
+          "args": "the first part set",
+          "function": "block's rest",
+          "result": "6363646464646565656566666666676767676969696901000000002100000203444455667788"
+        },
+        {
+          "args": "0",
+          "function": "after the first part",
+          "result": "4"
+        },
+        {
+          "args": "1",
+          "function": "after the first part",
+          "result": "2"
+        },
+        {
+          "args": "2",
+          "function": "after the first part",
+          "result": "3"
+        },
+        {
+          "args": "3",
+          "function": "after the first part",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "after the first part",
+          "result": "1"
+        },
+        {
+          "args": "5",
+          "function": "after the first part",
+          "result": "2"
+        },
+        {
+          "args": "6",
+          "function": "after the first part",
+          "result": "3"
+        },
+        {
+          "args": "7",
+          "function": "after the first part",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "after the first part",
+          "result": "1"
+        },
+        {
+          "args": "9",
+          "function": "after the first part",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "after the first part",
+          "result": "1"
+        },
+        {
+          "args": "11",
+          "function": "after the first part",
+          "result": "0"
+        },
+        {
+          "args": "12",
+          "function": "after the first part",
+          "result": "1"
+        },
+        {
+          "args": "13",
+          "function": "after the first part",
+          "result": "2"
+        },
+        {
+          "args": "14",
+          "function": "after the first part",
+          "result": "3"
+        },
+        {
+          "args": "15",
+          "function": "after the first part",
+          "result": "9"
+        },
+        {
+          "args": "16",
+          "function": "after the first part",
+          "result": "0"
+        },
+        {
+          "args": "17",
+          "function": "after the first part",
+          "result": "305419896"
+        },
+        {
+          "args": "18",
+          "function": "after the first part",
+          "result": "6"
+        },
+        {
+          "args": "19",
+          "function": "after the first part",
+          "result": "8738"
+        },
+        {
+          "args": "put back",
+          "function": "block",
+          "result": "0004170007000100020000000000020300010000000004740100010F6461746561646472746F"
+        },
+        {
+          "args": "put back",
+          "function": "block's rest",
+          "result": "646F6D656D6F63616C6373796E636C6E636873796E6301000040004000400100271075333238"
+        },
+        {
+          "args": "5",
+          "function": "LocGetNumberSeparators",
+          "result": "11310"
+        },
+        {
+          "args": "6",
+          "function": "LocGetNumberSeparators",
+          "result": "11310"
+        },
+        {
+          "args": "7",
+          "function": "LocGetNumberSeparators",
+          "result": "11310"
+        },
+        {
+          "args": "5",
+          "function": "FntDefineFont",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

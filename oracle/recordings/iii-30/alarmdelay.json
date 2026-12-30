@@ -1,0 +1,94 @@
+{
+  "case": "alarmdelay",
+  "caseHash": "sha256:8ebd31b51175e404d31998b6c5416bdc406643c48e4ca52e4ae9b2206d8a09a6",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "ticks of 400",
+          "function": "SysTaskDelay",
+          "result": "100"
+        },
+        {
+          "args": "after the delay",
+          "function": "launches",
+          "result": "0"
+        },
+        {
+          "args": "after the delay",
+          "function": "event",
+          "result": "4269"
+        },
+        {
+          "args": "after the delay",
+          "function": "launches after the events",
+          "result": "2"
+        },
+        {
+          "args": "after the delay",
+          "function": "the last's command",
+          "result": "7"
+        },
+        {
+          "args": "after the delay ended",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "before it is due",
+          "function": "launches",
+          "result": "2"
+        },
+        {
+          "args": "after a second delay",
+          "function": "launches",
+          "result": "2"
+        },
+        {
+          "args": "after",
+          "function": "AlmGetAlarm",
+          "result": "1"
+        },
+        {
+          "args": "after the second",
+          "function": "event",
+          "result": "4269"
+        },
+        {
+          "args": "after the second",
+          "function": "launches after the events",
+          "result": "4"
+        },
+        {
+          "args": "after the second",
+          "function": "the last's command",
+          "result": "7"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

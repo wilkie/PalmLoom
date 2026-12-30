@@ -1,0 +1,3 @@
+about = "An alarm come due while the program is in SysTaskDelay"
+configurations = ["iii-30"]
+timeout = 300

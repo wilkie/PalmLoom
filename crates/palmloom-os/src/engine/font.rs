@@ -180,8 +180,10 @@ impl Engine {
     pub(super) fn fnt_define_font(&mut self) -> Answer {
         let font = self.byte_arg(0)?;
         let at = self.arg32(2)?;
+        // One below is kept where no text of the font's is looked for
+        // [read out: Palm III ROM 3.0 +$3831E; measured: case:prefall].
         if font < 128 {
-            return fault(format!("FntDefineFont of font {font}: not measured"));
+            return self.answer_number(0);
         }
         self.defined_glyphs(at)?;
         self.defined_fonts.retain(|(id, _)| *id != font);

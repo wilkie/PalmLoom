@@ -1,0 +1,3 @@
+about = "Every choice of the system preferences set and read back, and the block they are kept in"
+configurations = ["iii-30"]
+timeout = 300

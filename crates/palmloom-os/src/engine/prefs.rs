@@ -29,10 +29,6 @@ pub(super) struct Prefs {
     set: BTreeMap<(u32, u16, bool), (u16, Vec<u8>)>,
     /// The password, where one is set.
     password: Option<Vec<u8>>,
-    /// The system's preferences, where a program has set them.
-    system: Option<[u8; 18]>,
-    /// The choices `PrefSetPreference` has changed.
-    choices: BTreeMap<u8, u32>,
     /// The seconds before the device turns itself off, where a program
     /// has set them.
     auto_off: Option<u16>,
@@ -59,51 +55,83 @@ const KEY_RATES: ([u16; 3], bool) = ([50, 12, 200], false);
 /// [measured: case:prefset].
 const VOLUMES: [u16; 3] = [64; 3];
 
-/// The volumes' choices, the system's, the game's and the alarm's, which
-/// are not of the eighteen bytes: changed, read back so, and each one's
-/// level -- choices 8, 9 and 10, bytes 9, 10 and 11 -- off, 1, for a
-/// volume of nought, else on, nought [measured: case:prefset].
-const VOLUME_CHOICES: [u8; 3] = [30, 31, 32];
-
-/// The hard buttons' applications' creators, choices 20 to 26 -- the
-/// four buttons, the calculator's, the cradle's and the launcher's --
-/// which are not of the eighteen bytes: changed, read back so [measured:
-/// case:prefset].
-const CREATOR_CHOICES: std::ops::RangeInclusive<u8> = 20..=26;
-
 /// The seconds before the device turns itself off, after the reset: the
 /// two minutes Auto-off shows [measured: case:prefset].
 const AUTO_OFF_SECONDS: u16 = 120;
 
-/// The choices `PrefSetPreference` is measured changing, each with its
-/// byte of the system's preferences: `prefAutoOffDuration`, byte 8;
-/// `prefWeekStartDay`, byte 5; the date, long date, time and number
-/// formats, bytes 3, 4, 6 and 7 [measured: case:prefset]; private records
-/// hidden and the device locked, bytes 12 and 13 [read out: Palm III ROM
-/// 3.0 +$1D9E8; measured: case:corpus/lockmehidden].
-const CHANGED: [(u8, usize); 8] = [(7, 8), (4, 5), (2, 3), (3, 4), (5, 6), (6, 7), (11, 12), (12, 13)];
+/// The bytes the system's preferences are kept in, Saved Preferences'
+/// `psys` 0, the version first.
+const BLOCK: usize = 76;
 
-/// The country's choice, `prefCountry`, byte 2.
-const COUNTRY: u8 = 1;
+/// Where a choice of the system's preferences is in the block.
+#[derive(Debug, Clone, Copy)]
+enum Place {
+    Byte(usize),
+    Word(usize),
+    Long(usize),
+    /// The volume there: the choice, 1 for none and else nought; set, a
+    /// volume of none or of 64.
+    Level(usize),
+    /// A volume, and the byte of its level, which follows it as it is set.
+    Volume(usize, usize),
+    /// A byte, or a word, set by nothing.
+    ByteKept(usize),
+    WordKept(usize),
+    /// The bit of the word's that hides nothing more.
+    Bit(usize),
+}
+
+/// Each choice's place [read out: Palm III ROM 3.0 +$1D6F8, +$1D91C;
+/// measured: case:prefall].
+const CHOICES: [Place; 37] = [
+    Place::Word(0),
+    Place::Byte(2),
+    Place::Byte(3),
+    Place::Byte(4),
+    Place::Byte(5),
+    Place::Byte(6),
+    Place::Byte(7),
+    Place::Byte(8),
+    Place::Level(62),
+    Place::Level(64),
+    Place::Level(66),
+    Place::Byte(12),
+    Place::Byte(13),
+    Place::ByteKept(14),
+    Place::ByteKept(15),
+    Place::Byte(18),
+    Place::Bit(16),
+    Place::Long(20),
+    Place::Byte(24),
+    Place::Word(26),
+    Place::Long(28),
+    Place::Long(32),
+    Place::Long(36),
+    Place::Long(40),
+    Place::Long(44),
+    Place::Long(48),
+    Place::Long(52),
+    Place::WordKept(16),
+    Place::Long(56),
+    Place::Byte(60),
+    Place::Volume(62, 9),
+    Place::Volume(64, 10),
+    Place::Volume(66, 11),
+    Place::Byte(68),
+    Place::Byte(69),
+    Place::Word(70),
+    Place::Long(72),
+];
 
 impl Engine {
     /// Whether a program has set any preference that the preferences'
-    /// databases do not follow. The system's eighteen bytes, the hard
-    /// buttons' applications and the volumes' choices they do
-    /// (`set_system`, `pref_set_preference`); the default volumes and the
+    /// databases do not follow: the password, a resource of Unsaved
+    /// Preferences' made of it, not measured. The default volumes and the
     /// time before turning off are not in them [measured:
     /// case:prefsysdb2, `SndSetDefaultVolume` and `SysSetAutoOffTime`
-    /// changing nothing there]. The password, a resource of Unsaved
-    /// Preferences' made of it, not measured, they do not.
+    /// changing nothing there].
     pub(super) fn preferences_set(&self) -> bool {
-        let followed = |choice: &u8| {
-            CHANGED.iter().any(|(changed, _)| changed == choice)
-                || CREATOR_CHOICES.contains(choice)
-                || VOLUME_CHOICES.contains(choice)
-                || (8..=10).contains(choice)
-                || *choice == COUNTRY
-        };
-        self.prefs.password.is_some() || !self.prefs.choices.keys().all(followed)
+        self.prefs.password.is_some()
     }
 
     /// `void PrefGetPreferences(SystemPreferencesPtr p)`: 213,100 clocks,
@@ -130,50 +158,32 @@ impl Engine {
 
     /// The decimal point of the number format the preferences choose.
     pub(super) fn decimal_point(&self) -> Result<u8, super::Stop> {
-        let format = self.system_preferences()[7];
-        let Some(&[_, point]) = SEPARATORS.get(usize::from(format)) else {
-            return fault(format!("number format {format}: not measured"));
-        };
-        Ok(point)
+        Ok(separators_of(self.system_preferences()[7])[1])
     }
 
-    /// The system's preferences' eighteen bytes, as set or as the reset
-    /// leaves them.
+    /// The block the system's preferences are kept in: Saved Preferences'
+    /// `psys` 0, or as the reset leaves it where there is none.
+    fn preference_block(&self) -> [u8; BLOCK] {
+        let kept = self.saved_system().and_then(|at| self.bytes(at, BLOCK as u32).ok());
+        kept.unwrap_or_else(super::reset::saved_system).try_into().unwrap_or([0; BLOCK])
+    }
+
+    /// The system's preferences' first eighteen bytes.
     pub(super) fn system_preferences(&self) -> [u8; 18] {
-        self.prefs.system.unwrap_or(SYSTEM)
+        let block = self.preference_block();
+        std::array::from_fn(|index| block[index])
     }
 
     /// `void PrefSetPreferences(SystemPreferencesPtr p)`: the eighteen
-    /// bytes `PrefGetPreferences` gives, kept for it to give again
-    /// [measured: case:security, the Security program's private records
-    /// shown and hidden]. The country, the formats and Auto-off changed,
-    /// `PrefGetPreference` answers them so; the sound levels, it does not,
-    /// nor is `SysSetAutoOffTime`'s time changed [measured:
-    /// case:prefsetall]. The version changed is not measured.
+    /// bytes `PrefGetPreferences` gives, written over the first of the
+    /// block, in place, no change counted [measured: case:security,
+    /// case:prefsetall, case:prefsysdb, case:prefall]. The version changed
+    /// is not measured: the system makes the block anew by it.
     pub(super) fn pref_set_preferences(&mut self) -> Answer {
-        let at = self.arg32(0)?;
-        let mut system = [0; 18];
-        for (index, byte) in system.iter_mut().enumerate() {
-            *byte = self.byte(at + index as u32)?;
-        }
+        let system = self.bytes(self.arg32(0)?, 18)?;
         if system[..2] != self.system_preferences()[..2] {
             return fault("PrefSetPreferences changing the version: not measured");
         }
-        for (choice, at) in [(COUNTRY, 2)].into_iter().chain(CHANGED) {
-            let value = u32::from(system[at]);
-            if self.choice(choice) != Some(value) {
-                self.prefs.choices.insert(choice, value);
-            }
-        }
-        self.set_system(system)
-    }
-
-    /// The system's preferences kept, and written over the first eighteen
-    /// bytes of Saved Preferences' `psys` 0, in place, no change counted
-    /// [measured: case:prefsysdb, the time format, the week's start and
-    /// private records hidden].
-    fn set_system(&mut self, system: [u8; 18]) -> Answer {
-        self.prefs.system = Some(system);
         self.write_saved_system(0, &system)
     }
 
@@ -414,53 +424,13 @@ const EXG_NOT_SUPPORTED: i32 = 0x1502;
 const NO_INFRARED: u16 = 11740;
 const RECEIVE_OFF: u16 = 11730;
 
-/// What `PrefGetPreference` answers of each choice after a reset, 0 to 36:
-/// the version, the country, the formats, the hard buttons' creators, the
-/// sound volumes... [measured: case:preference]. The debug ROM stops at
-/// 37; past 36, not measured.
-const CHOICES: [u32; 37] = [
-    4,
-    23,
-    0,
-    7,
-    0,
-    1,
-    0,
-    2,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1140,
-    1,
-    271,
-    0x6461_7465,
-    0x6164_6472,
-    0x746F_646F,
-    0x6D65_6D6F,
-    0x6361_6C63,
-    0x7379_6E63,
-    0x6C6E_6368,
-    0,
-    0x7379_6E63,
-    1,
-    64,
-    64,
-    64,
-    1,
-    0,
-    10000,
-    0x7533_3238,
-];
-
 /// Each number format's thousands separator and decimal point
 /// [measured: case:preference].
 const SEPARATORS: [[u8; 2]; 5] = [*b",.", *b".,", *b" ,", *b"'.", *b"',"];
+
+fn separators_of(format: u8) -> [u8; 2] {
+    SEPARATORS.get(usize::from(format)).copied().unwrap_or(SEPARATORS[0])
+}
 
 impl Engine {
     /// `Boolean PwdExists(void)`: whether a password is set; after a
@@ -517,63 +487,35 @@ impl Engine {
     }
 
     /// `void PrefSetPreference(SystemPreferencesChoice choice, UInt32
-    /// value)`: set to what it is, nothing changed [measured:
-    /// case:prefgeneral#launch, the General panel setting the auto-off
-    /// it shows; case:prefformats#launch, the Formats panel its time
-    /// format]. Auto-off, the week's first day or a format changed is
-    /// read back so, and is its byte of the system's preferences
-    /// [measured: case:prefset]; a volume or a hard button's application,
-    /// read back so. Any other changed is not measured.
+    /// value)`: as much of it as the choice's place holds, written there,
+    /// no change counted; a choice there is none of, or that nothing sets,
+    /// nothing [measured: case:prefset, case:prefsysdb2, case:prefall].
     pub(super) fn pref_set_preference(&mut self) -> Answer {
         let choice = self.byte(self.cpu.registers.sp())?;
         let value = self.arg32(2)?;
-        if self.choice(choice) == Some(value) {
+        let Some(&place) = CHOICES.get(usize::from(choice)) else {
             return Ok(());
-        }
-        // A hard button's application, written over its four bytes of
-        // Saved Preferences' `psys` 0, from 28 [measured: case:prefsysdb2,
-        // the first's; the others', the slots after it, where the reset's
-        // creators lie in its bytes].
-        if CREATOR_CHOICES.contains(&choice) {
-            self.prefs.choices.insert(choice, value);
-            let at = 28 + 4 * u32::from(choice - CREATOR_CHOICES.start());
-            return self.write_saved_system(at, &value.to_be_bytes());
-        }
-        // A volume, written over its two bytes, from 62 [measured:
-        // case:prefsysdb2, the system's; the game's and the alarm's, the
-        // slots after it, where the reset's lie], and its level.
-        if let Some(index) = VOLUME_CHOICES.iter().position(|&volume| volume == choice) {
-            let Ok(amplitude) = u16::try_from(value) else {
-                return fault(format!("PrefSetPreference({choice}, {value}): not measured"));
-            };
-            self.prefs.choices.insert(choice, value);
-            let level = u8::from(value == 0);
-            self.prefs.choices.insert(8 + index as u8, u32::from(level));
-            self.write_saved_system(62 + 2 * index as u32, &amplitude.to_be_bytes())?;
-            let mut system = self.system_preferences();
-            system[9 + index] = level;
-            return self.set_system(system);
-        }
-        // A level of an older System's: its volume, 64 where the level is
-        // nought and else none, the level's own byte left [read out: Palm
-        // III ROM 3.0 +$1D9A6; measured: case:corpus/plumbquiet].
-        if let 8..=10 = choice {
-            let index = choice - 8;
-            let amplitude = if value as u8 == 0 { 64_u16 } else { 0 };
-            self.prefs.choices.insert(VOLUME_CHOICES[usize::from(index)], u32::from(amplitude));
-            self.prefs.choices.insert(choice, u32::from(amplitude == 0));
-            return self.write_saved_system(62 + 2 * u32::from(index), &amplitude.to_be_bytes());
-        }
-        let Ok(byte) = u8::try_from(value) else {
-            return fault(format!("PrefSetPreference({choice}, {value}): not measured"));
         };
-        let Some(&(_, at)) = CHANGED.iter().find(|(changed, _)| *changed == choice) else {
-            return fault(format!("PrefSetPreference({choice}, {value}): not measured"));
-        };
-        self.prefs.choices.insert(choice, value);
-        let mut system = self.system_preferences();
-        system[at] = byte;
-        self.set_system(system)
+        let (byte, word) = ([value as u8], (value as u16).to_be_bytes());
+        match place {
+            // The version: the system makes the block anew by it.
+            Place::Word(0) if self.choice(choice) != value & 0xFFFF => {
+                fault("PrefSetPreference of the version: not measured")
+            }
+            Place::Byte(at) => self.write_saved_system(at, &byte),
+            Place::Word(at) => self.write_saved_system(at, &word),
+            Place::Long(at) => self.write_saved_system(at, &value.to_be_bytes()),
+            Place::Level(at) => self.write_saved_system(at, if byte[0] == 0 { &[0, 64] } else { &[0, 0] }),
+            Place::Volume(at, level) => {
+                self.write_saved_system(at, &word)?;
+                self.write_saved_system(level, &[u8::from(value == 0)])
+            }
+            Place::Bit(at) => {
+                let low = self.preference_block()[at + 1];
+                self.write_saved_system(at + 1, &[low & !2 | if value == 0 { 0 } else { 2 }])
+            }
+            Place::ByteKept(_) | Place::WordKept(_) => Ok(()),
+        }
     }
 
     /// `void SndSetDefaultVolume(UInt16 *alarmAmpP, UInt16 *sysAmpP,
@@ -618,36 +560,35 @@ impl Engine {
         Ok(())
     }
 
-    /// A choice's value: as `PrefSetPreference` changed it, or as the
-    /// reset leaves it.
-    pub(super) fn choice(&self, choice: u8) -> Option<u32> {
-        self.prefs
-            .choices
-            .get(&choice)
-            .or_else(|| CHOICES.get(usize::from(choice)))
-            .copied()
+    /// A choice of the system's preferences, nought for one there is none
+    /// of [measured: case:preference, case:prefall].
+    pub(super) fn choice(&self, choice: u8) -> u32 {
+        let block = self.preference_block();
+        let word = |at: usize| u32::from(u16::from_be_bytes([block[at], block[at + 1]]));
+        match CHOICES.get(usize::from(choice)) {
+            Some(&(Place::Byte(at) | Place::ByteKept(at))) => u32::from(block[at]),
+            Some(&(Place::Word(at) | Place::WordKept(at) | Place::Volume(at, _))) => word(at),
+            Some(&Place::Long(at)) => word(at) << 16 | word(at + 2),
+            Some(&Place::Level(at)) => u32::from(word(at) == 0),
+            Some(&Place::Bit(at)) => word(at) & 2,
+            None => 0,
+        }
     }
 
     /// `UInt32 PrefGetPreference(SystemPreferencesChoice choice)`.
     pub(super) fn pref_get_preference(&mut self) -> Answer {
         // An enumeration of a byte, pushed as a word's first.
         let choice = self.byte(self.cpu.registers.sp())?;
-        let Some(value) = self.choice(choice) else {
-            return fault(format!(
-                "PrefGetPreference of choice {choice}: not measured"
-            ));
-        };
-        self.cpu.registers.d[0] = value;
+        self.cpu.registers.d[0] = self.choice(choice);
         Ok(())
     }
 
     /// `void LocGetNumberSeparators(NumberFormatType numberFormat, Char
-    /// *thousandSeparator, Char *decimalSeparator)`: a character each.
+    /// *thousandSeparator, Char *decimalSeparator)`: a character each, the
+    /// first format's for one there is none of [measured: case:prefall].
     pub(super) fn loc_get_number_separators(&mut self) -> Answer {
         let format = self.byte(self.cpu.registers.sp())?;
-        let Some(&[thousands, decimal]) = SEPARATORS.get(usize::from(format)) else {
-            return fault(format!("number format {format}: not measured"));
-        };
+        let [thousands, decimal] = separators_of(format);
         let (to_thousands, to_decimal) = (self.arg32(2)?, self.arg32(6)?);
         self.write(to_thousands, &[thousands])?;
         self.write(to_decimal, &[decimal])

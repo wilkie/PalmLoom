@@ -65,6 +65,11 @@ fn bytes(hex: &str) -> Vec<u8> {
     digits.chunks(2).map(|pair| pair[0] << 4 | pair[1]).collect()
 }
 
+/// The system's saved preferences as the reset leaves them.
+pub(super) fn saved_system() -> Vec<u8> {
+    bytes(SAVED[0].2)
+}
+
 fn resources(listed: &[(&[u8; 4], u16, &str)]) -> Vec<(u32, u16, Vec<u8>)> {
     listed
         .iter()
