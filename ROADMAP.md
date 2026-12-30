@@ -2149,7 +2149,7 @@ program sleeps for a time come after the tap that wakes it
 YahtC shakes its dice as many times as the tick says, and U-Boat shows two
 pictures in every play: neither has such a case.
 
-The last fifteen on the list agree, 3D Demo to Dali Clock, and Caviste, which
+The last sixteen on the list agree, 3D Demo to Dali Clock, and Caviste, which
 stopped here in every play; with them, two plays that stopped here and not on
 the device. A list a program draws has its own font set for each item
 (`corpus/biotablekeys`). `DmWrite` writes any chunk with a handle, the dynamic
@@ -2160,6 +2160,16 @@ ships, Big Clip's marquee, Dali Clock's digits, a page of BackGammon
 being wiped in), and Caviste's form showing memory it never set. AppMan
 switches to a program it never found, by what is on the stack, and is not
 modelled.
+
+Of three thousand plays replayed here alone, a few dozen stop short, and those
+not of the Net Library are measured now. `FrmGetFormId` reads the word where a
+form has its id, whatever it is given (`corpus/dinkypadclosed`);
+`DmNumRecords` of nil is none (`corpus/mtchstatnil`); a field whose text is one
+of the program's own resources is typed into, the resource growing
+(`corpus/patiencetyped`); `SysLaunchConsole` opens the serial port for the
+debugger's console (`corpus/fpsutpr3console`); and a table asked for an item
+past its columns is the same alert (`corpus/todoplustable`). PilHack, which
+looks at all of memory, still stops where it asks for what is not modelled.
 
 ## Risks
 

@@ -754,6 +754,14 @@ impl Engine {
             self.cpu.registers.d[0] = kept.len() as u32;
             return Ok(());
         }
+        // Of nil, the count where the pointer in low memory leads, no check
+        // made: nothing is there [read out: Palm III ROM 3.0 +$FB06; measured:
+        // case:corpus/mtchstatnil].
+        if self.arg32(0)? == 0 {
+            let header = self.read32(6)?;
+            self.cpu.registers.d[0] = self.read32_or_nothing(header.wrapping_add(26)) >> 16;
+            return Ok(());
+        }
         let database = self.opened(self.arg32(0)?)?.0;
         let count = database.records.len() + database.resources.len();
         self.cpu.registers.d[0] = count as u32;

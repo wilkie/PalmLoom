@@ -3574,14 +3574,12 @@ impl Engine {
 
     /// `UInt16 FrmGetFormId(const FormType *formP)`.
     ///
-    /// Of no form, what low memory holds there, the top of the trap
-    /// dispatcher's address in its vector [measured: case:nilform].
+    /// Of whatever it is given, the word where a form has its id: of nil,
+    /// the top of the trap dispatcher's address in its vector [measured:
+    /// case:nilform]; of a form closed, what its chunk still holds
+    /// [measured: case:corpus/dinkypadclosed].
     pub(super) fn frm_get_form_id(&mut self) -> Answer {
-        if self.arg32(0)? == 0 {
-            self.cpu.registers.d[0] = 0x10C0;
-            return Ok(());
-        }
-        let form = self.form_arg()?;
+        let form = self.arg32(0)?;
         self.cpu.registers.d[0] = u32::from(self.read16(form + FORM_ID)?);
         Ok(())
     }

@@ -140,6 +140,10 @@ impl Engine {
             open.opens += 1;
             return Ok(ALREADY_OPEN);
         }
+        self.open_port(baud)
+    }
+
+    fn open_port(&mut self, baud: u32) -> Result<u32, super::Stop> {
         let (Some(globals), Some(buffer)) =
             (self.new_chunk(DYNAMIC, GLOBALS, None), self.new_chunk(DYNAMIC, BUFFER, None))
         else {
@@ -157,6 +161,29 @@ impl Engine {
         });
         self.set_port([baud, OPENED_WITH, CTS_TIMEOUT])?;
         Ok(0)
+    }
+
+    /// `Err SysLaunchConsole(void)`: the debugger's console, a task of its
+    /// own with a stack in the dynamic heap, the serial port opened for it;
+    /// nothing once it is there. No byte coming, it waits [read out: Palm
+    /// III ROM 3.0 +$630C; measured: case:corpus/fpsutpr3console].
+    pub(super) fn sys_launch_console(&mut self) -> Answer {
+        const CONSOLE_STACK: u32 = 0x146;
+        self.cpu.registers.d[0] = 0;
+        if self.read32(CONSOLE_STACK)? != 0 {
+            return Ok(());
+        }
+        if self.serial.is_some() {
+            return fault("SysLaunchConsole with the serial port open: not measured");
+        }
+        let Some(stack) = self.new_chunk(DYNAMIC, 0x600, None) else {
+            return fault("SysLaunchConsole with no room: not measured");
+        };
+        self.set_owner(stack, 0)?;
+        self.write32(CONSOLE_STACK, stack)?;
+        self.open_port(57_600)?;
+        self.cpu.registers.d[0] = 0;
+        Ok(())
     }
 
     /// `Err SerClose(UInt16 refNum)`: closed as often as it was opened.

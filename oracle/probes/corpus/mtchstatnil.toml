@@ -1,0 +1,197 @@
+about = "Match Statistics: the records counted of a database not open"
+program = "game-mtchstat"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [106, 111]
+
+[[timeline]]
+at = 2.20
+tap = [80, 151]
+
+[[timeline]]
+at = 2.95
+tap = [80, 151]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [86, 71]
+
+[[timeline]]
+at = 5.10
+tap = [14, 206]
+
+[[timeline]]
+at = 6.00
+tap = [15, 6]
+
+[[timeline]]
+at = 6.70
+tap = [81, 20]
+
+[[timeline]]
+at = 7.70
+keys = "x\ny"
+
+[[timeline]]
+at = 8.50
+picture = "p1"
+
+[[timeline]]
+at = 8.85
+tap = [86, 51]
+
+[[timeline]]
+at = 9.45
+tap = [14, 206]
+
+[[timeline]]
+at = 10.35
+tap = [45, 6]
+
+[[timeline]]
+at = 11.05
+tap = [51, 42]
+
+[[timeline]]
+at = 12.05
+tap = [115, 138]
+
+[[timeline]]
+at = 13.25
+picture = "p2"
+
+[[timeline]]
+at = 13.60
+tap = [14, 206]
+
+[[timeline]]
+at = 14.50
+tap = [75, 6]
+
+[[timeline]]
+at = 15.20
+tap = [51, 31]
+
+[[timeline]]
+at = 16.20
+keys = "Hi"
+
+[[timeline]]
+at = 16.80
+tap = [101, 91]
+
+[[timeline]]
+at = 18.00
+picture = "p3"
+
+[[timeline]]
+at = 18.35
+tap = [102, 27]
+
+[[timeline]]
+at = 18.95
+tap = [80, 143]
+
+[[timeline]]
+at = 19.70
+tap = [143, 151]
+
+[[timeline]]
+at = 20.65
+picture = "p4"
+
+[[timeline]]
+at = 21.00
+keys = "."
+
+[[timeline]]
+at = 21.60
+tap = [81, 55]
+
+[[timeline]]
+at = 22.35
+tap = [133, 68]
+
+[[timeline]]
+at = 23.30
+picture = "p5"
+
+[[timeline]]
+at = 23.65
+tap = [120, 123]
+
+[[timeline]]
+at = 24.25
+tap = [113, 153]
+
+[[timeline]]
+at = 25.25
+tap = [113, 153]
+
+[[timeline]]
+at = 26.45
+picture = "p6"
+
+[[timeline]]
+at = 26.80
+button = "down"
+
+[[timeline]]
+at = 27.55
+tap = [14, 206]
+
+[[timeline]]
+at = 28.45
+tap = [45, 6]
+
+[[timeline]]
+at = 29.15
+tap = [51, 31]
+
+[[timeline]]
+at = 30.15
+tap = [44, 138]
+
+[[timeline]]
+at = 30.95
+picture = "p7"
+
+[[timeline]]
+at = 31.30
+tap = [60, 95]
+
+[[timeline]]
+at = 31.90
+tap = [14, 206]
+
+[[timeline]]
+at = 32.80
+tap = [75, 6]
+
+[[timeline]]
+at = 33.50
+tap = [20, 42]
+
+[[timeline]]
+at = 34.50
+tap = [14, 206]
+
+[[timeline]]
+at = 35.40
+tap = [75, 6]
+
+[[timeline]]
+at = 36.10
+tap = [51, 31]
+
+[[timeline]]
+at = 37.30
+picture = "p8"

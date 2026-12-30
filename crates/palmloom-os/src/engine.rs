@@ -925,6 +925,7 @@ impl Engine {
             0xA0AC => self.sys_cur_app_database(),
             0xA0AE => self.sys_res_semaphore_create(),
             0xA0B8 => self.sys_lib_remove(),
+            0xA0BE => self.sys_launch_console(),
             0xA0B9 => self.sys_lib_tbl_entry(),
             0xA0AF => self.sys_res_semaphore(Semaphore::Delete),
             0xA0B0 => self.sys_res_semaphore(Semaphore::Reserve),
@@ -1476,6 +1477,11 @@ impl Engine {
     fn read32(&self, address: u32) -> Result<u32, Stop> {
         let read = self.machine.memory.read32(address & ADDRESS_MASK);
         read.ok_or_else(|| Stop::Fault(format!("a long read at {address:08x}, which is not RAM")))
+    }
+
+    /// A long as the bus gives it, nought where nothing is.
+    fn read32_or_nothing(&self, address: u32) -> u32 {
+        self.machine.memory.read32(address & ADDRESS_MASK).unwrap_or(0)
     }
 
     fn write(&mut self, address: u32, bytes: &[u8]) -> Answer {

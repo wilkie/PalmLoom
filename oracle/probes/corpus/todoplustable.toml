@@ -1,0 +1,37 @@
+about = "ToDo PLUS: a table's item asked for past its columns, the alert that shows"
+program = "game-todoplus"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [34, 123]
+
+[[timeline]]
+at = 2.20
+keys = "a"
+
+[[timeline]]
+at = 2.80
+tap = [80, 143]
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+tap = [159, 29]
+
+[[timeline]]
+at = 4.55
+tap = [54, 39]
+
+[[timeline]]
+at = 5.55
+button = "down"
+
+[[timeline]]
+at = 6.50
+picture = "p1"

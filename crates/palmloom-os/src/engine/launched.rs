@@ -286,6 +286,26 @@ impl Engine {
         u32::from(self.got.get(&handle) == Some(&(*b"code", 1, 0)))
     }
 
+    /// One of the program's own resources made another size, as a field
+    /// whose text it is grows it: the same handle, what it held kept
+    /// [measured: case:corpus/patiencetyped].
+    pub(super) fn resize_own_resource(&mut self, handle: u32, size: u32) -> Answer {
+        let Some(&(kind, id, _)) = self.got.get(&handle) else {
+            return fault("a resource's resize, not got");
+        };
+        let from = self.read32(handle)?;
+        let held = self.resource(kind, id).map_or(0, <[u8]>::len);
+        let mut data = (0..held as u32).map(|at| self.byte(from + at)).collect::<Result<Vec<u8>, Stop>>()?;
+        data.resize(size as usize, 0);
+        let to = if size as usize > held { self.chunk(size)? } else { from };
+        self.write(to, &data)?;
+        self.write32(handle, to)?;
+        if let Some((.., kept)) = self.resources.iter_mut().find(|(k, i, _)| k.0 == kind && *i == id) {
+            *kept = data;
+        }
+        Ok(())
+    }
+
     /// A resource locked once more, or unlocked once, by its handle
     /// [measured: case:reslocks]. One unlocked with no lock counted, as
     /// those PalmLoom's own workings lock are, is kept at nought: not

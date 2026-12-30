@@ -700,6 +700,10 @@ impl Engine {
 
     /// A handle's chunk unlocked once.
     pub(super) fn unlock_handle(&mut self, handle: u32) -> Answer {
+        if self.is_own_resource(handle) {
+            self.lock_resource(handle, false);
+            return Ok(());
+        }
         let (at, _) = self.handle_chunk(handle)?;
         self.unlock(at, "an unlock")
     }
@@ -1058,12 +1062,19 @@ impl Engine {
 
     /// A handle's chunk: where it is and its size.
     pub(super) fn handle_chunk(&self, handle: u32) -> Result<(u32, u32), Stop> {
+        if self.is_own_resource(handle) {
+            let at = self.read32(handle)?;
+            return Ok((at, self.resource_size_at(at)?.unwrap_or(0)));
+        }
         let (at, chunk) = self.handle(handle, "a record's chunk")?;
         Ok((at, chunk.size))
     }
 
     /// Resizes a chunk by its handle: the error, as `MemHandleResize`'s.
     pub(super) fn resize_handle(&mut self, handle: u32, size: u32) -> Result<u32, Stop> {
+        if self.is_own_resource(handle) {
+            return self.resize_own_resource(handle, size).map(|()| 0);
+        }
         let (at, _) = self.handle(handle, "resizing")?;
         self.resize(at, size, "resizing")
     }
@@ -1132,6 +1143,10 @@ impl Engine {
 
     /// A handle's chunk locked once more, and where it is.
     pub(super) fn lock_handle(&mut self, handle: u32) -> Result<u32, Stop> {
+        if self.is_own_resource(handle) {
+            self.lock_resource(handle, true);
+            return self.read32(handle);
+        }
         let (at, chunk) = self.handle(handle, "MemHandleLock")?;
         if chunk.locks >= 14 {
             return fault("a chunk locked a fifteenth time: not measured");

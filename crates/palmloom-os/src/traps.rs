@@ -214,6 +214,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA0B9, "SysLibTblEntry", 2),
     kept_trap(0xA0BA, "SysLibFind", 8),
     kept_trap(0xA0BC, "SysCopyStringResource", 6),
+    kept_trap(0xA0BE, "SysLaunchConsole", 0),
     kept_trap(0xA0C0, "SysSetAutoOffTime", 2),
     kept_trap(0xA0C1, "SysFormPointerArrayToStrings", 6),
     kept_trap(0xA0C2, "SysRandom", 4),

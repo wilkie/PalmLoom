@@ -1,0 +1,93 @@
+about = "Patience: a field typed into whose text is one of the program's resources"
+program = "game-patience"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [151, 146]
+
+[[timeline]]
+at = 2.20
+tap = [80, 143]
+
+[[timeline]]
+at = 3.20
+button = "up"
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [16, 151]
+
+[[timeline]]
+at = 5.25
+tap = [14, 206]
+
+[[timeline]]
+at = 6.15
+tap = [15, 6]
+
+[[timeline]]
+at = 6.85
+tap = [51, 20]
+
+[[timeline]]
+at = 7.85
+keys = "7"
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [28, 118]
+
+[[timeline]]
+at = 9.75
+tap = [78, 148]
+
+[[timeline]]
+at = 10.50
+tap = [23, 32]
+
+[[timeline]]
+at = 11.70
+picture = "p2"
+
+[[timeline]]
+at = 12.05
+tap = [91, 182]
+
+[[timeline]]
+at = 13.05
+tap = [102, 128]
+
+[[timeline]]
+at = 13.65
+keys = "a"
+
+[[timeline]]
+at = 14.45
+picture = "p3"
+
+[[timeline]]
+at = 14.80
+tap = [151, 154]
+
+[[timeline]]
+at = 15.80
+tap = [24, 151]
+
+[[timeline]]
+at = 16.55
+tap = [22, 106]
+
+[[timeline]]
+at = 17.75
+picture = "p4"

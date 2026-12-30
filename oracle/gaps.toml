@@ -138,6 +138,14 @@ agree = "4/9"
 reason = "The check box of corpus/list's gap: List sets it from what its buffer held before, on the pictures it shows on."
 
 [[gap]]
+case = "corpus/fpsutpr3console"
+configuration = "iii-30-install"
+where = { function = "drawn" }
+kind = "gap"
+agree = "0/9"
+reason = "The memory it says is used, 65K on the reference and 66K here, as in corpus/fpsutpr3keys. That it goes on once the console is launched, and the rest of its screens, agree."
+
+[[gap]]
 case = "corpus/fpsutpr3keys"
 configuration = "iii-30-install"
 where = { function = "drawn" }
