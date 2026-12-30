@@ -94,6 +94,7 @@ impl Engine {
     /// window events of it, and the window active before made so again. The
     /// button chosen, from the left.
     pub(super) fn alert(&mut self, id: u16, strings: [u32; 3]) -> Answer {
+        self.own_info()?;
         let Some(resource) = self.any_resource(*b"Talt", id) else {
             return fault(format!("Talt {id}: none"));
         };

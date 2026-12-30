@@ -2063,6 +2063,12 @@ Manager's globals, by low memory's pointer to them at 0x188: they are kept
 where the device has them, and as it does (`keyglobals`), and
 `KeyCurrentState` knows the first hard button.
 
+The long at A5 is the system's pointer to the program's `SysAppInfoType`, and
+every look for a resource goes by it (`appinfoptr`). PalmLoom kept it outside
+the guest; it is there now, so Rot13 Code, which encodes an empty field's nil
+text over its own globals, stops at its next menu as the device does
+(`corpus/rot13ckeys`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -1552,15 +1552,34 @@ impl Engine {
         if self.app_info == 0 {
             return fault("SysGetAppInfo without a program started with globals: not measured");
         }
+        let info = self.own_info()?;
         let (ui, action) = (self.arg32(0)?, self.arg32(4)?);
         if ui != 0 {
-            self.write32(ui, self.app_info)?;
+            self.write32(ui, info)?;
         }
         if action != 0 {
             self.write32(action, 0)?;
         }
-        self.cpu.registers.a[0] = self.app_info;
+        self.cpu.registers.a[0] = info;
         Ok(())
+    }
+
+    /// The program's `SysAppInfoType`, by the long at A5, in its globals,
+    /// where the system keeps it: every look at the resources and the
+    /// databases open starts there, and a program that has written over it
+    /// ends in a fatal exception, an address error, at the next [read out:
+    /// Palm III ROM 3.0's `SysGetAppInfo` and what calls it; measured:
+    /// case:appinfoptr, case:corpus/rot13ckeys, traced]. Of an even
+    /// address where nothing is, not measured.
+    pub(super) fn own_info(&self) -> Result<u32, Stop> {
+        if self.app_info == 0 {
+            return Ok(0);
+        }
+        let info = self.read32(self.cpu.registers.a[5] & 0x7FFF_FFFF)?;
+        if info & 1 != 0 {
+            return Err(Stop::Fatal { file: "", line: 0, message: "Fatal Exception" });
+        }
+        self.read32(info + 52).map(|_| info)
     }
 
     /// `Err SysAppStartup(SysAppInfoPtr *appInfoPP, MemPtr *prevGlobalsP,
@@ -1632,6 +1651,7 @@ impl Engine {
         self.write32(globals_out, globals)?;
         self.make_start_chunks()?;
         self.app_info = info;
+        self.write32(a5, info)?;
         self.cpu.registers.a[5] = a5;
         self.cpu.registers.d[0] = 0;
         Ok(())

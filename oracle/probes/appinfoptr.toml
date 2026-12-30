@@ -1,0 +1,3 @@
+about = "The long at A5, the pointer to the program's SysAppInfoType: what SysGetAppInfo answers by it, and by a copy"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

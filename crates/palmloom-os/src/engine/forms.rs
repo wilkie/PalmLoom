@@ -357,6 +357,7 @@ impl Engine {
 
     /// A form made from its `tFRM`, the program's or the System's.
     pub(super) fn init_form(&mut self, id: u16) -> Answer {
+        self.own_info()?;
         let Some(resource) = self.any_resource(*b"tFRM", id) else {
             return fault(format!("tFRM {id}: none"));
         };

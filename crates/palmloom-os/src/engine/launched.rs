@@ -167,6 +167,7 @@ impl Engine {
     }
 
     fn get_resource(&mut self, system_too: bool) -> Answer {
+        self.own_info()?;
         let kind = self.arg32(0)?.to_be_bytes();
         let id = self.arg16(4)?;
         // Of a database of resources in RAM opened last, its own only: its

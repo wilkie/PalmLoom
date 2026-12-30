@@ -154,6 +154,7 @@ impl Engine {
     /// locked, the program's [read out: Palm III ROM 3.0 +$48F88; measured:
     /// case:menucalls].
     fn load_menu(&mut self, id: u16) -> Result<Option<u32>, Stop> {
+        self.own_info()?;
         let Some(resource) = self.any_resource(*b"MBAR", id) else {
             return Ok(None);
         };

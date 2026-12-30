@@ -1,0 +1,79 @@
+{
+  "case": "appinfoptr",
+  "caseHash": "sha256:20169900373f00245a9bad45e0396a3f385aa561e0699dbde6c34957f6f51294",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "command",
+          "result": "0"
+        },
+        {
+          "args": "own",
+          "function": "answered is the long at A5",
+          "result": "1"
+        },
+        {
+          "args": "own",
+          "function": "ui is the long at A5",
+          "result": "1"
+        },
+        {
+          "args": "own",
+          "function": "action",
+          "result": "0"
+        },
+        {
+          "args": "own",
+          "function": "code 1 found",
+          "result": "1"
+        },
+        {
+          "args": "copy",
+          "function": "answered is the long at A5",
+          "result": "1"
+        },
+        {
+          "args": "copy",
+          "function": "ui is the long at A5",
+          "result": "1"
+        },
+        {
+          "args": "copy",
+          "function": "action",
+          "result": "0"
+        },
+        {
+          "args": "copy",
+          "function": "code 1 found",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
