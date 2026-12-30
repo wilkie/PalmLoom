@@ -1,0 +1,3 @@
+about = "File streams: opened in each mode, written, read, sought, truncated, used up, and each error"
+configurations = ["iii-30"]
+timeout = 300

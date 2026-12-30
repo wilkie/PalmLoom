@@ -2206,6 +2206,14 @@ one and `FrmRemoveObject`, the form's bytes the device's after each, and its
 pictures (`newforms`). An object added to a form made with no title, which the
 device writes over low memory, is still refused.
 
+Two hundred of the ROM's traps have no routine here, most of them the system's
+own; of the corpus's 292 programs few ask for any. File streams, 3.0's own and
+public, are done: `FileOpen` and the eight calls after it, over a database of
+blocks as the ROM keeps them (`filestream`). Still to do, commonest in the
+corpus first: the Exchange Manager's receiving (`ExgAccept`, `ExgReceive`,
+`ExgSend`), and what vexed22 asks of a stream sent as a database
+(`ExgDBRead`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

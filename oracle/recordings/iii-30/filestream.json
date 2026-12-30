@@ -1,0 +1,609 @@
+{
+  "case": "filestream",
+  "caseHash": "sha256:3cec6eff88cf747c342b1a4fd5999072ded52bc15412a0741544c778e6bf9e00",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "to read, none there",
+          "function": "FileOpen",
+          "result": "1 5636"
+        },
+        {
+          "args": "to write",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "new",
+          "function": "state",
+          "result": "0 0 0 0 0 0 0"
+        },
+        {
+          "args": "created",
+          "function": "FileControl",
+          "result": "0"
+        },
+        {
+          "args": "created is",
+          "function": "FileControl",
+          "result": "1"
+        },
+        {
+          "args": "database",
+          "function": "FileControl",
+          "result": "0"
+        },
+        {
+          "args": "its records",
+          "function": "FileControl",
+          "result": "0"
+        },
+        {
+          "args": "database, a wrong size",
+          "function": "FileControl",
+          "result": "5634"
+        },
+        {
+          "args": "none",
+          "function": "FileControl",
+          "result": "5634"
+        },
+        {
+          "args": "4 of 6",
+          "function": "FileWrite",
+          "result": "4 0"
+        },
+        {
+          "args": "written",
+          "function": "state",
+          "result": "24 24 0 0 0 0 0"
+        },
+        {
+          "args": "at the end",
+          "function": "FileRead",
+          "result": "0 5648 0000000000000000 0"
+        },
+        {
+          "args": "read at the end",
+          "function": "state",
+          "result": "24 24 0 1 0 0 0"
+        },
+        {
+          "args": "",
+          "function": "FileClearerr",
+          "result": "0"
+        },
+        {
+          "args": "cleared",
+          "function": "state",
+          "result": "24 24 0 0 0 0 0"
+        },
+        {
+          "args": "5 from the start",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "3 of 4",
+          "function": "FileRead",
+          "result": "3 0 666768696A6B6C6D 615926662"
+        },
+        {
+          "args": "the rest and more",
+          "function": "FileRead",
+          "result": "1 5648 7273747576777800 -1567809397"
+        },
+        {
+          "args": "read past",
+          "function": "state",
+          "result": "24 24 0 1 0 0 0"
+        },
+        {
+          "args": "-3 from the end",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "-2 from there",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "sought",
+          "function": "state",
+          "result": "19 24 0 0 0 0 0"
+        },
+        {
+          "args": "before the start",
+          "function": "FileSeek",
+          "result": "5645"
+        },
+        {
+          "args": "before the start",
+          "function": "state",
+          "result": "19 24 0 0 5647 0 0"
+        },
+        {
+          "args": "of no origin",
+          "function": "FileSeek",
+          "result": "5634"
+        },
+        {
+          "args": "nothing",
+          "function": "FileWrite",
+          "result": "0 0"
+        },
+        {
+          "args": "less than nothing",
+          "function": "FileWrite",
+          "result": "0 5634"
+        },
+        {
+          "args": "over",
+          "function": "FileWrite",
+          "result": "2 0"
+        },
+        {
+          "args": "",
+          "function": "FileRewind",
+          "result": "0"
+        },
+        {
+          "args": "all",
+          "function": "FileRead",
+          "result": "24 5648 6162636465666768 1144100108"
+        },
+        {
+          "args": "to 9",
+          "function": "FileTruncate",
+          "result": "0"
+        },
+        {
+          "args": "truncated",
+          "function": "state",
+          "result": "9 9 0 1 0 0 0"
+        },
+        {
+          "args": "to more",
+          "function": "FileTruncate",
+          "result": "5634"
+        },
+        {
+          "args": "",
+          "function": "FileFlush",
+          "result": "0"
+        },
+        {
+          "args": "open",
+          "function": "FileDelete",
+          "result": "5641"
+        },
+        {
+          "args": "",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "written",
+          "function": "database",
+          "result": "128 7374726D 504C7062"
+        },
+        {
+          "args": "written 0",
+          "function": "block",
+          "result": "17 44424C4B0000000961626364"
+        },
+        {
+          "args": "to read",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "created is, there before",
+          "function": "FileControl",
+          "result": "0"
+        },
+        {
+          "args": "to one to read",
+          "function": "FileWrite",
+          "result": "0 5646"
+        },
+        {
+          "args": "written to one to read",
+          "function": "state",
+          "result": "0 9 0 0 5647 0 0"
+        },
+        {
+          "args": "of one to read",
+          "function": "FileTruncate",
+          "result": "5646"
+        },
+        {
+          "args": "past the end, to read",
+          "function": "FileSeek",
+          "result": "5645"
+        },
+        {
+          "args": "destructive, to read",
+          "function": "FileControl",
+          "result": "5646"
+        },
+        {
+          "args": "to read",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "a big one",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "5000",
+          "function": "FileWrite",
+          "result": "5 0"
+        },
+        {
+          "args": "3192 more",
+          "function": "FileWrite",
+          "result": "399 0"
+        },
+        {
+          "args": "8192",
+          "function": "state",
+          "result": "8192 8192 0 0 0 0 0"
+        },
+        {
+          "args": "4090",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "over a block's end",
+          "function": "FileRead",
+          "result": "20 0 E6EDF4FB02091118 1206853030"
+        },
+        {
+          "args": "4094",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "over a block's end",
+          "function": "FileWrite",
+          "result": "10 0"
+        },
+        {
+          "args": "9000, past the end",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "grown",
+          "function": "state",
+          "result": "9000 9000 0 0 0 0 0"
+        },
+        {
+          "args": "big",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "again to update",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "4090",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "over a block's end, again",
+          "function": "FileRead",
+          "result": "20 0 E6EDF4FB30313233 -409568440"
+        },
+        {
+          "args": "to 4096",
+          "function": "FileTruncate",
+          "result": "0"
+        },
+        {
+          "args": "4096",
+          "function": "state",
+          "result": "4096 4096 0 0 0 0 0"
+        },
+        {
+          "args": "4096",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "4096",
+          "function": "database",
+          "result": "128 44415441 504C7062"
+        },
+        {
+          "args": "4096 0",
+          "function": "block",
+          "result": "4104 44424C4B0000100001080F16"
+        },
+        {
+          "args": "4096 1",
+          "function": "block",
+          "result": "4104 44424C4B0000000032333435"
+        },
+        {
+          "args": "to append",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "to append",
+          "function": "state",
+          "result": "0 4096 0 0 0 0 0"
+        },
+        {
+          "args": "appended",
+          "function": "FileWrite",
+          "result": "4 0"
+        },
+        {
+          "args": "appended",
+          "function": "state",
+          "result": "4100 4100 0 0 0 0 0"
+        },
+        {
+          "args": "4092",
+          "function": "FileSeek",
+          "result": "0"
+        },
+        {
+          "args": "the tail",
+          "function": "FileRead",
+          "result": "8 5648 F4FB30317461696C 1136242456"
+        },
+        {
+          "args": "appended",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "appended",
+          "function": "database",
+          "result": "128 44415441 504C7062"
+        },
+        {
+          "args": "appended 0",
+          "function": "block",
+          "result": "4104 44424C4B0000100001080F16"
+        },
+        {
+          "args": "appended 1",
+          "function": "block",
+          "result": "12 44424C4B000000047461696C"
+        },
+        {
+          "args": "to use up",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "destructive",
+          "function": "FileControl",
+          "result": "0"
+        },
+        {
+          "args": "used up",
+          "function": "FileRead",
+          "result": "4000 0 01080F161D242B32 1689366448"
+        },
+        {
+          "args": "some used up",
+          "function": "state",
+          "result": "4000 4100 0 0 0 0 0"
+        },
+        {
+          "args": "used up over a block's end",
+          "function": "FileRead",
+          "result": "98 0 70777E858C939AA1 -1131542345"
+        },
+        {
+          "args": "a block used up",
+          "function": "state",
+          "result": "2 4 0 0 0 0 0"
+        },
+        {
+          "args": "one being used up",
+          "function": "FileSeek",
+          "result": "5646"
+        },
+        {
+          "args": "one being used up",
+          "function": "FileWrite",
+          "result": "0 5646"
+        },
+        {
+          "args": "used up",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "used up",
+          "function": "database",
+          "result": "128 44415441 504C7062"
+        },
+        {
+          "args": "used up 0",
+          "function": "block",
+          "result": "12 44424C4B000000047461696C"
+        },
+        {
+          "args": "no name",
+          "function": "FileOpen",
+          "result": "0 5634"
+        },
+        {
+          "args": "no mode",
+          "function": "FileOpen",
+          "result": "0 5634"
+        },
+        {
+          "args": "two modes",
+          "function": "FileOpen",
+          "result": "0 5634"
+        },
+        {
+          "args": "a bit unknown",
+          "function": "FileOpen",
+          "result": "0 5634"
+        },
+        {
+          "args": "another type",
+          "function": "FileOpen",
+          "result": "1 5637"
+        },
+        {
+          "args": "another creator",
+          "function": "FileOpen",
+          "result": "1 5637"
+        },
+        {
+          "args": "another type, any will do",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "open already, to write",
+          "function": "FileOpen",
+          "result": "1 5641"
+        },
+        {
+          "args": "open already, to update",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "not to be overwritten",
+          "function": "FileOpen",
+          "result": "1 5638"
+        },
+        {
+          "args": "no stream",
+          "function": "FileOpen",
+          "result": "1 5649"
+        },
+        {
+          "args": "nil",
+          "function": "FileClose",
+          "result": "5643"
+        },
+        {
+          "args": "nil",
+          "function": "FileSeek",
+          "result": "5643"
+        },
+        {
+          "args": "none there",
+          "function": "FileDelete",
+          "result": "5636"
+        },
+        {
+          "args": "temporary",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "temporary, open",
+          "function": "database",
+          "result": "32896 74656D70 504C7062"
+        },
+        {
+          "args": "temporary",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "temporary, closed",
+          "function": "database",
+          "result": "none"
+        },
+        {
+          "args": "written over",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "nil",
+          "function": "FileWrite",
+          "result": "FileStream.c:858 null dataP passed"
+        },
+        {
+          "args": "nil",
+          "function": "FileRead",
+          "result": "FileStream.c:686 null baseP passed"
+        },
+        {
+          "args": "written over",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "written over",
+          "function": "database",
+          "result": "128 7374726D 504C7062"
+        },
+        {
+          "args": "to read into a record",
+          "function": "FileOpen",
+          "result": "1 0"
+        },
+        {
+          "args": "5 of 3 at 4",
+          "function": "FileDmRead",
+          "result": "5 0"
+        },
+        {
+          "args": "the record",
+          "function": "FileDmRead",
+          "result": "EEEEEEEEEDF4FB020911181F262D343B424950EE"
+        },
+        {
+          "args": "small",
+          "function": "FileDelete",
+          "result": "0"
+        },
+        {
+          "args": "big",
+          "function": "FileDelete",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

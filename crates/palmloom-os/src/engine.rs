@@ -52,6 +52,7 @@ mod save_clocks;
 mod scroll;
 mod serial;
 mod sounds;
+mod streams;
 mod strings;
 mod system;
 mod tables;
@@ -1002,6 +1003,15 @@ impl Engine {
             0xA330 => self.frm_new_bitmap(),
             0xA331 => self.frm_new_gadget(),
             0xA345 => self.frm_remove_object(),
+            0xA332 => self.file_open(),
+            0xA333 => self.file_close(),
+            0xA334 => self.file_delete(),
+            0xA335 => self.file_read_low(),
+            0xA336 => self.file_write(),
+            0xA337 => self.file_seek(),
+            0xA338 => self.file_tell(),
+            0xA339 => self.file_truncate(),
+            0xA33A => self.file_control(),
             0xA33B => self.frm_active_state(),
             0xA33C => self.sys_get_app_info(),
             0xA305 => self.flp_dispatch(),
