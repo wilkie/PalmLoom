@@ -410,7 +410,7 @@ const EXG_MEMORY: u16 = 0x1501;
 /// `exgErrNotSupported`.
 const EXG_NOT_SUPPORTED: i32 = 0x1502;
 /// The alerts of beaming with no infrared hardware, and of receiving off.
-const NO_INFRARED: u16 = 11740;
+pub(super) const NO_INFRARED: u16 = 11740;
 const RECEIVE_OFF: u16 = 11730;
 
 /// Each number format's thousands separator and decimal point

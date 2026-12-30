@@ -2046,6 +2046,7 @@ const IRDA_LIBRARY: u16 = 2;
 /// The reference number of the library `"Net.lib"` [measured: case:netopen].
 const NET_LIBRARY: u16 = 3;
 const IR_GET_SCANNING_MODE: u16 = 0x8001;
+const IR_SET_SCANNING_MODE: u16 = 0x8002;
 const DATA_RELOCATED: u16 = 0x0080;
 
 impl Engine {
@@ -2178,6 +2179,14 @@ impl Engine {
         if (selector, reference, op) == (EXG_LIB_CONTROL, IRDA_LIBRARY, IR_GET_SCANNING_MODE) {
             self.write(self.arg32(4)?, &[0])?;
             self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
+        // The reference has no infrared: its alert says so, and nothing is
+        // changed [read out: Palm III ROM 3.0 +$67FAC to +$67FDA;
+        // measured: case:corpus/beamreceive].
+        if (selector, reference, op) == (EXG_LIB_CONTROL, IRDA_LIBRARY, IR_SET_SCANNING_MODE) && self.arg32(4)? != 0 {
+            self.ask(0xA192, &streams::pushed().word(prefs::NO_INFRARED))?;
+            self.cpu.registers.d[0] = 5383;
             return Ok(());
         }
         fault(format!(

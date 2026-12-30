@@ -1,0 +1,69 @@
+about = "The low battery alert come up over the Address Book as its menu bar opens, the battery read low after a tap at the right edge"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [24, 34]
+
+[[timeline]]
+at = 35.00
+tap = [158, 100]
+
+[[timeline]]
+at = 41.20
+tap = [158, 100]
+
+[[timeline]]
+at = 47.40
+tap = [158, 100]
+
+[[timeline]]
+at = 48.60
+picture = "before"
+
+[[timeline]]
+at = 50.60
+tap = [14, 206]
+
+[[timeline]]
+at = 54.00
+picture = "alert"
+
+[[timeline]]
+at = 54.50
+tap = [20, 152]
+
+[[timeline]]
+at = 56.50
+picture = "after"
+
+[[timeline]]
+at = 57.00
+tap = [14, 206]
+
+[[timeline]]
+at = 58.20
+tap = [70, 7]
+
+[[timeline]]
+at = 59.30
+picture = "menu again"
+
+[[timeline]]
+at = 60.00
+tap = [120, 120]
+
+[[timeline]]
+at = 61.50
+tap = [60, 152]
+
+[[timeline]]
+at = 64.00
+picture = "new"

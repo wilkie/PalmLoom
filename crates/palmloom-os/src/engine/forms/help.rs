@@ -31,9 +31,6 @@ impl Engine {
         }
         self.help(help)?;
         self.events_taken_by_dialog();
-        if self.stop_queued() {
-            return fault("Applications tapped in the Tips of a system dialog: not measured");
-        }
         Ok(true)
     }
 

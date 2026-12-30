@@ -297,8 +297,13 @@ impl Engine {
                 }
                 continue;
             }
-            // Its title's "i", its Tips [measured: case:timetips].
+            // Its title's "i", its Tips [measured: case:timetips]; left by
+            // the Applications button, it is left too [measured:
+            // case:corpus/tipsleft2].
             if self.dialog_help(form, point)? {
+                if self.stop_queued() {
+                    break (false, (0, 0));
+                }
                 continue;
             }
             if let Some(answer) = self.select_time_tap(form, times, point)? {

@@ -142,8 +142,13 @@ impl Engine {
         // [measured: case:alerts].
         self.events.put_back_changes(changes);
         self.events.active = form;
-        self.draw = was_draw;
-        self.set_active_window(was_active);
+        // The form active before is drawn in, whatever was; the window
+        // drawn in is put back only where no form was active [read out:
+        // Palm III ROM 3.0 +$403BC to +$40438]: a menu open is let go of,
+        // its window with it.
+        let active = self.forms.active;
+        self.draw = if active == 0 { was_draw } else { active };
+        self.set_active_window(if active == 0 { was_active } else { active });
         self.cpu.registers.d[0] = chosen;
         Ok(())
     }

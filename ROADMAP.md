@@ -2310,6 +2310,18 @@ that returns with none named after it to the one last left. A database's
 reference is read after it is closed, as Jail and To Do Plus do, and Kids
 Pilot's patch of `SysUIAppSwitch` is called. Next more of the refusals.
 
+Random walks through the system's own programs, some 1,600 of them, taps
+and keys and menus from one to the next, found what a list of refusals
+would not have. HotSync opened a second time stopped, its transport library
+loaded already: a load takes the first entry free in the library table, or
+one more. The low battery's alert, come up as a menu was open, put back
+the window drawn in before it, the menu's, which was gone: the form active
+before is drawn in, and the window only where there was none. Set Time and
+the keyboard are left with their Tips, where the Applications button is
+tapped in those. And Preferences' Beam Receive, turned the other way,
+says that there is no infrared, and changes nothing. What stops a walk
+still is HotSync's Local Sync, which waits for a desktop.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

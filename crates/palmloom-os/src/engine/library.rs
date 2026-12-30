@@ -32,8 +32,11 @@ impl Engine {
     /// the reference 4 written and no error; its install entry sets no
     /// globals [measured: case:htal]. One there is no database of, the
     /// error `sysErrLibNotFound` and the reference -1, as Sony's, which
-    /// Lode Runner loads [measured: case:syslib]. A second library
-    /// loaded, and one in RAM, are not measured.
+    /// Lode Runner loads [measured: case:syslib]. Each load takes
+    /// the first entry free, one removed being so, and else one more,
+    /// loaded already or not [read out: Palm III ROM 3.0 +$7D44 to
+    /// +$7DEE; measured: case:corpus/hotsyncthrice]. One in RAM is not
+    /// measured.
     pub(super) fn sys_lib_load(&mut self) -> Answer {
         let (kind, creator, reference_at) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
         let database = self.rom_databases.iter().find(|database| {
@@ -48,18 +51,18 @@ impl Engine {
             self.cpu.registers.d[0] = 0x050A;
             return Ok(());
         };
-        if !self.libraries.is_empty() {
-            return fault("SysLibLoad of a second library: not measured");
-        }
         let Some(code) = self.rom_resource(database, *b"libr", 0) else {
             return fault("SysLibLoad of a library without its code: not measured");
         };
         let at = self.chunk(code.len() as u32)?;
         self.write(at, &code)?;
-        let entry = self.chunk(ENTRY)?;
+        let free = self.libraries.iter().find(|(_, loaded)| loaded.removed);
+        let (reference, entry) = match free.map(|(&reference, loaded)| (reference, loaded.entry)) {
+            Some(place) => place,
+            None => (FIRST_LOADED + self.libraries.len() as u16, self.chunk(ENTRY)?),
+        };
         self.write(entry, &[0; ENTRY as usize])?;
         self.write32(entry + 8, database)?;
-        let reference = FIRST_LOADED;
         let mut arguments = reference.to_be_bytes().to_vec();
         arguments.extend_from_slice(&entry.to_be_bytes());
         let error = self.call_now(at, &arguments)?;

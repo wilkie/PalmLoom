@@ -1,0 +1,37 @@
+about = "Set Time over the Date Book, its Tips opened and left by the Applications button"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "1"
+
+[[timeline]]
+at = 5.15
+tap = [37, 75]
+
+[[timeline]]
+at = 6.75
+tap = [9, 25]
+
+[[timeline]]
+at = 8.00
+picture = "set time"
+
+[[timeline]]
+at = 8.70
+tap = [150, 7]
+
+[[timeline]]
+at = 10.30
+picture = "tips"
+
+[[timeline]]
+at = 10.85
+tap = [14, 178]
+
+[[timeline]]
+at = 14.50
+picture = "launcher"

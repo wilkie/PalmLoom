@@ -214,7 +214,9 @@ impl Engine {
                 if tapped.is_some() {
                     return fault("the keyboard's control tapped: not measured");
                 }
-                self.dialog_help(form, point)?;
+                if self.dialog_help(form, point)? && self.stop_queued() {
+                    break;
+                }
                 continue;
             };
             // Its own does nothing [measured: case:keyboardswitch#own];

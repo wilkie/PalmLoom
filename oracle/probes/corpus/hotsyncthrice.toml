@@ -1,0 +1,45 @@
+about = "HotSync opened three times, left each time by the Applications button, its Log looked at"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [126, 67]
+
+[[timeline]]
+at = 7.80
+picture = "first"
+
+[[timeline]]
+at = 8.00
+tap = [14, 178]
+
+[[timeline]]
+at = 11.00
+tap = [126, 67]
+
+[[timeline]]
+at = 14.00
+picture = "second"
+
+[[timeline]]
+at = 14.30
+tap = [14, 178]
+
+[[timeline]]
+at = 17.30
+tap = [126, 67]
+
+[[timeline]]
+at = 20.30
+tap = [14, 153]
+
+[[timeline]]
+at = 22.50
+picture = "log"

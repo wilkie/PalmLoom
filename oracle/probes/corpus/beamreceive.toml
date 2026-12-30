@@ -1,0 +1,49 @@
+about = "Preferences' Beam Receive turned the other way, the alert of no infrared, and the panel after it"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [126, 100]
+
+[[timeline]]
+at = 8.15
+tap = [119, 142]
+
+[[timeline]]
+at = 9.00
+picture = "list"
+
+[[timeline]]
+at = 9.75
+tap = [95, 156]
+
+[[timeline]]
+at = 12.50
+picture = "alert"
+
+[[timeline]]
+at = 13.00
+tap = [25, 146]
+
+[[timeline]]
+at = 15.00
+picture = "panel"
+
+[[timeline]]
+at = 15.50
+tap = [14, 178]
+
+[[timeline]]
+at = 18.50
+tap = [126, 100]
+
+[[timeline]]
+at = 21.50
+picture = "again"
