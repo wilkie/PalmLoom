@@ -1,0 +1,244 @@
+{
+  "case": "pastends",
+  "caseHash": "sha256:1b0a0a1edf8ffb4696707de3f2c0b9b3e55e62dbe1fb1cd1061f495a147dd5ca",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 to 3",
+          "function": "DmMoveRecord",
+          "result": "0"
+        },
+        {
+          "args": "0 to 4",
+          "function": "DmMoveRecord",
+          "result": "DataMgr.c:3049 Err Moving rec"
+        },
+        {
+          "args": "3 to 0",
+          "function": "DmMoveRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "of a record after",
+          "function": "size",
+          "result": "5"
+        },
+        {
+          "args": "of a record after",
+          "function": "size",
+          "result": "6"
+        },
+        {
+          "args": "of a record after",
+          "function": "size",
+          "result": "4"
+        },
+        {
+          "args": "deleted",
+          "function": "DmResizeRecord",
+          "result": "MemoryMgrNew.c:2894 Nill ID"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "past the end",
+          "function": "DmResizeRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "no app info",
+          "function": "CategoryGetName",
+          "result": "MemoryMgrNew.c:2894 Nill ID"
+        },
+        {
+          "args": "the name",
+          "function": "CategoryGetName",
+          "result": "as it was"
+        },
+        {
+          "args": "no app info",
+          "function": "CategorySetName",
+          "result": "MemoryMgrNew.c:2894 Nill ID"
+        },
+        {
+          "args": "16",
+          "function": "CategoryGetName",
+          "result": "Category.c:462 Bad Category"
+        },
+        {
+          "args": "0",
+          "function": "DmQueryRecord of resources",
+          "result": "24928"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "DmQueryRecord of resources",
+          "result": "24928"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "DmQueryRecord of resources",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "514"
+        },
+        {
+          "args": "3",
+          "function": "DmQueryRecord of resources",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "514"
+        },
+        {
+          "args": "2 of 2",
+          "function": "DmResourceInfo",
+          "result": "DataMgr.c:6605 Index out of range"
+        },
+        {
+          "args": "its id after",
+          "function": "DmResourceInfo",
+          "result": "0"
+        },
+        {
+          "args": "2 of 2",
+          "function": "DmRemoveResource",
+          "result": "DataMgr.c:6240 Err detaching rsrc"
+        },
+        {
+          "args": "after",
+          "function": "DmNumResources",
+          "result": "2"
+        },
+        {
+          "args": "none of the name",
+          "function": "GrfGetMacro",
+          "result": "4102"
+        },
+        {
+          "args": "its length after",
+          "function": "GrfGetMacro",
+          "result": "30"
+        },
+        {
+          "args": "none",
+          "function": "SysCopyStringResource",
+          "result": "SysUtils.c:629 String resource not found."
+        },
+        {
+          "args": "in 1000 seconds",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "less now",
+          "function": "TimGetAlarm",
+          "result": "1000"
+        },
+        {
+          "args": "taken away",
+          "function": "TimGetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "0 of card 1",
+          "function": "MemHeapID",
+          "result": "32768"
+        },
+        {
+          "args": "9 of card 0",
+          "function": "MemHeapID",
+          "result": "9"
+        },
+        {
+          "args": "of card 1",
+          "function": "MemNumHeaps",
+          "result": "0"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapDynamic",
+          "result": "0"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapFlags",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapSize",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapPtr",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapCheck",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapCompact",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapFreeByOwnerID",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

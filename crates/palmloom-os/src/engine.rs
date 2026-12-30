@@ -143,6 +143,9 @@ pub(super) const SYS_UI_APP_SWITCH: u16 = 0xA0A7;
 const SYS_APP_LAUNCHER_DIALOG: u16 = 0xA0B4;
 /// `SysReset`, which a fatal error ends in.
 pub(super) const SYS_RESET: u16 = 0xA08C;
+/// `ErrDisplayFileLineMsg`, by which the system's routines tell of their
+/// fatal errors.
+pub(super) const ERR_DISPLAY: u16 = 0xA084;
 
 /// The address the table has for a trap that is the system's own.
 fn routine(selector: u16) -> u32 {
@@ -770,7 +773,12 @@ impl Engine {
             self.cpu.registers.pc = address;
             return Ok(());
         }
-        self.answer(traps::SYSTEM_BASE + own as u16, at - 2)?;
+        match self.answer(traps::SYSTEM_BASE + own as u16, at - 2) {
+            Err(Stop::Fatal { file, line, message }) if !file.is_empty() => {
+                return Err(self.patched_error(file, line, message));
+            }
+            other => other?,
+        }
         self.place_headers()
     }
 
@@ -1823,11 +1831,12 @@ impl Engine {
     /// answered [measured: case:trappatch]. The system's own calls go to
     /// it as the program's do: `WinAddWindow`'s as each window is made
     /// (`patched_window`); its switching programs by `SysUIAppSwitch`
-    /// patched, not measured (`system_switch`). Of other traps, not
+    /// patched, not measured (`system_switch`); its fatal errors' by
+    /// `ErrDisplayFileLineMsg` (`patched_error`). Of other traps, not
     /// measured.
     fn sys_set_trap_address(&mut self) -> Answer {
         let (selector, routine) = (self.arg16(0)?, self.arg32(2)?);
-        if !matches!(selector, WIN_ADD_WINDOW | SYS_UI_APP_SWITCH | SYS_APP_LAUNCHER_DIALOG | SYS_RESET) {
+        if !matches!(selector, WIN_ADD_WINDOW | SYS_UI_APP_SWITCH | SYS_APP_LAUNCHER_DIALOG | SYS_RESET | ERR_DISPLAY) {
             return fault(format!("SysSetTrapAddress of {selector:04X}: not measured"));
         }
         let index = selector.wrapping_sub(traps::SYSTEM_BASE);
@@ -2013,11 +2022,11 @@ impl Engine {
 
     /// `Err SysLibFind(const Char *nameP, UInt16 *refNumP)`: the IR
     /// library, `"IrDA Library"`, loaded, its reference 2; the Net
-    /// library, `"Net.lib"`, its reference 3 [measured: case:netopen]; "PalmLoom None",
-    /// none, the error `sysErrLibNotFound` and the reference -1, as Sony's
-    /// two and a game pad's driver, which Lode Runner asks for [measured:
-    /// case:syslib].
-    /// Any other name is not measured.
+    /// library, `"Net.lib"`, its reference 3 [measured: case:netopen]; of any
+    /// other name, the error `sysErrLibNotFound` and the reference -1, as
+    /// Sony's two and a game pad's driver, which Lode Runner asks for
+    /// [measured: case:syslib, case:pastcalls]. A name while a library is
+    /// loaded is not measured.
     fn sys_lib_find(&mut self) -> Answer {
         let (name, reference) = (self.string(self.arg32(0)?)?, self.arg32(4)?);
         let (error, number) = match name.as_slice() {
@@ -2026,11 +2035,9 @@ impl Engine {
             b"IrDA Library" => (0, 2),
             b"Net.lib" => (0, NET_LIBRARY),
             // Not its database's name, loaded or not [measured: case:htal].
-            b"PalmLoom None"
-            | b"PADHTAL Library"
-            | b"Sony HR Library"
-            | b"Sony Silk Library"
-            | b"GamePadDriver" => (0x050A, 0xFFFF),
+            b"PADHTAL Library" => (0x050A, 0xFFFF),
+            // One loaded may be called so by its own code.
+            _ if self.libraries.is_empty() => (0x050A, 0xFFFF),
             _ => {
                 return fault(format!(
                     "SysLibFind({:?}): not measured",

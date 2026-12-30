@@ -257,10 +257,11 @@ impl Engine {
         Ok(None)
     }
 
-    /// `Err DmReleaseResource(MemHandle resourceH)`.
+    /// `Err DmReleaseResource(MemHandle resourceH)`: nought, of nil too
+    /// [measured: case:pastcalls].
     pub(super) fn dm_release_resource(&mut self) -> Answer {
         let handle = self.arg32(0)?;
-        if !self.got.contains_key(&handle) && !self.is_made_resource(handle) {
+        if handle != 0 && !self.got.contains_key(&handle) && !self.is_made_resource(handle) {
             return fault(format!(
                 "DmReleaseResource of {handle:08x}, which is no resource's handle"
             ));

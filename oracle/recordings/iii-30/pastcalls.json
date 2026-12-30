@@ -1,0 +1,349 @@
+{
+  "case": "pastcalls",
+  "caseHash": "sha256:21cf50816b643646321c6f6e5bda6a20b44941e09678162673c119b1f524e540",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "past",
+          "function": "DmReleaseRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "past",
+          "function": "DmRemoveRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "past",
+          "function": "DmDeleteRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "past",
+          "function": "DmArchiveRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "past",
+          "function": "DmGetRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "past",
+          "function": "DmDetachRecord",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "past",
+          "function": "DmRecordInfo",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "past",
+          "function": "DmSetRecordInfo",
+          "result": "DataMgr.c:6503 Index out of range"
+        },
+        {
+          "args": "of records",
+          "function": "DmNumResources",
+          "result": "DataMgr.c:5967 Not Rsrc DB"
+        },
+        {
+          "args": "of records",
+          "function": "DmFindResource",
+          "result": "DataMgr.c:5841 Not Rsrc DB"
+        },
+        {
+          "args": "of records",
+          "function": "DmFindResourceType",
+          "result": "DataMgr.c:5788 Not Rsrc DB"
+        },
+        {
+          "args": "of records",
+          "function": "DmResourceInfo",
+          "result": "DataMgr.c:6002 Not Rsrc DB"
+        },
+        {
+          "args": "of records",
+          "function": "DmNewResource",
+          "result": "DataMgr.c:6281 Not Rsrc DB"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "of records",
+          "function": "DmRemoveResource",
+          "result": "DataMgr.c:6338 Not Rsrc DB"
+        },
+        {
+          "args": "of records",
+          "function": "DmGetResourceIndex",
+          "result": "DataMgr.c:6385 Not Rsrc DB"
+        },
+        {
+          "args": "of records",
+          "function": "DmSetResourceInfo",
+          "result": "DataMgr.c:6052 Not Rsrc DB"
+        },
+        {
+          "args": "of records",
+          "function": "DmDetachResource",
+          "result": "DataMgr.c:6206 Not Rsrc DB"
+        },
+        {
+          "args": "open",
+          "function": "DmDeleteDatabase",
+          "result": "517"
+        },
+        {
+          "args": "of nought",
+          "function": "DmDatabaseInfo",
+          "result": "MemoryMgrNew.c:3009 Nill ID"
+        },
+        {
+          "args": "of nought",
+          "function": "DmSetDatabaseInfo",
+          "result": "MemoryMgrNew.c:3009 Nill ID"
+        },
+        {
+          "args": "of nought",
+          "function": "DmDatabaseSize",
+          "result": "MemoryMgrNew.c:3009 Nill ID"
+        },
+        {
+          "args": "of nought",
+          "function": "DmDeleteDatabase",
+          "result": "526"
+        },
+        {
+          "args": "of nought",
+          "function": "DmOpenDatabase",
+          "result": "DataMgr.c:1792 Null dbID passed"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "DmGetResource",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "nil",
+          "function": "DmReleaseResource",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "PrefGetAppPreferences",
+          "result": "-1"
+        },
+        {
+          "args": "its size after",
+          "function": "PrefGetAppPreferences",
+          "result": "8"
+        },
+        {
+          "args": "none",
+          "function": "FtrGet",
+          "result": "3074"
+        },
+        {
+          "args": "none",
+          "function": "FtrUnregister",
+          "result": "3074"
+        },
+        {
+          "args": "none",
+          "function": "SysLibFind",
+          "result": "1290"
+        },
+        {
+          "args": "99",
+          "function": "SysLibRemove",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleLock",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleUnlock",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "one not locked",
+          "function": "MemHandleUnlock",
+          "result": "MemoryMgrNew.c:4498 Chunk under-locked"
+        },
+        {
+          "args": "one not locked",
+          "function": "MemPtrUnlock",
+          "result": "MemoryMgrNew.c:4498 Chunk under-locked"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleLockCount",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleResize",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemPtrResize",
+          "result": "MemoryMgrNew.c:4000 Nil Ptr"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleHeapID",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemPtrHeapID",
+          "result": "MemoryMgrNew.c:4000 Nil Ptr"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleSetOwner",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemPtrSetOwner",
+          "result": "MemoryMgrNew.c:4000 Nil Ptr"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleToLocalID",
+          "result": "-268435455"
+        },
+        {
+          "args": "nought",
+          "function": "MemLocalIDToGlobal",
+          "result": "MemoryMgrNew.c:2894 Nill ID"
+        },
+        {
+          "args": "nought",
+          "function": "MemLocalIDToLockedPtr",
+          "result": "MemoryMgrNew.c:3009 Nill ID"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleSize",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemHandleFree",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "nil",
+          "function": "MemPtrSize",
+          "result": "MemoryMgrNew.c:4000 Nil Ptr"
+        },
+        {
+          "args": "nil",
+          "function": "MemPtrFree",
+          "result": "MemoryMgrNew.c:4000 Nil Ptr"
+        },
+        {
+          "args": "nil",
+          "function": "MemPtrUnlock",
+          "result": "MemoryMgrNew.c:4000 Nil Ptr"
+        },
+        {
+          "args": "nil",
+          "function": "MemPtrRecoverHandle",
+          "result": "MemoryMgrNew.c:4000 Nil Ptr"
+        },
+        {
+          "args": "bigger",
+          "function": "MemPtrResize",
+          "result": "257"
+        },
+        {
+          "args": "of nought",
+          "function": "MemHandleNew",
+          "result": "0"
+        },
+        {
+          "args": "of nought",
+          "function": "MemPtrNew",
+          "result": "0"
+        },
+        {
+          "args": "of 70000",
+          "function": "MemHandleNew",
+          "result": "0"
+        },
+        {
+          "args": "nothing to nil",
+          "function": "MemMove",
+          "result": "0"
+        },
+        {
+          "args": "nothing to nil",
+          "function": "MemSet",
+          "result": "0"
+        },
+        {
+          "args": "to nil",
+          "function": "MemMove",
+          "result": "MemoryMgrNew.c:3215 MemMove to NULL"
+        },
+        {
+          "args": "nil",
+          "function": "MemSet",
+          "result": "MemoryMgrNew.c:3346 MemSet to NULL"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -4,7 +4,7 @@
 
 use super::font::{self, Ink};
 use super::window::Mode;
-use super::{fault, Answer, Engine, Stop, SYS_RESET};
+use super::{fault, Answer, Engine, Stop, ERR_DISPLAY, SYS_RESET};
 
 /// The dialog's rectangle, the display's lower two thirds inset by 2, and
 /// its frame, round and 2 wide [read out: Palm III ROM 3.0 +$1571C].
@@ -54,6 +54,32 @@ impl Engine {
         self.fatal_alert(&text)?;
         self.sys_reset()?;
         self.write16(ERRORS, self.read16(ERRORS)? & !1)
+    }
+
+    /// A fatal error of a routine of the system's, given to a program's
+    /// patch of `ErrDisplayFileLineMsg` where there is one, which may throw
+    /// out of it [measured: case:pastends]. Where the patch returns the
+    /// routine goes on, which is not modelled.
+    pub(super) fn patched_error(&mut self, file: &'static str, line: u16, message: &'static str) -> Stop {
+        let fatal = Stop::Fatal { file, line, message };
+        match self.patched(ERR_DISPLAY) {
+            Ok(Some(patch)) => self.error_given(patch, file, line, message).err().unwrap_or(fatal),
+            Ok(None) => fatal,
+            Err(stop) => stop,
+        }
+    }
+
+    fn error_given(&mut self, patch: u32, file: &str, line: u16, message: &str) -> Answer {
+        let text = [file.as_bytes(), b"\0", message.as_bytes(), b"\0"].concat();
+        let sp = self.cpu.registers.sp();
+        let at = (sp - text.len() as u32) & !1;
+        self.write(at, &text)?;
+        self.cpu.registers.set_sp(at);
+        let mut arguments = at.to_be_bytes().to_vec();
+        arguments.extend(line.to_be_bytes());
+        arguments.extend((at + file.len() as u32 + 1).to_be_bytes());
+        self.call_now(patch, &arguments)?;
+        fault("a system's routine gone on with after its fatal error: not measured")
     }
 
     /// An error of the system's own shown so, and the device reset. The

@@ -407,12 +407,11 @@ impl Engine {
     }
 
     /// `UInt32 TimGetAlarm(void)`: nought, no alarm set [measured:
-    /// case:hwrcalls]. With one set, not measured.
+    /// case:hwrcalls], else the next one's seconds [measured:
+    /// case:pastends].
     pub(super) fn tim_get_alarm(&mut self) -> Answer {
-        if self.next_alarm_tick().is_some() {
-            return fault("TimGetAlarm with an alarm set: not measured");
-        }
-        self.answer_number(0)
+        self.cpu.registers.d[0] = self.next_alarm().unwrap_or(0);
+        Ok(())
     }
 
     /// `UInt16 SysTicksPerSecond(void)`.

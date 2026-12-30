@@ -97,10 +97,15 @@ impl Engine {
         Ok(true)
     }
 
+    /// The next alarm's time, in seconds.
+    pub(in super::super) fn next_alarm(&self) -> Option<u32> {
+        self.alarms.set.values().map(|&(_, at)| at).min()
+    }
+
     /// The tick the next alarm goes off at, where one is set: none for one
     /// past the last tick there is, as the game al-v15 sets.
     pub(in super::super) fn next_alarm_tick(&self) -> Option<u32> {
-        let at = self.alarms.set.values().map(|&(_, at)| at).min()?;
+        let at = self.next_alarm()?;
         let ahead = at.saturating_sub(self.seconds_now());
         if ahead == 0 {
             return Some(self.events.ticks);

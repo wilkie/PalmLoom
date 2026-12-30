@@ -164,6 +164,18 @@ pub(super) struct DataManager {
     before: Vec<(u32, u16)>,
 }
 
+/// A local ID of nought made a chunk's, as a deleted record's and the app
+/// info of a database with none are [measured: case:pastends].
+fn no_chunk() -> Answer {
+    fatal("MemoryMgrNew.c", 2894, "Nill ID")
+}
+
+/// The same of one made a locked chunk's, as a database's header is
+/// [measured: case:pastcalls].
+fn no_header<T>() -> Result<T, Stop> {
+    Err(Stop::Fatal { file: "MemoryMgrNew.c", line: 3009, message: "Nill ID" })
+}
+
 impl Engine {
     /// Whether a database in RAM is of that type and creator.
     pub(super) fn ram_database_of(&self, kind: u32, creator: u32) -> bool {
@@ -431,9 +443,10 @@ impl Engine {
     /// and it stays [measured: case:deleteself].
     pub(super) fn dm_delete_database(&mut self) -> Answer {
         let id = self.arg32(2)?;
+        // None at all, taken for one in the ROM [measured: case:pastcalls].
         // One in the ROM, told of before the last error is set [read out:
         // Palm III ROM 3.0 +$E31E; measured: case:dbprotect#entries].
-        if self.rom_database(id).is_some() {
+        if id == 0 || self.rom_database(id).is_some() {
             self.cpu.registers.d[0] = ERR_ROM_BASED;
             return Ok(());
         }
@@ -586,6 +599,11 @@ impl Engine {
     /// mode)`.
     pub(super) fn dm_open_database(&mut self) -> Answer {
         let (id, mode) = (self.arg32(2)?, self.arg16(6)?);
+        if id == 0 {
+            // The last error gone first [measured: case:pastcalls].
+            self.dm.last_error = 0;
+            return fatal("DataMgr.c", 1792, "Null dbID passed");
+        }
         if self.rom_database(id).is_some() || id == super::launched::SELF {
             return self.open_kept(id, mode);
         }
@@ -695,6 +713,9 @@ impl Engine {
             return self.rom_database_info(id);
         }
         let Some(database) = self.database(id).cloned() else {
+            if id == 0 {
+                return no_header();
+            }
             return fault(format!("DmDatabaseInfo of {id:08x}: no such database"));
         };
         let name = self.arg32(6)?;
@@ -858,7 +879,11 @@ impl Engine {
     pub(super) fn dm_query_record(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
         if let Some(kept) = self.kept_resources(reference) {
-            return self.query_resource(&kept, index);
+            return self.query_resource(reference, &kept, index);
+        }
+        if reference != 0 && self.opened(reference)?.0.attributes & RESOURCE_DATABASE != 0 {
+            let made = self.opened(reference)?.0.resources.iter().map(|made| (made.kind.to_be_bytes(), made.id)).collect::<Vec<_>>();
+            return self.query_resource(reference, &made, index);
         }
         // Of no database, as past the end of one [measured: case:dmnil].
         if reference == 0 || usize::from(index) >= self.opened(reference)?.0.records.len() {
@@ -886,18 +911,44 @@ impl Engine {
     /// first's entry read as a record's is the resource's type for the
     /// chunk's local ID, and its ID's high byte for the attributes [read
     /// out: Palm III ROM 3.0 +$11544; measured: case:queryresource].
-    fn query_resource(&mut self, kept: &[([u8; 4], u16)], index: u16) -> Answer {
+    ///
+    /// The others', the same: a record's entry is eight bytes and a
+    /// resource's ten, its type, its ID and its chunk's local ID [measured:
+    /// case:pastends].
+    fn query_resource(&mut self, reference: u32, kept: &[([u8; 4], u16)], index: u16) -> Answer {
         const CARD: u32 = 0x1000_0000;
         const HANDLE: u32 = 0x8000_0000;
-        let (answer, error) = match (kept.first(), index) {
-            _ if usize::from(index) >= kept.len() => (0, ERR_INDEX_OUT_OF_RANGE),
-            (Some(&(_, id)), 0) if (id >> 8) as u8 & DELETE != 0 => (0, ERR_RECORD_DELETED),
-            (Some(&(kind, _)), 0) => {
-                let local = u32::from_be_bytes(kind);
-                let handle = if local & 1 == 0 { 0 } else { HANDLE };
-                ((local & !1).wrapping_add(CARD) | handle, 0)
-            }
-            _ => return fault("DmQueryRecord of a resource after the first: not measured"),
+        const RECORD: usize = 8;
+        const RESOURCE: usize = 10;
+        let index = usize::from(index);
+        if index >= kept.len() {
+            self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        }
+        let from = index * RECORD;
+        let first = from / RESOURCE;
+        let mut entries = Vec::new();
+        for (at, &(kind, id)) in kept.iter().enumerate().skip(first).take(2) {
+            entries.extend(kind);
+            entries.extend(id.to_be_bytes());
+            // The first's is not reached.
+            let handle = if index == 0 {
+                0
+            } else if self.kept_resources(reference).is_some() {
+                self.kept_resource(reference, kind, id)?
+            } else {
+                self.opened(reference)?.0.resources[at].handle
+            };
+            entries.extend(local_id(handle).to_be_bytes());
+        }
+        let entry = &entries[from - first * RESOURCE..];
+        let local = u32::from_be_bytes([entry[0], entry[1], entry[2], entry[3]]);
+        let (answer, error) = if entry[4] & DELETE != 0 {
+            (0, ERR_RECORD_DELETED)
+        } else {
+            let handle = if local & 1 == 0 { 0 } else { HANDLE };
+            ((local & !1).wrapping_add(CARD) | handle, 0)
         };
         self.dm.last_error = error;
         self.cpu.registers.a[0] = answer;
@@ -994,7 +1045,8 @@ impl Engine {
         let (reference, from, to) = (self.arg32(0)?, self.arg16(4)?, usize::from(self.arg16(6)?));
         let (database, from) = self.record(reference, from)?;
         if to > database.records.len() {
-            return fault("DmMoveRecord past the end: not measured");
+            // [measured: case:pastends].
+            return fatal("DataMgr.c", 3049, "Err Moving rec");
         }
         let record = database.records.remove(from);
         database
@@ -1011,7 +1063,7 @@ impl Engine {
         let (database, index) = self.record(reference, index)?;
         database.modification += 1;
         let Some(handle) = database.records[index].handle else {
-            return fault("DmResizeRecord of a deleted record: not measured");
+            return no_chunk();
         };
         if self.resize_handle(handle, size)? != 0 {
             return fault("DmResizeRecord that cannot: not measured");
@@ -1318,6 +1370,9 @@ impl Engine {
     /// `DmDatabaseSize`; and whether they are resources.
     pub(super) fn made_record_sizes(&self, id: u32) -> Result<(Vec<u32>, bool), Stop> {
         let Some(database) = self.dm.databases.iter().find(|database| database.id == id) else {
+            if id == 0 {
+                return no_header();
+            }
             return fault(format!("DmDatabaseSize of {id:08x}: no such database"));
         };
         let mut sizes = Vec::new();
@@ -1612,6 +1667,9 @@ impl Engine {
     /// version resource [measured: case:dbheader].
     pub(super) fn mem_local_id_to_locked_ptr(&mut self) -> Answer {
         let local = self.arg32(0)?;
+        if local == 0 {
+            return no_header();
+        }
         if local == super::launched::SELF {
             self.cpu.registers.a[0] = self.own_header_chunk()?;
             return Ok(());
@@ -1789,13 +1847,13 @@ impl Engine {
         if index == ALL_CATEGORIES {
             return self.write(name, b"All\0");
         }
-        let (database, _) = self.opened(reference)?;
-        let Some(app_info) = database.app_info else {
-            return fault("CategoryGetName of a database with no app info: not measured");
-        };
         if index > 15 {
             return fatal("Category.c", 462, "Bad Category");
         }
+        let (database, _) = self.opened(reference)?;
+        let Some(app_info) = database.app_info else {
+            return no_chunk();
+        };
         let (at, _) = self.handle_chunk(app_info)?;
         let label = self.string(at + 2 + u32::from(index) * 16)?;
         self.write(name, &label)?;
@@ -1822,7 +1880,7 @@ impl Engine {
         }
         let (database, _) = self.opened(reference)?;
         let Some(app_info) = database.app_info else {
-            return fault("CategorySetName of a database with no app info: not measured");
+            return no_chunk();
         };
         let (at, _) = self.handle_chunk(app_info)?;
         let label = at + 2 + u32::from(index) * 16;
@@ -2064,6 +2122,9 @@ impl Engine {
     /// pointer's, the pointer [measured: case:traps40].
     pub(super) fn mem_local_id_to_global(&mut self) -> Answer {
         let local = self.arg32(0)?;
+        if local == 0 {
+            return no_chunk();
+        }
         let Some((_, global)) = self.local_named(local) else {
             return fault(format!("MemLocalIDToGlobal of {local:08x}: no chunk's"));
         };
@@ -2702,6 +2763,9 @@ impl Engine {
     /// measured.
     pub(super) fn dm_set_database_info(&mut self) -> Answer {
         let id = self.arg32(2)?;
+        if id == 0 {
+            return no_header();
+        }
         let pointer = |engine: &Self, offset: u32| engine.arg32(offset);
         if pointer(self, 38)? != 0 {
             return fault("DmSetDatabaseInfo of sort info: not measured");
@@ -2786,6 +2850,12 @@ impl Engine {
     /// record's [measured: case:traps40].
     pub(super) fn mem_handle_to_local_id(&mut self) -> Answer {
         let handle = self.arg32(0)?;
+        // Nil, its ID no more than reckoned: the card's start taken away
+        // [measured: case:pastcalls].
+        if handle == 0 {
+            self.cpu.registers.d[0] = 0xF000_0001;
+            return Ok(());
+        }
         if self.local_named(local_id(handle)).is_none() {
             return fault(format!("MemHandleToLocalID of {handle:08x}: no handle"));
         }
@@ -2854,14 +2924,17 @@ impl Engine {
             .map(|database| database.name.as_slice())
     }
 
-    /// An open database of resources in RAM, and its resources.
-    fn resources_of(&mut self, reference: u32, trap: &str) -> Result<&mut Vec<Resource>, Stop> {
+    /// An open database of resources in RAM, and its resources; one of
+    /// records, the line of the routine's fatal error [measured:
+    /// case:pastcalls; `DmAttachResource`'s read out: Palm III ROM 3.0
+    /// +$12A86].
+    fn resources_of(&mut self, reference: u32, line: u16) -> Result<&mut Vec<Resource>, Stop> {
         if self.dm.rom_open.contains_key(&reference) {
-            return fault(format!("{trap} of a ROM's database: not measured"));
+            return fault("a change to a ROM's database's resources: not measured");
         }
         let (database, _) = self.opened(reference)?;
         if database.attributes & RESOURCE_DATABASE == 0 {
-            return fault(format!("{trap} of a database of records: not measured"));
+            return fatal("DataMgr.c", line, "Not Rsrc DB");
         }
         Ok(&mut database.resources)
     }
@@ -2905,7 +2978,7 @@ impl Engine {
             self.cpu.registers.d[0] = kept.len() as u32;
             return Ok(());
         }
-        let count = self.resources_of(self.arg32(0)?, "DmNumResources")?.len();
+        let count = self.resources_of(self.arg32(0)?, 5967)?.len();
         self.cpu.registers.d[0] = count as u32;
         Ok(())
     }
@@ -2928,10 +3001,10 @@ impl Engine {
                 None => None,
             }
         } else {
-            self.resources_of(reference, "DmResourceInfo")?.get(index).cloned()
+            self.resources_of(reference, 6002)?.get(index).cloned()
         };
         let Some(resource) = resource else {
-            return fault("DmResourceInfo past the last resource: not measured");
+            return fatal("DataMgr.c", 6605, "Index out of range");
         };
         self.out32(self.arg32(6)?, resource.kind)?;
         self.out16(self.arg32(10)?, resource.id)?;
@@ -2955,7 +3028,7 @@ impl Engine {
             self.cpu.registers.a[0] = self.kept_resource(reference, kind, id)?;
             return Ok(());
         }
-        let Some(resource) = self.resources_of(reference, "DmGetResourceIndex")?.get(index).cloned()
+        let Some(resource) = self.resources_of(reference, 6385)?.get(index).cloned()
         else {
             self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
             self.cpu.registers.a[0] = 0;
@@ -2971,7 +3044,7 @@ impl Engine {
     pub(super) fn dm_find_resource_type(&mut self) -> Answer {
         let (reference, kind, nth) = (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?);
         let found = self
-            .resources_of(reference, "DmFindResourceType")?
+            .resources_of(reference, 5788)?
             .iter()
             .enumerate()
             .filter(|(_, resource)| resource.kind == kind)
@@ -2998,7 +3071,7 @@ impl Engine {
             return Ok(());
         }
         let found = self
-            .resources_of(reference, "DmFindResource")?
+            .resources_of(reference, 5841)?
             .iter()
             .position(|resource| match handle {
                 0 => resource.kind == kind && resource.id == id,
@@ -3204,7 +3277,7 @@ impl Engine {
     pub(super) fn dm_new_resource(&mut self) -> Answer {
         let (reference, kind, id, size) =
             (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?, self.arg32(10)?);
-        self.resources_of(reference, "DmNewResource")?;
+        self.resources_of(reference, 6281)?;
         let Some(handle) = self.new_handle(STORAGE_HEAP, size)? else {
             return fault("DmNewResource with no room: not measured");
         };
@@ -3220,9 +3293,9 @@ impl Engine {
     /// case:resedit].
     pub(super) fn dm_remove_resource(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
-        let resources = self.resources_of(reference, "DmRemoveResource")?;
+        let resources = self.resources_of(reference, 6338)?;
         if index >= resources.len() {
-            return fault("DmRemoveResource past the last resource: not measured");
+            return fatal("DataMgr.c", 6240, "Err detaching rsrc");
         }
         let removed = resources.remove(index);
         self.opened(reference)?.0.modification += 1;
@@ -3278,7 +3351,7 @@ impl Engine {
             self.cpu.registers.d[0] = ERR_READ_ONLY;
             return Ok(());
         }
-        let Some(resource) = self.resources_of(reference, "DmSetResourceInfo")?.get_mut(index)
+        let Some(resource) = self.resources_of(reference, 6052)?.get_mut(index)
         else {
             self.cpu.registers.d[0] = ERR_INDEX_OUT_OF_RANGE;
             return Ok(());
@@ -3313,7 +3386,7 @@ impl Engine {
     /// read out: +$12BE4; measured: case:dmothers#resources].
     pub(super) fn dm_detach_resource(&mut self) -> Answer {
         let (reference, index, out) = (self.arg32(0)?, usize::from(self.arg16(4)?), self.arg32(6)?);
-        let resources = self.resources_of(reference, "DmDetachResource")?;
+        let resources = self.resources_of(reference, 6206)?;
         if index >= resources.len() {
             return fatal("DataMgr.c", 6240, "Err detaching rsrc");
         }
@@ -3331,7 +3404,7 @@ impl Engine {
     pub(super) fn dm_attach_resource(&mut self) -> Answer {
         let (reference, handle) = (self.arg32(0)?, self.arg32(4)?);
         let (kind, id) = (self.arg32(8)?, self.arg16(12)?);
-        self.resources_of(reference, "DmAttachResource")?.push(Resource { kind, id, handle });
+        self.resources_of(reference, 6110)?.push(Resource { kind, id, handle });
         self.opened(reference)?.0.modification += 1;
         self.dm.loose.retain(|&loose| loose != handle);
         self.dm_error(0)

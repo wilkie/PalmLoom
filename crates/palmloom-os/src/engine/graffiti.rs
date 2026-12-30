@@ -29,6 +29,8 @@ use Way::{East, North, NorthEast, NorthWest, South, SouthEast, SouthWest, West};
 /// digitizer, by where a stroke begins: they meet between x 89 and 90 (a
 /// line down begun at 76 to 89 an i, at 90 to 94 a 1 [measured:
 /// case:graffitimiddle]).
+/// `grfErrMacroNotFound`.
+const ERR_MACRO_NOT_FOUND: u32 = 0x1006;
 const LETTERS: std::ops::Range<i16> = 27..90;
 pub(super) const NUMBERS: std::ops::Range<i16> = 90..133;
 
@@ -748,14 +750,16 @@ impl super::Engine {
 
     /// `Err GrfGetMacro(Char *nameP, UInt8 *macroDataP, UInt16
     /// *dataLenP)`: the expansion of the shortcut of that name, and its
-    /// length [measured: case:macros]. A name there is none of, or room
-    /// too little for it, is not measured.
+    /// length [measured: case:macros]. Of a name there is none of, an error,
+    /// and nothing written [measured: case:pastends]; with too little room,
+    /// not measured.
     pub(super) fn grf_get_macro(&mut self) -> super::Answer {
         let name = self.string(self.arg32(0)?)?;
         let (to, length_at) = (self.arg32(4)?, self.arg32(8)?);
         let macros = self.macros()?;
         let Some((_, expansion)) = macros.iter().find(|(found, _)| *found == name) else {
-            return fault("GrfGetMacro of a name there is none of: not measured");
+            self.cpu.registers.d[0] = ERR_MACRO_NOT_FOUND;
+            return Ok(());
         };
         if usize::from(self.read16(length_at)?) < expansion.len() {
             return fault("GrfGetMacro with too little room: not measured");

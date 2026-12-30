@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use super::{Answer, Engine, fault};
+use super::{Answer, Engine, fatal, fault};
 
 /// The first reference number a library loaded is given: those before
 /// are the system's [measured: case:htal, the PADHTAL Library's 4].
@@ -91,7 +91,9 @@ impl Engine {
         let reference = self.arg16(0)?;
         match self.libraries.get_mut(&reference) {
             Some(loaded) if !loaded.removed => loaded.removed = true,
-            _ => return fault(format!("SysLibRemove of {reference}, not loaded: not measured")),
+            Some(_) => return fault(format!("SysLibRemove of {reference}, removed: not measured")),
+            // [measured: case:pastcalls]
+            None => return fatal("MemoryMgrNew.c", 3970, "Invalid handle"),
         }
         self.cpu.registers.d[0] = 0;
         Ok(())

@@ -60,12 +60,13 @@ impl Engine {
 
     /// `void SysCopyStringResource(Char *string, Int16 theID)`: the
     /// string resource's text and the nought after it, nothing past
-    /// [measured: case:copystring]. One there is none of, not measured.
+    /// [measured: case:copystring]. One there is none of, a fatal error
+    /// [measured: case:pastends].
     pub(super) fn sys_copy_string_resource(&mut self) -> Answer {
         self.own_info()?;
         let (to, id) = (self.arg32(0)?, self.arg16(4)?);
         let Some(mut text) = self.any_resource(*b"tSTR", id) else {
-            return super::fault(format!("SysCopyStringResource of {id}, none: not measured"));
+            return super::fatal("SysUtils.c", 629, "String resource not found.");
         };
         let end = text.iter().position(|&byte| byte == 0).unwrap_or(text.len());
         text.truncate(end);

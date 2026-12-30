@@ -403,6 +403,11 @@ impl Heap {
 /// The bus between the two megabytes of RAM and the ROM: nothing there.
 const NOTHING: std::ops::Range<u32> = 0x20_0000..0xC0_0000;
 
+/// A heap there is none of, asked after [measured: case:pastends].
+fn no_such_heap() -> Answer {
+    fatal("MemoryMgrNew.c", 1341, "Invalid heapID")
+}
+
 impl Engine {
     /// The index of the heap an address is in.
     fn heap_of(&self, address: u32) -> Option<usize> {
@@ -415,6 +420,10 @@ impl Engine {
     }
 
     fn chunk_at(&self, at: u32, asked: &str) -> Result<Chunk, Stop> {
+        // [measured: case:pastcalls, each that is given a pointer]
+        if at == 0 {
+            return Err(Stop::Fatal { file: "MemoryMgrNew.c", line: 4000, message: "Nil Ptr" });
+        }
         let heap = self.heap_of(at).map(|index| &self.heaps[index]);
         let found = heap.and_then(|heap| heap.chunks.get(&at).copied());
         found.ok_or_else(|| Stop::Fault(format!("{asked} of {at:08x}, which is no chunk")))
@@ -440,6 +449,10 @@ impl Engine {
 
     /// The chunk a handle is of: where it is, and what it is.
     pub(super) fn handle(&self, handle: u32, asked: &str) -> Result<(u32, Chunk), Stop> {
+        // [measured: case:pastcalls, each that is given a handle]
+        if handle == 0 {
+            return Err(Stop::Fatal { file: "MemoryMgrNew.c", line: 3970, message: "Invalid handle" });
+        }
         if !self.heaps.iter().any(|heap| heap.is_handle(handle)) {
             return fault(format!("{asked} of {handle:08x}, which is no handle"));
         }
@@ -711,9 +724,8 @@ impl Engine {
     fn unlock(&mut self, at: u32, asked: &str) -> Answer {
         let chunk = self.chunk_at(at, asked)?;
         let Some(locks) = chunk.locks.checked_sub(1) else {
-            return fault(format!(
-                "{asked} of a chunk that is not locked: not measured"
-            ));
+            // [measured: case:pastcalls]
+            return fatal("MemoryMgrNew.c", 4498, "Chunk under-locked");
         };
         self.set_chunk(at, Chunk { locks, ..chunk })?;
         self.cpu.registers.d[0] = 0;
@@ -851,6 +863,9 @@ impl Engine {
     /// storage heap's, not measured.
     pub(super) fn mem_heap_free_by_owner_id(&mut self) -> Answer {
         let (heap, owner) = (self.arg16(0)?, self.arg16(2)?);
+        if heap > 2 {
+            return no_such_heap();
+        }
         if heap != 0 {
             return fault(format!("MemHeapFreeByOwnerID of heap {heap}: not measured"));
         }
@@ -1324,8 +1339,9 @@ impl Engine {
     pub(super) fn mem_heap_dynamic(&mut self) -> Answer {
         match self.arg16(0)? {
             0 => self.cpu.registers.d[0] = 1,
-            1 | 2 => self.cpu.registers.d[0] = 0,
-            heap => return fault(format!("MemHeapDynamic of heap {heap}: not measured")),
+            // The others', and one there is none of [measured:
+            // case:pastends].
+            _ => self.cpu.registers.d[0] = 0,
         }
         Ok(())
     }
@@ -1338,7 +1354,7 @@ impl Engine {
             0 => HEAP_SIZE,
             1 => REFERENCE_STORAGE_SIZE,
             2 => self.rom_sizes.1,
-            heap => return fault(format!("MemHeapSize of heap {heap}: no such heap")),
+            _ => return no_such_heap(),
         };
         Ok(())
     }
@@ -1431,7 +1447,7 @@ impl Engine {
     pub(super) fn mem_heap_compact(&mut self) -> Answer {
         let heap = self.arg16(0)?;
         if heap > 2 {
-            return fault(format!("MemHeapCompact of heap {heap}: not measured"));
+            return no_such_heap();
         }
         if heap == 0 {
             self.compact(DYNAMIC)?;
@@ -1446,20 +1462,18 @@ impl Engine {
         self.cpu.registers.a[0] = match self.arg16(0)? {
             heap @ 0..=1 => self.heaps[usize::from(heap)].base,
             2 => super::CARD | self.rom_sizes.2,
-            heap => return fault(format!("MemHeapPtr of heap {heap}: no such heap")),
+            _ => return no_such_heap(),
         };
         Ok(())
     }
 
     /// `UInt16 MemHeapID(UInt16 cardNo, UInt16 heapIndex)`: the index's
-    /// own, of the three [measured: case:dbdirectory].
+    /// own [measured: case:dbdirectory], one there is none of too, and of
+    /// another card its high bit set [read out: Palm III ROM 3.0 +$950E;
+    /// measured: case:pastends].
     pub(super) fn mem_heap_id_of(&mut self) -> Answer {
-        match (self.arg16(0)?, self.arg16(2)?) {
-            (0, index @ 0..=2) => self.cpu.registers.d[0] = u32::from(index),
-            (card, index) => {
-                return fault(format!("MemHeapID of card {card}'s heap {index}: not measured"));
-            }
-        }
+        let (card, index) = (self.arg16(0)?, u32::from(self.arg16(2)?));
+        self.cpu.registers.d[0] = if card == 0 { index } else { index | 0x8000 };
         Ok(())
     }
 
@@ -1468,7 +1482,7 @@ impl Engine {
     pub(super) fn mem_heap_check(&mut self) -> Answer {
         match self.arg16(0)? {
             0..=2 => self.cpu.registers.d[0] = 0,
-            heap => return fault(format!("MemHeapCheck of heap {heap}: not measured")),
+            _ => return no_such_heap(),
         }
         Ok(())
     }
@@ -1480,7 +1494,7 @@ impl Engine {
         self.cpu.registers.d[0] = match self.arg16(0)? {
             0 | 1 => 0,
             2 => 1,
-            heap => return fault(format!("MemHeapFlags of heap {heap}: no such heap")),
+            _ => return no_such_heap(),
         };
         Ok(())
     }
@@ -1526,6 +1540,14 @@ impl Engine {
     pub(super) fn mem_move(&mut self) -> Answer {
         let (to, from) = (self.arg32(0)?, self.arg32(4)?);
         let count = usize::try_from(self.arg32(8)? as i32).unwrap_or(0);
+        // [measured: case:pastcalls]
+        if count == 0 {
+            self.cpu.registers.d[0] = 0;
+            return Ok(());
+        }
+        if to == 0 {
+            return fatal("MemoryMgrNew.c", 3215, "MemMove to NULL");
+        }
         let from = from & palmloom_machine::ADDRESS_MASK;
         let Some(bytes) = self.machine.memory.bytes(from, count).map(<[u8]>::to_vec) else {
             return fault(format!("MemMove from {from:08x}, which is not RAM"));
@@ -1542,6 +1564,10 @@ impl Engine {
         let count = usize::try_from(self.arg32(4)? as i32).unwrap_or(0);
         // A byte is pushed as a word, and is the first byte of it.
         let value = self.byte(self.cpu.registers.sp() + 8)?;
+        if to == 0 && count != 0 {
+            // [measured: case:pastcalls]
+            return fatal("MemoryMgrNew.c", 3346, "MemSet to NULL");
+        }
         self.write(to, &vec![value; count])?;
         self.cpu.registers.d[0] = 0;
         Ok(())
