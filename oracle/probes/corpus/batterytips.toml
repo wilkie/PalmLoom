@@ -1,0 +1,57 @@
+about = "The low battery alert come up over the Tips of Set Time, and each left in turn"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "1"
+
+[[timeline]]
+at = 5.15
+tap = [37, 75]
+
+[[timeline]]
+at = 6.75
+tap = [9, 25]
+
+[[timeline]]
+at = 35.00
+tap = [158, 5]
+
+[[timeline]]
+at = 41.20
+tap = [158, 5]
+
+[[timeline]]
+at = 47.40
+tap = [150, 7]
+
+[[timeline]]
+at = 49.60
+picture = "tips"
+
+[[timeline]]
+at = 50.60
+tap = [80, 60]
+
+[[timeline]]
+at = 54.00
+picture = "alert"
+
+[[timeline]]
+at = 54.50
+tap = [20, 152]
+
+[[timeline]]
+at = 56.50
+picture = "back"
+
+[[timeline]]
+at = 57.00
+tap = [20, 152]
+
+[[timeline]]
+at = 59.00
+picture = "time"

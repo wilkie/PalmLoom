@@ -1,0 +1,274 @@
+{
+  "case": "dialogalarm",
+  "caseHash": "sha256:67e5ca9dc0c69cdd36835280c51bc8b34e2053d9c6e810b5721cc0d3338a413e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "dialog",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "dialog alarm",
+          "function": "picture",
+          "result": "4000"
+        },
+        {
+          "args": "tap 22 150 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "dialog under",
+          "function": "picture",
+          "result": "6000"
+        },
+        {
+          "args": "tap 22 150 after 6500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "dialog alarm",
+          "function": "drawn",
+          "result": "512FE156 5432 0 38 159 159"
+        },
+        {
+          "args": "dialog under",
+          "function": "drawn",
+          "result": "29C5B721 3054 0 38 159 159"
+        },
+        {
+          "args": "",
+          "function": "FrmDoDialog",
+          "result": "1102"
+        },
+        {
+          "args": "dialog",
+          "function": "over by",
+          "result": "6"
+        },
+        {
+          "args": "dialog",
+          "function": "launches",
+          "result": "3"
+        },
+        {
+          "args": "dialog",
+          "function": "command",
+          "result": "6"
+        },
+        {
+          "args": "dialog",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "dialog",
+          "function": "command",
+          "result": "7"
+        },
+        {
+          "args": "dialog",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "dialog",
+          "function": "command",
+          "result": "100"
+        },
+        {
+          "args": "dialog",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "day",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "day alarm",
+          "function": "picture",
+          "result": "4000"
+        },
+        {
+          "args": "tap 22 150 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "day under",
+          "function": "picture",
+          "result": "6000"
+        },
+        {
+          "args": "tap 22 150 after 6500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 80 80 after 7500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "day alarm",
+          "function": "drawn",
+          "result": "3A1A47C4 7360 0 0 159 159"
+        },
+        {
+          "args": "day under",
+          "function": "drawn",
+          "result": "DE10128E 5723 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "SelectDay",
+          "result": "0"
+        },
+        {
+          "args": "day",
+          "function": "over by",
+          "result": "6"
+        },
+        {
+          "args": "day",
+          "function": "launches",
+          "result": "3"
+        },
+        {
+          "args": "day",
+          "function": "command",
+          "result": "6"
+        },
+        {
+          "args": "day",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "day",
+          "function": "command",
+          "result": "7"
+        },
+        {
+          "args": "day",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "day",
+          "function": "command",
+          "result": "100"
+        },
+        {
+          "args": "day",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "help alarm",
+          "function": "picture",
+          "result": "4000"
+        },
+        {
+          "args": "tap 22 150 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "help under",
+          "function": "picture",
+          "result": "6000"
+        },
+        {
+          "args": "tap 22 150 after 6500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "help alarm",
+          "function": "drawn",
+          "result": "4EDA4DC0 7754 0 0 159 159"
+        },
+        {
+          "args": "help under",
+          "function": "drawn",
+          "result": "4B3517F0 6681 0 0 159 159"
+        },
+        {
+          "args": "help",
+          "function": "over by",
+          "result": "6"
+        },
+        {
+          "args": "help",
+          "function": "launches",
+          "result": "3"
+        },
+        {
+          "args": "help",
+          "function": "command",
+          "result": "6"
+        },
+        {
+          "args": "help",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "help",
+          "function": "command",
+          "result": "7"
+        },
+        {
+          "args": "help",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "help",
+          "function": "command",
+          "result": "100"
+        },
+        {
+          "args": "help",
+          "function": "a second or more after",
+          "result": "1"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

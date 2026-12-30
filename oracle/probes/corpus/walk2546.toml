@@ -1,0 +1,189 @@
+about = "A walk at random through the system's own programs, seed 2546"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [126, 67]
+
+[[timeline]]
+at = 7.80
+tap = [103, 39]
+
+[[timeline]]
+at = 9.40
+tap = [140, 150]
+
+[[timeline]]
+at = 11.20
+tap = [67, 38]
+
+[[timeline]]
+at = 12.80
+tap = [14, 206]
+
+[[timeline]]
+at = 14.00
+tap = [10, 7]
+
+[[timeline]]
+at = 15.00
+tap = [36, 42]
+
+[[timeline]]
+at = 17.20
+tap = [7, 132]
+
+[[timeline]]
+at = 18.80
+tap = [14, 206]
+
+[[timeline]]
+at = 20.00
+tap = [10, 7]
+
+[[timeline]]
+at = 21.00
+tap = [23, 31]
+
+[[timeline]]
+at = 23.20
+picture = "p0"
+
+[[timeline]]
+at = 23.55
+tap = [103, 86]
+
+[[timeline]]
+at = 25.15
+tap = [14, 206]
+
+[[timeline]]
+at = 26.35
+tap = [10, 7]
+
+[[timeline]]
+at = 27.35
+tap = [30, 42]
+
+[[timeline]]
+at = 29.55
+tap = [101, 78]
+
+[[timeline]]
+at = 31.15
+tap = [146, 206]
+
+[[timeline]]
+at = 33.15
+picture = "p1"
+
+[[timeline]]
+at = 33.50
+tap = [5, 129]
+
+[[timeline]]
+at = 35.10
+tap = [109, 7]
+
+[[timeline]]
+at = 36.90
+picture = "p2"
+
+[[timeline]]
+at = 37.25
+button = "1"
+
+[[timeline]]
+at = 40.45
+tap = [6, 65]
+
+[[timeline]]
+at = 42.05
+tap = [140, 154]
+
+[[timeline]]
+at = 43.85
+button = "1"
+
+[[timeline]]
+at = 47.05
+tap = [14, 206]
+
+[[timeline]]
+at = 48.25
+tap = [40, 7]
+
+[[timeline]]
+at = 49.25
+tap = [26, 53]
+
+[[timeline]]
+at = 51.45
+picture = "p3"
+
+[[timeline]]
+at = 51.80
+tap = [70, 154]
+
+[[timeline]]
+at = 53.40
+tap = [145, 7]
+
+[[timeline]]
+at = 55.20
+tap = [78, 130]
+
+[[timeline]]
+at = 56.80
+picture = "p4"
+
+[[timeline]]
+at = 57.15
+tap = [14, 206]
+
+[[timeline]]
+at = 58.35
+tap = [10, 7]
+
+[[timeline]]
+at = 59.35
+tap = [46, 42]
+
+[[timeline]]
+at = 61.55
+tap = [8, 96]
+
+[[timeline]]
+at = 63.15
+tap = [117, 130]
+
+[[timeline]]
+at = 64.75
+tap = [140, 147]
+
+[[timeline]]
+at = 66.55
+tap = [10, 151]
+
+[[timeline]]
+at = 68.15
+picture = "p5"
+
+[[timeline]]
+at = 68.50
+keys = "12"
+
+[[timeline]]
+at = 70.10
+keys = "Lunch"
+
+[[timeline]]
+at = 71.70
+tap = [58, 141]

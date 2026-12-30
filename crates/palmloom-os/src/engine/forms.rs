@@ -268,6 +268,8 @@ const EDIT_GRAFFITI: u16 = 10007;
 enum Next {
     Tap(i16, i16),
     Keys(Vec<[u16; 3]>),
+    /// The program asked to stop, by a dialog shown over this one.
+    Left,
 }
 
 /// What a key does to a popup list that waits.
@@ -4607,6 +4609,9 @@ impl Engine {
             if self.stop_queued() {
                 return Ok(Waited::Button(self.read16(form + DEFAULT_BUTTON)?));
             }
+            if self.dialog_woken()? {
+                continue;
+            }
             // "Command:" going before what comes next, the pictures due
             // before it taken first [measured: case:findcommand#timeout].
             self.read_pen_requests();
@@ -4844,6 +4849,9 @@ impl Engine {
         queued.extend(self.keys_queued());
         if !queued.is_empty() {
             return Ok(Next::Keys(queued));
+        }
+        if self.dialog_left_over()? {
+            return Ok(Next::Left);
         }
         // Keys typed [measured: case:dialogkeys].
         while self.keys_typed()? {

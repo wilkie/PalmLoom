@@ -1,0 +1,209 @@
+about = "A walk at random through the system's own programs, seed 2503"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [24, 100]
+
+[[timeline]]
+at = 7.80
+tap = [104, 65]
+
+[[timeline]]
+at = 9.40
+picture = "p0"
+
+[[timeline]]
+at = 9.75
+tap = [20, 153]
+
+[[timeline]]
+at = 11.55
+picture = "p1"
+
+[[timeline]]
+at = 11.90
+button = "down"
+
+[[timeline]]
+at = 13.20
+tap = [80, 40]
+
+[[timeline]]
+at = 14.80
+tap = [14, 178]
+
+[[timeline]]
+at = 17.80
+tap = [75, 100]
+
+[[timeline]]
+at = 21.00
+picture = "p2"
+
+[[timeline]]
+at = 21.35
+keys = "5"
+
+[[timeline]]
+at = 22.95
+picture = "p3"
+
+[[timeline]]
+at = 23.30
+tap = [140, 149]
+
+[[timeline]]
+at = 25.10
+tap = [69, 36]
+
+[[timeline]]
+at = 26.70
+picture = "p4"
+
+[[timeline]]
+at = 27.05
+button = "up"
+
+[[timeline]]
+at = 28.35
+keys = "Lunch"
+
+[[timeline]]
+at = 29.95
+tap = [23, 114]
+
+[[timeline]]
+at = 31.55
+tap = [60, 146]
+
+[[timeline]]
+at = 33.35
+button = "up"
+
+[[timeline]]
+at = 34.65
+picture = "p5"
+
+[[timeline]]
+at = 35.00
+tap = [134, 90]
+
+[[timeline]]
+at = 36.60
+tap = [148, 28]
+
+[[timeline]]
+at = 38.20
+tap = [82, 95]
+
+[[timeline]]
+at = 39.80
+keys = "Hi"
+
+[[timeline]]
+at = 41.40
+tap = [14, 206]
+
+[[timeline]]
+at = 42.60
+tap = [40, 7]
+
+[[timeline]]
+at = 43.60
+tap = [79, 64]
+
+[[timeline]]
+at = 45.80
+picture = "p6"
+
+[[timeline]]
+at = 46.15
+tap = [14, 206]
+
+[[timeline]]
+at = 47.35
+tap = [40, 7]
+
+[[timeline]]
+at = 48.35
+tap = [17, 31]
+
+[[timeline]]
+at = 50.55
+tap = [14, 178]
+
+[[timeline]]
+at = 53.55
+tap = [75, 67]
+
+[[timeline]]
+at = 56.75
+tap = [84, 72]
+
+[[timeline]]
+at = 58.35
+button = "down"
+
+[[timeline]]
+at = 59.65
+picture = "p7"
+
+[[timeline]]
+at = 60.00
+tap = [14, 206]
+
+[[timeline]]
+at = 61.20
+tap = [70, 7]
+
+[[timeline]]
+at = 62.20
+tap = [34, 42]
+
+[[timeline]]
+at = 64.40
+tap = [146, 178]
+
+[[timeline]]
+at = 67.40
+tap = [42, 92]
+
+[[timeline]]
+at = 69.00
+picture = "p8"
+
+[[timeline]]
+at = 69.35
+tap = [40, 116]
+
+[[timeline]]
+at = 70.95
+tap = [23, 131]
+
+[[timeline]]
+at = 72.55
+tap = [140, 149]
+
+[[timeline]]
+at = 74.35
+tap = [94, 94]
+
+[[timeline]]
+at = 75.95
+tap = [16, 143]
+
+[[timeline]]
+at = 77.55
+picture = "p9"
+
+[[timeline]]
+at = 77.90
+picture = "p10"

@@ -2319,8 +2319,24 @@ the window drawn in before it, the menu's, which was gone: the form active
 before is drawn in, and the window only where there was none. Set Time and
 the keyboard are left with their Tips, where the Applications button is
 tapped in those. And Preferences' Beam Receive, turned the other way,
-says that there is no infrared, and changes nothing. What stops a walk
-still is HotSync's Local Sync, which waits for a desktop.
+says that there is no infrared, and changes nothing.
+
+HotSync's Local Sync waits for a desktop as the device does: the ROM's own
+transport library is run, and what was wanted was the Serial Link Manager
+under it, its packets sent and none ever coming, two seconds waited for
+each; Cancel is taken between two of them, and Applications is not. Its
+Modem Sync has the Modem Manager set up a modem that is not there, tells
+of it for eleven seconds, and gives up with "modem not found". Of 400 more
+walks through the system's programs none stops but where the device does.
+
+Whole walks were then recorded on the device, their pictures compared and
+not only their ends. The low battery's alert, and an alarm's reminder, come
+up over any dialog that waits, and it goes on when they are left; an alarm
+goes off as the clock's second turns, 27 ticks before the hundreds, where
+ours had it at the hundreds and lost one waited for between the two. The
+battery is asked about as the pen touches, before the touch is seen, by
+what was read of it last, so that its alert takes the tap. The twelve walks
+agree in every picture.
 
 ## Risks
 

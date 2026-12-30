@@ -1,0 +1,33 @@
+about = "HotSync's Local Sync with no desktop there, Applications tapped as it waits, then Cancel"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [126, 67]
+
+[[timeline]]
+at = 8.00
+tap = [40, 70]
+
+[[timeline]]
+at = 12.00
+tap = [14, 178]
+
+[[timeline]]
+at = 17.00
+picture = "waiting"
+
+[[timeline]]
+at = 18.00
+tap = [79, 153]
+
+[[timeline]]
+at = 22.50
+picture = "after"

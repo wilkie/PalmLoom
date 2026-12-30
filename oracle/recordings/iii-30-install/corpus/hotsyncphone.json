@@ -1,0 +1,132 @@
+{
+  "case": "corpus/hotsyncphone",
+  "caseHash": "sha256:c72b3b051b13c011179bec3b16ce1917984b71c1f7d335e2fe1f86fe33e16ebc",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "phone",
+          "function": "drawn",
+          "result": "5727D9EF 4351 0 0 159 159"
+        },
+        {
+          "args": "number",
+          "function": "drawn",
+          "result": "31A773CA 2624 0 0 159 159"
+        },
+        {
+          "args": "syncing",
+          "function": "drawn",
+          "result": "C851ABD7 4222 0 0 159 159"
+        },
+        {
+          "args": "later",
+          "function": "drawn",
+          "result": "BB33D5B4 4474 0 0 159 159"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "31A773CA 2624 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "tap": [
+        126,
+        67
+      ]
+    },
+    {
+      "at": 8.0,
+      "tap": [
+        120,
+        109
+      ]
+    },
+    {
+      "at": 10.2,
+      "picture": "phone"
+    },
+    {
+      "at": 10.6,
+      "keys": "5551212"
+    },
+    {
+      "at": 12.0,
+      "tap": [
+        25,
+        148
+      ]
+    },
+    {
+      "at": 14.2,
+      "picture": "number"
+    },
+    {
+      "at": 14.6,
+      "tap": [
+        120,
+        70
+      ]
+    },
+    {
+      "at": 17.0,
+      "picture": "syncing"
+    },
+    {
+      "at": 30.0,
+      "picture": "later"
+    },
+    {
+      "at": 31.0,
+      "tap": [
+        79,
+        153
+      ]
+    },
+    {
+      "at": 38.0,
+      "picture": "after"
+    }
+  ]
+}

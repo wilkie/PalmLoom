@@ -86,6 +86,9 @@ impl Engine {
         // corner under the lower arrow white].
         self.help_scrollers(form, field, (up, down))?;
         'shown: loop {
+            if self.dialog_left_over()? {
+                break;
+            }
             // Keys typed, dropped [measured: case:dialogkeys].
             if self.keys_typed()? {
                 self.keys_queued();

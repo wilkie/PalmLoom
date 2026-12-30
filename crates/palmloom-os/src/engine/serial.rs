@@ -125,6 +125,11 @@ impl Engine {
         Ok(())
     }
 
+    /// The port's settings, open: the speed, the flags and the CTS timeout.
+    pub(super) fn port_settings(&self) -> Result<[u32; 3], super::Stop> {
+        Ok(self.port()?.settings)
+    }
+
     fn port(&self) -> Result<&Port, super::Stop> {
         self.serial.as_ref().map_or_else(|| fault("the serial port, not open"), Ok)
     }
@@ -208,7 +213,7 @@ impl Engine {
     /// clear it and again to ignore CTS, each write with a lower half of
     /// nought, as the reference's host sees [read out: +$53C5A; measured:
     /// case:seriallib#SerSetSettings].
-    fn set_port(&mut self, settings: [u32; 3]) -> Answer {
+    pub(super) fn set_port(&mut self, settings: [u32; 3]) -> Answer {
         let Some(open) = &mut self.serial else {
             return fault("the serial port set, not open");
         };
@@ -222,7 +227,7 @@ impl Engine {
 
     /// A byte sent: among a probe's records, which leave by the same port;
     /// a program's own goes nowhere, as nothing is on the port.
-    fn transmit(&mut self, byte: u8) {
+    pub(super) fn transmit(&mut self, byte: u8) {
         if self.machine.records {
             self.machine.sent.push(byte);
         }
@@ -236,7 +241,7 @@ impl Engine {
     /// Bytes waited for that do not come: none asked for, no wait; the
     /// timeout nought, the kernel's error at once; else, after it, the
     /// library's.
-    fn none_received(&mut self, bytes: u32, timeout: u32) -> Result<u32, super::Stop> {
+    pub(super) fn none_received(&mut self, bytes: u32, timeout: u32) -> Result<u32, super::Stop> {
         if bytes == 0 {
             return Ok(0);
         }

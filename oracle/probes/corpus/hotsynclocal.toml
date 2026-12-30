@@ -1,0 +1,49 @@
+about = "HotSync's Local Sync with no desktop there, waiting, and left by Cancel"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [126, 67]
+
+[[timeline]]
+at = 8.00
+tap = [40, 70]
+
+[[timeline]]
+at = 10.00
+picture = "connecting"
+
+[[timeline]]
+at = 13.30
+picture = "waiting"
+
+[[timeline]]
+at = 16.00
+tap = [79, 153]
+
+[[timeline]]
+at = 20.00
+picture = "cancelled"
+
+[[timeline]]
+at = 20.50
+tap = [14, 153]
+
+[[timeline]]
+at = 22.50
+picture = "log"
+
+[[timeline]]
+at = 23.00
+tap = [14, 178]
+
+[[timeline]]
+at = 26.00
+picture = "launcher"

@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use super::{Answer, Engine, Stop, fault};
+use super::{Answer, Engine, Stop, fatal, fault};
 
 /// `sysAppLaunchCmdAlarmTriggered` and `sysAppLaunchCmdDisplayAlarm`.
 const ALARM_TRIGGERED: u16 = 6;
@@ -22,6 +22,8 @@ pub(super) struct Alarms {
     /// By the database and its card.
     set: BTreeMap<(u32, u16), (u32, u32)>,
     shown: Vec<(u32, u32, u32)>,
+    /// How many times over they are kept from going off.
+    held: u8,
 }
 
 impl Alarms {
@@ -31,7 +33,7 @@ impl Alarms {
 
     /// Whether one set goes off by a time.
     pub(super) fn any_by(&self, seconds: u32) -> bool {
-        self.set.values().any(|&(_, when)| when <= seconds)
+        self.held == 0 && self.set.values().any(|&(_, when)| when <= seconds)
     }
 }
 
@@ -77,6 +79,9 @@ impl Engine {
     /// `SysHandleEvent` to show it [measured: case:alarmoff]. Only the
     /// running program's own alarm is measured. Whether one went off.
     pub(in super::super) fn alarms_due(&mut self) -> Result<bool, Stop> {
+        if self.alarms.held != 0 {
+            return Ok(false);
+        }
         let now = self.seconds_now();
         let mut due: Vec<_> = self.alarms.set.iter().filter(|(_, (_, at))| *at <= now).map(|(&db, &(r, at))| (at, db, r)).collect();
         if due.is_empty() {
@@ -97,9 +102,24 @@ impl Engine {
         Ok(true)
     }
 
-    /// The next alarm's time, in seconds.
+    /// `void AlmEnableNotification(Boolean enable)`: the alarms kept from
+    /// going off, or let again, as many times over; those due by then going
+    /// off [read out: Palm III ROM 3.0 +$17C2A; measured:
+    /// case:corpus/hotsynclocal].
+    pub(in super::super) fn alm_enable_notification(&mut self) -> Answer {
+        let held = self.alarms.held;
+        self.alarms.held = match (self.arg16(0)? >> 8 != 0, held) {
+            (true, 0) => return fatal("AlarmMgr.c", 365, "disable underflow"),
+            (true, _) => held - 1,
+            (false, u8::MAX) => return fatal("AlarmMgr.c", 372, "disable overflow"),
+            (false, _) => held + 1,
+        };
+        self.alarms_due().map(|_| ())
+    }
+
+    /// The next alarm's time to go off at, in seconds.
     pub(in super::super) fn next_alarm(&self) -> Option<u32> {
-        self.alarms.set.values().map(|&(_, at)| at).min()
+        self.alarms.set.values().map(|&(_, at)| at).min().filter(|_| self.alarms.held == 0)
     }
 
     /// The tick the next alarm goes off at, where one is set: none for one
@@ -110,9 +130,10 @@ impl Engine {
         if ahead == 0 {
             return Some(self.events.ticks);
         }
-        // At the second's turn: the ticks to the next whole second, then
-        // a hundred a second.
-        let to_second = 100 - self.events.ticks % 100;
+        // As the clock's second turns, then a hundred ticks a second
+        // [measured: case:dialogalarm, one set two seconds ahead late in
+        // a second].
+        let to_second = super::time::to_next_second(self.events.ticks);
         (ahead - 1).checked_mul(100)?.checked_add(self.events.ticks)?.checked_add(to_second)
     }
 

@@ -107,6 +107,7 @@ impl Engine {
         let (answer, point) = loop {
             let (x, y) = match self.dialog_next()? {
                 Next::Tap(x, y) => (x, y),
+                Next::Left => break (false, (0, 0)),
                 Next::Keys(keys) if self.picker_left(&keys)? => break (false, (0, 0)),
                 Next::Keys(keys) => {
                     self.day_keys(form, chosen, &keys)?;

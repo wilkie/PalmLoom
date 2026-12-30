@@ -45,6 +45,7 @@ mod launched;
 mod lookup;
 mod memory;
 mod menus;
+mod modem;
 mod prefs;
 mod progress;
 mod printf;
@@ -54,6 +55,7 @@ mod rom;
 mod save_clocks;
 mod scroll;
 mod serial;
+mod serial_link;
 mod sounds;
 mod streams;
 mod strings;
@@ -266,6 +268,8 @@ pub struct Engine {
     semaphores: Vec<(u32, bool)>,
     /// The alarms set and gone off.
     alarms: alarms::Alarms,
+    /// The Serial Link Manager and the timers made for it.
+    link: serial_link::Link,
     /// Where the running program's code begins, its `PilotMain`'s caller.
     own_entry: u32,
     /// The open references `DmSearchResource` gives the program's own
@@ -415,7 +419,7 @@ impl Engine {
             app_info: 0, exceptions: 0,
             colors: window::DEFAULT_COLORS,
             probe_entry: 0,
-            libraries: library::Libraries::new(), serial: None,
+            libraries: library::Libraries::new(), serial: None, link: serial_link::Link::default(),
             prefs: prefs::Prefs::default(),
             char_attributes: None,
             char_caseless: None,
@@ -959,6 +963,19 @@ impl Engine {
             0xA0C0 => self.sys_set_auto_off_time(),
             0xA238 => self.alm_set_alarm(),
             0xA239 => self.alm_get_alarm(),
+            0xA23B => self.alm_enable_notification(),
+            0xA099 => self.sys_timer_create(),
+            0xA09A => self.sys_timer_write(),
+            0xA0BF => self.sys_timer_delete(),
+            0xA0D1 => self.slk_open(),
+            0xA0D2 => self.slk_close(),
+            0xA0D3 => self.slk_open_socket(),
+            0xA0D4 => self.slk_close_socket(),
+            0xA0D7 => self.slk_flush_socket(),
+            0xA0D9 => self.slk_send_packet(),
+            0xA0DA => self.slk_receive_packet(),
+            0xA2B0 => self.mdm_dial(),
+            0xA2B1 => self.mdm_hang_up(),
             0xA231 => self.snd_set_default_volume(),
             0xA232 => self.snd_get_default_volume(),
             0xA0C1 => self.sys_form_pointer_array_to_strings(),

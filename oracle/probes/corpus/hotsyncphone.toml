@@ -1,0 +1,53 @@
+about = "HotSync's Modem Sync with a phone number given and no modem there"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [126, 67]
+
+[[timeline]]
+at = 8.00
+tap = [120, 109]
+
+[[timeline]]
+at = 10.20
+picture = "phone"
+
+[[timeline]]
+at = 10.60
+keys = "5551212"
+
+[[timeline]]
+at = 12.00
+tap = [25, 148]
+
+[[timeline]]
+at = 14.20
+picture = "number"
+
+[[timeline]]
+at = 14.60
+tap = [120, 70]
+
+[[timeline]]
+at = 17.00
+picture = "syncing"
+
+[[timeline]]
+at = 30.00
+picture = "later"
+
+[[timeline]]
+at = 31.00
+tap = [79, 153]
+
+[[timeline]]
+at = 38.00
+picture = "after"

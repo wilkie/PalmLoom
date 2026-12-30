@@ -1,0 +1,128 @@
+{
+  "case": "corpus/hotsynclocal",
+  "caseHash": "sha256:be4e0e6298c2db03e6aec3b6f68c0e5a6bee09ac783c76f403233da14b013319",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "connecting",
+          "function": "drawn",
+          "result": "7567DA01 4275 0 0 159 159"
+        },
+        {
+          "args": "waiting",
+          "function": "drawn",
+          "result": "7567DA01 4275 0 0 159 159"
+        },
+        {
+          "args": "cancelled",
+          "function": "drawn",
+          "result": "A8C8D973 2699 0 0 159 159"
+        },
+        {
+          "args": "log",
+          "function": "drawn",
+          "result": "1B156789 1307 0 0 159 159"
+        },
+        {
+          "args": "launcher",
+          "function": "drawn",
+          "result": "95F4F74B 4640 0 0 159 157"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "tap": [
+        126,
+        67
+      ]
+    },
+    {
+      "at": 8.0,
+      "tap": [
+        40,
+        70
+      ]
+    },
+    {
+      "at": 10.0,
+      "picture": "connecting"
+    },
+    {
+      "at": 13.3,
+      "picture": "waiting"
+    },
+    {
+      "at": 16.0,
+      "tap": [
+        79,
+        153
+      ]
+    },
+    {
+      "at": 20.0,
+      "picture": "cancelled"
+    },
+    {
+      "at": 20.5,
+      "tap": [
+        14,
+        153
+      ]
+    },
+    {
+      "at": 22.5,
+      "picture": "log"
+    },
+    {
+      "at": 23.0,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 26.0,
+      "picture": "launcher"
+    }
+  ]
+}

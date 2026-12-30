@@ -335,7 +335,13 @@ impl Engine {
         if first > i64::from(until) {
             return None;
         }
-        self.timer_runs(until).into_iter().find(|&at| i64::from(at) >= first)
+        // As the pen touches too, before it is seen down, the battery not
+        // read again till it is lifted: a tap is the alert's to take
+        // [measured: case:corpus/walk2500, case:corpus/walk2522,
+        // case:corpus/walk2533, their traces].
+        let taken = self.events.presses.iter().map(|&(down, _, _)| down);
+        let downs = taken.chain(self.pen_waiting().map(|(down, _)| down)).map(|down| down.saturating_sub(PEN_SEEN));
+        self.timer_runs(until).into_iter().chain(downs).filter(|&at| at <= until && i64::from(at) >= first).min()
     }
 
     /// The low battery's key queued, if it is due: whether it was.
@@ -348,6 +354,47 @@ impl Engine {
         self.events.small.battery.ticks = (BATTERY_EACH as i16, at);
         self.enqueue_key([super::system::LOW_BATTERY, 0, super::events::COMMAND]);
         true
+    }
+
+    /// A dialog of the system's waiting, an alarm gone off or the low
+    /// battery's key come before the next thing asked for, and what they
+    /// show shown over it: whether one did [measured:
+    /// case:corpus/batterydialog, case:dialogalarm].
+    pub(super) fn dialog_woken(&mut self) -> Result<bool, super::Stop> {
+        const COMMAND: u16 = super::events::COMMAND;
+        self.read_pen_requests();
+        let Some((_, next)) = self.next_coming() else {
+            return Ok(false);
+        };
+        let alarm = self.next_alarm_tick().filter(|&alarm| alarm < next);
+        let Some(at) = alarm.into_iter().chain(self.battery_key_by(next)).min() else {
+            return Ok(false);
+        };
+        if at > self.events.ticks {
+            self.pictures_until(Some(at.saturating_sub(1)))?;
+            self.woken_at(at);
+        }
+        self.alarms_due()?;
+        self.battery_key_due();
+        for key in self.keys_queued() {
+            match key {
+                [super::alarms::ALARM_KEY, _, COMMAND] => self.alarms_shown()?,
+                [super::system::LOW_BATTERY, _, COMMAND] => self.sys_battery_dialog()?,
+                _ => self.enqueue_key(key),
+            }
+        }
+        Ok(true)
+    }
+
+    /// What comes up over a dialog that waits shown: whether the program
+    /// was asked to stop from it, the dialog under it to close too.
+    pub(super) fn dialog_left_over(&mut self) -> Result<bool, super::Stop> {
+        while self.dialog_woken()? {
+            if self.stop_queued() {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     /// Waiting for ever, the low battery's key come before the next tap:
@@ -590,6 +637,9 @@ fn percent_of(volts: u16, kind: u8) -> u8 {
     if percent >= 90 { 100 } else { percent as u8 }
 }
 
+/// The ticks from the pen's touch to its being seen down.
+const PEN_SEEN: u32 = 8;
+
 /// The ticks the battery is asked about at the least after, and those it
 /// has at the start.
 const BATTERY_EACH: u32 = 6_000;
@@ -711,7 +761,15 @@ impl Engine {
 /// at ticks 973, 1073 and 1173, 27 a hundred before the hundreds (the
 /// debug ROM's at 1072, 1172 and 1272) [measured: case:secondturn].
 fn seconds_of(ticks: u32) -> u32 {
-    (ticks + 27) / 100
+    (ticks + SECOND_TURNS) / 100
+}
+
+/// How long before the hundreds of ticks the clock's second turns.
+const SECOND_TURNS: u32 = 27;
+
+/// The ticks to the clock's next second.
+pub(super) fn to_next_second(ticks: u32) -> u32 {
+    100 - (ticks + SECOND_TURNS) % 100
 }
 
 const MONTHS: [&str; 12] = [

@@ -1,0 +1,53 @@
+about = "The low battery alert come up over Find, the battery read low as Find was tapped, then Find left"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [24, 34]
+
+[[timeline]]
+at = 35.00
+tap = [158, 100]
+
+[[timeline]]
+at = 41.20
+tap = [158, 100]
+
+[[timeline]]
+at = 47.40
+tap = [146, 206]
+
+[[timeline]]
+at = 49.60
+picture = "find"
+
+[[timeline]]
+at = 50.60
+tap = [80, 20]
+
+[[timeline]]
+at = 54.00
+picture = "alert"
+
+[[timeline]]
+at = 54.50
+tap = [20, 152]
+
+[[timeline]]
+at = 56.50
+picture = "back"
+
+[[timeline]]
+at = 57.00
+tap = [90, 152]
+
+[[timeline]]
+at = 59.00
+picture = "left"

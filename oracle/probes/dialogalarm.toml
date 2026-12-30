@@ -1,0 +1,3 @@
+about = "An alarm going off while a dialog of the system's is up"
+configurations = ["iii-30"]
+timeout = 300

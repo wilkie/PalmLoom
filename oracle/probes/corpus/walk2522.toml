@@ -1,0 +1,169 @@
+about = "A walk at random through the system's own programs, seed 2522"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [24, 67]
+
+[[timeline]]
+at = 7.80
+tap = [108, 72]
+
+[[timeline]]
+at = 9.40
+tap = [129, 93]
+
+[[timeline]]
+at = 11.00
+tap = [140, 151]
+
+[[timeline]]
+at = 12.80
+tap = [31, 154]
+
+[[timeline]]
+at = 14.40
+picture = "p0"
+
+[[timeline]]
+at = 14.75
+tap = [138, 149]
+
+[[timeline]]
+at = 16.35
+tap = [130, 49]
+
+[[timeline]]
+at = 17.95
+tap = [144, 7]
+
+[[timeline]]
+at = 19.75
+tap = [20, 147]
+
+[[timeline]]
+at = 21.55
+picture = "p1"
+
+[[timeline]]
+at = 21.90
+tap = [14, 178]
+
+[[timeline]]
+at = 24.90
+tap = [75, 34]
+
+[[timeline]]
+at = 28.10
+tap = [14, 206]
+
+[[timeline]]
+at = 29.30
+tap = [10, 7]
+
+[[timeline]]
+at = 30.30
+tap = [63, 64]
+
+[[timeline]]
+at = 32.50
+tap = [92, 72]
+
+[[timeline]]
+at = 34.10
+tap = [26, 19]
+
+[[timeline]]
+at = 35.70
+tap = [27, 35]
+
+[[timeline]]
+at = 37.30
+tap = [36, 117]
+
+[[timeline]]
+at = 38.90
+tap = [27, 137]
+
+[[timeline]]
+at = 40.50
+tap = [20, 153]
+
+[[timeline]]
+at = 42.30
+tap = [100, 154]
+
+[[timeline]]
+at = 44.10
+picture = "p2"
+
+[[timeline]]
+at = 44.45
+tap = [55, 104]
+
+[[timeline]]
+at = 46.05
+tap = [20, 148]
+
+[[timeline]]
+at = 47.85
+tap = [152, 68]
+
+[[timeline]]
+at = 49.45
+tap = [80, 117]
+
+[[timeline]]
+at = 51.05
+tap = [14, 178]
+
+[[timeline]]
+at = 54.05
+tap = [126, 100]
+
+[[timeline]]
+at = 57.25
+tap = [78, 30]
+
+[[timeline]]
+at = 58.85
+tap = [100, 146]
+
+[[timeline]]
+at = 60.65
+tap = [121, 7]
+
+[[timeline]]
+at = 62.45
+tap = [66, 135]
+
+[[timeline]]
+at = 64.05
+picture = "p3"
+
+[[timeline]]
+at = 64.40
+tap = [20, 146]
+
+[[timeline]]
+at = 66.20
+tap = [87, 155]
+
+[[timeline]]
+at = 67.80
+picture = "p4"
+
+[[timeline]]
+at = 68.15
+tap = [140, 154]
+
+[[timeline]]
+at = 69.95
+tap = [146, 178]

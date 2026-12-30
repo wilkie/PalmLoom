@@ -59,6 +59,9 @@ impl Engine {
         self.draw_form(form)?;
         self.cpu.cycles = self.cpu.cycles.max(opened + (OPENING * TICK) as u64);
         'shown: loop {
+            if self.dialog_left_over()? {
+                break;
+            }
             // Keys typed, dropped [measured: case:dialogkeys].
             if self.keys_typed()? {
                 self.keys_queued();

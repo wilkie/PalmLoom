@@ -1,0 +1,133 @@
+{
+  "case": "corpus/batterydialog",
+  "caseHash": "sha256:032f37e7911adc635f1c46fa86d545c46f1b3a15e756f3c2ca6cd39842645d88",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "find",
+          "function": "drawn",
+          "result": "F6705B50 4843 0 0 159 159"
+        },
+        {
+          "args": "alert",
+          "function": "drawn",
+          "result": "2F81A40B 5715 0 0 159 159"
+        },
+        {
+          "args": "back",
+          "function": "drawn",
+          "result": "F6705B50 4843 0 0 159 159"
+        },
+        {
+          "args": "left",
+          "function": "drawn",
+          "result": "3D56FCD0 4864 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "tap": [
+        24,
+        34
+      ]
+    },
+    {
+      "at": 35.0,
+      "tap": [
+        158,
+        100
+      ]
+    },
+    {
+      "at": 41.2,
+      "tap": [
+        158,
+        100
+      ]
+    },
+    {
+      "at": 47.4,
+      "tap": [
+        146,
+        206
+      ]
+    },
+    {
+      "at": 49.6,
+      "picture": "find"
+    },
+    {
+      "at": 50.6,
+      "tap": [
+        80,
+        20
+      ]
+    },
+    {
+      "at": 54.0,
+      "picture": "alert"
+    },
+    {
+      "at": 54.5,
+      "tap": [
+        20,
+        152
+      ]
+    },
+    {
+      "at": 56.5,
+      "picture": "back"
+    },
+    {
+      "at": 57.0,
+      "tap": [
+        90,
+        152
+      ]
+    },
+    {
+      "at": 59.0,
+      "picture": "left"
+    }
+  ]
+}

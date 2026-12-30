@@ -135,6 +135,13 @@ const BULLET: u16 = 0x95;
 /// The system's version, as `SysGetOSVersionString` gives it.
 const OS_VERSION: &[u8] = b"v. 3.0";
 
+/// The CRC of the bytes after others whose CRC is given.
+pub(super) fn crc16(before: u16, bytes: &[u8]) -> u16 {
+    bytes.iter().fold(before, |crc, &byte| {
+        (0..8).fold(crc ^ u16::from(byte) << 8, |crc, _| if crc & 0x8000 != 0 { crc << 1 ^ 0x1021 } else { crc << 1 })
+    })
+}
+
 impl Engine {
     /// An `appStopEvent` queued, as the Applications button's key makes
     /// one.
@@ -970,10 +977,7 @@ impl Engine {
         let (at, count) = (self.arg32(0)?, self.arg16(4)?);
         let mut crc = self.arg16(6)?;
         for index in 0..u32::from(count) {
-            crc ^= u16::from(self.byte(at + index)?) << 8;
-            for _ in 0..8 {
-                crc = if crc & 0x8000 != 0 { crc << 1 ^ 0x1021 } else { crc << 1 };
-            }
+            crc = crc16(crc, &[self.byte(at + index)?]);
         }
         self.cpu.registers.d[0] = u32::from(crc);
         Ok(())

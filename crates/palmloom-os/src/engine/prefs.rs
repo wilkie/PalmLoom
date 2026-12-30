@@ -176,6 +176,18 @@ impl Engine {
         self.write_saved_system(0, &system)
     }
 
+    /// A program's preference, its version before it.
+    pub(super) fn kept_app_preference(&self, saved: bool, creator: u32, id: u16) -> Result<Option<Vec<u8>>, super::Stop> {
+        if let Some(kept) = self.app_preference(saved, creator, id)? {
+            return Ok(Some(kept));
+        }
+        Ok(self.prefs.set.get(&(creator, id, saved)).map(|(version, bytes)| {
+            let mut kept = version.to_be_bytes().to_vec();
+            kept.extend_from_slice(bytes);
+            kept
+        }))
+    }
+
     /// `Int16 PrefGetAppPreferences(UInt32 creator, UInt16 id, void
     /// *prefs, UInt16 *prefsSize, Boolean saved)`: none set,
     /// `noPreferenceFound`, nothing written [measured:
@@ -189,14 +201,7 @@ impl Engine {
             self.arg32(10)?,
         );
         let saved = self.byte(self.cpu.registers.sp() + 14)? != 0;
-        let kept = match self.app_preference(saved, creator, id)? {
-            Some(kept) => Some(kept),
-            None => self.prefs.set.get(&(creator, id, saved)).map(|(version, bytes)| {
-                let mut kept = version.to_be_bytes().to_vec();
-                kept.extend_from_slice(bytes);
-                kept
-            }),
-        };
+        let kept = self.kept_app_preference(saved, creator, id)?;
         let Some(kept) = kept.filter(|kept| kept.len() >= 2) else {
             // 245,050 clocks, saved or not, 391 for each of the program's
             // resources, looked through first, and 4,680 for each database

@@ -150,6 +150,9 @@ impl Engine {
         self.insertion_enable(true)?;
         // Its own loop, until Done.
         loop {
+            if self.dialog_left_over()? {
+                break;
+            }
             // Keys typed go into its text [measured: case:dialogkeys].
             if self.keys_typed()? {
                 for [key, _, _] in self.keys_queued() {
@@ -186,13 +189,7 @@ impl Engine {
             if self.keyboard_field_tapped(field, point, (left, top))? {
                 continue;
             }
-            // Applications, or the Calculator's button: the keyboard closed
-            // as by Done, the program asked to stop [measured:
-            // case:keyboardwrite#end].
-            if super::super::system::on_applications(x, y) || super::super::system::on_calculator(x, y) {
-                self.track_pen();
-                self.take_pen_up();
-                self.left_by_button(x, y)?;
+            if self.keyboard_left(x, y)? {
                 break;
             }
             if self.keyboard_arrow(form, field, (up, down), point)? {
@@ -239,6 +236,20 @@ impl Engine {
         let (_, _, total) = self.field_lines(field)?;
         self.cpu.cycles += CLOSING_CLOCKS + CLOSING_LINE_CLOCKS * total.saturating_sub(1) as u64;
         self.keyboard_closed((form, field), (active, original), draw, shifted)
+    }
+
+    /// Applications, or the Calculator's button, tapped, the program asked
+    /// to stop: whether one was, the keyboard to close as by Done
+    /// [measured: case:keyboardwrite#end].
+    fn keyboard_left(&mut self, x: i16, y: i16) -> Result<bool, super::super::Stop> {
+        use super::super::system::{on_applications, on_calculator};
+        if !on_applications(x, y) && !on_calculator(x, y) {
+            return Ok(false);
+        }
+        self.track_pen();
+        self.take_pen_up();
+        self.left_by_button(x, y)?;
+        Ok(true)
     }
 
     /// The keyboard put away: its text handed back to the field it was
