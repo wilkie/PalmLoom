@@ -2338,6 +2338,17 @@ battery is asked about as the pen touches, before the touch is seen, by
 what was read of it last, so that its alert takes the tap. The twelve walks
 agree in every picture.
 
+A program case's timeline draws strokes of the pen too (`stroke`, `over` so
+many seconds), so that a walk writes Graffiti, gives commands, drags over
+text and scroll bars, and makes records. Ten such walks agree
+(`corpus/wwalk301` to `wwalk311`), four of which did not at first: a menu's
+bar left alone over a dialog closes with a tap off it, the pen entering the
+window under it as `EvtGetEvent` has it; the silkscreen's Find tapped over
+the time or date picker is done with there, where ours opened Find once the
+picker closed; and a low battery's key that a hard button sets off comes
+after the button's, the alert in the program it opens and not over the
+dialog it closes. A stroke faster than a second is refused still.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -367,7 +367,10 @@ impl Engine {
             return Ok(false);
         };
         let alarm = self.next_alarm_tick().filter(|&alarm| alarm < next);
-        let Some(at) = alarm.into_iter().chain(self.battery_key_by(next)).min() else {
+        // One a hard button sets off comes after the button's [measured:
+        // case:corpus/wwalk305, its trace].
+        let battery = self.battery_key_by(next).filter(|&at| at < next);
+        let Some(at) = alarm.into_iter().chain(battery).min() else {
             return Ok(false);
         };
         if at > self.events.ticks {

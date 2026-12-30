@@ -1,0 +1,210 @@
+about = "A walk at random through the system's own programs, the pen written and dragged with, seed 304"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [75, 100]
+
+[[timeline]]
+at = 7.80
+stroke = [[38, 172], [38, 206], [62, 206], [62, 172]]
+over = 1.0
+
+[[timeline]]
+at = 9.50
+stroke = [[50, 208], [50, 172]]
+over = 1.0
+
+[[timeline]]
+at = 11.20
+tap = [147, 85]
+
+[[timeline]]
+at = 12.80
+tap = [97, 108]
+
+[[timeline]]
+at = 14.40
+tap = [14, 206]
+
+[[timeline]]
+at = 15.60
+tap = [40, 7]
+
+[[timeline]]
+at = 16.60
+tap = [55, 53]
+
+[[timeline]]
+at = 18.80
+tap = [146, 94]
+
+[[timeline]]
+at = 20.40
+picture = "p0"
+
+[[timeline]]
+at = 20.75
+tap = [24, 126]
+
+[[timeline]]
+at = 22.35
+tap = [125, 34]
+
+[[timeline]]
+at = 23.95
+tap = [100, 125]
+
+[[timeline]]
+at = 25.55
+picture = "p1"
+
+[[timeline]]
+at = 25.90
+tap = [149, 146]
+
+[[timeline]]
+at = 27.50
+picture = "p2"
+
+[[timeline]]
+at = 27.85
+tap = [42, 64]
+
+[[timeline]]
+at = 29.45
+picture = "p3"
+
+[[timeline]]
+at = 29.80
+stroke = [[38, 208], [50, 172], [62, 208]]
+over = 1.0
+
+[[timeline]]
+at = 31.50
+picture = "p4"
+
+[[timeline]]
+at = 31.85
+tap = [14, 206]
+
+[[timeline]]
+at = 33.05
+tap = [10, 7]
+
+[[timeline]]
+at = 34.05
+tap = [46, 31]
+
+[[timeline]]
+at = 36.25
+picture = "p5"
+
+[[timeline]]
+at = 36.60
+keys = "Lunch\nwith me"
+
+[[timeline]]
+at = 38.20
+tap = [140, 150]
+
+[[timeline]]
+at = 40.00
+picture = "p6"
+
+[[timeline]]
+at = 40.35
+stroke = [[155, 75], [155, 48]]
+over = 0.6
+
+[[timeline]]
+at = 42.15
+picture = "p7"
+
+[[timeline]]
+at = 42.50
+stroke = [[50, 172], [50, 208]]
+over = 1.0
+
+[[timeline]]
+at = 44.20
+stroke = [[38, 208], [50, 172], [62, 208]]
+over = 1.0
+
+[[timeline]]
+at = 45.90
+stroke = [[38, 208], [50, 172], [62, 208]]
+over = 1.0
+
+[[timeline]]
+at = 47.60
+stroke = [[38, 172], [38, 206], [62, 206], [62, 172]]
+over = 1.0
+
+[[timeline]]
+at = 49.30
+stroke = [[38, 208], [50, 172], [62, 208]]
+over = 1.0
+
+[[timeline]]
+at = 51.00
+stroke = [[38, 208], [62, 172]]
+over = 1.0
+
+[[timeline]]
+at = 52.70
+stroke = [[40, 172], [40, 208], [60, 208]]
+over = 1.0
+
+[[timeline]]
+at = 54.70
+stroke = [[103, 172], [127, 172], [115, 208]]
+over = 1.0
+
+[[timeline]]
+at = 56.40
+picture = "p8"
+
+[[timeline]]
+at = 56.75
+tap = [15, 138]
+
+[[timeline]]
+at = 58.35
+picture = "p9"
+
+[[timeline]]
+at = 58.70
+stroke = [[143, 27], [70, 52]]
+over = 0.6
+
+[[timeline]]
+at = 60.50
+picture = "p10"
+
+[[timeline]]
+at = 60.85
+tap = [14, 178]
+
+[[timeline]]
+at = 63.85
+tap = [75, 67]
+
+[[timeline]]
+at = 67.05
+tap = [28, 29]
+
+[[timeline]]
+at = 68.65
+picture = "p11"
+
+[[timeline]]
+at = 69.00
+picture = "p12"

@@ -4676,8 +4676,10 @@ impl Engine {
             self.track_pen();
             // The Calculator's button as well [measured: case:hotsyncabout,
             // HotSync's About ended so].
+            // The silkscreen's Find is done with here as well, not left to
+            // the program after [measured: case:corpus/wwalk310].
             let leaves = self.button_leaves(x, y);
-            if leaves.is_some() {
+            if super::system::on_button(x, y) {
                 self.take_pen_up();
             }
             if leaves == Some(false) {
@@ -4805,6 +4807,12 @@ impl Engine {
         // [measured: case:menupage#find, find].
         if super::system::on_button(point.0, point.1) && !super::system::on_menu(point.0, point.1) {
             return Ok(false);
+        }
+        // The bar left alone, the pen down off it is in the window under it,
+        // made active, and the menu closes [read out: +$32E58, +$437EA;
+        // measured: case:corpus/wwalk311, case:corpus/wwalk309].
+        if self.menu_showing()? {
+            self.pen_into_window(point)?;
         }
         if !self.menu_tapped(point)? {
             return Ok(false);

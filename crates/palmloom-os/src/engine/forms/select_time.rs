@@ -1,6 +1,7 @@
 //! `SelectTimeV33`, the System's dialog for an event's start and end.
 
 use super::super::font::Ink;
+use super::super::system::on_button;
 use super::super::time::time_text;
 use super::super::window::Mode;
 use super::super::{Answer, Engine, Stop, fault};
@@ -290,9 +291,9 @@ impl Engine {
             };
             let point = (i32::from(x) - left, i32::from(y) - top);
             self.track_pen();
-            if let Some(leaves) = self.button_leaves(x, y) {
+            if on_button(x, y) {
                 self.take_pen_up();
-                if leaves {
+                if self.button_leaves(x, y) == Some(true) {
                     self.left_by_button(x, y)?;
                     break (false, point);
                 }

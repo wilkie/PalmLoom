@@ -277,7 +277,7 @@ answer: 11 ticks later to 154 resources, 12 from 204 to 354, 13 at 404
 A **program case** (retroracle's `SPEC.md`, 6.5) is a sidecar in
 `probes/corpus` that names its program, media in `oracle.toml` fetched
 and held to its SHA-256, the files it comes `with`, and a timeline: its
-pictures, its taps, keys typed and the scroll buttons. The program writes no records; the host's are its
+pictures, its taps, keys typed, the scroll buttons and strokes of the pen (`stroke`, its points, drawn `over` so many seconds, 1 unless it says). The program writes no records; the host's are its
 records, its pictures as the timeline asks them and taken by checksum
 alone (a picture's rows would be the program's own art, and are not
 committed), and its end once the last step is past.

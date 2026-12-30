@@ -2,6 +2,7 @@
 
 use super::super::events::{PAGE_DOWN, PAGE_UP};
 use super::super::font::Ink;
+use super::super::system::on_button;
 use super::super::time::{DAY, date_of, days_in, days_to, weekday};
 use super::super::window::Mode;
 use super::super::{Answer, Engine, Stop, fault};
@@ -119,9 +120,9 @@ impl Engine {
                 continue;
             }
             self.track_pen();
-            if let Some(leaves) = self.button_leaves(x, y) {
+            if on_button(x, y) {
                 self.take_pen_up();
-                if leaves {
+                if self.button_leaves(x, y) == Some(true) {
                     self.left_by_button(x, y)?;
                     break (false, point);
                 }

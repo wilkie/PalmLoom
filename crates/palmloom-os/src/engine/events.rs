@@ -368,6 +368,9 @@ pub enum Step {
     /// The pen put down at a point of the screen, and lifted so many ticks
     /// later.
     Tap { x: i16, y: i16, at: u32, held: u32 },
+    /// A stroke of the pen begun at a tick, through the points, over so many
+    /// milliseconds.
+    Stroke { points: Vec<(i16, i16)>, at: u32, ms: u32 },
     /// Keys typed, their characters queued at a tick and so many of the
     /// processor's clocks into it.
     Keys { text: Vec<u8>, at: u32, into: u64 },
@@ -612,7 +615,7 @@ impl Engine {
     /// made active, its window events saying the pen's point made the draw
     /// window's, and then that made the draw window's again
     /// [measured: case:menus#away, case:menus#Options, case:menus#About].
-    fn pen_into_window(&mut self, (x, y): (i16, i16)) -> Answer {
+    pub(super) fn pen_into_window(&mut self, (x, y): (i16, i16)) -> Answer {
         let active = self.events.active;
         if active == 0 {
             return Ok(());
@@ -790,6 +793,7 @@ impl Engine {
                 at,
                 ticks: held,
             },
+            Step::Stroke { points, at, ms } => Later::Stroke { points, at, ms },
             Step::Keys { text, at, into } => Later::Keys { text, at, into },
             Step::Button { name, at, early, held } => {
                 let Some(character) = button_character(&name) else {

@@ -397,6 +397,9 @@ local function inject()
           schedule({ at = at, button = step.button, hold = step.hold or 0.3 })
         elseif step.keys then
           schedule({ at = at, keys = step.keys })
+        elseif step.stroke then
+          assert(#step.stroke >= 2, "a stroke of fewer than two points")
+          schedule({ at = at, stroke = step.stroke, duration = step.over or 1 })
         else
           error("a step of the timeline that does nothing this host knows")
         end

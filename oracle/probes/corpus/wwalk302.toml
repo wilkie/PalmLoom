@@ -1,0 +1,203 @@
+about = "A walk at random through the system's own programs, the pen written and dragged with, seed 302"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [126, 67]
+
+[[timeline]]
+at = 7.80
+stroke = [[62, 172], [38, 208]]
+over = 1.0
+
+[[timeline]]
+at = 9.50
+picture = "p0"
+
+[[timeline]]
+at = 9.85
+tap = [134, 7]
+
+[[timeline]]
+at = 11.65
+picture = "p1"
+
+[[timeline]]
+at = 12.00
+tap = [81, 110]
+
+[[timeline]]
+at = 13.60
+tap = [111, 152]
+
+[[timeline]]
+at = 15.20
+tap = [146, 206]
+
+[[timeline]]
+at = 17.20
+tap = [146, 206]
+
+[[timeline]]
+at = 19.20
+tap = [33, 121]
+
+[[timeline]]
+at = 20.80
+picture = "p2"
+
+[[timeline]]
+at = 21.15
+stroke = [[50, 208], [50, 172]]
+over = 1.0
+
+[[timeline]]
+at = 22.85
+stroke = [[38, 208], [50, 172], [62, 208]]
+over = 1.0
+
+[[timeline]]
+at = 24.55
+stroke = [[38, 172], [62, 172], [62, 208]]
+over = 1.0
+
+[[timeline]]
+at = 26.25
+tap = [131, 60]
+
+[[timeline]]
+at = 27.85
+picture = "p3"
+
+[[timeline]]
+at = 28.20
+tap = [134, 109]
+
+[[timeline]]
+at = 29.80
+picture = "p4"
+
+[[timeline]]
+at = 30.15
+tap = [117, 70]
+
+[[timeline]]
+at = 31.75
+tap = [20, 153]
+
+[[timeline]]
+at = 33.55
+keys = "Ann\nLee"
+
+[[timeline]]
+at = 35.15
+tap = [20, 153]
+
+[[timeline]]
+at = 37.15
+picture = "p5"
+
+[[timeline]]
+at = 37.50
+tap = [59, 138]
+
+[[timeline]]
+at = 39.10
+tap = [100, 146]
+
+[[timeline]]
+at = 40.90
+picture = "p6"
+
+[[timeline]]
+at = 41.25
+keys = "5"
+
+[[timeline]]
+at = 42.85
+button = "1"
+
+[[timeline]]
+at = 46.05
+picture = "p7"
+
+[[timeline]]
+at = 46.40
+stroke = [[35, 190], [65, 190]]
+over = 1.0
+
+[[timeline]]
+at = 48.10
+picture = "p8"
+
+[[timeline]]
+at = 48.45
+stroke = [[75, 122], [65, 116]]
+over = 0.6
+
+[[timeline]]
+at = 50.25
+tap = [20, 149]
+
+[[timeline]]
+at = 52.05
+tap = [100, 146]
+
+[[timeline]]
+at = 53.85
+tap = [131, 147]
+
+[[timeline]]
+at = 55.45
+tap = [140, 146]
+
+[[timeline]]
+at = 57.25
+picture = "p9"
+
+[[timeline]]
+at = 57.60
+tap = [14, 206]
+
+[[timeline]]
+at = 58.80
+tap = [10, 7]
+
+[[timeline]]
+at = 59.80
+tap = [48, 20]
+
+[[timeline]]
+at = 62.00
+tap = [137, 95]
+
+[[timeline]]
+at = 63.60
+tap = [60, 155]
+
+[[timeline]]
+at = 65.40
+picture = "p10"
+
+[[timeline]]
+at = 65.75
+tap = [20, 153]
+
+[[timeline]]
+at = 67.55
+keys = "Ann\nLee"
+
+[[timeline]]
+at = 69.15
+tap = [20, 153]
+
+[[timeline]]
+at = 71.15
+picture = "p11"
