@@ -16,6 +16,7 @@
 // The traps answer alike, some never failing.
 #![allow(clippy::unnecessary_wraps)]
 
+mod built;
 mod graffiti_help;
 mod help;
 pub(super) use help::on_help;
@@ -4069,6 +4070,11 @@ impl Engine {
 
     /// A check box's box, as it is on or off, in a control's bounds.
     fn draw_mark(&mut self, [left, top, width, height]: [i32; 4], on: bool) -> Answer {
+        // Drawn within the control, of no width not at all [read out: Palm
+        // III ROM 3.0 +$38B2C; measured: case:newforms#drawn].
+        if width <= 0 {
+            return Ok(());
+        }
         let mark = [u8::from(on)];
         let (box_wide, box_line) = Self::measured(CHECK_FONT, &mark)?;
         let glyph = (left, top + (height - box_line) / 2);

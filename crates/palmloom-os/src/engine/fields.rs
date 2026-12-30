@@ -256,6 +256,30 @@ impl Engine {
         self.fields.laid.remove(&field);
     }
 
+    /// The fields between two places moved with the form they are in: what
+    /// is kept of each, kept by where it is now.
+    pub(super) fn fields_moved(&mut self, from: u32, to: u32, by: u32) {
+        use std::collections::{BTreeMap, BTreeSet};
+        fn map<T>(kept: &mut BTreeMap<u32, T>, place: impl Fn(u32) -> u32) {
+            *kept = std::mem::take(kept).into_iter().map(|(at, of)| (place(at), of)).collect();
+        }
+        fn set(kept: &mut BTreeSet<u32>, place: impl Fn(u32) -> u32) {
+            *kept = std::mem::take(kept).into_iter().map(place).collect();
+        }
+        let place = |at: u32| if (from..to).contains(&at) { at.wrapping_add(by) } else { at };
+        let fields = &mut self.fields;
+        map(&mut fields.kept, place);
+        map(&mut fields.upper, place);
+        map(&mut fields.column, place);
+        map(&mut fields.past_end, place);
+        map(&mut fields.offsets, place);
+        map(&mut fields.unlaid, place);
+        set(&mut fields.hidden, place);
+        set(&mut fields.rebound, place);
+        set(&mut fields.laid, place);
+        fields.locked = std::mem::take(&mut fields.locked).into_iter().map(|(at, of)| (place(at), of)).collect();
+    }
+
     pub(super) fn field_attr(&self, field: u32) -> Result<u16, Stop> {
         self.read16(field + ATTR)
     }

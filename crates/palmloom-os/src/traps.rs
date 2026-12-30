@@ -687,10 +687,18 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA323, "SysGetOSVersionString", 0),
     kept_trap(0xA324, "SysBatteryInfo", 26),
     kept_trap(0xA325, "SysUIBusy", 4),
+    kept_trap(0xA32B, "FrmNewForm", 22),
+    kept_trap(0xA32C, "CtlNewControl", 26),
+    kept_trap(0xA32D, "FldNewField", 36),
+    kept_trap(0xA32E, "LstNewList", 20),
+    kept_trap(0xA32F, "FrmNewLabel", 16),
+    kept_trap(0xA330, "FrmNewBitmap", 12),
+    kept_trap(0xA331, "FrmNewGadget", 14),
     kept_trap(0xA33B, "FrmActiveState", 6),
     kept_trap(0xA33C, "SysGetAppInfo", 8),
     kept_trap(0xA33E, "ScrDisplayMode", 18),
     kept_trap(0xA340, "HwrGetROMToken", 14),
+    kept_trap(0xA345, "FrmRemoveObject", 6),
 ];
 
 /// The kept trap for a selector.

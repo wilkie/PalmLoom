@@ -1048,6 +1048,16 @@ impl Engine {
     }
 
     /// Frees a form's chunk, by where it is, and its handle.
+    pub(super) fn form_handle(&self, at: u32) -> Result<Option<u32>, Stop> {
+        Ok(self.chunk_at(at, "a form")?.handle)
+    }
+
+    /// A chunk's lock taken off, answering nothing.
+    pub(super) fn unlock_chunk(&mut self, at: u32) -> Answer {
+        let chunk = self.chunk_at(at, "a form's unlocking")?;
+        self.set_chunk(at, Chunk { locks: chunk.locks.saturating_sub(1), ..chunk })
+    }
+
     pub(super) fn free_form_chunk(&mut self, at: u32) -> Answer {
         let Some(handle) = self.chunk_at(at, "a form deleted")?.handle else {
             return fault(format!("a form at {at:08x} with no handle"));

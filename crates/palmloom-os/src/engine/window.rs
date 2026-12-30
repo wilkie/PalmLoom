@@ -1929,6 +1929,18 @@ impl Engine {
         Ok(handle)
     }
 
+    /// A window's structure moved, as a form's is that grows.
+    pub(super) fn window_moved(&mut self, from: u32, to: u32) {
+        for window in &mut self.windows {
+            if window.handle == from {
+                window.handle = to;
+            }
+        }
+        if self.draw == from {
+            self.draw = to;
+        }
+    }
+
     /// A window gone, not erased.
     pub(super) fn forget_window(&mut self, handle: u32) -> Answer {
         let window = self.window(handle)?;

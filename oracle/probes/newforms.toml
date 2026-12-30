@@ -1,0 +1,3 @@
+about = "Forms made at run time: FrmNewForm and the objects added to and removed from one"
+configurations = ["iii-30"]
+timeout = 300

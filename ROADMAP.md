@@ -2199,8 +2199,12 @@ throw (`oracle/probes/alerts.h`) asks after dozens of fatal errors in one run
 where each took a case of its own; a program's patch is given the system's own
 errors here too. A record or a resource past the last, the resources of a
 database of records, nil for a handle, a pointer or a local ID, a heap or a
-library there is none of (`pastends`, `pastcalls`). Forms made at run time,
-`FrmNewForm` and what goes with it, are not modelled, and come next.
+library there is none of (`pastends`, `pastcalls`).
+
+Forms made at run time: `FrmNewForm`, the seven calls that add an object to
+one and `FrmRemoveObject`, the form's bytes the device's after each, and its
+pictures (`newforms`). An object added to a form made with no title, which the
+device writes over low memory, is still refused.
 
 ## Risks
 

@@ -1,0 +1,634 @@
+{
+  "case": "newforms",
+  "caseHash": "sha256:bb92507af2bf7fc651b7f1854afde4b9480295412fd9d6f73e754399c7b42c8e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "modal",
+          "function": "size",
+          "result": "68"
+        },
+        {
+          "args": "modal 8",
+          "function": "bytes",
+          "result": "3200 000A 0028 0064 0032 0302 "
+        },
+        {
+          "args": "modal 32",
+          "function": "bytes",
+          "result": "044C 8800 0000 0000 0000 "
+        },
+        {
+          "args": "modal 54",
+          "function": "bytes",
+          "result": "FFFF 0007 0008 0009 0000 0000 0000 "
+        },
+        {
+          "args": "none",
+          "function": "FrmGetTitle",
+          "result": "0"
+        },
+        {
+          "args": "modal",
+          "function": "drawn",
+          "result": "9EBC1BBC 608 8 38 111 91"
+        },
+        {
+          "args": "",
+          "function": "FrmGetFormId",
+          "result": "1000"
+        },
+        {
+          "args": "",
+          "function": "FrmGetFormPtr",
+          "result": "1"
+        },
+        {
+          "args": "form",
+          "function": "size",
+          "result": "92"
+        },
+        {
+          "args": "form 8",
+          "function": "bytes",
+          "result": "1200 0000 0000 00A0 00A0 0000 "
+        },
+        {
+          "args": "form 32",
+          "function": "bytes",
+          "result": "03E8 8800 0000 0000 0000 "
+        },
+        {
+          "args": "form 54",
+          "function": "bytes",
+          "result": "FFFF 0000 0000 0000 0001 @68 0900 @74 "
+        },
+        {
+          "args": "form 74",
+          "function": "bytes",
+          "result": "0000 0000 0000 0000 @86 4D6F 6465 6C00 "
+        },
+        {
+          "args": "0",
+          "function": "CtlNewControl",
+          "result": "98"
+        },
+        {
+          "args": "1",
+          "function": "CtlNewControl",
+          "result": "128"
+        },
+        {
+          "args": "2",
+          "function": "CtlNewControl",
+          "result": "156"
+        },
+        {
+          "args": "3",
+          "function": "CtlNewControl",
+          "result": "188"
+        },
+        {
+          "args": "4",
+          "function": "CtlNewControl",
+          "result": "218"
+        },
+        {
+          "args": "5",
+          "function": "CtlNewControl",
+          "result": "254"
+        },
+        {
+          "args": "sized",
+          "function": "CtlNewControl",
+          "result": "284"
+        },
+        {
+          "args": "no text",
+          "function": "CtlNewControl",
+          "result": "336"
+        },
+        {
+          "args": "no text, a width",
+          "function": "CtlNewControl",
+          "result": "362"
+        },
+        {
+          "args": "a button of no text",
+          "function": "CtlNewControl",
+          "result": "388"
+        },
+        {
+          "args": "",
+          "function": "FrmNewLabel",
+          "result": "414"
+        },
+        {
+          "args": "",
+          "function": "FrmNewBitmap",
+          "result": "442"
+        },
+        {
+          "args": "",
+          "function": "FrmNewGadget",
+          "result": "456"
+        },
+        {
+          "args": "",
+          "function": "FldNewField",
+          "result": "478"
+        },
+        {
+          "args": "of lines",
+          "function": "FldNewField",
+          "result": "524"
+        },
+        {
+          "args": "",
+          "function": "LstNewList",
+          "result": "0"
+        },
+        {
+          "args": "of a trigger",
+          "function": "LstNewList",
+          "result": "0"
+        },
+        {
+          "args": "objects",
+          "function": "size",
+          "result": "650"
+        },
+        {
+          "args": "objects 8",
+          "function": "bytes",
+          "result": "1200 0000 0000 00A0 00A0 0000 "
+        },
+        {
+          "args": "objects 32",
+          "function": "bytes",
+          "result": "03E8 8800 0000 0000 0000 "
+        },
+        {
+          "args": "objects 54",
+          "function": "bytes",
+          "result": "FFFF 0000 0000 0000 0013 @68 0900 @182 "
+        },
+        {
+          "args": "objects 74",
+          "function": "bytes",
+          "result": "0100 @200 0100 @224 0100 @246 0100 @272 "
+        },
+        {
+          "args": "objects 98",
+          "function": "bytes",
+          "result": "0100 @296 0100 @326 0100 @350 0100 @396 "
+        },
+        {
+          "args": "objects 122",
+          "function": "bytes",
+          "result": "0100 @416 0100 @436 0800 @456 0400 @478 "
+        },
+        {
+          "args": "objects 146",
+          "function": "bytes",
+          "result": "0C00 @486 0000 @502 0000 @542 0200 @582 "
+        },
+        {
+          "args": "objects 170",
+          "function": "bytes",
+          "result": "0200 @614 0A00 @646 0000 0000 0000 0000 "
+        },
+        {
+          "args": "objects 190",
+          "function": "bytes",
+          "result": "@194 4D6F 6465 6C00 07D0 0005 0014 0024 "
+        },
+        {
+          "args": "objects 208",
+          "function": "bytes",
+          "result": "000D @220 C900 0000 0000 4E6F 7700 07D1 "
+        },
+        {
+          "args": "objects 226",
+          "function": "bytes",
+          "result": "0005 0024 0024 000D @244 C900 0100 0300 "
+        },
+        {
+          "args": "objects 244",
+          "function": "bytes",
+          "result": "5000 07D2 0005 0034 002B 000D @266 C800 "
+        },
+        {
+          "args": "objects 262",
+          "function": "bytes",
+          "result": "0200 0000 4368 6563 6B00 07D3 FFE5 0044 "
+        },
+        {
+          "args": "objects 278",
+          "function": "bytes",
+          "result": "0020 000D @292 C000 0300 0000 506F 7000 "
+        },
+        {
+          "args": "objects 296",
+          "function": "bytes",
+          "result": "07D4 0005 0054 002F 000D @316 C800 0401 "
+        },
+        {
+          "args": "objects 314",
+          "function": "bytes",
+          "result": "0000 5365 6C65 6374 2069 7400 07D5 0005 "
+        },
+        {
+          "args": "objects 330",
+          "function": "bytes",
+          "result": "0064 0024 000D @346 C800 0500 0000 5265 "
+        },
+        {
+          "args": "objects 348",
+          "function": "bytes",
+          "result": "7000 07DA 0046 0014 0050 000E @370 C900 "
+        },
+        {
+          "args": "objects 366",
+          "function": "bytes",
+          "result": "0000 0000 4120 6275 7474 6F6E 206F 6620 "
+        },
+        {
+          "args": "objects 382",
+          "function": "bytes",
+          "result": "6974 7320 6F77 6E20 7369 7A65 7300 07DB "
+        },
+        {
+          "args": "objects 398",
+          "function": "bytes",
+          "result": "0046 0028 0000 000D 0000 0000 C000 0200 "
+        },
+        {
+          "args": "objects 414",
+          "function": "bytes",
+          "result": "0000 07DC 0078 0028 0014 000D 0000 0000 "
+        },
+        {
+          "args": "objects 430",
+          "function": "bytes",
+          "result": "C800 0200 0000 07DD 0046 008E 0014 000D "
+        },
+        {
+          "args": "objects 446",
+          "function": "bytes",
+          "result": "0000 0000 C900 0000 0000 03E9 0046 003C "
+        },
+        {
+          "args": "objects 462",
+          "function": "bytes",
+          "result": "8000 0100 @470 4120 6C61 6265 6C00 8000 "
+        },
+        {
+          "args": "objects 480",
+          "function": "bytes",
+          "result": "008C 003C 2714 03EB 8000 0064 0046 000A "
+        },
+        {
+          "args": "objects 496",
+          "function": "bytes",
+          "result": "000C 0000 0000 03EC 0046 004B 0050 000C "
+        },
+        {
+          "args": "objects 512",
+          "function": "bytes",
+          "result": "B24A 0000 0000 0000 0000 0000 0000 0000 "
+        },
+        {
+          "args": "objects 528",
+          "function": "bytes",
+          "result": "0000 1170 0000 0000 0000 0000 0000 03ED "
+        },
+        {
+          "args": "objects 544",
+          "function": "bytes",
+          "result": "0046 005A 0050 0018 8624 0000 0000 0000 "
+        },
+        {
+          "args": "objects 560",
+          "function": "bytes",
+          "result": "0000 0000 0000 0000 0000 0032 0000 0000 "
+        },
+        {
+          "args": "objects 576",
+          "function": "bytes",
+          "result": "0000 0000 0200 03EE 0046 0078 0032 0016 "
+        },
+        {
+          "args": "objects 592",
+          "function": "bytes",
+          "result": "8000 0000 0000 0000 0000 0000 0000 0000 "
+        },
+        {
+          "args": "objects 608",
+          "function": "bytes",
+          "result": "0000 0000 0000 03EF 0064 0064 0032 0021 "
+        },
+        {
+          "args": "objects 624",
+          "function": "bytes",
+          "result": "0000 0000 0000 0000 0000 0000 0100 0000 "
+        },
+        {
+          "args": "objects 640",
+          "function": "bytes",
+          "result": "0000 0000 0000 07D3 03EF "
+        },
+        {
+          "args": "after",
+          "function": "FrmGetFormPtr",
+          "result": "1"
+        },
+        {
+          "args": "none of the id",
+          "function": "FrmGetObjectIndex",
+          "result": "Form.c:1281 Object not in form"
+        },
+        {
+          "args": "",
+          "function": "FrmDrawForm",
+          "result": "0"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "EF3923CA 2604 0 0 159 155"
+        },
+        {
+          "args": "",
+          "function": "FrmGetNumberOfObjects",
+          "result": "19"
+        },
+        {
+          "args": "the last",
+          "function": "FrmRemoveObject",
+          "result": "0"
+        },
+        {
+          "args": "a bitmap by its own id",
+          "function": "FrmGetObjectIndex",
+          "result": "Form.c:1281 Object not in form"
+        },
+        {
+          "args": "the bitmap",
+          "function": "FrmRemoveObject",
+          "result": "0"
+        },
+        {
+          "args": "the first",
+          "function": "FrmRemoveObject",
+          "result": "0"
+        },
+        {
+          "args": "removed",
+          "function": "size",
+          "result": "602"
+        },
+        {
+          "args": "removed 8",
+          "function": "bytes",
+          "result": "1A00 0000 0000 00A0 00A0 0000 "
+        },
+        {
+          "args": "removed 32",
+          "function": "bytes",
+          "result": "03E8 A800 0000 0000 0000 "
+        },
+        {
+          "args": "removed 54",
+          "function": "bytes",
+          "result": "FFFF 0000 0000 0000 0010 @68 0100 @164 "
+        },
+        {
+          "args": "removed 74",
+          "function": "bytes",
+          "result": "0100 @188 0100 @210 0100 @236 0100 @260 "
+        },
+        {
+          "args": "removed 98",
+          "function": "bytes",
+          "result": "0100 @290 0100 @314 0100 @360 0100 @380 "
+        },
+        {
+          "args": "removed 122",
+          "function": "bytes",
+          "result": "0100 @400 0800 @420 0C00 @442 0000 @458 "
+        },
+        {
+          "args": "removed 146",
+          "function": "bytes",
+          "result": "0000 @498 0200 @538 0200 @570 07D0 0005 "
+        },
+        {
+          "args": "removed 168",
+          "function": "bytes",
+          "result": "0014 0024 000D @184 E900 0000 0000 4E6F "
+        },
+        {
+          "args": "removed 186",
+          "function": "bytes",
+          "result": "7700 07D1 0005 0024 0024 000D @208 E900 "
+        },
+        {
+          "args": "removed 204",
+          "function": "bytes",
+          "result": "0100 0300 5000 07D2 0005 0034 002B 000D "
+        },
+        {
+          "args": "removed 220",
+          "function": "bytes",
+          "result": "@230 E800 0200 0000 4368 6563 6B00 07D3 "
+        },
+        {
+          "args": "removed 238",
+          "function": "bytes",
+          "result": "FFE5 0044 0020 000D @256 E000 0300 0000 "
+        },
+        {
+          "args": "removed 256",
+          "function": "bytes",
+          "result": "506F 7000 07D4 0005 0054 002F 000D @280 "
+        },
+        {
+          "args": "removed 274",
+          "function": "bytes",
+          "result": "E800 0401 0000 5365 6C65 6374 2069 7400 "
+        },
+        {
+          "args": "removed 290",
+          "function": "bytes",
+          "result": "07D5 0005 0064 0024 000D @310 E800 0500 "
+        },
+        {
+          "args": "removed 308",
+          "function": "bytes",
+          "result": "0000 5265 7000 07DA 0046 0014 0050 000E "
+        },
+        {
+          "args": "removed 324",
+          "function": "bytes",
+          "result": "@334 E900 0000 0000 4120 6275 7474 6F6E "
+        },
+        {
+          "args": "removed 342",
+          "function": "bytes",
+          "result": "206F 6620 6974 7320 6F77 6E20 7369 7A65 "
+        },
+        {
+          "args": "removed 358",
+          "function": "bytes",
+          "result": "7300 07DB 0046 0028 0000 000D 0000 0000 "
+        },
+        {
+          "args": "removed 374",
+          "function": "bytes",
+          "result": "E000 0200 0000 07DC 0078 0028 0014 000D "
+        },
+        {
+          "args": "removed 390",
+          "function": "bytes",
+          "result": "0000 0000 E800 0200 0000 07DD 0046 008E "
+        },
+        {
+          "args": "removed 406",
+          "function": "bytes",
+          "result": "0014 000D 0000 0000 E900 0000 0000 03E9 "
+        },
+        {
+          "args": "removed 422",
+          "function": "bytes",
+          "result": "0046 003C 8000 0100 @434 4120 6C61 6265 "
+        },
+        {
+          "args": "removed 440",
+          "function": "bytes",
+          "result": "6C00 03EB 8000 0064 0046 000A 000C 0000 "
+        },
+        {
+          "args": "removed 456",
+          "function": "bytes",
+          "result": "0000 03EC 0046 004B 0050 000C F24A 0000 "
+        },
+        {
+          "args": "removed 472",
+          "function": "bytes",
+          "result": "0000 0000 0000 0000 0000 0000 0000 1170 "
+        },
+        {
+          "args": "removed 488",
+          "function": "bytes",
+          "result": "0000 0000 0000 0000 0000 03ED 0046 005A "
+        },
+        {
+          "args": "removed 504",
+          "function": "bytes",
+          "result": "0050 0018 C624 0000 0000 0000 0000 0000 "
+        },
+        {
+          "args": "removed 520",
+          "function": "bytes",
+          "result": "0000 0000 0000 0032 0000 0000 0000 0000 "
+        },
+        {
+          "args": "removed 536",
+          "function": "bytes",
+          "result": "0200 03EE 0046 0078 0032 0016 A000 0000 "
+        },
+        {
+          "args": "removed 552",
+          "function": "bytes",
+          "result": "0000 0000 0000 0000 0000 0000 0000 0000 "
+        },
+        {
+          "args": "removed 568",
+          "function": "bytes",
+          "result": "0000 03EF 0064 0064 0032 0021 0000 0000 "
+        },
+        {
+          "args": "removed 584",
+          "function": "bytes",
+          "result": "0000 0000 0000 0000 0100 0000 0000 0000 "
+        },
+        {
+          "args": "removed 600",
+          "function": "bytes",
+          "result": "0000 "
+        },
+        {
+          "args": "",
+          "function": "active",
+          "result": "1"
+        },
+        {
+          "args": "removed",
+          "function": "drawn",
+          "result": "4305C47E 2051 0 0 159 155"
+        },
+        {
+          "args": "",
+          "function": "moved",
+          "result": "1"
+        },
+        {
+          "args": "active",
+          "function": "moved",
+          "result": "1"
+        },
+        {
+          "args": "draw window",
+          "function": "moved",
+          "result": "1"
+        },
+        {
+          "args": "by its id",
+          "function": "moved",
+          "result": "1"
+        },
+        {
+          "args": "insertion point",
+          "function": "moved",
+          "result": "5"
+        },
+        {
+          "args": "text",
+          "function": "moved",
+          "result": "Typed"
+        },
+        {
+          "args": "moved",
+          "function": "drawn",
+          "result": "6CF194D0 867 0 0 159 58"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
