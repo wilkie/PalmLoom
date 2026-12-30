@@ -133,6 +133,8 @@ const RESIZE_KEPT: u32 = HEADER;
 /// `memErrChunkLocked`: a chunk that cannot grow where it is and may not
 /// move [measured: case:memory#resize/locked, a chunk after it, 6 to 200].
 const ERR_CHUNK_LOCKED: u32 = 0x0101;
+/// The most bytes a chunk holds [read out: Palm III ROM 3.0 +$B334].
+pub(super) const MOST_IN_CHUNK: u32 = 65_505;
 /// `memErrNotEnoughSpace`.
 const ERR_NOT_ENOUGH_SPACE: u32 = 0x0102;
 /// `memErrInvalidParam`.
@@ -467,7 +469,11 @@ impl Engine {
     /// A chunk in a heap: by handle, from the bottom; by pointer, from the
     /// top.
     pub(super) fn new_chunk(&mut self, heap: usize, size: u32, handle: Option<u32>) -> Option<u32> {
-        let low = handle.is_some();
+        self.new_chunk_at(heap, size, handle, handle.is_some())
+    }
+
+    /// The same, from the bottom or from the top.
+    fn new_chunk_at(&mut self, heap: usize, size: u32, handle: Option<u32>, low: bool) -> Option<u32> {
         let (at, spare) = if let Some(found) = self.heaps[heap].place(size, low, MADE_KEPT) {
             found
         } else {
@@ -483,6 +489,10 @@ impl Engine {
         };
         self.heaps[heap].put(at, chunk);
         self.write_headers(heap).ok()?;
+        // The storage heap's as it is made [measured: case:refused].
+        if heap == STORAGE_HEAP {
+            self.write_header(at, &chunk).ok()?;
+        }
         Some(at)
     }
 
@@ -821,26 +831,44 @@ impl Engine {
     /// dynamic heap or the storage heap: one not to move where its
     /// attributes say so, its pointer; else one to move, its handle [read
     /// out: +$992E]. None of no bytes or more than 65,505 [read out:
-    /// +$B32E]. Other attributes, an owner among them, are not measured.
+    /// +$B32E]. Its owner is the attributes' low four bits, nought without;
+    /// from the bottom or the top of the heap where they say so [read out:
+    /// +$B368 to +$B39E; measured: case:refused]. One made locked is not
+    /// measured: the device's answer is no use to a program.
     pub(super) fn mem_chunk_new(&mut self) -> Answer {
         const NOT_MOVABLE: u16 = 0x0200;
+        const AT_START: u16 = 0x0400;
+        const AT_END: u16 = 0x0800;
+        const LARGE: u16 = 0x1000;
+        const OWNER: u16 = 0x000F;
         let (heap, size, attr) = (self.arg16(0)?, self.arg32(2)?, self.arg16(6)?);
         let heap = match heap {
             0 => DYNAMIC,
             1 => STORAGE_HEAP,
-            _ => return fault(format!("MemChunkNew in heap {heap}: not measured")),
+            2 => return fault("MemChunkNew in the ROM's heap: not measured"),
+            _ => return no_such_heap(),
         };
-        if attr & !NOT_MOVABLE != 0 {
+        if attr & !(NOT_MOVABLE | AT_START | AT_END | LARGE | OWNER) != 0 {
             return fault(format!("MemChunkNew of attributes {attr:04x}: not measured"));
         }
-        if size == 0 || size > 65_505 {
+        if size == 0 || size > MOST_IN_CHUNK {
             self.cpu.registers.a[0] = 0;
             return Ok(());
         }
+        let owner = attr & OWNER;
         let at = if attr & NOT_MOVABLE != 0 {
-            self.new_chunk(heap, size, None).unwrap_or(0)
+            let at = self.new_chunk_at(heap, size, None, attr & AT_START != 0).unwrap_or(0);
+            if at != 0 {
+                self.set_owner(at, owner)?;
+            }
+            at
         } else {
-            self.new_handle(heap, size)?.unwrap_or(0)
+            let handle = self.new_handle_at(heap, size, attr & AT_END == 0)?.unwrap_or(0);
+            if handle != 0 {
+                let (at, _) = self.handle_chunk(handle)?;
+                self.set_owner(at, owner)?;
+            }
+            handle
         };
         self.cpu.registers.a[0] = at;
         Ok(())
@@ -866,10 +894,11 @@ impl Engine {
         if heap > 2 {
             return no_such_heap();
         }
-        if heap != 0 {
+        if heap == 0 {
+            self.free_owned(owner)?;
+        } else if heap != 1 || self.heaps[STORAGE_HEAP].chunks.values().any(|chunk| u16::from(chunk.owner) == owner) {
             return fault(format!("MemHeapFreeByOwnerID of heap {heap}: not measured"));
         }
-        self.free_owned(owner)?;
         self.with_arguments(&heap.to_be_bytes(), Self::mem_heap_compact)
     }
 
@@ -1006,6 +1035,10 @@ impl Engine {
     /// A chunk by handle in a heap: the handle, or none where there is no
     /// room.
     pub(super) fn new_handle(&mut self, heap: usize, size: u32) -> Result<Option<u32>, Stop> {
+        self.new_handle_at(heap, size, true)
+    }
+
+    fn new_handle_at(&mut self, heap: usize, size: u32, low: bool) -> Result<Option<u32>, Stop> {
         let base = self.heaps[heap].handles() | HANDLE_BIT;
         let tables = self.heaps[heap].tables.clone();
         let count = self.heaps[heap].count;
@@ -1030,7 +1063,7 @@ impl Engine {
             self.heaps[heap].tables.push(table + TABLE_HEADER);
             (table + TABLE_HEADER) | HANDLE_BIT
         };
-        let at = self.new_chunk(heap, size, Some(handle));
+        let at = self.new_chunk_at(heap, size, Some(handle), low);
         if let Some(at) = at {
             self.write32(handle, at)?;
         }
@@ -1173,11 +1206,13 @@ impl Engine {
             return self.read32(handle);
         }
         let (at, chunk) = self.handle(handle, "MemHandleLock")?;
-        if chunk.locks >= 14 {
-            return fault("a chunk locked a fifteenth time: not measured");
-        }
-        let locks = chunk.locks + 1;
+        // The fifteenth is one too many, and counted all the same: the
+        // next has none [measured: case:refused].
+        let locks = (chunk.locks + 1) & 15;
         self.set_chunk(at, Chunk { locks, ..chunk })?;
+        if locks == 15 {
+            return Err(Stop::Fatal { file: "MemoryMgrNew.c", line: 2773, message: "Chunk over-locked" });
+        }
         Ok(at)
     }
 
@@ -1228,9 +1263,8 @@ impl Engine {
 
     /// What a chunk is changed, where it is, its header with it.
     fn set_chunk(&mut self, at: u32, chunk: Chunk) -> Answer {
-        let heap = self.heap_at(at);
-        heap.chunks.insert(at, chunk);
-        if heap.id == 0 { self.write_header(at, &chunk) } else { Ok(()) }
+        self.heap_at(at).chunks.insert(at, chunk);
+        self.write_header(at, &chunk)
     }
 
     pub(super) fn set_owner(&mut self, at: u32, owner: u16) -> Answer {
@@ -1383,19 +1417,21 @@ impl Engine {
     /// `UInt16 MemDebugMode(void)`: the flags set [measured:
     /// case:hwrcalls].
     pub(super) fn mem_debug_mode(&mut self) -> Answer {
-        self.answer_number(i32::from(self.events.small.memory_checked))
+        self.answer_number(i32::from(self.events.small.memory_debugged))
     }
 
-    /// `Err MemSetDebugMode(UInt16 flags)`: none set, nought answered
-    /// [measured: case:traps38]; `memDebugModeCheckOnChange` set, which
-    /// checks the heaps, kept and no more [measured: case:hwrcalls]. Other
-    /// flags, not measured.
+    /// `Err MemSetDebugMode(UInt16 flags)`: kept, and nought answered, the
+    /// heaps sound [measured: case:traps38, case:hwrcalls, case:refused].
+    /// What the flags would have the system check is not done;
+    /// `memDebugModeScrambleOnChange`, which moves the chunks, not
+    /// measured.
     pub(super) fn mem_set_debug_mode(&mut self) -> Answer {
+        const SCRAMBLE: u16 = 0x0010;
         let flags = self.arg16(0)?;
-        if flags > 1 {
+        if flags & SCRAMBLE != 0 {
             return fault(format!("MemSetDebugMode of {flags:04X}: not measured"));
         }
-        self.events.small.memory_checked = flags == 1;
+        self.events.small.memory_debugged = flags;
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -1414,7 +1450,9 @@ impl Engine {
         let (free, largest) = match self.arg16(0)? {
             0 => self.dynamic_free_bytes(),
             1 => self.storage_free_bytes(),
-            heap => return fault(format!("MemHeapFreeBytes of heap {heap}: not measured")),
+            // The ROM's own [measured: case:refused].
+            2 => (40_988, 40_980),
+            _ => return no_such_heap(),
         };
         self.out32(self.arg32(2)?, free)?;
         self.out32(self.arg32(6)?, largest)?;

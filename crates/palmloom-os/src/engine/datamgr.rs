@@ -14,6 +14,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use super::memory::STORAGE_HEAP;
 use super::{Answer, Engine, Stop, fatal, fault};
 
+/// `memErrInvalidParam`, of more than a chunk holds [measured:
+/// case:refused].
+const ERR_CHUNK_SIZE: u32 = 0x0103;
+
 /// The Data Manager's errors [measured: case:datamgr].
 const ERR_DATABASE_OPEN: u32 = 0x0205;
 const ERR_CANT_OPEN: u32 = 0x0206;
@@ -1091,8 +1095,15 @@ impl Engine {
         let Some(handle) = database.records[index].handle else {
             return no_chunk();
         };
+        // More than a chunk holds, none, and the change counted all the
+        // same [measured: case:refused].
+        if size > super::memory::MOST_IN_CHUNK {
+            self.cpu.registers.a[0] = 0;
+            self.dm.last_error = ERR_CHUNK_SIZE;
+            return Ok(());
+        }
         if self.resize_handle(handle, size)? != 0 {
-            return fault("DmResizeRecord that cannot: not measured");
+            return fault("DmResizeRecord with no room: not measured");
         }
         self.cpu.registers.a[0] = handle;
         Ok(())
@@ -3418,8 +3429,14 @@ impl Engine {
         }) else {
             return fault("DmResizeResource of no open database's in RAM: not measured");
         };
+        // More than a chunk holds, none [measured: case:refused].
+        if size > super::memory::MOST_IN_CHUNK {
+            self.cpu.registers.a[0] = 0;
+            self.dm.last_error = ERR_CHUNK_SIZE;
+            return Ok(());
+        }
         if self.resize_handle(handle, size)? != 0 {
-            return fault("DmResizeResource that cannot: not measured");
+            return fault("DmResizeResource with no room: not measured");
         }
         self.dm.databases[at].modification += 1;
         self.cpu.registers.a[0] = handle;

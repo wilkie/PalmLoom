@@ -19,7 +19,8 @@ const COMMAND: u16 = 0x0008;
 /// gone off and not yet shown.
 #[derive(Debug, Default)]
 pub(super) struct Alarms {
-    set: BTreeMap<u32, (u32, u32)>,
+    /// By the database and its card.
+    set: BTreeMap<(u32, u16), (u32, u32)>,
     shown: Vec<(u32, u32, u32)>,
 }
 
@@ -43,13 +44,12 @@ impl Engine {
     pub(in super::super) fn alm_set_alarm(&mut self) -> Answer {
         let (card, db) = (self.arg16(0)?, self.arg32(2)?);
         let (reference, seconds) = (self.arg32(6)?, self.arg32(10)?);
-        if card != 0 {
-            return fault(format!("AlmSetAlarm of card {card}: not measured"));
-        }
+        // Another card's is one of its own, whether there is such a card
+        // [measured: case:refused].
         if seconds == 0 {
-            self.alarms.set.remove(&db);
+            self.alarms.set.remove(&(db, card));
         } else {
-            self.alarms.set.insert(db, (reference, seconds));
+            self.alarms.set.insert((db, card), (reference, seconds));
         }
         self.cpu.registers.d[0] = 0;
         Ok(())
@@ -60,10 +60,7 @@ impl Engine {
     /// nought, the reference left as it was [measured: case:alarm].
     pub(in super::super) fn alm_get_alarm(&mut self) -> Answer {
         let (card, db, at) = (self.arg16(0)?, self.arg32(2)?, self.arg32(6)?);
-        if card != 0 {
-            return fault(format!("AlmGetAlarm of card {card}: not measured"));
-        }
-        let seconds = match self.alarms.set.get(&db).copied() {
+        let seconds = match self.alarms.set.get(&(db, card)).copied() {
             Some((reference, seconds)) => {
                 self.write32(at, reference)?;
                 seconds
@@ -86,8 +83,11 @@ impl Engine {
             return Ok(false);
         }
         due.sort_unstable();
-        for (at, db, reference) in due {
-            self.alarms.set.remove(&db);
+        for (at, (db, card), reference) in due {
+            self.alarms.set.remove(&(db, card));
+            if card != 0 {
+                return fault("an alarm of a card there is not going off: not measured");
+            }
             let purge = self.alarm_launch(db, ALARM_TRIGGERED, reference, at)?;
             if !purge {
                 self.alarms.shown.push((db, reference, at));

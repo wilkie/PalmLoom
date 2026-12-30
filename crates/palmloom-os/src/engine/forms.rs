@@ -33,7 +33,7 @@ use super::font::Ink;
 use super::tables::{Step, TABLE, TBL_ENTER};
 use super::window::Mode;
 use super::datamgr::ALL_CATEGORIES;
-use super::{Answer, Engine, Stop, fault};
+use super::{Answer, Engine, Stop, fatal, fault};
 
 // A `FormType`'s fields, past its `WindowType`.
 pub(super) const WINDOW_FLAGS: u32 = 8;
@@ -345,7 +345,7 @@ impl Engine {
                 return Ok(index);
             }
         }
-        super::fatal("Form.c", 1281, "Object not in form")
+        fatal("Form.c", 1281, "Object not in form")
     }
 
     fn controls(&self, form: u32) -> Result<Vec<(u16, u32)>, Stop> {
@@ -1224,10 +1224,15 @@ impl Engine {
                 break;
             }
         }
-        if to == 0 {
-            return fault(format!("FrmReturnToForm({id}): no such form"));
+        // None to return to is an error; one of an ID there is none of,
+        // none active [read out: +$3F87A, +$3F8A4].
+        if to == 0 && id == 0 {
+            return fatal("Form.c", 3968, "No form to return to");
         }
         self.set_active_form(to)?;
+        if to == 0 {
+            return Ok(());
+        }
         // Its field with the focus given it again, and Graffiti's shift set
         // for it [measured: case:expensewho#attended, Expense's Details
         // after its Attendees, the shift's arrow; its trace:
@@ -1363,7 +1368,7 @@ impl Engine {
         }
         let handler = self.read32(form + HANDLER)?;
         if handler == 0 {
-            return super::fatal("Form.c", 3772, "No event handler");
+            return fatal("Form.c", 3772, "No event handler");
         }
         let resume = self.cpu.registers.pc;
         let kept = self.caller_kept();
@@ -4422,7 +4427,7 @@ impl Engine {
         let state = self.arg32(0)?;
         let save = self.byte(self.cpu.registers.sp() + 4)? != 0;
         if state == 0 {
-            return super::fatal("Form.c", 4923, "null ptr arg");
+            return fatal("Form.c", 4923, "null ptr arg");
         }
         if save {
             let (enabled, (x, y)) = self.insertion_kept();
@@ -4438,7 +4443,7 @@ impl Engine {
             }
         } else {
             if self.byte(state)? != KEPT {
-                return super::fatal("Form.c", 4952, "invalid state passed");
+                return fatal("Form.c", 4952, "invalid state passed");
             }
             self.insertion_locate((self.read16(state + 6)? as i16, self.read16(state + 8)? as i16))?;
             let form = self.read32(state + 2)?;

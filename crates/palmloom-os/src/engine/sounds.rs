@@ -11,7 +11,7 @@
 use std::sync::Arc;
 
 use super::memory::DYNAMIC;
-use super::{Answer, Engine, Stop, fault};
+use super::{Answer, Engine, Stop, fatal, fault};
 use crate::collation;
 
 /// The database's name, its type `smfr` and creator `psys`, and its
@@ -180,8 +180,25 @@ impl Engine {
     pub(super) fn snd_play_smf(&mut self) -> Answer {
         const PLAY: u8 = 1;
         const DURATION: u8 = 2;
+        const ERR_PARAM: i32 = 0x0801;
         let (command, tune, options) = (self.byte(self.cpu.registers.sp() + 4)?, self.arg32(6)?, self.arg32(10)?);
-        let events = self.smf_events(tune)?;
+        // A channel, or a command there is not [measured: case:refused].
+        if self.arg32(0)? != 0 {
+            return fatal("SoundMidi.c", 1194, "invalid channel");
+        }
+        match command {
+            PLAY => {}
+            DURATION if options != 0 => {
+                self.write32(options, 0)?;
+                self.write32(options + 4, 0)?;
+            }
+            DURATION => return fatal("SoundMidi.c", 1060, "null param"),
+            _ => return self.answer_number(ERR_PARAM),
+        }
+        let events = match self.smf_events(tune)? {
+            Ok(events) => events,
+            Err(error) => return self.answer_number(error),
+        };
         let whole = events.last().copied().unwrap_or(0);
         match command {
             PLAY => {
@@ -199,8 +216,7 @@ impl Engine {
                     self.events.ticks = until;
                 }
             }
-            DURATION if options != 0 => self.write32(options + 4, whole)?,
-            other => return fault(format!("SndPlaySmf's command {other}: not measured")),
+            _ => self.write32(options + 4, whole)?,
         }
         self.cpu.registers.d[0] = 0;
         Ok(())
@@ -208,22 +224,48 @@ impl Engine {
 
     /// When each event of a tune's one track comes, in milliseconds: each
     /// step cut to whole ticks as it is added [measured: case:playsmf, the
-    /// System's seven tunes].
-    fn smf_events(&self, tune: u32) -> Result<Vec<u32>, Stop> {
+    /// System's seven tunes]. Or the error of one of another format, or of
+    /// what is no tune [read out: Palm III ROM 3.0 +$1B140 to +$1B2F4;
+    /// measured: case:refused].
+    fn smf_events(&self, tune: u32) -> Result<Result<Vec<u32>, i32>, Stop> {
+        const ERR_FORMAT: i32 = 0x0807;
+        const ERR_DATA: i32 = 0x0808;
         let head = 8 + self.read32(tune + 4)?;
-        if self.read32(tune)? != u32::from_be_bytes(*b"MThd") || self.read16(tune + 8)? != 0 {
-            return fault("SndPlaySmf of a tune but of one track: not measured");
+        let format = self.read16(tune + 8)?;
+        if self.read32(tune)? != u32::from_be_bytes(*b"MThd") || head < 8 + 6 || format > 2 {
+            return Ok(Err(ERR_DATA));
         }
-        let division = u64::from(self.read16(tune + 12)?);
-        if division == 0 || division & 0x8000 != 0 {
-            return fault("SndPlaySmf of a tune timed by frames: not measured");
+        if format != 0 {
+            return Ok(Err(ERR_FORMAT));
+        }
+        // By a beat, or by the frame: its frames a second, and the steps
+        // of each.
+        let time = self.read16(tune + 12)?;
+        let division = u64::from(time);
+        let by_frames = if time & 0x8000 != 0 {
+            let frames: u64 = match time.to_be_bytes()[0].cast_signed() {
+                -30 | -29 => 30,
+                -25 => 25,
+                -24 => 24,
+                _ => return Ok(Err(ERR_DATA)),
+            };
+            Some(frames * u64::from(time & 0xFF))
+        } else {
+            None
+        };
+        if self.read32(tune + head)? != u32::from_be_bytes(*b"MTrk") || self.read32(tune + head + 4)? < 4 {
+            return Ok(Err(ERR_DATA));
+        }
+        if division == 0 || by_frames == Some(0) {
+            return fault("SndPlaySmf of a tune of no steps to the beat: not measured");
         }
         let mut at = tune + head + 8;
         let end = at + self.read32(tune + head + 4)?;
         let (mut tempo, mut status, mut ms, mut events) = (500_000_u64, 0, 0_u32, Vec::new());
         while at < end {
             let step = u64::from(self.smf_number(&mut at)?);
-            ms += (step * tempo / division / 10_000) as u32 * 10;
+            let ticks = by_frames.map_or_else(|| step * tempo / division / 10_000, |each| step * 100 / each);
+            ms += ticks as u32 * 10;
             events.push(ms);
             let byte = self.byte(at)?;
             match byte {
@@ -253,7 +295,7 @@ impl Engine {
                 }
             }
         }
-        Ok(events)
+        Ok(Ok(events))
     }
 
     /// A number of a tune's, seven bits a byte, the last's top bit clear.

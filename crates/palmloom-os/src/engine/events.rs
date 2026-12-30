@@ -150,8 +150,8 @@ pub(super) struct Small {
     pub(super) level_reads: Vec<u32>,
     /// The battery's thresholds and what goes with them.
     pub(super) battery: super::time::Battery,
-    /// `memDebugModeCheckOnChange`, as `MemSetDebugMode` has it.
-    pub(super) memory_checked: bool,
+    /// The flags `MemSetDebugMode` was given.
+    pub(super) memory_debugged: u16,
     /// What the ROM's card says of itself, for `MemCardInfo`.
     pub(super) card: Option<super::rom::Card>,
     /// How many owners `SysNewOwnerID` has given.

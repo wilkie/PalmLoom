@@ -1,0 +1,639 @@
+{
+  "case": "refused",
+  "caseHash": "sha256:60be1fa5d8390823dfe5d6d7ee6608465d72b6359f4d2b1fb4e477e8cfd14f78",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "of card 1",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "of card 1",
+          "function": "AlmGetAlarm",
+          "result": "5000"
+        },
+        {
+          "args": "of card 1",
+          "function": "its reference",
+          "result": "5"
+        },
+        {
+          "args": "of card 0",
+          "function": "AlmGetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "of card 0 too",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "of card 1 still",
+          "function": "AlmGetAlarm",
+          "result": "5000"
+        },
+        {
+          "args": "of card 0 taken away",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "of card 1 still",
+          "function": "AlmGetAlarm",
+          "result": "5000"
+        },
+        {
+          "args": "of card 1 taken away",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "of card 1 after",
+          "function": "AlmGetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "SysFormPointerArrayToStrings",
+          "result": "MemoryMgrNew.c:3970 Invalid handle"
+        },
+        {
+          "args": "heap 0, owner 3",
+          "function": "MemChunkNew",
+          "result": "1"
+        },
+        {
+          "args": "heap 0, owner 3",
+          "function": "its size",
+          "result": "20"
+        },
+        {
+          "args": "heap 0, owner 3",
+          "function": "its locks",
+          "result": "0"
+        },
+        {
+          "args": "heap 0, fixed",
+          "function": "MemChunkNew",
+          "result": "1"
+        },
+        {
+          "args": "heap 0, fixed",
+          "function": "its size",
+          "result": "20"
+        },
+        {
+          "args": "heap 0, fixed",
+          "function": "its heap",
+          "result": "0"
+        },
+        {
+          "args": "heap 0, fixed",
+          "function": "its header",
+          "result": "28"
+        },
+        {
+          "args": "heap 0, fixed",
+          "function": "its locks and owner",
+          "result": "240"
+        },
+        {
+          "args": "heap 0, fixed, owner 3",
+          "function": "MemChunkNew",
+          "result": "1"
+        },
+        {
+          "args": "heap 0, fixed, owner 3",
+          "function": "its size",
+          "result": "20"
+        },
+        {
+          "args": "heap 0, fixed, owner 3",
+          "function": "its heap",
+          "result": "0"
+        },
+        {
+          "args": "heap 0, fixed, owner 3",
+          "function": "its header",
+          "result": "28"
+        },
+        {
+          "args": "heap 0, fixed, owner 3",
+          "function": "its locks and owner",
+          "result": "243"
+        },
+        {
+          "args": "heap 1, fixed, owner 3",
+          "function": "MemChunkNew",
+          "result": "1"
+        },
+        {
+          "args": "heap 1, fixed, owner 3",
+          "function": "its size",
+          "result": "20"
+        },
+        {
+          "args": "heap 1, fixed, owner 3",
+          "function": "its heap",
+          "result": "1"
+        },
+        {
+          "args": "heap 1, fixed, owner 3",
+          "function": "its header",
+          "result": "28"
+        },
+        {
+          "args": "heap 1, fixed, owner 3",
+          "function": "its locks and owner",
+          "result": "243"
+        },
+        {
+          "args": "heap 0, 1000",
+          "function": "MemChunkNew",
+          "result": "1"
+        },
+        {
+          "args": "heap 0, 1000",
+          "function": "its size",
+          "result": "20"
+        },
+        {
+          "args": "heap 0, 1000",
+          "function": "its locks",
+          "result": "0"
+        },
+        {
+          "args": "heap 0, fixed, at the end",
+          "function": "MemChunkNew",
+          "result": "1"
+        },
+        {
+          "args": "heap 0, fixed, at the end",
+          "function": "its size",
+          "result": "20"
+        },
+        {
+          "args": "heap 0, fixed, at the end",
+          "function": "its heap",
+          "result": "0"
+        },
+        {
+          "args": "heap 0, fixed, at the end",
+          "function": "its header",
+          "result": "28"
+        },
+        {
+          "args": "heap 0, fixed, at the end",
+          "function": "its locks and owner",
+          "result": "240"
+        },
+        {
+          "args": "heap 0, at the start",
+          "function": "MemChunkNew",
+          "result": "1"
+        },
+        {
+          "args": "heap 0, at the start",
+          "function": "its size",
+          "result": "20"
+        },
+        {
+          "args": "heap 0, at the start",
+          "function": "its locks",
+          "result": "0"
+        },
+        {
+          "args": "heap 9",
+          "function": "MemChunkNew",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        },
+        {
+          "args": "the 15th",
+          "function": "MemHandleLock",
+          "result": "MemoryMgrNew.c:2773 Chunk over-locked"
+        },
+        {
+          "args": "after 15",
+          "function": "its locks",
+          "result": "15"
+        },
+        {
+          "args": "the 16th",
+          "function": "MemHandleLock",
+          "result": "1"
+        },
+        {
+          "args": "after 16",
+          "function": "its locks",
+          "result": "0"
+        },
+        {
+          "args": "one",
+          "function": "MemHandleUnlock",
+          "result": "MemoryMgrNew.c:4498 Chunk under-locked"
+        },
+        {
+          "args": "after an unlock",
+          "function": "its locks",
+          "result": "0"
+        },
+        {
+          "args": "locked",
+          "function": "MemHandleFree",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "MemHeapFreeBytes",
+          "result": "0"
+        },
+        {
+          "args": "of heap 2",
+          "function": "free",
+          "result": "40988"
+        },
+        {
+          "args": "of heap 2",
+          "function": "largest",
+          "result": "40980"
+        },
+        {
+          "args": "9",
+          "function": "MemHeapFreeBytes",
+          "result": "MemoryMgrNew.c:1341 Invalid heapID"
+        },
+        {
+          "args": "1, 9",
+          "function": "MemHeapFreeByOwnerID",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "MemSetDebugMode",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "MemDebugMode",
+          "result": "2"
+        },
+        {
+          "args": "4",
+          "function": "MemSetDebugMode",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "MemDebugMode",
+          "result": "4"
+        },
+        {
+          "args": "8",
+          "function": "MemSetDebugMode",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "MemDebugMode",
+          "result": "8"
+        },
+        {
+          "args": "32",
+          "function": "MemSetDebugMode",
+          "result": "0"
+        },
+        {
+          "args": "32",
+          "function": "MemDebugMode",
+          "result": "32"
+        },
+        {
+          "args": "64",
+          "function": "MemSetDebugMode",
+          "result": "0"
+        },
+        {
+          "args": "64",
+          "function": "MemDebugMode",
+          "result": "64"
+        },
+        {
+          "args": "0",
+          "function": "MemSetDebugMode",
+          "result": "0"
+        },
+        {
+          "args": "0",
+          "function": "DlkControl",
+          "result": "3585"
+        },
+        {
+          "args": "0",
+          "function": "written",
+          "result": "0 -1431655766 -1431655766"
+        },
+        {
+          "args": "1",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "written",
+          "result": "3 11184810 43690"
+        },
+        {
+          "args": "2",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "written",
+          "result": "0 -1431655766 -1431655766"
+        },
+        {
+          "args": "4",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "written",
+          "result": "0 -1431655766 -1431655766"
+        },
+        {
+          "args": "6",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "6",
+          "function": "written",
+          "result": "0 -1431655766 -1431655766"
+        },
+        {
+          "args": "7",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "7",
+          "function": "written",
+          "result": "4 0 -1431655766"
+        },
+        {
+          "args": "8",
+          "function": "DlkControl",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "written",
+          "result": "0 -1431655766 -1431655766"
+        },
+        {
+          "args": "a duration",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "the duration",
+          "result": "50"
+        },
+        {
+          "args": "command 0",
+          "function": "SndPlaySmf",
+          "result": "2049"
+        },
+        {
+          "args": "command 3",
+          "function": "SndPlaySmf",
+          "result": "2049"
+        },
+        {
+          "args": "a channel",
+          "function": "SndPlaySmf",
+          "result": "SoundMidi.c:1194 invalid channel"
+        },
+        {
+          "args": "format 1",
+          "function": "SndPlaySmf",
+          "result": "2055"
+        },
+        {
+          "args": "format 1",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "format 1, two tracks",
+          "function": "SndPlaySmf",
+          "result": "2055"
+        },
+        {
+          "args": "format 2",
+          "function": "SndPlaySmf",
+          "result": "2055"
+        },
+        {
+          "args": "format 0, two tracks",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "by frames",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "by frames",
+          "function": "the duration",
+          "result": "10"
+        },
+        {
+          "args": "no tune",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "no track",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "0",
+          "function": "SysNewOwnerID",
+          "result": "3"
+        },
+        {
+          "args": "1",
+          "function": "SysNewOwnerID",
+          "result": "4"
+        },
+        {
+          "args": "2",
+          "function": "SysNewOwnerID",
+          "result": "5"
+        },
+        {
+          "args": "3",
+          "function": "SysNewOwnerID",
+          "result": "6"
+        },
+        {
+          "args": "4",
+          "function": "SysNewOwnerID",
+          "result": "7"
+        },
+        {
+          "args": "5",
+          "function": "SysNewOwnerID",
+          "result": "8"
+        },
+        {
+          "args": "6",
+          "function": "SysNewOwnerID",
+          "result": "9"
+        },
+        {
+          "args": "7",
+          "function": "SysNewOwnerID",
+          "result": "10"
+        },
+        {
+          "args": "8",
+          "function": "SysNewOwnerID",
+          "result": "11"
+        },
+        {
+          "args": "9",
+          "function": "SysNewOwnerID",
+          "result": "12"
+        },
+        {
+          "args": "10",
+          "function": "SysNewOwnerID",
+          "result": "13"
+        },
+        {
+          "args": "11",
+          "function": "SysNewOwnerID",
+          "result": "14"
+        },
+        {
+          "args": "12",
+          "function": "SysNewOwnerID",
+          "result": "15"
+        },
+        {
+          "args": "13",
+          "function": "SysNewOwnerID",
+          "result": "SystemMgr.c:3658 No More Owner IDs"
+        },
+        {
+          "args": "14",
+          "function": "SysNewOwnerID",
+          "result": "SystemMgr.c:3658 No More Owner IDs"
+        },
+        {
+          "args": "15",
+          "function": "SysNewOwnerID",
+          "result": "SystemMgr.c:3658 No More Owner IDs"
+        },
+        {
+          "args": "16",
+          "function": "SysNewOwnerID",
+          "result": "SystemMgr.c:3658 No More Owner IDs"
+        },
+        {
+          "args": "17",
+          "function": "SysNewOwnerID",
+          "result": "SystemMgr.c:3658 No More Owner IDs"
+        },
+        {
+          "args": "to 70000",
+          "function": "DmResizeRecord",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "259"
+        },
+        {
+          "args": "to 0",
+          "function": "DmResizeRecord",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "259"
+        },
+        {
+          "args": "after",
+          "function": "its size",
+          "result": "0"
+        },
+        {
+          "args": "after",
+          "function": "changes",
+          "result": "4"
+        },
+        {
+          "args": "to 70000",
+          "function": "DmResizeResource",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "DmGetLastErr",
+          "result": "259"
+        },
+        {
+          "args": "after",
+          "function": "its size",
+          "result": "30"
+        },
+        {
+          "args": "after",
+          "function": "changes",
+          "result": "1"
+        },
+        {
+          "args": "a resource's to 3",
+          "function": "MemHandleSetOwner",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

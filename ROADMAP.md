@@ -2256,6 +2256,15 @@ battery. Of the public traps there are left `WinRemoveWindow` and
 `EvtEnqueuePenPoint`, which the system alone calls. Next the refusals not
 measured.
 
+The first of what is left of the refusals not measured (`refused`): alarms of
+another card, chunks made with an owner or at either end of a heap, one locked
+past its count, heaps there are not, the memory debugging flags, `DlkControl`'s
+other operations, `SndPlaySmf`'s other commands and errors, the owners' numbers
+used up, and records and resources resized past what a chunk holds. A storage
+chunk's header is written before it as the dynamic heap's are. `ErrThrow` with
+no `ErrTry` and `FrmReturnToForm` with no form end in their alerts, read from
+the ROM. Next more of the same.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

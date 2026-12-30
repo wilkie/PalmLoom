@@ -9,7 +9,7 @@
 
 use super::events::Waiting;
 use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, NO_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
-use super::{Answer, CYCLES_PER_TICK, Engine, Stop, fault};
+use super::{Answer, CYCLES_PER_TICK, Engine, Stop, fatal, fault};
 
 /// The command character the command stroke makes.
 const COMMAND_KEY: u16 = 0x0106;
@@ -146,12 +146,12 @@ impl Engine {
 
     /// `UInt16 SysNewOwnerID(void)`: the next of the fifteen a chunk's
     /// owner may be, the third the first a program has [measured:
-    /// case:hwrcalls]. Past them, the device's error [read out: Palm III
-    /// ROM 3.0 +$7C3E].
+    /// case:hwrcalls]. Past them, the device's error [measured:
+    /// case:refused].
     pub(super) fn sys_new_owner_id(&mut self) -> Answer {
         const LAST: u16 = 15;
         if self.events.small.owners + 3 > LAST {
-            return fault("SysNewOwnerID with none left: not measured");
+            return fatal("SystemMgr.c", 3658, "No More Owner IDs");
         }
         self.events.small.owners += 1;
         self.answer_number(i32::from(self.events.small.owners) + 2)
@@ -805,13 +805,13 @@ impl Engine {
     /// `void ErrThrow(Int32 err)`: the latest `ErrTry` taken off the list
     /// `ErrExceptionList` keeps, its error set, and jumped back to, where
     /// `ErrCatch` has the error [measured: case:errjump]. Thrown with no
-    /// `ErrTry`, not measured; the value its `ErrSetJump` answers, not
+    /// `ErrTry`, the device's error [read out: Palm III ROM 3.0 +$13F54]; the value its `ErrSetJump` answers, not
     /// nought, not measured either.
     pub(super) fn err_throw(&mut self) -> Answer {
         let error = self.arg32(0)?;
         let head = if self.exceptions == 0 { 0 } else { self.read32(self.exceptions)? };
         if head == 0 {
-            return fault("ErrThrow with no ErrTry: not measured");
+            return fatal("ErrorMgr.c", 182, "ErrThrow called without a pending ErrTry");
         }
         let next = self.read32(head)?;
         self.write32(self.exceptions, next)?;

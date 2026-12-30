@@ -153,7 +153,8 @@ impl Engine {
             return super::fault("SysFormPointerArrayToStrings of fewer than none");
         };
         if count == 0 {
-            return super::fault("SysFormPointerArrayToStrings of none: not measured");
+            // Its handle of nothing is nil [measured: case:refused].
+            return super::fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         }
         let Some(handle) = self.new_handle(super::memory::DYNAMIC, count * 4)? else {
             return super::fault("no room for an array of pointers");

@@ -123,17 +123,29 @@ impl Engine {
 
 impl Engine {
     /// `Err DlkControl(DlkCtlEnum op, void *param1P, void *param2P)`, its
-    /// op a byte: `dlkCtlGetLANSync`, off, and no error [measured:
-    /// case:htal, as HotSync asks]; `dlkCtlGetCondFilterTable`, none,
-    /// its size nought and its buffer left, and no error [measured:
-    /// case:htal, as its Conduit Setup asks]. The rest are not measured.
+    /// op a byte: what each that gets gives, as the reset leaves it: the
+    /// second none, a byte and its text empty; the filter table, none, its
+    /// size nought and its buffer left; LAN Sync, off; the server's
+    /// address, nought. Each that sets, no error; op nought, one [measured:
+    /// case:htal, as HotSync asks; case:refused]. What is set is not kept.
     pub(super) fn dlk_control(&mut self) -> Answer {
+        const NONE: u8 = 0;
+        const GET_TEXT: u8 = 1;
         const GET_FILTER_TABLE: u8 = 3;
         const GET_LAN_SYNC: u8 = 5;
+        const GET_ADDRESS: u8 = 7;
+        const ERR_PARAM: i32 = 0x0E01;
         let op = self.byte(self.cpu.registers.sp())?;
         match op {
+            NONE => return self.answer_number(ERR_PARAM),
+            GET_TEXT => {
+                self.write(self.arg32(2)?, &[0])?;
+                self.write16(self.arg32(6)?, 0)?;
+            }
             GET_LAN_SYNC => self.write16(self.arg32(2)?, 0)?,
             GET_FILTER_TABLE => self.write16(self.arg32(6)?, 0)?,
+            GET_ADDRESS => self.write32(self.arg32(2)?, 0)?,
+            2 | 4 | 6 | 8 => {}
             _ => return fault(format!("DlkControl {op}: not measured")),
         }
         self.cpu.registers.d[0] = 0;
