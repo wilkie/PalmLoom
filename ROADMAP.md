@@ -46,9 +46,9 @@ What it settled (`oracle/README.md`):
 - **A run is the same each time**, from a cold boot. Not from a save state:
   the MAME installed crashes loading one.
 
-Still to do here:
-
-- `lowmem`: low memory as an application finds it.
+`lowmem`, low memory as an application finds it, is recorded: the
+processor's vectors, which PalmLoom holds, and the system's words after
+them, of which it holds those programs are known to read.
 
 `trapsurv`, the survey of the trap table that `KEPT` is to be held to, is
 recorded: 842 traps, `A000` to `A349`, 11 of them unimplemented.
@@ -2055,6 +2055,13 @@ Three more programs tapped and typed at agree: a negative timeout but -1 has
 `FrmDeleteForm` leaves Graffiti's shift, which the form beneath shows
 (`corpus/checkkeys`); and a tap taken late in a field is a tap, wherever the
 pen has been since (`corpus/pconvkeys`).
+
+A nil pointer read as text is 62 bytes, the processor's vectors, which
+PalmLoom's low memory now holds (`lowmem`); `FldCalcFieldHeight` of nil is a
+line. BoulderMan, BombRun and Impactor read the buttons down from the Key
+Manager's globals, by low memory's pointer to them at 0x188: they are kept
+where the device has them, and as it does (`keyglobals`), and
+`KeyCurrentState` knows the first hard button.
 
 ## Risks
 

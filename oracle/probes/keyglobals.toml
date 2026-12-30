@@ -1,0 +1,3 @@
+about = "The Key Manager's globals through low memory's 0x188: idle, and with the scroll button's halves and the first hard button pressed"
+configurations = ["iii-30"]
+timeout = 300

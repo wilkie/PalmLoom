@@ -2348,8 +2348,7 @@ impl Engine {
     /// +$1E1F2]. The emulator's port reads as up however long it is held,
     /// and its letting go gives the interrupt again, so it is down twice,
     /// for five ticks each [measured: case:corpus/gravkeys, its trace].
-    pub(super) fn buttons_down(&mut self) -> Vec<u16> {
-        self.read_pen_requests();
+    pub(super) fn buttons_down(&self) -> Vec<u16> {
         let into = self.cpu.cycles.saturating_sub(self.cycles_counted);
         let clocks = |tick: u32| u64::from(tick) * CYCLES_PER_TICK;
         let now = clocks(self.events.ticks) + into;

@@ -352,3 +352,34 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "p7" }
 kind = "gap"
 reason = "The road moves by the ticks the game's loop finds gone by, and PalmLoom's falls 0.35 of a tick behind the reference's count (traced), as its forms change and as it draws; at this picture, but not the four after it, a turn of the loop comes on the other side of a tick."
+
+[[gap]]
+case = "lowmem"
+where = { function = "globals" }
+agree = "34/51"
+kind = "gap"
+reason = "Low memory past the vectors is the system's own words, most of them pointers into its heap and its ROM: PalmLoom keeps those a program is known to read, as 0x188's Key Manager's globals, and the rest are a survey (oracle/README.md, Surveys)."
+
+[[gap]]
+case = "lowmem"
+where = { function = "vector", args = "20" }
+kind = "gap"
+reason = "One of three words of the system's own, kept where no vector is used: no program is known to read them."
+
+[[gap]]
+case = "lowmem"
+where = { function = "vector", args = "21" }
+kind = "gap"
+reason = "One of three words of the system's own, kept where no vector is used: no program is known to read them."
+
+[[gap]]
+case = "lowmem"
+where = { function = "vector", args = "22" }
+kind = "gap"
+reason = "One of three words of the system's own, kept where no vector is used: no program is known to read them."
+
+[[gap]]
+case = "lowmem"
+where = { function = "vector", args = "47" }
+kind = "gap"
+reason = "TRAP #15's vector is the dispatcher's address, and PalmLoom's dispatcher is elsewhere than the ROM's: its top half, which FrmGetFormId of nil answers, is the same."

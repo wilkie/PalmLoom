@@ -150,6 +150,17 @@ fn routine(selector: u16) -> u32 {
 }
 /// `TRAP #15`'s vector.
 const VECTOR_TRAP_15: u32 = 47 * 4;
+/// What the other vectors hold, those that are not nought or the system's
+/// own words [measured: case:lowmem#vector].
+const VECTORS: [(u32, u32); 25] = [
+    (0, 0xFFFF_FFFF), (1, 0x10C0_8226), (2, 0x10C0_92D4), (3, 0x10C0_92F2),
+    (4, 0x10C0_9310), (5, 0x10C0_9318), (6, 0x10C0_9320), (7, 0x10C0_9328),
+    (8, 0x10C0_9330), (9, 0x10C0_9338), (10, 0x10C0_9340), (11, 0x10C0_9348),
+    (12, 0x10C0_9350), (13, 0x2043_6F6D), (14, 0x7075_7469), (15, 0x6E67_0000),
+    (25, 0x10C6_BE32), (26, 0x10C6_BE60), (27, 0x10C6_BE8E), (28, 0x10C6_BEBC),
+    (29, 0x10C6_BEEA), (30, 0x10C6_BF18), (31, 0x10C0_D1E2), (32, 0x10C0_92CA),
+    (40, 0x10C0_92C0),
+];
 
 /// What `PilotMain` is given: a normal launch, no parameter block, and the
 /// flags of a new stack, new globals, a UI application, its data relocated
@@ -278,6 +289,8 @@ pub struct Engine {
     pen_buttons: Option<u32>,
     /// The hard keys that make key events, `KeySetMask`'s.
     key_mask: u32,
+    /// The buttons down as the Key Manager's globals last had them.
+    keys_kept: u8,
     /// Graffiti's caps lock, num lock and upper shift.
     graffiti: [bool; 3],
     /// Whether Graffiti's shift was set by `GrfSetState`, or a field,
@@ -396,6 +409,7 @@ impl Engine {
             char_sort: None,
             pen_buttons: None,
             key_mask: u32::MAX,
+            keys_kept: 0,
             graffiti: [false; 3],
             graffiti_auto: false,
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
@@ -404,16 +418,6 @@ impl Engine {
         engine.events.clock = time::BOOT_SECONDS;
         engine.low_memory()?;
         engine.resources_hold(engine.resources.len());
-        engine.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
-        for index in 0..TRAPS {
-            let selector = traps::SYSTEM_BASE + index;
-            let is = if UNIMPLEMENTED.contains(&selector) { SYS_UNIMPLEMENTED } else { selector };
-            engine.write32(TRAP_TABLE + u32::from(index) * 4, routine(is))?;
-        }
-        // What follows the table is not the table, and SysGetTrapAddress
-        // answers with it all the same. On the reference it is no address
-        // in ROM or RAM [measured: case:trapsurv#end/table]; here, all ones.
-        engine.write32(TRAP_TABLE + u32::from(TRAPS) * 4, 0xFFFF_FFFF)?;
         engine.make_display()?;
 
         let Some(code) = engine.resource(*b"code", 1).map(<[u8]>::to_vec) else {
@@ -432,6 +436,7 @@ impl Engine {
             _ => DEFAULT_STACK,
         };
         engine.leave_system_chunks()?;
+        engine.leave_key_globals()?;
         let top = engine.new_stack(stack)?;
         (engine.stack_size, engine.stack_top) = (stack, top);
 
@@ -484,15 +489,30 @@ impl Engine {
         self.installed_database(image).map(|_| ())
     }
 
-    /// Runs until the probe ends, the program returns, something is not
-    /// modelled, or `budget` instructions are spent.
-    /// Low memory as a program finds it: all ones at address 0 [measured:
-    /// case:traps37], and TRAP #15's vector the dispatcher.
+    /// Low memory as a program finds it: the processor's vectors, all ones
+    /// at address 0 and the ROM's handlers' addresses after it, and
+    /// TRAP #15's the dispatcher; and the trap table. A program that takes a nil pointer for a
+    /// text reads them: 62 bytes to the first nought [measured:
+    /// case:lowmem].
     fn low_memory(&mut self) -> Answer {
-        self.write32(0, 0xFFFF_FFFF)?;
-        self.write32(VECTOR_TRAP_15, TRAP_ENTRY)
+        for (vector, holds) in VECTORS {
+            self.write32(vector * 4, holds)?;
+        }
+        self.write32(VECTOR_TRAP_15, TRAP_ENTRY)?;
+        self.write32(TRAP_TABLE_POINTER, TRAP_TABLE)?;
+        for index in 0..TRAPS {
+            let selector = traps::SYSTEM_BASE + index;
+            let is = if UNIMPLEMENTED.contains(&selector) { SYS_UNIMPLEMENTED } else { selector };
+            self.write32(TRAP_TABLE + u32::from(index) * 4, routine(is))?;
+        }
+        // What follows the table is not the table, and SysGetTrapAddress
+        // answers with it all the same. On the reference it is no address
+        // in ROM or RAM [measured: case:trapsurv#end/table]; here, all ones.
+        self.write32(TRAP_TABLE + u32::from(TRAPS) * 4, 0xFFFF_FFFF)
     }
 
+    /// Runs until the probe ends, the program returns, something is not
+    /// modelled, or `budget` instructions are spent.
     pub fn run(&mut self, budget: u64) -> Stop {
         match self.run_on(budget) {
             Stop::Fatal { file, line, message } => match self.system_error(file, line, message) {
@@ -510,6 +530,9 @@ impl Engine {
         // As with a picture to be taken this tick.
         let until = self.cpu.instructions + budget;
         while self.cpu.instructions < until {
+            if let Err(stop) = self.keep_key_globals() {
+                return stop;
+            }
             let pc = self.cpu.registers.pc;
             let writing = self.machine.sent.len() > self.events.read || self.picture_now();
             let exit = self.cpu.run(&mut self.machine, if writing { WRITING } else { SLICE });
@@ -633,6 +656,7 @@ impl Engine {
         self.cpu.registers.pc = function;
         let until = self.cpu.instructions + BUDGET;
         loop {
+            self.keep_key_globals()?;
             let exit = self.cpu.run(&mut self.machine, SLICE);
             self.spent();
             match exit {

@@ -2257,9 +2257,13 @@ impl Engine {
     }
 
     /// `UInt16 FldCalcFieldHeight(const Char *chars, UInt16
-    /// stringWidth)`: the lines the text takes, one at least.
+    /// stringWidth)`: the lines the text takes, one at least; a nil
+    /// pointer's is one, low memory not read [measured: case:lowmem#lines].
     pub(super) fn fld_calc_field_height(&mut self) -> Answer {
-        let text = self.string(self.arg32(0)?)?;
+        let text = match self.arg32(0)? {
+            0 => Vec::new(),
+            at => self.string(at)?,
+        };
         let width = i32::from(self.arg16(4)?);
         let lines =
             font::starts(self.font()?, &text, width).map_or(1, |s| s.len().max(1));

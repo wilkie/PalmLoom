@@ -9,7 +9,7 @@
 
 use super::events::Waiting;
 use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, NO_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
-use super::{Answer, Engine, Stop, fault};
+use super::{Answer, CYCLES_PER_TICK, Engine, Stop, fault};
 
 /// The command character the command stroke makes.
 const COMMAND_KEY: u16 = 0x0106;
@@ -922,22 +922,80 @@ impl Engine {
     }
 }
 
+/// The Key Manager's globals, a chunk of the system's in the dynamic heap,
+/// and where low memory keeps their address [measured: case:lowmem#globals
+/// 384]: the tick after the buttons went down, nought where none is; those down;
+/// the ticks they have been found up for; the last tick any went down, and
+/// which [measured: case:keyglobals].
+const KEY_GLOBALS_POINTER: u32 = 0x188;
+const KEY_GLOBALS: u32 = 0x0001_5262;
+const KEYS_DOWN: u32 = 4;
+const KEYS_UP_FOR: u32 = 6;
+const KEYS_LAST_TICK: u32 = 14;
+const KEYS_LAST: u32 = 20;
+const KEYS_AT_START: [u8; 22] =
+    [0, 0, 0, 0, 0, 0xFF, 0, 50, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 0, 0];
+
 impl Engine {
     /// `UInt32 KeyCurrentState(void)`: the hard buttons down as it is
-    /// called, a bit each, the scroll button's `up` 2 and `down` 4
-    /// [measured: case:corpus/gravkeys, its menu's arrow moved by `down`;
-    /// read out: Palm III ROM 3.0 +$1DF28, +$1DFE6 to +$1E004].
+    /// called, a bit each, the scroll button's `up` 2 and `down` 4, the
+    /// first button 8 [measured: case:corpus/gravkeys, its menu's arrow
+    /// moved by `down`; case:keyglobals; read out: Palm III ROM 3.0
+    /// +$1DF28, +$1DFE6 to +$1E004].
     pub(super) fn key_current_state(&mut self) -> Answer {
-        let mut state = 0;
-        for character in self.buttons_down() {
-            state |= match character {
-                0x0B => 2,
-                0x0C => 4,
-                _ => return fault("KeyCurrentState with a button but the scroll button down: not measured"),
-            };
-        }
-        self.cpu.registers.d[0] = state;
+        self.read_pen_requests();
+        let Some(state) = self.key_state() else {
+            return fault("KeyCurrentState with a button but the first or the scroll button down: not measured");
+        };
+        self.cpu.registers.d[0] = u32::from(state);
         Ok(())
+    }
+
+    /// The hard buttons down now, a bit each; none for one not measured.
+    fn key_state(&self) -> Option<u8> {
+        self.buttons_down().into_iter().try_fold(0, |state, character| {
+            let bit = match character {
+                super::events::PAGE_UP => 2,
+                super::events::PAGE_DOWN => 4,
+                super::events::HARD_KEYS => 8,
+                _ => return None,
+            };
+            Some(state | bit)
+        })
+    }
+
+    /// The Key Manager's globals as a program finds them, and their
+    /// address in low memory: a mask, and `KeyRates`' ticks [measured:
+    /// case:keyglobals#idle].
+    pub(super) fn leave_key_globals(&mut self) -> Answer {
+        self.write32(KEY_GLOBALS_POINTER, KEY_GLOBALS)?;
+        self.write(KEY_GLOBALS, &KEYS_AT_START)
+    }
+
+    /// The Key Manager's globals kept as the buttons go down and up:
+    /// `BoulderMan`, `BombRun` and `Impactor` read the buttons there, by
+    /// low memory's pointer, and call nothing [measured:
+    /// case:keyglobals#down, #idle after]. Written as they change alone: a
+    /// program may write there too.
+    pub(super) fn keep_key_globals(&mut self) -> Answer {
+        let Some(state) = self.key_state().filter(|&state| state != self.keys_kept) else {
+            return Ok(());
+        };
+        self.keys_kept = state;
+        // The tick after the one it is now, those a trap has just taken
+        // counted.
+        let taken = self.cpu.cycles.saturating_sub(self.cycles_counted) / CYCLES_PER_TICK;
+        let ticks = self.events.ticks + taken as u32 + 1;
+        if state == 0 {
+            self.write32(KEY_GLOBALS, 0)?;
+            self.write(KEY_GLOBALS + KEYS_UP_FOR, &[5])?;
+        } else {
+            self.write32(KEY_GLOBALS, ticks)?;
+            self.write(KEY_GLOBALS + KEYS_UP_FOR, &[0])?;
+            self.write32(KEY_GLOBALS + KEYS_LAST_TICK, ticks)?;
+            self.write(KEY_GLOBALS + KEYS_LAST, &[state])?;
+        }
+        self.write(KEY_GLOBALS + KEYS_DOWN, &[state])
     }
 
     /// `UInt32 KeySetMask(UInt32 keyMask)`: the mask before, all the keys

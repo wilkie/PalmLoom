@@ -1,0 +1,3 @@
+about = "Low memory as a launched application finds it, up to the trap table, and StrLen of a nil pointer"
+configurations = ["iii-30"]
+timeout = 300
