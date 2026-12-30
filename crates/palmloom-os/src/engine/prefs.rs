@@ -8,17 +8,6 @@ use std::collections::BTreeMap;
 
 use super::{Answer, Engine, fatal, fault};
 
-/// What `PrefGetPreferences` writes after a reset: version 4, the United
-/// States, and the formats and settings of a new device; eighteen bytes,
-/// the rest of a later structure left [measured: case:memodb#preferences].
-const SYSTEM: [u8; 18] = [
-    0x00, 0x04, 0x17, 0x00, 0x07, 0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00,
-];
-
-/// The time format, 1 for "8:00 am", of the system's preferences.
-pub(super) const TIME_FORMAT: u8 = SYSTEM[6];
-
 /// `noPreferenceFound`.
 const NONE_FOUND: u32 = 0xFFFF_FFFF;
 

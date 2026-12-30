@@ -2281,7 +2281,16 @@ international layout asked for, and with its cap on under caps lock, and its
 field has the attributes of the one it is for (`keyboards`). Date Book's button
 ends the Tips, Graffiti Help and Edit Categories as it does the other dialogs,
 the program asked to stop at once and the button's second key left to it
-(`helpbutton`). Next more of the refusals.
+(`helpbutton`).
+
+Shortcuts do all the ROM's do but `.1` and `.2`, the debugger's
+(`dotshortcuts`): `.3` turns Auto-off off, `.4` shows the user's name, `.5`
+forgets it, `.6` types the ROM's date and `.7` turns the battery's kind; a
+name that begins another's is taken, and the shortcut or the command stroke
+after a letter does as the ROM does. Set Time opens in every time format, of
+an end before its start and any start of day, and keeps how long the event was
+where its end is cut short at midnight (`formats`), as ours did not. Next more
+of the refusals.
 
 ## Risks
 

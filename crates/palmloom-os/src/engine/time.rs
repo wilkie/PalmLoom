@@ -602,7 +602,7 @@ pub(super) struct Battery {
     warning: u8,
     critical: u8,
     ticks: (i16, u32),
-    kind: u8,
+    pub(super) kind: u8,
     asked: u32,
 }
 

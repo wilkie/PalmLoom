@@ -1,0 +1,3 @@
+about = "The shortcuts that do more than type: the user name, the ROM date, the battery kind, no Auto-Off"
+configurations = ["iii-30"]
+timeout = 300

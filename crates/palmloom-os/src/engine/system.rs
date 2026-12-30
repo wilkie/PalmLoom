@@ -9,6 +9,8 @@
 
 use super::events::Waiting;
 use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, NO_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
+use super::font::Ink;
+use super::window::Mode;
 use super::{Answer, CYCLES_PER_TICK, Engine, Stop, fatal, fault};
 
 /// The command character the command stroke makes.
@@ -417,19 +419,18 @@ impl Engine {
             }
             return Ok(());
         };
-        // The shortcut stroke again, a shortcut begun again; the command
-        // stroke, a backspace for the stroke, then its key [measured:
-        // case:graffitishifts, each just after the stroke]; after a name's
-        // letters, not measured.
-        if key == [super::graffiti::SHORTCUT, 0, 0] || key == [COMMAND_KEY, 0, 0] {
-            if !name.is_empty() {
-                return fault(format!("the key {:#x} in a shortcut's name: not measured", key[0]));
-            }
-            if key[0] == COMMAND_KEY {
-                self.enqueue_key([0x08, 0, 0]);
-            } else {
-                self.events.graffiti.shortcut = Some(name);
-            }
+        // The shortcut stroke again, a shortcut begun again, the letters
+        // before it left; the command stroke, a backspace for each letter
+        // and the stroke, then its key [read out: Palm III ROM 3.0 +$1F67C,
+        // +$1F914; measured: case:graffitishifts, each just after the
+        // stroke; case:dotshortcuts, after a letter].
+        if key == [super::graffiti::SHORTCUT, 0, 0] {
+            self.events.graffiti.shortcut = Some(Vec::new());
+            self.enqueue_key(key);
+            return Ok(());
+        }
+        if key == [COMMAND_KEY, 0, 0] {
+            self.shortcut_taken_back(name.len());
             self.enqueue_key(key);
             return Ok(());
         }
@@ -441,16 +442,13 @@ impl Engine {
             self.events.graffiti.shortcut = name.pop().map(|_| name);
             return Ok(());
         }
-        // The next field's key and the field before's, not of the name,
-        // which goes on [measured: case:shortcutfields].
-        if matches!(key[0], 0x0103 | 0x010C) {
+        // The next field's key and the field before's, or another that is
+        // no character, not of the name, which goes on [read out: +$1F836;
+        // measured: case:shortcutfields].
+        let Some(byte) = u8::try_from(key[0]).ok().filter(|_| key[1..] == [0, 0]) else {
             self.enqueue_key(key);
             self.events.graffiti.shortcut = Some(name);
             return Ok(());
-        }
-        let byte = u8::try_from(key[0]).ok().filter(|_| key[1..] == [0, 0]);
-        let Some(byte) = byte else {
-            return fault(format!("the key {:#x} in a shortcut: not measured", key[0]));
         };
         name.push(byte);
         self.enqueue_key(key);
@@ -459,21 +457,26 @@ impl Engine {
         let longer = macros
             .iter()
             .any(|(found, _)| found.len() > name.len() && found.starts_with(&name));
-        if longer {
-            if whole.is_some() {
-                return fault("a shortcut's name that begins another's: not measured");
-            }
+        // One whose name begins another's is it [read out: +$25976;
+        // measured: case:dotshortcuts, dt before dts].
+        if longer && whole.is_none() {
             self.events.graffiti.shortcut = Some(name);
             return Ok(());
         }
         let expansion = whole.map(|(_, expansion)| expansion.clone());
-        for _ in 0..=name.len() {
-            self.enqueue_key([0x08, 0, 0]);
-        }
+        self.shortcut_taken_back(name.len());
         if let Some(expansion) = expansion {
             self.expand_shortcut(&expansion)?;
         }
         Ok(())
+    }
+
+    /// A shortcut's stroke and its letters so far taken back, a backspace
+    /// each.
+    fn shortcut_taken_back(&mut self, letters: usize) {
+        for _ in 0..=letters {
+            self.enqueue_key([0x08, 0, 0]);
+        }
     }
 
     /// The date, the time, or both a space apart, now, in the formats the
@@ -504,21 +507,115 @@ impl Engine {
     /// format the preferences choose [measured: case:graffitishortcut, ds's
     /// 1/1/98]; @TS, the time in theirs, and @DTS, the date, a space and the
     /// time [measured: case:graffitishortcut3, 2:02 am]; any other but one
-    /// beginning with 1, a key in hexadecimal, its characters
-    /// [measured: case:graffitishortcut, lu, br and me]. The keys, the .1 to
-    /// .7, .x, .t, .i and .s, are not measured.
+    /// its characters [measured: case:graffitishortcut, lu, br and me]. A
+    /// 1 in it, and what is after it is a key: its character, its code and
+    /// its modifiers, of four digits in hexadecimal each; a 3, and the byte
+    /// after it is a thing to do [read out: Palm III ROM 3.0 +$1F81C;
+    /// measured: case:dotshortcuts].
     fn expand_shortcut(&mut self, expansion: &[u8]) -> Answer {
-        if expansion.first() == Some(&0x01) {
-            return fault(format!(
-                "a shortcut's expansion {:?}: not measured",
-                String::from_utf8_lossy(expansion)
-            ));
-        }
         let expansion = self.stamps_put_in(expansion)?;
-        for &byte in &expansion {
-            self.enqueue_key([u16::from(byte), 0, 0]);
+        let mut rest = expansion.as_slice();
+        while let [byte, after @ ..] = rest {
+            rest = after;
+            match byte {
+                1 => {
+                    let digits = |from: usize, to: usize| {
+                        let digits = after.get(from..to.min(after.len())).unwrap_or(&[]);
+                        digits.iter().fold(0u16, |value, &digit| {
+                            let less = if digit > b'9' { 55 } else { 48 };
+                            (value << 4).wrapping_add(u16::from(digit).wrapping_sub(less))
+                        })
+                    };
+                    self.enqueue_key([digits(0, 4), digits(4, 8), digits(8, after.len())]);
+                    return Ok(());
+                }
+                3 => {
+                    let Some((&act, after)) = after.split_first() else {
+                        return fault("a shortcut's act with none after it");
+                    };
+                    rest = after;
+                    self.shortcut_act(act)?;
+                }
+                &byte => self.enqueue_key([u16::from(byte), 0, 0]),
+            }
         }
         Ok(())
+    }
+
+    fn typed_out(&mut self, text: &str) {
+        for byte in text.bytes() {
+            self.enqueue_key([u16::from(byte), 0, 0]);
+        }
+    }
+
+    /// What a shortcut does that types no text of its own, the `.3` to `.7`
+    /// the ROM has: 2, the device turned off by itself no more, "[No
+    /// Auto-Off]" typed; 3, the user's name and number shown for two
+    /// seconds; 4, them forgotten, the Unsaved Preferences' `psys` 4; 5,
+    /// the ROM's date typed, the System's database's; 6, the battery's kind
+    /// turned from alkaline to `NiCad` or back, and typed; 1, how strokes are
+    /// read, and any other, nothing [read out: Palm III ROM 3.0 +$1F98C;
+    /// measured: case:dotshortcuts].
+    fn shortcut_act(&mut self, act: u8) -> Answer {
+        const SYS_SET_AUTO_OFF_TIME: u16 = 0xA0C0;
+        const BATTERY_CHOICE: u8 = 15;
+        match act {
+            1 => return fault("a shortcut's act 1, how strokes are read: not measured"),
+            2 => {
+                self.ask(SYS_SET_AUTO_OFF_TIME, &super::streams::pushed().word(0))?;
+                self.typed_out("[No Auto-Off]");
+            }
+            3 => return self.user_shown(),
+            4 => return self.remove_app_preference(false, u32::from_be_bytes(*b"psys"), 4),
+            5 => {
+                let system = self.rom_databases.iter().find(|database| database.file.starts_with(b"System\0"));
+                let made = system.and_then(|database| database.file.get(36..40));
+                let seconds = made.map_or(0, |b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]));
+                let (year, month, day) = super::time::date_of(i64::from(seconds / 86_400));
+                let date = super::time::date_text(month as u8, day as u8, year as u16, 0);
+                let (hours, minutes) = ((seconds / 3600 % 24) as u8, (seconds / 60 % 60) as u8);
+                let time = super::time::time_text(hours, minutes, 1);
+                self.typed_out(&format!("{}, {}", date.unwrap_or_default(), time.unwrap_or_default()));
+            }
+            6 => {
+                let kind = match self.choice(BATTERY_CHOICE) {
+                    0 => 1,
+                    1 => 0,
+                    _ => return Ok(()),
+                };
+                self.events.small.battery.kind = kind;
+                self.write_saved_system(18, &[kind])?;
+                self.typed_out(if kind == 1 { "NiCad" } else { "Alkaline" });
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    /// The user's name and number, as a synchronization leaves them, drawn
+    /// over the display for two seconds.
+    fn user_shown(&mut self) -> Answer {
+        const SYS_TASK_DELAY: u16 = 0xA0A0;
+        const BOLD: u8 = 1;
+        const LEFT: i32 = 30;
+        const TOP: i32 = 50;
+        let user = self.app_preference(false, u32::from_be_bytes(*b"psys"), 4)?;
+        let line = Self::measured(BOLD, b"")?.1;
+        let bounds = [0, TOP, 160, line * 2];
+        let saved = self.save_bits(bounds)?;
+        self.rectangle_in_draw(bounds, 0, Mode::Erase)?;
+        let user = user.filter(|user| user.len() > 42);
+        let name = user.as_ref().filter(|user| user[42] != 0).map(|user| {
+            let length = usize::from(user[38]).saturating_sub(1);
+            user[42..].iter().copied().take(length).collect::<Vec<u8>>()
+        });
+        self.draw_text(BOLD, name.as_deref().unwrap_or(b"no name available"), (LEFT, TOP), Ink::Paint)?;
+        if let Some(user) = user {
+            let number = i32::from_be_bytes([user[2], user[3], user[4], user[5]]).to_string();
+            self.draw_text(BOLD, number.as_bytes(), (LEFT, TOP + line), Ink::Paint)?;
+        }
+        self.ask(SYS_TASK_DELAY, &super::streams::pushed().long(200))?;
+        self.restore_bits(saved, (0, TOP))
     }
 
     /// A tap in the writing area, as `SysHandleEvent` takes it when the pen

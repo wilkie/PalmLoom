@@ -1,7 +1,6 @@
 //! `SelectTimeV33`, the System's dialog for an event's start and end.
 
 use super::super::font::Ink;
-use super::super::prefs::TIME_FORMAT;
 use super::super::time::time_text;
 use super::super::window::Mode;
 use super::super::{Answer, Engine, Stop, fault};
@@ -39,16 +38,36 @@ const ARROW_IN: i32 = 10;
 /// The side of the square an arrow takes taps in, in the list's corners.
 const ARROW_SIDE: i32 = 9;
 
-/// The time formats measured: the reset's, 12 hours with am and pm, and
-/// 24 hours, HH:MM [measured: case:datetime, case:prefhours].
-const TIME_FORMATS: [u8; 2] = [TIME_FORMAT, 2];
+/// Whether the hours' list is of 24 in a time format, 2 or 5, or else of
+/// twelve and A and P; and whether what is typed is read as of 24, in 7
+/// too [read out: Palm III ROM 3.0 +$49D48, +$49ABA; measured:
+/// case:datetime, case:prefhours, case:formats].
+fn listed_of_24(format: u8) -> bool {
+    matches!(format, 2 | 5)
+}
 
-/// What the dialog keeps: the start and end, in minutes from midnight,
-/// whether there is no time, which of start or end the lists show, and
-/// the hours' list's first row.
+fn typed_of_24(format: u8) -> bool {
+    listed_of_24(format) || format == 7
+}
+
+/// The end as far after the start as it was, or before it; one past
+/// midnight, or before the day, the day's last, 11:55 pm [read out: Palm
+/// III ROM 3.0 +$49BAE; measured: case:datetimelate#eleven, a start of
+/// 11:00 pm an hour long]. How long it was is kept as the dialog opens,
+/// and as the end is set, not taken again from an end so cut short
+/// [read out: +$49C18; measured: case:formats#an odd minute].
+fn moved_end(start: i32, length: i32) -> i32 {
+    let end = start + length;
+    if (0..24 * 60).contains(&end) { end } else { 24 * 60 - 5 }
+}
+
+/// What the dialog keeps: the start, the end and how long between, in
+/// minutes from midnight, whether there is no time, which of start or end
+/// the lists show, and the hours' list's first row.
 struct Times {
     start: i32,
     end: i32,
+    length: i32,
     untimed: bool,
     editing_end: bool,
     /// Whether the start's and the end's labels are empty, and the hour's
@@ -155,17 +174,14 @@ impl Engine {
         let untimed = self.byte(self.cpu.registers.sp() + 8)? != 0;
         let title = self.arg32(10)?;
         let start_of_day = i32::from(self.arg16(14)? as i16);
-        // The time format the reset leaves, 12 hours, or 24 hours as
-        // `PrefSetPreference` may make it: another is not measured.
-        if !TIME_FORMATS.contains(&self.time_format()) {
-            return fault("SelectTimeV33 in a time format not measured");
-        }
         let minutes_at = |engine: &Self, at: u32| -> Result<i32, Stop> {
             Ok(i32::from(engine.byte(at)?) * 60 + i32::from(engine.byte(at + 1)?))
         };
+        let (start, end) = (minutes_at(self, start_at)?, minutes_at(self, end_at)?);
         let mut times = Times {
-            start: minutes_at(self, start_at)?,
-            end: minutes_at(self, end_at)?,
+            length: end - start,
+            start,
+            end,
             untimed,
             editing_end: false,
             unlabelled: [untimed; 2],
@@ -174,9 +190,6 @@ impl Engine {
             from: start_of_day.min(12),
             typed: Vec::new(),
         };
-        if !(0..24).contains(&start_of_day) || times.end < times.start {
-            return fault("SelectTimeV33 of times not measured");
-        }
         // The hours' list from eight, whatever the start of day, but the
         // start's hour in it [read out: +$49D7E; measured:
         // case:timequeued].
@@ -342,7 +355,7 @@ impl Engine {
         let Ok(key) = u8::try_from(key) else {
             return Ok(());
         };
-        let twelve_hours = self.time_format() == TIME_FORMAT;
+        let twelve_hours = !typed_of_24(self.time_format());
         let from = if times.editing_end { times.start / 60 } else { times.from };
         let Some((hour, minute)) = time_typed(&mut times.typed, key, twelve_hours, from) else {
             return Ok(());
@@ -350,10 +363,10 @@ impl Engine {
         let time = hour * 60 + minute;
         if times.editing_end {
             times.end = time.max(times.start);
+            times.length = times.end - times.start;
         } else {
-            let length = times.end - times.start;
             times.start = time;
-            times.end = if time + length < 24 * 60 { time + length } else { 24 * 60 - 5 };
+            times.end = moved_end(time, times.length);
         }
         if times.untimed {
             times.untimed = false;
@@ -460,6 +473,7 @@ impl Engine {
                     end = times.start;
                 }
                 times.end = end;
+                times.length = end - times.start;
                 times.unlabelled[1] = false;
                 if early {
                     times.choose_shown();
@@ -468,16 +482,13 @@ impl Engine {
                 self.draw_time_lists(form, times)?;
                 return Ok(None);
             }
-            let length = times.end - times.start;
             let (hour, minute) = (times.start / 60, times.start % 60);
             times.start = if list == HOURS {
                 (times.top + row) % 24 * 60 + minute
             } else {
                 hour * 60 + row * 5
             };
-            // An end past midnight the day's last, 11:55 pm [measured:
-            // case:datetimelate#eleven, a start of 11:00 pm an hour long].
-            times.end = (times.start + length).min(24 * 60 - 5);
+            times.end = moved_end(times.start, times.length);
             if times.untimed {
                 times.choose_shown();
             }
@@ -577,7 +588,7 @@ impl Engine {
 
     fn draw_time_lists_in(&mut self, form: u32, times: &Times) -> Answer {
         let line = Self::measured(BOLD, b"")?.1;
-        let twelve_hours = self.time_format() == TIME_FORMAT;
+        let twelve_hours = !listed_of_24(self.time_format());
         for list in [HOURS, MINUTES] {
             let at = self.time_control(form, list)?;
             let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
