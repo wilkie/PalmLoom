@@ -1,0 +1,250 @@
+about = "The To Do List pictured with the pen held: rows, check boxes, priorities, buttons, Show's boxes"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 135]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+stroke = [[20, 153], [20, 153]]
+over = 1.2
+
+[[timeline]]
+at = 9.35
+picture = "p2"
+
+[[timeline]]
+at = 10.85
+picture = "p3"
+
+[[timeline]]
+at = 11.20
+keys = "Alpha beta"
+
+[[timeline]]
+at = 12.90
+tap = [80, 120]
+
+[[timeline]]
+at = 14.90
+stroke = [[6, 20], [6, 20]]
+over = 1.2
+
+[[timeline]]
+at = 15.55
+picture = "p4"
+
+[[timeline]]
+at = 17.05
+picture = "p5"
+
+[[timeline]]
+at = 17.40
+stroke = [[6, 20], [80, 80]]
+over = 1.5
+
+[[timeline]]
+at = 18.72
+picture = "p6"
+
+[[timeline]]
+at = 19.85
+picture = "p7"
+
+[[timeline]]
+at = 20.20
+stroke = [[17, 20], [17, 20]]
+over = 1.2
+
+[[timeline]]
+at = 20.85
+picture = "p8"
+
+[[timeline]]
+at = 22.35
+picture = "p9"
+
+[[timeline]]
+at = 22.70
+stroke = [[17, 20], [17, 60]]
+over = 1.5
+
+[[timeline]]
+at = 24.02
+picture = "p10"
+
+[[timeline]]
+at = 25.15
+picture = "p11"
+
+[[timeline]]
+at = 25.50
+stroke = [[30, 20], [80, 20]]
+over = 1.5
+
+[[timeline]]
+at = 26.82
+picture = "p12"
+
+[[timeline]]
+at = 27.95
+picture = "p13"
+
+[[timeline]]
+at = 28.30
+stroke = [[60, 153], [60, 153]]
+over = 1.2
+
+[[timeline]]
+at = 28.95
+picture = "p14"
+
+[[timeline]]
+at = 30.45
+picture = "p15"
+
+[[timeline]]
+at = 30.80
+stroke = [[60, 146], [60, 146]]
+over = 1.2
+
+[[timeline]]
+at = 31.45
+picture = "p16"
+
+[[timeline]]
+at = 32.95
+picture = "p17"
+
+[[timeline]]
+at = 33.30
+stroke = [[100, 153], [100, 153]]
+over = 1.2
+
+[[timeline]]
+at = 33.95
+picture = "p18"
+
+[[timeline]]
+at = 35.45
+picture = "p19"
+
+[[timeline]]
+at = 35.80
+stroke = [[12, 50], [12, 50]]
+over = 1.2
+
+[[timeline]]
+at = 36.45
+picture = "p20"
+
+[[timeline]]
+at = 37.95
+picture = "p21"
+
+[[timeline]]
+at = 38.30
+stroke = [[12, 50], [80, 120]]
+over = 1.5
+
+[[timeline]]
+at = 39.62
+picture = "p22"
+
+[[timeline]]
+at = 40.75
+picture = "p23"
+
+[[timeline]]
+at = 41.10
+stroke = [[80, 20], [80, 20]]
+over = 1.2
+
+[[timeline]]
+at = 41.75
+picture = "p24"
+
+[[timeline]]
+at = 43.25
+picture = "p25"
+
+[[timeline]]
+at = 43.60
+stroke = [[80, 31], [80, 31]]
+over = 1.2
+
+[[timeline]]
+at = 44.25
+picture = "p26"
+
+[[timeline]]
+at = 45.75
+picture = "p27"
+
+[[timeline]]
+at = 46.10
+stroke = [[20, 147], [80, 100]]
+over = 1.5
+
+[[timeline]]
+at = 47.42
+picture = "p28"
+
+[[timeline]]
+at = 48.55
+picture = "p29"
+
+[[timeline]]
+at = 48.90
+stroke = [[20, 147], [20, 147]]
+over = 1.2
+
+[[timeline]]
+at = 49.55
+picture = "p30"
+
+[[timeline]]
+at = 51.05
+picture = "p31"
+
+[[timeline]]
+at = 51.40
+stroke = [[145, 7], [145, 7]]
+over = 1.2
+
+[[timeline]]
+at = 52.05
+picture = "p32"
+
+[[timeline]]
+at = 53.55
+picture = "p33"
+
+[[timeline]]
+at = 53.90
+stroke = [[145, 40], [145, 40]]
+over = 1.2
+
+[[timeline]]
+at = 54.55
+picture = "p34"
+
+[[timeline]]
+at = 56.05
+picture = "p35"

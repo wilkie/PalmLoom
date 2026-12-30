@@ -147,10 +147,13 @@ fn time_typed(typed: &mut Vec<u8>, key: u8, twelve_hours: bool, from: i32) -> Op
 }
 
 impl Times {
-    /// The lists' rows chosen, those of the time being set.
+    /// The lists' rows chosen, those of the time being set, the hours'
+    /// list with its hour in it, as `LstSetSelection` has it [read out:
+    /// +$49F4A; measured: case:corpus/helddate].
     fn choose_shown(&mut self) {
         let time = if self.editing_end { self.end } else { self.start };
         self.chosen = [Some(time / 60), Some(time % 60 / 5)];
+        self.show_hour(time / 60);
     }
 
     /// The hours' list with this hour in it: from it on, or to the last
@@ -290,7 +293,7 @@ impl Engine {
                 }
             };
             let point = (i32::from(x) - left, i32::from(y) - top);
-            self.track_pen();
+            self.select_time_held(form, times, point)?;
             if on_button(x, y) {
                 self.take_pen_up();
                 if self.button_leaves(x, y) == Some(true) {
@@ -393,6 +396,44 @@ impl Engine {
     fn dragged_to(&self, form: u32) -> Result<Option<(i32, i32)>, Stop> {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         Ok(self.drag_samples().last().map(|&(x, y)| (x - left, y - top)))
+    }
+
+    /// The pen put down in the dialog followed till it is lifted: over a
+    /// list, the row under it inverted in place of the one chosen, the
+    /// times as they were till then; else as over any dialog's controls
+    /// [measured: case:corpus/helddate].
+    fn select_time_held(&mut self, form: u32, times: &Times, point: (i32, i32)) -> Answer {
+        let line = Self::measured(BOLD, b"")?.1;
+        for (list, chosen) in [(HOURS, times.chosen[0].map(|hour| hour - times.top)), (MINUTES, times.chosen[1])] {
+            let at = self.time_control(form, list)?;
+            let bounds @ [left, top, width, height] = self.rect_at(at + 2)?;
+            if !Self::contains(bounds, point) {
+                continue;
+            }
+            // On an arrow's square, no row is.
+            let down = point.1 - top;
+            let arrow = list == HOURS
+                && point.0 > left + width - ARROW_SIDE
+                && (down < ARROW_SIDE && times.top > 0
+                    || down > height - ARROW_SIDE && times.top + height / line < 24);
+            if arrow {
+                break;
+            }
+            let rows = height / line;
+            let chosen = chosen.filter(|row| (0..rows).contains(row));
+            return self
+                .held_over(
+                    form,
+                    point,
+                    chosen,
+                    |at| Self::contains([left, top, width, rows * line], at).then(|| (at.1 - top) / line),
+                    |engine, row| {
+                        engine.rectangle_in_draw([left, top + row * line, width, line], 0, Mode::Invert)
+                    },
+                )
+                .map(|_| ());
+        }
+        self.dialog_held(form, point).map(|_| ())
     }
 
     /// A tap in the dialog: whether it is done, and if so whether OK.

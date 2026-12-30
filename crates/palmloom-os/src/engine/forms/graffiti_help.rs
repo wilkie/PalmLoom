@@ -106,7 +106,7 @@ impl Engine {
                 })?;
                 continue;
             }
-            self.track_pen();
+            self.dialog_held(form, point)?;
             let leaves = self.button_leaves(x, y);
             if leaves.is_some() {
                 self.take_pen_up();

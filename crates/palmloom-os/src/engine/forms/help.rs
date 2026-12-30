@@ -138,7 +138,7 @@ impl Engine {
                 }
                 continue;
             }
-            let (ux, uy) = self.track_pen();
+            let (ux, uy) = self.dialog_held(form, point)?;
             // Its text, a field's: tapped or dragged over, a selection made
             // as in any field [measured: case:tipstaps#text, #dragged, from
             // the pen's point to its line's end]. Its title and the space

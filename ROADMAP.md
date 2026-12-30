@@ -2421,6 +2421,16 @@ stretch of the track, four columns less than none, is filled leftwards over
 what is there. Pictures due while a car is dragged are taken before it moves
 on.
 
+The built-in programs pictured while the pen is still down, seven walks and
+245 pictures (`heldlauncher` to `heldcalc`), found the system's own dialogs
+showing nothing of it: a button, a day or an hour did its work and the picture
+came after. They follow the pen now as a form does: what is under it inverted,
+and nothing done till it lifts. The end time's button scrolls the hours to its
+hour. A menu dragged through is pictured on the way, the item under the pen
+inverted. That undid a case that had agreed by luck: AlphaQ, coming late to
+taps on its menu, finds the pen where the last tap was, off the menu, and
+chooses nothing; ours had chosen Pause.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

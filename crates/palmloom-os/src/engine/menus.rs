@@ -475,10 +475,15 @@ impl Engine {
     /// case:memoundo3#again, Select All].
     fn invert_chosen(&mut self, bar: u32, current: u16) -> Answer {
         let chosen = self.read16(bar + CUR_ITEM)?;
-        if chosen == 0xFFFF {
+        self.invert_item(self.pull_down(bar, current)?, chosen)
+    }
+
+    /// An item's line of a pull-down open inverted, in its window; of
+    /// none, or a separator, nothing [read out: +$42AF4].
+    fn invert_item(&mut self, pull_down: u32, chosen: u16) -> Answer {
+        if chosen == NO_ITEM || chosen == SEPARATOR {
             return Ok(());
         }
-        let pull_down = self.pull_down(bar, current)?;
         let [_, _, width, _] = self.rect(pull_down + BOUNDS)?;
         let line = Self::measured(STANDARD, b"")?.1;
         let mut y = 0;
@@ -489,7 +494,11 @@ impl Engine {
             }
             if item == chosen {
                 self.menu_spends(400.0 + invert_clocks(0, f64::from(width), f64::from(line)));
-                return self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert);
+                let was = self.draw;
+                self.draw = self.read32(pull_down + MENU_WIN)?;
+                let done = self.rectangle_in_draw([0, y, width, line], 0, Mode::Invert);
+                self.draw = was;
+                return done;
             }
             y += if self.string(self.read32(at + 4)?)? == b"-" { 5 } else { line };
         }
@@ -979,7 +988,7 @@ impl Engine {
     }
 
     /// What of a pull-down is at a row of the display.
-    fn menu_item_at(&self, pull_down: u32, y: i32) -> Result<Under, Stop> {
+    fn menu_item_at(&self, pull_down: u32, y: i32) -> Result<u16, Stop> {
         let line = Self::measured(STANDARD, b"")?.1;
         let mut row = self.rect(pull_down + BOUNDS)?[1];
         for item in 0..self.item_count(pull_down)? {
@@ -990,10 +999,10 @@ impl Engine {
             let separator = self.string(self.read32(at + 4)?)? == b"-";
             row += if separator { 5 } else { line };
             if y < row {
-                return Ok(if separator { Under::Separator } else { Under::Item(item) });
+                return Ok(if separator { SEPARATOR } else { item });
             }
         }
-        Ok(Under::Nothing)
+        Ok(NO_ITEM)
     }
 
     /// The pull-down open closed, if one is, and another opened, if any.
@@ -1033,38 +1042,61 @@ impl Engine {
                 return self.status_gone(bar);
             }
         }
-        let mut samples = self.drag_samples();
-        samples.insert(0, point);
-        let mut under = Under::Nothing;
+        let mut samples = self.drag_timed();
+        samples.insert(0, (self.events.ticks, point));
+        // Come to late, the pen lifted, and other taps made since: it is
+        // found where the last was, and if that is off the menu, nothing is
+        // chosen [read out: +$43130; measured: case:corpus/alphashwkeys].
+        let since = samples.len();
+        samples.extend(self.tap_since().map(|((x, y), _)| (self.events.ticks, (i32::from(x), i32::from(y)))));
+        // The item under the pen, shown inverted: at first the one chosen
+        // last [read out: +$430DC to +$43198; measured:
+        // case:corpus/heldcalc].
+        let mut under = self.read16(bar + CUR_ITEM)?;
         // Whether the pull-down open is the one that was as the pen went
         // down on its title.
         let mut kept = on_bar && current != NO_MENU;
-        for (x, y) in samples {
+        for (index, (tick, (x, y))) in samples.into_iter().enumerate() {
+            let lifted = index >= since;
             if on_bar {
+                if lifted && inside(BAR_BOUNDS, (x, y)) {
+                    break;
+                }
                 let within = inside(BAR_BOUNDS, (x, y));
                 let title = self.title_at(bar, (x, 1))?;
-                if !within && current != NO_MENU && title == current && y - BAR_BOUNDS[1] >= 12 {
-                    on_bar = false;
+                if within || current == NO_MENU || title != current || y - BAR_BOUNDS[1] < 12 {
+                    let to = if within { title } else { NO_MENU };
+                    if to != current {
+                        self.held_to(tick)?;
+                        self.change_pull_down(bar, to)?;
+                        (current, kept) = (to, false);
+                    }
                     continue;
                 }
-                let to = if within { title } else { NO_MENU };
-                if to != current {
-                    self.change_pull_down(bar, to)?;
-                    (current, kept) = (to, false);
-                }
-                continue;
+                // The pull-down's from here on, and what of it the pen is on.
+                (on_bar, under) = (false, self.read16(bar + CUR_ITEM)?);
             }
             let pull_down = self.pull_down(bar, current)?;
             let bounds = self.rect(pull_down + BOUNDS)?;
-            under = if inside(bounds, (x, y)) {
-                self.menu_item_at(pull_down, y)?
-            } else {
-                Under::Nothing
-            };
+            if lifted && inside(bounds, (x, y)) {
+                break;
+            }
+            let to = if inside(bounds, (x, y)) { self.menu_item_at(pull_down, y)? } else { NO_ITEM };
+            if to != under {
+                self.held_to(tick)?;
+                self.invert_item(pull_down, under)?;
+                self.invert_item(pull_down, to)?;
+                self.write16(bar + CUR_ITEM, to)?;
+                under = to;
+            }
             if y - bounds[1] < -1 {
+                self.held_to(tick)?;
                 self.change_pull_down(bar, NO_MENU)?;
                 (current, kept, on_bar) = (NO_MENU, false, true);
             }
+        }
+        if let Some(until) = self.pen_until() {
+            self.pictures_taken(Some(until.saturating_sub(1)))?;
         }
         if on_bar {
             // Followed until it is lifted [measured:
@@ -1079,14 +1111,14 @@ impl Engine {
             return self.bar_active(bar);
         }
         let item = match under {
-            Under::Item(item) => item,
             // None chosen, the line the item it is on, minus two [read out:
             // +$4302C, +$43180; measured: case:menucalls2].
-            Under::Separator => return self.write16(bar + CUR_ITEM, 0xFFFE),
-            Under::Nothing => {
+            SEPARATOR => return self.write16(bar + CUR_ITEM, SEPARATOR),
+            NO_ITEM => {
                 self.change_pull_down(bar, NO_MENU)?;
                 return self.bar_active(bar);
             }
+            item => item,
         };
         self.write16(bar + CUR_ITEM, item)?;
         let at = self.item(self.pull_down(bar, current)?, item)?;
@@ -1106,12 +1138,9 @@ impl Engine {
     }
 }
 
-/// What the pen is on of a pull-down.
-enum Under {
-    Nothing,
-    Separator,
-    Item(u16),
-}
+/// What the pen is on of a pull-down, where that is none of its items.
+const NO_ITEM: u16 = 0xFFFF;
+const SEPARATOR: u16 = 0xFFFE;
 
 fn inside([left, top, width, height]: [i32; 4], (x, y): (i32, i32)) -> bool {
     (left..left + width).contains(&x) && (top..top + height).contains(&y)

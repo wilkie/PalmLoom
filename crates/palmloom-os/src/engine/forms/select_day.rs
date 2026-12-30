@@ -119,7 +119,7 @@ impl Engine {
             if self.year_arrow_held(form, chosen, point)? {
                 continue;
             }
-            self.track_pen();
+            self.select_day_held(form, chosen, point)?;
             if on_button(x, y) {
                 self.take_pen_up();
                 if self.button_leaves(x, y) == Some(true) {
@@ -434,9 +434,9 @@ impl Days {
 }
 
 impl Engine {
-    /// The days of the month shown drawn in the dialog's gadget.
-    fn draw_days(&mut self, form: u32, chosen: &Chosen) -> Answer {
-        let days = Days {
+    /// The days the dialog shows, in its gadget.
+    fn dialog_days(&self, form: u32, chosen: &Chosen) -> Result<Days, Stop> {
+        Ok(Days {
             rect: self.days_gadget(form)?,
             shown: (i64::from(chosen.shown.0), i64::from(chosen.shown.1)),
             date: (
@@ -446,7 +446,31 @@ impl Engine {
             ),
             by: chosen.by,
             start: self.week_start(),
-        };
+        })
+    }
+
+    /// The pen put down in the dialog followed till it is lifted: over the
+    /// days, the one under it inverted in place of the one chosen; else as
+    /// over any dialog's controls [measured: case:corpus/helddate2].
+    fn select_day_held(&mut self, form: u32, chosen: &Chosen, point: (i32, i32)) -> Answer {
+        let days = self.dialog_days(form, chosen)?;
+        if !Self::contains(days.weeks(), point) {
+            return self.dialog_held(form, point).map(|_| ());
+        }
+        let was = days.chosen();
+        self.held_over(
+            form,
+            point,
+            Some(was),
+            |at| Self::contains(days.weeks(), at).then(|| days.cell_at(at, was)),
+            |engine, cell| engine.invert_cell(&days, cell),
+        )
+        .map(|_| ())
+    }
+
+    /// The days of the month shown drawn in the dialog's gadget.
+    fn draw_days(&mut self, form: u32, chosen: &Chosen) -> Answer {
+        let days = self.dialog_days(form, chosen)?;
         let was = self.draw;
         self.draw = form;
         let drawn = self.draw_days_of(&days);

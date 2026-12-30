@@ -2108,8 +2108,95 @@ impl Engine {
         Ok(())
     }
 
+    /// The pen put down in a dialog, followed till it is lifted: what of
+    /// it is under the pen, by `under`, shown by `show`, which shows it
+    /// again as it was, in place of what was at first; the pictures taken
+    /// meanwhile; and at the end all as it was at first, for the dialog to
+    /// do what the lift does. Where it was lifted, on the display
+    /// [measured: case:corpus/helddate, case:corpus/helddate2].
+    pub(super) fn held_over(
+        &mut self,
+        form: u32,
+        point: (i32, i32),
+        first: Option<i32>,
+        under: impl Fn((i32, i32)) -> Option<i32>,
+        mut show: impl FnMut(&mut Self, i32) -> Answer,
+    ) -> Result<(i16, i16), Stop> {
+        let ([left, top, _, _], _) = self.window_rectangles(form)?;
+        let was = std::mem::replace(&mut self.draw, form);
+        let mut samples = vec![(self.events.ticks, point)];
+        samples.extend(self.drag_timed().into_iter().map(|(tick, (x, y))| (tick, (x - left, y - top))));
+        let mut change = |engine: &mut Self, from: Option<i32>, to: Option<i32>| {
+            for what in [from, to].into_iter().flatten().filter(|_| from != to) {
+                show(engine, what)?;
+            }
+            Ok(())
+        };
+        let mut shown = first;
+        for (tick, point) in samples {
+            let to = under(point);
+            if to != shown {
+                self.held_to(tick)?;
+                change(self, shown, to)?;
+                shown = to;
+            }
+        }
+        if let Some(until) = self.pen_until() {
+            self.pictures_taken(Some(until.saturating_sub(1)))?;
+        }
+        let lifted = self.track_pen();
+        change(self, shown, first)?;
+        self.draw = was;
+        Ok(lifted)
+    }
+
+    /// The pen put down in a dialog followed till it is lifted, the
+    /// control it went down on shown pressed while it is on it, and a push
+    /// button's group's others off, as `control_entered` has them
+    /// [measured: case:corpus/heldlauncher, the Low Batteries alert's OK].
+    pub(super) fn dialog_held(&mut self, form: u32, point: (i32, i32)) -> Result<(i16, i16), Stop> {
+        let mut held = None;
+        for (_, at) in self.controls(form)? {
+            if self.control_live(at)? && Self::contains(self.rect_at(at + 2)?, point) {
+                held = Some(at);
+                break;
+            }
+        }
+        let Some(control) = held else {
+            return self.held_over(form, point, None, |_| None, |_, _| Ok(()));
+        };
+        let framed = self.control_framed(control)?;
+        let group = self.byte(control + CONTROL_GROUP)?;
+        let mut others = Vec::new();
+        for (_, other) in self.controls(form)? {
+            if group != 0 && self.byte(other + CONTROL_GROUP)? == group && self.control_attr(other)? & ON != 0 {
+                others.push(other);
+            }
+        }
+        let was = std::mem::replace(&mut self.draw, form);
+        for &other in &others {
+            self.show_control_value(other)?;
+        }
+        let mut pressed = false;
+        let lifted = self.held_over(
+            form,
+            point,
+            None,
+            |point| Self::contains(framed, point).then_some(0),
+            |engine, _| {
+                pressed = !pressed;
+                engine.show_pressed(control, pressed)
+            },
+        )?;
+        for other in others {
+            self.show_control_value(other)?;
+        }
+        self.draw = was;
+        Ok(lifted)
+    }
+
     /// The pen held on to a tick, the pictures asked for before it taken.
-    fn held_to(&mut self, tick: u32) -> Answer {
+    pub(super) fn held_to(&mut self, tick: u32) -> Answer {
         self.pictures_taken(Some(tick.saturating_sub(1)))?;
         if tick > self.events.ticks {
             self.woken_at(tick);
@@ -2813,7 +2900,7 @@ impl Engine {
                 self.take_pen_up();
                 continue;
             }
-            self.track_pen();
+            self.dialog_held(form, point)?;
             if self.button_leaves(x, y) == Some(true) {
                 self.take_pen_up();
                 self.left_by_button(x, y)?;
@@ -4673,7 +4760,7 @@ impl Engine {
             if y < 160 && !self.dialog_follows(form, point)? {
                 self.blink_until_lifted()?;
             }
-            self.track_pen();
+            self.dialog_held(form, point)?;
             // The Calculator's button as well [measured: case:hotsyncabout,
             // HotSync's About ended so].
             // The silkscreen's Find is done with here as well, not left to
