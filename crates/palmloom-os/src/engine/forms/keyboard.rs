@@ -764,7 +764,7 @@ pub(in super::super) const DEFAULT: u8 = 0xFF;
 /// 3.0 +$6D4A to +$6D6C].
 pub(in super::super) fn opens(key: u16) -> Option<u8> {
     match key {
-        0x010F => Some(DEFAULT),
+        0x0109 => Some(DEFAULT),
         0x0110 => Some(0),
         0x0111 => Some(1),
         _ => None,

@@ -1,0 +1,3 @@
+about = "The stroke from the writing area up the display with a dialog up"
+configurations = ["iii-30"]
+timeout = 300

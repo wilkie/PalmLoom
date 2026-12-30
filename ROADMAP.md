@@ -2289,8 +2289,16 @@ forgets it, `.6` types the ROM's date and `.7` turns the battery's kind; a
 name that begins another's is taken, and the shortcut or the command stroke
 after a letter does as the ROM does. Set Time opens in every time format, of
 an end before its start and any start of day, and keeps how long the event was
-where its end is cut short at midnight (`formats`), as ours did not. Next more
-of the refusals.
+where its end is cut short at midnight (`formats`), as ours did not.
+
+A stroke from the writing area up the display is the key the preferences name,
+Graffiti Help as the device leaves the reset, and one that stays in a lower
+corner opens the keyboard, over a dialog too (`syskeys`, `dialogup`).
+`SysHandleEvent` takes the rest of its keys: the backlight's, power's, the
+lock's and HotSync's, an application's by its creator, and a library's. Power's
+and the lock's own ends are read, not recorded. The keyboard's key is `0x0109`;
+the batch of the keyboards had it as `0x010F`, which is Graffiti Help's. Next
+more of the refusals.
 
 ## Risks
 

@@ -1,0 +1,399 @@
+{
+  "case": "syskeys",
+  "caseHash": "sha256:7c1e810a9573db24583c5fffec76bbbaf5889e44f5dea3e9974dea6c600ae47e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "stroke 60,200 70,40 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "60,200 70,40",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "stroke 60,200 60,130 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "60,200 60,130",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "stroke 60,200 60,112 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "60,200 60,112",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "stroke 60,200 60,100 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "60,200 60,100",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "stroke 40,200 120,60 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "40,200 120,60",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "stroke 110,200 100,20 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "110,200 100,20",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "stroke 38,212 40,30 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "38,212 40,30",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "stroke 60,172 60,60 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "60,172 60,60",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "stroke 60,162 60,60 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "60,162 60,60",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "stroke 30,210 42,210 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "30,210 42,210",
+          "function": "events",
+          "result": "272+8 "
+        },
+        {
+          "args": "stroke 30,216 40,209 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "30,216 40,209",
+          "function": "events",
+          "result": "272+8 "
+        },
+        {
+          "args": "stroke 118,210 130,214 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "118,210 130,214",
+          "function": "events",
+          "result": "273+8 "
+        },
+        {
+          "args": "stroke 60,200 60,30 60,200 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "60,200 60,30 60,200",
+          "function": "events",
+          "result": "268+0 "
+        },
+        {
+          "args": "stroke 90,190 90,20 40,60 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "90,190 90,20 40,60",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 60,200 60,30 after 1600",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 35,172 65,172 65,208 after 3000",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "shortcut first",
+          "function": "events",
+          "result": "158+0 270+8 84+0 8+0 8+0 "
+        },
+        {
+          "args": "tap 60 185 after 200",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 60,200 60,30 after 700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "punctuation first",
+          "function": "events",
+          "result": "270+8 "
+        },
+        {
+          "args": "ronamatic",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "ronamatic",
+          "function": "events",
+          "result": "271+8 "
+        },
+        {
+          "args": "ronamatic, backlight",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "ronamatic, backlight",
+          "function": "events",
+          "result": "275+8 "
+        },
+        {
+          "args": "ronamatic, no command",
+          "function": "SysHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "ronamatic, no command",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "backlight",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "backlight",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "keyboard",
+          "function": "picture",
+          "result": "800"
+        },
+        {
+          "args": "tap 22 150 after 1200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard",
+          "function": "drawn",
+          "result": "A19C3007 5829 0 0 159 159"
+        },
+        {
+          "args": "keyboard",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "keyboard",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "help",
+          "function": "picture",
+          "result": "800"
+        },
+        {
+          "args": "tap 22 150 after 1200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "help",
+          "function": "drawn",
+          "result": "4B3517F0 6681 0 0 159 159"
+        },
+        {
+          "args": "help",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "help",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "stroke 60,200 60,30 after 200",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "drawn",
+          "function": "picture",
+          "result": "2000"
+        },
+        {
+          "args": "tap 22 150 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "4B3517F0 6681 0 0 159 159"
+        },
+        {
+          "args": "drawn",
+          "function": "events",
+          "result": "270+8 271+8 "
+        },
+        {
+          "args": "memo",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "memo",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "no such",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "no such",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "library",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "library",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "library again",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "library again",
+          "function": "events",
+          "result": ""
+        },
+        {
+          "args": "sync",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "sync",
+          "function": "events",
+          "result": "stop "
+        },
+        {
+          "args": "modem sync",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "modem sync",
+          "function": "events",
+          "result": "stop "
+        },
+        {
+          "args": "lock",
+          "function": "SysHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "lock",
+          "function": "events",
+          "result": "stop "
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "7C0332CA 850 0 0 159 80"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

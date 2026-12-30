@@ -4763,6 +4763,10 @@ impl Engine {
                 }
                 continue;
             }
+            // A stroke up the display, and what it is taken for.
+            if modifiers == 0x0008 && self.dialog_system_key(key)? {
+                continue;
+            }
             if modifiers != 0 {
                 return fault(format!("a command, {key:#x}, written in a dialog: not measured"));
             }

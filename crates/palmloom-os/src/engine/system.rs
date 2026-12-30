@@ -41,6 +41,10 @@ const WRITING_RIGHT: i16 = 133;
 pub(super) const WRITING_TOP: i16 = 164;
 /// `lowBatteryChr`, the battery to be looked at.
 pub(super) const LOW_BATTERY: u16 = 0x0101;
+/// `vchrRonamatic`, the key of a stroke up the display, and the preference
+/// naming the key it is taken for.
+const RONAMATIC: u16 = 0x010E;
+const RONAMATIC_CHOICE: u8 = 19;
 /// The Find button's key, `vchrFind`.
 const FIND: u16 = 0x010A;
 /// The writing area's keyboard buttons, in its lower corners: each one's
@@ -59,6 +63,27 @@ fn keyboard_button(x: i16, y: i16) -> Option<u16> {
         .find(|(columns, top, _)| columns.contains(&x) && y >= *top)
         .map(|&(_, _, key)| key)
 }
+
+/// The key a stroke from the writing area makes by where it goes, whatever
+/// its shape: from below its first row to above the display's row 106,
+/// `vchrRonamatic`; all in a lower corner, the keyboard button's there
+/// [read out: Palm III ROM 3.0 +$1F3C4 to +$1F434; measured:
+/// case:syskeys].
+fn stroke_key(points: &[(i16, i16)]) -> Option<u16> {
+    const UP: i16 = 106;
+    let (&(_, first), &(_, last)) = (points.first()?, points.last()?);
+    if first > WRITING_TOP && last < UP {
+        return Some(RONAMATIC);
+    }
+    if points.iter().any(|&(_, y)| y <= 206) {
+        return None;
+    }
+    if points.iter().all(|&(x, _)| x < 45) {
+        return Some(0x0110);
+    }
+    points.iter().all(|&(x, _)| x > 115).then_some(0x0111)
+}
+
 /// The silkscreen's buttons, as `EvtGetPenBtnList` gives them: each one's
 /// rectangle, and its key's character, key code and modifiers -- Menu,
 /// Applications, Calculator and Find [measured: case:silkscreen].
@@ -261,7 +286,7 @@ impl Engine {
                     }
                     true
                 } else {
-                    launch
+                    launch || self.system_key(event, key, modifiers)?
                 }
             }
             _ => false,
@@ -288,7 +313,7 @@ impl Engine {
         };
         if shift {
             let (x, y) = IN_LETTERS;
-            self.graffiti_stroke(&[(x, y), (x, y - 25)], super::graffiti::SLOWEST_MEASURED)?;
+            self.stroke_read(&[(x, y), (x, y - 25)], super::graffiti::SLOWEST_MEASURED)?;
             return self.nought();
         }
         let (left, top) = points[0];
@@ -299,7 +324,7 @@ impl Engine {
         if points.len() == 1 {
             self.graffiti_tap(IN_LETTERS.0, IN_LETTERS.1)?;
         } else {
-            self.graffiti_stroke(&points, ms)?;
+            self.stroke_read(&points, ms)?;
         }
         self.nought()
     }
@@ -307,6 +332,16 @@ impl Engine {
     /// A stroke in the writing area, as `SysHandleEvent` takes it: the key
     /// it makes queued, or the shift it changes.
     pub(super) fn graffiti_stroke(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
+        if let Some(key) = stroke_key(points) {
+            self.events.graffiti.system_points();
+            self.enqueue_key([key, 0, COMMAND]);
+            return Ok(());
+        }
+        self.stroke_read(points, ms)
+    }
+
+    /// A stroke read as Graffiti, wherever it goes.
+    fn stroke_read(&mut self, points: &[(i16, i16)], ms: u32) -> Answer {
         self.stroke_taken(points, ms)?;
         self.half_written(points.first().is_some_and(|&(x, _)| super::graffiti::NUMBERS.contains(&x)))
     }
@@ -696,6 +731,82 @@ impl Engine {
         }
     }
 
+    /// A key `SysHandleEvent` takes besides the silkscreen's, the hard
+    /// buttons' and the keyboard's: with the command modifier, a stroke
+    /// up the display, the preference's key queued; Graffiti Help; the
+    /// backlight, which there is none of; the device turned off, by itself
+    /// or its button; it locked, Security run with command 16; and a
+    /// `HotSync` button's program, with commands of theirs. With a
+    /// notification's modifier, the application of the creator the
+    /// character and code make, launched on the spot with the event; with
+    /// a library's, that library's own [read out: Palm III ROM 3.0 +$6B2A
+    /// to +$707E; measured: case:syskeys].
+    fn system_key(&mut self, event: u32, key: u16, modifiers: u16) -> Result<bool, Stop> {
+        const NOTIFIED: u16 = 0x0200;
+        const LIBRARY: u16 = 0x0400;
+        const NOTIFY: u16 = 25;
+        const LOCK: u16 = 16;
+        const SYS_SLEEP: u16 = 0xA0B2;
+        if modifiers & NOTIFIED != 0 {
+            let creator = self.read32(event + 8)?;
+            if let Some(id) = self.rom_application(creator) {
+                self.launch_now(id, NOTIFY, event)?;
+            }
+            return Ok(true);
+        }
+        if modifiers & LIBRARY != 0 {
+            // The Exchange Manager's, over the IR library: the shortcuts
+            // .t, .i and .s, its tests, nothing of which is seen.
+            return Ok(true);
+        }
+        if modifiers & COMMAND == 0 {
+            return Ok(false);
+        }
+        match key {
+            RONAMATIC => {
+                let key = self.choice(RONAMATIC_CHOICE) as u16;
+                self.enqueue_key([key, 0, COMMAND]);
+            }
+            0x010F => self.graffiti_help(0xFF)?,
+            0x0113 => {}
+            0x0114 | 0x0208 => {
+                self.ask(SYS_SLEEP, &super::streams::pushed().word(0))?;
+            }
+            0x0112 => {
+                if let Some(id) = self.rom_application(u32::from_be_bytes(*b"secr")) {
+                    self.switched_to(Some((id, LOCK)))?;
+                    self.enqueue_form_event(APP_STOP, 0)?;
+                }
+            }
+            0x0209 | 0x020A => {
+                let (choice, command) = if key == 0x0209 { (25, 9) } else { (28, 17) };
+                let creator = self.choice(choice);
+                if creator == u32::from_be_bytes(self.header.creator.0) {
+                    return Ok(false);
+                }
+                // The command `HotSync`'s alone.
+                let command = if creator == u32::from_be_bytes(*b"sync") { command } else { 0 };
+                self.switched_to(self.rom_application(creator).map(|id| (id, command)))?;
+                self.enqueue_form_event(APP_STOP, 0)?;
+            }
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+
+    /// Such a key with a dialog up, but for those that end it: whether it
+    /// was one [measured: case:dialogup].
+    pub(super) fn dialog_system_key(&mut self, key: u16) -> Result<bool, Stop> {
+        Ok(matches!(key, RONAMATIC | 0x010F | 0x0113) && self.system_key(0, key, COMMAND)?)
+    }
+
+    /// The ROM's application of a creator.
+    fn rom_application(&self, creator: u32) -> Option<u32> {
+        let kind = [*b"appl", creator.to_be_bytes()].concat();
+        let found = self.rom_databases.iter().find(|database| database.file.get(60..68) == Some(&kind));
+        found.map(|database| database.id)
+    }
+
     /// A hard button's key, as it goes down and as it is let go: the
     /// program asked to stop, unless the button's preference (choices 20
     /// to 23) names the one running, whose the key is [measured:
@@ -717,13 +828,15 @@ impl Engine {
     /// [measured: case:corpus/buttonsround]; a probe's end is its
     /// recording's, and one that is not the ROM's is not measured.
     fn system_switch(&mut self, choice: u8) -> Answer {
+        self.switched_to(self.rom_application(self.choice(choice)).map(|id| (id, 0)))
+    }
+
+    fn switched_to(&mut self, next: Option<(u32, u16)>) -> Answer {
         if self.patched(super::SYS_UI_APP_SWITCH)?.is_some() {
             return fault("the system switching programs, SysUIAppSwitch patched: not measured");
         }
         if self.installed {
-            let kind = [*b"appl", self.choice(choice).to_be_bytes()].concat();
-            let next = self.rom_databases.iter().find(|database| database.file.get(60..68) == Some(&kind));
-            self.switching = next.map(|database| (database.id, 0));
+            self.switching = next;
         }
         Ok(())
     }
