@@ -1,0 +1,339 @@
+{
+  "case": "keyboards",
+  "caseHash": "sha256:395b400545f1178fd686fe1d7df72d054804994cc837aa384f7077b22a1b82f4",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "international opened",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 60 88 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "international typed",
+          "function": "picture",
+          "result": "2700"
+        },
+        {
+          "args": "tap 22 150 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "international opened",
+          "function": "drawn",
+          "result": "6F3E986E 5911 0 0 159 159"
+        },
+        {
+          "args": "international typed",
+          "function": "drawn",
+          "result": "7C7710BD 5905 0 0 159 159"
+        },
+        {
+          "args": "international",
+          "function": "drawn",
+          "result": "87CA7FF1 1049 0 0 159 50"
+        },
+        {
+          "args": "international",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "international",
+          "function": "hash",
+          "result": "40040826"
+        },
+        {
+          "args": "numeric opened",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 60 88 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "numeric typed",
+          "function": "picture",
+          "result": "2700"
+        },
+        {
+          "args": "tap 22 150 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "numeric opened",
+          "function": "drawn",
+          "result": "0C6BEE3A 6095 0 0 159 159"
+        },
+        {
+          "args": "numeric typed",
+          "function": "drawn",
+          "result": "54E5A7DC 6081 0 0 159 159"
+        },
+        {
+          "args": "numeric",
+          "function": "drawn",
+          "result": "5AB5EECF 1057 0 0 159 50"
+        },
+        {
+          "args": "numeric",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "numeric",
+          "function": "hash",
+          "result": "-2082672713"
+        },
+        {
+          "args": "num lock opened",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 60 88 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "num lock typed",
+          "function": "picture",
+          "result": "2700"
+        },
+        {
+          "args": "tap 22 150 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "num lock opened",
+          "function": "drawn",
+          "result": "0C6BEE3A 6095 0 0 159 159"
+        },
+        {
+          "args": "num lock typed",
+          "function": "drawn",
+          "result": "54E5A7DC 6081 0 0 159 159"
+        },
+        {
+          "args": "num lock",
+          "function": "drawn",
+          "result": "4015ADC6 1049 0 0 159 50"
+        },
+        {
+          "args": "num lock",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "num lock",
+          "function": "hash",
+          "result": "-2082672713"
+        },
+        {
+          "args": "caps lock opened",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 60 88 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "caps lock typed",
+          "function": "picture",
+          "result": "2700"
+        },
+        {
+          "args": "tap 22 150 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "caps lock opened",
+          "function": "drawn",
+          "result": "26B48D79 6100 0 0 159 159"
+        },
+        {
+          "args": "caps lock typed",
+          "function": "drawn",
+          "result": "59362574 6089 0 0 159 159"
+        },
+        {
+          "args": "caps lock",
+          "function": "drawn",
+          "result": "04563961 1052 0 0 159 50"
+        },
+        {
+          "args": "caps lock",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "caps lock",
+          "function": "hash",
+          "result": "-1107002784"
+        },
+        {
+          "args": "shift opened",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 60 88 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "shift typed",
+          "function": "picture",
+          "result": "2700"
+        },
+        {
+          "args": "tap 22 150 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "shift opened",
+          "function": "drawn",
+          "result": "57ADF86A 6212 0 0 159 159"
+        },
+        {
+          "args": "shift typed",
+          "function": "drawn",
+          "result": "7B9A1562 5808 0 0 159 159"
+        },
+        {
+          "args": "shift",
+          "function": "drawn",
+          "result": "04563961 1052 0 0 159 50"
+        },
+        {
+          "args": "shift",
+          "function": "length",
+          "result": "1"
+        },
+        {
+          "args": "shift",
+          "function": "hash",
+          "result": "-1107002784"
+        },
+        {
+          "args": "tap 80 66 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "selector",
+          "function": "picture",
+          "result": "1900"
+        },
+        {
+          "args": "tap 80 86 after 2200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "repeating",
+          "function": "picture",
+          "result": "3100"
+        },
+        {
+          "args": "tap 110 78 after 3400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "list",
+          "function": "picture",
+          "result": "4300"
+        },
+        {
+          "args": "tap 20 115 after 4600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "gadget",
+          "function": "picture",
+          "result": "5500"
+        },
+        {
+          "args": "tap 20 146 after 5800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "selector",
+          "function": "drawn",
+          "result": "C48188C3 4672 0 0 159 159"
+        },
+        {
+          "args": "repeating",
+          "function": "drawn",
+          "result": "C48188C3 4672 0 0 159 159"
+        },
+        {
+          "args": "list",
+          "function": "drawn",
+          "result": "27D484E0 4678 0 0 159 159"
+        },
+        {
+          "args": "gadget",
+          "function": "drawn",
+          "result": "27D484E0 4678 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "FrmDoDialog",
+          "result": "2501"
+        },
+        {
+          "args": "",
+          "function": "the list",
+          "result": "1"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "04563961 1052 0 0 159 50"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

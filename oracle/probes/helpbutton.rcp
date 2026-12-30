@@ -1,0 +1,10 @@
+// The form and texts of the helpbutton probe.
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+  TITLE "Button"
+  FIELD ID 1100 AT (10 100 120 12) MAXCHARS 40 EDITABLE UNDERLINED LEFTALIGN
+END
+
+STRING ID 1712 "A tip of one line."
+STRING ID 1713 "Edit These"

@@ -88,7 +88,7 @@ impl Engine {
         // their places erased [measured: case:formhelp#tips, the frame's
         // corner under the lower arrow white].
         self.help_scrollers(form, field, (up, down))?;
-        loop {
+        'shown: loop {
             // Keys typed, dropped [measured: case:dialogkeys].
             if self.keys_typed()? {
                 self.keys_queued();
@@ -101,7 +101,13 @@ impl Engine {
                 for _ in 0..times {
                     match key {
                         PAGE_UP | PAGE_DOWN => self.help_page(form, field, (up, down), key == PAGE_DOWN)?,
-                        _ => return fault(format!("the Tips given key {key:#x}: not measured")),
+                        // Date Book's button: the Tips closed, the key
+                        // going on [measured: case:helpbutton#tips].
+                        _ => {
+                            if self.button_ends(key)? {
+                                break 'shown;
+                            }
+                        }
                     }
                 }
                 continue;

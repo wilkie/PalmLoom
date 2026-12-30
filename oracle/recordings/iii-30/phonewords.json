@@ -1,0 +1,589 @@
+{
+  "case": "phonewords",
+  "caseHash": "sha256:cc591ef3b7ce3f4d3eee4fb6e7e516216c7864e938dd3711ee75699277c0a301",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "call Uwertyuiopasdf now at 8",
+          "function": "shown",
+          "result": "1"
+        },
+        {
+          "args": "call Uwertyuiopasdf now at 8",
+          "function": "PhoneNumberLookup",
+          "result": "call Uwertyuiopasdf now"
+        },
+        {
+          "args": "call Uwertyuiopasdf now at 8",
+          "function": "length",
+          "result": "23"
+        },
+        {
+          "args": "call Uwertyuiopasdf now at 8",
+          "function": "insertion point",
+          "result": "8"
+        },
+        {
+          "args": "call Uwertyuiopasdf now at 8",
+          "function": "selection",
+          "result": "0"
+        },
+        {
+          "args": "call Uwertyuiopasdf now at 8",
+          "function": "clipboard",
+          "result": "1"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "the Uwertyuiopasdf now at 4",
+          "function": "shown",
+          "result": "1"
+        },
+        {
+          "args": "the Uwertyuiopasdf now at 4",
+          "function": "PhoneNumberLookup",
+          "result": "the Uwertyuiopasdf now"
+        },
+        {
+          "args": "the Uwertyuiopasdf now at 4",
+          "function": "length",
+          "result": "22"
+        },
+        {
+          "args": "the Uwertyuiopasdf now at 4",
+          "function": "insertion point",
+          "result": "22"
+        },
+        {
+          "args": "the Uwertyuiopasdf now at 4",
+          "function": "selection",
+          "result": "40018"
+        },
+        {
+          "args": "the Uwertyuiopasdf now at 4",
+          "function": "clipboard",
+          "result": "1"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "a Zorbs b at 2",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "a Zorbs b at 2",
+          "function": "PhoneNumberLookup",
+          "result": "a  Zorblatt 555 Ws b"
+        },
+        {
+          "args": "a Zorbs b at 2",
+          "function": "length",
+          "result": "20"
+        },
+        {
+          "args": "a Zorbs b at 2",
+          "function": "insertion point",
+          "result": "17"
+        },
+        {
+          "args": "a Zorbs b at 2",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "a Zorbs b at 2",
+          "function": "clipboard",
+          "result": "15"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "to Xi Yo. at 3",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "to Xi Yo. at 3",
+          "function": "PhoneNumberLookup",
+          "result": "to  Xi Yo 444 W."
+        },
+        {
+          "args": "to Xi Yo. at 3",
+          "function": "length",
+          "result": "16"
+        },
+        {
+          "args": "to Xi Yo. at 3",
+          "function": "insertion point",
+          "result": "15"
+        },
+        {
+          "args": "to Xi Yo. at 3",
+          "function": "selection",
+          "result": "30003"
+        },
+        {
+          "args": "to Xi Yo. at 3",
+          "function": "clipboard",
+          "result": "12"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "x.Zorb,y at 6",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "x.Zorb,y at 6",
+          "function": "PhoneNumberLookup",
+          "result": "x. Zorblatt 555 W,y"
+        },
+        {
+          "args": "x.Zorb,y at 6",
+          "function": "length",
+          "result": "19"
+        },
+        {
+          "args": "x.Zorb,y at 6",
+          "function": "insertion point",
+          "result": "17"
+        },
+        {
+          "args": "x.Zorb,y at 6",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "x.Zorb,y at 6",
+          "function": "clipboard",
+          "result": "15"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "(Zorb) at 3",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "(Zorb) at 3",
+          "function": "PhoneNumberLookup",
+          "result": "( Zorblatt 555 W)"
+        },
+        {
+          "args": "(Zorb) at 3",
+          "function": "length",
+          "result": "17"
+        },
+        {
+          "args": "(Zorb) at 3",
+          "function": "insertion point",
+          "result": "16"
+        },
+        {
+          "args": "(Zorb) at 3",
+          "function": "selection",
+          "result": "10001"
+        },
+        {
+          "args": "(Zorb) at 3",
+          "function": "clipboard",
+          "result": "15"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "x_Zorb at 6",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "x_Zorb at 6",
+          "function": "PhoneNumberLookup",
+          "result": "x_ Zorblatt 555 W"
+        },
+        {
+          "args": "x_Zorb at 6",
+          "function": "length",
+          "result": "17"
+        },
+        {
+          "args": "x_Zorb at 6",
+          "function": "insertion point",
+          "result": "17"
+        },
+        {
+          "args": "x_Zorb at 6",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "x_Zorb at 6",
+          "function": "clipboard",
+          "result": "15"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "a Rv?x12 at 7",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "a Rv?x12 at 7",
+          "function": "PhoneNumberLookup",
+          "result": "a  Rv?x12 333 W"
+        },
+        {
+          "args": "a Rv?x12 at 7",
+          "function": "length",
+          "result": "15"
+        },
+        {
+          "args": "a Rv?x12 at 7",
+          "function": "insertion point",
+          "result": "15"
+        },
+        {
+          "args": "a Rv?x12 at 7",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "a Rv?x12 at 7",
+          "function": "clipboard",
+          "result": "13"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "Uz at 1",
+          "function": "shown",
+          "result": "1"
+        },
+        {
+          "args": "Uz at 1",
+          "function": "PhoneNumberLookup",
+          "result": "Uz"
+        },
+        {
+          "args": "Uz at 1",
+          "function": "length",
+          "result": "2"
+        },
+        {
+          "args": "Uz at 1",
+          "function": "insertion point",
+          "result": "1"
+        },
+        {
+          "args": "Uz at 1",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "Uz at 1",
+          "function": "clipboard",
+          "result": "1"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "a Uz at 3",
+          "function": "shown",
+          "result": "1"
+        },
+        {
+          "args": "a Uz at 3",
+          "function": "PhoneNumberLookup",
+          "result": "a Uz"
+        },
+        {
+          "args": "a Uz at 3",
+          "function": "length",
+          "result": "4"
+        },
+        {
+          "args": "a Uz at 3",
+          "function": "insertion point",
+          "result": "3"
+        },
+        {
+          "args": "a Uz at 3",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "a Uz at 3",
+          "function": "clipboard",
+          "result": "1"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "a Zorb at 4",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "a Zorb at 4",
+          "function": "PhoneNumberLookup",
+          "result": "a  Zorblatt 555 W"
+        },
+        {
+          "args": "a Zorb at 4",
+          "function": "length",
+          "result": "17"
+        },
+        {
+          "args": "a Zorb at 4",
+          "function": "insertion point",
+          "result": "17"
+        },
+        {
+          "args": "a Zorb at 4",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "a Zorb at 4",
+          "function": "clipboard",
+          "result": "15"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "Zorb at 4",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "Zorb at 4",
+          "function": "PhoneNumberLookup",
+          "result": " Zorblatt 555 W"
+        },
+        {
+          "args": "Zorb at 4",
+          "function": "length",
+          "result": "15"
+        },
+        {
+          "args": "Zorb at 4",
+          "function": "insertion point",
+          "result": "15"
+        },
+        {
+          "args": "Zorb at 4",
+          "function": "selection",
+          "result": "0"
+        },
+        {
+          "args": "Zorb at 4",
+          "function": "clipboard",
+          "result": "15"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "Zzzz at 4",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "Zzzz at 4",
+          "function": "length",
+          "result": "1107"
+        },
+        {
+          "args": "Zzzz at 4",
+          "function": "insertion point",
+          "result": "1107"
+        },
+        {
+          "args": "Zzzz at 4",
+          "function": "selection",
+          "result": "0"
+        },
+        {
+          "args": "Zzzz at 4",
+          "function": "clipboard",
+          "result": "1"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "Zorb at 0",
+          "function": "shown",
+          "result": "1"
+        },
+        {
+          "args": "Zorb at 0",
+          "function": "PhoneNumberLookup",
+          "result": "Zorb"
+        },
+        {
+          "args": "Zorb at 0",
+          "function": "length",
+          "result": "4"
+        },
+        {
+          "args": "Zorb at 0",
+          "function": "insertion point",
+          "result": "0"
+        },
+        {
+          "args": "Zorb at 0",
+          "function": "selection",
+          "result": "0"
+        },
+        {
+          "args": "Zorb at 0",
+          "function": "clipboard",
+          "result": "1"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "a Zorb at 2",
+          "function": "shown",
+          "result": "0"
+        },
+        {
+          "args": "a Zorb at 2",
+          "function": "PhoneNumberLookup",
+          "result": "a  Zorblatt 555 W"
+        },
+        {
+          "args": "a Zorb at 2",
+          "function": "length",
+          "result": "17"
+        },
+        {
+          "args": "a Zorb at 2",
+          "function": "insertion point",
+          "result": "17"
+        },
+        {
+          "args": "a Zorb at 2",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "a Zorb at 2",
+          "function": "clipboard",
+          "result": "15"
+        },
+        {
+          "args": "tap 126 153 after 2500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "a  b at 2",
+          "function": "shown",
+          "result": "1"
+        },
+        {
+          "args": "a  b at 2",
+          "function": "PhoneNumberLookup",
+          "result": "a  b"
+        },
+        {
+          "args": "a  b at 2",
+          "function": "length",
+          "result": "4"
+        },
+        {
+          "args": "a  b at 2",
+          "function": "insertion point",
+          "result": "2"
+        },
+        {
+          "args": "a  b at 2",
+          "function": "selection",
+          "result": "20002"
+        },
+        {
+          "args": "a  b at 2",
+          "function": "clipboard",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,3 @@
+about = "The word PhoneNumberLookup takes at the insertion point, a selection, and what it pastes"
+configurations = ["iii-30"]
+timeout = 300

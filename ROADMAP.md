@@ -2270,7 +2270,18 @@ every choice a place in it (`prefall`): `PrefGetPreference` and
 `PrefSetPreference` read and write there, for all thirty-seven, so a program
 that changes the block itself changes them too. A number format there is none
 of has the first's separators. An alarm come due in `SysTaskDelay` waits for
-the next `EvtGetEvent` (`alarmdelay`). Next more of the refusals.
+the next `EvtGetEvent` (`alarmdelay`).
+
+What a person does in the system's own dialogs is refused less. The phone
+lookup takes its word as the ROM does, to the space, control or mark either
+side, none at the text's start, one character alone without what follows, a
+selection whole, and eleven characters of any (`phonewords`). The keyboard
+opens on the numbers for a numeric field or under num lock, on the
+international layout asked for, and with its cap on under caps lock, and its
+field has the attributes of the one it is for (`keyboards`). Date Book's button
+ends the Tips, Graffiti Help and Edit Categories as it does the other dialogs,
+the program asked to stop at once and the button's second key left to it
+(`helpbutton`). Next more of the refusals.
 
 ## Risks
 

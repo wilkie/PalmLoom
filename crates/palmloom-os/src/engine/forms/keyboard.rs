@@ -69,8 +69,9 @@ impl Layout {
 
 impl Engine {
     /// `void SysKeyboardDialog(KeyboardType kbd)`: on the letters' layout,
-    /// or, of 1, the numbers'; of 0xFF, the default, the letters' [measured:
-    /// case:graffitihelpcalls].
+    /// of 1 the numbers', of 2 the international one, or of 0xFF the
+    /// default [measured: case:graffitihelpcalls, case:keyboards]. Another
+    /// is past the layouts.
     pub(in super::super) fn sys_keyboard_dialog(&mut self) -> Answer {
         // Nothing where the form's window is not the active one, as before
         // the program has taken the event that makes it so [read out:
@@ -79,13 +80,15 @@ impl Engine {
             return Ok(());
         }
         match self.byte(self.cpu.registers.sp())? {
-            0 | 0xFF => self.keyboard(false),
-            1 => self.keyboard(true),
+            kind @ (0..=2 | DEFAULT) => self.keyboard(kind),
             kind => fault(format!("SysKeyboardDialog of keyboard {kind}: not measured")),
         }
     }
 
-    /// The keyboard, the letters' or the numbers' [measured:
+    /// The keyboard: the letters', 0, the numbers', 1, or the
+    /// international, 2; by default, the numbers' for a field that is
+    /// numeric or under Graffiti's num lock, else the letters' [read out:
+    /// Palm III ROM 3.0 +$4791C; measured: case:keyboards]. [measured:
     /// case:keyboard, its trace: `SysKeyboardDialog` from `SysHandleEvent`
     /// of the key "abc" makes; the focused field's text handed to the
     /// System's form 10300's field, its insertion point there, the
@@ -94,7 +97,7 @@ impl Engine {
     /// field drawn again with its insertion point where it was left]; its
     /// keys and push buttons [measured: case:keyboardtype,
     /// case:keyboardlayouts].
-    pub(in super::super) fn keyboard(&mut self, numbers: bool) -> Answer {
+    pub(in super::super) fn keyboard(&mut self, kind: u8) -> Answer {
         let active = self.forms.active;
         let original = if active == 0 { None } else { self.focused_field(active)? };
         // No field focused, nothing but a sound, which ours does not make
@@ -112,7 +115,7 @@ impl Engine {
         let Some(layouts) = self.any_resource(*b"tkbd", LAYOUTS) else {
             return fault("no tkbd of the keyboard's layouts");
         };
-        let draw = self.draw;
+        let (draw, shifted) = (self.draw, self.graffiti[2]);
         self.insertion_enable(false)?;
         let opened = self.cpu.cycles;
         self.init_form(FORM)?;
@@ -123,18 +126,14 @@ impl Engine {
         self.keyboard_field_from(original, field)?;
         // "123" below the screen opens it on the numbers' layout, its push
         // button on [measured: case:keyboardnumbers#numbers].
-        let mut board = usize::from(numbers);
+        let (mut board, mut state) = self.keyboard_opened(kind, original)?;
         self.set_control_value(buttons[board].1, true)?;
         let (top, visible, total) = self.field_lines(field)?;
         self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
         self.events_taken_by_dialog();
-        let shifted = self.graffiti[2];
         self.set_active_form(form)?;
         self.write16(form + super::FOCUS, focus)?;
         self.draw_form(form)?;
-        // Graffiti's shift on, the keyboard's: its labels shifted
-        // [measured: case:dialogkeyboard#keyboard, a name's field empty].
-        let mut state = if shifted { Modifier::Shift } else { Modifier::None };
         self.draw_board(&layouts, board, state)?;
         self.invert_modifier(&layouts, board, state)?;
         // Made and drawn in 17.7 ticks over an empty field, the numbers'
@@ -144,7 +143,7 @@ impl Engine {
         // keyboard's turned on: traced.
         let shown = total.saturating_sub(top).min(visible);
         let characters = self.field_text(field)?.len() * shown / total.max(1);
-        let layout = if numbers { NUMBERS_CLOCKS } else { 0 };
+        let layout = if board == 0 { 0 } else { NUMBERS_CLOCKS };
         let opening = OPENING_CLOCKS + layout + OPENING_CHARACTER_CLOCKS * characters as u64;
         self.cpu.cycles = self.cpu.cycles.max(opened + opening);
         self.focus_field(Some(field), None)?;
@@ -401,6 +400,26 @@ impl Engine {
         Ok(Some((focus, field, done, buttons, (up, down))))
     }
 
+    /// The layout the keyboard opens on, and its shift and cap: Graffiti's
+    /// shift on, the keyboard's, its labels shifted; caps lock, its cap
+    /// [read out: Palm III ROM 3.0 +$4790C, +$47946; measured:
+    /// case:dialogkeyboard#keyboard, a name's field empty;
+    /// case:keyboards#shift opened, #caps lock opened].
+    fn keyboard_opened(&self, kind: u8, original: u32) -> Result<(usize, Modifier), super::super::Stop> {
+        let [caps, locked, shifted] = self.graffiti;
+        let numbered = self.events.graffiti.numbered;
+        let numeric = self.field_attr(original)? & super::super::fields::NUMERIC != 0;
+        let state = match (shifted, caps && !numbered) {
+            (true, true) => Modifier::CapShift,
+            (true, false) => Modifier::Shift,
+            (false, true) => Modifier::Cap,
+            (false, false) => Modifier::None,
+        };
+        let numbers = numeric || locked || numbered;
+        let board = if kind == DEFAULT { usize::from(numbers) } else { usize::from(kind) };
+        Ok((board, state))
+    }
+
     /// Its field given the text of the one it was opened for, and its
     /// insertion point, dirtiness, longest text and font.
     fn keyboard_field_from(&mut self, original: u32, field: u32) -> Answer {
@@ -408,10 +427,14 @@ impl Engine {
         let dirty = self.field_dirty(original)?;
         self.set_field_max_chars(field, self.field_max_chars(original)?)?;
         self.set_field_font(field, self.field_font(original)?)?;
-        // A single line's, its one line [measured:
-        // case:dialogkeyboard#keyboard, a category's name].
-        let single = self.field_attr(original)? & super::super::fields::SINGLE_LINE != 0;
-        self.set_field_attr(field, super::super::fields::SINGLE_LINE, single)?;
+        // Its attributes, but shown, focused and growing: a single line,
+        // numeric, underlined [read out: Palm III ROM 3.0 +$473A8;
+        // measured: case:dialogkeyboard#keyboard, a category's name;
+        // case:keyboards#numeric opened].
+        let taken = self.field_attr(original)?;
+        for bit in (0..16).map(|bit| 1 << bit).filter(|bit| OWN & bit == 0) {
+            self.set_field_attr(field, bit, taken & bit != 0)?;
+        }
         self.hand_field_text(original, field)?;
         self.set_insertion(field, at)?;
         self.set_field_dirty(field, dirty)?;
@@ -447,14 +470,10 @@ impl Engine {
     /// Book [measured: case:keyboardbutton, Memo Pad stopped]: true. Any
     /// other key, not measured.
     fn keyboard_page(&mut self, form: u32, field: u32, arrows: (u16, u16), key: u16) -> Result<bool, super::super::Stop> {
-        use super::super::events::{HARD_KEYS, PAGE_DOWN, PAGE_UP};
+        use super::super::events::{PAGE_DOWN, PAGE_UP};
         const LINES: usize = 6;
-        if key == HARD_KEYS {
-            self.enqueue_key([key, 0, 0x0008]);
-            return Ok(true);
-        }
         if key != PAGE_UP && key != PAGE_DOWN {
-            return fault(format!("the keyboard given key {key:#x}: not measured"));
+            return self.button_ends(key);
         }
         let (top, visible, total) = self.field_lines(field)?;
         let downward = key == PAGE_DOWN;
@@ -734,11 +753,20 @@ fn key_at(layouts: &[u8], board: usize, (x, y): (i32, i32)) -> Option<Key> {
     })
 }
 
-/// Whether a pen's key opens the keyboard, and which.
-pub(in super::super) fn opens(key: u16) -> Option<bool> {
+/// A field's attributes that are its own state: shown, focused, growing.
+const OWN: u16 = 0x4C00;
+
+/// The keyboard asked for by no layout of its own.
+pub(in super::super) const DEFAULT: u8 = 0xFF;
+
+/// Whether a key opens the keyboard, and which: by default,
+/// `keyboardChr`, or the pen's "abc" and "123" [read out: Palm III ROM
+/// 3.0 +$6D4A to +$6D6C].
+pub(in super::super) fn opens(key: u16) -> Option<u8> {
     match key {
-        0x0110 => Some(false),
-        0x0111 => Some(true),
+        0x010F => Some(DEFAULT),
+        0x0110 => Some(0),
+        0x0111 => Some(1),
         _ => None,
     }
 }

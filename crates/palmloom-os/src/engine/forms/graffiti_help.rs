@@ -58,7 +58,7 @@ impl Engine {
         self.set_active_form(form)?;
         self.draw_form(form)?;
         self.cpu.cycles = self.cpu.cycles.max(opened + (OPENING * TICK) as u64);
-        loop {
+        'shown: loop {
             // Keys typed, dropped [measured: case:dialogkeys].
             if self.keys_typed()? {
                 self.keys_queued();
@@ -73,7 +73,12 @@ impl Engine {
                     match key {
                         PAGE_UP => self.graffiti_page(form, arrows, &mut page, false)?,
                         PAGE_DOWN => self.graffiti_page(form, arrows, &mut page, true)?,
-                        _ => return fault(format!("Graffiti Help given key {key:#x}: not measured")),
+                        // [measured: case:helpbutton#graffiti].
+                        _ => {
+                            if self.button_ends(key)? {
+                                break 'shown;
+                            }
+                        }
                     }
                 }
                 continue;

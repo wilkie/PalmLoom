@@ -249,13 +249,13 @@ impl Engine {
                     true
                 } else if hard < 4 && modifiers & COMMAND != 0 {
                     self.hard_button(hard as u8)?
-                } else if let Some(numbers) = super::forms::keyboard_opens(key)
+                } else if let Some(kind) = super::forms::keyboard_opens(key)
                     && modifiers & COMMAND != 0
                 {
                     // With a menu showing, nothing: the menu left open
                     // [measured: case:menuback#abc].
                     if !self.menu_showing()? {
-                        self.keyboard(numbers)?;
+                        self.keyboard(kind)?;
                     }
                     true
                 } else {

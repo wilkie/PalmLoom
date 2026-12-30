@@ -2,7 +2,11 @@
 //! has at its insertion point [measured: case:datelookup, the Date Book's
 //! Phone Lookup].
 
+use super::streams::pushed;
 use super::{fault, Answer, Engine};
+
+const FLD_INSERT: u16 = 0xA15D;
+const FLD_DELETE: u16 = 0xA15E;
 
 /// `sysAppLaunchCmdLookup`.
 const LOOKUP: u16 = 15;
@@ -44,23 +48,30 @@ impl Engine {
     /// Address Book's own form shows over the caller's, and puts the
     /// caller's back when it ends [measured: case:datelookup, "Lunch"
     /// looked up and cancelled]. No word there, nothing looked up: the
-    /// Address Book lists all [measured: case:datechoose#lookup]. A selection, a word longer than eleven
-    /// characters and a number pasted are not measured.
+    /// Address Book lists all [measured: case:datechoose#lookup], nor at the
+    /// text's start, before a word; one character alone before the
+    /// insertion point is looked up without what follows it. A selection,
+    /// what is selected. The first eleven characters are looked up, and
+    /// all of it pasted over [read out: Palm III ROM 3.0 +$50BB2;
+    /// measured: case:phonewords].
     pub(super) fn phone_number_lookup(&mut self) -> Answer {
         let field = self.arg32(0)?;
         let (first, last) = self.selection(field)?;
-        if first < last {
-            return fault("PhoneNumberLookup of a selection: not measured");
-        }
         let text = self.field_text(field)?;
-        let at = usize::from(self.insertion(field)).min(text.len());
-        let word = |byte: &u8| byte.is_ascii_alphanumeric();
-        let start = text[..at].iter().rposition(|byte| !word(byte)).map_or(0, |index| index + 1);
-        let end = text[at..].iter().position(|byte| !word(byte)).map_or(text.len(), |index| at + index);
-        let looked = &text[start..end];
-        if looked.len() >= LOOKUP_LENGTH {
-            return fault("PhoneNumberLookup of a word of twelve characters or more: not measured");
-        }
+        let (start, end) = if first < last {
+            (usize::from(first), usize::from(last).min(text.len()))
+        } else {
+            let at = usize::from(self.insertion(field)).min(text.len());
+            let ends = |byte: &u8| super::chars::ends_a_looked_up_word(*byte);
+            let start = text[..at].iter().rposition(ends).map_or(0, |index| index + 1);
+            let end = text[at..].iter().position(ends).map_or(text.len(), |index| at + index);
+            match at - start {
+                _ if at == 0 => (0, 0),
+                1 => (start, at),
+                _ => (start, end),
+            }
+        };
+        let looked = &text[start..end.min(start + LOOKUP_LENGTH - 1)];
         let Some(address) = self.address_book() else {
             return fault("PhoneNumberLookup with no Address Book");
         };
@@ -100,7 +111,9 @@ impl Engine {
     /// its text put on the clipboard and pasted over the word, and its
     /// handle let go [measured: case:datepaste#pasted, "Palm" found
     /// alone, so pasted with no form shown; case:datechoose#added, an
-    /// address chosen from the list and added where no word was].
+    /// address chosen from the list and added where no word was]. One past
+    /// a thousand characters goes in by `FldDelete` and `FldInsert`, the
+    /// clipboard left [read out: +$50D2A; measured: case:phonewords].
     pub(super) fn lookup_returned(&mut self, lookup: Lookup) -> Answer {
         let handle = self.read32(lookup.block + RESULT_HANDLE)?;
         if handle == 0 {
@@ -108,7 +121,15 @@ impl Engine {
         }
         let (at, _) = self.handle_chunk(handle)?;
         let text = self.string(at)?;
-        self.paste_over(lookup.field, &text, lookup.word)?;
+        let (field, (from, to)) = (lookup.field, lookup.word);
+        if text.len() <= 1000 {
+            self.paste_over(field, &text, lookup.word)?;
+        } else {
+            if from != to {
+                self.ask(FLD_DELETE, &pushed().long(field).word(from).word(to))?;
+            }
+            self.ask(FLD_INSERT, &pushed().long(field).long(at).word(text.len() as u16))?;
+        }
         self.free_handle(handle)
     }
 

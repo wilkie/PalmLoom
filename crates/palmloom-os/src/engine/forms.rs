@@ -21,7 +21,7 @@ mod graffiti_help;
 mod help;
 pub(super) use help::on_help;
 mod keyboard;
-pub(super) use keyboard::opens as keyboard_opens;
+pub(super) use keyboard::{DEFAULT as DEFAULT_KEYBOARD, opens as keyboard_opens};
 mod made;
 pub(super) use made::{button_made, modal_form, text_of, words};
 mod select_day;
@@ -2497,8 +2497,7 @@ impl Engine {
             // Date Book's hard button closes it, nothing chosen, and
             // goes on as a key, to launch Date Book [measured:
             // case:memocatbutton, Memo Pad stopped].
-            if key == super::events::HARD_KEYS {
-                self.enqueue_key([key, 0, 0x0008]);
+            if key == super::events::HARD_KEYS && self.button_ends(key)? {
                 break None;
             }
             self.enqueue_key([key, 0, 0x0008]);
@@ -2790,6 +2789,12 @@ impl Engine {
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         loop {
             if self.categories_paged(list)? {
+                // Date Book's button, and Applications, end it as OK does
+                // [read out: Palm III ROM 3.0 +$32530; measured:
+                // case:helpbutton#categories].
+                if self.stop_queued() {
+                    break;
+                }
                 continue;
             }
             let (x, y) = self.tap_later()?;
@@ -2807,6 +2812,11 @@ impl Engine {
                 continue;
             }
             self.track_pen();
+            if self.button_leaves(x, y) == Some(true) {
+                self.take_pen_up();
+                self.enqueue_app_stop()?;
+                break;
+            }
             // On nothing, nothing [measured: case:memocatmerge#nothing].
             let Some(button) = self.dialog_control_at(form, point)? else {
                 continue;
@@ -2850,6 +2860,9 @@ impl Engine {
         }
         self.write32(list + 12, 0)?;
         self.free(chunk, "CategoryFreeList")?;
+        // The window events of its opening its own loop takes, those of its
+        // leaving are the program's [measured: case:helpbutton#categories].
+        self.events_taken_by_dialog();
         self.erase_form(form)?;
         self.delete_form(form)?;
         self.free(title_at, "MemPtrFree")?;
@@ -2890,7 +2903,8 @@ impl Engine {
             self.pictures_later()?;
             if let Some(key) = self.button_next() {
                 if !matches!(key, PAGE_UP_KEY | PAGE_DOWN_KEY) {
-                    return fault(format!("Edit Categories given key {key:#x}: not measured"));
+                    self.button_ends(key)?;
+                    return Ok(true);
                 }
                 self.enqueue_key([key, 0, 0x0008]);
                 self.enqueue_key([key, 0, 0x0008]);
@@ -4700,11 +4714,11 @@ impl Engine {
         while let Some([key, _, modifiers]) = self.dequeue_key() {
             // "abc" or "123": the keyboard, over the dialog
             // [measured: case:dialogkeyboard#keyboard, #numbers].
-            if let Some(numbers) = keyboard_opens(key)
+            if let Some(kind) = keyboard_opens(key)
                 && modifiers == 0x0008
                 && field.is_some()
             {
-                self.keyboard(numbers)?;
+                self.keyboard(kind)?;
                 continue;
             }
             // "abc" or "123" with no field, dropped, no keyboard
@@ -4802,7 +4816,7 @@ impl Engine {
             && !self.field_edit_command(field, item)?
         {
             match item {
-                EDIT_KEYBOARD => self.keyboard(false)?,
+                EDIT_KEYBOARD => self.keyboard(DEFAULT_KEYBOARD)?,
                 EDIT_GRAFFITI => self.graffiti_help(0xFF)?,
                 _ => return fault(format!("a dialog's menu's item {item}: not measured")),
             }
@@ -4951,11 +4965,12 @@ impl Engine {
         Ok(None)
     }
 
-    /// Whether a hard button's key ends a dialog, queued again if so.
+    /// Whether a hard button's key ends a dialog, the program asked to
+    /// stop, and the button's key as it is let go left to it [measured:
+    /// case:helpbutton]; the running program's own, dropped.
     pub(super) fn button_ends(&mut self, key: u16) -> Result<bool, Stop> {
         if key == super::events::HARD_KEYS {
-            self.enqueue_key([key, 0, 0x0008]);
-            return Ok(true);
+            return self.picker_left(&[[key, 0, 0x0008]]);
         }
         if ![FIND_KEY, PAGE_UP_KEY, PAGE_DOWN_KEY].contains(&key) {
             return fault(format!("a dialog given the key {key:#x}: not measured"));
@@ -5038,7 +5053,10 @@ impl Engine {
                     }
                     return Ok(None);
                 }
-                _ => return fault("FrmDoDialog: a control not a button tapped: not measured"),
+                // A selector trigger or a repeating button, or a style there
+                // is none of: nothing [read out: Palm III ROM 3.0 +$3F2B4;
+                // measured: case:keyboards#selector, #repeating].
+                _ => return Ok(None),
             }
         }
         Ok(None)

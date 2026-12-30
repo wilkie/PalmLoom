@@ -51,6 +51,13 @@ pub(super) fn alphanumeric(c: u8) -> bool {
     ATTRIBUTES[usize::from(c)] & 0x0232 != 0
 }
 
+/// Whether a character ends the word a phone lookup takes: a space, a
+/// control or a mark [read out: Palm III ROM 3.0 +$50C34, +$50C52;
+/// measured: case:phonewords].
+pub(super) fn ends_a_looked_up_word(c: u8) -> bool {
+    ATTRIBUTES[usize::from(c)] & 0x014C != 0
+}
+
 /// Whether a popup list looks a character up: a letter, a digit, a mark
 /// or a control [read out: Palm III ROM 3.0 +$411EE].
 pub(super) fn typed_in_a_list(c: u8) -> bool {
