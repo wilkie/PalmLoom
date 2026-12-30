@@ -2231,6 +2231,13 @@ progress dialogs, and the small ones: `WinValidateHandle`, `FrmValidatePtr`,
 `WinMoveWindowAddr`, `FrmAddSpaceForObject`, `SysGetStackInfo`,
 `HwrLCDGetDepth`; the reserved ones end in a fatal error, SystemMgr.c line 103.
 
+The `Imc` calls are done, all eight (`imc`), and with them `WinValidateHandle`,
+`FrmValidatePtr`, `SysGetStackInfo`, `HwrLCDGetDepth`, `DbgControl` and
+`HostControl` (`validate`). A trap with no routine in the ROM is the alert the
+device shows, no longer a refusal. Of the table's end there are left the `Prg`
+progress dialogs, `ExgInit` and `ExgNotifyReceive`, and two the form's own code
+alone calls.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

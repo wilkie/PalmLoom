@@ -1,0 +1,714 @@
+{
+  "case": "imc",
+  "caseHash": "sha256:4bbacaa9266d1e2ea6832798f2ed734607c9bb3cbb76bff8071a3cffeb1d65c1",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "plain",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "74 7 16 536D697468"
+        },
+        {
+          "args": "spaces first",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "13 9 16 536D697468"
+        },
+        {
+          "args": "escaped",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "101 12 16 613B625C636E64"
+        },
+        {
+          "args": "folded",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "13 16 16 6F6E650A74776F0A7468726565"
+        },
+        {
+          "args": "empty",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "110 2 nil"
+        },
+        {
+          "args": "nothing",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "-1 1 nil"
+        },
+        {
+          "args": "spaces alone",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "13 3 nil"
+        },
+        {
+          "args": "cut at 5",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "-1 12 6 6162636465"
+        },
+        {
+          "args": "cut at 20",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "-1 87 21 54686520717569636B2062726F776E20666F7820"
+        },
+        {
+          "args": "15",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "-1 17 16 313233343536373839303132333435"
+        },
+        {
+          "args": "16",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "-1 18 32 31323334353637383930313233343536"
+        },
+        {
+          "args": "long",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "-1 86 96 54686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F6720616E6420676F6573206F6E20756E7469"
+        },
+        {
+          "args": "none at all",
+          "function": "ImcReadFieldNoSemicolon",
+          "result": "-1 5 nil"
+        },
+        {
+          "args": "plain",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "98 6 16 613D3431"
+        },
+        {
+          "args": "quoted",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "98 16 16 61416539E93B7A"
+        },
+        {
+          "args": "soft break",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 11 16 6F6E6574776F"
+        },
+        {
+          "args": "break and quoted",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "13 8 16 4162"
+        },
+        {
+          "args": "quoted break",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "13 12 16 780A79"
+        },
+        {
+          "args": "badly quoted",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 15 16 61473162046341"
+        },
+        {
+          "args": "ended in one",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 4 16 6162"
+        },
+        {
+          "args": "ended in half of one",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 6 16 616204"
+        },
+        {
+          "args": "break ended",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 5 16 6162"
+        },
+        {
+          "args": "no line feed after",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 8 16 61626364"
+        },
+        {
+          "args": "spaces first",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 10 16 206120"
+        },
+        {
+          "args": "empty",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 2 nil"
+        },
+        {
+          "args": "stopped at a return",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "13 3 16 6162"
+        },
+        {
+          "args": "cut at 4",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 20 5 41424344"
+        },
+        {
+          "args": "long",
+          "function": "ImcReadFieldQuotablePrintable",
+          "result": "-1 86 96 54686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F6720616E6420676F6573206F6E20756E7469"
+        },
+        {
+          "args": "a name and value",
+          "function": "ImcReadPropertyParameter",
+          "result": "59 1 /"
+        },
+        {
+          "args": "from its start",
+          "function": "ImcReadPropertyParameter",
+          "result": "59 10 TYPE/HOME"
+        },
+        {
+          "args": "a value",
+          "function": "ImcReadPropertyParameter",
+          "result": "58 5 /HOME"
+        },
+        {
+          "args": "spaces",
+          "function": "ImcReadPropertyParameter",
+          "result": "58 16 TYPE/HOME"
+        },
+        {
+          "args": "two values",
+          "function": "ImcReadPropertyParameter",
+          "result": "58 6 B/C"
+        },
+        {
+          "args": "no name asked",
+          "function": "ImcReadPropertyParameter",
+          "result": "59 10 /HOME"
+        },
+        {
+          "args": "a line's end",
+          "function": "ImcReadPropertyParameter",
+          "result": "10 4 /HO\r"
+        },
+        {
+          "args": "an end",
+          "function": "ImcReadPropertyParameter",
+          "result": "-1 10 TYPE/HOME"
+        },
+        {
+          "args": "one",
+          "function": "ImcSkipAllPropertyParameters",
+          "result": "116 28 1 QUOTED-PRINTABLE"
+        },
+        {
+          "args": "some",
+          "function": "ImcSkipAllPropertyParameters",
+          "result": "116 34 1 WORK"
+        },
+        {
+          "args": "none",
+          "function": "ImcSkipAllPropertyParameters",
+          "result": "116 2 0 "
+        },
+        {
+          "args": "others",
+          "function": "ImcSkipAllPropertyParameters",
+          "result": "116 12 0 HOME"
+        },
+        {
+          "args": "no end",
+          "function": "ImcSkipAllPropertyParameters",
+          "result": "-1 12 0 HOME"
+        },
+        {
+          "args": "spaces",
+          "function": "ImcReadWhiteSpace",
+          "result": "120 7"
+        },
+        {
+          "args": "none",
+          "function": "ImcReadWhiteSpace",
+          "result": "120 1"
+        },
+        {
+          "args": "nothing",
+          "function": "ImcReadWhiteSpace",
+          "result": "-1 1"
+        },
+        {
+          "args": "spaces and an end",
+          "function": "ImcReadWhiteSpace",
+          "result": "-1 4"
+        },
+        {
+          "args": "controls",
+          "function": "ImcReadWhiteSpace",
+          "result": "1 1"
+        },
+        {
+          "args": "plain",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "plain 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C537C6D7C697C747C68"
+        },
+        {
+          "args": "plain 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3A7C536D697468"
+        },
+        {
+          "args": "plain 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3A7C536D697468"
+        },
+        {
+          "args": "empty",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "empty 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "nothing"
+        },
+        {
+          "args": "empty 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3A7C"
+        },
+        {
+          "args": "empty 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3A7C"
+        },
+        {
+          "args": "semicolon",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "semicolon 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C617C5C3B7C627C5C5C7C63"
+        },
+        {
+          "args": "semicolon 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3A7C613B625C63"
+        },
+        {
+          "args": "semicolon 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C617C3D33427C625C63"
+        },
+        {
+          "args": "lines",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "lines 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C6F7C6E7C657C5C0D0A7C747C777C6F7C5C0D0A"
+        },
+        {
+          "args": "lines 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C6F6E657C3D30443D30413D0D0A7C74776F7C3D30443D30413D0D0A"
+        },
+        {
+          "args": "lines 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C6F6E657C3D30443D30413D0D0A7C74776F7C3D30443D30413D0D0A"
+        },
+        {
+          "args": "space first",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "space first 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C207C6F7C6E7C65"
+        },
+        {
+          "args": "space first 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C206F6E65"
+        },
+        {
+          "args": "space first 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C206F6E65"
+        },
+        {
+          "args": "space last",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "space last 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C6F7C6E7C657C20"
+        },
+        {
+          "args": "space last 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C6F6E65207C3D0D0A"
+        },
+        {
+          "args": "space last 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C6F6E65207C3D0D0A"
+        },
+        {
+          "args": "tab last",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "tab last 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C6F7C6E7C657C097C747C777C6F7C09"
+        },
+        {
+          "args": "tab last 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C6F6E650974776F097C3D0D0A"
+        },
+        {
+          "args": "tab last 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C6F6E650974776F097C3D0D0A"
+        },
+        {
+          "args": "accents",
+          "function": "ImcStringIsAscii",
+          "result": "0"
+        },
+        {
+          "args": "accents 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C637C617C667CE97C207CE07C207C6C7C61"
+        },
+        {
+          "args": "accents 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B434841525345543D49534F2D383835392D317C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C636166E920E0206C"
+        },
+        {
+          "args": "accents 60",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "61"
+        },
+        {
+          "args": "accents 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B434841525345543D49534F2D383835392D317C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C636166E920E0206C"
+        },
+        {
+          "args": "accents 60",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "61"
+        },
+        {
+          "args": "accents and lines",
+          "function": "ImcStringIsAscii",
+          "result": "0"
+        },
+        {
+          "args": "accents and lines 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C637C617C667CE97C5C0D0A7CE07C3D7C6C7C617C5C3B"
+        },
+        {
+          "args": "accents and lines 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B434841525345543D49534F2D383835392D317C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C636166E97C3D3044"
+        },
+        {
+          "args": "accents and lines 60",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "3D30413D0D0A7CE07C3D33447C6C613B"
+        },
+        {
+          "args": "accents and lines 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B434841525345543D49534F2D383835392D317C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C636166E97C3D3044"
+        },
+        {
+          "args": "accents and lines 60",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "3D30413D0D0A7CE07C3D33447C6C617C3D3342"
+        },
+        {
+          "args": "76",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "76 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C30"
+        },
+        {
+          "args": "76 60",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C30"
+        },
+        {
+          "args": "76 120",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C36"
+        },
+        {
+          "args": "76 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3A7C313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637"
+        },
+        {
+          "args": "76 60",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "38393031323334353637383930313233343536"
+        },
+        {
+          "args": "76 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3A7C313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637"
+        },
+        {
+          "args": "76 60",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "38393031323334353637383930313233343536"
+        },
+        {
+          "args": "77",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "77 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C30"
+        },
+        {
+          "args": "77 60",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C30"
+        },
+        {
+          "args": "77 120",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C37"
+        },
+        {
+          "args": "77 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C31323334353637383930313233343536373839303132333435363738"
+        },
+        {
+          "args": "77 60",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "39303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334357C3D0D0A7C3637"
+        },
+        {
+          "args": "77 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C31323334353637383930313233343536373839303132333435363738"
+        },
+        {
+          "args": "77 60",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "39303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334357C3D0D0A7C3637"
+        },
+        {
+          "args": "long",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "long 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C547C687C657C207C717C757C697C637C6B7C207C627C727C6F7C777C6E7C207C667C6F7C787C207C6A7C757C6D7C707C737C207C6F7C767C657C72"
+        },
+        {
+          "args": "long 60",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C207C747C687C657C207C6C7C617C7A7C797C207C647C6F7C677C207C617C6E7C647C207C677C6F7C657C737C207C6F7C6E7C207C757C6E7C747C69"
+        },
+        {
+          "args": "long 120",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C6C7C207C747C687C657C207C6C7C697C6E7C657C207C697C737C207C6C7C6F7C6E7C677C207C657C6E7C6F7C757C677C687C3D7C547C687C657C20"
+        },
+        {
+          "args": "long 180",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C717C757C697C637C6B7C207C627C727C6F7C777C6E7C207C667C6F7C787C207C6A7C757C6D7C707C737C207C6F7C767C657C727C207C747C687C65"
+        },
+        {
+          "args": "long 240",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C207C6C7C617C7A7C797C207C647C6F7C677C207C617C6E7C647C207C677C6F7C657C737C207C6F7C6E7C207C757C6E7C747C697C6C7C207C747C68"
+        },
+        {
+          "args": "long 300",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C657C207C6C7C697C6E7C657C207C697C737C207C6C7C6F7C6E7C677C207C657C6E7C6F7C757C677C68"
+        },
+        {
+          "args": "long 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C54686520717569636B2062726F776E20666F78206A756D7073206F76"
+        },
+        {
+          "args": "long 60",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "657220746865206C617A7920646F6720616E6420676F6573206F6E20756E74696C20746865206C696E65206973206C7C3D0D0A7C6F6E6720656E6F75"
+        },
+        {
+          "args": "long 120",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "67687C3D33447C54686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F6720616E6420676F657320"
+        },
+        {
+          "args": "long 180",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "6F6E20756E74696C207C3D0D0A7C746865206C696E65206973206C6F6E6720656E6F756768"
+        },
+        {
+          "args": "long 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C54686520717569636B2062726F776E20666F78206A756D7073206F76"
+        },
+        {
+          "args": "long 60",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "657220746865206C617A7920646F6720616E6420676F6573206F6E20756E74696C20746865206C696E65206973206C7C3D0D0A7C6F6E6720656E6F75"
+        },
+        {
+          "args": "long 120",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "67687C3D33447C54686520717569636B2062726F776E20666F78206A756D7073206F76657220746865206C617A7920646F6720616E6420676F657320"
+        },
+        {
+          "args": "long 180",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "6F6E20756E74696C207C3D0D0A7C746865206C696E65206973206C6F6E6720656E6F756768"
+        },
+        {
+          "args": "many quoted",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "many quoted 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C3D7C017C3D7C027C3D7C037C3D7C047C3D7C057C3D7C067C3D7C077C3D7C087C3D7C097C3D7C0B7C3D7C0C7C3D7C0D7C3D7C0E7C3D7C0F7C3D7C10"
+        },
+        {
+          "args": "many quoted 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C3D33447C3D30317C3D33447C3D30327C3D33447C3D30337C3D33447C"
+        },
+        {
+          "args": "many quoted 60",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "3D30347C3D33447C3D30357C3D33447C3D30367C3D33447C3D30377C3D33447C3D30387C3D33447C097C3D33447C3D30427C3D33447C3D30437C3D33"
+        },
+        {
+          "args": "many quoted 120",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "447C3D30447C3D33447C3D0D0A7C3D30457C3D33447C3D30467C3D33447C3D3130"
+        },
+        {
+          "args": "many quoted 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C3D33447C3D30317C3D33447C3D30327C3D33447C3D30337C3D33447C"
+        },
+        {
+          "args": "many quoted 60",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "3D30347C3D33447C3D30357C3D33447C3D30367C3D33447C3D30377C3D33447C3D30387C3D33447C097C3D33447C3D30427C3D33447C3D30437C3D33"
+        },
+        {
+          "args": "many quoted 120",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "447C3D30447C3D33447C3D0D0A7C3D30457C3D33447C3D30467C3D33447C3D3130"
+        },
+        {
+          "args": "a line near the end",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "a line near the end 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C30"
+        },
+        {
+          "args": "a line near the end 60",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C307C317C327C337C347C357C367C377C387C397C30"
+        },
+        {
+          "args": "a line near the end 120",
+          "function": "ImcWriteNoSemicolon",
+          "result": "7C317C327C337C347C357C367C377C387C397C5C0D0A7C62"
+        },
+        {
+          "args": "a line near the end 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C31323334353637383930313233343536373839303132333435363738"
+        },
+        {
+          "args": "a line near the end 60",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "39303132333435363738393031323334353637383930313233343536373839303132333435363738397C3D0D0A7C3D30443D30413D0D0A7C62"
+        },
+        {
+          "args": "a line near the end 0",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "7C3B454E434F44494E473D51554F5445442D5052494E5441424C453A3D0D0A7C31323334353637383930313233343536373839303132333435363738"
+        },
+        {
+          "args": "a line near the end 60",
+          "function": "ImcWriteQuotedPrintable, no semicolons",
+          "result": "39303132333435363738393031323334353637383930313233343536373839303132333435363738397C3D0D0A7C3D30443D30413D0D0A7C62"
+        },
+        {
+          "args": "nil",
+          "function": "ImcStringIsAscii",
+          "result": "1"
+        },
+        {
+          "args": "nil 0",
+          "function": "ImcWriteNoSemicolon",
+          "result": "nothing"
+        },
+        {
+          "args": "nil 0",
+          "function": "ImcWriteQuotedPrintable",
+          "result": "nothing"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -26,6 +26,7 @@ mod encrypt;
 mod library;
 mod events;
 mod exgdb;
+mod imc;
 pub use events::Step;
 mod features;
 mod find;
@@ -833,9 +834,8 @@ impl Engine {
         self.table_checks(selector)?;
         self.charge(selector)?;
         if selector == SYS_UNIMPLEMENTED {
-            return fault(format!(
-                "a trap the reference does not implement, called from {from:08x}"
-            ));
+            // [read out: Palm III ROM 3.0 +$5ACC; measured: case:validate]
+            return fatal("SystemMgr.c", 103, "Unimplemented");
         }
         if traps::kept(selector).is_none() {
             return Err(Stop::Unimplemented { selector, pc: from });
@@ -1006,6 +1006,18 @@ impl Engine {
             0xA342 => self.exg_db_read(),
             0xA343 => self.exg_db_write(),
             0xA345 => self.frm_remove_object(),
+            0xA316 => self.imc_read_no_semicolon(),
+            0xA317 => self.imc_read_quotable(),
+            0xA318 => self.imc_read_parameter(),
+            0xA319 => self.imc_skip_parameters(),
+            0xA31A => self.imc_read_white_space(),
+            0xA31B => self.imc_write_quoted(),
+            0xA31C => self.imc_write_no_semicolon(),
+            0xA31D => self.imc_string_is_ascii(),
+            0xA326 => self.win_validate_handle(),
+            0xA327 => self.frm_validate_ptr(),
+            0xA33D => self.sys_get_stack_info(),
+            0xA33F => self.hwr_lcd_get_depth(),
             0xA332 => self.file_open(),
             0xA333 => self.file_close(),
             0xA334 => self.file_delete(),
@@ -1123,7 +1135,7 @@ impl Engine {
             0xA273 => self.pen_screen_to_raw(),
             // `KeyResetDoubleTap`; and `HwrBacklight`, asked or set, of a
             // device with none [measured: case:hwrcalls].
-            0xA2A3 | 0xA2EA => self.answer_number(0),
+            0xA2A3 | 0xA2EA | 0xA341 | 0xA344 => self.answer_number(0),
             0xA128 => self.evt_dequeue_pen_point(),
             0xA129 => self.evt_flush_next_pen_stroke(),
             0xA12F => self.evt_wakeup(),

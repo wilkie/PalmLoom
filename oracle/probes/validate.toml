@@ -1,0 +1,3 @@
+about = "WinValidateHandle, FrmValidatePtr, SysGetStackInfo and the small calls at the end of the table"
+configurations = ["iii-30"]
+timeout = 200

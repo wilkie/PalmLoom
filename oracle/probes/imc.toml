@@ -1,0 +1,3 @@
+about = "The Imc calls: the text of vCards read and written through routines of the program's"
+configurations = ["iii-30"]
+timeout = 200

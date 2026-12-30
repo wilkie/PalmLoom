@@ -1941,6 +1941,16 @@ impl Engine {
         }
     }
 
+    /// Whether there is a window of that handle on the display.
+    pub(super) fn window_shown(&self, handle: u32) -> bool {
+        self.windows.iter().any(|window| window.handle == handle && !window.offscreen)
+    }
+
+    /// Whether there is a window of that handle.
+    pub(super) fn window_there(&self, handle: u32) -> bool {
+        self.windows.iter().any(|window| window.handle == handle)
+    }
+
     /// A window gone, not erased.
     pub(super) fn forget_window(&mut self, handle: u32) -> Answer {
         let window = self.window(handle)?;
