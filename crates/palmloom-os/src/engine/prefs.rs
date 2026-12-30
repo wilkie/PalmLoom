@@ -166,14 +166,52 @@ impl Engine {
     /// `void PrefSetPreferences(SystemPreferencesPtr p)`: the eighteen
     /// bytes `PrefGetPreferences` gives, written over the first of the
     /// block, in place, no change counted [measured: case:security,
-    /// case:prefsetall, case:prefsysdb, case:prefall]. The version changed
-    /// is not measured: the system makes the block anew by it.
+    /// case:prefsetall, case:prefsysdb, case:prefall]. The version changed,
+    /// the block is made anew by it (`preferences_renewed`).
     pub(super) fn pref_set_preferences(&mut self) -> Answer {
         let system = self.bytes(self.arg32(0)?, 18)?;
-        if system[..2] != self.system_preferences()[..2] {
-            return fault("PrefSetPreferences changing the version: not measured");
+        self.write_saved_system(0, &system)?;
+        self.preferences_renewed()
+    }
+
+    /// The preferences' block made version 4 again where another was set: of
+    /// one below 2, all but a few bytes as the reset leaves it, and the
+    /// country's and language's features set; below 3, the sounds' volumes
+    /// and what follows them; below 4, the last six bytes; a later version,
+    /// the number alone. The device does it as the block is next read [read
+    /// out: Palm III ROM 3.0 +$1D320 to +$1D5DC; measured:
+    /// case:prefversion].
+    fn preferences_renewed(&mut self) -> Answer {
+        const CURRENT: u16 = 4;
+        const LAUNCHER: usize = 52;
+        let block = self.preference_block();
+        let version = u16::from_be_bytes([block[0], block[1]]);
+        if version == CURRENT {
+            return Ok(());
         }
-        self.write_saved_system(0, &system)
+        let reset = super::reset::saved_system();
+        // Where each step begins to write, and past which it does not.
+        let steps: &[(usize, usize)] = match version {
+            0 | 1 => &[(2, 18), (20, 25), (26, 61), (62, 70), (70, 76)],
+            2 => &[(62, 70), (70, 76)],
+            3 => &[(70, 76)],
+            _ => &[],
+        };
+        for &(from, to) in steps {
+            self.write_saved_system(from, &reset[from..to])?;
+        }
+        if version == 2 && block[LAUNCHER..LAUNCHER + 4] == *b"0000" {
+            self.write_saved_system(LAUNCHER, b"lnch")?;
+        }
+        if version < 2 {
+            for (number, value) in [(5u16, u32::from(reset[2])), (6, 0)] {
+                let mut arguments = b"psys".to_vec();
+                arguments.extend_from_slice(&number.to_be_bytes());
+                arguments.extend_from_slice(&value.to_be_bytes());
+                self.with_arguments(&arguments, Self::ftr_set)?;
+            }
+        }
+        self.write_saved_system(0, &CURRENT.to_be_bytes())
     }
 
     /// A program's preference, its version before it.
@@ -493,8 +531,9 @@ impl Engine {
         let (byte, word) = ([value as u8], (value as u16).to_be_bytes());
         match place {
             // The version: the system makes the block anew by it.
-            Place::Word(0) if self.choice(choice) != value & 0xFFFF => {
-                fault("PrefSetPreference of the version: not measured")
+            Place::Word(0) => {
+                self.write_saved_system(0, &word)?;
+                self.preferences_renewed()
             }
             Place::Byte(at) => self.write_saved_system(at, &byte),
             Place::Word(at) => self.write_saved_system(at, &word),

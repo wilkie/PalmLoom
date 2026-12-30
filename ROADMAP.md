@@ -2452,6 +2452,13 @@ local ID a number is, a program's own resource found by its handle, a resource
 resized that is no open database's or is open to read only (the device's "Err
 resizing rsrc"), and the categories of a database with no app info.
 
+Another probe, `prefversion`, set the system preferences' version to one the
+system does not know. It makes the block anew by steps, one from each older
+version: from below 2 nearly all of it as the reset leaves it, and the
+country's and language's features set; from 2 the volumes; from 3 the last six
+bytes; a later version is only put back to 4. A library removed twice answers
+no error, and one of the reference -1 a parameter error.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

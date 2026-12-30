@@ -88,13 +88,18 @@ impl Engine {
     }
 
     /// `Err SysLibRemove(UInt16 refNum)` of a library loaded: no error,
-    /// its entry still there [measured: case:htal]. What else is let go
-    /// of is not measured.
+    /// its entry still there [measured: case:htal]; removed already, the
+    /// same; of the reference -1, `sysErrParamErr` [read out: +$7FDA;
+    /// measured: case:prefversion].
     pub(super) fn sys_lib_remove(&mut self) -> Answer {
+        const PARAMETER: u32 = 0x0502;
         let reference = self.arg16(0)?;
+        if reference == 0xFFFF {
+            self.cpu.registers.d[0] = PARAMETER;
+            return Ok(());
+        }
         match self.libraries.get_mut(&reference) {
-            Some(loaded) if !loaded.removed => loaded.removed = true,
-            Some(_) => return fault(format!("SysLibRemove of {reference}, removed: not measured")),
+            Some(loaded) => loaded.removed = true,
             // [measured: case:pastcalls]
             None => return fatal("MemoryMgrNew.c", 3970, "Invalid handle"),
         }
