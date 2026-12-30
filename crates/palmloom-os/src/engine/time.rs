@@ -335,13 +335,18 @@ impl Engine {
         if first > i64::from(until) {
             return None;
         }
-        // As the pen touches too, before it is seen down, the battery not
-        // read again till it is lifted: a tap is the alert's to take
-        // [measured: case:corpus/walk2500, case:corpus/walk2522,
-        // case:corpus/walk2533, their traces].
-        let taken = self.events.presses.iter().map(|&(down, _, _)| down);
-        let downs = taken.chain(self.pen_waiting().map(|(down, _)| down)).map(|down| down.saturating_sub(PEN_SEEN));
-        self.timer_runs(until).into_iter().chain(downs).filter(|&at| at <= until && i64::from(at) >= first).min()
+        // While the pen is down too, from its touch, before it is seen down,
+        // to its lift, the battery not read again till then: a tap is the
+        // alert's to take [read out: +$64650; measured: case:corpus/walk2500,
+        // case:corpus/walk2522, case:corpus/walk2533, their traces; a stroke
+        // from 5972 to 6052 traced, the key at 6002].
+        let taken = self.events.presses.iter().map(|&(down, lift, _)| (down, lift));
+        let held = taken.chain(self.pen_waiting()).filter_map(|(down, lift)| {
+            let at = i64::from(down.saturating_sub(PEN_SEEN)).max(first);
+            (at <= i64::from(lift)).then_some(at as u32)
+        });
+        let runs = self.timer_runs(until).into_iter().filter(|&at| i64::from(at) >= first);
+        runs.chain(held).filter(|&at| at <= until).min()
     }
 
     /// The low battery's key queued, if it is due: whether it was.

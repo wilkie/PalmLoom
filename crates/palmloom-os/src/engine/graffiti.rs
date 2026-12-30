@@ -227,7 +227,7 @@ const EXTENDED_STROKES: [(&[Way], Option<u16>); 66] = [
     (&[SouthWest, NorthWest], None),
 ];
 
-const NUMBER_STROKES: [(&[Way], u16); 65] = [
+const NUMBER_STROKES: [(&[Way], u16); 66] = [
     (&[South], b'1' as u16),
     (
         &[
@@ -322,11 +322,15 @@ const NUMBER_STROKES: [(&[Way], u16); 65] = [
     (&[North, SouthEast, NorthEast, South], NOTHING),
     (&[South, North, SouthEast, South, SouthWest], NOTHING),
     (&[East, NorthWest, SouthWest], NOTHING),
+    // [measured: case:graffitifastnum500a].
+    (&[SouthEast, SouthWest, NorthWest, NorthEast], b'8' as u16),
 ];
 
 /// The shortest time a stroke has taken that was recognized, in
-/// milliseconds: the same strokes in 300 were not, or were otherwise.
-pub(super) const SLOWEST_MEASURED: u32 = 1000;
+/// milliseconds, as those of a second are [measured: case:graffitifast500a
+/// to case:graffitifastpunct500b]. The same strokes in 350 make others here
+/// and there, not the same ones each time, by where the pen's samples fall.
+pub(super) const QUICKEST_MEASURED: u32 = 500;
 
 fn way((dx, dy): (i32, i32)) -> Way {
     let angle = f64::from(dy).atan2(f64::from(dx)).to_degrees();
@@ -339,7 +343,7 @@ fn way((dx, dy): (i32, i32)) -> Way {
 /// A stroke's shape: the direction of each of its lines, the same one
 /// twice running counted once.
 fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
-    if ms < SLOWEST_MEASURED {
+    if ms < QUICKEST_MEASURED {
         return fault(format!("a Graffiti stroke of {ms} ms: not measured"));
     }
     let mut ways: Vec<Way> = Vec::new();
@@ -370,7 +374,16 @@ fn shape(points: &[(i16, i16)], ms: u32) -> Result<Vec<Way>, Stop> {
 /// mirrored S as an equals sign; and down, up and down is a number sign
 /// apart and an apostrophe on one line, which this table cannot tell
 /// apart, and has as the first.
-const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 60] = [
+const PUNCTUATION_STROKES: [(&[Way], Option<u8>); 68] = [
+    // [measured: case:graffitifastpunct500a].
+    (&[East, SouthWest], Some(b'?')),
+    (&[East, SouthWest, SouthEast, South, SouthWest, West], Some(b'}')),
+    (&[NorthEast, East, SouthEast, South, SouthWest, East], Some(b'=')),
+    (&[South, East], Some(b'(')),
+    (&[SouthWest, SouthEast, East, NorthEast, NorthWest, West], None),
+    (&[West, South, East, SouthEast, SouthWest, West], Some(b'$')),
+    (&[West, South, SouthEast, South, West, North, NorthEast, North, NorthWest], Some(b'&')),
+    (&[NorthWest, West, SouthWest, SouthEast, East, South], None),
     (&[South], Some(b'\'')),
     (&[SouthWest], Some(b',')),
     (&[East], Some(b'-')),
@@ -608,6 +621,16 @@ pub(super) fn recognize(
     }
     if letters && let Some(character) = there_and_back(points, &ways) {
         return Ok(Some(character));
+    }
+    // An e's stroke turned over, a q, drawn quicker than a second an r
+    // [measured: case:graffitifast500b].
+    if letters && ms < 1000 && ways == [NorthWest, NorthEast, SouthEast, SouthWest, East] {
+        return Ok(Some(b'r'.into()));
+    }
+    // And a u in the numbers' half, which makes nothing in a second, a 0
+    // [measured: case:graffitifastnum500a].
+    if !letters && ms < 1000 && ways == [South, East, North] {
+        return Ok(Some(b'0'.into()));
     }
     // Down and left then across, its first line the steeper, is an l, and
     // the shallower an e [measured: case:graffitislope, 35 by 36 and 35 by

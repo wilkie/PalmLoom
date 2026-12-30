@@ -319,7 +319,7 @@ impl Engine {
         };
         if shift {
             let (x, y) = IN_LETTERS;
-            self.stroke_read(&[(x, y), (x, y - 25)], super::graffiti::SLOWEST_MEASURED)?;
+            self.stroke_read(&[(x, y), (x, y - 25)], super::graffiti::QUICKEST_MEASURED)?;
             return self.nought();
         }
         let (left, top) = points[0];

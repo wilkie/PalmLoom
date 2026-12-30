@@ -1,0 +1,514 @@
+{
+  "case": "graffitifastpunct500a",
+  "caseHash": "sha256:f70c99896e30bd5de905448536d16d4e5ee323d316e63d4181bcda89543faca7",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 50 190 after 500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,172 64,172 44,208 after 800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 1500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,174 60,174 48,188 60,194 62,202 54,208 38,206 after 1800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 2500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,178 44,172 56,172 62,178 62,184 38,208 64,208 after 2800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 3500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 40,172 40,192 64,192 after 3800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 4500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 51,173 44,175 39,182 38,190 39,198 44,205 51,207 58,205 63,198 64,190 63,182 58,175 51,173 after 4800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 5500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 60,172 44,182 38,196 44,207 56,207 62,198 56,190 40,194 after 5800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 6500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 62,172 40,172 40,188 56,188 62,196 56,206 38,206 after 6800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 7500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 62,176 52,172 40,176 42,186 60,196 60,206 50,208 40,204 42,196 60,186 62,178 52,172 after 7800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 8500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 62,178 54,172 42,174 38,182 44,190 62,184 62,208 after 8800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 9500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 32,172 40,208 50,180 60,208 68,172 after 9800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 10500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,172 65,172 65,208 after 10800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 11500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,172 65,190 35,208 after 11800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 12500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,172 65,208 65,172 35,208 after 12800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 13500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,175 65,175 35,205 65,205 after 13800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 14500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,175 75,175 55,175 55,208 after 14800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 15500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,180 50,172 65,180 50,190 35,200 50,208 65,200 after 15800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 16500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,180 50,172 65,180 65,200 50,208 35,200 35,185 after 16800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 17500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,185 45,195 55,185 65,195 after 17800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 18500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,190 50,180 65,190 after 18800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 19500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,190 65,190 after 19800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 20500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,190 65,190 35,190 after 20800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 21500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 21800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 22500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,208 35,172 50,195 65,172 65,208 after 22800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 23500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,208 50,172 65,208 after 23800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 24500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,208 50,172 65,208 35,190 65,190 after 24800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 25500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,208 65,172 35,172 after 25800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 26500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,208 65,172 50,172 50,208 after 26800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 27500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 35,208 65,208 50,172 35,208 after 27800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 28500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 36,172 58,204 50,208 42,204 64,172 after 28800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 29500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 36,172 64,172 36,208 64,208 after 29800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 30500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,172 38,206 62,206 62,172 after 30800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 31500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,172 58,180 40,190 60,199 38,208 after 31800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 32500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,172 60,182 60,198 38,208 after 32800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 33500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,190 60,190 60,208 after 33800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "tap 50 190 after 34500",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 38,180 50,172 62,180 50,192 50,208 after 34800",
+          "function": "pen",
+          "result": "500"
+        },
+        {
+          "args": "down 2",
+          "function": "key",
+          "result": "63 0"
+        },
+        {
+          "args": "down 4",
+          "function": "key",
+          "result": "125 0"
+        },
+        {
+          "args": "down 6",
+          "function": "key",
+          "result": "61 0"
+        },
+        {
+          "args": "down 8",
+          "function": "key",
+          "result": "40 0"
+        },
+        {
+          "args": "down 10",
+          "function": "key",
+          "result": "64 0"
+        },
+        {
+          "args": "down 14",
+          "function": "key",
+          "result": "36 0"
+        },
+        {
+          "args": "down 16",
+          "function": "key",
+          "result": "38 0"
+        },
+        {
+          "args": "down 22",
+          "function": "key",
+          "result": "63 0"
+        },
+        {
+          "args": "down 24",
+          "function": "key",
+          "result": "41 0"
+        },
+        {
+          "args": "down 26",
+          "function": "key",
+          "result": "42 0"
+        },
+        {
+          "args": "down 28",
+          "function": "key",
+          "result": "61 0"
+        },
+        {
+          "args": "down 30",
+          "function": "key",
+          "result": "63 0"
+        },
+        {
+          "args": "down 32",
+          "function": "key",
+          "result": "61 0"
+        },
+        {
+          "args": "down 34",
+          "function": "key",
+          "result": "36 0"
+        },
+        {
+          "args": "down 36",
+          "function": "key",
+          "result": "45 0"
+        },
+        {
+          "args": "down 38",
+          "function": "key",
+          "result": "94 0"
+        },
+        {
+          "args": "down 40",
+          "function": "key",
+          "result": "45 0"
+        },
+        {
+          "args": "down 42",
+          "function": "key",
+          "result": "95 0"
+        },
+        {
+          "args": "down 48",
+          "function": "key",
+          "result": "94 0"
+        },
+        {
+          "args": "down 50",
+          "function": "key",
+          "result": "34 0"
+        },
+        {
+          "args": "down 52",
+          "function": "key",
+          "result": "62 0"
+        },
+        {
+          "args": "down 58",
+          "function": "key",
+          "result": "38 0"
+        },
+        {
+          "args": "down 60",
+          "function": "key",
+          "result": "61 0"
+        },
+        {
+          "args": "down 64",
+          "function": "key",
+          "result": "223 0"
+        },
+        {
+          "args": "down 68",
+          "function": "key",
+          "result": "35 0"
+        },
+        {
+          "args": "down 70",
+          "function": "key",
+          "result": "63 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

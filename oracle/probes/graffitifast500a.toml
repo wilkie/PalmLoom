@@ -1,0 +1,3 @@
+about = "Graffiti strokes drawn in 500 ms, and the keys the system makes of them, the first half"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

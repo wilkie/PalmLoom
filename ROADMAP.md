@@ -2347,7 +2347,15 @@ window under it as `EvtGetEvent` has it; the silkscreen's Find tapped over
 the time or date picker is done with there, where ours opened Find once the
 picker closed; and a low battery's key that a hard button sets off comes
 after the button's, the alert in the program it opens and not over the
-dialog it closes. A stroke faster than a second is refused still.
+dialog it closes.
+
+Graffiti is taken from strokes of half a second up, where it was a second:
+the sixty-nine strokes of `graffitiplain1` to `4`, drawn so in the letters'
+half, the numbers' and after the punctuation shift (`graffitifast500a` to
+`graffitifastpunct500b`), make what they make in a second, but for two, each
+the same every time. In 350 ms some make others, not the same ones each
+time, and are refused. The low battery's key comes at any tick the pen is
+down, not at its touch and its lift alone (traced).
 
 ## Risks
 
