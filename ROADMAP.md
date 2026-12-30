@@ -2377,6 +2377,19 @@ category, made private and hidden (`memoround`), deleted and beamed
 (`todoround`), an event repeated by the week (`dateround`), and the Formats,
 Owner and ShortCuts panels (`panelformats`).
 
+Longer rounds of them found two things more. Find gave every program the
+mode that shows secret records, so that a private memo was found though
+private records were hidden (`findhidden`): the preference is asked now.
+And Security's Forgotten Password, once the password and the private records
+are gone, tells every application and panel so with
+`SysBroadcastActionCode`, which was not there (`forgotten`). An event
+repeated each day and one day of it deleted (`daterepeat`), categories made,
+renamed and deleted (`editcats`), Expense (`expenseround`) and Mail
+(`mailround`) agree.
+So did nine more at the first attempt: `datenote`, `dateprefs`,
+`addrmenus`, `todoprefs`, `shortcuts`, `networkpanel`, `memofont`,
+`mailprefs` and `calcmenus`.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

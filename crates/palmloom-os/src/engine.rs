@@ -1021,6 +1021,7 @@ impl Engine {
             0xA088 => self.err_exception_list(),
             0xA1D6 => self.tbl_set_row_selectable(),
             0xA084 => self.err_display_file_line_msg(),
+            0xA089 => self.sys_broadcast_action_code(),
             0xA08C => self.sys_reset(),
             0xA0AD => self.sys_fatal_alert(),
             0xA085 => self.err_set_jump(),

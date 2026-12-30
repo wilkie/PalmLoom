@@ -186,6 +186,7 @@ pub const KEPT: &[Kept] = &[
     kept_trap(0xA086, "ErrLongJump", 6),
     kept_trap(0xA087, "ErrThrow", 4),
     kept_trap(0xA088, "ErrExceptionList", 0),
+    kept_trap(0xA089, "SysBroadcastActionCode", 6),
     kept_trap(0xA08C, "SysReset", 0),
     kept_trap(0xA08E, "SysAppLaunch", 18),
     kept_trap(0xA08F, "SysAppStartup", 12),

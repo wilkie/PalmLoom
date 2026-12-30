@@ -1,0 +1,157 @@
+about = "Security: the password forgotten, private records deleted with it"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Zebra"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [60, 153]
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [65, 124]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [20, 147]
+
+[[timeline]]
+at = 19.80
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+tap = [20, 147]
+
+[[timeline]]
+at = 22.15
+picture = "p7"
+
+[[timeline]]
+at = 22.50
+tap = [14, 178]
+
+[[timeline]]
+at = 25.50
+picture = "p8"
+
+[[timeline]]
+at = 25.85
+tap = [24, 135]
+
+[[timeline]]
+at = 29.25
+picture = "p9"
+
+[[timeline]]
+at = 29.60
+tap = [120, 57]
+
+[[timeline]]
+at = 31.60
+picture = "p10"
+
+[[timeline]]
+at = 31.95
+keys = "ab"
+
+[[timeline]]
+at = 33.65
+picture = "p11"
+
+[[timeline]]
+at = 34.00
+tap = [20, 147]
+
+[[timeline]]
+at = 35.75
+picture = "p12"
+
+[[timeline]]
+at = 36.35
+keys = "ab"
+
+[[timeline]]
+at = 38.05
+picture = "p13"
+
+[[timeline]]
+at = 38.40
+tap = [20, 147]
+
+[[timeline]]
+at = 40.40
+picture = "p14"
+
+[[timeline]]
+at = 40.75
+tap = [80, 112]
+
+[[timeline]]
+at = 42.75
+picture = "p15"
+
+[[timeline]]
+at = 43.10
+tap = [20, 147]
+
+[[timeline]]
+at = 45.10
+picture = "p16"
+
+[[timeline]]
+at = 45.45
+tap = [14, 178]
+
+[[timeline]]
+at = 48.45
+picture = "p17"
+
+[[timeline]]
+at = 48.80
+tap = [75, 100]
+
+[[timeline]]
+at = 52.20
+picture = "p18"

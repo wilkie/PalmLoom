@@ -1,0 +1,233 @@
+{
+  "case": "corpus/calcmenus",
+  "caseHash": "sha256:ec07ff892d3527ecab5885a5fb50dceb8dd561aa5162089f51bde68c05c32957",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "44E9B67B 4448 0 0 159 157"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158"
+        },
+        {
+          "args": "p2",
+          "function": "drawn",
+          "result": "B0DE1EE2 11157 1 0 158 158"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "DEEEA7E4 11165 1 0 158 158"
+        },
+        {
+          "args": "p4",
+          "function": "drawn",
+          "result": "B0DE1EE2 11157 1 0 158 158"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158"
+        },
+        {
+          "args": "p6",
+          "function": "drawn",
+          "result": "52C96B7F 11474 0 0 159 158"
+        },
+        {
+          "args": "p7",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158"
+        },
+        {
+          "args": "p8",
+          "function": "drawn",
+          "result": "3C025FB1 11937 0 0 159 158"
+        },
+        {
+          "args": "p9",
+          "function": "drawn",
+          "result": "FDF6ED7B 11479 0 0 159 158"
+        },
+        {
+          "args": "p10",
+          "function": "drawn",
+          "result": "E798F3F4 2897 0 0 159 159"
+        },
+        {
+          "args": "p11",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "picture": "p0"
+    },
+    {
+      "at": 4.95,
+      "tap": [
+        75,
+        30
+      ]
+    },
+    {
+      "at": 8.35,
+      "picture": "p1"
+    },
+    {
+      "at": 8.7,
+      "tap": [
+        40,
+        100
+      ]
+    },
+    {
+      "at": 10.7,
+      "picture": "p2"
+    },
+    {
+      "at": 11.05,
+      "tap": [
+        150,
+        100
+      ]
+    },
+    {
+      "at": 13.05,
+      "picture": "p3"
+    },
+    {
+      "at": 13.4,
+      "tap": [
+        60,
+        100
+      ]
+    },
+    {
+      "at": 15.4,
+      "picture": "p4"
+    },
+    {
+      "at": 15.75,
+      "tap": [
+        150,
+        140
+      ]
+    },
+    {
+      "at": 17.75,
+      "picture": "p5"
+    },
+    {
+      "at": 18.1,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 19.4,
+      "picture": "p6"
+    },
+    {
+      "at": 19.75,
+      "tap": [
+        40,
+        20
+      ]
+    },
+    {
+      "at": 21.75,
+      "picture": "p7"
+    },
+    {
+      "at": 22.1,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 23.4,
+      "picture": "p8"
+    },
+    {
+      "at": 23.75,
+      "tap": [
+        60,
+        7
+      ]
+    },
+    {
+      "at": 25.75,
+      "picture": "p9"
+    },
+    {
+      "at": 26.1,
+      "tap": [
+        70,
+        20
+      ]
+    },
+    {
+      "at": 28.1,
+      "picture": "p10"
+    },
+    {
+      "at": 28.45,
+      "tap": [
+        20,
+        147
+      ]
+    },
+    {
+      "at": 30.45,
+      "picture": "p11"
+    }
+  ]
+}

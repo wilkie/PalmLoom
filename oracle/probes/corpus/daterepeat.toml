@@ -1,0 +1,149 @@
+about = "Date Book: an event repeated each day, one of its days deleted, then all after"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [126, 30]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [50, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [20, 147]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+keys = "Lunch"
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [88, 153]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [70, 110]
+
+[[timeline]]
+at = 19.80
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+tap = [50, 27]
+
+[[timeline]]
+at = 22.15
+picture = "p7"
+
+[[timeline]]
+at = 22.50
+tap = [20, 147]
+
+[[timeline]]
+at = 24.50
+picture = "p8"
+
+[[timeline]]
+at = 24.85
+tap = [20, 147]
+
+[[timeline]]
+at = 26.85
+picture = "p9"
+
+[[timeline]]
+at = 27.20
+tap = [153, 7]
+
+[[timeline]]
+at = 29.20
+picture = "p10"
+
+[[timeline]]
+at = 29.55
+tap = [60, 23]
+
+[[timeline]]
+at = 31.55
+picture = "p11"
+
+[[timeline]]
+at = 31.90
+tap = [88, 153]
+
+[[timeline]]
+at = 33.90
+picture = "p12"
+
+[[timeline]]
+at = 34.25
+tap = [85, 147]
+
+[[timeline]]
+at = 36.25
+picture = "p13"
+
+[[timeline]]
+at = 36.60
+tap = [20, 147]
+
+[[timeline]]
+at = 38.60
+picture = "p14"
+
+[[timeline]]
+at = 38.95
+tap = [20, 147]
+
+[[timeline]]
+at = 40.95
+picture = "p15"
+
+[[timeline]]
+at = 41.30
+tap = [17, 153]
+
+[[timeline]]
+at = 43.30
+picture = "p16"
+
+[[timeline]]
+at = 43.65
+tap = [27, 153]
+
+[[timeline]]
+at = 45.65
+picture = "p17"

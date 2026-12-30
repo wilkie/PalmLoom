@@ -1,0 +1,133 @@
+about = "Mail: its Preferences, Sort and Truncate, a message read, replied to"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [24, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 25]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [60, 153]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [20, 147]
+
+[[timeline]]
+at = 15.40
+picture = "p4"
+
+[[timeline]]
+at = 15.75
+tap = [20, 153]
+
+[[timeline]]
+at = 17.75
+picture = "p5"
+
+[[timeline]]
+at = 18.10
+tap = [50, 153]
+
+[[timeline]]
+at = 20.10
+picture = "p6"
+
+[[timeline]]
+at = 20.45
+tap = [20, 147]
+
+[[timeline]]
+at = 22.45
+picture = "p7"
+
+[[timeline]]
+at = 22.80
+tap = [14, 206]
+
+[[timeline]]
+at = 24.10
+picture = "p8"
+
+[[timeline]]
+at = 24.45
+tap = [60, 7]
+
+[[timeline]]
+at = 26.45
+picture = "p9"
+
+[[timeline]]
+at = 26.80
+tap = [80, 20]
+
+[[timeline]]
+at = 28.80
+picture = "p10"
+
+[[timeline]]
+at = 29.15
+tap = [20, 147]
+
+[[timeline]]
+at = 31.15
+picture = "p11"
+
+[[timeline]]
+at = 31.50
+tap = [14, 206]
+
+[[timeline]]
+at = 32.80
+picture = "p12"
+
+[[timeline]]
+at = 33.15
+tap = [60, 7]
+
+[[timeline]]
+at = 35.15
+picture = "p13"
+
+[[timeline]]
+at = 35.50
+tap = [80, 42]
+
+[[timeline]]
+at = 37.50
+picture = "p14"
+
+[[timeline]]
+at = 37.85
+tap = [20, 147]
+
+[[timeline]]
+at = 39.85
+picture = "p15"

@@ -49,9 +49,15 @@ const MAX_FINDS: u16 = 9;
 const MAX_FIND_LENGTH: usize = 16;
 const PARAMS_SIZE: u32 = MATCHES + MATCH_SIZE * MAX_FINDS as u32;
 
-/// Read only, secret records shown: the mode each program is given
-/// [measured: case:findcalls#given].
-const ACCESS: u16 = 0x0011;
+/// The mode each program is given: read only, and secret records shown
+/// [measured: case:findcalls#given] unless the preferences hide them [read
+/// out: Palm III ROM 3.0 +$4560C to +$45626; measured:
+/// case:corpus/findhidden].
+const ACCESS: u16 = 0x0001;
+const SHOW_SECRET: u16 = 0x0010;
+
+/// `hideSecretRecords`, in what `PrefGetPreferences` gives.
+const HIDE_SECRET: usize = 12;
 
 /// Where the word last sought is kept: Saved Preferences' `psys` 2, as
 /// long as the longest word kept and its end [measured:
@@ -220,14 +226,15 @@ impl Engine {
     }
 
     /// The search's parameters, made: what was typed, as typed and in the
-    /// caseless order's values, a new search, read only with secret
-    /// records shown, the program that called Find.
+    /// caseless order's values, a new search, read only, the program that
+    /// called Find.
     fn find_params(&mut self, typed: &[u8], caller: u32) -> Result<u32, Stop> {
         let Some(params) = self.new_chunk(super::memory::DYNAMIC, PARAMS_SIZE, None) else {
             return fault("no room for Find's parameters");
         };
         self.write(params, &vec![0; PARAMS_SIZE as usize])?;
-        self.write16(params + ACCESS_MODE, ACCESS)?;
+        let hidden = self.system_preferences()[HIDE_SECRET] != 0;
+        self.write16(params + ACCESS_MODE, if hidden { ACCESS } else { ACCESS | SHOW_SECRET })?;
         self.write(params + AS_TYPED, typed)?;
         let to_find: Vec<u8> = typed
             .iter()
@@ -247,6 +254,22 @@ impl Engine {
             .filter(|&(id, kind, _)| kind == APPLICATION && id != caller)
             .map(|(id, ..)| id);
         std::iter::once(caller).chain(others).collect()
+    }
+
+    /// `Err SysBroadcastActionCode(UInt16 cmd, MemPtr cmdPBP)`: every
+    /// application launched with it in turn, then every panel, what they
+    /// answer not looked at [read out: Palm III ROM 3.0 +$7292 to +$7368;
+    /// measured: case:corpus/forgotten, Security's as private records go].
+    pub(super) fn sys_broadcast_action_code(&mut self) -> Answer {
+        let (command, block) = (self.arg16(0)?, self.arg32(2)?);
+        for asked in [APPLICATION, u32::from_be_bytes(*b"panl")] {
+            let programs = self.search_order().into_iter().filter(|&(_, kind, _)| kind == asked);
+            for (id, ..) in programs.collect::<Vec<_>>() {
+                self.launch_now(id, command, block)?;
+            }
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
     }
 
     /// How many programs are searched before Find comes to the one that

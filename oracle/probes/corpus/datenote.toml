@@ -1,0 +1,117 @@
+about = "Date Book: an event with an alarm and a note, moved to another day"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [126, 30]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [60, 40]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Walk"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [88, 153]
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [70, 95]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [110, 147]
+
+[[timeline]]
+at = 19.80
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+keys = "Bring"
+
+[[timeline]]
+at = 21.85
+picture = "p7"
+
+[[timeline]]
+at = 22.20
+tap = [20, 153]
+
+[[timeline]]
+at = 24.20
+picture = "p8"
+
+[[timeline]]
+at = 24.55
+tap = [88, 153]
+
+[[timeline]]
+at = 26.55
+picture = "p9"
+
+[[timeline]]
+at = 26.90
+tap = [80, 78]
+
+[[timeline]]
+at = 28.90
+picture = "p10"
+
+[[timeline]]
+at = 29.25
+tap = [60, 80]
+
+[[timeline]]
+at = 31.25
+picture = "p11"
+
+[[timeline]]
+at = 31.60
+tap = [20, 147]
+
+[[timeline]]
+at = 33.60
+picture = "p12"
+
+[[timeline]]
+at = 33.95
+tap = [153, 7]
+
+[[timeline]]
+at = 35.95
+picture = "p13"

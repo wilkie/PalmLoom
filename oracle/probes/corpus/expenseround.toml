@@ -1,0 +1,141 @@
+about = "Expense: an item given an amount, its type, details, and Show"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 65]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "12"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [40, 20]
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [60, 40]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [60, 153]
+
+[[timeline]]
+at = 19.80
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+tap = [90, 45]
+
+[[timeline]]
+at = 22.15
+picture = "p7"
+
+[[timeline]]
+at = 22.50
+tap = [90, 55]
+
+[[timeline]]
+at = 24.50
+picture = "p8"
+
+[[timeline]]
+at = 24.85
+tap = [20, 147]
+
+[[timeline]]
+at = 26.85
+picture = "p9"
+
+[[timeline]]
+at = 27.20
+tap = [95, 153]
+
+[[timeline]]
+at = 29.20
+picture = "p10"
+
+[[timeline]]
+at = 29.55
+tap = [100, 40]
+
+[[timeline]]
+at = 31.55
+picture = "p11"
+
+[[timeline]]
+at = 31.90
+tap = [100, 50]
+
+[[timeline]]
+at = 33.90
+picture = "p12"
+
+[[timeline]]
+at = 34.25
+tap = [20, 147]
+
+[[timeline]]
+at = 36.25
+picture = "p13"
+
+[[timeline]]
+at = 36.60
+tap = [14, 206]
+
+[[timeline]]
+at = 37.90
+picture = "p14"
+
+[[timeline]]
+at = 38.25
+tap = [60, 7]
+
+[[timeline]]
+at = 40.25
+picture = "p15"
+
+[[timeline]]
+at = 40.60
+tap = [80, 20]
+
+[[timeline]]
+at = 42.60
+picture = "p16"
