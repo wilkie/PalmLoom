@@ -309,7 +309,7 @@ impl Engine {
     /// Every database's local ID, as `DmGetDatabase` gives them.
     fn directory(&self) -> Vec<u32> {
         let rom = self.rom_databases.iter().map(|database| database.id);
-        rom.chain(self.dm.made_ids()).chain([super::launched::SELF]).collect()
+        rom.chain(self.dm.made_ids()).chain((!self.dm.own_deleted).then_some(super::launched::SELF)).collect()
     }
 
     fn card_zero(&mut self, trap: &str) -> Answer {
@@ -321,6 +321,9 @@ impl Engine {
 
     /// The probe's own database's bytes, as `DmDatabaseSize` gives them.
     pub(super) fn own_database_size(&self) -> u32 {
+        if self.dm.own_deleted {
+            return 0;
+        }
         let count = self.own.1.len() as u32;
         let data: u32 = self.own.1.iter().map(|(.., bytes)| bytes.len() as u32).sum();
         data + 84 + 22 * count

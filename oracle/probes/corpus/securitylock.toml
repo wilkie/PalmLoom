@@ -1,0 +1,77 @@
+about = "Security: a password given, and Turn Off & Lock asked for, the device awake again at once"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [24, 135]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [120, 57]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "ab"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [20, 147]
+
+[[timeline]]
+at = 14.85
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+keys = "ab"
+
+[[timeline]]
+at = 17.15
+picture = "p5"
+
+[[timeline]]
+at = 17.50
+tap = [20, 147]
+
+[[timeline]]
+at = 19.50
+picture = "p6"
+
+[[timeline]]
+at = 19.85
+tap = [80, 132]
+
+[[timeline]]
+at = 21.85
+picture = "p7"
+
+[[timeline]]
+at = 22.20
+tap = [20, 147]
+
+[[timeline]]
+at = 24.20
+picture = "p8"

@@ -1,0 +1,85 @@
+about = "The Launcher's Category: the installed program moved to another, and shown in it"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [14, 206]
+
+[[timeline]]
+at = 6.25
+picture = "p1"
+
+[[timeline]]
+at = 6.60
+tap = [20, 42]
+
+[[timeline]]
+at = 8.60
+picture = "p2"
+
+[[timeline]]
+at = 8.95
+tap = [100, 57]
+
+[[timeline]]
+at = 10.95
+picture = "p3"
+
+[[timeline]]
+at = 11.30
+tap = [100, 68]
+
+[[timeline]]
+at = 13.30
+picture = "p4"
+
+[[timeline]]
+at = 13.65
+tap = [20, 147]
+
+[[timeline]]
+at = 15.65
+picture = "p5"
+
+[[timeline]]
+at = 16.00
+tap = [145, 7]
+
+[[timeline]]
+at = 18.00
+picture = "p6"
+
+[[timeline]]
+at = 18.35
+tap = [145, 30]
+
+[[timeline]]
+at = 20.35
+picture = "p7"
+
+[[timeline]]
+at = 20.70
+tap = [145, 7]
+
+[[timeline]]
+at = 22.70
+picture = "p8"
+
+[[timeline]]
+at = 23.05
+tap = [145, 20]
+
+[[timeline]]
+at = 25.05
+picture = "p9"

@@ -471,7 +471,11 @@ impl Engine {
         let mut ran: Vec<(u32, u32, bool)> = pens.chain(buttons.map(|at| (at, at, false))).collect();
         ran.sort_unstable();
         for (down, lift, pen) in ran {
-            while due <= down.min(now) {
+            // Not with the pen down, from its touch on [read out: Palm III
+            // ROM 3.0 +$6469C; measured: case:corpus/launcherbeam, due two
+            // ticks after one].
+            let before = if pen { down.saturating_sub(PEN_SEEN) } else { down };
+            while due <= before.min(now) {
                 run(due);
                 due += BATTERY_AGAIN;
             }

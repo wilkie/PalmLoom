@@ -1,0 +1,125 @@
+about = "Security: private records hidden, a password given, and it asked for to show them"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [24, 135]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [140, 35]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+tap = [20, 147]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+tap = [120, 57]
+
+[[timeline]]
+at = 15.40
+picture = "p4"
+
+[[timeline]]
+at = 15.75
+keys = "ab"
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [20, 147]
+
+[[timeline]]
+at = 19.55
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+keys = "ab"
+
+[[timeline]]
+at = 21.85
+picture = "p7"
+
+[[timeline]]
+at = 22.20
+tap = [20, 147]
+
+[[timeline]]
+at = 24.20
+picture = "p8"
+
+[[timeline]]
+at = 24.55
+tap = [107, 35]
+
+[[timeline]]
+at = 26.55
+picture = "p9"
+
+[[timeline]]
+at = 26.90
+keys = "xy"
+
+[[timeline]]
+at = 28.60
+picture = "p10"
+
+[[timeline]]
+at = 28.95
+tap = [20, 147]
+
+[[timeline]]
+at = 30.95
+picture = "p11"
+
+[[timeline]]
+at = 31.30
+tap = [20, 147]
+
+[[timeline]]
+at = 33.30
+picture = "p12"
+
+[[timeline]]
+at = 33.65
+keys = "ab"
+
+[[timeline]]
+at = 35.35
+picture = "p13"
+
+[[timeline]]
+at = 35.70
+tap = [20, 147]
+
+[[timeline]]
+at = 37.70
+picture = "p14"

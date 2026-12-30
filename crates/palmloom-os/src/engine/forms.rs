@@ -1557,7 +1557,7 @@ impl Engine {
                 self.table_height_changed(table, event).map(|()| true)
             }
             MENU_EVENT => match self.focused_field(form)? {
-                Some(field) => self.field_edit_command(field, self.read16(event + 8)?),
+                Some(field) => self.edit_menu_command(field, self.read16(event + 8)?),
                 None => Ok(false),
             },
             KEY_DOWN_EVENT => self.form_key(form, event),
@@ -4830,15 +4830,24 @@ impl Engine {
     /// An item of a dialog's menu done to the field with the focus.
     fn dialog_item(&mut self, form: u32, item: u16) -> Answer {
         if let Some(field) = self.focused_field(form)?
-            && !self.field_edit_command(field, item)?
+            && !self.edit_menu_command(field, item)?
         {
-            match item {
-                EDIT_KEYBOARD => self.keyboard(DEFAULT_KEYBOARD)?,
-                EDIT_GRAFFITI => self.graffiti_help(0xFF)?,
-                _ => return fault(format!("a dialog's menu's item {item}: not measured")),
-            }
+            return fault(format!("a dialog's menu's item {item}: not measured"));
         }
         Ok(())
+    }
+
+    /// An item of the system's Edit menu, the last two the keyboard and
+    /// Graffiti's strokes: whether it was one of them [read out: Palm III
+    /// ROM 3.0 +$3E37E to +$3E40C; measured: case:corpus/wwalk411, Expense's
+    /// Receipt Details, a form of the program's own].
+    fn edit_menu_command(&mut self, field: u32, item: u16) -> Result<bool, Stop> {
+        match item {
+            EDIT_KEYBOARD => self.keyboard(DEFAULT_KEYBOARD)?,
+            EDIT_GRAFFITI => self.graffiti_help(0xFF)?,
+            _ => return self.field_edit_command(field, item),
+        }
+        Ok(true)
     }
 
     /// The keys queued, taken.

@@ -1,0 +1,93 @@
+about = "Address Book: a name written, its details and note, looked up"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [24, 30]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [114, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Quill"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [60, 153]
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [78, 127]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [20, 147]
+
+[[timeline]]
+at = 19.80
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+tap = [20, 153]
+
+[[timeline]]
+at = 22.15
+picture = "p7"
+
+[[timeline]]
+at = 22.50
+keys = "q"
+
+[[timeline]]
+at = 24.20
+picture = "p8"
+
+[[timeline]]
+at = 24.55
+tap = [60, 20]
+
+[[timeline]]
+at = 26.55
+picture = "p9"
+
+[[timeline]]
+at = 26.90
+tap = [20, 153]
+
+[[timeline]]
+at = 28.90
+picture = "p10"

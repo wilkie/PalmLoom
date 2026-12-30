@@ -2357,6 +2357,26 @@ the same every time. In 350 ms some make others, not the same ones each
 time, and are refused. The low battery's key comes at any tick the pen is
 down, not at its touch and its lift alone (traced).
 
+Walks with a purpose found more than twelve by chance. The Launcher's own
+menus (`launchermenus`, `launcherinfo`, `launcherdelete`,
+`launchercategory`, `launcherbeam`, `launcherlist`), a button given to the
+installed program (`buttonspanel`) and a password (`securityset`,
+`securitylock`): the installed program, left for the Launcher, was still
+taken as open, and could not be deleted. It can be now, and is gone from
+every list; a probe whose Launcher is its subcall is still open
+(`launcherdeleteyes`). The system's timer does not read the battery from
+the pen's touch on, rather than from when the pen is seen. And of the
+twelve chance walks with quicker writing ten agreed at once, one falls on
+the insertion point's turn, and `wwalk411` found that `FrmHandleEvent`
+opens the keyboard and Graffiti's strokes itself for the Edit menu's last
+two items, where ours did so in the system's dialogs alone.
+
+Rounds of the built-in programs agreed at the first attempt: a memo given a
+category, made private and hidden (`memoround`), deleted and beamed
+(`memomenus`), an address (`addrround`), items to do and Purge
+(`todoround`), an event repeated by the week (`dateround`), and the Formats,
+Owner and ShortCuts panels (`panelformats`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

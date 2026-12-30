@@ -1,0 +1,133 @@
+about = "Memo Pad: a memo written, given a category and made private, hidden by Security, and none beamed"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 100]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Zebra"
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.10
+tap = [60, 153]
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [75, 110]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [75, 110]
+
+[[timeline]]
+at = 19.80
+picture = "p6"
+
+[[timeline]]
+at = 20.15
+tap = [65, 124]
+
+[[timeline]]
+at = 22.15
+picture = "p7"
+
+[[timeline]]
+at = 22.50
+tap = [20, 147]
+
+[[timeline]]
+at = 24.50
+picture = "p8"
+
+[[timeline]]
+at = 24.85
+tap = [20, 153]
+
+[[timeline]]
+at = 26.85
+picture = "p9"
+
+[[timeline]]
+at = 27.20
+tap = [14, 178]
+
+[[timeline]]
+at = 30.20
+picture = "p10"
+
+[[timeline]]
+at = 30.55
+tap = [24, 135]
+
+[[timeline]]
+at = 33.95
+picture = "p11"
+
+[[timeline]]
+at = 34.30
+tap = [140, 35]
+
+[[timeline]]
+at = 36.30
+picture = "p12"
+
+[[timeline]]
+at = 36.65
+tap = [20, 147]
+
+[[timeline]]
+at = 38.65
+picture = "p13"
+
+[[timeline]]
+at = 39.00
+tap = [14, 178]
+
+[[timeline]]
+at = 42.00
+picture = "p14"
+
+[[timeline]]
+at = 42.35
+tap = [75, 100]
+
+[[timeline]]
+at = 45.75
+picture = "p15"

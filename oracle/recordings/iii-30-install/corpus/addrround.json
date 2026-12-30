@@ -1,0 +1,211 @@
+{
+  "case": "corpus/addrround",
+  "caseHash": "sha256:0b97b5d29aac9fbf0eda1fcc2c42e41fc4b183505e1adf45beb4e657124e33fd",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "44E9B67B 4448 0 0 159 157"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "B89E2484 1943 0 0 159 159"
+        },
+        {
+          "args": "p2",
+          "function": "drawn",
+          "result": "F71E7125 3312 0 0 159 159"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "D7959DCE 3438 0 0 159 159"
+        },
+        {
+          "args": "p4",
+          "function": "drawn",
+          "result": "E7926710 5423 0 0 159 159"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "C821961B 5440 0 0 159 159"
+        },
+        {
+          "args": "p6",
+          "function": "drawn",
+          "result": "A5D6D579 6224 0 0 159 159"
+        },
+        {
+          "args": "p7",
+          "function": "drawn",
+          "result": "9A3157D2 3049 0 0 159 159"
+        },
+        {
+          "args": "p8",
+          "function": "drawn",
+          "result": "9A3157D2 3049 0 0 159 159"
+        },
+        {
+          "args": "p9",
+          "function": "drawn",
+          "result": "8C66A680 3402 0 0 159 159"
+        },
+        {
+          "args": "p10",
+          "function": "drawn",
+          "result": "453FB070 3565 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "picture": "p0"
+    },
+    {
+      "at": 4.95,
+      "tap": [
+        24,
+        30
+      ]
+    },
+    {
+      "at": 8.35,
+      "picture": "p1"
+    },
+    {
+      "at": 8.7,
+      "tap": [
+        114,
+        153
+      ]
+    },
+    {
+      "at": 10.7,
+      "picture": "p2"
+    },
+    {
+      "at": 11.05,
+      "keys": "Quill"
+    },
+    {
+      "at": 12.75,
+      "picture": "p3"
+    },
+    {
+      "at": 13.1,
+      "tap": [
+        60,
+        153
+      ]
+    },
+    {
+      "at": 15.1,
+      "picture": "p4"
+    },
+    {
+      "at": 15.45,
+      "tap": [
+        78,
+        127
+      ]
+    },
+    {
+      "at": 17.45,
+      "picture": "p5"
+    },
+    {
+      "at": 17.8,
+      "tap": [
+        20,
+        147
+      ]
+    },
+    {
+      "at": 19.8,
+      "picture": "p6"
+    },
+    {
+      "at": 20.15,
+      "tap": [
+        20,
+        153
+      ]
+    },
+    {
+      "at": 22.15,
+      "picture": "p7"
+    },
+    {
+      "at": 22.5,
+      "keys": "q"
+    },
+    {
+      "at": 24.2,
+      "picture": "p8"
+    },
+    {
+      "at": 24.55,
+      "tap": [
+        60,
+        20
+      ]
+    },
+    {
+      "at": 26.55,
+      "picture": "p9"
+    },
+    {
+      "at": 26.9,
+      "tap": [
+        20,
+        153
+      ]
+    },
+    {
+      "at": 28.9,
+      "picture": "p10"
+    }
+  ]
+}

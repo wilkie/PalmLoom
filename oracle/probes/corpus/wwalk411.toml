@@ -1,0 +1,199 @@
+about = "A walk at random through the system's own programs, the pen written and dragged with, half a second a stroke and up, seed 411"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [75, 67]
+
+[[timeline]]
+at = 7.80
+stroke = [[155, 73], [155, 148]]
+over = 0.6
+
+[[timeline]]
+at = 9.60
+tap = [20, 153]
+
+[[timeline]]
+at = 11.40
+keys = "Call"
+
+[[timeline]]
+at = 13.00
+tap = [20, 153]
+
+[[timeline]]
+at = 15.00
+stroke = [[155, 104], [155, 148]]
+over = 0.6
+
+[[timeline]]
+at = 16.80
+tap = [20, 153]
+
+[[timeline]]
+at = 18.60
+keys = "Milk"
+
+[[timeline]]
+at = 20.20
+tap = [60, 153]
+
+[[timeline]]
+at = 21.95
+picture = "p0"
+
+[[timeline]]
+at = 22.55
+tap = [14, 206]
+
+[[timeline]]
+at = 23.75
+tap = [40, 7]
+
+[[timeline]]
+at = 24.75
+tap = [28, 64]
+
+[[timeline]]
+at = 26.95
+tap = [14, 206]
+
+[[timeline]]
+at = 28.15
+tap = [10, 7]
+
+[[timeline]]
+at = 29.15
+tap = [71, 75]
+
+[[timeline]]
+at = 31.35
+picture = "p1"
+
+[[timeline]]
+at = 31.70
+tap = [120, 7]
+
+[[timeline]]
+at = 33.50
+picture = "p2"
+
+[[timeline]]
+at = 33.85
+tap = [14, 206]
+
+[[timeline]]
+at = 35.05
+tap = [10, 7]
+
+[[timeline]]
+at = 36.05
+tap = [77, 64]
+
+[[timeline]]
+at = 38.00
+picture = "p3"
+
+[[timeline]]
+at = 38.60
+tap = [14, 206]
+
+[[timeline]]
+at = 39.80
+tap = [10, 7]
+
+[[timeline]]
+at = 40.80
+tap = [31, 42]
+
+[[timeline]]
+at = 43.00
+tap = [63, 40]
+
+[[timeline]]
+at = 44.60
+picture = "p4"
+
+[[timeline]]
+at = 44.95
+tap = [14, 206]
+
+[[timeline]]
+at = 46.15
+tap = [40, 7]
+
+[[timeline]]
+at = 47.15
+tap = [53, 75]
+
+[[timeline]]
+at = 49.35
+tap = [95, 44]
+
+[[timeline]]
+at = 50.95
+picture = "p5"
+
+[[timeline]]
+at = 51.30
+tap = [14, 206]
+
+[[timeline]]
+at = 52.50
+tap = [70, 7]
+
+[[timeline]]
+at = 53.50
+tap = [28, 53]
+
+[[timeline]]
+at = 55.70
+tap = [14, 206]
+
+[[timeline]]
+at = 56.90
+tap = [70, 7]
+
+[[timeline]]
+at = 57.90
+tap = [15, 31]
+
+[[timeline]]
+at = 59.85
+picture = "p6"
+
+[[timeline]]
+at = 60.45
+keys = "12"
+
+[[timeline]]
+at = 62.05
+tap = [14, 206]
+
+[[timeline]]
+at = 63.25
+tap = [40, 7]
+
+[[timeline]]
+at = 64.25
+tap = [51, 64]
+
+[[timeline]]
+at = 66.45
+tap = [146, 178]
+
+[[timeline]]
+at = 69.45
+picture = "p7"
+
+[[timeline]]
+at = 69.80
+picture = "p8"

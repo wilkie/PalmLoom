@@ -161,6 +161,8 @@ pub(super) struct DataManager {
     /// The ROM's databases open, by reference: a program's own, opened
     /// for its resources.
     rom_open: BTreeMap<u32, u32>,
+    /// Whether the program installed has been deleted.
+    pub(super) own_deleted: bool,
     /// Those of them opened to write, which only the program's own is.
     to_write: BTreeSet<u32>,
     /// What the system keeps of each open database, by reference: the
@@ -469,7 +471,22 @@ impl Engine {
             return Ok(());
         }
         if id == super::launched::SELF {
-            return self.dm_error(ERR_DATABASE_OPEN);
+            // Open while it runs, and while a program it launched does
+            // [measured: case:launcherdeleteyes, the probe's Launcher].
+            let open = !self.installed
+                || self.running.is_none()
+                || self.dm.rom_open.values().any(|&open| open == id);
+            if open {
+                return self.dm_error(ERR_DATABASE_OPEN);
+            }
+            // The program installed, another running: gone from every list,
+            // nothing left to find it by [measured:
+            // case:corpus/launcherdelete].
+            let (header, resources) = &mut *self.own;
+            (header.name, header.kind.0, header.creator.0) = (Vec::new(), [0; 4], [0; 4]);
+            resources.clear();
+            self.dm.own_deleted = true;
+            return self.dm_error(0);
         }
         let Some(index) = self
             .dm
@@ -2816,12 +2833,11 @@ impl Engine {
         // the reset's, installed after them, and before those installed
         // with it or made since [measured: the corpus's Database, its
         // list "Sort by Default"].
-        let own = (
-            super::launched::SELF,
-            u32::from_be_bytes(self.own.0.kind.0),
-            u32::from_be_bytes(self.own.0.creator.0),
-        );
-        made(false).chain([own]).chain(made(true)).chain(rom).collect()
+        let own = (!self.dm.own_deleted).then(|| {
+            let header = &self.own.0;
+            (super::launched::SELF, u32::from_be_bytes(header.kind.0), u32::from_be_bytes(header.creator.0))
+        });
+        made(false).chain(own).chain(made(true)).chain(rom).collect()
     }
 
     /// `Err DmSetDatabaseInfo(UInt16 cardNo, LocalID dbID, const Char
