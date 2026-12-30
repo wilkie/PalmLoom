@@ -1,0 +1,3 @@
+about = "Calls PalmLoom declined for want of a measurement: local IDs, resources by handle, categories with no app info"
+configurations = ["iii-30"]
+timeout = 300

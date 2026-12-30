@@ -245,9 +245,16 @@ impl Engine {
                 }
                 on_silkscreen
             }
+            //
+            // The button's only where it is lifted on the same one too, its
+            // `penUpEvent` telling both points [read out: +$16AB4; measured:
+            // case:corpus/heldbelow].
             PEN_UP if on_silkscreen => {
+                let end = (self.read16(event + 12)? as i16, self.read16(event + 14)? as i16);
                 let button = BUTTONS.iter().find(|([left, top, width, height], _)| {
-                    (*left..left + width).contains(&x) && (*top..top + height).contains(&y)
+                    [(x, y), end]
+                        .iter()
+                        .all(|(x, y)| (*left..left + width).contains(x) && (*top..top + height).contains(y))
                 });
                 if let Some(&(_, key)) = button {
                     self.enqueue_key(key);

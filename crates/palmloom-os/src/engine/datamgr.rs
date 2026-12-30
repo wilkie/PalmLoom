@@ -2005,7 +2005,8 @@ impl Engine {
     pub(super) fn category_names(&mut self, reference: u32) -> Result<Vec<Vec<u8>>, Stop> {
         let (database, _) = self.opened(reference)?;
         let Some(app_info) = database.app_info else {
-            return fault("the categories of a database with no app info: not measured");
+            // [measured: case:declined].
+            return no_chunk().map(|()| Vec::new());
         };
         let (at, _) = self.handle_chunk(app_info)?;
         (0..16)
@@ -2234,13 +2235,19 @@ impl Engine {
     }
 
     /// `LocalID MemPtrToLocalID(MemPtr p)`: of a chunk of no handle, the
-    /// pointer, even [measured: case:traps40].
+    /// pointer, even [measured: case:traps40]. Of any other address, how far
+    /// it is into its card, whatever is there [read out: +$A99C; measured:
+    /// case:declined].
     pub(super) fn mem_ptr_to_local_id(&mut self) -> Answer {
+        const CARD: u32 = 0x1000_0000;
         let pointer = self.arg32(0)?;
-        if self.local_named(pointer) != Some((false, pointer)) {
-            return fault(format!("MemPtrToLocalID of {pointer:08x}: not measured"));
-        }
-        self.cpu.registers.d[0] = pointer;
+        self.cpu.registers.d[0] = if self.local_named(pointer) == Some((false, pointer)) {
+            pointer
+        } else if pointer < CARD {
+            pointer.wrapping_sub(CARD)
+        } else {
+            pointer % CARD
+        };
         Ok(())
     }
 
@@ -3153,10 +3160,16 @@ impl Engine {
         let handle = self.arg32(10)?;
         // Of the ROM's and the program's own [measured: case:romopened].
         if let Some(kept) = self.kept_resources(reference) {
-            if handle != 0 {
-                return fault("DmFindResource by its handle in a program's database: not measured");
-            }
-            let found = kept.iter().position(|&(of, at)| u32::from_be_bytes(of) == kind && at == id);
+            // By its handle, where one is given, as of one in RAM [measured:
+            // case:declined].
+            let source = self.rom_opened(reference).filter(|&id| id != self.running.unwrap_or(super::launched::SELF));
+            let found = kept.iter().position(|&(of, at)| {
+                if handle == 0 {
+                    u32::from_be_bytes(of) == kind && at == id
+                } else {
+                    self.got.get(&handle) == Some(&(of, at, source.unwrap_or(0)))
+                }
+            });
             self.cpu.registers.d[0] = found.map_or(0xFFFF, |index| index as u32);
             return Ok(());
         }
@@ -3453,13 +3466,24 @@ impl Engine {
 
     /// `MemHandle DmResizeResource(MemHandle resourceH, UInt32 newSize)`:
     /// of an open database's in RAM, the same handle; a change counted
-    /// [read out: +$1246C; measured: case:dmothers#resources].
+    /// [read out: +$1246C; measured: case:dmothers#resources]. Of a handle no
+    /// open database has, or of one open to read only, the device's error
+    /// [measured: case:declined].
     pub(super) fn dm_resize_resource(&mut self) -> Answer {
         let (handle, size) = (self.arg32(0)?, self.arg32(4)?);
-        let Some(at) = self.dm.databases.iter().position(|database| {
+        let holder = self.dm.order.iter().rev().copied().find(|&reference| {
+            self.open_resources(reference)
+                .is_some_and(|resources| resources.iter().any(|&(.., held)| held == handle))
+        });
+        let writable = match holder {
+            Some(reference) => self.opened(reference)?.1 & 0x0002 != 0,
+            None => false,
+        };
+        let holding = self.dm.databases.iter().position(|database| {
             database.opens > 0 && database.resources.iter().any(|resource| resource.handle == handle)
-        }) else {
-            return fault("DmResizeResource of no open database's in RAM: not measured");
+        });
+        let Some(at) = holding.filter(|_| writable) else {
+            return fatal("DataMgr.c", 5672, "Err resizing rsrc");
         };
         // More than a chunk holds, none [measured: case:refused].
         if size > super::memory::MOST_IN_CHUNK {

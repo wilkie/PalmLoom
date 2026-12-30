@@ -422,7 +422,8 @@ impl Engine {
 
     /// `LocalIDKind MemLocalIDKind(LocalID local)` of a database: a
     /// pointer's for the ROM's, a handle's for those in RAM [measured:
-    /// case:dbdirectory].
+    /// case:dbdirectory]. Of any other number, by its lowest bit, as the
+    /// device's of all [read out: +$A9D4; measured: case:declined].
     pub(super) fn mem_local_id_kind(&mut self) -> Answer {
         let local = self.arg32(0)?;
         let kind = if self.rom_database(local).is_some() {
@@ -434,7 +435,7 @@ impl Engine {
             // case:traps40].
             u32::from(handle)
         } else {
-            return fault(format!("MemLocalIDKind of {local:08x}, not a database's: not measured"));
+            local & 1
         };
         self.cpu.registers.d[0] = kind;
         Ok(())

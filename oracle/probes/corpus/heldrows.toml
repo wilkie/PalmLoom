@@ -1,0 +1,179 @@
+about = "To Do's and the Date Book's rows pictured with the pen dragged off them, back and onto others"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 135]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [20, 153]
+
+[[timeline]]
+at = 10.70
+picture = "p2"
+
+[[timeline]]
+at = 11.05
+keys = "Alpha"
+
+[[timeline]]
+at = 12.75
+tap = [20, 153]
+
+[[timeline]]
+at = 14.75
+keys = "Beta"
+
+[[timeline]]
+at = 16.45
+tap = [80, 120]
+
+[[timeline]]
+at = 18.45
+stroke = [[6, 20], [6, 31]]
+over = 1.5
+
+[[timeline]]
+at = 19.87
+picture = "p3"
+
+[[timeline]]
+at = 20.90
+picture = "p4"
+
+[[timeline]]
+at = 21.25
+stroke = [[6, 20], [6, 60], [6, 20]]
+over = 1.5
+
+[[timeline]]
+at = 22.57
+picture = "p5"
+
+[[timeline]]
+at = 23.70
+picture = "p6"
+
+[[timeline]]
+at = 24.05
+stroke = [[17, 20], [17, 80], [17, 20]]
+over = 1.5
+
+[[timeline]]
+at = 25.37
+picture = "p7"
+
+[[timeline]]
+at = 26.50
+picture = "p8"
+
+[[timeline]]
+at = 26.85
+stroke = [[17, 31], [17, 31]]
+over = 1.2
+
+[[timeline]]
+at = 27.50
+picture = "p9"
+
+[[timeline]]
+at = 29.00
+picture = "p10"
+
+[[timeline]]
+at = 29.35
+stroke = [[60, 20], [60, 31]]
+over = 1.5
+
+[[timeline]]
+at = 31.65
+picture = "p12"
+
+[[timeline]]
+at = 32.15
+stroke = [[60, 31], [60, 90], [60, 31]]
+over = 1.5
+
+[[timeline]]
+at = 34.45
+picture = "p14"
+
+[[timeline]]
+at = 34.95
+tap = [14, 178]
+
+[[timeline]]
+at = 37.95
+picture = "p15"
+
+[[timeline]]
+at = 38.30
+tap = [126, 30]
+
+[[timeline]]
+at = 41.70
+picture = "p16"
+
+[[timeline]]
+at = 42.05
+stroke = [[10, 42], [10, 64]]
+over = 1.5
+
+[[timeline]]
+at = 43.37
+picture = "p17"
+
+[[timeline]]
+at = 44.50
+picture = "p18"
+
+[[timeline]]
+at = 44.85
+stroke = [[10, 42], [60, 42]]
+over = 1.5
+
+[[timeline]]
+at = 46.17
+picture = "p19"
+
+[[timeline]]
+at = 47.30
+picture = "p20"
+
+[[timeline]]
+at = 47.65
+stroke = [[60, 42], [60, 64]]
+over = 1.5
+
+[[timeline]]
+at = 49.95
+picture = "p22"
+
+[[timeline]]
+at = 50.45
+stroke = [[10, 64], [10, 150], [10, 64]]
+over = 1.5
+
+[[timeline]]
+at = 51.77
+picture = "p23"
+
+[[timeline]]
+at = 52.90
+picture = "p24"

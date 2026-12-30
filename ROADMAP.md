@@ -2441,6 +2441,17 @@ difference was a tie and no fault: the pen lifted five hundred ticks to the
 tick after the battery was last read, and the device read it a hair too soon to
 count. The walk was moved by a fifth of a second.
 
+Two more (`heldbelow`, `heldrows`) held the pen on the buttons below the screen
+and dragged it off them and onto others, and did the same over To Do's and the
+Date Book's rows. A button there is pressed only where the pen comes up on the
+one it went down on; ours had asked only where it went down. The rows were
+right already: what differed was a checkbox turned over at the picture's own
+tick and the insertion point's blink, which the device flickers while a field
+is held. A probe, `declined`, asked for calls refused till now: what kind of
+local ID a number is, a program's own resource found by its handle, a resource
+resized that is no open database's or is open to read only (the device's "Err
+resizing rsrc"), and the categories of a database with no app info.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
