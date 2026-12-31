@@ -2757,6 +2757,12 @@ makes that one's window the one drawn in, not only the active one; and a form
 deleted, or made active again, after that gives no exit of a window that was
 not the active one.
 
+And of what is tapped: `tapzoo` to `tapzoo4`, twenty forms of lists, popup
+triggers, scroll bars and menus made at random and tapped at random. Lists and
+popups agreed at once. The menu's bar tapped so that its open pull-down closes
+and none opens gives a `winEnterEvent` alone, where ours gave an exit too; and a
+scroll bar's part tapped scrolls once however short the tap.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

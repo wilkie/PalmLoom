@@ -1070,6 +1070,8 @@ impl Engine {
         // Whether the pull-down open is the one that was as the pen went
         // down on its title.
         let mut kept = on_bar && current != NO_MENU;
+        // Whether one was opened as it was followed.
+        let mut opened = false;
         for (index, (tick, (x, y))) in samples.into_iter().enumerate() {
             let lifted = index >= since;
             if on_bar {
@@ -1084,6 +1086,7 @@ impl Engine {
                         self.held_to(tick)?;
                         self.change_pull_down(bar, to)?;
                         (current, kept) = (to, false);
+                        opened |= to != NO_MENU;
                     }
                     continue;
                 }
@@ -1124,6 +1127,16 @@ impl Engine {
             // [measured: case:datemenus#title, #reopened].
             if kept {
                 self.change_pull_down(bar, NO_MENU)?;
+            }
+            // The bar the active window already, the pen gone down in it
+            // from its pull-down, and none made active since: an enter
+            // alone [read out: Palm III ROM 3.0 +$4A3E4; measured:
+            // case:tapzoo#2, case:tapzoo2#13].
+            let window = self.read32(bar + BAR_WIN)?;
+            if !opened && self.events.active == window {
+                self.enter_alone(window);
+                self.draw = window;
+                return Ok(());
             }
             return self.bar_active(bar);
         }

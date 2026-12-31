@@ -311,7 +311,10 @@ impl Engine {
         let moved = (i32::from(value) + step).clamp(i32::from(min?), i32::from(max?)) as i16;
         let mut row = self.event_point(event)?.1;
         // Of a tap, five ticks less, as a repeating button's.
-        let short = if self.drag_timed().is_empty() { PEN_SHORT } else { 0 };
+        // As it is entered, only whether the pen is down then [read out:
+        // Palm III ROM 3.0 +$5031C, +$5041C; measured: case:tapzoo#3].
+        let entering = due == self.events.ticks;
+        let short = if entering || !self.drag_timed().is_empty() { 0 } else { PEN_SHORT };
         loop {
             let point = self.settled(&mut row)?;
             if self.pen_up_by(due + short) || self.pen_up_by(self.events.ticks) {

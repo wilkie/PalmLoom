@@ -1,0 +1,3 @@
+about = "Lists, popup triggers, scroll bars and menus made at random, tapped at random, seed 2"
+configurations = ["iii-30"]
+timeout = 900
