@@ -1380,6 +1380,8 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `FplMul`, `FplDiv`, `FplAdd`, `FplSub`, `FplFloatToLong` | 2,850, 2,830, 1,080, 1,000, 950 |
 | `DateAdjust` | 3,800 within a month; into another, up to 13,500, not told apart |
 | `FldDelete` of all of a field's text | 41,500 |
+| `FldInsert` in a field with no text's block | 30,000 more (24,000 to 37,000) |
+| `FldRecalculateField` | 270 of one line; of more, 26,000 (22,900 to 29,300) |
 
 Some 140 more cost nearly the same whatever they are given, from
 `FrmSetEventHandler`'s 270 to `SysCopyStringResource`'s 33,000, and were charged nothing

@@ -1150,6 +1150,7 @@ impl Engine {
     fn put_in(&mut self, field: u32, text: &[u8], typed: bool) -> Result<bool, Stop> {
         let was_top = self.top_line(field);
         let was_line = self.insertion_line(field, &self.shape(field)?);
+        let blockless = self.read32(field + HANDLE)? == 0;
         let mut whole = self.field_text(field)?;
         let (first, last) = self.selection(field)?;
         let (from, to) = if first < last {
@@ -1182,13 +1183,15 @@ impl Engine {
         // Put in, not typed, the field is drawn again whole, as
         // `FldDrawField` costs, its text wrapped again: 37,000 clocks and
         // 290 a character of it (case:trapcost23, a character put in 10
-        // lines of 10 and of 30, anywhere in them). Typed, `typed_cost`.
+        // lines of 10 and of 30, anywhere in them); in a field with no text's
+        // block, 30,000 more, one made and its lines too (24,000 to 37,000:
+        // `case:corpus/timezonekeys`, its trace). Typed, `typed_cost`.
         if typed && self.shown(field)? {
             let cost = self.typed_cost(field, was_line, was_top)?;
             self.spend(cost);
         }
         if !typed && self.shown(field)? {
-            let again = self.field_draw_cost(field)? + 37_000.0 + 290.0 * count(whole.len());
+            let again = self.field_draw_cost(field)? + 37_000.0 + 290.0 * count(whole.len()) + if blockless { 30_000.0 } else { 0.0 };
             self.spend(again);
             let scrolled = self.scroll_cost(field, was_top)?;
             self.spend(scrolled);

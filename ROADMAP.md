@@ -2595,9 +2595,10 @@ device itself, run by hand three times, drew others than its recording has.
 What was furthest off then was one program's drawing: `bgv1_3b1` sets the
 screen to two bits a pixel, where a copy was charged by a law fitted at one.
 The law read out of the ROM holds there with its columns counted in bits, and
-a bitmap drawn is that copy and its widening. `FldInsert` (in `timezone`, a
-fifth of a tick too little), `FldRecalculateField` and
-`FrmCopyLabel` are the furthest off now.
+a bitmap drawn is that copy and its widening. `FldInsert` was a fifth of a
+tick too little in a field whose text has no block yet (`timezone`), and
+`FldRecalculateField` was charged nothing where it lays the lines again; one
+of one line it leaves. `FrmCopyLabel` is the furthest off now.
 
 ## Risks
 

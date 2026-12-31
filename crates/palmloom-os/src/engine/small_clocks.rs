@@ -6,7 +6,7 @@
 //! took past what PalmLoom did, a sixth of the calls cut off at either end
 //! (oracle/README.md, "What the calls of real programs cost").
 
-use super::fields::HANDLE;
+use super::fields::{HANDLE, SINGLE_LINE};
 use super::forms::{ATTR, LABEL, TITLE_FONT, USABLE, VISIBLE};
 use super::{Engine, Stop};
 
@@ -65,7 +65,6 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA138, 640.0), // FldGetBounds
     (0xA139, 240.0), // FldGetTextPtr
     (0xA13C, 6_900.0), // FldPaste
-    (0xA13D, 270.0), // FldRecalculateField
     (0xA146, 2_150.0), // FldSetInsPtPosition
     (0xA149, 2_430.0), // FldGetTextHeight
     (0xA14B, 240.0), // FldGetTextLength
@@ -197,6 +196,9 @@ impl Engine {
         Ok(match selector {
             // FplLongToFloat: a number is shifted till its top bit is set.
             0xA0E4 => if self.arg32(4)? == 0 { 600.0 } else { 3_150.0 },
+            // FldRecalculateField: nothing of a field of one line [read out:
+            // +$36746]; another's lines laid again, 22,900 to 29,300.
+            0xA13D => if self.read16(self.arg32(0)? + 10)? & SINGLE_LINE == 0 { 26_000.0 } else { 270.0 },
             0xA16D => self.fitted_clocks()?,
             0xA18C => self.label_clocks()?,
             0xA191 | 0xA19A => self.title_clocks()?,
