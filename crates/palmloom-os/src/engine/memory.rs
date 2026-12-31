@@ -1336,6 +1336,10 @@ impl Engine {
     pub(super) fn mem_handle_resize(&mut self) -> Answer {
         let (at, _) = self.handle(self.arg32(0)?, "MemHandleResize")?;
         self.cpu.registers.d[0] = self.resize(at, self.arg32(4)?, "MemHandleResize")?;
+        // 5,540 where it stays, and some 6,800 more moved (691 calls of
+        // seven programs, traced).
+        let moved = self.handle(self.arg32(0)?, "MemHandleResize")?.0 != at;
+        self.cpu.cycles += if moved { 12_340 } else { 5_540 };
         Ok(())
     }
 

@@ -1,0 +1,189 @@
+about = "Every item of cavist-e's menus put up and away, those pictured that show no memory it never set; its first screen after some two thousand calls"
+program = "game-cavist-e"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+tap = [80, 150]
+
+[[timeline]]
+at = 3.50
+picture = "p0"
+
+[[timeline]]
+at = 3.85
+tap = [14, 206]
+
+[[timeline]]
+at = 4.75
+tap = [28, 6]
+
+[[timeline]]
+at = 5.55
+tap = [18, 20]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [14, 206]
+
+[[timeline]]
+at = 8.30
+tap = [28, 6]
+
+[[timeline]]
+at = 9.10
+tap = [18, 42]
+
+[[timeline]]
+at = 10.60
+picture = "p2"
+
+[[timeline]]
+at = 10.95
+tap = [25, 150]
+
+[[timeline]]
+at = 12.30
+tap = [14, 206]
+
+[[timeline]]
+at = 13.20
+tap = [28, 6]
+
+[[timeline]]
+at = 14.00
+tap = [18, 64]
+
+[[timeline]]
+at = 15.50
+picture = "p3"
+
+[[timeline]]
+at = 15.85
+tap = [14, 206]
+
+[[timeline]]
+at = 16.75
+tap = [28, 6]
+
+[[timeline]]
+at = 17.55
+tap = [18, 75]
+
+[[timeline]]
+at = 19.05
+picture = "p4"
+
+[[timeline]]
+at = 19.40
+tap = [25, 150]
+
+[[timeline]]
+at = 20.75
+tap = [14, 206]
+
+[[timeline]]
+at = 21.65
+tap = [28, 6]
+
+[[timeline]]
+at = 22.45
+tap = [18, 86]
+
+[[timeline]]
+at = 24.30
+tap = [14, 206]
+
+[[timeline]]
+at = 25.20
+tap = [28, 6]
+
+[[timeline]]
+at = 26.00
+tap = [18, 97]
+
+[[timeline]]
+at = 27.85
+tap = [14, 206]
+
+[[timeline]]
+at = 28.75
+tap = [28, 6]
+
+[[timeline]]
+at = 29.55
+tap = [18, 108]
+
+[[timeline]]
+at = 31.40
+tap = [14, 206]
+
+[[timeline]]
+at = 32.30
+tap = [71, 6]
+
+[[timeline]]
+at = 33.10
+tap = [67, 20]
+
+[[timeline]]
+at = 34.60
+picture = "p8"
+
+[[timeline]]
+at = 34.95
+tap = [80, 150]
+
+[[timeline]]
+at = 36.30
+tap = [14, 206]
+
+[[timeline]]
+at = 37.20
+tap = [107, 6]
+
+[[timeline]]
+at = 38.00
+tap = [100, 20]
+
+[[timeline]]
+at = 39.85
+tap = [14, 206]
+
+[[timeline]]
+at = 40.75
+tap = [107, 6]
+
+[[timeline]]
+at = 41.55
+tap = [100, 31]
+
+[[timeline]]
+at = 43.40
+tap = [14, 206]
+
+[[timeline]]
+at = 44.30
+tap = [107, 6]
+
+[[timeline]]
+at = 45.10
+tap = [100, 42]
+
+[[timeline]]
+at = 46.95
+tap = [14, 206]
+
+[[timeline]]
+at = 47.85
+tap = [107, 6]
+
+[[timeline]]
+at = 48.65
+tap = [100, 53]

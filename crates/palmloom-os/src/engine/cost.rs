@@ -273,8 +273,8 @@ impl Engine {
             // And 200 a resource of the program's, the storage heap looked
             // through past them; within 8,000, by whether the directory of
             // databases has room to grow where it is (35 programs, traced).
-            0xA041 => 119_400.0 + 7_350.0 * self.made_databases() + 200.0 * self.own_held(),
-            0xA042 => 75_000.0 + 1_000.0 * self.made_databases(),
+            0xA041 => 119_400.0 + 6_900.0 * self.made_databases() + 200.0 * self.own_held(),
+            0xA042 => 75_000.0 + 560.0 * self.made_databases(),
             // MemHeapCompact, nothing to move: the dynamic heap 24,200 and 110
             // a handle, each chunk stepped over [read out: Palm III ROM 3.0
             // +$C03E]; the storage heap 11,500 and 600 a record made, the
@@ -360,7 +360,7 @@ impl Engine {
     /// Calls whose clocks are the median of theirs in traces of 72 programs
     /// of the corpus on the reference, each call's time there and here
     /// compared (from 1 call to 34,000 of each; oracle/README.md, "What the
-    /// calls of real programs cost"); any other, not measured, none.
+    /// calls of real programs cost"); any other, `small_clocks`.
     fn traced_cost(&mut self, selector: u16) -> Result<f64, super::Stop> {
         Ok(match selector {
             // FrmGetObjectIndex: 1,400, and 1,083 an object passed (207
@@ -466,7 +466,7 @@ impl Engine {
             0xA2A9 => 299_200.0,
             0xA2AC => 277_700.0,
             0xA33E => self.display_mode_cost()?,
-            _ => 0.0,
+            _ => self.small_clocks(selector)?,
         })
     }
 

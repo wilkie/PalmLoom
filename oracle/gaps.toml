@@ -371,6 +371,26 @@ agree = "29/40"
 reason = "Within two ticks, but for ten lines given a field with room for nine, 184 of 500 calls for the reference's 178: the clocks are fitted by lines and characters, not a rule read out."
 
 [[gap]]
+case = "trapcost36"
+kind = "gap"
+agree = "13/15"
+reason = "Within a tick: a hundred of GrfGetMacroName 23 ticks for the reference's 24 of one name of three, and twenty shortcuts added and deleted at the front 40 for 41."
+
+[[gap]]
+case = "macrocalls"
+where = { function = "SysBatteryInfo", args = "one set" }
+kind = "gap"
+agree = "1/2"
+reason = "The ticks left, read a third of a tick after they are set: one goes by between on the reference and none here, 44 ticks of shortcuts added, read and deleted after the start, each charged to within a few hundredths (case:trapcost36)."
+
+[[gap]]
+case = "corpus/pocketrakeys"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p5" }
+kind = "gap"
+reason = "As p7: the road moves by the ticks the game's loop finds gone by, and the reference's picture is PalmLoom's three hundredths of a second sooner, its calls since the start together some two ticks off (traced)."
+
+[[gap]]
 case = "corpus/pocketrakeys"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "p7" }

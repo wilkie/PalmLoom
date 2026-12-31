@@ -293,7 +293,7 @@ enum Followed {
 }
 
 impl Engine {
-    fn form_arg(&self) -> Result<u32, Stop> {
+    pub(super) fn form_arg(&self) -> Result<u32, Stop> {
         let form = self.arg32(0)?;
         if self.forms.open.iter().any(|&(at, _)| at == form) {
             Ok(form)
@@ -3942,8 +3942,12 @@ impl Engine {
             self.cpu.registers.a[0] = u32::MAX;
             return Ok(());
         }
-        let (_, at) = self.object(form, index)?;
-        self.cpu.registers.a[0] = at;
+        // Of an index past the form's objects, an object's id given for one,
+        // whatever the memory after its list holds [read out: Palm III ROM
+        // 3.0 +$3D846; measured: case:corpus/pintcalcbases, 1005 of 40, the
+        // pointer turned usable or not and nothing shown of it].
+        let entry = self.read32(form + OBJECTS)? + u32::from(index) * 6;
+        self.cpu.registers.a[0] = self.read32(entry + 2)?;
         Ok(())
     }
 

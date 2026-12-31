@@ -2546,6 +2546,16 @@ fewer, never ends on the device, whatever is tapped or pressed; ours returned
 from the first and now stands still too. In a dialog, return and the stroke to
 the field before take "Command:" away as a letter does (`findcommand3`).
 
+Then the programs' menus: every item opened, pictured and put away, the 40
+richest first. 37 agreed at once. A calculator gives `FrmGetObjectPtr` an
+object's id for its index, and the ROM, which checks no count, reads past the
+list: ours stopped, and now reads what lies there (`pintcalcbases`). A wine
+cellar's first screen came 0.4 s too soon (`cavist-emenu`): some 140 system
+calls were charged no time. The traces of 140 programs, each call there and
+here lined up one by one, gave all of them (`small_clocks.rs`), and a probe the
+shortcuts' and `StrPrintF`'s (`trapcost36`). Cavist's other pictures, and all
+of Tiny Life's, show memory never set.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

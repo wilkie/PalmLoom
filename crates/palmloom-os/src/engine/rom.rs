@@ -413,6 +413,9 @@ impl Engine {
             let entry = if resources { 22 } else { 20 };
             (count, data, data + 84 + entry * count)
         };
+        // 6,750 and 6,087 a record or resource, up to 125, each looked up;
+        // with none 11,700 (55 calls of three programs, traced, within 1,200).
+        self.cpu.cycles += if count == 0 { 11_700 } else { 6_750 + 6_087 * u64::from(count) };
         self.out32(self.arg32(6)?, count)?;
         self.out32(self.arg32(10)?, total)?;
         self.out32(self.arg32(14)?, data)?;

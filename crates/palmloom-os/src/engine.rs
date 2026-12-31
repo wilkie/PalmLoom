@@ -56,6 +56,7 @@ mod save_clocks;
 mod scroll;
 mod serial;
 mod serial_link;
+mod small_clocks;
 mod sounds;
 mod streams;
 mod strings;

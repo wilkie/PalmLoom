@@ -1354,6 +1354,16 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `FlpEmDispatch` | by its operands (`float_clocks`): a double's sum 1,000 to 2,000, product 1,000 to 3,300, quotient 1,000 to 3,850; `trapcost29` |
 | `WinSetClip`, `WinResetClip` | 2,278 and 524, their sum `trapcost11`'s |
 | `WinScrollRectangle` | 2,130, and `WinCopyRectangle`'s of what stays, within the draw window; `trapcost35` |
+| `StrPrintF`, `StrVPrintF` | 950, and 136 a plain character; a number 2,520 and 790 a digit, a long 1,770 and 1,053; `trapcost36` |
+| `MemHandleResize` | 5,540 where it stays, 12,340 moved |
+| `DmDatabaseSize` | 6,750, and 6,087 a record or resource: 1 to 125 of them, within 1,200 |
+| `FrmDeleteForm` | 7,200, and 360 an object, and 16,100 a field's text freed |
+| `Crc16CalcBlock` | 120.5 a byte |
+
+Some 140 more cost nearly the same whatever they are given, from
+`FrmSetEventHandler`'s 270 to `SysCopyStringResource`'s 33,000, and were charged nothing
+until 140 programs' traces were lined up: `small_clocks.rs` has them, each the
+mean of its calls with a sixth cut off at either end.
 
 Those of one or a few programs (`FtrSet`, `SysLibLoad`, `DlkGetSyncInfo`,
 `MenuInit` and others) are charged their median, whatever they turn on not

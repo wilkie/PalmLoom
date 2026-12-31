@@ -1,0 +1,109 @@
+{
+  "case": "trapcost36",
+  "caseHash": "sha256:40c46e1f63741429b39293ab8b4b4416c3e403ee171ae3f4776ed868000766a8",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "GrfGetMacro of the first, 100",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "GrfGetMacro of the ninth, 100",
+          "function": "ticks",
+          "result": "25"
+        },
+        {
+          "args": "GrfGetMacro of the eighteenth, 100",
+          "function": "ticks",
+          "result": "27"
+        },
+        {
+          "args": "GrfGetMacro of none, 100",
+          "function": "ticks",
+          "result": "26"
+        },
+        {
+          "args": "GrfGetMacroName 0, 100",
+          "function": "ticks",
+          "result": "23"
+        },
+        {
+          "args": "GrfGetMacroName 8, 100",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "GrfGetMacroName 17, 100",
+          "function": "ticks",
+          "result": "23"
+        },
+        {
+          "args": "GrfGetMacroName 60, 100",
+          "function": "ticks",
+          "result": "23"
+        },
+        {
+          "args": "GrfAddMacro and GrfDeleteMacro, 20",
+          "function": "ticks",
+          "result": "36"
+        },
+        {
+          "args": "GrfAddMacro and GrfDeleteMacro at the front, 20",
+          "function": "ticks",
+          "result": "41"
+        },
+        {
+          "args": "MemHandleSize, 2000",
+          "function": "ticks",
+          "result": "45"
+        },
+        {
+          "args": "StrPrintF number %d of 1996, 500",
+          "function": "ticks",
+          "result": "23"
+        },
+        {
+          "args": "StrPrintF %ld of 75614, 500",
+          "function": "ticks",
+          "result": "24"
+        },
+        {
+          "args": "StrPrintF %s and %x, 500",
+          "function": "ticks",
+          "result": "29"
+        },
+        {
+          "args": "Crc16CalcBlock of 256, 200",
+          "function": "ticks",
+          "result": "37"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

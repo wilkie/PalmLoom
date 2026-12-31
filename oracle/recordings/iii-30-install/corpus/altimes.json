@@ -1,6 +1,6 @@
 {
   "case": "corpus/altimes",
-  "caseHash": "sha256:fd74a952c211af22f4210c7c7a983d16d50558235844349f49c1629b2d1bf1c3",
+  "caseHash": "sha256:285f7f2f4a4d1c4210cc7d0426904a6147da76af91a43d3db77de94b17425802",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "at": 51.05,
+      "at": 50.4,
       "picture": "q3"
     },
     {

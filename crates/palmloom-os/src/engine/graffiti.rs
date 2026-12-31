@@ -833,6 +833,8 @@ impl super::Engine {
         let name = self.string(self.arg32(0)?)?;
         let expansion = self.bytes(self.arg32(4)?, u32::from(self.arg16(8)?))?;
         let (handle, mut table) = self.shortcuts_table()?;
+        let after = shortcuts_of(&table)?.iter().filter(|(other, _)| *other > name).count();
+        self.cpu.cycles += changed_clocks(after);
         shortcut_added(&mut table, &name, &expansion)?;
         self.set_shortcuts_table(handle, &table)
     }
@@ -842,7 +844,9 @@ impl super::Engine {
     pub(super) fn grf_delete_macro(&mut self) -> super::Answer {
         let index = usize::from(self.arg16(0)?);
         let (handle, mut table) = self.shortcuts_table()?;
-        if index >= shortcuts_of(&table)?.len() {
+        let held = shortcuts_of(&table)?.len();
+        self.cpu.cycles += changed_clocks(held.saturating_sub(index + 1));
+        if index >= held {
             self.cpu.registers.d[0] = ERR_MACRO_NOT_FOUND;
             return Ok(());
         }
@@ -879,7 +883,11 @@ impl super::Engine {
     fn macro_got(&mut self, name: u32, to: u32, length_at: u32) -> Result<u32, Stop> {
         let name = self.string(name)?;
         let macros = self.macros()?;
-        let Some((_, expansion)) = macros.iter().find(|(found, _)| *found == name) else {
+        // A quarter of a tick, and 240 for each passed, less where there is
+        // none of that name (case:trapcost36).
+        let place = macros.iter().position(|(found, _)| *found == name);
+        self.cpu.cycles += place.map_or(38_500 + 240 * macros.len() as u64, |place| 40_500 + 240 * place as u64);
+        let Some((_, expansion)) = place.map(|place| &macros[place]) else {
             let begun = macros.iter().any(|(found, _)| found.starts_with(&name));
             return Ok(if begun { ERR_MACRO_BEGUN } else { ERR_MACRO_NOT_FOUND });
         };
@@ -940,4 +948,10 @@ impl super::Engine {
         }
         Ok(out)
     }
+}
+
+/// What a shortcut added or deleted costs: nine tenths of a tick, and 1,600
+/// for each after it, moved (case:trapcost36, two of each in turn).
+fn changed_clocks(after: usize) -> u64 {
+    150_000 + 1_600 * after as u64
 }

@@ -76,11 +76,13 @@ impl Engine {
     fn printf(&mut self, to: u32, format: u32, mut args: u32) -> Answer {
         let format = self.string(format)?;
         let mut out = Vec::new();
+        let (mut plain, mut conversions) = (0, Vec::new());
         let mut at = 0;
         while at < format.len() {
             let byte = format[at];
             at += 1;
             if byte != b'%' {
+                plain += 1;
                 out.push(byte);
                 continue;
             }
@@ -99,12 +101,14 @@ impl Engine {
                 continue;
             }
             let text = self.converted(conversion, &spec, &mut args)?;
+            conversions.push((conversion, spec.long, text.len()));
             out.extend(padded(text, &spec));
         }
         // The length to the first nought: `%c` of nought ends what is
         // counted [measured: case:strprintfodd#%lc].
         let length = out.iter().position(|&byte| byte == 0).unwrap_or(out.len());
         out.push(0);
+        self.cpu.cycles += Self::printed_clocks(plain, &conversions) as u64;
         self.write(to, &out)?;
         self.answer_number(length as i32)
     }

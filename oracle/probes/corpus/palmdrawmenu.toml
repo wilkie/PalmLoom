@@ -1,0 +1,317 @@
+about = "Every item of palmdraw's menus, each pictured and put away"
+program = "game-palmdraw"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+picture = "p0"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [17, 6]
+
+[[timeline]]
+at = 4.05
+tap = [18, 20]
+
+[[timeline]]
+at = 5.55
+picture = "p1"
+
+[[timeline]]
+at = 5.90
+tap = [14, 206]
+
+[[timeline]]
+at = 6.80
+tap = [17, 6]
+
+[[timeline]]
+at = 7.60
+tap = [18, 31]
+
+[[timeline]]
+at = 9.10
+picture = "p2"
+
+[[timeline]]
+at = 9.45
+tap = [14, 206]
+
+[[timeline]]
+at = 10.35
+tap = [17, 6]
+
+[[timeline]]
+at = 11.15
+tap = [18, 42]
+
+[[timeline]]
+at = 12.65
+picture = "p3"
+
+[[timeline]]
+at = 13.00
+tap = [14, 206]
+
+[[timeline]]
+at = 13.90
+tap = [17, 6]
+
+[[timeline]]
+at = 14.70
+tap = [18, 53]
+
+[[timeline]]
+at = 16.20
+picture = "p4"
+
+[[timeline]]
+at = 16.55
+tap = [14, 206]
+
+[[timeline]]
+at = 17.45
+tap = [17, 6]
+
+[[timeline]]
+at = 18.25
+tap = [18, 75]
+
+[[timeline]]
+at = 19.75
+picture = "p5"
+
+[[timeline]]
+at = 20.10
+tap = [14, 206]
+
+[[timeline]]
+at = 21.00
+tap = [17, 6]
+
+[[timeline]]
+at = 21.80
+tap = [18, 86]
+
+[[timeline]]
+at = 23.30
+picture = "p6"
+
+[[timeline]]
+at = 23.65
+tap = [22, 132]
+
+[[timeline]]
+at = 25.00
+tap = [14, 206]
+
+[[timeline]]
+at = 25.90
+tap = [17, 6]
+
+[[timeline]]
+at = 26.70
+tap = [18, 97]
+
+[[timeline]]
+at = 28.20
+picture = "p7"
+
+[[timeline]]
+at = 28.55
+tap = [14, 206]
+
+[[timeline]]
+at = 29.45
+tap = [17, 6]
+
+[[timeline]]
+at = 30.25
+tap = [18, 119]
+
+[[timeline]]
+at = 31.75
+picture = "p8"
+
+[[timeline]]
+at = 32.10
+tap = [14, 206]
+
+[[timeline]]
+at = 33.00
+tap = [44, 6]
+
+[[timeline]]
+at = 33.80
+tap = [44, 20]
+
+[[timeline]]
+at = 35.30
+picture = "p9"
+
+[[timeline]]
+at = 35.65
+tap = [14, 206]
+
+[[timeline]]
+at = 36.55
+tap = [44, 6]
+
+[[timeline]]
+at = 37.35
+tap = [44, 31]
+
+[[timeline]]
+at = 38.85
+picture = "p10"
+
+[[timeline]]
+at = 39.20
+tap = [14, 206]
+
+[[timeline]]
+at = 40.10
+tap = [44, 6]
+
+[[timeline]]
+at = 40.90
+tap = [44, 42]
+
+[[timeline]]
+at = 42.40
+picture = "p11"
+
+[[timeline]]
+at = 42.75
+tap = [14, 206]
+
+[[timeline]]
+at = 43.65
+tap = [44, 6]
+
+[[timeline]]
+at = 44.45
+tap = [44, 64]
+
+[[timeline]]
+at = 45.95
+picture = "p12"
+
+[[timeline]]
+at = 46.30
+tap = [14, 206]
+
+[[timeline]]
+at = 47.20
+tap = [44, 6]
+
+[[timeline]]
+at = 48.00
+tap = [44, 75]
+
+[[timeline]]
+at = 49.50
+picture = "p13"
+
+[[timeline]]
+at = 49.85
+tap = [14, 206]
+
+[[timeline]]
+at = 50.75
+tap = [76, 6]
+
+[[timeline]]
+at = 51.55
+tap = [73, 20]
+
+[[timeline]]
+at = 53.05
+picture = "p14"
+
+[[timeline]]
+at = 53.40
+tap = [14, 206]
+
+[[timeline]]
+at = 54.30
+tap = [76, 6]
+
+[[timeline]]
+at = 55.10
+tap = [73, 31]
+
+[[timeline]]
+at = 56.60
+picture = "p15"
+
+[[timeline]]
+at = 56.95
+tap = [14, 206]
+
+[[timeline]]
+at = 57.85
+tap = [76, 6]
+
+[[timeline]]
+at = 58.65
+tap = [73, 42]
+
+[[timeline]]
+at = 60.15
+picture = "p16"
+
+[[timeline]]
+at = 60.50
+tap = [14, 206]
+
+[[timeline]]
+at = 61.40
+tap = [76, 6]
+
+[[timeline]]
+at = 62.20
+tap = [73, 53]
+
+[[timeline]]
+at = 63.70
+picture = "p17"
+
+[[timeline]]
+at = 64.05
+tap = [14, 206]
+
+[[timeline]]
+at = 64.95
+tap = [76, 6]
+
+[[timeline]]
+at = 65.75
+tap = [73, 64]
+
+[[timeline]]
+at = 67.25
+picture = "p18"
+
+[[timeline]]
+at = 67.60
+tap = [14, 206]
+
+[[timeline]]
+at = 68.50
+tap = [76, 6]
+
+[[timeline]]
+at = 69.30
+tap = [73, 75]
+
+[[timeline]]
+at = 70.80
+picture = "p19"

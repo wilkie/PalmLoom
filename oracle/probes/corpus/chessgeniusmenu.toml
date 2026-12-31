@@ -1,0 +1,261 @@
+about = "Every item of chessgenius's menus, each pictured and put away"
+program = "game-chessgenius"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+picture = "p0"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [34, 6]
+
+[[timeline]]
+at = 4.05
+tap = [18, 20]
+
+[[timeline]]
+at = 5.55
+picture = "p1"
+
+[[timeline]]
+at = 5.90
+tap = [14, 206]
+
+[[timeline]]
+at = 6.80
+tap = [34, 6]
+
+[[timeline]]
+at = 7.60
+tap = [18, 31]
+
+[[timeline]]
+at = 9.10
+picture = "p2"
+
+[[timeline]]
+at = 9.45
+tap = [25, 150]
+
+[[timeline]]
+at = 10.80
+tap = [14, 206]
+
+[[timeline]]
+at = 11.70
+tap = [34, 6]
+
+[[timeline]]
+at = 12.50
+tap = [18, 42]
+
+[[timeline]]
+at = 14.00
+picture = "p3"
+
+[[timeline]]
+at = 14.35
+tap = [14, 206]
+
+[[timeline]]
+at = 15.25
+tap = [34, 6]
+
+[[timeline]]
+at = 16.05
+tap = [18, 53]
+
+[[timeline]]
+at = 17.55
+picture = "p4"
+
+[[timeline]]
+at = 17.90
+tap = [14, 206]
+
+[[timeline]]
+at = 18.80
+tap = [34, 6]
+
+[[timeline]]
+at = 19.60
+tap = [18, 75]
+
+[[timeline]]
+at = 21.10
+picture = "p5"
+
+[[timeline]]
+at = 21.45
+tap = [14, 206]
+
+[[timeline]]
+at = 22.35
+tap = [34, 6]
+
+[[timeline]]
+at = 23.15
+tap = [18, 86]
+
+[[timeline]]
+at = 24.65
+picture = "p6"
+
+[[timeline]]
+at = 25.00
+tap = [14, 206]
+
+[[timeline]]
+at = 25.90
+tap = [34, 6]
+
+[[timeline]]
+at = 26.70
+tap = [18, 97]
+
+[[timeline]]
+at = 28.20
+picture = "p7"
+
+[[timeline]]
+at = 28.55
+tap = [14, 206]
+
+[[timeline]]
+at = 29.45
+tap = [34, 6]
+
+[[timeline]]
+at = 30.25
+tap = [18, 108]
+
+[[timeline]]
+at = 31.75
+picture = "p8"
+
+[[timeline]]
+at = 32.10
+tap = [25, 150]
+
+[[timeline]]
+at = 33.45
+tap = [14, 206]
+
+[[timeline]]
+at = 34.35
+tap = [34, 6]
+
+[[timeline]]
+at = 35.15
+tap = [18, 130]
+
+[[timeline]]
+at = 36.65
+picture = "p9"
+
+[[timeline]]
+at = 37.00
+tap = [14, 206]
+
+[[timeline]]
+at = 37.90
+tap = [34, 6]
+
+[[timeline]]
+at = 38.70
+tap = [18, 141]
+
+[[timeline]]
+at = 40.20
+picture = "p10"
+
+[[timeline]]
+at = 40.55
+tap = [14, 206]
+
+[[timeline]]
+at = 41.45
+tap = [87, 6]
+
+[[timeline]]
+at = 42.25
+tap = [48, 20]
+
+[[timeline]]
+at = 43.75
+picture = "p11"
+
+[[timeline]]
+at = 44.10
+tap = [25, 150]
+
+[[timeline]]
+at = 45.45
+tap = [14, 206]
+
+[[timeline]]
+at = 46.35
+tap = [87, 6]
+
+[[timeline]]
+at = 47.15
+tap = [48, 31]
+
+[[timeline]]
+at = 48.65
+picture = "p12"
+
+[[timeline]]
+at = 49.00
+tap = [14, 206]
+
+[[timeline]]
+at = 49.90
+tap = [87, 6]
+
+[[timeline]]
+at = 50.70
+tap = [48, 42]
+
+[[timeline]]
+at = 52.20
+picture = "p13"
+
+[[timeline]]
+at = 52.55
+tap = [14, 206]
+
+[[timeline]]
+at = 53.45
+tap = [87, 6]
+
+[[timeline]]
+at = 54.25
+tap = [48, 53]
+
+[[timeline]]
+at = 55.75
+picture = "p14"
+
+[[timeline]]
+at = 56.10
+tap = [14, 206]
+
+[[timeline]]
+at = 57.00
+tap = [87, 6]
+
+[[timeline]]
+at = 57.80
+tap = [48, 75]
+
+[[timeline]]
+at = 59.30
+picture = "p15"

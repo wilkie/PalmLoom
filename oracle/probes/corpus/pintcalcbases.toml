@@ -1,0 +1,69 @@
+about = "Its decimal, octal and binary modes chosen from its menu, and two of its keys"
+program = "game-pintcalc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+picture = "p0"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [26, 6]
+
+[[timeline]]
+at = 4.05
+tap = [18, 86]
+
+[[timeline]]
+at = 5.55
+picture = "p1"
+
+[[timeline]]
+at = 5.95
+tap = [14, 206]
+
+[[timeline]]
+at = 6.85
+tap = [26, 6]
+
+[[timeline]]
+at = 7.65
+tap = [18, 97]
+
+[[timeline]]
+at = 9.15
+picture = "p2"
+
+[[timeline]]
+at = 9.55
+tap = [14, 206]
+
+[[timeline]]
+at = 10.45
+tap = [26, 6]
+
+[[timeline]]
+at = 11.25
+tap = [18, 108]
+
+[[timeline]]
+at = 12.75
+picture = "p3"
+
+[[timeline]]
+at = 13.15
+tap = [80, 130]
+
+[[timeline]]
+at = 14.15
+tap = [25, 150]
+
+[[timeline]]
+at = 15.15
+picture = "p4"

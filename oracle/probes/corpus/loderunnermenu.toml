@@ -1,0 +1,301 @@
+about = "Every item of loderunner's menus, each pictured and put away"
+program = "game-loderunner"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+tap = [80, 150]
+
+[[timeline]]
+at = 3.50
+picture = "p0"
+
+[[timeline]]
+at = 3.85
+tap = [14, 206]
+
+[[timeline]]
+at = 4.75
+tap = [23, 6]
+
+[[timeline]]
+at = 5.55
+tap = [18, 20]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [14, 206]
+
+[[timeline]]
+at = 8.30
+tap = [23, 6]
+
+[[timeline]]
+at = 9.10
+tap = [18, 31]
+
+[[timeline]]
+at = 10.60
+picture = "p2"
+
+[[timeline]]
+at = 10.95
+tap = [14, 206]
+
+[[timeline]]
+at = 11.85
+tap = [23, 6]
+
+[[timeline]]
+at = 12.65
+tap = [18, 53]
+
+[[timeline]]
+at = 14.15
+picture = "p3"
+
+[[timeline]]
+at = 14.50
+tap = [14, 206]
+
+[[timeline]]
+at = 15.40
+tap = [23, 6]
+
+[[timeline]]
+at = 16.20
+tap = [18, 64]
+
+[[timeline]]
+at = 17.70
+picture = "p4"
+
+[[timeline]]
+at = 18.05
+tap = [14, 206]
+
+[[timeline]]
+at = 18.95
+tap = [23, 6]
+
+[[timeline]]
+at = 19.75
+tap = [18, 75]
+
+[[timeline]]
+at = 21.25
+picture = "p5"
+
+[[timeline]]
+at = 21.60
+tap = [14, 206]
+
+[[timeline]]
+at = 22.50
+tap = [23, 6]
+
+[[timeline]]
+at = 23.30
+tap = [18, 97]
+
+[[timeline]]
+at = 24.80
+picture = "p6"
+
+[[timeline]]
+at = 25.15
+tap = [130, 150]
+
+[[timeline]]
+at = 26.50
+tap = [14, 206]
+
+[[timeline]]
+at = 27.40
+tap = [23, 6]
+
+[[timeline]]
+at = 28.20
+tap = [18, 108]
+
+[[timeline]]
+at = 29.70
+picture = "p7"
+
+[[timeline]]
+at = 30.05
+tap = [14, 206]
+
+[[timeline]]
+at = 30.95
+tap = [23, 6]
+
+[[timeline]]
+at = 31.75
+tap = [18, 119]
+
+[[timeline]]
+at = 33.25
+picture = "p8"
+
+[[timeline]]
+at = 33.60
+tap = [14, 206]
+
+[[timeline]]
+at = 34.50
+tap = [23, 6]
+
+[[timeline]]
+at = 35.30
+tap = [18, 141]
+
+[[timeline]]
+at = 36.80
+picture = "p9"
+
+[[timeline]]
+at = 37.15
+tap = [14, 206]
+
+[[timeline]]
+at = 38.05
+tap = [55, 6]
+
+[[timeline]]
+at = 38.85
+tap = [56, 20]
+
+[[timeline]]
+at = 40.35
+picture = "p10"
+
+[[timeline]]
+at = 40.70
+tap = [25, 150]
+
+[[timeline]]
+at = 42.05
+tap = [14, 206]
+
+[[timeline]]
+at = 42.95
+tap = [55, 6]
+
+[[timeline]]
+at = 43.75
+tap = [56, 31]
+
+[[timeline]]
+at = 45.25
+picture = "p11"
+
+[[timeline]]
+at = 45.60
+tap = [80, 150]
+
+[[timeline]]
+at = 46.95
+tap = [14, 206]
+
+[[timeline]]
+at = 47.85
+tap = [55, 6]
+
+[[timeline]]
+at = 48.65
+tap = [56, 42]
+
+[[timeline]]
+at = 50.15
+picture = "p12"
+
+[[timeline]]
+at = 50.50
+tap = [80, 150]
+
+[[timeline]]
+at = 51.85
+tap = [14, 206]
+
+[[timeline]]
+at = 52.75
+tap = [55, 6]
+
+[[timeline]]
+at = 53.55
+tap = [56, 53]
+
+[[timeline]]
+at = 55.05
+picture = "p13"
+
+[[timeline]]
+at = 55.40
+tap = [14, 206]
+
+[[timeline]]
+at = 56.30
+tap = [55, 6]
+
+[[timeline]]
+at = 57.10
+tap = [56, 75]
+
+[[timeline]]
+at = 58.60
+picture = "p14"
+
+[[timeline]]
+at = 58.95
+tap = [14, 206]
+
+[[timeline]]
+at = 59.85
+tap = [83, 6]
+
+[[timeline]]
+at = 60.65
+tap = [55, 20]
+
+[[timeline]]
+at = 62.15
+picture = "p15"
+
+[[timeline]]
+at = 62.50
+tap = [14, 206]
+
+[[timeline]]
+at = 63.40
+tap = [83, 6]
+
+[[timeline]]
+at = 64.20
+tap = [55, 42]
+
+[[timeline]]
+at = 65.70
+picture = "p16"
+
+[[timeline]]
+at = 66.05
+tap = [14, 206]
+
+[[timeline]]
+at = 66.95
+tap = [83, 6]
+
+[[timeline]]
+at = 67.75
+tap = [55, 53]
+
+[[timeline]]
+at = 69.25
+picture = "p17"

@@ -1,0 +1,211 @@
+//! What the calls that cost the device nearly the same whatever they are
+//! given cost it, in clocks; and what a few cost by what they are given.
+//!
+//! From the traces of 140 programs of the corpus, each of a program's own
+//! calls there and here lined up one by one: the mean of what the device
+//! took past what PalmLoom did, a sixth of the calls cut off at either end
+//! (oracle/README.md, "What the calls of real programs cost").
+
+use super::fields::HANDLE;
+use super::{Engine, Stop};
+
+/// The calls' clocks, by selector.
+const CLOCKS: &[(u16, f64)] = &[
+    (0xA007, 300.0), // MemNumHeaps
+    (0xA00D, 760.0), // MemHeapFlags
+    (0xA014, 820.0), // MemPtrRecoverHandle
+    (0xA018, 1_340.0), // MemPtrHeapID
+    (0xA01F, 3_600.0), // MemHandleLockCount
+    (0xA020, 310.0), // MemHandleToLocalID
+    (0xA023, 480.0), // MemLocalIDToGlobal
+    (0xA02D, 3_640.0), // MemHandleSize
+    (0xA030, 4_530.0), // MemHandleDataStorage
+    (0xA037, 4_100.0), // MemSetDebugMode
+    (0xA03A, 220.0), // MemNumCards
+    (0xA03E, 250.0), // MemHeapDynamic
+    (0xA043, 16_350.0), // DmNumDatabases
+    (0xA044, 10_100.0), // DmGetDatabase
+    (0xA04C, 590.0), // DmOpenDatabaseInfo
+    (0xA04E, 770.0), // DmGetLastErr
+    (0xA050, 930.0), // DmRecordInfo
+    (0xA051, 4_620.0), // DmSetRecordInfo
+    (0xA056, 15_020.0), // DmRemoveRecord
+    (0xA070, 1_140.0), // DmQueryNextInCategory
+    (0xA071, 530.0), // DmNumRecordsInCategory
+    (0xA072, 1_850.0), // DmPositionInCategory
+    (0xA073, 1_190.0), // DmSeekRecordInCategory
+    (0xA077, 6_500.0), // DmStrCopy
+    (0xA07B, 410.0), // DmFindRecordByID
+    (0xA07C, 340.0), // DmGetAppInfoID
+    (0xA085, 310.0), // ErrSetJump
+    (0xA088, 760.0), // ErrExceptionList
+    (0xA0AC, 1_700.0), // SysCurAppDatabase
+    (0xA0B6, 1_570.0), // SysBatteryInfoV20
+    (0xA0BA, 3_670.0), // SysLibFind
+    (0xA0BC, 33_000.0), // SysCopyStringResource
+    (0xA0C1, 17_230.0), // SysFormPointerArrayToStrings
+    (0xA0CB, 1_800.0), // StrIToH
+    (0xA0CF, 290.0), // StrToLower
+    (0xA0FD, 1_440.0), // TimDateTimeToSeconds
+    (0xA108, 7_400.0), // CategorySetTriggerLabel
+    (0xA10E, 340.0), // CtlEraseControl
+    (0xA111, 250.0), // CtlGetValue
+    (0xA113, 260.0), // CtlGetLabel
+    (0xA117, 290.0), // CtlSetEnabled
+    (0xA118, 320.0), // CtlSetUsable
+    (0xA119, 260.0), // CtlEnabled
+    (0xA134, 5_940.0), // FldCut
+    (0xA138, 640.0), // FldGetBounds
+    (0xA139, 240.0), // FldGetTextPtr
+    (0xA13C, 6_900.0), // FldPaste
+    (0xA13D, 270.0), // FldRecalculateField
+    (0xA146, 2_150.0), // FldSetInsPtPosition
+    (0xA149, 2_430.0), // FldGetTextHeight
+    (0xA14B, 240.0), // FldGetTextLength
+    (0xA14F, 260.0), // FldGetAttributes
+    (0xA150, 260.0), // FldSetAttributes
+    (0xA15A, 260.0), // FldGetMaxChars
+    (0xA15C, 360.0), // FldSetUsable
+    (0xA160, 280.0), // FldSetDirty
+    (0xA167, 230.0), // FntCharHeight
+    (0xA168, 260.0), // FntLineHeight
+    (0xA169, 300.0), // FntAverageCharWidth
+    (0xA16A, 460.0), // FntCharWidth
+    (0xA16D, 4_190.0), // FntCharsInWidth
+    (0xA175, 310.0), // FrmGetActiveFormID
+    (0xA178, 210.0), // FrmGetFocus
+    (0xA17B, 3_400.0), // FrmGetFormBounds
+    (0xA17C, 280.0), // FrmGetWindowHandle
+    (0xA17D, 250.0), // FrmGetFormId
+    (0xA17E, 780.0), // FrmGetFormPtr
+    (0xA17F, 320.0), // FrmGetNumberOfObjects
+    (0xA181, 980.0), // FrmGetObjectId
+    (0xA182, 540.0), // FrmGetObjectType
+    (0xA186, 1_140.0), // FrmGetObjectPosition
+    (0xA188, 1_190.0), // FrmGetControlValue
+    (0xA189, 1_400.0), // FrmSetControlValue
+    (0xA190, 1_110.0), // FrmGetTitle
+    (0xA196, 2_400.0), // FrmUpdateScrollers
+    (0xA197, 620.0), // FrmGetFirstForm
+    (0xA198, 260.0), // FrmVisible
+    (0xA19C, 7_280.0), // FrmPopupForm
+    (0xA19D, 4_200.0), // FrmUpdateForm
+    (0xA19F, 270.0), // FrmSetEventHandler
+    (0xA1A2, 4_050.0), // FrmSaveAllForms
+    (0xA1AB, 300.0), // InsPtEnable
+    (0xA1B0, 230.0), // LstSetDrawFunction
+    (0xA1B3, 240.0), // LstGetSelection
+    (0xA1B4, 300.0), // LstGetSelectionText
+    (0xA1B6, 2_290.0), // LstSetHeight
+    (0xA1B7, 1_470.0), // LstSetSelection
+    (0xA1B8, 2_400.0), // LstSetListChoices
+    (0xA1B9, 1_970.0), // LstMakeItemVisible
+    (0xA1BA, 220.0), // LstGetNumberOfItems
+    (0xA1C1, 390.0), // MenuEraseStatus
+    (0xA1C2, 260.0), // MenuGetActiveMenu
+    (0xA1C5, 300.0), // RctCopyRectangle
+    (0xA1C6, 330.0), // RctInsetRectangle
+    (0xA1C7, 270.0), // RctOffsetRectangle
+    (0xA1CD, 3_530.0), // TblGetItemBounds
+    (0xA1CF, 380.0), // TblGetItemInt
+    (0xA1D0, 490.0), // TblSetItemInt
+    (0xA1D1, 880.0), // TblSetItemStyle
+    (0xA1D2, 340.0), // TblUnhighlightSelection
+    (0xA1D4, 230.0), // TblGetNumberOfRows
+    (0xA1D5, 620.0), // TblSetCustomDrawProcedure
+    (0xA1D6, 640.0), // TblSetRowSelectable
+    (0xA1D8, 620.0), // TblSetLoadDataProcedure
+    (0xA1D9, 650.0), // TblSetSaveDataProcedure
+    (0xA1DA, 600.0), // TblGetBounds
+    (0xA1DB, 640.0), // TblSetRowHeight
+    (0xA1DC, 570.0), // TblGetColumnWidth
+    (0xA1DD, 580.0), // TblGetRowID
+    (0xA1DE, 580.0), // TblSetRowID
+    (0xA1E1, 440.0), // TblGetSelection
+    (0xA1E6, 580.0), // TblRowUsable
+    (0xA1E7, 450.0), // TblReleaseFocus
+    (0xA1E8, 390.0), // TblEditing
+    (0xA1EA, 640.0), // TblSetColumnUsable
+    (0xA1EC, 630.0), // TblSetColumnWidth
+    (0xA1F0, 4_230.0), // TblGetLastUsableRow
+    (0xA1F3, 560.0), // TblGetRowData
+    (0xA1F4, 600.0), // TblSetRowData
+    (0xA1F5, 590.0), // TblSetColumnSpacing
+    (0xA1FC, 680.0), // WinSetActiveWindow
+    (0xA1FF, 270.0), // WinGetActiveWindow
+    (0xA202, 370.0), // WinEnableWindow
+    (0xA20B, 270.0), // WinGetDisplayExtent
+    (0xA20C, 400.0), // WinGetWindowExtent
+    (0xA20D, 400.0), // WinDisplayToWindowPt
+    (0xA20F, 380.0), // WinGetClip
+    (0xA225, 310.0), // WinSetUnderlineMode
+    (0xA231, 460.0), // SndSetDefaultVolume
+    (0xA232, 420.0), // SndGetDefaultVolume
+    (0xA234, 5_310.0), // SndPlaySystemSound
+    (0xA25F, 900.0), // DayOfWeek
+    (0xA263, 6_470.0), // DateToDays
+    (0xA265, 5_980.0), // DateSecondsToDate
+    (0xA268, 1_210.0), // TimeToAscii
+    (0xA28E, 38_700.0), // GrfGetMacroName (case:trapcost36)
+    (0xA2A4, 500.0), // KeyRates
+    (0xA2CD, 400.0), // EvtSysEventAvail
+    (0xA2CE, 910.0), // StrNCopy
+    (0xA2E7, 370.0), // SclGetScrollBar
+    (0xA2E9, 280.0), // SysTicksPerSecond
+    (0xA2F0, 1_000.0), // FrmSetMenu
+    (0xA304, 450.0), // WinSetColors
+    (0xA324, 1_570.0), // SysBatteryInfo, as SysBatteryInfoV20
+];
+
+/// `Crc16CalcBlock`: 30,847 for 256 bytes.
+const CRC_BYTE: f64 = 120.5;
+
+/// A field's text freed: 16,100 as a form is deleted, 10,150 by
+/// `FldFreeMemory`; with none, some 420 (18 forms and 102 calls).
+const TEXT_FREED: f64 = 16_100.0;
+const NO_TEXT: f64 = 420.0;
+
+impl Engine {
+    /// The clocks of a call no other fit is had of, none where it was not
+    /// measured.
+    pub(super) fn small_clocks(&self, selector: u16) -> Result<f64, Stop> {
+        Ok(match selector {
+            0xA137 => if self.read32(self.arg32(0)? + HANDLE)? != 0 { 10_150.0 } else { NO_TEXT },
+            0xA170 => self.deleted_clocks(self.form_arg()?)?,
+            0xA259 => CRC_BYTE * f64::from(self.arg16(4)?),
+            _ => CLOCKS
+                .binary_search_by_key(&selector, |&(call, _)| call)
+                .map_or(0.0, |found| CLOCKS[found].1),
+        })
+    }
+
+    /// `FrmDeleteForm`: 7,200 and 360 an object, and the text of its
+    /// fields freed (28 calls of 13 programs, within 1,000 but for a table's
+    /// or a list's).
+    fn deleted_clocks(&self, form: u32) -> Result<f64, Stop> {
+        let mut clocks = 7_200.0;
+        for index in 0..self.object_count(form)? {
+            clocks += 360.0;
+            if let (super::forms::FIELD, at) = self.object(form, index)? {
+                clocks += if self.read32(at + HANDLE)? != 0 { TEXT_FREED } else { NO_TEXT };
+            }
+        }
+        Ok(clocks)
+    }
+
+    /// `StrPrintF` and `StrVPrintF`: 950, 136 a plain character, and each
+    /// conversion by what it makes: a number's digit a division, more of a
+    /// long; of `%x`, a shift; of `%s`, a character copied (624 calls of a
+    /// program, half within 190; case:trapcost36, within a tick of 500, the
+    /// `%s` and `%x` told apart only by their sum).
+    pub(super) fn printed_clocks(plain: usize, conversions: &[(u8, bool, usize)]) -> f64 {
+        let count = |n: usize| f64::from(u32::try_from(n).unwrap_or(u32::MAX));
+        let made = |&(conversion, long, length): &(u8, bool, usize)| match (conversion, long) {
+            (b's' | b'c', _) => 1_000.0 + 136.0 * count(length),
+            (b'x' | b'X', _) => 2_520.0 + 470.0 * count(length),
+            (_, true) => 1_770.0 + 1_053.0 * count(length),
+            (_, false) => 2_520.0 + 790.0 * count(length),
+        };
+        950.0 + 136.0 * count(plain) + conversions.iter().map(made).sum::<f64>()
+    }
+}

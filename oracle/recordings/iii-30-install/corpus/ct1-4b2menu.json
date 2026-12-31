@@ -1,0 +1,611 @@
+{
+  "case": "corpus/ct1-4b2menu",
+  "caseHash": "sha256:670521138fe5db960b3c71645dc0509af2449c4ce9816bef884c48fb5278b651",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "986"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p2",
+          "function": "drawn",
+          "result": "292940BE 5795 0 0 159 159"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p4",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p6",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p7",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p8",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p9",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p10",
+          "function": "drawn",
+          "result": "5A395DBA 6245 0 0 159 159"
+        },
+        {
+          "args": "p11",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p12",
+          "function": "drawn",
+          "result": "08797FBE 5468 0 0 159 159"
+        },
+        {
+          "args": "p13",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p14",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p15",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p16",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p17",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        },
+        {
+          "args": "p18",
+          "function": "drawn",
+          "result": "FBF79B30 2385 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 2.0,
+      "picture": "p0"
+    },
+    {
+      "at": 2.35,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 3.25,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 4.05,
+      "tap": [
+        18,
+        20
+      ]
+    },
+    {
+      "at": 5.55,
+      "picture": "p1"
+    },
+    {
+      "at": 5.9,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 6.8,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 7.6,
+      "tap": [
+        18,
+        31
+      ]
+    },
+    {
+      "at": 9.1,
+      "picture": "p2"
+    },
+    {
+      "at": 9.45,
+      "tap": [
+        25,
+        150
+      ]
+    },
+    {
+      "at": 10.8,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 11.7,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 12.5,
+      "tap": [
+        18,
+        42
+      ]
+    },
+    {
+      "at": 14.0,
+      "picture": "p3"
+    },
+    {
+      "at": 14.35,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 15.25,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 16.05,
+      "tap": [
+        18,
+        64
+      ]
+    },
+    {
+      "at": 17.55,
+      "picture": "p4"
+    },
+    {
+      "at": 17.9,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 18.8,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 19.6,
+      "tap": [
+        18,
+        75
+      ]
+    },
+    {
+      "at": 21.1,
+      "picture": "p5"
+    },
+    {
+      "at": 21.45,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 22.35,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 23.15,
+      "tap": [
+        18,
+        86
+      ]
+    },
+    {
+      "at": 24.65,
+      "picture": "p6"
+    },
+    {
+      "at": 25.0,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 25.9,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 26.7,
+      "tap": [
+        18,
+        97
+      ]
+    },
+    {
+      "at": 28.2,
+      "picture": "p7"
+    },
+    {
+      "at": 28.55,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 29.45,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 30.25,
+      "tap": [
+        18,
+        119
+      ]
+    },
+    {
+      "at": 31.75,
+      "picture": "p8"
+    },
+    {
+      "at": 32.1,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 33.0,
+      "tap": [
+        16,
+        6
+      ]
+    },
+    {
+      "at": 33.8,
+      "tap": [
+        18,
+        130
+      ]
+    },
+    {
+      "at": 35.3,
+      "picture": "p9"
+    },
+    {
+      "at": 35.65,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 36.55,
+      "tap": [
+        42,
+        6
+      ]
+    },
+    {
+      "at": 37.35,
+      "tap": [
+        43,
+        20
+      ]
+    },
+    {
+      "at": 38.85,
+      "picture": "p10"
+    },
+    {
+      "at": 39.2,
+      "tap": [
+        25,
+        150
+      ]
+    },
+    {
+      "at": 40.55,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 41.45,
+      "tap": [
+        42,
+        6
+      ]
+    },
+    {
+      "at": 42.25,
+      "tap": [
+        43,
+        31
+      ]
+    },
+    {
+      "at": 43.75,
+      "picture": "p11"
+    },
+    {
+      "at": 44.1,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 45.0,
+      "tap": [
+        42,
+        6
+      ]
+    },
+    {
+      "at": 45.8,
+      "tap": [
+        43,
+        42
+      ]
+    },
+    {
+      "at": 47.3,
+      "picture": "p12"
+    },
+    {
+      "at": 47.65,
+      "tap": [
+        80,
+        150
+      ]
+    },
+    {
+      "at": 49.0,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 49.9,
+      "tap": [
+        42,
+        6
+      ]
+    },
+    {
+      "at": 50.7,
+      "tap": [
+        43,
+        53
+      ]
+    },
+    {
+      "at": 52.2,
+      "picture": "p13"
+    },
+    {
+      "at": 52.55,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 53.45,
+      "tap": [
+        42,
+        6
+      ]
+    },
+    {
+      "at": 54.25,
+      "tap": [
+        43,
+        64
+      ]
+    },
+    {
+      "at": 55.75,
+      "picture": "p14"
+    },
+    {
+      "at": 56.1,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 57.0,
+      "tap": [
+        42,
+        6
+      ]
+    },
+    {
+      "at": 57.8,
+      "tap": [
+        43,
+        86
+      ]
+    },
+    {
+      "at": 59.3,
+      "picture": "p15"
+    },
+    {
+      "at": 59.65,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 60.55,
+      "tap": [
+        42,
+        6
+      ]
+    },
+    {
+      "at": 61.35,
+      "tap": [
+        43,
+        97
+      ]
+    },
+    {
+      "at": 62.85,
+      "picture": "p16"
+    },
+    {
+      "at": 63.2,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 64.1,
+      "tap": [
+        79,
+        6
+      ]
+    },
+    {
+      "at": 64.9,
+      "tap": [
+        62,
+        20
+      ]
+    },
+    {
+      "at": 66.4,
+      "picture": "p17"
+    },
+    {
+      "at": 66.75,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 67.65,
+      "tap": [
+        79,
+        6
+      ]
+    },
+    {
+      "at": 68.45,
+      "tap": [
+        62,
+        42
+      ]
+    },
+    {
+      "at": 69.95,
+      "picture": "p18"
+    }
+  ]
+}
