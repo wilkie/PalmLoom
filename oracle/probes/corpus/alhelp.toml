@@ -1,0 +1,110 @@
+about = "The Date Book's alarm going off with Graffiti Help up"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [115, 30]
+
+[[timeline]]
+at = 8.00
+tap = [46, 153]
+
+[[timeline]]
+at = 10.00
+keys = "300a"
+
+[[timeline]]
+at = 11.70
+tap = [70, 130]
+
+[[timeline]]
+at = 13.70
+tap = [20, 146]
+
+[[timeline]]
+at = 15.70
+keys = "Tea"
+
+[[timeline]]
+at = 17.40
+tap = [80, 153]
+
+[[timeline]]
+at = 19.40
+tap = [58, 94]
+
+[[timeline]]
+at = 21.40
+keys = "\b\b57"
+
+[[timeline]]
+at = 23.10
+tap = [100, 130]
+
+[[timeline]]
+at = 25.10
+tap = [18, 145]
+
+[[timeline]]
+at = 27.10
+stroke = [[40, 206], [40, 60]]
+over = 1.5
+
+[[timeline]]
+at = 28.42
+picture = "p0"
+
+[[timeline]]
+at = 29.55
+picture = "p1"
+
+[[timeline]]
+at = 41.50
+picture = "over"
+
+[[timeline]]
+at = 42.00
+tap = [20, 145]
+
+[[timeline]]
+at = 44.00
+picture = "q0"
+
+[[timeline]]
+at = 44.35
+button = "down"
+
+[[timeline]]
+at = 45.75
+picture = "q1"
+
+[[timeline]]
+at = 46.10
+tap = [25, 150]
+
+[[timeline]]
+at = 48.10
+picture = "q2"
+
+[[timeline]]
+at = 48.45
+tap = [40, 60]
+
+[[timeline]]
+at = 50.45
+picture = "q3"
+
+[[timeline]]
+at = 50.80
+tap = [14, 178]
+
+[[timeline]]
+at = 53.80
+picture = "q4"

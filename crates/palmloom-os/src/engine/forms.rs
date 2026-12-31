@@ -2557,7 +2557,7 @@ impl Engine {
                     PopupKey::Closes => break None,
                 }
             }
-            if self.keys_typed()? {
+            if self.key_come_first()? || self.keys_typed()? {
                 continue;
             }
             self.pictures_later()?;
@@ -2653,7 +2653,12 @@ impl Engine {
             PAGE_UP_KEY => first.saturating_sub(page),
             PAGE_DOWN_KEY => (first + page).min(end),
             0x0101 => first,
-            _ => return Ok(PopupKey::Closes),
+            // An alarm's and the low battery's shown first, over it
+            // [measured: case:corpus/allist].
+            _ => {
+                self.waking_key_shown([key, 0, modifiers])?;
+                return Ok(PopupKey::Closes);
+            }
         };
         if to != first {
             self.write16(list + 20, to)?;

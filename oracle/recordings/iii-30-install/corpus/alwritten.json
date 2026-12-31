@@ -1,0 +1,249 @@
+{
+  "case": "corpus/alwritten",
+  "caseHash": "sha256:18552cb92f9d39905a1574257af3b0e79988a32cda677e41a9f38bef24393bb9",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "95F4F74B 4640 0 0 159 157"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "84427C4A 2216 0 0 159 159"
+        },
+        {
+          "args": "over",
+          "function": "drawn",
+          "result": "3EAD8EFD 3546 0 0 159 159"
+        },
+        {
+          "args": "q0",
+          "function": "drawn",
+          "result": "501B246F 2256 0 0 159 159"
+        },
+        {
+          "args": "q1",
+          "function": "drawn",
+          "result": "84427C4A 2216 0 0 159 159"
+        },
+        {
+          "args": "q2",
+          "function": "drawn",
+          "result": "D1CC1A99 1484 0 0 159 159"
+        },
+        {
+          "args": "q3",
+          "function": "drawn",
+          "result": "CE40408E 4640 0 0 159 157"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "tap": [
+        115,
+        30
+      ]
+    },
+    {
+      "at": 8.0,
+      "tap": [
+        46,
+        153
+      ]
+    },
+    {
+      "at": 10.0,
+      "keys": "300a"
+    },
+    {
+      "at": 11.7,
+      "tap": [
+        70,
+        130
+      ]
+    },
+    {
+      "at": 13.7,
+      "tap": [
+        20,
+        146
+      ]
+    },
+    {
+      "at": 15.7,
+      "keys": "Tea"
+    },
+    {
+      "at": 17.4,
+      "tap": [
+        80,
+        153
+      ]
+    },
+    {
+      "at": 19.4,
+      "tap": [
+        58,
+        94
+      ]
+    },
+    {
+      "at": 21.4,
+      "keys": "\b\b57"
+    },
+    {
+      "at": 23.1,
+      "tap": [
+        100,
+        130
+      ]
+    },
+    {
+      "at": 25.1,
+      "tap": [
+        18,
+        145
+      ]
+    },
+    {
+      "at": 27.1,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 30.1,
+      "picture": "p0"
+    },
+    {
+      "at": 30.45,
+      "tap": [
+        75,
+        100
+      ]
+    },
+    {
+      "at": 33.85,
+      "tap": [
+        20,
+        153
+      ]
+    },
+    {
+      "at": 35.85,
+      "tap": [
+        60,
+        60
+      ]
+    },
+    {
+      "at": 37.85,
+      "picture": "p1"
+    },
+    {
+      "at": 39.3,
+      "over": 1.5,
+      "stroke": [
+        [
+          30,
+          176
+        ],
+        [
+          30,
+          204
+        ]
+      ]
+    },
+    {
+      "at": 42.6,
+      "picture": "over"
+    },
+    {
+      "at": 43.1,
+      "tap": [
+        20,
+        145
+      ]
+    },
+    {
+      "at": 45.1,
+      "picture": "q0"
+    },
+    {
+      "at": 45.45,
+      "tap": [
+        60,
+        60
+      ]
+    },
+    {
+      "at": 47.45,
+      "picture": "q1"
+    },
+    {
+      "at": 47.8,
+      "tap": [
+        20,
+        153
+      ]
+    },
+    {
+      "at": 49.8,
+      "picture": "q2"
+    },
+    {
+      "at": 50.15,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 53.15,
+      "picture": "q3"
+    }
+  ]
+}

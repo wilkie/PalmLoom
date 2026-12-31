@@ -366,7 +366,20 @@ impl Engine {
     /// show shown over it: whether one did [measured:
     /// case:corpus/batterydialog, case:dialogalarm].
     pub(super) fn dialog_woken(&mut self) -> Result<bool, super::Stop> {
-        const COMMAND: u16 = super::events::COMMAND;
+        if !self.key_come_first()? {
+            return Ok(false);
+        }
+        for key in self.keys_queued() {
+            if !self.waking_key_shown(key)? {
+                self.enqueue_key(key);
+            }
+        }
+        Ok(true)
+    }
+
+    /// An alarm gone off, or the low battery's key queued, before the next
+    /// thing asked for, the time passing to it: whether one was.
+    pub(super) fn key_come_first(&mut self) -> Result<bool, super::Stop> {
         self.read_pen_requests();
         let Some((_, next)) = self.next_coming() else {
             return Ok(false);
@@ -384,12 +397,16 @@ impl Engine {
         }
         self.alarms_due()?;
         self.battery_key_due();
-        for key in self.keys_queued() {
-            match key {
-                [super::alarms::ALARM_KEY, _, COMMAND] => self.alarms_shown()?,
-                [super::system::LOW_BATTERY, _, COMMAND] => self.sys_battery_dialog()?,
-                _ => self.enqueue_key(key),
-            }
+        Ok(true)
+    }
+
+    /// What an alarm's key or the battery's shows, if it is one of them.
+    pub(super) fn waking_key_shown(&mut self, [key, _, modifiers]: [u16; 3]) -> Result<bool, super::Stop> {
+        match key {
+            _ if modifiers != super::events::COMMAND => return Ok(false),
+            super::alarms::ALARM_KEY => self.alarms_shown()?,
+            super::system::LOW_BATTERY => self.sys_battery_dialog()?,
+            _ => return Ok(false),
         }
         Ok(true)
     }

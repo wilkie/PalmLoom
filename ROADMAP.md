@@ -2487,6 +2487,15 @@ as it is put down; a scroll button closes the keyboard's, and pages its text
 still; and where the pen put down elsewhere closes one, the insertion point
 goes on turning under the pen held.
 
+The Date Book's alarm going off over something open, sixteen walks: its menu and
+Memo Pad's, the Launcher's list, the keyboard, Find, Details, Set Time, Go to
+Date, Tips and Graffiti Help (`almenu` to `alhelp`), and the pen held, a stroke
+written or a command waiting as it does (`alheldicon` to `alcommand`). One
+difference: over a popup list the Reminder comes at once, and the list closes
+after it with nothing chosen, as for any command key but the scroll buttons';
+ours had kept it till the list was closed. The low battery's alert is the same
+by the ROM's code, and not recorded.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

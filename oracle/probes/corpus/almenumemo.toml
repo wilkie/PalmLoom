@@ -1,0 +1,121 @@
+about = "The Date Book's alarm going off with Memo Pad's menu open"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [115, 30]
+
+[[timeline]]
+at = 8.00
+tap = [46, 153]
+
+[[timeline]]
+at = 10.00
+keys = "300a"
+
+[[timeline]]
+at = 11.70
+tap = [70, 130]
+
+[[timeline]]
+at = 13.70
+tap = [20, 146]
+
+[[timeline]]
+at = 15.70
+keys = "Tea"
+
+[[timeline]]
+at = 17.40
+tap = [80, 153]
+
+[[timeline]]
+at = 19.40
+tap = [58, 94]
+
+[[timeline]]
+at = 21.40
+keys = "\b\b57"
+
+[[timeline]]
+at = 23.10
+tap = [100, 130]
+
+[[timeline]]
+at = 25.10
+tap = [18, 145]
+
+[[timeline]]
+at = 27.10
+tap = [14, 178]
+
+[[timeline]]
+at = 30.10
+picture = "p0"
+
+[[timeline]]
+at = 30.45
+tap = [75, 100]
+
+[[timeline]]
+at = 33.85
+picture = "p1"
+
+[[timeline]]
+at = 34.20
+tap = [14, 206]
+
+[[timeline]]
+at = 35.50
+picture = "p2"
+
+[[timeline]]
+at = 41.50
+picture = "over"
+
+[[timeline]]
+at = 42.00
+tap = [20, 145]
+
+[[timeline]]
+at = 44.00
+picture = "q0"
+
+[[timeline]]
+at = 44.35
+tap = [60, 100]
+
+[[timeline]]
+at = 46.35
+picture = "q1"
+
+[[timeline]]
+at = 46.70
+tap = [14, 206]
+
+[[timeline]]
+at = 48.00
+picture = "q2"
+
+[[timeline]]
+at = 48.35
+tap = [80, 120]
+
+[[timeline]]
+at = 50.35
+picture = "q3"
+
+[[timeline]]
+at = 50.70
+tap = [20, 153]
+
+[[timeline]]
+at = 52.70
+picture = "q4"

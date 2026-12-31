@@ -1,0 +1,113 @@
+about = "The Date Book's alarm going off with its own Details up"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [115, 30]
+
+[[timeline]]
+at = 8.00
+tap = [46, 153]
+
+[[timeline]]
+at = 10.00
+keys = "300a"
+
+[[timeline]]
+at = 11.70
+tap = [70, 130]
+
+[[timeline]]
+at = 13.70
+tap = [20, 146]
+
+[[timeline]]
+at = 15.70
+keys = "Tea"
+
+[[timeline]]
+at = 17.40
+tap = [80, 153]
+
+[[timeline]]
+at = 19.40
+tap = [58, 94]
+
+[[timeline]]
+at = 21.40
+keys = "\b\b57"
+
+[[timeline]]
+at = 23.10
+tap = [100, 130]
+
+[[timeline]]
+at = 25.10
+tap = [18, 145]
+
+[[timeline]]
+at = 27.10
+tap = [80, 153]
+
+[[timeline]]
+at = 28.85
+picture = "p0"
+
+[[timeline]]
+at = 41.50
+picture = "over"
+
+[[timeline]]
+at = 42.00
+tap = [20, 145]
+
+[[timeline]]
+at = 44.00
+picture = "q0"
+
+[[timeline]]
+at = 44.35
+tap = [80, 78]
+
+[[timeline]]
+at = 46.35
+picture = "q1"
+
+[[timeline]]
+at = 46.70
+tap = [25, 150]
+
+[[timeline]]
+at = 48.70
+picture = "q2"
+
+[[timeline]]
+at = 49.05
+tap = [58, 126]
+
+[[timeline]]
+at = 51.05
+picture = "q3"
+
+[[timeline]]
+at = 51.40
+tap = [20, 146]
+
+[[timeline]]
+at = 53.40
+picture = "q4"
+
+[[timeline]]
+at = 53.75
+tap = [14, 178]
+
+[[timeline]]
+at = 56.75
+picture = "q5"

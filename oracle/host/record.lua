@@ -127,7 +127,7 @@ local function decode(text)
       if c == '"' then at = at + 1; return table.concat(out) end
       if c == "\\" then
         local e = text:sub(at + 1, at + 1)
-        out[#out + 1] = ({ n = "\n", t = "\t", ['"'] = '"', ["\\"] = "\\", ["/"] = "/" })[e]
+        out[#out + 1] = ({ n = "\n", t = "\t", b = "\b", ['"'] = '"', ["\\"] = "\\", ["/"] = "/" })[e]
           or error("the timeline's string has \\" .. e)
         at = at + 2
       else

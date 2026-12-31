@@ -1,0 +1,118 @@
+about = "The Date Book's alarm going off as a stroke is written"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [115, 30]
+
+[[timeline]]
+at = 8.00
+tap = [46, 153]
+
+[[timeline]]
+at = 10.00
+keys = "300a"
+
+[[timeline]]
+at = 11.70
+tap = [70, 130]
+
+[[timeline]]
+at = 13.70
+tap = [20, 146]
+
+[[timeline]]
+at = 15.70
+keys = "Tea"
+
+[[timeline]]
+at = 17.40
+tap = [80, 153]
+
+[[timeline]]
+at = 19.40
+tap = [58, 94]
+
+[[timeline]]
+at = 21.40
+keys = "\b\b57"
+
+[[timeline]]
+at = 23.10
+tap = [100, 130]
+
+[[timeline]]
+at = 25.10
+tap = [18, 145]
+
+[[timeline]]
+at = 27.10
+tap = [14, 178]
+
+[[timeline]]
+at = 30.10
+picture = "p0"
+
+[[timeline]]
+at = 30.45
+tap = [75, 100]
+
+[[timeline]]
+at = 33.85
+tap = [20, 153]
+
+[[timeline]]
+at = 35.85
+tap = [60, 60]
+
+[[timeline]]
+at = 37.85
+picture = "p1"
+
+[[timeline]]
+at = 39.30
+stroke = [[30, 176], [30, 204]]
+over = 1.5
+
+[[timeline]]
+at = 42.60
+picture = "over"
+
+[[timeline]]
+at = 43.10
+tap = [20, 145]
+
+[[timeline]]
+at = 45.10
+picture = "q0"
+
+[[timeline]]
+at = 45.45
+tap = [60, 60]
+
+[[timeline]]
+at = 47.45
+picture = "q1"
+
+[[timeline]]
+at = 47.80
+tap = [20, 153]
+
+[[timeline]]
+at = 49.80
+picture = "q2"
+
+[[timeline]]
+at = 50.15
+tap = [14, 178]
+
+[[timeline]]
+at = 53.15
+picture = "q3"
