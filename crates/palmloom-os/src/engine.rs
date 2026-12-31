@@ -488,13 +488,21 @@ impl Engine {
         // calls reach the next tick when the device's do.
         self.cycles_counted = self.cpu.cycles;
         self.cpu.cycles += past;
-        // The registers as the system leaves them, a stack's size and base
-        // among them: alike for four programs, an instruction trace of
-        // each as it starts [read out: Palm III ROM 3.0 +$10256, `jsr
-        // (A1)`; measured: `case:corpus/pairkeys2`, a card's row divided
-        // out of a D4 it sets half of].
+        self.launch_registers(0x00D1_EFE8);
+    }
+
+    /// The registers as the system leaves them to an installed program it
+    /// launches, a stack's size and base among them: alike for six
+    /// programs as they first start, and for four come back to from the
+    /// Launcher but for D6 [read out: Palm III ROM 3.0 +$10256, `jsr
+    /// (A1)`, traced there; measured: `case:corpus/pairkeys2`, a card's
+    /// row divided out of a D4 it sets half of].
+    fn launch_registers(&mut self, d6: u32) {
         let (size, base) = (self.stack_size, self.stack_top - self.stack_size);
-        self.cpu.registers.d = [size, 0x1001_0244, 0x18, 0xE, 0x0001_4B0C, base, 0x00D1_EFE8, 0x0001_5164];
+        let entry = self.own_entry;
+        let registers = &mut self.cpu.registers;
+        registers.d = [size, 0x1001_0244, 0x18, 0xE, 0x0001_4B0C, base, d6, 0x0001_5164];
+        registers.a[..5].copy_from_slice(&[self.stack_top - 4, entry, 0x0001_4FA4, 0x0001_5114, entry]);
     }
 
     /// A step of a program case's timeline, played as the host plays it:
@@ -2347,6 +2355,9 @@ impl Engine {
         let launch = (command, block, LAUNCH_FLAGS);
         let entry = if id == launched::SELF {
             self.enter_own(launch);
+            if self.installed {
+                self.launch_registers(0x00D1_FA98);
+            }
             self.probe_entry
         } else {
             self.enter_program(id, launch)?.1

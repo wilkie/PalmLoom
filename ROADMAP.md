@@ -2622,12 +2622,18 @@ stack's size and base. Pick-A-Pair works out a card's row from a D4 it sets
 the low half of, and takes no tap on the device; ours, whose registers were
 nought, played on. They are set so now for an installed program, and iRogue's
 opening message and the check box of List come out as the device's: three
-gaps fewer. What a stack holds below a program's own as it starts is still
+gaps fewer. What the system's calls leave on the stack is still
 not modelled (JStones), nor what lies past its globals (Pick-A-Pair, later in
 that play). Add Assist's fatal alert was the device's already
 (`corpus/addassisreset`); a second tap at it may be lost there, by a race in
 `EvtGetPen` that is not modelled. DicePro's rolls are seeded by the tick, and
 its play is left out.
+
+A program come back to from the Launcher finds the same registers but for D6,
+by four plays traced, and has them now; the address registers too. The stack
+below a program's own is alike as well as it starts, to two bytes in six
+programs, and was laid in ours to see: no case changed, the system's own
+calls writing over it before a program reads there, so it is left out.
 
 ## Risks
 
