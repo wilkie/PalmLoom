@@ -1016,7 +1016,8 @@ impl Engine {
     }
 
     /// `void TblSetRowHeight(TableType *tableP, Int16 row, Coord height)`:
-    /// a row of another height to be drawn again (not measured).
+    /// its height, and nothing marked to be drawn again [read out: Palm III
+    /// ROM 3.0 +$4F412].
     pub(super) fn tbl_set_row_height(&mut self) -> Answer {
         let (table, row, height) = (self.table_arg()?, self.row_arg(4)?, self.arg16(6)?);
         let at = self.row_at(table, row)? + ROW_HEIGHT;

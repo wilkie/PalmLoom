@@ -616,6 +616,8 @@ In the order that builds an engine:
 | `oddargs2` | The flags a NaN compared raises, `FlpCorrectedAdd` just at its limit, resource semaphores used out of turn |
 | `playsmf2` | What stops a tune `SndPlaySmf` plays: a key, a tap, a callback; its record given whole, and a range of channels |
 | `tableboxtap` | A table's checkbox, date, own item and large label tapped below their highlight |
+| `fldpast` | A field with its insertion point put past its text's end: typed in, backspaced, drawn |
+| `tabtap` | A field's text with tabs in it, tapped along its line |
 | `dynheap` | MemHeapFreeBytes of the dynamic heap first thing, MemNumHeaps, MemHeapDynamic and MemHeapCompact of each heap |
 | `dynheap2` | As dynheap, with 8000 bytes more of globals |
 | `dmsearch` | DmSearchResource by handle and by type and ID, of the program's own resource, the system's and none; MemHandleSize of their handles |
@@ -972,6 +974,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `oddargs2` | A NaN compared by order raises invalid, by equality not. `FlpCorrectedAdd` gives nought where the answer is more than the powers given below the smaller operand, 48 where given 0. A semaphore is reserved twice, and deleted while reserved, without error |
 | `playsmf2` | A key waiting stops a tune at once and a tap within twelve ticks, with the error 0x0809 and the event left, unless the options say it is not to be interrupted. A record is played as its tune is; channels past 15 or backwards are an error. The blocking callback is asked every twelve ticks or less, with its data and the ticks left, and its no stops the tune; the completion callback is called once |
 | `tableboxtap` | A checkbox, date, own item and label are tapped only in the bold font's 11 rows, though the label's font is the large. A date gone by has a bold `!` a pixel after it. An item a program draws has the font as the item before left it: only a number leaves it bold |
+| `fldpast` | The insertion point put past the end is given back so, and the selection stays there; a letter or a backspace is taken as at the end, and the field drawn as ever. `FldInsert` there never returns, and is left out |
+| `tabtap` | A tap in a tab's gap goes to its nearer end |
 | `traps35` | 0xA304 writes the colours kept, black and white first, and keeps those given; 0xA33C answers and writes the program's SysAppInfoType, nil for the action code's |
 | `wincolors` | Drawn, erased and lines in the gray nearest the colour by its red, green and blue, its index not looked at; a one-bit bitmap in the foreground and background at two bits, as it is at one |
 | `winfirst` | WinGetFirstWindow the latest window made not deleted, the display with none; WinGetActiveWindow nil until EvtGetEvent's enter |

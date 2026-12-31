@@ -1,0 +1,3 @@
+about = "A field's text with tabs in it tapped along its line"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

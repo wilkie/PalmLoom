@@ -1,0 +1,334 @@
+{
+  "case": "tabtap",
+  "caseHash": "sha256:c5ae7aca1a14479b81c5e2a270adc724cbb9874c46d40ac32d5a64f26652739a",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 11 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "11",
+          "function": "insertion",
+          "result": "0"
+        },
+        {
+          "args": "tap 14 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "14",
+          "function": "insertion",
+          "result": "1"
+        },
+        {
+          "args": "tap 17 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "17",
+          "function": "insertion",
+          "result": "1"
+        },
+        {
+          "args": "tap 20 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "20",
+          "function": "insertion",
+          "result": "1"
+        },
+        {
+          "args": "tap 23 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "23",
+          "function": "insertion",
+          "result": "2"
+        },
+        {
+          "args": "tap 26 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "26",
+          "function": "insertion",
+          "result": "2"
+        },
+        {
+          "args": "tap 29 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "29",
+          "function": "insertion",
+          "result": "2"
+        },
+        {
+          "args": "tap 32 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "32",
+          "function": "insertion",
+          "result": "3"
+        },
+        {
+          "args": "tap 35 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "35",
+          "function": "insertion",
+          "result": "3"
+        },
+        {
+          "args": "tap 38 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "38",
+          "function": "insertion",
+          "result": "4"
+        },
+        {
+          "args": "tap 41 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "41",
+          "function": "insertion",
+          "result": "5"
+        },
+        {
+          "args": "tap 44 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "44",
+          "function": "insertion",
+          "result": "5"
+        },
+        {
+          "args": "tap 47 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "47",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "tap 50 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "50",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "tap 53 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "53",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "tap 56 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "56",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "tap 59 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "59",
+          "function": "insertion",
+          "result": "6"
+        },
+        {
+          "args": "tap 62 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "62",
+          "function": "insertion",
+          "result": "7"
+        },
+        {
+          "args": "tap 65 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "65",
+          "function": "insertion",
+          "result": "7"
+        },
+        {
+          "args": "tap 68 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "68",
+          "function": "insertion",
+          "result": "7"
+        },
+        {
+          "args": "tap 71 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "71",
+          "function": "insertion",
+          "result": "7"
+        },
+        {
+          "args": "tap 74 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "74",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 77 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "77",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 80 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "80",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 83 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "83",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 86 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "86",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 89 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "89",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 92 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "92",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 95 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "95",
+          "function": "insertion",
+          "result": "8"
+        },
+        {
+          "args": "tap 98 26",
+          "function": "pen",
+          "result": "50"
+        },
+        {
+          "args": "98",
+          "function": "insertion",
+          "result": "8"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

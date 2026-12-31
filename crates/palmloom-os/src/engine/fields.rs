@@ -1074,7 +1074,9 @@ impl Engine {
     /// where it is drawn [read out: Palm III ROM 3.0 +$3677C to +$36794].
     /// Its text changed underneath it, its lines are laid out again, and
     /// the length it keeps is not [measured: case:fieldagain#shorter]; but
-    /// not drawn, or scrolled, its lines left are not measured.
+    /// not drawn, or scrolled, its lines are those of the text before, or
+    /// broken from where they began [read out: +$3677C, +$3422A], which
+    /// ours does not keep.
     pub(super) fn fld_recalculate_field(&mut self) -> Answer {
         let field = self.field_arg()?;
         let redraw = self.byte(self.cpu.registers.sp() + 4)? != 0;
@@ -1108,7 +1110,7 @@ impl Engine {
         let length = if text == 0 { 0 } else { self.string(text)?.len() };
         let changed = length != usize::from(self.read16(field + LENGTH)?);
         if changed && (!redraw || self.top_line(field) != 0) {
-            return super::fault("FldRecalculateField of text changed, not drawn or scrolled: not measured");
+            return super::fault("FldRecalculateField of text changed, not drawn or scrolled: the lines before are not kept");
         }
         if !self.fields.past_end.contains_key(&field) && self.insertion_shown(field)? {
             let top = self.top_line(field);
@@ -1869,9 +1871,11 @@ impl Engine {
     /// `void FldSetInsertionPoint(FieldType *fldP, UInt16 pos)`: the
     /// insertion point put as given, past the text's end too; the
     /// selection made empty there; not scrolled to, and the focus left as
-    /// it is [measured: case:fldinsertion]. Past the end, ours keeps it at
-    /// the end for all but `FldGetInsPtPosition`: what the field does
-    /// with it there is not measured.
+    /// it is [measured: case:fldinsertion]. Past the end, it is
+    /// at the end for a key, a letter or a backspace, and for what is
+    /// drawn, though `FldGetInsPtPosition` gives it as it was put and the
+    /// selection stays there [measured: case:fldpast]; `FldInsert` there
+    /// never returns on the reference, and ours puts its text at the end.
     pub(super) fn fld_set_insertion_point(&mut self) -> Answer {
         let (field, at) = (self.field_arg()?, self.arg16(4)?);
         // One not shown is hidden, the field not scrolled to it [read out:
@@ -2889,8 +2893,8 @@ impl Engine {
         let left = left + self.right_by(field, &shape)?;
         let mut edge = left;
         for &c in shape.line_text(line) {
-            // A tab as wide as its run to its stop, as it is drawn; a tap
-            // within one is not measured.
+            // A tab as wide as its run to its stop, as it is drawn
+            // [measured: case:tabtap].
             let wide = if c == b'\t' {
                 left + font::tab(edge - left) - edge
             } else {

@@ -1521,8 +1521,7 @@ impl Engine {
                 self.delete_form(form)?;
                 Ok(true)
             }
-            // Drawn again, as the documentation says; not measured, Memo
-            // Pad handling its own.
+            // Drawn again [read out: Palm III ROM 3.0 +$407FC].
             FRM_UPDATE => {
                 self.draw_form(form)?;
                 Ok(true)
@@ -5460,8 +5459,8 @@ impl Engine {
     /// form has the indicator [measured: case:memoclip#launch, Memo Pad's
     /// memo cut empty], drawn again where it was on already [measured:
     /// case:addrnote#written, the Address Book's empty note given the
-    /// focus, its form new]. Its going is not measured: its glyph's place
-    /// erased.
+    /// focus, its form new]. It goes with the next letter, its
+    /// glyph's place erased [measured: case:memoautoshift].
     pub(super) fn set_upper_shift(&mut self, on: bool) -> Answer {
         // As by `GrfSetState`: marked as set by itself [measured:
         // case:grfstate].
@@ -6000,7 +5999,8 @@ impl Engine {
     /// `Char *LstGetSelectionText(const ListType *listP, Int16 itemNum)`:
     /// the item's text [measured: case:tododetails]; nil past its items, or
     /// of a list with no texts, as Z-DOC asks [measured: case:traps37]. A
-    /// list drawn by its own routine, not measured.
+    /// list drawn by its own routine, the same [read out: Palm III ROM 3.0
+    /// +$41B1E].
     pub(super) fn lst_get_selection_text(&mut self) -> Answer {
         let (list, item) = (self.arg32(0)?, self.arg16(4)?);
         self.cpu.registers.a[0] = self.selection_text(list, item)?;

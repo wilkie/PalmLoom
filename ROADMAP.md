@@ -2727,6 +2727,13 @@ font's height, a checkbox's too. The probe's first picture showed two things
 nobody had marked: a table's date that has come has a bold "!" after it, and
 only a number leaves the font bold for the item a program draws next.
 
+Asked next, and right already: a field with its insertion point put past its
+end (`fldpast`), and taps inside a tab's gap (`tabtap`). Read out of the ROM,
+and right: `frmUpdateEvent` handled, `TblSetRowHeight`, `LstGetSelectionText` of
+a list drawn by its own routine, `MemHeapFlags`. Still refused: a field
+recalculated after its text was changed underneath it, not drawn or scrolled,
+which shows the lines of the text before; ours does not keep them.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

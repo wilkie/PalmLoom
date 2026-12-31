@@ -1572,9 +1572,9 @@ impl Engine {
         Ok(())
     }
 
-    /// `UInt16 MemHeapFlags(UInt16 heapID)`: the ROM's heap's read-only,
-    /// the others' not [measured: case:dbdirectory]. The other flags are
-    /// not measured: PalmLoom answers none.
+    /// `UInt16 MemHeapFlags(UInt16 heapID)`: its header's first word [read
+    /// out: Palm III ROM 3.0 +$970A]: the ROM's heap's read-only, the
+    /// others' none [measured: case:dbdirectory].
     pub(super) fn mem_heap_flags(&mut self) -> Answer {
         self.cpu.registers.d[0] = match self.arg16(0)? {
             0 | 1 => 0,
