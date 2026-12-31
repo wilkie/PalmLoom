@@ -1230,9 +1230,13 @@ impl Engine {
     /// to the last shown; 46,000 clocks, 27,000 a line and 5,740 a
     /// character (case:trapcost23: a character taken from 10 lines of 10
     /// and of 30, one line drawn, and the first line and its newline, ten:
-    /// traced, `WinDrawChars` each line).
+    /// traced, `WinDrawChars` each line); 41,500 with no text left (39,198 to
+    /// 43,367: `case:corpus/sbattlekeys`, its trace).
     fn delete_cost(&mut self, field: u32, before: &[usize], from: usize, gone: usize) -> Result<f64, Stop> {
         let shape = self.shape(field)?;
+        if shape.starts.len() <= 1 && shape.line_text(0).is_empty() {
+            return Ok(41_500.0);
+        }
         let first = shape.line_of(from);
         let moved = before.len() != shape.starts.len()
             || before

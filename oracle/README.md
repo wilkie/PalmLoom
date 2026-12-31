@@ -1375,6 +1375,11 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `WinFillLine` | 1,500, and `WinDrawLine`'s |
 | `WinEraseRectangleFrame` | `WinDrawRectangleFrame`'s, and 1,000; a round one, 7,250 |
 | `GrfSetState` | 38,700; with the upper shift 126,000 to 190,000, taken as 139,000: by what, not found |
+| `WinCopyRectangle` at two bits a pixel | As at one, of twice the words: within 700 of 85,000 |
+| `WinDrawBitmap` to two bits a pixel | 9,300 and that copy; compressed, a row 980 and 122.4 a byte besides, 165 more a word across: within 3,000 of 120,000 |
+| `FplMul`, `FplDiv`, `FplAdd`, `FplSub`, `FplFloatToLong` | 2,850, 2,830, 1,080, 1,000, 950 |
+| `DateAdjust` | 3,800 within a month; into another, up to 13,500, not told apart |
+| `FldDelete` of all of a field's text | 41,500 |
 
 Some 140 more cost nearly the same whatever they are given, from
 `FrmSetEventHandler`'s 270 to `SysCopyStringResource`'s 33,000, and were charged nothing

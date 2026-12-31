@@ -625,6 +625,9 @@ impl Engine {
         if across <= 0 || down <= 0 {
             return Ok(7_110.0);
         }
+        if self.drawn_in()?.depth() == 2 {
+            return self.gray_bitmap_clocks(head, (x, y), (across, down));
+        }
         // Only its rows on the display cost (10 by 16 and 16 by 21 partly
         // below it, compressed and not: case:trapcost33).
         let shown = f64::from(down) / f64::from(height as i16);
@@ -707,6 +710,27 @@ impl Engine {
             less += 330.0;
         }
         Ok(12_240.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
+    }
+
+    /// A bitmap drawn to a window of two bits a pixel: 9,300, and what
+    /// `ScrCopyRectangle` spends on it there, so many pixels of it shown;
+    /// compressed, a row 980 and 122.4 a byte besides, 165 more of one a
+    /// word across (11 by 11, 11 by 56, 23 square and 160 by 121, at
+    /// columns shifted and not: within 3,000 of 120,000, `case:corpus/bgv1_3b1keys`,
+    /// its trace).
+    fn gray_bitmap_clocks(&self, head: &[u16; 9], (x, y): (i16, i16), (across, down): (i32, i32)) -> Result<f64, super::Stop> {
+        let [_, _, row_bytes, flags, ..] = *head;
+        let window = self.drawn_in()?;
+        let (left, top) = window.origin();
+        let to = (2 * (left + i32::from(x)), top + i32::from(y));
+        let rows = ((2 * across + 15) / 16 * 2, window.row_bytes());
+        let copy = super::copy_clocks::paint_copy((0, 0), to, (2 * across, down), rows, false);
+        let mut clocks = 9_300.0 + f64::from(copy);
+        if flags & 0x8000 != 0 {
+            let narrow = if row_bytes <= 2 { 165.0 } else { 0.0 };
+            clocks += f64::from(down) * (980.0 + narrow + 122.4 * f64::from(row_bytes));
+        }
+        Ok(clocks)
     }
 
     /// `WinEraseWindow`: 3,920, and 1.0453 times `WinEraseRectangle`'s rows

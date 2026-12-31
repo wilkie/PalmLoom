@@ -48,6 +48,11 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA0CB, 1_800.0), // StrIToH
     (0xA0CF, 290.0), // StrToLower
     (0xA0E1, 393_000.0), // FplFToA
+    (0xA0E5, 950.0), // FplFloatToLong
+    (0xA0E7, 2_850.0), // FplMul
+    (0xA0E8, 1_080.0), // FplAdd
+    (0xA0E9, 1_000.0), // FplSub
+    (0xA0EA, 2_830.0), // FplDiv
     (0xA0FD, 1_440.0), // TimDateTimeToSeconds
     (0xA108, 7_400.0), // CategorySetTriggerLabel
     (0xA10E, 340.0), // CtlEraseControl
@@ -148,6 +153,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA232, 420.0), // SndGetDefaultVolume
     (0xA234, 5_310.0), // SndPlaySystemSound
     (0xA25F, 900.0), // DayOfWeek
+    (0xA264, 3_800.0), // DateAdjust, within a month
     (0xA265, 5_980.0), // DateSecondsToDate
     (0xA268, 1_210.0), // TimeToAscii
     (0xA28E, 38_700.0), // GrfGetMacroName (case:trapcost36)

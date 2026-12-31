@@ -2592,6 +2592,13 @@ shift are charged a middle value only. Two pictures of `moonmankeys` are taken
 out: its ghosts go by random draws, as many as the ticks let it make, and the
 device itself, run by hand three times, drew others than its recording has.
 
+What was furthest off then was one program's drawing: `bgv1_3b1` sets the
+screen to two bits a pixel, where a copy was charged by a law fitted at one.
+The law read out of the ROM holds there with its columns counted in bits, and
+a bitmap drawn is that copy and its widening. `FldInsert` (in `timezone`, a
+fifth of a tick too little), `FldRecalculateField` and
+`FrmCopyLabel` are the furthest off now.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

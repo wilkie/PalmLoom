@@ -16,8 +16,10 @@
 //! times], 165,806 a tick, 164,636 of them the program's
 //! (`super::CYCLES_PER_TICK`).
 //!
-//! Read out for bitmaps of one bit a pixel uncompressed, each end's the
-//! same depth: other copies are not, and cost as `copy_fitted` says.
+//! Read out for bitmaps uncompressed, each end's the same depth, its
+//! columns and width counted in bits: two bits a pixel twice the words
+//! [measured: `case:corpus/bgv1_3b1keys`, its trace: 160 by 121 to the
+//! display]. Other copies are not, and cost as `copy_fitted` says.
 //! Backwards, only the paint mode's loops are read out; another mode's
 //! backwards are charged as its forwards, not measured.
 
@@ -380,7 +382,8 @@ impl Engine {
         mode: u8,
     ) -> Result<Option<f64>, Stop> {
         let (from, to) = (self.window_of(from_handle)?, self.window_of(to_handle)?);
-        if from.depth() != 1 || to.depth() != 1 {
+        let depth = to.depth();
+        if from.depth() != depth {
             return Ok(None);
         }
         let mut k = WRAPPER + 2 * u32::from(from_handle == 0) + 2 * u32::from(to_handle == 0);
@@ -405,11 +408,11 @@ impl Engine {
         }
         let (from_origin, to_origin) = (from.origin(), to.origin());
         let mut copy = Copy {
-            from_x: source.x + from_origin.0,
+            from_x: (source.x + from_origin.0) * depth,
             from_y: source.y + from_origin.1,
-            to_x: target.x + to_origin.0,
+            to_x: (target.x + to_origin.0) * depth,
             to_y: target.y + to_origin.1,
-            width: w,
+            width: w * depth,
             height: h,
             from_rows: from.row_bytes(),
             to_rows: to.row_bytes(),
