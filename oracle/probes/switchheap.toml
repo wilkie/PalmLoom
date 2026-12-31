@@ -1,0 +1,3 @@
+about = "Where the stack, the globals and new chunks are for a program switched to from another"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

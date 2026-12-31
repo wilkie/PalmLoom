@@ -1639,8 +1639,9 @@ impl Engine {
     /// which goes on to its General panel with command 13 [measured:
     /// case:corpus/sort#first, case:corpus/alarmbee#first]; so is the
     /// program installed, from the Launcher [measured:
-    /// case:corpus/openedagain]. With another the run ends where the
-    /// program returns.
+    /// case:corpus/openedagain], and one that names itself [measured:
+    /// case:switchheap]. With another the run ends where the program
+    /// returns.
     pub(super) fn sys_ui_app_switch(&mut self) -> Answer {
         let card = self.arg16(0)?;
         if card != 0 {
@@ -1648,7 +1649,7 @@ impl Engine {
         }
         let (id, command, block) = (self.arg32(2)?, self.arg16(6)?, self.arg32(8)?);
         let known = self.rom_database(id).is_some() && (self.installed || block == 0);
-        if known || self.installed && id == super::launched::SELF {
+        if known || id == super::launched::SELF {
             self.switch_named((id, command, block))?;
         }
         self.enqueue_app_stop()?;

@@ -2689,11 +2689,14 @@ were alike. Two causes made more than half of the rest. An alert's chunks are
 made as the ROM makes them: its message, its form with the title alone, grown
 by each object and so moved, and ten lines for the message's field. The Tips
 show the string's own resource, and no copy of it. Of the 637 that
-differed, 299 did still. A third cause made a hundred of those: every call of the preferences opens and closes their
-database, whose reference and open record, made and freed, leave two free runs
+differed, 299 did still. A third cause made a hundred of those: every call of
+the preferences opens and closes their database, whose reference and open record, made and freed, leave two free runs
 that are not joined, and a program's start does so once itself
-(`prefheap`). 191 differ still. What is left is most of all a program gone to
-from another, whose stack and launch chunks PalmLoom does not make again.
+(`prefheap`). 191 differed still, a third of them after another program was
+gone to: its stack is its own, made by its own `pref` once the last one's is
+freed, below a table of its resources where it is the ROM's. So is it here now,
+and a program that names itself to `SysUIAppSwitch` is run again
+(`switchheap`). 134 differ, most of them in one picture of a menu.
 
 ## Risks
 

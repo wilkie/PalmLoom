@@ -933,13 +933,30 @@ impl Engine {
     }
 
     /// What a program that has returned leaves in the dynamic heap taken
-    /// away before another is run: all it owned, the heap made compact, and
-    /// its globals [read out: Palm III ROM 3.0's `SysAppExit`, +$7AD2 to
-    /// +$7BD4; measured: case:corpus/buttonsround, traced].
-    pub(super) fn free_program(&mut self, globals: u32) -> Answer {
+    /// away before another is run: all it owned, the heap made compact, its
+    /// resources' table and its globals where it has them, and its stack
+    /// [read out: Palm III ROM 3.0's `SysAppExit`, +$7AD2 to +$7BD4, and
+    /// `SysAppLaunch`, +$F814; measured: case:corpus/buttonsround, traced].
+    pub(super) fn free_program(&mut self, table: u32, globals: u32, stack: u32) -> Answer {
         self.free_owned(u16::from(OWNER))?;
         self.compact(DYNAMIC)?;
-        self.free(globals, "a program's globals")
+        for (at, asked) in [(table, "a program's table"), (globals, "a program's globals"), (stack, "a stack")] {
+            if at != 0 {
+                self.free(at, asked)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The table `DmOpenDatabase` makes for a database of the ROM's, which
+    /// has no room for its resources' handles: a long for each [read out:
+    /// Palm III ROM 3.0 +$1745E to +$17470].
+    pub(super) fn new_resource_table(&mut self, resources: usize) -> Result<u32, Stop> {
+        let Some(at) = self.new_chunk(DYNAMIC, 4 * resources as u32, None) else {
+            return fault("a program's table: no room in the dynamic heap");
+        };
+        self.set_owner(at, 0)?;
+        Ok(at)
     }
 
     /// `UInt32 MemPtrSize(MemPtr p)`: as it was asked for, not as it was

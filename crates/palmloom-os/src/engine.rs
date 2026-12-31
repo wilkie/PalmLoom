@@ -284,6 +284,9 @@ pub struct Engine {
     live: cost::Live,
     /// The program's stack's size, from its `pref` 0.
     stack_size: u32,
+    /// The chunk an open program of the ROM's has for its resources'
+    /// handles, nought for one in RAM.
+    resource_table: u32,
     /// The program's stack's end, past its last byte.
     stack_top: u32,
     /// Where `ErrExceptionList` keeps the head of `ErrTry`'s list, made the
@@ -415,6 +418,7 @@ impl Engine {
             alarms: alarms::Alarms::default(),
             own_entry: 0,
             stack_size: 0,
+            resource_table: 0,
             stack_top: 0,
             cycles_counted: 0,
             live: cost::Live::default(),
@@ -448,17 +452,10 @@ impl Engine {
         engine.own_entry = entry;
         engine.probe_entry = entry;
 
-        // `pref` 0: the priority, the stack's size, the heap's least.
-        let stack = match engine.resource(*b"pref", 0) {
-            Some(pref) if pref.len() >= 6 => {
-                u32::from_be_bytes([pref[2], pref[3], pref[4], pref[5]]).max(DEFAULT_STACK)
-            }
-            _ => DEFAULT_STACK,
-        };
         engine.leave_system_chunks()?;
         engine.leave_key_globals()?;
-        let top = engine.new_stack(stack)?;
-        (engine.stack_size, engine.stack_top) = (stack, top);
+        engine.make_stack()?;
+        let top = engine.stack_top;
 
         // Palm OS runs programs in supervisor mode [measured: SR is $2000
         // inside an application's call of EvtGetEvent, oracle/README.md].
@@ -472,6 +469,19 @@ impl Engine {
         engine.write32(top - 8, RETURNED)?;
         engine.cpu.registers.pc = entry;
         Ok(engine)
+    }
+
+    /// The stack of the program launched, its size by its `pref` 0: the
+    /// priority, the stack's size, the heap's least.
+    fn make_stack(&mut self) -> Answer {
+        let size = match self.resource(*b"pref", 0) {
+            Some(pref) if pref.len() >= 6 => {
+                u32::from_be_bytes([pref[2], pref[3], pref[4], pref[5]]).max(DEFAULT_STACK)
+            }
+            _ => DEFAULT_STACK,
+        };
+        (self.stack_size, self.stack_top) = (size, self.new_stack(size)?);
+        Ok(())
     }
 
     /// The program launched as the host's installer launches it, at the
@@ -2402,7 +2412,7 @@ impl Engine {
 
     /// The program `SysUIAppSwitch` named, run as the one before it has
     /// returned: launched normally, as the system launches a program,
-    /// on the stack the one before had, returning where it did.
+    /// on a stack of its own, returning where the one before did.
     /// The events the one before left are not the new one's: its
     /// `appStopEvent`, never read, does not stop it.
     /// The one installed is run again as at first, its globals new.
@@ -2411,9 +2421,9 @@ impl Engine {
     fn switch_program(&mut self, (id, command, block): Switch) -> Answer {
         const REPLACED_CLOCKS: f64 = 593_000.0;
         let done = self.launch.1;
-        if self.app_info != 0 {
-            self.free_program(self.read32(self.app_info + 24)?)?;
-        }
+        let globals = if self.app_info == 0 { 0 } else { self.read32(self.app_info + 24)? };
+        let table = std::mem::take(&mut self.resource_table);
+        self.free_program(table, globals, self.stack_top - self.stack_size)?;
         if done != 0 && self.is_chunk(done) {
             self.free(done, "a launch's block")?;
         }
@@ -2432,8 +2442,11 @@ impl Engine {
             }
             self.probe_entry
         } else {
-            self.enter_program(id, launch)?.1
+            let entry = self.enter_program(id, launch)?.1;
+            self.resource_table = self.new_resource_table(self.resources.len())?;
+            entry
         };
+        self.make_stack()?;
         let top = self.stack_top;
         self.cpu.registers.set_sp(top - 8);
         self.write32(top - 8, RETURNED)?;
