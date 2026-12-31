@@ -1,0 +1,3 @@
+about = "What stops a tune SndPlaySmf plays, its record given whole, its channels and its callbacks"
+configurations = ["iii-30"]
+timeout = 900

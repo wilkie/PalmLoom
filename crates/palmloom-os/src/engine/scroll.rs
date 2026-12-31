@@ -332,8 +332,8 @@ impl Engine {
     /// it, through the track as the value through the range, rounded down,
     /// kept to the range; the pen off the bar, more than ten rows below its
     /// end, the value it was taken at [measured: case:scrolldrag; a scout
-    /// of its edge, 147 rows in, 148 off, the bar's end at 138]. How far
-    /// off its sides and top is off, not measured: ten taken.
+    /// of its edge, 147 rows in, 148 off, the bar's end at 138]; ten
+    /// off its sides and top as well [read out: Palm III ROM 3.0 +$502C6].
     fn car_value(&mut self, bar: u32, (x, y): (i32, i32)) -> Result<i16, Stop> {
         let Some((_, taken, save)) = self.forms.car else {
             return Ok(self.read16(bar + VALUE)? as i16);

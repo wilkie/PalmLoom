@@ -16,6 +16,7 @@ use std::collections::VecDeque;
 
 use super::font::Ink;
 use super::forms::Waiting;
+use super::time::{DAY, date_of};
 use super::window::Mode;
 use super::{Answer, Engine, Stop, fault};
 
@@ -437,13 +438,12 @@ impl Engine {
                 steps.push_back(Step::Erase([left, y, width, tall]));
             }
             for &(column, x, wide) in &columns {
-                // Each item but a custom one or a check box leaves the font
-                // bold, a column's routine called with the font as the item
-                // before left it, the first with the font as it was
-                // [measured: case:tablecustom; case:tables#open, the fonts];
-                // a check box, as it was [measured: case:tablecheck, Mass
-                // Transit's names after theirs].
-                if !matches!(self.byte(self.item_at(table, row, column)?)?, CUSTOM_ITEM | CHECKBOX_ITEM) {
+                // A number leaves the font bold, and every other item as it
+                // was, a column's routine called with the font as the item
+                // before left it [read out: Palm III ROM 3.0 +$4C9C4,
+                // +$4C91E, +$4CB64, +$4CC52; measured: case:tablecustom,
+                // case:tables#open, case:tableboxtap#open].
+                if self.byte(self.item_at(table, row, column)?)? == NUMERIC_ITEM {
                     steps.push_back(Step::Font(BOLD));
                 }
                 steps.push_back(Step::Item {
@@ -791,7 +791,7 @@ impl Engine {
     /// An item of the system's own drawing, in its rectangle, erased
     /// already [measured: case:tables#open]: a checkbox's glyph; a label's
     /// text and a colon, to the right; a number in bold, centered; a date
-    /// as month and day, three in from the right, or a line where it is
+    /// as month and day, three in from the right, marked where it has come, or a line where it is
     /// none. A time, nothing, in Palm OS 3.0, whatever its value and the
     /// time's format [measured: case:tabletime#open, #24 hours].
     fn draw_item(&mut self, item: u32, [x, y, wide, _]: [i32; 4]) -> Answer {
@@ -840,7 +840,17 @@ impl Engine {
                 let date = value as u16;
                 let text = format!("{}/{}", date >> 5 & 15, date & 31).into_bytes();
                 let (width, _) = Self::measured(STANDARD, &text)?;
-                self.draw_text(STANDARD, &text, (x + wide - width - 3, y), Ink::Paint)
+                let left = x + wide - width - 3;
+                self.draw_text(STANDARD, &text, (left, y), Ink::Paint)?;
+                // Today's or one gone by, marked, in bold [read out: Palm
+                // III ROM 3.0 +$4CDAA to +$4CE2C; measured:
+                // case:tableboxtap#open].
+                let (year, month, day) = date_of(i64::from(self.seconds_now()) / DAY);
+                let own = (1904 + i64::from(date >> 9), i64::from(date >> 5 & 15), i64::from(date & 31));
+                if own <= (year, month, day) {
+                    self.draw_text(BOLD, b"!", (left + width + 1, y), Ink::Paint)?;
+                }
+                Ok(())
             }
             POPUP_ITEM => {
                 // The list's item of the number, and a colon, to the
@@ -1387,15 +1397,16 @@ impl Engine {
         }
         // Below its highlight, in its row, a label, a number or a popup:
         // not on it, nothing selected or popped up, nothing queued, and
-        // the selection before kept [measured: case:tablelabeltap#11,
-        // #16, #20, #number, #popup, #kept]. A checkbox's, not measured,
-        // taken as on it.
+        // the selection before kept: any but a text's, as tall as the bold
+        // font, whatever the item's own [read out: Palm III ROM 3.0
+        // +$4D036 to +$4D076; measured: case:tablelabeltap,
+        // case:tableboxtap].
         let item = self.item_at(table, row, column)?;
         let style = self.byte(item)?;
-        if !Self::is_text(style) && style != CHECKBOX_ITEM
+        if !Self::is_text(style)
             && let Some([_, top, _, _]) = self.item_bounds(table, row, column)?
         {
-            let (_, tall) = Self::measured(self.byte(item + ITEM_FONT)?, b"")?;
+            let (_, tall) = Self::measured(BOLD, b"")?;
             if point.1 >= top + tall {
                 return Ok(None);
             }

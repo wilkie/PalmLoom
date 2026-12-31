@@ -2718,6 +2718,15 @@ larger, and to 48 where given 0; a resource semaphore can be reserved again and
 deleted while reserved. What `PrefGetAppPreferences` does with too little room,
 `SysFormPointerArrayToStrings` and the flags a NaN compared raises were right.
 
+More that was marked not measured, `playsmf2` and `tableboxtap`. A tap or a key
+stops a tune, unless its options say not, and is still there after; ours played
+on. A tune is stopped by its blocking callback's answer too, its completion's
+is called at the end, a record is taken whole, and a range of channels is
+checked. In a table every item but a text's is tapped only within the bold
+font's height, a checkbox's too. The probe's first picture showed two things
+nobody had marked: a table's date that has come has a bold "!" after it, and
+only a number leaves the font bold for the item a program draws next.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

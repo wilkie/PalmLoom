@@ -96,6 +96,24 @@ fn records_in(rom: &[u8]) -> Option<Vec<(u8, Vec<u8>)>> {
 /// `sndErrBadParam`.
 const ERR_BAD_PARAM: u32 = 0x0801;
 
+const ERR_PARAM: i32 = 0x0801;
+const ERR_INTERRUPTED: i32 = 0x0809;
+
+/// An event of a tune's, and the tick of the tune it comes at.
+struct SmfEvent {
+    tick: u32,
+    kind: SmfKind,
+}
+
+/// What of a tune's events its playing waits for: a note's beginning and
+/// end, by channel and key, and the end of the track.
+enum SmfKind {
+    Begins(u8, u8),
+    Ends(u8, u8),
+    Last,
+    Other,
+}
+
 impl Engine {
     /// The MIDI sounds' database, made the first time it is looked for:
     /// None without a ROM, or where it has not the sounds.
@@ -171,17 +189,17 @@ impl Engine {
 
     /// `Err SndPlaySmf(void *chanP, SndSmfCmdEnum cmd, UInt8 *smfP,
     /// SndSmfOptionsType *selP, SndSmfChanRangeType *chanRangeP,
-    /// SndSmfCallbacksType *callbacksP, Boolean bNoWait)`: the program held
-    /// as long as the tune plays, or its milliseconds given; with options,
-    /// of loudness nought it takes none, and a part of it begins at the
-    /// first event from its start and ends at the first from its end
-    /// [measured: case:playsmf]. A tap or key while it plays, which may
-    /// stop it, is not measured: it plays on. The tune is not heard.
+    /// SndSmfCallbacksType *callbacksP, Boolean bNoWait)`: the tune's
+    /// length told, or the program held as long as it plays [measured:
+    /// case:playsmf]; the tune or the record it is in; an error for a range
+    /// of channels past 15 or backwards; the completion's routine called at
+    /// the end, however it ended [read out: Palm III ROM 3.0 +$1B782 to
+    /// +$1BC3E; measured: case:playsmf2]. The tune is not heard.
     pub(super) fn snd_play_smf(&mut self) -> Answer {
         const PLAY: u8 = 1;
         const DURATION: u8 = 2;
-        const ERR_PARAM: i32 = 0x0801;
         let (command, tune, options) = (self.byte(self.cpu.registers.sp() + 4)?, self.arg32(6)?, self.arg32(10)?);
+        let (range, callbacks) = (self.arg32(14)?, self.arg32(18)?);
         // A channel, or a command there is not [measured: case:refused].
         if self.arg32(0)? != 0 {
             return fatal("SoundMidi.c", 1194, "invalid channel");
@@ -191,43 +209,137 @@ impl Engine {
             DURATION if options != 0 => {
                 self.write32(options, 0)?;
                 self.write32(options + 4, 0)?;
+                let error = match self.smf_events(tune)? {
+                    Ok(events) => {
+                        self.write32(options + 4, events.last().map_or(0, |event| event.tick * 10))?;
+                        0
+                    }
+                    Err(error) => error,
+                };
+                return self.answer_number(error);
             }
             DURATION => return fatal("SoundMidi.c", 1060, "null param"),
             _ => return self.answer_number(ERR_PARAM),
         }
-        let events = match self.smf_events(tune)? {
-            Ok(events) => events,
-            Err(error) => return self.answer_number(error),
+        let [completion, blocking] = if callbacks == 0 {
+            [(0, 0); 2]
+        } else {
+            [
+                (self.read32(callbacks)?, self.read32(callbacks + 4)?),
+                (self.read32(callbacks + 8)?, self.read32(callbacks + 12)?),
+            ]
         };
-        let whole = events.last().copied().unwrap_or(0);
-        match command {
-            PLAY => {
-                let (start, end, amplitude) = if options == 0 {
-                    (0, u32::MAX, 64)
-                } else {
-                    (self.read32(options)?, self.read32(options + 4)?, self.read16(options + 8)?)
-                };
-                let from = |ms: u32| events.iter().copied().find(|&at| at >= ms);
-                let plays = amplitude > 0 && from(start).is_some_and(|first| first < end);
-                if plays {
-                    let ms = from(end).unwrap_or(whole) - start;
-                    let until = self.events.ticks + ms / 10;
-                    self.pictures_taken(Some(until.saturating_sub(1)))?;
-                    self.events.ticks = until;
-                }
-            }
-            _ => self.write32(options + 4, whole)?,
+        let error = self.smf_played(tune, options, range, blocking)?;
+        if completion.0 != 0 {
+            let mut arguments = [0; 8];
+            arguments[4..].copy_from_slice(&completion.1.to_be_bytes());
+            self.call_now(completion.0, &arguments)?;
         }
-        self.cpu.registers.d[0] = 0;
-        Ok(())
+        self.answer_number(error)
     }
 
-    /// When each event of a tune's one track comes, in milliseconds: each
+    /// A tune played, and the error it ends with. It is waited for at each
+    /// note begun, at the end of the one sounding, and at the tune's; from
+    /// its start asked for, till one is past the end asked for.
+    fn smf_played(&mut self, tune: u32, options: u32, range: u32, blocking: (u32, u32)) -> Result<i32, Stop> {
+        let wrapped = self.read32(tune)?.to_be_bytes() == *SIGNATURE;
+        let tune = if wrapped { tune + u32::from(self.byte(tune + 4)?) } else { tune };
+        let channels = if range == 0 { (0, 15) } else { (self.byte(range)?, self.byte(range + 1)?) };
+        if channels.1 > 15 || channels.0 > channels.1 {
+            return Ok(ERR_PARAM);
+        }
+        let events = match self.smf_events(tune)? {
+            Ok(events) => events,
+            Err(error) => return Ok(error),
+        };
+        let (start, end, amplitude, stops) = if options == 0 {
+            (0, u32::MAX, 64, true)
+        } else {
+            let tick = |ms: u32| if ms == u32::MAX { ms } else { ms / 10 + u32::from(ms % 10 >= 5) };
+            (
+                tick(self.read32(options)?),
+                tick(self.read32(options + 4)?),
+                self.read16(options + 8)?,
+                self.byte(options + 10)? != 0,
+            )
+        };
+        if amplitude == 0 {
+            return Ok(0);
+        }
+        let (mut since, mut due, mut before, mut sounding) = (self.events.ticks, 0, 0, None);
+        let mut started = false;
+        for event in events {
+            if before >= end {
+                break;
+            }
+            if started {
+                due += event.tick - before;
+            } else if event.tick >= start {
+                started = true;
+                due = event.tick - start;
+            }
+            before = event.tick;
+            let waited = match event.kind {
+                SmfKind::Begins(channel, _) if !started || !(channels.0..=channels.1).contains(&channel) => false,
+                SmfKind::Begins(channel, key) => {
+                    sounding = Some((channel, key));
+                    true
+                }
+                SmfKind::Ends(channel, key) => {
+                    let its = started && sounding == Some((channel, key));
+                    if its {
+                        sounding = None;
+                    }
+                    its
+                }
+                SmfKind::Last => true,
+                SmfKind::Other => false,
+            };
+            if waited {
+                if self.smf_waited(since + due, stops, blocking)? {
+                    return Ok(ERR_INTERRUPTED);
+                }
+                (since, due) = (self.events.ticks, 0);
+            }
+        }
+        Ok(0)
+    }
+
+    /// Waited for a tick, a tune playing: before it, and each twelve ticks,
+    /// stopped by an event that waits, if it may be, and by its routine's
+    /// answering no. Whether it was.
+    fn smf_waited(&mut self, until: u32, stops: bool, (routine, data): (u32, u32)) -> Result<bool, Stop> {
+        let most = if stops || routine != 0 { 12 } else { 500 };
+        loop {
+            let left = until.saturating_sub(self.events.ticks);
+            if left == 0 {
+                return Ok(false);
+            }
+            if stops && self.system_event_waits() {
+                return Ok(true);
+            }
+            if routine != 0 {
+                let mut arguments = [0; 12];
+                arguments[4..8].copy_from_slice(&data.to_be_bytes());
+                arguments[8..].copy_from_slice(&left.to_be_bytes());
+                if self.call_now(routine, &arguments)?.to_be_bytes()[3] == 0 {
+                    return Ok(true);
+                }
+            }
+            let delay = until.saturating_sub(self.events.ticks).min(most);
+            if delay > 0 {
+                self.pictures_taken(Some(self.events.ticks + delay - 1))?;
+                self.wait_ticks(delay)?;
+            }
+        }
+    }
+
+    /// Each event of a tune's one track and the tick it comes at: each
     /// step cut to whole ticks as it is added [measured: case:playsmf, the
     /// System's seven tunes]. Or the error of one of another format, or of
     /// what is no tune [read out: Palm III ROM 3.0 +$1B140 to +$1B2F4;
     /// measured: case:refused].
-    fn smf_events(&self, tune: u32) -> Result<Result<Vec<u32>, i32>, Stop> {
+    fn smf_events(&self, tune: u32) -> Result<Result<Vec<SmfEvent>, i32>, Stop> {
         const ERR_FORMAT: i32 = 0x0807;
         const ERR_DATA: i32 = 0x0808;
         let head = 8 + self.read32(tune + 4)?;
@@ -261,12 +373,12 @@ impl Engine {
         }
         let mut at = tune + head + 8;
         let end = at + self.read32(tune + head + 4)?;
-        let (mut tempo, mut status, mut ms, mut events) = (500_000_u64, 0, 0_u32, Vec::new());
+        let (mut tempo, mut status, mut tick, mut events) = (500_000_u64, 0, 0_u32, Vec::new());
         while at < end {
             let step = u64::from(self.smf_number(&mut at)?);
             let ticks = by_frames.map_or_else(|| step * tempo / division / 10_000, |each| step * 100 / each);
-            ms += ticks as u32 * 10;
-            events.push(ms);
+            tick += ticks as u32;
+            let mut found = SmfKind::Other;
             let byte = self.byte(at)?;
             match byte {
                 0xFF => {
@@ -277,6 +389,7 @@ impl Engine {
                         tempo = u64::from(self.read32(at - 1)? & 0x00FF_FFFF);
                     }
                     if kind == 0x2F {
+                        events.push(SmfEvent { tick, kind: SmfKind::Last });
                         break;
                     }
                     at += length;
@@ -291,9 +404,16 @@ impl Engine {
                         status = byte;
                         at += 1;
                     }
+                    let (channel, key) = (status & 15, self.byte(at)?);
+                    found = match status >> 4 {
+                        9 if self.byte(at + 1)? != 0 => SmfKind::Begins(channel, key),
+                        8 | 9 => SmfKind::Ends(channel, key),
+                        _ => SmfKind::Other,
+                    };
                     at += if matches!(status >> 4, 0xC | 0xD) { 1 } else { 2 };
                 }
             }
+            events.push(SmfEvent { tick, kind: found });
         }
         Ok(Ok(events))
     }

@@ -1,0 +1,239 @@
+{
+  "case": "playsmf2",
+  "caseHash": "sha256:5347a3bb7fb2357efaccaec687e016bc7beab052baf07b223ed13b1c23600087",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "longest",
+          "result": "4"
+        },
+        {
+          "args": "launch",
+          "function": "keys after",
+          "result": "0"
+        },
+        {
+          "args": "launch",
+          "function": "pens after",
+          "result": "0"
+        },
+        {
+          "args": "whole",
+          "function": "returns",
+          "result": "0"
+        },
+        {
+          "args": "whole",
+          "function": "ticks",
+          "result": "327"
+        },
+        {
+          "args": "key, no options",
+          "function": "returns",
+          "result": "2057"
+        },
+        {
+          "args": "key, no options",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "key, no options",
+          "function": "keys after",
+          "result": "1"
+        },
+        {
+          "args": "key, no options",
+          "function": "pens after",
+          "result": "0"
+        },
+        {
+          "args": "key, interruptible",
+          "function": "returns",
+          "result": "2057"
+        },
+        {
+          "args": "key, interruptible",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "key, interruptible",
+          "function": "keys after",
+          "result": "1"
+        },
+        {
+          "args": "key, interruptible",
+          "function": "pens after",
+          "result": "0"
+        },
+        {
+          "args": "key, not interruptible",
+          "function": "returns",
+          "result": "0"
+        },
+        {
+          "args": "key, not interruptible",
+          "function": "ticks",
+          "result": "327"
+        },
+        {
+          "args": "key, not interruptible",
+          "function": "keys after",
+          "result": "1"
+        },
+        {
+          "args": "key, not interruptible",
+          "function": "pens after",
+          "result": "0"
+        },
+        {
+          "args": "tap 80 80 after 300",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap, no options",
+          "function": "returns",
+          "result": "2057"
+        },
+        {
+          "args": "tap, no options",
+          "function": "ticks",
+          "result": "39"
+        },
+        {
+          "args": "tap, no options",
+          "function": "keys after",
+          "result": "0"
+        },
+        {
+          "args": "tap, no options",
+          "function": "pens after",
+          "result": "1"
+        },
+        {
+          "args": "record",
+          "function": "returns",
+          "result": "0"
+        },
+        {
+          "args": "record",
+          "function": "ticks",
+          "result": "327"
+        },
+        {
+          "args": "channels 14 to 15",
+          "function": "returns",
+          "result": "0"
+        },
+        {
+          "args": "channels 14 to 15",
+          "function": "ticks",
+          "result": "327"
+        },
+        {
+          "args": "channels 5 to 3",
+          "function": "returns",
+          "result": "2049"
+        },
+        {
+          "args": "channels 5 to 3",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "channels 0 to 16",
+          "function": "returns",
+          "result": "2049"
+        },
+        {
+          "args": "channels 0 to 16",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "callbacks",
+          "function": "returns",
+          "result": "0"
+        },
+        {
+          "args": "callbacks",
+          "function": "ticks",
+          "result": "327"
+        },
+        {
+          "args": "callbacks",
+          "function": "asked",
+          "result": "61"
+        },
+        {
+          "args": "callbacks",
+          "function": "most ticks",
+          "result": "96"
+        },
+        {
+          "args": "callbacks",
+          "function": "completed",
+          "result": "1"
+        },
+        {
+          "args": "callbacks",
+          "function": "data",
+          "result": "7654321"
+        },
+        {
+          "args": "callbacks",
+          "function": "channel",
+          "result": "0"
+        },
+        {
+          "args": "stopped at the fourth",
+          "function": "returns",
+          "result": "2057"
+        },
+        {
+          "args": "stopped at the fourth",
+          "function": "ticks",
+          "result": "9"
+        },
+        {
+          "args": "stopped at the fourth",
+          "function": "asked",
+          "result": "4"
+        },
+        {
+          "args": "stopped at the fourth",
+          "function": "data",
+          "result": "1234567"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
