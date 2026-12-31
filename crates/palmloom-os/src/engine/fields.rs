@@ -192,9 +192,7 @@ impl Shape {
     /// How long a line that begins at an offset is, broken for the width.
     fn broken_at(&self, start: usize) -> usize {
         let rest = self.text.get(start..).unwrap_or_default();
-        font::starts(usize::from(self.font), rest, self.bounds[2])
-            .and_then(|starts| starts.get(1).copied())
-            .unwrap_or(rest.len())
+        font::wrap(usize::from(self.font), rest, self.bounds[2])
     }
 
     fn line_text(&self, index: usize) -> &[u8] {
@@ -333,7 +331,23 @@ impl Engine {
         } else if self.field_attr(field)? & SINGLE_LINE != 0 {
             vec![0]
         } else {
-            font::starts(usize::from(font), &text, w).unwrap_or_else(|| vec![0])
+            font::starts(usize::from(font), &text, w).unwrap_or_else(|| {
+                // Narrower than a character: every line from there on
+                // empty, and begun at it [read out: Palm III ROM 3.0
+                // +$344DE; measured: case:tblzoo].
+                let mut starts = vec![0];
+                let mut at = 0;
+                loop {
+                    let length = font::wrap(usize::from(font), &text[at..], w);
+                    at += length;
+                    if length == 0 {
+                        break;
+                    }
+                    starts.push(at);
+                }
+                starts.extend(std::iter::repeat_n(at, (h / line).max(0) as usize));
+                starts
+            })
         };
         Ok(Shape {
             bounds: [l, t, w, h],
@@ -750,6 +764,15 @@ impl Engine {
 
     fn put_insertion(&mut self, field: u32, at: u16, above: bool) -> Answer {
         let shape = self.shape(field)?;
+        // A field shorter than its line, with none laid out: at its start,
+        // whatever is asked, and never scrolled [read out: Palm III ROM
+        // 3.0 +$34C78 to +$34CBC; measured: case:fldzoo#0].
+        if shape.visible() == 0 && self.field_attr(field)? & SINGLE_LINE == 0 {
+            self.fields.kept.insert(field, (0, 0));
+            self.fields.hidden.remove(&field);
+            self.fields.past_end.remove(&field);
+            return if self.has_focus(field)? { self.move_insertion_point(field) } else { Ok(()) };
+        }
         let at = at.min(shape.text.len() as u16);
         let mut top = self.top_line(field);
         self.fields.kept.insert(field, (at, top as u16));
@@ -1161,6 +1184,7 @@ impl Engine {
     /// one, empty where it began [measured: case:fields#insert]. None where
     /// it would pass the field's limit.
     fn put_in(&mut self, field: u32, text: &[u8], typed: bool) -> Result<bool, Stop> {
+        let place = self.inspt.at;
         let was_top = self.top_line(field);
         let was_line = self.insertion_line(field, &self.shape(field)?);
         let blockless = self.read32(field + HANDLE)? == 0;
@@ -1191,7 +1215,14 @@ impl Engine {
         if first < last {
             self.set_selection(field, (first, first))?;
         }
-        self.set_insertion(field, (from + text.len()) as u16)?;
+        // Put in, not typed, where the field must grow, it is told so and
+        // the insertion point left where it was [read out: Palm III ROM
+        // 3.0 +$365CC to +$365F4; measured: case:fldzoo3#13].
+        let after = (from + text.len()) as u16;
+        let grows = !typed && self.queue_height_changed(field, after)?;
+        if !grows {
+            self.set_insertion(field, after)?;
+        }
         self.set_field_attr(field, DIRTY, true)?;
         // Put in, not typed, the field is drawn again whole, as
         // `FldDrawField` costs, its text wrapped again: 37,000 clocks and
@@ -1210,9 +1241,18 @@ impl Engine {
             self.spend(scrolled);
         }
         self.redraw_field(field)?;
+        // Put in, it goes to a field without the focus too [read out: Palm
+        // III ROM 3.0 +$365E2; measured: case:fieldbounds#one,
+        // case:fieldcalls].
+        if grows {
+            self.insertion_locate(place)?;
+        } else if !typed {
+            self.move_insertion_point(field)?;
+        }
         // Not grown, it may take fewer lines, a character typed only where
         // it is a space or a tab [read out: +$33A66, +$365CC].
-        if !self.queue_height_changed(field)? && (!typed || matches!(text, b" " | b"\t")) {
+        let told = grows || typed && self.queue_height_changed(field, after)?;
+        if !told && (!typed || matches!(text, b" " | b"\t")) {
             self.queue_height_less(field)?;
         }
         Ok(true)
@@ -1352,7 +1392,7 @@ impl Engine {
         Ok(true)
     }
 
-    fn queue_height_changed(&mut self, field: u32) -> Result<bool, Stop> {
+    fn queue_height_changed(&mut self, field: u32, at: u16) -> Result<bool, Stop> {
         if self.field_attr(field)? & DYNAMIC_SIZE == 0 {
             return Ok(false);
         }
@@ -1366,7 +1406,6 @@ impl Engine {
             return Ok(false);
         }
         let height = (needed as i32 * shape.line) as i16;
-        let at = self.insertion(field);
         self.enqueue_height_changed(field, height, at)?;
         Ok(true)
     }
@@ -1555,11 +1594,8 @@ impl Engine {
         if !put? {
             return Ok(false);
         }
-        // The insertion point goes to a field without the focus too, and is
-        // turned on last, where that shows [read out: Palm III ROM 3.0
-        // +$365E2, +$365FE; measured: case:fieldbounds#one,
-        // case:fieldcalls, case:fieldheap].
-        self.move_insertion_point(field)?;
+        // The insertion point turned on last, where that shows [read out:
+        // Palm III ROM 3.0 +$365FE; measured: case:fieldheap].
         self.insertion_enable(attr & VISIBLE != 0)?;
         self.queue_field_changed(field)?;
         Ok(true)
@@ -2185,7 +2221,26 @@ impl Engine {
             && !shape.text.is_empty()
             && self.top_line(field) + shown == shape.starts.len();
         let gone = shape.text.is_empty() && self.read16(field + LENGTH)? != 0;
-        let lines = if gone { 0 } else { (shown - usize::from(last_empty)).max(1) as i32 };
+        let mut lines = if gone { 0 } else { (shown - usize::from(last_empty)).max(1) };
+        // As many lines looked at as the field would show in the font the
+        // program has set, not the field's: past the field's, what lies
+        // after them in memory, a chunk's header, taken as lines too, and
+        // none where the field shows none [read out: Palm III ROM 3.0
+        // +$377DE, +$33E60; measured: case:fldzoo#3, #16, #54].
+        if !shape.text.is_empty() && self.field_attr(field)? & SINGLE_LINE == 0 {
+            let (_, line) = Self::measured(self.font, b"")?;
+            let looked = (shape.bounds[3] / line).max(0) as usize;
+            if shape.visible() == 0 {
+                lines = 0;
+            } else if lines == shape.visible() {
+                let table = self.read32(field + LINES)?;
+                while table != 0 && lines < looked && self.read16(table + 4 * lines as u32 + 2)? != 0 {
+                    lines += 1;
+                }
+            }
+            lines = lines.min(looked);
+        }
+        let lines = lines as i32;
         self.cpu.registers.d[0] = (lines * shape.line) as u32;
         Ok(())
     }
@@ -2220,7 +2275,9 @@ impl Engine {
         }
         let shape = self.shape(field)?;
         let top = self.top_line(field);
-        let can = if down {
+        let can = if shape.visible() == 0 {
+            false
+        } else if down {
             shape.starts.len() > top + shape.visible()
         } else {
             top > 0
@@ -2379,19 +2436,21 @@ impl Engine {
         {
             return Ok(());
         }
-        if let Some(before) = before {
+        // One that has it not lets go of nothing, an insertion point another
+        // left on still on [read out: Palm III ROM 3.0 +$36894; measured:
+        // case:fldzoo3#59].
+        if let Some(before) = before
+            && self.has_focus(before)?
+        {
             self.fields.undo = None;
             let shown = self.insertion_shown(before)?;
             self.set_field_attr(before, INS_PT_VISIBLE, shown)?;
-            let had = self.has_focus(before)?;
             self.set_field_attr(before, HAS_FOCUS, false)?;
             self.insertion_enable(false)?;
             // A shortcut begun ended, its stroke's character left [read
             // out: +$368B6, `GrfFieldChange`; measured: case:shortcutends].
             self.events.graffiti.field_changed();
-            if had {
-                self.spend(CHANGED_CLOCKS);
-            }
+            self.spend(CHANGED_CLOCKS);
             // Graffiti's shift goes with the focus where a field set it,
             // caps lock with it [measured: case:addrdelete#listed,
             // case:expensewho#back]; one written stays, and the extended
@@ -3290,7 +3349,9 @@ impl Engine {
     /// drawn again where it shows.
     pub(super) fn fld_set_scroll_position(&mut self) -> Answer {
         let (field, position) = (self.field_arg()?, self.arg16(4)?);
-        if self.field_attr(field)? & SINGLE_LINE != 0 {
+        // Nor one with no lines laid out [read out: Palm III ROM 3.0
+        // +$371DC; measured: case:fldzoo3#87].
+        if self.field_attr(field)? & SINGLE_LINE != 0 || self.read32(field + LINES)? == 0 {
             return Ok(());
         }
         let shape = self.shape(field)?;

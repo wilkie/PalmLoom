@@ -2734,6 +2734,20 @@ a list drawn by its own routine, `MemHeapFlags`. Still refused: a field
 recalculated after its text was changed underneath it, not drawn or scrolled,
 which shows the lines of the text before; ours does not keep them.
 
+Forms made at random, of objects in every kind, font, size and state rather
+than calls in every order: `ctlzoo` and `lstzoo` agreed at once, and the tables
+and fields did not. A table's popup item is a popup trigger the ROM makes on its
+stack, as wide as its column, in the standard font whatever the item's, and
+empty for a number past its list, where ours refused; a field narrower than a
+character has empty lines, where ours drew the text whole; a field too short for
+a line keeps its insertion point at its start and does not scroll; and
+`FldGetTextHeight` counts lines by the font the program has set, not the
+field's, reading past the field's lines where that is the smaller.
+A field that must grow for text a program puts in is told so and its insertion
+point left where it was; one without the focus lets go of nothing; one with no
+lines takes no scroll position. And a tap made while a program waits in
+`SysTaskDelay`, lost by ours, is there when it next asks for events.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

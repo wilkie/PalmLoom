@@ -702,7 +702,7 @@ impl Engine {
     }
 
     /// A control, by its style.
-    fn draw_control(&mut self, at: u32) -> Answer {
+    pub(super) fn draw_control(&mut self, at: u32) -> Answer {
         let attr = self.control_attr(at)?;
         if attr & USABLE == 0 {
             return Ok(());
@@ -6008,7 +6008,7 @@ impl Engine {
     }
 
     /// A list's item's text, nil past its items or with no texts.
-    fn selection_text(&mut self, list: u32, item: u16) -> Result<u32, Stop> {
+    pub(super) fn selection_text(&mut self, list: u32, item: u16) -> Result<u32, Stop> {
         let texts = self.read32(list + 12)?;
         if texts == 0 || item >= self.read16(list + 16)? {
             return Ok(0);

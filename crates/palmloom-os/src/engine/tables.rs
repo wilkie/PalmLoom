@@ -853,28 +853,23 @@ impl Engine {
                 Ok(())
             }
             POPUP_ITEM => {
-                // The list's item of the number, and a colon, to the
-                // right; before it, four apart, the triangle a popup
-                // trigger has [measured: case:addredit, the Address Book's
-                // phone labels].
-                let font = self.byte(item + ITEM_FONT)?;
-                let list = self.read32(item + ITEM_PTR)?;
-                if value < 0 || value as u16 >= self.read16(list + 16)? {
-                    return fault(format!("a popup item of item {value}, past its list's"));
-                }
-                let texts = self.read32(list + 12)?;
-                let mut text = self.string(self.read32(texts + 4 * value as u32)?)?;
-                text.push(b':');
-                let (width, _) = Self::measured(font, &text)?;
-                let left = x + wide - width;
-                for row in 0..4 {
-                    self.rectangle_in_draw(
-                        [left - 12 + row, y + 4 + row, 8 - 2 * row, 1],
-                        0,
-                        Mode::Draw,
-                    )?;
-                }
-                self.draw_text(font, &text, (left, y), Ink::Paint)
+                // A popup trigger made on the stack, as wide as its column
+                // and as tall as the standard font, whatever the item's,
+                // its label the list's item of the number, or none past its
+                // items, anchored at the right; and a colon at the column's
+                // end [read out: Palm III ROM 3.0 +$4CB64 to +$4CC2A;
+                // measured: case:addredit, case:tblzoo].
+                let label = self.selection_text(self.read32(item + ITEM_PTR)?, value as u16)?;
+                let control = (self.cpu.registers.sp() - 20) & !1;
+                self.write(control, &[0; 20])?;
+                let (_, tall) = Self::measured(STANDARD, b"")?;
+                self.write_rectangle(control + 2, [x, y, wide, tall])?;
+                // Usable and enabled, and the style.
+                self.write(control + 14, &[0xC0, 0, super::forms::POPUP_TRIGGER])?;
+                self.set_label(control, label)?;
+                self.draw_control(control)?;
+                let (colon, _) = Self::measured(STANDARD, b":")?;
+                self.draw_text(STANDARD, b":", (x + wide - colon, y), Ink::Paint)
             }
             TIME_ITEM => Ok(()),
             style => fault(format!("a table item of style {style}: not measured")),

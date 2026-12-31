@@ -1,0 +1,81 @@
+// Forms of lists of every sort, made at random.
+
+FORM ID 2000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 0"
+    LIST "Two" "Eight" "Eight" ID 2001 AT (8 18 36 AUTO) VISIBLEITEMS 2 FONT 0
+    LIST "10" "One" "Twelve" "Eight" "A rather long item" "Twelve" "gypsy" "10" ID 2002 AT (84 21 47 AUTO) VISIBLEITEMS 1 FONT 0
+    LIST "Eleven" ID 2003 AT (8 90 44 AUTO) VISIBLEITEMS 1 FONT 7
+    LIST "gypsy" "" "gypsy" ID 2004 AT (87 93 55 AUTO) VISIBLEITEMS 3 FONT 0
+END
+
+FORM ID 2100 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 1"
+    LIST "One" "Nine" "Nine" "10" "10" "" "Eight" "10" ID 2101 AT (6 21 42 AUTO) NONUSABLE VISIBLEITEMS 2 FONT 7
+    LIST "A rather long item" "One" "Eleven" "Two" "Two" "One" "Eight" "One" "A rather long item" "gypsy" "A rather long item" "Two" ID 2102 AT (85 18 55 AUTO) VISIBLEITEMS 3 FONT 0
+    LIST "Three" "Eleven" "A rather long item" ID 2103 AT (5 92 53 AUTO) VISIBLEITEMS 3 FONT 2
+    LIST "Seven" "" "Seven" "gypsy" "A rather long item" "Two" "A rather long item" "Twelve" ID 2104 AT (84 90 39 AUTO) VISIBLEITEMS 5 FONT 2
+END
+
+FORM ID 2200 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 2"
+    LIST "" "Eleven" "Nine" "Eight" "Nine" "gypsy" "Two" "Twelve" "One" "Two" "Three" "Three" ID 2201 AT (4 21 55 AUTO) VISIBLEITEMS 3 FONT 1
+    LIST "" "" "Two" "A rather long item" "gypsy" "10" "Twelve" "Eight" "Three" "10" "Nine" "Two" ID 2202 AT (88 20 43 AUTO) VISIBLEITEMS 4 FONT 0
+    LIST "10" "Seven" "Two" ID 2203 AT (6 90 59 AUTO) VISIBLEITEMS 1 FONT 1
+    LIST "A rather long item" "Two" "One" "A rather long item" "One" ID 2204 AT (86 90 49 AUTO) DISABLED VISIBLEITEMS 4 FONT 0
+END
+
+FORM ID 2300 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 3"
+    LIST "gypsy" ID 2301 AT (8 18 35 AUTO) NONUSABLE VISIBLEITEMS 1 FONT 1
+    LIST "Eleven" "One" "A rather long item" "" "Eight" "Eight" "Three" "Two" "Nine" "" "Two" "Nine" ID 2302 AT (84 18 21 AUTO) VISIBLEITEMS 2 FONT 0
+    LIST "Nine" "10" "A rather long item" "Three" "gypsy" ID 2303 AT (6 90 65 AUTO) NONUSABLE VISIBLEITEMS 1 FONT 1
+    LIST "A rather long item" "Seven" "Nine" "Three" "One" "Twelve" "Eleven" "gypsy" "A rather long item" "Two" "Eleven" "Eight" ID 2304 AT (88 91 31 AUTO) VISIBLEITEMS 5 FONT 2
+END
+
+FORM ID 2400 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 4"
+    LIST "Three" "Nine" "Twelve" "One" "Nine" "Two" "A rather long item" "Eleven" "Two" "A rather long item" "Twelve" "Two" ID 2401 AT (6 21 52 AUTO) DISABLED VISIBLEITEMS 5 FONT 0
+    LIST "Seven" "Three" "" "Eight" "Three" "10" "Eight" "gypsy" ID 2402 AT (85 21 47 AUTO) NONUSABLE VISIBLEITEMS 4 FONT 0
+    LIST "Seven" "Twelve" "Nine" "One" "gypsy" "Nine" "Eight" "10" "One" "One" "Eleven" "10" ID 2403 AT (6 92 35 AUTO) VISIBLEITEMS 2 FONT 1
+    LIST "A rather long item" "10" "A rather long item" ID 2404 AT (88 91 37 AUTO) VISIBLEITEMS 2 FONT 7
+END
+
+FORM ID 2500 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 5"
+    LIST "Twelve" "Eleven" "Three" "Eleven" "Seven" "A rather long item" "Three" "Two" "10" "One" "" "A rather long item" ID 2501 AT (6 18 46 AUTO) VISIBLEITEMS 5 FONT 1
+    LIST "Three" "Eight" "Nine" ID 2502 AT (87 20 51 AUTO) NONUSABLE VISIBLEITEMS 5 FONT 2
+    LIST "Eight" ID 2503 AT (6 90 62 AUTO) NONUSABLE VISIBLEITEMS 2 FONT 0
+    LIST "Nine" "gypsy" "gypsy" "" "A rather long item" "Two" "Two" "Twelve" ID 2504 AT (86 92 33 AUTO) VISIBLEITEMS 3 FONT 2
+END
+
+FORM ID 2600 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 6"
+    LIST "Seven" "Three" "gypsy" "gypsy" "A rather long item" "Eight" "Nine" "10" ID 2601 AT (5 21 48 AUTO) VISIBLEITEMS 3 FONT 1
+    LIST "Two" "One" "One" "One" "Eight" "" "Seven" "10" ID 2602 AT (88 18 33 AUTO) VISIBLEITEMS 2 FONT 0
+    LIST "Eleven" ID 2603 AT (4 93 29 AUTO) VISIBLEITEMS 3 FONT 0
+    LIST "One" ID 2604 AT (87 92 20 AUTO) VISIBLEITEMS 2 FONT 0
+END
+
+FORM ID 2700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Lists 7"
+    LIST "gypsy" ID 2701 AT (6 18 47 AUTO) VISIBLEITEMS 3 FONT 7
+    LIST "Three" "Eleven" "Eight" "Nine" "Nine" "Twelve" "10" "Twelve" ID 2702 AT (88 21 26 AUTO) DISABLED VISIBLEITEMS 3 FONT 0
+    LIST "" "Two" "Seven" ID 2703 AT (6 93 53 AUTO) VISIBLEITEMS 1 FONT 1
+    LIST "A rather long item" "" "" "A rather long item" "" "Twelve" "Twelve" "Nine" "Nine" "One" "Nine" "Two" ID 2704 AT (88 92 46 AUTO) NONUSABLE VISIBLEITEMS 3 FONT 1
+END

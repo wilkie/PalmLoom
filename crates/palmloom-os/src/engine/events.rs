@@ -1965,6 +1965,20 @@ impl Engine {
             self.pictures_taken(None)?;
             return fault("SysTaskDelay of no ticks or fewer: the program waits for ever");
         }
+        // A tap asked for before it is made meanwhile [measured:
+        // case:fldzoo#4].
+        self.read_pen_requests();
+        let just = self.events.presses.last().is_some_and(|&(down, _, _)| self.events.ticks.saturating_sub(down) <= 1);
+        if just
+            && !self.events.said_down
+            && let Some((x, y, until)) = self.events.touch.filter(|touch| touch.2 > self.events.ticks)
+        {
+            self.events.touch = None;
+            self.events.presses.pop();
+            self.events.pen.2 = false;
+            let (at, held) = (self.pen_seen(0), until - self.events.ticks);
+            self.events.later.push_back(Later::Tap { x, y, at, ticks: held.saturating_sub(4) });
+        }
         self.wait_ticks(delay)?;
         self.cpu.registers.d[0] = 0;
         Ok(())

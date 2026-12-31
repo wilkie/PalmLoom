@@ -1,0 +1,3 @@
+about = "Tables of items of every style, font and height, drawn and changed, seed 1"
+configurations = ["iii-30"]
+timeout = 900

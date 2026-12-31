@@ -1,0 +1,3 @@
+about = "Forms of controls of every kind, frame, font, anchor and size, drawn and changed, seed 1"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 900

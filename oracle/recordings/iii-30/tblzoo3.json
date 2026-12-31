@@ -1,0 +1,874 @@
+{
+  "case": "tblzoo3",
+  "caseHash": "sha256:66d7c257f4e7f8172b1d25a6ec0233ad7ae8885ffa3d6de98dd4d2f32acf8fd4",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 made",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 11 0 0 11 1 0 12"
+        },
+        {
+          "args": "0 made",
+          "function": "bounds",
+          "result": "40 42 52 11"
+        },
+        {
+          "args": "0 made",
+          "function": "drawn",
+          "result": "CDD73F11 1008 0 0 159 63"
+        },
+        {
+          "args": "1 item",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 11 0 0 11 1 0 12"
+        },
+        {
+          "args": "1 item",
+          "function": "bounds",
+          "result": "40 42 52 11"
+        },
+        {
+          "args": "1 item",
+          "function": "drawn",
+          "result": "CDD73F11 1008 0 0 159 63"
+        },
+        {
+          "args": "2 unhighlight",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 11 0 0 11 1 0 12"
+        },
+        {
+          "args": "2 unhighlight",
+          "function": "bounds",
+          "result": "40 42 52 11"
+        },
+        {
+          "args": "2 unhighlight",
+          "function": "drawn",
+          "result": "CDD73F11 1008 0 0 159 63"
+        },
+        {
+          "args": "3 item",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 11 0 0 11 1 0 12"
+        },
+        {
+          "args": "3 item",
+          "function": "bounds",
+          "result": "40 42 52 11"
+        },
+        {
+          "args": "3 item",
+          "function": "drawn",
+          "result": "CDD73F11 1008 0 0 159 63"
+        },
+        {
+          "args": "4 height",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 24 0 0 11 1 0 12"
+        },
+        {
+          "args": "4 height",
+          "function": "bounds",
+          "result": "40 42 52 24"
+        },
+        {
+          "args": "4 height",
+          "function": "drawn",
+          "result": "CDD73F11 1008 0 0 159 63"
+        },
+        {
+          "args": "5 redraw",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 24 0 0 11 1 0 12"
+        },
+        {
+          "args": "5 redraw",
+          "function": "bounds",
+          "result": "40 42 52 24"
+        },
+        {
+          "args": "5 redraw",
+          "function": "drawn",
+          "result": "CDD73F11 1008 0 0 159 63"
+        },
+        {
+          "args": "6 erase",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 24 0 0 11 1 0 12"
+        },
+        {
+          "args": "6 erase",
+          "function": "bounds",
+          "result": "40 42 52 24"
+        },
+        {
+          "args": "6 erase",
+          "function": "drawn",
+          "result": "C2CFF485 731 0 0 159 14"
+        },
+        {
+          "args": "7 made",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 1 0 11"
+        },
+        {
+          "args": "7 made",
+          "function": "bounds",
+          "result": "23 32 54 11"
+        },
+        {
+          "args": "7 made",
+          "function": "drawn",
+          "result": "2CA419FC 1207 0 0 159 62"
+        },
+        {
+          "args": "8 remove",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 0 1 11"
+        },
+        {
+          "args": "8 remove",
+          "function": "bounds",
+          "result": "23 32 54 11"
+        },
+        {
+          "args": "8 remove",
+          "function": "drawn",
+          "result": "2CA419FC 1207 0 0 159 62"
+        },
+        {
+          "args": "9 select",
+          "function": "table",
+          "result": "2 1 1 0 11 1 0 11 1 0 11 0 1 11"
+        },
+        {
+          "args": "9 select",
+          "function": "bounds",
+          "result": "23 32 54 11"
+        },
+        {
+          "args": "9 select",
+          "function": "drawn",
+          "result": "F6EDDFC5 1701 0 0 159 62"
+        },
+        {
+          "args": "10 column",
+          "function": "table",
+          "result": "2 1 1 0 11 1 0 11 1 0 11 0 1 11"
+        },
+        {
+          "args": "10 column",
+          "function": "bounds",
+          "result": "23 32 54 11"
+        },
+        {
+          "args": "10 column",
+          "function": "drawn",
+          "result": "F6EDDFC5 1701 0 0 159 62"
+        },
+        {
+          "args": "11 invalid",
+          "function": "table",
+          "result": "2 1 1 0 11 1 0 11 1 1 11 0 1 11"
+        },
+        {
+          "args": "11 invalid",
+          "function": "bounds",
+          "result": "23 32 54 11"
+        },
+        {
+          "args": "11 invalid",
+          "function": "drawn",
+          "result": "F6EDDFC5 1701 0 0 159 62"
+        },
+        {
+          "args": "12 unhighlight",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 1 11 0 1 11"
+        },
+        {
+          "args": "12 unhighlight",
+          "function": "bounds",
+          "result": "23 32 54 11"
+        },
+        {
+          "args": "12 unhighlight",
+          "function": "drawn",
+          "result": "2CA419FC 1207 0 0 159 62"
+        },
+        {
+          "args": "13 erase",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 1 11 0 1 11"
+        },
+        {
+          "args": "13 erase",
+          "function": "bounds",
+          "result": "23 32 54 11"
+        },
+        {
+          "args": "13 erase",
+          "function": "drawn",
+          "result": "84B9D855 742 0 0 159 14"
+        },
+        {
+          "args": "14 made",
+          "function": "table",
+          "result": "-1 -1 0 0 20 1 0 15 1 0 12 1 0 12 1 0 11"
+        },
+        {
+          "args": "14 made",
+          "function": "bounds",
+          "result": "51 22 52 11"
+        },
+        {
+          "args": "14 made",
+          "function": "drawn",
+          "result": "38F2EF1F 965 0 0 159 69"
+        },
+        {
+          "args": "15 erase",
+          "function": "table",
+          "result": "-1 -1 0 0 20 1 0 15 1 0 12 1 0 12 1 0 11"
+        },
+        {
+          "args": "15 erase",
+          "function": "bounds",
+          "result": "51 22 52 11"
+        },
+        {
+          "args": "15 erase",
+          "function": "drawn",
+          "result": "651EEB0F 737 0 0 159 14"
+        },
+        {
+          "args": "16 draw",
+          "function": "table",
+          "result": "-1 -1 0 0 20 1 0 15 1 0 12 1 0 12 1 0 11"
+        },
+        {
+          "args": "16 draw",
+          "function": "bounds",
+          "result": "51 22 52 11"
+        },
+        {
+          "args": "16 draw",
+          "function": "drawn",
+          "result": "38F2EF1F 965 0 0 159 69"
+        },
+        {
+          "args": "17 column",
+          "function": "table",
+          "result": "-1 -1 0 0 20 1 0 15 1 0 12 1 0 12 1 0 11"
+        },
+        {
+          "args": "17 column",
+          "function": "bounds",
+          "result": "51 22 52 11"
+        },
+        {
+          "args": "17 column",
+          "function": "drawn",
+          "result": "38F2EF1F 965 0 0 159 69"
+        },
+        {
+          "args": "18 draw",
+          "function": "table",
+          "result": "-1 -1 0 0 20 1 0 15 1 0 12 1 0 12 1 0 11"
+        },
+        {
+          "args": "18 draw",
+          "function": "bounds",
+          "result": "51 22 52 11"
+        },
+        {
+          "args": "18 draw",
+          "function": "drawn",
+          "result": "CBB0AA38 977 0 0 159 69"
+        },
+        {
+          "args": "19 remove",
+          "function": "table",
+          "result": "-1 -1 0 0 20 1 0 12 1 0 12 1 0 11 0 1 11"
+        },
+        {
+          "args": "19 remove",
+          "function": "bounds",
+          "result": "51 22 52 11"
+        },
+        {
+          "args": "19 remove",
+          "function": "drawn",
+          "result": "CBB0AA38 977 0 0 159 69"
+        },
+        {
+          "args": "20 invalid",
+          "function": "table",
+          "result": "-1 -1 0 0 20 1 0 12 1 1 12 1 0 11 0 1 11"
+        },
+        {
+          "args": "20 invalid",
+          "function": "bounds",
+          "result": "51 22 52 11"
+        },
+        {
+          "args": "20 invalid",
+          "function": "drawn",
+          "result": "CBB0AA38 977 0 0 159 69"
+        },
+        {
+          "args": "21 made",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 1 0 15"
+        },
+        {
+          "args": "21 made",
+          "function": "bounds",
+          "result": "31 29 53 11"
+        },
+        {
+          "args": "21 made",
+          "function": "drawn",
+          "result": "ADC220EF 1708 0 0 159 64"
+        },
+        {
+          "args": "22 select",
+          "function": "table",
+          "result": "3 0 1 0 11 1 0 11 1 0 11 1 0 15"
+        },
+        {
+          "args": "22 select",
+          "function": "bounds",
+          "result": "31 29 53 11"
+        },
+        {
+          "args": "22 select",
+          "function": "drawn",
+          "result": "AA31183E 1875 0 0 159 64"
+        },
+        {
+          "args": "23 spacing",
+          "function": "table",
+          "result": "3 0 1 0 11 1 0 11 1 0 11 1 0 15"
+        },
+        {
+          "args": "23 spacing",
+          "function": "bounds",
+          "result": "43 29 53 11"
+        },
+        {
+          "args": "23 spacing",
+          "function": "drawn",
+          "result": "AA31183E 1875 0 0 159 64"
+        },
+        {
+          "args": "24 erase",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 1 0 15"
+        },
+        {
+          "args": "24 erase",
+          "function": "bounds",
+          "result": "43 29 53 11"
+        },
+        {
+          "args": "24 erase",
+          "function": "drawn",
+          "result": "ED9F776C 737 0 0 159 14"
+        },
+        {
+          "args": "25 select",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 1 0 15"
+        },
+        {
+          "args": "25 select",
+          "function": "bounds",
+          "result": "43 29 53 11"
+        },
+        {
+          "args": "25 select",
+          "function": "drawn",
+          "result": "ED9F776C 737 0 0 159 14"
+        },
+        {
+          "args": "26 insert",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 1 0 11"
+        },
+        {
+          "args": "26 insert",
+          "function": "bounds",
+          "result": "43 29 53 11"
+        },
+        {
+          "args": "26 insert",
+          "function": "drawn",
+          "result": "ED9F776C 737 0 0 159 14"
+        },
+        {
+          "args": "27 mask",
+          "function": "table",
+          "result": "-1 -1 1 1 11 1 1 11 1 1 11 1 1 11"
+        },
+        {
+          "args": "27 mask",
+          "function": "bounds",
+          "result": "43 29 53 11"
+        },
+        {
+          "args": "27 mask",
+          "function": "drawn",
+          "result": "ED9F776C 737 0 0 159 14"
+        },
+        {
+          "args": "28 made",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 11 1 0 15 1 0 11"
+        },
+        {
+          "args": "28 made",
+          "function": "bounds",
+          "result": "25 38 52 11"
+        },
+        {
+          "args": "28 made",
+          "function": "drawn",
+          "result": "E97807A9 1000 0 0 159 72"
+        },
+        {
+          "args": "29 remove",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 11 1 0 15 0 1 11"
+        },
+        {
+          "args": "29 remove",
+          "function": "bounds",
+          "result": "25 38 52 11"
+        },
+        {
+          "args": "29 remove",
+          "function": "drawn",
+          "result": "E97807A9 1000 0 0 159 72"
+        },
+        {
+          "args": "30 item",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 11 1 0 15 0 1 11"
+        },
+        {
+          "args": "30 item",
+          "function": "bounds",
+          "result": "25 38 52 11"
+        },
+        {
+          "args": "30 item",
+          "function": "drawn",
+          "result": "E97807A9 1000 0 0 159 72"
+        },
+        {
+          "args": "31 remove",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 15 0 1 11 0 1 11"
+        },
+        {
+          "args": "31 remove",
+          "function": "bounds",
+          "result": "25 29 52 11"
+        },
+        {
+          "args": "31 remove",
+          "function": "drawn",
+          "result": "E97807A9 1000 0 0 159 72"
+        },
+        {
+          "args": "32 draw",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 15 0 1 11 0 1 11"
+        },
+        {
+          "args": "32 draw",
+          "function": "bounds",
+          "result": "25 29 52 11"
+        },
+        {
+          "args": "32 draw",
+          "function": "drawn",
+          "result": "421A3E1C 960 0 0 159 46"
+        },
+        {
+          "args": "33 erase",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 15 0 1 11 0 1 11"
+        },
+        {
+          "args": "33 erase",
+          "function": "bounds",
+          "result": "25 29 52 11"
+        },
+        {
+          "args": "33 erase",
+          "function": "drawn",
+          "result": "6A6180A8 759 0 0 159 46"
+        },
+        {
+          "args": "34 column",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 15 0 1 11 0 1 11"
+        },
+        {
+          "args": "34 column",
+          "function": "bounds",
+          "result": "25 29 52 11"
+        },
+        {
+          "args": "34 column",
+          "function": "drawn",
+          "result": "6A6180A8 759 0 0 159 46"
+        },
+        {
+          "args": "35 made",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 15 1 0 20 1 0 11 0 0 11"
+        },
+        {
+          "args": "35 made",
+          "function": "bounds",
+          "result": "58 29 35 11"
+        },
+        {
+          "args": "35 made",
+          "function": "drawn",
+          "result": "F4CC6C28 1640 0 0 159 85"
+        },
+        {
+          "args": "36 erase",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 15 1 0 20 1 0 11 0 0 11"
+        },
+        {
+          "args": "36 erase",
+          "function": "bounds",
+          "result": "58 29 35 11"
+        },
+        {
+          "args": "36 erase",
+          "function": "drawn",
+          "result": "E0D7FEAB 736 0 0 159 14"
+        },
+        {
+          "args": "37 redraw",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 15 1 0 20 1 0 11 0 0 11"
+        },
+        {
+          "args": "37 redraw",
+          "function": "bounds",
+          "result": "58 29 35 11"
+        },
+        {
+          "args": "37 redraw",
+          "function": "drawn",
+          "result": "E0D7FEAB 736 0 0 159 14"
+        },
+        {
+          "args": "38 insert",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 1 0 15 1 0 20 1 0 11"
+        },
+        {
+          "args": "38 insert",
+          "function": "bounds",
+          "result": "58 29 35 11"
+        },
+        {
+          "args": "38 insert",
+          "function": "drawn",
+          "result": "E0D7FEAB 736 0 0 159 14"
+        },
+        {
+          "args": "39 unhighlight",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 11 1 0 15 1 0 20 1 0 11"
+        },
+        {
+          "args": "39 unhighlight",
+          "function": "bounds",
+          "result": "58 29 35 11"
+        },
+        {
+          "args": "39 unhighlight",
+          "function": "drawn",
+          "result": "E0D7FEAB 736 0 0 159 14"
+        },
+        {
+          "args": "40 remove",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 15 1 0 20 1 0 11 0 1 11"
+        },
+        {
+          "args": "40 remove",
+          "function": "bounds",
+          "result": "58 29 35 11"
+        },
+        {
+          "args": "40 remove",
+          "function": "drawn",
+          "result": "E0D7FEAB 736 0 0 159 14"
+        },
+        {
+          "args": "41 select",
+          "function": "table",
+          "result": "-1 -1 1 0 11 1 0 11 1 0 15 1 0 20 1 0 11 0 1 11"
+        },
+        {
+          "args": "41 select",
+          "function": "bounds",
+          "result": "58 29 35 11"
+        },
+        {
+          "args": "41 select",
+          "function": "drawn",
+          "result": "E0D7FEAB 736 0 0 159 14"
+        },
+        {
+          "args": "42 made",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 15 1 0 11 1 0 15"
+        },
+        {
+          "args": "42 made",
+          "function": "bounds",
+          "result": "33 41 59 11"
+        },
+        {
+          "args": "42 made",
+          "function": "drawn",
+          "result": "30F5B00A 1259 0 0 159 76"
+        },
+        {
+          "args": "43 column",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 15 1 0 11 1 0 15"
+        },
+        {
+          "args": "43 column",
+          "function": "bounds",
+          "result": "33 41 59 11"
+        },
+        {
+          "args": "43 column",
+          "function": "drawn",
+          "result": "30F5B00A 1259 0 0 159 76"
+        },
+        {
+          "args": "44 item",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 15 1 0 11 1 0 15"
+        },
+        {
+          "args": "44 item",
+          "function": "bounds",
+          "result": "33 41 59 11"
+        },
+        {
+          "args": "44 item",
+          "function": "drawn",
+          "result": "30F5B00A 1259 0 0 159 76"
+        },
+        {
+          "args": "45 redraw",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 15 1 0 11 1 0 15"
+        },
+        {
+          "args": "45 redraw",
+          "function": "bounds",
+          "result": "33 41 59 11"
+        },
+        {
+          "args": "45 redraw",
+          "function": "drawn",
+          "result": "30F5B00A 1259 0 0 159 76"
+        },
+        {
+          "args": "46 draw",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 15 1 0 11 1 0 15"
+        },
+        {
+          "args": "46 draw",
+          "function": "bounds",
+          "result": "33 41 59 11"
+        },
+        {
+          "args": "46 draw",
+          "function": "drawn",
+          "result": "CFD09E16 1301 0 0 159 76"
+        },
+        {
+          "args": "47 redraw",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 15 1 0 11 1 0 15"
+        },
+        {
+          "args": "47 redraw",
+          "function": "bounds",
+          "result": "33 41 59 11"
+        },
+        {
+          "args": "47 redraw",
+          "function": "drawn",
+          "result": "CFD09E16 1301 0 0 159 76"
+        },
+        {
+          "args": "48 unhighlight",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 15 1 0 11 1 0 15"
+        },
+        {
+          "args": "48 unhighlight",
+          "function": "bounds",
+          "result": "33 41 59 11"
+        },
+        {
+          "args": "48 unhighlight",
+          "function": "drawn",
+          "result": "CFD09E16 1301 0 0 159 76"
+        },
+        {
+          "args": "49 made",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 20 1 0 11 0 0 11 1 0 11 1 0 12"
+        },
+        {
+          "args": "49 made",
+          "function": "bounds",
+          "result": "58 42 17 20"
+        },
+        {
+          "args": "49 made",
+          "function": "drawn",
+          "result": "5F806947 1625 0 0 159 92"
+        },
+        {
+          "args": "50 column",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 20 1 0 11 0 0 11 1 0 11 1 0 12"
+        },
+        {
+          "args": "50 column",
+          "function": "bounds",
+          "result": "58 42 17 20"
+        },
+        {
+          "args": "50 column",
+          "function": "drawn",
+          "result": "5F806947 1625 0 0 159 92"
+        },
+        {
+          "args": "51 invalid",
+          "function": "table",
+          "result": "-1 -1 1 0 20 1 0 20 1 1 11 0 0 11 1 0 11 1 0 12"
+        },
+        {
+          "args": "51 invalid",
+          "function": "bounds",
+          "result": "58 42 17 20"
+        },
+        {
+          "args": "51 invalid",
+          "function": "drawn",
+          "result": "5F806947 1625 0 0 159 92"
+        },
+        {
+          "args": "52 mask",
+          "function": "table",
+          "result": "-1 -1 1 1 20 1 1 20 1 1 11 0 1 11 1 1 11 1 1 12"
+        },
+        {
+          "args": "52 mask",
+          "function": "bounds",
+          "result": "58 42 17 20"
+        },
+        {
+          "args": "52 mask",
+          "function": "drawn",
+          "result": "5F806947 1625 0 0 159 92"
+        },
+        {
+          "args": "53 erase",
+          "function": "table",
+          "result": "-1 -1 1 1 20 1 1 20 1 1 11 0 1 11 1 1 11 1 1 12"
+        },
+        {
+          "args": "53 erase",
+          "function": "bounds",
+          "result": "58 42 17 20"
+        },
+        {
+          "args": "53 erase",
+          "function": "drawn",
+          "result": "C3C16847 740 0 0 159 14"
+        },
+        {
+          "args": "54 usable",
+          "function": "table",
+          "result": "-1 -1 1 1 20 1 1 20 1 1 11 0 1 11 1 1 11 1 1 12"
+        },
+        {
+          "args": "54 usable",
+          "function": "bounds",
+          "result": "58 42 17 20"
+        },
+        {
+          "args": "54 usable",
+          "function": "drawn",
+          "result": "C3C16847 740 0 0 159 14"
+        },
+        {
+          "args": "55 unhighlight",
+          "function": "table",
+          "result": "-1 -1 1 1 20 1 1 20 1 1 11 0 1 11 1 1 11 1 1 12"
+        },
+        {
+          "args": "55 unhighlight",
+          "function": "bounds",
+          "result": "58 42 17 20"
+        },
+        {
+          "args": "55 unhighlight",
+          "function": "drawn",
+          "result": "C3C16847 740 0 0 159 14"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

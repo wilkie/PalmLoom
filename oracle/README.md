@@ -618,6 +618,10 @@ In the order that builds an engine:
 | `tableboxtap` | A table's checkbox, date, own item and large label tapped below their highlight |
 | `fldpast` | A field with its insertion point put past its text's end: typed in, backspaced, drawn |
 | `tabtap` | A field's text with tabs in it, tapped along its line |
+| `ctlzoo` | Forms of controls made at random drawn and changed |
+| `lstzoo` | The same of lists |
+| `tblzoo`, `tblzoo2`, `tblzoo3` | The same of tables, their items of every style; the debug ROM stops at a text item past the table's bottom, and is left out |
+| `fldzoo`, `fldzoo2`, `fldzoo3` | The same of fields, written in, tapped, scrolled and given other bounds |
 | `dynheap` | MemHeapFreeBytes of the dynamic heap first thing, MemNumHeaps, MemHeapDynamic and MemHeapCompact of each heap |
 | `dynheap2` | As dynheap, with 8000 bytes more of globals |
 | `dmsearch` | DmSearchResource by handle and by type and ID, of the program's own resource, the system's and none; MemHandleSize of their handles |
@@ -976,6 +980,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `tableboxtap` | A checkbox, date, own item and label are tapped only in the bold font's 11 rows, though the label's font is the large. A date gone by has a bold `!` a pixel after it. An item a program draws has the font as the item before left it: only a number leaves it bold |
 | `fldpast` | The insertion point put past the end is given back so, and the selection stays there; a letter or a backspace is taken as at the end, and the field drawn as ever. `FldInsert` there never returns, and is left out |
 | `tabtap` | A tap in a tab's gap goes to its nearer end |
+| `ctlzoo` | Seventy-two controls of random kind, frame, font, anchor and size, and forty changes to them: as the other cases have it |
+| `lstzoo` | Thirty-two lists of random font, width, length and height, and sixty-four changes: as the other cases have it |
+| `tblzoo`, `tblzoo2`, `tblzoo3` | A popup item is drawn as a popup trigger as wide as its column, in the standard font, and a colon at the column's end; a number past its list gives none. A text item narrower than a character shows nothing |
+| `fldzoo`, `fldzoo2`, `fldzoo3` | A field shorter than a line of its font keeps its insertion point and scroll position at 0. `FldGetTextHeight` counts as many lines as the field would show in the font the program has set, those past its own too, and gives them in the field's font. `FldInsert` where the field must grow leaves its insertion point; `FldSetScrollPosition` of one with no lines does nothing. A tap during `SysTaskDelay` waits |
 | `traps35` | 0xA304 writes the colours kept, black and white first, and keeps those given; 0xA33C answers and writes the program's SysAppInfoType, nil for the action code's |
 | `wincolors` | Drawn, erased and lines in the gray nearest the colour by its red, green and blue, its index not looked at; a one-bit bitmap in the foreground and background at two bits, as it is at one |
 | `winfirst` | WinGetFirstWindow the latest window made not deleted, the display with none; WinGetActiveWindow nil until EvtGetEvent's enter |
