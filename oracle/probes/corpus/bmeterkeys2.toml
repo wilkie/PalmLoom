@@ -1,0 +1,165 @@
+about = "BMeter: tapped and typed at, a second play"
+program = "game-bmeter"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [73, 130]
+
+[[timeline]]
+at = 2.35
+tap = [135, 67]
+
+[[timeline]]
+at = 3.10
+button = "up"
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.40
+tap = [44, 151]
+
+[[timeline]]
+at = 5.40
+keys = "7"
+
+[[timeline]]
+at = 6.00
+tap = [153, 58]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.55
+keys = "x\ny"
+
+[[timeline]]
+at = 8.15
+tap = [14, 206]
+
+[[timeline]]
+at = 9.05
+tap = [75, 6]
+
+[[timeline]]
+at = 9.75
+tap = [81, 42]
+
+[[timeline]]
+at = 10.75
+button = "down"
+
+[[timeline]]
+at = 11.70
+picture = "p2"
+
+[[timeline]]
+at = 12.05
+tap = [24, 151]
+
+[[timeline]]
+at = 12.80
+tap = [14, 206]
+
+[[timeline]]
+at = 13.70
+tap = [15, 6]
+
+[[timeline]]
+at = 14.40
+tap = [51, 20]
+
+[[timeline]]
+at = 15.40
+tap = [135, 114]
+
+[[timeline]]
+at = 16.35
+picture = "p3"
+
+[[timeline]]
+at = 16.70
+tap = [34, 53]
+
+[[timeline]]
+at = 17.70
+tap = [80, 143]
+
+[[timeline]]
+at = 18.70
+tap = [34, 67]
+
+[[timeline]]
+at = 19.90
+picture = "p4"
+
+[[timeline]]
+at = 20.25
+tap = [34, 100]
+
+[[timeline]]
+at = 20.85
+tap = [135, 67]
+
+[[timeline]]
+at = 21.85
+tap = [135, 114]
+
+[[timeline]]
+at = 23.05
+picture = "p5"
+
+[[timeline]]
+at = 23.40
+tap = [24, 151]
+
+[[timeline]]
+at = 24.40
+tap = [15, 151]
+
+[[timeline]]
+at = 25.15
+tap = [34, 100]
+
+[[timeline]]
+at = 26.35
+picture = "p6"
+
+[[timeline]]
+at = 26.70
+tap = [24, 151]
+
+[[timeline]]
+at = 27.70
+tap = [24, 151]
+
+[[timeline]]
+at = 28.45
+tap = [73, 130]
+
+[[timeline]]
+at = 29.40
+picture = "p7"
+
+[[timeline]]
+at = 29.75
+tap = [24, 151]
+
+[[timeline]]
+at = 30.75
+button = "up"
+
+[[timeline]]
+at = 31.50
+keys = "."
+
+[[timeline]]
+at = 32.30
+picture = "p8"

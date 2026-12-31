@@ -1,0 +1,3 @@
+about = "The scroll buttons pressed while a popup list waits: the list paged as the button goes down and again as it is let go"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

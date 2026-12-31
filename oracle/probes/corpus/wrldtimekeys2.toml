@@ -1,0 +1,173 @@
+about = "WorldTime: tapped and typed at, a second play"
+program = "game-wrldtime"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 31]
+
+[[timeline]]
+at = 4.20
+tap = [80, 144]
+
+[[timeline]]
+at = 5.20
+tap = [16, 93]
+
+[[timeline]]
+at = 6.40
+picture = "p0"
+
+[[timeline]]
+at = 6.75
+tap = [69, 31]
+
+[[timeline]]
+at = 7.50
+tap = [23, 88]
+
+[[timeline]]
+at = 8.50
+tap = [24, 77]
+
+[[timeline]]
+at = 9.30
+picture = "p1"
+
+[[timeline]]
+at = 9.65
+keys = "x\ny"
+
+[[timeline]]
+at = 10.25
+tap = [80, 151]
+
+[[timeline]]
+at = 10.85
+tap = [123, 60]
+
+[[timeline]]
+at = 12.05
+picture = "p2"
+
+[[timeline]]
+at = 12.40
+tap = [147, 6]
+
+[[timeline]]
+at = 13.40
+tap = [147, 18]
+
+[[timeline]]
+at = 14.15
+tap = [16, 151]
+
+[[timeline]]
+at = 15.10
+picture = "p3"
+
+[[timeline]]
+at = 15.45
+tap = [42, 36]
+
+[[timeline]]
+at = 16.20
+tap = [5, 69]
+
+[[timeline]]
+at = 17.20
+tap = [85, 84]
+
+[[timeline]]
+at = 18.15
+picture = "p4"
+
+[[timeline]]
+at = 18.50
+tap = [24, 151]
+
+[[timeline]]
+at = 19.50
+button = "down"
+
+[[timeline]]
+at = 20.25
+tap = [14, 206]
+
+[[timeline]]
+at = 21.15
+tap = [75, 6]
+
+[[timeline]]
+at = 21.85
+tap = [51, 31]
+
+[[timeline]]
+at = 23.05
+picture = "p5"
+
+[[timeline]]
+at = 23.40
+keys = "."
+
+[[timeline]]
+at = 24.00
+tap = [80, 144]
+
+[[timeline]]
+at = 24.60
+keys = "."
+
+[[timeline]]
+at = 25.40
+picture = "p6"
+
+[[timeline]]
+at = 25.75
+tap = [70, 120]
+
+[[timeline]]
+at = 26.35
+tap = [145, 141]
+
+[[timeline]]
+at = 26.95
+tap = [14, 206]
+
+[[timeline]]
+at = 27.85
+tap = [15, 6]
+
+[[timeline]]
+at = 28.55
+tap = [81, 31]
+
+[[timeline]]
+at = 29.75
+picture = "p7"
+
+[[timeline]]
+at = 30.10
+tap = [80, 143]
+
+[[timeline]]
+at = 30.70
+tap = [80, 144]
+
+[[timeline]]
+at = 31.70
+tap = [80, 143]
+
+[[timeline]]
+at = 32.50
+picture = "p8"

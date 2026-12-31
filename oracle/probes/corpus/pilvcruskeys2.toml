@@ -1,0 +1,157 @@
+about = "VCRplus: tapped and typed at, a second play"
+program = "game-pilvcrus"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 20]
+
+[[timeline]]
+at = 4.20
+tap = [58, 50]
+
+[[timeline]]
+at = 4.95
+keys = "7"
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+keys = "."
+
+[[timeline]]
+at = 6.70
+tap = [104, 76]
+
+[[timeline]]
+at = 7.70
+tap = [80, 143]
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [128, 120]
+
+[[timeline]]
+at = 9.75
+keys = "q"
+
+[[timeline]]
+at = 10.35
+tap = [132, 28]
+
+[[timeline]]
+at = 11.55
+picture = "p2"
+
+[[timeline]]
+at = 11.90
+tap = [50, 28]
+
+[[timeline]]
+at = 12.90
+tap = [104, 76]
+
+[[timeline]]
+at = 13.90
+tap = [24, 151]
+
+[[timeline]]
+at = 15.10
+picture = "p3"
+
+[[timeline]]
+at = 15.45
+keys = "7"
+
+[[timeline]]
+at = 16.05
+tap = [24, 151]
+
+[[timeline]]
+at = 16.65
+keys = "a"
+
+[[timeline]]
+at = 17.45
+picture = "p4"
+
+[[timeline]]
+at = 17.80
+tap = [91, 120]
+
+[[timeline]]
+at = 18.55
+tap = [132, 28]
+
+[[timeline]]
+at = 19.30
+button = "up"
+
+[[timeline]]
+at = 20.25
+picture = "p5"
+
+[[timeline]]
+at = 20.60
+tap = [50, 28]
+
+[[timeline]]
+at = 21.20
+tap = [98, 98]
+
+[[timeline]]
+at = 21.80
+keys = "a"
+
+[[timeline]]
+at = 22.60
+picture = "p6"
+
+[[timeline]]
+at = 22.95
+keys = "a"
+
+[[timeline]]
+at = 23.55
+tap = [50, 28]
+
+[[timeline]]
+at = 24.15
+tap = [50, 28]
+
+[[timeline]]
+at = 25.10
+picture = "p7"
+
+[[timeline]]
+at = 25.45
+tap = [32, 72]
+
+[[timeline]]
+at = 26.05
+button = "down"
+
+[[timeline]]
+at = 26.80
+tap = [104, 76]
+
+[[timeline]]
+at = 27.60
+picture = "p8"

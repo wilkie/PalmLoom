@@ -1,0 +1,169 @@
+about = "Plumb: tapped and typed at, a second play"
+program = "game-plumb"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.20
+tap = [80, 143]
+
+[[timeline]]
+at = 3.20
+tap = [150, 98]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [153, 156]
+
+[[timeline]]
+at = 4.95
+keys = "12"
+
+[[timeline]]
+at = 5.55
+tap = [14, 206]
+
+[[timeline]]
+at = 6.45
+tap = [45, 6]
+
+[[timeline]]
+at = 7.15
+tap = [51, 53]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [24, 56]
+
+[[timeline]]
+at = 9.45
+tap = [70, 56]
+
+[[timeline]]
+at = 10.20
+tap = [69, 125]
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.50
+tap = [80, 143]
+
+[[timeline]]
+at = 12.10
+tap = [67, 147]
+
+[[timeline]]
+at = 12.85
+tap = [24, 151]
+
+[[timeline]]
+at = 13.65
+picture = "p3"
+
+[[timeline]]
+at = 14.00
+tap = [149, 56]
+
+[[timeline]]
+at = 14.75
+tap = [16, 151]
+
+[[timeline]]
+at = 15.35
+tap = [24, 56]
+
+[[timeline]]
+at = 16.90
+button = "up"
+
+[[timeline]]
+at = 17.65
+tap = [24, 56]
+
+[[timeline]]
+at = 18.25
+keys = "12"
+
+[[timeline]]
+at = 19.05
+picture = "p5"
+
+[[timeline]]
+at = 19.40
+tap = [24, 151]
+
+[[timeline]]
+at = 20.40
+button = "up"
+
+[[timeline]]
+at = 21.15
+keys = "x\ny"
+
+[[timeline]]
+at = 21.95
+picture = "p6"
+
+[[timeline]]
+at = 22.30
+tap = [22, 112]
+
+[[timeline]]
+at = 23.05
+tap = [9, 122]
+
+[[timeline]]
+at = 23.80
+keys = "."
+
+[[timeline]]
+at = 24.60
+picture = "p7"
+
+[[timeline]]
+at = 24.95
+tap = [14, 206]
+
+[[timeline]]
+at = 25.85
+tap = [75, 6]
+
+[[timeline]]
+at = 26.55
+tap = [81, 42]
+
+[[timeline]]
+at = 27.55
+tap = [70, 56]
+
+[[timeline]]
+at = 28.30
+tap = [14, 206]
+
+[[timeline]]
+at = 29.20
+tap = [15, 6]
+
+[[timeline]]
+at = 29.90
+tap = [20, 53]
+
+[[timeline]]
+at = 31.10
+picture = "p8"

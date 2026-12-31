@@ -1,0 +1,165 @@
+about = "PageNOW!: tapped and typed at, a second play"
+program = "game-pagenow"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.20
+tap = [146, 34]
+
+[[timeline]]
+at = 3.20
+tap = [151, 6]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [68, 147]
+
+[[timeline]]
+at = 5.10
+tap = [40, 35]
+
+[[timeline]]
+at = 6.10
+tap = [20, 152]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [82, 73]
+
+[[timeline]]
+at = 8.40
+tap = [151, 49]
+
+[[timeline]]
+at = 9.00
+tap = [82, 73]
+
+[[timeline]]
+at = 9.80
+picture = "p2"
+
+[[timeline]]
+at = 10.15
+tap = [14, 206]
+
+[[timeline]]
+at = 11.05
+tap = [75, 6]
+
+[[timeline]]
+at = 11.75
+tap = [81, 31]
+
+[[timeline]]
+at = 12.75
+tap = [80, 143]
+
+[[timeline]]
+at = 13.35
+tap = [75, 109]
+
+[[timeline]]
+at = 14.30
+picture = "p3"
+
+[[timeline]]
+at = 14.65
+tap = [103, 61]
+
+[[timeline]]
+at = 15.25
+tap = [95, 57]
+
+[[timeline]]
+at = 16.00
+tap = [14, 206]
+
+[[timeline]]
+at = 16.90
+tap = [15, 6]
+
+[[timeline]]
+at = 17.60
+tap = [81, 31]
+
+[[timeline]]
+at = 18.80
+picture = "p4"
+
+[[timeline]]
+at = 19.15
+keys = "Hi"
+
+[[timeline]]
+at = 19.75
+tap = [130, 152]
+
+[[timeline]]
+at = 20.75
+tap = [80, 143]
+
+[[timeline]]
+at = 21.55
+picture = "p5"
+
+[[timeline]]
+at = 21.90
+button = "up"
+
+[[timeline]]
+at = 22.65
+tap = [20, 152]
+
+[[timeline]]
+at = 23.40
+tap = [72, 115]
+
+[[timeline]]
+at = 24.60
+picture = "p6"
+
+[[timeline]]
+at = 24.95
+tap = [80, 151]
+
+[[timeline]]
+at = 25.55
+tap = [151, 6]
+
+[[timeline]]
+at = 26.55
+tap = [138, 46]
+
+[[timeline]]
+at = 27.50
+picture = "p7"
+
+[[timeline]]
+at = 27.85
+tap = [52, 147]
+
+[[timeline]]
+at = 28.85
+tap = [67, 93]
+
+[[timeline]]
+at = 29.85
+tap = [138, 46]
+
+[[timeline]]
+at = 31.05
+picture = "p8"

@@ -1,0 +1,149 @@
+about = "PiMC: tapped and typed at, a second play"
+program = "game-pimc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.05
+tap = [69, 120]
+
+[[timeline]]
+at = 2.65
+tap = [88, 135]
+
+[[timeline]]
+at = 3.45
+picture = "p0"
+
+[[timeline]]
+at = 3.80
+button = "down"
+
+[[timeline]]
+at = 4.55
+button = "down"
+
+[[timeline]]
+at = 5.00
+button = "up"
+
+[[timeline]]
+at = 6.25
+picture = "p1"
+
+[[timeline]]
+at = 6.60
+tap = [24, 151]
+
+[[timeline]]
+at = 7.35
+tap = [110, 94]
+
+[[timeline]]
+at = 7.95
+tap = [7, 134]
+
+[[timeline]]
+at = 8.90
+picture = "p2"
+
+[[timeline]]
+at = 9.25
+tap = [96, 117]
+
+[[timeline]]
+at = 10.25
+button = "up"
+
+[[timeline]]
+at = 11.30
+button = "down"
+
+[[timeline]]
+at = 12.55
+picture = "p3"
+
+[[timeline]]
+at = 12.90
+tap = [110, 130]
+
+[[timeline]]
+at = 13.50
+button = "up"
+
+[[timeline]]
+at = 14.25
+button = "down"
+
+[[timeline]]
+at = 15.20
+picture = "p4"
+
+[[timeline]]
+at = 15.55
+button = "down"
+
+[[timeline]]
+at = 16.60
+tap = [88, 143]
+
+[[timeline]]
+at = 17.35
+button = "up"
+
+[[timeline]]
+at = 18.30
+picture = "p5"
+
+[[timeline]]
+at = 18.65
+button = "down"
+
+[[timeline]]
+at = 19.70
+button = "down"
+
+[[timeline]]
+at = 20.75
+button = "up"
+
+[[timeline]]
+at = 21.70
+picture = "p6"
+
+[[timeline]]
+at = 22.05
+tap = [145, 136]
+
+[[timeline]]
+at = 22.65
+button = "up"
+
+[[timeline]]
+at = 23.70
+button = "down"
+
+[[timeline]]
+at = 24.35
+picture = "p7"
+
+[[timeline]]
+at = 24.70
+button = "down"
+
+[[timeline]]
+at = 25.45
+button = "up"
+
+[[timeline]]
+at = 25.90
+button = "down"
+
+[[timeline]]
+at = 26.85
+picture = "p8"

@@ -1212,7 +1212,9 @@ impl Engine {
     /// case:todonotekey's twelve lines of To Do's note: 7.7 to 8.9 ms a
     /// key along a line, 22 to 28 ms the one that wraps, and 33 to 35 past
     /// the note's last line shown; case:extendedhalves's first period, the
-    /// memo scrolled seven lines to it, 108 ms).
+    /// memo scrolled seven lines to it, 108 ms). Before others on its
+    /// line, the line is drawn again whole, 5,270 a character (195,000 of
+    /// 37: `case:corpus/sortkeys2`, its trace).
     fn typed_cost(&mut self, field: u32, was_line: usize, was_top: usize) -> Result<f64, Stop> {
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field));
@@ -1221,6 +1223,12 @@ impl Engine {
         let mut clocks = 61_000.0 + 620.0 * count(before);
         if line > was_line {
             clocks += 241_000.0 + 10_000.0 * count(line);
+        } else if line < shape.starts.len() {
+            // Within its line, the line drawn again whole.
+            let chars = shape.line_text(line).len();
+            if chars > before {
+                clocks += 27_000.0 + 5_270.0 * count(chars);
+            }
         }
         if self.top_line(field) != was_top {
             clocks += self.scroll_cost(field, was_top)?;

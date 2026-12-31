@@ -2600,7 +2600,9 @@ impl Engine {
                 }
                 break None;
             }
-            let Some(key) = self.button_next() else {
+            // A scroll button pages it as it goes down, and again as it is
+            // let go [measured: case:corpus/pimckeys2, its trace].
+            let Some(key) = self.button_key_next() else {
                 let (x, y) = self.tap_later()?;
                 let point = (i32::from(x) - left, i32::from(y) - top);
                 self.set_last_point((point.0 as i16, point.1 as i16));

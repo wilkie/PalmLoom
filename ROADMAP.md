@@ -2600,6 +2600,19 @@ tick too little in a field whose text has no block yet (`timezone`), and
 `FldRecalculateField` was charged nothing where it lays the lines again; one
 of one line it leaves. `FrmCopyLabel` is the furthest off now.
 
+Second plays of twenty-five programs were recorded next, those whose random
+plays show the most pictures. Two differences were real. A scroll button
+pages a popup list twice, once as it goes down and once as it is let go
+(`popuppages`, found by piMC). And a letter typed before others on its line
+costs the whole line drawn again, 195,000 clocks for a line of 37
+characters, so that a memo typed into fell behind by a few ticks a word
+(`sortkeys2`). The other pictures that differed were an animation's frame or
+the insertion point's turn, and are moved or taken out. Three plays are left
+out: Tiny Life shows what memory held before its window was made
+(`cornersoff`), PiloWorm's worms are drawn differently from its first picture
+on, and SBattle comes to another screen, its energy a unit off; the last two
+are not explained.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -1,0 +1,205 @@
+about = "WtS 1.2: tapped and typed at, a second play"
+program = "game-wts"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 31]
+
+[[timeline]]
+at = 4.20
+tap = [133, 148]
+
+[[timeline]]
+at = 4.95
+tap = [56, 148]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [14, 206]
+
+[[timeline]]
+at = 7.15
+tap = [75, 6]
+
+[[timeline]]
+at = 7.85
+tap = [20, 53]
+
+[[timeline]]
+at = 8.85
+tap = [83, 147]
+
+[[timeline]]
+at = 9.60
+tap = [83, 147]
+
+[[timeline]]
+at = 10.80
+picture = "p1"
+
+[[timeline]]
+at = 11.15
+tap = [80, 143]
+
+[[timeline]]
+at = 12.15
+tap = [14, 206]
+
+[[timeline]]
+at = 13.05
+tap = [45, 6]
+
+[[timeline]]
+at = 13.75
+tap = [20, 53]
+
+[[timeline]]
+at = 14.75
+tap = [14, 206]
+
+[[timeline]]
+at = 15.65
+tap = [15, 6]
+
+[[timeline]]
+at = 16.35
+tap = [51, 20]
+
+[[timeline]]
+at = 17.55
+picture = "p2"
+
+[[timeline]]
+at = 17.90
+tap = [80, 143]
+
+[[timeline]]
+at = 18.50
+tap = [16, 151]
+
+[[timeline]]
+at = 19.50
+keys = "Hi"
+
+[[timeline]]
+at = 20.30
+picture = "p3"
+
+[[timeline]]
+at = 20.65
+tap = [98, 147]
+
+[[timeline]]
+at = 21.65
+tap = [56, 148]
+
+[[timeline]]
+at = 22.40
+keys = "a"
+
+[[timeline]]
+at = 23.20
+picture = "p4"
+
+[[timeline]]
+at = 23.55
+tap = [87, 116]
+
+[[timeline]]
+at = 24.55
+tap = [14, 206]
+
+[[timeline]]
+at = 25.45
+tap = [75, 6]
+
+[[timeline]]
+at = 26.15
+tap = [51, 53]
+
+[[timeline]]
+at = 27.15
+keys = "."
+
+[[timeline]]
+at = 27.95
+picture = "p5"
+
+[[timeline]]
+at = 28.30
+tap = [133, 148]
+
+[[timeline]]
+at = 28.90
+tap = [60, 26]
+
+[[timeline]]
+at = 29.90
+keys = "."
+
+[[timeline]]
+at = 30.70
+picture = "p6"
+
+[[timeline]]
+at = 31.05
+tap = [14, 206]
+
+[[timeline]]
+at = 31.95
+tap = [15, 6]
+
+[[timeline]]
+at = 32.65
+tap = [20, 42]
+
+[[timeline]]
+at = 33.65
+keys = "."
+
+[[timeline]]
+at = 34.25
+tap = [24, 151]
+
+[[timeline]]
+at = 35.45
+picture = "p7"
+
+[[timeline]]
+at = 35.80
+tap = [14, 206]
+
+[[timeline]]
+at = 36.70
+tap = [15, 6]
+
+[[timeline]]
+at = 37.40
+tap = [20, 42]
+
+[[timeline]]
+at = 38.40
+tap = [77, 26]
+
+[[timeline]]
+at = 39.15
+keys = "q"
+
+[[timeline]]
+at = 39.95
+picture = "p8"

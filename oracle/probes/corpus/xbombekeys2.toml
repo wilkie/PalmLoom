@@ -1,0 +1,157 @@
+about = "XBombe: tapped and typed at, a second play"
+program = "game-xbombe"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+keys = "7"
+
+[[timeline]]
+at = 2.95
+tap = [97, 6]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [105, 147]
+
+[[timeline]]
+at = 4.70
+tap = [105, 154]
+
+[[timeline]]
+at = 5.70
+tap = [63, 147]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [135, 151]
+
+[[timeline]]
+at = 8.00
+tap = [24, 151]
+
+[[timeline]]
+at = 9.00
+tap = [146, 6]
+
+[[timeline]]
+at = 9.95
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+tap = [75, 154]
+
+[[timeline]]
+at = 10.90
+keys = "a"
+
+[[timeline]]
+at = 11.50
+tap = [28, 154]
+
+[[timeline]]
+at = 12.30
+picture = "p3"
+
+[[timeline]]
+at = 12.65
+tap = [28, 154]
+
+[[timeline]]
+at = 13.25
+tap = [17, 151]
+
+[[timeline]]
+at = 14.00
+tap = [111, 81]
+
+[[timeline]]
+at = 14.80
+picture = "p4"
+
+[[timeline]]
+at = 15.15
+keys = "12"
+
+[[timeline]]
+at = 15.75
+keys = "a"
+
+[[timeline]]
+at = 16.35
+keys = "12"
+
+[[timeline]]
+at = 17.15
+picture = "p5"
+
+[[timeline]]
+at = 17.50
+tap = [28, 147]
+
+[[timeline]]
+at = 18.25
+tap = [63, 154]
+
+[[timeline]]
+at = 19.25
+tap = [14, 206]
+
+[[timeline]]
+at = 20.15
+tap = [15, 6]
+
+[[timeline]]
+at = 20.85
+tap = [81, 53]
+
+[[timeline]]
+at = 22.05
+picture = "p6"
+
+[[timeline]]
+at = 22.40
+tap = [97, 6]
+
+[[timeline]]
+at = 23.40
+tap = [28, 147]
+
+[[timeline]]
+at = 24.40
+tap = [80, 143]
+
+[[timeline]]
+at = 25.35
+picture = "p7"
+
+[[timeline]]
+at = 25.70
+keys = "12"
+
+[[timeline]]
+at = 26.30
+tap = [80, 151]
+
+[[timeline]]
+at = 27.30
+tap = [118, 6]
+
+[[timeline]]
+at = 28.10
+picture = "p8"

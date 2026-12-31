@@ -1,0 +1,189 @@
+about = "MorseCode: tapped and typed at, a second play"
+program = "game-morse"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "a"
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [15, 6]
+
+[[timeline]]
+at = 3.80
+tap = [51, 42]
+
+[[timeline]]
+at = 4.80
+tap = [14, 206]
+
+[[timeline]]
+at = 5.70
+tap = [75, 6]
+
+[[timeline]]
+at = 6.40
+tap = [51, 42]
+
+[[timeline]]
+at = 7.60
+picture = "p0"
+
+[[timeline]]
+at = 7.95
+tap = [76, 71]
+
+[[timeline]]
+at = 8.95
+keys = "Hi"
+
+[[timeline]]
+at = 9.55
+keys = "12"
+
+[[timeline]]
+at = 10.35
+picture = "p1"
+
+[[timeline]]
+at = 10.70
+keys = "q"
+
+[[timeline]]
+at = 11.30
+tap = [14, 206]
+
+[[timeline]]
+at = 12.20
+tap = [15, 6]
+
+[[timeline]]
+at = 12.90
+tap = [81, 53]
+
+[[timeline]]
+at = 13.90
+tap = [130, 86]
+
+[[timeline]]
+at = 14.70
+picture = "p2"
+
+[[timeline]]
+at = 15.05
+tap = [46, 97]
+
+[[timeline]]
+at = 15.80
+tap = [14, 206]
+
+[[timeline]]
+at = 16.70
+tap = [15, 6]
+
+[[timeline]]
+at = 17.40
+tap = [81, 31]
+
+[[timeline]]
+at = 18.40
+button = "up"
+
+[[timeline]]
+at = 19.35
+picture = "p3"
+
+[[timeline]]
+at = 19.70
+tap = [80, 143]
+
+[[timeline]]
+at = 20.30
+button = "up"
+
+[[timeline]]
+at = 21.05
+tap = [14, 206]
+
+[[timeline]]
+at = 21.95
+tap = [75, 6]
+
+[[timeline]]
+at = 22.65
+tap = [51, 42]
+
+[[timeline]]
+at = 23.85
+picture = "p4"
+
+[[timeline]]
+at = 24.20
+keys = "x\ny"
+
+[[timeline]]
+at = 24.80
+tap = [41, 56]
+
+[[timeline]]
+at = 25.55
+tap = [130, 86]
+
+[[timeline]]
+at = 26.35
+picture = "p5"
+
+[[timeline]]
+at = 26.70
+tap = [24, 151]
+
+[[timeline]]
+at = 27.70
+tap = [46, 97]
+
+[[timeline]]
+at = 28.70
+tap = [91, 59]
+
+[[timeline]]
+at = 29.50
+picture = "p6"
+
+[[timeline]]
+at = 29.85
+tap = [80, 151]
+
+[[timeline]]
+at = 30.85
+tap = [46, 97]
+
+[[timeline]]
+at = 31.60
+tap = [69, 128]
+
+[[timeline]]
+at = 32.80
+picture = "p7"
+
+[[timeline]]
+at = 33.15
+tap = [80, 143]
+
+[[timeline]]
+at = 34.15
+tap = [97, 76]
+
+[[timeline]]
+at = 34.75
+button = "up"
+
+[[timeline]]
+at = 35.70
+picture = "p8"

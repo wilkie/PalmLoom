@@ -1,0 +1,142 @@
+{
+  "case": "popuppages",
+  "caseHash": "sha256:70ea30f34d456fdcd378344c71cc0a842f4159e9bee95de1a566ccfcb81149d6",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "press down after 500",
+          "function": "button",
+          "result": "200",
+          "section": "down"
+        },
+        {
+          "args": "tap 60 35 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "down"
+        },
+        {
+          "args": "down",
+          "function": "LstPopupList",
+          "result": "6",
+          "section": "down"
+        },
+        {
+          "args": "press up after 500",
+          "function": "button",
+          "result": "200",
+          "section": "up"
+        },
+        {
+          "args": "tap 60 35 after 2000",
+          "function": "pen",
+          "result": "200",
+          "section": "up"
+        },
+        {
+          "args": "up",
+          "function": "LstPopupList",
+          "result": "0",
+          "section": "up"
+        },
+        {
+          "args": "press down after 500",
+          "function": "button",
+          "result": "200",
+          "section": "down twice"
+        },
+        {
+          "args": "press down after 1500",
+          "function": "button",
+          "result": "200",
+          "section": "down twice"
+        },
+        {
+          "args": "tap 60 35 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "down twice"
+        },
+        {
+          "args": "down twice",
+          "function": "LstPopupList",
+          "result": "8",
+          "section": "down twice"
+        },
+        {
+          "args": "press down after 500",
+          "function": "button",
+          "result": "200",
+          "section": "down, up"
+        },
+        {
+          "args": "press up after 1500",
+          "function": "button",
+          "result": "200",
+          "section": "down, up"
+        },
+        {
+          "args": "tap 60 35 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "down, up"
+        },
+        {
+          "args": "down, up",
+          "function": "LstPopupList",
+          "result": "0",
+          "section": "down, up"
+        },
+        {
+          "args": "press down after 500",
+          "function": "button",
+          "result": "1500",
+          "section": "down, still held"
+        },
+        {
+          "args": "tap 60 35 after 1000",
+          "function": "pen",
+          "result": "200",
+          "section": "down, still held"
+        },
+        {
+          "args": "down, still held",
+          "function": "LstPopupList",
+          "result": "3",
+          "section": "down, still held"
+        },
+        {
+          "args": "down, still held",
+          "function": "key after",
+          "result": "12",
+          "section": "down, still held"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

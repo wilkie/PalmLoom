@@ -1,6 +1,6 @@
 {
   "case": "corpus/sortkeys",
-  "caseHash": "sha256:bb80ab463f717a62bed41e4cb723461c576afd0099ae5921dd90cf9565219036",
+  "caseHash": "sha256:817f70dff549a1f3498d2dc1817b7a1d881ad7f76c81aad811ede91397e6d2cd",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -55,7 +55,7 @@
         {
           "args": "p8",
           "function": "drawn",
-          "result": "ED702440 3836 0 0 159 159"
+          "result": "381F780D 3815 0 0 159 159"
         }
       ]
     }
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "at": 39.35,
+      "at": 39.6,
       "picture": "p8"
     }
   ]

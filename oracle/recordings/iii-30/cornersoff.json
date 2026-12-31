@@ -1,0 +1,514 @@
+{
+  "case": "cornersoff",
+  "caseHash": "sha256:7618ef947ac30e8225d09a2b6f0c0da29703ba315029712dccea0724578b676a",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "erase 0 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 0 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 0 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 0 over white",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 0 over white",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 0 over white",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 0 over black",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 0 over black",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 0 over black",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 0 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 0 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 0 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 1 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 1 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 1 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 1 over white",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 1 over white",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 1 over white",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 1 over black",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 1 over black",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 1 over black",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 1 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 1 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 1 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 2 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 2 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 2 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 2 over white",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 2 over white",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 2 over white",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 2 over black",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 2 over black",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 2 over black",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 2 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 2 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 2 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 3 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 3 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 3 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 3 over white",
+          "function": "off",
+          "result": "7FFFFFFFFFFFFFFF/FEFFFFFFFFFFFFFF/FFFFFFFFFFFFFF7F/FFFFFFFFFFFFFFFE"
+        },
+        {
+          "args": "draw 3 over white",
+          "function": "copied",
+          "result": "7FFFFFFFFFFFFFFF/FEFFFFFFFFFFFFFF/FFFFFFFFFFFFFF7F/FFFFFFFFFFFFFFFE"
+        },
+        {
+          "args": "draw 3 over white",
+          "function": "display",
+          "result": "7FFFFFFFFFFFFFFF/FEFFFFFFFFFFFFFF/FFFFFFFFFFFFFF7F/FFFFFFFFFFFFFFFE"
+        },
+        {
+          "args": "erase 3 over black",
+          "function": "off",
+          "result": "8000000000000000/0100000000000000/0000000000000080/0000000000000001"
+        },
+        {
+          "args": "erase 3 over black",
+          "function": "copied",
+          "result": "8000000000000000/0100000000000000/0000000000000080/0000000000000001"
+        },
+        {
+          "args": "erase 3 over black",
+          "function": "display",
+          "result": "8000000000000000/0100000000000000/0000000000000080/0000000000000001"
+        },
+        {
+          "args": "draw 3 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 3 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 3 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 4 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 4 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 4 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 4 over white",
+          "function": "off",
+          "result": "3F7FFFFFFFFFFFFF/FCFEFFFFFFFFFFFF/FFFFFFFFFFFF7F3F/FFFFFFFFFFFFFEFC"
+        },
+        {
+          "args": "draw 4 over white",
+          "function": "copied",
+          "result": "3F7FFFFFFFFFFFFF/FCFEFFFFFFFFFFFF/FFFFFFFFFFFF7F3F/FFFFFFFFFFFFFEFC"
+        },
+        {
+          "args": "draw 4 over white",
+          "function": "display",
+          "result": "3F7FFFFFFFFFFFFF/FCFEFFFFFFFFFFFF/FFFFFFFFFFFF7F3F/FFFFFFFFFFFFFEFC"
+        },
+        {
+          "args": "erase 4 over black",
+          "function": "off",
+          "result": "C080000000000000/0301000000000000/00000000000080C0/0000000000000103"
+        },
+        {
+          "args": "erase 4 over black",
+          "function": "copied",
+          "result": "C080000000000000/0301000000000000/00000000000080C0/0000000000000103"
+        },
+        {
+          "args": "erase 4 over black",
+          "function": "display",
+          "result": "C080000000000000/0301000000000000/00000000000080C0/0000000000000103"
+        },
+        {
+          "args": "draw 4 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 4 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 4 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 5 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 5 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 5 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 5 over white",
+          "function": "off",
+          "result": "3F7FFFFFFFFFFFFF/FCFEFFFFFFFFFFFF/FFFFFFFFFFFF7F3F/FFFFFFFFFFFFFEFC"
+        },
+        {
+          "args": "draw 5 over white",
+          "function": "copied",
+          "result": "3F7FFFFFFFFFFFFF/FCFEFFFFFFFFFFFF/FFFFFFFFFFFF7F3F/FFFFFFFFFFFFFEFC"
+        },
+        {
+          "args": "draw 5 over white",
+          "function": "display",
+          "result": "3F7FFFFFFFFFFFFF/FCFEFFFFFFFFFFFF/FFFFFFFFFFFF7F3F/FFFFFFFFFFFFFEFC"
+        },
+        {
+          "args": "erase 5 over black",
+          "function": "off",
+          "result": "C080000000000000/0301000000000000/00000000000080C0/0000000000000103"
+        },
+        {
+          "args": "erase 5 over black",
+          "function": "copied",
+          "result": "C080000000000000/0301000000000000/00000000000080C0/0000000000000103"
+        },
+        {
+          "args": "erase 5 over black",
+          "function": "display",
+          "result": "C080000000000000/0301000000000000/00000000000080C0/0000000000000103"
+        },
+        {
+          "args": "draw 5 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 5 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 5 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 8 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 8 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 8 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 8 over white",
+          "function": "off",
+          "result": "071F3F7F7FFFFFFF/E0F8FCFEFEFFFFFF/FFFFFF7F7F3F1F07/FFFFFFFEFEFCF8E0"
+        },
+        {
+          "args": "draw 8 over white",
+          "function": "copied",
+          "result": "071F3F7F7FFFFFFF/E0F8FCFEFEFFFFFF/FFFFFF7F7F3F1F07/FFFFFFFEFEFCF8E0"
+        },
+        {
+          "args": "draw 8 over white",
+          "function": "display",
+          "result": "071F3F7F7FFFFFFF/E0F8FCFEFEFFFFFF/FFFFFF7F7F3F1F07/FFFFFFFEFEFCF8E0"
+        },
+        {
+          "args": "erase 8 over black",
+          "function": "off",
+          "result": "F8E0C08080000000/1F07030101000000/0000008080C0E0F8/000000010103071F"
+        },
+        {
+          "args": "erase 8 over black",
+          "function": "copied",
+          "result": "F8E0C08080000000/1F07030101000000/0000008080C0E0F8/000000010103071F"
+        },
+        {
+          "args": "erase 8 over black",
+          "function": "display",
+          "result": "F8E0C08080000000/1F07030101000000/0000008080C0E0F8/000000010103071F"
+        },
+        {
+          "args": "draw 8 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 8 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 8 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "erase 12 over white",
+          "function": "off",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 12 over white",
+          "function": "copied",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "erase 12 over white",
+          "function": "display",
+          "result": "0000000000000000/0000000000000000/0000000000000000/0000000000000000"
+        },
+        {
+          "args": "draw 12 over white",
+          "function": "off",
+          "result": "00030F1F3F3F7F7F/00C0F0F8FCFCFEFE/7F7F3F3F1F0F0300/FEFEFCFCF8F0C000"
+        },
+        {
+          "args": "draw 12 over white",
+          "function": "copied",
+          "result": "00030F1F3F3F7F7F/00C0F0F8FCFCFEFE/7F7F3F3F1F0F0300/FEFEFCFCF8F0C000"
+        },
+        {
+          "args": "draw 12 over white",
+          "function": "display",
+          "result": "00030F1F3F3F7F7F/00C0F0F8FCFCFEFE/7F7F3F3F1F0F0300/FEFEFCFCF8F0C000"
+        },
+        {
+          "args": "erase 12 over black",
+          "function": "off",
+          "result": "FFFCF0E0C0C08080/FF3F0F0703030101/8080C0C0E0F0FCFF/01010303070F3FFF"
+        },
+        {
+          "args": "erase 12 over black",
+          "function": "copied",
+          "result": "FFFCF0E0C0C08080/FF3F0F0703030101/8080C0C0E0F0FCFF/01010303070F3FFF"
+        },
+        {
+          "args": "erase 12 over black",
+          "function": "display",
+          "result": "FFFCF0E0C0C08080/FF3F0F0703030101/8080C0C0E0F0FCFF/01010303070F3FFF"
+        },
+        {
+          "args": "draw 12 over black",
+          "function": "off",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 12 over black",
+          "function": "copied",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        },
+        {
+          "args": "draw 12 over black",
+          "function": "display",
+          "result": "FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF/FFFFFFFFFFFFFFFF"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

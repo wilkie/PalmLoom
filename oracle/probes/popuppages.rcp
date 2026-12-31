@@ -1,0 +1,11 @@
+// The form whose lists the popuppages probe pops up: the second, of
+// twelve items, four shown.
+
+FORM ID 3820 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Popup pages"
+    LIST "Apple" "Apricot" "Banana" "Blueberry" "Cherry" "Date" "Elderberry" "Fig" "Grape" "Lemon" "Lime" "Mango" ID 3821 AT (40 30 70 AUTO) NONUSABLE VISIBLEITEMS 4 SEARCH
+    LIST "Apple" "Apricot" "Banana" "Blueberry" "Cherry" "Date" "Elderberry" "Fig" "Grape" "Lemon" "Lime" "Mango" ID 3822 AT (40 30 70 AUTO) NONUSABLE VISIBLEITEMS 4
+    LABEL "Under the list, partly" AUTOID AT (10 40)
+END

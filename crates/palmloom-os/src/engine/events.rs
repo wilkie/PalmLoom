@@ -2293,6 +2293,16 @@ impl Engine {
     /// the dialog opened [measured: `case:corpus/pa_v10keys`, its trace:
     /// `FrmHelp` for a scroll button's first key, paged by its second].
     pub(super) fn button_keys_next(&mut self) -> Option<(u16, u32)> {
+        self.button_keys_due(false)
+    }
+
+    /// Its keys one at a time, each as it comes: the button's as it goes
+    /// down, and the other left to come as it is let go.
+    pub(super) fn button_key_next(&mut self) -> Option<u16> {
+        self.button_keys_due(true).map(|(character, _)| character)
+    }
+
+    fn button_keys_due(&mut self, singly: bool) -> Option<(u16, u32)> {
         self.read_pen_requests();
         let (index, _) = self.next_coming()?;
         if !matches!(self.events.later.get(index), Some(Later::Button { .. } | Later::Key { .. })) {
@@ -2305,7 +2315,7 @@ impl Engine {
                 // down; its key as it is let go comes to whatever runs by
                 // then, the Date Book turned to its week by it [measured:
                 // case:corpus/dialogleft].
-                if character == HARD_KEYS {
+                if singly || character == HARD_KEYS {
                     self.events.ticks = self.events.ticks.max(at);
                     let key = [character, 0, COMMAND | AUTO_REPEAT];
                     self.events.later.push_back(Later::Key { key, at: at + held, early });

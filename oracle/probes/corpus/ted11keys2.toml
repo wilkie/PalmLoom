@@ -1,0 +1,205 @@
+about = "TETRIS: tapped and typed at, a second play"
+program = "game-ted11"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [81, 147]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [45, 6]
+
+[[timeline]]
+at = 3.80
+tap = [20, 20]
+
+[[timeline]]
+at = 4.80
+tap = [24, 151]
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [80, 143]
+
+[[timeline]]
+at = 6.55
+keys = "q"
+
+[[timeline]]
+at = 7.15
+tap = [16, 151]
+
+[[timeline]]
+at = 8.10
+picture = "p1"
+
+[[timeline]]
+at = 8.45
+tap = [14, 206]
+
+[[timeline]]
+at = 9.35
+tap = [45, 6]
+
+[[timeline]]
+at = 10.05
+tap = [20, 20]
+
+[[timeline]]
+at = 11.05
+tap = [81, 147]
+
+[[timeline]]
+at = 12.05
+tap = [14, 206]
+
+[[timeline]]
+at = 12.95
+tap = [15, 6]
+
+[[timeline]]
+at = 13.65
+tap = [81, 31]
+
+[[timeline]]
+at = 14.85
+picture = "p2"
+
+[[timeline]]
+at = 15.20
+tap = [81, 147]
+
+[[timeline]]
+at = 16.20
+tap = [14, 206]
+
+[[timeline]]
+at = 17.10
+tap = [45, 6]
+
+[[timeline]]
+at = 17.80
+tap = [51, 20]
+
+[[timeline]]
+at = 18.80
+button = "up"
+
+[[timeline]]
+at = 19.75
+picture = "p3"
+
+[[timeline]]
+at = 20.10
+tap = [81, 147]
+
+[[timeline]]
+at = 21.10
+keys = "q"
+
+[[timeline]]
+at = 21.70
+tap = [28, 149]
+
+[[timeline]]
+at = 22.90
+picture = "p4"
+
+[[timeline]]
+at = 23.25
+tap = [141, 56]
+
+[[timeline]]
+at = 24.00
+tap = [81, 147]
+
+[[timeline]]
+at = 25.00
+button = "down"
+
+[[timeline]]
+at = 25.95
+picture = "p5"
+
+[[timeline]]
+at = 26.30
+tap = [14, 206]
+
+[[timeline]]
+at = 27.20
+tap = [15, 6]
+
+[[timeline]]
+at = 27.90
+tap = [20, 31]
+
+[[timeline]]
+at = 28.90
+tap = [24, 151]
+
+[[timeline]]
+at = 29.65
+tap = [81, 147]
+
+[[timeline]]
+at = 30.60
+picture = "p6"
+
+[[timeline]]
+at = 30.95
+tap = [14, 206]
+
+[[timeline]]
+at = 31.85
+tap = [15, 6]
+
+[[timeline]]
+at = 32.55
+tap = [20, 53]
+
+[[timeline]]
+at = 33.55
+tap = [81, 147]
+
+[[timeline]]
+at = 34.30
+keys = "Hi"
+
+[[timeline]]
+at = 35.10
+picture = "p7"
+
+[[timeline]]
+at = 35.45
+tap = [81, 147]
+
+[[timeline]]
+at = 36.45
+tap = [14, 206]
+
+[[timeline]]
+at = 37.35
+tap = [75, 6]
+
+[[timeline]]
+at = 38.05
+tap = [51, 31]
+
+[[timeline]]
+at = 39.05
+tap = [124, 151]
+
+[[timeline]]
+at = 40.25
+picture = "p8"
