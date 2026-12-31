@@ -1,0 +1,110 @@
+about = "Short taps quick after one another in Find and its results"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [146, 206]
+
+[[timeline]]
+at = 6.95
+picture = "p1"
+
+[[timeline]]
+at = 7.35
+tap = [146, 206]
+hold = 0.10
+
+[[timeline]]
+at = 7.55
+tap = [146, 206]
+hold = 0.10
+
+[[timeline]]
+at = 10.15
+picture = "q0"
+
+[[timeline]]
+at = 10.50
+tap = [60, 147]
+hold = 0.10
+
+[[timeline]]
+at = 10.70
+tap = [146, 206]
+hold = 0.10
+
+[[timeline]]
+at = 13.30
+picture = "q1"
+
+[[timeline]]
+at = 13.65
+tap = [35, 212]
+hold = 0.10
+
+[[timeline]]
+at = 13.85
+tap = [20, 100]
+hold = 0.10
+
+[[timeline]]
+at = 14.05
+tap = [40, 87]
+hold = 0.10
+
+[[timeline]]
+at = 16.65
+picture = "q2"
+
+[[timeline]]
+at = 17.00
+tap = [25, 146]
+hold = 0.10
+
+[[timeline]]
+at = 17.20
+tap = [20, 147]
+hold = 0.10
+
+[[timeline]]
+at = 19.80
+picture = "q3"
+
+[[timeline]]
+at = 20.15
+tap = [20, 150]
+hold = 0.10
+
+[[timeline]]
+at = 20.35
+tap = [75, 100]
+hold = 0.10
+
+[[timeline]]
+at = 22.95
+picture = "q4"
+
+[[timeline]]
+at = 23.30
+tap = [14, 178]
+hold = 0.10
+
+[[timeline]]
+at = 23.50
+tap = [20, 40]
+hold = 0.10
+
+[[timeline]]
+at = 25.85
+picture = "q5"

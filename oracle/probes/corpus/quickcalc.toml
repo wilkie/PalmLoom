@@ -1,0 +1,121 @@
+about = "The Calculator's buttons tapped quick after one another"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 4.95
+tap = [75, 30]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.75
+tap = [43, 39]
+hold = 0.10
+
+[[timeline]]
+at = 9.05
+tap = [75, 39]
+hold = 0.10
+
+[[timeline]]
+at = 9.35
+tap = [107, 39]
+hold = 0.10
+
+[[timeline]]
+at = 11.95
+picture = "q0"
+
+[[timeline]]
+at = 12.30
+tap = [140, 130]
+hold = 0.10
+
+[[timeline]]
+at = 12.60
+tap = [43, 70]
+hold = 0.10
+
+[[timeline]]
+at = 15.20
+picture = "q1"
+
+[[timeline]]
+at = 15.55
+tap = [107, 145]
+hold = 0.10
+
+[[timeline]]
+at = 15.85
+tap = [107, 145]
+hold = 0.10
+
+[[timeline]]
+at = 18.45
+picture = "q2"
+
+[[timeline]]
+at = 18.80
+tap = [43, 108]
+hold = 0.10
+
+[[timeline]]
+at = 19.05
+tap = [43, 108]
+hold = 0.10
+
+[[timeline]]
+at = 19.30
+tap = [43, 108]
+hold = 0.10
+
+[[timeline]]
+at = 19.55
+tap = [43, 108]
+hold = 0.10
+
+[[timeline]]
+at = 22.15
+picture = "q3"
+
+[[timeline]]
+at = 22.50
+tap = [10, 145]
+hold = 0.10
+
+[[timeline]]
+at = 22.80
+tap = [75, 70]
+hold = 0.10
+
+[[timeline]]
+at = 23.10
+tap = [140, 75]
+hold = 0.10
+
+[[timeline]]
+at = 23.40
+tap = [75, 70]
+hold = 0.10
+
+[[timeline]]
+at = 23.70
+tap = [107, 145]
+hold = 0.10
+
+[[timeline]]
+at = 26.30
+picture = "q4"

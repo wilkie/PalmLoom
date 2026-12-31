@@ -1,0 +1,246 @@
+{
+  "case": "corpus/quickcalc",
+  "caseHash": "sha256:00c184afb3b30167bdc146639a9c5591c425c2d8cb62e2faa0b97d6c8d6bdfb7",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "962"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "44E9B67B 4448 0 0 159 157"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158"
+        },
+        {
+          "args": "q0",
+          "function": "drawn",
+          "result": "0DBC6E6B 11310 1 0 158 158"
+        },
+        {
+          "args": "q1",
+          "function": "drawn",
+          "result": "AC6ADAD3 11179 1 0 158 158"
+        },
+        {
+          "args": "q2",
+          "function": "drawn",
+          "result": "1884F47C 11292 1 0 158 158"
+        },
+        {
+          "args": "q3",
+          "function": "drawn",
+          "result": "75835DAF 11289 1 0 158 158"
+        },
+        {
+          "args": "q4",
+          "function": "drawn",
+          "result": "9F7AF985 11243 1 0 158 158"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "picture": "p0"
+    },
+    {
+      "at": 4.95,
+      "tap": [
+        75,
+        30
+      ]
+    },
+    {
+      "at": 8.35,
+      "picture": "p1"
+    },
+    {
+      "at": 8.75,
+      "hold": 0.1,
+      "tap": [
+        43,
+        39
+      ]
+    },
+    {
+      "at": 9.05,
+      "hold": 0.1,
+      "tap": [
+        75,
+        39
+      ]
+    },
+    {
+      "at": 9.35,
+      "hold": 0.1,
+      "tap": [
+        107,
+        39
+      ]
+    },
+    {
+      "at": 11.95,
+      "picture": "q0"
+    },
+    {
+      "at": 12.3,
+      "hold": 0.1,
+      "tap": [
+        140,
+        130
+      ]
+    },
+    {
+      "at": 12.6,
+      "hold": 0.1,
+      "tap": [
+        43,
+        70
+      ]
+    },
+    {
+      "at": 15.2,
+      "picture": "q1"
+    },
+    {
+      "at": 15.55,
+      "hold": 0.1,
+      "tap": [
+        107,
+        145
+      ]
+    },
+    {
+      "at": 15.85,
+      "hold": 0.1,
+      "tap": [
+        107,
+        145
+      ]
+    },
+    {
+      "at": 18.45,
+      "picture": "q2"
+    },
+    {
+      "at": 18.8,
+      "hold": 0.1,
+      "tap": [
+        43,
+        108
+      ]
+    },
+    {
+      "at": 19.05,
+      "hold": 0.1,
+      "tap": [
+        43,
+        108
+      ]
+    },
+    {
+      "at": 19.3,
+      "hold": 0.1,
+      "tap": [
+        43,
+        108
+      ]
+    },
+    {
+      "at": 19.55,
+      "hold": 0.1,
+      "tap": [
+        43,
+        108
+      ]
+    },
+    {
+      "at": 22.15,
+      "picture": "q3"
+    },
+    {
+      "at": 22.5,
+      "hold": 0.1,
+      "tap": [
+        10,
+        145
+      ]
+    },
+    {
+      "at": 22.8,
+      "hold": 0.1,
+      "tap": [
+        75,
+        70
+      ]
+    },
+    {
+      "at": 23.1,
+      "hold": 0.1,
+      "tap": [
+        140,
+        75
+      ]
+    },
+    {
+      "at": 23.4,
+      "hold": 0.1,
+      "tap": [
+        75,
+        70
+      ]
+    },
+    {
+      "at": 23.7,
+      "hold": 0.1,
+      "tap": [
+        107,
+        145
+      ]
+    },
+    {
+      "at": 26.3,
+      "picture": "q4"
+    }
+  ]
+}

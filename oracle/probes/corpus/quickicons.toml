@@ -1,0 +1,89 @@
+about = "Icons tapped quick after one another in the Launcher"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 5.00
+tap = [75, 100]
+
+[[timeline]]
+at = 5.40
+tap = [20, 40]
+
+[[timeline]]
+at = 8.00
+picture = "q0"
+
+[[timeline]]
+at = 8.35
+tap = [14, 178]
+
+[[timeline]]
+at = 10.95
+picture = "q1"
+
+[[timeline]]
+at = 11.30
+tap = [20, 40]
+
+[[timeline]]
+at = 11.80
+tap = [75, 40]
+
+[[timeline]]
+at = 14.40
+picture = "q2"
+
+[[timeline]]
+at = 14.75
+tap = [14, 178]
+
+[[timeline]]
+at = 17.35
+picture = "q3"
+
+[[timeline]]
+at = 17.70
+tap = [14, 178]
+
+[[timeline]]
+at = 18.10
+tap = [14, 178]
+
+[[timeline]]
+at = 20.70
+picture = "q4"
+
+[[timeline]]
+at = 21.05
+tap = [145, 5]
+
+[[timeline]]
+at = 21.55
+tap = [135, 36]
+
+[[timeline]]
+at = 24.15
+picture = "q5"
+
+[[timeline]]
+at = 24.50
+tap = [145, 5]
+
+[[timeline]]
+at = 24.90
+tap = [60, 120]
+
+[[timeline]]
+at = 27.50
+picture = "q6"

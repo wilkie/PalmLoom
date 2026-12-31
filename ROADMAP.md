@@ -2496,6 +2496,12 @@ after it with nothing chosen, as for any command key but the scroll buttons';
 ours had kept it till the list was closed. The low battery's alert is the same
 by the ROM's code, and not recorded.
 
+Taps quick after one another, nine walks (`quickicons` to `quickdetails`): on
+icons, lists, menus, the keyboard's keys, the Date Book's arrows and pickers,
+the To Do List's boxes, the Calculator and Find, down to a tap of a tenth of a
+second every fifth of one. No difference was found. A tap in a timeline is held
+0.3 s unless it says otherwise, so closer ones than that are one stroke.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
