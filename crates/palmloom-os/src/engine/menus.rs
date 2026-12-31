@@ -1070,8 +1070,8 @@ impl Engine {
         // Whether the pull-down open is the one that was as the pen went
         // down on its title.
         let mut kept = on_bar && current != NO_MENU;
-        // Whether one was opened as it was followed.
-        let mut opened = false;
+        // Whether one was open before, and opened as it was followed.
+        let (had, mut opened) = (current != NO_MENU, false);
         for (index, (tick, (x, y))) in samples.into_iter().enumerate() {
             let lifted = index >= since;
             if on_bar {
@@ -1130,11 +1130,13 @@ impl Engine {
             }
             // The bar the active window already, the pen gone down in it
             // from its pull-down, and none made active since: an enter
-            // alone [read out: Palm III ROM 3.0 +$4A3E4; measured:
-            // case:tapzoo#2, case:tapzoo2#13].
+            // alone, and of none closed either, nothing [read out: Palm III
+            // ROM 3.0 +$4A3E4; measured: case:tapzoo to case:tapzoo4].
             let window = self.read32(bar + BAR_WIN)?;
             if !opened && self.events.active == window {
-                self.enter_alone(window);
+                if had {
+                    self.enter_alone(window);
+                }
                 self.draw = window;
                 return Ok(());
             }

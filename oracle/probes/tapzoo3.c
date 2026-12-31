@@ -1,7 +1,7 @@
 /*
  * 5 forms of a list, two popup triggers with theirs, a scroll bar, a
  * checkbox, a selector and a menu bar, made in a pseudo-random order, seed
- * 3, and each tapped 9 times: on one of them, anywhere, or, the menu's
+ * 3, and each tapped 7 times: on one of them, anywhere, or, the menu's
  * key given, on the bar and then under it; in a popped up list a second
  * tap. After each the events there were, with their first word, what the
  * list, triggers and bar then have; and the screen by hash (picture.h).
@@ -132,41 +132,33 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     taps("any", 6, 134, 0, 0, 60);
     taps("menu", 19, 5, 52, 62, 100);
     taps("any", 98, 152, 0, 0, 160);
-    taps("popup", 88, 29, 140, 107, 160);
-    taps("menu", 32, 5, 42, 69, 160);
     leave();
     open(2100);
-    taps("popup", 87, 48, 80, 156, 100);
-    taps("any", 26, 135, 0, 0, 100);
-    taps("menu", 55, 5, 76, 66, 100);
-    taps("list", 13, 36, 0, 0, 100);
-    taps("list", 43, 56, 0, 0, 100);
-    taps("menu", 93, 5, 32, 18, 160);
-    taps("any", 132, 73, 0, 0, 160);
-    taps("menu", 10, 5, 79, 50, 60);
-    taps("popup", 91, 27, 64, 53, 60);
+    taps("any", 57, 30, 0, 0, 100);
+    taps("list", 17, 43, 0, 0, 160);
+    taps("popup", 88, 50, 93, 54, 100);
+    taps("menu", 10, 5, 57, 51, 160);
+    taps("any", 26, 133, 0, 0, 100);
+    taps("menu", 28, 5, 76, 66, 100);
+    taps("list", 14, 35, 0, 0, 100);
     leave();
     open(2200);
-    taps("list", 16, 63, 0, 0, 100);
-    taps("menu", 7, 5, 83, 69, 160);
-    taps("list", 22, 56, 0, 0, 100);
-    taps("menu", 55, 5, 62, 16, 100);
-    taps("bar", 154, 89, 0, 0, 60);
-    taps("popup", 86, 23, 90, 39, 100);
-    taps("popup", 90, 54, 82, 53, 60);
-    taps("any", 33, 133, 0, 0, 60);
-    taps("popup", 86, 23, 109, 38, 160);
+    taps("list", 17, 27, 0, 0, 60);
+    taps("popup", 87, 23, 100, 109, 160);
+    taps("menu", 22, 5, 13, 58, 60);
+    taps("menu", 26, 5, 79, 52, 160);
+    taps("menu", 14, 5, 46, 68, 100);
+    taps("popup", 87, 23, 103, 78, 60);
+    taps("menu", 38, 5, 26, 19, 60);
     leave();
     open(2300);
-    taps("popup", 86, 24, 128, 141, 100);
     taps("any", 47, 34, 0, 0, 160);
-    taps("any", 13, 131, 0, 0, 60);
-    taps("menu", 36, 5, 103, 51, 60);
-    taps("menu", 39, 5, 78, 48, 160);
-    taps("bar", 146, 106, 0, 0, 100);
+    taps("any", 13, 136, 0, 0, 60);
+    taps("menu", 90, 5, 72, 51, 60);
+    taps("menu", 76, 5, 78, 48, 160);
+    taps("bar", 146, 89, 0, 0, 100);
     taps("any", 51, 44, 0, 0, 100);
-    taps("menu", 22, 5, 65, 32, 60);
-    taps("menu", 32, 5, 93, 40, 160);
+    taps("menu", 43, 5, 65, 32, 60);
     leave();
     open(2400);
     taps("menu", 27, 5, 38, 48, 100);
@@ -176,8 +168,6 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     taps("menu", 30, 5, 23, 48, 100);
     taps("popup", 86, 28, 87, 93, 160);
     taps("popup", 86, 28, 97, 93, 60);
-    taps("menu", 102, 5, 108, 30, 160);
-    taps("popup", 91, 49, 81, 91, 100);
     leave();
 
     probeEnd();

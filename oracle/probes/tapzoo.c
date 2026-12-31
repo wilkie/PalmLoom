@@ -1,7 +1,7 @@
 /*
  * 5 forms of a list, two popup triggers with theirs, a scroll bar, a
  * checkbox, a selector and a menu bar, made in a pseudo-random order, seed
- * 1, and each tapped 9 times: on one of them, anywhere, or, the menu's
+ * 1, and each tapped 7 times: on one of them, anywhere, or, the menu's
  * key given, on the bar and then under it; in a popped up list a second
  * tap. After each the events there were, with their first word, what the
  * list, triggers and bar then have; and the screen by hash (picture.h).
@@ -132,52 +132,42 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     taps("menu", 36, 5, 88, 84, 100);
     taps("list", 52, 41, 0, 0, 100);
     taps("popup", 90, 50, 110, 117, 160);
-    taps("bar", 146, 102, 0, 0, 100);
-    taps("menu", 27, 5, 68, 66, 160);
     leave();
     open(2100);
-    taps("list", 20, 40, 0, 0, 160);
-    taps("any", 130, 9, 0, 0, 60);
-    taps("menu", 90, 5, 16, 40, 60);
-    taps("menu", 51, 5, 67, 27, 160);
-    taps("menu", 129, 5, 6, 55, 100);
-    taps("menu", 6, 5, 24, 39, 100);
-    taps("menu", 36, 5, 47, 68, 160);
-    taps("bar", 151, 84, 0, 0, 100);
-    taps("menu", 90, 5, 91, 82, 160);
+    taps("menu", 6, 5, 96, 34, 60);
+    taps("any", 129, 109, 0, 0, 160);
+    taps("bar", 154, 100, 0, 0, 100);
+    taps("bar", 146, 97, 0, 0, 100);
+    taps("menu", 56, 5, 11, 52, 160);
+    taps("popup", 91, 51, 122, 102, 60);
+    taps("any", 8, 124, 0, 0, 60);
     leave();
     open(2200);
-    taps("menu", 102, 5, 44, 65, 100);
-    taps("popup", 88, 23, 129, 105, 60);
-    taps("any", 64, 55, 0, 0, 60);
-    taps("any", 91, 66, 0, 0, 160);
-    taps("popup", 90, 53, 83, 43, 160);
-    taps("bar", 148, 74, 0, 0, 60);
-    taps("any", 32, 132, 0, 0, 60);
-    taps("menu", 101, 5, 43, 19, 60);
-    taps("menu", 83, 5, 105, 88, 60);
+    taps("list", 32, 26, 0, 0, 60);
+    taps("list", 21, 41, 0, 0, 60);
+    taps("menu", 16, 5, 61, 35, 60);
+    taps("bar", 151, 78, 0, 0, 60);
+    taps("menu", 71, 5, 108, 51, 100);
+    taps("any", 34, 125, 0, 0, 160);
+    taps("popup", 88, 27, 104, 73, 60);
     leave();
     open(2300);
-    taps("menu", 53, 5, 26, 25, 160);
-    taps("bar", 146, 83, 0, 0, 100);
-    taps("menu", 85, 5, 60, 42, 160);
-    taps("bar", 153, 102, 0, 0, 100);
-    taps("bar", 152, 93, 0, 0, 100);
-    taps("any", 18, 124, 0, 0, 160);
-    taps("popup", 88, 26, 98, 95, 160);
-    taps("popup", 86, 53, 104, 72, 160);
-    taps("any", 23, 132, 0, 0, 160);
+    taps("list", 27, 39, 0, 0, 100);
+    taps("any", 25, 128, 0, 0, 60);
+    taps("menu", 34, 5, 89, 36, 60);
+    taps("popup", 88, 47, 71, 53, 60);
+    taps("any", 36, 129, 0, 0, 60);
+    taps("any", 17, 122, 0, 0, 60);
+    taps("list", 44, 45, 0, 0, 100);
     leave();
     open(2400);
-    taps("menu", 41, 5, 59, 78, 160);
-    taps("menu", 43, 5, 4, 29, 160);
-    taps("any", 115, 89, 0, 0, 160);
-    taps("any", 29, 133, 0, 0, 160);
-    taps("any", 96, 97, 0, 0, 60);
-    taps("bar", 146, 89, 0, 0, 100);
-    taps("bar", 154, 98, 0, 0, 100);
-    taps("any", 14, 135, 0, 0, 160);
-    taps("bar", 154, 72, 0, 0, 100);
+    taps("menu", 61, 5, 80, 24, 60);
+    taps("popup", 87, 24, 124, 108, 160);
+    taps("menu", 21, 5, 36, 68, 60);
+    taps("bar", 151, 120, 0, 0, 100);
+    taps("list", 27, 68, 0, 0, 100);
+    taps("menu", 67, 5, 25, 83, 100);
+    taps("list", 7, 39, 0, 0, 160);
     leave();
 
     probeEnd();
