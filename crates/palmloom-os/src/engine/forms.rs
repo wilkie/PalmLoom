@@ -474,7 +474,12 @@ impl Engine {
         if self.forms.active == form {
             self.dispose_menu()?;
             self.forms.active = 0;
-            self.set_active_window(0);
+            // No exit where its window is not the active one, the pen gone
+            // down in another since [read out: Palm III ROM 3.0 +$4A762;
+            // measured: case:frmzoo2#16].
+            if self.events.active == form || self.events.activating.is_some() {
+                self.set_active_window(0);
+            }
         } else if self.events.active == form && self.events.activating.is_some() {
             // Its exit still to come [read out: Palm III ROM 3.0 +$4A762;
             // measured: case:dialoghandler#event].
@@ -999,7 +1004,11 @@ impl Engine {
         // Its window made active as `WinSetActiveWindow` makes it: by the
         // enter the next `EvtGetEvent` gives, `WinGetActiveWindow` nil
         // until then at launch [measured: case:winfirst].
-        if !later || form == 0 || form == self.events.active {
+        // One whose window is the active one already, an enter alone [read
+        // out: +$4A3E4; measured: case:frmzoo2#16].
+        if later && another && form != 0 && form == self.events.active && self.events.activating.is_none() {
+            self.enter_alone(form);
+        } else if !later || form == 0 || form == self.events.active {
             self.set_active_window(form);
         } else {
             self.activate_later(form);
@@ -1579,7 +1588,19 @@ impl Engine {
             // still as it was lifted [read out: +$3FB30; measured:
             // case:titledrag].
             FRM_TITLE_ENTER => {
-                let up = self.lifted()?;
+                // With the pen up already, where the event says, which is
+                // nowhere: the corner, on a title but a modal form's [read
+                // out: +$3FB3C to +$3FB72, +$405BC; measured:
+                // case:frmzoo#28].
+                let up = if self.pen_up_by(self.events.ticks) {
+                    self.track_pen();
+                    (
+                        i32::from(self.read16(event + 4)? as i16),
+                        i32::from(self.read16(event + 6)? as i16),
+                    )
+                } else {
+                    self.lifted()?
+                };
                 if self.on_title(form, up)? {
                     let id = self.read16(form + FORM_ID)?;
                     self.enqueue_form_event(FRM_TITLE_SELECT, id)?;

@@ -2748,6 +2748,15 @@ point left where it was; one without the focus lets go of nothing; one with no
 lines takes no scroll position. And a tap made while a program waits in
 `SysTaskDelay`, lost by ours, is there when it next asks for events.
 
+The same of forms: `frmzoo` to `frmzoo5`, thirty pairs of forms of every size,
+modal or not, one over another, of labels, bitmaps, buttons and gadgets, hidden,
+placed, moved and tapped. Most agreed at once. A modal form's title tapped and
+let go of before it is followed is not selected, where another's is: the ROM
+looks at its event's point, the form's corner. The pen down in the form beneath
+makes that one's window the one drawn in, not only the active one; and a form
+deleted, or made active again, after that gives no exit of a window that was
+not the active one.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -568,12 +568,17 @@ impl Engine {
             // Palm III ROM 3.0 +$4A3E4].
             self.let_activation_go(0);
         } else if window == self.events.active {
-            self.events.changes.push_back((WIN_ENTER, window, 0, None));
-            self.events.activating = Some(window);
+            self.enter_alone(window);
         } else {
             self.activate_later(window);
         }
         Ok(())
+    }
+
+    /// The enter to come of the window that is the active one already.
+    pub(super) fn enter_alone(&mut self, window: u32) {
+        self.events.changes.push_back((WIN_ENTER, window, 0, None));
+        self.events.activating = Some(window);
     }
 
     /// A window made the active one by the enter the next `EvtGetEvent`
@@ -1311,6 +1316,12 @@ impl Engine {
         if kind == WIN_ENTER && self.events.activating == Some(entered) {
             self.events.activating = None;
             self.events.active = entered;
+            self.draw = entered;
+        }
+        // One the pen went down in too, drawn in from here [read out: Palm
+        // III ROM 3.0 +$3325E; measured: case:frmzoo2#12]; but not a menu's,
+        // gone since [measured: case:corpus/wwalk311].
+        if kind == WIN_ENTER && point.is_some() && self.window_rectangles(entered).is_ok() {
             self.draw = entered;
         }
         let (left, top) = self.draw_origin()?;
@@ -2733,6 +2744,11 @@ impl Engine {
         let mut event = [0; EVENT];
         event[..2].copy_from_slice(&kind.to_be_bytes());
         event[8..10].copy_from_slice(&form.to_be_bytes());
+        // Its point the draw window's corner, the display's as it is queued
+        // [read out: Palm III ROM 3.0 +$32FCE; measured: case:frmzoo2#90].
+        let (left, top) = self.draw_origin()?;
+        event[4..6].copy_from_slice(&left.to_be_bytes());
+        event[6..8].copy_from_slice(&top.to_be_bytes());
         self.enqueue(event)
     }
 
