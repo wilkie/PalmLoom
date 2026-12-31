@@ -1,0 +1,113 @@
+about = "The Countdown Timer's thirty seconds set, run out while Memo Pad runs"
+program = "game-ti-v20"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [12, 150]
+
+[[timeline]]
+at = 3.60
+tap = [60, 150]
+
+[[timeline]]
+at = 5.60
+keys = "30"
+
+[[timeline]]
+at = 7.30
+tap = [60, 105]
+
+[[timeline]]
+at = 9.30
+picture = "p0"
+
+[[timeline]]
+at = 9.65
+tap = [104, 150]
+
+[[timeline]]
+at = 11.65
+picture = "p1"
+
+[[timeline]]
+at = 12.00
+tap = [20, 146]
+
+[[timeline]]
+at = 14.00
+picture = "p2"
+
+[[timeline]]
+at = 14.35
+tap = [14, 178]
+
+[[timeline]]
+at = 17.35
+picture = "p3"
+
+[[timeline]]
+at = 17.70
+tap = [75, 100]
+
+[[timeline]]
+at = 19.70
+picture = "p4"
+
+[[timeline]]
+at = 30.05
+tap = [20, 153]
+
+[[timeline]]
+at = 32.05
+picture = "p5"
+
+[[timeline]]
+at = 41.40
+tap = [100, 130]
+
+[[timeline]]
+at = 43.40
+picture = "p6"
+
+[[timeline]]
+at = 43.75
+tap = [20, 146]
+
+[[timeline]]
+at = 45.75
+picture = "p7"
+
+[[timeline]]
+at = 46.10
+tap = [40, 40]
+
+[[timeline]]
+at = 48.10
+picture = "p8"
+
+[[timeline]]
+at = 48.45
+tap = [14, 178]
+
+[[timeline]]
+at = 51.45
+picture = "p9"
+
+[[timeline]]
+at = 51.80
+tap = [24, 34]
+
+[[timeline]]
+at = 53.80
+picture = "p10"
+
+[[timeline]]
+at = 54.15
+tap = [12, 150]
+
+[[timeline]]
+at = 56.15
+picture = "p11"

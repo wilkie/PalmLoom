@@ -2300,6 +2300,11 @@ impl Engine {
         self.inspt = inspt::InsPt::default();
         self.menus = menus::Menus::default();
         self.key_mask = u32::MAX;
+        // What is drawn with, too: a font the last one left set is not the
+        // next one's [read out: +$4A302 to +$4A3AA; measured:
+        // case:corpus/tialarm, an alert as high as the standard font has it].
+        self.font = 0;
+        self.underline = 0;
         // The display is the first of them.
         self.windows.truncate(1);
         self.draw = self.display;

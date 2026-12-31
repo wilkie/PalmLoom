@@ -205,7 +205,7 @@ impl Engine {
                     + f64::from(u32::try_from(self.resources.len()).unwrap_or(u32::MAX));
                 self.globals_cost() + 391.0 * (passed - 6.0)
             }
-            // PrefGetAppPreferencesV10, which finds nothing (prefv10):
+            // PrefGetAppPreferencesV10, finding nothing (prefv10):
             // 2,000 in 2,994 ticks from a probe of 4 resources, and a
             // search through the program's own, as `DmGetResource`'s.
             0xA22E => 246_200.0 + self.own_search(4),

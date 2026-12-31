@@ -407,7 +407,7 @@ alarm and runs Memo Pad: the alarm launches the Date Book, not running,
 to its end without globals, and its Reminder shows over Memo Pad and
 goes back to it. Over the probe, which has no form, the debug ROM's
 Reminder ends in a fatal error, "NULL form", so a program with forms
-waits. Not yet: an alarm whose program is not the ROM's.
+waits. An installed program's goes off so too (`corpus/tialarm`).
 
 `addrdetails` types an address in the Address Book, taps Details...,
 Private and OK, and the alert's OK. It wanted only a field's text kept
@@ -2501,6 +2501,15 @@ icons, lists, menus, the keyboard's keys, the Date Book's arrows and pickers,
 the To Do List's boxes, the Calculator and Find, down to a tap of a tenth of a
 second every fifth of one. No difference was found. A tap in a timeline is held
 0.3 s unless it says otherwise, so closer ones than that are one stroke.
+
+An installed program's alarm goes off while another program runs: TJ-Countdown's
+thirty seconds run out over Memo Pad (`corpus/tialarm`), refused until now. The
+walk showed two things more. A font the last program left set is not the next
+one's: `UIReset` clears it, and an alert, whose height begins with the current
+font's line, was eight rows too tall. And `PrefGetAppPreferencesV10`, thought
+to find nothing on 3.0, does find what is kept where both its version and its
+size are just those asked for; `prefv10` had asked with neither right at once.
+Find's OK with nothing typed closes Find (`corpus/findempty`), as ours did.
 
 ## Risks
 

@@ -347,12 +347,20 @@ impl Engine {
     }
 
     /// `Boolean PrefGetAppPreferencesV10(UInt32 type, Int16 version, void
-    /// *prefs, UInt16 prefsSize)`: on Palm OS 3.0, false, nothing written,
-    /// whatever is set: none, set by `PrefSetAppPreferencesV10` at its
-    /// version or another, or by `PrefSetAppPreferences` saved or not
-    /// [measured: case:prefv10].
+    /// *prefs, UInt16 prefsSize)`: the saved preference of ID 0, where its
+    /// version and its size are both just those asked for: true, and its
+    /// bytes; else false, nothing written [read out: Palm III ROM 3.0
+    /// +$1DB0E to +$1DB8E; measured: case:corpus/tialarm, kept and found;
+    /// case:prefv10, of another version or size, none].
     pub(super) fn pref_get_app_preferences_v10(&mut self) -> Answer {
-        self.cpu.registers.d[0] = 0;
+        let (creator, version) = (self.arg32(0)?, self.arg16(4)?);
+        let (prefs, size) = (self.arg32(6)?, self.arg16(10)?);
+        let kept = self.kept_app_preference(true, creator, 0)?;
+        let found = kept.filter(|kept| kept.len() == usize::from(size) + 2 && kept[..2] == version.to_be_bytes());
+        if let Some(kept) = &found {
+            self.write(prefs, &kept[2..])?;
+        }
+        self.cpu.registers.d[0] = u32::from(found.is_some());
         Ok(())
     }
 
