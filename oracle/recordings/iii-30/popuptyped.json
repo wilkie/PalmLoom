@@ -1,0 +1,274 @@
+{
+  "case": "popuptyped",
+  "caseHash": "sha256:232aeffef90224a49aa3878addfea82bade414e3ce863a653b0a080f3d038e49",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "type Hi after 300",
+          "function": "key",
+          "result": "0",
+          "section": "plain, Menu"
+        },
+        {
+          "args": "tap 14 206 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "plain, Menu"
+        },
+        {
+          "args": "plain, Menu",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "plain, Menu"
+        },
+        {
+          "args": "plain, Menu",
+          "function": "selection",
+          "result": "1",
+          "section": "plain, Menu"
+        },
+        {
+          "args": "type Hi after 300",
+          "function": "key",
+          "result": "0",
+          "section": "search, Menu, none so"
+        },
+        {
+          "args": "tap 14 206 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "search, Menu, none so"
+        },
+        {
+          "args": "search, Menu, none so",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "search, Menu, none so"
+        },
+        {
+          "args": "search, Menu, none so",
+          "function": "selection",
+          "result": "1",
+          "section": "search, Menu, none so"
+        },
+        {
+          "args": "type f after 300",
+          "function": "key",
+          "result": "0",
+          "section": "search, Menu, one so"
+        },
+        {
+          "args": "tap 14 206 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "search, Menu, one so"
+        },
+        {
+          "args": "search, Menu, one so",
+          "function": "LstPopupList",
+          "result": "7",
+          "section": "search, Menu, one so"
+        },
+        {
+          "args": "search, Menu, one so",
+          "function": "selection",
+          "result": "7",
+          "section": "search, Menu, one so"
+        },
+        {
+          "args": "search, Menu, one so",
+          "function": "event",
+          "result": "2 204",
+          "section": "search, Menu, one so"
+        },
+        {
+          "args": "type Hi after 300",
+          "function": "key",
+          "result": "0",
+          "section": "plain, Find"
+        },
+        {
+          "args": "tap 147 206 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "plain, Find"
+        },
+        {
+          "args": "plain, Find",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "plain, Find"
+        },
+        {
+          "args": "plain, Find",
+          "function": "selection",
+          "result": "1",
+          "section": "plain, Find"
+        },
+        {
+          "args": "type Hi after 300",
+          "function": "key",
+          "result": "0",
+          "section": "plain, beside"
+        },
+        {
+          "args": "tap 10 120 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "plain, beside"
+        },
+        {
+          "args": "plain, beside",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "plain, beside"
+        },
+        {
+          "args": "plain, beside",
+          "function": "selection",
+          "result": "1",
+          "section": "plain, beside"
+        },
+        {
+          "args": "plain, beside",
+          "function": "event",
+          "result": "4 72",
+          "section": "plain, beside"
+        },
+        {
+          "args": "plain, beside",
+          "function": "event",
+          "result": "4 105",
+          "section": "plain, beside"
+        },
+        {
+          "args": "plain, beside",
+          "function": "event",
+          "result": "2 119",
+          "section": "plain, beside"
+        },
+        {
+          "args": "type f after 300",
+          "function": "key",
+          "result": "0",
+          "section": "search, beside"
+        },
+        {
+          "args": "tap 10 120 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "search, beside"
+        },
+        {
+          "args": "search, beside",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "search, beside"
+        },
+        {
+          "args": "search, beside",
+          "function": "selection",
+          "result": "1",
+          "section": "search, beside"
+        },
+        {
+          "args": "search, beside",
+          "function": "event",
+          "result": "4 102",
+          "section": "search, beside"
+        },
+        {
+          "args": "search, beside",
+          "function": "event",
+          "result": "2 119",
+          "section": "search, beside"
+        },
+        {
+          "args": "type Hi after 300",
+          "function": "key",
+          "result": "0",
+          "section": "plain, written in"
+        },
+        {
+          "args": "tap 60 190 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "plain, written in"
+        },
+        {
+          "args": "tap 10 120 after 1800",
+          "function": "pen",
+          "result": "200",
+          "section": "plain, written in"
+        },
+        {
+          "args": "plain, written in",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "plain, written in"
+        },
+        {
+          "args": "plain, written in",
+          "function": "selection",
+          "result": "1",
+          "section": "plain, written in"
+        },
+        {
+          "args": "plain, written in",
+          "function": "event",
+          "result": "2 119",
+          "section": "plain, written in"
+        },
+        {
+          "args": "type Hi after 1000",
+          "function": "key",
+          "result": "0",
+          "section": "typed after"
+        },
+        {
+          "args": "tap 14 206 after 900",
+          "function": "pen",
+          "result": "200",
+          "section": "typed after"
+        },
+        {
+          "args": "typed after",
+          "function": "LstPopupList",
+          "result": "-1",
+          "section": "typed after"
+        },
+        {
+          "args": "typed after",
+          "function": "selection",
+          "result": "1",
+          "section": "typed after"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

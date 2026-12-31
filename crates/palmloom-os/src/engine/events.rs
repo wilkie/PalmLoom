@@ -158,6 +158,9 @@ pub(super) struct Small {
     pub(super) owners: u16,
 }
 
+/// A tap on a silkscreen button: its key, and where.
+type SilkTap = (u16, (i16, i16));
+
 /// What is left of a pen's stroke for the system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum PenLeft {
@@ -1035,8 +1038,11 @@ impl Engine {
     }
 
     /// The next step of the pen a popup list waits for, where it is a tap
-    /// on one of the silkscreen's four buttons: taken, and its key.
-    pub(super) fn silkscreen_later(&mut self) -> Result<Option<u16>, super::Stop> {
+    /// on one of the silkscreen's four buttons: taken, and its key and
+    /// where. Keys the host typed before it is lifted, the device asleep,
+    /// are queued as the pen's going down is taken, before the button's
+    /// [measured: case:popuptyped; case:corpus/wrldtimekeys, traced].
+    pub(super) fn silkscreen_later(&mut self) -> Result<Option<SilkTap>, super::Stop> {
         self.read_pen_requests();
         let next = self
             .events
@@ -1058,7 +1064,24 @@ impl Engine {
         self.events.presses.push((at, at + ticks, x));
         self.woken_at(self.events.ticks.max(at) + ticks);
         self.blink_overdue()?;
-        Ok(Some(key))
+        let now = self.events.ticks;
+        while let Some(index) =
+            self.events.later.iter().position(|later| matches!(later, Later::Keys { at, .. } if *at <= now))
+        {
+            if let Some(Later::Keys { text, .. }) = self.events.later.remove(index) {
+                self.type_keys(&text);
+            }
+        }
+        Ok(Some((key, (x, y))))
+    }
+
+    /// The pen's lifting left for the program to be told, its going down
+    /// taken by a list's own loop.
+    pub(super) fn pen_up_left(&mut self, (x, y): (i16, i16)) {
+        self.events.touch = Some((x, y, self.events.ticks));
+        self.events.pen = (x, y, true);
+        self.events.start = (x, y);
+        self.events.said_down = true;
     }
 
     /// Where a drag over the display is, on the display, at each of the

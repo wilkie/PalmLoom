@@ -1,0 +1,3 @@
+about = "Keys typed while a popup list waits, before a tap on a silkscreen button, beside the list or in the writing area: the list's or the program's"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

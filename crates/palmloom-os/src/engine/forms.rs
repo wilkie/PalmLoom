@@ -2589,7 +2589,12 @@ impl Engine {
             // [measured: case:popupsilk]; Calculator and Applications go
             // on, to stop the program [measured: case:popupsilk,
             // case:popupapps].
-            if let Some(key) = self.silkscreen_later()? {
+            if let Some((key, point)) = self.silkscreen_later()? {
+                match self.popup_typed_meanwhile(list, &mut typed, [width, height], point)? {
+                    PopupKey::Waits => {}
+                    PopupKey::Chooses(item) => break Some(item),
+                    PopupKey::Closes => break None,
+                }
                 if !matches!(key, FIND_KEY | 0x0105) {
                     self.enqueue_key([key, 0, 0x0008]);
                 }
@@ -2641,6 +2646,27 @@ impl Engine {
             self.write16(list + 20, kept.1)?;
         }
         Ok(chosen)
+    }
+
+    /// What was typed before a silkscreen button was lifted, over a popup
+    /// list: a letter that finds its item chooses it, the button then not
+    /// the list's and its lifting left to the program [measured:
+    /// case:popuptyped].
+    fn popup_typed_meanwhile(
+        &mut self,
+        list: u32,
+        typed: &mut Vec<u8>,
+        size: [i32; 2],
+        point: (i16, i16),
+    ) -> Result<PopupKey, Stop> {
+        while let Some(key) = self.dequeue_key() {
+            let does = self.popup_key(list, key, typed, size)?;
+            if !matches!(does, PopupKey::Waits) {
+                self.pen_up_left(point);
+                return Ok(does);
+            }
+        }
+        Ok(PopupKey::Waits)
     }
 
     /// A key while a popup list waits. The scroll buttons' page it, a line

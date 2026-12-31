@@ -2578,7 +2578,9 @@ now, though that is a later tap's; a menu's title handled late finds the pen
 where the last tap was, and queues a pen event on its pull-down there; and
 `EvtGetPen` looks at the pen without taking the taps still to be told
 (`latesilk`: Sigma, busy as it draws its board, had its menu's item missed).
-Money 92 writes records again by a register it never set.
+Money 92 writes records again by a register it never set. And letters typed
+while a popup list waits, asleep, are the list's own where a silkscreen button
+ends the wait, not the program's (`popuptyped`, found by World Time).
 
 ## Risks
 

@@ -1042,6 +1042,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `menudrag` | The menu follows the pen till it is lifted: from title to title along the bar, down from a title into its pull-down, up from there to the bar, and lifted off both, the pull-down closed and the bar left; a separator does nothing, and an item is the one lifted on. Menu with the menu open closes it |
 | `dialogmenu` | Find's menu open over the Calculator: the command stroke closes it and does no more, and the dialog gone, Menu opens the Calculator's own |
 | `popupsilk` | The silkscreen's buttons with a list popped up: Find, Menu and Calculator each close it, nothing chosen; Find and Menu open nothing, Calculator stops the program |
+| `popuptyped` | Keys typed while a popup list waits, then a tap on Menu, on Find, beside the list or in the writing area: which the list looks up, and which the program is given |
 | `popupapps` | Applications with a list popped up closes it and stops the program |
 | `dayplaces` | SelectDay's days in a month not the chosen date's: counted in the month shown, a place before the first in the month before, one after the last, in its week, in the month after |
 | `statusdialog` | A dialog opened by a shortcut: the item's name gone from the screen's foot before it is drawn, and not put back over it after |
