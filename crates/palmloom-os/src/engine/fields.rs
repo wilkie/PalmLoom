@@ -413,6 +413,17 @@ impl Engine {
         self.write16(field + LENGTH, text.len() as u16)
     }
 
+    /// A field given its text's chunk and its lines', both made already.
+    pub(super) fn give_field_chunks(&mut self, field: u32, text: u32, lines: u32) -> Answer {
+        self.write32(field + HANDLE, text)?;
+        let (_, room) = self.handle_chunk(text)?;
+        self.write16(field + BLOCK, room as u16)?;
+        self.lock_handle(text)?;
+        self.fields.locked.insert((field, text));
+        let at = self.lock_handle(lines)?;
+        self.write32(field + LINES, at)
+    }
+
     /// A field of several lines given a chunk for them, where it has none:
     /// four bytes a line it shows, or for none; locked, the program's
     /// [read out: Palm III ROM 3.0 +$33DBA; measured: case:fieldheap].
@@ -568,7 +579,7 @@ impl Engine {
     }
 
     /// As `release_field_text`, its lines' chunk kept for the next.
-    fn let_go_text(&mut self, field: u32) -> Answer {
+    pub(super) fn let_go_text(&mut self, field: u32) -> Answer {
         let was = self.read32(field + HANDLE)?;
         if was != 0 && self.fields.locked.remove(&(field, was)) {
             self.unlock_handle(was)?;

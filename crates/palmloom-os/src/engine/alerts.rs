@@ -116,6 +116,11 @@ impl Engine {
         let title = texts.next().unwrap_or_default();
         let mut message = texts.next().unwrap_or_default();
         let buttons: Vec<Vec<u8>> = texts.take(usize::from(count)).collect();
+        // The message's room: a byte more for each string put in it, whose
+        // number is counted with the text [read out: Palm III ROM 3.0
+        // +$46E52 to +$46EB4].
+        let put = (0..3u8).map(|digit| message.windows(2).filter(|two| *two == [b'^', b'1' + digit]).count());
+        let put = put.sum::<usize>() as u32;
         for (index, &string) in strings.iter().enumerate() {
             let with = if string == 0 {
                 Vec::new()
@@ -125,9 +130,11 @@ impl Engine {
             message = replace(&message, &[b'^', b'1' + index as u8], &with);
         }
         let from = self.line_height()? + BELOW_TITLE;
-        let made = Self::alert_form(from, kind, help, default, &title, &message, &buttons)?;
-        let form = self.form_made_of(&made)?;
+        let (made, parts) = Self::alert_form(from, kind, help, default, &title, &message, &buttons)?;
+        let [text, lines, chunk] = self.alert_chunks(message.len() as u32 + 1 + put, &parts)?;
+        let form = self.form_made_in(chunk, &made)?;
         let (_, field) = self.object(form, MESSAGE_INDEX)?;
+        self.give_field_chunks(field, text, lines)?;
         self.set_field_text(field, &message, false)?;
         let (was_draw, was_active) = (self.draw, self.events.active);
         let changes = self.events.changes_to_come();
@@ -153,8 +160,34 @@ impl Engine {
         Ok(())
     }
 
+    /// The chunks an alert takes, as the ROM makes them one after another:
+    /// its message; its form, with its title alone and then grown by each
+    /// object, which moves it where it has no room; and, once the message's
+    /// field is in it, the field's lines, ten, for it is made as high as
+    /// ten [read out: Palm III ROM 3.0 +$46EB4, +$47D34, +$47F02 to +$47F2E,
+    /// +$470A2, +$33DBA; measured: case:corpus/lifekeys, the heap].
+    fn alert_chunks(&mut self, message: u32, parts: &[u32]) -> Result<[u32; 3], Stop> {
+        let mut size = super::forms::FORM_FIELDS + 6 + parts[0];
+        let chunk = |engine: &mut Self, size: u32| {
+            engine
+                .new_handle(super::memory::DYNAMIC, size)?
+                .ok_or_else(|| Stop::Fault("an alert: no room in the dynamic heap".to_string()))
+        };
+        let text = chunk(self, message)?;
+        let form = chunk(self, size)?;
+        let mut lines = 0;
+        for (index, part) in parts.iter().enumerate().skip(1) {
+            size = size.next_multiple_of(2) + 6 + part;
+            self.resize_handle(form, size)?;
+            if index == usize::from(MESSAGE_INDEX) {
+                lines = chunk(self, 40)?;
+            }
+        }
+        Ok([text, lines, form])
+    }
+
     /// An alert's form, laid out as a `tFRM` is, its icon and message from
-    /// a row.
+    /// a row; and each of its objects' sizes.
     fn alert_form(
         from: i32,
         kind: u16,
@@ -163,7 +196,7 @@ impl Engine {
         title: &[u8],
         message: &[u8],
         buttons: &[Vec<u8>],
-    ) -> Result<Vec<u8>, Stop> {
+    ) -> Result<(Vec<u8>, Vec<u32>), Stop> {
         let height = message_height(message)?;
         let mut objects = vec![
             (TITLE, [vec![0; 12], text_of(title)].concat()),
@@ -184,7 +217,14 @@ impl Engine {
         }
         let tall = top + BUTTON_HEIGHT + BELOW_BUTTONS;
         let bounds = [LEFT, 160 - LEFT - tall, WIDTH, tall];
-        Ok(modal_form(ALERT_FORM, bounds, FIRST_BUTTON + default, help, &objects))
+        // Less the byte a text is made even by.
+        let odd = |text: &[u8]| (text.len() as u32 + 1) % 2;
+        let mut parts: Vec<u32> = objects.iter().map(|(_, object)| object.len() as u32).collect();
+        parts[0] -= odd(title);
+        for (part, label) in parts[3..].iter_mut().zip(buttons) {
+            *part -= odd(label);
+        }
+        Ok((modal_form(ALERT_FORM, bounds, FIRST_BUTTON + default, help, &objects), parts))
     }
 
     /// A bitmap of a resource's, drawn as `WinDrawBitmap` draws one.

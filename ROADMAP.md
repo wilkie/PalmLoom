@@ -2682,6 +2682,17 @@ programs (`corpus/wwalk307` to `wwalk409`), set aside when they differed, had
 come to agree by other work and are cases again. Of the corpus, Galax and
 Froggy alone take the interrupts themselves.
 
+The dynamic heap was then set beside the device's at each picture of every
+program's first play, 2,206 of them, chunk by chunk (`oracle/build`'s
+`heapcmp.py`, not a case: the program cannot look while a dialog waits). 1,569
+were alike. Two causes made more than half of the rest. An alert's chunks are
+made as the ROM makes them: its message, its form with the title alone, grown
+by each object and so moved, and ten lines for the message's field. The Tips
+show the string's own resource, and no copy of it. 1,907 are alike now. What is
+left is most of all a program gone to from another, whose stack and launch
+chunks PalmLoom does not make again, and the order in which a program's own
+chunks fill the free runs.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

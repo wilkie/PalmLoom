@@ -53,8 +53,7 @@ impl Engine {
     pub(in super::super) fn help(&mut self, id: u16) -> Answer {
         // A string not had, as Rally's 1000 is not: the dialog, and nothing
         // in it [measured: case:corpus/rallytaps].
-        let text = self.any_resource(*b"tSTR", id).unwrap_or_default();
-        let text: Vec<u8> = text.iter().take_while(|&&b| b != 0).copied().collect();
+        let text = self.any_resource(*b"tSTR", id);
         let (insertion, active, draw, window) =
             (self.inspt.enabled, self.forms.active, self.draw, self.events.active);
         self.insertion_enable(false)?;
@@ -78,7 +77,12 @@ impl Engine {
         // Its own loop takes the window events made so far, and its own
         // [measured: case:formhelp, after the alert only its closing's].
         self.events_taken_by_dialog();
-        self.set_field_text(field, &text, false)?;
+        // The resource itself, and no copy of it in the dynamic heap
+        // [measured: the heap beside the reference's, KidsPilo's tips up].
+        if let Some(text) = &text {
+            let handle = self.resource_handle((*b"tSTR", id, 0), text)?;
+            self.set_field_text_at(field, handle, 0, text.len() as u16)?;
+        }
         self.set_active_form(form)?;
         self.draw_form(form)?;
         // Its arrows set after it is drawn: with nothing to scroll, hidden,
@@ -172,6 +176,7 @@ impl Engine {
         // trace].
         self.events_taken_by_dialog();
         self.erase_form(form)?;
+        self.let_go_text(field)?;
         self.delete_form(form)?;
         if active == 0 {
             self.set_active_window(window);

@@ -727,7 +727,7 @@ impl Engine {
 
     /// A handle's chunk unlocked once.
     pub(super) fn unlock_handle(&mut self, handle: u32) -> Answer {
-        if self.is_own_resource(handle) {
+        if self.resource_pointer(handle).is_some() {
             self.lock_resource(handle, false);
             return Ok(());
         }
@@ -1124,7 +1124,7 @@ impl Engine {
 
     /// A handle's chunk: where it is and its size.
     pub(super) fn handle_chunk(&self, handle: u32) -> Result<(u32, u32), Stop> {
-        if self.is_own_resource(handle) {
+        if self.resource_pointer(handle).is_some() {
             let at = self.read32(handle)?;
             return Ok((at, self.resource_size_at(at)?.unwrap_or(0)));
         }
@@ -1205,7 +1205,7 @@ impl Engine {
 
     /// A handle's chunk locked once more, and where it is.
     pub(super) fn lock_handle(&mut self, handle: u32) -> Result<u32, Stop> {
-        if self.is_own_resource(handle) {
+        if self.resource_pointer(handle).is_some() {
             self.lock_resource(handle, true);
             return self.read32(handle);
         }

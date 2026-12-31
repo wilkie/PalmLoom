@@ -47,7 +47,7 @@ const DEFAULT_BUTTON: u32 = 0x38;
 pub(super) const HELP: u32 = 0x3A;
 pub(super) const OBJECT_COUNT: u32 = 0x3E;
 const OBJECTS: u32 = 0x40;
-const FORM_FIELDS: u32 = 0x44;
+pub(super) const FORM_FIELDS: u32 = 0x44;
 
 // `FormAttrType`'s bits.
 pub(super) const VISIBLE: u16 = 0x2000;
@@ -389,6 +389,12 @@ impl Engine {
         let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
             return fault("a form: no room in the dynamic heap");
         };
+        self.form_made_in(handle, resource)
+    }
+
+    /// The same, in a chunk it is given.
+    pub(super) fn form_made_in(&mut self, handle: u32, resource: &[u8]) -> Result<u32, Stop> {
+        let size = resource.len() as u32;
         let form = self.lock_handle(handle)?;
         self.write(form, resource)?;
         // The list of objects follows the form's fields, whatever its
