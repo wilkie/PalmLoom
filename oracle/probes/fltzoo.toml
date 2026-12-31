@@ -1,0 +1,3 @@
+about = "The floating-point managers called with numbers made at random, seed 1"
+configurations = ["iii-30"]
+timeout = 900

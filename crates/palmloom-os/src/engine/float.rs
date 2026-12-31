@@ -12,9 +12,8 @@
 //! measured, and is IEEE's here: the underflow flag, and the flags of a
 //! comparison that is not `cmp` or `cmpe`.
 
-// Whether a conversion lost anything is a strict comparison of floats; an
-// integer to a float rounds, as the reference's does.
-#![allow(clippy::float_cmp, clippy::cast_precision_loss)]
+// Whether a conversion lost anything is a strict comparison of floats.
+#![allow(clippy::float_cmp)]
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
@@ -56,163 +55,261 @@ enum Op {
 enum Rounding {
     Nearest,
     TowardZero,
+    Downward,
     Upward,
 }
 
-/// The rounding mode the FPSCR holds. `flpDownward` rounds as `flpUpward`
-/// does, on every case measured: up for two thirds, to infinity past the
-/// largest, to +0 for one less one [measured: case:float#round/downward].
+/// The rounding mode the FPSCR holds [read out: Palm III ROM 3.0 +$532A4;
+/// measured: case:fltzoo].
 fn rounding(fpscr: u32) -> Rounding {
     match (fpscr & MODE) >> 4 {
         0 => Rounding::Nearest,
         1 => Rounding::TowardZero,
+        2 => Rounding::Downward,
         _ => Rounding::Upward,
     }
 }
 
-/// What the two IEEE formats share, for doing arithmetic on either.
-trait Ieee:
-    Copy
-    + PartialOrd
-    + std::ops::Add<Output = Self>
-    + std::ops::Sub<Output = Self>
-    + std::ops::Mul<Output = Self>
-    + std::ops::Div<Output = Self>
-    + std::ops::Neg<Output = Self>
-{
-    const ZERO: Self;
-    const MAX: Self;
+/// One of the two IEEE formats: the bits of its significand, the leading
+/// one with them, and its exponent's bias.
+#[derive(Debug, Clone, Copy)]
+struct Format {
+    precision: u32,
+    bias: i32,
+}
+
+const SINGLE: Format = Format { precision: 24, bias: 127 };
+const DOUBLE: Format = Format { precision: 53, bias: 1023 };
+
+/// A number that is neither nought, infinite nor NaN: its sign, its
+/// significand shifted up to the format's precision, and the power of two
+/// of that one's last bit.
+#[derive(Debug, Clone, Copy)]
+struct Number {
+    negative: bool,
+    significand: u128,
+    power: i32,
+}
+
+impl Format {
+    /// Where the exponent is.
+    fn exponent_at(self) -> u32 {
+        self.precision - 1
+    }
+
+    fn sign(self) -> u64 {
+        (2 * self.bias as u64 + 2) << self.exponent_at()
+    }
+
+    fn infinity(self) -> u64 {
+        (2 * self.bias as u64 + 1) << self.exponent_at()
+    }
+
     /// The quiet bit, the top of the fraction.
-    const QUIET: u64;
-    /// An invalid operation's NaN [measured: case:float#d/add inf, -inf,
-    /// case:float#f/div 0, 0].
-    const DEFAULT_NAN: u64;
-    fn bits(self) -> u64;
-    fn of_bits(bits: u64) -> Self;
-    fn fma(self, b: Self, c: Self) -> Self;
-    fn up(self) -> Self;
-    fn down(self) -> Self;
-    fn nan(self) -> bool;
-    fn finite(self) -> bool;
-    fn subnormal_or_zero(self) -> bool;
-}
-
-macro_rules! ieee {
-    ($t:ty, $quiet:expr, $default:expr) => {
-        impl Ieee for $t {
-            const ZERO: Self = 0.0;
-            const MAX: Self = <$t>::MAX;
-            const QUIET: u64 = $quiet;
-            const DEFAULT_NAN: u64 = $default;
-            fn bits(self) -> u64 {
-                u64::from(self.to_bits())
-            }
-            #[allow(clippy::cast_possible_truncation)]
-            fn of_bits(bits: u64) -> Self {
-                <$t>::from_bits(bits as _)
-            }
-            fn fma(self, b: Self, c: Self) -> Self {
-                self.mul_add(b, c)
-            }
-            fn up(self) -> Self {
-                self.next_up()
-            }
-            fn down(self) -> Self {
-                self.next_down()
-            }
-            fn nan(self) -> bool {
-                self.is_nan()
-            }
-            fn finite(self) -> bool {
-                self.is_finite()
-            }
-            fn subnormal_or_zero(self) -> bool {
-                !self.is_normal() && self.is_finite()
-            }
-        }
-    };
-}
-
-ieee!(f64, 1 << 51, 0x7FFF_FFFF_FFFF_FFFF);
-ieee!(f32, 1 << 22, 0x7FFF_FFFF);
-
-fn sign<F: Ieee>(x: F) -> Ordering {
-    x.partial_cmp(&F::ZERO).unwrap_or(Ordering::Equal)
-}
-
-/// One of the four operations, as the reference does it, and the flags it
-/// raises.
-fn arith<F: Ieee>(fpscr: &mut u32, op: Op, a: F, b: F) -> F {
-    if a.nan() || b.nan() {
-        let signalling = |x: F| x.nan() && x.bits() & F::QUIET == 0;
-        if signalling(a) || signalling(b) {
-            *fpscr |= INVALID;
-        }
-        let nan = if a.nan() { a } else { b };
-        return F::of_bits(nan.bits() | F::QUIET);
+    fn quiet(self) -> u64 {
+        1 << (self.precision - 2)
     }
-    let r = match op {
-        Op::Add => a + b,
-        Op::Sub => a - b,
-        Op::Mul => a * b,
-        Op::Div => a / b,
-    };
-    if r.nan() {
-        *fpscr |= INVALID;
-        return F::of_bits(F::DEFAULT_NAN);
+
+    fn size(self, x: u64) -> u64 {
+        x & (self.sign() - 1)
     }
-    if !r.finite() {
-        if op == Op::Div && b.partial_cmp(&F::ZERO) == Some(Ordering::Equal) {
-            if a.finite() {
-                *fpscr |= DIVIDE_BY_ZERO;
-            }
-            return r;
+
+    fn nan(self, x: u64) -> bool {
+        self.size(x) > self.infinity()
+    }
+
+    fn signalling(self, x: u64) -> bool {
+        self.nan(x) && x & self.quiet() == 0
+    }
+
+    fn number(self, x: u64) -> Number {
+        let fraction = x & ((1 << self.exponent_at()) - 1);
+        let exponent = (self.size(x) >> self.exponent_at()) as i32;
+        let whole = if exponent == 0 { fraction } else { fraction | 1 << self.exponent_at() };
+        let up = whole.leading_zeros() as i32 - (64 - self.precision as i32);
+        Number {
+            negative: x & self.sign() != 0,
+            significand: u128::from(whole << up),
+            power: exponent.max(1) - self.bias - self.exponent_at() as i32 - up,
         }
-        if a.finite() && b.finite() {
-            *fpscr |= OVERFLOW | INEXACT;
-            let negative = sign(r) == Ordering::Less;
-            return match (rounding(*fpscr), negative) {
-                (Rounding::TowardZero, false) => F::MAX,
-                (Rounding::TowardZero | Rounding::Upward, true) => -F::MAX,
-                _ => r,
+    }
+
+    /// A number brought to the format in the FPSCR's rounding mode, its
+    /// flags raised: `more` where it is a little larger than given.
+    /// Underflow is raised where it was below the smallest normal number
+    /// before it was rounded, and lost something [read out: Palm III ROM
+    /// 3.0 +$52B44, +$53292].
+    fn pack(self, fpscr: &mut u32, number: Number, more: bool) -> u64 {
+        let Number { negative, significand, power } = number;
+        let precision = self.precision as i32;
+        let top = power + 127 - significand.leading_zeros() as i32;
+        let tiny = top < 1 - self.bias;
+        // The power of two of its last bit kept.
+        let mut last = (top + 1 - precision).max(2 - self.bias - precision);
+        let (mut kept, rest, half) = match last - power {
+            down @ 1..=127 => (significand >> down, significand & ((1 << down) - 1), 1 << (down - 1)),
+            128.. => (0, 1, 2),
+            up => (significand << -up, 0, 1),
+        };
+        if rest != 0 || more {
+            *fpscr |= INEXACT | if tiny { UNDERFLOW } else { 0 };
+            let up = match rounding(*fpscr) {
+                Rounding::Nearest => rest > half || rest == half && (more || kept & 1 != 0),
+                Rounding::TowardZero => false,
+                Rounding::Downward => negative,
+                Rounding::Upward => !negative,
             };
-        }
-        return r;
-    }
-    // Which way the exact answer lies from the rounded one.
-    let error = match op {
-        Op::Add | Op::Sub => {
-            let b = if op == Op::Sub { -b } else { b };
-            let bb = r - a;
-            sign((a - (r - bb)) + (b - bb))
-        }
-        Op::Mul => sign(a.fma(b, -r)),
-        Op::Div => {
-            let remainder = -(r.fma(b, -a));
-            match sign(b) {
-                Ordering::Less => sign(remainder).reverse(),
-                _ => sign(remainder),
+            kept += u128::from(up);
+            if kept >> precision != 0 {
+                kept >>= 1;
+                last += 1;
             }
         }
-    };
-    if error == Ordering::Equal {
-        return r;
+        let sign = if negative { self.sign() } else { 0 };
+        let normal = kept >> self.exponent_at() != 0;
+        let exponent = if normal { last + precision - 1 + self.bias } else { 0 };
+        if exponent > 2 * self.bias {
+            *fpscr |= OVERFLOW | INEXACT;
+            let infinite = match rounding(*fpscr) {
+                Rounding::Nearest => true,
+                Rounding::TowardZero => false,
+                Rounding::Downward => negative,
+                Rounding::Upward => !negative,
+            };
+            return sign | (self.infinity() - u64::from(!infinite));
+        }
+        let fraction = kept as u64 & ((1 << self.exponent_at()) - 1);
+        sign | (exponent as u64) << self.exponent_at() | fraction
     }
-    *fpscr |= INEXACT;
-    if r.subnormal_or_zero() {
-        *fpscr |= UNDERFLOW;
+
+    /// One of the four operations, on the bits of two, as the ROM does it,
+    /// and the flags it raises. Of two NaNs the answer is the first, but
+    /// where only the second is signalling that one, quieted [read out:
+    /// Palm III ROM 3.0 +$53436]. An invalid operation's NaN is every bit
+    /// but the sign [measured: case:float#d/add inf, -inf, case:float#f/div
+    /// 0, 0].
+    fn arith(self, fpscr: &mut u32, op: Op, a: u64, b: u64) -> u64 {
+        if self.nan(a) || self.nan(b) {
+            let (first, second) = (self.signalling(a), self.signalling(b));
+            if first || second {
+                *fpscr |= INVALID;
+            }
+            let second = !self.nan(a) || second && !first;
+            return if second { b } else { a } | self.quiet();
+        }
+        let b = if op == Op::Sub { b ^ self.sign() } else { b };
+        let sign = (a ^ b) & self.sign();
+        let (nought_a, nought_b) = (self.size(a) == 0, self.size(b) == 0);
+        let infinite = |x: u64| self.size(x) == self.infinity();
+        let invalid = self.sign() - 1;
+        match op {
+            Op::Add | Op::Sub => {
+                if infinite(a) && infinite(b) && sign != 0 {
+                    *fpscr |= INVALID;
+                    return invalid;
+                }
+                if nought_a && nought_b && sign != 0 {
+                    return self.cancelled(*fpscr);
+                }
+                if infinite(a) || nought_b {
+                    return a;
+                }
+                if infinite(b) || nought_a {
+                    return b;
+                }
+                self.sum(fpscr, self.number(a), self.number(b))
+            }
+            Op::Mul => {
+                if infinite(a) && nought_b || nought_a && infinite(b) {
+                    *fpscr |= INVALID;
+                    return invalid;
+                }
+                if infinite(a) || infinite(b) {
+                    return sign | self.infinity();
+                }
+                if nought_a || nought_b {
+                    return sign;
+                }
+                let (a, b) = (self.number(a), self.number(b));
+                let product = Number {
+                    negative: sign != 0,
+                    significand: a.significand * b.significand,
+                    power: a.power + b.power,
+                };
+                self.pack(fpscr, product, false)
+            }
+            Op::Div => {
+                if infinite(a) && infinite(b) || nought_a && nought_b {
+                    *fpscr |= INVALID;
+                    return invalid;
+                }
+                if infinite(a) {
+                    return sign | self.infinity();
+                }
+                if nought_a || infinite(b) {
+                    return sign;
+                }
+                if nought_b {
+                    *fpscr |= DIVIDE_BY_ZERO;
+                    return sign | self.infinity();
+                }
+                let (a, b) = (self.number(a), self.number(b));
+                let up = a.significand << 64;
+                let quotient = Number {
+                    negative: sign != 0,
+                    significand: up / b.significand,
+                    power: a.power - b.power - 64,
+                };
+                self.pack(fpscr, quotient, up % b.significand != 0)
+            }
+        }
     }
-    match (rounding(*fpscr), error, sign(r)) {
-        (Rounding::Upward, Ordering::Greater, _)
-        | (Rounding::TowardZero, Ordering::Greater, Ordering::Less) => r.up(),
-        (Rounding::TowardZero, Ordering::Less, Ordering::Greater) => r.down(),
-        _ => r,
+
+    /// Nought where a sum leaves nothing: below it rounding downward [read
+    /// out: Palm III ROM 3.0 +$52F4A].
+    fn cancelled(self, fpscr: u32) -> u64 {
+        if rounding(fpscr) == Rounding::Downward { self.sign() } else { 0 }
+    }
+
+    fn sum(self, fpscr: &mut u32, a: Number, b: Number) -> u64 {
+        let (large, small) = if a.power >= b.power { (a, b) } else { (b, a) };
+        // Room below the larger for the smaller to be shifted into.
+        let (kept, shifted) = (large.significand << 70, small.significand << 70);
+        let down = (large.power - small.power) as u32;
+        let near = shifted.checked_shr(down).unwrap_or(0);
+        let lost = near.checked_shl(down).unwrap_or(0) != shifted;
+        let power = large.power - 70;
+        if a.negative == b.negative {
+            let sum = Number { negative: a.negative, significand: kept + near, power };
+            return self.pack(fpscr, sum, lost);
+        }
+        // What is lost is taken from it too, all but a little.
+        let near = near + u128::from(lost);
+        if kept == near {
+            return self.cancelled(*fpscr);
+        }
+        let negative = if kept > near { large.negative } else { small.negative };
+        let left = Number { negative, significand: kept.abs_diff(near), power };
+        self.pack(fpscr, left, lost)
+    }
+
+    /// An integer, in the format.
+    fn whole(self, fpscr: &mut u32, value: i64) -> u64 {
+        if value == 0 {
+            return 0;
+        }
+        let number = Number {
+            negative: value < 0,
+            significand: u128::from(value.unsigned_abs()),
+            power: 0,
+        };
+        self.pack(fpscr, number, false)
     }
 }
 
 /// A comparison: `flpEqual` 0, `flpLess` 1, `flpGreater` 2,
 /// `flpUnordered` 3 [measured: case:float#compare].
-fn order<F: Ieee>(a: F, b: F) -> u32 {
+fn order<F: Copy + PartialOrd>(a: F, b: F) -> u32 {
     match a.partial_cmp(&b) {
         Some(Ordering::Equal) => 0,
         Some(Ordering::Less) => 1,
@@ -223,11 +320,16 @@ fn order<F: Ieee>(a: F, b: F) -> u32 {
 
 /// A double, to an integer between two: toward nought, whatever the mode;
 /// past them, the nearer, and invalid; inexact where a fraction is lost
-/// [measured: case:float#convert, case:float#raised/dtoi 2.5].
+/// [measured: case:float#convert, case:float#raised/dtoi 2.5]. One below
+/// nought is nought to an integer without a sign, and no flag raised [read
+/// out: Palm III ROM 3.0 +$526EE; measured: `case:fltzoo#_d_dtou`].
 fn to_integer(fpscr: &mut u32, x: f64, lowest: f64, highest: f64, nan: u32) -> u32 {
     if x.is_nan() {
         *fpscr |= INVALID;
         return nan;
+    }
+    if lowest == 0.0 && x < 0.0 {
+        return 0;
     }
     let whole = x.trunc();
     if whole < lowest || whole > highest {
@@ -249,28 +351,33 @@ fn to_integer(fpscr: &mut u32, x: f64, lowest: f64, highest: f64, nan: u32) -> u
     }
 }
 
-/// A double to a float, to nearest; a NaN keeps its sign and the top of
-/// its payload [measured: case:float#convert/dtof NaN].
-fn narrow(fpscr: &mut u32, x: f64) -> u32 {
-    if x.is_nan() {
-        let bits = x.to_bits();
-        return ((bits >> 32) as u32 & 0x8000_0000)
-            | 0x7FC0_0000
-            | ((bits >> 29) as u32 & 0x003F_FFFF);
-    }
-    let narrowed = x as f32;
-    if f64::from(narrowed) != x {
-        *fpscr |= INEXACT;
-        if narrowed.is_infinite() {
-            *fpscr |= OVERFLOW;
+/// A double to a float; a NaN keeps its sign and the top of its payload
+/// [measured: case:float#convert/dtof NaN], and is invalid if signalling
+/// [read out: Palm III ROM 3.0 +$52590].
+fn narrow(fpscr: &mut u32, x: u64) -> u32 {
+    let sign = (x >> 32) as u32 & 0x8000_0000;
+    if DOUBLE.nan(x) {
+        if DOUBLE.signalling(x) {
+            *fpscr |= INVALID;
         }
+        return sign | 0x7FC0_0000 | ((x >> 29) as u32 & 0x003F_FFFF);
     }
-    narrowed.to_bits()
+    if DOUBLE.size(x) == 0 {
+        return sign;
+    }
+    if DOUBLE.size(x) == DOUBLE.infinity() {
+        return sign | 0x7F80_0000;
+    }
+    SINGLE.pack(fpscr, DOUBLE.number(x), false) as u32
 }
 
 /// A float to a double; a NaN keeps its payload, quieted
-/// [measured: case:float#convert/ftod NaN].
-fn widen(x: u32) -> u64 {
+/// [measured: case:float#convert/ftod NaN], and is invalid if signalling
+/// [read out: Palm III ROM 3.0 +$525DE].
+fn widen(fpscr: &mut u32, x: u32) -> u64 {
+    if SINGLE.signalling(x.into()) {
+        *fpscr |= INVALID;
+    }
     let x = f32::from_bits(x);
     if x.is_nan() {
         let bits = u64::from(x.to_bits());
@@ -279,33 +386,54 @@ fn widen(x: u32) -> u64 {
     f64::from(x).to_bits()
 }
 
+/// A power of ten, as the ROM's table has it from -99 to 100, correctly
+/// rounded.
+fn ten_to(power: i32) -> u64 {
+    format!("1e{power}").parse::<f64>().unwrap_or(0.0).to_bits()
+}
+
 /// A double's eight significant decimal digits, and the power of ten of
-/// the first: nought and its exponent 1 for nought, either sign
-/// [measured: case:float#base10/0, case:float#base10/-0]. None past the
-/// range answered.
-fn decimal(x: f64) -> Option<(u32, i32)> {
-    if x == 0.0 {
-        return Some((0, 1 + 7));
+/// the first: divided by each power of ten from a little above it down
+/// until something is left, then by one eight below that, to nine digits
+/// and the rest cut off; and the ninth rounded by adding five. All of it
+/// to nearest, the FPSCR cleared before it and again before the last
+/// [read out: Palm III ROM 3.0 +$519A2; measured: case:fltzoo#ftoa]. None
+/// past the range answered. It is not asked for nought.
+fn decimal(fpscr: &mut u32, x: u64) -> Option<(u32, i32)> {
+    *fpscr = 0;
+    let x = DOUBLE.size(x);
+    let whole = |fpscr: &mut u32, x: u64| to_integer(fpscr, f64::from_bits(x), 0.0, f64::from(u32::MAX), u32::MAX);
+    let mut power = (((x >> 52) as i32 - 1023) / 3 + 11).min(99);
+    let mut first = 0;
+    while power >= -99 {
+        let left = DOUBLE.arith(fpscr, Op::Div, x, ten_to(power));
+        first = whole(fpscr, left);
+        if first != 0 {
+            break;
+        }
+        power -= 1;
     }
-    if !x.is_finite() {
+    if first > 10 || !(LOWEST..=HIGHEST).contains(&power) {
         return None;
     }
-    let text = format!("{:.7e}", x.abs());
-    let (digits, power) = text.split_once('e')?;
-    let mantissa = digits.replace('.', "").parse().ok()?;
-    let power: i32 = power.parse().ok()?;
-    (LOWEST..=HIGHEST)
-        .contains(&power)
-        .then_some((mantissa, power))
+    let nine = DOUBLE.arith(fpscr, Op::Div, x, ten_to(power - 8));
+    *fpscr = 0;
+    let mut digits = whole(fpscr, nine);
+    if digits >= 999_999_995 {
+        digits /= 10;
+        power += 1;
+    }
+    Some(((digits + 5) / 10, power))
 }
 
 /// Text to a double, as `FlpAToF` reads it [measured: case:float#atof]: a
 /// `-`; digits, in thirty-two bits that wrap; a point, each of which
 /// starts the count of the fraction's digits again; a small `e`, a `-`,
 /// and at most two digits. Anything else ends it, a `+` or a space first
-/// among them. The digits are then multiplied by ten to the power,
-/// correctly rounded.
-fn parse(text: &[u8]) -> f64 {
+/// among them. The digits are then multiplied by ten to the power, in the
+/// FPSCR's rounding mode and raising its flags [read out: Palm III ROM 3.0
+/// +$5197A; measured: case:fltzoo#FlpAToF].
+fn parse(fpscr: &mut u32, text: &[u8]) -> u64 {
     let mut at = 0;
     let negative = text.first() == Some(&b'-');
     if negative {
@@ -344,9 +472,9 @@ fn parse(text: &[u8]) -> f64 {
             power = -power;
         }
     }
-    let scale: f64 = format!("1e{}", power - fraction).parse().unwrap_or(0.0);
-    let value = f64::from(digits) * scale;
-    if negative { -value } else { value }
+    let sign = if negative { DOUBLE.sign() } else { 0 };
+    let value = f64::from(digits).to_bits() | sign;
+    DOUBLE.arith(fpscr, Op::Mul, value, ten_to(power - fraction))
 }
 
 /// A double's power of two.
@@ -382,7 +510,8 @@ impl Engine {
             1 => self.flp_f_to_a(),
             2 => {
                 let text = self.string(self.arg32(4)?)?;
-                self.answer64(parse(&text).to_bits())
+                let bits = parse(&mut self.fpscr, &text);
+                self.answer64(bits)
             }
             3 => self.flp_corrected(false),
             4 => self.flp_corrected(true),
@@ -393,15 +522,21 @@ impl Engine {
 
     /// `Err FlpBase10Info(FlpDouble a, UInt32 *mantissaP, Int16
     /// *exponentP, Int16 *signP)`: the eight digits, the power of ten of
-    /// the last, and the sign; nothing written past the range.
+    /// the last, and the sign; nothing written past the range. Nought and
+    /// an exponent of 1 for nought, either sign [measured:
+    /// case:float#base10/0, case:float#base10/-0].
     fn flp_base10_info(&mut self) -> Answer {
         let x = self.arg64(0)?;
-        let Some((mantissa, power)) = decimal(x) else {
+        let (mantissa, power) = if x == 0.0 {
+            (0, 1 + 7)
+        } else if let Some(found) = decimal(&mut self.fpscr, x.to_bits()) {
+            found
+        } else {
             return self.answer32(ERR_OUT_OF_RANGE);
         };
         self.write32(self.arg32(8)?, mantissa)?;
         self.write16(self.arg32(12)?, (power - 7) as u16)?;
-        self.write16(self.arg32(16)?, u16::from(x < 0.0))?;
+        self.write16(self.arg32(16)?, u16::from(x != 0.0 && x.is_sign_negative()))?;
         self.answer32(0)
     }
 
@@ -410,12 +545,12 @@ impl Engine {
     /// [measured: case:float#ftoa].
     fn flp_f_to_a(&mut self) -> Answer {
         let x = self.arg64(0)?;
-        let Some((mantissa, power)) = decimal(x) else {
-            return self.answer32(ERR_OUT_OF_RANGE);
-        };
-        let text = if mantissa == 0 {
+        let text = if x == 0.0 {
             "0".to_string()
         } else {
+            let Some((mantissa, power)) = decimal(&mut self.fpscr, x.to_bits()) else {
+                return self.answer32(ERR_OUT_OF_RANGE);
+            };
             let digits = mantissa.to_string();
             let minus = if x < 0.0 { "-" } else { "" };
             let below = if power < 0 { "-" } else { "" };
@@ -443,7 +578,8 @@ impl Engine {
             self.arg64(12)?,
             i32::from(self.arg16(20)? as i16),
         );
-        let r = if subtract { a - b } else { a + b };
+        let op = if subtract { Op::Sub } else { Op::Add };
+        let r = f64::from_bits(DOUBLE.arith(&mut self.fpscr, op, a.to_bits(), b.to_bits()));
         let accurate = if accurate == 0 { 48 } else { accurate };
         let power = |x: f64| if x == 0.0 { 0 } else { exponent(x) };
         let r = if r != 0.0 && power(a).min(power(b)) - exponent(r) > accurate {
@@ -468,30 +604,50 @@ impl Engine {
         let float = |engine: &Self, offset| engine.arg32(offset).map(f32::from_bits);
         let compare_d = |engine: &Self| Ok::<_, Stop>((engine.arg64(0)?, engine.arg64(8)?));
         let compare_f = |engine: &Self| Ok::<_, Stop>((float(engine, 0)?, float(engine, 4)?));
+        // Any comparison of a signalling NaN is invalid [read out: Palm III
+        // ROM 3.0 +$5292C, +$529EE].
+        let signalling = match selector {
+            25..=34 => SINGLE.signalling(self.arg32(0)?.into()) || SINGLE.signalling(self.arg32(4)?.into()),
+            35..=44 => DOUBLE.signalling(self.arg64(0)?.to_bits()) || DOUBLE.signalling(self.arg64(8)?.to_bits()),
+            _ => false,
+        };
+        if signalling {
+            *fpscr |= INVALID;
+        }
         match selector {
             // _fp_round: the mode in two bits, answered where the FPSCR
-            // keeps it [measured: case:float#round].
+            // keeps it. It clears the FPSCR's last two bits, not the
+            // mode's, so that the mode is added to the one there: upward
+            // once set, no other is until the FPSCR is [read out: Palm III
+            // ROM 3.0 +$523CC; measured: case:float#round].
             0 => {
-                *fpscr = (*fpscr & !MODE) | (self.arg32(0)? & 3) << 4;
-                self.answer32(*fpscr & MODE)
+                let mode = (self.arg32(0)? & 3) << 4;
+                *fpscr = *fpscr & !3 | mode;
+                self.answer32(mode)
             }
             1 => self.answer32(*fpscr),
             2 => {
                 *fpscr = self.arg32(0)?;
                 Ok(())
             }
-            3 => self.answer32((self.arg32(0)? as f32).to_bits()),
-            4 => self.answer32((self.arg32(0)? as i32 as f32).to_bits()),
+            3 | 4 => {
+                let value = self.arg32(0)?;
+                let value = if selector == 3 { i64::from(value) } else { i64::from(value as i32) };
+                self.answer32(SINGLE.whole(fpscr, value) as u32)
+            }
             7 => self.answer64(f64::from(self.arg32(4)?).to_bits()),
             8 => self.answer64(f64::from(self.arg32(4)? as i32).to_bits()),
-            11 => self.answer64(widen(self.arg32(4)?)),
+            11 => {
+                let bits = widen(fpscr, self.arg32(4)?);
+                self.answer64(bits)
+            }
             12 => {
-                let x = self.arg64(0)?;
+                let x = self.arg64(0)?.to_bits();
                 self.answer32(narrow(fpscr, x))
             }
             17 => {
                 let x = f64::from(float(self, 0)?);
-                self.answer32(to_integer(fpscr, x, 0.0, f64::from(u32::MAX), 0))
+                self.answer32(to_integer(fpscr, x, 0.0, f64::from(u32::MAX), u32::MAX))
             }
             18 => {
                 let x = f64::from(float(self, 0)?);
@@ -505,7 +661,7 @@ impl Engine {
             }
             21 => {
                 let x = self.arg64(0)?;
-                self.answer32(to_integer(fpscr, x, 0.0, f64::from(u32::MAX), 0))
+                self.answer32(to_integer(fpscr, x, 0.0, f64::from(u32::MAX), u32::MAX))
             }
             22 => {
                 let x = self.arg64(0)?;
@@ -541,9 +697,9 @@ impl Engine {
             }
             45 => self.answer32(self.arg32(0)? ^ 0x8000_0000),
             46..=49 => {
-                let (a, b) = compare_f(self)?;
+                let (a, b) = (self.arg32(0)?, self.arg32(4)?);
                 let op = [Op::Add, Op::Mul, Op::Sub, Op::Div][selector as usize - 46];
-                self.answer32(arith(fpscr, op, a, b).to_bits())
+                self.answer32(SINGLE.arith(fpscr, op, a.into(), b.into()) as u32)
             }
             50 => {
                 let x = self.arg64(4)?;
@@ -552,7 +708,7 @@ impl Engine {
             51..=54 => {
                 let (a, b) = (self.arg64(4)?, self.arg64(12)?);
                 let op = [Op::Add, Op::Mul, Op::Sub, Op::Div][selector as usize - 51];
-                self.answer64(arith(fpscr, op, a, b).to_bits())
+                self.answer64(DOUBLE.arith(fpscr, op, a.to_bits(), b.to_bits()))
             }
             selector => fault(format!("FlpEmDispatch selector {selector}: not measured")),
         }

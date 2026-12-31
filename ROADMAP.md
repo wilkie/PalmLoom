@@ -2776,6 +2776,13 @@ Manager, of the measuring of text and of the dates' and times' routines, their
 arguments made at random. All agreed but `StrPrintF`, whose flags the ROM does
 not put back at each `%`: a `0` fills with zeros every number after it.
 
+And of numbers: `fltzoo` to `fltzoo4`, three hundred calls each of the
+floating-point managers. One in seven of the first disagreed: rounding downward
+was taken for upward, from a recording where `_fp_round`, which cannot take a
+mode back, had left it so; text to a number and back rounded otherwise in the
+last digit, and flags were not raised. The arithmetic is now done in integers,
+exactly, and rounded once, and the text as the ROM does it.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

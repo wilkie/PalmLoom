@@ -1,0 +1,1534 @@
+{
+  "case": "fltzoo4",
+  "caseHash": "sha256:f97e63c224072b2cfd30bac2e184f6fc34922b02ada26ba5d200e8437e81f303",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0",
+          "function": "_f_div",
+          "result": "BF800000 00000020"
+        },
+        {
+          "args": "1",
+          "function": "_f_div",
+          "result": "BF7FFFF9 00000830"
+        },
+        {
+          "args": "2",
+          "function": "ftoa",
+          "result": "0 1.3421773e08"
+        },
+        {
+          "args": "3",
+          "function": "dMul",
+          "result": "C7500000 00000000 00000030"
+        },
+        {
+          "args": "4",
+          "function": "ftoa",
+          "result": "0 -4.9380858e-16"
+        },
+        {
+          "args": "5",
+          "function": "dSub",
+          "result": "C08467D9 58BE2ABD 00000820"
+        },
+        {
+          "args": "6",
+          "function": "dDiv",
+          "result": "3D300000 00000000 00000030"
+        },
+        {
+          "args": "7",
+          "function": "_f_sub",
+          "result": "7FC00000 00000010"
+        },
+        {
+          "args": "8",
+          "function": "_f_sub",
+          "result": "41980000 00000000"
+        },
+        {
+          "args": "9",
+          "function": "dDiv",
+          "result": "BF1C71C7 1C71C717 00000810"
+        },
+        {
+          "args": "10",
+          "function": "_f_div",
+          "result": "BF800006 00000800"
+        },
+        {
+          "args": "11",
+          "function": "correctedSub",
+          "result": "00A00000 00000000 00000000"
+        },
+        {
+          "args": "12",
+          "function": "_f_sub",
+          "result": "3E65A42F 00000010"
+        },
+        {
+          "args": "13",
+          "function": "ftoa",
+          "result": "0 -5.4967309e-10"
+        },
+        {
+          "args": "14",
+          "function": "base10",
+          "result": "0 69849193 -16 0"
+        },
+        {
+          "args": "15",
+          "function": "dAdd",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "16",
+          "function": "dSub",
+          "result": "BDBFCAE7 958C1623 00000030"
+        },
+        {
+          "args": "17",
+          "function": "correctedSub",
+          "result": "C13FFFFF FFFFFFF8 00000000"
+        },
+        {
+          "args": "18",
+          "function": "ftoa",
+          "result": "0 -3.4681608e18"
+        },
+        {
+          "args": "19",
+          "function": "dMul",
+          "result": "3DEC2000 00000000 00000010"
+        },
+        {
+          "args": "20",
+          "function": "_f_sub",
+          "result": "7F800000 00000000"
+        },
+        {
+          "args": "21",
+          "function": "ftoa",
+          "result": "0 5.8896645e31"
+        },
+        {
+          "args": "22",
+          "function": "_f_add",
+          "result": "946C9E8F 00000010"
+        },
+        {
+          "args": "23",
+          "function": "_d_dtoi",
+          "result": "679318083 00000800"
+        },
+        {
+          "args": "24",
+          "function": "FlpAToF",
+          "result": "3FEFB098 E0D0D488 00000820"
+        },
+        {
+          "args": "25",
+          "function": "dAdd",
+          "result": "00000000 00000000 00000010"
+        },
+        {
+          "args": "26",
+          "function": "dDiv",
+          "result": "FEFA0000 00000002 00000800"
+        },
+        {
+          "args": "27",
+          "function": "_d_cmp",
+          "result": "2 00000010"
+        },
+        {
+          "args": "28",
+          "function": "_f_div",
+          "result": "720ABDAA 00000800"
+        },
+        {
+          "args": "29",
+          "function": "ftoa",
+          "result": "0 -2.5301365e39"
+        },
+        {
+          "args": "30",
+          "function": "_f_mul",
+          "result": "BB70CC8F 00000800"
+        },
+        {
+          "args": "31",
+          "function": "FlpAToF",
+          "result": "C0B10700 00000000 00000030"
+        },
+        {
+          "args": "32",
+          "function": "ftoa",
+          "result": "0 -1.3617853e36"
+        },
+        {
+          "args": "33",
+          "function": "ftoa",
+          "result": "1665 ###############################################################"
+        },
+        {
+          "args": "34",
+          "function": "dDiv",
+          "result": "BFF00000 00000000 00000010"
+        },
+        {
+          "args": "35",
+          "function": "_f_add",
+          "result": "B8400000 00000000"
+        },
+        {
+          "args": "36",
+          "function": "dItod",
+          "result": "C1D29CA5 E0800000 00000000"
+        },
+        {
+          "args": "37",
+          "function": "ftoa",
+          "result": "0 -8.8817842e-16"
+        },
+        {
+          "args": "38",
+          "function": "_d_cmpe",
+          "result": "0 00000020"
+        },
+        {
+          "args": "39",
+          "function": "_d_dtou",
+          "result": "315164564 00000800"
+        },
+        {
+          "args": "40",
+          "function": "_d_dtof",
+          "result": "33CFC535 00000800"
+        },
+        {
+          "args": "41",
+          "function": "_d_dtof",
+          "result": "FF800000 00004800"
+        },
+        {
+          "args": "42",
+          "function": "dSub",
+          "result": "3E5DC3CD 28981093 00000000"
+        },
+        {
+          "args": "43",
+          "function": "_f_add",
+          "result": "C7F80011 00000810"
+        },
+        {
+          "args": "44",
+          "function": "dSub",
+          "result": "001FFFFF FFFFFFFE 00000000"
+        },
+        {
+          "args": "45",
+          "function": "ftoa",
+          "result": "0 2.2361934e25"
+        },
+        {
+          "args": "46",
+          "function": "ftoa",
+          "result": "0 -9.3448340e-18"
+        },
+        {
+          "args": "47",
+          "function": "dAdd",
+          "result": "C111FFF9 99999999 00000830"
+        },
+        {
+          "args": "48",
+          "function": "FlpAToF",
+          "result": "C1CD2F49 EB800000 00000030"
+        },
+        {
+          "args": "49",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000020"
+        },
+        {
+          "args": "50",
+          "function": "dDiv",
+          "result": "BFF00000 00000000 00000000"
+        },
+        {
+          "args": "51",
+          "function": "ftoa",
+          "result": "0 -1.3312000e04"
+        },
+        {
+          "args": "52",
+          "function": "dDiv",
+          "result": "BFEFFFFF FFFFFFF4 00000830"
+        },
+        {
+          "args": "53",
+          "function": "FlpAToF",
+          "result": "40767198 06367AE7 00000830"
+        },
+        {
+          "args": "54",
+          "function": "ftoa",
+          "result": "0 7.1853420e02"
+        },
+        {
+          "args": "55",
+          "function": "_f_sub",
+          "result": "BC700000 00000800"
+        },
+        {
+          "args": "56",
+          "function": "_d_dtou",
+          "result": "137213831 00000010"
+        },
+        {
+          "args": "57",
+          "function": "correctedSub",
+          "result": "4089C7FF FFFE0000 00000800"
+        },
+        {
+          "args": "58",
+          "function": "base10",
+          "result": "0 79123328 0 1"
+        },
+        {
+          "args": "59",
+          "function": "ftoa",
+          "result": "0 -8.4070420e09"
+        },
+        {
+          "args": "60",
+          "function": "base10",
+          "result": "0 59235725 -24 1"
+        },
+        {
+          "args": "61",
+          "function": "FlpAToF",
+          "result": "406F2000 00000000 00000000"
+        },
+        {
+          "args": "62",
+          "function": "dAdd",
+          "result": "3D620000 00000000 00000010"
+        },
+        {
+          "args": "63",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000010"
+        },
+        {
+          "args": "64",
+          "function": "_f_mul",
+          "result": "3DADBCDC 00000830"
+        },
+        {
+          "args": "65",
+          "function": "_d_dtou",
+          "result": "283191237 00000800"
+        },
+        {
+          "args": "66",
+          "function": "_f_add",
+          "result": "00000000 00000000"
+        },
+        {
+          "args": "67",
+          "function": "ftoa",
+          "result": "1665 ###############################################################"
+        },
+        {
+          "args": "68",
+          "function": "_d_dtou",
+          "result": "7 00000800"
+        },
+        {
+          "args": "69",
+          "function": "_f_add",
+          "result": "31800000 00000030"
+        },
+        {
+          "args": "70",
+          "function": "ftoa",
+          "result": "0 8.7277878e10"
+        },
+        {
+          "args": "71",
+          "function": "_f_add",
+          "result": "31A00000 00000010"
+        },
+        {
+          "args": "72",
+          "function": "FlpAToF",
+          "result": "41B7680C AD000000 00000000"
+        },
+        {
+          "args": "73",
+          "function": "dAdd",
+          "result": "3EE40000 00000000 00000030"
+        },
+        {
+          "args": "74",
+          "function": "dSub",
+          "result": "40997800 00000007 00000820"
+        },
+        {
+          "args": "75",
+          "function": "_d_dtou",
+          "result": "0 00000010"
+        },
+        {
+          "args": "76",
+          "function": "ftoa",
+          "result": "0 -4.9867198e-09"
+        },
+        {
+          "args": "77",
+          "function": "_d_dtou",
+          "result": "-1 00008020"
+        },
+        {
+          "args": "78",
+          "function": "_f_mul",
+          "result": "1B23D944 00000830"
+        },
+        {
+          "args": "79",
+          "function": "_d_dtof",
+          "result": "25800000 00000000"
+        },
+        {
+          "args": "80",
+          "function": "dAdd",
+          "result": "7FF00000 00000000 00000000"
+        },
+        {
+          "args": "81",
+          "function": "dMul",
+          "result": "BEC7BFEF 0C8EC800 00000020"
+        },
+        {
+          "args": "82",
+          "function": "_d_flt",
+          "result": "0 00000000"
+        },
+        {
+          "args": "83",
+          "function": "dMul",
+          "result": "C0071EB8 51EB8521 00000810"
+        },
+        {
+          "args": "84",
+          "function": "_d_dtou",
+          "result": "0 00000030"
+        },
+        {
+          "args": "85",
+          "function": "correctedAdd",
+          "result": "54AFFFFF FFFFFFFD 00000830"
+        },
+        {
+          "args": "86",
+          "function": "_d_dtof",
+          "result": "43999EB9 00000830"
+        },
+        {
+          "args": "87",
+          "function": "_f_add",
+          "result": "B2000000 00000000"
+        },
+        {
+          "args": "88",
+          "function": "dAdd",
+          "result": "BE980000 00000000 00000010"
+        },
+        {
+          "args": "89",
+          "function": "_f_sub",
+          "result": "00000007 00000020"
+        },
+        {
+          "args": "90",
+          "function": "dDiv",
+          "result": "3CAFFFFF FFFFFFFE 00000820"
+        },
+        {
+          "args": "91",
+          "function": "FlpAToF",
+          "result": "40093117 4C331A9B 00000800"
+        },
+        {
+          "args": "92",
+          "function": "_f_itof",
+          "result": "CEF2D431 00000820"
+        },
+        {
+          "args": "93",
+          "function": "ftoa",
+          "result": "1665 ###############################################################"
+        },
+        {
+          "args": "94",
+          "function": "_d_dtof",
+          "result": "9B0512D0 00000000"
+        },
+        {
+          "args": "95",
+          "function": "_d_dtof",
+          "result": "BA000000 00000800"
+        },
+        {
+          "args": "96",
+          "function": "dAdd",
+          "result": "3F0A2A84 FFFFFBD4 00000810"
+        },
+        {
+          "args": "97",
+          "function": "_f_mul",
+          "result": "3DB7E175 00000800"
+        },
+        {
+          "args": "98",
+          "function": "dMul",
+          "result": "44C0C6BC 43FFFFFF 00000800"
+        },
+        {
+          "args": "99",
+          "function": "ftoa",
+          "result": "0 -5.2444300e-01"
+        },
+        {
+          "args": "100",
+          "function": "_f_add",
+          "result": "BC7798F5 00000810"
+        },
+        {
+          "args": "101",
+          "function": "ftoa",
+          "result": "0 -1.1175871e-08"
+        },
+        {
+          "args": "102",
+          "function": "correctedSub",
+          "result": "C0157B99 9999999A 00000010"
+        },
+        {
+          "args": "103",
+          "function": "correctedAdd",
+          "result": "C1C22DDF 1D800001 00000820"
+        },
+        {
+          "args": "104",
+          "function": "ftoa",
+          "result": "0 5.9077383e23"
+        },
+        {
+          "args": "105",
+          "function": "dAdd",
+          "result": "C1E00040 00000000 00000020"
+        },
+        {
+          "args": "106",
+          "function": "_f_sub",
+          "result": "C1F80004 00000800"
+        },
+        {
+          "args": "107",
+          "function": "dAdd",
+          "result": "FFF80000 0000000C 00008020"
+        },
+        {
+          "args": "108",
+          "function": "dAdd",
+          "result": "A7400000 00000000 00000000"
+        },
+        {
+          "args": "109",
+          "function": "dSub",
+          "result": "612FFFFF FFBFFFF8 00000820"
+        },
+        {
+          "args": "110",
+          "function": "FlpAToF",
+          "result": "400898EA 44E8F965 00000800"
+        },
+        {
+          "args": "111",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000020"
+        },
+        {
+          "args": "112",
+          "function": "_f_sub",
+          "result": "3E1CF9FD 00000800"
+        },
+        {
+          "args": "113",
+          "function": "_f_div",
+          "result": "BF800001 00000810"
+        },
+        {
+          "args": "114",
+          "function": "_d_flt",
+          "result": "0 00000030"
+        },
+        {
+          "args": "115",
+          "function": "dAdd",
+          "result": "DB2E0003 C0000000 00000000"
+        },
+        {
+          "args": "116",
+          "function": "dMul",
+          "result": "FFF00000 00000000 00004800"
+        },
+        {
+          "args": "117",
+          "function": "_d_dtoi",
+          "result": "0 00000820"
+        },
+        {
+          "args": "118",
+          "function": "_f_ftoi",
+          "result": "0 00000800"
+        },
+        {
+          "args": "119",
+          "function": "base10",
+          "result": "0 11168860 1 0"
+        },
+        {
+          "args": "120",
+          "function": "dSub",
+          "result": "7FF80000 00000000 00000020"
+        },
+        {
+          "args": "121",
+          "function": "FlpAToF",
+          "result": "40C71380 00000000 00000000"
+        },
+        {
+          "args": "122",
+          "function": "base10",
+          "result": "0 28011820 3 0"
+        },
+        {
+          "args": "123",
+          "function": "_d_flt",
+          "result": "0 00000000"
+        },
+        {
+          "args": "124",
+          "function": "dSub",
+          "result": "C48929FE 06DEF772 00000810"
+        },
+        {
+          "args": "125",
+          "function": "ftoa",
+          "result": "0 -8.1371458e13"
+        },
+        {
+          "args": "126",
+          "function": "_f_sub",
+          "result": "FF800000 00000000"
+        },
+        {
+          "args": "127",
+          "function": "dMul",
+          "result": "C50FFFFF FFFFFFF0 00000800"
+        },
+        {
+          "args": "128",
+          "function": "FlpAToF",
+          "result": "3FC85661 BEDE62FC 00000820"
+        },
+        {
+          "args": "129",
+          "function": "dSub",
+          "result": "C25F0FFF FFFFFFFA 00000000"
+        },
+        {
+          "args": "130",
+          "function": "dMul",
+          "result": "64520000 00000000 00000000"
+        },
+        {
+          "args": "131",
+          "function": "FlpAToF",
+          "result": "BFB21F15 4CA0F60D 00000800"
+        },
+        {
+          "args": "132",
+          "function": "ftoa",
+          "result": "0 1.9264787e-13"
+        },
+        {
+          "args": "133",
+          "function": "dMul",
+          "result": "BEEFFFFF FFFFFFF8 00000820"
+        },
+        {
+          "args": "134",
+          "function": "FlpAToF",
+          "result": "4154A0AA 00000000 00000000"
+        },
+        {
+          "args": "135",
+          "function": "_f_sub",
+          "result": "3D5730E3 00000810"
+        },
+        {
+          "args": "136",
+          "function": "base10",
+          "result": "0 12000000 -7 0"
+        },
+        {
+          "args": "137",
+          "function": "ftoa",
+          "result": "0 -9.9665979e28"
+        },
+        {
+          "args": "138",
+          "function": "FlpAToF",
+          "result": "C17C4B38 B3851EB8 00000810"
+        },
+        {
+          "args": "139",
+          "function": "ftoa",
+          "result": "0 7.4505806e-09"
+        },
+        {
+          "args": "140",
+          "function": "FlpAToF",
+          "result": "4015EF51 3526D353 00000820"
+        },
+        {
+          "args": "141",
+          "function": "correctedSub",
+          "result": "5DEFFFFF FFFFFFFC 00000030"
+        },
+        {
+          "args": "142",
+          "function": "ftoa",
+          "result": "0 -8.1276119e-09"
+        },
+        {
+          "args": "143",
+          "function": "_f_mul",
+          "result": "C3A20005 00000810"
+        },
+        {
+          "args": "144",
+          "function": "dDiv",
+          "result": "00000000 00000000 00000030"
+        },
+        {
+          "args": "145",
+          "function": "_d_fne",
+          "result": "0 00000000"
+        },
+        {
+          "args": "146",
+          "function": "_f_add",
+          "result": "437E2416 00000000"
+        },
+        {
+          "args": "147",
+          "function": "FlpAToF",
+          "result": "4010071D F1F23A08 00000810"
+        },
+        {
+          "args": "148",
+          "function": "dUtod",
+          "result": "4173B158 F0000000 00000030"
+        },
+        {
+          "args": "149",
+          "function": "dSub",
+          "result": "C18FFFFF FFFFFFFC 00000000"
+        },
+        {
+          "args": "150",
+          "function": "dMul",
+          "result": "C1053A08 00000005 00000830"
+        },
+        {
+          "args": "151",
+          "function": "fFtod",
+          "result": "80000000 00000000 00000020"
+        },
+        {
+          "args": "152",
+          "function": "dAdd",
+          "result": "77B20000 48000000 00000000"
+        },
+        {
+          "args": "153",
+          "function": "ftoa",
+          "result": "0 6.9000000e00"
+        },
+        {
+          "args": "154",
+          "function": "_f_ftou",
+          "result": "30 00000820"
+        },
+        {
+          "args": "155",
+          "function": "_f_add",
+          "result": "31000000 00000010"
+        },
+        {
+          "args": "156",
+          "function": "dSub",
+          "result": "C11FFFFF FFFFFF00 00000000"
+        },
+        {
+          "args": "157",
+          "function": "_d_dtof",
+          "result": "2A2559B3 00000800"
+        },
+        {
+          "args": "158",
+          "function": "_d_dtof",
+          "result": "018DB698 00000020"
+        },
+        {
+          "args": "159",
+          "function": "ftoa",
+          "result": "0 6.0395051e-24"
+        },
+        {
+          "args": "160",
+          "function": "dSub",
+          "result": "C20B6D50 84C4CE37 00000800"
+        },
+        {
+          "args": "161",
+          "function": "dSub",
+          "result": "1FDED422 6C7E137C 00000800"
+        },
+        {
+          "args": "162",
+          "function": "_f_ftou",
+          "result": "0 00000020"
+        },
+        {
+          "args": "163",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "164",
+          "function": "_d_cmp",
+          "result": "0 00000030"
+        },
+        {
+          "args": "165",
+          "function": "_d_dtou",
+          "result": "0 00000000"
+        },
+        {
+          "args": "166",
+          "function": "dSub",
+          "result": "261FFFFF FFFFFFFE 00000000"
+        },
+        {
+          "args": "167",
+          "function": "_d_dtoi",
+          "result": "0 00000830"
+        },
+        {
+          "args": "168",
+          "function": "ftoa",
+          "result": "0 2.4424907e-15"
+        },
+        {
+          "args": "169",
+          "function": "_f_add",
+          "result": "3FE446BA 00000000"
+        },
+        {
+          "args": "170",
+          "function": "correctedSub",
+          "result": "80000000 00000000 00000010"
+        },
+        {
+          "args": "171",
+          "function": "dMul",
+          "result": "EFA21A54 19A9880B 00000800"
+        },
+        {
+          "args": "172",
+          "function": "_d_flt",
+          "result": "0 00000020"
+        },
+        {
+          "args": "173",
+          "function": "_f_sub",
+          "result": "3A7CB511 00000830"
+        },
+        {
+          "args": "174",
+          "function": "FlpAToF",
+          "result": "41514409 A6666667 00000800"
+        },
+        {
+          "args": "175",
+          "function": "base10",
+          "result": "0 89300165 1 0"
+        },
+        {
+          "args": "176",
+          "function": "_f_add",
+          "result": "3C800000 00000800"
+        },
+        {
+          "args": "177",
+          "function": "dMul",
+          "result": "0731D31E C26F696F 00000800"
+        },
+        {
+          "args": "178",
+          "function": "correctedAdd",
+          "result": "80000000 00000000 00000020"
+        },
+        {
+          "args": "179",
+          "function": "FlpAToF",
+          "result": "3FC1A398 201CD5F9 00000800"
+        },
+        {
+          "args": "180",
+          "function": "_f_div",
+          "result": "00000000 00000030"
+        },
+        {
+          "args": "181",
+          "function": "ftoa",
+          "result": "0 9.6223119e29"
+        },
+        {
+          "args": "182",
+          "function": "dDiv",
+          "result": "7FF80000 00000000 00000030"
+        },
+        {
+          "args": "183",
+          "function": "dSub",
+          "result": "402FFFFF FFFFFE78 00000000"
+        },
+        {
+          "args": "184",
+          "function": "dAdd",
+          "result": "C2842D8A 16C00000 00000030"
+        },
+        {
+          "args": "185",
+          "function": "ftoa",
+          "result": "0 6.2803902e-18"
+        },
+        {
+          "args": "186",
+          "function": "FlpAToF",
+          "result": "3FEAD0EE FB1FF162 00000800"
+        },
+        {
+          "args": "187",
+          "function": "FlpAToF",
+          "result": "40540000 00000000 00000030"
+        },
+        {
+          "args": "188",
+          "function": "dMul",
+          "result": "C105FBAD 28D4880B 00000830"
+        },
+        {
+          "args": "189",
+          "function": "_f_utof",
+          "result": "4E9DFDED 00000810"
+        },
+        {
+          "args": "190",
+          "function": "correctedSub",
+          "result": "D86B9589 00000000 00000800"
+        },
+        {
+          "args": "191",
+          "function": "ftoa",
+          "result": "1665 ###############################################################"
+        },
+        {
+          "args": "192",
+          "function": "ftoa",
+          "result": "0 1.0649600e05"
+        },
+        {
+          "args": "193",
+          "function": "dDiv",
+          "result": "BFF00000 00000000 00000000"
+        },
+        {
+          "args": "194",
+          "function": "dMul",
+          "result": "E70FFFFF FFFFFFF2 00000800"
+        },
+        {
+          "args": "195",
+          "function": "_f_mul",
+          "result": "E4586017 00000800"
+        },
+        {
+          "args": "196",
+          "function": "correctedSub",
+          "result": "40A06918 53598B3D 00000820"
+        },
+        {
+          "args": "197",
+          "function": "_f_utof",
+          "result": "4F628AA5 00000830"
+        },
+        {
+          "args": "198",
+          "function": "ftoa",
+          "result": "0 -7.3506194e-11"
+        },
+        {
+          "args": "199",
+          "function": "ftoa",
+          "result": "0 -7.9675684e-08"
+        },
+        {
+          "args": "200",
+          "function": "dAdd",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "201",
+          "function": "dSub",
+          "result": "C2F6E8B3 00000000 00000000"
+        },
+        {
+          "args": "202",
+          "function": "ftoa",
+          "result": "0 -6.4501468e07"
+        },
+        {
+          "args": "203",
+          "function": "dAdd",
+          "result": "41300008 00000000 00000000"
+        },
+        {
+          "args": "204",
+          "function": "_f_mul",
+          "result": "90C80006 00000800"
+        },
+        {
+          "args": "205",
+          "function": "_d_dtou",
+          "result": "-1 00008000"
+        },
+        {
+          "args": "206",
+          "function": "fFtod",
+          "result": "3FE1F297 A0000000 00000030"
+        },
+        {
+          "args": "207",
+          "function": "dMul",
+          "result": "C46EBA07 14488000 00000000"
+        },
+        {
+          "args": "208",
+          "function": "_d_feq",
+          "result": "1 00000000"
+        },
+        {
+          "args": "209",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000030"
+        },
+        {
+          "args": "210",
+          "function": "dSub",
+          "result": "BD9FFFFF FFFFFFFE 00000010"
+        },
+        {
+          "args": "211",
+          "function": "dDiv",
+          "result": "7FF00000 00000000 00000000"
+        },
+        {
+          "args": "212",
+          "function": "_d_dtof",
+          "result": "45D00000 00000000"
+        },
+        {
+          "args": "213",
+          "function": "dMul",
+          "result": "00000231 3589933A 00002800"
+        },
+        {
+          "args": "214",
+          "function": "FlpAToF",
+          "result": "44000220 84D107F6 00000800"
+        },
+        {
+          "args": "215",
+          "function": "_d_fle",
+          "result": "1 00000000"
+        },
+        {
+          "args": "216",
+          "function": "_f_div",
+          "result": "BF7FFFFC 00000810"
+        },
+        {
+          "args": "217",
+          "function": "_f_sub",
+          "result": "44E1E9FC 00000830"
+        },
+        {
+          "args": "218",
+          "function": "base10",
+          "result": "1665 -1 21845 21845"
+        },
+        {
+          "args": "219",
+          "function": "dSub",
+          "result": "42AB72B5 08723EAA 00000800"
+        },
+        {
+          "args": "220",
+          "function": "dSub",
+          "result": "41877D93 80000006 00000810"
+        },
+        {
+          "args": "221",
+          "function": "_d_dtof",
+          "result": "3A966666 00000800"
+        },
+        {
+          "args": "222",
+          "function": "dAdd",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "223",
+          "function": "_f_sub",
+          "result": "40500000 00000800"
+        },
+        {
+          "args": "224",
+          "function": "correctedSub",
+          "result": "C04A0000 00000005 00000830"
+        },
+        {
+          "args": "225",
+          "function": "_d_dtou",
+          "result": "342853070 00000810"
+        },
+        {
+          "args": "226",
+          "function": "correctedSub",
+          "result": "3E5FFFFF FFFFFFFC 00000820"
+        },
+        {
+          "args": "227",
+          "function": "_f_sub",
+          "result": "C1700003 00000000"
+        },
+        {
+          "args": "228",
+          "function": "base10",
+          "result": "1665 -1 21845 21845"
+        },
+        {
+          "args": "229",
+          "function": "dSub",
+          "result": "E475FFFF FFFFFA80 00000020"
+        },
+        {
+          "args": "230",
+          "function": "FlpAToF",
+          "result": "C08D4920 431BDE82 00000800"
+        },
+        {
+          "args": "231",
+          "function": "_f_utof",
+          "result": "4F2EA3F1 00000810"
+        },
+        {
+          "args": "232",
+          "function": "_d_dtof",
+          "result": "7F800000 00004830"
+        },
+        {
+          "args": "233",
+          "function": "dSub",
+          "result": "42329843 00000000 00000000"
+        },
+        {
+          "args": "234",
+          "function": "dMul",
+          "result": "C0020000 00000000 00000010"
+        },
+        {
+          "args": "235",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "236",
+          "function": "FlpAToF",
+          "result": "40100000 00000000 00000000"
+        },
+        {
+          "args": "237",
+          "function": "dMul",
+          "result": "7FF80000 00000000 00000000"
+        },
+        {
+          "args": "238",
+          "function": "ftoa",
+          "result": "0 -6.0917513e30"
+        },
+        {
+          "args": "239",
+          "function": "_f_sub",
+          "result": "40480003 00000830"
+        },
+        {
+          "args": "240",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "241",
+          "function": "base10",
+          "result": "0 96890039 -40 0"
+        },
+        {
+          "args": "242",
+          "function": "correctedAdd",
+          "result": "9C238000 00000000 00000000"
+        },
+        {
+          "args": "243",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "244",
+          "function": "FlpAToF",
+          "result": "BFCD11C5 004DF94B 00000820"
+        },
+        {
+          "args": "245",
+          "function": "correctedSub",
+          "result": "4296900B 68C04098 00000800"
+        },
+        {
+          "args": "246",
+          "function": "dAdd",
+          "result": "C0040000 00000050 00000020"
+        },
+        {
+          "args": "247",
+          "function": "dSub",
+          "result": "2E0FFFFF FFFFFFFD 00000030"
+        },
+        {
+          "args": "248",
+          "function": "dSub",
+          "result": "E00FFEFF FFFFFFFF 00000800"
+        },
+        {
+          "args": "249",
+          "function": "ftoa",
+          "result": "0 -7.8086168e32"
+        },
+        {
+          "args": "250",
+          "function": "base10",
+          "result": "0 0 1 0"
+        },
+        {
+          "args": "251",
+          "function": "_d_dtof",
+          "result": "80000000 00002800"
+        },
+        {
+          "args": "252",
+          "function": "correctedAdd",
+          "result": "3E440000 00000000 00000000"
+        },
+        {
+          "args": "253",
+          "function": "ftoa",
+          "result": "0 4.9119153e18"
+        },
+        {
+          "args": "254",
+          "function": "_f_div",
+          "result": "65F35290 00000830"
+        },
+        {
+          "args": "255",
+          "function": "_d_dtoi",
+          "result": "-794866274 00000000"
+        },
+        {
+          "args": "256",
+          "function": "_d_fne",
+          "result": "0 00000000"
+        },
+        {
+          "args": "257",
+          "function": "_d_dtof",
+          "result": "B78FBF5C 00000830"
+        },
+        {
+          "args": "258",
+          "function": "_d_dtou",
+          "result": "945268232 00000820"
+        },
+        {
+          "args": "259",
+          "function": "dAdd",
+          "result": "3F160000 00000000 00000010"
+        },
+        {
+          "args": "260",
+          "function": "_d_dtof",
+          "result": "C34C0000 00000010"
+        },
+        {
+          "args": "261",
+          "function": "_f_mul",
+          "result": "ECCB1BAE 00000800"
+        },
+        {
+          "args": "262",
+          "function": "ftoa",
+          "result": "0 6.0124208e-22"
+        },
+        {
+          "args": "263",
+          "function": "ftoa",
+          "result": "0 -7.9996835e05"
+        },
+        {
+          "args": "264",
+          "function": "base10",
+          "result": "0 12446872 -34 1"
+        },
+        {
+          "args": "265",
+          "function": "dMul",
+          "result": "45A44000 00000000 00000010"
+        },
+        {
+          "args": "266",
+          "function": "_f_add",
+          "result": "00000000 00000000"
+        },
+        {
+          "args": "267",
+          "function": "dSub",
+          "result": "80100000 00000000 00000000"
+        },
+        {
+          "args": "268",
+          "function": "dAdd",
+          "result": "418BB207 370A3D70 00000810"
+        },
+        {
+          "args": "269",
+          "function": "FlpAToF",
+          "result": "418E1471 08000000 00000020"
+        },
+        {
+          "args": "270",
+          "function": "_f_mul",
+          "result": "CC139777 00000810"
+        },
+        {
+          "args": "271",
+          "function": "dAdd",
+          "result": "7C2BF4D0 51C63C0C 00000800"
+        },
+        {
+          "args": "272",
+          "function": "dAdd",
+          "result": "41C3E399 6B3E3996 00000820"
+        },
+        {
+          "args": "273",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "274",
+          "function": "dDiv",
+          "result": "BFEFFFFF FFFFFFFF 00000800"
+        },
+        {
+          "args": "275",
+          "function": "_d_dtoi",
+          "result": "0 00000800"
+        },
+        {
+          "args": "276",
+          "function": "_f_add",
+          "result": "73800000 00000020"
+        },
+        {
+          "args": "277",
+          "function": "_d_fne",
+          "result": "0 00000010"
+        },
+        {
+          "args": "278",
+          "function": "dAdd",
+          "result": "3D2FFFFF FFFFFFFC 00000800"
+        },
+        {
+          "args": "279",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "280",
+          "function": "dMul",
+          "result": "7FF00000 00000000 00000000"
+        },
+        {
+          "args": "281",
+          "function": "FlpAToF",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "282",
+          "function": "dSub",
+          "result": "BF5FFFFF BFFFFFFA 00000830"
+        },
+        {
+          "args": "283",
+          "function": "dMul",
+          "result": "45591B7B 71BC1E82 00000800"
+        },
+        {
+          "args": "284",
+          "function": "FlpAToF",
+          "result": "3FB6FDA3 18F442B3 00000830"
+        },
+        {
+          "args": "285",
+          "function": "_d_fgt",
+          "result": "1 00000020"
+        },
+        {
+          "args": "286",
+          "function": "_f_mul",
+          "result": "80000000 00000000"
+        },
+        {
+          "args": "287",
+          "function": "FlpAToF",
+          "result": "4EF30BF7 DB0C95DE 00000810"
+        },
+        {
+          "args": "288",
+          "function": "ftoa",
+          "result": "0 3.0845193e05"
+        },
+        {
+          "args": "289",
+          "function": "correctedAdd",
+          "result": "43140000 00000000 00000800"
+        },
+        {
+          "args": "290",
+          "function": "dSub",
+          "result": "41D045EB F5000005 00000000"
+        },
+        {
+          "args": "291",
+          "function": "base10",
+          "result": "0 34282629 -4 0"
+        },
+        {
+          "args": "292",
+          "function": "correctedAdd",
+          "result": "00000000 00000000 00000000"
+        },
+        {
+          "args": "293",
+          "function": "_d_dtou",
+          "result": "2068138649 00000000"
+        },
+        {
+          "args": "294",
+          "function": "dDiv",
+          "result": "7FF00000 00000000 00000020"
+        },
+        {
+          "args": "295",
+          "function": "_d_dtof",
+          "result": "00000900 00000020"
+        },
+        {
+          "args": "296",
+          "function": "dDiv",
+          "result": "BFF00000 00000000 00000010"
+        },
+        {
+          "args": "297",
+          "function": "ftoa",
+          "result": "0 2.8369975e-33"
+        },
+        {
+          "args": "298",
+          "function": "_f_add",
+          "result": "5AC00000 00000000"
+        },
+        {
+          "args": "299",
+          "function": "ftoa",
+          "result": "0 -6.8575790e28"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
