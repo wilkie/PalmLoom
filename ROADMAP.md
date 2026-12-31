@@ -2635,6 +2635,17 @@ below a program's own is alike as well as it starts, to two bytes in six
 programs, and was laid in ours to see: no case changed, the system's own
 calls writing over it before a program reads there, so it is left out.
 
+Galax plays. It puts a routine of its own in the level-4 interrupt's vector,
+masks all but timer 2, and counts its frames by the interrupts; PalmLoom sends
+them now, one a tick, with the timer's status, the pen's bit in ISR and the
+buttons in port D for the routine to read. Its eleven pictures over forty
+seconds are the reference's (`corpus/galaxkeys`), and its gap is gone. On the
+reference a tap ends the game: the pen shows there as port D's lowest bit, the
+power button's, and no button shows at all (`portbuttons`). The ROM reads the
+buttons from those bits, so this is taken for the emulator's doing and is a
+gap, not followed. Galax 2.2 takes its frames from `TimGetTicks`, and its stars
+are a matter of the tick: its play is left out.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

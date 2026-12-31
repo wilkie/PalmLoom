@@ -1231,7 +1231,7 @@ impl Engine {
     }
 
     /// The hard buttons down now, a bit each; none for one not measured.
-    fn key_state(&self) -> Option<u8> {
+    pub(super) fn key_state(&self) -> Option<u8> {
         self.buttons_down().into_iter().try_fold(0, |state, character| {
             let bit = match character {
                 super::events::PAGE_UP => 2,

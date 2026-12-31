@@ -1,0 +1,104 @@
+{
+  "case": "portbuttons",
+  "caseHash": "sha256:25f432445b1b97e005a59fa48ef6cbc2b580cceb5e1dd3192759452dd25bc2b7",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "press down after 400",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "down",
+          "function": "port D",
+          "result": "00"
+        },
+        {
+          "args": "press up after 400",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "up",
+          "function": "port D",
+          "result": "00"
+        },
+        {
+          "args": "press 1 after 400",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "1",
+          "function": "port D",
+          "result": "00"
+        },
+        {
+          "args": "press down after 400",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "down, masked",
+          "function": "port D",
+          "result": "00"
+        },
+        {
+          "args": "press up after 400",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "up, masked",
+          "function": "port D",
+          "result": "00"
+        },
+        {
+          "args": "tap 80 80 after 400",
+          "function": "pen",
+          "result": "300"
+        },
+        {
+          "args": "the pen",
+          "function": "port D",
+          "result": "000100"
+        },
+        {
+          "args": "tap 80 80 after 400",
+          "function": "pen",
+          "result": "300"
+        },
+        {
+          "args": "the pen, masked",
+          "function": "port D",
+          "result": "000100"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -148,6 +148,18 @@ const INTERRUPT_WORDS: [u16; 10] = [0x1800, 0, 0xFF6E, 0x80ED, 0x0091, 0x7F52, 0
 /// The interrupts masked, IMR, a long: read back as written [measured:
 /// case:intregs]. What is masked comes all the same here.
 const MASK: u32 = 4;
+/// Timer 2's bit in IMR, in its last byte.
+const TIMER_MASKED: u8 = 0x02;
+/// The pen's bit in ISR, by its byte's offset.
+const PEN_PENDING: u32 = 17;
+const PEN_BIT: u8 = 0x10;
+/// The low byte of timer 2's status, TSTAT2, by its offset: 1 once the
+/// timer has come round, until it is written [read out: Galax's interrupt
+/// routine, which writes it nought].
+const TIMER_STATUS: u32 = 23;
+/// Port D's data, a bit a button, as `KeyCurrentState` has them, by its
+/// offset from `PORTS`.
+pub const PORT_D: usize = 0x19;
 
 /// The ports' registers, bytes as Palm OS 3.0 leaves them with no button
 /// held [measured: case:portregs, both ROMs]. Port D's are the hard
@@ -192,6 +204,11 @@ pub struct Machine {
     pub interrupt_mask: [u8; 4],
     /// The ports' registers, as written.
     pub ports: [u8; 74],
+    /// Whether timer 2 has come round and its status, TSTAT2, not been
+    /// written since.
+    pub timer_due: bool,
+    /// Whether the pen is down, as ISR tells it.
+    pub pen_down: bool,
     /// PWMP and PWMW, as written.
     pub pwm_period: [u16; 2],
 }
@@ -216,6 +233,8 @@ impl Machine {
             pwm_period: [PWM_WORDS[1], PWM_WORDS[2]],
             interrupt_mask: [0xFF, 0x6E, 0x80, 0xED],
             ports: PORT_BYTES,
+            timer_due: false,
+            pen_down: false,
         }
     }
 }
@@ -238,12 +257,16 @@ impl macloom_m68k::Bus for Machine {
                 return Ok(*byte);
             }
             let word = INTERRUPT_WORDS[offset as usize / 2].to_be_bytes();
-            return Ok(word[offset as usize % 2]);
+            let pen = if offset == PEN_PENDING && self.pen_down { PEN_BIT } else { 0 };
+            return Ok(word[offset as usize % 2] | pen);
         }
         if let Some(byte) = address.checked_sub(PORTS).and_then(|at| self.ports.get(at as usize)) {
             return Ok(*byte);
         }
         if let Some(offset) = address.checked_sub(TIMERS).filter(|&offset| offset < 24) {
+            if offset == TIMER_STATUS {
+                return Ok(u8::from(self.timer_due));
+            }
             let word = TIMER_WORDS[offset as usize / 2].to_be_bytes();
             return Ok(word[offset as usize % 2]);
         }
@@ -302,6 +325,12 @@ impl macloom_m68k::Bus for Machine {
             self.ports[at as usize] = value;
             return Ok(());
         }
+        if let Some(offset) = address.checked_sub(TIMERS).filter(|&offset| offset == 22 || offset == TIMER_STATUS) {
+            if offset == TIMER_STATUS {
+                self.timer_due = value & 1 != 0 && self.timer_due;
+            }
+            return Ok(());
+        }
         if let Some(offset) = address.checked_sub(PWM).filter(|&offset| offset < 6) {
             self.write_pwm(offset, value);
             return Ok(());
@@ -319,6 +348,11 @@ impl macloom_m68k::Bus for Machine {
 }
 
 impl Machine {
+    /// Whether timer 2's interrupt is let through by IMR.
+    pub fn timer_unmasked(&self) -> bool {
+        self.interrupt_mask[3] & TIMER_MASKED == 0
+    }
+
     /// PWMC read: as written, bit 7 set the first time where the PWM is
     /// enabled, and not again on the release ROM; on the debug ROM, slower,
     /// the PWM's period comes round again before the second read, and it

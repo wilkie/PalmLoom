@@ -210,7 +210,8 @@ logs every access to one it does not, so that the corpus says what to add:
 
 - the LCD controller's screen address and depth;
 - the port the buttons are read from;
-- the real-time clock and the timer;
+- the real-time clock and the timer, whose interrupt goes to a program's own
+  routine where it has put one in the vector (Galax);
 - the UART's transmit register, which the oracle's probes write their
   records to (`oracle/README.md`, "Records through the UART").
 

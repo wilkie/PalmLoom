@@ -1,0 +1,49 @@
+about = "Galax: started, and let run"
+program = "game-galax"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 11.00
+tap = [136, 148]
+
+[[timeline]]
+at = 12.50
+picture = "p0"
+
+[[timeline]]
+at = 15.00
+picture = "p1"
+
+[[timeline]]
+at = 18.00
+picture = "p2"
+
+[[timeline]]
+at = 22.00
+picture = "p3"
+
+[[timeline]]
+at = 26.00
+picture = "p4"
+
+[[timeline]]
+at = 30.00
+picture = "p5"
+
+[[timeline]]
+at = 35.00
+picture = "p6"
+
+[[timeline]]
+at = 40.00
+picture = "p7"
+
+[[timeline]]
+at = 45.00
+picture = "p8"
+
+[[timeline]]
+at = 50.00
+picture = "p9"

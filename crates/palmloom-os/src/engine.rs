@@ -574,7 +574,13 @@ impl Engine {
             let pc = self.cpu.registers.pc;
             let writing = self.machine.sent.len() > self.events.read || self.picture_now();
             let exit = self.cpu.run(&mut self.machine, if writing { WRITING } else { SLICE });
+            let tick = self.events.ticks;
             self.spent();
+            if matches!(exit, Exit::Budget)
+                && let Err(stop) = self.timer_interrupts(tick)
+            {
+                return stop;
+            }
             // What the probe has asked the host for, read as it is written,
             // as the host reads it: its times are from then
             // (oracle/host/record.lua).
@@ -671,6 +677,42 @@ impl Engine {
                 self.cycles_counted -= self.pen_noticed();
             }
         }
+    }
+
+    /// Timer 2's interrupt, a tick's end, where the program has put a
+    /// routine of its own in the level's vector, as Galax does, which
+    /// counts its frames by it: taken where neither IMR nor SR masks it,
+    /// and kept till then. The system's own is `spent`'s. The timer's
+    /// 55,269 counts of three clocks are a tick (case:timer2).
+    ///
+    /// Port D has the hard buttons then, as the ROM reads them there [read
+    /// out: Palm III ROM 3.0 +$261AE]. The reference's shows none, and the
+    /// pen as the power button's bit (case:portbuttons): its emulator's
+    /// doing, it is thought, and not followed, for the game to be playable.
+    fn timer_interrupts(&mut self, since: u32) -> Answer {
+        const VECTOR: u8 = 28;
+        const LEVEL: u16 = 4 << 8;
+        const MASK: u16 = 7 << 8;
+        let routine = self.read32(u32::from(VECTOR) * 4)?;
+        if VECTORS.contains(&(u32::from(VECTOR), routine)) {
+            self.machine.timer_due = false;
+            return Ok(());
+        }
+        self.machine.ports[palmloom_machine::PORT_D] = self.key_state().unwrap_or(0);
+        let ticks = self.events.ticks;
+        self.machine.pen_down =
+            self.pen_down_now() || self.pen_waiting().any(|(down, up)| (down..up).contains(&ticks));
+        if self.events.ticks != since {
+            self.machine.timer_due = true;
+        }
+        if self.machine.timer_due && self.machine.timer_unmasked() && self.cpu.registers.sr & MASK < LEVEL {
+            let pc = self.cpu.registers.pc;
+            if let Err(exit) = self.cpu.take_exception(&mut self.machine, VECTOR, pc) {
+                return fault(format!("{exit:?} as timer 2's interrupt is taken"));
+            }
+            self.cpu.registers.sr = self.cpu.registers.sr & !MASK | LEVEL;
+        }
+        Ok(())
     }
 
     /// The clocks the system's own check takes of this tick.
