@@ -16,6 +16,10 @@ use super::{Answer, Engine, Stop, fatal, fault};
 
 /// `memErrInvalidParam`, of more than a chunk holds [measured:
 /// case:refused].
+/// What `DmFindSortPosition` spends on each record it compares: its handle
+/// found and locked, and the last one's let go of (PIMC, 1,239 calls traced:
+/// two compared, 25,905 to 27,056, and three, 38,502 to 39,653).
+const COMPARED: u64 = 12_450;
 const ERR_CHUNK_SIZE: u32 = 0x0103;
 
 /// The Data Manager's errors [measured: case:datamgr].
@@ -2427,6 +2431,7 @@ impl Engine {
             return fault("DmFindSortPosition of a record with no chunk");
         };
         let (at, _) = self.handle_chunk(handle)?;
+        self.cpu.cycles += COMPARED;
         if search.v10 {
             let mut sp = search.sp - 2;
             self.write16(sp, search.other)?;

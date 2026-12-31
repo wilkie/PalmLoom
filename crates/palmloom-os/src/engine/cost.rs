@@ -328,11 +328,23 @@ impl Engine {
         }
     }
 
-    /// `FrmSetFocus`: 35,900 in a form drawn, and 1,220 in one not yet
-    /// (`Duel` and `PageNow`, traced).
+    /// `FrmSetFocus`: 1,220 in a form not yet drawn (`Duel` and `PageNow`,
+    /// traced); in one drawn, 55,000 to a field (19,000 to 25,000 more than
+    /// the 35,900 first fitted), 2,700 to the one that has it already, and
+    /// 870 to none (ten programs, traced).
     fn focus_cost(&self) -> Result<f64, super::Stop> {
-        let attributes = self.read16(self.arg32(0)? + super::forms::ATTR)?;
-        Ok(if attributes & super::forms::VISIBLE == 0 { 1_220.0 } else { 35_900.0 })
+        let (form, index) = (self.arg32(0)?, self.arg16(4)?);
+        if self.read16(form + super::forms::ATTR)? & super::forms::VISIBLE == 0 {
+            return Ok(1_220.0);
+        }
+        if index >= self.object_count(form)? {
+            return Ok(870.0);
+        }
+        Ok(match self.object(form, index)? {
+            (super::forms::FIELD, field) if self.has_focus(field)? => 2_700.0,
+            (super::forms::FIELD, _) => 55_000.0,
+            _ => 870.0,
+        })
     }
 
     /// Calls of a few hundred clocks many programs make, and `FldSetText`,
@@ -348,10 +360,8 @@ impl Engine {
             }
             0xA0C8 => 750.0,
             0xA1C4 => 350.0,
-            // TblSetRowUsable (79 calls, traced) and
-            // FrmCopyLabel (4).
+            // TblSetRowUsable (79 calls, traced).
             0xA1D3 => 630.0,
-            0xA18C => 10_500.0,
             0xA1DF => 580.0,
             _ => self.field_set_cost()?,
         })
@@ -430,7 +440,7 @@ impl Engine {
             0xA199 => 1_430.0,
             0xA19B => 7_560.0,
             0xA1C9 => 1_078.0,
-            0xA200 => 1_340.0,
+            0xA200 => 98.0,
             // CategoryGetName of all the categories, and of one.
             0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
             0xA158 => self.text_handle_clocks()?,
@@ -444,7 +454,7 @@ impl Engine {
                 text => 600.0 + 28.0 * self.string_length(text)?,
             },
             0xA179 => self.focus_cost()?,
-            0xA13F | 0xA0C6 | 0xA0C8 | 0xA1C4 | 0xA1DF | 0xA1D3 | 0xA18C => self.small_cost(selector)?,
+            0xA13F | 0xA0C6 | 0xA0C8 | 0xA1C4 | 0xA1DF | 0xA1D3 => self.small_cost(selector)?,
             0xA18B => 13_000.0,
             0xA0C9 => self.digits_cost()?,
             // DateToAscii in a short format.
@@ -467,7 +477,7 @@ impl Engine {
             0xA2A9 => 299_200.0,
             0xA2AC => 277_700.0,
             0xA33E => self.display_mode_cost()?,
-            _ => self.small_clocks(selector)?,
+            _ => self.worked_clocks(selector)?,
         })
     }
 
@@ -581,7 +591,7 @@ impl Engine {
     /// `WinDrawLine`: 4,612 for a dot, and a pixel more 2.63 across, 44.46
     /// down, and 896 of the longer side aslant (101 pixels across and down,
     /// and 100 by 50: one slope only measured).
-    fn line_cost(&self) -> Result<f64, super::Stop> {
+    pub(super) fn line_cost(&self) -> Result<f64, super::Stop> {
         let (across, down) = self.line_extent()?;
         let per = match (across, down) {
             (_, 0) => 2.63,

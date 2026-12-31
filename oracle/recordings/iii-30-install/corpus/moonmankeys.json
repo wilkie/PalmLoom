@@ -1,6 +1,6 @@
 {
   "case": "corpus/moonmankeys",
-  "caseHash": "sha256:1d65c639ba3ed26fb891642b75f26b1dc42f0785aec89cde1004e9aec70e44f8",
+  "caseHash": "sha256:9d658e392ea7812ca19215b6d8dfef7d57713e0e6e42d5af383a710a2564f94b",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -36,16 +36,6 @@
           "args": "p4",
           "function": "drawn",
           "result": "02DE436F 4454 0 0 159 159"
-        },
-        {
-          "args": "p5",
-          "function": "drawn",
-          "result": "0CB46286 4485 0 0 159 159"
-        },
-        {
-          "args": "p6",
-          "function": "drawn",
-          "result": "22CF38AA 4485 0 0 159 159"
         },
         {
           "args": "p7",
@@ -187,10 +177,6 @@
       "button": "up"
     },
     {
-      "at": 18.55,
-      "picture": "p5"
-    },
-    {
       "at": 18.9,
       "button": "down"
     },
@@ -207,10 +193,6 @@
         16,
         151
       ]
-    },
-    {
-      "at": 21.55,
-      "picture": "p6"
     },
     {
       "at": 21.9,

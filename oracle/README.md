@@ -1364,6 +1364,17 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `Crc16CalcBlock` | 120.5 a byte |
 | `FldSetTextHandle` | A field of one line 19,330, and 24,900 where it had text; of more, as `FldSetText` and 2,600; given none, 2,810 and 12,900 |
 | `DmDatabaseInfo` | 10,900; of a database of the ROM's 6,830 |
+| `DmFindSortPosition` | 1,160, and 12,450 a record compared |
+| `FntCharsInWidth` | 720, and 338 a character that fits |
+| `FrmSetFocus` | In a form not drawn 1,220; to a field 55,000, to the one that has it 2,700, to no field 870 |
+| `FrmSetTitle`, `FrmCopyTitle` | 430 an object; on a form drawn, 30,700 and the title's text besides |
+| `FrmCopyLabel` | 2,900, 1,083 an object passed and 30 a character; on a form drawn, 2,370 and its text besides (3 to 17 in a hundred too little, one program) |
+| `RctPtInRectangle` | 336 to 524, by the side the point is past |
+| `DateToDays` | 1,000, and 395 a month of the year passed |
+| `FplLongToFloat` | 3,150; of nought, 600 |
+| `WinFillLine` | 1,500, and `WinDrawLine`'s |
+| `WinEraseRectangleFrame` | `WinDrawRectangleFrame`'s, and 1,000; a round one, 7,250 |
+| `GrfSetState` | 38,700; with the upper shift 126,000 to 190,000, taken as 139,000: by what, not found |
 
 Some 140 more cost nearly the same whatever they are given, from
 `FrmSetEventHandler`'s 270 to `SysCopyStringResource`'s 33,000, and were charged nothing

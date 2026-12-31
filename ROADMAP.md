@@ -2582,6 +2582,16 @@ Money 92 writes records again by a register it never set. And letters typed
 while a popup list waits, asleep, are the list's own where a silkscreen button
 ends the wait, not the program's (`popuptyped`, found by World Time).
 
+Thirty of the played programs were traced again for what their calls cost, and
+nineteen calls charged nothing, too little or too much are fitted
+(oracle/README.md, "What the calls of real programs cost"): `FplFToA` takes
+393,000 clocks and was charged none, `FrmSetFocus` of the field that has it
+already 2,700 and not 35,900, and `DmFindSortPosition` 12,450 for each record
+compared. `TblRedrawTable`, `FldScrollField` and `GrfSetState` with the upper
+shift are charged a middle value only. Two pictures of `moonmankeys` are taken
+out: its ghosts go by random draws, as many as the ticks let it make, and the
+device itself, run by hand three times, drew others than its recording has.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

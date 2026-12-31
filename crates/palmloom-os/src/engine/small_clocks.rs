@@ -7,6 +7,7 @@
 //! (oracle/README.md, "What the calls of real programs cost").
 
 use super::fields::HANDLE;
+use super::forms::{ATTR, LABEL, TITLE_FONT, USABLE, VISIBLE};
 use super::{Engine, Stop};
 
 /// The calls' clocks, by selector.
@@ -46,6 +47,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA0C1, 17_230.0), // SysFormPointerArrayToStrings
     (0xA0CB, 1_800.0), // StrIToH
     (0xA0CF, 290.0), // StrToLower
+    (0xA0E1, 393_000.0), // FplFToA
     (0xA0FD, 1_440.0), // TimDateTimeToSeconds
     (0xA108, 7_400.0), // CategorySetTriggerLabel
     (0xA10E, 340.0), // CtlEraseControl
@@ -62,6 +64,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA146, 2_150.0), // FldSetInsPtPosition
     (0xA149, 2_430.0), // FldGetTextHeight
     (0xA14B, 240.0), // FldGetTextLength
+    (0xA14C, 90_000.0), // FldScrollField, of a line
     (0xA14F, 260.0), // FldGetAttributes
     (0xA150, 260.0), // FldSetAttributes
     (0xA15A, 260.0), // FldGetMaxChars
@@ -71,7 +74,6 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA168, 260.0), // FntLineHeight
     (0xA169, 300.0), // FntAverageCharWidth
     (0xA16A, 460.0), // FntCharWidth
-    (0xA16D, 4_190.0), // FntCharsInWidth
     (0xA175, 310.0), // FrmGetActiveFormID
     (0xA178, 210.0), // FrmGetFocus
     (0xA17B, 3_400.0), // FrmGetFormBounds
@@ -90,6 +92,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA198, 260.0), // FrmVisible
     (0xA19C, 7_280.0), // FrmPopupForm
     (0xA19D, 4_200.0), // FrmUpdateForm
+    (0xA19E, 22_000.0), // FrmReturnToForm, past the bits put back
     (0xA19F, 270.0), // FrmSetEventHandler
     (0xA1A2, 4_050.0), // FrmSaveAllForms
     (0xA1AB, 300.0), // InsPtEnable
@@ -122,6 +125,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1DD, 580.0), // TblGetRowID
     (0xA1DE, 580.0), // TblSetRowID
     (0xA1E1, 440.0), // TblGetSelection
+    (0xA1E5, 15_000.0), // TblRedrawTable, past its items
     (0xA1E6, 580.0), // TblRowUsable
     (0xA1E7, 450.0), // TblReleaseFocus
     (0xA1E8, 390.0), // TblEditing
@@ -138,21 +142,23 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA20C, 400.0), // WinGetWindowExtent
     (0xA20D, 400.0), // WinDisplayToWindowPt
     (0xA20F, 380.0), // WinGetClip
+    (0xA223, 930.0), // WinGetPattern
     (0xA225, 310.0), // WinSetUnderlineMode
     (0xA231, 460.0), // SndSetDefaultVolume
     (0xA232, 420.0), // SndGetDefaultVolume
     (0xA234, 5_310.0), // SndPlaySystemSound
     (0xA25F, 900.0), // DayOfWeek
-    (0xA263, 6_470.0), // DateToDays
     (0xA265, 5_980.0), // DateSecondsToDate
     (0xA268, 1_210.0), // TimeToAscii
     (0xA28E, 38_700.0), // GrfGetMacroName (case:trapcost36)
     (0xA2A4, 500.0), // KeyRates
+    (0xA2B3, 270.0), // SysInsertionSort, but its comparisons
     (0xA2CD, 400.0), // EvtSysEventAvail
     (0xA2CE, 910.0), // StrNCopy
     (0xA2E7, 370.0), // SclGetScrollBar
     (0xA2E9, 280.0), // SysTicksPerSecond
     (0xA2F0, 1_000.0), // FrmSetMenu
+    (0xA2F2, 1_160.0), // DmFindSortPosition, but its comparisons
     (0xA304, 450.0), // WinSetColors
     (0xA324, 1_570.0), // SysBatteryInfo, as SysBatteryInfoV20
 ];
@@ -177,6 +183,97 @@ impl Engine {
                 .binary_search_by_key(&selector, |&(call, _)| call)
                 .map_or(0.0, |found| CLOCKS[found].1),
         })
+    }
+
+    /// The calls whose clocks go by what they are given, each fitted to
+    /// the traces of thirty played programs; any other, `small_clocks`.
+    pub(super) fn worked_clocks(&mut self, selector: u16) -> Result<f64, Stop> {
+        Ok(match selector {
+            // FplLongToFloat: a number is shifted till its top bit is set.
+            0xA0E4 => if self.arg32(4)? == 0 { 600.0 } else { 3_150.0 },
+            0xA16D => self.fitted_clocks()?,
+            0xA18C => self.label_clocks()?,
+            0xA191 | 0xA19A => self.title_clocks()?,
+            // WinFillLine: WinDrawLine, its pattern set and put back.
+            0xA217 => 1_500.0 + self.line_cost()?,
+            0xA1C8 => self.point_clocks()?,
+            // WinEraseRectangleFrame: WinDrawRectangleFrame, and more for
+            // the corners of a round one.
+            0xA21D => self.frame_cost(false)? + if self.arg16(0)? >> 8 == 0 { 1_000.0 } else { 7_250.0 },
+            // DateToDays: the months before the date's added one by one.
+            0xA263 => 1_000.0 + 395.0 * f64::from((self.arg16(0)? >> 5 & 15).saturating_sub(1)),
+            // GrfSetState: with the upper shift, 126,000 to 190,000; what
+            // it turns on is not found.
+            0xA281 => if self.arg16(4)? >> 8 == 0 { 38_700.0 } else { 139_000.0 },
+            _ => self.small_clocks(selector)?,
+        })
+    }
+
+    /// `RctPtInRectangle`: the four sides asked one after another, done at
+    /// the first the point is past (2,382 calls of thirty programs, traced).
+    fn point_clocks(&self) -> Result<f64, Stop> {
+        let word = |at: u32| self.read16(at).map(|word| i32::from(word as i16));
+        let (x, y, rectangle) = (self.arg16(0)? as i16, self.arg16(2)? as i16, self.arg32(4)?);
+        let (left, top) = (word(rectangle)?, word(rectangle + 2)?);
+        let (x, y) = (i32::from(x), i32::from(y));
+        Ok(if x < left {
+            336.0
+        } else if y < top {
+            372.0
+        } else if x >= left + word(rectangle + 4)? {
+            432.0
+        } else if y >= top + word(rectangle + 6)? {
+            490.0
+        } else {
+            524.0
+        })
+    }
+
+    /// `FntCharsInWidth`: 720, and 338 a character that fits.
+    fn fitted_clocks(&self) -> Result<f64, Stop> {
+        let most = i32::from(self.read16(self.arg32(4)?)? as i16);
+        let length = i32::from(self.read16(self.arg32(8)?)? as i16).max(0) as u32;
+        let font = self.font()?;
+        let (mut clocks, mut x) = (720.0, 0);
+        for c in self.text(self.arg32(0)?, Some(length))? {
+            x += super::font::width(font, c);
+            if matches!(c, 0 | b'\n') || x > most {
+                break;
+            }
+            clocks += 338.0;
+        }
+        Ok(clocks)
+    }
+
+    /// `FrmCopyLabel`: the object found and the text copied, and on a form
+    /// drawn, a label drawn.
+    fn label_clocks(&mut self) -> Result<f64, Stop> {
+        let form = self.form_arg()?;
+        let index = self.object_index(form, self.arg16(4)?)?;
+        let text = self.string(self.arg32(6)?)?;
+        let mut clocks = 2_900.0 + 1_083.0 * f64::from(index) + 30.0 * f64::from(text.len() as u32);
+        if let (LABEL, at) = self.object(form, index)?
+            && self.read16(form + ATTR)? & VISIBLE != 0
+            && self.read16(at + 6)? & USABLE != 0
+        {
+            let ([left, top, ..], _) = self.window_rectangles(form)?;
+            let place = (i32::from(self.read16(at + 2)? as i16), i32::from(self.read16(at + 4)? as i16));
+            clocks += 2_370.0 + self.text_shown(self.byte(at + 8)?, &text, place, (left, top))?;
+        }
+        Ok(clocks)
+    }
+
+    /// `FrmSetTitle` and `FrmCopyTitle`: the objects looked through, and on
+    /// a form drawn, the new title drawn as `FrmDrawForm` draws one.
+    fn title_clocks(&mut self) -> Result<f64, Stop> {
+        let form = self.form_arg()?;
+        let mut clocks = 430.0 * f64::from(self.object_count(form)?);
+        if self.read16(form + ATTR)? & VISIBLE != 0 {
+            let text = self.string(self.arg32(4)?)?;
+            let ([left, top, ..], _) = self.window_rectangles(form)?;
+            clocks += 30_700.0 + self.text_shown(TITLE_FONT, &text, (3, 2), (left, top))?;
+        }
+        Ok(clocks)
     }
 
     /// `FrmDeleteForm`: 7,200 and 360 an object, and the text of its

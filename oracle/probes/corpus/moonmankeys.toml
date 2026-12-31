@@ -97,10 +97,6 @@ at = 17.90
 button = "up"
 
 [[timeline]]
-at = 18.55
-picture = "p5"
-
-[[timeline]]
 at = 18.90
 button = "down"
 
@@ -111,10 +107,6 @@ tap = [21, 146]
 [[timeline]]
 at = 20.35
 tap = [16, 151]
-
-[[timeline]]
-at = 21.55
-picture = "p6"
 
 [[timeline]]
 at = 21.90
