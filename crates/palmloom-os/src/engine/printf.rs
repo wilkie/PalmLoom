@@ -3,18 +3,9 @@
 
 use super::{Answer, Engine, Stop, fault};
 
-/// How a conversion is brought to its width: spaces before, by default;
-/// spaces after, `-`, which `0` does not undo; zeros before, `0`.
-#[derive(Default, PartialEq, Eq)]
-enum Pad {
-    #[default]
-    Before,
-    After,
-    Zeros,
-}
-
-/// What goes before a number not below nought: nothing; `+`; a space.
-#[derive(Default, PartialEq, Eq)]
+/// What goes before a number not below nought, and before any of `%u`'s:
+/// nothing; `+`; a space.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
 enum Sign {
     #[default]
     None,
@@ -22,10 +13,18 @@ enum Sign {
     Space,
 }
 
-/// A conversion's flags and width, as its `%` gives them.
+/// A conversion's flags and width, as its `%` gives them, and as those
+/// before it left them.
 #[derive(Default)]
 struct Spec {
-    pad: Pad,
+    /// Spaces after, not before: `-`.
+    left: bool,
+    /// Zeros before, not spaces: `0`, in this conversion or any before it
+    /// [read out: Palm III ROM 3.0 +$D630, +$D6D2; measured:
+    /// case:strzoo#StrPrintF].
+    zeros: bool,
+    /// Kept until a number in decimal is printed [read out: Palm III ROM
+    /// 3.0 +$D7AC, +$D812].
     sign: Sign,
     width: usize,
     long: bool,
@@ -78,6 +77,7 @@ impl Engine {
         let mut out = Vec::new();
         let (mut plain, mut conversions) = (0, Vec::new());
         let mut at = 0;
+        let mut spec = Spec::default();
         while at < format.len() {
             let byte = format[at];
             at += 1;
@@ -86,7 +86,7 @@ impl Engine {
                 out.push(byte);
                 continue;
             }
-            let mut spec = Spec::default();
+            spec = Spec { zeros: spec.zeros, sign: spec.sign, ..Spec::default() };
             at = self.spec(&format, at, &mut spec, &mut args)?;
             // A `%` at the format's end ends the text [measured:
             // case:strprintfodd#ends %].
@@ -103,6 +103,9 @@ impl Engine {
             let text = self.converted(conversion, &spec, &mut args)?;
             conversions.push((conversion, spec.long, text.len()));
             out.extend(padded(text, &spec));
+            if b"diu".contains(&conversion) {
+                spec.sign = Sign::None;
+            }
         }
         // The length to the first nought: `%c` of nought ends what is
         // counted [measured: case:strprintfodd#%lc].
@@ -113,16 +116,16 @@ impl Engine {
         self.answer_number(length as i32)
     }
 
-    /// The flags `-`, `0`, `+` and space, a width given or `*`, read from
-    /// the arguments as a word, then `l` or `h`; where the conversion is.
+    /// The flags `-`, `+` and space; then `*`, the width read from the
+    /// arguments as a word, or `0` and a width given; then `l` or `h`;
+    /// where the conversion is [read out: Palm III ROM 3.0 +$D6AA].
     fn spec(&self, format: &[u8], mut at: usize, spec: &mut Spec, args: &mut u32) -> Result<usize, Stop> {
         while let Some(&flag) = format.get(at) {
             match flag {
-                b'-' => spec.pad = Pad::After,
-                b'0' if spec.pad != Pad::After => spec.pad = Pad::Zeros,
+                b'-' => spec.left = true,
                 b'+' => spec.sign = Sign::Plus,
-                b' ' if spec.sign == Sign::None => spec.sign = Sign::Space,
-                b'0' | b' ' => {}
+                b' ' if spec.sign != Sign::Plus => spec.sign = Sign::Space,
+                b' ' => {}
                 _ => break,
             }
             at += 1;
@@ -133,13 +136,18 @@ impl Engine {
             *args += 2;
             spec.width = usize::try_from(width).unwrap_or(0);
             at += 1;
-        }
-        while let Some(&digit) = format.get(at).filter(|byte| byte.is_ascii_digit()) {
-            spec.width = spec.width * 10 + usize::from(digit - b'0');
-            at += 1;
+        } else {
+            if format.get(at) == Some(&b'0') {
+                spec.zeros = true;
+                at += 1;
+            }
+            while let Some(&digit) = format.get(at).filter(|byte| byte.is_ascii_digit()) {
+                spec.width = spec.width * 10 + usize::from(digit - b'0');
+                at += 1;
+            }
         }
         match format.get(at) {
-            Some(b'l') => {
+            Some(b'l' | b'L') => {
                 spec.long = true;
                 at += 1;
             }
@@ -171,8 +179,8 @@ impl Engine {
                 let number = take(self, conversion != b'u')? as i32;
                 let mut text = decimal(number);
                 match spec.sign {
-                    Sign::Plus if number >= 0 => text.insert(0, b'+'),
-                    Sign::Space if number >= 0 => text.insert(0, b' '),
+                    Sign::Plus if number >= 0 || conversion == b'u' => text.insert(0, b'+'),
+                    Sign::Space if number >= 0 || conversion == b'u' => text.insert(0, b' '),
                     _ => {}
                 }
                 text
@@ -200,10 +208,11 @@ impl Engine {
 /// case:strprintf#%05d|].
 fn padded(mut text: Vec<u8>, spec: &Spec) -> Vec<u8> {
     let short = spec.width.saturating_sub(text.len());
-    match spec.pad {
-        Pad::After => text.extend(std::iter::repeat_n(b' ', short)),
-        Pad::Before => drop(text.splice(0..0, std::iter::repeat_n(b' ', short))),
-        Pad::Zeros => drop(text.splice(0..0, std::iter::repeat_n(b'0', short))),
+    if spec.left {
+        text.extend(std::iter::repeat_n(b' ', short));
+    } else {
+        let pad = if spec.zeros { b'0' } else { b' ' };
+        drop(text.splice(0..0, std::iter::repeat_n(pad, short)));
     }
     text
 }

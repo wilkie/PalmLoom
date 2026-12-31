@@ -2771,6 +2771,11 @@ makes from its last word to its first, and only `winPaint` is right there: three
 modes draw nothing, and three slip a word to the right with every row. Ours does
 as it does.
 
+And of strings: `strzoo` to `strzoo4`, three hundred calls each of the String
+Manager, of the measuring of text and of the dates' and times' routines, their
+arguments made at random. All agreed but `StrPrintF`, whose flags the ROM does
+not put back at each `%`: a `0` fills with zeros every number after it.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -1,0 +1,1534 @@
+{
+  "case": "strzoo",
+  "caseHash": "sha256:9c0fa3f86e50ab880fb82684091b9b289a386911175fbc4d549975b0ce100b62",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "1",
+          "function": "StrIToH",
+          "result": "0 4646464646464639"
+        },
+        {
+          "args": "2",
+          "function": "StrPrintF",
+          "result": "4 2020207D"
+        },
+        {
+          "args": "3",
+          "function": "StrNCaselessCompare",
+          "result": "1 "
+        },
+        {
+          "args": "4",
+          "function": "DayOfWeek",
+          "result": "3 "
+        },
+        {
+          "args": "5",
+          "function": "FntWordWrap",
+          "result": "2 "
+        },
+        {
+          "args": "6",
+          "function": "StrNCopy",
+          "result": "0 C66F6E2020"
+        },
+        {
+          "args": "7",
+          "function": "TimSecondsToDateTime",
+          "result": "-962769960 3030313030303136303030323030303430303038303744393030303230303130303031363030303230303034303030383037443930303032"
+        },
+        {
+          "args": "8",
+          "function": "StrNCat",
+          "result": "0 6C617A792D646F6720C954C920DF20C66F6E2020DF20C954C920DF09"
+        },
+        {
+          "args": "9",
+          "function": "StrLocalizeNumber",
+          "result": "0 312C322C33"
+        },
+        {
+          "args": "10",
+          "function": "StrDelocalizeNumber",
+          "result": "0 31273233342E35"
+        },
+        {
+          "args": "11",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "12",
+          "function": "StrNCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "13",
+          "function": "StrDelocalizeNumber",
+          "result": "0 312E3233342E3536"
+        },
+        {
+          "args": "14",
+          "function": "FntLineWidth",
+          "result": "0 "
+        },
+        {
+          "args": "15",
+          "function": "FntCharsInWidth",
+          "result": "0 313420322030"
+        },
+        {
+          "args": "16",
+          "function": "StrPrintF",
+          "result": "18 303030303030303020202020203635343430"
+        },
+        {
+          "args": "17",
+          "function": "FntWordWrap",
+          "result": "6 "
+        },
+        {
+          "args": "18",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "19",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "20",
+          "function": "StrChr",
+          "result": "1 "
+        },
+        {
+          "args": "21",
+          "function": "StrDelocalizeNumber",
+          "result": "0 2D35"
+        },
+        {
+          "args": "22",
+          "function": "StrNCat",
+          "result": "0 6C617A792D646F6720746865206F2C20"
+        },
+        {
+          "args": "23",
+          "function": "StrPrintF",
+          "result": "21 25206C617A792D646F6720202C3030303030303030"
+        },
+        {
+          "args": "24",
+          "function": "TimSecondsToDateTime",
+          "result": "-382304491 3030324430303244303030413030314130303043303745423030303030303244303032453030304130303141303030433037454230303030"
+        },
+        {
+          "args": "25",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "26",
+          "function": "StrPrintF",
+          "result": "31 252020313431303932323431362C202020302C30303030303332432C2B3131"
+        },
+        {
+          "args": "27",
+          "function": "StrDelocalizeNumber",
+          "result": "0 312E3233342E3536"
+        },
+        {
+          "args": "28",
+          "function": "StrPrintF",
+          "result": "32 6120373834354145444120202020204646464646453844204646464646464436"
+        },
+        {
+          "args": "29",
+          "function": "StrAToI",
+          "result": "2147483647 "
+        },
+        {
+          "args": "30",
+          "function": "StrNCaselessCompare",
+          "result": "1 "
+        },
+        {
+          "args": "31",
+          "function": "StrPrintF",
+          "result": "8 3030303030303030"
+        },
+        {
+          "args": "32",
+          "function": "FntCharsInWidth",
+          "result": "0 323020342031"
+        },
+        {
+          "args": "33",
+          "function": "StrPrintF",
+          "result": "19 61202036353138312C20202020202020202020"
+        },
+        {
+          "args": "34",
+          "function": "StrCaselessCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "35",
+          "function": "StrCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "36",
+          "function": "StrCaselessCompare",
+          "result": "1 "
+        },
+        {
+          "args": "37",
+          "function": "FntCharsWidth",
+          "result": "11 "
+        },
+        {
+          "args": "38",
+          "function": "FntCharsInWidth",
+          "result": "0 35372031322031"
+        },
+        {
+          "args": "39",
+          "function": "StrIToA",
+          "result": "0 2D313531323735373934"
+        },
+        {
+          "args": "40",
+          "function": "TimeToAscii",
+          "result": "0 3120616D"
+        },
+        {
+          "args": "41",
+          "function": "FntCharsWidth",
+          "result": "23 "
+        },
+        {
+          "args": "42",
+          "function": "FntCharsInWidth",
+          "result": "0 39392032322030"
+        },
+        {
+          "args": "43",
+          "function": "StrCaselessCompare",
+          "result": "1 "
+        },
+        {
+          "args": "44",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "45",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "46",
+          "function": "TimSecondsToDateTime",
+          "result": "1803742616 3030333830303233303030463030314130303032303741393030303030303338303032343030304630303141303030323037413930303030"
+        },
+        {
+          "args": "47",
+          "function": "DateToAscii",
+          "result": "0 446563656D6265722031393739"
+        },
+        {
+          "args": "48",
+          "function": "StrPrintF",
+          "result": "10 61206974277309DF2020"
+        },
+        {
+          "args": "49",
+          "function": "StrDelocalizeNumber",
+          "result": "0 2D35"
+        },
+        {
+          "args": "50",
+          "function": "FntWordWrap",
+          "result": "17 "
+        },
+        {
+          "args": "51",
+          "function": "TimeToAscii",
+          "result": "0 31313A343420706D"
+        },
+        {
+          "args": "52",
+          "function": "StrNCopy",
+          "result": "0 313220412E42092D372C207468652020312C"
+        },
+        {
+          "args": "53",
+          "function": "StrCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "54",
+          "function": "TimeToAscii",
+          "result": "0 31312E353820616D"
+        },
+        {
+          "args": "55",
+          "function": "FntLineWidth",
+          "result": "10 "
+        },
+        {
+          "args": "56",
+          "function": "StrIToA",
+          "result": "0 2D3934"
+        },
+        {
+          "args": "57",
+          "function": "StrLocalizeNumber",
+          "result": "0 31203233342C3536"
+        },
+        {
+          "args": "58",
+          "function": "StrPrintF",
+          "result": "27 612030303030303046412C303030303030303943362C30302B3833"
+        },
+        {
+          "args": "59",
+          "function": "FntCharsInWidth",
+          "result": "0 38382031382031"
+        },
+        {
+          "args": "60",
+          "function": "StrAToI",
+          "result": "-2147483647 "
+        },
+        {
+          "args": "61",
+          "function": "StrAToI",
+          "result": "0 "
+        },
+        {
+          "args": "62",
+          "function": "StrNCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "63",
+          "function": "DateToAscii",
+          "result": "0 31312F352F3131"
+        },
+        {
+          "args": "64",
+          "function": "TimSecondsToDateTime",
+          "result": "-1988739529 3030314230303331303030413030314530303031303742393030303030303142303033313030304130303144303030313037423930303036"
+        },
+        {
+          "args": "65",
+          "function": "StrCompare",
+          "result": "0 "
+        },
+        {
+          "args": "66",
+          "function": "FntCharsInWidth",
+          "result": "0 3020302031"
+        },
+        {
+          "args": "67",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "68",
+          "function": "FntWordWrap",
+          "result": "8 "
+        },
+        {
+          "args": "69",
+          "function": "DayOfMonth",
+          "result": "15 "
+        },
+        {
+          "args": "70",
+          "function": "FntCharsWidth",
+          "result": "54 "
+        },
+        {
+          "args": "71",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "72",
+          "function": "StrPrintF",
+          "result": "14 2B302020202020202020202D3736"
+        },
+        {
+          "args": "73",
+          "function": "StrDelocalizeNumber",
+          "result": "0 2D35"
+        },
+        {
+          "args": "74",
+          "function": "StrNCopy",
+          "result": "0 "
+        },
+        {
+          "args": "75",
+          "function": "DateToDays",
+          "result": "27272 "
+        },
+        {
+          "args": "76",
+          "function": "StrIToA",
+          "result": "0 37"
+        },
+        {
+          "args": "77",
+          "function": "StrToLower",
+          "result": "0 636166E9092D3709"
+        },
+        {
+          "args": "78",
+          "function": "StrLocalizeNumber",
+          "result": "0 2E35"
+        },
+        {
+          "args": "79",
+          "function": "StrNCopy",
+          "result": "0 8C2C208C"
+        },
+        {
+          "args": "80",
+          "function": "StrCompare",
+          "result": "0 "
+        },
+        {
+          "args": "81",
+          "function": "DateToDOWDMFormat",
+          "result": "0 4672692039382F362F3236"
+        },
+        {
+          "args": "82",
+          "function": "TimeToAscii",
+          "result": "0 32313A3134"
+        },
+        {
+          "args": "83",
+          "function": "StrPrintF",
+          "result": "10 20333035383731383531"
+        },
+        {
+          "args": "84",
+          "function": "StrCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "85",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "86",
+          "function": "StrToLower",
+          "result": "0 7468650A"
+        },
+        {
+          "args": "87",
+          "function": "FntCharsInWidth",
+          "result": "0 3720312030"
+        },
+        {
+          "args": "88",
+          "function": "StrIToA",
+          "result": "0 32313437343833363437"
+        },
+        {
+          "args": "89",
+          "function": "FntWordWrap",
+          "result": "4 "
+        },
+        {
+          "args": "90",
+          "function": "StrToLower",
+          "result": "0 8C0A8C20DF20206C617A792D646F6720"
+        },
+        {
+          "args": "91",
+          "function": "StrCompare",
+          "result": "0 "
+        },
+        {
+          "args": "92",
+          "function": "StrIToA",
+          "result": "0 30"
+        },
+        {
+          "args": "93",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "94",
+          "function": "StrIToH",
+          "result": "0 4646464646453243"
+        },
+        {
+          "args": "95",
+          "function": "DateToDOWDMFormat",
+          "result": "0 5361742037342E31322E3134"
+        },
+        {
+          "args": "96",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "97",
+          "function": "StrIToH",
+          "result": "0 3746464646464646"
+        },
+        {
+          "args": "98",
+          "function": "TimSecondsToDateTime",
+          "result": "2060351423 3030313730303331303030463030304630303034303742313030303230303137303033323030304630303046303030343037423130303032"
+        },
+        {
+          "args": "99",
+          "function": "TimSecondsToDateTime",
+          "result": "454621396 3030313030303242303031333030314230303035303737453030303130303130303032423030313330303143303030353037374530303032"
+        },
+        {
+          "args": "100",
+          "function": "TimeToAscii",
+          "result": "0 352E3538"
+        },
+        {
+          "args": "101",
+          "function": "FntLineWidth",
+          "result": "72 "
+        },
+        {
+          "args": "102",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "103",
+          "function": "StrLocalizeNumber",
+          "result": "0 2D31322033343520363738"
+        },
+        {
+          "args": "104",
+          "function": "StrToLower",
+          "result": "0 6C617A792D646F670A8C20717569636B20206F20"
+        },
+        {
+          "args": "105",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "106",
+          "function": "StrAToI",
+          "result": "0 "
+        },
+        {
+          "args": "107",
+          "function": "StrLocalizeNumber",
+          "result": "0 2D31322033343520363738"
+        },
+        {
+          "args": "108",
+          "function": "StrPrintF",
+          "result": "37 252030303030303030302C32202C2020202020202020202D312C202D353439353130313536"
+        },
+        {
+          "args": "109",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "110",
+          "function": "StrAToI",
+          "result": "2147483647 "
+        },
+        {
+          "args": "111",
+          "function": "StrIToH",
+          "result": "0 3746464646464646"
+        },
+        {
+          "args": "112",
+          "function": "StrNCopy",
+          "result": "0 C954C9208C0A2D3720313220"
+        },
+        {
+          "args": "113",
+          "function": "StrLocalizeNumber",
+          "result": "0 2D31322C3334352C363738"
+        },
+        {
+          "args": "114",
+          "function": "StrNCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "115",
+          "function": "StrDelocalizeNumber",
+          "result": "0 312E3233342E3536"
+        },
+        {
+          "args": "116",
+          "function": "DateToAscii",
+          "result": "0 38392E342E3136"
+        },
+        {
+          "args": "117",
+          "function": "StrCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "118",
+          "function": "StrPrintF",
+          "result": "18 61202D333236393120363439303320203836"
+        },
+        {
+          "args": "119",
+          "function": "DayOfWeek",
+          "result": "4 "
+        },
+        {
+          "args": "120",
+          "function": "FntCharsInWidth",
+          "result": "0 313220322030"
+        },
+        {
+          "args": "121",
+          "function": "StrAToI",
+          "result": "0 "
+        },
+        {
+          "args": "122",
+          "function": "FntCharsWidth",
+          "result": "34 "
+        },
+        {
+          "args": "123",
+          "function": "TimSecondsToDateTime",
+          "result": "1855474488 3030333030303232303030393030313130303041303741413030303330303330303032323030303930303132303030413037414130303034"
+        },
+        {
+          "args": "124",
+          "function": "StrDelocalizeNumber",
+          "result": "0 3132203334352C36"
+        },
+        {
+          "args": "125",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "126",
+          "function": "StrNCat",
+          "result": "0 69742773206F202D370A"
+        },
+        {
+          "args": "127",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "128",
+          "function": "StrIToH",
+          "result": "0 4646464646443836"
+        },
+        {
+          "args": "129",
+          "function": "StrPrintF",
+          "result": "11 6120303030303030303053"
+        },
+        {
+          "args": "130",
+          "function": "DateToAscii",
+          "result": "0 3135204D61792C2031393735"
+        },
+        {
+          "args": "131",
+          "function": "TimeToAscii",
+          "result": "0 31302C3439"
+        },
+        {
+          "args": "132",
+          "function": "DayOfWeek",
+          "result": "2 "
+        },
+        {
+          "args": "133",
+          "function": "StrIToA",
+          "result": "0 31343831303931313837"
+        },
+        {
+          "args": "134",
+          "function": "FntWordWrap",
+          "result": "11 "
+        },
+        {
+          "args": "135",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "136",
+          "function": "TimeToAscii",
+          "result": "0 373A3336"
+        },
+        {
+          "args": "137",
+          "function": "StrDelocalizeNumber",
+          "result": "0 312C3233342E3536"
+        },
+        {
+          "args": "138",
+          "function": "FntWordWrap",
+          "result": "9 "
+        },
+        {
+          "args": "139",
+          "function": "StrIToH",
+          "result": "0 4646464646463435"
+        },
+        {
+          "args": "140",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "141",
+          "function": "StrChr",
+          "result": "8 "
+        },
+        {
+          "args": "142",
+          "function": "StrCaselessCompare",
+          "result": "1 "
+        },
+        {
+          "args": "143",
+          "function": "DayOfMonth",
+          "result": "18 "
+        },
+        {
+          "args": "144",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "145",
+          "function": "DaysInMonth",
+          "result": "30 "
+        },
+        {
+          "args": "146",
+          "function": "StrIToH",
+          "result": "0 3030303030303030"
+        },
+        {
+          "args": "147",
+          "function": "FntCharsInWidth",
+          "result": "0 3020302031"
+        },
+        {
+          "args": "148",
+          "function": "StrIToH",
+          "result": "0 3746464646464646"
+        },
+        {
+          "args": "149",
+          "function": "StrLocalizeNumber",
+          "result": "0 2D31322033343520363738"
+        },
+        {
+          "args": "150",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "151",
+          "function": "StrNCat",
+          "result": "0 666F782042524F574E2020"
+        },
+        {
+          "args": "152",
+          "function": "StrPrintF",
+          "result": "22 612020202020202020203533332C2020202020532C4B"
+        },
+        {
+          "args": "153",
+          "function": "FntCharsInWidth",
+          "result": "0 37362031342030"
+        },
+        {
+          "args": "154",
+          "function": "FntLineWidth",
+          "result": "83 "
+        },
+        {
+          "args": "155",
+          "function": "StrToLower",
+          "result": "0 612E620A737570657263616C6966726167696C697374696320"
+        },
+        {
+          "args": "156",
+          "function": "StrPrintF",
+          "result": "5 302D343632"
+        },
+        {
+          "args": "157",
+          "function": "FntWordWrap",
+          "result": "12 "
+        },
+        {
+          "args": "158",
+          "function": "StrAToI",
+          "result": "0 "
+        },
+        {
+          "args": "159",
+          "function": "StrToLower",
+          "result": "0 666F780A782020312C3233342E3520312C3233342E35206C617A792D646F6720"
+        },
+        {
+          "args": "160",
+          "function": "StrPrintF",
+          "result": "29 6120303030303030303031332B35383335382032313437343833363437"
+        },
+        {
+          "args": "161",
+          "function": "DateToDOWDMFormat",
+          "result": "0 5468752032362E205365702032303330"
+        },
+        {
+          "args": "162",
+          "function": "TimeToAscii",
+          "result": "0 3620706D"
+        },
+        {
+          "args": "163",
+          "function": "TimeToAscii",
+          "result": "0 342E3238"
+        },
+        {
+          "args": "164",
+          "function": "FntCharsWidth",
+          "result": "45 "
+        },
+        {
+          "args": "165",
+          "function": "FntLineWidth",
+          "result": "0 "
+        },
+        {
+          "args": "166",
+          "function": "StrChr",
+          "result": "17 "
+        },
+        {
+          "args": "167",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "168",
+          "function": "FntWordWrap",
+          "result": "15 "
+        },
+        {
+          "args": "169",
+          "function": "StrToLower",
+          "result": "0 6C617A792D646F670A"
+        },
+        {
+          "args": "170",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "171",
+          "function": "StrNCopy",
+          "result": "0 6974277320"
+        },
+        {
+          "args": "172",
+          "function": "StrToLower",
+          "result": "0 636166E9206F0ADF098C20"
+        },
+        {
+          "args": "173",
+          "function": "FntLineWidth",
+          "result": "57 "
+        },
+        {
+          "args": "174",
+          "function": "StrIToA",
+          "result": "0 3533"
+        },
+        {
+          "args": "175",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "176",
+          "function": "StrPrintF",
+          "result": "7 61202D35303635"
+        },
+        {
+          "args": "177",
+          "function": "DateToAscii",
+          "result": "0 38382E382E32"
+        },
+        {
+          "args": "178",
+          "function": "StrPrintF",
+          "result": "8 3746464646464646"
+        },
+        {
+          "args": "179",
+          "function": "StrNCompare",
+          "result": "1 "
+        },
+        {
+          "args": "180",
+          "function": "StrChr",
+          "result": "20 "
+        },
+        {
+          "args": "181",
+          "function": "StrIToH",
+          "result": "0 3030303030303033"
+        },
+        {
+          "args": "182",
+          "function": "StrDelocalizeNumber",
+          "result": "0 31273233342E35"
+        },
+        {
+          "args": "183",
+          "function": "StrNCat",
+          "result": "0 42524F574E206361"
+        },
+        {
+          "args": "184",
+          "function": "StrChr",
+          "result": "6 "
+        },
+        {
+          "args": "185",
+          "function": "StrPrintF",
+          "result": "13 252029203030303030302B3239"
+        },
+        {
+          "args": "186",
+          "function": "FntLineWidth",
+          "result": "45 "
+        },
+        {
+          "args": "187",
+          "function": "DateToDOWDMFormat",
+          "result": "0 53617420372D312D3238"
+        },
+        {
+          "args": "188",
+          "function": "StrLocalizeNumber",
+          "result": "0 6E6F27206E6F2E"
+        },
+        {
+          "args": "189",
+          "function": "DateToDOWDMFormat",
+          "result": "0 54756520352E332E3537"
+        },
+        {
+          "args": "190",
+          "function": "StrIToA",
+          "result": "0 323438"
+        },
+        {
+          "args": "191",
+          "function": "StrPrintF",
+          "result": "5 3635343730"
+        },
+        {
+          "args": "192",
+          "function": "StrAToI",
+          "result": "1021894929 "
+        },
+        {
+          "args": "193",
+          "function": "StrAToI",
+          "result": "0 "
+        },
+        {
+          "args": "194",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "195",
+          "function": "StrToLower",
+          "result": "0 8C09313209636166E90A"
+        },
+        {
+          "args": "196",
+          "function": "StrNCopy",
+          "result": "0 2D372031322020666F782042524F574E0A"
+        },
+        {
+          "args": "197",
+          "function": "FntCharsWidth",
+          "result": "21 "
+        },
+        {
+          "args": "198",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "199",
+          "function": "StrPrintF",
+          "result": "38 6120303030303038352C30303030303030302C2B313635313133383037372C30303030303030"
+        },
+        {
+          "args": "200",
+          "function": "StrCompare",
+          "result": "0 "
+        },
+        {
+          "args": "201",
+          "function": "StrLocalizeNumber",
+          "result": "0 2D31322033343520363738"
+        },
+        {
+          "args": "202",
+          "function": "StrLocalizeNumber",
+          "result": "0 31203233342C3536"
+        },
+        {
+          "args": "203",
+          "function": "StrToLower",
+          "result": "0 312C3233342E352020DF2020666F782C20"
+        },
+        {
+          "args": "204",
+          "function": "StrDelocalizeNumber",
+          "result": "0 312E3233342C3536"
+        },
+        {
+          "args": "205",
+          "function": "StrNCat",
+          "result": "0 DF20666F78206E61EF76650A737570657263616C696672616769"
+        },
+        {
+          "args": "206",
+          "function": "StrIToA",
+          "result": "0 32313437343833363437"
+        },
+        {
+          "args": "207",
+          "function": "StrPrintF",
+          "result": "33 612030303030303030302C30303030306F2C2B33393636302C3746464646464646"
+        },
+        {
+          "args": "208",
+          "function": "FntCharsInWidth",
+          "result": "0 313720332030"
+        },
+        {
+          "args": "209",
+          "function": "StrDelocalizeNumber",
+          "result": "0 31322E3334352E36"
+        },
+        {
+          "args": "210",
+          "function": "StrNCopy",
+          "result": "0 7820206974277320312C3233342E352020636166E9096C617A792D646F672020"
+        },
+        {
+          "args": "211",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "212",
+          "function": "FntCharsInWidth",
+          "result": "0 323720352031"
+        },
+        {
+          "args": "213",
+          "function": "StrIToA",
+          "result": "0 363131"
+        },
+        {
+          "args": "214",
+          "function": "StrAToI",
+          "result": "604 "
+        },
+        {
+          "args": "215",
+          "function": "StrPrintF",
+          "result": "40 61202020202020202020202020362C2B2D3733342C46463338323241322C2D393434363932343438"
+        },
+        {
+          "args": "216",
+          "function": "StrPrintF",
+          "result": "23 6120203139363937C954C920202020202B302020202020"
+        },
+        {
+          "args": "217",
+          "function": "StrNCat",
+          "result": "0 42524F574E20517569636B20666F7820"
+        },
+        {
+          "args": "218",
+          "function": "FntCharsWidth",
+          "result": "14 "
+        },
+        {
+          "args": "219",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "220",
+          "function": "StrLocalizeNumber",
+          "result": "0 312C322C33"
+        },
+        {
+          "args": "221",
+          "function": "TimSecondsToDateTime",
+          "result": "1362477456 3030323430303339303030393030303530303033303739423030303330303234303033393030303930303035303030333037394230303033"
+        },
+        {
+          "args": "222",
+          "function": "StrPrintF",
+          "result": "15 252030202B30202020202020202030"
+        },
+        {
+          "args": "223",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "224",
+          "function": "FntCharsInWidth",
+          "result": "0 323720352030"
+        },
+        {
+          "args": "225",
+          "function": "StrIToA",
+          "result": "0 2D373832"
+        },
+        {
+          "args": "226",
+          "function": "StrNCat",
+          "result": "0 312C3233342E3520"
+        },
+        {
+          "args": "227",
+          "function": "StrDelocalizeNumber",
+          "result": "0 2D35"
+        },
+        {
+          "args": "228",
+          "function": "FntLineWidth",
+          "result": "0 "
+        },
+        {
+          "args": "229",
+          "function": "DayOfMonth",
+          "result": "4 "
+        },
+        {
+          "args": "230",
+          "function": "TimeToAscii",
+          "result": "0 363A3130"
+        },
+        {
+          "args": "231",
+          "function": "TimeToAscii",
+          "result": "0 312C3037"
+        },
+        {
+          "args": "232",
+          "function": "StrLocalizeNumber",
+          "result": "0 2D31322C3334352C363738"
+        },
+        {
+          "args": "233",
+          "function": "StrPrintF",
+          "result": "14 2032343434372C20203536323136"
+        },
+        {
+          "args": "234",
+          "function": "StrPrintF",
+          "result": "38 61202020202B353339352C323134373438333634372C303030303030302B352C2B3233303338"
+        },
+        {
+          "args": "235",
+          "function": "TimeToAscii",
+          "result": "0 343A353320706D"
+        },
+        {
+          "args": "236",
+          "function": "StrAToI",
+          "result": "2147483647 "
+        },
+        {
+          "args": "237",
+          "function": "FntCharsInWidth",
+          "result": "0 343220392031"
+        },
+        {
+          "args": "238",
+          "function": "FntCharsWidth",
+          "result": "84 "
+        },
+        {
+          "args": "239",
+          "function": "StrPrintF",
+          "result": "8 4646464646464636"
+        },
+        {
+          "args": "240",
+          "function": "StrNCopy",
+          "result": "0 636166E920636166E90AC66F6E20737570657263616C6966726167696C697374696320"
+        },
+        {
+          "args": "241",
+          "function": "StrNCaselessCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "242",
+          "function": "DateToAscii",
+          "result": "0 4E6F76656D6265722031393638"
+        },
+        {
+          "args": "243",
+          "function": "StrCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "244",
+          "function": "FntLineWidth",
+          "result": "95 "
+        },
+        {
+          "args": "245",
+          "function": "StrNCaselessCompare",
+          "result": "1 "
+        },
+        {
+          "args": "246",
+          "function": "StrToLower",
+          "result": "0 62726F776E20746865202D3720DF20"
+        },
+        {
+          "args": "247",
+          "function": "StrStr",
+          "result": "25 "
+        },
+        {
+          "args": "248",
+          "function": "StrPrintF",
+          "result": "10 61202B302D3620302020"
+        },
+        {
+          "args": "249",
+          "function": "StrLocalizeNumber",
+          "result": "0 312E322E33"
+        },
+        {
+          "args": "250",
+          "function": "StrPrintF",
+          "result": "37 252020202020202020662C30303030303032442C2032202020202020202C30303238363537"
+        },
+        {
+          "args": "251",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "252",
+          "function": "StrLocalizeNumber",
+          "result": "0 6E6F2C206E6F2C"
+        },
+        {
+          "args": "253",
+          "function": "TimeToAscii",
+          "result": "0 352E3433"
+        },
+        {
+          "args": "254",
+          "function": "StrPrintF",
+          "result": "31 25202020DF203030303030302038332B323134373438333634373030302B30"
+        },
+        {
+          "args": "255",
+          "function": "StrPrintF",
+          "result": "14 3F2C2B2D31313531313437383639"
+        },
+        {
+          "args": "256",
+          "function": "StrPrintF",
+          "result": "30 2520202020202020542C2B2C312C3233342E35206C617A792D646F672020"
+        },
+        {
+          "args": "257",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "258",
+          "function": "StrChr",
+          "result": "5 "
+        },
+        {
+          "args": "259",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "260",
+          "function": "StrNCopy",
+          "result": "0 "
+        },
+        {
+          "args": "261",
+          "function": "StrNCopy",
+          "result": "0 "
+        },
+        {
+          "args": "262",
+          "function": "StrCompare",
+          "result": "0 "
+        },
+        {
+          "args": "263",
+          "function": "StrCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "264",
+          "function": "FntLineWidth",
+          "result": "0 "
+        },
+        {
+          "args": "265",
+          "function": "StrLocalizeNumber",
+          "result": "0 6E6F20206E6F2C"
+        },
+        {
+          "args": "266",
+          "function": "DateToDays",
+          "result": "40746 "
+        },
+        {
+          "args": "267",
+          "function": "StrCompare",
+          "result": "0 "
+        },
+        {
+          "args": "268",
+          "function": "StrIToA",
+          "result": "0 32313437343833363437"
+        },
+        {
+          "args": "269",
+          "function": "StrNCompare",
+          "result": "0 "
+        },
+        {
+          "args": "270",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "271",
+          "function": "StrAToI",
+          "result": "0 "
+        },
+        {
+          "args": "272",
+          "function": "StrPrintF",
+          "result": "22 252020313930343320202C302C202020202B302C2B30"
+        },
+        {
+          "args": "273",
+          "function": "FntCharsInWidth",
+          "result": "0 36342031322031"
+        },
+        {
+          "args": "274",
+          "function": "FntCharsWidth",
+          "result": "64 "
+        },
+        {
+          "args": "275",
+          "function": "StrDelocalizeNumber",
+          "result": "0 2D35"
+        },
+        {
+          "args": "276",
+          "function": "DateToDOWDMFormat",
+          "result": "0 53756E20392F31312F3033"
+        },
+        {
+          "args": "277",
+          "function": "StrPrintF",
+          "result": "0 "
+        },
+        {
+          "args": "278",
+          "function": "StrPrintF",
+          "result": "13 252020302020202020202C2D39"
+        },
+        {
+          "args": "279",
+          "function": "DateToAscii",
+          "result": "0 3235204E6F762031393336"
+        },
+        {
+          "args": "280",
+          "function": "StrIToA",
+          "result": "0 32313437343833363437"
+        },
+        {
+          "args": "281",
+          "function": "StrNCaselessCompare",
+          "result": "0 "
+        },
+        {
+          "args": "282",
+          "function": "StrPrintF",
+          "result": "23 30303030304435312C2D343430312C3746464646464646"
+        },
+        {
+          "args": "283",
+          "function": "StrPrintF",
+          "result": "22 61202B32313437343833363437203030303033344445"
+        },
+        {
+          "args": "284",
+          "function": "TimeToAscii",
+          "result": "0 312E3130"
+        },
+        {
+          "args": "285",
+          "function": "FntCharsInWidth",
+          "result": "0 38312031372030"
+        },
+        {
+          "args": "286",
+          "function": "TimSecondsToDateTime",
+          "result": "2113789902 3030333630303039303030413030314130303031303742333030303230303241303033333030303330303139303030433037423230303035"
+        },
+        {
+          "args": "287",
+          "function": "StrChr",
+          "result": "-1 "
+        },
+        {
+          "args": "288",
+          "function": "StrCompare",
+          "result": "1 "
+        },
+        {
+          "args": "289",
+          "function": "StrStr",
+          "result": "6 "
+        },
+        {
+          "args": "290",
+          "function": "FntWordWrap",
+          "result": "3 "
+        },
+        {
+          "args": "291",
+          "function": "DateToAscii",
+          "result": "0 312F31372F3832"
+        },
+        {
+          "args": "292",
+          "function": "TimeToAscii",
+          "result": "0 313A3231"
+        },
+        {
+          "args": "293",
+          "function": "DaysInMonth",
+          "result": "31 "
+        },
+        {
+          "args": "294",
+          "function": "StrChr",
+          "result": "1 "
+        },
+        {
+          "args": "295",
+          "function": "StrNCaselessCompare",
+          "result": "-1 "
+        },
+        {
+          "args": "296",
+          "function": "StrIToH",
+          "result": "0 4646464646464643"
+        },
+        {
+          "args": "297",
+          "function": "FntCharsInWidth",
+          "result": "0 3020302031"
+        },
+        {
+          "args": "298",
+          "function": "StrStr",
+          "result": "-1 "
+        },
+        {
+          "args": "299",
+          "function": "TimeToAscii",
+          "result": "0 393A3530"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

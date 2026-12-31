@@ -1,0 +1,3 @@
+about = "The String, Font, Date and Time Managers called with arguments made at random, seed 1"
+configurations = ["iii-30"]
+timeout = 900
