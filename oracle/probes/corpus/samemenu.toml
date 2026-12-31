@@ -1,0 +1,117 @@
+about = "Every item of same's menus, each pictured and put away"
+program = "game-same"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+picture = "p0"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [23, 6]
+
+[[timeline]]
+at = 4.05
+tap = [18, 20]
+
+[[timeline]]
+at = 5.55
+picture = "p1"
+
+[[timeline]]
+at = 5.90
+tap = [14, 206]
+
+[[timeline]]
+at = 6.80
+tap = [23, 6]
+
+[[timeline]]
+at = 7.60
+tap = [18, 31]
+
+[[timeline]]
+at = 9.10
+picture = "p2"
+
+[[timeline]]
+at = 9.45
+tap = [80, 150]
+
+[[timeline]]
+at = 10.80
+tap = [14, 206]
+
+[[timeline]]
+at = 11.70
+tap = [23, 6]
+
+[[timeline]]
+at = 12.50
+tap = [18, 42]
+
+[[timeline]]
+at = 14.00
+picture = "p3"
+
+[[timeline]]
+at = 14.35
+tap = [14, 206]
+
+[[timeline]]
+at = 15.25
+tap = [23, 6]
+
+[[timeline]]
+at = 16.05
+tap = [18, 53]
+
+[[timeline]]
+at = 17.55
+picture = "p4"
+
+[[timeline]]
+at = 17.90
+tap = [80, 132]
+
+[[timeline]]
+at = 19.25
+tap = [14, 206]
+
+[[timeline]]
+at = 20.15
+tap = [23, 6]
+
+[[timeline]]
+at = 20.95
+tap = [18, 64]
+
+[[timeline]]
+at = 22.45
+picture = "p5"
+
+[[timeline]]
+at = 22.80
+tap = [14, 206]
+
+[[timeline]]
+at = 23.70
+tap = [23, 6]
+
+[[timeline]]
+at = 24.50
+tap = [18, 75]
+
+[[timeline]]
+at = 26.00
+picture = "p6"
+
+[[timeline]]
+at = 26.35
+tap = [25, 150]

@@ -408,7 +408,8 @@ impl Engine {
             }
             // DmDatabaseInfo, DmSetDatabaseInfo, DmNewHandle, DmSet and
             // MemLocalIDToLockedPtr, as DietLog sets up its databases.
-            0xA046 => 10_900.0,
+            // One of the ROM's, its header where it is, 6,830 (traced).
+            0xA046 => if self.rom_database(self.arg32(2)?).is_some() { 6_830.0 } else { 10_900.0 },
             0xA047 => 12_150.0,
             // DmNewHandle: 16,300 and 128 a resource of the program's, the
             // storage heap looked through past them (14 calls of 11
@@ -432,7 +433,7 @@ impl Engine {
             0xA200 => 1_340.0,
             // CategoryGetName of all the categories, and of one.
             0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
-            0xA158 => 19_360.0,
+            0xA158 => self.text_handle_clocks()?,
             // FldGetTextHandle: the same in each of three programs (66
             // calls, traced).
             0xA153 => 270.0,

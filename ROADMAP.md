@@ -2556,6 +2556,12 @@ here lined up one by one, gave all of them (`small_clocks.rs`), and a probe the
 shortcuts' and `StrPrintF`'s (`trapcost36`). Cavist's other pictures, and all
 of Tiny Life's, show memory never set.
 
+Of the next 80 programs' menus 75 agree. iRogue and JStones show what a stack
+word they never set held, Erace and Pong what the ticks seed, and one the
+memory in use, 65K for 66K, as before. `FldSetTextHandle` was charged one
+figure for every field: one of a single line is never laid out, and one of
+more costs by its text, as `FldSetText` does.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -1359,6 +1359,8 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `DmDatabaseSize` | 6,750, and 6,087 a record or resource: 1 to 125 of them, within 1,200 |
 | `FrmDeleteForm` | 7,200, and 360 an object, and 16,100 a field's text freed |
 | `Crc16CalcBlock` | 120.5 a byte |
+| `FldSetTextHandle` | A field of one line 19,330, and 24,900 where it had text; of more, as `FldSetText` and 2,600; given none, 2,810 and 12,900 |
+| `DmDatabaseInfo` | 10,900; of a database of the ROM's 6,830 |
 
 Some 140 more cost nearly the same whatever they are given, from
 `FrmSetEventHandler`'s 270 to `SysCopyStringResource`'s 33,000, and were charged nothing

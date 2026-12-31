@@ -1,0 +1,161 @@
+about = "Every item of strek's menus, each pictured and put away"
+program = "game-strek"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+tap = [25, 150]
+
+[[timeline]]
+at = 3.50
+picture = "p0"
+
+[[timeline]]
+at = 3.85
+tap = [14, 206]
+
+[[timeline]]
+at = 4.75
+tap = [23, 6]
+
+[[timeline]]
+at = 5.55
+tap = [18, 20]
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [14, 206]
+
+[[timeline]]
+at = 8.30
+tap = [70, 6]
+
+[[timeline]]
+at = 9.10
+tap = [56, 20]
+
+[[timeline]]
+at = 10.60
+picture = "p2"
+
+[[timeline]]
+at = 10.95
+tap = [80, 80]
+
+[[timeline]]
+at = 12.30
+tap = [14, 206]
+
+[[timeline]]
+at = 13.20
+tap = [70, 6]
+
+[[timeline]]
+at = 14.00
+tap = [56, 31]
+
+[[timeline]]
+at = 15.50
+picture = "p3"
+
+[[timeline]]
+at = 15.85
+tap = [14, 206]
+
+[[timeline]]
+at = 16.75
+tap = [70, 6]
+
+[[timeline]]
+at = 17.55
+tap = [56, 42]
+
+[[timeline]]
+at = 19.05
+picture = "p4"
+
+[[timeline]]
+at = 19.40
+tap = [25, 150]
+
+[[timeline]]
+at = 20.75
+tap = [14, 206]
+
+[[timeline]]
+at = 21.65
+tap = [70, 6]
+
+[[timeline]]
+at = 22.45
+tap = [56, 53]
+
+[[timeline]]
+at = 23.95
+picture = "p5"
+
+[[timeline]]
+at = 24.30
+tap = [80, 150]
+
+[[timeline]]
+at = 25.65
+tap = [14, 206]
+
+[[timeline]]
+at = 26.55
+tap = [70, 6]
+
+[[timeline]]
+at = 27.35
+tap = [56, 64]
+
+[[timeline]]
+at = 28.85
+picture = "p6"
+
+[[timeline]]
+at = 29.20
+tap = [25, 150]
+
+[[timeline]]
+at = 30.55
+tap = [14, 206]
+
+[[timeline]]
+at = 31.45
+tap = [70, 6]
+
+[[timeline]]
+at = 32.25
+tap = [56, 75]
+
+[[timeline]]
+at = 33.75
+picture = "p7"
+
+[[timeline]]
+at = 34.10
+tap = [14, 206]
+
+[[timeline]]
+at = 35.00
+tap = [70, 6]
+
+[[timeline]]
+at = 35.80
+tap = [56, 86]
+
+[[timeline]]
+at = 37.30
+picture = "p8"
+
+[[timeline]]
+at = 37.65
+tap = [25, 150]

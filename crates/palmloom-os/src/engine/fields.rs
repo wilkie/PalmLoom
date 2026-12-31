@@ -2697,13 +2697,35 @@ impl Engine {
     /// to 9,600, traced). With no handle, not measured apart: 15,200, what
     /// five calls of six took in earlier traces.
     pub(super) fn field_set_cost(&mut self) -> Result<f64, Stop> {
-        let (field, handle) = (self.field_arg()?, self.arg32(4)?);
         let (offset, size) = (u32::from(self.arg16(8)?), u32::from(self.arg16(10)?));
+        self.text_set_clocks(22_400.0, offset, size)
+    }
+
+    /// What `FldSetTextHandle` costs, in clocks. Of a field of one line,
+    /// whose text is not laid out, 19,330, and 24,900 where it had text to
+    /// let go; of more lines, as `FldSetText` and 2,600 more; given none,
+    /// 2,810, and 12,900 where it had (103 calls of ten programs, traced,
+    /// most within 1,500).
+    pub(super) fn text_handle_clocks(&self) -> Result<f64, Stop> {
+        let field = self.field_arg()?;
+        let had = self.read32(field + HANDLE)? != 0;
+        let single = self.field_attr(field)? & SINGLE_LINE != 0;
+        Ok(match (self.arg32(4)?, single, had) {
+            (0, _, false) => 2_810.0,
+            (0, _, true) => 12_900.0,
+            (_, true, false) => 19_330.0,
+            (_, true, true) => 24_900.0,
+            _ => self.text_set_clocks(25_000.0, 0, u32::MAX)?,
+        })
+    }
+
+    fn text_set_clocks(&self, base: f64, offset: u32, size: u32) -> Result<f64, Stop> {
+        let (field, handle) = (self.field_arg()?, self.arg32(4)?);
         let (_, _, width, height) = self.plain_rectangle(field + RECT)?;
         let font = self.byte(field + FONT)?;
         let (_, line) = Self::measured(font, b"")?;
         let room = (height / line).max(1);
-        let base = 22_400.0 + 240.0 * f64::from(room - 1);
+        let base = base + 240.0 * f64::from(room - 1);
         // A handle that is none is the call's to refuse.
         let Ok((at, _)) = self.handle(handle, "FldSetText") else {
             return Ok(15_200.0);
