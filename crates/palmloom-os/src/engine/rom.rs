@@ -347,8 +347,8 @@ impl Engine {
 
     /// `LocalID DmGetDatabase(UInt16 cardNo, UInt16 index)`: the ROM's
     /// first, in its directory's order [measured: case:dbdirectory]; then
-    /// those in RAM, in an order not measured, the probe's last; past
-    /// them, none [measured: case:smalledges#past the last].
+    /// those in RAM, in the order they were made [measured: case:dborder];
+    /// past them, none [measured: case:smalledges#past the last].
     pub(super) fn dm_get_database(&mut self) -> Answer {
         let index = usize::from(self.arg16(2)?);
         // None on a card that is not there [measured: case:cardinfo].
@@ -361,7 +361,7 @@ impl Engine {
     /// Every database's local ID, as `DmGetDatabase` gives them.
     fn directory(&self) -> Vec<u32> {
         let rom = self.rom_databases.iter().map(|database| database.id);
-        rom.chain(self.dm.made_ids()).chain((!self.dm.own_deleted).then_some(super::launched::SELF)).collect()
+        rom.chain(self.dm.ids_in_order()).collect()
     }
 
     fn card_zero(&mut self, trap: &str) -> Answer {

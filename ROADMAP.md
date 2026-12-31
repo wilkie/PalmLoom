@@ -2696,7 +2696,16 @@ that are not joined, and a program's start does so once itself
 gone to: its stack is its own, made by its own `pref` once the last one's is
 freed, below a table of its resources where it is the ROM's. So is it here now,
 and a program that names itself to `SysUIAppSwitch` is run again
-(`switchheap`). 134 differ, most of them in one picture of a menu.
+(`switchheap`). 134 differed then.
+
+The bits kept behind a dialog, unpacked on both sides, show what a program drew
+between pictures. ZDoc's had another database's name: `DmGetDatabase` gives
+those in RAM in the order they were made, the program's own among them and not
+last (`dborder`). `DlkGetSyncInfo` and `PwdExists` open the preferences too, as
+iRogue's heap told. 117 of the 2,206 differ now, and those looked into are
+memory never set: the bytes past a saved row's width, which are the ROM's stack
+(Duel, Senso), and a collector in the program that reads its stack for pointers
+(Push).
 
 ## Risks
 

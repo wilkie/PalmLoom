@@ -2,15 +2,16 @@
  * What the preferences' calls leave in the dynamic heap: chunks of a few
  * sizes made by MemPtrNew at a program's start, and again after each of
  * PrefGetPreference, PrefGetPreferences, PrefSetAppPreferences,
- * PrefGetAppPreferences and PrefGetAppPreferencesV10, none freed: where
- * each is.
+ * PrefGetAppPreferences, PrefGetAppPreferencesV10, PwdExists and
+ * DlkGetSyncInfo, none freed: where each is.
  */
 
 #include "probe.h"
+#include <DLServer.h>
 
 static const UInt16 sizes[] = { 12, 30, 20, 34, 8, 60, 14, 36 };
 #define SIZES (sizeof sizes / sizeof *sizes)
-static UInt32 places[6][SIZES];
+static UInt32 places[8][SIZES];
 
 static void make(Int16 round)
 {
@@ -54,6 +55,10 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     make(4);
     PrefGetAppPreferencesV10('PrHp', 1, &kept, sizeof kept);
     make(5);
+    PwdExists();
+    make(6);
+    DlkGetSyncInfo(0, 0, 0, 0, 0, 0);
+    make(7);
 
     if (!probeOpen())
         return 0;
@@ -63,6 +68,8 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     tell("after PrefSetAppPreferences", 3);
     tell("after PrefGetAppPreferences", 4);
     tell("after PrefGetAppPreferencesV10", 5);
+    tell("after PwdExists", 6);
+    tell("after DlkGetSyncInfo", 7);
     probeEnd();
     return 0;
 }

@@ -1448,9 +1448,16 @@ impl Engine {
 /// A handle's local ID: odd, as a handle's is on the reference; here the
 /// handle itself and one. Only an app info's is given.
 impl DataManager {
-    /// The databases made, in the order they were.
-    pub(super) fn made_ids(&self) -> impl Iterator<Item = u32> + '_ {
-        self.databases.iter().map(|database| database.id)
+    /// The databases in RAM, in the order they were made: the reset's,
+    /// the program's own, those made since. One deleted leaves no place,
+    /// and one renamed or written keeps its own [measured: case:dborder].
+    pub(super) fn ids_in_order(&self) -> impl Iterator<Item = u32> + '_ {
+        let made = move |by_program: bool| {
+            (self.databases.iter())
+                .filter(move |database| database.program_made == by_program)
+                .map(|database| database.id)
+        };
+        made(false).chain((!self.own_deleted).then_some(super::launched::SELF)).chain(made(true))
     }
 }
 

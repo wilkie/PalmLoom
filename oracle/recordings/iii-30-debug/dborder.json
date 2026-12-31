@@ -1,0 +1,389 @@
+{
+  "case": "dborder",
+  "caseHash": "sha256:9eee1ebe3ee7ffba1f498035206673dfdfa61a4732c2a7dfee20458ad09af51b",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "at the start 29",
+          "function": "database",
+          "result": "Unsaved Preferences"
+        },
+        {
+          "args": "at the start 30",
+          "function": "database",
+          "result": "Saved Preferences"
+        },
+        {
+          "args": "at the start 31",
+          "function": "database",
+          "result": "Graffiti ShortCuts"
+        },
+        {
+          "args": "at the start 32",
+          "function": "database",
+          "result": "Net Prefs"
+        },
+        {
+          "args": "at the start 33",
+          "function": "database",
+          "result": "AddressDB"
+        },
+        {
+          "args": "at the start 34",
+          "function": "database",
+          "result": "LauncherDB"
+        },
+        {
+          "args": "at the start 35",
+          "function": "database",
+          "result": "MemoDB"
+        },
+        {
+          "args": "at the start 36",
+          "function": "database",
+          "result": "ToDoDB"
+        },
+        {
+          "args": "at the start 37",
+          "function": "database",
+          "result": "MailDB"
+        },
+        {
+          "args": "at the start 38",
+          "function": "database",
+          "result": "NetworkDB"
+        },
+        {
+          "args": "at the start 39",
+          "function": "database",
+          "result": "System MIDI Sounds"
+        },
+        {
+          "args": "at the start 40",
+          "function": "database",
+          "result": "dborder"
+        },
+        {
+          "args": "three made 29",
+          "function": "database",
+          "result": "Unsaved Preferences"
+        },
+        {
+          "args": "three made 30",
+          "function": "database",
+          "result": "Saved Preferences"
+        },
+        {
+          "args": "three made 31",
+          "function": "database",
+          "result": "Graffiti ShortCuts"
+        },
+        {
+          "args": "three made 32",
+          "function": "database",
+          "result": "Net Prefs"
+        },
+        {
+          "args": "three made 33",
+          "function": "database",
+          "result": "AddressDB"
+        },
+        {
+          "args": "three made 34",
+          "function": "database",
+          "result": "LauncherDB"
+        },
+        {
+          "args": "three made 35",
+          "function": "database",
+          "result": "MemoDB"
+        },
+        {
+          "args": "three made 36",
+          "function": "database",
+          "result": "ToDoDB"
+        },
+        {
+          "args": "three made 37",
+          "function": "database",
+          "result": "MailDB"
+        },
+        {
+          "args": "three made 38",
+          "function": "database",
+          "result": "NetworkDB"
+        },
+        {
+          "args": "three made 39",
+          "function": "database",
+          "result": "System MIDI Sounds"
+        },
+        {
+          "args": "three made 40",
+          "function": "database",
+          "result": "dborder"
+        },
+        {
+          "args": "three made 41",
+          "function": "database",
+          "result": "Order one"
+        },
+        {
+          "args": "three made 42",
+          "function": "database",
+          "result": "Order two"
+        },
+        {
+          "args": "three made 43",
+          "function": "database",
+          "result": "Order three"
+        },
+        {
+          "args": "the second deleted 29",
+          "function": "database",
+          "result": "Unsaved Preferences"
+        },
+        {
+          "args": "the second deleted 30",
+          "function": "database",
+          "result": "Saved Preferences"
+        },
+        {
+          "args": "the second deleted 31",
+          "function": "database",
+          "result": "Graffiti ShortCuts"
+        },
+        {
+          "args": "the second deleted 32",
+          "function": "database",
+          "result": "Net Prefs"
+        },
+        {
+          "args": "the second deleted 33",
+          "function": "database",
+          "result": "AddressDB"
+        },
+        {
+          "args": "the second deleted 34",
+          "function": "database",
+          "result": "LauncherDB"
+        },
+        {
+          "args": "the second deleted 35",
+          "function": "database",
+          "result": "MemoDB"
+        },
+        {
+          "args": "the second deleted 36",
+          "function": "database",
+          "result": "ToDoDB"
+        },
+        {
+          "args": "the second deleted 37",
+          "function": "database",
+          "result": "MailDB"
+        },
+        {
+          "args": "the second deleted 38",
+          "function": "database",
+          "result": "NetworkDB"
+        },
+        {
+          "args": "the second deleted 39",
+          "function": "database",
+          "result": "System MIDI Sounds"
+        },
+        {
+          "args": "the second deleted 40",
+          "function": "database",
+          "result": "dborder"
+        },
+        {
+          "args": "the second deleted 41",
+          "function": "database",
+          "result": "Order one"
+        },
+        {
+          "args": "the second deleted 42",
+          "function": "database",
+          "result": "Order three"
+        },
+        {
+          "args": "a fourth made 29",
+          "function": "database",
+          "result": "Unsaved Preferences"
+        },
+        {
+          "args": "a fourth made 30",
+          "function": "database",
+          "result": "Saved Preferences"
+        },
+        {
+          "args": "a fourth made 31",
+          "function": "database",
+          "result": "Graffiti ShortCuts"
+        },
+        {
+          "args": "a fourth made 32",
+          "function": "database",
+          "result": "Net Prefs"
+        },
+        {
+          "args": "a fourth made 33",
+          "function": "database",
+          "result": "AddressDB"
+        },
+        {
+          "args": "a fourth made 34",
+          "function": "database",
+          "result": "LauncherDB"
+        },
+        {
+          "args": "a fourth made 35",
+          "function": "database",
+          "result": "MemoDB"
+        },
+        {
+          "args": "a fourth made 36",
+          "function": "database",
+          "result": "ToDoDB"
+        },
+        {
+          "args": "a fourth made 37",
+          "function": "database",
+          "result": "MailDB"
+        },
+        {
+          "args": "a fourth made 38",
+          "function": "database",
+          "result": "NetworkDB"
+        },
+        {
+          "args": "a fourth made 39",
+          "function": "database",
+          "result": "System MIDI Sounds"
+        },
+        {
+          "args": "a fourth made 40",
+          "function": "database",
+          "result": "dborder"
+        },
+        {
+          "args": "a fourth made 41",
+          "function": "database",
+          "result": "Order one"
+        },
+        {
+          "args": "a fourth made 42",
+          "function": "database",
+          "result": "Order three"
+        },
+        {
+          "args": "a fourth made 43",
+          "function": "database",
+          "result": "Order four"
+        },
+        {
+          "args": "the first renamed 29",
+          "function": "database",
+          "result": "Unsaved Preferences"
+        },
+        {
+          "args": "the first renamed 30",
+          "function": "database",
+          "result": "Saved Preferences"
+        },
+        {
+          "args": "the first renamed 31",
+          "function": "database",
+          "result": "Graffiti ShortCuts"
+        },
+        {
+          "args": "the first renamed 32",
+          "function": "database",
+          "result": "Net Prefs"
+        },
+        {
+          "args": "the first renamed 33",
+          "function": "database",
+          "result": "AddressDB"
+        },
+        {
+          "args": "the first renamed 34",
+          "function": "database",
+          "result": "LauncherDB"
+        },
+        {
+          "args": "the first renamed 35",
+          "function": "database",
+          "result": "MemoDB"
+        },
+        {
+          "args": "the first renamed 36",
+          "function": "database",
+          "result": "ToDoDB"
+        },
+        {
+          "args": "the first renamed 37",
+          "function": "database",
+          "result": "MailDB"
+        },
+        {
+          "args": "the first renamed 38",
+          "function": "database",
+          "result": "NetworkDB"
+        },
+        {
+          "args": "the first renamed 39",
+          "function": "database",
+          "result": "System MIDI Sounds"
+        },
+        {
+          "args": "the first renamed 40",
+          "function": "database",
+          "result": "dborder"
+        },
+        {
+          "args": "the first renamed 41",
+          "function": "database",
+          "result": "Order 1"
+        },
+        {
+          "args": "the first renamed 42",
+          "function": "database",
+          "result": "Order three"
+        },
+        {
+          "args": "the first renamed 43",
+          "function": "database",
+          "result": "Order four"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

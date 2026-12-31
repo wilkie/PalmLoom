@@ -171,6 +171,7 @@ impl Engine {
     /// others, a change counted; not again [measured: case:dlkprefs].
     pub(super) fn dlk_get_sync_info(&mut self) -> Answer {
         const SYSTEM: u32 = u32::from_be_bytes(*b"psys");
+        self.preferences_opened()?;
         if self.app_preference(false, SYSTEM, 4)?.is_none() {
             let mut prefs = [0u8; 44];
             prefs[..2].copy_from_slice(&[1, 2]);

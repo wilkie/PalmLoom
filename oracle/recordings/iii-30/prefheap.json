@@ -1,6 +1,6 @@
 {
   "case": "prefheap",
-  "caseHash": "sha256:898537553ec4e8077720d7f2f0de83a0d5b00aad5ba59326f338f4df725c2952",
+  "caseHash": "sha256:16dbc6b83f661c9f0bc84619c065f8e82be8ead2bbc54a91af0659030e33d0db",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -10,32 +10,42 @@
         {
           "args": "at the start",
           "function": "chunks",
-          "result": "86348 79580 79552 79510 79494 79426 79404 79360"
+          "result": "86348 79516 79488 79446 79430 79362 79340 79296"
         },
         {
           "args": "after PrefGetPreference",
           "function": "chunks",
-          "result": "79338 79294 79266 79224 79208 79140 79118 79074"
+          "result": "79274 79230 79202 79160 79144 79076 79054 79010"
         },
         {
           "args": "after PrefGetPreferences",
           "function": "chunks",
-          "result": "79052 79008 78980 78938 78922 78854 78832 78788"
+          "result": "78988 78944 78916 78874 78858 78790 78768 78724"
         },
         {
           "args": "after PrefSetAppPreferences",
           "function": "chunks",
-          "result": "78766 78722 78694 78652 78636 78568 78546 78502"
+          "result": "78702 78658 78630 78588 78572 78504 78482 78438"
         },
         {
           "args": "after PrefGetAppPreferences",
           "function": "chunks",
-          "result": "78480 78436 78408 78366 78350 78282 78260 78216"
+          "result": "78416 78372 78344 78302 78286 78218 78196 78152"
         },
         {
           "args": "after PrefGetAppPreferencesV10",
           "function": "chunks",
-          "result": "78194 78150 78122 78080 78064 77996 77974 77930"
+          "result": "78130 78086 78058 78016 78000 77932 77910 77866"
+        },
+        {
+          "args": "after PwdExists",
+          "function": "chunks",
+          "result": "77844 77800 77772 77730 77714 77646 77624 77580"
+        },
+        {
+          "args": "after DlkGetSyncInfo",
+          "function": "chunks",
+          "result": "77558 77514 77486 77444 77428 77360 77338 77294"
         }
       ]
     }

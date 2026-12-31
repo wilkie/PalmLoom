@@ -611,6 +611,7 @@ In the order that builds an engine:
 | `heapplace` | Where things a program is given are: each heap's start, chunks by pointer and by handle, a handle's top bit, a form, the globals, the stack, its code 1 and its handle |
 | `prefheap` | Where chunks are made at a program's start, and after each call of the preferences |
 | `switchheap` | Where the stack, the globals and new chunks are for a program switched to, twice, by itself |
+| `dborder` | The order `DmGetDatabase` gives the databases in RAM in, as they are made, deleted, renamed and written |
 | `dynheap` | MemHeapFreeBytes of the dynamic heap first thing, MemNumHeaps, MemHeapDynamic and MemHeapCompact of each heap |
 | `dynheap2` | As dynheap, with 8000 bytes more of globals |
 | `dmsearch` | DmSearchResource by handle and by type and ID, of the program's own resource, the system's and none; MemHandleSize of their handles |
@@ -962,6 +963,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `dynheap4` | Free runs of 69,678, 3,728, 44 and 24 bytes with their headers, each 8 less as its largest; a chunk under 64K |
 | `prefheap` | Each call of the preferences opens and closes their database, and so leaves a free run of 36 bytes and one of 14 where the next chunk would have been, not joined; a program's start does the same once. The same on both ROMs |
 | `switchheap` | A program that switches to itself is run again by the command it named. Its stack, globals and first chunks are where they were, all it left in the heap freed |
+| `dborder` | The databases in RAM come after the ROM's in the order they were made: the reset's, the probe, those it makes. One deleted leaves no place, the next made is last, and one renamed and written keeps its own |
 | `traps35` | 0xA304 writes the colours kept, black and white first, and keeps those given; 0xA33C answers and writes the program's SysAppInfoType, nil for the action code's |
 | `wincolors` | Drawn, erased and lines in the gray nearest the colour by its red, green and blue, its index not looked at; a one-bit bitmap in the foreground and background at two bits, as it is at one |
 | `winfirst` | WinGetFirstWindow the latest window made not deleted, the display with none; WinGetActiveWindow nil until EvtGetEvent's enter |

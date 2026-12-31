@@ -483,6 +483,7 @@ impl Engine {
     /// reset, none [measured: case:security#launch, the Security
     /// program's -Unassigned-].
     pub(super) fn pwd_exists(&mut self) -> Answer {
+        self.preferences_opened()?;
         self.cpu.registers.d[0] = u32::from(self.prefs.password.is_some());
         Ok(())
     }
