@@ -1,0 +1,225 @@
+about = "Rot13 Code played, left for the Launcher and the Memo Pad and come back to"
+program = "game-rot13c"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "0"
+
+[[timeline]]
+at = 2.35
+tap = [61, 111]
+
+[[timeline]]
+at = 3.35
+tap = [26, 93]
+
+[[timeline]]
+at = 3.80
+tap = [61, 111]
+
+[[timeline]]
+at = 5.10
+keys = "q"
+
+[[timeline]]
+at = 5.70
+tap = [63, 70]
+
+[[timeline]]
+at = 6.70
+tap = [14, 206]
+
+[[timeline]]
+at = 7.60
+tap = [45, 6]
+
+[[timeline]]
+at = 8.30
+tap = [51, 20]
+
+[[timeline]]
+at = 9.30
+tap = [79, 24]
+
+[[timeline]]
+at = 10.60
+tap = [61, 111]
+
+[[timeline]]
+at = 11.20
+button = "down"
+
+[[timeline]]
+at = 12.25
+tap = [134, 4]
+
+[[timeline]]
+at = 12.70
+tap = [79, 24]
+
+[[timeline]]
+at = 14.00
+tap = [14, 206]
+
+[[timeline]]
+at = 14.90
+tap = [45, 6]
+
+[[timeline]]
+at = 15.60
+tap = [51, 31]
+
+[[timeline]]
+at = 16.60
+tap = [63, 70]
+
+[[timeline]]
+at = 17.05
+button = "up"
+
+[[timeline]]
+at = 17.80
+tap = [61, 111]
+
+[[timeline]]
+at = 18.95
+tap = [61, 111]
+
+[[timeline]]
+at = 19.40
+tap = [14, 206]
+
+[[timeline]]
+at = 20.30
+tap = [81, 42]
+
+[[timeline]]
+at = 21.30
+tap = [61, 111]
+
+[[timeline]]
+at = 22.05
+button = "up"
+
+[[timeline]]
+at = 24.05
+tap = [63, 70]
+
+[[timeline]]
+at = 24.50
+tap = [79, 24]
+
+[[timeline]]
+at = 25.10
+tap = [79, 24]
+
+[[timeline]]
+at = 25.70
+tap = [63, 70]
+
+[[timeline]]
+at = 27.00
+keys = "x\ny"
+
+[[timeline]]
+at = 27.60
+tap = [79, 24]
+
+[[timeline]]
+at = 28.35
+tap = [79, 24]
+
+[[timeline]]
+at = 29.10
+tap = [63, 70]
+
+[[timeline]]
+at = 30.40
+tap = [14, 206]
+
+[[timeline]]
+at = 31.30
+tap = [51, 31]
+
+[[timeline]]
+at = 32.30
+tap = [61, 111]
+
+[[timeline]]
+at = 32.90
+tap = [42, 102]
+
+[[timeline]]
+at = 33.35
+tap = [109, 134]
+
+[[timeline]]
+at = 34.50
+button = "up"
+
+[[timeline]]
+at = 35.25
+tap = [63, 70]
+
+[[timeline]]
+at = 36.00
+tap = [63, 70]
+
+[[timeline]]
+at = 36.60
+tap = [63, 70]
+
+[[timeline]]
+at = 37.55
+picture = "p0"
+
+[[timeline]]
+at = 39.05
+tap = [14, 178]
+
+[[timeline]]
+at = 42.05
+picture = "p1"
+
+[[timeline]]
+at = 42.40
+tap = [127, 96]
+
+[[timeline]]
+at = 46.40
+picture = "p2"
+
+[[timeline]]
+at = 46.75
+tap = [61, 111]
+
+[[timeline]]
+at = 48.75
+picture = "p3"
+
+[[timeline]]
+at = 49.10
+tap = [14, 178]
+
+[[timeline]]
+at = 52.10
+tap = [24, 96]
+
+[[timeline]]
+at = 55.50
+picture = "p4"
+
+[[timeline]]
+at = 55.85
+tap = [14, 178]
+
+[[timeline]]
+at = 58.85
+tap = [127, 96]
+
+[[timeline]]
+at = 62.85
+picture = "p5"

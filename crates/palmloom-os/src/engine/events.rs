@@ -263,10 +263,12 @@ impl Events {
             && self.drag.is_none()
             && let Some((x, y, until)) = self.touch.take()
         {
-            let ticks = self.presses.last().map_or(0, |&(down, up, _)| up - down);
+            // As it was pressed, and entered among the presses again when it
+            // is taken.
+            let (at, ticks) = self.presses.pop().map_or((until, 0), |(down, up, _)| (down, up - down));
             self.pen_left = PenLeft::Nothing;
             self.entered_for_pen = false;
-            self.later.push_front(Later::Tap { x, y, at: until.saturating_sub(ticks).min(self.ticks), ticks });
+            self.later.push_front(Later::Tap { x, y, at: at.min(self.ticks), ticks });
         }
     }
 }
@@ -2366,12 +2368,14 @@ impl Engine {
     /// program busy, it is lifted no later for that, and its digitizer
     /// read on the same ticks [measured: case:corpus/sabtaps, its trace].
     /// Lifted already, it is taken as down from now, to be said lifted at
-    /// once (`already_lifted`).
+    /// once (`already_lifted`); the battery is read as it was lifted all
+    /// the same [measured: case:corpus/diapasonback, its trace].
     fn pressed(&mut self, (x, y): (i16, i16), at: u32, held: u32) {
         let now = self.events.ticks;
         let down = if at + held > now { at.min(now) } else { now };
         self.events.touch = Some((x, y, down + held));
-        self.events.presses.push((down, down + held, x));
+        let seen = at.min(now);
+        self.events.presses.push((seen, seen + held, x));
     }
 
     /// The next tap or keys asked for, the time passing to them: the pen

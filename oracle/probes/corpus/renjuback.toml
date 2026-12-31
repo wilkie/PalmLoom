@@ -1,0 +1,173 @@
+about = "Renju played, left for the Launcher and the Memo Pad and come back to"
+program = "game-renju"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "."
+
+[[timeline]]
+at = 2.20
+tap = [150, 7]
+
+[[timeline]]
+at = 2.95
+tap = [59, 7]
+
+[[timeline]]
+at = 4.50
+tap = [80, 143]
+
+[[timeline]]
+at = 5.50
+tap = [59, 7]
+
+[[timeline]]
+at = 6.25
+tap = [150, 7]
+
+[[timeline]]
+at = 7.40
+tap = [59, 7]
+
+[[timeline]]
+at = 8.00
+button = "up"
+
+[[timeline]]
+at = 8.75
+keys = "."
+
+[[timeline]]
+at = 9.90
+tap = [80, 151]
+
+[[timeline]]
+at = 10.90
+button = "down"
+
+[[timeline]]
+at = 11.65
+tap = [93, 7]
+
+[[timeline]]
+at = 12.95
+tap = [137, 7]
+
+[[timeline]]
+at = 13.55
+tap = [24, 151]
+
+[[timeline]]
+at = 14.55
+tap = [93, 7]
+
+[[timeline]]
+at = 16.10
+tap = [137, 7]
+
+[[timeline]]
+at = 16.70
+tap = [14, 206]
+
+[[timeline]]
+at = 17.60
+tap = [15, 6]
+
+[[timeline]]
+at = 18.30
+tap = [20, 31]
+
+[[timeline]]
+at = 19.30
+tap = [150, 7]
+
+[[timeline]]
+at = 20.85
+tap = [24, 151]
+
+[[timeline]]
+at = 21.45
+keys = "q"
+
+[[timeline]]
+at = 22.05
+tap = [16, 151]
+
+[[timeline]]
+at = 23.60
+tap = [137, 7]
+
+[[timeline]]
+at = 24.20
+button = "up"
+
+[[timeline]]
+at = 24.95
+tap = [93, 7]
+
+[[timeline]]
+at = 26.10
+keys = "q"
+
+[[timeline]]
+at = 26.70
+tap = [59, 7]
+
+[[timeline]]
+at = 27.30
+tap = [93, 7]
+
+[[timeline]]
+at = 28.50
+picture = "p0"
+
+[[timeline]]
+at = 30.00
+tap = [14, 178]
+
+[[timeline]]
+at = 33.00
+picture = "p1"
+
+[[timeline]]
+at = 33.35
+tap = [127, 96]
+
+[[timeline]]
+at = 37.35
+picture = "p2"
+
+[[timeline]]
+at = 37.70
+tap = [150, 7]
+
+[[timeline]]
+at = 39.70
+picture = "p3"
+
+[[timeline]]
+at = 40.05
+tap = [14, 178]
+
+[[timeline]]
+at = 43.05
+tap = [24, 96]
+
+[[timeline]]
+at = 46.45
+picture = "p4"
+
+[[timeline]]
+at = 46.80
+tap = [14, 178]
+
+[[timeline]]
+at = 49.80
+tap = [127, 96]
+
+[[timeline]]
+at = 53.80
+picture = "p5"

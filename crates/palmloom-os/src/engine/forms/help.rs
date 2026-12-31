@@ -86,7 +86,9 @@ impl Engine {
         // corner under the lower arrow white].
         self.help_scrollers(form, field, (up, down))?;
         'shown: loop {
-            if self.dialog_left_over()? {
+            // The program asked to stop already, as by a dialog it was left
+            // from: drawn, and left at once [measured: case:corpus/duelback].
+            if self.stop_queued() || self.dialog_left_over()? {
                 break;
             }
             // Keys typed, dropped [measured: case:dialogkeys].

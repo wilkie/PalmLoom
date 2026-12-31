@@ -2524,6 +2524,17 @@ the running program's own button's (`corpus/wwalk305`, once the launch took its
 time). Left out: FPS Utility (the memory gap), and Star Battle, Go Moku,
 Balloon and ChessGenius, whose pictures follow a tick or a clock's second.
 
+Of the next 120 such walks 106 agreed. Four showed two faults. A tap a busy
+program came to late was entered as pressed and lifted late, and the system
+reads the battery as the pen is lifted, so the Launcher's gauge stood at
+another level (`corpus/diapasonback`, `corpus/roadback`,
+`corpus/alphashwback`). `FrmHelp` with an `appStopEvent` queued draws the Tips
+and leaves them at once; ours waited for Done (`corpus/duelback`). Of the ten
+others, four are a picture within three hundredths of a second of a blink or an
+animation's step; two are dealt at random from the
+tick, one follows a chess program's thinking and one a clock's melting digits;
+and two show memory the program never set.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

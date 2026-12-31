@@ -1,0 +1,205 @@
+about = "Dinky Pad played, left for the Launcher and the Memo Pad and come back to"
+program = "game-dinkypad"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [75, 6]
+
+[[timeline]]
+at = 3.80
+tap = [81, 42]
+
+[[timeline]]
+at = 4.80
+tap = [96, 153]
+
+[[timeline]]
+at = 6.10
+keys = "q"
+
+[[timeline]]
+at = 6.70
+tap = [16, 153]
+
+[[timeline]]
+at = 7.45
+tap = [70, 153]
+
+[[timeline]]
+at = 8.60
+tap = [126, 153]
+
+[[timeline]]
+at = 9.35
+keys = "7"
+
+[[timeline]]
+at = 9.95
+tap = [108, 117]
+
+[[timeline]]
+at = 11.10
+tap = [96, 153]
+
+[[timeline]]
+at = 11.85
+tap = [25, 146]
+
+[[timeline]]
+at = 12.45
+tap = [108, 117]
+
+[[timeline]]
+at = 13.60
+tap = [80, 143]
+
+[[timeline]]
+at = 14.20
+tap = [108, 117]
+
+[[timeline]]
+at = 15.20
+tap = [14, 206]
+
+[[timeline]]
+at = 16.10
+tap = [45, 6]
+
+[[timeline]]
+at = 16.80
+tap = [81, 53]
+
+[[timeline]]
+at = 18.35
+tap = [153, 149]
+
+[[timeline]]
+at = 18.95
+button = "down"
+
+[[timeline]]
+at = 19.70
+tap = [96, 153]
+
+[[timeline]]
+at = 21.00
+keys = "a"
+
+[[timeline]]
+at = 21.60
+tap = [14, 206]
+
+[[timeline]]
+at = 22.50
+tap = [45, 6]
+
+[[timeline]]
+at = 23.20
+tap = [81, 31]
+
+[[timeline]]
+at = 24.20
+tap = [14, 206]
+
+[[timeline]]
+at = 25.10
+tap = [75, 6]
+
+[[timeline]]
+at = 25.80
+tap = [51, 53]
+
+[[timeline]]
+at = 27.35
+tap = [18, 98]
+
+[[timeline]]
+at = 28.10
+tap = [157, 105]
+
+[[timeline]]
+at = 29.10
+tap = [153, 138]
+
+[[timeline]]
+at = 30.40
+keys = "x\ny"
+
+[[timeline]]
+at = 31.00
+tap = [16, 153]
+
+[[timeline]]
+at = 32.00
+tap = [14, 206]
+
+[[timeline]]
+at = 32.90
+tap = [15, 6]
+
+[[timeline]]
+at = 33.60
+tap = [81, 20]
+
+[[timeline]]
+at = 34.80
+picture = "p0"
+
+[[timeline]]
+at = 36.30
+tap = [14, 178]
+
+[[timeline]]
+at = 39.30
+picture = "p1"
+
+[[timeline]]
+at = 39.65
+tap = [24, 64]
+
+[[timeline]]
+at = 43.65
+picture = "p2"
+
+[[timeline]]
+at = 44.00
+tap = [75, 6]
+
+[[timeline]]
+at = 46.00
+picture = "p3"
+
+[[timeline]]
+at = 46.35
+tap = [14, 178]
+
+[[timeline]]
+at = 49.35
+tap = [75, 96]
+
+[[timeline]]
+at = 52.75
+picture = "p4"
+
+[[timeline]]
+at = 53.10
+tap = [14, 178]
+
+[[timeline]]
+at = 56.10
+tap = [24, 64]
+
+[[timeline]]
+at = 60.10
+picture = "p5"
