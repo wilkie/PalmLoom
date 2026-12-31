@@ -1,0 +1,173 @@
+about = "OXO: tapped and typed at, a second play"
+program = "game-oxo"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [35, 146]
+
+[[timeline]]
+at = 2.35
+tap = [28, 55]
+
+[[timeline]]
+at = 3.35
+tap = [69, 34]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [125, 34]
+
+[[timeline]]
+at = 5.65
+tap = [35, 146]
+
+[[timeline]]
+at = 6.40
+tap = [12, 58]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.55
+button = "up"
+
+[[timeline]]
+at = 8.30
+button = "up"
+
+[[timeline]]
+at = 9.05
+tap = [39, 40]
+
+[[timeline]]
+at = 9.85
+picture = "p2"
+
+[[timeline]]
+at = 10.20
+button = "up"
+
+[[timeline]]
+at = 10.95
+button = "down"
+
+[[timeline]]
+at = 11.70
+tap = [14, 206]
+
+[[timeline]]
+at = 12.60
+tap = [45, 6]
+
+[[timeline]]
+at = 13.30
+tap = [51, 31]
+
+[[timeline]]
+at = 14.50
+picture = "p3"
+
+[[timeline]]
+at = 14.85
+tap = [24, 151]
+
+[[timeline]]
+at = 15.45
+tap = [152, 115]
+
+[[timeline]]
+at = 16.45
+tap = [80, 143]
+
+[[timeline]]
+at = 17.40
+picture = "p4"
+
+[[timeline]]
+at = 17.75
+tap = [59, 35]
+
+[[timeline]]
+at = 18.35
+tap = [14, 206]
+
+[[timeline]]
+at = 19.25
+tap = [75, 6]
+
+[[timeline]]
+at = 19.95
+tap = [81, 42]
+
+[[timeline]]
+at = 20.95
+tap = [35, 146]
+
+[[timeline]]
+at = 22.15
+picture = "p5"
+
+[[timeline]]
+at = 22.50
+tap = [14, 206]
+
+[[timeline]]
+at = 23.40
+tap = [45, 6]
+
+[[timeline]]
+at = 24.10
+tap = [51, 42]
+
+[[timeline]]
+at = 25.10
+tap = [65, 58]
+
+[[timeline]]
+at = 26.10
+tap = [60, 33]
+
+[[timeline]]
+at = 27.30
+picture = "p6"
+
+[[timeline]]
+at = 27.65
+keys = "Hi"
+
+[[timeline]]
+at = 28.25
+tap = [102, 63]
+
+[[timeline]]
+at = 29.00
+tap = [35, 146]
+
+[[timeline]]
+at = 30.20
+picture = "p7"
+
+[[timeline]]
+at = 30.55
+button = "down"
+
+[[timeline]]
+at = 31.30
+tap = [49, 41]
+
+[[timeline]]
+at = 31.90
+tap = [80, 151]
+
+[[timeline]]
+at = 33.10
+picture = "p8"

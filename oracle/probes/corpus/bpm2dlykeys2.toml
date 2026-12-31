@@ -1,0 +1,157 @@
+about = "BPM2Delay: tapped and typed at, a second play"
+program = "game-bpm2dly"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [73, 28]
+
+[[timeline]]
+at = 2.35
+tap = [16, 151]
+
+[[timeline]]
+at = 2.95
+tap = [80, 60]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+keys = "q"
+
+[[timeline]]
+at = 4.70
+tap = [49, 121]
+
+[[timeline]]
+at = 5.30
+tap = [84, 125]
+
+[[timeline]]
+at = 6.10
+picture = "p1"
+
+[[timeline]]
+at = 6.45
+tap = [10, 130]
+
+[[timeline]]
+at = 7.45
+tap = [80, 151]
+
+[[timeline]]
+at = 8.20
+tap = [84, 66]
+
+[[timeline]]
+at = 9.00
+picture = "p2"
+
+[[timeline]]
+at = 9.35
+keys = "a"
+
+[[timeline]]
+at = 9.95
+tap = [80, 60]
+
+[[timeline]]
+at = 10.70
+tap = [80, 60]
+
+[[timeline]]
+at = 11.65
+picture = "p3"
+
+[[timeline]]
+at = 12.00
+tap = [80, 60]
+
+[[timeline]]
+at = 12.75
+keys = "7"
+
+[[timeline]]
+at = 13.35
+tap = [150, 105]
+
+[[timeline]]
+at = 14.15
+picture = "p4"
+
+[[timeline]]
+at = 14.50
+button = "down"
+
+[[timeline]]
+at = 15.25
+tap = [80, 151]
+
+[[timeline]]
+at = 16.25
+tap = [80, 151]
+
+[[timeline]]
+at = 17.45
+picture = "p5"
+
+[[timeline]]
+at = 17.80
+tap = [128, 28]
+
+[[timeline]]
+at = 18.40
+tap = [80, 143]
+
+[[timeline]]
+at = 19.00
+tap = [80, 60]
+
+[[timeline]]
+at = 19.95
+picture = "p6"
+
+[[timeline]]
+at = 20.30
+tap = [55, 148]
+
+[[timeline]]
+at = 20.90
+tap = [14, 206]
+
+[[timeline]]
+at = 21.80
+tap = [15, 6]
+
+[[timeline]]
+at = 22.50
+tap = [81, 53]
+
+[[timeline]]
+at = 23.50
+button = "up"
+
+[[timeline]]
+at = 24.45
+picture = "p7"
+
+[[timeline]]
+at = 24.80
+tap = [55, 148]
+
+[[timeline]]
+at = 25.40
+tap = [55, 148]
+
+[[timeline]]
+at = 26.00
+tap = [55, 148]
+
+[[timeline]]
+at = 26.80
+picture = "p8"

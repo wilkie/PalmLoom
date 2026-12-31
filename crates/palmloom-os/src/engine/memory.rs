@@ -765,6 +765,7 @@ impl Engine {
     /// [measured: case:memory#heap/a pointer of a million bytes is nil];
     /// nil of no bytes [measured: case:memzero].
     pub(super) fn mem_ptr_new(&mut self) -> Answer {
+        self.own_info()?;
         let size = self.arg32(0)?;
         if size == 0 {
             self.cpu.registers.a[0] = 0;
@@ -1056,6 +1057,9 @@ impl Engine {
     /// holds]; nil of no bytes, as HotSync's Conduit Setup asks for
     /// [measured: case:memzero].
     pub(super) fn mem_handle_new(&mut self) -> Answer {
+        // Whose the chunk is, by the program's `SysAppInfoType`, as
+        // `MemPtrNew` looks too [read out: Palm III ROM 3.0 +$9F5E, +$99FE].
+        self.own_info()?;
         let size = self.arg32(0)?;
         if size == 0 {
             self.cpu.registers.a[0] = 0;

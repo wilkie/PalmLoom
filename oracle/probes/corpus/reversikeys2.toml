@@ -1,0 +1,173 @@
+about = "Reversi: tapped and typed at, a second play"
+program = "game-reversi"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 151]
+
+[[timeline]]
+at = 2.35
+keys = "12"
+
+[[timeline]]
+at = 2.95
+tap = [14, 206]
+
+[[timeline]]
+at = 3.85
+tap = [75, 6]
+
+[[timeline]]
+at = 4.55
+tap = [81, 31]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+button = "down"
+
+[[timeline]]
+at = 6.85
+tap = [120, 6]
+
+[[timeline]]
+at = 7.85
+keys = "Hi"
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [120, 6]
+
+[[timeline]]
+at = 9.75
+tap = [14, 206]
+
+[[timeline]]
+at = 10.65
+tap = [75, 6]
+
+[[timeline]]
+at = 11.35
+tap = [51, 20]
+
+[[timeline]]
+at = 12.35
+tap = [120, 6]
+
+[[timeline]]
+at = 13.15
+picture = "p2"
+
+[[timeline]]
+at = 13.50
+tap = [120, 6]
+
+[[timeline]]
+at = 14.25
+tap = [16, 151]
+
+[[timeline]]
+at = 15.00
+tap = [16, 151]
+
+[[timeline]]
+at = 15.95
+picture = "p3"
+
+[[timeline]]
+at = 16.30
+tap = [58, 152]
+
+[[timeline]]
+at = 17.30
+tap = [120, 6]
+
+[[timeline]]
+at = 17.90
+tap = [120, 6]
+
+[[timeline]]
+at = 18.70
+picture = "p4"
+
+[[timeline]]
+at = 19.05
+tap = [16, 151]
+
+[[timeline]]
+at = 19.80
+tap = [86, 63]
+
+[[timeline]]
+at = 20.55
+tap = [14, 206]
+
+[[timeline]]
+at = 21.45
+tap = [75, 6]
+
+[[timeline]]
+at = 22.15
+tap = [51, 31]
+
+[[timeline]]
+at = 23.35
+picture = "p5"
+
+[[timeline]]
+at = 23.70
+tap = [120, 6]
+
+[[timeline]]
+at = 24.45
+tap = [24, 151]
+
+[[timeline]]
+at = 25.20
+tap = [120, 6]
+
+[[timeline]]
+at = 26.00
+picture = "p6"
+
+[[timeline]]
+at = 26.35
+tap = [120, 6]
+
+[[timeline]]
+at = 27.10
+tap = [120, 6]
+
+[[timeline]]
+at = 27.70
+tap = [120, 6]
+
+[[timeline]]
+at = 28.90
+picture = "p7"
+
+[[timeline]]
+at = 29.25
+tap = [155, 84]
+
+[[timeline]]
+at = 30.00
+tap = [120, 6]
+
+[[timeline]]
+at = 30.75
+tap = [16, 151]
+
+[[timeline]]
+at = 31.55
+picture = "p8"

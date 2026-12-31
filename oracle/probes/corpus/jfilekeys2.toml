@@ -1,0 +1,181 @@
+about = "JFile: tapped and typed at, a second play"
+program = "game-jfile"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 143]
+
+[[timeline]]
+at = 2.60
+tap = [14, 206]
+
+[[timeline]]
+at = 3.50
+tap = [45, 6]
+
+[[timeline]]
+at = 4.20
+tap = [81, 42]
+
+[[timeline]]
+at = 5.20
+tap = [14, 206]
+
+[[timeline]]
+at = 6.10
+tap = [15, 6]
+
+[[timeline]]
+at = 6.80
+tap = [81, 42]
+
+[[timeline]]
+at = 8.00
+picture = "p0"
+
+[[timeline]]
+at = 8.35
+tap = [108, 102]
+
+[[timeline]]
+at = 8.95
+tap = [14, 206]
+
+[[timeline]]
+at = 9.85
+tap = [15, 6]
+
+[[timeline]]
+at = 10.55
+tap = [51, 53]
+
+[[timeline]]
+at = 11.55
+tap = [152, 117]
+
+[[timeline]]
+at = 12.75
+picture = "p1"
+
+[[timeline]]
+at = 13.10
+tap = [80, 151]
+
+[[timeline]]
+at = 14.10
+tap = [16, 151]
+
+[[timeline]]
+at = 15.10
+keys = "x\ny"
+
+[[timeline]]
+at = 15.90
+picture = "p2"
+
+[[timeline]]
+at = 16.25
+tap = [48, 152]
+
+[[timeline]]
+at = 16.85
+tap = [152, 156]
+
+[[timeline]]
+at = 17.85
+tap = [78, 152]
+
+[[timeline]]
+at = 18.80
+picture = "p3"
+
+[[timeline]]
+at = 19.15
+tap = [65, 108]
+
+[[timeline]]
+at = 20.15
+tap = [16, 151]
+
+[[timeline]]
+at = 20.75
+tap = [80, 151]
+
+[[timeline]]
+at = 21.70
+picture = "p4"
+
+[[timeline]]
+at = 22.05
+tap = [75, 152]
+
+[[timeline]]
+at = 23.05
+tap = [104, 152]
+
+[[timeline]]
+at = 23.80
+tap = [14, 206]
+
+[[timeline]]
+at = 24.70
+tap = [75, 6]
+
+[[timeline]]
+at = 25.40
+tap = [20, 42]
+
+[[timeline]]
+at = 26.60
+picture = "p5"
+
+[[timeline]]
+at = 26.95
+tap = [111, 127]
+
+[[timeline]]
+at = 27.95
+tap = [78, 152]
+
+[[timeline]]
+at = 28.70
+tap = [78, 152]
+
+[[timeline]]
+at = 29.50
+picture = "p6"
+
+[[timeline]]
+at = 29.85
+tap = [144, 6]
+
+[[timeline]]
+at = 30.60
+tap = [107, 106]
+
+[[timeline]]
+at = 31.60
+keys = "a"
+
+[[timeline]]
+at = 32.40
+picture = "p7"
+
+[[timeline]]
+at = 32.75
+button = "down"
+
+[[timeline]]
+at = 33.50
+tap = [80, 151]
+
+[[timeline]]
+at = 34.10
+keys = "7"
+
+[[timeline]]
+at = 34.90
+picture = "p8"

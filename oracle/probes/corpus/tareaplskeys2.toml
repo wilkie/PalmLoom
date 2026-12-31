@@ -1,0 +1,173 @@
+about = "Tarea PLUS: tapped and typed at, a second play"
+program = "game-tareapls"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [15, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 31]
+
+[[timeline]]
+at = 4.20
+tap = [116, 22]
+
+[[timeline]]
+at = 4.95
+tap = [151, 147]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [84, 108]
+
+[[timeline]]
+at = 6.85
+button = "up"
+
+[[timeline]]
+at = 7.60
+tap = [110, 151]
+
+[[timeline]]
+at = 8.80
+picture = "p1"
+
+[[timeline]]
+at = 9.15
+tap = [24, 151]
+
+[[timeline]]
+at = 10.15
+tap = [14, 206]
+
+[[timeline]]
+at = 11.05
+tap = [15, 6]
+
+[[timeline]]
+at = 11.75
+tap = [20, 42]
+
+[[timeline]]
+at = 12.75
+tap = [14, 206]
+
+[[timeline]]
+at = 13.65
+tap = [75, 6]
+
+[[timeline]]
+at = 14.35
+tap = [81, 31]
+
+[[timeline]]
+at = 15.55
+picture = "p2"
+
+[[timeline]]
+at = 15.90
+tap = [109, 113]
+
+[[timeline]]
+at = 16.90
+tap = [137, 17]
+
+[[timeline]]
+at = 17.90
+keys = "q"
+
+[[timeline]]
+at = 18.70
+picture = "p3"
+
+[[timeline]]
+at = 19.05
+tap = [70, 151]
+
+[[timeline]]
+at = 19.80
+button = "down"
+
+[[timeline]]
+at = 20.55
+tap = [24, 151]
+
+[[timeline]]
+at = 21.50
+picture = "p4"
+
+[[timeline]]
+at = 21.85
+tap = [107, 54]
+
+[[timeline]]
+at = 22.60
+tap = [12, 101]
+
+[[timeline]]
+at = 23.60
+keys = "Hi"
+
+[[timeline]]
+at = 24.40
+picture = "p5"
+
+[[timeline]]
+at = 24.75
+tap = [115, 57]
+
+[[timeline]]
+at = 25.35
+tap = [33, 151]
+
+[[timeline]]
+at = 26.10
+tap = [80, 143]
+
+[[timeline]]
+at = 26.90
+picture = "p6"
+
+[[timeline]]
+at = 27.25
+tap = [49, 151]
+
+[[timeline]]
+at = 27.85
+button = "up"
+
+[[timeline]]
+at = 28.60
+button = "up"
+
+[[timeline]]
+at = 29.55
+picture = "p7"
+
+[[timeline]]
+at = 29.90
+tap = [43, 119]
+
+[[timeline]]
+at = 30.65
+tap = [55, 56]
+
+[[timeline]]
+at = 31.25
+tap = [8, 151]
+
+[[timeline]]
+at = 32.05
+picture = "p8"

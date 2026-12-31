@@ -945,6 +945,13 @@ impl Engine {
         self.woken_by_pen(at);
         self.events.drag = None;
         self.pressed((x, y), at, ticks);
+        // Lifted already, the dialog come late to it: not waited for, nor
+        // the time it was held spent again [measured:
+        // case:corpus/di27keys2, five taps made before its alert, traced].
+        let now = self.events.ticks;
+        if at + ticks <= now {
+            self.events.touch = Some((x, y, now));
+        }
         self.events.pen = (x, y, true);
         self.events.said_down = true;
         self.events.entered_for_pen = false;

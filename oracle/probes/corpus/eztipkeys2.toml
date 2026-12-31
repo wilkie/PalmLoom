@@ -1,0 +1,173 @@
+about = "EZTip: tapped and typed at, a second play"
+program = "game-eztip"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [85, 72]
+
+[[timeline]]
+at = 2.20
+tap = [78, 60]
+
+[[timeline]]
+at = 3.20
+keys = "."
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [16, 151]
+
+[[timeline]]
+at = 5.35
+keys = "a"
+
+[[timeline]]
+at = 5.95
+tap = [6, 106]
+
+[[timeline]]
+at = 6.90
+picture = "p1"
+
+[[timeline]]
+at = 7.25
+tap = [16, 151]
+
+[[timeline]]
+at = 7.85
+tap = [16, 151]
+
+[[timeline]]
+at = 8.85
+tap = [16, 151]
+
+[[timeline]]
+at = 9.65
+picture = "p2"
+
+[[timeline]]
+at = 10.00
+button = "up"
+
+[[timeline]]
+at = 10.75
+tap = [88, 111]
+
+[[timeline]]
+at = 11.35
+tap = [140, 125]
+
+[[timeline]]
+at = 12.55
+picture = "p3"
+
+[[timeline]]
+at = 12.90
+tap = [14, 206]
+
+[[timeline]]
+at = 13.80
+tap = [75, 6]
+
+[[timeline]]
+at = 14.50
+tap = [51, 42]
+
+[[timeline]]
+at = 15.50
+tap = [152, 148]
+
+[[timeline]]
+at = 16.50
+button = "down"
+
+[[timeline]]
+at = 17.45
+picture = "p4"
+
+[[timeline]]
+at = 17.80
+tap = [80, 151]
+
+[[timeline]]
+at = 18.55
+tap = [114, 149]
+
+[[timeline]]
+at = 19.30
+tap = [14, 206]
+
+[[timeline]]
+at = 20.20
+tap = [45, 6]
+
+[[timeline]]
+at = 20.90
+tap = [20, 20]
+
+[[timeline]]
+at = 22.10
+picture = "p5"
+
+[[timeline]]
+at = 22.45
+tap = [16, 151]
+
+[[timeline]]
+at = 23.20
+tap = [118, 130]
+
+[[timeline]]
+at = 23.95
+tap = [15, 153]
+
+[[timeline]]
+at = 24.75
+picture = "p6"
+
+[[timeline]]
+at = 25.10
+tap = [118, 130]
+
+[[timeline]]
+at = 25.70
+tap = [24, 151]
+
+[[timeline]]
+at = 26.70
+keys = "a"
+
+[[timeline]]
+at = 27.50
+picture = "p7"
+
+[[timeline]]
+at = 27.85
+tap = [78, 80]
+
+[[timeline]]
+at = 28.85
+tap = [117, 111]
+
+[[timeline]]
+at = 29.45
+tap = [14, 206]
+
+[[timeline]]
+at = 30.35
+tap = [45, 6]
+
+[[timeline]]
+at = 31.05
+tap = [51, 42]
+
+[[timeline]]
+at = 32.25
+picture = "p8"

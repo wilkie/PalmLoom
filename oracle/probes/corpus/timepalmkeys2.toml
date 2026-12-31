@@ -1,0 +1,173 @@
+about = "TimePAL: tapped and typed at, a second play"
+program = "game-timepalm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [98, 83]
+
+[[timeline]]
+at = 2.60
+tap = [12, 25]
+
+[[timeline]]
+at = 3.60
+tap = [103, 68]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+button = "up"
+
+[[timeline]]
+at = 5.65
+tap = [59, 53]
+
+[[timeline]]
+at = 6.25
+tap = [37, 61]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+tap = [58, 38]
+
+[[timeline]]
+at = 8.55
+tap = [103, 68]
+
+[[timeline]]
+at = 9.55
+tap = [14, 206]
+
+[[timeline]]
+at = 10.45
+tap = [15, 6]
+
+[[timeline]]
+at = 11.15
+tap = [81, 20]
+
+[[timeline]]
+at = 12.35
+picture = "p2"
+
+[[timeline]]
+at = 12.70
+tap = [23, 138]
+
+[[timeline]]
+at = 13.45
+tap = [59, 53]
+
+[[timeline]]
+at = 14.45
+tap = [14, 206]
+
+[[timeline]]
+at = 15.35
+tap = [15, 6]
+
+[[timeline]]
+at = 16.05
+tap = [20, 20]
+
+[[timeline]]
+at = 17.25
+picture = "p3"
+
+[[timeline]]
+at = 17.60
+tap = [80, 143]
+
+[[timeline]]
+at = 18.60
+tap = [98, 83]
+
+[[timeline]]
+at = 19.60
+tap = [58, 38]
+
+[[timeline]]
+at = 20.80
+picture = "p4"
+
+[[timeline]]
+at = 21.15
+tap = [80, 143]
+
+[[timeline]]
+at = 21.75
+tap = [58, 38]
+
+[[timeline]]
+at = 22.35
+tap = [14, 206]
+
+[[timeline]]
+at = 23.25
+tap = [75, 6]
+
+[[timeline]]
+at = 23.95
+tap = [51, 20]
+
+[[timeline]]
+at = 25.15
+picture = "p5"
+
+[[timeline]]
+at = 25.50
+keys = "a"
+
+[[timeline]]
+at = 26.10
+keys = "."
+
+[[timeline]]
+at = 26.70
+tap = [59, 53]
+
+[[timeline]]
+at = 27.90
+picture = "p6"
+
+[[timeline]]
+at = 28.25
+tap = [98, 83]
+
+[[timeline]]
+at = 29.25
+button = "down"
+
+[[timeline]]
+at = 30.00
+tap = [16, 151]
+
+[[timeline]]
+at = 30.80
+picture = "p7"
+
+[[timeline]]
+at = 31.15
+tap = [23, 23]
+
+[[timeline]]
+at = 32.15
+tap = [116, 138]
+
+[[timeline]]
+at = 33.15
+tap = [58, 38]
+
+[[timeline]]
+at = 34.10
+picture = "p8"

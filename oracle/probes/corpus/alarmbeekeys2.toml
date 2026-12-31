@@ -1,0 +1,157 @@
+about = "AlarmBeep: tapped and typed at, a second play"
+program = "game-alarmbee"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [25, 125]
+
+[[timeline]]
+at = 2.95
+tap = [63, 83]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [14, 206]
+
+[[timeline]]
+at = 5.00
+tap = [45, 6]
+
+[[timeline]]
+at = 5.70
+tap = [81, 53]
+
+[[timeline]]
+at = 6.70
+tap = [8, 73]
+
+[[timeline]]
+at = 7.70
+tap = [152, 43]
+
+[[timeline]]
+at = 8.50
+picture = "p1"
+
+[[timeline]]
+at = 8.85
+tap = [124, 70]
+
+[[timeline]]
+at = 9.85
+tap = [17, 68]
+
+[[timeline]]
+at = 10.45
+tap = [106, 96]
+
+[[timeline]]
+at = 11.65
+picture = "p2"
+
+[[timeline]]
+at = 12.00
+tap = [24, 151]
+
+[[timeline]]
+at = 12.60
+tap = [57, 133]
+
+[[timeline]]
+at = 13.35
+tap = [103, 33]
+
+[[timeline]]
+at = 14.15
+picture = "p3"
+
+[[timeline]]
+at = 14.50
+tap = [49, 47]
+
+[[timeline]]
+at = 15.25
+tap = [44, 93]
+
+[[timeline]]
+at = 15.85
+tap = [61, 120]
+
+[[timeline]]
+at = 17.05
+picture = "p4"
+
+[[timeline]]
+at = 17.40
+tap = [80, 143]
+
+[[timeline]]
+at = 18.00
+button = "down"
+
+[[timeline]]
+at = 18.75
+tap = [92, 75]
+
+[[timeline]]
+at = 19.95
+picture = "p5"
+
+[[timeline]]
+at = 20.30
+tap = [148, 44]
+
+[[timeline]]
+at = 21.05
+tap = [49, 103]
+
+[[timeline]]
+at = 22.05
+keys = "q"
+
+[[timeline]]
+at = 22.85
+picture = "p6"
+
+[[timeline]]
+at = 23.20
+tap = [120, 86]
+
+[[timeline]]
+at = 23.95
+tap = [89, 21]
+
+[[timeline]]
+at = 24.95
+tap = [53, 45]
+
+[[timeline]]
+at = 26.15
+picture = "p7"
+
+[[timeline]]
+at = 26.50
+keys = "a"
+
+[[timeline]]
+at = 27.10
+tap = [69, 58]
+
+[[timeline]]
+at = 27.70
+tap = [122, 126]
+
+[[timeline]]
+at = 28.50
+picture = "p8"

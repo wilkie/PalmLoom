@@ -1,0 +1,165 @@
+about = "Desdemona: tapped and typed at, a second play"
+program = "game-dsdemona"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 151]
+
+[[timeline]]
+at = 2.35
+tap = [112, 75]
+
+[[timeline]]
+at = 3.35
+tap = [88, 54]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [24, 151]
+
+[[timeline]]
+at = 5.65
+tap = [24, 151]
+
+[[timeline]]
+at = 6.25
+tap = [134, 41]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.55
+tap = [112, 143]
+
+[[timeline]]
+at = 8.15
+tap = [35, 147]
+
+[[timeline]]
+at = 8.90
+keys = "Hi"
+
+[[timeline]]
+at = 9.70
+picture = "p2"
+
+[[timeline]]
+at = 10.05
+keys = "."
+
+[[timeline]]
+at = 10.65
+tap = [148, 152]
+
+[[timeline]]
+at = 11.65
+tap = [124, 47]
+
+[[timeline]]
+at = 12.60
+picture = "p3"
+
+[[timeline]]
+at = 12.95
+tap = [32, 146]
+
+[[timeline]]
+at = 13.70
+keys = "a"
+
+[[timeline]]
+at = 14.30
+tap = [88, 70]
+
+[[timeline]]
+at = 15.50
+picture = "p4"
+
+[[timeline]]
+at = 15.85
+button = "up"
+
+[[timeline]]
+at = 16.60
+tap = [80, 143]
+
+[[timeline]]
+at = 17.20
+tap = [46, 104]
+
+[[timeline]]
+at = 18.00
+picture = "p5"
+
+[[timeline]]
+at = 18.35
+tap = [88, 54]
+
+[[timeline]]
+at = 18.95
+keys = "."
+
+[[timeline]]
+at = 19.55
+keys = "x\ny"
+
+[[timeline]]
+at = 20.35
+picture = "p6"
+
+[[timeline]]
+at = 20.70
+keys = "Hi"
+
+[[timeline]]
+at = 21.30
+tap = [14, 206]
+
+[[timeline]]
+at = 22.20
+tap = [15, 6]
+
+[[timeline]]
+at = 22.90
+tap = [20, 20]
+
+[[timeline]]
+at = 23.90
+tap = [56, 118]
+
+[[timeline]]
+at = 25.10
+picture = "p7"
+
+[[timeline]]
+at = 25.45
+button = "up"
+
+[[timeline]]
+at = 26.20
+tap = [14, 206]
+
+[[timeline]]
+at = 27.10
+tap = [45, 6]
+
+[[timeline]]
+at = 27.80
+tap = [51, 53]
+
+[[timeline]]
+at = 28.80
+button = "down"
+
+[[timeline]]
+at = 29.75
+picture = "p8"

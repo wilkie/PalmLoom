@@ -1,0 +1,181 @@
+about = "Cuarenta: tapped and typed at, a second play"
+program = "game-cuarenta"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [27, 147]
+
+[[timeline]]
+at = 2.35
+tap = [109, 133]
+
+[[timeline]]
+at = 3.35
+tap = [27, 147]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [12, 87]
+
+[[timeline]]
+at = 5.50
+keys = "q"
+
+[[timeline]]
+at = 6.10
+tap = [14, 206]
+
+[[timeline]]
+at = 7.00
+tap = [75, 6]
+
+[[timeline]]
+at = 7.70
+tap = [20, 20]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+button = "up"
+
+[[timeline]]
+at = 10.00
+tap = [26, 148]
+
+[[timeline]]
+at = 10.75
+tap = [138, 42]
+
+[[timeline]]
+at = 11.70
+picture = "p2"
+
+[[timeline]]
+at = 12.05
+tap = [109, 133]
+
+[[timeline]]
+at = 12.80
+keys = "Hi"
+
+[[timeline]]
+at = 13.40
+tap = [51, 116]
+
+[[timeline]]
+at = 14.35
+picture = "p3"
+
+[[timeline]]
+at = 14.70
+tap = [109, 133]
+
+[[timeline]]
+at = 15.70
+button = "down"
+
+[[timeline]]
+at = 16.45
+keys = "."
+
+[[timeline]]
+at = 17.25
+picture = "p4"
+
+[[timeline]]
+at = 17.60
+tap = [26, 148]
+
+[[timeline]]
+at = 18.60
+tap = [14, 206]
+
+[[timeline]]
+at = 19.50
+tap = [15, 6]
+
+[[timeline]]
+at = 20.20
+tap = [51, 20]
+
+[[timeline]]
+at = 21.20
+tap = [14, 206]
+
+[[timeline]]
+at = 22.10
+tap = [45, 6]
+
+[[timeline]]
+at = 22.80
+tap = [20, 42]
+
+[[timeline]]
+at = 24.00
+picture = "p5"
+
+[[timeline]]
+at = 24.35
+tap = [80, 151]
+
+[[timeline]]
+at = 24.95
+keys = "12"
+
+[[timeline]]
+at = 25.55
+tap = [80, 143]
+
+[[timeline]]
+at = 26.50
+picture = "p6"
+
+[[timeline]]
+at = 26.85
+tap = [109, 133]
+
+[[timeline]]
+at = 27.60
+keys = "x\ny"
+
+[[timeline]]
+at = 28.20
+tap = [80, 143]
+
+[[timeline]]
+at = 29.40
+picture = "p7"
+
+[[timeline]]
+at = 29.75
+keys = "q"
+
+[[timeline]]
+at = 30.35
+tap = [73, 151]
+
+[[timeline]]
+at = 31.10
+tap = [14, 206]
+
+[[timeline]]
+at = 32.00
+tap = [45, 6]
+
+[[timeline]]
+at = 32.70
+tap = [51, 20]
+
+[[timeline]]
+at = 33.90
+picture = "p8"

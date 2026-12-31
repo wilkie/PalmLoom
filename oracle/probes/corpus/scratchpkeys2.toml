@@ -1,0 +1,165 @@
+about = "ScratchPad: tapped and typed at, a second play"
+program = "game-scratchp"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 20]
+
+[[timeline]]
+at = 4.20
+tap = [116, 150]
+
+[[timeline]]
+at = 4.80
+keys = "a"
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+keys = "a"
+
+[[timeline]]
+at = 6.55
+tap = [21, 150]
+
+[[timeline]]
+at = 7.55
+tap = [116, 150]
+
+[[timeline]]
+at = 8.50
+picture = "p1"
+
+[[timeline]]
+at = 8.85
+tap = [80, 150]
+
+[[timeline]]
+at = 9.85
+tap = [46, 30]
+
+[[timeline]]
+at = 10.85
+tap = [21, 150]
+
+[[timeline]]
+at = 11.80
+picture = "p2"
+
+[[timeline]]
+at = 12.15
+keys = "q"
+
+[[timeline]]
+at = 12.75
+tap = [80, 150]
+
+[[timeline]]
+at = 13.75
+tap = [80, 151]
+
+[[timeline]]
+at = 14.70
+picture = "p3"
+
+[[timeline]]
+at = 15.05
+tap = [21, 150]
+
+[[timeline]]
+at = 16.05
+tap = [80, 150]
+
+[[timeline]]
+at = 16.65
+tap = [80, 150]
+
+[[timeline]]
+at = 17.60
+picture = "p4"
+
+[[timeline]]
+at = 17.95
+tap = [21, 150]
+
+[[timeline]]
+at = 18.95
+button = "up"
+
+[[timeline]]
+at = 19.70
+tap = [80, 150]
+
+[[timeline]]
+at = 20.90
+picture = "p5"
+
+[[timeline]]
+at = 21.25
+tap = [55, 150]
+
+[[timeline]]
+at = 22.00
+tap = [116, 150]
+
+[[timeline]]
+at = 23.00
+keys = "12"
+
+[[timeline]]
+at = 23.80
+picture = "p6"
+
+[[timeline]]
+at = 24.15
+tap = [116, 150]
+
+[[timeline]]
+at = 25.15
+tap = [14, 206]
+
+[[timeline]]
+at = 26.05
+tap = [75, 6]
+
+[[timeline]]
+at = 26.75
+tap = [81, 53]
+
+[[timeline]]
+at = 27.75
+tap = [80, 143]
+
+[[timeline]]
+at = 28.55
+picture = "p7"
+
+[[timeline]]
+at = 28.90
+tap = [16, 151]
+
+[[timeline]]
+at = 29.65
+tap = [80, 150]
+
+[[timeline]]
+at = 30.40
+tap = [55, 150]
+
+[[timeline]]
+at = 31.60
+picture = "p8"

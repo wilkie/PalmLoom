@@ -1,0 +1,189 @@
+about = "Space Trader: tapped and typed at, a second play"
+program = "game-spacetrader"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [36, 100]
+
+[[timeline]]
+at = 2.20
+tap = [94, 127]
+
+[[timeline]]
+at = 2.80
+tap = [67, 119]
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+tap = [148, 109]
+
+[[timeline]]
+at = 4.70
+tap = [36, 75]
+
+[[timeline]]
+at = 5.70
+button = "up"
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+button = "down"
+
+[[timeline]]
+at = 7.75
+tap = [14, 206]
+
+[[timeline]]
+at = 8.65
+tap = [15, 6]
+
+[[timeline]]
+at = 9.35
+tap = [20, 31]
+
+[[timeline]]
+at = 10.35
+tap = [14, 206]
+
+[[timeline]]
+at = 11.25
+tap = [45, 6]
+
+[[timeline]]
+at = 11.95
+tap = [51, 53]
+
+[[timeline]]
+at = 13.15
+picture = "p2"
+
+[[timeline]]
+at = 13.50
+tap = [80, 143]
+
+[[timeline]]
+at = 14.50
+tap = [14, 206]
+
+[[timeline]]
+at = 15.40
+tap = [15, 6]
+
+[[timeline]]
+at = 16.10
+tap = [81, 31]
+
+[[timeline]]
+at = 17.10
+tap = [16, 151]
+
+[[timeline]]
+at = 18.30
+picture = "p3"
+
+[[timeline]]
+at = 18.65
+tap = [108, 35]
+
+[[timeline]]
+at = 19.65
+tap = [36, 125]
+
+[[timeline]]
+at = 20.25
+tap = [93, 23]
+
+[[timeline]]
+at = 21.45
+picture = "p4"
+
+[[timeline]]
+at = 21.80
+tap = [85, 101]
+
+[[timeline]]
+at = 22.40
+tap = [14, 206]
+
+[[timeline]]
+at = 23.30
+tap = [45, 6]
+
+[[timeline]]
+at = 24.00
+tap = [51, 31]
+
+[[timeline]]
+at = 25.00
+tap = [111, 153]
+
+[[timeline]]
+at = 25.80
+picture = "p5"
+
+[[timeline]]
+at = 26.15
+tap = [138, 120]
+
+[[timeline]]
+at = 26.90
+tap = [36, 50]
+
+[[timeline]]
+at = 27.65
+keys = "12"
+
+[[timeline]]
+at = 28.45
+picture = "p6"
+
+[[timeline]]
+at = 28.80
+tap = [24, 151]
+
+[[timeline]]
+at = 29.40
+tap = [14, 206]
+
+[[timeline]]
+at = 30.30
+tap = [15, 6]
+
+[[timeline]]
+at = 31.00
+tap = [81, 20]
+
+[[timeline]]
+at = 32.00
+tap = [16, 151]
+
+[[timeline]]
+at = 32.95
+picture = "p7"
+
+[[timeline]]
+at = 33.30
+tap = [117, 59]
+
+[[timeline]]
+at = 34.30
+keys = "Hi"
+
+[[timeline]]
+at = 34.90
+keys = "Hi"
+
+[[timeline]]
+at = 35.70
+picture = "p8"

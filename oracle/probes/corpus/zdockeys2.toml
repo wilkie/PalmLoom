@@ -1,0 +1,197 @@
+about = "Z-DOC: tapped and typed at, a second play"
+program = "game-zdoc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [77, 87]
+
+[[timeline]]
+at = 2.35
+keys = "x\ny"
+
+[[timeline]]
+at = 2.95
+tap = [76, 7]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+button = "up"
+
+[[timeline]]
+at = 5.00
+tap = [50, 106]
+
+[[timeline]]
+at = 5.60
+tap = [101, 151]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [80, 143]
+
+[[timeline]]
+at = 7.75
+tap = [14, 206]
+
+[[timeline]]
+at = 8.65
+tap = [45, 6]
+
+[[timeline]]
+at = 9.35
+tap = [81, 20]
+
+[[timeline]]
+at = 10.35
+keys = "."
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.50
+tap = [14, 206]
+
+[[timeline]]
+at = 12.40
+tap = [15, 6]
+
+[[timeline]]
+at = 13.10
+tap = [51, 53]
+
+[[timeline]]
+at = 14.10
+tap = [61, 77]
+
+[[timeline]]
+at = 15.10
+tap = [140, 151]
+
+[[timeline]]
+at = 16.30
+picture = "p3"
+
+[[timeline]]
+at = 16.65
+tap = [14, 206]
+
+[[timeline]]
+at = 17.55
+tap = [45, 6]
+
+[[timeline]]
+at = 18.25
+tap = [81, 53]
+
+[[timeline]]
+at = 19.25
+keys = "7"
+
+[[timeline]]
+at = 19.85
+tap = [147, 108]
+
+[[timeline]]
+at = 21.05
+picture = "p4"
+
+[[timeline]]
+at = 21.40
+tap = [152, 118]
+
+[[timeline]]
+at = 22.15
+tap = [101, 151]
+
+[[timeline]]
+at = 23.15
+tap = [14, 206]
+
+[[timeline]]
+at = 24.05
+tap = [45, 6]
+
+[[timeline]]
+at = 24.75
+tap = [51, 42]
+
+[[timeline]]
+at = 25.95
+picture = "p5"
+
+[[timeline]]
+at = 26.30
+tap = [14, 206]
+
+[[timeline]]
+at = 27.20
+tap = [15, 6]
+
+[[timeline]]
+at = 27.90
+tap = [51, 31]
+
+[[timeline]]
+at = 28.90
+tap = [120, 146]
+
+[[timeline]]
+at = 29.90
+keys = "Hi"
+
+[[timeline]]
+at = 30.70
+picture = "p6"
+
+[[timeline]]
+at = 31.05
+tap = [19, 151]
+
+[[timeline]]
+at = 31.65
+tap = [24, 151]
+
+[[timeline]]
+at = 32.65
+keys = "a"
+
+[[timeline]]
+at = 33.45
+picture = "p7"
+
+[[timeline]]
+at = 33.80
+tap = [14, 206]
+
+[[timeline]]
+at = 34.70
+tap = [45, 6]
+
+[[timeline]]
+at = 35.40
+tap = [51, 31]
+
+[[timeline]]
+at = 36.40
+button = "down"
+
+[[timeline]]
+at = 37.15
+tap = [80, 151]
+
+[[timeline]]
+at = 38.10
+picture = "p8"

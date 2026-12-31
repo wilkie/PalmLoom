@@ -1,0 +1,157 @@
+about = "QMate: tapped and typed at, a second play"
+program = "game-qmat131d"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 152]
+
+[[timeline]]
+at = 2.20
+tap = [16, 151]
+
+[[timeline]]
+at = 2.95
+tap = [153, 148]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [141, 62]
+
+[[timeline]]
+at = 4.85
+button = "down"
+
+[[timeline]]
+at = 5.60
+tap = [80, 143]
+
+[[timeline]]
+at = 6.40
+picture = "p1"
+
+[[timeline]]
+at = 6.75
+tap = [80, 151]
+
+[[timeline]]
+at = 7.35
+tap = [16, 151]
+
+[[timeline]]
+at = 7.95
+tap = [81, 53]
+
+[[timeline]]
+at = 8.90
+picture = "p2"
+
+[[timeline]]
+at = 9.25
+tap = [104, 122]
+
+[[timeline]]
+at = 9.85
+tap = [18, 148]
+
+[[timeline]]
+at = 10.60
+tap = [149, 104]
+
+[[timeline]]
+at = 11.55
+picture = "p3"
+
+[[timeline]]
+at = 11.90
+tap = [43, 102]
+
+[[timeline]]
+at = 12.90
+keys = "a"
+
+[[timeline]]
+at = 13.50
+tap = [1, 117]
+
+[[timeline]]
+at = 14.60
+picture = "p4"
+
+[[timeline]]
+at = 14.80
+tap = [80, 151]
+
+[[timeline]]
+at = 15.55
+keys = "q"
+
+[[timeline]]
+at = 16.15
+tap = [153, 156]
+
+[[timeline]]
+at = 17.35
+picture = "p5"
+
+[[timeline]]
+at = 17.70
+tap = [14, 152]
+
+[[timeline]]
+at = 18.30
+tap = [94, 35]
+
+[[timeline]]
+at = 19.05
+tap = [51, 152]
+
+[[timeline]]
+at = 19.85
+picture = "p6"
+
+[[timeline]]
+at = 20.20
+keys = "."
+
+[[timeline]]
+at = 20.80
+tap = [24, 151]
+
+[[timeline]]
+at = 21.80
+tap = [14, 152]
+
+[[timeline]]
+at = 22.75
+picture = "p7"
+
+[[timeline]]
+at = 23.10
+keys = "7"
+
+[[timeline]]
+at = 23.70
+tap = [14, 206]
+
+[[timeline]]
+at = 24.60
+tap = [75, 6]
+
+[[timeline]]
+at = 25.30
+tap = [20, 20]
+
+[[timeline]]
+at = 26.30
+keys = "."
+
+[[timeline]]
+at = 27.10
+picture = "p8"

@@ -1,0 +1,173 @@
+about = "Dietlog: tapped and typed at, a second play"
+program = "game-dietlog"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [88, 114]
+
+[[timeline]]
+at = 2.35
+tap = [101, 65]
+
+[[timeline]]
+at = 3.10
+keys = "x\ny"
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [38, 7]
+
+[[timeline]]
+at = 5.25
+button = "down"
+
+[[timeline]]
+at = 6.00
+tap = [72, 29]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [150, 45]
+
+[[timeline]]
+at = 7.90
+tap = [14, 206]
+
+[[timeline]]
+at = 8.80
+tap = [45, 6]
+
+[[timeline]]
+at = 9.50
+tap = [20, 20]
+
+[[timeline]]
+at = 10.50
+tap = [78, 7]
+
+[[timeline]]
+at = 11.45
+picture = "p2"
+
+[[timeline]]
+at = 11.80
+tap = [24, 151]
+
+[[timeline]]
+at = 12.80
+button = "up"
+
+[[timeline]]
+at = 13.55
+tap = [18, 152]
+
+[[timeline]]
+at = 14.50
+picture = "p3"
+
+[[timeline]]
+at = 14.85
+tap = [116, 152]
+
+[[timeline]]
+at = 15.45
+tap = [16, 138]
+
+[[timeline]]
+at = 16.05
+tap = [16, 96]
+
+[[timeline]]
+at = 17.25
+picture = "p4"
+
+[[timeline]]
+at = 17.60
+tap = [24, 151]
+
+[[timeline]]
+at = 18.60
+keys = "q"
+
+[[timeline]]
+at = 19.20
+tap = [82, 23]
+
+[[timeline]]
+at = 20.40
+picture = "p5"
+
+[[timeline]]
+at = 20.75
+tap = [134, 111]
+
+[[timeline]]
+at = 21.75
+tap = [138, 74]
+
+[[timeline]]
+at = 22.35
+tap = [14, 206]
+
+[[timeline]]
+at = 23.25
+tap = [45, 6]
+
+[[timeline]]
+at = 23.95
+tap = [20, 53]
+
+[[timeline]]
+at = 25.15
+picture = "p6"
+
+[[timeline]]
+at = 25.50
+tap = [16, 124]
+
+[[timeline]]
+at = 26.10
+tap = [80, 151]
+
+[[timeline]]
+at = 26.85
+tap = [80, 151]
+
+[[timeline]]
+at = 28.05
+picture = "p7"
+
+[[timeline]]
+at = 28.40
+tap = [110, 54]
+
+[[timeline]]
+at = 29.40
+tap = [14, 206]
+
+[[timeline]]
+at = 30.30
+tap = [15, 6]
+
+[[timeline]]
+at = 31.00
+tap = [81, 20]
+
+[[timeline]]
+at = 32.00
+button = "down"
+
+[[timeline]]
+at = 32.95
+picture = "p8"

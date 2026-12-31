@@ -1,0 +1,181 @@
+about = "Whack-em: tapped and typed at, a second play"
+program = "game-whackem"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [75, 6]
+
+[[timeline]]
+at = 3.95
+tap = [20, 31]
+
+[[timeline]]
+at = 4.95
+tap = [56, 151]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [56, 151]
+
+[[timeline]]
+at = 7.10
+tap = [9, 33]
+
+[[timeline]]
+at = 8.10
+tap = [121, 151]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [80, 143]
+
+[[timeline]]
+at = 10.25
+tap = [80, 143]
+
+[[timeline]]
+at = 11.00
+tap = [14, 206]
+
+[[timeline]]
+at = 11.90
+tap = [15, 6]
+
+[[timeline]]
+at = 12.60
+tap = [51, 31]
+
+[[timeline]]
+at = 13.80
+picture = "p2"
+
+[[timeline]]
+at = 14.15
+tap = [80, 151]
+
+[[timeline]]
+at = 14.75
+tap = [138, 151]
+
+[[timeline]]
+at = 15.35
+tap = [121, 151]
+
+[[timeline]]
+at = 16.30
+picture = "p3"
+
+[[timeline]]
+at = 16.65
+tap = [124, 37]
+
+[[timeline]]
+at = 17.40
+tap = [14, 206]
+
+[[timeline]]
+at = 18.30
+tap = [45, 6]
+
+[[timeline]]
+at = 19.00
+tap = [51, 31]
+
+[[timeline]]
+at = 20.00
+tap = [138, 151]
+
+[[timeline]]
+at = 20.80
+picture = "p4"
+
+[[timeline]]
+at = 21.15
+tap = [20, 151]
+
+[[timeline]]
+at = 21.90
+tap = [14, 206]
+
+[[timeline]]
+at = 22.80
+tap = [75, 6]
+
+[[timeline]]
+at = 23.50
+tap = [81, 20]
+
+[[timeline]]
+at = 24.50
+tap = [138, 151]
+
+[[timeline]]
+at = 25.30
+picture = "p5"
+
+[[timeline]]
+at = 25.65
+tap = [138, 151]
+
+[[timeline]]
+at = 26.25
+tap = [20, 151]
+
+[[timeline]]
+at = 27.25
+keys = "."
+
+[[timeline]]
+at = 28.05
+picture = "p6"
+
+[[timeline]]
+at = 28.40
+keys = "7"
+
+[[timeline]]
+at = 29.00
+tap = [121, 151]
+
+[[timeline]]
+at = 30.00
+button = "down"
+
+[[timeline]]
+at = 30.95
+picture = "p7"
+
+[[timeline]]
+at = 31.30
+tap = [20, 151]
+
+[[timeline]]
+at = 32.05
+tap = [16, 151]
+
+[[timeline]]
+at = 32.65
+tap = [20, 151]
+
+[[timeline]]
+at = 33.45
+picture = "p8"

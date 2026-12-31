@@ -1,0 +1,149 @@
+about = "inComing: tapped and typed at, a second play"
+program = "game-incoming"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+button = "down"
+
+[[timeline]]
+at = 2.80
+tap = [110, 91]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [146, 99]
+
+[[timeline]]
+at = 4.70
+keys = "x\ny"
+
+[[timeline]]
+at = 5.30
+button = "down"
+
+[[timeline]]
+at = 6.55
+picture = "p1"
+
+[[timeline]]
+at = 6.90
+button = "down"
+
+[[timeline]]
+at = 7.65
+button = "up"
+
+[[timeline]]
+at = 8.70
+button = "down"
+
+[[timeline]]
+at = 9.95
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+button = "up"
+
+[[timeline]]
+at = 10.75
+button = "up"
+
+[[timeline]]
+at = 11.80
+button = "down"
+
+[[timeline]]
+at = 12.45
+picture = "p3"
+
+[[timeline]]
+at = 12.80
+button = "down"
+
+[[timeline]]
+at = 13.85
+tap = [79, 140]
+
+[[timeline]]
+at = 14.60
+button = "down"
+
+[[timeline]]
+at = 15.25
+picture = "p4"
+
+[[timeline]]
+at = 15.60
+button = "down"
+
+[[timeline]]
+at = 16.05
+button = "down"
+
+[[timeline]]
+at = 17.10
+tap = [16, 151]
+
+[[timeline]]
+at = 18.05
+picture = "p5"
+
+[[timeline]]
+at = 18.40
+tap = [96, 110]
+
+[[timeline]]
+at = 19.00
+button = "down"
+
+[[timeline]]
+at = 19.75
+button = "down"
+
+[[timeline]]
+at = 20.70
+picture = "p6"
+
+[[timeline]]
+at = 21.05
+tap = [24, 151]
+
+[[timeline]]
+at = 21.65
+button = "down"
+
+[[timeline]]
+at = 22.40
+tap = [72, 108]
+
+[[timeline]]
+at = 23.35
+picture = "p7"
+
+[[timeline]]
+at = 23.70
+tap = [116, 135]
+
+[[timeline]]
+at = 24.70
+tap = [110, 91]
+
+[[timeline]]
+at = 25.45
+button = "down"
+
+[[timeline]]
+at = 26.70
+picture = "p8"

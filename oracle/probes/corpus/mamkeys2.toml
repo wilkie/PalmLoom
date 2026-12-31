@@ -1,0 +1,165 @@
+about = "MAM: tapped and typed at, a second play"
+program = "game-mam"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 20]
+
+[[timeline]]
+at = 4.20
+tap = [155, 37]
+
+[[timeline]]
+at = 5.20
+tap = [151, 6]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [21, 151]
+
+[[timeline]]
+at = 7.10
+tap = [66, 73]
+
+[[timeline]]
+at = 7.70
+tap = [94, 25]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [101, 53]
+
+[[timeline]]
+at = 9.85
+tap = [24, 151]
+
+[[timeline]]
+at = 10.45
+tap = [135, 123]
+
+[[timeline]]
+at = 11.25
+picture = "p2"
+
+[[timeline]]
+at = 11.60
+button = "down"
+
+[[timeline]]
+at = 12.35
+keys = "12"
+
+[[timeline]]
+at = 12.95
+tap = [101, 53]
+
+[[timeline]]
+at = 14.15
+picture = "p3"
+
+[[timeline]]
+at = 14.50
+tap = [151, 6]
+
+[[timeline]]
+at = 15.50
+tap = [57, 145]
+
+[[timeline]]
+at = 16.50
+tap = [75, 83]
+
+[[timeline]]
+at = 17.70
+picture = "p4"
+
+[[timeline]]
+at = 18.05
+keys = "Hi"
+
+[[timeline]]
+at = 18.65
+tap = [145, 131]
+
+[[timeline]]
+at = 19.40
+tap = [80, 143]
+
+[[timeline]]
+at = 20.35
+picture = "p5"
+
+[[timeline]]
+at = 20.70
+tap = [48, 108]
+
+[[timeline]]
+at = 21.45
+tap = [16, 151]
+
+[[timeline]]
+at = 22.45
+tap = [22, 151]
+
+[[timeline]]
+at = 23.65
+picture = "p6"
+
+[[timeline]]
+at = 24.00
+button = "down"
+
+[[timeline]]
+at = 24.75
+tap = [24, 151]
+
+[[timeline]]
+at = 25.75
+tap = [114, 146]
+
+[[timeline]]
+at = 26.95
+picture = "p7"
+
+[[timeline]]
+at = 27.30
+tap = [14, 206]
+
+[[timeline]]
+at = 28.20
+tap = [45, 6]
+
+[[timeline]]
+at = 28.90
+tap = [81, 31]
+
+[[timeline]]
+at = 29.90
+tap = [35, 108]
+
+[[timeline]]
+at = 30.50
+tap = [24, 151]
+
+[[timeline]]
+at = 31.30
+picture = "p8"

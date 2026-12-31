@@ -1,0 +1,117 @@
+about = "Rot13 Code: tapped and typed at, a second play"
+program = "game-rot13c"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [61, 111]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [15, 6]
+
+[[timeline]]
+at = 3.80
+tap = [51, 20]
+
+[[timeline]]
+at = 4.80
+tap = [61, 111]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [67, 88]
+
+[[timeline]]
+at = 7.35
+tap = [63, 70]
+
+[[timeline]]
+at = 7.95
+tap = [63, 70]
+
+[[timeline]]
+at = 9.15
+picture = "p1"
+
+[[timeline]]
+at = 9.50
+tap = [79, 24]
+
+[[timeline]]
+at = 10.25
+tap = [16, 151]
+
+[[timeline]]
+at = 10.85
+tap = [145, 26]
+
+[[timeline]]
+at = 11.65
+picture = "p2"
+
+[[timeline]]
+at = 12.00
+keys = "12"
+
+[[timeline]]
+at = 12.60
+tap = [79, 24]
+
+[[timeline]]
+at = 13.35
+tap = [79, 24]
+
+[[timeline]]
+at = 14.30
+picture = "p3"
+
+[[timeline]]
+at = 14.65
+button = "down"
+
+[[timeline]]
+at = 15.40
+tap = [16, 151]
+
+[[timeline]]
+at = 16.40
+keys = "x\ny"
+
+[[timeline]]
+at = 17.20
+picture = "p4"
+
+[[timeline]]
+at = 17.55
+keys = "7"
+
+[[timeline]]
+at = 18.15
+tap = [14, 206]
+
+[[timeline]]
+at = 19.05
+tap = [15, 6]
+
+[[timeline]]
+at = 19.75
+tap = [81, 53]
+
+[[timeline]]
+at = 20.75
+button = "up"
+
+[[timeline]]
+at = 21.70
+picture = "p5"

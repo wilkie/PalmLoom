@@ -1,0 +1,165 @@
+about = "WeightLog: tapped and typed at, a second play"
+program = "game-weightlo"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 31]
+
+[[timeline]]
+at = 4.20
+tap = [53, 44]
+
+[[timeline]]
+at = 5.20
+button = "up"
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [61, 27]
+
+[[timeline]]
+at = 7.25
+tap = [123, 150]
+
+[[timeline]]
+at = 8.25
+tap = [120, 55]
+
+[[timeline]]
+at = 9.45
+picture = "p1"
+
+[[timeline]]
+at = 9.80
+tap = [25, 149]
+
+[[timeline]]
+at = 10.55
+button = "down"
+
+[[timeline]]
+at = 11.30
+tap = [40, 144]
+
+[[timeline]]
+at = 12.50
+picture = "p2"
+
+[[timeline]]
+at = 12.85
+tap = [43, 56]
+
+[[timeline]]
+at = 13.45
+keys = "q"
+
+[[timeline]]
+at = 14.05
+tap = [65, 92]
+
+[[timeline]]
+at = 15.00
+picture = "p3"
+
+[[timeline]]
+at = 15.35
+tap = [80, 143]
+
+[[timeline]]
+at = 16.35
+button = "down"
+
+[[timeline]]
+at = 17.10
+tap = [14, 206]
+
+[[timeline]]
+at = 18.00
+tap = [75, 6]
+
+[[timeline]]
+at = 18.70
+tap = [20, 42]
+
+[[timeline]]
+at = 19.90
+picture = "p4"
+
+[[timeline]]
+at = 20.25
+tap = [16, 151]
+
+[[timeline]]
+at = 20.85
+tap = [143, 92]
+
+[[timeline]]
+at = 21.45
+keys = "12"
+
+[[timeline]]
+at = 22.25
+picture = "p5"
+
+[[timeline]]
+at = 22.60
+keys = "a"
+
+[[timeline]]
+at = 23.20
+tap = [127, 7]
+
+[[timeline]]
+at = 23.80
+tap = [24, 151]
+
+[[timeline]]
+at = 24.60
+picture = "p6"
+
+[[timeline]]
+at = 24.95
+keys = "12"
+
+[[timeline]]
+at = 25.55
+tap = [143, 107]
+
+[[timeline]]
+at = 26.30
+tap = [61, 55]
+
+[[timeline]]
+at = 27.25
+picture = "p7"
+
+[[timeline]]
+at = 27.60
+tap = [29, 81]
+
+[[timeline]]
+at = 28.20
+keys = "."
+
+[[timeline]]
+at = 28.80
+tap = [38, 43]
+
+[[timeline]]
+at = 29.75
+picture = "p8"

@@ -1,0 +1,189 @@
+about = "king: tapped and typed at, a second play"
+program = "game-king"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [136, 149]
+
+[[timeline]]
+at = 2.60
+keys = "x\ny"
+
+[[timeline]]
+at = 3.20
+tap = [135, 148]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [16, 151]
+
+[[timeline]]
+at = 5.35
+tap = [52, 84]
+
+[[timeline]]
+at = 6.10
+tap = [118, 78]
+
+[[timeline]]
+at = 6.90
+picture = "p1"
+
+[[timeline]]
+at = 7.25
+tap = [14, 206]
+
+[[timeline]]
+at = 8.15
+tap = [15, 6]
+
+[[timeline]]
+at = 8.85
+tap = [51, 42]
+
+[[timeline]]
+at = 9.85
+tap = [136, 149]
+
+[[timeline]]
+at = 10.60
+keys = "12"
+
+[[timeline]]
+at = 11.40
+picture = "p2"
+
+[[timeline]]
+at = 11.75
+tap = [136, 149]
+
+[[timeline]]
+at = 12.50
+tap = [14, 206]
+
+[[timeline]]
+at = 13.40
+tap = [45, 6]
+
+[[timeline]]
+at = 14.10
+tap = [51, 31]
+
+[[timeline]]
+at = 15.10
+tap = [95, 123]
+
+[[timeline]]
+at = 15.90
+picture = "p3"
+
+[[timeline]]
+at = 16.25
+tap = [14, 206]
+
+[[timeline]]
+at = 17.15
+tap = [45, 6]
+
+[[timeline]]
+at = 17.85
+tap = [20, 31]
+
+[[timeline]]
+at = 18.85
+tap = [14, 206]
+
+[[timeline]]
+at = 19.75
+tap = [75, 6]
+
+[[timeline]]
+at = 20.45
+tap = [81, 20]
+
+[[timeline]]
+at = 21.45
+tap = [118, 78]
+
+[[timeline]]
+at = 22.65
+picture = "p4"
+
+[[timeline]]
+at = 23.00
+tap = [136, 149]
+
+[[timeline]]
+at = 24.00
+tap = [142, 28]
+
+[[timeline]]
+at = 25.00
+tap = [14, 206]
+
+[[timeline]]
+at = 25.90
+tap = [45, 6]
+
+[[timeline]]
+at = 26.60
+tap = [20, 53]
+
+[[timeline]]
+at = 27.80
+picture = "p5"
+
+[[timeline]]
+at = 28.15
+tap = [80, 143]
+
+[[timeline]]
+at = 28.75
+button = "up"
+
+[[timeline]]
+at = 29.50
+tap = [16, 151]
+
+[[timeline]]
+at = 30.30
+picture = "p6"
+
+[[timeline]]
+at = 30.65
+tap = [105, 84]
+
+[[timeline]]
+at = 31.25
+tap = [135, 148]
+
+[[timeline]]
+at = 32.25
+button = "down"
+
+[[timeline]]
+at = 33.20
+picture = "p7"
+
+[[timeline]]
+at = 33.55
+tap = [136, 149]
+
+[[timeline]]
+at = 34.30
+tap = [80, 143]
+
+[[timeline]]
+at = 34.90
+tap = [136, 149]
+
+[[timeline]]
+at = 35.85
+picture = "p8"

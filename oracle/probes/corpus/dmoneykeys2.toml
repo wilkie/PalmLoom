@@ -1,0 +1,173 @@
+about = "DMoney: tapped and typed at, a second play"
+program = "game-dmoney"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [130, 107]
+
+[[timeline]]
+at = 2.60
+tap = [151, 145]
+
+[[timeline]]
+at = 3.35
+tap = [69, 150]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [69, 124]
+
+[[timeline]]
+at = 5.65
+tap = [69, 150]
+
+[[timeline]]
+at = 6.65
+tap = [16, 151]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+tap = [108, 37]
+
+[[timeline]]
+at = 8.40
+keys = "a"
+
+[[timeline]]
+at = 9.00
+keys = "x\ny"
+
+[[timeline]]
+at = 9.80
+picture = "p2"
+
+[[timeline]]
+at = 10.15
+tap = [75, 89]
+
+[[timeline]]
+at = 11.15
+tap = [14, 206]
+
+[[timeline]]
+at = 12.05
+tap = [45, 6]
+
+[[timeline]]
+at = 12.75
+tap = [51, 31]
+
+[[timeline]]
+at = 13.75
+tap = [14, 206]
+
+[[timeline]]
+at = 14.65
+tap = [45, 6]
+
+[[timeline]]
+at = 15.35
+tap = [51, 53]
+
+[[timeline]]
+at = 16.55
+picture = "p3"
+
+[[timeline]]
+at = 16.90
+tap = [75, 89]
+
+[[timeline]]
+at = 17.90
+keys = "."
+
+[[timeline]]
+at = 18.50
+tap = [14, 206]
+
+[[timeline]]
+at = 19.40
+tap = [75, 6]
+
+[[timeline]]
+at = 20.10
+tap = [81, 31]
+
+[[timeline]]
+at = 21.30
+picture = "p4"
+
+[[timeline]]
+at = 21.65
+tap = [8, 41]
+
+[[timeline]]
+at = 22.25
+tap = [10, 95]
+
+[[timeline]]
+at = 22.95
+keys = "7"
+
+[[timeline]]
+at = 23.65
+picture = "p5"
+
+[[timeline]]
+at = 24.00
+tap = [107, 89]
+
+[[timeline]]
+at = 25.00
+tap = [80, 151]
+
+[[timeline]]
+at = 25.60
+tap = [80, 24]
+
+[[timeline]]
+at = 26.80
+picture = "p6"
+
+[[timeline]]
+at = 27.15
+tap = [107, 89]
+
+[[timeline]]
+at = 27.75
+button = "down"
+
+[[timeline]]
+at = 28.50
+tap = [116, 105]
+
+[[timeline]]
+at = 29.70
+picture = "p7"
+
+[[timeline]]
+at = 30.05
+button = "down"
+
+[[timeline]]
+at = 30.80
+tap = [80, 143]
+
+[[timeline]]
+at = 31.80
+tap = [104, 102]
+
+[[timeline]]
+at = 32.60
+picture = "p8"

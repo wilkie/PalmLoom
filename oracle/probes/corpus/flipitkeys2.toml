@@ -1,0 +1,173 @@
+about = "FlipIt: tapped and typed at, a second play"
+program = "game-flipit"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "a"
+
+[[timeline]]
+at = 2.20
+tap = [19, 151]
+
+[[timeline]]
+at = 2.95
+tap = [48, 66]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [14, 206]
+
+[[timeline]]
+at = 5.15
+tap = [45, 6]
+
+[[timeline]]
+at = 5.85
+tap = [20, 42]
+
+[[timeline]]
+at = 6.85
+button = "down"
+
+[[timeline]]
+at = 7.60
+tap = [114, 87]
+
+[[timeline]]
+at = 8.40
+picture = "p1"
+
+[[timeline]]
+at = 8.75
+tap = [19, 151]
+
+[[timeline]]
+at = 9.35
+tap = [28, 30]
+
+[[timeline]]
+at = 9.95
+tap = [74, 80]
+
+[[timeline]]
+at = 10.75
+picture = "p2"
+
+[[timeline]]
+at = 11.10
+tap = [14, 206]
+
+[[timeline]]
+at = 12.00
+tap = [15, 6]
+
+[[timeline]]
+at = 12.70
+tap = [51, 53]
+
+[[timeline]]
+at = 13.70
+tap = [54, 20]
+
+[[timeline]]
+at = 14.45
+tap = [19, 151]
+
+[[timeline]]
+at = 15.25
+picture = "p3"
+
+[[timeline]]
+at = 15.60
+tap = [69, 62]
+
+[[timeline]]
+at = 16.35
+tap = [19, 151]
+
+[[timeline]]
+at = 16.95
+keys = "q"
+
+[[timeline]]
+at = 17.75
+picture = "p4"
+
+[[timeline]]
+at = 18.10
+keys = "q"
+
+[[timeline]]
+at = 18.70
+tap = [78, 71]
+
+[[timeline]]
+at = 19.70
+button = "down"
+
+[[timeline]]
+at = 20.65
+picture = "p5"
+
+[[timeline]]
+at = 21.00
+tap = [19, 151]
+
+[[timeline]]
+at = 22.00
+button = "down"
+
+[[timeline]]
+at = 22.75
+tap = [74, 80]
+
+[[timeline]]
+at = 23.95
+picture = "p6"
+
+[[timeline]]
+at = 24.30
+tap = [19, 151]
+
+[[timeline]]
+at = 25.05
+tap = [19, 151]
+
+[[timeline]]
+at = 25.80
+tap = [80, 151]
+
+[[timeline]]
+at = 26.60
+picture = "p7"
+
+[[timeline]]
+at = 26.95
+tap = [14, 206]
+
+[[timeline]]
+at = 27.85
+tap = [45, 6]
+
+[[timeline]]
+at = 28.55
+tap = [20, 31]
+
+[[timeline]]
+at = 29.55
+tap = [19, 151]
+
+[[timeline]]
+at = 30.55
+tap = [120, 123]
+
+[[timeline]]
+at = 31.35
+picture = "p8"

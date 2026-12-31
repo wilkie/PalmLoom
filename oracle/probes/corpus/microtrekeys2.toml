@@ -1,0 +1,101 @@
+about = "Microtrek: tapped and typed at, a second play"
+program = "game-microtre"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.05
+button = "up"
+
+[[timeline]]
+at = 2.50
+button = "down"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+button = "up"
+
+[[timeline]]
+at = 5.15
+button = "up"
+
+[[timeline]]
+at = 5.60
+keys = "Hi"
+
+[[timeline]]
+at = 6.40
+picture = "p1"
+
+[[timeline]]
+at = 6.75
+button = "down"
+
+[[timeline]]
+at = 7.80
+tap = [127, 149]
+
+[[timeline]]
+at = 8.40
+tap = [49, 139]
+
+[[timeline]]
+at = 9.60
+picture = "p2"
+
+[[timeline]]
+at = 9.95
+button = "up"
+
+[[timeline]]
+at = 10.40
+button = "up"
+
+[[timeline]]
+at = 11.15
+tap = [80, 92]
+
+[[timeline]]
+at = 12.10
+picture = "p3"
+
+[[timeline]]
+at = 12.45
+button = "up"
+
+[[timeline]]
+at = 12.90
+tap = [129, 93]
+
+[[timeline]]
+at = 13.65
+button = "up"
+
+[[timeline]]
+at = 14.90
+picture = "p4"
+
+[[timeline]]
+at = 15.25
+tap = [146, 141]
+
+[[timeline]]
+at = 16.25
+button = "up"
+
+[[timeline]]
+at = 17.00
+tap = [67, 75]
+
+[[timeline]]
+at = 17.95
+picture = "p5"

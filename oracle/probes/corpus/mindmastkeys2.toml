@@ -1,0 +1,165 @@
+about = "Mind Master: tapped and typed at, a second play"
+program = "game-mindmast"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 20]
+
+[[timeline]]
+at = 4.20
+tap = [22, 151]
+
+[[timeline]]
+at = 5.20
+tap = [80, 151]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [55, 70]
+
+[[timeline]]
+at = 7.10
+tap = [28, 136]
+
+[[timeline]]
+at = 8.10
+tap = [106, 55]
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.40
+tap = [80, 151]
+
+[[timeline]]
+at = 10.00
+tap = [95, 145]
+
+[[timeline]]
+at = 11.00
+tap = [24, 151]
+
+[[timeline]]
+at = 11.80
+picture = "p2"
+
+[[timeline]]
+at = 12.15
+keys = "12"
+
+[[timeline]]
+at = 12.75
+tap = [50, 120]
+
+[[timeline]]
+at = 13.35
+tap = [70, 145]
+
+[[timeline]]
+at = 14.55
+picture = "p3"
+
+[[timeline]]
+at = 14.90
+tap = [145, 145]
+
+[[timeline]]
+at = 15.50
+tap = [105, 120]
+
+[[timeline]]
+at = 16.50
+tap = [80, 136]
+
+[[timeline]]
+at = 17.70
+picture = "p4"
+
+[[timeline]]
+at = 18.05
+tap = [80, 141]
+
+[[timeline]]
+at = 18.80
+tap = [95, 23]
+
+[[timeline]]
+at = 19.80
+tap = [145, 145]
+
+[[timeline]]
+at = 20.75
+picture = "p5"
+
+[[timeline]]
+at = 21.10
+tap = [80, 151]
+
+[[timeline]]
+at = 21.70
+tap = [55, 70]
+
+[[timeline]]
+at = 22.30
+tap = [103, 101]
+
+[[timeline]]
+at = 23.25
+picture = "p6"
+
+[[timeline]]
+at = 23.60
+tap = [22, 151]
+
+[[timeline]]
+at = 24.60
+tap = [96, 55]
+
+[[timeline]]
+at = 25.60
+tap = [14, 206]
+
+[[timeline]]
+at = 26.50
+tap = [15, 6]
+
+[[timeline]]
+at = 27.20
+tap = [20, 53]
+
+[[timeline]]
+at = 28.40
+picture = "p7"
+
+[[timeline]]
+at = 28.75
+keys = "12"
+
+[[timeline]]
+at = 29.35
+tap = [50, 116]
+
+[[timeline]]
+at = 30.10
+tap = [101, 86]
+
+[[timeline]]
+at = 31.05
+picture = "p8"

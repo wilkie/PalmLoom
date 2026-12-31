@@ -1,0 +1,181 @@
+about = "tipU: tapped and typed at, a second play"
+program = "game-tipu"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+tap = [5, 74]
+
+[[timeline]]
+at = 3.10
+tap = [14, 206]
+
+[[timeline]]
+at = 4.00
+tap = [45, 6]
+
+[[timeline]]
+at = 4.70
+tap = [51, 53]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [103, 99]
+
+[[timeline]]
+at = 7.00
+tap = [36, 141]
+
+[[timeline]]
+at = 7.60
+tap = [24, 100]
+
+[[timeline]]
+at = 8.40
+picture = "p1"
+
+[[timeline]]
+at = 8.75
+keys = "q"
+
+[[timeline]]
+at = 9.35
+tap = [25, 138]
+
+[[timeline]]
+at = 10.35
+keys = "Hi"
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.50
+tap = [14, 206]
+
+[[timeline]]
+at = 12.40
+tap = [75, 6]
+
+[[timeline]]
+at = 13.10
+tap = [51, 31]
+
+[[timeline]]
+at = 14.10
+keys = "Hi"
+
+[[timeline]]
+at = 14.70
+tap = [98, 68]
+
+[[timeline]]
+at = 15.90
+picture = "p3"
+
+[[timeline]]
+at = 16.25
+tap = [77, 42]
+
+[[timeline]]
+at = 17.25
+tap = [38, 42]
+
+[[timeline]]
+at = 18.00
+tap = [139, 95]
+
+[[timeline]]
+at = 18.80
+picture = "p4"
+
+[[timeline]]
+at = 19.15
+tap = [66, 69]
+
+[[timeline]]
+at = 19.90
+tap = [51, 42]
+
+[[timeline]]
+at = 20.50
+button = "up"
+
+[[timeline]]
+at = 21.45
+picture = "p5"
+
+[[timeline]]
+at = 21.80
+tap = [64, 42]
+
+[[timeline]]
+at = 22.55
+tap = [55, 147]
+
+[[timeline]]
+at = 23.55
+tap = [14, 206]
+
+[[timeline]]
+at = 24.45
+tap = [45, 6]
+
+[[timeline]]
+at = 25.15
+tap = [20, 31]
+
+[[timeline]]
+at = 26.35
+picture = "p6"
+
+[[timeline]]
+at = 26.70
+tap = [14, 206]
+
+[[timeline]]
+at = 27.60
+tap = [15, 6]
+
+[[timeline]]
+at = 28.30
+tap = [20, 53]
+
+[[timeline]]
+at = 29.30
+tap = [90, 42]
+
+[[timeline]]
+at = 29.90
+tap = [34, 85]
+
+[[timeline]]
+at = 30.85
+picture = "p7"
+
+[[timeline]]
+at = 31.20
+tap = [129, 111]
+
+[[timeline]]
+at = 31.95
+button = "down"
+
+[[timeline]]
+at = 32.70
+button = "up"
+
+[[timeline]]
+at = 33.65
+picture = "p8"

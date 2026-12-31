@@ -1,0 +1,173 @@
+about = "Sigma: tapped and typed at, a second play"
+program = "game-sigma"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [133, 149]
+
+[[timeline]]
+at = 2.60
+button = "down"
+
+[[timeline]]
+at = 3.35
+keys = "Hi"
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [81, 149]
+
+[[timeline]]
+at = 5.25
+tap = [81, 149]
+
+[[timeline]]
+at = 6.25
+tap = [81, 149]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.55
+keys = "12"
+
+[[timeline]]
+at = 8.15
+keys = "."
+
+[[timeline]]
+at = 8.75
+keys = "."
+
+[[timeline]]
+at = 9.55
+picture = "p2"
+
+[[timeline]]
+at = 9.90
+tap = [14, 206]
+
+[[timeline]]
+at = 10.80
+tap = [45, 6]
+
+[[timeline]]
+at = 11.50
+tap = [20, 53]
+
+[[timeline]]
+at = 12.50
+tap = [128, 66]
+
+[[timeline]]
+at = 13.25
+tap = [56, 22]
+
+[[timeline]]
+at = 14.45
+picture = "p3"
+
+[[timeline]]
+at = 14.80
+tap = [81, 149]
+
+[[timeline]]
+at = 15.55
+tap = [81, 149]
+
+[[timeline]]
+at = 16.30
+tap = [29, 149]
+
+[[timeline]]
+at = 17.50
+picture = "p4"
+
+[[timeline]]
+at = 17.85
+tap = [81, 149]
+
+[[timeline]]
+at = 18.60
+tap = [106, 126]
+
+[[timeline]]
+at = 19.20
+tap = [111, 90]
+
+[[timeline]]
+at = 20.15
+picture = "p5"
+
+[[timeline]]
+at = 20.50
+tap = [81, 149]
+
+[[timeline]]
+at = 21.25
+tap = [81, 149]
+
+[[timeline]]
+at = 22.25
+button = "down"
+
+[[timeline]]
+at = 23.20
+picture = "p6"
+
+[[timeline]]
+at = 23.55
+keys = "."
+
+[[timeline]]
+at = 24.15
+tap = [14, 206]
+
+[[timeline]]
+at = 25.05
+tap = [45, 6]
+
+[[timeline]]
+at = 25.75
+tap = [51, 53]
+
+[[timeline]]
+at = 26.75
+tap = [14, 206]
+
+[[timeline]]
+at = 27.65
+tap = [45, 6]
+
+[[timeline]]
+at = 28.35
+tap = [81, 42]
+
+[[timeline]]
+at = 29.55
+picture = "p7"
+
+[[timeline]]
+at = 29.90
+tap = [81, 149]
+
+[[timeline]]
+at = 30.50
+tap = [81, 149]
+
+[[timeline]]
+at = 31.50
+tap = [133, 149]
+
+[[timeline]]
+at = 32.45
+picture = "p8"

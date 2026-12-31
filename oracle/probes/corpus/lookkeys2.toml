@@ -1,0 +1,165 @@
+about = "LookAtMe: tapped and typed at, a second play"
+program = "game-look"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 152]
+
+[[timeline]]
+at = 2.35
+tap = [121, 24]
+
+[[timeline]]
+at = 3.10
+keys = "."
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [22, 116]
+
+[[timeline]]
+at = 5.25
+tap = [111, 24]
+
+[[timeline]]
+at = 5.85
+tap = [124, 150]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [24, 151]
+
+[[timeline]]
+at = 8.15
+keys = "x\ny"
+
+[[timeline]]
+at = 8.75
+button = "up"
+
+[[timeline]]
+at = 9.70
+picture = "p2"
+
+[[timeline]]
+at = 10.05
+tap = [24, 151]
+
+[[timeline]]
+at = 10.65
+tap = [14, 206]
+
+[[timeline]]
+at = 11.55
+tap = [45, 6]
+
+[[timeline]]
+at = 12.25
+tap = [20, 31]
+
+[[timeline]]
+at = 13.25
+tap = [73, 22]
+
+[[timeline]]
+at = 14.45
+picture = "p3"
+
+[[timeline]]
+at = 14.80
+tap = [14, 78]
+
+[[timeline]]
+at = 15.80
+tap = [81, 22]
+
+[[timeline]]
+at = 16.80
+tap = [148, 77]
+
+[[timeline]]
+at = 18.00
+picture = "p4"
+
+[[timeline]]
+at = 18.35
+tap = [58, 23]
+
+[[timeline]]
+at = 19.10
+tap = [150, 50]
+
+[[timeline]]
+at = 20.10
+tap = [16, 152]
+
+[[timeline]]
+at = 21.05
+picture = "p5"
+
+[[timeline]]
+at = 21.40
+tap = [16, 152]
+
+[[timeline]]
+at = 22.00
+tap = [74, 116]
+
+[[timeline]]
+at = 22.60
+tap = [16, 152]
+
+[[timeline]]
+at = 23.55
+picture = "p6"
+
+[[timeline]]
+at = 23.90
+tap = [76, 94]
+
+[[timeline]]
+at = 24.65
+keys = "a"
+
+[[timeline]]
+at = 25.25
+tap = [21, 32]
+
+[[timeline]]
+at = 26.45
+picture = "p7"
+
+[[timeline]]
+at = 26.80
+tap = [14, 206]
+
+[[timeline]]
+at = 27.70
+tap = [15, 6]
+
+[[timeline]]
+at = 28.40
+tap = [81, 31]
+
+[[timeline]]
+at = 29.40
+tap = [16, 152]
+
+[[timeline]]
+at = 30.00
+tap = [80, 151]
+
+[[timeline]]
+at = 30.80
+picture = "p8"

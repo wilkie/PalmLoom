@@ -1,0 +1,149 @@
+about = "Hit Point: tapped and typed at, a second play"
+program = "game-hitpt"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [140, 50]
+
+[[timeline]]
+at = 2.20
+tap = [22, 52]
+
+[[timeline]]
+at = 3.20
+tap = [16, 152]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+keys = "q"
+
+[[timeline]]
+at = 4.95
+tap = [119, 117]
+
+[[timeline]]
+at = 5.55
+tap = [122, 66]
+
+[[timeline]]
+at = 6.75
+picture = "p1"
+
+[[timeline]]
+at = 7.10
+tap = [153, 148]
+
+[[timeline]]
+at = 7.85
+tap = [22, 146]
+
+[[timeline]]
+at = 8.85
+tap = [16, 151]
+
+[[timeline]]
+at = 9.80
+picture = "p2"
+
+[[timeline]]
+at = 10.15
+tap = [96, 66]
+
+[[timeline]]
+at = 10.90
+keys = "."
+
+[[timeline]]
+at = 11.50
+tap = [80, 151]
+
+[[timeline]]
+at = 12.70
+picture = "p3"
+
+[[timeline]]
+at = 13.05
+tap = [16, 151]
+
+[[timeline]]
+at = 13.65
+tap = [24, 151]
+
+[[timeline]]
+at = 14.25
+tap = [16, 152]
+
+[[timeline]]
+at = 15.05
+picture = "p4"
+
+[[timeline]]
+at = 15.40
+tap = [123, 24]
+
+[[timeline]]
+at = 16.00
+tap = [29, 36]
+
+[[timeline]]
+at = 17.00
+button = "up"
+
+[[timeline]]
+at = 17.95
+picture = "p5"
+
+[[timeline]]
+at = 18.30
+keys = "7"
+
+[[timeline]]
+at = 18.90
+tap = [122, 71]
+
+[[timeline]]
+at = 19.65
+tap = [21, 80]
+
+[[timeline]]
+at = 20.60
+picture = "p6"
+
+[[timeline]]
+at = 20.95
+tap = [61, 119]
+
+[[timeline]]
+at = 21.70
+tap = [153, 80]
+
+[[timeline]]
+at = 22.70
+tap = [140, 110]
+
+[[timeline]]
+at = 23.90
+picture = "p7"
+
+[[timeline]]
+at = 24.25
+tap = [153, 35]
+
+[[timeline]]
+at = 25.25
+tap = [153, 156]
+
+[[timeline]]
+at = 26.25
+keys = "q"
+
+[[timeline]]
+at = 27.05
+picture = "p8"

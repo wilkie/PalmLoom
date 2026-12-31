@@ -1,0 +1,157 @@
+about = "EasyCoach: tapped and typed at, a second play"
+program = "game-mtchstat"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [65, 89]
+
+[[timeline]]
+at = 2.60
+tap = [80, 52]
+
+[[timeline]]
+at = 3.60
+button = "up"
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [115, 118]
+
+[[timeline]]
+at = 5.90
+tap = [80, 151]
+
+[[timeline]]
+at = 6.50
+tap = [16, 151]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+button = "up"
+
+[[timeline]]
+at = 8.55
+tap = [80, 67]
+
+[[timeline]]
+at = 9.15
+tap = [80, 143]
+
+[[timeline]]
+at = 9.95
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+tap = [130, 153]
+
+[[timeline]]
+at = 11.30
+button = "up"
+
+[[timeline]]
+at = 12.05
+keys = "a"
+
+[[timeline]]
+at = 12.85
+picture = "p3"
+
+[[timeline]]
+at = 13.20
+tap = [106, 103]
+
+[[timeline]]
+at = 14.20
+button = "up"
+
+[[timeline]]
+at = 14.95
+tap = [31, 61]
+
+[[timeline]]
+at = 15.90
+picture = "p4"
+
+[[timeline]]
+at = 16.25
+tap = [58, 97]
+
+[[timeline]]
+at = 16.85
+tap = [59, 65]
+
+[[timeline]]
+at = 17.60
+keys = "x\ny"
+
+[[timeline]]
+at = 18.40
+picture = "p5"
+
+[[timeline]]
+at = 18.75
+button = "up"
+
+[[timeline]]
+at = 19.50
+tap = [80, 143]
+
+[[timeline]]
+at = 20.50
+tap = [143, 50]
+
+[[timeline]]
+at = 21.30
+picture = "p6"
+
+[[timeline]]
+at = 21.65
+tap = [14, 206]
+
+[[timeline]]
+at = 22.55
+tap = [75, 6]
+
+[[timeline]]
+at = 23.25
+tap = [51, 42]
+
+[[timeline]]
+at = 24.25
+tap = [61, 103]
+
+[[timeline]]
+at = 24.85
+tap = [139, 93]
+
+[[timeline]]
+at = 25.65
+picture = "p7"
+
+[[timeline]]
+at = 26.00
+tap = [68, 57]
+
+[[timeline]]
+at = 26.75
+tap = [120, 96]
+
+[[timeline]]
+at = 27.50
+tap = [32, 88]
+
+[[timeline]]
+at = 28.30
+picture = "p8"

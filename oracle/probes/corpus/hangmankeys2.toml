@@ -1,0 +1,173 @@
+about = "Hangman: tapped and typed at, a second play"
+program = "game-hangman"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [22, 151]
+
+[[timeline]]
+at = 3.35
+tap = [14, 206]
+
+[[timeline]]
+at = 4.25
+tap = [75, 6]
+
+[[timeline]]
+at = 4.95
+tap = [20, 20]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [71, 33]
+
+[[timeline]]
+at = 7.10
+keys = "x\ny"
+
+[[timeline]]
+at = 7.70
+button = "up"
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [50, 119]
+
+[[timeline]]
+at = 9.75
+tap = [16, 151]
+
+[[timeline]]
+at = 10.50
+tap = [22, 151]
+
+[[timeline]]
+at = 11.30
+picture = "p2"
+
+[[timeline]]
+at = 11.65
+tap = [22, 151]
+
+[[timeline]]
+at = 12.40
+tap = [22, 151]
+
+[[timeline]]
+at = 13.00
+button = "down"
+
+[[timeline]]
+at = 13.95
+picture = "p3"
+
+[[timeline]]
+at = 14.30
+tap = [22, 151]
+
+[[timeline]]
+at = 14.90
+tap = [30, 122]
+
+[[timeline]]
+at = 15.50
+tap = [22, 151]
+
+[[timeline]]
+at = 16.70
+picture = "p4"
+
+[[timeline]]
+at = 17.05
+button = "up"
+
+[[timeline]]
+at = 17.80
+tap = [14, 206]
+
+[[timeline]]
+at = 18.70
+tap = [75, 6]
+
+[[timeline]]
+at = 19.40
+tap = [20, 42]
+
+[[timeline]]
+at = 20.40
+tap = [96, 135]
+
+[[timeline]]
+at = 21.60
+picture = "p5"
+
+[[timeline]]
+at = 21.95
+tap = [11, 123]
+
+[[timeline]]
+at = 22.95
+tap = [76, 95]
+
+[[timeline]]
+at = 23.70
+tap = [91, 47]
+
+[[timeline]]
+at = 24.50
+picture = "p6"
+
+[[timeline]]
+at = 24.85
+keys = "Hi"
+
+[[timeline]]
+at = 25.45
+tap = [16, 151]
+
+[[timeline]]
+at = 26.05
+tap = [22, 151]
+
+[[timeline]]
+at = 27.25
+picture = "p7"
+
+[[timeline]]
+at = 27.60
+tap = [54, 69]
+
+[[timeline]]
+at = 28.20
+button = "down"
+
+[[timeline]]
+at = 28.95
+tap = [14, 206]
+
+[[timeline]]
+at = 29.85
+tap = [15, 6]
+
+[[timeline]]
+at = 30.55
+tap = [81, 31]
+
+[[timeline]]
+at = 31.75
+picture = "p8"

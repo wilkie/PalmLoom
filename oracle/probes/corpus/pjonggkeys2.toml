@@ -1,0 +1,165 @@
+about = "PalmJongg: tapped and typed at, a second play"
+program = "game-pjongg"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [93, 107]
+
+[[timeline]]
+at = 2.20
+tap = [79, 140]
+
+[[timeline]]
+at = 2.95
+keys = "12"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [79, 140]
+
+[[timeline]]
+at = 4.85
+tap = [79, 140]
+
+[[timeline]]
+at = 5.85
+tap = [58, 106]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [117, 24]
+
+[[timeline]]
+at = 7.60
+keys = "x\ny"
+
+[[timeline]]
+at = 8.20
+tap = [80, 143]
+
+[[timeline]]
+at = 9.15
+picture = "p2"
+
+[[timeline]]
+at = 9.50
+tap = [93, 107]
+
+[[timeline]]
+at = 10.50
+tap = [14, 206]
+
+[[timeline]]
+at = 11.40
+tap = [45, 6]
+
+[[timeline]]
+at = 12.10
+tap = [51, 53]
+
+[[timeline]]
+at = 13.10
+tap = [79, 140]
+
+[[timeline]]
+at = 14.05
+picture = "p3"
+
+[[timeline]]
+at = 14.40
+tap = [79, 140]
+
+[[timeline]]
+at = 15.15
+keys = "12"
+
+[[timeline]]
+at = 15.75
+tap = [154, 123]
+
+[[timeline]]
+at = 16.95
+picture = "p4"
+
+[[timeline]]
+at = 17.30
+tap = [58, 106]
+
+[[timeline]]
+at = 18.05
+tap = [14, 206]
+
+[[timeline]]
+at = 18.95
+tap = [15, 6]
+
+[[timeline]]
+at = 19.65
+tap = [20, 53]
+
+[[timeline]]
+at = 20.65
+button = "down"
+
+[[timeline]]
+at = 21.60
+picture = "p5"
+
+[[timeline]]
+at = 21.95
+tap = [85, 31]
+
+[[timeline]]
+at = 22.70
+tap = [79, 140]
+
+[[timeline]]
+at = 23.70
+tap = [18, 135]
+
+[[timeline]]
+at = 24.90
+picture = "p6"
+
+[[timeline]]
+at = 25.25
+keys = "."
+
+[[timeline]]
+at = 25.85
+tap = [80, 151]
+
+[[timeline]]
+at = 26.85
+tap = [105, 142]
+
+[[timeline]]
+at = 27.80
+picture = "p7"
+
+[[timeline]]
+at = 28.15
+tap = [24, 151]
+
+[[timeline]]
+at = 28.75
+tap = [16, 151]
+
+[[timeline]]
+at = 29.35
+button = "down"
+
+[[timeline]]
+at = 30.30
+picture = "p8"

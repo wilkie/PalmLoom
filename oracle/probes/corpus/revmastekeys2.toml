@@ -1,0 +1,221 @@
+about = "RevMaster: tapped and typed at, a second play"
+program = "game-revmaste"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 151]
+
+[[timeline]]
+at = 2.20
+tap = [128, 74]
+
+[[timeline]]
+at = 2.80
+tap = [14, 206]
+
+[[timeline]]
+at = 3.70
+tap = [15, 6]
+
+[[timeline]]
+at = 4.40
+tap = [81, 53]
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [116, 116]
+
+[[timeline]]
+at = 6.95
+tap = [14, 206]
+
+[[timeline]]
+at = 7.85
+tap = [15, 6]
+
+[[timeline]]
+at = 8.55
+tap = [51, 42]
+
+[[timeline]]
+at = 9.55
+tap = [132, 90]
+
+[[timeline]]
+at = 10.75
+picture = "p1"
+
+[[timeline]]
+at = 11.10
+tap = [14, 206]
+
+[[timeline]]
+at = 12.00
+tap = [15, 6]
+
+[[timeline]]
+at = 12.70
+tap = [51, 20]
+
+[[timeline]]
+at = 13.70
+tap = [80, 151]
+
+[[timeline]]
+at = 14.30
+keys = "q"
+
+[[timeline]]
+at = 15.10
+picture = "p2"
+
+[[timeline]]
+at = 15.45
+tap = [14, 206]
+
+[[timeline]]
+at = 16.35
+tap = [75, 6]
+
+[[timeline]]
+at = 17.05
+tap = [51, 31]
+
+[[timeline]]
+at = 18.05
+tap = [16, 151]
+
+[[timeline]]
+at = 18.80
+tap = [80, 151]
+
+[[timeline]]
+at = 19.60
+picture = "p3"
+
+[[timeline]]
+at = 19.95
+tap = [124, 132]
+
+[[timeline]]
+at = 20.70
+tap = [80, 151]
+
+[[timeline]]
+at = 21.45
+tap = [14, 206]
+
+[[timeline]]
+at = 22.35
+tap = [45, 6]
+
+[[timeline]]
+at = 23.05
+tap = [51, 42]
+
+[[timeline]]
+at = 24.25
+picture = "p4"
+
+[[timeline]]
+at = 24.60
+tap = [14, 206]
+
+[[timeline]]
+at = 25.50
+tap = [75, 6]
+
+[[timeline]]
+at = 26.20
+tap = [81, 42]
+
+[[timeline]]
+at = 27.20
+tap = [126, 106]
+
+[[timeline]]
+at = 28.20
+keys = "x\ny"
+
+[[timeline]]
+at = 29.00
+picture = "p5"
+
+[[timeline]]
+at = 29.35
+tap = [14, 206]
+
+[[timeline]]
+at = 30.25
+tap = [75, 6]
+
+[[timeline]]
+at = 30.95
+tap = [81, 20]
+
+[[timeline]]
+at = 31.95
+tap = [124, 43]
+
+[[timeline]]
+at = 32.70
+tap = [10, 68]
+
+[[timeline]]
+at = 33.90
+picture = "p6"
+
+[[timeline]]
+at = 34.25
+tap = [114, 146]
+
+[[timeline]]
+at = 34.85
+tap = [40, 146]
+
+[[timeline]]
+at = 35.85
+tap = [14, 206]
+
+[[timeline]]
+at = 36.75
+tap = [45, 6]
+
+[[timeline]]
+at = 37.45
+tap = [51, 53]
+
+[[timeline]]
+at = 38.65
+picture = "p7"
+
+[[timeline]]
+at = 39.00
+tap = [24, 151]
+
+[[timeline]]
+at = 40.00
+tap = [14, 206]
+
+[[timeline]]
+at = 40.90
+tap = [75, 6]
+
+[[timeline]]
+at = 41.60
+tap = [51, 53]
+
+[[timeline]]
+at = 42.60
+tap = [145, 75]
+
+[[timeline]]
+at = 43.55
+picture = "p8"

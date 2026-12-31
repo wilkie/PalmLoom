@@ -1,0 +1,173 @@
+about = "PbCigar: tapped and typed at, a second play"
+program = "game-pbcigar"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [93, 23]
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [15, 6]
+
+[[timeline]]
+at = 3.95
+tap = [51, 53]
+
+[[timeline]]
+at = 4.95
+tap = [80, 143]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+tap = [146, 60]
+
+[[timeline]]
+at = 7.50
+tap = [67, 153]
+
+[[timeline]]
+at = 8.10
+keys = "."
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [109, 42]
+
+[[timeline]]
+at = 10.25
+tap = [86, 122]
+
+[[timeline]]
+at = 11.25
+tap = [67, 153]
+
+[[timeline]]
+at = 12.05
+picture = "p2"
+
+[[timeline]]
+at = 12.40
+tap = [16, 151]
+
+[[timeline]]
+at = 13.15
+tap = [14, 206]
+
+[[timeline]]
+at = 14.05
+tap = [15, 6]
+
+[[timeline]]
+at = 14.75
+tap = [81, 31]
+
+[[timeline]]
+at = 15.75
+tap = [76, 41]
+
+[[timeline]]
+at = 16.95
+picture = "p3"
+
+[[timeline]]
+at = 17.30
+button = "up"
+
+[[timeline]]
+at = 18.05
+keys = "Hi"
+
+[[timeline]]
+at = 18.65
+button = "down"
+
+[[timeline]]
+at = 19.60
+picture = "p4"
+
+[[timeline]]
+at = 19.95
+tap = [149, 97]
+
+[[timeline]]
+at = 20.70
+tap = [12, 75]
+
+[[timeline]]
+at = 21.70
+tap = [40, 61]
+
+[[timeline]]
+at = 22.90
+picture = "p5"
+
+[[timeline]]
+at = 23.25
+tap = [14, 206]
+
+[[timeline]]
+at = 24.15
+tap = [45, 6]
+
+[[timeline]]
+at = 24.85
+tap = [20, 20]
+
+[[timeline]]
+at = 25.85
+tap = [61, 60]
+
+[[timeline]]
+at = 26.60
+keys = "q"
+
+[[timeline]]
+at = 27.40
+picture = "p6"
+
+[[timeline]]
+at = 27.75
+tap = [80, 60]
+
+[[timeline]]
+at = 28.75
+tap = [80, 143]
+
+[[timeline]]
+at = 29.35
+tap = [52, 61]
+
+[[timeline]]
+at = 30.55
+picture = "p7"
+
+[[timeline]]
+at = 30.90
+button = "up"
+
+[[timeline]]
+at = 31.65
+keys = "q"
+
+[[timeline]]
+at = 32.25
+keys = "a"
+
+[[timeline]]
+at = 33.05
+picture = "p8"

@@ -1,0 +1,181 @@
+about = "OffsetTool: tapped and typed at, a second play"
+program = "game-offsetto"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 151]
+
+[[timeline]]
+at = 2.20
+tap = [139, 155]
+
+[[timeline]]
+at = 3.20
+tap = [53, 152]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [17, 152]
+
+[[timeline]]
+at = 5.50
+tap = [139, 155]
+
+[[timeline]]
+at = 6.50
+tap = [80, 49]
+
+[[timeline]]
+at = 7.70
+picture = "p1"
+
+[[timeline]]
+at = 8.05
+tap = [14, 206]
+
+[[timeline]]
+at = 8.95
+tap = [15, 6]
+
+[[timeline]]
+at = 9.65
+tap = [20, 31]
+
+[[timeline]]
+at = 10.65
+tap = [145, 22]
+
+[[timeline]]
+at = 11.25
+tap = [139, 155]
+
+[[timeline]]
+at = 12.45
+picture = "p2"
+
+[[timeline]]
+at = 12.80
+tap = [48, 22]
+
+[[timeline]]
+at = 13.55
+tap = [139, 147]
+
+[[timeline]]
+at = 14.15
+tap = [14, 206]
+
+[[timeline]]
+at = 15.05
+tap = [75, 6]
+
+[[timeline]]
+at = 15.75
+tap = [51, 42]
+
+[[timeline]]
+at = 16.95
+picture = "p3"
+
+[[timeline]]
+at = 17.30
+button = "up"
+
+[[timeline]]
+at = 18.05
+keys = "x\ny"
+
+[[timeline]]
+at = 18.65
+keys = "7"
+
+[[timeline]]
+at = 19.45
+picture = "p4"
+
+[[timeline]]
+at = 19.80
+tap = [139, 155]
+
+[[timeline]]
+at = 20.80
+tap = [111, 50]
+
+[[timeline]]
+at = 21.55
+tap = [14, 206]
+
+[[timeline]]
+at = 22.45
+tap = [75, 6]
+
+[[timeline]]
+at = 23.15
+tap = [81, 31]
+
+[[timeline]]
+at = 24.35
+picture = "p5"
+
+[[timeline]]
+at = 24.70
+tap = [53, 152]
+
+[[timeline]]
+at = 25.70
+tap = [80, 143]
+
+[[timeline]]
+at = 26.30
+tap = [57, 45]
+
+[[timeline]]
+at = 27.10
+picture = "p6"
+
+[[timeline]]
+at = 27.45
+tap = [24, 151]
+
+[[timeline]]
+at = 28.20
+tap = [80, 151]
+
+[[timeline]]
+at = 28.95
+tap = [53, 152]
+
+[[timeline]]
+at = 30.15
+picture = "p7"
+
+[[timeline]]
+at = 30.50
+button = "up"
+
+[[timeline]]
+at = 31.25
+tap = [14, 206]
+
+[[timeline]]
+at = 32.15
+tap = [75, 6]
+
+[[timeline]]
+at = 32.85
+tap = [20, 20]
+
+[[timeline]]
+at = 33.85
+keys = "Hi"
+
+[[timeline]]
+at = 34.65
+picture = "p8"

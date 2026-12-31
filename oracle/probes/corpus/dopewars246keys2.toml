@@ -1,0 +1,173 @@
+about = "DopeWars: tapped and typed at, a second play"
+program = "game-dopewars246"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [86, 148]
+
+[[timeline]]
+at = 2.20
+tap = [47, 93]
+
+[[timeline]]
+at = 2.95
+tap = [14, 206]
+
+[[timeline]]
+at = 3.85
+tap = [15, 6]
+
+[[timeline]]
+at = 4.55
+tap = [81, 53]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+button = "up"
+
+[[timeline]]
+at = 6.85
+tap = [16, 119]
+
+[[timeline]]
+at = 7.45
+tap = [14, 206]
+
+[[timeline]]
+at = 8.35
+tap = [75, 6]
+
+[[timeline]]
+at = 9.05
+tap = [20, 31]
+
+[[timeline]]
+at = 10.25
+picture = "p1"
+
+[[timeline]]
+at = 10.60
+keys = "7"
+
+[[timeline]]
+at = 11.20
+tap = [20, 148]
+
+[[timeline]]
+at = 11.95
+tap = [88, 28]
+
+[[timeline]]
+at = 12.75
+picture = "p2"
+
+[[timeline]]
+at = 13.10
+tap = [86, 148]
+
+[[timeline]]
+at = 13.70
+keys = "Hi"
+
+[[timeline]]
+at = 14.30
+button = "up"
+
+[[timeline]]
+at = 15.25
+picture = "p3"
+
+[[timeline]]
+at = 15.60
+tap = [72, 137]
+
+[[timeline]]
+at = 16.20
+tap = [16, 151]
+
+[[timeline]]
+at = 17.20
+tap = [124, 142]
+
+[[timeline]]
+at = 18.15
+picture = "p4"
+
+[[timeline]]
+at = 18.50
+tap = [121, 148]
+
+[[timeline]]
+at = 19.10
+button = "up"
+
+[[timeline]]
+at = 19.85
+tap = [24, 151]
+
+[[timeline]]
+at = 21.05
+picture = "p5"
+
+[[timeline]]
+at = 21.40
+tap = [16, 151]
+
+[[timeline]]
+at = 22.40
+tap = [80, 151]
+
+[[timeline]]
+at = 23.15
+tap = [62, 115]
+
+[[timeline]]
+at = 24.35
+picture = "p6"
+
+[[timeline]]
+at = 24.70
+tap = [14, 206]
+
+[[timeline]]
+at = 25.60
+tap = [15, 6]
+
+[[timeline]]
+at = 26.30
+tap = [81, 20]
+
+[[timeline]]
+at = 27.30
+tap = [82, 100]
+
+[[timeline]]
+at = 27.90
+tap = [24, 151]
+
+[[timeline]]
+at = 28.85
+picture = "p7"
+
+[[timeline]]
+at = 29.20
+button = "down"
+
+[[timeline]]
+at = 29.95
+tap = [80, 151]
+
+[[timeline]]
+at = 30.70
+tap = [86, 148]
+
+[[timeline]]
+at = 31.50
+picture = "p8"

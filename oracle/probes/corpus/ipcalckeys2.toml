@@ -1,0 +1,173 @@
+about = "IPcalc: tapped and typed at, a second play"
+program = "game-ipcalc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 151]
+
+[[timeline]]
+at = 2.35
+tap = [80, 143]
+
+[[timeline]]
+at = 3.10
+tap = [148, 6]
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.40
+tap = [48, 111]
+
+[[timeline]]
+at = 5.40
+tap = [128, 114]
+
+[[timeline]]
+at = 6.40
+button = "down"
+
+[[timeline]]
+at = 7.35
+picture = "p1"
+
+[[timeline]]
+at = 7.70
+tap = [80, 151]
+
+[[timeline]]
+at = 8.70
+tap = [98, 149]
+
+[[timeline]]
+at = 9.45
+tap = [37, 149]
+
+[[timeline]]
+at = 10.40
+picture = "p2"
+
+[[timeline]]
+at = 10.75
+tap = [14, 206]
+
+[[timeline]]
+at = 11.65
+tap = [45, 6]
+
+[[timeline]]
+at = 12.35
+tap = [51, 31]
+
+[[timeline]]
+at = 13.35
+keys = "q"
+
+[[timeline]]
+at = 13.95
+tap = [16, 151]
+
+[[timeline]]
+at = 14.90
+picture = "p3"
+
+[[timeline]]
+at = 15.25
+tap = [152, 147]
+
+[[timeline]]
+at = 16.00
+tap = [83, 106]
+
+[[timeline]]
+at = 16.60
+tap = [24, 151]
+
+[[timeline]]
+at = 17.40
+picture = "p4"
+
+[[timeline]]
+at = 17.75
+tap = [14, 206]
+
+[[timeline]]
+at = 18.65
+tap = [45, 6]
+
+[[timeline]]
+at = 19.35
+tap = [51, 20]
+
+[[timeline]]
+at = 20.35
+tap = [80, 151]
+
+[[timeline]]
+at = 21.10
+tap = [24, 151]
+
+[[timeline]]
+at = 22.30
+picture = "p5"
+
+[[timeline]]
+at = 22.65
+tap = [14, 206]
+
+[[timeline]]
+at = 23.55
+tap = [75, 6]
+
+[[timeline]]
+at = 24.25
+tap = [20, 20]
+
+[[timeline]]
+at = 25.25
+tap = [112, 92]
+
+[[timeline]]
+at = 26.00
+tap = [37, 149]
+
+[[timeline]]
+at = 26.95
+picture = "p6"
+
+[[timeline]]
+at = 27.30
+tap = [81, 92]
+
+[[timeline]]
+at = 27.90
+tap = [112, 100]
+
+[[timeline]]
+at = 28.65
+tap = [77, 128]
+
+[[timeline]]
+at = 29.85
+picture = "p7"
+
+[[timeline]]
+at = 30.20
+keys = "."
+
+[[timeline]]
+at = 30.80
+tap = [81, 135]
+
+[[timeline]]
+at = 31.55
+tap = [80, 57]
+
+[[timeline]]
+at = 32.50
+picture = "p8"

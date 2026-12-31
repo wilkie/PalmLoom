@@ -1,0 +1,173 @@
+about = "PocketChess: tapped and typed at, a second play"
+program = "game-pocketch"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "."
+
+[[timeline]]
+at = 2.20
+tap = [80, 143]
+
+[[timeline]]
+at = 2.95
+tap = [14, 206]
+
+[[timeline]]
+at = 3.85
+tap = [45, 6]
+
+[[timeline]]
+at = 4.55
+tap = [81, 53]
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [39, 106]
+
+[[timeline]]
+at = 6.70
+button = "up"
+
+[[timeline]]
+at = 7.45
+tap = [14, 206]
+
+[[timeline]]
+at = 8.35
+tap = [15, 6]
+
+[[timeline]]
+at = 9.05
+tap = [81, 31]
+
+[[timeline]]
+at = 10.25
+picture = "p1"
+
+[[timeline]]
+at = 10.60
+tap = [16, 151]
+
+[[timeline]]
+at = 11.35
+tap = [39, 106]
+
+[[timeline]]
+at = 12.35
+tap = [98, 33]
+
+[[timeline]]
+at = 13.15
+picture = "p2"
+
+[[timeline]]
+at = 13.50
+keys = "7"
+
+[[timeline]]
+at = 14.10
+tap = [82, 67]
+
+[[timeline]]
+at = 14.70
+keys = "12"
+
+[[timeline]]
+at = 15.50
+picture = "p3"
+
+[[timeline]]
+at = 15.85
+keys = "q"
+
+[[timeline]]
+at = 16.45
+tap = [141, 106]
+
+[[timeline]]
+at = 17.45
+tap = [82, 67]
+
+[[timeline]]
+at = 18.25
+picture = "p4"
+
+[[timeline]]
+at = 18.60
+tap = [47, 128]
+
+[[timeline]]
+at = 19.35
+tap = [107, 106]
+
+[[timeline]]
+at = 19.95
+tap = [141, 106]
+
+[[timeline]]
+at = 20.90
+picture = "p5"
+
+[[timeline]]
+at = 21.25
+tap = [80, 143]
+
+[[timeline]]
+at = 22.00
+tap = [80, 151]
+
+[[timeline]]
+at = 22.75
+button = "up"
+
+[[timeline]]
+at = 23.70
+picture = "p6"
+
+[[timeline]]
+at = 24.05
+button = "down"
+
+[[timeline]]
+at = 24.80
+tap = [47, 128]
+
+[[timeline]]
+at = 25.80
+tap = [14, 206]
+
+[[timeline]]
+at = 26.70
+tap = [75, 6]
+
+[[timeline]]
+at = 27.40
+tap = [81, 20]
+
+[[timeline]]
+at = 28.60
+picture = "p7"
+
+[[timeline]]
+at = 28.95
+tap = [80, 143]
+
+[[timeline]]
+at = 29.70
+tap = [24, 151]
+
+[[timeline]]
+at = 30.70
+tap = [100, 148]
+
+[[timeline]]
+at = 31.90
+picture = "p8"

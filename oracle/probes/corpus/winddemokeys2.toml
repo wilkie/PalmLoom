@@ -1,0 +1,173 @@
+about = "WindComp: tapped and typed at, a second play"
+program = "game-winddemo"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [114, 111]
+
+[[timeline]]
+at = 2.20
+tap = [134, 90]
+
+[[timeline]]
+at = 2.95
+tap = [92, 6]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [128, 97]
+
+[[timeline]]
+at = 4.70
+tap = [128, 97]
+
+[[timeline]]
+at = 5.30
+tap = [16, 151]
+
+[[timeline]]
+at = 6.10
+picture = "p1"
+
+[[timeline]]
+at = 6.45
+tap = [80, 151]
+
+[[timeline]]
+at = 7.05
+button = "down"
+
+[[timeline]]
+at = 7.80
+tap = [137, 44]
+
+[[timeline]]
+at = 8.60
+picture = "p2"
+
+[[timeline]]
+at = 8.95
+keys = "q"
+
+[[timeline]]
+at = 9.55
+tap = [128, 97]
+
+[[timeline]]
+at = 10.55
+tap = [34, 97]
+
+[[timeline]]
+at = 11.35
+picture = "p3"
+
+[[timeline]]
+at = 11.70
+tap = [14, 206]
+
+[[timeline]]
+at = 12.60
+tap = [15, 6]
+
+[[timeline]]
+at = 13.30
+tap = [81, 31]
+
+[[timeline]]
+at = 14.30
+tap = [128, 97]
+
+[[timeline]]
+at = 15.30
+tap = [47, 14]
+
+[[timeline]]
+at = 16.10
+picture = "p4"
+
+[[timeline]]
+at = 16.45
+tap = [69, 6]
+
+[[timeline]]
+at = 17.45
+tap = [59, 116]
+
+[[timeline]]
+at = 18.45
+tap = [14, 206]
+
+[[timeline]]
+at = 19.35
+tap = [75, 6]
+
+[[timeline]]
+at = 20.05
+tap = [51, 53]
+
+[[timeline]]
+at = 21.25
+picture = "p5"
+
+[[timeline]]
+at = 21.60
+tap = [122, 21]
+
+[[timeline]]
+at = 22.60
+tap = [35, 48]
+
+[[timeline]]
+at = 23.35
+tap = [23, 52]
+
+[[timeline]]
+at = 24.55
+picture = "p6"
+
+[[timeline]]
+at = 24.90
+tap = [121, 104]
+
+[[timeline]]
+at = 25.50
+tap = [31, 128]
+
+[[timeline]]
+at = 26.25
+tap = [16, 151]
+
+[[timeline]]
+at = 27.05
+picture = "p7"
+
+[[timeline]]
+at = 27.40
+tap = [81, 7]
+
+[[timeline]]
+at = 28.00
+tap = [31, 151]
+
+[[timeline]]
+at = 28.75
+tap = [14, 206]
+
+[[timeline]]
+at = 29.65
+tap = [75, 6]
+
+[[timeline]]
+at = 30.35
+tap = [81, 42]
+
+[[timeline]]
+at = 31.55
+picture = "p8"

@@ -51,6 +51,10 @@ impl Engine {
             self.inspt.on = false;
         } else if self.inspt.height != 0 {
             let height = i32::from(self.inspt.height);
+            // The window what is under it is kept in is a chunk of the
+            // program's, by its `SysAppInfoType` [read out: +$40AA0;
+            // measured: case:corpus/rot13ckeys2, traced].
+            self.own_info()?;
             self.inspt.saved = self.save_bits([x, y, WIDTH, height])?;
             self.rectangle_in_draw([x, y, WIDTH, height], 0, Mode::Draw)?;
             self.inspt.on = true;

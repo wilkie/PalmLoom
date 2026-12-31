@@ -1,0 +1,165 @@
+about = "3lttt: tapped and typed at, a second play"
+program = "game-3lttt"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 151]
+
+[[timeline]]
+at = 2.20
+tap = [42, 85]
+
+[[timeline]]
+at = 3.20
+tap = [144, 129]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [56, 48]
+
+[[timeline]]
+at = 5.25
+tap = [121, 116]
+
+[[timeline]]
+at = 5.85
+tap = [24, 151]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [87, 102]
+
+[[timeline]]
+at = 8.15
+tap = [149, 110]
+
+[[timeline]]
+at = 9.15
+tap = [24, 151]
+
+[[timeline]]
+at = 9.95
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+tap = [151, 24]
+
+[[timeline]]
+at = 11.05
+tap = [113, 54]
+
+[[timeline]]
+at = 11.80
+tap = [14, 206]
+
+[[timeline]]
+at = 12.70
+tap = [45, 6]
+
+[[timeline]]
+at = 13.40
+tap = [81, 53]
+
+[[timeline]]
+at = 14.60
+picture = "p3"
+
+[[timeline]]
+at = 14.95
+tap = [33, 103]
+
+[[timeline]]
+at = 15.55
+button = "up"
+
+[[timeline]]
+at = 16.30
+tap = [139, 124]
+
+[[timeline]]
+at = 17.25
+picture = "p4"
+
+[[timeline]]
+at = 17.60
+tap = [51, 66]
+
+[[timeline]]
+at = 18.20
+button = "down"
+
+[[timeline]]
+at = 18.95
+tap = [14, 206]
+
+[[timeline]]
+at = 19.85
+tap = [75, 6]
+
+[[timeline]]
+at = 20.55
+tap = [81, 42]
+
+[[timeline]]
+at = 21.75
+picture = "p5"
+
+[[timeline]]
+at = 22.10
+keys = "7"
+
+[[timeline]]
+at = 22.70
+tap = [43, 20]
+
+[[timeline]]
+at = 23.70
+tap = [133, 102]
+
+[[timeline]]
+at = 24.90
+picture = "p6"
+
+[[timeline]]
+at = 25.25
+tap = [35, 104]
+
+[[timeline]]
+at = 26.25
+keys = "7"
+
+[[timeline]]
+at = 26.85
+tap = [114, 40]
+
+[[timeline]]
+at = 27.65
+picture = "p7"
+
+[[timeline]]
+at = 28.00
+tap = [120, 107]
+
+[[timeline]]
+at = 28.60
+tap = [152, 144]
+
+[[timeline]]
+at = 29.35
+tap = [80, 143]
+
+[[timeline]]
+at = 30.15
+picture = "p8"

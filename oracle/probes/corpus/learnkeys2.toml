@@ -1,0 +1,173 @@
+about = "learn: tapped and typed at, a second play"
+program = "game-learn"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [130, 81]
+
+[[timeline]]
+at = 3.20
+tap = [14, 206]
+
+[[timeline]]
+at = 4.10
+tap = [15, 6]
+
+[[timeline]]
+at = 4.80
+tap = [81, 42]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [29, 146]
+
+[[timeline]]
+at = 7.10
+tap = [77, 87]
+
+[[timeline]]
+at = 8.10
+tap = [123, 146]
+
+[[timeline]]
+at = 9.30
+picture = "p1"
+
+[[timeline]]
+at = 9.65
+tap = [16, 151]
+
+[[timeline]]
+at = 10.25
+tap = [80, 143]
+
+[[timeline]]
+at = 11.00
+tap = [69, 54]
+
+[[timeline]]
+at = 12.20
+picture = "p2"
+
+[[timeline]]
+at = 12.55
+keys = "12"
+
+[[timeline]]
+at = 13.15
+tap = [123, 146]
+
+[[timeline]]
+at = 13.75
+keys = "7"
+
+[[timeline]]
+at = 14.55
+picture = "p3"
+
+[[timeline]]
+at = 14.90
+tap = [123, 146]
+
+[[timeline]]
+at = 15.90
+tap = [24, 151]
+
+[[timeline]]
+at = 16.50
+tap = [14, 206]
+
+[[timeline]]
+at = 17.40
+tap = [75, 6]
+
+[[timeline]]
+at = 18.10
+tap = [20, 53]
+
+[[timeline]]
+at = 19.30
+picture = "p4"
+
+[[timeline]]
+at = 19.65
+tap = [103, 101]
+
+[[timeline]]
+at = 20.65
+tap = [80, 143]
+
+[[timeline]]
+at = 21.40
+tap = [123, 146]
+
+[[timeline]]
+at = 22.60
+picture = "p5"
+
+[[timeline]]
+at = 22.95
+tap = [14, 206]
+
+[[timeline]]
+at = 23.85
+tap = [45, 6]
+
+[[timeline]]
+at = 24.55
+tap = [81, 20]
+
+[[timeline]]
+at = 25.55
+keys = "x\ny"
+
+[[timeline]]
+at = 26.15
+tap = [74, 146]
+
+[[timeline]]
+at = 26.95
+picture = "p6"
+
+[[timeline]]
+at = 27.30
+tap = [10, 114]
+
+[[timeline]]
+at = 28.05
+tap = [29, 146]
+
+[[timeline]]
+at = 29.05
+tap = [74, 146]
+
+[[timeline]]
+at = 30.25
+picture = "p7"
+
+[[timeline]]
+at = 30.60
+button = "up"
+
+[[timeline]]
+at = 31.35
+tap = [151, 146]
+
+[[timeline]]
+at = 31.95
+tap = [80, 151]
+
+[[timeline]]
+at = 33.15
+picture = "p8"

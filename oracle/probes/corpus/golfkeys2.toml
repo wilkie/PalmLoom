@@ -1,0 +1,181 @@
+about = "Golf Score: tapped and typed at, a second play"
+program = "game-golf"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [75, 6]
+
+[[timeline]]
+at = 3.95
+tap = [51, 31]
+
+[[timeline]]
+at = 4.95
+keys = "x\ny"
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [14, 206]
+
+[[timeline]]
+at = 7.00
+tap = [75, 6]
+
+[[timeline]]
+at = 7.70
+tap = [20, 20]
+
+[[timeline]]
+at = 8.70
+tap = [4, 70]
+
+[[timeline]]
+at = 9.70
+tap = [150, 91]
+
+[[timeline]]
+at = 10.65
+picture = "p1"
+
+[[timeline]]
+at = 11.00
+keys = "a"
+
+[[timeline]]
+at = 11.60
+tap = [24, 151]
+
+[[timeline]]
+at = 12.60
+tap = [14, 206]
+
+[[timeline]]
+at = 13.50
+tap = [75, 6]
+
+[[timeline]]
+at = 14.20
+tap = [81, 31]
+
+[[timeline]]
+at = 15.40
+picture = "p2"
+
+[[timeline]]
+at = 15.75
+keys = "12"
+
+[[timeline]]
+at = 16.35
+tap = [79, 95]
+
+[[timeline]]
+at = 16.95
+tap = [16, 151]
+
+[[timeline]]
+at = 17.90
+picture = "p3"
+
+[[timeline]]
+at = 18.25
+tap = [79, 144]
+
+[[timeline]]
+at = 19.25
+keys = "7"
+
+[[timeline]]
+at = 19.85
+tap = [24, 151]
+
+[[timeline]]
+at = 20.65
+picture = "p4"
+
+[[timeline]]
+at = 21.00
+keys = "."
+
+[[timeline]]
+at = 21.60
+tap = [79, 144]
+
+[[timeline]]
+at = 22.60
+tap = [79, 61]
+
+[[timeline]]
+at = 23.80
+picture = "p5"
+
+[[timeline]]
+at = 24.15
+tap = [79, 95]
+
+[[timeline]]
+at = 24.90
+tap = [24, 151]
+
+[[timeline]]
+at = 25.65
+keys = "12"
+
+[[timeline]]
+at = 26.45
+picture = "p6"
+
+[[timeline]]
+at = 26.80
+tap = [79, 78]
+
+[[timeline]]
+at = 27.80
+tap = [79, 112]
+
+[[timeline]]
+at = 28.40
+tap = [14, 206]
+
+[[timeline]]
+at = 29.30
+tap = [15, 6]
+
+[[timeline]]
+at = 30.00
+tap = [81, 20]
+
+[[timeline]]
+at = 31.20
+picture = "p7"
+
+[[timeline]]
+at = 31.55
+tap = [125, 94]
+
+[[timeline]]
+at = 32.15
+tap = [16, 151]
+
+[[timeline]]
+at = 33.15
+tap = [45, 120]
+
+[[timeline]]
+at = 34.35
+picture = "p8"

@@ -1,0 +1,189 @@
+about = "Graviton: tapped and typed at, a second play"
+program = "game-grav"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [57, 83]
+
+[[timeline]]
+at = 2.60
+tap = [19, 140]
+
+[[timeline]]
+at = 3.20
+tap = [35, 133]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [117, 23]
+
+[[timeline]]
+at = 5.50
+tap = [14, 206]
+
+[[timeline]]
+at = 6.40
+tap = [75, 6]
+
+[[timeline]]
+at = 7.10
+tap = [20, 53]
+
+[[timeline]]
+at = 8.10
+tap = [104, 151]
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.40
+tap = [80, 151]
+
+[[timeline]]
+at = 10.15
+tap = [14, 206]
+
+[[timeline]]
+at = 11.05
+tap = [75, 6]
+
+[[timeline]]
+at = 11.75
+tap = [51, 53]
+
+[[timeline]]
+at = 12.75
+tap = [141, 40]
+
+[[timeline]]
+at = 13.95
+picture = "p2"
+
+[[timeline]]
+at = 14.30
+tap = [14, 206]
+
+[[timeline]]
+at = 15.20
+tap = [45, 6]
+
+[[timeline]]
+at = 15.90
+tap = [81, 20]
+
+[[timeline]]
+at = 16.90
+button = "up"
+
+[[timeline]]
+at = 17.65
+tap = [98, 34]
+
+[[timeline]]
+at = 18.60
+picture = "p3"
+
+[[timeline]]
+at = 18.95
+tap = [81, 123]
+
+[[timeline]]
+at = 19.95
+button = "up"
+
+[[timeline]]
+at = 20.70
+tap = [36, 95]
+
+[[timeline]]
+at = 21.65
+picture = "p4"
+
+[[timeline]]
+at = 22.00
+tap = [152, 110]
+
+[[timeline]]
+at = 23.00
+tap = [56, 87]
+
+[[timeline]]
+at = 24.00
+tap = [16, 151]
+
+[[timeline]]
+at = 25.20
+picture = "p5"
+
+[[timeline]]
+at = 25.55
+tap = [14, 206]
+
+[[timeline]]
+at = 26.45
+tap = [75, 6]
+
+[[timeline]]
+at = 27.15
+tap = [81, 31]
+
+[[timeline]]
+at = 28.15
+tap = [85, 114]
+
+[[timeline]]
+at = 29.15
+tap = [52, 115]
+
+[[timeline]]
+at = 30.35
+picture = "p6"
+
+[[timeline]]
+at = 30.70
+tap = [80, 143]
+
+[[timeline]]
+at = 31.70
+tap = [137, 86]
+
+[[timeline]]
+at = 32.30
+keys = "x\ny"
+
+[[timeline]]
+at = 33.10
+picture = "p7"
+
+[[timeline]]
+at = 33.45
+tap = [8, 113]
+
+[[timeline]]
+at = 34.20
+tap = [24, 151]
+
+[[timeline]]
+at = 34.80
+tap = [14, 206]
+
+[[timeline]]
+at = 35.70
+tap = [15, 6]
+
+[[timeline]]
+at = 36.40
+tap = [81, 42]
+
+[[timeline]]
+at = 37.60
+picture = "p8"

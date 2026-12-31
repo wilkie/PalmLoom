@@ -1,0 +1,173 @@
+about = "BattleShip: tapped and typed at, a second play"
+program = "game-ship"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 151]
+
+[[timeline]]
+at = 2.60
+button = "up"
+
+[[timeline]]
+at = 3.35
+tap = [30, 151]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+keys = "x\ny"
+
+[[timeline]]
+at = 5.50
+keys = "x\ny"
+
+[[timeline]]
+at = 6.10
+keys = "."
+
+[[timeline]]
+at = 6.90
+picture = "p1"
+
+[[timeline]]
+at = 7.25
+tap = [130, 151]
+
+[[timeline]]
+at = 8.00
+tap = [24, 151]
+
+[[timeline]]
+at = 9.00
+tap = [24, 151]
+
+[[timeline]]
+at = 9.95
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+tap = [30, 151]
+
+[[timeline]]
+at = 10.90
+tap = [105, 151]
+
+[[timeline]]
+at = 11.90
+tap = [92, 110]
+
+[[timeline]]
+at = 13.10
+picture = "p3"
+
+[[timeline]]
+at = 13.45
+keys = "."
+
+[[timeline]]
+at = 14.05
+tap = [54, 64]
+
+[[timeline]]
+at = 15.05
+tap = [100, 40]
+
+[[timeline]]
+at = 15.85
+picture = "p4"
+
+[[timeline]]
+at = 16.20
+tap = [80, 151]
+
+[[timeline]]
+at = 16.80
+button = "down"
+
+[[timeline]]
+at = 17.55
+tap = [14, 206]
+
+[[timeline]]
+at = 18.45
+tap = [75, 6]
+
+[[timeline]]
+at = 19.15
+tap = [20, 42]
+
+[[timeline]]
+at = 20.35
+picture = "p5"
+
+[[timeline]]
+at = 20.70
+tap = [14, 206]
+
+[[timeline]]
+at = 21.60
+tap = [15, 6]
+
+[[timeline]]
+at = 22.30
+tap = [51, 42]
+
+[[timeline]]
+at = 23.30
+tap = [30, 151]
+
+[[timeline]]
+at = 24.05
+tap = [130, 151]
+
+[[timeline]]
+at = 25.00
+picture = "p6"
+
+[[timeline]]
+at = 25.35
+tap = [80, 151]
+
+[[timeline]]
+at = 26.35
+tap = [80, 151]
+
+[[timeline]]
+at = 27.35
+tap = [14, 206]
+
+[[timeline]]
+at = 28.25
+tap = [45, 6]
+
+[[timeline]]
+at = 28.95
+tap = [81, 42]
+
+[[timeline]]
+at = 30.15
+picture = "p7"
+
+[[timeline]]
+at = 30.50
+tap = [80, 143]
+
+[[timeline]]
+at = 31.25
+keys = "Hi"
+
+[[timeline]]
+at = 31.85
+tap = [46, 145]
+
+[[timeline]]
+at = 32.80
+picture = "p8"

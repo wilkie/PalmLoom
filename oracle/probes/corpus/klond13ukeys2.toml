@@ -1,0 +1,197 @@
+about = "Klondike: tapped and typed at, a second play"
+program = "game-klond13u"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [134, 143]
+
+[[timeline]]
+at = 2.35
+tap = [80, 151]
+
+[[timeline]]
+at = 3.35
+tap = [14, 206]
+
+[[timeline]]
+at = 4.25
+tap = [15, 6]
+
+[[timeline]]
+at = 4.95
+tap = [51, 42]
+
+[[timeline]]
+at = 6.15
+picture = "p0"
+
+[[timeline]]
+at = 6.50
+button = "up"
+
+[[timeline]]
+at = 7.25
+keys = "x\ny"
+
+[[timeline]]
+at = 7.85
+tap = [102, 86]
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.40
+tap = [80, 151]
+
+[[timeline]]
+at = 10.00
+keys = "12"
+
+[[timeline]]
+at = 10.60
+keys = "x\ny"
+
+[[timeline]]
+at = 11.40
+picture = "p2"
+
+[[timeline]]
+at = 11.75
+tap = [80, 143]
+
+[[timeline]]
+at = 12.75
+tap = [89, 79]
+
+[[timeline]]
+at = 13.75
+tap = [47, 30]
+
+[[timeline]]
+at = 14.70
+picture = "p3"
+
+[[timeline]]
+at = 15.05
+tap = [130, 88]
+
+[[timeline]]
+at = 15.80
+tap = [14, 206]
+
+[[timeline]]
+at = 16.70
+tap = [45, 6]
+
+[[timeline]]
+at = 17.40
+tap = [20, 31]
+
+[[timeline]]
+at = 18.40
+tap = [14, 206]
+
+[[timeline]]
+at = 19.30
+tap = [75, 6]
+
+[[timeline]]
+at = 20.00
+tap = [51, 53]
+
+[[timeline]]
+at = 21.20
+picture = "p4"
+
+[[timeline]]
+at = 21.55
+tap = [14, 206]
+
+[[timeline]]
+at = 22.45
+tap = [45, 6]
+
+[[timeline]]
+at = 23.15
+tap = [81, 42]
+
+[[timeline]]
+at = 24.15
+tap = [93, 67]
+
+[[timeline]]
+at = 24.75
+tap = [80, 151]
+
+[[timeline]]
+at = 25.70
+picture = "p5"
+
+[[timeline]]
+at = 26.05
+tap = [14, 206]
+
+[[timeline]]
+at = 26.95
+tap = [15, 6]
+
+[[timeline]]
+at = 27.65
+tap = [51, 20]
+
+[[timeline]]
+at = 28.65
+button = "up"
+
+[[timeline]]
+at = 29.40
+tap = [55, 104]
+
+[[timeline]]
+at = 30.35
+picture = "p6"
+
+[[timeline]]
+at = 30.70
+tap = [14, 206]
+
+[[timeline]]
+at = 31.60
+tap = [45, 6]
+
+[[timeline]]
+at = 32.30
+tap = [20, 20]
+
+[[timeline]]
+at = 33.30
+tap = [80, 151]
+
+[[timeline]]
+at = 34.30
+tap = [75, 79]
+
+[[timeline]]
+at = 35.25
+picture = "p7"
+
+[[timeline]]
+at = 35.60
+keys = "x\ny"
+
+[[timeline]]
+at = 36.20
+tap = [57, 137]
+
+[[timeline]]
+at = 36.80
+tap = [134, 143]
+
+[[timeline]]
+at = 37.60
+picture = "p8"

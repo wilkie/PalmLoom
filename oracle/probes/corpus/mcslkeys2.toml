@@ -1,0 +1,149 @@
+about = "Cross St.: tapped and typed at, a second play"
+program = "game-mcsl"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.65
+button = "down"
+
+[[timeline]]
+at = 3.40
+tap = [95, 136]
+
+[[timeline]]
+at = 4.35
+picture = "p0"
+
+[[timeline]]
+at = 4.70
+tap = [72, 21]
+
+[[timeline]]
+at = 5.30
+button = "down"
+
+[[timeline]]
+at = 6.35
+button = "up"
+
+[[timeline]]
+at = 7.00
+picture = "p1"
+
+[[timeline]]
+at = 7.35
+button = "down"
+
+[[timeline]]
+at = 8.40
+button = "down"
+
+[[timeline]]
+at = 9.15
+keys = "Hi"
+
+[[timeline]]
+at = 10.10
+picture = "p2"
+
+[[timeline]]
+at = 10.30
+tap = [80, 96]
+
+[[timeline]]
+at = 10.90
+keys = "a"
+
+[[timeline]]
+at = 11.50
+keys = "a"
+
+[[timeline]]
+at = 12.30
+picture = "p3"
+
+[[timeline]]
+at = 12.65
+button = "up"
+
+[[timeline]]
+at = 13.40
+button = "down"
+
+[[timeline]]
+at = 14.15
+tap = [105, 56]
+
+[[timeline]]
+at = 15.35
+picture = "p4"
+
+[[timeline]]
+at = 15.70
+tap = [80, 143]
+
+[[timeline]]
+at = 16.70
+button = "up"
+
+[[timeline]]
+at = 17.45
+button = "up"
+
+[[timeline]]
+at = 18.10
+picture = "p5"
+
+[[timeline]]
+at = 18.45
+button = "down"
+
+[[timeline]]
+at = 19.20
+button = "down"
+
+[[timeline]]
+at = 19.65
+button = "up"
+
+[[timeline]]
+at = 20.60
+picture = "p6"
+
+[[timeline]]
+at = 20.95
+keys = "12"
+
+[[timeline]]
+at = 21.55
+tap = [80, 151]
+
+[[timeline]]
+at = 22.30
+tap = [114, 93]
+
+[[timeline]]
+at = 23.10
+picture = "p7"
+
+[[timeline]]
+at = 23.45
+button = "down"
+
+[[timeline]]
+at = 24.20
+tap = [95, 136]
+
+[[timeline]]
+at = 25.20
+button = "up"
+
+[[timeline]]
+at = 25.85
+picture = "p8"

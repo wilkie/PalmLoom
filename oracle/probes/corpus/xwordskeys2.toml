@@ -1,0 +1,149 @@
+about = "Crosswords: tapped and typed at, a second play"
+program = "game-xwords"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [135, 82]
+
+[[timeline]]
+at = 2.20
+button = "down"
+
+[[timeline]]
+at = 2.95
+tap = [102, 82]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [102, 82]
+
+[[timeline]]
+at = 5.10
+button = "down"
+
+[[timeline]]
+at = 5.85
+tap = [102, 67]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+button = "down"
+
+[[timeline]]
+at = 7.90
+button = "down"
+
+[[timeline]]
+at = 8.65
+button = "down"
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.65
+button = "down"
+
+[[timeline]]
+at = 10.10
+button = "down"
+
+[[timeline]]
+at = 10.85
+button = "down"
+
+[[timeline]]
+at = 12.10
+picture = "p3"
+
+[[timeline]]
+at = 12.45
+button = "down"
+
+[[timeline]]
+at = 13.50
+button = "up"
+
+[[timeline]]
+at = 13.95
+button = "down"
+
+[[timeline]]
+at = 14.90
+picture = "p4"
+
+[[timeline]]
+at = 15.25
+button = "down"
+
+[[timeline]]
+at = 16.30
+button = "up"
+
+[[timeline]]
+at = 17.35
+button = "up"
+
+[[timeline]]
+at = 18.30
+picture = "p5"
+
+[[timeline]]
+at = 18.65
+button = "down"
+
+[[timeline]]
+at = 19.10
+button = "down"
+
+[[timeline]]
+at = 19.85
+button = "down"
+
+[[timeline]]
+at = 20.50
+picture = "p6"
+
+[[timeline]]
+at = 20.85
+button = "up"
+
+[[timeline]]
+at = 21.60
+button = "down"
+
+[[timeline]]
+at = 22.65
+tap = [129, 129]
+
+[[timeline]]
+at = 23.45
+picture = "p7"
+
+[[timeline]]
+at = 23.80
+keys = "a"
+
+[[timeline]]
+at = 24.40
+button = "down"
+
+[[timeline]]
+at = 25.15
+button = "down"
+
+[[timeline]]
+at = 25.80
+picture = "p8"

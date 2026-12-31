@@ -1,0 +1,157 @@
+about = "cap: tapped and typed at, a second play"
+program = "game-cap"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 143]
+
+[[timeline]]
+at = 2.35
+tap = [24, 151]
+
+[[timeline]]
+at = 3.35
+button = "up"
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [126, 84]
+
+[[timeline]]
+at = 5.40
+button = "up"
+
+[[timeline]]
+at = 6.15
+tap = [118, 73]
+
+[[timeline]]
+at = 6.95
+picture = "p1"
+
+[[timeline]]
+at = 7.30
+tap = [126, 84]
+
+[[timeline]]
+at = 8.05
+tap = [63, 103]
+
+[[timeline]]
+at = 8.80
+tap = [24, 151]
+
+[[timeline]]
+at = 10.00
+picture = "p2"
+
+[[timeline]]
+at = 10.35
+tap = [118, 73]
+
+[[timeline]]
+at = 10.95
+keys = "Hi"
+
+[[timeline]]
+at = 11.55
+tap = [77, 73]
+
+[[timeline]]
+at = 12.35
+picture = "p3"
+
+[[timeline]]
+at = 12.70
+keys = "Hi"
+
+[[timeline]]
+at = 13.30
+tap = [14, 206]
+
+[[timeline]]
+at = 14.20
+tap = [45, 6]
+
+[[timeline]]
+at = 14.90
+tap = [81, 42]
+
+[[timeline]]
+at = 15.90
+keys = "q"
+
+[[timeline]]
+at = 16.70
+picture = "p4"
+
+[[timeline]]
+at = 17.05
+tap = [80, 151]
+
+[[timeline]]
+at = 17.65
+tap = [88, 42]
+
+[[timeline]]
+at = 18.40
+tap = [63, 103]
+
+[[timeline]]
+at = 19.35
+picture = "p5"
+
+[[timeline]]
+at = 19.70
+tap = [24, 151]
+
+[[timeline]]
+at = 20.30
+tap = [126, 84]
+
+[[timeline]]
+at = 21.05
+tap = [122, 117]
+
+[[timeline]]
+at = 22.00
+picture = "p6"
+
+[[timeline]]
+at = 22.35
+button = "down"
+
+[[timeline]]
+at = 23.10
+keys = "12"
+
+[[timeline]]
+at = 23.70
+button = "up"
+
+[[timeline]]
+at = 24.65
+picture = "p7"
+
+[[timeline]]
+at = 25.00
+button = "down"
+
+[[timeline]]
+at = 25.75
+tap = [126, 84]
+
+[[timeline]]
+at = 26.75
+tap = [46, 132]
+
+[[timeline]]
+at = 27.55
+picture = "p8"

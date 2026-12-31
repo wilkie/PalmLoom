@@ -1,0 +1,157 @@
+about = "DiveLog: tapped and typed at, a second play"
+program = "game-divelog"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [122, 112]
+
+[[timeline]]
+at = 2.35
+tap = [38, 131]
+
+[[timeline]]
+at = 2.95
+tap = [60, 131]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+button = "down"
+
+[[timeline]]
+at = 4.85
+tap = [16, 151]
+
+[[timeline]]
+at = 5.60
+tap = [154, 98]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [24, 151]
+
+[[timeline]]
+at = 7.75
+tap = [20, 152]
+
+[[timeline]]
+at = 8.35
+tap = [154, 29]
+
+[[timeline]]
+at = 9.15
+picture = "p2"
+
+[[timeline]]
+at = 9.50
+keys = "."
+
+[[timeline]]
+at = 10.10
+tap = [154, 29]
+
+[[timeline]]
+at = 10.85
+tap = [14, 206]
+
+[[timeline]]
+at = 11.75
+tap = [15, 6]
+
+[[timeline]]
+at = 12.45
+tap = [81, 20]
+
+[[timeline]]
+at = 13.65
+picture = "p3"
+
+[[timeline]]
+at = 14.00
+tap = [16, 151]
+
+[[timeline]]
+at = 14.75
+tap = [16, 151]
+
+[[timeline]]
+at = 15.35
+tap = [46, 57]
+
+[[timeline]]
+at = 16.15
+picture = "p4"
+
+[[timeline]]
+at = 16.50
+keys = "q"
+
+[[timeline]]
+at = 17.10
+keys = "."
+
+[[timeline]]
+at = 17.70
+tap = [101, 62]
+
+[[timeline]]
+at = 18.90
+picture = "p5"
+
+[[timeline]]
+at = 19.25
+tap = [38, 131]
+
+[[timeline]]
+at = 20.00
+tap = [116, 35]
+
+[[timeline]]
+at = 21.00
+keys = "a"
+
+[[timeline]]
+at = 21.80
+picture = "p6"
+
+[[timeline]]
+at = 22.15
+tap = [153, 87]
+
+[[timeline]]
+at = 22.75
+keys = "q"
+
+[[timeline]]
+at = 23.35
+tap = [154, 29]
+
+[[timeline]]
+at = 24.15
+picture = "p7"
+
+[[timeline]]
+at = 24.50
+tap = [47, 97]
+
+[[timeline]]
+at = 25.10
+tap = [47, 83]
+
+[[timeline]]
+at = 26.10
+tap = [107, 22]
+
+[[timeline]]
+at = 26.90
+picture = "p8"

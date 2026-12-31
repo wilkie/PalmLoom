@@ -1,0 +1,181 @@
+about = "PregCalc: tapped and typed at, a second play"
+program = "game-pregcalc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 53]
+
+[[timeline]]
+at = 4.20
+tap = [69, 30]
+
+[[timeline]]
+at = 5.20
+tap = [24, 131]
+
+[[timeline]]
+at = 6.40
+picture = "p0"
+
+[[timeline]]
+at = 6.75
+tap = [14, 206]
+
+[[timeline]]
+at = 7.65
+tap = [75, 6]
+
+[[timeline]]
+at = 8.35
+tap = [81, 31]
+
+[[timeline]]
+at = 9.35
+tap = [24, 151]
+
+[[timeline]]
+at = 10.35
+tap = [54, 78]
+
+[[timeline]]
+at = 11.15
+picture = "p1"
+
+[[timeline]]
+at = 11.50
+tap = [88, 78]
+
+[[timeline]]
+at = 12.50
+tap = [91, 67]
+
+[[timeline]]
+at = 13.10
+tap = [73, 67]
+
+[[timeline]]
+at = 14.30
+picture = "p2"
+
+[[timeline]]
+at = 14.65
+tap = [88, 78]
+
+[[timeline]]
+at = 15.40
+tap = [54, 78]
+
+[[timeline]]
+at = 16.40
+tap = [80, 151]
+
+[[timeline]]
+at = 17.60
+picture = "p3"
+
+[[timeline]]
+at = 17.95
+keys = "Hi"
+
+[[timeline]]
+at = 18.55
+tap = [72, 133]
+
+[[timeline]]
+at = 19.55
+tap = [73, 30]
+
+[[timeline]]
+at = 20.50
+picture = "p4"
+
+[[timeline]]
+at = 20.85
+keys = "7"
+
+[[timeline]]
+at = 21.45
+tap = [130, 72]
+
+[[timeline]]
+at = 22.05
+keys = "a"
+
+[[timeline]]
+at = 22.85
+picture = "p5"
+
+[[timeline]]
+at = 23.20
+tap = [14, 206]
+
+[[timeline]]
+at = 24.10
+tap = [15, 6]
+
+[[timeline]]
+at = 24.80
+tap = [81, 31]
+
+[[timeline]]
+at = 25.80
+tap = [88, 41]
+
+[[timeline]]
+at = 26.40
+keys = "Hi"
+
+[[timeline]]
+at = 27.20
+picture = "p6"
+
+[[timeline]]
+at = 27.55
+tap = [53, 41]
+
+[[timeline]]
+at = 28.15
+tap = [14, 206]
+
+[[timeline]]
+at = 29.05
+tap = [75, 6]
+
+[[timeline]]
+at = 29.75
+tap = [51, 20]
+
+[[timeline]]
+at = 30.75
+tap = [126, 30]
+
+[[timeline]]
+at = 31.95
+picture = "p7"
+
+[[timeline]]
+at = 32.30
+tap = [71, 20]
+
+[[timeline]]
+at = 32.90
+tap = [16, 151]
+
+[[timeline]]
+at = 33.90
+tap = [122, 27]
+
+[[timeline]]
+at = 34.70
+picture = "p8"

@@ -1,0 +1,181 @@
+about = "Babel: tapped and typed at, a second play"
+program = "game-babeli"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 56]
+
+[[timeline]]
+at = 2.35
+button = "up"
+
+[[timeline]]
+at = 3.10
+tap = [80, 56]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [16, 151]
+
+[[timeline]]
+at = 5.00
+button = "up"
+
+[[timeline]]
+at = 5.75
+tap = [14, 206]
+
+[[timeline]]
+at = 6.65
+tap = [15, 6]
+
+[[timeline]]
+at = 7.35
+tap = [20, 20]
+
+[[timeline]]
+at = 8.55
+picture = "p1"
+
+[[timeline]]
+at = 8.90
+tap = [80, 56]
+
+[[timeline]]
+at = 9.50
+button = "down"
+
+[[timeline]]
+at = 10.25
+tap = [14, 206]
+
+[[timeline]]
+at = 11.15
+tap = [45, 6]
+
+[[timeline]]
+at = 11.85
+tap = [81, 20]
+
+[[timeline]]
+at = 13.05
+picture = "p2"
+
+[[timeline]]
+at = 13.40
+tap = [79, 136]
+
+[[timeline]]
+at = 14.15
+tap = [80, 143]
+
+[[timeline]]
+at = 14.90
+tap = [80, 56]
+
+[[timeline]]
+at = 15.70
+picture = "p3"
+
+[[timeline]]
+at = 16.05
+tap = [14, 206]
+
+[[timeline]]
+at = 16.95
+tap = [45, 6]
+
+[[timeline]]
+at = 17.65
+tap = [20, 53]
+
+[[timeline]]
+at = 18.65
+tap = [79, 126]
+
+[[timeline]]
+at = 19.25
+tap = [79, 126]
+
+[[timeline]]
+at = 20.45
+picture = "p4"
+
+[[timeline]]
+at = 20.80
+tap = [14, 206]
+
+[[timeline]]
+at = 21.70
+tap = [45, 6]
+
+[[timeline]]
+at = 22.40
+tap = [81, 20]
+
+[[timeline]]
+at = 23.40
+tap = [24, 151]
+
+[[timeline]]
+at = 24.40
+tap = [80, 151]
+
+[[timeline]]
+at = 25.35
+picture = "p5"
+
+[[timeline]]
+at = 25.70
+keys = "q"
+
+[[timeline]]
+at = 26.30
+tap = [80, 143]
+
+[[timeline]]
+at = 27.05
+tap = [135, 49]
+
+[[timeline]]
+at = 28.25
+picture = "p6"
+
+[[timeline]]
+at = 28.60
+tap = [80, 143]
+
+[[timeline]]
+at = 29.35
+tap = [76, 93]
+
+[[timeline]]
+at = 30.35
+tap = [80, 56]
+
+[[timeline]]
+at = 31.55
+picture = "p7"
+
+[[timeline]]
+at = 31.90
+tap = [79, 136]
+
+[[timeline]]
+at = 32.90
+tap = [79, 106]
+
+[[timeline]]
+at = 33.65
+keys = "q"
+
+[[timeline]]
+at = 34.45
+picture = "p8"

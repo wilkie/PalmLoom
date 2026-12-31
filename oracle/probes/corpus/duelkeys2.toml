@@ -1,0 +1,165 @@
+about = "AutoDuel: tapped and typed at, a second play"
+program = "game-duel"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [45, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 53]
+
+[[timeline]]
+at = 4.20
+tap = [135, 146]
+
+[[timeline]]
+at = 4.80
+button = "down"
+
+[[timeline]]
+at = 5.75
+picture = "p0"
+
+[[timeline]]
+at = 6.10
+tap = [19, 96]
+
+[[timeline]]
+at = 6.85
+tap = [26, 146]
+
+[[timeline]]
+at = 7.85
+tap = [67, 86]
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [97, 146]
+
+[[timeline]]
+at = 10.00
+keys = "q"
+
+[[timeline]]
+at = 10.60
+keys = "7"
+
+[[timeline]]
+at = 11.40
+picture = "p2"
+
+[[timeline]]
+at = 11.75
+tap = [73, 35]
+
+[[timeline]]
+at = 12.35
+keys = "a"
+
+[[timeline]]
+at = 12.95
+tap = [135, 146]
+
+[[timeline]]
+at = 13.90
+picture = "p3"
+
+[[timeline]]
+at = 14.25
+tap = [80, 143]
+
+[[timeline]]
+at = 15.00
+tap = [80, 143]
+
+[[timeline]]
+at = 16.00
+tap = [59, 102]
+
+[[timeline]]
+at = 16.95
+picture = "p4"
+
+[[timeline]]
+at = 17.30
+tap = [135, 146]
+
+[[timeline]]
+at = 18.30
+tap = [26, 146]
+
+[[timeline]]
+at = 19.30
+keys = "x\ny"
+
+[[timeline]]
+at = 20.10
+picture = "p5"
+
+[[timeline]]
+at = 20.45
+tap = [24, 151]
+
+[[timeline]]
+at = 21.05
+tap = [14, 206]
+
+[[timeline]]
+at = 21.95
+tap = [15, 6]
+
+[[timeline]]
+at = 22.65
+tap = [81, 42]
+
+[[timeline]]
+at = 23.65
+keys = "."
+
+[[timeline]]
+at = 24.45
+picture = "p6"
+
+[[timeline]]
+at = 24.80
+button = "down"
+
+[[timeline]]
+at = 25.55
+tap = [59, 93]
+
+[[timeline]]
+at = 26.55
+tap = [26, 146]
+
+[[timeline]]
+at = 27.35
+picture = "p7"
+
+[[timeline]]
+at = 27.70
+tap = [80, 151]
+
+[[timeline]]
+at = 28.30
+tap = [119, 35]
+
+[[timeline]]
+at = 29.30
+button = "up"
+
+[[timeline]]
+at = 30.25
+picture = "p8"

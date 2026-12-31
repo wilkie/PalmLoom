@@ -1,0 +1,173 @@
+about = "Plonk: tapped and typed at, a second play"
+program = "game-plonk"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "x\ny"
+
+[[timeline]]
+at = 2.20
+tap = [99, 146]
+
+[[timeline]]
+at = 2.95
+tap = [48, 96]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+button = "down"
+
+[[timeline]]
+at = 5.00
+tap = [38, 146]
+
+[[timeline]]
+at = 5.75
+keys = "a"
+
+[[timeline]]
+at = 6.55
+picture = "p1"
+
+[[timeline]]
+at = 6.90
+tap = [99, 146]
+
+[[timeline]]
+at = 7.90
+tap = [99, 146]
+
+[[timeline]]
+at = 8.65
+keys = "a"
+
+[[timeline]]
+at = 9.45
+picture = "p2"
+
+[[timeline]]
+at = 9.80
+tap = [38, 146]
+
+[[timeline]]
+at = 10.80
+keys = "12"
+
+[[timeline]]
+at = 11.40
+button = "up"
+
+[[timeline]]
+at = 12.35
+picture = "p3"
+
+[[timeline]]
+at = 12.70
+tap = [99, 146]
+
+[[timeline]]
+at = 13.70
+tap = [99, 146]
+
+[[timeline]]
+at = 14.70
+tap = [38, 146]
+
+[[timeline]]
+at = 15.65
+picture = "p4"
+
+[[timeline]]
+at = 16.00
+tap = [14, 206]
+
+[[timeline]]
+at = 16.90
+tap = [15, 6]
+
+[[timeline]]
+at = 17.60
+tap = [20, 53]
+
+[[timeline]]
+at = 18.60
+tap = [14, 206]
+
+[[timeline]]
+at = 19.50
+tap = [45, 6]
+
+[[timeline]]
+at = 20.20
+tap = [81, 42]
+
+[[timeline]]
+at = 21.20
+tap = [38, 146]
+
+[[timeline]]
+at = 22.00
+picture = "p5"
+
+[[timeline]]
+at = 22.35
+tap = [99, 146]
+
+[[timeline]]
+at = 22.95
+tap = [99, 146]
+
+[[timeline]]
+at = 23.70
+tap = [99, 146]
+
+[[timeline]]
+at = 24.90
+picture = "p6"
+
+[[timeline]]
+at = 25.25
+tap = [38, 146]
+
+[[timeline]]
+at = 25.85
+tap = [14, 206]
+
+[[timeline]]
+at = 26.75
+tap = [45, 6]
+
+[[timeline]]
+at = 27.45
+tap = [20, 31]
+
+[[timeline]]
+at = 28.45
+tap = [38, 146]
+
+[[timeline]]
+at = 29.65
+picture = "p7"
+
+[[timeline]]
+at = 30.00
+tap = [99, 146]
+
+[[timeline]]
+at = 30.60
+tap = [105, 69]
+
+[[timeline]]
+at = 31.35
+tap = [38, 146]
+
+[[timeline]]
+at = 32.15
+picture = "p8"

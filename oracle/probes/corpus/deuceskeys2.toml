@@ -1,0 +1,149 @@
+about = "Palm Deuces: tapped and typed at, a second play"
+program = "game-deuces"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [50, 136]
+
+[[timeline]]
+at = 2.80
+keys = "a"
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+keys = "a"
+
+[[timeline]]
+at = 4.55
+tap = [131, 136]
+
+[[timeline]]
+at = 5.30
+tap = [131, 136]
+
+[[timeline]]
+at = 6.50
+picture = "p1"
+
+[[timeline]]
+at = 6.85
+tap = [24, 151]
+
+[[timeline]]
+at = 7.60
+tap = [131, 136]
+
+[[timeline]]
+at = 8.35
+button = "down"
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.65
+tap = [87, 136]
+
+[[timeline]]
+at = 10.40
+tap = [15, 136]
+
+[[timeline]]
+at = 11.15
+keys = "7"
+
+[[timeline]]
+at = 11.95
+picture = "p3"
+
+[[timeline]]
+at = 12.30
+button = "up"
+
+[[timeline]]
+at = 13.05
+tap = [18, 136]
+
+[[timeline]]
+at = 13.65
+tap = [87, 136]
+
+[[timeline]]
+at = 14.45
+picture = "p4"
+
+[[timeline]]
+at = 14.80
+tap = [18, 136]
+
+[[timeline]]
+at = 15.80
+tap = [80, 31]
+
+[[timeline]]
+at = 16.80
+keys = "7"
+
+[[timeline]]
+at = 17.60
+picture = "p5"
+
+[[timeline]]
+at = 17.95
+tap = [50, 136]
+
+[[timeline]]
+at = 18.55
+tap = [131, 136]
+
+[[timeline]]
+at = 19.55
+tap = [15, 136]
+
+[[timeline]]
+at = 20.60
+picture = "p6"
+
+[[timeline]]
+at = 20.85
+tap = [18, 136]
+
+[[timeline]]
+at = 21.60
+tap = [18, 136]
+
+[[timeline]]
+at = 22.20
+button = "down"
+
+[[timeline]]
+at = 23.15
+picture = "p7"
+
+[[timeline]]
+at = 23.50
+tap = [146, 122]
+
+[[timeline]]
+at = 24.25
+tap = [15, 136]
+
+[[timeline]]
+at = 25.25
+tap = [18, 136]
+
+[[timeline]]
+at = 26.45
+picture = "p8"

@@ -1,0 +1,173 @@
+about = "GuessMe: tapped and typed at, a second play"
+program = "game-guessme"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [45, 6]
+
+[[timeline]]
+at = 3.20
+tap = [51, 31]
+
+[[timeline]]
+at = 4.20
+keys = "a"
+
+[[timeline]]
+at = 4.80
+tap = [147, 121]
+
+[[timeline]]
+at = 6.00
+picture = "p0"
+
+[[timeline]]
+at = 6.35
+tap = [79, 140]
+
+[[timeline]]
+at = 6.95
+keys = "7"
+
+[[timeline]]
+at = 7.55
+tap = [147, 89]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+keys = "7"
+
+[[timeline]]
+at = 9.30
+tap = [80, 143]
+
+[[timeline]]
+at = 10.30
+tap = [14, 206]
+
+[[timeline]]
+at = 11.20
+tap = [45, 6]
+
+[[timeline]]
+at = 11.90
+tap = [81, 53]
+
+[[timeline]]
+at = 13.10
+picture = "p2"
+
+[[timeline]]
+at = 13.45
+tap = [79, 140]
+
+[[timeline]]
+at = 14.05
+tap = [147, 41]
+
+[[timeline]]
+at = 15.05
+tap = [79, 140]
+
+[[timeline]]
+at = 16.00
+picture = "p3"
+
+[[timeline]]
+at = 16.35
+keys = "."
+
+[[timeline]]
+at = 16.95
+tap = [14, 206]
+
+[[timeline]]
+at = 17.85
+tap = [45, 6]
+
+[[timeline]]
+at = 18.55
+tap = [20, 53]
+
+[[timeline]]
+at = 19.55
+tap = [79, 140]
+
+[[timeline]]
+at = 20.50
+picture = "p4"
+
+[[timeline]]
+at = 20.85
+tap = [79, 140]
+
+[[timeline]]
+at = 21.85
+tap = [132, 73]
+
+[[timeline]]
+at = 22.85
+tap = [79, 140]
+
+[[timeline]]
+at = 23.65
+picture = "p5"
+
+[[timeline]]
+at = 24.00
+tap = [80, 151]
+
+[[timeline]]
+at = 24.60
+tap = [79, 140]
+
+[[timeline]]
+at = 25.20
+tap = [148, 149]
+
+[[timeline]]
+at = 26.00
+picture = "p6"
+
+[[timeline]]
+at = 26.35
+tap = [147, 105]
+
+[[timeline]]
+at = 27.10
+tap = [79, 140]
+
+[[timeline]]
+at = 28.10
+tap = [79, 140]
+
+[[timeline]]
+at = 28.90
+picture = "p7"
+
+[[timeline]]
+at = 29.25
+tap = [79, 140]
+
+[[timeline]]
+at = 30.00
+tap = [147, 57]
+
+[[timeline]]
+at = 30.75
+tap = [79, 140]
+
+[[timeline]]
+at = 31.70
+picture = "p8"

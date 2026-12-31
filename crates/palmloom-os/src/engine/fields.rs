@@ -2943,7 +2943,11 @@ impl Engine {
     fn offset_at(&mut self, field: u32, (x, y): (i32, i32)) -> Result<usize, Stop> {
         let shape = self.shape(field)?;
         let [left, top, _, _] = shape.bounds;
-        let row = ((y - top) / shape.line).max(0) as usize;
+        // A field of a single line has it wherever the pen is below it
+        // [read out: Palm III ROM 3.0 +$34F36; measured:
+        // case:corpus/ipcalckeys2].
+        let single = self.field_attr(field)? & SINGLE_LINE != 0;
+        let row = if single { 0 } else { ((y - top) / shape.line).max(0) as usize };
         let line = self.top_line(field) + row;
         if line >= shape.starts.len() {
             return Ok(shape.text.len());

@@ -1,0 +1,173 @@
+about = "Date Dif: tapped and typed at, a second play"
+program = "game-datedif"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 53]
+
+[[timeline]]
+at = 4.20
+tap = [44, 155]
+
+[[timeline]]
+at = 4.80
+keys = "7"
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [24, 151]
+
+[[timeline]]
+at = 6.55
+tap = [36, 33]
+
+[[timeline]]
+at = 7.30
+tap = [59, 151]
+
+[[timeline]]
+at = 8.25
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+button = "up"
+
+[[timeline]]
+at = 9.35
+keys = "a"
+
+[[timeline]]
+at = 9.95
+tap = [24, 151]
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.50
+tap = [14, 206]
+
+[[timeline]]
+at = 12.40
+tap = [45, 6]
+
+[[timeline]]
+at = 13.10
+tap = [20, 31]
+
+[[timeline]]
+at = 14.10
+tap = [105, 151]
+
+[[timeline]]
+at = 15.10
+tap = [14, 206]
+
+[[timeline]]
+at = 16.00
+tap = [15, 6]
+
+[[timeline]]
+at = 16.70
+tap = [51, 31]
+
+[[timeline]]
+at = 17.90
+picture = "p3"
+
+[[timeline]]
+at = 18.25
+tap = [31, 148]
+
+[[timeline]]
+at = 19.00
+tap = [59, 151]
+
+[[timeline]]
+at = 19.75
+tap = [59, 66]
+
+[[timeline]]
+at = 20.70
+picture = "p4"
+
+[[timeline]]
+at = 21.05
+keys = "q"
+
+[[timeline]]
+at = 21.65
+keys = "."
+
+[[timeline]]
+at = 22.25
+tap = [92, 73]
+
+[[timeline]]
+at = 23.20
+picture = "p5"
+
+[[timeline]]
+at = 23.55
+tap = [115, 26]
+
+[[timeline]]
+at = 24.55
+tap = [76, 148]
+
+[[timeline]]
+at = 25.55
+tap = [67, 41]
+
+[[timeline]]
+at = 26.50
+picture = "p6"
+
+[[timeline]]
+at = 26.85
+tap = [105, 151]
+
+[[timeline]]
+at = 27.85
+tap = [67, 41]
+
+[[timeline]]
+at = 28.60
+keys = "Hi"
+
+[[timeline]]
+at = 29.40
+picture = "p7"
+
+[[timeline]]
+at = 29.75
+tap = [153, 26]
+
+[[timeline]]
+at = 30.75
+tap = [11, 98]
+
+[[timeline]]
+at = 31.35
+tap = [34, 56]
+
+[[timeline]]
+at = 32.15
+picture = "p8"

@@ -1,0 +1,157 @@
+about = "BoulderMan: tapped and typed at, a second play"
+program = "game-bm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [27, 109]
+
+[[timeline]]
+at = 2.20
+keys = "7"
+
+[[timeline]]
+at = 2.80
+tap = [48, 142]
+
+[[timeline]]
+at = 3.60
+picture = "p0"
+
+[[timeline]]
+at = 3.95
+tap = [13, 41]
+
+[[timeline]]
+at = 4.70
+tap = [58, 145]
+
+[[timeline]]
+at = 5.45
+tap = [111, 125]
+
+[[timeline]]
+at = 6.25
+picture = "p1"
+
+[[timeline]]
+at = 6.60
+tap = [98, 120]
+
+[[timeline]]
+at = 7.35
+tap = [72, 48]
+
+[[timeline]]
+at = 7.95
+button = "up"
+
+[[timeline]]
+at = 8.90
+picture = "p2"
+
+[[timeline]]
+at = 9.25
+tap = [34, 32]
+
+[[timeline]]
+at = 10.00
+button = "down"
+
+[[timeline]]
+at = 10.75
+tap = [80, 151]
+
+[[timeline]]
+at = 11.95
+picture = "p3"
+
+[[timeline]]
+at = 12.30
+tap = [128, 142]
+
+[[timeline]]
+at = 12.90
+tap = [80, 151]
+
+[[timeline]]
+at = 13.90
+keys = "."
+
+[[timeline]]
+at = 14.70
+picture = "p4"
+
+[[timeline]]
+at = 15.05
+tap = [61, 22]
+
+[[timeline]]
+at = 15.80
+tap = [24, 151]
+
+[[timeline]]
+at = 16.80
+tap = [24, 151]
+
+[[timeline]]
+at = 18.00
+picture = "p5"
+
+[[timeline]]
+at = 18.35
+tap = [67, 117]
+
+[[timeline]]
+at = 18.95
+tap = [80, 143]
+
+[[timeline]]
+at = 19.70
+keys = "7"
+
+[[timeline]]
+at = 20.50
+picture = "p6"
+
+[[timeline]]
+at = 20.85
+keys = "Hi"
+
+[[timeline]]
+at = 21.45
+keys = "."
+
+[[timeline]]
+at = 22.05
+tap = [50, 23]
+
+[[timeline]]
+at = 23.00
+picture = "p7"
+
+[[timeline]]
+at = 23.35
+tap = [154, 127]
+
+[[timeline]]
+at = 24.10
+tap = [18, 63]
+
+[[timeline]]
+at = 24.85
+tap = [14, 206]
+
+[[timeline]]
+at = 25.75
+tap = [75, 6]
+
+[[timeline]]
+at = 26.45
+tap = [20, 42]
+
+[[timeline]]
+at = 27.65
+picture = "p8"

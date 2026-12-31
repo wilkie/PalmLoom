@@ -1,0 +1,165 @@
+about = "IRBattleship: tapped and typed at, a second play"
+program = "game-irbattle"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [146, 10]
+
+[[timeline]]
+at = 2.20
+tap = [117, 149]
+
+[[timeline]]
+at = 3.20
+keys = "Hi"
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [41, 149]
+
+[[timeline]]
+at = 5.35
+keys = "Hi"
+
+[[timeline]]
+at = 5.95
+tap = [38, 96]
+
+[[timeline]]
+at = 6.75
+picture = "p1"
+
+[[timeline]]
+at = 7.10
+tap = [80, 151]
+
+[[timeline]]
+at = 8.10
+button = "up"
+
+[[timeline]]
+at = 8.85
+tap = [135, 110]
+
+[[timeline]]
+at = 9.65
+picture = "p2"
+
+[[timeline]]
+at = 10.00
+tap = [14, 206]
+
+[[timeline]]
+at = 10.90
+tap = [75, 6]
+
+[[timeline]]
+at = 11.60
+tap = [20, 31]
+
+[[timeline]]
+at = 12.60
+keys = "7"
+
+[[timeline]]
+at = 13.20
+tap = [80, 151]
+
+[[timeline]]
+at = 14.15
+picture = "p3"
+
+[[timeline]]
+at = 14.50
+keys = "7"
+
+[[timeline]]
+at = 15.10
+tap = [146, 33]
+
+[[timeline]]
+at = 16.10
+tap = [52, 66]
+
+[[timeline]]
+at = 17.30
+picture = "p4"
+
+[[timeline]]
+at = 17.65
+keys = "x\ny"
+
+[[timeline]]
+at = 18.25
+tap = [117, 149]
+
+[[timeline]]
+at = 19.25
+tap = [22, 118]
+
+[[timeline]]
+at = 20.05
+picture = "p5"
+
+[[timeline]]
+at = 20.40
+tap = [153, 93]
+
+[[timeline]]
+at = 21.00
+button = "down"
+
+[[timeline]]
+at = 21.75
+tap = [24, 151]
+
+[[timeline]]
+at = 22.70
+picture = "p6"
+
+[[timeline]]
+at = 23.05
+tap = [14, 206]
+
+[[timeline]]
+at = 23.95
+tap = [75, 6]
+
+[[timeline]]
+at = 24.65
+tap = [81, 31]
+
+[[timeline]]
+at = 25.65
+tap = [117, 149]
+
+[[timeline]]
+at = 26.25
+tap = [146, 48]
+
+[[timeline]]
+at = 27.45
+picture = "p7"
+
+[[timeline]]
+at = 27.80
+tap = [80, 143]
+
+[[timeline]]
+at = 28.40
+tap = [146, 70]
+
+[[timeline]]
+at = 29.40
+tap = [146, 33]
+
+[[timeline]]
+at = 30.60
+picture = "p8"

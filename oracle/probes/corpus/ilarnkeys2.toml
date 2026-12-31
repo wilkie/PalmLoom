@@ -1,0 +1,189 @@
+about = "iLarn 0.25: tapped and typed at, a second play"
+program = "game-ilarn"
+with = ["game-ilarn-data"]
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+tap = [16, 151]
+
+[[timeline]]
+at = 3.10
+tap = [119, 139]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [41, 139]
+
+[[timeline]]
+at = 5.40
+tap = [16, 151]
+
+[[timeline]]
+at = 6.15
+tap = [14, 206]
+
+[[timeline]]
+at = 7.05
+tap = [45, 6]
+
+[[timeline]]
+at = 7.75
+tap = [81, 53]
+
+[[timeline]]
+at = 8.95
+picture = "p1"
+
+[[timeline]]
+at = 9.30
+keys = "7"
+
+[[timeline]]
+at = 9.90
+tap = [25, 50]
+
+[[timeline]]
+at = 10.50
+tap = [41, 139]
+
+[[timeline]]
+at = 11.45
+picture = "p2"
+
+[[timeline]]
+at = 11.80
+tap = [14, 206]
+
+[[timeline]]
+at = 12.70
+tap = [15, 6]
+
+[[timeline]]
+at = 13.40
+tap = [81, 20]
+
+[[timeline]]
+at = 14.40
+tap = [96, 154]
+
+[[timeline]]
+at = 15.15
+tap = [22, 149]
+
+[[timeline]]
+at = 16.35
+picture = "p3"
+
+[[timeline]]
+at = 16.70
+tap = [14, 206]
+
+[[timeline]]
+at = 17.60
+tap = [75, 6]
+
+[[timeline]]
+at = 18.30
+tap = [81, 20]
+
+[[timeline]]
+at = 19.30
+tap = [84, 53]
+
+[[timeline]]
+at = 20.05
+tap = [25, 148]
+
+[[timeline]]
+at = 20.85
+picture = "p4"
+
+[[timeline]]
+at = 21.20
+tap = [14, 206]
+
+[[timeline]]
+at = 22.10
+tap = [45, 6]
+
+[[timeline]]
+at = 22.80
+tap = [51, 53]
+
+[[timeline]]
+at = 23.80
+keys = "x\ny"
+
+[[timeline]]
+at = 24.40
+tap = [14, 206]
+
+[[timeline]]
+at = 25.30
+tap = [45, 6]
+
+[[timeline]]
+at = 26.00
+tap = [81, 20]
+
+[[timeline]]
+at = 27.20
+picture = "p5"
+
+[[timeline]]
+at = 27.55
+tap = [41, 139]
+
+[[timeline]]
+at = 28.15
+tap = [119, 139]
+
+[[timeline]]
+at = 28.90
+tap = [24, 149]
+
+[[timeline]]
+at = 29.85
+picture = "p6"
+
+[[timeline]]
+at = 30.20
+tap = [119, 139]
+
+[[timeline]]
+at = 30.80
+keys = "q"
+
+[[timeline]]
+at = 31.40
+button = "down"
+
+[[timeline]]
+at = 32.35
+picture = "p7"
+
+[[timeline]]
+at = 32.70
+button = "down"
+
+[[timeline]]
+at = 33.45
+tap = [24, 151]
+
+[[timeline]]
+at = 34.05
+tap = [119, 123]
+
+[[timeline]]
+at = 35.25
+picture = "p8"

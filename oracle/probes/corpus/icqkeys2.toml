@@ -1,0 +1,165 @@
+about = "applpicq: tapped and typed at, a second play"
+program = "game-icq"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [105, 135]
+
+[[timeline]]
+at = 2.35
+keys = "12"
+
+[[timeline]]
+at = 2.95
+tap = [24, 151]
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+keys = "q"
+
+[[timeline]]
+at = 4.85
+button = "down"
+
+[[timeline]]
+at = 5.60
+keys = "x\ny"
+
+[[timeline]]
+at = 6.40
+picture = "p1"
+
+[[timeline]]
+at = 6.75
+tap = [105, 78]
+
+[[timeline]]
+at = 7.35
+tap = [24, 151]
+
+[[timeline]]
+at = 8.10
+tap = [28, 147]
+
+[[timeline]]
+at = 9.05
+picture = "p2"
+
+[[timeline]]
+at = 9.40
+button = "down"
+
+[[timeline]]
+at = 10.15
+tap = [135, 152]
+
+[[timeline]]
+at = 11.15
+tap = [147, 26]
+
+[[timeline]]
+at = 12.10
+picture = "p3"
+
+[[timeline]]
+at = 12.45
+tap = [123, 146]
+
+[[timeline]]
+at = 13.45
+tap = [121, 91]
+
+[[timeline]]
+at = 14.05
+tap = [151, 152]
+
+[[timeline]]
+at = 15.25
+picture = "p4"
+
+[[timeline]]
+at = 15.60
+tap = [14, 206]
+
+[[timeline]]
+at = 16.50
+tap = [45, 6]
+
+[[timeline]]
+at = 17.20
+tap = [20, 42]
+
+[[timeline]]
+at = 18.20
+tap = [73, 141]
+
+[[timeline]]
+at = 19.20
+keys = "x\ny"
+
+[[timeline]]
+at = 20.00
+picture = "p5"
+
+[[timeline]]
+at = 20.35
+tap = [42, 149]
+
+[[timeline]]
+at = 20.95
+tap = [155, 123]
+
+[[timeline]]
+at = 21.55
+keys = "7"
+
+[[timeline]]
+at = 22.35
+picture = "p6"
+
+[[timeline]]
+at = 22.70
+tap = [14, 206]
+
+[[timeline]]
+at = 23.60
+tap = [45, 6]
+
+[[timeline]]
+at = 24.30
+tap = [20, 53]
+
+[[timeline]]
+at = 25.30
+tap = [110, 80]
+
+[[timeline]]
+at = 26.05
+tap = [105, 26]
+
+[[timeline]]
+at = 26.85
+picture = "p7"
+
+[[timeline]]
+at = 27.20
+tap = [155, 97]
+
+[[timeline]]
+at = 27.95
+keys = "Hi"
+
+[[timeline]]
+at = 28.55
+tap = [24, 151]
+
+[[timeline]]
+at = 29.50
+picture = "p8"

@@ -1,0 +1,173 @@
+about = "ClipView: tapped and typed at, a second play"
+program = "game-clipview"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [81, 42]
+
+[[timeline]]
+at = 4.20
+keys = "7"
+
+[[timeline]]
+at = 4.80
+tap = [138, 23]
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [99, 41]
+
+[[timeline]]
+at = 6.95
+keys = "7"
+
+[[timeline]]
+at = 7.55
+tap = [31, 54]
+
+[[timeline]]
+at = 8.35
+picture = "p1"
+
+[[timeline]]
+at = 8.70
+tap = [14, 206]
+
+[[timeline]]
+at = 9.60
+tap = [45, 6]
+
+[[timeline]]
+at = 10.30
+tap = [20, 31]
+
+[[timeline]]
+at = 11.30
+tap = [29, 47]
+
+[[timeline]]
+at = 11.90
+tap = [58, 23]
+
+[[timeline]]
+at = 12.70
+picture = "p2"
+
+[[timeline]]
+at = 13.05
+tap = [58, 23]
+
+[[timeline]]
+at = 14.05
+tap = [138, 23]
+
+[[timeline]]
+at = 14.80
+tap = [138, 23]
+
+[[timeline]]
+at = 15.75
+picture = "p3"
+
+[[timeline]]
+at = 16.10
+tap = [138, 23]
+
+[[timeline]]
+at = 16.70
+keys = "."
+
+[[timeline]]
+at = 17.30
+keys = "12"
+
+[[timeline]]
+at = 18.10
+picture = "p4"
+
+[[timeline]]
+at = 18.45
+tap = [138, 23]
+
+[[timeline]]
+at = 19.20
+tap = [28, 81]
+
+[[timeline]]
+at = 20.20
+keys = "x\ny"
+
+[[timeline]]
+at = 21.00
+picture = "p5"
+
+[[timeline]]
+at = 21.35
+keys = "7"
+
+[[timeline]]
+at = 21.95
+tap = [138, 23]
+
+[[timeline]]
+at = 22.55
+tap = [24, 151]
+
+[[timeline]]
+at = 23.35
+picture = "p6"
+
+[[timeline]]
+at = 23.70
+tap = [152, 120]
+
+[[timeline]]
+at = 24.30
+tap = [14, 206]
+
+[[timeline]]
+at = 25.20
+tap = [15, 6]
+
+[[timeline]]
+at = 25.90
+tap = [20, 53]
+
+[[timeline]]
+at = 26.90
+tap = [94, 87]
+
+[[timeline]]
+at = 28.10
+picture = "p7"
+
+[[timeline]]
+at = 28.45
+tap = [138, 23]
+
+[[timeline]]
+at = 29.05
+tap = [58, 23]
+
+[[timeline]]
+at = 30.05
+tap = [58, 23]
+
+[[timeline]]
+at = 31.00
+picture = "p8"

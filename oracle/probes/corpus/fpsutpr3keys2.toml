@@ -1,0 +1,165 @@
+about = "FPSUTPR3: tapped and typed at, a second play"
+program = "game-fpsutpr3"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 53]
+
+[[timeline]]
+at = 2.35
+keys = "x\ny"
+
+[[timeline]]
+at = 2.95
+tap = [107, 33]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+keys = "q"
+
+[[timeline]]
+at = 5.10
+tap = [43, 142]
+
+[[timeline]]
+at = 5.70
+tap = [151, 17]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [57, 126]
+
+[[timeline]]
+at = 7.60
+keys = "12"
+
+[[timeline]]
+at = 8.20
+tap = [17, 154]
+
+[[timeline]]
+at = 9.40
+picture = "p2"
+
+[[timeline]]
+at = 9.75
+tap = [113, 17]
+
+[[timeline]]
+at = 10.35
+tap = [109, 142]
+
+[[timeline]]
+at = 11.10
+tap = [14, 206]
+
+[[timeline]]
+at = 12.00
+tap = [75, 6]
+
+[[timeline]]
+at = 12.70
+tap = [81, 53]
+
+[[timeline]]
+at = 13.90
+picture = "p3"
+
+[[timeline]]
+at = 14.25
+tap = [16, 151]
+
+[[timeline]]
+at = 15.00
+tap = [57, 126]
+
+[[timeline]]
+at = 15.75
+tap = [152, 143]
+
+[[timeline]]
+at = 16.55
+picture = "p4"
+
+[[timeline]]
+at = 16.90
+tap = [142, 65]
+
+[[timeline]]
+at = 17.50
+tap = [14, 206]
+
+[[timeline]]
+at = 18.40
+tap = [45, 6]
+
+[[timeline]]
+at = 19.10
+tap = [81, 20]
+
+[[timeline]]
+at = 20.10
+tap = [54, 154]
+
+[[timeline]]
+at = 21.30
+picture = "p5"
+
+[[timeline]]
+at = 21.65
+keys = "7"
+
+[[timeline]]
+at = 22.25
+tap = [152, 143]
+
+[[timeline]]
+at = 23.00
+tap = [41, 102]
+
+[[timeline]]
+at = 23.95
+picture = "p6"
+
+[[timeline]]
+at = 24.30
+tap = [130, 150]
+
+[[timeline]]
+at = 25.05
+tap = [133, 104]
+
+[[timeline]]
+at = 26.05
+keys = "12"
+
+[[timeline]]
+at = 26.85
+picture = "p7"
+
+[[timeline]]
+at = 27.20
+tap = [83, 67]
+
+[[timeline]]
+at = 28.20
+tap = [16, 151]
+
+[[timeline]]
+at = 28.95
+tap = [24, 151]
+
+[[timeline]]
+at = 29.90
+picture = "p8"

@@ -1,0 +1,165 @@
+about = "Perplex: tapped and typed at, a second play"
+program = "game-perplex"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 143]
+
+[[timeline]]
+at = 2.35
+tap = [133, 31]
+
+[[timeline]]
+at = 3.35
+button = "up"
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+keys = "Hi"
+
+[[timeline]]
+at = 5.25
+tap = [133, 31]
+
+[[timeline]]
+at = 6.25
+tap = [133, 31]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+button = "up"
+
+[[timeline]]
+at = 8.55
+tap = [14, 206]
+
+[[timeline]]
+at = 9.45
+tap = [75, 6]
+
+[[timeline]]
+at = 10.15
+tap = [81, 53]
+
+[[timeline]]
+at = 11.15
+tap = [133, 31]
+
+[[timeline]]
+at = 12.35
+picture = "p2"
+
+[[timeline]]
+at = 12.70
+tap = [133, 31]
+
+[[timeline]]
+at = 13.70
+button = "up"
+
+[[timeline]]
+at = 14.45
+tap = [133, 31]
+
+[[timeline]]
+at = 15.40
+picture = "p3"
+
+[[timeline]]
+at = 15.75
+tap = [14, 206]
+
+[[timeline]]
+at = 16.65
+tap = [45, 6]
+
+[[timeline]]
+at = 17.35
+tap = [51, 20]
+
+[[timeline]]
+at = 18.35
+keys = "q"
+
+[[timeline]]
+at = 18.95
+button = "down"
+
+[[timeline]]
+at = 19.90
+picture = "p4"
+
+[[timeline]]
+at = 20.25
+tap = [133, 31]
+
+[[timeline]]
+at = 21.00
+tap = [80, 143]
+
+[[timeline]]
+at = 22.00
+button = "up"
+
+[[timeline]]
+at = 22.95
+picture = "p5"
+
+[[timeline]]
+at = 23.30
+keys = "q"
+
+[[timeline]]
+at = 23.90
+tap = [133, 31]
+
+[[timeline]]
+at = 24.65
+keys = "Hi"
+
+[[timeline]]
+at = 25.45
+picture = "p6"
+
+[[timeline]]
+at = 25.80
+keys = "x\ny"
+
+[[timeline]]
+at = 26.40
+keys = "q"
+
+[[timeline]]
+at = 27.00
+tap = [133, 31]
+
+[[timeline]]
+at = 27.80
+picture = "p7"
+
+[[timeline]]
+at = 28.15
+tap = [133, 31]
+
+[[timeline]]
+at = 29.15
+tap = [133, 31]
+
+[[timeline]]
+at = 29.75
+tap = [133, 31]
+
+[[timeline]]
+at = 30.55
+picture = "p8"

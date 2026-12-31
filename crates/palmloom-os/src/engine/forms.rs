@@ -2713,14 +2713,15 @@ impl Engine {
         if modifiers & 0x0008 == 0 {
             return self.popup_typed(list, key as u8, typed, size);
         }
-        let first = self.read16(list + 20)?;
-        let shown = self.list_rows(list)?.1;
-        let end = self.read16(list + 16)?.saturating_sub(shown);
-        let page = shown.saturating_sub(1);
-        let to = match key {
-            PAGE_UP_KEY => first.saturating_sub(page),
-            PAGE_DOWN_KEY => (first + page).min(end),
-            0x0101 => first,
+        // By `LstScrollList`, the rows that stay moved and not drawn again:
+        // one an arrow was over is still without what it hid [read out:
+        // Palm III ROM 3.0 +$425D0, +$42614; measured:
+        // case:corpus/mcslkeys2].
+        let page = self.list_rows(list)?.1.saturating_sub(1);
+        match key {
+            PAGE_UP_KEY => self.scroll_list(list, true, page)?,
+            PAGE_DOWN_KEY => self.scroll_list(list, false, page)?,
+            0x0101 => false,
             // An alarm's and the low battery's shown first, over it
             // [measured: case:corpus/allist].
             _ => {
@@ -2728,10 +2729,6 @@ impl Engine {
                 return Ok(PopupKey::Closes);
             }
         };
-        if to != first {
-            self.write16(list + 20, to)?;
-            self.popup_drawn_again(list, size)?;
-        }
         Ok(PopupKey::Waits)
     }
 
@@ -3389,31 +3386,7 @@ impl Engine {
         let chunk = self.category_chunk(&items)?;
         let list = self.object(form, self.object_index(form, list_id)?)?.1;
         let control = self.object(form, self.object_index(form, control_id)?)?.1;
-        let count = items.len() as u32;
-        self.write32(list + 12, chunk)?;
-        self.write16(list + 16, count as u16)?;
-        let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
-        // As many lines as there are items; where they do not fit on the
-        // screen, as many as fit below 2, the list put there [measured:
-        // case:memocatfull#popup, 14 of 18 shown, at 2; its trace:
-        // `LstSetHeight` after `WinGetDisplayExtent`]. Its rule, of the
-        // one sample, not measured further.
-        let [_, top, _, _] = self.rect_at(list + 2)?;
-        let (_, origin_y) = self.active_origin()?;
-        let screen = super::window::SCREEN;
-        if i32::from(origin_y) + top + count as i32 * line > screen {
-            let fit = (screen - 2 - 2) / line;
-            self.write16(list + 4, (2 - i32::from(origin_y)) as u16)?;
-            self.write16(list + 8, (fit * line) as u16)?;
-        } else {
-            self.write16(list + 8, (count as i32 * line) as u16)?;
-        }
-        let selected = items
-            .iter()
-            .position(|(_, category)| *category == Some(current))
-            .unwrap_or(0);
-        self.write16(list + 18, selected as u16)?;
-        self.write16(list + 20, 0)?;
+        self.list_categories(reference, list, chunk, &items, (current, uneditable, true, true))?;
         self.chosen_category(reference, list, control, chunk, &items, (uneditable, current, category_at, name_at))
     }
 
@@ -3566,17 +3539,32 @@ impl Engine {
         let resize = self.byte(sp + 20)? != 0;
         let items = self.category_items(reference, all, uneditable, uneditables, editing)?;
         let chunk = self.category_chunk(&items)?;
+        self.list_categories(reference, list, chunk, &items, (current, uneditable, uneditables, resize))
+    }
+
+    /// A list given the categories made for it, by `CategoryCreateList`
+    /// itself or by `CategorySelect`, which calls it [read out: Palm III
+    /// ROM 3.0 +$3262A]: as tall as its items, where it is to be, and the
+    /// current category's selected and shown.
+    fn list_categories(
+        &mut self,
+        reference: u32,
+        list: u32,
+        chunk: u32,
+        items: &[CategoryItem],
+        (current, uneditable, uneditables, resize): (u16, usize, bool, bool),
+    ) -> Answer {
         self.write32(list + 12, chunk)?;
         self.write16(list + 16, items.len() as u16)?;
         self.write16(list + 20, 0)?;
         if resize {
-            // As tall as its items, seven of them [measured:
-            // case:launcherprefs#categories, the Launcher's], as
-            // `LstSetHeight` makes it.
+            // As `LstSetHeight` makes it [measured:
+            // case:launcherprefs#categories, the Launcher's;
+            // case:memocatfull#popup; case:corpus/masstrankeys2].
             self.set_list_height(list, items.len() as u16)?;
         }
         let names = self.category_names(reference)?;
-        let selected = Self::category_selected(&items, &names, current, uneditable, uneditables);
+        let selected = Self::category_selected(items, &names, current, uneditable, uneditables);
         self.write16(list + 18, selected)?;
         self.make_item_visible(list, selected)
     }
@@ -5222,8 +5210,12 @@ impl Engine {
             if !((left..left + width).contains(&x) && (top..top + height).contains(&y)) {
                 continue;
             }
-            // Lifted off it, nothing [measured: case:dialogdrag].
-            if let Some(&(up_x, up_y)) = self.drag_samples().last() {
+            // Lifted off it, nothing [measured: case:dialogdrag]; nor where
+            // a later tap has been made elsewhere, the program late to this
+            // one: the pen is where that one left it [read out: Palm III ROM
+            // 3.0 +$3930E; measured: case:corpus/di27keys2, its trace].
+            let since = self.tap_since().map(|((x, y), _)| (i32::from(x), i32::from(y)));
+            if let Some((up_x, up_y)) = since.or_else(|| self.drag_samples().last().copied()) {
                 let ([window_left, window_top, _, _], _) = self.window_rectangles(form)?;
                 if !Self::contains([left, top, width, height], (up_x - window_left, up_y - window_top)) {
                     return Ok(None);

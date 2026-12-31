@@ -1,0 +1,173 @@
+about = "BlackBox: tapped and typed at, a second play"
+program = "game-blackbox"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+keys = "7"
+
+[[timeline]]
+at = 2.95
+tap = [53, 151]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [14, 206]
+
+[[timeline]]
+at = 5.00
+tap = [75, 6]
+
+[[timeline]]
+at = 5.70
+tap = [20, 42]
+
+[[timeline]]
+at = 6.70
+tap = [53, 151]
+
+[[timeline]]
+at = 7.70
+button = "up"
+
+[[timeline]]
+at = 8.65
+picture = "p1"
+
+[[timeline]]
+at = 9.00
+tap = [130, 111]
+
+[[timeline]]
+at = 9.75
+tap = [16, 151]
+
+[[timeline]]
+at = 10.75
+tap = [53, 151]
+
+[[timeline]]
+at = 11.55
+picture = "p2"
+
+[[timeline]]
+at = 11.90
+tap = [16, 151]
+
+[[timeline]]
+at = 12.90
+tap = [53, 151]
+
+[[timeline]]
+at = 13.65
+tap = [93, 66]
+
+[[timeline]]
+at = 14.60
+picture = "p3"
+
+[[timeline]]
+at = 14.95
+tap = [24, 151]
+
+[[timeline]]
+at = 15.55
+tap = [78, 71]
+
+[[timeline]]
+at = 16.55
+tap = [14, 206]
+
+[[timeline]]
+at = 17.45
+tap = [45, 6]
+
+[[timeline]]
+at = 18.15
+tap = [51, 53]
+
+[[timeline]]
+at = 19.35
+picture = "p4"
+
+[[timeline]]
+at = 19.70
+button = "down"
+
+[[timeline]]
+at = 20.45
+keys = "a"
+
+[[timeline]]
+at = 21.05
+tap = [53, 151]
+
+[[timeline]]
+at = 21.85
+picture = "p5"
+
+[[timeline]]
+at = 22.20
+tap = [80, 33]
+
+[[timeline]]
+at = 22.80
+tap = [16, 151]
+
+[[timeline]]
+at = 23.55
+tap = [53, 151]
+
+[[timeline]]
+at = 24.75
+picture = "p6"
+
+[[timeline]]
+at = 25.10
+button = "down"
+
+[[timeline]]
+at = 25.85
+tap = [38, 44]
+
+[[timeline]]
+at = 26.85
+tap = [14, 206]
+
+[[timeline]]
+at = 27.75
+tap = [45, 6]
+
+[[timeline]]
+at = 28.45
+tap = [81, 20]
+
+[[timeline]]
+at = 29.65
+picture = "p7"
+
+[[timeline]]
+at = 30.00
+tap = [53, 151]
+
+[[timeline]]
+at = 30.60
+tap = [16, 151]
+
+[[timeline]]
+at = 31.60
+tap = [13, 63]
+
+[[timeline]]
+at = 32.40
+picture = "p8"

@@ -1,0 +1,181 @@
+about = "Rolling Cubes: tapped and typed at, a second play"
+program = "game-cube"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [82, 140]
+
+[[timeline]]
+at = 3.10
+button = "up"
+
+[[timeline]]
+at = 4.05
+picture = "p0"
+
+[[timeline]]
+at = 4.40
+tap = [24, 151]
+
+[[timeline]]
+at = 5.00
+button = "down"
+
+[[timeline]]
+at = 5.75
+tap = [155, 79]
+
+[[timeline]]
+at = 6.55
+picture = "p1"
+
+[[timeline]]
+at = 6.90
+tap = [24, 151]
+
+[[timeline]]
+at = 7.50
+tap = [14, 206]
+
+[[timeline]]
+at = 8.40
+tap = [15, 6]
+
+[[timeline]]
+at = 9.10
+tap = [20, 31]
+
+[[timeline]]
+at = 10.10
+tap = [16, 151]
+
+[[timeline]]
+at = 11.05
+picture = "p2"
+
+[[timeline]]
+at = 11.40
+button = "down"
+
+[[timeline]]
+at = 12.15
+tap = [35, 91]
+
+[[timeline]]
+at = 12.75
+tap = [14, 206]
+
+[[timeline]]
+at = 13.65
+tap = [45, 6]
+
+[[timeline]]
+at = 14.35
+tap = [20, 53]
+
+[[timeline]]
+at = 15.55
+picture = "p3"
+
+[[timeline]]
+at = 15.90
+tap = [95, 51]
+
+[[timeline]]
+at = 16.65
+tap = [82, 90]
+
+[[timeline]]
+at = 17.65
+tap = [103, 124]
+
+[[timeline]]
+at = 18.60
+picture = "p4"
+
+[[timeline]]
+at = 18.95
+tap = [17, 21]
+
+[[timeline]]
+at = 19.70
+tap = [14, 206]
+
+[[timeline]]
+at = 20.60
+tap = [45, 6]
+
+[[timeline]]
+at = 21.30
+tap = [81, 31]
+
+[[timeline]]
+at = 22.30
+tap = [129, 59]
+
+[[timeline]]
+at = 23.25
+picture = "p5"
+
+[[timeline]]
+at = 23.60
+tap = [55, 109]
+
+[[timeline]]
+at = 24.60
+tap = [46, 95]
+
+[[timeline]]
+at = 25.20
+tap = [24, 151]
+
+[[timeline]]
+at = 26.40
+picture = "p6"
+
+[[timeline]]
+at = 26.75
+keys = "x\ny"
+
+[[timeline]]
+at = 27.35
+tap = [22, 141]
+
+[[timeline]]
+at = 27.95
+tap = [71, 83]
+
+[[timeline]]
+at = 29.15
+picture = "p7"
+
+[[timeline]]
+at = 29.50
+tap = [46, 60]
+
+[[timeline]]
+at = 30.50
+keys = "q"
+
+[[timeline]]
+at = 31.10
+tap = [14, 206]
+
+[[timeline]]
+at = 32.00
+tap = [45, 6]
+
+[[timeline]]
+at = 32.70
+tap = [81, 20]
+
+[[timeline]]
+at = 33.90
+picture = "p8"

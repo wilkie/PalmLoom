@@ -2783,6 +2783,29 @@ mode back, had left it so; text to a number and back rounded otherwise in the
 last digit, and flags were not raised. The arithmetic is now done in integers,
 exactly, and rounded once, and the text as the ROM does it.
 
+And the corpus's programs a second time: a second play each of taps, menus,
+keys and buttons, for those that had one, the one of twenty that shows the most.
+Most agreed as they were, and those that did not told of what no probe had:
+
+- `CategorySelect` puts and sizes its list as `LstSetHeight` does, which it
+  calls; ours went by a rule of its own from one sample (`masstrankeys2`).
+- Memory is asked for by the program's `SysAppInfoType`, so a program that has
+  written over the pointer to it stops there too, or when its insertion point
+  is next drawn (`rot13ckeys2`).
+- `WinRestoreBits` puts them in the draw window, within its clip, not over the
+  display (`bridgekeys2`).
+- A popup list paged by a button is scrolled, its rows moved and not drawn
+  again, so one that an arrow was over stays cut (`mcslkeys2`).
+- The pen put down below the line of a field of a single line is in that line,
+  not past its end (`ipcalckeys2`).
+- A tap on a dialog's button that the program comes to late, another having
+  been made elsewhere since, presses the button and lets it go; and a tap
+  lifted before a dialog comes to it is not waited for (`di27keys2`).
+
+Left out, for a seed or an animation's frame: `decider`, `froggy`, `galax`,
+`sbattle` and `tinylife`; and the end of `microtre`, whose insertion point's
+blink hangs, after a tap in a field with no text, on what the ROM's stack held.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

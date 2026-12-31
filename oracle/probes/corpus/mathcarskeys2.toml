@@ -1,0 +1,173 @@
+about = "MathCars: tapped and typed at, a second play"
+program = "game-mathcars"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [17, 153]
+
+[[timeline]]
+at = 2.60
+tap = [26, 153]
+
+[[timeline]]
+at = 3.35
+tap = [84, 153]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [75, 153]
+
+[[timeline]]
+at = 5.65
+tap = [26, 153]
+
+[[timeline]]
+at = 6.65
+tap = [80, 143]
+
+[[timeline]]
+at = 7.60
+picture = "p1"
+
+[[timeline]]
+at = 7.95
+tap = [106, 62]
+
+[[timeline]]
+at = 8.55
+tap = [24, 151]
+
+[[timeline]]
+at = 9.30
+tap = [59, 153]
+
+[[timeline]]
+at = 10.10
+picture = "p2"
+
+[[timeline]]
+at = 10.45
+tap = [146, 32]
+
+[[timeline]]
+at = 11.20
+tap = [75, 153]
+
+[[timeline]]
+at = 12.20
+tap = [136, 6]
+
+[[timeline]]
+at = 13.00
+picture = "p3"
+
+[[timeline]]
+at = 13.35
+tap = [14, 206]
+
+[[timeline]]
+at = 14.25
+tap = [45, 6]
+
+[[timeline]]
+at = 14.95
+tap = [81, 31]
+
+[[timeline]]
+at = 15.95
+button = "up"
+
+[[timeline]]
+at = 16.70
+tap = [14, 206]
+
+[[timeline]]
+at = 17.60
+tap = [15, 6]
+
+[[timeline]]
+at = 18.30
+tap = [81, 42]
+
+[[timeline]]
+at = 19.50
+picture = "p4"
+
+[[timeline]]
+at = 19.85
+tap = [26, 153]
+
+[[timeline]]
+at = 20.85
+tap = [16, 151]
+
+[[timeline]]
+at = 21.60
+button = "up"
+
+[[timeline]]
+at = 22.55
+picture = "p5"
+
+[[timeline]]
+at = 22.90
+tap = [107, 23]
+
+[[timeline]]
+at = 23.65
+tap = [14, 153]
+
+[[timeline]]
+at = 24.65
+tap = [140, 6]
+
+[[timeline]]
+at = 25.60
+picture = "p6"
+
+[[timeline]]
+at = 25.95
+tap = [134, 31]
+
+[[timeline]]
+at = 26.55
+tap = [35, 153]
+
+[[timeline]]
+at = 27.15
+tap = [68, 99]
+
+[[timeline]]
+at = 28.10
+picture = "p7"
+
+[[timeline]]
+at = 28.45
+tap = [14, 206]
+
+[[timeline]]
+at = 29.35
+tap = [75, 6]
+
+[[timeline]]
+at = 30.05
+tap = [81, 31]
+
+[[timeline]]
+at = 31.05
+tap = [8, 153]
+
+[[timeline]]
+at = 31.65
+tap = [51, 151]
+
+[[timeline]]
+at = 32.85
+picture = "p8"

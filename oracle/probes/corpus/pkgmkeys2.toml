@@ -1,0 +1,165 @@
+about = "pkgm: tapped and typed at, a second play"
+program = "game-pkgm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [62, 151]
+
+[[timeline]]
+at = 2.20
+tap = [86, 66]
+
+[[timeline]]
+at = 2.80
+tap = [141, 58]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+button = "down"
+
+[[timeline]]
+at = 4.85
+tap = [16, 151]
+
+[[timeline]]
+at = 5.45
+keys = "q"
+
+[[timeline]]
+at = 6.25
+picture = "p1"
+
+[[timeline]]
+at = 6.60
+tap = [64, 19]
+
+[[timeline]]
+at = 7.20
+tap = [62, 151]
+
+[[timeline]]
+at = 7.80
+tap = [86, 66]
+
+[[timeline]]
+at = 8.75
+picture = "p2"
+
+[[timeline]]
+at = 9.10
+keys = "q"
+
+[[timeline]]
+at = 9.70
+tap = [80, 130]
+
+[[timeline]]
+at = 10.70
+tap = [62, 151]
+
+[[timeline]]
+at = 11.50
+picture = "p3"
+
+[[timeline]]
+at = 11.85
+tap = [86, 77]
+
+[[timeline]]
+at = 12.85
+tap = [62, 151]
+
+[[timeline]]
+at = 13.60
+tap = [80, 143]
+
+[[timeline]]
+at = 14.55
+picture = "p4"
+
+[[timeline]]
+at = 14.90
+tap = [80, 151]
+
+[[timeline]]
+at = 15.50
+tap = [62, 151]
+
+[[timeline]]
+at = 16.10
+tap = [62, 151]
+
+[[timeline]]
+at = 17.05
+picture = "p5"
+
+[[timeline]]
+at = 17.40
+tap = [14, 206]
+
+[[timeline]]
+at = 18.30
+tap = [45, 6]
+
+[[timeline]]
+at = 19.00
+tap = [51, 42]
+
+[[timeline]]
+at = 20.00
+tap = [93, 99]
+
+[[timeline]]
+at = 20.60
+tap = [62, 151]
+
+[[timeline]]
+at = 21.80
+picture = "p6"
+
+[[timeline]]
+at = 22.15
+tap = [14, 206]
+
+[[timeline]]
+at = 23.05
+tap = [15, 6]
+
+[[timeline]]
+at = 23.75
+tap = [51, 53]
+
+[[timeline]]
+at = 24.75
+keys = "7"
+
+[[timeline]]
+at = 25.35
+button = "down"
+
+[[timeline]]
+at = 26.30
+picture = "p7"
+
+[[timeline]]
+at = 26.65
+button = "up"
+
+[[timeline]]
+at = 27.40
+tap = [62, 151]
+
+[[timeline]]
+at = 28.15
+tap = [86, 142]
+
+[[timeline]]
+at = 29.10
+picture = "p8"

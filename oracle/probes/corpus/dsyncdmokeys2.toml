@@ -1,0 +1,157 @@
+about = "DirectSync: tapped and typed at, a second play"
+program = "game-dsyncdmo"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [152, 103]
+
+[[timeline]]
+at = 2.35
+tap = [65, 21]
+
+[[timeline]]
+at = 3.35
+tap = [152, 23]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [131, 116]
+
+[[timeline]]
+at = 5.50
+tap = [122, 142]
+
+[[timeline]]
+at = 6.50
+tap = [150, 33]
+
+[[timeline]]
+at = 7.45
+picture = "p1"
+
+[[timeline]]
+at = 7.80
+tap = [19, 79]
+
+[[timeline]]
+at = 8.80
+tap = [152, 23]
+
+[[timeline]]
+at = 9.80
+tap = [5, 37]
+
+[[timeline]]
+at = 11.00
+picture = "p2"
+
+[[timeline]]
+at = 11.35
+tap = [122, 142]
+
+[[timeline]]
+at = 12.35
+keys = "."
+
+[[timeline]]
+at = 12.95
+tap = [24, 151]
+
+[[timeline]]
+at = 14.15
+picture = "p3"
+
+[[timeline]]
+at = 14.50
+keys = "a"
+
+[[timeline]]
+at = 15.10
+tap = [120, 35]
+
+[[timeline]]
+at = 15.85
+tap = [19, 79]
+
+[[timeline]]
+at = 17.05
+picture = "p4"
+
+[[timeline]]
+at = 17.40
+tap = [5, 154]
+
+[[timeline]]
+at = 18.15
+tap = [14, 206]
+
+[[timeline]]
+at = 19.05
+tap = [15, 6]
+
+[[timeline]]
+at = 19.75
+tap = [81, 31]
+
+[[timeline]]
+at = 20.75
+tap = [115, 143]
+
+[[timeline]]
+at = 21.70
+picture = "p5"
+
+[[timeline]]
+at = 22.05
+tap = [149, 64]
+
+[[timeline]]
+at = 22.65
+tap = [24, 151]
+
+[[timeline]]
+at = 23.25
+tap = [65, 116]
+
+[[timeline]]
+at = 24.45
+picture = "p6"
+
+[[timeline]]
+at = 24.80
+tap = [80, 143]
+
+[[timeline]]
+at = 25.80
+tap = [120, 124]
+
+[[timeline]]
+at = 26.55
+tap = [19, 98]
+
+[[timeline]]
+at = 27.35
+picture = "p7"
+
+[[timeline]]
+at = 27.70
+button = "down"
+
+[[timeline]]
+at = 28.45
+keys = "."
+
+[[timeline]]
+at = 29.05
+tap = [40, 55]
+
+[[timeline]]
+at = 30.00
+picture = "p8"

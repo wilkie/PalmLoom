@@ -1,0 +1,149 @@
+about = "Bunny: tapped and typed at, a second play"
+program = "game-bunny"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [21, 153]
+
+[[timeline]]
+at = 2.20
+button = "down"
+
+[[timeline]]
+at = 2.95
+button = "down"
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+button = "up"
+
+[[timeline]]
+at = 5.30
+tap = [83, 104]
+
+[[timeline]]
+at = 5.90
+tap = [21, 153]
+
+[[timeline]]
+at = 6.85
+picture = "p1"
+
+[[timeline]]
+at = 7.20
+tap = [141, 153]
+
+[[timeline]]
+at = 7.80
+button = "up"
+
+[[timeline]]
+at = 8.25
+tap = [16, 151]
+
+[[timeline]]
+at = 9.05
+picture = "p2"
+
+[[timeline]]
+at = 9.40
+button = "up"
+
+[[timeline]]
+at = 10.15
+button = "down"
+
+[[timeline]]
+at = 10.90
+button = "down"
+
+[[timeline]]
+at = 11.55
+picture = "p3"
+
+[[timeline]]
+at = 11.90
+button = "down"
+
+[[timeline]]
+at = 12.65
+button = "down"
+
+[[timeline]]
+at = 13.10
+button = "down"
+
+[[timeline]]
+at = 14.05
+picture = "p4"
+
+[[timeline]]
+at = 14.40
+tap = [14, 153]
+
+[[timeline]]
+at = 15.40
+tap = [14, 153]
+
+[[timeline]]
+at = 16.15
+button = "down"
+
+[[timeline]]
+at = 16.80
+picture = "p5"
+
+[[timeline]]
+at = 17.15
+button = "down"
+
+[[timeline]]
+at = 18.20
+tap = [16, 151]
+
+[[timeline]]
+at = 18.80
+button = "up"
+
+[[timeline]]
+at = 19.75
+picture = "p6"
+
+[[timeline]]
+at = 20.10
+keys = "a"
+
+[[timeline]]
+at = 20.70
+keys = "q"
+
+[[timeline]]
+at = 21.30
+button = "down"
+
+[[timeline]]
+at = 21.95
+picture = "p7"
+
+[[timeline]]
+at = 22.30
+button = "down"
+
+[[timeline]]
+at = 23.35
+button = "down"
+
+[[timeline]]
+at = 24.40
+button = "down"
+
+[[timeline]]
+at = 25.35
+picture = "p8"

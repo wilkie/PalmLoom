@@ -1,0 +1,165 @@
+about = "Trek: tapped and typed at, a second play"
+program = "game-strek"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "x\ny"
+
+[[timeline]]
+at = 2.20
+tap = [21, 76]
+
+[[timeline]]
+at = 2.80
+tap = [35, 96]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [15, 128]
+
+[[timeline]]
+at = 4.70
+tap = [89, 42]
+
+[[timeline]]
+at = 5.70
+tap = [16, 151]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+keys = "."
+
+[[timeline]]
+at = 7.60
+keys = "a"
+
+[[timeline]]
+at = 8.20
+tap = [87, 42]
+
+[[timeline]]
+at = 9.40
+picture = "p2"
+
+[[timeline]]
+at = 9.75
+tap = [24, 151]
+
+[[timeline]]
+at = 10.35
+tap = [21, 89]
+
+[[timeline]]
+at = 10.95
+tap = [153, 127]
+
+[[timeline]]
+at = 11.75
+picture = "p3"
+
+[[timeline]]
+at = 12.10
+tap = [21, 37]
+
+[[timeline]]
+at = 12.85
+tap = [21, 24]
+
+[[timeline]]
+at = 13.45
+button = "down"
+
+[[timeline]]
+at = 14.40
+picture = "p4"
+
+[[timeline]]
+at = 14.75
+tap = [21, 115]
+
+[[timeline]]
+at = 15.35
+tap = [128, 77]
+
+[[timeline]]
+at = 15.95
+keys = "12"
+
+[[timeline]]
+at = 16.75
+picture = "p5"
+
+[[timeline]]
+at = 17.10
+keys = "x\ny"
+
+[[timeline]]
+at = 17.70
+tap = [21, 50]
+
+[[timeline]]
+at = 18.45
+tap = [24, 151]
+
+[[timeline]]
+at = 19.40
+picture = "p6"
+
+[[timeline]]
+at = 19.75
+tap = [14, 206]
+
+[[timeline]]
+at = 20.65
+tap = [75, 6]
+
+[[timeline]]
+at = 21.35
+tap = [81, 20]
+
+[[timeline]]
+at = 22.35
+button = "down"
+
+[[timeline]]
+at = 23.10
+tap = [14, 206]
+
+[[timeline]]
+at = 24.00
+tap = [45, 6]
+
+[[timeline]]
+at = 24.70
+tap = [20, 31]
+
+[[timeline]]
+at = 25.90
+picture = "p7"
+
+[[timeline]]
+at = 26.25
+keys = "q"
+
+[[timeline]]
+at = 26.85
+tap = [93, 56]
+
+[[timeline]]
+at = 27.45
+tap = [128, 77]
+
+[[timeline]]
+at = 28.25
+picture = "p8"

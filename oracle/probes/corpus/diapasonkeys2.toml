@@ -1,0 +1,173 @@
+about = "diapason: tapped and typed at, a second play"
+program = "game-diapason"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [25, 66]
+
+[[timeline]]
+at = 2.60
+tap = [87, 66]
+
+[[timeline]]
+at = 3.60
+tap = [80, 151]
+
+[[timeline]]
+at = 4.80
+picture = "p0"
+
+[[timeline]]
+at = 5.15
+tap = [30, 110]
+
+[[timeline]]
+at = 5.90
+tap = [14, 206]
+
+[[timeline]]
+at = 6.80
+tap = [75, 6]
+
+[[timeline]]
+at = 7.50
+tap = [81, 42]
+
+[[timeline]]
+at = 8.50
+tap = [24, 151]
+
+[[timeline]]
+at = 9.30
+picture = "p1"
+
+[[timeline]]
+at = 9.65
+tap = [16, 151]
+
+[[timeline]]
+at = 10.25
+tap = [4, 100]
+
+[[timeline]]
+at = 11.00
+tap = [58, 40]
+
+[[timeline]]
+at = 11.80
+picture = "p2"
+
+[[timeline]]
+at = 12.15
+tap = [125, 117]
+
+[[timeline]]
+at = 13.15
+tap = [30, 124]
+
+[[timeline]]
+at = 13.75
+tap = [103, 149]
+
+[[timeline]]
+at = 14.70
+picture = "p3"
+
+[[timeline]]
+at = 15.05
+tap = [118, 35]
+
+[[timeline]]
+at = 15.80
+keys = "Hi"
+
+[[timeline]]
+at = 16.40
+tap = [30, 96]
+
+[[timeline]]
+at = 17.20
+picture = "p4"
+
+[[timeline]]
+at = 17.55
+tap = [30, 110]
+
+[[timeline]]
+at = 18.55
+tap = [123, 148]
+
+[[timeline]]
+at = 19.15
+tap = [14, 206]
+
+[[timeline]]
+at = 20.05
+tap = [75, 6]
+
+[[timeline]]
+at = 20.75
+tap = [20, 20]
+
+[[timeline]]
+at = 21.95
+picture = "p5"
+
+[[timeline]]
+at = 22.30
+tap = [125, 117]
+
+[[timeline]]
+at = 23.05
+tap = [125, 95]
+
+[[timeline]]
+at = 23.65
+tap = [30, 124]
+
+[[timeline]]
+at = 24.85
+picture = "p6"
+
+[[timeline]]
+at = 25.20
+tap = [25, 35]
+
+[[timeline]]
+at = 25.80
+tap = [30, 110]
+
+[[timeline]]
+at = 26.40
+tap = [125, 139]
+
+[[timeline]]
+at = 27.35
+picture = "p7"
+
+[[timeline]]
+at = 27.70
+tap = [80, 143]
+
+[[timeline]]
+at = 28.70
+tap = [14, 206]
+
+[[timeline]]
+at = 29.60
+tap = [75, 6]
+
+[[timeline]]
+at = 30.30
+tap = [81, 20]
+
+[[timeline]]
+at = 31.30
+tap = [16, 151]
+
+[[timeline]]
+at = 32.25
+picture = "p8"

@@ -1,0 +1,173 @@
+about = "SubSub: tapped and typed at, a second play"
+program = "game-subsub"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [119, 135]
+
+[[timeline]]
+at = 2.35
+tap = [103, 151]
+
+[[timeline]]
+at = 2.95
+tap = [87, 135]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [119, 151]
+
+[[timeline]]
+at = 5.25
+tap = [135, 151]
+
+[[timeline]]
+at = 6.25
+tap = [14, 206]
+
+[[timeline]]
+at = 7.15
+tap = [45, 6]
+
+[[timeline]]
+at = 7.85
+tap = [81, 53]
+
+[[timeline]]
+at = 9.05
+picture = "p1"
+
+[[timeline]]
+at = 9.40
+tap = [103, 151]
+
+[[timeline]]
+at = 10.00
+tap = [151, 135]
+
+[[timeline]]
+at = 10.75
+tap = [151, 135]
+
+[[timeline]]
+at = 11.70
+picture = "p2"
+
+[[timeline]]
+at = 12.05
+tap = [87, 151]
+
+[[timeline]]
+at = 13.05
+keys = "."
+
+[[timeline]]
+at = 13.65
+tap = [136, 96]
+
+[[timeline]]
+at = 14.45
+picture = "p3"
+
+[[timeline]]
+at = 14.80
+tap = [87, 135]
+
+[[timeline]]
+at = 15.55
+tap = [24, 151]
+
+[[timeline]]
+at = 16.30
+tap = [14, 206]
+
+[[timeline]]
+at = 17.20
+tap = [15, 6]
+
+[[timeline]]
+at = 17.90
+tap = [81, 31]
+
+[[timeline]]
+at = 19.10
+picture = "p4"
+
+[[timeline]]
+at = 19.45
+tap = [71, 121]
+
+[[timeline]]
+at = 20.45
+tap = [151, 135]
+
+[[timeline]]
+at = 21.20
+tap = [136, 96]
+
+[[timeline]]
+at = 22.15
+picture = "p5"
+
+[[timeline]]
+at = 22.50
+tap = [41, 46]
+
+[[timeline]]
+at = 23.10
+tap = [119, 135]
+
+[[timeline]]
+at = 23.85
+keys = "Hi"
+
+[[timeline]]
+at = 24.65
+picture = "p6"
+
+[[timeline]]
+at = 25.00
+keys = "a"
+
+[[timeline]]
+at = 25.60
+tap = [14, 206]
+
+[[timeline]]
+at = 26.50
+tap = [15, 6]
+
+[[timeline]]
+at = 27.20
+tap = [51, 53]
+
+[[timeline]]
+at = 28.20
+tap = [87, 135]
+
+[[timeline]]
+at = 29.00
+picture = "p7"
+
+[[timeline]]
+at = 29.35
+keys = "."
+
+[[timeline]]
+at = 29.95
+tap = [80, 147]
+
+[[timeline]]
+at = 30.55
+tap = [80, 151]
+
+[[timeline]]
+at = 31.75
+picture = "p8"

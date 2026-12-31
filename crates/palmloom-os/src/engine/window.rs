@@ -1683,13 +1683,18 @@ impl Engine {
     /// Saved bits back on the display at a point, and their window gone,
     /// the processor's time charged (`restore_cost`).
     pub(super) fn restore_bits(&mut self, handle: u32, at: (i32, i32)) -> Answer {
+        self.restore_bits_in(self.display, handle, at)
+    }
+
+    /// The same, in a window, where its clip lets them.
+    fn restore_bits_in(&mut self, window: u32, handle: u32, at: (i32, i32)) -> Answer {
         let saved = self.window(handle)?;
-        let display = self.window(self.display)?;
+        let to = self.window(window)?;
         let whole = self.expanded(saved)?;
         let compressed = self.saved.remove(&handle).flatten();
-        let clocks = self.restore_cost(&saved, compressed, at, display.height)?;
+        let clocks = self.restore_cost(&saved, compressed, at, to.height)?;
         self.cpu.cycles += clocks as u64;
-        self.copy(whole, display, [0, 0, saved.width, saved.height], at, 0)?;
+        self.copy(whole, to, [0, 0, saved.width, saved.height], at, 0)?;
         self.delete_window(saved, false)
     }
 
@@ -2070,11 +2075,12 @@ impl Engine {
     }
 
     /// `void WinRestoreBits(WinHandle winHandle, Coord destX, Coord
-    /// destY)`: them, on the display at a point, and the window gone
-    /// [measured: case:copy#restored].
+    /// destY)`: them, at a point of the draw window, as its clip lets them,
+    /// and the window gone [read out: Palm III ROM 3.0 +$4AAC8; measured:
+    /// case:copy#restored, case:corpus/bridgekeys2].
     pub(super) fn win_restore_bits(&mut self) -> Answer {
         let at = (self.coord(4)?, self.coord(6)?);
-        self.restore_bits(self.arg32(0)?, at)
+        self.restore_bits_in(0, self.arg32(0)?, at)
     }
 
     /// `void WinDrawBitmap(BitmapPtr bitmapP, Coord x, Coord y)`: painted,
