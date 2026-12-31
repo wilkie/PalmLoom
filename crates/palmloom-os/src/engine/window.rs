@@ -1424,6 +1424,11 @@ impl Engine {
         let within = |clip: &Bounds, x: i32, y: i32| {
             x >= clip.left && x < clip.right && y >= clip.top && y < clip.bottom
         };
+        if from.depth == to.depth
+            && self.copied_backwards(&from, &to, [left, top, width, height], at, mode)?
+        {
+            return Ok(());
+        }
         let mut source = Vec::new();
         for y in 0..height {
             for x in 0..width {
@@ -1447,6 +1452,89 @@ impl Engine {
             }
         }
         Ok(())
+    }
+
+    /// A copy the ROM makes from its last word to its first, where that is
+    /// not the copy asked for; whether it was one. It goes backwards where
+    /// the first word written is at or past the first read, and not past
+    /// the rows read. Backwards it knows four modes, and in the others
+    /// draws nothing; and where the bits are to be shifted, in all but
+    /// `winPaint` it does not step past a row's first word, so that each
+    /// row up is a word further to the right [read out: Palm III ROM 3.0
+    /// +$3A3BE, +$3BB96, +$3B300; measured: case:drawzoo3#14,
+    /// case:drawzoo4#9].
+    fn copied_backwards(
+        &mut self,
+        from: &Window,
+        to: &Window,
+        [left, top, width, height]: [i32; 4],
+        at: (i32, i32),
+        mode: u16,
+    ) -> Result<bool, Stop> {
+        if mode == 0 {
+            return Ok(false);
+        }
+        // What both clips leave of it.
+        let (dx, dy) = (at.0 - left, at.1 - top);
+        let x = left.max(from.clip.left).max(to.clip.left - dx);
+        let y = top.max(from.clip.top).max(to.clip.top - dy);
+        let right = (left + width).min(from.clip.right).min(to.clip.right - dx);
+        let bottom = (top + height).min(from.clip.bottom).min(to.clip.bottom - dy);
+        if right <= x || bottom <= y {
+            return Ok(false);
+        }
+        let rows = bottom - y;
+        // The word a row starts in, and the bit of it.
+        let place = |window: &Window, x: i32, y: i32| {
+            let bit = (x + window.origin.0) * window.depth;
+            let row = (y + window.origin.1) * window.row_bytes;
+            (window.bits as i32 + row + bit.div_euclid(16) * 2, bit.rem_euclid(16))
+        };
+        let (read, read_bit) = place(from, x, y);
+        let (written, bit) = place(to, x + dx, y + dy);
+        if written < read || read + rows * from.row_bytes < written {
+            return Ok(false);
+        }
+        if !matches!(mode, 2..=4) {
+            return Ok(true);
+        }
+        if read_bit == bit {
+            return Ok(false);
+        }
+        let end = bit + (right - x) * to.depth;
+        let last = (end - 1) / 16;
+        // Of the two words a word is made of, the later one's shift.
+        let (shift, ahead) = match 16 + bit - read_bit {
+            shift @ 17.. => (shift - 16, 0),
+            shift => (shift, 2),
+        };
+        let mut into = written + (rows - 1) * to.row_bytes + last * 2;
+        for row in (0..rows).rev() {
+            let mut out_of = read + row * from.row_bytes + last * 2 + ahead;
+            let mut later = u32::from(self.read16(out_of as u32)?);
+            for word in (0..=last).rev() {
+                out_of -= 2;
+                let earlier = u32::from(self.read16(out_of as u32)?);
+                let mut bits = (later >> shift | earlier << (16 - shift)) as u16;
+                later = earlier;
+                if word == 0 {
+                    bits &= 0xFFFF >> bit;
+                }
+                if word == last {
+                    bits &= 0xFFFF << (last * 16 + 16 - end);
+                }
+                let place = (into - (last - word) * 2) as u32;
+                let was = self.read16(place)?;
+                let now = match mode {
+                    2 => was & !bits,
+                    3 => was ^ bits,
+                    _ => was | bits,
+                };
+                self.write16(place, now)?;
+            }
+            into -= to.row_bytes - 2;
+        }
+        Ok(true)
     }
 
     /// What `WinCopyRectangle` copies, for what it costs: the rectangle

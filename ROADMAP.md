@@ -2763,6 +2763,14 @@ popups agreed at once. The menu's bar tapped so that its open pull-down closes
 and none opens gives a `winEnterEvent` alone, where ours gave an exit too; and a
 scroll bar's part tapped scrolls once however short the tap.
 
+And of what is drawn: `drawzoo` to `drawzoo7`, some two hundred calls each of
+lines, rectangles, frames, text, bitmaps, copies and scrolls, with clips and
+patterns, in the display, a window on it and one off it. All but the copies
+agreed at once. A copy over itself, to a place after the one it is from, the ROM
+makes from its last word to its first, and only `winPaint` is right there: three
+modes draw nothing, and three slip a word to the right with every row. Ours does
+as it does.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

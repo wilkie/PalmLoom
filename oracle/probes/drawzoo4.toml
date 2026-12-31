@@ -1,0 +1,3 @@
+about = "Drawing calls made at random in the display, a window on it and one off it, with clips and patterns, seed 4"
+configurations = ["iii-30"]
+timeout = 900

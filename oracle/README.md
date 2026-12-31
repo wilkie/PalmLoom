@@ -624,6 +624,7 @@ In the order that builds an engine:
 | `fldzoo`, `fldzoo2`, `fldzoo3` | The same of fields, written in, tapped, scrolled and given other bounds |
 | `frmzoo`, `frmzoo2` to `frmzoo5` | Pairs of forms made at random, their size, frame and objects, one over the other, changed, moved and tapped |
 | `tapzoo`, `tapzoo2` to `tapzoo4` | Forms of lists, popup triggers, scroll bars and menus made at random, tapped at random; keys not the probe's own are left out, the battery's coming by the clock |
+| `drawzoo`, `drawzoo2` to `drawzoo7` | Lines, rectangles, frames, text, bitmaps, copies and scrolls made at random, with clips, patterns, fonts and underlines, in the display, a window on it and one off it |
 | `dynheap` | MemHeapFreeBytes of the dynamic heap first thing, MemNumHeaps, MemHeapDynamic and MemHeapCompact of each heap |
 | `dynheap2` | As dynheap, with 8000 bytes more of globals |
 | `dmsearch` | DmSearchResource by handle and by type and ID, of the program's own resource, the system's and none; MemHandleSize of their handles |
@@ -988,6 +989,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `fldzoo`, `fldzoo2`, `fldzoo3` | A field shorter than a line of its font keeps its insertion point and scroll position at 0. `FldGetTextHeight` counts as many lines as the field would show in the font the program has set, those past its own too, and gives them in the field's font. `FldInsert` where the field must grow leaves its insertion point; `FldSetScrollPosition` of one with no lines does nothing. A tap during `SysTaskDelay` waits |
 | `frmzoo`, `frmzoo2` to `frmzoo5` | A quick tap on a modal form's title enters it and does not select it; another's is selected. A tap in the form beneath makes its window the draw window too, and closing the one above then gives a `winEnterEvent` alone |
 | `tapzoo`, `tapzoo2` to `tapzoo4` | The menu's bar tapped on the open pull-down's title, or beside the titles, closes it and gives a `winEnterEvent` alone, and beside the titles with none open, nothing; another title tapped, an exit before it. A scroll bar's part tapped scrolls once if the pen is down as it is entered |
+| `drawzoo`, `drawzoo2` to `drawzoo7` | `WinCopyRectangle` onto a place at or after what it copies, in the same bits, goes backwards, and there only `winPaint` is right: `winErase`, `winPaintInverse` and `winSwap` draw nothing, and `winMask`, `winInvert` and `winOverlay`, where the bits are to be shifted, land each row a word further right than the row below it |
 | `traps35` | 0xA304 writes the colours kept, black and white first, and keeps those given; 0xA33C answers and writes the program's SysAppInfoType, nil for the action code's |
 | `wincolors` | Drawn, erased and lines in the gray nearest the colour by its red, green and blue, its index not looked at; a one-bit bitmap in the foreground and background at two bits, as it is at one |
 | `winfirst` | WinGetFirstWindow the latest window made not deleted, the display with none; WinGetActiveWindow nil until EvtGetEvent's enter |
