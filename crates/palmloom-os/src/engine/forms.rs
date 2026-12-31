@@ -2558,6 +2558,11 @@ impl Engine {
         let kept = (self.read16(list + 18)?, first);
         let mut typed = Vec::new();
         let chosen = loop {
+            // The program asked to stop, nothing is chosen [measured:
+            // case:stopcalls].
+            if self.stop_queued() {
+                break None;
+            }
             // What is queued before what the pen does.
             if let Some(key) = self.dequeue_key() {
                 match self.popup_key(list, key, &mut typed, [width, height])? {
@@ -2911,13 +2916,15 @@ impl Engine {
         self.redraw_list(list)?;
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         loop {
+            // Asked to stop before it was called, too [measured:
+            // case:stopcalls].
+            if self.stop_queued() {
+                break;
+            }
             if self.categories_paged(list)? {
                 // Date Book's button, and Applications, end it as OK does
                 // [read out: Palm III ROM 3.0 +$32530; measured:
                 // case:helpbutton#categories].
-                if self.stop_queued() {
-                    break;
-                }
                 continue;
             }
             let (x, y) = self.tap_later()?;
@@ -4893,14 +4900,13 @@ impl Engine {
             if modifiers == 0x0008 && self.dialog_system_key(key)? {
                 continue;
             }
-            if modifiers != 0 {
+            if modifiers != 0 && key != PREV_FIELD_KEY {
                 return fault(format!("a command, {key:#x}, written in a dialog: not measured"));
             }
             self.menu_left_by_key()?;
             if self.command_waits()? {
-                if !(0x20..0x100).contains(&key) && key != 0x08 {
-                    return fault("a key but a letter or backspace in a dialog after the command stroke: not measured");
-                }
+                // Return too is dropped, and the stroke to the field
+                // before [measured: case:findcommand3].
                 if let Some(item) = self.dialog_shortcut(key)? {
                     self.dialog_item(form, item)?;
                 }

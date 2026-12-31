@@ -1,0 +1,31 @@
+// The form the stopcalls probe works in, a dialog, an alert and a string of
+// Tips.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Stop"
+    LIST "One" "Two" "Three" ID 1702 AT (86 1 72 AUTO) NONUSABLE VISIBLEITEMS 3
+    FIELD ID 1704 AT (10 40 100 12) EDITABLE UNDERLINED MAXCHARS 20
+END
+
+FORM ID 1800 AT (2 90 156 68)
+MODAL
+DEFAULTBTNID 1802
+BEGIN
+    TITLE "Dialog"
+    BUTTON "Yes" ID 1801 AT (10 50 AUTO AUTO)
+    BUTTON "No" ID 1802 AT (60 50 AUTO AUTO)
+END
+
+ALERT ID 1700
+DEFAULTBUTTON 1
+CONFIRMATION
+BEGIN
+    TITLE "Alert"
+    MESSAGE "Sure?"
+    BUTTONS "Yes" "No"
+END
+
+STRING ID 1700 "Tips."
+STRING ID 1701 "Edit Categories"

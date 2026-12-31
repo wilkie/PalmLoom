@@ -2535,6 +2535,17 @@ animation's step; two are dealt at random from the
 tick, one follows a chess program's thinking and one a clock's melting digits;
 and two show memory the program never set.
 
+The last 75 walks agreed but one, a calculator that shows an undo buffer it
+never filled. That makes 235 programs left and come back to.
+
+Every dialog of the system's called by a program already asked to stop leaves
+at once, the stop still queued: the Tips, Graffiti Help, the keyboard, Set
+Time, Set Date and Edit Categories, an alert by its default button, and a popup
+list with nothing chosen (`stopcalls`). `SysTaskDelay` of no ticks, or of
+fewer, never ends on the device, whatever is tapped or pressed; ours returned
+from the first and now stands still too. In a dialog, return and the stroke to
+the field before take "Command:" away as a letter does (`findcommand3`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

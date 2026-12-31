@@ -412,8 +412,12 @@ impl Engine {
     }
 
     /// What comes up over a dialog that waits shown: whether the program
-    /// was asked to stop from it, the dialog under it to close too.
+    /// was asked to stop from it, the dialog under it to close too; or was
+    /// already, before the dialog was called [measured: case:stopcalls].
     pub(super) fn dialog_left_over(&mut self) -> Result<bool, super::Stop> {
+        if self.stop_queued() {
+            return Ok(true);
+        }
         while self.dialog_woken()? {
             if self.stop_queued() {
                 return Ok(true);

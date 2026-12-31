@@ -1,0 +1,129 @@
+{
+  "case": "stopcalls",
+  "caseHash": "sha256:9895189e47118b7ca7c37daad063423fa4e225b370f25ea41aca0f7836a061f7",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "none",
+          "function": "stops",
+          "result": "0"
+        },
+        {
+          "args": "FrmHelp",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "FrmDoDialog",
+          "result": "1802"
+        },
+        {
+          "args": "FrmDoDialog",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "FrmAlert",
+          "result": "1"
+        },
+        {
+          "args": "FrmAlert",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "SysGraffitiReferenceDialog",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "SysKeyboardDialog",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "SelectTimeV33",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "start",
+          "result": "930"
+        },
+        {
+          "args": "SelectTimeV33",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "SelectDay",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "day",
+          "result": "17"
+        },
+        {
+          "args": "SelectDay",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "CategoryEdit",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "category",
+          "result": "1"
+        },
+        {
+          "args": "CategoryEdit",
+          "function": "stops",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "LstPopupList",
+          "result": "-1"
+        },
+        {
+          "args": "LstPopupList",
+          "function": "stops",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1918,12 +1918,16 @@ impl Engine {
     /// [measured: case:batteryagain]; the pen and keys that come meanwhile
     /// wait for whoever asks after [measured: case:delaytap]. An alarm due
     /// meanwhile goes off as events are next asked for [measured:
-    /// case:alarmdelay].
+    /// case:alarmdelay]. One of no ticks, or of fewer, does not end: a
+    /// probe asking for 0 and one for -1 went no further in the 75 seconds
+    /// a recording may last, tapped and its buttons pressed or not (by
+    /// hand: no recording is kept of a probe that does not end).
     pub(super) fn sys_task_delay(&mut self) -> Answer {
-        let delay = self.arg32(0)? as i32;
-        let Ok(delay) = u32::try_from(delay) else {
-            return fault("SysTaskDelay of fewer than no ticks: not measured");
-        };
+        let delay = self.arg32(0)?;
+        if delay as i32 <= 0 {
+            self.pictures_taken(None)?;
+            return fault("SysTaskDelay of no ticks or fewer: the program waits for ever");
+        }
         self.wait_ticks(delay)?;
         self.cpu.registers.d[0] = 0;
         Ok(())
