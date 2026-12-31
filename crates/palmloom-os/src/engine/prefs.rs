@@ -127,6 +127,7 @@ impl Engine {
     /// and 4,660 for each database the program has made (case:trapcost21,
     /// twenty made; 11 programs that made none, traced).
     pub(super) fn pref_get_preferences(&mut self) -> Answer {
+        self.preferences_opened()?;
         self.cpu.cycles += 213_100 + 4_660 * self.made_databases() as u64;
         let at = self.arg32(0)?;
         let system = self.system_preferences();
@@ -169,6 +170,7 @@ impl Engine {
     /// case:prefsetall, case:prefsysdb, case:prefall]. The version changed,
     /// the block is made anew by it (`preferences_renewed`).
     pub(super) fn pref_set_preferences(&mut self) -> Answer {
+        self.preferences_opened()?;
         let system = self.bytes(self.arg32(0)?, 18)?;
         self.write_saved_system(0, &system)?;
         self.preferences_renewed()
@@ -232,6 +234,7 @@ impl Engine {
     /// case:memodb#preferences]; set, as many bytes as there is room for
     /// and their size, and the version (not measured).
     pub(super) fn pref_get_app_preferences(&mut self) -> Answer {
+        self.preferences_opened()?;
         let (creator, id, prefs, size_at) = (
             self.arg32(0)?,
             self.arg16(4)?,
@@ -263,6 +266,7 @@ impl Engine {
     /// `void PrefSetAppPreferences(UInt32 creator, UInt16 id, Int16
     /// version, const void *prefs, UInt16 prefsSize, Boolean saved)`.
     pub(super) fn pref_set_app_preferences(&mut self) -> Answer {
+        self.preferences_opened()?;
         let (creator, id, version) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
         let (prefs, size) = (self.arg32(8)?, self.arg16(12)?);
         let saved = self.byte(self.cpu.registers.sp() + 14)? != 0;
@@ -353,6 +357,7 @@ impl Engine {
     /// +$1DB0E to +$1DB8E; measured: case:corpus/tialarm, kept and found;
     /// case:prefv10, of another version or size, none].
     pub(super) fn pref_get_app_preferences_v10(&mut self) -> Answer {
+        self.preferences_opened()?;
         let (creator, version) = (self.arg32(0)?, self.arg16(4)?);
         let (prefs, size) = (self.arg32(6)?, self.arg16(10)?);
         let kept = self.kept_app_preference(true, creator, 0)?;
@@ -369,6 +374,7 @@ impl Engine {
     /// saved: the version and the bytes, resource `creator` 0 of the
     /// saved preferences, set again in place [measured: case:prefv10].
     pub(super) fn pref_set_app_preferences_v10(&mut self) -> Answer {
+        self.preferences_opened()?;
         let (creator, version) = (self.arg32(0)?, self.arg16(4)?);
         let (prefs, size) = (self.arg32(6)?, self.arg16(10)?);
         let bytes = (0..u32::from(size))
@@ -531,6 +537,7 @@ impl Engine {
     /// no change counted; a choice there is none of, or that nothing sets,
     /// nothing [measured: case:prefset, case:prefsysdb2, case:prefall].
     pub(super) fn pref_set_preference(&mut self) -> Answer {
+        self.preferences_opened()?;
         let choice = self.byte(self.cpu.registers.sp())?;
         let value = self.arg32(2)?;
         let Some(&place) = CHOICES.get(usize::from(choice)) else {
@@ -618,6 +625,7 @@ impl Engine {
 
     /// `UInt32 PrefGetPreference(SystemPreferencesChoice choice)`.
     pub(super) fn pref_get_preference(&mut self) -> Answer {
+        self.preferences_opened()?;
         // An enumeration of a byte, pushed as a word's first.
         let choice = self.byte(self.cpu.registers.sp())?;
         self.cpu.registers.d[0] = self.choice(choice);

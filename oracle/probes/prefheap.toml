@@ -1,0 +1,3 @@
+about = "Where chunks are made at a start, and after each call of the preferences, whose database it opens and closes"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

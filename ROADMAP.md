@@ -2688,10 +2688,12 @@ program's first play, 2,206 of them, chunk by chunk (`oracle/build`'s
 were alike. Two causes made more than half of the rest. An alert's chunks are
 made as the ROM makes them: its message, its form with the title alone, grown
 by each object and so moved, and ten lines for the message's field. The Tips
-show the string's own resource, and no copy of it. 1,907 are alike now. What is
-left is most of all a program gone to from another, whose stack and launch
-chunks PalmLoom does not make again, and the order in which a program's own
-chunks fill the free runs.
+show the string's own resource, and no copy of it. Of the 637 that
+differed, 299 did still. A third cause made a hundred of those: every call of the preferences opens and closes their
+database, whose reference and open record, made and freed, leave two free runs
+that are not joined, and a program's start does so once itself
+(`prefheap`). 191 differ still. What is left is most of all a program gone to
+from another, whose stack and launch chunks PalmLoom does not make again.
 
 ## Risks
 

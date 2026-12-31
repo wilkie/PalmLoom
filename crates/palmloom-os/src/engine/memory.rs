@@ -114,10 +114,12 @@ const SYSTEM_FIXED: [(u32, u32); 30] = [
 ];
 /// The last of them.
 const SYSTEM_LAST: (u32, u32) = (93_030, 14);
-/// What a program's start makes after its globals, not to move, and a
-/// chunk it makes and frees [measured: case:heapwalk, below the globals].
+/// What a program's start makes after its globals, not to move, before it
+/// opens the preferences [measured: case:heapwalk, below the globals].
 const START_CHUNKS: [u32; 3] = [280, 100, 40];
-const START_FREED: u32 = 36;
+/// What an open database has there, in the order made: its reference and
+/// its open record.
+const OPEN_CHUNKS: [u32; 2] = [14, 36];
 /// What a handle is besides its pointer's address: its top bit
 /// [measured: case:heapplace#MemHandleNew, case:heapplace#code 1's
 /// handle]. The bus sees 24 bits, so the handle reads as its pointer.
@@ -685,16 +687,27 @@ impl Engine {
         (self.heaps[DYNAMIC].handles() + place * 4) | HANDLE_BIT
     }
 
+    /// The preferences' database opened and closed, as each call of theirs
+    /// does: its reference and its open record made, and freed, the record
+    /// first, which leaves the two free apart from each other and from the
+    /// free run before them, so that the program's next chunk is made below
+    /// [read out: Palm III ROM 3.0 +$251C2, +$17266, +$1733A, +$17820,
+    /// +$1787C; measured: case:prefheap].
+    pub(super) fn preferences_opened(&mut self) -> Answer {
+        let made = OPEN_CHUNKS.map(|size| self.new_chunk(DYNAMIC, size, None));
+        for at in made.into_iter().rev().flatten() {
+            self.heaps[DYNAMIC].release(at);
+        }
+        self.write_headers(DYNAMIC)
+    }
+
     /// What a program's start makes in the dynamic heap once its globals
     /// are.
     pub(super) fn make_start_chunks(&mut self) -> Answer {
         for size in START_CHUNKS {
             self.new_chunk(DYNAMIC, size, None);
         }
-        if let Some(at) = self.new_chunk(DYNAMIC, START_FREED, None) {
-            self.heaps[DYNAMIC].release(at);
-        }
-        self.write_headers(DYNAMIC)
+        self.preferences_opened()
     }
 
     pub(super) fn free(&mut self, at: u32, asked: &str) -> Answer {
