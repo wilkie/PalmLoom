@@ -179,8 +179,10 @@ const VECTORS: [(u32, u32); 25] = [
 /// flags of a new stack, new globals, a UI application, its data relocated
 /// [measured: case:launch#PilotMain].
 const LAUNCH_FLAGS: u16 = 0x008E;
-/// The stack a program gets where its `pref` 0 does not say.
-const DEFAULT_STACK: u32 = 0x1000;
+/// The stack a program gets where its `pref` 0 does not say, and the least
+/// one with a user interface does [read out: Palm III ROM 3.0 +$F57E and
+/// +$F5A8; measured: case:corpus/fpsutpr3keys, the memory it says is used].
+const DEFAULT_STACK: u32 = 0x0D00;
 
 /// Why a run stopped.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -449,7 +451,7 @@ impl Engine {
         // `pref` 0: the priority, the stack's size, the heap's least.
         let stack = match engine.resource(*b"pref", 0) {
             Some(pref) if pref.len() >= 6 => {
-                u32::from_be_bytes([pref[2], pref[3], pref[4], pref[5]])
+                u32::from_be_bytes([pref[2], pref[3], pref[4], pref[5]]).max(DEFAULT_STACK)
             }
             _ => DEFAULT_STACK,
         };

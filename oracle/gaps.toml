@@ -121,22 +121,6 @@ kind = "gap"
 reason = "PilHack shows memory from address 0: the reference's exception vectors and system globals, which PalmLoom, a reimplementation that keeps none of them where the ROM does, does not have."
 
 [[gap]]
-case = "corpus/fpsutpr3console"
-configuration = "iii-30-install"
-where = { function = "drawn" }
-kind = "gap"
-agree = "0/9"
-reason = "The memory it says is used, 65K on the reference and 66K here, as in corpus/fpsutpr3keys. That it goes on once the console is launched, and the rest of its screens, agree."
-
-[[gap]]
-case = "corpus/fpsutpr3keys"
-configuration = "iii-30-install"
-where = { function = "drawn" }
-kind = "gap"
-agree = "0/9"
-reason = "The memory it says is used is 65K on the reference and 66K here: 66,824 bytes and 67,754, of which PalmLoom's dynamic heap has 1,582 fewer free and its storage heap 652 more. What holds them is not found. The rest of its screens agree."
-
-[[gap]]
 case = "handletable"
 where = { function = "handle apart", args = "record 144" }
 kind = "gap"

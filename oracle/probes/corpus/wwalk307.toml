@@ -1,0 +1,181 @@
+about = "A walk at random through the system's own programs, the pen written and dragged with, seed 307"
+program = "game-decider"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+tap = [75, 133]
+
+[[timeline]]
+at = 7.80
+tap = [20, 150]
+
+[[timeline]]
+at = 9.60
+tap = [14, 206]
+
+[[timeline]]
+at = 10.80
+tap = [10, 7]
+
+[[timeline]]
+at = 11.80
+tap = [64, 31]
+
+[[timeline]]
+at = 14.00
+stroke = [[50, 172], [50, 208]]
+over = 1.0
+
+[[timeline]]
+at = 15.70
+stroke = [[38, 208], [50, 172], [62, 208]]
+over = 1.0
+
+[[timeline]]
+at = 17.40
+stroke = [[35, 190], [65, 190]]
+over = 1.0
+
+[[timeline]]
+at = 19.10
+tap = [57, 46]
+
+[[timeline]]
+at = 20.70
+tap = [146, 206]
+
+[[timeline]]
+at = 22.70
+stroke = [[50, 208], [50, 172]]
+over = 1.0
+
+[[timeline]]
+at = 24.40
+stroke = [[35, 190], [65, 190]]
+over = 1.0
+
+[[timeline]]
+at = 26.10
+tap = [60, 147]
+
+[[timeline]]
+at = 27.90
+picture = "p0"
+
+[[timeline]]
+at = 28.25
+stroke = [[147, 101], [25, 101]]
+over = 0.6
+
+[[timeline]]
+at = 30.05
+picture = "p1"
+
+[[timeline]]
+at = 30.40
+tap = [14, 178]
+
+[[timeline]]
+at = 33.40
+tap = [24, 34]
+
+[[timeline]]
+at = 36.60
+picture = "p2"
+
+[[timeline]]
+at = 36.95
+tap = [54, 112]
+
+[[timeline]]
+at = 38.55
+stroke = [[86, 106], [7, 83]]
+over = 0.6
+
+[[timeline]]
+at = 40.35
+tap = [91, 58]
+
+[[timeline]]
+at = 41.95
+picture = "p3"
+
+[[timeline]]
+at = 42.30
+tap = [20, 153]
+
+[[timeline]]
+at = 44.10
+keys = "Milk"
+
+[[timeline]]
+at = 45.70
+tap = [20, 153]
+
+[[timeline]]
+at = 47.70
+tap = [20, 150]
+
+[[timeline]]
+at = 49.50
+stroke = [[155, 114], [155, 44]]
+over = 0.6
+
+[[timeline]]
+at = 51.30
+picture = "p4"
+
+[[timeline]]
+at = 51.65
+tap = [97, 42]
+
+[[timeline]]
+at = 53.25
+tap = [20, 153]
+
+[[timeline]]
+at = 55.05
+keys = "Ann\nLee"
+
+[[timeline]]
+at = 56.65
+tap = [20, 153]
+
+[[timeline]]
+at = 58.65
+tap = [19, 135]
+
+[[timeline]]
+at = 60.25
+tap = [14, 178]
+
+[[timeline]]
+at = 63.25
+tap = [75, 100]
+
+[[timeline]]
+at = 66.45
+picture = "p5"
+
+[[timeline]]
+at = 66.80
+tap = [20, 153]
+
+[[timeline]]
+at = 68.60
+keys = "Call"
+
+[[timeline]]
+at = 70.20
+tap = [20, 153]
+
+[[timeline]]
+at = 72.20
+picture = "p6"

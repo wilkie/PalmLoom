@@ -2673,6 +2673,15 @@ calls the status register, `StrIToA` its ten, do so in ours too; what turns on
 the arguments, of the drawing calls and `EvtGetEvent` above all, is a gap. No
 case of the corpus changed by it: JStones reads what is left on the stack.
 
+FPS Utility said 66K of memory was used for the device's 65K. The dynamic heap
+as each has it when it asks, chunk by chunk, differs in one: the program's
+stack, 3,328 bytes on the device and 4,096 here. That is what the ROM gives a
+program with no `pref` 0, as 137 of the 292 fetched are, and the least it gives
+one with a user interface. Two gaps are gone. Eight walks through the system's
+programs (`corpus/wwalk307` to `wwalk409`), set aside when they differed, had
+come to agree by other work and are cases again. Of the corpus, Galax and
+Froggy alone take the interrupts themselves.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
