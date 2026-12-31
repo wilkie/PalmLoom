@@ -2657,6 +2657,16 @@ dots only past it. Froggy, on Galax's engine, plays by the same interrupt
 (`corpus/froggykeys`). The host tells a timeline's picture row by row where
 its `rows` is set, which finds such pixels.
 
+Six programs in four grays were played a second time: MineSweeper,
+ChessGenius, Backgammon and Image Viewer agreed whole at once. Jigsaw Puzzle turned its
+display back to grays where the device left it: it keeps an event's type in D1
+over `MenuHandleEvent`. The ROM's trap dispatcher works in D1, and leaves four
+times the call's number in its low word; so does ours now, for every call by
+the table. Puzzle's calls are then the device's, its 27,000 before that
+within a tick and a half; two of its pictures and one of PilotCE's, taken half
+way through a drawing, are left out or moved. LodeRunner's plays that end in a
+fatal alert here end in the same reset there.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

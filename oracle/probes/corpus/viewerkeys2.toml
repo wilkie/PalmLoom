@@ -1,0 +1,181 @@
+about = "Image Viewer: tapped and typed at, a second play"
+program = "game-viewer"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [75, 6]
+
+[[timeline]]
+at = 3.80
+tap = [51, 31]
+
+[[timeline]]
+at = 4.80
+keys = "."
+
+[[timeline]]
+at = 5.60
+picture = "p0"
+
+[[timeline]]
+at = 5.95
+tap = [116, 107]
+
+[[timeline]]
+at = 6.55
+button = "up"
+
+[[timeline]]
+at = 7.30
+tap = [151, 154]
+
+[[timeline]]
+at = 8.10
+picture = "p1"
+
+[[timeline]]
+at = 8.45
+tap = [14, 206]
+
+[[timeline]]
+at = 9.35
+tap = [75, 6]
+
+[[timeline]]
+at = 10.05
+tap = [81, 42]
+
+[[timeline]]
+at = 11.05
+tap = [72, 78]
+
+[[timeline]]
+at = 11.80
+tap = [147, 44]
+
+[[timeline]]
+at = 13.00
+picture = "p2"
+
+[[timeline]]
+at = 13.35
+tap = [14, 206]
+
+[[timeline]]
+at = 14.25
+tap = [75, 6]
+
+[[timeline]]
+at = 14.95
+tap = [81, 42]
+
+[[timeline]]
+at = 15.95
+keys = "Hi"
+
+[[timeline]]
+at = 16.55
+tap = [130, 150]
+
+[[timeline]]
+at = 17.75
+picture = "p3"
+
+[[timeline]]
+at = 18.10
+tap = [53, 35]
+
+[[timeline]]
+at = 18.70
+tap = [53, 146]
+
+[[timeline]]
+at = 19.45
+tap = [24, 151]
+
+[[timeline]]
+at = 20.25
+picture = "p4"
+
+[[timeline]]
+at = 20.60
+tap = [14, 206]
+
+[[timeline]]
+at = 21.50
+tap = [75, 6]
+
+[[timeline]]
+at = 22.20
+tap = [51, 53]
+
+[[timeline]]
+at = 23.20
+keys = "q"
+
+[[timeline]]
+at = 23.80
+tap = [130, 150]
+
+[[timeline]]
+at = 24.75
+picture = "p5"
+
+[[timeline]]
+at = 25.10
+keys = "q"
+
+[[timeline]]
+at = 25.70
+tap = [80, 151]
+
+[[timeline]]
+at = 26.45
+tap = [114, 46]
+
+[[timeline]]
+at = 27.40
+picture = "p6"
+
+[[timeline]]
+at = 27.75
+keys = "Hi"
+
+[[timeline]]
+at = 28.35
+tap = [28, 150]
+
+[[timeline]]
+at = 28.95
+tap = [28, 150]
+
+[[timeline]]
+at = 29.90
+picture = "p7"
+
+[[timeline]]
+at = 30.25
+button = "up"
+
+[[timeline]]
+at = 31.00
+keys = "."
+
+[[timeline]]
+at = 31.60
+tap = [117, 46]
+
+[[timeline]]
+at = 32.80
+picture = "p8"

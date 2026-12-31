@@ -1,0 +1,189 @@
+about = "MineSweeper: tapped and typed at, a second play"
+program = "game-minesweeper"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "x\ny"
+
+[[timeline]]
+at = 2.20
+tap = [20, 70]
+
+[[timeline]]
+at = 3.20
+tap = [24, 148]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [14, 206]
+
+[[timeline]]
+at = 5.25
+tap = [75, 6]
+
+[[timeline]]
+at = 5.95
+tap = [51, 31]
+
+[[timeline]]
+at = 6.95
+tap = [16, 151]
+
+[[timeline]]
+at = 7.95
+tap = [53, 70]
+
+[[timeline]]
+at = 8.90
+picture = "p1"
+
+[[timeline]]
+at = 9.25
+tap = [80, 151]
+
+[[timeline]]
+at = 10.00
+tap = [24, 151]
+
+[[timeline]]
+at = 10.75
+tap = [24, 148]
+
+[[timeline]]
+at = 11.95
+picture = "p2"
+
+[[timeline]]
+at = 12.30
+tap = [14, 206]
+
+[[timeline]]
+at = 13.20
+tap = [75, 6]
+
+[[timeline]]
+at = 13.90
+tap = [81, 31]
+
+[[timeline]]
+at = 14.90
+tap = [20, 48]
+
+[[timeline]]
+at = 15.65
+tap = [24, 148]
+
+[[timeline]]
+at = 16.45
+picture = "p3"
+
+[[timeline]]
+at = 16.80
+tap = [20, 37]
+
+[[timeline]]
+at = 17.55
+tap = [80, 143]
+
+[[timeline]]
+at = 18.30
+tap = [99, 22]
+
+[[timeline]]
+at = 19.50
+picture = "p4"
+
+[[timeline]]
+at = 19.85
+tap = [14, 206]
+
+[[timeline]]
+at = 20.75
+tap = [75, 6]
+
+[[timeline]]
+at = 21.45
+tap = [51, 53]
+
+[[timeline]]
+at = 22.45
+tap = [24, 148]
+
+[[timeline]]
+at = 23.20
+keys = "a"
+
+[[timeline]]
+at = 24.00
+picture = "p5"
+
+[[timeline]]
+at = 24.35
+tap = [112, 154]
+
+[[timeline]]
+at = 24.95
+tap = [14, 206]
+
+[[timeline]]
+at = 25.85
+tap = [15, 6]
+
+[[timeline]]
+at = 26.55
+tap = [81, 20]
+
+[[timeline]]
+at = 27.55
+button = "up"
+
+[[timeline]]
+at = 28.50
+picture = "p6"
+
+[[timeline]]
+at = 28.85
+tap = [14, 206]
+
+[[timeline]]
+at = 29.75
+tap = [75, 6]
+
+[[timeline]]
+at = 30.45
+tap = [20, 31]
+
+[[timeline]]
+at = 31.45
+tap = [24, 148]
+
+[[timeline]]
+at = 32.05
+keys = "7"
+
+[[timeline]]
+at = 32.85
+picture = "p7"
+
+[[timeline]]
+at = 33.20
+tap = [24, 148]
+
+[[timeline]]
+at = 33.80
+tap = [80, 151]
+
+[[timeline]]
+at = 34.40
+button = "down"
+
+[[timeline]]
+at = 35.35
+picture = "p8"

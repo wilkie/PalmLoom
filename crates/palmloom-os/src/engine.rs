@@ -839,6 +839,13 @@ impl Engine {
                 at - 2
             ));
         }
+        // The dispatcher's own work in D1's low word, four times the call's
+        // number, which most calls leave there: a program that keeps
+        // something in it over a call has lost it, as Jigsaw Puzzle its
+        // event's type over MenuHandleEvent [read out: Palm III ROM 3.0
+        // +$888E to +$88B6; measured: case:corpus/puzzlekeys2].
+        let d1 = &mut self.cpu.registers.d[1];
+        *d1 = *d1 & 0xFFFF_0000 | u32::from(index) << 2;
         let address = self.read32(TRAP_TABLE + u32::from(index) * 4)?;
         let own = address.wrapping_sub(ROUTINES) / 2;
         if address < ROUTINES || own >= u32::from(TRAPS) {

@@ -1,0 +1,173 @@
+about = "ChessGenius: tapped and typed at, a second play"
+program = "game-chessgenius"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [24, 151]
+
+[[timeline]]
+at = 2.95
+tap = [154, 154]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+keys = "x\ny"
+
+[[timeline]]
+at = 5.10
+tap = [154, 154]
+
+[[timeline]]
+at = 5.85
+tap = [81, 86]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [154, 154]
+
+[[timeline]]
+at = 7.75
+tap = [154, 154]
+
+[[timeline]]
+at = 8.50
+tap = [60, 97]
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.65
+tap = [138, 97]
+
+[[timeline]]
+at = 10.65
+tap = [122, 83]
+
+[[timeline]]
+at = 11.65
+tap = [117, 110]
+
+[[timeline]]
+at = 12.60
+picture = "p3"
+
+[[timeline]]
+at = 12.95
+tap = [14, 206]
+
+[[timeline]]
+at = 13.85
+tap = [15, 6]
+
+[[timeline]]
+at = 14.55
+tap = [81, 20]
+
+[[timeline]]
+at = 15.55
+tap = [80, 143]
+
+[[timeline]]
+at = 16.55
+tap = [21, 97]
+
+[[timeline]]
+at = 17.75
+picture = "p4"
+
+[[timeline]]
+at = 18.10
+tap = [14, 206]
+
+[[timeline]]
+at = 19.00
+tap = [45, 6]
+
+[[timeline]]
+at = 19.70
+tap = [51, 42]
+
+[[timeline]]
+at = 20.70
+tap = [154, 154]
+
+[[timeline]]
+at = 21.70
+tap = [139, 135]
+
+[[timeline]]
+at = 22.90
+picture = "p5"
+
+[[timeline]]
+at = 23.25
+tap = [14, 206]
+
+[[timeline]]
+at = 24.15
+tap = [15, 6]
+
+[[timeline]]
+at = 24.85
+tap = [51, 31]
+
+[[timeline]]
+at = 25.85
+tap = [139, 151]
+
+[[timeline]]
+at = 26.60
+tap = [60, 131]
+
+[[timeline]]
+at = 27.40
+picture = "p6"
+
+[[timeline]]
+at = 27.75
+tap = [154, 154]
+
+[[timeline]]
+at = 28.75
+tap = [154, 154]
+
+[[timeline]]
+at = 29.75
+tap = [120, 150]
+
+[[timeline]]
+at = 30.55
+picture = "p7"
+
+[[timeline]]
+at = 30.90
+keys = "Hi"
+
+[[timeline]]
+at = 31.50
+tap = [154, 154]
+
+[[timeline]]
+at = 32.50
+tap = [154, 154]
+
+[[timeline]]
+at = 33.30
+picture = "p8"
