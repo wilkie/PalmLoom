@@ -196,7 +196,8 @@ local BUS = 0xFFFFFF
 local UTX = 0xFFF906
 -- The LCD controller's screen starting address, and the display's size.
 local LSSA = 0xFFFA00
-local ROW_BYTES, ROWS = 20, 160
+local LVPW = 0xFFFA05
+local ROWS = 160
 -- Where nothing is mapped: the injected code, and what it reports to.
 local CODE = 0x800000
 local NAME = 0x800080
@@ -390,7 +391,7 @@ local function inject()
         local at = now + assert(tonumber(step.at), "a step of the timeline has no time")
         last = math.max(last, at)
         if step.picture then
-          schedule({ at = at, picture = step.picture })
+          schedule({ at = at, picture = step.picture, rows = step.rows })
         elseif step.tap then
           schedule({ at = at, tap = { step.tap[1], step.tap[2] }, hold = step.hold })
         elseif step.button then
@@ -529,11 +530,14 @@ end
 -- What picture.h records of the display now, and its rows if asked.
 local function picture(name, rows)
   local base = mem:read_u32(LSSA)
+  -- The rows are as long as the LCD controller has them, LVPW in words:
+  -- twice as long where the display has four grays.
+  local row_bytes = mem:read_u8(LVPW) * 2
   local bytes = {}
   local count, left, top, right, bottom = 0, 999, 999, -1, -1
   for y = 0, ROWS - 1 do
-    for x = 0, ROW_BYTES - 1 do
-      local byte = mem:read_u8(base + y * ROW_BYTES + x)
+    for x = 0, row_bytes - 1 do
+      local byte = mem:read_u8(base + y * row_bytes + x)
       bytes[#bytes + 1] = byte
       for bit = 0, 7 do
         if (byte >> (7 - bit)) & 1 == 1 then
@@ -555,8 +559,8 @@ local function picture(name, rows)
   if rows then
     for y = 0, ROWS - 1 do
       local hex, any = {}, false
-      for x = 1, ROW_BYTES do
-        local byte = bytes[y * ROW_BYTES + x]
+      for x = 1, row_bytes do
+        local byte = bytes[y * row_bytes + x]
         any = any or byte ~= 0
         hex[#hex + 1] = string.format("%02X", byte)
       end

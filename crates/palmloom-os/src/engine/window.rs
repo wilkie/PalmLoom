@@ -754,6 +754,10 @@ impl Engine {
             // case:depthcopy#white on black].
             Mode::Invert => was ^ self.shade(0, window.depth),
             Mode::Fill => if pattern { dark } else { light },
+            // At two bits a pixel its text's is a light gray with no dots,
+            // as `WinDrawChars` underlines [measured:
+            // case:corpus/chessgeniuskeys#p3].
+            Mode::Dots { text, .. } if window.depth == 2 && (text.0..text.1).contains(&x) => was | 1,
             Mode::Dots { from, text } => {
                 if (x - from.0 + y - from.1) % 2 == 0 {
                     dark
@@ -1855,14 +1859,16 @@ impl Engine {
     /// The records `picture.h` writes of the display, as the host writes
     /// them for a picture asked for later: `drawn` with the CRC-32 of its
     /// bits, how many pixels are black and the box they are in, and, if
-    /// asked, each row that has any, never to be committed. One bit a
-    /// pixel, where the LCD controller's start address says, as the host
+    /// asked, each row that has any, never to be committed. A pixel is a
+    /// bit of memory, two of them one of the display's in four grays, where the LCD controller's start address says, as the host
     /// takes it: a program that moves the screen itself, as the corpus's
     /// minesweeper does, is pictured where it moved it.
     pub(super) fn picture_records(&self, name: &str, rows: bool) -> Result<String, Stop> {
-        let row_bytes = ROW_BYTES as u32;
+        // As long as the LCD controller has them, LVPW in words: twice as
+        // long where the display has four grays.
+        let row_bytes = i32::from(self.machine.lcd[5]) * 2;
         let mut bytes = Vec::new();
-        for index in 0..row_bytes * SCREEN as u32 {
+        for index in 0..(row_bytes * SCREEN) as u32 {
             bytes.push(self.byte(self.machine.screen_start + index)?);
         }
         let mut crc = 0xFFFF_FFFFu32;
@@ -1874,10 +1880,10 @@ impl Engine {
         }
         let (mut count, mut left, mut top, mut right, mut bottom) = (0, 999, 999, -1, -1);
         for (index, &byte) in bytes.iter().enumerate() {
-            let y = index as i32 / ROW_BYTES;
+            let y = index as i32 / row_bytes;
             for bit in 0..8 {
                 if byte >> (7 - bit) & 1 != 0 {
-                    let x = index as i32 % ROW_BYTES * 8 + bit;
+                    let x = index as i32 % row_bytes * 8 + bit;
                     count += 1;
                     left = left.min(x);
                     right = right.max(x);
@@ -1892,7 +1898,7 @@ impl Engine {
         }
         let mut records = format!("drawn\t{name}\t{result}\n");
         if rows {
-            for (y, row) in bytes.chunks(ROW_BYTES as usize).enumerate() {
+            for (y, row) in bytes.chunks(row_bytes.max(1) as usize).enumerate() {
                 if row.iter().any(|&byte| byte != 0) {
                     let _ = write!(records, "screen\t{name} {y}\t");
                     for byte in row {

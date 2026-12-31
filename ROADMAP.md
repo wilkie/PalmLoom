@@ -2646,6 +2646,17 @@ buttons from those bits, so this is taken for the emulator's doing and is a
 gap, not followed. Galax 2.2 takes its frames from `TimGetTicks`, and its stars
 are a matter of the tick: its play is left out.
 
+A picture was 160 rows of twenty bytes on both sides, whatever the display:
+of a program in four grays, whose rows are forty, only the upper half was
+compared, Galax's eleven above among them. The host and PalmLoom read rows as
+long as the LCD controller has them now, and the thirty-two such cases were
+recorded again. Twenty-nine agreed whole, Galax's too; Balloon's two gaps
+stand; and ChessGenius showed a difference in the lower half: at two bits a
+pixel, a field's gray underline is a light gray with no dots under its text,
+dots only past it. Froggy, on Galax's engine, plays by the same interrupt
+(`corpus/froggykeys`). The host tells a timeline's picture row by row where
+its `rows` is set, which finds such pixels.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
