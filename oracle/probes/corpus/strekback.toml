@@ -1,0 +1,197 @@
+about = "Trek played, left for the Launcher and the Memo Pad and come back to"
+program = "game-strek"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [15, 117]
+
+[[timeline]]
+at = 2.35
+tap = [51, 86]
+
+[[timeline]]
+at = 3.35
+tap = [21, 89]
+
+[[timeline]]
+at = 4.50
+tap = [21, 24]
+
+[[timeline]]
+at = 5.10
+tap = [14, 206]
+
+[[timeline]]
+at = 6.00
+tap = [75, 6]
+
+[[timeline]]
+at = 6.70
+tap = [81, 53]
+
+[[timeline]]
+at = 7.70
+tap = [21, 24]
+
+[[timeline]]
+at = 9.00
+button = "down"
+
+[[timeline]]
+at = 9.75
+keys = "a"
+
+[[timeline]]
+at = 10.35
+tap = [24, 151]
+
+[[timeline]]
+at = 11.50
+tap = [21, 37]
+
+[[timeline]]
+at = 12.50
+tap = [14, 206]
+
+[[timeline]]
+at = 13.40
+tap = [15, 6]
+
+[[timeline]]
+at = 14.10
+tap = [20, 20]
+
+[[timeline]]
+at = 15.10
+tap = [21, 50]
+
+[[timeline]]
+at = 16.40
+tap = [21, 37]
+
+[[timeline]]
+at = 17.15
+tap = [21, 76]
+
+[[timeline]]
+at = 17.90
+tap = [24, 151]
+
+[[timeline]]
+at = 19.45
+tap = [24, 151]
+
+[[timeline]]
+at = 20.45
+tap = [80, 151]
+
+[[timeline]]
+at = 21.45
+tap = [24, 151]
+
+[[timeline]]
+at = 23.00
+button = "down"
+
+[[timeline]]
+at = 23.75
+tap = [21, 89]
+
+[[timeline]]
+at = 24.50
+tap = [14, 206]
+
+[[timeline]]
+at = 25.40
+tap = [15, 6]
+
+[[timeline]]
+at = 26.10
+tap = [81, 42]
+
+[[timeline]]
+at = 27.65
+tap = [21, 102]
+
+[[timeline]]
+at = 28.65
+tap = [41, 150]
+
+[[timeline]]
+at = 29.25
+tap = [27, 20]
+
+[[timeline]]
+at = 30.40
+tap = [14, 206]
+
+[[timeline]]
+at = 31.30
+tap = [45, 6]
+
+[[timeline]]
+at = 32.00
+tap = [20, 53]
+
+[[timeline]]
+at = 33.00
+tap = [68, 53]
+
+[[timeline]]
+at = 34.00
+button = "down"
+
+[[timeline]]
+at = 34.95
+picture = "p0"
+
+[[timeline]]
+at = 36.45
+tap = [14, 178]
+
+[[timeline]]
+at = 39.45
+picture = "p1"
+
+[[timeline]]
+at = 39.80
+tap = [75, 129]
+
+[[timeline]]
+at = 43.80
+picture = "p2"
+
+[[timeline]]
+at = 44.15
+tap = [15, 117]
+
+[[timeline]]
+at = 46.15
+picture = "p3"
+
+[[timeline]]
+at = 46.50
+tap = [14, 178]
+
+[[timeline]]
+at = 49.50
+tap = [24, 96]
+
+[[timeline]]
+at = 52.90
+picture = "p4"
+
+[[timeline]]
+at = 53.25
+tap = [14, 178]
+
+[[timeline]]
+at = 56.25
+tap = [75, 129]
+
+[[timeline]]
+at = 60.25
+picture = "p5"

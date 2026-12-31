@@ -1,0 +1,173 @@
+about = "HanDBase played, left for the Launcher and the Memo Pad and come back to"
+program = "game-handbase"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [111, 125]
+
+[[timeline]]
+at = 2.20
+tap = [70, 37]
+
+[[timeline]]
+at = 2.95
+tap = [111, 37]
+
+[[timeline]]
+at = 4.10
+tap = [105, 79]
+
+[[timeline]]
+at = 4.85
+tap = [113, 28]
+
+[[timeline]]
+at = 5.85
+tap = [49, 137]
+
+[[timeline]]
+at = 7.40
+tap = [130, 152]
+
+[[timeline]]
+at = 8.00
+tap = [80, 137]
+
+[[timeline]]
+at = 8.60
+tap = [77, 151]
+
+[[timeline]]
+at = 9.75
+tap = [110, 144]
+
+[[timeline]]
+at = 10.50
+tap = [117, 152]
+
+[[timeline]]
+at = 11.10
+tap = [77, 151]
+
+[[timeline]]
+at = 12.65
+tap = [130, 152]
+
+[[timeline]]
+at = 13.25
+keys = "."
+
+[[timeline]]
+at = 13.85
+tap = [28, 151]
+
+[[timeline]]
+at = 15.40
+tap = [17, 137]
+
+[[timeline]]
+at = 16.15
+tap = [33, 149]
+
+[[timeline]]
+at = 17.15
+tap = [43, 151]
+
+[[timeline]]
+at = 18.70
+tap = [150, 144]
+
+[[timeline]]
+at = 19.45
+tap = [43, 151]
+
+[[timeline]]
+at = 20.45
+keys = "a"
+
+[[timeline]]
+at = 21.60
+tap = [81, 37]
+
+[[timeline]]
+at = 22.35
+tap = [14, 206]
+
+[[timeline]]
+at = 23.25
+tap = [75, 6]
+
+[[timeline]]
+at = 23.95
+tap = [20, 20]
+
+[[timeline]]
+at = 24.95
+tap = [103, 112]
+
+[[timeline]]
+at = 26.10
+tap = [104, 61]
+
+[[timeline]]
+at = 26.85
+tap = [77, 151]
+
+[[timeline]]
+at = 27.60
+tap = [99, 50]
+
+[[timeline]]
+at = 28.80
+picture = "p0"
+
+[[timeline]]
+at = 30.30
+tap = [14, 178]
+
+[[timeline]]
+at = 33.30
+picture = "p1"
+
+[[timeline]]
+at = 33.65
+tap = [75, 64]
+
+[[timeline]]
+at = 37.65
+picture = "p2"
+
+[[timeline]]
+at = 38.00
+tap = [111, 125]
+
+[[timeline]]
+at = 40.00
+picture = "p3"
+
+[[timeline]]
+at = 40.35
+tap = [14, 178]
+
+[[timeline]]
+at = 43.35
+tap = [75, 96]
+
+[[timeline]]
+at = 46.75
+picture = "p4"
+
+[[timeline]]
+at = 47.10
+tap = [14, 178]
+
+[[timeline]]
+at = 50.10
+tap = [75, 64]
+
+[[timeline]]
+at = 54.10
+picture = "p5"

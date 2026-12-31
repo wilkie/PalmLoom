@@ -490,6 +490,15 @@ impl Engine {
     /// it saves them and has none yet; its window erased and framed; its
     /// objects drawn; and it visible.
     pub(super) fn frm_draw_form(&mut self) -> Answer {
+        // A nil form, one no longer there asked for by its ID: what lies at
+        // address 0 drawn as one, which shows nothing, five ticks long, and
+        // the program goes on [measured: case:corpus/phonelogback, left with
+        // two dialogs open, its trace].
+        if self.arg32(0)? == 0 {
+            const DRAWN_OF_NOTHING: u64 = 5;
+            self.cpu.cycles += DRAWN_OF_NOTHING * super::CYCLES_PER_TICK;
+            return Ok(());
+        }
         let form = self.form_arg()?;
         let after = self.clocks_after_focus(form)?;
         self.draw_form(form)?;

@@ -254,6 +254,20 @@ impl Events {
         self.ids.clear();
         self.changes.clear();
         (self.active, self.exited, self.activating) = (new.active, new.exited, None);
+        // A tap over already and not told of yet is still in the pen's
+        // queue, for the next program however long it is in asking
+        // [measured: case:corpus/bpm2dlyback, two taps made while it waits,
+        // Applications', then one the Launcher opens Memo Pad by].
+        if self.pen_left == PenLeft::Lifted
+            && !self.said_down
+            && self.drag.is_none()
+            && let Some((x, y, until)) = self.touch.take()
+        {
+            let ticks = self.presses.last().map_or(0, |&(down, up, _)| up - down);
+            self.pen_left = PenLeft::Nothing;
+            self.entered_for_pen = false;
+            self.later.push_front(Later::Tap { x, y, at: until.saturating_sub(ticks).min(self.ticks), ticks });
+        }
     }
 }
 
@@ -872,9 +886,13 @@ impl Engine {
 
     /// The characters queued before an alert, taken by it and gone
     /// [measured: case:popupqueue#alert]; the buttons' keys, commands,
-    /// left.
+    /// left, but for the running program's own, which stops nothing and is
+    /// dropped as a character is [measured: case:corpus/wwalk305, its
+    /// trace, the Date Book's queued before the low battery's alert].
     pub(super) fn queued_characters_taken(&mut self) {
-        self.events.keys.retain(|&[_, _, modifiers]| modifiers & COMMAND != 0);
+        let mut keys = std::mem::take(&mut self.events.keys);
+        keys.retain(|&[key, _, modifiers]| modifiers & COMMAND != 0 && !self.own_button(key));
+        self.events.keys = keys;
     }
 
     /// The pen put down for a dialog waiting inside a call, at the next tap
@@ -1347,9 +1365,7 @@ impl Engine {
         }
         self.read_pen_requests();
         self.pictures_due()?;
-        self.keys_due();
-        self.pen_dragged();
-        self.battery_key_due();
+        self.all_due();
         // The keys queued before anything of the pen's [read out: Palm III
         // ROM 3.0 +$16906; measured: case:delaytap#keys].
         if let Some(key) = self.events.keys.pop_front() {
@@ -2435,6 +2451,29 @@ impl Engine {
         for &character in text {
             self.enqueue_key([u16::from(character), 0, 0]);
         }
+    }
+
+    /// The keys and the pen's strokes whose time has come, and the low
+    /// battery's key: before those queued after it, while a program was
+    /// launched [measured: case:corpus/wwalk305, its trace: the hard
+    /// button's as it is let go come after].
+    fn all_due(&mut self) {
+        if self.battery_before_keys() {
+            self.battery_key_due();
+        }
+        self.keys_due();
+        self.pen_dragged();
+        self.battery_key_due();
+    }
+
+    /// Whether the low battery's key is due, and before any other that is.
+    fn battery_before_keys(&self) -> bool {
+        self.battery_key_by(self.events.ticks).is_some_and(|battery| {
+            self.events.later.iter().all(|later| match later {
+                Later::Keys { at, .. } | Later::Key { at, .. } | Later::Button { at, .. } => battery < *at,
+                _ => true,
+            })
+        })
     }
 
     /// The keys, strokes and taps asked for whose time has come, waiting

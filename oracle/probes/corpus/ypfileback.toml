@@ -1,0 +1,165 @@
+about = "ypfile played, left for the Launcher and the Memo Pad and come back to"
+program = "game-ypfile"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.05
+button = "down"
+
+[[timeline]]
+at = 2.80
+tap = [20, 147]
+
+[[timeline]]
+at = 4.35
+button = "down"
+
+[[timeline]]
+at = 5.10
+button = "down"
+
+[[timeline]]
+at = 6.15
+tap = [16, 151]
+
+[[timeline]]
+at = 7.30
+button = "down"
+
+[[timeline]]
+at = 8.05
+button = "down"
+
+[[timeline]]
+at = 8.80
+button = "up"
+
+[[timeline]]
+at = 10.40
+button = "up"
+
+[[timeline]]
+at = 11.45
+button = "down"
+
+[[timeline]]
+at = 12.20
+tap = [28, 153]
+
+[[timeline]]
+at = 13.75
+button = "down"
+
+[[timeline]]
+at = 14.50
+button = "up"
+
+[[timeline]]
+at = 15.55
+button = "up"
+
+[[timeline]]
+at = 17.15
+button = "down"
+
+[[timeline]]
+at = 17.90
+button = "down"
+
+[[timeline]]
+at = 18.35
+button = "up"
+
+[[timeline]]
+at = 19.35
+button = "down"
+
+[[timeline]]
+at = 20.10
+button = "down"
+
+[[timeline]]
+at = 20.85
+button = "down"
+
+[[timeline]]
+at = 21.85
+button = "up"
+
+[[timeline]]
+at = 22.90
+tap = [80, 147]
+
+[[timeline]]
+at = 23.65
+button = "down"
+
+[[timeline]]
+at = 24.95
+button = "up"
+
+[[timeline]]
+at = 25.40
+tap = [20, 147]
+
+[[timeline]]
+at = 26.40
+button = "down"
+
+[[timeline]]
+at = 27.05
+picture = "p0"
+
+[[timeline]]
+at = 28.55
+tap = [14, 178]
+
+[[timeline]]
+at = 31.55
+picture = "p1"
+
+[[timeline]]
+at = 31.90
+tap = [75, 129]
+
+[[timeline]]
+at = 35.90
+picture = "p2"
+
+[[timeline]]
+at = 36.25
+tap = [20, 147]
+
+[[timeline]]
+at = 38.25
+picture = "p3"
+
+[[timeline]]
+at = 38.60
+tap = [14, 178]
+
+[[timeline]]
+at = 41.60
+tap = [24, 96]
+
+[[timeline]]
+at = 45.00
+picture = "p4"
+
+[[timeline]]
+at = 45.35
+tap = [14, 178]
+
+[[timeline]]
+at = 48.35
+tap = [75, 129]
+
+[[timeline]]
+at = 52.35
+picture = "p5"

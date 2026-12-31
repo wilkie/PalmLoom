@@ -1,0 +1,173 @@
+about = "Connect 4 played, left for the Launcher and the Memo Pad and come back to"
+program = "game-connect4"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 60]
+
+[[timeline]]
+at = 2.35
+tap = [81, 149]
+
+[[timeline]]
+at = 3.35
+tap = [89, 42]
+
+[[timeline]]
+at = 4.50
+button = "up"
+
+[[timeline]]
+at = 5.25
+tap = [18, 149]
+
+[[timeline]]
+at = 6.00
+tap = [127, 40]
+
+[[timeline]]
+at = 7.15
+tap = [144, 149]
+
+[[timeline]]
+at = 7.75
+tap = [94, 88]
+
+[[timeline]]
+at = 8.75
+tap = [94, 40]
+
+[[timeline]]
+at = 10.05
+tap = [123, 149]
+
+[[timeline]]
+at = 11.05
+tap = [18, 149]
+
+[[timeline]]
+at = 12.05
+tap = [80, 47]
+
+[[timeline]]
+at = 13.35
+tap = [37, 144]
+
+[[timeline]]
+at = 14.10
+tap = [81, 149]
+
+[[timeline]]
+at = 14.70
+tap = [60, 149]
+
+[[timeline]]
+at = 16.00
+keys = "."
+
+[[timeline]]
+at = 16.60
+tap = [42, 115]
+
+[[timeline]]
+at = 17.35
+tap = [60, 149]
+
+[[timeline]]
+at = 18.90
+tap = [80, 149]
+
+[[timeline]]
+at = 19.65
+tap = [102, 149]
+
+[[timeline]]
+at = 20.40
+keys = "a"
+
+[[timeline]]
+at = 21.55
+keys = "a"
+
+[[timeline]]
+at = 22.15
+tap = [14, 206]
+
+[[timeline]]
+at = 23.05
+tap = [75, 6]
+
+[[timeline]]
+at = 23.75
+tap = [51, 42]
+
+[[timeline]]
+at = 24.75
+tap = [39, 149]
+
+[[timeline]]
+at = 26.05
+tap = [39, 149]
+
+[[timeline]]
+at = 26.65
+tap = [38, 33]
+
+[[timeline]]
+at = 27.40
+button = "up"
+
+[[timeline]]
+at = 28.50
+picture = "p0"
+
+[[timeline]]
+at = 30.00
+tap = [14, 178]
+
+[[timeline]]
+at = 33.00
+picture = "p1"
+
+[[timeline]]
+at = 33.35
+tap = [127, 30]
+
+[[timeline]]
+at = 37.35
+picture = "p2"
+
+[[timeline]]
+at = 37.70
+tap = [80, 60]
+
+[[timeline]]
+at = 39.70
+picture = "p3"
+
+[[timeline]]
+at = 40.05
+tap = [14, 178]
+
+[[timeline]]
+at = 43.05
+tap = [75, 96]
+
+[[timeline]]
+at = 46.45
+picture = "p4"
+
+[[timeline]]
+at = 46.80
+tap = [14, 178]
+
+[[timeline]]
+at = 49.80
+tap = [127, 30]
+
+[[timeline]]
+at = 53.80
+picture = "p5"

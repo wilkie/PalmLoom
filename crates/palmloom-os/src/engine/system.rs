@@ -828,12 +828,18 @@ impl Engine {
     /// case:buttonpress, its own, the Date Book's and a creator no program
     /// has]. The preference's program is run after it.
     pub(super) fn hard_button(&mut self, hard: u8) -> Result<bool, Stop> {
-        let choice = 20 + hard;
-        if self.choice(choice) == u32::from_be_bytes(self.header.creator.0) {
+        if self.own_button(super::events::HARD_KEYS + u16::from(hard)) {
             return Ok(false);
         }
-        self.system_switch(choice, 0)?;
+        self.system_switch(20 + hard, 0)?;
         Ok(true)
+    }
+
+    /// Whether a key is a hard button's whose preference names the program
+    /// running.
+    pub(super) fn own_button(&self, key: u16) -> bool {
+        let hard = key.wrapping_sub(super::events::HARD_KEYS);
+        hard < 4 && self.choice(20 + hard as u8) == u32::from_be_bytes(self.header.creator.0)
     }
 
     /// Applications or the Calculator's button, tapped with a dialog up:
@@ -848,6 +854,10 @@ impl Engine {
     /// button's own of the ROM's, and else Preferences [read out: Palm III
     /// ROM 3.0 +$6F62 to +$7076].
     fn system_switch(&mut self, choice: u8, command: u16) -> Answer {
+        // The choice read and its program looked for, through the running
+        // one's resources too, before `SysUIAppSwitch` (18 of six
+        // programs', traced, within a twentieth of a tick).
+        self.cpu.cycles += 781_000 + 360 * self.resources.len() as u64;
         let own = match choice {
             20 => b"date",
             21 => b"addr",

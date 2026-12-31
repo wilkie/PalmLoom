@@ -2511,6 +2511,19 @@ to find nothing on 3.0, does find what is kept where both its version and its
 size are just those asked for; `prefv10` had asked with neither right at once.
 Find's OK with nothing typed closes Find (`corpus/findempty`), as ours did.
 
+The corpus's programs are played, left for the Launcher and the Memo Pad, and
+come back to: 230 such walks are made, and of the first forty 32 agreed. What
+the others showed: one program replacing another takes four ticks more than ours
+counted, the system's looking up which program a button names five, and opening
+a database of the ROM's more by each of its resources, so the Launcher's clock
+ran a sixth of a second late. A tap made while a program is busy waits for the
+next program, however long that is in asking (`corpus/bpm2dlyback`).
+`FrmDrawForm` of a nil form shows nothing and goes on (`corpus/phonelogback`).
+The low battery's key comes before keys queued after it, and its alert drops
+the running program's own button's (`corpus/wwalk305`, once the launch took its
+time). Left out: FPS Utility (the memory gap), and Star Battle, Go Moku,
+Balloon and ChessGenius, whose pictures follow a tick or a clock's second.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

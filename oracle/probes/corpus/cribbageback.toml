@@ -1,0 +1,173 @@
+about = "Cribbage played, left for the Launcher and the Memo Pad and come back to"
+program = "game-cribbage"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [73, 142]
+
+[[timeline]]
+at = 2.20
+tap = [54, 142]
+
+[[timeline]]
+at = 2.95
+keys = "12"
+
+[[timeline]]
+at = 4.10
+tap = [42, 142]
+
+[[timeline]]
+at = 4.85
+tap = [77, 143]
+
+[[timeline]]
+at = 5.85
+button = "down"
+
+[[timeline]]
+at = 7.15
+tap = [103, 111]
+
+[[timeline]]
+at = 7.90
+tap = [14, 206]
+
+[[timeline]]
+at = 8.80
+tap = [45, 6]
+
+[[timeline]]
+at = 9.50
+tap = [20, 42]
+
+[[timeline]]
+at = 10.50
+tap = [54, 142]
+
+[[timeline]]
+at = 11.65
+tap = [54, 142]
+
+[[timeline]]
+at = 12.25
+tap = [73, 142]
+
+[[timeline]]
+at = 12.85
+tap = [43, 101]
+
+[[timeline]]
+at = 14.40
+tap = [18, 142]
+
+[[timeline]]
+at = 15.40
+tap = [13, 150]
+
+[[timeline]]
+at = 16.00
+tap = [59, 143]
+
+[[timeline]]
+at = 17.15
+tap = [73, 142]
+
+[[timeline]]
+at = 17.90
+tap = [18, 142]
+
+[[timeline]]
+at = 18.90
+tap = [33, 126]
+
+[[timeline]]
+at = 20.45
+button = "down"
+
+[[timeline]]
+at = 21.20
+tap = [59, 143]
+
+[[timeline]]
+at = 22.20
+tap = [32, 143]
+
+[[timeline]]
+at = 23.35
+tap = [30, 142]
+
+[[timeline]]
+at = 24.10
+tap = [18, 142]
+
+[[timeline]]
+at = 24.85
+tap = [79, 121]
+
+[[timeline]]
+at = 26.00
+tap = [103, 111]
+
+[[timeline]]
+at = 27.00
+tap = [73, 142]
+
+[[timeline]]
+at = 27.75
+tap = [79, 96]
+
+[[timeline]]
+at = 28.70
+picture = "p0"
+
+[[timeline]]
+at = 30.20
+tap = [14, 178]
+
+[[timeline]]
+at = 33.20
+picture = "p1"
+
+[[timeline]]
+at = 33.55
+tap = [127, 30]
+
+[[timeline]]
+at = 37.55
+picture = "p2"
+
+[[timeline]]
+at = 37.90
+tap = [73, 142]
+
+[[timeline]]
+at = 39.90
+picture = "p3"
+
+[[timeline]]
+at = 40.25
+tap = [14, 178]
+
+[[timeline]]
+at = 43.25
+tap = [75, 96]
+
+[[timeline]]
+at = 46.65
+picture = "p4"
+
+[[timeline]]
+at = 47.00
+tap = [14, 178]
+
+[[timeline]]
+at = 50.00
+tap = [127, 30]
+
+[[timeline]]
+at = 54.00
+picture = "p5"

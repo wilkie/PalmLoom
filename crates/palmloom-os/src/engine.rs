@@ -2321,6 +2321,7 @@ impl Engine {
     /// The block of the one before is freed once it is done with, and this
     /// one's kept till it is.
     fn switch_program(&mut self, (id, command, block): Switch) -> Answer {
+        const REPLACED_CLOCKS: f64 = 593_000.0;
         let done = self.launch.1;
         if self.app_info != 0 {
             self.free_program(self.read32(self.app_info + 24)?)?;
@@ -2328,6 +2329,12 @@ impl Engine {
         if done != 0 && self.is_chunk(done) {
             self.free(done, "a launch's block")?;
         }
+        // From `SysAppExit` to the program's own first call, but for what
+        // `SysAppStartup` is charged: the last one's database closed, this
+        // one's opened, `UIReset`; and its resources looked through (43
+        // launches of 8 programs, traced, within a tenth of a tick).
+        let looked = if id == launched::SELF { 785.0 * f64::from(u32::try_from(self.own.1.len()).unwrap_or(0)) } else { self.opened_cost(id) - 11_300.0 };
+        self.cpu.cycles += (REPLACED_CLOCKS + looked) as u64;
         self.ui_reset()?;
         let launch = (command, block, LAUNCH_FLAGS);
         let entry = if id == launched::SELF {

@@ -313,6 +313,21 @@ impl Engine {
         }
     }
 
+    /// A database of the ROM's opened, one of resources: a table made of
+    /// where each of them is, 864 clocks a resource and 11,300 (390 calls
+    /// of 21 databases, of 7 to 125 resources, traced: 36,900 to 139,150
+    /// clocks, where any other takes 19,700).
+    pub(super) fn opened_cost(&self, db: u32) -> f64 {
+        const RESOURCES: u8 = 1;
+        let Some(file) = self.rom_database(db).map(|database| &database.file) else { return 0.0 };
+        match file.get(33) {
+            Some(flags) if flags & RESOURCES != 0 => {
+                11_300.0 + 864.0 * file.get(76..78).map_or(0.0, |count| f64::from(u16::from_be_bytes([count[0], count[1]])))
+            }
+            _ => 0.0,
+        }
+    }
+
     /// `FrmSetFocus`: 35,900 in a form drawn, and 1,220 in one not yet
     /// (`Duel` and `PageNow`, traced).
     fn focus_cost(&self) -> Result<f64, super::Stop> {
@@ -381,7 +396,7 @@ impl Engine {
             0xA03D => 1_920.0,
             // DmOpenDatabase, and by type and creator: 150,600 where there
             // is none of them.
-            0xA049 => 22_500.0,
+            0xA049 => 22_500.0 + self.opened_cost(self.arg32(2)?),
             0xA075 => {
                 let found = self.database_of(self.arg32(0)?, self.arg32(4)?);
                 if found { 174_000.0 } else { 150_600.0 }

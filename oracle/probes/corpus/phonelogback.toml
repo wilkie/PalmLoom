@@ -1,0 +1,197 @@
+about = "PhoneLog played, left for the Launcher and the Memo Pad and come back to"
+program = "game-phonelog"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.35
+tap = [24, 151]
+
+[[timeline]]
+at = 3.10
+tap = [16, 151]
+
+[[timeline]]
+at = 4.65
+tap = [24, 151]
+
+[[timeline]]
+at = 5.65
+tap = [139, 152]
+
+[[timeline]]
+at = 6.40
+button = "up"
+
+[[timeline]]
+at = 7.70
+tap = [106, 75]
+
+[[timeline]]
+at = 8.30
+tap = [80, 154]
+
+[[timeline]]
+at = 9.30
+tap = [89, 81]
+
+[[timeline]]
+at = 10.45
+button = "down"
+
+[[timeline]]
+at = 11.20
+tap = [80, 143]
+
+[[timeline]]
+at = 11.95
+tap = [154, 51]
+
+[[timeline]]
+at = 13.50
+tap = [80, 143]
+
+[[timeline]]
+at = 14.50
+tap = [104, 146]
+
+[[timeline]]
+at = 15.50
+keys = "q"
+
+[[timeline]]
+at = 16.65
+tap = [62, 112]
+
+[[timeline]]
+at = 17.65
+tap = [89, 52]
+
+[[timeline]]
+at = 18.25
+button = "down"
+
+[[timeline]]
+at = 19.55
+tap = [14, 206]
+
+[[timeline]]
+at = 20.45
+tap = [75, 6]
+
+[[timeline]]
+at = 21.15
+tap = [81, 42]
+
+[[timeline]]
+at = 22.15
+tap = [50, 112]
+
+[[timeline]]
+at = 22.75
+tap = [133, 130]
+
+[[timeline]]
+at = 24.05
+tap = [14, 206]
+
+[[timeline]]
+at = 24.95
+tap = [15, 6]
+
+[[timeline]]
+at = 25.65
+tap = [81, 53]
+
+[[timeline]]
+at = 26.65
+tap = [14, 206]
+
+[[timeline]]
+at = 27.55
+tap = [45, 6]
+
+[[timeline]]
+at = 28.25
+tap = [81, 31]
+
+[[timeline]]
+at = 29.25
+tap = [37, 112]
+
+[[timeline]]
+at = 30.40
+tap = [80, 151]
+
+[[timeline]]
+at = 31.40
+tap = [151, 6]
+
+[[timeline]]
+at = 32.00
+tap = [14, 206]
+
+[[timeline]]
+at = 32.90
+tap = [45, 6]
+
+[[timeline]]
+at = 33.60
+tap = [20, 53]
+
+[[timeline]]
+at = 34.80
+picture = "p0"
+
+[[timeline]]
+at = 36.30
+tap = [14, 178]
+
+[[timeline]]
+at = 39.00
+picture = "p1"
+
+[[timeline]]
+at = 39.65
+tap = [75, 96]
+
+[[timeline]]
+at = 43.65
+picture = "p2"
+
+[[timeline]]
+at = 44.00
+tap = [24, 151]
+
+[[timeline]]
+at = 46.00
+picture = "p3"
+
+[[timeline]]
+at = 46.35
+tap = [14, 178]
+
+[[timeline]]
+at = 49.35
+tap = [24, 96]
+
+[[timeline]]
+at = 52.75
+picture = "p4"
+
+[[timeline]]
+at = 53.10
+tap = [14, 178]
+
+[[timeline]]
+at = 56.10
+tap = [75, 96]
+
+[[timeline]]
+at = 60.10
+picture = "p5"
