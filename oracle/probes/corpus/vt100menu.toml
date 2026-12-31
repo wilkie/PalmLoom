@@ -1,0 +1,81 @@
+about = "Every item of vt100's menus, each pictured and put away"
+program = "game-vt100"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+picture = "p0"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [28, 6]
+
+[[timeline]]
+at = 4.05
+tap = [18, 20]
+
+[[timeline]]
+at = 5.55
+picture = "p1"
+
+[[timeline]]
+at = 5.90
+tap = [14, 206]
+
+[[timeline]]
+at = 6.80
+tap = [28, 6]
+
+[[timeline]]
+at = 7.60
+tap = [18, 31]
+
+[[timeline]]
+at = 9.10
+picture = "p2"
+
+[[timeline]]
+at = 9.45
+tap = [22, 132]
+
+[[timeline]]
+at = 10.80
+tap = [14, 206]
+
+[[timeline]]
+at = 11.70
+tap = [69, 6]
+
+[[timeline]]
+at = 12.50
+tap = [67, 20]
+
+[[timeline]]
+at = 14.00
+picture = "p3"
+
+[[timeline]]
+at = 14.35
+tap = [80, 150]
+
+[[timeline]]
+at = 15.70
+tap = [14, 206]
+
+[[timeline]]
+at = 16.60
+tap = [69, 6]
+
+[[timeline]]
+at = 17.40
+tap = [67, 31]
+
+[[timeline]]
+at = 18.90
+picture = "p4"

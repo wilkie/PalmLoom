@@ -1,0 +1,217 @@
+about = "Every item of 4corners's menus, each pictured and put away, from inside a play"
+program = "game-4corners"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [52, 125]
+
+[[timeline]]
+at = 2.60
+tap = [77, 85]
+
+[[timeline]]
+at = 3.20
+tap = [112, 95]
+
+[[timeline]]
+at = 4.35
+tap = [52, 105]
+
+[[timeline]]
+at = 5.10
+tap = [52, 125]
+
+[[timeline]]
+at = 5.85
+tap = [55, 149]
+
+[[timeline]]
+at = 7.40
+tap = [52, 135]
+
+[[timeline]]
+at = 8.00
+tap = [112, 125]
+
+[[timeline]]
+at = 9.50
+picture = "p0"
+
+[[timeline]]
+at = 9.85
+tap = [14, 206]
+
+[[timeline]]
+at = 10.75
+tap = [27, 6]
+
+[[timeline]]
+at = 11.55
+tap = [18, 20]
+
+[[timeline]]
+at = 13.05
+picture = "p1"
+
+[[timeline]]
+at = 13.40
+tap = [14, 206]
+
+[[timeline]]
+at = 14.30
+tap = [27, 6]
+
+[[timeline]]
+at = 15.10
+tap = [18, 31]
+
+[[timeline]]
+at = 16.60
+picture = "p2"
+
+[[timeline]]
+at = 16.95
+tap = [14, 206]
+
+[[timeline]]
+at = 17.85
+tap = [27, 6]
+
+[[timeline]]
+at = 18.65
+tap = [18, 53]
+
+[[timeline]]
+at = 20.15
+picture = "p3"
+
+[[timeline]]
+at = 20.50
+tap = [14, 206]
+
+[[timeline]]
+at = 21.40
+tap = [27, 6]
+
+[[timeline]]
+at = 22.20
+tap = [18, 64]
+
+[[timeline]]
+at = 23.70
+picture = "p4"
+
+[[timeline]]
+at = 24.05
+tap = [14, 206]
+
+[[timeline]]
+at = 24.95
+tap = [69, 6]
+
+[[timeline]]
+at = 25.75
+tap = [51, 20]
+
+[[timeline]]
+at = 27.25
+picture = "p5"
+
+[[timeline]]
+at = 27.60
+tap = [80, 150]
+
+[[timeline]]
+at = 28.95
+tap = [14, 206]
+
+[[timeline]]
+at = 29.85
+tap = [69, 6]
+
+[[timeline]]
+at = 30.65
+tap = [51, 31]
+
+[[timeline]]
+at = 32.15
+picture = "p6"
+
+[[timeline]]
+at = 32.50
+tap = [25, 150]
+
+[[timeline]]
+at = 33.85
+tap = [14, 206]
+
+[[timeline]]
+at = 34.75
+tap = [69, 6]
+
+[[timeline]]
+at = 35.55
+tap = [51, 53]
+
+[[timeline]]
+at = 37.05
+picture = "p7"
+
+[[timeline]]
+at = 37.40
+tap = [25, 150]
+
+[[timeline]]
+at = 38.75
+tap = [14, 206]
+
+[[timeline]]
+at = 39.65
+tap = [69, 6]
+
+[[timeline]]
+at = 40.45
+tap = [51, 64]
+
+[[timeline]]
+at = 41.95
+picture = "p8"
+
+[[timeline]]
+at = 42.30
+tap = [14, 206]
+
+[[timeline]]
+at = 43.20
+tap = [104, 6]
+
+[[timeline]]
+at = 44.00
+tap = [74, 20]
+
+[[timeline]]
+at = 45.50
+picture = "p9"
+
+[[timeline]]
+at = 45.85
+tap = [25, 150]
+
+[[timeline]]
+at = 47.20
+tap = [14, 206]
+
+[[timeline]]
+at = 48.10
+tap = [104, 6]
+
+[[timeline]]
+at = 48.90
+tap = [74, 42]
+
+[[timeline]]
+at = 50.40
+picture = "p10"

@@ -2562,6 +2562,12 @@ memory in use, 65K for 66K, as before. `FldSetTextHandle` was charged one
 figure for every field: one of a single line is never laid out, and one of
 more costs by its text, as `FldSetText` does.
 
+The last 74 agree but Reptoids and Tank!, live games a frame apart. Twelve
+more show no menu until played a while (`corpus/spacetradermenu`), and were
+opened from inside their recorded plays: eleven agree, and PalmJongg plays at
+random and pictures a bar as it moves. That makes 206 programs' menus, item by
+item, and two faults found by them.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

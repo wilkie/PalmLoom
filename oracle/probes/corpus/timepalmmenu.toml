@@ -1,0 +1,45 @@
+about = "Every item of timepalm's menus, each pictured and put away"
+program = "game-timepalm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 2.00
+picture = "p0"
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [28, 6]
+
+[[timeline]]
+at = 4.05
+tap = [18, 20]
+
+[[timeline]]
+at = 5.55
+picture = "p1"
+
+[[timeline]]
+at = 5.90
+tap = [14, 206]
+
+[[timeline]]
+at = 6.80
+tap = [28, 6]
+
+[[timeline]]
+at = 7.60
+tap = [18, 31]
+
+[[timeline]]
+at = 9.10
+picture = "p2"
+
+[[timeline]]
+at = 9.45
+tap = [25, 150]

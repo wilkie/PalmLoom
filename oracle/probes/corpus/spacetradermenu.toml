@@ -1,0 +1,289 @@
+about = "Every item of spacetrader's menus, each pictured and put away, from inside a play"
+program = "game-spacetrader"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 151]
+
+[[timeline]]
+at = 2.20
+tap = [14, 206]
+
+[[timeline]]
+at = 3.10
+tap = [45, 6]
+
+[[timeline]]
+at = 3.80
+tap = [20, 42]
+
+[[timeline]]
+at = 4.80
+tap = [14, 206]
+
+[[timeline]]
+at = 5.70
+tap = [15, 6]
+
+[[timeline]]
+at = 6.40
+tap = [20, 53]
+
+[[timeline]]
+at = 7.95
+tap = [26, 147]
+
+[[timeline]]
+at = 8.95
+tap = [87, 124]
+
+[[timeline]]
+at = 9.95
+tap = [113, 140]
+
+[[timeline]]
+at = 11.10
+tap = [14, 206]
+
+[[timeline]]
+at = 12.00
+tap = [75, 6]
+
+[[timeline]]
+at = 12.70
+tap = [81, 53]
+
+[[timeline]]
+at = 13.70
+tap = [36, 125]
+
+[[timeline]]
+at = 14.30
+tap = [36, 125]
+
+[[timeline]]
+at = 15.85
+tap = [140, 6]
+
+[[timeline]]
+at = 17.35
+picture = "p0"
+
+[[timeline]]
+at = 17.70
+tap = [14, 206]
+
+[[timeline]]
+at = 18.60
+tap = [31, 6]
+
+[[timeline]]
+at = 19.40
+tap = [18, 20]
+
+[[timeline]]
+at = 20.90
+picture = "p1"
+
+[[timeline]]
+at = 21.25
+tap = [100, 146]
+
+[[timeline]]
+at = 22.60
+tap = [14, 206]
+
+[[timeline]]
+at = 23.50
+tap = [31, 6]
+
+[[timeline]]
+at = 24.30
+tap = [18, 31]
+
+[[timeline]]
+at = 25.80
+picture = "p2"
+
+[[timeline]]
+at = 26.15
+tap = [100, 146]
+
+[[timeline]]
+at = 27.50
+tap = [14, 206]
+
+[[timeline]]
+at = 28.40
+tap = [31, 6]
+
+[[timeline]]
+at = 29.20
+tap = [18, 42]
+
+[[timeline]]
+at = 30.70
+picture = "p3"
+
+[[timeline]]
+at = 31.05
+tap = [100, 146]
+
+[[timeline]]
+at = 32.40
+tap = [14, 206]
+
+[[timeline]]
+at = 33.30
+tap = [31, 6]
+
+[[timeline]]
+at = 34.10
+tap = [18, 53]
+
+[[timeline]]
+at = 35.60
+picture = "p4"
+
+[[timeline]]
+at = 35.95
+tap = [100, 146]
+
+[[timeline]]
+at = 37.30
+tap = [14, 206]
+
+[[timeline]]
+at = 38.20
+tap = [31, 6]
+
+[[timeline]]
+at = 39.00
+tap = [18, 64]
+
+[[timeline]]
+at = 40.50
+picture = "p5"
+
+[[timeline]]
+at = 40.85
+tap = [100, 146]
+
+[[timeline]]
+at = 42.20
+tap = [14, 206]
+
+[[timeline]]
+at = 43.10
+tap = [31, 6]
+
+[[timeline]]
+at = 43.90
+tap = [18, 75]
+
+[[timeline]]
+at = 45.40
+picture = "p6"
+
+[[timeline]]
+at = 45.75
+tap = [100, 146]
+
+[[timeline]]
+at = 47.10
+tap = [14, 206]
+
+[[timeline]]
+at = 48.00
+tap = [31, 6]
+
+[[timeline]]
+at = 48.80
+tap = [18, 86]
+
+[[timeline]]
+at = 50.30
+picture = "p7"
+
+[[timeline]]
+at = 50.65
+tap = [100, 146]
+
+[[timeline]]
+at = 52.00
+tap = [14, 206]
+
+[[timeline]]
+at = 52.90
+tap = [31, 6]
+
+[[timeline]]
+at = 53.70
+tap = [18, 97]
+
+[[timeline]]
+at = 55.20
+picture = "p8"
+
+[[timeline]]
+at = 55.55
+tap = [100, 146]
+
+[[timeline]]
+at = 56.90
+tap = [14, 206]
+
+[[timeline]]
+at = 57.80
+tap = [31, 6]
+
+[[timeline]]
+at = 58.60
+tap = [18, 108]
+
+[[timeline]]
+at = 60.10
+picture = "p9"
+
+[[timeline]]
+at = 60.45
+tap = [100, 146]
+
+[[timeline]]
+at = 61.80
+tap = [14, 206]
+
+[[timeline]]
+at = 62.70
+tap = [31, 6]
+
+[[timeline]]
+at = 63.50
+tap = [18, 119]
+
+[[timeline]]
+at = 65.00
+picture = "p10"
+
+[[timeline]]
+at = 65.35
+tap = [100, 146]
+
+[[timeline]]
+at = 66.70
+tap = [14, 206]
+
+[[timeline]]
+at = 67.60
+tap = [31, 6]
+
+[[timeline]]
+at = 68.40
+tap = [18, 130]
+
+[[timeline]]
+at = 69.90
+picture = "p11"

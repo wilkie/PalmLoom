@@ -1,0 +1,289 @@
+about = "Every item of pimc's menus, each pictured and put away, from inside a play"
+program = "game-pimc"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [88, 135]
+
+[[timeline]]
+at = 2.05
+tap = [14, 206]
+
+[[timeline]]
+at = 2.95
+tap = [51, 20]
+
+[[timeline]]
+at = 3.95
+tap = [124, 112]
+
+[[timeline]]
+at = 4.40
+keys = "."
+
+[[timeline]]
+at = 5.70
+keys = "12"
+
+[[timeline]]
+at = 6.30
+tap = [81, 112]
+
+[[timeline]]
+at = 7.80
+picture = "p0"
+
+[[timeline]]
+at = 8.15
+tap = [14, 206]
+
+[[timeline]]
+at = 9.05
+tap = [23, 6]
+
+[[timeline]]
+at = 9.85
+tap = [18, 20]
+
+[[timeline]]
+at = 11.35
+picture = "p1"
+
+[[timeline]]
+at = 11.70
+tap = [14, 206]
+
+[[timeline]]
+at = 12.60
+tap = [23, 6]
+
+[[timeline]]
+at = 13.40
+tap = [18, 31]
+
+[[timeline]]
+at = 14.90
+picture = "p2"
+
+[[timeline]]
+at = 15.25
+tap = [14, 206]
+
+[[timeline]]
+at = 16.15
+tap = [23, 6]
+
+[[timeline]]
+at = 16.95
+tap = [18, 42]
+
+[[timeline]]
+at = 18.45
+picture = "p3"
+
+[[timeline]]
+at = 18.80
+tap = [22, 146]
+
+[[timeline]]
+at = 20.15
+tap = [14, 206]
+
+[[timeline]]
+at = 21.05
+tap = [23, 6]
+
+[[timeline]]
+at = 21.85
+tap = [18, 53]
+
+[[timeline]]
+at = 23.35
+picture = "p4"
+
+[[timeline]]
+at = 23.70
+tap = [80, 110]
+
+[[timeline]]
+at = 25.05
+tap = [14, 206]
+
+[[timeline]]
+at = 25.95
+tap = [23, 6]
+
+[[timeline]]
+at = 26.75
+tap = [18, 75]
+
+[[timeline]]
+at = 28.25
+picture = "p5"
+
+[[timeline]]
+at = 28.60
+tap = [22, 146]
+
+[[timeline]]
+at = 29.95
+tap = [14, 206]
+
+[[timeline]]
+at = 30.85
+tap = [57, 6]
+
+[[timeline]]
+at = 31.65
+tap = [57, 20]
+
+[[timeline]]
+at = 33.15
+picture = "p6"
+
+[[timeline]]
+at = 33.50
+tap = [25, 150]
+
+[[timeline]]
+at = 34.85
+tap = [14, 206]
+
+[[timeline]]
+at = 35.75
+tap = [57, 6]
+
+[[timeline]]
+at = 36.55
+tap = [57, 31]
+
+[[timeline]]
+at = 38.05
+picture = "p7"
+
+[[timeline]]
+at = 38.40
+tap = [22, 146]
+
+[[timeline]]
+at = 39.75
+tap = [14, 206]
+
+[[timeline]]
+at = 40.65
+tap = [57, 6]
+
+[[timeline]]
+at = 41.45
+tap = [57, 42]
+
+[[timeline]]
+at = 42.95
+picture = "p8"
+
+[[timeline]]
+at = 43.30
+tap = [25, 150]
+
+[[timeline]]
+at = 44.65
+tap = [14, 206]
+
+[[timeline]]
+at = 45.55
+tap = [57, 6]
+
+[[timeline]]
+at = 46.35
+tap = [57, 53]
+
+[[timeline]]
+at = 47.85
+picture = "p9"
+
+[[timeline]]
+at = 48.20
+tap = [22, 146]
+
+[[timeline]]
+at = 49.55
+tap = [14, 206]
+
+[[timeline]]
+at = 50.45
+tap = [57, 6]
+
+[[timeline]]
+at = 51.25
+tap = [57, 75]
+
+[[timeline]]
+at = 52.75
+picture = "p10"
+
+[[timeline]]
+at = 53.10
+tap = [25, 150]
+
+[[timeline]]
+at = 54.45
+tap = [14, 206]
+
+[[timeline]]
+at = 55.35
+tap = [57, 6]
+
+[[timeline]]
+at = 56.15
+tap = [57, 86]
+
+[[timeline]]
+at = 57.65
+picture = "p11"
+
+[[timeline]]
+at = 58.00
+tap = [22, 146]
+
+[[timeline]]
+at = 59.35
+tap = [14, 206]
+
+[[timeline]]
+at = 60.25
+tap = [57, 6]
+
+[[timeline]]
+at = 61.05
+tap = [57, 108]
+
+[[timeline]]
+at = 62.55
+picture = "p12"
+
+[[timeline]]
+at = 62.90
+tap = [25, 150]
+
+[[timeline]]
+at = 64.25
+tap = [14, 206]
+
+[[timeline]]
+at = 65.15
+tap = [57, 6]
+
+[[timeline]]
+at = 65.95
+tap = [57, 119]
+
+[[timeline]]
+at = 67.45
+picture = "p13"
+
+[[timeline]]
+at = 67.80
+tap = [22, 146]
