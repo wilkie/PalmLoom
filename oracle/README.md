@@ -1179,6 +1179,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `errjumpout` | ErrThrow out of code the system called: a sort's comparator, a sort in one, a form's handler, and a sort in that; caught, and the same calls work after |
 | `dmsearchopen` | DmSearchResource by type and ID, and by handle, with two databases of resources open: the last opened first, then the other, then the program's |
 | `portregs` | The DragonBall's port registers as a program finds them, every byte, no button held; none changes in a tick |
+| `scratchregs` | D1 and D2, set to known numbers, after 45 of the commonest calls: four times the call's number in D1's low word, or what the routine left there |
 | `portbuttons` | Port D's data as the hard buttons and the pen are pressed: no button shows on the reference, and the pen is the lowest bit |
 | `portwrites` | Port D's directions, pullups, polarity, interrupts and their edges are read back as written |
 | `trapcost29` | What `FlpEmDispatch`'s arithmetic costs, 3,000 of each, by its operands: a nought least, a double's quotient of fractions with every bit used most, some 3,800 clocks |

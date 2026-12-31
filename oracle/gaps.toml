@@ -415,3 +415,9 @@ case = "graffitifastpunct500a"
 where = { function = "key", args = "down 50" }
 kind = "gap"
 reason = "An A with its bar, after the punctuation shift, drawn in half a second: a double quote here, and a caret on the debug ROM and in both of the same stroke drawn in 350 ms, as in a second. It hangs on where the pen's samples fall, which PalmLoom does not model."
+
+[[gap]]
+case = "scratchregs"
+kind = "gap"
+agree = "29/45"
+reason = "What a routine leaves in D1 and D2, which no caller may rely on, by its own working: a text's last width, a line's mask, an event's place in its queue. PalmLoom leaves the dispatcher's work there, and what a dozen of the calls leave whatever they are asked; the rest turns on arguments and on the routine's inside."

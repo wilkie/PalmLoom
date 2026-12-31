@@ -857,7 +857,11 @@ impl Engine {
             self.cpu.registers.pc = address;
             return Ok(());
         }
-        match self.answer(traps::SYSTEM_BASE + own as u16, at - 2) {
+        let answered = self.answer(traps::SYSTEM_BASE + own as u16, at - 2);
+        if answered.is_ok() {
+            self.leave_scratch(traps::SYSTEM_BASE + own as u16);
+        }
+        match answered {
             Err(Stop::Fatal { file, line, message }) if !file.is_empty() => {
                 return Err(self.patched_error(file, line, message));
             }
@@ -896,6 +900,23 @@ impl Engine {
             let _ = write!(more, " passed {passed} of {}", self.resources.len());
         }
         more
+    }
+
+    /// D1 as a routine leaves it, of those that leave the same whatever
+    /// they are asked: the status register put back by the memory calls,
+    /// the base `StrIToA` divides by. The others that work in it, by their
+    /// arguments, are not modelled [measured: case:scratchregs].
+    fn leave_scratch(&mut self, selector: u16) {
+        let left = match selector {
+            0xA0F5 => 0x3C,
+            0xA0C2 | 0xA027 => 0x10,
+            0xA026 => 0x0001_0000,
+            0xA0C9 => 0x0A,
+            0xA011 | 0xA012 | 0xA013 | 0xA01E | 0xA021 | 0xA022 | 0xA02B | 0xA27B => 0x2000,
+            0xA0A0 => 0x2008,
+            _ => return,
+        };
+        self.cpu.registers.d[1] = left;
     }
 
     /// Runs a routine of the system's: its arguments are at the top of the

@@ -1,0 +1,3 @@
+about = "What the commonest calls leave in D1 and D2"
+configurations = ["iii-30"]
+timeout = 300

@@ -2667,6 +2667,12 @@ within a tick and a half; two of its pictures and one of PilotCE's, taken half
 way through a drawing, are left out or moved. LodeRunner's plays that end in a
 fatal alert here end in the same reset there.
 
+What 45 of the commonest calls leave in D1 and D2 is measured
+(`scratchregs`). Those that leave the same whatever they are asked, the memory
+calls the status register, `StrIToA` its ten, do so in ours too; what turns on
+the arguments, of the drawing calls and `EvtGetEvent` above all, is a gap. No
+case of the corpus changed by it: JStones reads what is left on the stack.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

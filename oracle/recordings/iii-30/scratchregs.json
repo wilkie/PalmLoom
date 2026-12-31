@@ -1,0 +1,259 @@
+{
+  "case": "scratchregs",
+  "caseHash": "sha256:4ac56416cc6f7a818224587d6931d3fd729555c4d9ed66fe4e7bccb586f90f13",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "TimGetTicks",
+          "function": "D1 D2",
+          "result": "111103DC33334444"
+        },
+        {
+          "args": "TimGetSeconds",
+          "function": "D1 D2",
+          "result": "0000003C33334444"
+        },
+        {
+          "args": "SysRandom",
+          "function": "D1 D2",
+          "result": "0000001033334444"
+        },
+        {
+          "args": "SysRandom 5",
+          "function": "D1 D2",
+          "result": "0000001033334444"
+        },
+        {
+          "args": "MemMove 16",
+          "function": "D1 D2",
+          "result": "0001000033334444"
+        },
+        {
+          "args": "MemMove 7",
+          "function": "D1 D2",
+          "result": "0001000033334444"
+        },
+        {
+          "args": "MemSet 16",
+          "function": "D1 D2",
+          "result": "0000001033334444"
+        },
+        {
+          "args": "MemSet 7",
+          "function": "D1 D2",
+          "result": "0000001033334444"
+        },
+        {
+          "args": "StrCopy",
+          "function": "D1 D2",
+          "result": "1111031433334444"
+        },
+        {
+          "args": "StrCat",
+          "function": "D1 D2",
+          "result": "0000000333334444"
+        },
+        {
+          "args": "StrLen",
+          "function": "D1 D2",
+          "result": "1111031C33334444"
+        },
+        {
+          "args": "StrCompare",
+          "function": "D1 D2",
+          "result": "0000009C33334444"
+        },
+        {
+          "args": "StrIToA 0",
+          "function": "D1 D2",
+          "result": "0000000A33334444"
+        },
+        {
+          "args": "StrIToA 123",
+          "function": "D1 D2",
+          "result": "0000000A33334444"
+        },
+        {
+          "args": "StrAToI",
+          "function": "D1 D2",
+          "result": "0000000133334444"
+        },
+        {
+          "args": "MemHandleNew",
+          "function": "D1 D2",
+          "result": "0000200033334444"
+        },
+        {
+          "args": "MemHandleLock",
+          "function": "D1 D2",
+          "result": "0000200033334444"
+        },
+        {
+          "args": "MemPtrSize",
+          "function": "D1 D2",
+          "result": "1111005833334444"
+        },
+        {
+          "args": "MemHandleUnlock",
+          "function": "D1 D2",
+          "result": "0000200033334444"
+        },
+        {
+          "args": "MemHandleFree",
+          "function": "D1 D2",
+          "result": "0000200033334444"
+        },
+        {
+          "args": "MemPtrNew",
+          "function": "D1 D2",
+          "result": "0000200033334444"
+        },
+        {
+          "args": "MemPtrFree",
+          "function": "D1 D2",
+          "result": "0000200033334444"
+        },
+        {
+          "args": "RctSetRectangle",
+          "function": "D1 D2",
+          "result": "1111071033334444"
+        },
+        {
+          "args": "RctPtInRectangle",
+          "function": "D1 D2",
+          "result": "1111072033334444"
+        },
+        {
+          "args": "WinDrawLine",
+          "function": "D1 D2",
+          "result": "0001FFFE33330000"
+        },
+        {
+          "args": "WinEraseLine",
+          "function": "D1 D2",
+          "result": "0001000033330000"
+        },
+        {
+          "args": "WinDrawRectangle",
+          "function": "D1 D2",
+          "result": "AD3CFFFC33334444"
+        },
+        {
+          "args": "WinEraseRectangle",
+          "function": "D1 D2",
+          "result": "1001000033334444"
+        },
+        {
+          "args": "WinDrawChars",
+          "function": "D1 D2",
+          "result": "0000000033330000"
+        },
+        {
+          "args": "WinEraseChars",
+          "function": "D1 D2",
+          "result": "0000000633330000"
+        },
+        {
+          "args": "WinGetDrawWindow",
+          "function": "D1 D2",
+          "result": "111107F833334444"
+        },
+        {
+          "args": "FntSetFont",
+          "function": "D1 D2",
+          "result": "1111059033334444"
+        },
+        {
+          "args": "FntCharsWidth",
+          "function": "D1 D2",
+          "result": "0000000533334462"
+        },
+        {
+          "args": "FntLineHeight",
+          "function": "D1 D2",
+          "result": "111105A033334444"
+        },
+        {
+          "args": "KeyCurrentState",
+          "function": "D1 D2",
+          "result": "11110A8833334444"
+        },
+        {
+          "args": "EvtGetPen",
+          "function": "D1 D2",
+          "result": "0000083433334444"
+        },
+        {
+          "args": "EvtEventAvail",
+          "function": "D1 D2",
+          "result": "11110B3433334444"
+        },
+        {
+          "args": "EvtSysEventAvail",
+          "function": "D1 D2",
+          "result": "11110B3433334444"
+        },
+        {
+          "args": "EvtGetEvent",
+          "function": "D1 D2",
+          "result": "0001083433330007"
+        },
+        {
+          "args": "SysHandleEvent",
+          "function": "D1 D2",
+          "result": "111102A433334444"
+        },
+        {
+          "args": "MenuHandleEvent",
+          "function": "D1 D2",
+          "result": "111106FC33334444"
+        },
+        {
+          "args": "EvtFlushPenQueue",
+          "function": "D1 D2",
+          "result": "1111029833334444"
+        },
+        {
+          "args": "SysTaskDelay 1",
+          "function": "D1 D2",
+          "result": "0000200833334444"
+        },
+        {
+          "args": "DmGetLastErr",
+          "function": "D1 D2",
+          "result": "11110CF033334444"
+        },
+        {
+          "args": "FtrGet",
+          "function": "D1 D2",
+          "result": "0000200070737973"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
