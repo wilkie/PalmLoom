@@ -1210,9 +1210,8 @@ impl Engine {
         Ok(())
     }
 
-    /// `MemPtr MemHandleLock(MemHandle h)`. How many locks a chunk takes
-    /// is not measured: the documentation says 14, and more is refused
-    /// here.
+    /// `MemPtr MemHandleLock(MemHandle h)`. A chunk takes fourteen locks,
+    /// and the next is fatal [measured: case:refused].
     pub(super) fn mem_handle_lock(&mut self) -> Answer {
         // A resource's handle: its chunk is not the dynamic heap's; its
         // locks counted [measured: case:reslocks].

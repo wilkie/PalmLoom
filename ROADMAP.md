@@ -2707,6 +2707,17 @@ memory never set: the bytes past a saved row's width, which are the ROM's stack
 (Duel, Senso), and a collector in the program that reads its stack for pointers
 (Push).
 
+`DmGetDatabase`'s order had been marked not measured in the code that answered
+it, and was wrong. Eighty-eight comments say so of something; those a program
+can see are being asked of the device. `oddargs` and `oddargs2` are the first:
+`FntSetFont` of a font there is none of sets the standard one, a program's own
+place with none defined draws in it, and a font defined past the four places
+cannot be set itself; a 3D frame wider than one has each line begin further
+back, and no shadow; `FlpCorrectedAdd` counts from the smaller operand, not the
+larger, and to 48 where given 0; a resource semaphore can be reserved again and
+deleted while reserved. What `PrefGetAppPreferences` does with too little room,
+`SysFormPointerArrayToStrings` and the flags a NaN compared raises were right.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -145,8 +145,8 @@ impl Engine {
 
     /// `MemHandle SysFormPointerArrayToStrings(Char *c, Int16
     /// stringCount)`: a handle of its own holding a pointer to each of
-    /// that many strings, one after another from `c`, as Palm's
-    /// documentation has it: the Modem panel's lists. Not measured.
+    /// that many strings, one after another from `c`: the Modem panel's
+    /// lists [measured: case:oddargs#strings].
     pub(super) fn sys_form_pointer_array_to_strings(&mut self) -> Answer {
         let (mut at, count) = (self.arg32(0)?, self.arg16(4)? as i16);
         let Ok(count) = u32::try_from(count) else {

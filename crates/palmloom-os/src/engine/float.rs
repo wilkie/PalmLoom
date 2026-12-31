@@ -433,9 +433,10 @@ impl Engine {
     }
 
     /// `FlpCorrectedAdd` and `FlpCorrectedSub`: the answer, or nought where
-    /// it is more than `howAccurate` powers of two below the larger
-    /// operand [measured: case:float#corrected]. (At exactly that many is
-    /// not measured.)
+    /// it is more than `howAccurate` powers of two below the smaller
+    /// operand, nought's power being 0; a `howAccurate` of 0 is 48 [read
+    /// out: Palm III ROM 3.0 +$51AF2 and +$51BD6; measured:
+    /// case:float#corrected, case:oddargs2#corrected].
     fn flp_corrected(&mut self, subtract: bool) -> Answer {
         let (a, b, accurate) = (
             self.arg64(4)?,
@@ -443,8 +444,9 @@ impl Engine {
             i32::from(self.arg16(20)? as i16),
         );
         let r = if subtract { a - b } else { a + b };
-        let larger = exponent(a).max(exponent(b));
-        let r = if r != 0.0 && r.is_finite() && larger - exponent(r) > accurate {
+        let accurate = if accurate == 0 { 48 } else { accurate };
+        let power = |x: f64| if x == 0.0 { 0 } else { exponent(x) };
+        let r = if r != 0.0 && power(a).min(power(b)) - exponent(r) > accurate {
             0.0
         } else {
             r
@@ -559,7 +561,7 @@ impl Engine {
 
 /// `feq`, `fne`, `flt`, `fle`, `fgt`, `fge`, `fun`, `for`, from an order:
 /// one where it holds [measured: case:float#compare]. The four that order
-/// raise invalid on a NaN, as IEEE has it (not measured).
+/// raise invalid on a NaN [measured: case:oddargs2#raised].
 fn predicate(fpscr: &mut u32, which: u32, order: u32) -> u32 {
     let unordered = order == 3;
     if unordered && (2..=5).contains(&which) {

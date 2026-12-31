@@ -333,6 +333,9 @@ pub struct Engine {
     /// The fonts programs defined, by id, where each program keeps its
     /// own.
     defined_fonts: Vec<(u8, u32)>,
+    /// How many places a program's own fonts have [read out: $1E4 of
+    /// a program's start].
+    font_places: u8,
     /// The fonts' glyphs, from a person's ROM, and the underline mode.
     glyphs: Option<Vec<font::Glyphs>>,
     /// The System's MIDI sounds, their names and tracks, from a person's
@@ -398,6 +401,7 @@ impl Engine {
             font: 0,
             font_headers: 0,
             defined_fonts: Vec::new(),
+            font_places: 4,
             glyphs: None,
             midi: sounds::Midi::default(),
             underline: 0,

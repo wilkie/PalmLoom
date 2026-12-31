@@ -261,7 +261,8 @@ fn frame_parts(frame: u16) -> (u16, bool, i32, i32) {
 /// right and bottom, beside it less its first row and column, and the one
 /// pixel at the corner between. A 3D frame with square corners is its
 /// right and bottom sides alone; with round ones, an ordinary frame. A 3D
-/// frame wider than one is not measured, and drawn as one.
+/// one wider has each side's lines begin further back the further out they
+/// are, and no shadow [measured: case:oddargs#3D 2, #3D 3, #3D 2, shadow 1].
 fn framed(
     frame: u16,
     left: i32,
@@ -273,9 +274,12 @@ fn framed(
     let (right, bottom) = (left + width - 1, top + height - 1);
     let mut pixels = BTreeSet::new();
     if three_d && corner == 0 {
-        if wide > 0 {
-            pixels.extend((top..=bottom).map(|y| (right + 1, y)));
-            pixels.extend((left..=right).map(|x| (x, bottom + 1)));
+        for k in 1..=wide {
+            pixels.extend((top - k + 1..bottom + wide).map(|y| (right + k, y)));
+            pixels.extend((left - k.min(wide - 1)..right + wide).map(|x| (x, bottom + k)));
+        }
+        if wide > 1 {
+            return Ok(pixels);
         }
     } else if wide > 0 {
         if corner > 0 {
@@ -991,7 +995,7 @@ impl Engine {
 
     /// A frame's rectangle: as wide as the frame each side and its shadow
     /// more right and below [measured: case:draw#frames,
-    /// case:copy#window]. A 3D frame's is not measured.
+    /// case:copy#window]; a 3D frame's too [measured: case:oddargs#3D 1].
     pub(super) fn frames_rectangle(frame: u16, [left, top, width, height]: [i32; 4]) -> [i32; 4] {
         let (_, _, shadow, wide) = frame_parts(frame);
         [

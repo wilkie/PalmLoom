@@ -1,0 +1,319 @@
+{
+  "case": "oddargs",
+  "caseHash": "sha256:8d982d3136cd89ca43e6f49d2189353d606e35adb14a0579e99cd6c808174732",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "room for four",
+          "function": "prefs version",
+          "result": "7"
+        },
+        {
+          "args": "room for four",
+          "function": "prefs size",
+          "result": "10"
+        },
+        {
+          "args": "room for four",
+          "function": "prefs written",
+          "result": "4"
+        },
+        {
+          "args": "room for ten",
+          "function": "prefs version",
+          "result": "7"
+        },
+        {
+          "args": "room for ten",
+          "function": "prefs size",
+          "result": "10"
+        },
+        {
+          "args": "room for ten",
+          "function": "prefs written",
+          "result": "10"
+        },
+        {
+          "args": "room for twenty",
+          "function": "prefs version",
+          "result": "7"
+        },
+        {
+          "args": "room for twenty",
+          "function": "prefs size",
+          "result": "10"
+        },
+        {
+          "args": "room for twenty",
+          "function": "prefs written",
+          "result": "10"
+        },
+        {
+          "args": "no room",
+          "function": "prefs version",
+          "result": "7"
+        },
+        {
+          "args": "no room",
+          "function": "prefs size",
+          "result": "10"
+        },
+        {
+          "args": "no room",
+          "function": "prefs written",
+          "result": "0"
+        },
+        {
+          "args": "nil, none",
+          "function": "prefs version",
+          "result": "7"
+        },
+        {
+          "args": "nil, none",
+          "function": "prefs size",
+          "result": "10"
+        },
+        {
+          "args": "nil, none",
+          "function": "prefs written",
+          "result": "0"
+        },
+        {
+          "args": "size",
+          "function": "strings",
+          "result": "12"
+        },
+        {
+          "args": "first",
+          "function": "strings",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "strings",
+          "result": "4"
+        },
+        {
+          "args": "third",
+          "function": "strings",
+          "result": "5"
+        },
+        {
+          "args": "7",
+          "function": "FntSetFont",
+          "result": "0"
+        },
+        {
+          "args": "7",
+          "function": "FntGetFont",
+          "result": "7"
+        },
+        {
+          "args": "8",
+          "function": "FntSetFont",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "FntGetFont",
+          "result": "0"
+        },
+        {
+          "args": "100",
+          "function": "FntSetFont",
+          "result": "0"
+        },
+        {
+          "args": "100",
+          "function": "FntGetFont",
+          "result": "0"
+        },
+        {
+          "args": "127",
+          "function": "FntSetFont",
+          "result": "0"
+        },
+        {
+          "args": "127",
+          "function": "FntGetFont",
+          "result": "0"
+        },
+        {
+          "args": "128",
+          "function": "FntSetFont",
+          "result": "0"
+        },
+        {
+          "args": "128",
+          "function": "FntGetFont",
+          "result": "128"
+        },
+        {
+          "args": "255",
+          "function": "FntSetFont",
+          "result": "0"
+        },
+        {
+          "args": "255",
+          "function": "FntGetFont",
+          "result": "0"
+        },
+        {
+          "args": "8, bold set",
+          "function": "FntSetFont",
+          "result": "1"
+        },
+        {
+          "args": "8, bold set",
+          "function": "FntGetFont",
+          "result": "0"
+        },
+        {
+          "args": "128, none defined",
+          "function": "height",
+          "result": "11"
+        },
+        {
+          "args": "128, none defined",
+          "function": "width",
+          "result": "20"
+        },
+        {
+          "args": "128, none defined",
+          "function": "drawn",
+          "result": "609E1B20 53 10 12 28 18"
+        },
+        {
+          "args": "133",
+          "function": "defined",
+          "result": "0"
+        },
+        {
+          "args": "131",
+          "function": "defined, then set",
+          "result": "131"
+        },
+        {
+          "args": "132",
+          "function": "defined, then set",
+          "result": "132"
+        },
+        {
+          "args": "133",
+          "function": "defined, then set",
+          "result": "0"
+        },
+        {
+          "args": "134",
+          "function": "defined, then set",
+          "result": "0"
+        },
+        {
+          "args": "3D 1",
+          "function": "frame's rectangle",
+          "result": "29 29 42 26"
+        },
+        {
+          "args": "3D 1",
+          "function": "drawn",
+          "result": "FEA04A68 64 30 30 70 54"
+        },
+        {
+          "args": "3D 2",
+          "function": "frame's rectangle",
+          "result": "28 28 44 28"
+        },
+        {
+          "args": "3D 2",
+          "function": "drawn",
+          "result": "A9AF4708 134 29 29 71 55"
+        },
+        {
+          "args": "3D 3",
+          "function": "frame's rectangle",
+          "result": "27 27 46 30"
+        },
+        {
+          "args": "3D 3",
+          "function": "drawn",
+          "result": "6AFBE957 208 28 28 72 56"
+        },
+        {
+          "args": "3D 1, shadow 1",
+          "function": "frame's rectangle",
+          "result": "29 29 43 27"
+        },
+        {
+          "args": "3D 1, shadow 1",
+          "function": "drawn",
+          "result": "9488B906 127 30 30 71 55"
+        },
+        {
+          "args": "3D 2, shadow 1",
+          "function": "frame's rectangle",
+          "result": "28 28 45 29"
+        },
+        {
+          "args": "3D 2, shadow 1",
+          "function": "drawn",
+          "result": "A9AF4708 134 29 29 71 55"
+        },
+        {
+          "args": "3D 1, round 4",
+          "function": "frame's rectangle",
+          "result": "29 29 42 26"
+        },
+        {
+          "args": "3D 1, round 4",
+          "function": "drawn",
+          "result": "325913A4 124 29 29 70 54"
+        },
+        {
+          "args": "3D 2, round 4",
+          "function": "frame's rectangle",
+          "result": "28 28 44 28"
+        },
+        {
+          "args": "3D 2, round 4",
+          "function": "drawn",
+          "result": "5D6193FB 264 28 28 71 55"
+        },
+        {
+          "args": "3D 2, round 7, shadow 2",
+          "function": "frame's rectangle",
+          "result": "28 28 46 30"
+        },
+        {
+          "args": "3D 2, round 7, shadow 2",
+          "function": "drawn",
+          "result": "7882F7F8 329 28 28 72 56"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

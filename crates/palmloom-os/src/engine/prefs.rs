@@ -231,8 +231,8 @@ impl Engine {
     /// `Int16 PrefGetAppPreferences(UInt32 creator, UInt16 id, void
     /// *prefs, UInt16 *prefsSize, Boolean saved)`: none set,
     /// `noPreferenceFound`, nothing written [measured:
-    /// case:memodb#preferences]; set, as many bytes as there is room for
-    /// and their size, and the version (not measured).
+    /// case:memodb#preferences]; set, as many bytes as there is room for,
+    /// the size of all, and the version [measured: case:oddargs#prefs].
     pub(super) fn pref_get_app_preferences(&mut self) -> Answer {
         self.preferences_opened()?;
         let (creator, id, prefs, size_at) = (

@@ -97,15 +97,25 @@ pub(super) fn starts(font: usize, text: &[u8], max: i32) -> Option<Vec<usize>> {
     Some(starts)
 }
 
+/// The first number of a program's own fonts.
+const OWN_FONTS: u8 = 128;
+
 impl Engine {
     /// The font text is measured in, one of the eight: measuring in a font
     /// a program defined is not measured but where `fontdefine` does.
     pub(super) fn font(&self) -> Result<usize, Stop> {
-        let font = usize::from(self.font);
+        let font = usize::from(self.standing(self.font));
         if font >= FONTS {
             return fault(format!("text measured in font {font}, defined: not measured"));
         }
         Ok(font)
+    }
+
+    /// The font a number stands for: a program's own place with no font
+    /// defined for it, the standard one [read out: Palm III ROM 3.0
+    /// +$382DC; measured: case:oddargs#128].
+    fn standing(&self, font: u8) -> u8 {
+        if font >= OWN_FONTS && self.defined(font).is_none() { 0 } else { font }
     }
 
     /// Where a font a program defined is, if the font is one.
@@ -130,7 +140,7 @@ impl Engine {
             }
             return Ok(header);
         }
-        match HEADER.get(usize::from(font)) {
+        match HEADER.get(usize::from(self.standing(font))) {
             Some(header) => Ok(*header),
             None => fault(format!("text measured in font {font}, defined: not measured")),
         }
@@ -151,7 +161,7 @@ impl Engine {
     pub(super) fn font_glyphs(&self) -> Result<Option<Cow<'_, Glyphs>>, Stop> {
         Ok(match self.defined(self.font) {
             Some(at) => Some(Cow::Owned(self.defined_glyphs(at)?)),
-            None => self.glyphs.as_ref().and_then(|all| all.get(usize::from(self.font))).map(Cow::Borrowed),
+            None => self.glyphs.as_ref().and_then(|all| all.get(usize::from(self.standing(self.font)))).map(Cow::Borrowed),
         })
     }
 
@@ -176,16 +186,20 @@ impl Engine {
 
     /// `Err FntDefineFont(FontID font, FontPtr fontP)`: the font kept where
     /// its program made it, for its id from 128; again, and it is replaced
-    /// [measured: case:fontdefine].
+    /// [measured: case:fontdefine]. One past the four places there are
+    /// makes them as many as its own place, and so has none itself: it
+    /// cannot be set till another further is defined [read out: +$3839C;
+    /// measured: case:oddargs#defined].
     pub(super) fn fnt_define_font(&mut self) -> Answer {
         let font = self.byte_arg(0)?;
         let at = self.arg32(2)?;
         // One below is kept where no text of the font's is looked for
         // [read out: Palm III ROM 3.0 +$3831E; measured: case:prefall].
-        if font < 128 {
+        if font < OWN_FONTS {
             return self.answer_number(0);
         }
         self.defined_glyphs(at)?;
+        self.font_places = self.font_places.max(font - OWN_FONTS);
         self.defined_fonts.retain(|(id, _)| *id != font);
         self.defined_fonts.push((font, at));
         self.answer_number(0)
@@ -220,15 +234,18 @@ impl Engine {
         Ok(())
     }
 
-    /// `FontID FntSetFont(FontID font)`: the one before. A font past the
-    /// eight is not measured.
+    /// `FontID FntSetFont(FontID font)`: the one before. One past the
+    /// eight, or past the places a program's own have, is the standard
+    /// font set [read out: Palm III ROM 3.0 +$3826C; measured:
+    /// case:oddargs#FntSetFont].
     pub(super) fn fnt_set_font(&mut self) -> Answer {
         let font = self.byte_arg(0)?;
-        if usize::from(font) >= FONTS && self.defined(font).is_none() {
-            return fault(format!("font {font}: none measured"));
-        }
+        let there = match font.checked_sub(OWN_FONTS) {
+            Some(place) => place < self.font_places,
+            None => usize::from(font) < FONTS,
+        };
         self.cpu.registers.d[0] = u32::from(self.font);
-        self.font = font;
+        self.font = if there { font } else { 0 };
         Ok(())
     }
 
@@ -602,6 +619,7 @@ impl Engine {
         (mut pen, top): (i32, i32),
         ink: Ink,
     ) -> Answer {
+        let font = self.standing(font);
         let defined = self.defined(font);
         let glyphs = match defined {
             Some(at) => self.defined_glyphs(at)?,

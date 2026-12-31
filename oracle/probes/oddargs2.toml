@@ -1,0 +1,3 @@
+about = "The flags a NaN compared raises, corrected answers at their limit, and semaphores used out of turn"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 120

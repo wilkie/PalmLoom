@@ -1610,8 +1610,9 @@ impl Engine {
     /// `SysResSemaphoreDelete`, `SysResSemaphoreReserve` and
     /// `SysResSemaphoreRelease` of a semaphore made: no error each
     /// [measured: case:semaphore, one reserved, released and deleted].
-    /// Reserved twice, released or deleted while not, or reserved while
-    /// deleted, not measured.
+    /// Reserved again by the program that has it, no error and no wait;
+    /// deleted while reserved, no error [measured: case:oddargs2]. The
+    /// reference stops where one is released while free or deleted twice.
     pub(super) fn sys_res_semaphore(&mut self, what: Semaphore) -> Answer {
         let id = self.arg32(0)?;
         let Some(at) = self.semaphores.iter().position(|(made, _)| *made == id && id != 0) else {
@@ -1619,10 +1620,10 @@ impl Engine {
         };
         let reserved = self.semaphores[at].1;
         match (what, reserved) {
-            (Semaphore::Reserve, false) => self.semaphores[at].1 = true,
+            (Semaphore::Reserve, _) => self.semaphores[at].1 = true,
             (Semaphore::Release, true) => self.semaphores[at].1 = false,
-            (Semaphore::Delete, false) => self.semaphores[at].0 = 0,
-            _ => return fault(format!("{what:?} of a resource semaphore reserved {reserved}: not measured")),
+            (Semaphore::Delete, _) => self.semaphores[at].0 = 0,
+            (Semaphore::Release, false) => return fault(format!("{what:?} of a resource semaphore reserved {reserved}: not measured")),
         }
         self.cpu.registers.d[0] = 0;
         Ok(())

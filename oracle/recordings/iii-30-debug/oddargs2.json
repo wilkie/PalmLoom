@@ -1,0 +1,319 @@
+{
+  "case": "oddargs2",
+  "caseHash": "sha256:0c66ada2b05da4a123fa206fd302e3f35f348c0fcb523fafab20aef88eaee58a",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "cmp NaN, 1",
+          "function": "raised",
+          "result": "00000000"
+        },
+        {
+          "args": "cmp NaN, 1",
+          "function": "answered",
+          "result": "3"
+        },
+        {
+          "args": "cmpe NaN, 1",
+          "function": "raised",
+          "result": "00008000"
+        },
+        {
+          "args": "cmpe NaN, 1",
+          "function": "answered",
+          "result": "3"
+        },
+        {
+          "args": "feq NaN, 1",
+          "function": "raised",
+          "result": "00000000"
+        },
+        {
+          "args": "feq NaN, 1",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "fne NaN, 1",
+          "function": "raised",
+          "result": "00000000"
+        },
+        {
+          "args": "fne NaN, 1",
+          "function": "answered",
+          "result": "1"
+        },
+        {
+          "args": "flt NaN, 1",
+          "function": "raised",
+          "result": "00008000"
+        },
+        {
+          "args": "flt NaN, 1",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "fle NaN, 1",
+          "function": "raised",
+          "result": "00008000"
+        },
+        {
+          "args": "fle NaN, 1",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "fgt NaN, 1",
+          "function": "raised",
+          "result": "00008000"
+        },
+        {
+          "args": "fgt NaN, 1",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "fge NaN, 1",
+          "function": "raised",
+          "result": "00008000"
+        },
+        {
+          "args": "fge NaN, 1",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "fun NaN, 1",
+          "function": "raised",
+          "result": "00000000"
+        },
+        {
+          "args": "fun NaN, 1",
+          "function": "answered",
+          "result": "1"
+        },
+        {
+          "args": "for NaN, 1",
+          "function": "raised",
+          "result": "00000000"
+        },
+        {
+          "args": "for NaN, 1",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "flt 1, 2",
+          "function": "raised",
+          "result": "00000000"
+        },
+        {
+          "args": "flt 1, 2",
+          "function": "answered",
+          "result": "1"
+        },
+        {
+          "args": "2^-10, 8",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "1.5 2^-10, 8",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "2^-10 of ones, 8",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "2^-10 of less, 8",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "2^-10, turned, 8",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "2^-10, 9",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "1.5 2^-10, 9",
+          "function": "corrected",
+          "result": "3F58000000000000"
+        },
+        {
+          "args": "2^-10 of ones, 9",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "2^-10 of less, 9",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10, turned, 9",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10, 10",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "1.5 2^-10, 10",
+          "function": "corrected",
+          "result": "3F58000000000000"
+        },
+        {
+          "args": "2^-10 of ones, 10",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10 of less, 10",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10, turned, 10",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10, 11",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "1.5 2^-10, 11",
+          "function": "corrected",
+          "result": "3F58000000000000"
+        },
+        {
+          "args": "2^-10 of ones, 11",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10 of less, 11",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10, turned, 11",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10, 12",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "1.5 2^-10, 12",
+          "function": "corrected",
+          "result": "3F58000000000000"
+        },
+        {
+          "args": "2^-10 of ones, 12",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10 of less, 12",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-10, turned, 12",
+          "function": "corrected",
+          "result": "3F50000000000000"
+        },
+        {
+          "args": "2^-49, most 0",
+          "function": "corrected",
+          "result": "3CE0000000000000"
+        },
+        {
+          "args": "2^-49, most 47",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "2^-50, most 0",
+          "function": "corrected",
+          "result": "0000000000000000"
+        },
+        {
+          "args": "2^-50, most 49",
+          "function": "corrected",
+          "result": "3CD0000000000000"
+        },
+        {
+          "args": "reserved",
+          "function": "semaphore",
+          "result": "0"
+        },
+        {
+          "args": "reserved again",
+          "function": "semaphore",
+          "result": "0"
+        },
+        {
+          "args": "released",
+          "function": "semaphore",
+          "result": "0"
+        },
+        {
+          "args": "deleted",
+          "function": "semaphore",
+          "result": "0"
+        },
+        {
+          "args": "two reserved",
+          "function": "semaphore",
+          "result": "0"
+        },
+        {
+          "args": "two deleted while reserved",
+          "function": "semaphore",
+          "result": "0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}
