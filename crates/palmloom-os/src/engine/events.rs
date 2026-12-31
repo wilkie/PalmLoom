@@ -1214,6 +1214,17 @@ impl Engine {
             .map_or(0, |(_, _, until)| until.saturating_sub(self.events.ticks))
     }
 
+    /// The first tick from now that the pen is up at, the one it is down
+    /// with lifted and any put down since, which the program has not come
+    /// to.
+    pub(super) fn pen_free_at(&self) -> u32 {
+        let mut free = self.events.ticks + self.held_ticks();
+        while let Some((_, up)) = self.pen_waiting().find(|&(down, up)| down <= free && free < up) {
+            free = up;
+        }
+        free
+    }
+
     /// Whether the pen is lifted by this tick.
     pub(super) fn pen_up_by(&self, tick: u32) -> bool {
         self.events.touch.is_none_or(|(_, _, until)| until <= tick)
@@ -1623,7 +1634,10 @@ impl Engine {
     /// A `penUpEvent` given: where the pen went down and where it came up.
     fn give_pen_up(&mut self, at: u32, (left, top): (i16, i16)) -> Answer {
         let (x, y, _) = self.events.pen;
-        let point = (x - left, y - top);
+        // Where the pen is now, though that is of a tap made since; its own
+        // two points the data [measured: case:latesilk].
+        let (now_x, now_y) = self.tap_since().map_or((x, y), |(point, _)| point);
+        let point = (now_x - left, now_y - top);
         self.events.drawn = self.stroke_points();
         self.events.traced = self.events.drawn.is_some().then(|| match &self.events.drag {
             Some(drag) => (drag.points.clone(), drag.ticks * 10),
@@ -2313,6 +2327,16 @@ impl Engine {
             if at > self.events.ticks || !on_display {
                 break;
             }
+            // One whose events wait behind another's, or have another's
+            // behind them, is left for `EvtGetEvent` to come to, each in
+            // its turn, and only looked at (`tap_since`) [measured:
+            // case:latesilk].
+            let due = self.events.later.iter().filter(|later| {
+                matches!(later, Later::Tap { at, .. } if *at <= self.events.ticks)
+            });
+            if due.count() > 1 || self.stroke_untold() {
+                break;
+            }
             let ticks = match &self.events.later[index] {
                 Later::Tap { ticks, .. } => Some(*ticks),
                 _ => None,
@@ -2329,6 +2353,25 @@ impl Engine {
                 self.already_lifted(lifted);
             }
         }
+    }
+
+    /// Whether the pen's last stroke has an event still to be given.
+    fn stroke_untold(&self) -> bool {
+        self.events.said_down || self.events.pen_left == PenLeft::Lifted || self.pen_down_now()
+    }
+
+    /// Where the pen is as it is asked for, whatever of it the program has
+    /// been told: where, on the display, and whether it is down [read out:
+    /// +$174DC].
+    fn pen_asked_for(&mut self) -> (i16, i16, bool) {
+        self.read_pen_requests();
+        self.taps_due();
+        self.pen_dragged();
+        if let Some(((x, y), until)) = self.tap_since() {
+            return (x, y, self.events.ticks < until);
+        }
+        let (x, y, _) = self.events.pen;
+        (x, y, self.pen_down_now() && self.events.pen_left != PenLeft::Lifted)
     }
 
     fn tap_waiting(&mut self) -> bool {
@@ -2869,11 +2912,7 @@ impl Engine {
     /// a program following the pen itself, as Memo Pad's list does a row
     /// tapped, sees it lifted in time [measured: case:memodelete#launch].
     pub(super) fn evt_get_pen(&mut self) -> Answer {
-        self.read_pen_requests();
-        self.taps_due();
-        self.pen_dragged();
-        let (x, y, _) = self.events.pen;
-        let down = self.pen_down_now() && self.events.pen_left != PenLeft::Lifted;
+        let (x, y, down) = self.pen_asked_for();
         self.write16(self.arg32(0)?, x as u16)?;
         self.write16(self.arg32(4)?, y as u16)?;
         self.write(self.arg32(8)?, &[u8::from(down)])
@@ -2884,13 +2923,10 @@ impl Engine {
     /// screen's, y 255 less the digitizer's step (the pen held at five
     /// points, case:penraw).
     pub(super) fn pen_get_raw_pen(&mut self) -> Answer {
-        self.read_pen_requests();
-        self.taps_due();
-        self.pen_dragged();
-        if !self.pen_down_now() || self.events.pen_left == PenLeft::Lifted {
+        let (x, y, down) = self.pen_asked_for();
+        if !down {
             return self.answer_number(0xFFF6);
         }
-        let (x, y, _) = self.events.pen;
         let at = self.arg32(0)?;
         self.write16(at, (255 - i32::from(x)) as u16)?;
         self.write16(at + 2, (255 - step_of(i32::from(y))) as u16)?;

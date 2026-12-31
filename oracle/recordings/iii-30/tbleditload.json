@@ -1,0 +1,172 @@
+{
+  "case": "tbleditload",
+  "caseHash": "sha256:abd0243cd7ba6a155b82ec83513e88411fe312a2d60286b79ba136429fd3e2eb",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "loading to draw",
+          "function": "table",
+          "result": "-0- 0 0",
+          "section": "drawn"
+        },
+        {
+          "args": "drawn",
+          "function": "table",
+          "result": "-0- 0 0",
+          "section": "drawn"
+        },
+        {
+          "args": "loading to edit",
+          "function": "table",
+          "result": "EG- 0 0 255 0",
+          "section": "grabbed"
+        },
+        {
+          "args": "grabbed",
+          "function": "table",
+          "result": "ET- 1 1 255 5",
+          "section": "grabbed"
+        },
+        {
+          "args": "let go",
+          "function": "table",
+          "result": "-0- 1 1",
+          "section": "grabbed"
+        },
+        {
+          "args": "loading to edit",
+          "function": "table",
+          "result": "EG- 1 1 255 0",
+          "section": "grabbed, an error"
+        },
+        {
+          "args": "grabbed",
+          "function": "table",
+          "result": "ET- 1 1 255 5",
+          "section": "grabbed, an error"
+        },
+        {
+          "args": "let go",
+          "function": "table",
+          "result": "-0- 1 1",
+          "section": "grabbed, an error"
+        },
+        {
+          "args": "tap 50 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "tapped"
+        },
+        {
+          "args": "loading to edit",
+          "function": "table",
+          "result": "EG- 1 1 255 0",
+          "section": "tapped"
+        },
+        {
+          "args": "tapped",
+          "function": "table",
+          "result": "ET- 1 1 255 5",
+          "section": "tapped"
+        },
+        {
+          "args": "typed",
+          "function": "table",
+          "result": "ET- 1 1 255 5",
+          "section": "tapped"
+        },
+        {
+          "args": "two",
+          "function": "FldInsert",
+          "result": "1",
+          "section": "tapped"
+        },
+        {
+          "args": "two more",
+          "function": "table",
+          "result": "ET- 1 1 255 7",
+          "section": "tapped"
+        },
+        {
+          "args": "let go",
+          "function": "table",
+          "result": "-0- 1 1",
+          "section": "tapped"
+        },
+        {
+          "args": "tap 50 45 after 200",
+          "function": "pen",
+          "result": "100",
+          "section": "tapped, six the most"
+        },
+        {
+          "args": "loading to edit",
+          "function": "table",
+          "result": "EG- 1 1 255 0",
+          "section": "tapped, six the most"
+        },
+        {
+          "args": "tapped",
+          "function": "table",
+          "result": "ET- 1 1 6 7",
+          "section": "tapped, six the most"
+        },
+        {
+          "args": "typed",
+          "function": "table",
+          "result": "ET- 1 1 6 7",
+          "section": "tapped, six the most"
+        },
+        {
+          "args": "two",
+          "function": "FldInsert",
+          "result": "0",
+          "section": "tapped, six the most"
+        },
+        {
+          "args": "two more",
+          "function": "table",
+          "result": "ET- 1 1 6 7",
+          "section": "tapped, six the most"
+        },
+        {
+          "args": "let go",
+          "function": "table",
+          "result": "-0- 1 1",
+          "section": "tapped, six the most"
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "C85A86C1 1119 0 0 159 62",
+          "section": "tapped, six the most"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

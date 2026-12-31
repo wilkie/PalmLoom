@@ -1,0 +1,3 @@
+about = "What a table's load routine is told of its table as it is called, to draw and to edit, grabbed and tapped; the most characters set there kept"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 300

@@ -1,0 +1,346 @@
+{
+  "case": "latesilk",
+  "caseHash": "sha256:ce6d7283d3ae3c4081b0a6c89aa9121b15222ae5c5eb6833634bddb75bc3d332",
+  "configuration": "iii-30-debug",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 14 206 after 100",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "tap 50 6 after 700",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "tap 60 30 after 1300",
+          "function": "pen",
+          "result": "900",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "1 S W- 204",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "2 S -- 29",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "4 M -- 261",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "1 M -- 4",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "1 M -- 15",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "21 - -- 2152",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "2 - -- 29",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "1 - -- 29",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "event",
+          "result": "2 - -- 29",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "item held",
+          "function": "drawn",
+          "result": "5D575746 767 0 0 159 38",
+          "section": "menu, title, item held"
+        },
+        {
+          "args": "tap 14 206 after 100",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "tap 50 6 after 700",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "tap 60 30 after 1300",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "1 S -- 204",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "2 S -- 29",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "4 M -- 261",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "1 M -- 4",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "1 M -- 15",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "21 - -- 2152",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "2 - -- 29",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "1 - -- 29",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "event",
+          "result": "2 - -- 29",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "item lifted",
+          "function": "drawn",
+          "result": "5D575746 767 0 0 159 38",
+          "section": "menu, title, item lifted"
+        },
+        {
+          "args": "tap 14 206 after 100",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "tap 50 6 after 700",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "tap 100 120 after 1300",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "event",
+          "result": "1 S -- 204",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "event",
+          "result": "2 S -- 119",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "event",
+          "result": "4 M -- 261",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "event",
+          "result": "1 M -- 4",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "event",
+          "result": "2 - -- 118",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "event",
+          "result": "1 M -- 119",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "event",
+          "result": "2 - -- 119",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "away",
+          "function": "drawn",
+          "result": "5D575746 767 0 0 159 38",
+          "section": "menu, title, then away"
+        },
+        {
+          "args": "tap 14 206 after 100",
+          "function": "pen",
+          "result": "150",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "tap 100 120 after 700",
+          "function": "pen",
+          "result": "900",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "display held",
+          "function": "event",
+          "result": "1 S W- 204",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "display held",
+          "function": "event",
+          "result": "2 S -- 119",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "display held",
+          "function": "event",
+          "result": "4 M -- 261",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "display held",
+          "function": "event",
+          "result": "1 M -- 119",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "display held",
+          "function": "event",
+          "result": "2 - -- 119",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "display held",
+          "function": "drawn",
+          "result": "5D575746 767 0 0 159 38",
+          "section": "menu, then the display held"
+        },
+        {
+          "args": "tap 60 200 after 100",
+          "function": "pen",
+          "result": "150",
+          "section": "the writing area, then the display held"
+        },
+        {
+          "args": "tap 100 120 after 700",
+          "function": "pen",
+          "result": "900",
+          "section": "the writing area, then the display held"
+        },
+        {
+          "args": "writing",
+          "function": "event",
+          "result": "1 S W- 199",
+          "section": "the writing area, then the display held"
+        },
+        {
+          "args": "writing",
+          "function": "event",
+          "result": "2 S -- 119",
+          "section": "the writing area, then the display held"
+        },
+        {
+          "args": "writing",
+          "function": "event",
+          "result": "1 - -- 119",
+          "section": "the writing area, then the display held"
+        },
+        {
+          "args": "writing",
+          "function": "event",
+          "result": "2 - -- 119",
+          "section": "the writing area, then the display held"
+        },
+        {
+          "args": "writing",
+          "function": "drawn",
+          "result": "5D575746 767 0 0 159 38",
+          "section": "the writing area, then the display held"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the debug ROM",
+    "media": {
+      "rom-iii-30-debug": "sha256:5ab96711028d7628d46e5027f73dd38c9b839b22a4c63b597ec55a0b8823864e"
+    },
+    "options": {
+      "bios": "3.0ed",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30-debug",
+      "ramsize": "2M",
+      "rom": "palmos30-en-dbg.rom"
+    },
+    "placedBy": "injected"
+  }
+}

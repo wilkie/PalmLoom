@@ -1,0 +1,3 @@
+about = "Taps made while a program is busy, handled after: the silkscreen's Menu, a title and an item, the last still held or lifted; the writing area's; the ticks each event's handling waits"
+configurations = ["iii-30", "iii-30-debug"]
+timeout = 400

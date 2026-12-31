@@ -206,7 +206,7 @@ impl Engine {
                     self.lift_stroke();
                 } else {
                     self.events.graffiti.tapping = true;
-                    self.events.ticks += self.held_ticks();
+                    self.events.ticks = self.pen_free_at();
                 }
                 true
             }
@@ -238,10 +238,13 @@ impl Engine {
             }
             // On the silkscreen's buttons, the pen followed here too till it
             // is lifted: Piloworm's worm waits meanwhile [measured:
-            // case:corpus/pilowormkeys, traced].
+            // case:corpus/pilowormkeys, traced]; and where the program is
+            // late to it, till a tap made since is lifted, as the pen is
+            // asked for as it is now [read out: Palm III ROM 3.0 +$16A2C;
+            // measured: case:latesilk, case:corpus/sigmakeys, traced].
             PEN_DOWN => {
                 if on_silkscreen && self.take_stroke().is_none() {
-                    self.events.ticks += self.held_ticks();
+                    self.events.ticks = self.pen_free_at();
                 }
                 on_silkscreen
             }

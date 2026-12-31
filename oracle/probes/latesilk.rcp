@@ -1,0 +1,24 @@
+// The form and menu the latesilk probe works in.
+
+MENU ID 2140
+BEGIN
+    PULLDOWN "First"
+    BEGIN
+        MENUITEM "First one" ID 2141
+        MENUITEM "First two" ID 2142
+    END
+    PULLDOWN "Second"
+    BEGIN
+        MENUITEM "Second one" ID 2151
+        MENUITEM "Second two" ID 2152
+        MENUITEM "Second three" ID 2153
+    END
+END
+
+FORM ID 2140 AT (0 0 160 160)
+USABLE
+MENUID 2140
+BEGIN
+    TITLE "Late"
+    LABEL "Under the menu" AUTOID AT (10 30)
+END

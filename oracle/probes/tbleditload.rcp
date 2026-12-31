@@ -1,0 +1,8 @@
+// The form whose table's text the tbleditload probe has loaded.
+
+FORM ID 3810 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Edited"
+    TABLE ID 3811 AT (0 30 160 33) ROWS 3 COLUMNS 4 COLUMNWIDTHS 40 40 30 50
+END

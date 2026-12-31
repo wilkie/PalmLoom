@@ -1088,6 +1088,9 @@ impl Engine {
                     continue;
                 }
                 // The pull-down's from here on, and what of it the pen is on.
+                if lifted {
+                    return self.crossed_lifted(bar, current, (x, y));
+                }
                 (on_bar, under) = (false, self.read16(bar + CUR_ITEM)?);
             }
             let pull_down = self.pull_down(bar, current)?;
@@ -1142,6 +1145,24 @@ impl Engine {
         self.track_pen();
         self.close_menu(bar)?;
         self.queue_menu_event(self.read16(at)?)
+    }
+
+    /// A title handled with the pen lifted already and found below it, a
+    /// tap since on its pull-down or anywhere under: the pull-down made
+    /// active, and a pen event queued for it there, which it takes as the
+    /// pen put down [read out: Palm III ROM 3.0 +$433C6; measured:
+    /// case:latesilk; case:corpus/sigmakeys, traced].
+    fn crossed_lifted(&mut self, bar: u32, title: u16, (x, y): (i32, i32)) -> Answer {
+        let mut event = [0; EVENT];
+        event[..2].copy_from_slice(&super::forms::PEN_DOWN_EVENT.to_be_bytes());
+        event[2] = 1;
+        event[4..6].copy_from_slice(&(x as i16).to_be_bytes());
+        event[6..8].copy_from_slice(&(y as i16).to_be_bytes());
+        self.enqueue(event)?;
+        let window = self.read32(self.pull_down(bar, title)? + MENU_WIN)?;
+        self.change_window(self.events.active, window, None);
+        self.draw = window;
+        Ok(())
     }
 
     fn bar_active(&mut self, bar: u32) -> Answer {

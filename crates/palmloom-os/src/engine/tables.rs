@@ -531,6 +531,8 @@ impl Engine {
                         && self.cpu.registers.d[0] & 0xFFFF != 0;
                     if failed && matches!(steps.front(), Some(Step::Tapped { .. })) {
                         steps.pop_front();
+                        let attr = self.read16(table + ATTR)?;
+                        self.write16(table + ATTR, attr & !EDITING)?;
                     } else {
                         self.grabbed(table, row, column, slots)?;
                     }
@@ -1647,7 +1649,7 @@ impl Engine {
             },
             Step::Answer(0),
         ]);
-        self.call_load_routine(routine, table, row, column, None, steps)?;
+        self.call_editing(routine, table, row, column, steps)?;
         Ok(false)
     }
 
@@ -1781,6 +1783,24 @@ impl Engine {
             column,
             slots,
         }]);
+        self.call_editing(routine, table, row, column, steps)
+    }
+
+    /// The load routine asked for a text to edit: the table editing
+    /// already as it is called, so that `TblGetCurrentField` gives it the
+    /// field [read out: Palm III ROM 3.0 +$4C892; measured:
+    /// case:tbleditload, `JFile`'s own routine, which sets the most
+    /// characters the field takes there].
+    fn call_editing(
+        &mut self,
+        routine: u32,
+        table: u32,
+        row: u16,
+        column: u16,
+        steps: VecDeque<Step>,
+    ) -> Answer {
+        let attr = self.read16(table + ATTR)?;
+        self.write16(table + ATTR, attr | EDITING)?;
         self.call_load_routine(routine, table, row, column, None, steps)
     }
 
@@ -1803,8 +1823,6 @@ impl Engine {
         }
         self.write16(table + CURRENT_ROW, row)?;
         self.write16(table + CURRENT_COLUMN, column)?;
-        let attr = self.read16(table + ATTR)?;
-        self.write16(table + ATTR, attr | EDITING)?;
         self.invert_edit_indicators(table, row, column)
     }
 

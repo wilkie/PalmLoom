@@ -2568,6 +2568,18 @@ opened from inside their recorded plays: eleven agree, and PalmJongg plays at
 random and pictures a bar as it moves. That makes 206 programs' menus, item by
 item, and two faults found by them.
 
+The system calls 294 recorded plays make themselves were then set beside ours,
+in order: 235 of 282 new ones make the very same outside their event loops,
+and most of the rest part by a tick. Three did not. A table is editing already
+as its load routine is called for a text to edit, so that `JFile` finds the
+field there and sets how much it takes (`tbleditload`). `SysHandleEvent`,
+given a pen put down below the display, waits for the pen to be up as it is
+now, though that is a later tap's; a menu's title handled late finds the pen
+where the last tap was, and queues a pen event on its pull-down there; and
+`EvtGetPen` looks at the pen without taking the taps still to be told
+(`latesilk`: Sigma, busy as it draws its board, had its menu's item missed).
+Money 92 writes records again by a register it never set.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
