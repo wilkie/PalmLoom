@@ -1,0 +1,173 @@
+about = "Go To Jail!: tapped and typed at, a second play"
+program = "game-jail12"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [129, 123]
+
+[[timeline]]
+at = 2.60
+tap = [53, 56]
+
+[[timeline]]
+at = 3.20
+tap = [28, 148]
+
+[[timeline]]
+at = 4.00
+picture = "p0"
+
+[[timeline]]
+at = 4.35
+tap = [117, 34]
+
+[[timeline]]
+at = 5.35
+tap = [89, 128]
+
+[[timeline]]
+at = 6.35
+tap = [16, 151]
+
+[[timeline]]
+at = 7.55
+picture = "p1"
+
+[[timeline]]
+at = 7.90
+tap = [14, 206]
+
+[[timeline]]
+at = 8.80
+tap = [15, 6]
+
+[[timeline]]
+at = 9.50
+tap = [51, 20]
+
+[[timeline]]
+at = 10.50
+keys = "Hi"
+
+[[timeline]]
+at = 11.10
+keys = "12"
+
+[[timeline]]
+at = 12.15
+picture = "p2"
+
+[[timeline]]
+at = 12.25
+tap = [117, 45]
+
+[[timeline]]
+at = 13.25
+keys = "x\ny"
+
+[[timeline]]
+at = 13.85
+tap = [24, 151]
+
+[[timeline]]
+at = 15.05
+picture = "p3"
+
+[[timeline]]
+at = 15.40
+tap = [14, 206]
+
+[[timeline]]
+at = 16.30
+tap = [45, 6]
+
+[[timeline]]
+at = 17.00
+tap = [81, 42]
+
+[[timeline]]
+at = 18.00
+button = "down"
+
+[[timeline]]
+at = 18.75
+tap = [24, 151]
+
+[[timeline]]
+at = 19.70
+picture = "p4"
+
+[[timeline]]
+at = 20.05
+tap = [80, 143]
+
+[[timeline]]
+at = 20.80
+tap = [100, 126]
+
+[[timeline]]
+at = 21.55
+tap = [117, 34]
+
+[[timeline]]
+at = 22.35
+picture = "p5"
+
+[[timeline]]
+at = 22.70
+keys = "Hi"
+
+[[timeline]]
+at = 23.30
+tap = [117, 34]
+
+[[timeline]]
+at = 23.90
+tap = [117, 34]
+
+[[timeline]]
+at = 24.85
+picture = "p6"
+
+[[timeline]]
+at = 25.20
+tap = [100, 126]
+
+[[timeline]]
+at = 25.95
+tap = [100, 126]
+
+[[timeline]]
+at = 26.70
+tap = [24, 148]
+
+[[timeline]]
+at = 27.50
+picture = "p7"
+
+[[timeline]]
+at = 27.85
+tap = [111, 141]
+
+[[timeline]]
+at = 28.60
+tap = [14, 206]
+
+[[timeline]]
+at = 29.50
+tap = [15, 6]
+
+[[timeline]]
+at = 30.20
+tap = [20, 53]
+
+[[timeline]]
+at = 31.20
+tap = [117, 34]
+
+[[timeline]]
+at = 32.40
+picture = "p8"

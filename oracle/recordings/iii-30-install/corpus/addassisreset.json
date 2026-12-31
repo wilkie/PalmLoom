@@ -1,0 +1,264 @@
+{
+  "case": "corpus/addassisreset",
+  "caseHash": "sha256:d9186b867e8763ea4ec812b3d9ad9847107e8318df5d85a601ce3584f2398382",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "966"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "6AF92D98 4170 0 0 159 158"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "D9024929 5294 0 0 159 158"
+        },
+        {
+          "args": "p2",
+          "function": "drawn",
+          "result": "21177AB5 5333 0 0 159 158"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "0E08939D 4267 0 0 159 158"
+        },
+        {
+          "args": "p4",
+          "function": "drawn",
+          "result": "B665CB0B 4801 0 0 159 158"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "9D1DEDA0 4299 0 0 159 158"
+        },
+        {
+          "args": "p6",
+          "function": "drawn",
+          "result": "804926BD 5445 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        16,
+        151
+      ]
+    },
+    {
+      "at": 2.2,
+      "tap": [
+        81,
+        103
+      ]
+    },
+    {
+      "at": 3.2,
+      "button": "down"
+    },
+    {
+      "at": 4.15,
+      "picture": "p0"
+    },
+    {
+      "at": 4.5,
+      "button": "up"
+    },
+    {
+      "at": 5.25,
+      "tap": [
+        127,
+        139
+      ]
+    },
+    {
+      "at": 5.85,
+      "tap": [
+        64,
+        41
+      ]
+    },
+    {
+      "at": 6.8,
+      "picture": "p1"
+    },
+    {
+      "at": 7.15,
+      "keys": "x\ny"
+    },
+    {
+      "at": 7.75,
+      "tap": [
+        88,
+        56
+      ]
+    },
+    {
+      "at": 8.35,
+      "tap": [
+        80,
+        143
+      ]
+    },
+    {
+      "at": 9.3,
+      "picture": "p2"
+    },
+    {
+      "at": 9.65,
+      "button": "up"
+    },
+    {
+      "at": 10.4,
+      "tap": [
+        50,
+        97
+      ]
+    },
+    {
+      "at": 11.15,
+      "tap": [
+        141,
+        7
+      ]
+    },
+    {
+      "at": 11.95,
+      "picture": "p3"
+    },
+    {
+      "at": 12.3,
+      "tap": [
+        16,
+        151
+      ]
+    },
+    {
+      "at": 13.05,
+      "tap": [
+        80,
+        151
+      ]
+    },
+    {
+      "at": 13.8,
+      "tap": [
+        67,
+        7
+      ]
+    },
+    {
+      "at": 14.75,
+      "picture": "p4"
+    },
+    {
+      "at": 15.1,
+      "keys": "7"
+    },
+    {
+      "at": 15.7,
+      "tap": [
+        91,
+        71
+      ]
+    },
+    {
+      "at": 16.7,
+      "tap": [
+        26,
+        118
+      ]
+    },
+    {
+      "at": 17.9,
+      "picture": "p5"
+    },
+    {
+      "at": 18.25,
+      "tap": [
+        141,
+        23
+      ]
+    },
+    {
+      "at": 19.0,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 19.9,
+      "tap": [
+        45,
+        6
+      ]
+    },
+    {
+      "at": 20.6,
+      "tap": [
+        51,
+        31
+      ]
+    },
+    {
+      "at": 21.6,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 22.5,
+      "tap": [
+        75,
+        6
+      ]
+    },
+    {
+      "at": 23.2,
+      "tap": [
+        20,
+        20
+      ]
+    },
+    {
+      "at": 24.4,
+      "picture": "p6"
+    }
+  ]
+}

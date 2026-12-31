@@ -1,0 +1,161 @@
+about = "PiloWorms: tapped and typed at, a second play"
+program = "game-piloworm"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.35
+tap = [31, 149]
+
+[[timeline]]
+at = 2.95
+keys = "x\ny"
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [118, 100]
+
+[[timeline]]
+at = 4.70
+tap = [14, 206]
+
+[[timeline]]
+at = 5.60
+tap = [45, 6]
+
+[[timeline]]
+at = 6.30
+tap = [81, 31]
+
+[[timeline]]
+at = 7.30
+tap = [14, 206]
+
+[[timeline]]
+at = 8.20
+tap = [75, 6]
+
+[[timeline]]
+at = 8.90
+tap = [20, 53]
+
+[[timeline]]
+at = 10.45
+tap = [11, 150]
+
+[[timeline]]
+at = 11.05
+tap = [51, 148]
+
+[[timeline]]
+at = 11.65
+keys = "7"
+
+[[timeline]]
+at = 12.45
+picture = "p2"
+
+[[timeline]]
+at = 12.80
+tap = [78, 119]
+
+[[timeline]]
+at = 13.40
+tap = [59, 142]
+
+[[timeline]]
+at = 14.40
+tap = [104, 141]
+
+[[timeline]]
+at = 15.20
+picture = "p3"
+
+[[timeline]]
+at = 15.55
+keys = "Hi"
+
+[[timeline]]
+at = 16.15
+tap = [131, 152]
+
+[[timeline]]
+at = 16.75
+tap = [76, 69]
+
+[[timeline]]
+at = 17.70
+picture = "p4"
+
+[[timeline]]
+at = 18.05
+tap = [28, 144]
+
+[[timeline]]
+at = 18.65
+tap = [62, 100]
+
+[[timeline]]
+at = 19.25
+tap = [128, 151]
+
+[[timeline]]
+at = 20.45
+picture = "p5"
+
+[[timeline]]
+at = 20.80
+keys = "7"
+
+[[timeline]]
+at = 21.40
+tap = [118, 100]
+
+[[timeline]]
+at = 22.40
+tap = [123, 145]
+
+[[timeline]]
+at = 23.20
+picture = "p6"
+
+[[timeline]]
+at = 23.55
+tap = [52, 112]
+
+[[timeline]]
+at = 24.30
+tap = [78, 119]
+
+[[timeline]]
+at = 24.90
+tap = [48, 100]
+
+[[timeline]]
+at = 25.85
+picture = "p7"
+
+[[timeline]]
+at = 26.20
+tap = [24, 151]
+
+[[timeline]]
+at = 26.95
+tap = [80, 143]
+
+[[timeline]]
+at = 27.55
+tap = [136, 153]
+
+[[timeline]]
+at = 28.50
+picture = "p8"

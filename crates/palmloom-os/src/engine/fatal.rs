@@ -162,6 +162,14 @@ impl Engine {
     /// The pen down next, followed until it lifts where it came down on
     /// the button, inverted while the pen is on it: whether it lifted on
     /// it [read out: +$155E8].
+    ///
+    /// On the device a second tap may be lost. The strokes are left in the
+    /// queue, so after one the loop no longer sleeps in `EvtGetPen`, which
+    /// copies the point first and whether the pen is down some hundred
+    /// clocks later [read out: +$174E4]: a pen put down between is looked
+    /// for where the last was, and then not until it lifts (Add Assist's
+    /// alert, traced: the second, fourth and sixth of seven taps). Here
+    /// every tap is looked for where it is.
     fn fatal_button_tapped(&mut self, strokes: &mut Vec<Stroke>) -> Result<bool, Stop> {
         self.pictures_before_pen()?;
         let (x, y) = self.tap_later()?;

@@ -1,0 +1,157 @@
+about = "Convert-It: tapped and typed at, a second play"
+program = "game-cvtit"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "q"
+
+[[timeline]]
+at = 2.20
+tap = [139, 83]
+
+[[timeline]]
+at = 3.20
+tap = [80, 151]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+tap = [47, 38]
+
+[[timeline]]
+at = 5.25
+tap = [123, 71]
+
+[[timeline]]
+at = 6.25
+tap = [94, 102]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.55
+tap = [107, 7]
+
+[[timeline]]
+at = 8.15
+button = "down"
+
+[[timeline]]
+at = 8.90
+tap = [134, 27]
+
+[[timeline]]
+at = 9.70
+picture = "p2"
+
+[[timeline]]
+at = 10.05
+tap = [77, 106]
+
+[[timeline]]
+at = 11.05
+tap = [146, 118]
+
+[[timeline]]
+at = 11.65
+tap = [80, 143]
+
+[[timeline]]
+at = 12.45
+picture = "p3"
+
+[[timeline]]
+at = 12.80
+tap = [123, 71]
+
+[[timeline]]
+at = 13.40
+tap = [77, 106]
+
+[[timeline]]
+at = 14.15
+button = "down"
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+button = "down"
+
+[[timeline]]
+at = 16.20
+tap = [80, 143]
+
+[[timeline]]
+at = 16.80
+tap = [128, 70]
+
+[[timeline]]
+at = 17.60
+picture = "p5"
+
+[[timeline]]
+at = 17.95
+tap = [80, 151]
+
+[[timeline]]
+at = 18.70
+tap = [107, 7]
+
+[[timeline]]
+at = 19.70
+tap = [123, 41]
+
+[[timeline]]
+at = 20.90
+picture = "p6"
+
+[[timeline]]
+at = 21.25
+tap = [44, 136]
+
+[[timeline]]
+at = 22.00
+tap = [123, 41]
+
+[[timeline]]
+at = 22.75
+tap = [47, 68]
+
+[[timeline]]
+at = 23.95
+picture = "p7"
+
+[[timeline]]
+at = 24.30
+keys = "x\ny"
+
+[[timeline]]
+at = 24.90
+tap = [14, 206]
+
+[[timeline]]
+at = 25.80
+tap = [45, 6]
+
+[[timeline]]
+at = 26.50
+tap = [51, 20]
+
+[[timeline]]
+at = 27.50
+tap = [80, 143]
+
+[[timeline]]
+at = 28.70
+picture = "p8"

@@ -488,6 +488,13 @@ impl Engine {
         // calls reach the next tick when the device's do.
         self.cycles_counted = self.cpu.cycles;
         self.cpu.cycles += past;
+        // The registers as the system leaves them, a stack's size and base
+        // among them: alike for four programs, an instruction trace of
+        // each as it starts [read out: Palm III ROM 3.0 +$10256, `jsr
+        // (A1)`; measured: `case:corpus/pairkeys2`, a card's row divided
+        // out of a D4 it sets half of].
+        let (size, base) = (self.stack_size, self.stack_top - self.stack_size);
+        self.cpu.registers.d = [size, 0x1001_0244, 0x18, 0xE, 0x0001_4B0C, base, 0x00D1_EFE8, 0x0001_5164];
     }
 
     /// A step of a program case's timeline, played as the host plays it:

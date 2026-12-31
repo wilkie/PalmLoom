@@ -27,13 +27,6 @@ kind = "gap"
 reason = "The reference's Net library keeps its settings in Net Prefs, a record added the first time each group of them is set: after NetLibSettingSet of 9, NetLibIFSettingSet of the PPP interface's 0x10, its NetLibIFAttach, and its 0x0C and 0x0D. What the records hold does not read through the Memory Manager (the debug ROM stops: an invalid handle), so PalmLoom keeps nothing of them."
 
 [[gap]]
-case = "corpus/irogue"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "iRogue's dungeon is random, seeded as it starts; and its opening message's font comes from a stack word it never sets, as Palm OS 3.0 has not the 3.5 font setting it asks for: bold on the reference, plain on PalmLoom. Neither is a thing to copy."
-
-[[gap]]
 case = "trapcost7"
 where = { function = "ticks", args = "WinCreateOffscreenWindow 64 square, 50 in a run" }
 kind = "gap"
@@ -121,21 +114,6 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "first" }
 kind = "gap"
 reason = "PilHack shows memory from address 0: the reference's exception vectors and system globals, which PalmLoom, a reimplementation that keeps none of them where the ROM does, does not have."
-
-[[gap]]
-case = "corpus/list"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "first" }
-kind = "gap"
-reason = "List sets its check box from preferences PrefGetAppPreferencesV10 does not find, so from whatever its buffer held before: memory the ROM's routines left, which PalmLoom's are not, and the box is checked on the reference, not here."
-
-[[gap]]
-case = "corpus/listkeys"
-configuration = "iii-30-install"
-where = { function = "drawn" }
-kind = "gap"
-agree = "4/9"
-reason = "The check box of corpus/list's gap: List sets it from what its buffer held before, on the pictures it shows on."
 
 [[gap]]
 case = "corpus/fpsutpr3console"

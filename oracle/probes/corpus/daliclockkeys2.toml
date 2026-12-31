@@ -1,0 +1,169 @@
+about = "Dali Clock: tapped and typed at, a second play"
+program = "game-daliclock"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "x\ny"
+
+[[timeline]]
+at = 2.20
+tap = [79, 148]
+
+[[timeline]]
+at = 2.80
+tap = [79, 148]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [14, 206]
+
+[[timeline]]
+at = 5.00
+tap = [45, 6]
+
+[[timeline]]
+at = 5.70
+tap = [81, 31]
+
+[[timeline]]
+at = 6.70
+tap = [79, 148]
+
+[[timeline]]
+at = 7.45
+tap = [24, 151]
+
+[[timeline]]
+at = 8.25
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+tap = [79, 63]
+
+[[timeline]]
+at = 9.20
+tap = [79, 148]
+
+[[timeline]]
+at = 9.80
+tap = [79, 148]
+
+[[timeline]]
+at = 10.95
+keys = "7"
+
+[[timeline]]
+at = 11.55
+tap = [14, 206]
+
+[[timeline]]
+at = 12.45
+tap = [45, 6]
+
+[[timeline]]
+at = 13.15
+tap = [20, 31]
+
+[[timeline]]
+at = 14.15
+button = "up"
+
+[[timeline]]
+at = 15.10
+picture = "p3"
+
+[[timeline]]
+at = 15.45
+tap = [24, 151]
+
+[[timeline]]
+at = 16.05
+tap = [120, 76]
+
+[[timeline]]
+at = 16.65
+tap = [14, 206]
+
+[[timeline]]
+at = 17.55
+tap = [75, 6]
+
+[[timeline]]
+at = 18.25
+tap = [51, 31]
+
+[[timeline]]
+at = 19.45
+picture = "p4"
+
+[[timeline]]
+at = 19.80
+tap = [79, 148]
+
+[[timeline]]
+at = 20.40
+tap = [79, 148]
+
+[[timeline]]
+at = 21.15
+tap = [79, 148]
+
+[[timeline]]
+at = 22.35
+picture = "p5"
+
+[[timeline]]
+at = 22.70
+tap = [79, 148]
+
+[[timeline]]
+at = 23.30
+tap = [24, 151]
+
+[[timeline]]
+at = 24.05
+tap = [79, 119]
+
+[[timeline]]
+at = 25.35
+tap = [79, 148]
+
+[[timeline]]
+at = 26.10
+tap = [116, 75]
+
+[[timeline]]
+at = 27.10
+tap = [14, 206]
+
+[[timeline]]
+at = 28.00
+tap = [75, 6]
+
+[[timeline]]
+at = 28.70
+tap = [51, 53]
+
+[[timeline]]
+at = 30.25
+tap = [79, 148]
+
+[[timeline]]
+at = 30.85
+tap = [79, 148]
+
+[[timeline]]
+at = 31.85
+keys = "a"
+
+[[timeline]]
+at = 32.65
+picture = "p8"

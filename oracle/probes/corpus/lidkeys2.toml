@@ -1,0 +1,149 @@
+about = "applLIDV: tapped and typed at, a second play"
+program = "game-lid"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [87, 151]
+
+[[timeline]]
+at = 2.20
+tap = [87, 135]
+
+[[timeline]]
+at = 2.95
+tap = [151, 151]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [151, 135]
+
+[[timeline]]
+at = 4.70
+keys = "x\ny"
+
+[[timeline]]
+at = 5.30
+tap = [81, 138]
+
+[[timeline]]
+at = 6.25
+picture = "p1"
+
+[[timeline]]
+at = 6.60
+tap = [151, 151]
+
+[[timeline]]
+at = 7.20
+tap = [80, 151]
+
+[[timeline]]
+at = 8.20
+tap = [136, 96]
+
+[[timeline]]
+at = 9.40
+picture = "p2"
+
+[[timeline]]
+at = 9.75
+tap = [151, 135]
+
+[[timeline]]
+at = 10.50
+keys = "12"
+
+[[timeline]]
+at = 11.10
+tap = [136, 96]
+
+[[timeline]]
+at = 12.05
+picture = "p3"
+
+[[timeline]]
+at = 12.40
+tap = [6, 68]
+
+[[timeline]]
+at = 13.15
+tap = [119, 135]
+
+[[timeline]]
+at = 14.15
+button = "up"
+
+[[timeline]]
+at = 15.10
+picture = "p4"
+
+[[timeline]]
+at = 15.45
+tap = [103, 135]
+
+[[timeline]]
+at = 16.20
+tap = [16, 151]
+
+[[timeline]]
+at = 16.95
+tap = [117, 58]
+
+[[timeline]]
+at = 17.75
+picture = "p5"
+
+[[timeline]]
+at = 18.10
+tap = [89, 42]
+
+[[timeline]]
+at = 18.70
+tap = [136, 96]
+
+[[timeline]]
+at = 19.30
+tap = [80, 147]
+
+[[timeline]]
+at = 20.25
+picture = "p6"
+
+[[timeline]]
+at = 20.60
+tap = [119, 151]
+
+[[timeline]]
+at = 21.60
+tap = [80, 151]
+
+[[timeline]]
+at = 22.60
+tap = [120, 96]
+
+[[timeline]]
+at = 23.40
+picture = "p7"
+
+[[timeline]]
+at = 23.75
+tap = [136, 96]
+
+[[timeline]]
+at = 24.75
+tap = [119, 151]
+
+[[timeline]]
+at = 25.50
+tap = [119, 151]
+
+[[timeline]]
+at = 26.30
+picture = "p8"

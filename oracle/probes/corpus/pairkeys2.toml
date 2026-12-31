@@ -1,0 +1,133 @@
+about = "Pick-A-Pair: tapped and typed at, a second play"
+program = "game-pair"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [128, 50]
+
+[[timeline]]
+at = 2.35
+tap = [14, 206]
+
+[[timeline]]
+at = 3.25
+tap = [45, 6]
+
+[[timeline]]
+at = 3.95
+tap = [81, 42]
+
+[[timeline]]
+at = 4.95
+button = "down"
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [80, 148]
+
+[[timeline]]
+at = 7.00
+tap = [79, 136]
+
+[[timeline]]
+at = 7.75
+tap = [24, 151]
+
+[[timeline]]
+at = 8.95
+picture = "p1"
+
+[[timeline]]
+at = 9.30
+tap = [14, 206]
+
+[[timeline]]
+at = 10.20
+tap = [75, 6]
+
+[[timeline]]
+at = 10.90
+tap = [81, 42]
+
+[[timeline]]
+at = 11.90
+tap = [14, 206]
+
+[[timeline]]
+at = 12.80
+tap = [15, 6]
+
+[[timeline]]
+at = 13.50
+tap = [20, 20]
+
+[[timeline]]
+at = 14.50
+button = "up"
+
+[[timeline]]
+at = 15.45
+picture = "p2"
+
+[[timeline]]
+at = 15.80
+tap = [102, 21]
+
+[[timeline]]
+at = 16.80
+tap = [80, 151]
+
+[[timeline]]
+at = 17.40
+tap = [80, 148]
+
+[[timeline]]
+at = 18.60
+picture = "p3"
+
+[[timeline]]
+at = 18.95
+tap = [80, 148]
+
+[[timeline]]
+at = 19.95
+tap = [80, 148]
+
+[[timeline]]
+at = 20.95
+tap = [80, 148]
+
+[[timeline]]
+at = 22.15
+picture = "p4"
+
+[[timeline]]
+at = 22.50
+tap = [79, 136]
+
+[[timeline]]
+at = 23.25
+tap = [80, 148]
+
+[[timeline]]
+at = 23.85
+tap = [14, 206]
+
+[[timeline]]
+at = 24.75
+tap = [75, 6]
+
+[[timeline]]
+at = 25.45
+tap = [20, 42]
+
+[[timeline]]
+at = 26.65
+picture = "p5"

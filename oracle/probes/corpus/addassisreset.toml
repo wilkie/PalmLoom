@@ -1,0 +1,133 @@
+about = "AddAssist: a fatal alert, and a tap beside its button"
+program = "game-addassis"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [16, 151]
+
+[[timeline]]
+at = 2.20
+tap = [81, 103]
+
+[[timeline]]
+at = 3.20
+button = "down"
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+button = "up"
+
+[[timeline]]
+at = 5.25
+tap = [127, 139]
+
+[[timeline]]
+at = 5.85
+tap = [64, 41]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+keys = "x\ny"
+
+[[timeline]]
+at = 7.75
+tap = [88, 56]
+
+[[timeline]]
+at = 8.35
+tap = [80, 143]
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.65
+button = "up"
+
+[[timeline]]
+at = 10.40
+tap = [50, 97]
+
+[[timeline]]
+at = 11.15
+tap = [141, 7]
+
+[[timeline]]
+at = 11.95
+picture = "p3"
+
+[[timeline]]
+at = 12.30
+tap = [16, 151]
+
+[[timeline]]
+at = 13.05
+tap = [80, 151]
+
+[[timeline]]
+at = 13.80
+tap = [67, 7]
+
+[[timeline]]
+at = 14.75
+picture = "p4"
+
+[[timeline]]
+at = 15.10
+keys = "7"
+
+[[timeline]]
+at = 15.70
+tap = [91, 71]
+
+[[timeline]]
+at = 16.70
+tap = [26, 118]
+
+[[timeline]]
+at = 17.90
+picture = "p5"
+
+[[timeline]]
+at = 18.25
+tap = [141, 23]
+
+[[timeline]]
+at = 19.00
+tap = [14, 206]
+
+[[timeline]]
+at = 19.90
+tap = [45, 6]
+
+[[timeline]]
+at = 20.60
+tap = [51, 31]
+
+[[timeline]]
+at = 21.60
+tap = [14, 206]
+
+[[timeline]]
+at = 22.50
+tap = [75, 6]
+
+[[timeline]]
+at = 23.20
+tap = [20, 20]
+
+[[timeline]]
+at = 24.40
+picture = "p6"

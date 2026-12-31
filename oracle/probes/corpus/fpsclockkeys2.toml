@@ -1,0 +1,165 @@
+about = "FpsClock: tapped and typed at, a second play"
+program = "game-fpsclock"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [45, 36]
+
+[[timeline]]
+at = 2.20
+tap = [80, 143]
+
+[[timeline]]
+at = 2.80
+tap = [24, 151]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+keys = "."
+
+[[timeline]]
+at = 4.70
+tap = [78, 151]
+
+[[timeline]]
+at = 5.45
+tap = [24, 151]
+
+[[timeline]]
+at = 6.40
+picture = "p1"
+
+[[timeline]]
+at = 6.75
+keys = "12"
+
+[[timeline]]
+at = 7.35
+tap = [80, 153]
+
+[[timeline]]
+at = 8.35
+tap = [111, 100]
+
+[[timeline]]
+at = 9.55
+picture = "p2"
+
+[[timeline]]
+at = 9.90
+tap = [14, 206]
+
+[[timeline]]
+at = 10.80
+tap = [45, 6]
+
+[[timeline]]
+at = 11.50
+tap = [51, 42]
+
+[[timeline]]
+at = 12.50
+tap = [80, 153]
+
+[[timeline]]
+at = 13.10
+tap = [80, 143]
+
+[[timeline]]
+at = 13.90
+picture = "p3"
+
+[[timeline]]
+at = 14.25
+keys = "."
+
+[[timeline]]
+at = 14.85
+tap = [80, 143]
+
+[[timeline]]
+at = 15.60
+tap = [14, 206]
+
+[[timeline]]
+at = 16.50
+tap = [75, 6]
+
+[[timeline]]
+at = 17.20
+tap = [20, 42]
+
+[[timeline]]
+at = 18.40
+picture = "p4"
+
+[[timeline]]
+at = 18.75
+keys = "Hi"
+
+[[timeline]]
+at = 19.35
+button = "down"
+
+[[timeline]]
+at = 20.10
+keys = "x\ny"
+
+[[timeline]]
+at = 20.90
+picture = "p5"
+
+[[timeline]]
+at = 21.25
+tap = [80, 153]
+
+[[timeline]]
+at = 22.25
+button = "up"
+
+[[timeline]]
+at = 23.00
+keys = "a"
+
+[[timeline]]
+at = 23.80
+picture = "p6"
+
+[[timeline]]
+at = 24.15
+tap = [129, 102]
+
+[[timeline]]
+at = 25.15
+keys = "x\ny"
+
+[[timeline]]
+at = 25.75
+tap = [80, 153]
+
+[[timeline]]
+at = 26.95
+picture = "p7"
+
+[[timeline]]
+at = 27.30
+tap = [80, 153]
+
+[[timeline]]
+at = 27.90
+button = "down"
+
+[[timeline]]
+at = 28.65
+keys = "x\ny"
+
+[[timeline]]
+at = 29.45
+picture = "p8"

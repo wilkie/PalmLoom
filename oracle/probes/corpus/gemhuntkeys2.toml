@@ -1,0 +1,173 @@
+about = "GemHunt: tapped and typed at, a second play"
+program = "game-gemhunt"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "up"
+
+[[timeline]]
+at = 2.35
+tap = [81, 148]
+
+[[timeline]]
+at = 3.35
+tap = [131, 148]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [81, 148]
+
+[[timeline]]
+at = 5.65
+tap = [24, 151]
+
+[[timeline]]
+at = 6.25
+keys = "12"
+
+[[timeline]]
+at = 7.05
+picture = "p1"
+
+[[timeline]]
+at = 7.40
+tap = [81, 148]
+
+[[timeline]]
+at = 8.15
+tap = [14, 206]
+
+[[timeline]]
+at = 9.05
+tap = [45, 6]
+
+[[timeline]]
+at = 9.75
+tap = [20, 31]
+
+[[timeline]]
+at = 10.75
+tap = [16, 151]
+
+[[timeline]]
+at = 11.55
+picture = "p2"
+
+[[timeline]]
+at = 11.90
+tap = [81, 148]
+
+[[timeline]]
+at = 12.50
+tap = [131, 148]
+
+[[timeline]]
+at = 13.25
+tap = [14, 206]
+
+[[timeline]]
+at = 14.15
+tap = [75, 6]
+
+[[timeline]]
+at = 14.85
+tap = [81, 20]
+
+[[timeline]]
+at = 16.05
+picture = "p3"
+
+[[timeline]]
+at = 16.40
+tap = [89, 107]
+
+[[timeline]]
+at = 17.40
+tap = [131, 148]
+
+[[timeline]]
+at = 18.40
+keys = "q"
+
+[[timeline]]
+at = 19.20
+picture = "p4"
+
+[[timeline]]
+at = 19.55
+tap = [81, 148]
+
+[[timeline]]
+at = 20.15
+tap = [24, 151]
+
+[[timeline]]
+at = 20.75
+tap = [67, 147]
+
+[[timeline]]
+at = 21.55
+picture = "p5"
+
+[[timeline]]
+at = 21.90
+tap = [14, 206]
+
+[[timeline]]
+at = 22.80
+tap = [15, 6]
+
+[[timeline]]
+at = 23.50
+tap = [81, 42]
+
+[[timeline]]
+at = 24.50
+keys = "Hi"
+
+[[timeline]]
+at = 25.10
+tap = [131, 148]
+
+[[timeline]]
+at = 26.30
+picture = "p6"
+
+[[timeline]]
+at = 26.65
+tap = [131, 148]
+
+[[timeline]]
+at = 27.25
+tap = [24, 151]
+
+[[timeline]]
+at = 28.00
+tap = [80, 123]
+
+[[timeline]]
+at = 28.80
+picture = "p7"
+
+[[timeline]]
+at = 29.15
+tap = [80, 151]
+
+[[timeline]]
+at = 29.90
+tap = [96, 127]
+
+[[timeline]]
+at = 30.50
+tap = [131, 6]
+
+[[timeline]]
+at = 31.30
+picture = "p8"

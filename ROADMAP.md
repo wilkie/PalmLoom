@@ -2609,9 +2609,25 @@ characters, so that a memo typed into fell behind by a few ticks a word
 (`sortkeys2`). The other pictures that differed were an animation's frame or
 the insertion point's turn, and are moved or taken out. Three plays are left
 out: Tiny Life shows what memory held before its window was made
-(`cornersoff`), PiloWorm's worms are drawn differently from its first picture
-on, and SBattle comes to another screen, its energy a unit off; the last two
-are not explained.
+(`cornersoff`); PiloWorm's worms are a frame apart, 9,525 pieces drawn for the
+device's 9,520; and in SBattle a pen lifted within a tick of the game's
+turn, one every fifty ticks, is taken before it by ours and after it by the
+device, and its energy differs from there.
+
+Every program was then played at twenty new seeds, and fourteen more second
+plays recorded. One found what several gaps had been put down to: a program
+starts with the registers the system leaves it, and four programs, traced
+instruction by instruction as they start, find the same there but for their
+stack's size and base. Pick-A-Pair works out a card's row from a D4 it sets
+the low half of, and takes no tap on the device; ours, whose registers were
+nought, played on. They are set so now for an installed program, and iRogue's
+opening message and the check box of List come out as the device's: three
+gaps fewer. What a stack holds below a program's own as it starts is still
+not modelled (JStones), nor what lies past its globals (Pick-A-Pair, later in
+that play). Add Assist's fatal alert was the device's already
+(`corpus/addassisreset`); a second tap at it may be lost there, by a race in
+`EvtGetPen` that is not modelled. DicePro's rolls are seeded by the tick, and
+its play is left out.
 
 ## Risks
 
