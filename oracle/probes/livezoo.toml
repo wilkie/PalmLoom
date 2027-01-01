@@ -1,0 +1,3 @@
+about = "Five forms with fields gone to, popped up, tapped and typed in, alerts and dialogs opened by their handlers, in a pseudo-random order, seed 1"
+configurations = ["iii-30"]
+timeout = 900

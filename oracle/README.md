@@ -1194,6 +1194,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `evtzoo`, `evtzoo2`, `evtzoo3` | 200 calls each in a pseudo-random order on the queues of events, keys and the pen, no form shown: added, added in place of their like, asked after, flushed and taken |
 | `prefzoo`, `prefzoo2`, `prefzoo3` | 150 calls each in a pseudo-random order on two programs' preferences, by the calls of 3.0 and of 1.0, in every size and version, and on the system's choices; the last error after each |
 | `flowzoo` to `flowzoo5` | 50 steps each in a pseudo-random order of a program of five forms made so too, by an event loop: gone to, popped up, returned from, updated, saved, closed, their menus set and opened; the events that came, what each form's handler was given, and a picture |
+| `livezoo` to `livezoo8` | 45 steps each of `flowzoo`'s program with fields, and taps anywhere, keys typed, a menu's items tapped, and alerts and dialogs opened by a form's handler |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

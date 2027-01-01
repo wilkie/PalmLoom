@@ -2865,6 +2865,11 @@ it handled `frmCloseEvent` is left open by `FrmCloseAllForms`
 (`closekept`), and each window leads by its `nextWindow` to the one made
 before it.
 
+The same program with fields, taps, keys, and alerts and dialogs opened by
+its handlers (`livezoo`, eight seeds) parted in one thing, in the first
+four: a character typed at the end of its line is drawn alone, and a label
+under the rest of the field stays, where ours drew the line again.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

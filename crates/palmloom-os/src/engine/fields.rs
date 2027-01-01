@@ -1246,7 +1246,14 @@ impl Engine {
             let scrolled = self.scroll_cost(field, was_top)?;
             self.spend(scrolled);
         }
-        self.redraw_field(field)?;
+        let alone = typed
+            && first >= last
+            && self.top_line(field) == was_top
+            && self.insertion_line(field, &self.shape(field)?) == was_line
+            && self.draw_typed(field, usize::from(after))?;
+        if !alone {
+            self.redraw_field(field)?;
+        }
         // Put in, it goes to a field without the focus too [read out: Palm
         // III ROM 3.0 +$365E2; measured: case:fieldbounds#one,
         // case:fieldcalls].
@@ -1260,6 +1267,57 @@ impl Engine {
         let told = grows || typed && self.queue_height_changed(field, after)?;
         if !told && (!typed || matches!(text, b" " | b"\t")) {
             self.queue_height_less(field)?;
+        }
+        Ok(true)
+    }
+
+    /// A character typed at the end of its line, and fitting there, drawn
+    /// alone: what is past it in the field is left, a label under it say.
+    /// Whether it was so; else the field is to be drawn again [read out:
+    /// Palm III ROM 3.0 +$35710, +$339AA to +$339F4; measured:
+    /// case:livezoo4#type].
+    fn draw_typed(&mut self, field: u32, after: usize) -> Result<bool, Stop> {
+        let attr = self.field_attr(field)?;
+        if attr & VISIBLE == 0 || attr & JUSTIFICATION != 0 {
+            return Ok(false);
+        }
+        let shape = self.laid_shape(field)?;
+        let single = attr & SINGLE_LINE != 0;
+        let ends = after == shape.text.len() || !single && shape.text[after] == b'\n';
+        let key = shape.text[after - 1];
+        if !ends || matches!(key, b'\n' | b'\t') {
+            return Ok(false);
+        }
+        let line = self.insertion_line(field, &shape);
+        let start = shape.starts.get(line).copied().unwrap_or(0);
+        let [left, top, width, _] = shape.bounds;
+        let font = usize::from(shape.font);
+        let wide = font::line_width(font, &shape.text[start.min(after - 1)..after]);
+        if wide > width {
+            return Ok(false);
+        }
+        let inside = attr & HAS_FOCUS != 0 && self.inspt.enabled;
+        if inside {
+            self.insertion_enable(false)?;
+        }
+        let across = font::line_width(font, &[key]);
+        let x = left + wide - across;
+        let y = top + (line - self.top_line(field)) as i32 * shape.line;
+        self.draw_text(shape.font, &[key], (x, y), Ink::Paint)?;
+        if attr & UNDERLINED != 0 {
+            self.leave_gray_row();
+            let row = y + shape.line - 1;
+            self.rectangle_in_draw(
+                [x, row, across, 1],
+                0,
+                Mode::Dots {
+                    text: (x, x + across),
+                    from: (-i32::from(self.draw_origin()?.0), row),
+                },
+            )?;
+        }
+        if inside {
+            self.insertion_enable(true)?;
         }
         Ok(true)
     }
