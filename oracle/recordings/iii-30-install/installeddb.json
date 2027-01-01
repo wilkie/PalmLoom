@@ -1,0 +1,754 @@
+{
+  "case": "installeddb",
+  "caseHash": "sha256:95704588ddb0316ff8e068628483cbb519a11fad62bb11e9100002283706da78",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "970"
+        },
+        {
+          "args": "first thing",
+          "function": "SysRandom",
+          "result": "31986"
+        },
+        {
+          "args": "again",
+          "function": "SysRandom",
+          "result": "29886"
+        },
+        {
+          "args": "installed",
+          "function": "DmDatabaseInfo",
+          "result": "0"
+        },
+        {
+          "args": "installed",
+          "function": "name",
+          "result": "iLarnDB"
+        },
+        {
+          "args": "installed",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "installed",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "installed",
+          "function": "modification number",
+          "result": "89"
+        },
+        {
+          "args": "installed",
+          "function": "made in the last minute",
+          "result": "1"
+        },
+        {
+          "args": "installed",
+          "function": "changed in the last minute",
+          "result": "1"
+        },
+        {
+          "args": "installed",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "installed",
+          "function": "app info",
+          "result": "0"
+        },
+        {
+          "args": "installed",
+          "function": "sort info",
+          "result": "0"
+        },
+        {
+          "args": "installed",
+          "function": "records",
+          "result": "22"
+        },
+        {
+          "args": "installed",
+          "function": "total bytes",
+          "result": "11514"
+        },
+        {
+          "args": "installed",
+          "function": "data bytes",
+          "result": "10990"
+        },
+        {
+          "args": "the program",
+          "function": "DmDatabaseInfo",
+          "result": "0"
+        },
+        {
+          "args": "the program",
+          "function": "name",
+          "result": "installeddb"
+        },
+        {
+          "args": "the program",
+          "function": "attributes",
+          "result": "32769"
+        },
+        {
+          "args": "the program",
+          "function": "version",
+          "result": "1"
+        },
+        {
+          "args": "the program",
+          "function": "modification number",
+          "result": "5"
+        },
+        {
+          "args": "the program",
+          "function": "made in the last minute",
+          "result": "1"
+        },
+        {
+          "args": "the program",
+          "function": "changed in the last minute",
+          "result": "1"
+        },
+        {
+          "args": "the program",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "the program",
+          "function": "app info",
+          "result": "0"
+        },
+        {
+          "args": "the program",
+          "function": "sort info",
+          "result": "0"
+        },
+        {
+          "args": "the program",
+          "function": "records",
+          "result": "4"
+        },
+        {
+          "args": "the program",
+          "function": "total bytes",
+          "result": "3442"
+        },
+        {
+          "args": "the program",
+          "function": "data bytes",
+          "result": "3270"
+        },
+        {
+          "args": "installed",
+          "function": "found by type",
+          "result": "1"
+        },
+        {
+          "args": "0",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "0",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "0",
+          "function": "unique ID",
+          "result": "1"
+        },
+        {
+          "args": "0",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "1",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "1",
+          "function": "unique ID",
+          "result": "10"
+        },
+        {
+          "args": "1",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "2",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "2",
+          "function": "unique ID",
+          "result": "11"
+        },
+        {
+          "args": "2",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "3",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "3",
+          "function": "unique ID",
+          "result": "12"
+        },
+        {
+          "args": "3",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "4",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "4",
+          "function": "unique ID",
+          "result": "13"
+        },
+        {
+          "args": "4",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "5",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "5",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "5",
+          "function": "unique ID",
+          "result": "14"
+        },
+        {
+          "args": "5",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "6",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "6",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "6",
+          "function": "unique ID",
+          "result": "15"
+        },
+        {
+          "args": "6",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "7",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "7",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "7",
+          "function": "unique ID",
+          "result": "16"
+        },
+        {
+          "args": "7",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "8",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "8",
+          "function": "unique ID",
+          "result": "17"
+        },
+        {
+          "args": "8",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "9",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "9",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "9",
+          "function": "unique ID",
+          "result": "18"
+        },
+        {
+          "args": "9",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "10",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "10",
+          "function": "unique ID",
+          "result": "19"
+        },
+        {
+          "args": "10",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "11",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "11",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "11",
+          "function": "unique ID",
+          "result": "20"
+        },
+        {
+          "args": "11",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "12",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "12",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "12",
+          "function": "unique ID",
+          "result": "21"
+        },
+        {
+          "args": "12",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "13",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "13",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "13",
+          "function": "unique ID",
+          "result": "22"
+        },
+        {
+          "args": "13",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "14",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "14",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "14",
+          "function": "unique ID",
+          "result": "23"
+        },
+        {
+          "args": "14",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "15",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "15",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "15",
+          "function": "unique ID",
+          "result": "24"
+        },
+        {
+          "args": "15",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "16",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "16",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "16",
+          "function": "unique ID",
+          "result": "25"
+        },
+        {
+          "args": "16",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "17",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "17",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "17",
+          "function": "unique ID",
+          "result": "26"
+        },
+        {
+          "args": "17",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "18",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "18",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "18",
+          "function": "unique ID",
+          "result": "27"
+        },
+        {
+          "args": "18",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "19",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "19",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "19",
+          "function": "unique ID",
+          "result": "28"
+        },
+        {
+          "args": "19",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "20",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "20",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "20",
+          "function": "unique ID",
+          "result": "29"
+        },
+        {
+          "args": "20",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "21",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "21",
+          "function": "attributes",
+          "result": "64"
+        },
+        {
+          "args": "21",
+          "function": "unique ID",
+          "result": "89"
+        },
+        {
+          "args": "21",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "at the end",
+          "function": "DmNewRecord",
+          "result": "1"
+        },
+        {
+          "args": "at the end",
+          "function": "its index",
+          "result": "22"
+        },
+        {
+          "args": "at the end",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "at the end",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "at the end",
+          "function": "unique ID",
+          "result": "23"
+        },
+        {
+          "args": "at the end",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "the new one's",
+          "function": "DmFindRecordByID",
+          "result": "0"
+        },
+        {
+          "args": "the new one's",
+          "function": "its index",
+          "result": "22"
+        },
+        {
+          "args": "at the start",
+          "function": "DmRecordInfo",
+          "result": "0"
+        },
+        {
+          "args": "at the start",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "at the start",
+          "function": "unique ID",
+          "result": "24"
+        },
+        {
+          "args": "at the start",
+          "function": "has a chunk",
+          "result": "1"
+        },
+        {
+          "args": "with two more",
+          "function": "DmDatabaseInfo",
+          "result": "0"
+        },
+        {
+          "args": "with two more",
+          "function": "name",
+          "result": "iLarnDB"
+        },
+        {
+          "args": "with two more",
+          "function": "attributes",
+          "result": "0"
+        },
+        {
+          "args": "with two more",
+          "function": "version",
+          "result": "0"
+        },
+        {
+          "args": "with two more",
+          "function": "modification number",
+          "result": "95"
+        },
+        {
+          "args": "with two more",
+          "function": "made in the last minute",
+          "result": "1"
+        },
+        {
+          "args": "with two more",
+          "function": "changed in the last minute",
+          "result": "1"
+        },
+        {
+          "args": "with two more",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "with two more",
+          "function": "app info",
+          "result": "0"
+        },
+        {
+          "args": "with two more",
+          "function": "sort info",
+          "result": "0"
+        },
+        {
+          "args": "with two more",
+          "function": "records",
+          "result": "24"
+        },
+        {
+          "args": "with two more",
+          "function": "total bytes",
+          "result": "11574"
+        },
+        {
+          "args": "with two more",
+          "function": "data bytes",
+          "result": "11010"
+        },
+        {
+          "args": "of 8, 7 or more",
+          "function": "first IDs as reckoned",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

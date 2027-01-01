@@ -65,9 +65,9 @@ const SHOW_SECRET: u16 = 0x0010;
 pub(super) const ALL_CATEGORIES: u16 = 0xFF;
 /// The longest name, its terminator counted.
 const NAME: usize = 32;
-/// Where a database's record IDs begin. On the reference the low twelve
-/// bits are 1 and the rest is the system's, and differs between the retail
-/// and the debug ROM [measured: case:datamgr#records/the first ID].
+/// Where the record IDs of a database the reset made begin: on the
+/// reference the low twelve bits are 1 and the rest is drawn as it is made
+/// (`first_id`), here one for all.
 const FIRST_ID: u32 = 0x0000_1001;
 
 /// The most records `DmQuickSort` sorts by insertion, a whole database or
@@ -288,6 +288,20 @@ impl Engine {
         f64::from(u32::try_from(made).unwrap_or(u32::MAX))
     }
 
+    /// The first record's ID of a database made now: a number of
+    /// `SysRandom`'s, the ticks and the seconds, one against the other,
+    /// its low twelve bits over twelve of noughts, and one more; drawn
+    /// again where they come to nought or one [read out: +$DDE0 to +$DE1E;
+    /// measured: case:randomcreate, case:installeddb].
+    fn first_id(&mut self) -> u32 {
+        loop {
+            let seed = self.random_drawn(0) ^ self.events.ticks ^ self.seconds_now();
+            if seed > 1 {
+                return (seed << 12 & 0x00FF_F000) + 1;
+            }
+        }
+    }
+
     /// `Err DmCreateDatabase(UInt16 cardNo, const Char *nameP, UInt32
     /// creator, UInt32 type, Boolean resDB)`: created and modified now,
     /// never backed up [measured: case:createdates, Alog's own read so].
@@ -314,10 +328,7 @@ impl Engine {
         let Some(header) = self.new_header_chunk(80) else {
             return self.dm_error(ERR_MEMORY);
         };
-        // A number of SysRandom's is drawn for each made, a call of 0's,
-        // what it is for not measured [measured: case:randomcreate]. Where
-        // the name or the creator is refused, not measured.
-        self.random_drawn(0);
+        let next_id = self.first_id();
         self.dm.made += 1;
         let id = self.dm.made * 2;
         let now = self.seconds_now();
@@ -329,7 +340,7 @@ impl Engine {
             modification: 0,
             records: Vec::new(),
             opens: 0,
-            next_id: FIRST_ID,
+            next_id,
             app_info: None,
             sort_info: None,
             attributes: if resources { RESOURCE_DATABASE } else { 0 },
@@ -366,7 +377,7 @@ impl Engine {
         if self.dm.databases.iter().any(|database| database.name == name) {
             return self.answer_number(ERR_ALREADY_EXISTS as i32);
         }
-        self.random_drawn(0);
+        let next_id = self.first_id();
         self.dm.made += 1;
         let attributes = self.read16(image + 32)? & !OPEN;
         let mut database = Database {
@@ -377,7 +388,7 @@ impl Engine {
             modification: self.read32(image + 48)?,
             records: Vec::new(),
             opens: 0,
-            next_id: FIRST_ID,
+            next_id,
             app_info: None,
             sort_info: None,
             attributes,
@@ -1677,9 +1688,10 @@ impl Engine {
     /// program (`oracle/host/install.lua`): each resource, or each record
     /// with its attributes, the busy bit off, and unique ID, and its
     /// application information block, its attributes but open, and its
-    /// version. Its dates are made now and its modification number left
-    /// nought, its ID seed the system's: what the installer's calls leave
-    /// of those is not measured. A sort information block is not.
+    /// version; what each of the installer's calls counts in its
+    /// modification number, and its IDs from after those drawn for its
+    /// records [measured: case:installeddb]. Its dates are made now. A sort
+    /// information block is not.
     pub(super) fn installed_database(&mut self, image: &[u8]) -> Result<u32, Stop> {
         let Ok(parsed) = palmloom_pdb::Database::parse(image) else {
             return fault("an installed database that does not read");
@@ -1723,6 +1735,11 @@ impl Engine {
                 Some(self.installed_chunk(bytes)?)
             }
         };
+        // A record made, let go of dirty and its information set, a
+        // resource made, and the header set at the last; an ID drawn for
+        // each record, though it is given the image's.
+        let modification = (records.len() * 4 + resources.len() + 1) as u32;
+        let next_id = self.first_id() + records.len() as u32;
         self.dm.made += 1;
         let id = self.dm.made * 2;
         let now = self.seconds_now();
@@ -1731,10 +1748,10 @@ impl Engine {
             name: parsed.header.name.clone(),
             creator: u32::from_be_bytes(parsed.header.creator.0),
             kind: u32::from_be_bytes(parsed.header.kind.0),
-            modification: 0,
+            modification,
             records,
             opens: 0,
-            next_id: FIRST_ID,
+            next_id,
             app_info,
             sort_info: None,
             attributes: parsed.header.attributes & !OPEN,

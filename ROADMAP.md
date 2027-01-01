@@ -3020,6 +3020,15 @@ full (`unrun8`) brings the system's alert, and the text is refused with the
 selection as it was; the change that failed is counted in the database's
 modification number all the same.
 
+An installed database (`installeddb`) had its next record given an ID from the
+start again, where the device's seed has moved on by a record for each put in
+it: a program that finds its records by ID could have found another's. The seed
+itself is read out of the ROM now, `SysRandom`'s number, the ticks and the
+seconds, one against the other; and a database installed beside a program draws
+one of `SysRandom`'s numbers, so a game with a file of its own had another
+game dealt than the device's. An installed program's own database is dated as it
+was installed, not as its file says.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

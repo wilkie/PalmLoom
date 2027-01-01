@@ -1,0 +1,4 @@
+about = "What installing a database leaves of it: its header, its records and the unique ID its next record is given"
+with = ["game-ilarn-data"]
+configurations = ["iii-30-install"]
+timeout = 300

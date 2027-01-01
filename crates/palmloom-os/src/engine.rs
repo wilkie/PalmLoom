@@ -522,6 +522,13 @@ impl Engine {
         // calls reach the next tick when the device's do.
         self.cycles_counted = self.cpu.cycles;
         self.cpu.cycles += past;
+        // Its database made then by the installer's calls, one counted for
+        // each resource and one for its header set, not as its file has it
+        // [measured: case:installeddb].
+        let (now, resources) = (self.seconds_now(), self.own.1.len() as u32);
+        let header = &mut self.own.0;
+        (header.created, header.modified, header.backed_up) = (now, now, 0);
+        header.modification_number = resources + 1;
         self.launch_registers(0x00D1_EFE8);
     }
 
