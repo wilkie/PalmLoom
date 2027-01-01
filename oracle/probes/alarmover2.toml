@@ -1,0 +1,3 @@
+about = "An alarm over About and an alert"
+configurations = ["iii-30"]
+timeout = 300

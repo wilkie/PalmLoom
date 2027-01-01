@@ -1,0 +1,3 @@
+about = "The events left after CategorySelect"
+configurations = ["iii-30"]
+timeout = 300

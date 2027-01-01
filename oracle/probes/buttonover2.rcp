@@ -1,0 +1,34 @@
+// The form the buttonover2 probe works in: a field, a button, a list, a
+// scroll bar, a menu; and the alert the alarm shows.
+
+MENU ID 1500
+BEGIN
+    PULLDOWN "Form"
+    BEGIN
+        MENUITEM "One" ID 1501 "O"
+        MENUITEM "Two" ID 1502
+    END
+END
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+MENUID 1500
+BEGIN
+    TITLE "Alarms"
+    FIELD ID 1100 AT (10 30 120 24) LEFTALIGN FONT 0 UNDERLINED MULTIPLELINES MAXCHARS 80
+    LIST "one" "two" "three" "four" ID 1101 AT (90 60 50 44) NONUSABLE VISIBLEITEMS 4
+    LIST "red" "green" "blue" ID 1102 AT (10 60 50 33) VISIBLEITEMS 3
+    BUTTON "Button" ID 1103 AT (10 110 50 14)
+    SCROLLBAR ID 1104 AT (150 30 7 60) VALUE 10 MIN 0 MAX 50 PAGESIZE 5
+END
+
+ALERT ID 1200
+INFORMATION
+DEFAULTBUTTON 0
+BEGIN
+    TITLE "Alarm"
+    MESSAGE "An alarm went off."
+    BUTTONS "OK"
+END
+
+STRING ID 1712 "A tip of one line."

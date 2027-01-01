@@ -1,0 +1,214 @@
+{
+  "case": "alarmover1",
+  "caseHash": "sha256:822355de68358b8f6727eab64fd4d28de29481e20a104bb00571f14a8f1756fe",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 20 147 after 4600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tips, alert gone",
+          "function": "picture",
+          "result": "5600"
+        },
+        {
+          "args": "tap 20 147 after 6100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tips, alert gone",
+          "function": "drawn",
+          "result": "95FF1891 3439 0 0 159 159"
+        },
+        {
+          "args": "tips",
+          "function": "event",
+          "result": "6 18 143 at 32"
+        },
+        {
+          "args": "tips",
+          "function": "event",
+          "result": "5 18 143 at 32"
+        },
+        {
+          "args": "tips",
+          "function": "event",
+          "result": "2 20 145 at 32"
+        },
+        {
+          "args": "tips",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "tips",
+          "function": "triggered, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "tips",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "tips",
+          "function": "displayed, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "tap 20 147 after 4600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "day, alert gone",
+          "function": "picture",
+          "result": "5600"
+        },
+        {
+          "args": "tap 80 100 after 6100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "day, alert gone",
+          "function": "drawn",
+          "result": "49E4B96E 5655 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "SelectDay",
+          "result": "1"
+        },
+        {
+          "args": "day",
+          "function": "event",
+          "result": "6 78 97 at 32"
+        },
+        {
+          "args": "day",
+          "function": "event",
+          "result": "5 78 97 at 32"
+        },
+        {
+          "args": "day",
+          "function": "event",
+          "result": "2 80 99 at 32"
+        },
+        {
+          "args": "day",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "day",
+          "function": "triggered, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "day",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "day",
+          "function": "displayed, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "tap 20 147 after 4600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "time, alert gone",
+          "function": "picture",
+          "result": "5600"
+        },
+        {
+          "args": "tap 20 147 after 6100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "time, alert gone",
+          "function": "drawn",
+          "result": "B300582B 6594 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "SelectTimeV33",
+          "result": "1"
+        },
+        {
+          "args": "time",
+          "function": "event",
+          "result": "6 18 143 at 32"
+        },
+        {
+          "args": "time",
+          "function": "event",
+          "result": "5 18 143 at 32"
+        },
+        {
+          "args": "time",
+          "function": "event",
+          "result": "2 20 145 at 32"
+        },
+        {
+          "args": "time",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "time",
+          "function": "triggered, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "time",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "time",
+          "function": "displayed, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "at the end",
+          "function": "drawn",
+          "result": "E1F4D8E6 1930 0 0 159 124"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

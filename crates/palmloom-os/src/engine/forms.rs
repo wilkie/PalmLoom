@@ -5206,6 +5206,19 @@ impl Engine {
         Ok(pressed && self.hard_button(0)?)
     }
 
+    /// Set Date or Set Time over: its own loop has taken the window events
+    /// so far, an alert's over it among them [measured: case:alarmover1];
+    /// those of its leaving say where the pen was last in its window, by a
+    /// tap or as a key ended it [measured: case:buttonover2#day, #time].
+    fn picker_done(&mut self, point: Option<(i32, i32)>) -> Answer {
+        self.events_taken_by_dialog();
+        match point {
+            Some((x, y)) => self.set_last_point((x as i16, y as i16)),
+            None => _ = self.pen_here()?,
+        }
+        Ok(())
+    }
+
     /// Keys the host types, into the field with the focus, when they come
     /// before what is written: whether any did [measured:
     /// case:findcommand2#typed; case:memocatedit#named, a category's

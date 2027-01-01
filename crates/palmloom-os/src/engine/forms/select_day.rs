@@ -108,8 +108,8 @@ impl Engine {
         let (answer, point) = loop {
             let (x, y) = match self.dialog_next()? {
                 Next::Tap(x, y) => (x, y),
-                Next::Left => break (false, (0, 0)),
-                Next::Keys(keys) if self.picker_left(&keys)? => break (false, (0, 0)),
+                Next::Left => break (false, None),
+                Next::Keys(keys) if self.picker_left(&keys)? => break (false, None),
                 Next::Keys(keys) => {
                     self.day_keys(form, chosen, &keys)?;
                     continue;
@@ -124,15 +124,15 @@ impl Engine {
                 self.take_pen_up();
                 if self.button_leaves(x, y) == Some(true) {
                     self.left_by_button(x, y)?;
-                    break (false, point);
+                    break (false, Some(point));
                 }
                 continue;
             }
             if let Some(answer) = self.select_day_tap(form, chosen, point)? {
-                break (answer, point);
+                break (answer, Some(point));
             }
         };
-        self.set_last_point((point.0 as i16, point.1 as i16));
+        self.picker_done(point)?;
         self.erase_form(form)?;
         if was != 0 {
             self.set_active_form(was)?;

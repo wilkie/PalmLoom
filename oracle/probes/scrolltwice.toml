@@ -1,0 +1,3 @@
+about = "A scroll button pressed again: when its key is a double tap"
+configurations = ["iii-30"]
+timeout = 300

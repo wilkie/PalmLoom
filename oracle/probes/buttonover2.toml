@@ -1,0 +1,3 @@
+about = "Hard button 1 over the Tips, Set Date, Set Time, About and an alert"
+configurations = ["iii-30"]
+timeout = 300

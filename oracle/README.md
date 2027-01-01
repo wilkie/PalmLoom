@@ -1242,6 +1242,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `buttontwice` | when a hard button's key is a double tap: how long after the last, held, the pen down between, `KeyRates`' delay |
 | `dialogsleft3`, `dialogsleft4` | the events left after Set Time, About, the keyboard and the Phone Lookup |
 | `keyboardclosed` | how long the keyboard takes to close, by its field's text |
+| `alarmover1`, `alarmover2`, `buttonover2` | an alarm's alert, and the first hard button, over the Tips, Set Date, Set Time, About and an alert |
+| `scrolltwice` | when a scroll button's key is a double tap |
+| `categoryleft` | the events left after a category's popup list and Edit Categories |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

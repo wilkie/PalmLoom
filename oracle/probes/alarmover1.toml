@@ -1,0 +1,3 @@
+about = "An alarm over the Tips, Set Date and Set Time"
+configurations = ["iii-30"]
+timeout = 300

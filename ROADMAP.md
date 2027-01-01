@@ -3152,6 +3152,14 @@ Phone Lookup agree (`dialogsleft3`, `dialogsleft4`). Not followed: a button
 let go while the pen is down gives no second key under MAME, whose interrupt
 as it is let go is what makes that key at all.
 
+Set Date and Set Time left the program the window events of an alarm's
+alert shown over them, which their own loop takes, and said the pen was at
+0,0 where a key ended them (`alarmover1`, `buttonover2`). An alarm over the
+Tips, About and an alert agrees, and hard button 1 over all five
+(`alarmover2`); so do the scroll buttons' double tap (`scrolltwice`) and the
+events left after a category is chosen, none is, or Edit Categories is left
+(`categoryleft`).
+
 ## Risks
 
 
