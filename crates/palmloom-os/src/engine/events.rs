@@ -2242,30 +2242,121 @@ impl Engine {
     }
 
     /// `void SysSleep(Boolean untilReset, Boolean emergency)`: the device
-    /// off, its screen's bits left as they are and nothing run any more.
-    /// The pen does not wake it [measured: case:corpus/lockmeoff, its
-    /// trace: no call after `PenSleep`], nor do the scroll buttons, and
-    /// keys are typed only as an event is asked for [measured:
-    /// case:corpus/appmanoff]. What the other buttons or an alarm would do
-    /// then is not measured.
+    /// off, its screen's bits left as they are, its ticks stopped and its
+    /// clock going on, till a hard button or an alarm wakes it [measured:
+    /// case:wakeup]; neither the pen nor the scroll button does, which the
+    /// system takes out of what wakes it [read out: Palm III ROM 3.0
+    /// +$1E3CA]. Keys are typed only as an event is asked for [measured:
+    /// case:corpus/appmanoff]. With nothing to wake it, nothing is run any
+    /// more.
     pub(super) fn sys_sleep(&mut self) -> Answer {
-        let waking = |later: &Later| match later {
-            Later::Button { character, .. } => !matches!(*character, PAGE_UP | PAGE_DOWN),
-            Later::Key { key: [character, ..], .. } => !matches!(*character, PAGE_UP | PAGE_DOWN),
-            Later::Picture { .. } | Later::Tap { .. } | Later::Stroke { .. } | Later::Keys { .. } => false,
-        };
-        let last = self.events.later.iter().map(|later| match later {
+        self.read_pen_requests();
+        self.masked_buttons_passed();
+        self.keys_pressed_by_now();
+        let wakes = |character: u16| !matches!(character, PAGE_UP | PAGE_DOWN);
+        if self.events.later.iter().any(|later| matches!(later, Later::Key { key: [character, ..], .. } if wakes(*character))) {
+            return fault("SysSleep with a hard button down: not measured");
+        }
+        let button = self.events.later.iter().filter_map(|later| match later {
+            Later::Button { character, at, .. } if wakes(*character) => Some(*at),
+            _ => None,
+        });
+        let button = button.min().map(|at| at.max(self.events.ticks));
+        let seen = self.events.later.iter().map(|later| match later {
             Later::Picture { at, .. } => *at,
             _ => 0,
         });
         // An alarm for after all that is asked for changes nothing seen
         // [measured: case:corpus/lockmebuttons].
-        let till = last.max().unwrap_or(0).saturating_sub(self.events.ticks) / 100 + 1;
-        if self.alarms.any_by(self.seconds_now().saturating_add(till)) || self.events.later.iter().any(waking) {
-            return fault("SysSleep with an alarm set or a key to come: not measured");
+        let last = seen.max().unwrap_or(0).max(self.events.ticks).saturating_add(100);
+        let alarm = self.next_alarm_tick().filter(|&at| button.map_or(at <= last || self.events.later.is_empty(), |button| at < button));
+        let Some(woken) = alarm.or(button) else {
+            self.pictures_taken(None)?;
+            return fault("SysSleep: the device is off, and nothing asked for wakes it");
+        };
+        self.pictures_taken(Some(woken))?;
+        let since = self.seconds_now();
+        self.slept_till(woken);
+        if alarm.is_some() {
+            // The seconds the system counts stand still while it is off but
+            // as a minute turns, and go on from there: an alarm within a
+            // minute wakes it, and its interrupt is taken over and over
+            // till they have come to it [read out: +$193B0, +$1952A;
+            // measured: case:wakeup#an alarm, 394 ticks of four seconds,
+            // and none on the minute].
+            let now = self.seconds_now();
+            let behind = now - since.max(now - now % 60).min(now);
+            self.events.ticks += (behind * 100).saturating_sub(6);
+        } else {
+            self.woken_by_button();
         }
-        self.pictures_taken(None)?;
-        fault("SysSleep: the device is off, and nothing asked for wakes it")
+        Ok(())
+    }
+
+    /// The buttons gone down or let go by now and not yet asked for, their
+    /// keys queued: an interrupt's are, whatever the program does.
+    fn keys_pressed_by_now(&mut self) {
+        let now = self.events.ticks;
+        while let Some(index) = self.events.later.iter().position(|later| {
+            matches!(later, Later::Button { at, .. } | Later::Key { at, .. } if *at <= now)
+        }) {
+            match self.events.later.remove(index) {
+                Some(Later::Button { character, at, early, held }) => self.press_button(character, at, early, held),
+                Some(Later::Key { key, .. }) => self.enqueue_button_key(key),
+                _ => {}
+            }
+        }
+    }
+
+    /// The time passed asleep to a tick there would have been: the ticks
+    /// stay, the clock goes on, and what is asked for comes as much
+    /// sooner by them; what the pen and the scroll button did meanwhile
+    /// was nothing.
+    fn slept_till(&mut self, woken: u32) {
+        let slept = woken - self.events.ticks;
+        let asleep = self.events.ticks;
+        self.events.ticks = woken;
+        let now = self.seconds_now();
+        self.events.ticks = asleep;
+        self.events.clock = self.events.clock.wrapping_add(now.wrapping_sub(self.seconds_now()));
+        self.events.later.retain(|later| match later {
+            Later::Tap { at, .. }
+            | Later::Stroke { at, .. }
+            | Later::Button { character: PAGE_UP | PAGE_DOWN, at, .. }
+            | Later::Key { at, .. } => *at >= woken,
+            Later::Button { .. } | Later::Keys { .. } | Later::Picture { .. } => true,
+        });
+        for later in &mut self.events.later {
+            let (Later::Tap { at, .. }
+            | Later::Stroke { at, .. }
+            | Later::Keys { at, .. }
+            | Later::Button { at, .. }
+            | Later::Key { at, .. }
+            | Later::Picture { at, .. }) = later;
+            *at = at.saturating_sub(slept);
+        }
+    }
+
+    /// The button that woke the device: the keys queued before it let go
+    /// of, and its own queued, a command key with the modifier of one that
+    /// turned it on, never a second press of the last; and its key as it
+    /// is let go as ever [read out: Palm III ROM 3.0 +$1E0BC to +$1E0CE;
+    /// measured: case:wakeup].
+    fn woken_by_button(&mut self) {
+        const POWERED_ON: u16 = 0x0100;
+        let now = self.events.ticks;
+        let woke = self.events.later.iter().position(|later| {
+            matches!(later, Later::Button { character, at, .. } if *at <= now && !matches!(*character, PAGE_UP | PAGE_DOWN))
+        });
+        let Some(Later::Button { character, at, early, held }) = woke.and_then(|index| self.events.later.remove(index)) else {
+            return;
+        };
+        self.events.button_presses.push((character, at, early, held));
+        self.events.last_button = Some(character);
+        self.events.keys.clear();
+        self.enqueue_button_key([character, 0, COMMAND | POWERED_ON]);
+        let key = [character, 0, COMMAND | AUTO_REPEAT];
+        self.events.later.push_back(Later::Key { key, at: at + held, early });
     }
 
     pub(super) fn pictures_taken(&mut self, until: Option<u32>) -> Answer {

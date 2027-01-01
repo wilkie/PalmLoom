@@ -1,0 +1,3 @@
+about = "Asleep by SysSleep, woken by a hard button and by an alarm: the events then"
+configurations = ["iii-30"]
+timeout = 300

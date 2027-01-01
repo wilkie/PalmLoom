@@ -30,11 +30,6 @@ impl Alarms {
     pub(super) fn any_set(&self) -> bool {
         !self.set.is_empty()
     }
-
-    /// Whether one set goes off by a time.
-    pub(super) fn any_by(&self, seconds: u32) -> bool {
-        self.held == 0 && self.set.values().any(|&(_, when)| when <= seconds)
-    }
 }
 
 impl Engine {

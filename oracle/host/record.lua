@@ -591,6 +591,27 @@ keep.spim = mem:install_read_tap(SPIMCONT, SPIMCONT + 1, "SPIMCONT", function(of
   return data
 end)
 
+-- MAME leaves port C's line 4 low. The OS reads it as it is woken, and
+-- where it is low sleeps again (HwrWake, ROM +$4F9E; HwrSleep, +$4F2A): no
+-- button nor alarm ever woke the device. It is high on a Palm III, or none
+-- would. Nothing else reads the port. But a scroll button, which the OS
+-- takes out of those that wake it (KeySleep, +$1E3CA), interrupts here all
+-- the same, down and let go: so the line is high only where a hard button
+-- is down or the clock has an interrupt of its own enabled and pending as
+-- HwrWake, always the first to read it, does; HwrSleep's own reading after
+-- is given the same, however long an alarm's interrupts kept it from it.
+local PCDATA, RTCISR, RTCIENR = 0xFFF410, 0xFFFB0E, 0xFFFB10
+local hwr_wake, woken = nil, false
+keep.portc = mem:install_read_tap(PCDATA, PCDATA + 1, "PCDATA", function(offset, data, mask)
+  local pc = cpu.state["CURPC"].value
+  hwr_wake = hwr_wake or pc
+  if pc == hwr_wake then
+    local hard = tonumber(held_button and held_button.number or "")
+    woken = hard ~= nil or mem:read_u16(RTCISR) & mem:read_u16(RTCIENR) ~= 0
+  end
+  return woken and data | 0x0010 or data
+end)
+
 -- Every instruction the processor runs between two emulated times, for
 -- looking: PALMLOOM_INSTRUCTIONS, "FILE FROM TO", with MAME run with its
 -- debugger (mame.sh), which stops at the start until told to go.

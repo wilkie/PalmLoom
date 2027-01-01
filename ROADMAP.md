@@ -1916,8 +1916,8 @@ column the pen left, and smoothed (`batteryplace`, `batterytaps`,
 `batterylevel`); its replay is the same now.
 
 `SysSleep` turns the device off, its screen left as it is, and the pen does
-not wake it (`corpus/lockmeoff`); what keys, buttons or an alarm do then is
-not measured.
+not wake it (`corpus/lockmeoff`); what a button or an alarm does is
+`wakeup`'s, below.
 
 The replays' taps and pictures come at the host's frames now, not at
 offsets the same for every tap: a hold of 0.3 seconds is 18 of its frames
@@ -3028,6 +3028,18 @@ seconds, one against the other; and a database installed beside a program draws
 one of `SysRandom`'s numbers, so a game with a file of its own had another
 game dealt than the device's. An installed program's own database is dated as it
 was installed, not as its file says.
+
+Nothing woke the device once off, here or on the reference: MAME leaves low the
+line of port C that the ROM reads as it wakes, and sleeps again by. The
+recorder holds it high now, but for the scroll button, which the ROM takes out
+of what wakes it and MAME does not (`host/record.lua`). Off by `SysSleep`, the
+first hard button wakes it (`wakeup`): its ticks stood still and its clock went
+on, and the button's key has the modifier of one that turned it on. An alarm
+wakes it too, and on a whole minute, as the Date Book's are, is gone off at
+once; within a minute the ROM waits as many seconds again as it was off, by a
+fault of its own that PalmLoom has with it. The other hard buttons stop the
+reference's emulator, and Auto-off is not done: a probe's serial port open may
+keep it off, not shown.
 
 ## Risks
 
