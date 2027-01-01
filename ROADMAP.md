@@ -3015,8 +3015,10 @@ not grow was written all the same, over what came after it. It is fatal on the
 device, as are a window, a form, the clipboard and an array of pointers with no
 room, each in its own words; a database is not opened, and told of by an error.
 `FtrSet` with no room is fatal by a fault of the ROM's own, its chunk unlocked
-twice. A field whose text is a record's, with the storage full, is an alert and
-the text refused; PalmLoom refuses to go on there, not measured yet.
+twice. A field whose text is a record's, as Memo Pad's is, with the storage
+full (`unrun8`) brings the system's alert, and the text is refused with the
+selection as it was; the change that failed is counted in the database's
+modification number all the same.
 
 ## Risks
 

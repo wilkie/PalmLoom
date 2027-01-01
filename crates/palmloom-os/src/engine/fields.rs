@@ -18,7 +18,8 @@
 use super::events::EVENT;
 use super::font::{self, Ink};
 use super::window::Mode;
-use super::memory::DYNAMIC;
+use super::memory::{DYNAMIC, STORAGE_HEAP};
+use super::streams::{DM_RESIZE_RECORD, pushed};
 use super::{Answer, Engine, Stop};
 
 // `FieldType`'s fields.
@@ -378,12 +379,7 @@ impl Engine {
         let mut handle = self.read32(field + HANDLE)?;
         let needed = text.len() as u32 + 1;
         let block = u32::from(self.read16(field + BLOCK)?);
-        let size = if typed && block < needed {
-            let most = u32::from(self.read16(field + MAX_CHARS)?) + 1;
-            (block + (block / 5).max(16)).min(most).max(needed)
-        } else {
-            needed
-        };
+        let size = self.block_to_hold(field, needed, typed)?;
         if let Some(&offset) = self.fields.offsets.get(&field)
             && handle != 0
         {
@@ -484,10 +480,63 @@ impl Engine {
         Ok(())
     }
 
+    /// How big a field's block is made to hold so much.
+    fn block_to_hold(&mut self, field: u32, needed: u32, typed: bool) -> Result<u32, Stop> {
+        let block = u32::from(self.read16(field + BLOCK)?);
+        if !typed || block >= needed {
+            return Ok(needed);
+        }
+        let most = u32::from(self.read16(field + MAX_CHARS)?) + 1;
+        Ok((block + (block / 5).max(16)).min(most).max(needed))
+    }
+
+    /// Whether a field whose text is a record's can hold so much, asked
+    /// before anything of it is changed: where there is no room for the
+    /// record grown the system's alert says so, and the text is refused
+    /// [read out: Palm III ROM 3.0 +$355CE to +$3563C, +$364BC, +$33892;
+    /// measured: case:unrun8#full].
+    fn record_grows(&mut self, field: u32, needed: u32, typed: bool) -> Result<bool, Stop> {
+        const DM_SEARCH_RECORD: u16 = 0xA2B2;
+        const NO_ROOM: u16 = 10013;
+        let (handle, block) = (self.read32(field + HANDLE)?, u32::from(self.read16(field + BLOCK)?));
+        if handle == 0 || block >= needed {
+            return Ok(true);
+        }
+        let (chunk, whole) = self.handle_chunk(handle)?;
+        if self.heap_of(chunk) != Some(STORAGE_HEAP) {
+            return Ok(true);
+        }
+        let size = whole + self.block_to_hold(field, needed, typed)? - block;
+        let locked = self.fields.locked.contains(&(field, handle));
+        if locked {
+            self.unlock_handle(handle)?;
+        }
+        let grows = self.resize_handle(handle, size)? == 0;
+        if grows {
+            self.resize_handle(handle, whole)?;
+        } else {
+            // Asked of the Data Manager too, in vain.
+            let out = self.cpu.registers.sp() - 4;
+            let index = self.ask(DM_SEARCH_RECORD, &pushed().long(handle).long(out))?.0;
+            let reference = self.read32(out)?;
+            self.ask(DM_RESIZE_RECORD, &pushed().long(reference).word(index as u16).long(size))?;
+        }
+        if locked {
+            self.lock_handle(handle)?;
+        }
+        let (chunk, _) = self.handle_chunk(handle)?;
+        let offset = self.fields.offsets.get(&field).copied().unwrap_or(0);
+        self.write32(field + TEXT, chunk + offset)?;
+        if !grows {
+            self.alert(NO_ROOM, [0; 3])?;
+        }
+        Ok(grows)
+    }
+
     /// A field's text's chunk made a size, its lock let go meanwhile. No
-    /// room for a record's is an alert, and the text refused; for one of
-    /// the dynamic heap's it is fatal [read out: +$355C0; measured:
-    /// case:unrun7#full].
+    /// room for one of the dynamic heap's is fatal [read out: +$355C0;
+    /// measured: case:unrun7#full]; a record's is asked after before
+    /// (`record_grows`).
     fn text_sized(&mut self, field: u32, handle: u32, size: u32) -> Answer {
         let locked = self.fields.locked.contains(&(field, handle));
         if locked {
@@ -502,7 +551,7 @@ impl Engine {
         }
         let (chunk, _) = self.handle_chunk(handle)?;
         if self.heap_of(chunk) != Some(DYNAMIC) {
-            return super::fault("a record's field with no room to grow: not measured");
+            return super::fault("a record's field given text there is no room for");
         }
         super::fatal("Field.c", 2665, "Memory reallocation error")
     }
@@ -1218,6 +1267,9 @@ impl Engine {
             (at, at)
         };
         if whole.len() - (to - from) + text.len() > usize::from(self.read16(field + MAX_CHARS)?) {
+            return Ok(false);
+        }
+        if !self.record_grows(field, (whole.len() - (to - from) + text.len()) as u32 + 1, typed)? {
             return Ok(false);
         }
         self.unselected(field)?;

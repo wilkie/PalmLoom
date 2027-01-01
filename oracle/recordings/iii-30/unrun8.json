@@ -1,0 +1,404 @@
+{
+  "case": "unrun8",
+  "caseHash": "sha256:8d62466f2032cf90020aafbd913994813a9969967a83ce104f805f6eb545b670",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "before",
+          "function": "events",
+          "result": "5 "
+        },
+        {
+          "args": "before",
+          "function": "FldGetTextPtr",
+          "result": "Milk, bread"
+        },
+        {
+          "args": "before",
+          "function": "FldGetInsPtPosition",
+          "result": "11"
+        },
+        {
+          "args": "before",
+          "function": "selected from",
+          "result": "11"
+        },
+        {
+          "args": "before",
+          "function": "selected to",
+          "result": "11"
+        },
+        {
+          "args": "before",
+          "function": "FldGetTextAllocatedSize",
+          "result": "12"
+        },
+        {
+          "args": "before",
+          "function": "MemHandleSize",
+          "result": "12"
+        },
+        {
+          "args": "before",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "before",
+          "function": "modification number",
+          "result": "2"
+        },
+        {
+          "args": "tap 20 143 after 1500",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "full",
+          "function": "FldInsert",
+          "result": "0"
+        },
+        {
+          "args": "full",
+          "function": "drawn",
+          "result": "8140E3FC 1247 0 0 159 84"
+        },
+        {
+          "args": "full",
+          "function": "events",
+          "result": "6 5 2 "
+        },
+        {
+          "args": "full",
+          "function": "FldGetTextPtr",
+          "result": "Milk, bread"
+        },
+        {
+          "args": "full",
+          "function": "FldGetInsPtPosition",
+          "result": "11"
+        },
+        {
+          "args": "full",
+          "function": "selected from",
+          "result": "11"
+        },
+        {
+          "args": "full",
+          "function": "selected to",
+          "result": "11"
+        },
+        {
+          "args": "full",
+          "function": "FldGetTextAllocatedSize",
+          "result": "12"
+        },
+        {
+          "args": "full",
+          "function": "MemHandleSize",
+          "result": "12"
+        },
+        {
+          "args": "full",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "full",
+          "function": "modification number",
+          "result": "3"
+        },
+        {
+          "args": "tap 20 143 after 1500",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "full",
+          "function": "FldInsert, over a selection",
+          "result": "0"
+        },
+        {
+          "args": "over a selection",
+          "function": "events",
+          "result": "6 5 2 "
+        },
+        {
+          "args": "over a selection",
+          "function": "FldGetTextPtr",
+          "result": "Milk, bread"
+        },
+        {
+          "args": "over a selection",
+          "function": "FldGetInsPtPosition",
+          "result": "11"
+        },
+        {
+          "args": "over a selection",
+          "function": "selected from",
+          "result": "0"
+        },
+        {
+          "args": "over a selection",
+          "function": "selected to",
+          "result": "4"
+        },
+        {
+          "args": "over a selection",
+          "function": "FldGetTextAllocatedSize",
+          "result": "12"
+        },
+        {
+          "args": "over a selection",
+          "function": "MemHandleSize",
+          "result": "12"
+        },
+        {
+          "args": "over a selection",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "over a selection",
+          "function": "modification number",
+          "result": "4"
+        },
+        {
+          "args": "tap 20 143 after 1500",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "typed",
+          "function": "events",
+          "result": "4 6 5 2 "
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "3A4CAB89 1226 0 0 159 84"
+        },
+        {
+          "args": "typed",
+          "function": "FldGetTextPtr",
+          "result": "Milk, bread"
+        },
+        {
+          "args": "typed",
+          "function": "FldGetInsPtPosition",
+          "result": "11"
+        },
+        {
+          "args": "typed",
+          "function": "selected from",
+          "result": "3"
+        },
+        {
+          "args": "typed",
+          "function": "selected to",
+          "result": "3"
+        },
+        {
+          "args": "typed",
+          "function": "FldGetTextAllocatedSize",
+          "result": "12"
+        },
+        {
+          "args": "typed",
+          "function": "MemHandleSize",
+          "result": "12"
+        },
+        {
+          "args": "typed",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "typed",
+          "function": "modification number",
+          "result": "5"
+        },
+        {
+          "args": "with room",
+          "function": "FldInsert",
+          "result": "1"
+        },
+        {
+          "args": "with room",
+          "function": "drawn",
+          "result": "A1F05A92 1588 0 0 159 84"
+        },
+        {
+          "args": "with room",
+          "function": "events",
+          "result": "17 "
+        },
+        {
+          "args": "with room",
+          "function": "FldGetTextPtr",
+          "result": "Milk, breadand some more words than it has room for"
+        },
+        {
+          "args": "with room",
+          "function": "FldGetInsPtPosition",
+          "result": "51"
+        },
+        {
+          "args": "with room",
+          "function": "selected from",
+          "result": "3"
+        },
+        {
+          "args": "with room",
+          "function": "selected to",
+          "result": "3"
+        },
+        {
+          "args": "with room",
+          "function": "FldGetTextAllocatedSize",
+          "result": "52"
+        },
+        {
+          "args": "with room",
+          "function": "MemHandleSize",
+          "result": "52"
+        },
+        {
+          "args": "with room",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "with room",
+          "function": "modification number",
+          "result": "5"
+        },
+        {
+          "args": "with room",
+          "function": "FldInsert, over a selection",
+          "result": "1"
+        },
+        {
+          "args": "over a selection",
+          "function": "events",
+          "result": "17 "
+        },
+        {
+          "args": "over a selection",
+          "function": "FldGetTextPtr",
+          "result": "and some more words than it has room for, breadand some more words than it has room for"
+        },
+        {
+          "args": "over a selection",
+          "function": "FldGetInsPtPosition",
+          "result": "40"
+        },
+        {
+          "args": "over a selection",
+          "function": "selected from",
+          "result": "0"
+        },
+        {
+          "args": "over a selection",
+          "function": "selected to",
+          "result": "0"
+        },
+        {
+          "args": "over a selection",
+          "function": "FldGetTextAllocatedSize",
+          "result": "88"
+        },
+        {
+          "args": "over a selection",
+          "function": "MemHandleSize",
+          "result": "88"
+        },
+        {
+          "args": "over a selection",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "over a selection",
+          "function": "modification number",
+          "result": "5"
+        },
+        {
+          "args": "typed",
+          "function": "events",
+          "result": "4 "
+        },
+        {
+          "args": "typed",
+          "function": "drawn",
+          "result": "A63E1253 1872 0 0 159 84"
+        },
+        {
+          "args": "typed",
+          "function": "FldGetTextPtr",
+          "result": "and some more words than it has room forZ, breadand some more words than it has room for"
+        },
+        {
+          "args": "typed",
+          "function": "FldGetInsPtPosition",
+          "result": "41"
+        },
+        {
+          "args": "typed",
+          "function": "selected from",
+          "result": "3"
+        },
+        {
+          "args": "typed",
+          "function": "selected to",
+          "result": "3"
+        },
+        {
+          "args": "typed",
+          "function": "FldGetTextAllocatedSize",
+          "result": "105"
+        },
+        {
+          "args": "typed",
+          "function": "MemHandleSize",
+          "result": "105"
+        },
+        {
+          "args": "typed",
+          "function": "attributes",
+          "result": "96"
+        },
+        {
+          "args": "typed",
+          "function": "modification number",
+          "result": "5"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

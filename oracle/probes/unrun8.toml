@@ -1,0 +1,3 @@
+about = "A field whose text is a record's, with the storage full: text put in, over a selection and typed, the system's alert, and again with room"
+configurations = ["iii-30"]
+timeout = 300
