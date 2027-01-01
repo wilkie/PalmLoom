@@ -1,0 +1,604 @@
+{
+  "case": "datezoo10",
+  "caseHash": "sha256:f79f7de3682e091169761cffa1f5113f72a51b8b4e594d7d6aaf1a82ed69de63",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 open",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 7 1 2 6 0:11. 1:11. 2:22. 3:11. 4:11. 5:11. 6:11. - - |5 "
+        },
+        {
+          "args": "0 open",
+          "function": "drawn",
+          "result": "B791FAFF 2334 0 0 159 159"
+        },
+        {
+          "args": "stroke 156,53 55,66 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "1 drag",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 6 0:11. 1:11. 2:22. 3:11. 4:11. 5:11. 6:11. - - |1 2 "
+        },
+        {
+          "args": "1 drag",
+          "function": "drawn",
+          "result": "B791FAFF 2334 0 0 159 159"
+        },
+        {
+          "args": "stroke 92,27 146,35 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "2 drag",
+          "function": "day",
+          "result": "-1 -1 1 0 0 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 4:11. 5:11. 6:11. - - |1 18 2001 19 2001 0 2 2 "
+        },
+        {
+          "args": "2 drag",
+          "function": "drawn",
+          "result": "2456B7B4 2708 0 0 159 159"
+        },
+        {
+          "args": "tap 104 35 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "3 text",
+          "function": "day",
+          "result": "-1 -1 1 10 10 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 4:11. 5:11. 6:11. - - |1 s0 18 2001 19 2001 1 2 2 "
+        },
+        {
+          "args": "3 text",
+          "function": "drawn",
+          "result": "9A568052 2708 0 0 159 159"
+        },
+        {
+          "args": "4 grab",
+          "function": "day",
+          "result": "-1 -1 1 5 5 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 4:11. 5:11. 6:11. - - |s1 "
+        },
+        {
+          "args": "4 grab",
+          "function": "drawn",
+          "result": "E2A06B46 2708 0 0 159 159"
+        },
+        {
+          "args": "tap 55 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "5 delete",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 6 1 2 5 0:11. 1:11. 2:22. 3:11. 5:11. 6:11. - - - |1 s4 7 2004 9 2004 2 "
+        },
+        {
+          "args": "5 delete",
+          "function": "drawn",
+          "result": "5398D724 2216 0 0 159 159"
+        },
+        {
+          "args": "tap 16 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "6 new",
+          "function": "day",
+          "result": "-1 -1 1 0 0 1 7 1 2 6 0:11. 1:11. 2:22. 3:11. 12:11. 5:11. 6:11. - - |1 7 2003 9 2003 2 "
+        },
+        {
+          "args": "6 new",
+          "function": "drawn",
+          "result": "7CBA4698 2656 0 0 159 159"
+        },
+        {
+          "args": "7 flag",
+          "function": "day",
+          "result": "-1 -1 1 0 0 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 12:11. 5:11. 6:11. - - |"
+        },
+        {
+          "args": "7 flag",
+          "function": "drawn",
+          "result": "7CBA4698 2656 0 0 159 159"
+        },
+        {
+          "args": "8 type",
+          "function": "day",
+          "result": "-1 -1 1 17 17 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 12:11. 5:11. 6:11. - - |"
+        },
+        {
+          "args": "8 type",
+          "function": "drawn",
+          "result": "ACFC019D 2787 0 0 159 159"
+        },
+        {
+          "args": "9 type",
+          "function": "day",
+          "result": "-1 -1 1 22 22 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 12:11. 5:11. 6:11. - - |"
+        },
+        {
+          "args": "9 type",
+          "function": "drawn",
+          "result": "2D614FB2 2864 0 0 159 159"
+        },
+        {
+          "args": "10 flag",
+          "function": "day",
+          "result": "-1 -1 1 22 22 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 12:11. 5:11. 6:11. - - |"
+        },
+        {
+          "args": "10 flag",
+          "function": "drawn",
+          "result": "2D614FB2 2864 0 0 159 159"
+        },
+        {
+          "args": "11 type",
+          "function": "day",
+          "result": "-1 -1 1 23 23 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 12:11. 5:11. 6:11. - - |"
+        },
+        {
+          "args": "11 type",
+          "function": "drawn",
+          "result": "CE8C3FE9 2890 0 0 159 159"
+        },
+        {
+          "args": "12 press",
+          "function": "day",
+          "result": "-1 -1 1 24 24 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 12:22. 5:11. 6:11. - - |16 0 "
+        },
+        {
+          "args": "12 press",
+          "function": "drawn",
+          "result": "240D9B44 2947 0 0 159 159"
+        },
+        {
+          "args": "tap 20 67 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "13 time",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 6 0:11. 1:11. 2:22. 3:11. 12:22. 5:11. 6:11. - - |1 s4 18 2001 2 "
+        },
+        {
+          "args": "13 time",
+          "function": "drawn",
+          "result": "16C6A037 2914 0 0 159 159"
+        },
+        {
+          "args": "tap 16 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "14 new",
+          "function": "day",
+          "result": "-1 -1 1 0 0 1 7 1 2 6 0:11. 1:11. 2:22. 3:11. 13:11. 12:22. 5:11. - - |1 7 2003 9 2003 2 "
+        },
+        {
+          "args": "14 new",
+          "function": "drawn",
+          "result": "D44C5586 2617 0 0 159 159"
+        },
+        {
+          "args": "15 flag",
+          "function": "day",
+          "result": "-1 -1 1 0 0 1 0 1 2 6 0:11. 1:11. 2:22. 3:11. 13:11. 12:22. 5:11. - - |"
+        },
+        {
+          "args": "15 flag",
+          "function": "drawn",
+          "result": "D44C5586 2617 0 0 159 159"
+        },
+        {
+          "args": "16 release",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 6 0:11. 1:11. 2:22. 3:11. 13:11. 12:22. 5:11. - - |s4 "
+        },
+        {
+          "args": "16 release",
+          "function": "drawn",
+          "result": "E6876EF5 2584 0 0 159 159"
+        },
+        {
+          "args": "tap 16 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "17 new",
+          "function": "day",
+          "result": "-1 -1 1 0 0 1 7 1 2 6 0:11. 1:11. 2:22. 3:11. 14:11. 13:11. 12:22. - - |1 7 2003 9 2003 2 "
+        },
+        {
+          "args": "17 new",
+          "function": "drawn",
+          "result": "80E04359 2545 0 0 159 159"
+        },
+        {
+          "args": "tap 16 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "18 new",
+          "function": "day",
+          "result": "-1 -1 1 0 0 1 8 1 2 7 0:11. 1:11. 2:22. 3:11. 15:11. 14:11. 13:11. 12:11. - |1 s4 7 2003 9 2003 2 "
+        },
+        {
+          "args": "18 new",
+          "function": "drawn",
+          "result": "423E4D56 2600 0 0 159 159"
+        },
+        {
+          "args": "tap 55 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "19 delete",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 7 1 2 6 0:11. 1:11. 2:22. 3:11. 14:11. 13:11. 12:22. - - |1 s4 7 2004 9 2004 2 "
+        },
+        {
+          "args": "19 delete",
+          "function": "drawn",
+          "result": "B22B782A 2512 0 0 159 159"
+        },
+        {
+          "args": "tap 55 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "20 delete",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 7 1 2 6 0:11. 1:11. 2:22. 3:11. 13:11. 12:22. 5:11. - - |1 7 2004 9 2004 2 "
+        },
+        {
+          "args": "20 delete",
+          "function": "drawn",
+          "result": "E6876EF5 2584 0 0 159 159"
+        },
+        {
+          "args": "tap 123 7 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "21 day",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 4 1 2 3 20:22. 21:11. 22:11. 23:11. - - - - - |1 7 2014 9 2014 2 "
+        },
+        {
+          "args": "21 day",
+          "function": "drawn",
+          "result": "397248FD 2056 0 0 159 159"
+        },
+        {
+          "args": "tap 93 58 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "22 text",
+          "function": "day",
+          "result": "-1 -1 1 5 5 1 0 1 2 3 20:22. 21:11. 22:11. 23:11. - - - - - |1 18 2001 19 2001 2 2 2 "
+        },
+        {
+          "args": "22 text",
+          "function": "drawn",
+          "result": "89D75187 2089 0 0 159 159"
+        },
+        {
+          "args": "tap 19 75 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "23 time",
+          "function": "day",
+          "result": "-1 -1 1 5 5 1 0 1 2 3 20:22. 21:11. 22:11. 23:11. - - - - - |1 2 "
+        },
+        {
+          "args": "23 time",
+          "function": "drawn",
+          "result": "89D75187 2089 0 0 159 159"
+        },
+        {
+          "args": "tap 55 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "24 delete",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 3 1 2 2 20:22. 21:11. 23:11. - - - - - - |1 s2 7 2004 9 2004 2 "
+        },
+        {
+          "args": "24 delete",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "25 remove",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 3 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "25 remove",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "stroke 59,39 137,50 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "26 drag",
+          "function": "day",
+          "result": "-1 -1 1 36 52 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |1 18 2001 19 2001 0 2 2 "
+        },
+        {
+          "args": "26 drag",
+          "function": "drawn",
+          "result": "4863089D 1989 0 0 159 159"
+        },
+        {
+          "args": "27 grab",
+          "function": "day",
+          "result": "-1 -1 1 36 52 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "27 grab",
+          "function": "drawn",
+          "result": "4863089D 1989 0 0 159 159"
+        },
+        {
+          "args": "28 press",
+          "function": "day",
+          "result": "-1 -1 1 36 52 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "28 press",
+          "function": "drawn",
+          "result": "4863089D 1989 0 0 159 159"
+        },
+        {
+          "args": "29 flag",
+          "function": "day",
+          "result": "-1 -1 1 36 52 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "29 flag",
+          "function": "drawn",
+          "result": "4863089D 1989 0 0 159 159"
+        },
+        {
+          "args": "30 redraw",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 3 1 2 2 20:22. 21:11. 23:11. - - - - - - |s0 "
+        },
+        {
+          "args": "30 redraw",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "tap 27 31 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "31 time",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |1 2 "
+        },
+        {
+          "args": "31 time",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "stroke 68,76 150,89 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "32 drag",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |1 2 "
+        },
+        {
+          "args": "32 drag",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "33 flag",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "33 flag",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "34 flag",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "34 flag",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "35 type",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "35 type",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "36 invalid",
+          "function": "day",
+          "result": "1 0 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "36 invalid",
+          "function": "drawn",
+          "result": "62B9B363 2268 0 0 159 159"
+        },
+        {
+          "args": "37 flag",
+          "function": "day",
+          "result": "1 0 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "37 flag",
+          "function": "drawn",
+          "result": "62B9B363 2268 0 0 159 159"
+        },
+        {
+          "args": "tap 22 54 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "38 time",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 2 2 20:22. 21:11. 23:11. - - - - - - |1 18 2001 2 "
+        },
+        {
+          "args": "38 time",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "39 invalid",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 3 1 2 2 20:22. 21:11. 23:11. - - - - - - |"
+        },
+        {
+          "args": "39 invalid",
+          "function": "drawn",
+          "result": "84CE932B 1938 0 0 159 159"
+        },
+        {
+          "args": "40 press",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 2 1 1 1 21:11. 23:11. - - - - - - - |"
+        },
+        {
+          "args": "40 press",
+          "function": "drawn",
+          "result": "D318B224 1483 0 0 159 159"
+        },
+        {
+          "args": "41 type",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 1 1 21:11. 23:11. - - - - - - - |"
+        },
+        {
+          "args": "41 type",
+          "function": "drawn",
+          "result": "D318B224 1483 0 0 159 159"
+        },
+        {
+          "args": "42 remove",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 2 1 1 1 21:11. 23:11. - - - - - - - |"
+        },
+        {
+          "args": "42 remove",
+          "function": "drawn",
+          "result": "D318B224 1483 0 0 159 159"
+        },
+        {
+          "args": "43 type",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 1 1 21:11. 23:11. - - - - - - - |"
+        },
+        {
+          "args": "43 type",
+          "function": "drawn",
+          "result": "D318B224 1483 0 0 159 159"
+        },
+        {
+          "args": "tap 77 72 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "44 text",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 1 1 21:11. 23:11. - - - - - - - |1 2 "
+        },
+        {
+          "args": "44 text",
+          "function": "drawn",
+          "result": "D318B224 1483 0 0 159 159"
+        },
+        {
+          "args": "45 grab",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 1 1 21:11. 23:11. - - - - - - - |"
+        },
+        {
+          "args": "45 grab",
+          "function": "drawn",
+          "result": "D318B224 1483 0 0 159 159"
+        },
+        {
+          "args": "46 flag",
+          "function": "day",
+          "result": "-1 -1 0 65535 65535 0 0 1 1 1 21:11. 23:11. - - - - - - - |"
+        },
+        {
+          "args": "46 flag",
+          "function": "drawn",
+          "result": "D318B224 1483 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

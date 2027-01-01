@@ -1,0 +1,3 @@
+about = "A dialog and an alert over one form and two, with too little memory to save what is behind them: the forms under told to draw again as it goes"
+configurations = ["iii-30"]
+timeout = 400

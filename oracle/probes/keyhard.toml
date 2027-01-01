@@ -1,0 +1,3 @@
+about = "KeyCurrentState while the first hard button and each half of the scroll button is held, and the keys queued, masked or not"
+configurations = ["iii-30"]
+timeout = 300

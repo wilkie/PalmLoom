@@ -1,0 +1,3 @@
+about = "FrmDoDialog of forms with a table whose rows the program draws, or loads the text of, tapped and answered"
+configurations = ["iii-30"]
+timeout = 400

@@ -1,0 +1,3 @@
+about = "A list of names with a field to look one up, a popup and arrows as the Address Book has them, used in a pseudo-random order, seed 2"
+configurations = ["iii-30"]
+timeout = 900

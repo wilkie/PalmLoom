@@ -1,0 +1,35 @@
+// Forms under a dialog drawn with too little memory to save what is behind it.
+FORM ID 2000 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Under"
+    LABEL "gypsy quay" ID 2001 AT (4 60) FONT 0
+    LABEL "top line" ID 2002 AT (4 18) FONT 1
+    BUTTON "Go" ID 2003 AT (5 140 36 12)
+    FIELD ID 2004 AT (4 90 100 12) EDITABLE UNDERLINED SINGLELINE MAXCHARS 20
+END
+
+FORM ID 2100 AT (20 30 90 50)
+USABLE
+FRAME
+BEGIN
+    LABEL "between" ID 2101 AT (5 20) FONT 0
+END
+
+FORM ID 2200 AT (2 50 156 90)
+USABLE
+MODAL
+SAVEBEHIND
+BEGIN
+    TITLE "Over"
+    LABEL "Ask" ID 2201 AT (5 20) FONT 0
+    BUTTON "OK" ID 2202 AT (5 72 36 12)
+END
+
+ALERT ID 2300
+CONFIRMATION
+BEGIN
+    TITLE "Ask"
+    MESSAGE "Really?"
+    BUTTONS "Yes" "No"
+END

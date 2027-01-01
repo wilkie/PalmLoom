@@ -2584,7 +2584,7 @@ impl Engine {
             }
             Some(Later::Key { key, at, early }) => {
                 self.woken_by_key(at, early);
-                self.enqueue_key(key);
+                self.enqueue_button_key(key);
             }
             _ => {}
         }
@@ -2612,9 +2612,18 @@ impl Engine {
         self.events.button_presses.push((character, at, early, held));
         let again = self.events.last_button.replace(character) == Some(character);
         let modifiers = if again { COMMAND | AUTO_REPEAT } else { COMMAND };
-        self.enqueue_key([character, 0, modifiers]);
+        self.enqueue_button_key([character, 0, modifiers]);
         let key = [character, 0, COMMAND | AUTO_REPEAT];
         self.events.later.push_back(Later::Key { key, at: at + held, early });
+    }
+
+    /// A hard button's key queued, as it goes down or is let go, but where
+    /// `KeySetMask` has masked it then: none is [read out: Palm III ROM 3.0
+    /// +$1E09A to +$1E0B4; measured: case:keyhard#1 masked, #up masked].
+    fn enqueue_button_key(&mut self, key: [u16; 3]) {
+        if Self::button_bit(key[0]).is_none_or(|bit| bit & self.key_mask != 0) {
+            self.enqueue_key(key);
+        }
     }
 
     /// The processor woken by a hard button's key, so many clocks before a
@@ -2686,7 +2695,7 @@ impl Engine {
             })
         {
             match self.events.later.remove(index) {
-                Some(Later::Key { key, .. }) => self.enqueue_key(key),
+                Some(Later::Key { key, .. }) => self.enqueue_button_key(key),
                 Some(Later::Button { character, at, early, held }) => {
                     self.press_button(character, at, early, held);
                 }
@@ -2698,7 +2707,7 @@ impl Engine {
                 Later::Keys { text, at, into, .. } if at < ticks || (at == ticks && into <= now) => {
                     self.type_keys(&text);
                 }
-                Later::Key { key, at, .. } if at <= ticks => self.enqueue_key(key),
+                Later::Key { key, at, .. } if at <= ticks => self.enqueue_button_key(key),
                 Later::Button { character, at, early, held } if at <= ticks => {
                     self.press_button(character, at, early, held);
                 }

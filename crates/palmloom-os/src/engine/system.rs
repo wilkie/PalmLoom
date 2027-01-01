@@ -1209,6 +1209,7 @@ impl Engine {
 const KEY_GLOBALS_POINTER: u32 = 0x188;
 const KEY_GLOBALS: u32 = 0x0001_5262;
 const KEYS_DOWN: u32 = 4;
+const KEYS_MASK: u32 = 5;
 const KEYS_UP_FOR: u32 = 6;
 const KEYS_LAST_TICK: u32 = 14;
 const KEYS_LAST: u32 = 20;
@@ -1233,14 +1234,19 @@ impl Engine {
     /// The hard buttons down now, a bit each; none for one not measured.
     pub(super) fn key_state(&self) -> Option<u8> {
         self.buttons_down().into_iter().try_fold(0, |state, character| {
-            let bit = match character {
-                super::events::PAGE_UP => 2,
-                super::events::PAGE_DOWN => 4,
-                super::events::HARD_KEYS => 8,
-                _ => return None,
-            };
-            Some(state | bit)
+            Self::button_bit(character).map(|bit| state | bit)
         })
+    }
+
+    /// A hard button's bit, by its key's character; none for one not
+    /// measured.
+    pub(super) fn button_bit(character: u16) -> Option<u8> {
+        match character {
+            super::events::PAGE_UP => Some(2),
+            super::events::PAGE_DOWN => Some(4),
+            super::events::HARD_KEYS => Some(8),
+            _ => None,
+        }
     }
 
     /// The Key Manager's globals as a program finds them, and their
@@ -1278,13 +1284,14 @@ impl Engine {
     }
 
     /// `UInt32 KeySetMask(UInt32 keyMask)`: the mask before, all the keys
-    /// after a reset, only its lowest byte kept [read out: Palm III ROM 3.0
-    /// +$1DF42; measured: case:leftzoo#12]. What a key masked does is not yet modelled: the host
-    /// presses none.
+    /// after a reset, only its lowest byte kept, in the Key Manager's
+    /// globals [read out: Palm III ROM 3.0 +$1DF42; measured:
+    /// case:leftzoo#12]. A button masked gives no key, `KeyCurrentState` telling it all the
+    /// same [measured: case:keyhard].
     pub(super) fn key_set_mask(&mut self) -> Answer {
         let mask = self.arg32(0)? as u8;
         self.cpu.registers.d[0] = u32::from(std::mem::replace(&mut self.key_mask, mask));
-        Ok(())
+        self.write(KEY_GLOBALS + KEYS_MASK, &[mask])
     }
 }
 

@@ -129,6 +129,8 @@ const FRM_LOAD: u16 = 0x17;
 const FRM_OPEN: u16 = 0x18;
 const FRM_GOTO: u16 = 0x19;
 const FRM_UPDATE: u16 = 0x1A;
+/// `FrmHandleEvent`'s trap.
+const FRM_HANDLE_EVENT: u16 = 0xA17A;
 const MENU_EVENT: u16 = 21;
 const FRM_CLOSE: u16 = 0x1C;
 const FRM_SAVE: u16 = 0x1B;
@@ -965,20 +967,58 @@ impl Engine {
     }
 
     /// Where a form that saves what is behind it had nothing saved, the
-    /// forms shown there drawn again by an update event each, and the
-    /// display's clip left all of it [read out: Palm III ROM 3.0 +$3D028;
-    /// measured: case:dlgzoo3, no other form there].
-    fn drawn_again_behind(&mut self, [left, top, width, height]: [i32; 4]) -> Answer {
-        let open: Vec<u32> = self.forms.open.iter().map(|&(form, _)| form).collect();
-        for form in open {
-            if self.read16(form + ATTR)? & VISIBLE == 0 {
+    /// forms shown there drawn again, and the display's clip left all of
+    /// it: from the front, each given a made `frmUpdateEvent` straight to
+    /// its handler, it active, its window drawn in and its clip what the
+    /// form erased covered of it, and where that does not take it, to
+    /// `FrmHandleEvent`. What is left to cover ends above each form done,
+    /// and no more are done once one reaches as high: a form behind it
+    /// stays erased at its sides [read out: Palm III ROM 3.0 +$3D028;
+    /// measured: case:lowsave; case:dlgzoo3, no other form there].
+    fn drawn_again_behind(&mut self, covered: [i32; 4]) -> Answer {
+        /// The event's update code, of a form the system has drawn again.
+        const REDRAW: u16 = 0x8000;
+        let [left, top, width, mut height] = covered;
+        let (was, draw, sp) = (self.forms.active, self.draw, self.cpu.registers.sp());
+        let forms: Vec<u32> = self.windows_from_front();
+        for form in forms {
+            if !self.forms.open.iter().any(|&(open, _)| open == form) || self.read16(form + ATTR)? & VISIBLE == 0 {
                 continue;
             }
-            let (_, [l, t, w, h]) = self.window_rectangles(form)?;
-            if l.max(left) < (l + w).min(left + width) && t.max(top) < (t + h).min(top + height) {
-                return fault("a form erased with nothing saved behind it, over another: not measured");
+            let (window, framed) = self.window_rectangles(form)?;
+            let (from, above) = (framed[0].max(left), framed[1].max(top));
+            let wide = (framed[0] + framed[2]).min(left + width) - from;
+            let tall = (framed[1] + framed[3]).min(top + height) - above;
+            if wide <= 0 || tall <= 0 {
+                continue;
             }
+            self.forms.active = form;
+            self.draw = form;
+            let clip = self.drawing_clip()?;
+            self.clip_to([from - window[0], above - window[1], wide, tall])?;
+            let event = sp - super::events::EVENT as u32;
+            let mut made = [0; super::events::EVENT];
+            made[..2].copy_from_slice(&FRM_UPDATE.to_be_bytes());
+            made[10..12].copy_from_slice(&REDRAW.to_be_bytes());
+            self.write(event, &made)?;
+            self.cpu.registers.set_sp(event);
+            let handler = self.read32(form + HANDLER)?;
+            let taken = handler != 0 && self.call_now(handler, &event.to_be_bytes())? & 0xFF != 0;
+            if !taken {
+                // By its routine, for a table's own code to be called from.
+                let arguments = [form.to_be_bytes(), event.to_be_bytes()].concat();
+                self.call_now(super::routine(FRM_HANDLE_EVENT), &arguments)?;
+            }
+            self.cpu.registers.set_sp(sp);
+            self.draw = form;
+            self.clip_to([clip.left, clip.top, clip.right - clip.left, clip.bottom - clip.top])?;
+            if framed[1] <= top {
+                break;
+            }
+            height = framed[1] - top;
         }
+        self.forms.active = was;
+        self.draw = draw;
         self.display_clip_whole()
     }
 

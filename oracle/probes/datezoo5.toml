@@ -1,0 +1,3 @@
+about = "A table of times and texts as the Date Book's day view, rows put in and taken out as they are edited, in a pseudo-random order, seed 5"
+configurations = ["iii-30"]
+timeout = 900

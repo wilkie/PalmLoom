@@ -692,6 +692,13 @@ impl Engine {
         };
         if let Some([x, y, wide, tall]) = bounds {
             let wide = self.text_wide(item, wide)?;
+            // No taller than what is left of the table below its top, but
+            // where it is past the foot: a line that does not fit is not
+            // drawn [read out: +$4C81A to +$4C868; measured:
+            // case:datezoo6#22].
+            let [_, top, _, height] = self.rect_at_table(table)?;
+            let left = top + height - y;
+            let tall = if left < 0 { tall } else { tall.min(left) };
             self.write_rectangle(field + 2, [x, y, wide, tall])?;
         }
         self.write(field + 38, &[self.byte(item + ITEM_FONT)?])?;

@@ -1417,6 +1417,11 @@ impl Engine {
         Ok(())
     }
 
+    /// The windows there are, the first, made last, before the others.
+    pub(super) fn windows_from_front(&self) -> Vec<u32> {
+        self.windows.iter().rev().map(|window| window.handle).collect()
+    }
+
     pub(super) fn win_set_draw_window(&mut self) -> Answer {
         let window = self.window(self.arg32(0)?)?;
         self.cpu.registers.a[0] = self.draw;

@@ -1,0 +1,94 @@
+{
+  "case": "keyhard",
+  "caseHash": "sha256:d4befd25b7f16f7994222b68378b78e1acb018daae763aa246eb13d6bafb4ba5",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "press 1 after 100",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "1",
+          "function": "held",
+          "result": "0 8 0 8 0 | 516 8 516 136"
+        },
+        {
+          "args": "press up after 100",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "up",
+          "function": "held",
+          "result": "0 2 0 2 0 | 11 8 11 136"
+        },
+        {
+          "args": "press down after 100",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "down",
+          "function": "held",
+          "result": "0 4 0 4 0 | 12 8 12 136"
+        },
+        {
+          "args": "press 1 after 100",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "1 masked",
+          "function": "held",
+          "result": "0 8 0 8 0 |"
+        },
+        {
+          "args": "press up after 100",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "up masked",
+          "function": "held",
+          "result": "0 2 0 2 0 |"
+        },
+        {
+          "args": "press down after 100",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "down masked",
+          "function": "held",
+          "result": "0 4 0 4 0 | 12 8 12 136"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

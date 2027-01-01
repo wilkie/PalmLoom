@@ -2907,6 +2907,22 @@ drawn able to scroll and is not. `KeySetMask` keeps a byte. And arrows shown
 on a form that is not are drawn. An insertion point of a height below nought
 is not measured, and stops a program.
 
+Programs as the Address Book's list (`addrzoo`, eight seeds: rows the program
+draws, a field that looks a name up, arrows that repeat) and the Date Book's
+day view (`datezoo`, ten: texts edited in place, rows put in and taken out)
+parted in one thing: a text in a table's last row, less than a line of it
+above the table's foot, is not drawn at all.
+
+Of what stopped a program here as not measured, most needs memory to run out
+in the middle of a call. One that a program comes to by showing an alert is
+measured (`lowsave`): with 4,000 bytes or fewer of the dynamic heap free
+nothing is saved behind a dialog, and as it goes each form it covered is given
+a `frmUpdateEvent` straight to its handler, the clip what was covered, and
+`FrmHandleEvent` if that does not take it. A hard button masked by
+`KeySetMask` gives no key, as it goes down or is let go, though
+`KeyCurrentState` tells it (`keyhard`); `FrmDoDialog` with a table whose rows
+the program draws or loads (`dlgtable`) agreed as it was.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
