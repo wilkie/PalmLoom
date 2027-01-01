@@ -1,0 +1,173 @@
+about = "PhoneLog: tapped and typed at, a third play"
+program = "game-phonelog"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [153, 65]
+
+[[timeline]]
+at = 2.35
+tap = [50, 112]
+
+[[timeline]]
+at = 3.10
+tap = [24, 151]
+
+[[timeline]]
+at = 4.30
+picture = "p0"
+
+[[timeline]]
+at = 4.65
+tap = [18, 150]
+
+[[timeline]]
+at = 5.40
+tap = [101, 23]
+
+[[timeline]]
+at = 6.00
+tap = [89, 81]
+
+[[timeline]]
+at = 6.80
+picture = "p1"
+
+[[timeline]]
+at = 7.15
+tap = [69, 148]
+
+[[timeline]]
+at = 7.75
+button = "down"
+
+[[timeline]]
+at = 8.50
+tap = [80, 154]
+
+[[timeline]]
+at = 9.45
+picture = "p2"
+
+[[timeline]]
+at = 9.80
+tap = [99, 137]
+
+[[timeline]]
+at = 10.55
+tap = [144, 24]
+
+[[timeline]]
+at = 11.30
+tap = [16, 151]
+
+[[timeline]]
+at = 12.25
+picture = "p3"
+
+[[timeline]]
+at = 12.60
+tap = [14, 206]
+
+[[timeline]]
+at = 13.50
+tap = [75, 6]
+
+[[timeline]]
+at = 14.20
+tap = [81, 42]
+
+[[timeline]]
+at = 15.20
+tap = [14, 206]
+
+[[timeline]]
+at = 16.10
+tap = [75, 6]
+
+[[timeline]]
+at = 16.80
+tap = [81, 31]
+
+[[timeline]]
+at = 17.80
+tap = [14, 206]
+
+[[timeline]]
+at = 18.70
+tap = [75, 6]
+
+[[timeline]]
+at = 19.40
+tap = [20, 20]
+
+[[timeline]]
+at = 20.60
+picture = "p4"
+
+[[timeline]]
+at = 20.95
+tap = [80, 154]
+
+[[timeline]]
+at = 21.70
+tap = [24, 151]
+
+[[timeline]]
+at = 22.70
+keys = "."
+
+[[timeline]]
+at = 23.50
+picture = "p5"
+
+[[timeline]]
+at = 23.85
+tap = [24, 151]
+
+[[timeline]]
+at = 24.60
+tap = [80, 151]
+
+[[timeline]]
+at = 25.35
+tap = [50, 112]
+
+[[timeline]]
+at = 26.55
+picture = "p6"
+
+[[timeline]]
+at = 26.90
+tap = [133, 130]
+
+[[timeline]]
+at = 27.50
+tap = [124, 103]
+
+[[timeline]]
+at = 28.10
+keys = "12"
+
+[[timeline]]
+at = 28.90
+picture = "p7"
+
+[[timeline]]
+at = 29.25
+tap = [106, 152]
+
+[[timeline]]
+at = 30.25
+tap = [50, 112]
+
+[[timeline]]
+at = 31.25
+tap = [117, 38]
+
+[[timeline]]
+at = 32.45
+picture = "p8"

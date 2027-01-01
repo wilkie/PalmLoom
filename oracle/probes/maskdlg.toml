@@ -1,0 +1,3 @@
+about = "The scroll and hard buttons in the system's dialogs and a popup list, masked by KeySetMask"
+configurations = ["iii-30"]
+timeout = 390

@@ -1,0 +1,149 @@
+about = "MoonMan: tapped and typed at, a third play"
+program = "game-moonman"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.65
+button = "down"
+
+[[timeline]]
+at = 3.70
+tap = [21, 146]
+
+[[timeline]]
+at = 4.50
+picture = "p0"
+
+[[timeline]]
+at = 4.85
+tap = [80, 85]
+
+[[timeline]]
+at = 5.60
+tap = [63, 46]
+
+[[timeline]]
+at = 6.20
+button = "down"
+
+[[timeline]]
+at = 7.15
+picture = "p1"
+
+[[timeline]]
+at = 7.50
+button = "up"
+
+[[timeline]]
+at = 8.55
+button = "down"
+
+[[timeline]]
+at = 9.60
+tap = [16, 151]
+
+[[timeline]]
+at = 10.55
+picture = "p2"
+
+[[timeline]]
+at = 10.90
+tap = [67, 82]
+
+[[timeline]]
+at = 11.65
+tap = [63, 46]
+
+[[timeline]]
+at = 12.25
+tap = [21, 146]
+
+[[timeline]]
+at = 13.05
+picture = "p3"
+
+[[timeline]]
+at = 13.40
+button = "up"
+
+[[timeline]]
+at = 14.15
+button = "up"
+
+[[timeline]]
+at = 14.90
+button = "down"
+
+[[timeline]]
+at = 15.55
+picture = "p4"
+
+[[timeline]]
+at = 15.90
+tap = [74, 86]
+
+[[timeline]]
+at = 16.65
+button = "down"
+
+[[timeline]]
+at = 17.10
+button = "down"
+
+[[timeline]]
+at = 18.05
+picture = "p5"
+
+[[timeline]]
+at = 18.40
+button = "down"
+
+[[timeline]]
+at = 19.15
+button = "down"
+
+[[timeline]]
+at = 19.90
+button = "down"
+
+[[timeline]]
+at = 20.85
+picture = "p6"
+
+[[timeline]]
+at = 21.20
+button = "down"
+
+[[timeline]]
+at = 21.95
+tap = [16, 151]
+
+[[timeline]]
+at = 22.95
+button = "down"
+
+[[timeline]]
+at = 23.60
+picture = "p7"
+
+[[timeline]]
+at = 23.95
+button = "down"
+
+[[timeline]]
+at = 24.40
+button = "down"
+
+[[timeline]]
+at = 24.85
+tap = [76, 89]
+
+[[timeline]]
+at = 25.65
+picture = "p8"

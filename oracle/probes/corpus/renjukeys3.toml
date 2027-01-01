@@ -1,0 +1,181 @@
+about = "Renju: tapped and typed at, a third play"
+program = "game-renju"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 206]
+
+[[timeline]]
+at = 2.50
+tap = [75, 6]
+
+[[timeline]]
+at = 3.20
+tap = [20, 53]
+
+[[timeline]]
+at = 4.20
+tap = [14, 206]
+
+[[timeline]]
+at = 5.10
+tap = [75, 6]
+
+[[timeline]]
+at = 5.80
+tap = [81, 20]
+
+[[timeline]]
+at = 6.80
+tap = [137, 7]
+
+[[timeline]]
+at = 8.00
+picture = "p0"
+
+[[timeline]]
+at = 8.35
+tap = [16, 151]
+
+[[timeline]]
+at = 8.95
+keys = "7"
+
+[[timeline]]
+at = 9.55
+tap = [59, 7]
+
+[[timeline]]
+at = 10.35
+picture = "p1"
+
+[[timeline]]
+at = 10.70
+tap = [80, 151]
+
+[[timeline]]
+at = 11.30
+tap = [59, 7]
+
+[[timeline]]
+at = 11.90
+keys = "a"
+
+[[timeline]]
+at = 12.70
+picture = "p2"
+
+[[timeline]]
+at = 13.05
+tap = [137, 7]
+
+[[timeline]]
+at = 14.05
+tap = [150, 7]
+
+[[timeline]]
+at = 15.05
+tap = [80, 143]
+
+[[timeline]]
+at = 15.85
+picture = "p3"
+
+[[timeline]]
+at = 16.20
+tap = [59, 7]
+
+[[timeline]]
+at = 16.80
+tap = [14, 206]
+
+[[timeline]]
+at = 17.70
+tap = [15, 6]
+
+[[timeline]]
+at = 18.40
+tap = [20, 42]
+
+[[timeline]]
+at = 19.40
+tap = [93, 7]
+
+[[timeline]]
+at = 20.20
+picture = "p4"
+
+[[timeline]]
+at = 20.55
+tap = [93, 7]
+
+[[timeline]]
+at = 21.30
+tap = [137, 7]
+
+[[timeline]]
+at = 22.05
+tap = [14, 206]
+
+[[timeline]]
+at = 22.95
+tap = [45, 6]
+
+[[timeline]]
+at = 23.65
+tap = [51, 31]
+
+[[timeline]]
+at = 24.85
+picture = "p5"
+
+[[timeline]]
+at = 25.20
+tap = [93, 7]
+
+[[timeline]]
+at = 26.20
+tap = [24, 151]
+
+[[timeline]]
+at = 26.95
+keys = "a"
+
+[[timeline]]
+at = 27.75
+picture = "p6"
+
+[[timeline]]
+at = 28.10
+tap = [59, 7]
+
+[[timeline]]
+at = 29.10
+tap = [150, 7]
+
+[[timeline]]
+at = 29.70
+tap = [137, 7]
+
+[[timeline]]
+at = 30.85
+tap = [6, 153]
+
+[[timeline]]
+at = 31.60
+picture = "p7"
+
+[[timeline]]
+at = 31.85
+tap = [93, 7]
+
+[[timeline]]
+at = 32.85
+keys = "12"
+
+[[timeline]]
+at = 33.65
+picture = "p8"

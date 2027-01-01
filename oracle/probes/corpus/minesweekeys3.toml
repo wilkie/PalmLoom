@@ -1,0 +1,165 @@
+about = "MineSweeper: tapped and typed at, a third play"
+program = "game-mineswee"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 148]
+
+[[timeline]]
+at = 2.60
+tap = [24, 148]
+
+[[timeline]]
+at = 3.20
+tap = [24, 148]
+
+[[timeline]]
+at = 4.40
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [24, 148]
+
+[[timeline]]
+at = 5.50
+tap = [111, 126]
+
+[[timeline]]
+at = 6.50
+tap = [24, 148]
+
+[[timeline]]
+at = 7.70
+picture = "p1"
+
+[[timeline]]
+at = 8.05
+tap = [16, 151]
+
+[[timeline]]
+at = 8.65
+tap = [24, 148]
+
+[[timeline]]
+at = 9.65
+tap = [14, 90]
+
+[[timeline]]
+at = 10.60
+picture = "p2"
+
+[[timeline]]
+at = 10.95
+keys = "."
+
+[[timeline]]
+at = 11.55
+tap = [20, 37]
+
+[[timeline]]
+at = 12.55
+tap = [20, 48]
+
+[[timeline]]
+at = 13.50
+picture = "p3"
+
+[[timeline]]
+at = 13.85
+tap = [24, 148]
+
+[[timeline]]
+at = 14.85
+tap = [20, 59]
+
+[[timeline]]
+at = 15.60
+tap = [20, 70]
+
+[[timeline]]
+at = 16.80
+picture = "p4"
+
+[[timeline]]
+at = 17.15
+tap = [24, 148]
+
+[[timeline]]
+at = 17.90
+tap = [20, 37]
+
+[[timeline]]
+at = 18.50
+keys = "x\ny"
+
+[[timeline]]
+at = 19.30
+picture = "p5"
+
+[[timeline]]
+at = 19.65
+tap = [80, 151]
+
+[[timeline]]
+at = 20.65
+tap = [42, 126]
+
+[[timeline]]
+at = 21.65
+tap = [24, 148]
+
+[[timeline]]
+at = 22.85
+picture = "p6"
+
+[[timeline]]
+at = 23.20
+keys = "12"
+
+[[timeline]]
+at = 23.80
+tap = [115, 148]
+
+[[timeline]]
+at = 24.80
+tap = [14, 206]
+
+[[timeline]]
+at = 25.70
+tap = [75, 6]
+
+[[timeline]]
+at = 26.40
+tap = [20, 20]
+
+[[timeline]]
+at = 27.60
+picture = "p7"
+
+[[timeline]]
+at = 27.95
+tap = [14, 206]
+
+[[timeline]]
+at = 28.85
+tap = [15, 6]
+
+[[timeline]]
+at = 29.55
+tap = [81, 53]
+
+[[timeline]]
+at = 30.55
+tap = [24, 148]
+
+[[timeline]]
+at = 31.55
+tap = [16, 151]
+
+[[timeline]]
+at = 32.35
+picture = "p8"

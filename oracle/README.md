@@ -1208,6 +1208,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `lowsave` | A dialog and an alert shown with no more than 4,000 bytes of the dynamic heap free, over one form and two, with handlers that take the `frmUpdateEvent`, do not, or are not there: what each is told, and pictures after |
 | `netlibopen` | The Net library opened and closed by a program with nothing set up: errors, the open count, ticks by eights, the screen; with it closed, open once and twice, a host by name and by numbers, and what is told of it, a socket opened, sent from, read, connected and closed; settings of wrong lengths and of other interfaces |
 | `setinfo` | `DmSetDatabaseInfo` of names taken, empty and too long, and of a database in the ROM; a search that finds nothing; a handle with its top bit turned over |
+| `maskdlg` | The scroll button's halves pressed while `FrmHelp`, a popup list, `FrmAlert` and `FrmDoDialog` wait, all buttons taken, all masked by `KeySetMask`, the lower half alone; the first hard button masked in an alert: pictured after each, the answers, the keys after |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

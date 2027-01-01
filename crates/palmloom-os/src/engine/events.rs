@@ -1098,6 +1098,7 @@ impl Engine {
     /// [measured: case:popuptyped; case:corpus/wrldtimekeys, traced].
     pub(super) fn silkscreen_later(&mut self) -> Result<Option<SilkTap>, super::Stop> {
         self.read_pen_requests();
+        self.masked_buttons_passed();
         let next = self
             .events
             .later
@@ -2402,6 +2403,7 @@ impl Engine {
 
     fn button_keys_due(&mut self, singly: bool) -> Option<(u16, u32)> {
         self.read_pen_requests();
+        self.masked_buttons_passed();
         let (index, _) = self.next_coming()?;
         if !matches!(self.events.later.get(index), Some(Later::Button { .. } | Later::Key { .. })) {
             return None;
@@ -2430,10 +2432,34 @@ impl Engine {
         }
     }
 
+    /// The buttons `KeySetMask` has masked that come next, and their keys
+    /// as they are let go, passed over: whatever waits is given none
+    /// [measured: case:maskdlg].
+    fn masked_buttons_passed(&mut self) {
+        while let Some((index, _)) = self.next_coming() {
+            let character = match &self.events.later[index] {
+                Later::Button { character, .. } | Later::Key { key: [character, ..], .. } => *character,
+                _ => break,
+            };
+            if self.button_unmasked(character) {
+                break;
+            }
+            if let Some(Later::Button { character, at, early, held }) = self.events.later.remove(index) {
+                self.events.button_presses.push((character, at, early, held));
+            }
+        }
+    }
+
+    /// Whether a key is no button's `KeySetMask` has masked.
+    fn button_unmasked(&self, character: u16) -> bool {
+        Self::button_bit(character).is_none_or(|bit| bit & self.key_mask != 0)
+    }
+
     /// Whether a scroll button pressed is what comes next: the time then
     /// passed to its going down, for a menu it closes.
     pub(super) fn scroll_button_down(&mut self) -> bool {
         self.read_pen_requests();
+        self.masked_buttons_passed();
         let Some((index, _)) = self.next_coming() else {
             return false;
         };
@@ -2621,7 +2647,7 @@ impl Engine {
     /// `KeySetMask` has masked it then: none is [read out: Palm III ROM 3.0
     /// +$1E09A to +$1E0B4; measured: case:keyhard#1 masked, #up masked].
     fn enqueue_button_key(&mut self, key: [u16; 3]) {
-        if Self::button_bit(key[0]).is_none_or(|bit| bit & self.key_mask != 0) {
+        if self.button_unmasked(key[0]) {
             self.enqueue_key(key);
         }
     }

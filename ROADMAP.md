@@ -2936,10 +2936,15 @@ Not done: the Network panel's Connect, which wants the PPP interface's
 settings kept; PilHack, which shows low memory.
 
 Third plays of the corpus's programs, those with the most different pictures
-of seventeen seeds, recorded (`corpus/NAMEkeys3`): of the first twenty-six
-twenty-two agree. Left out: BigClip, which scrolls a step each time the insertion point
-is due to turn, a menu opened as one was due; AlphaQ and Balloon, which move
-by themselves; Caviste, which shows memory never set.
+of seventeen seeds, recorded (`corpus/NAMEkeys3`): of the first forty
+thirty-one agree, none of the rest by a fault found. Left out: BigClip, which
+scrolls a step each time the insertion point is due to turn, a menu opened as
+one was due; AlphaQ, Balloon, Maze Race, PiloWorm, Plumb, PocketRace and
+RingTris, which move by themselves; Caviste, which shows memory never set.
+
+A button `KeySetMask` has masked is given to nothing that waits inside a call
+either: it pages no help and no popup list, and the first hard button ends no
+alert (`maskdlg`).
 
 ## Risks
 

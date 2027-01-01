@@ -1,0 +1,26 @@
+// The forms and texts of the maskdlg probe.
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+  TITLE "Masked"
+  LIST "Item 1" "Item 2" "Item 3" "Item 4" "Item 5" "Item 6" "Item 7" "Item 8" "Item 9" "Item 10" "Item 11" "Item 12" "Item 13" "Item 14" "Item 15" "Item 16" "Item 17" "Item 18" "Item 19" "Item 20" ID 1200 AT (20 20 80 66) NONUSABLE VISIBLEITEMS 6
+END
+
+FORM ID 1300 AT (2 60 156 98)
+USABLE
+MODAL
+BEGIN
+  TITLE "Dialog"
+  FIELD ID 1301 AT (10 20 120 48) MAXCHARS 80 EDITABLE UNDERLINED LEFTALIGN
+  BUTTON "OK" ID 1302 AT (8 80 36 12)
+END
+
+ALERT ID 1000
+INFORMATION
+BEGIN
+  TITLE "Alert"
+  MESSAGE "An alert of the probe's."
+  BUTTONS "OK"
+END
+
+STRING ID 1712 "Line 1 of the tip, of some words.\nLine 2 of the tip, of some words.\nLine 3 of the tip, of some words.\nLine 4 of the tip, of some words.\nLine 5 of the tip, of some words.\nLine 6 of the tip, of some words.\nLine 7 of the tip, of some words.\nLine 8 of the tip, of some words.\nLine 9 of the tip, of some words.\nLine 10 of the tip, of some words.\nLine 11 of the tip, of some words.\nLine 12 of the tip, of some words.\nLine 13 of the tip, of some words.\nLine 14 of the tip, of some words.\nLine 15 of the tip, of some words.\nLine 16 of the tip, of some words.\nLine 17 of the tip, of some words.\nLine 18 of the tip, of some words.\nLine 19 of the tip, of some words.\nLine 20 of the tip, of some words.\nLine 21 of the tip, of some words.\nLine 22 of the tip, of some words.\nLine 23 of the tip, of some words.\nLine 24 of the tip, of some words.\nLine 25 of the tip, of some words.\nLine 26 of the tip, of some words.\nLine 27 of the tip, of some words.\nLine 28 of the tip, of some words.\nLine 29 of the tip, of some words.\nLine 30 of the tip, of some words."

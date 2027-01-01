@@ -1,0 +1,157 @@
+about = "Overload: tapped and typed at, a third play"
+program = "game-overload"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 151]
+
+[[timeline]]
+at = 2.35
+tap = [24, 25]
+
+[[timeline]]
+at = 3.35
+tap = [18, 146]
+
+[[timeline]]
+at = 4.15
+picture = "p0"
+
+[[timeline]]
+at = 4.50
+keys = "."
+
+[[timeline]]
+at = 5.10
+button = "up"
+
+[[timeline]]
+at = 5.85
+tap = [141, 84]
+
+[[timeline]]
+at = 6.65
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+tap = [89, 99]
+
+[[timeline]]
+at = 7.75
+button = "down"
+
+[[timeline]]
+at = 8.50
+tap = [54, 146]
+
+[[timeline]]
+at = 9.70
+picture = "p2"
+
+[[timeline]]
+at = 10.05
+tap = [52, 114]
+
+[[timeline]]
+at = 10.65
+tap = [115, 99]
+
+[[timeline]]
+at = 11.65
+tap = [141, 99]
+
+[[timeline]]
+at = 12.85
+picture = "p3"
+
+[[timeline]]
+at = 13.20
+tap = [49, 80]
+
+[[timeline]]
+at = 13.80
+tap = [18, 116]
+
+[[timeline]]
+at = 14.55
+tap = [115, 99]
+
+[[timeline]]
+at = 15.35
+picture = "p4"
+
+[[timeline]]
+at = 15.70
+tap = [52, 114]
+
+[[timeline]]
+at = 16.30
+keys = "12"
+
+[[timeline]]
+at = 16.90
+tap = [24, 151]
+
+[[timeline]]
+at = 17.70
+picture = "p5"
+
+[[timeline]]
+at = 18.05
+tap = [141, 84]
+
+[[timeline]]
+at = 18.80
+tap = [54, 146]
+
+[[timeline]]
+at = 19.55
+tap = [115, 84]
+
+[[timeline]]
+at = 20.35
+picture = "p6"
+
+[[timeline]]
+at = 20.70
+tap = [116, 102]
+
+[[timeline]]
+at = 21.30
+tap = [60, 128]
+
+[[timeline]]
+at = 21.90
+tap = [14, 206]
+
+[[timeline]]
+at = 22.80
+tap = [45, 6]
+
+[[timeline]]
+at = 23.50
+tap = [51, 42]
+
+[[timeline]]
+at = 24.70
+picture = "p7"
+
+[[timeline]]
+at = 25.05
+tap = [154, 142]
+
+[[timeline]]
+at = 25.80
+tap = [56, 50]
+
+[[timeline]]
+at = 26.80
+keys = "a"
+
+[[timeline]]
+at = 27.60
+picture = "p8"
