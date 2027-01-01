@@ -1260,6 +1260,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launchbeside`, `launchbeside2` | King and YahtC, which deal by the ticks, run twice: the same deal only where a launch, and the Tips, take the device's time |
 | `wakeinside` | `EvtWakeup` before a wait of the system's own (an alert, a popup list, a button held, a menu): which wait takes its `nilEvent` |
 | `trapcost47` | WinDrawLine and WinEraseLine timed: across, down and aslant, of several lengths and slopes, and cut by the display's edge |
+| `trapcost48` | WinDrawBitmap of bitmaps not compressed: five widths at the sixteen columns of a word, and three heights |
+| `trapcost49` | The same of bitmaps compressed by rows, every byte of a row changing, half, and none |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

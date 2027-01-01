@@ -227,13 +227,6 @@ reason = "The picture falls as the game draws a box while it starts, its window 
 [[gap]]
 case = "corpus/tjtaps"
 configuration = "iii-30-install"
-where = { function = "drawn", args = "p2" }
-kind = "gap"
-reason = "The game draws a row every 2,240 clocks, some 74 a tick, waiting in HwrDelay between them: PalmLoom's calls keep within 0.05 of a tick of the reference's before the picture, or half a tick (traced), a few rows of it."
-
-[[gap]]
-case = "corpus/tjtaps"
-configuration = "iii-30-install"
 where = { function = "drawn", args = "p8" }
 kind = "gap"
 reason = "The game draws a row every 2,240 clocks, some 74 a tick, waiting in HwrDelay between them: PalmLoom's calls keep within 0.05 of a tick of the reference's before the picture, or half a tick (traced), a few rows of it."
@@ -267,13 +260,6 @@ kind = "gap"
 reason = "Two pixels: the game copies to its form a window off the screen it never cleared, only erased with round corners, which leave the four at its corners as WinCreateOffscreenWindow's memory had them, and what the reference's heap last held there is not kept."
 
 [[gap]]
-case = "trapcost32"
-configuration = "iii-30"
-kind = "gap"
-agree = "9/13"
-reason = "Within a tick of 4,000 calls. What its halves part by, and PAC by, is the stack: WinDrawBitmap clears a bitmap there, 1,423 clocks where it begins within a long and 1,540 where it begins one (traced step by step)."
-
-[[gap]]
 case = "corpus/balloonkeys"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "p15" }
@@ -286,12 +272,6 @@ where = { function = "ticks" }
 kind = "gap"
 agree = "10/13"
 reason = "Within a tick of 20 draws. The clocks of a character are PalmLoom's one figure for all, fitted to these and to trapcost34's; the reference's differ by the glyphs."
-
-[[gap]]
-case = "trapcost33"
-kind = "gap"
-agree = "23/26"
-reason = "Within a tick of 1,000 calls: the clocks are fitted to these by words and rows, not a rule read out."
 
 [[gap]]
 case = "trapcost34"
@@ -380,13 +360,6 @@ case = "scratchregs"
 kind = "gap"
 agree = "29/45"
 reason = "What a routine leaves in D1 and D2, which no caller may rely on, by its own working: a text's last width, a line's mask, an event's place in its queue. PalmLoom leaves the dispatcher's work there, and what a dozen of the calls leave whatever they are asked; the rest turns on arguments and on the routine's inside."
-
-[[gap]]
-case = "corpus/tjtaps"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "p2" }
-kind = "gap"
-reason = "The game waits in some 25,000 delays of a hundred microseconds while it draws, and ours take 5 clocks more each of 2,360, 0.4 of a tick by the eighth second and 0.7 by the sixteenth (traced, delay by delay; its delays of 20 and 50 milliseconds agree). After a tick's interrupt more of ours miss a turn of the timer and wait for the next; why is not found."
 
 [[gap]]
 case = "corpus/tjtaps"

@@ -1,0 +1,3 @@
+about = "As trapcost, of WinDrawBitmap uncompressed: five widths at the sixteen columns of a word, and three heights"
+configurations = ["iii-30"]
+timeout = 300

@@ -73,8 +73,8 @@ impl Engine {
             self.write16(place, attr | USABLE)?;
             let clocks = self.object_clocks(form, kind, at);
             self.write16(place, attr)?;
-            // A bitmap's 5,000 more than drawn with its form.
-            return Ok(LITTLE + clocks? + if kind == BITMAP { 5_000.0 } else { 0.0 });
+            // A bitmap's 1,500 more than drawn with its form.
+            return Ok(LITTLE + clocks? + if kind == BITMAP { 1_500.0 } else { 0.0 });
         }
         Ok(match kind {
             LABEL => {

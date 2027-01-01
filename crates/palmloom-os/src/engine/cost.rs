@@ -362,7 +362,15 @@ impl Engine {
             (0xA060, true) => 7_750.0 + 391.0 * self.own_position(kind, id),
             (0xA060, false) => 5_770.0 + 391.0 * self.own_position(kind, id),
             (_, true) => 7_800.0 + 403.6 * self.own_position(kind, id),
-            (_, false) => 29_810.0 + self.own_search(6),
+            (_, false) => {
+                // Then through the system's: to its place there, the
+                // probe's 46th, or past all of its 125 and not found
+                // (Pocket Racer's `tAIS`, traced).
+                let after = self.system_resource_index(kind, id).map_or(30_460.0, |at| {
+                    403.6 * (f64::from(u32::try_from(at).unwrap_or(u32::MAX)) - 46.0)
+                });
+                29_810.0 + after + self.own_search(6)
+            }
         }
     }
 
@@ -687,18 +695,11 @@ impl Engine {
         for (index, word) in (0..).zip(&mut words) {
             *word = self.read16(bitmap + index * 2).unwrap_or(0);
         }
-        self.bitmap_clocks(&words, (self.arg16(4)? as i16, self.arg16(6)? as i16), bitmap > self.machine.screen_start)
+        self.bitmap_clocks(&words, (self.arg16(4)? as i16, self.arg16(6)? as i16), bitmap > self.drawn_in()?.bits_at())
     }
 
     /// The same of a bitmap's first words, at a point.
     pub(super) fn bitmap_clocks(&self, head: &[u16; 9], (x, y): (i16, i16), above: bool) -> Result<f64, super::Stop> {
-        // All but its `MemSet` and `ScrCopyRectangle` 5,718; these where
-        // its bitmap on the stack begins a long (`bitmap_aligned`) and by
-        // the words of the display a row of it spans, each of 38 bitmaps
-        // drawn a thousand times or more to within 40 clocks, but one 123
-        // (case:trapcost3, case:trapcost10, case:trapcost16,
-        // case:trapcost32, case:trapcost33, traced step by step).
-        const AROUND: f64 = 5_718.0 + 1_540.0;
         let [width, height, row_bytes, flags, ..] = *head;
         // None of it in the clip, no bit is copied (PAC's 8 by 8 below the
         // display and right of it, traced: case:corpus/pac).
@@ -707,7 +708,9 @@ impl Engine {
         let down = clip.bottom.min(i32::from(y) + i32::from(height as i16)) - clip.top.max(i32::from(y));
         if across <= 0 || down <= 0 {
             // 52 more off the screen (Pocket Racer's, traced).
-            return Ok(if self.drawing_offscreen()? { 7_162.0 } else { 7_110.0 });
+            // Right of it 35 less than below (case:trapcost32).
+            let right = if across <= 0 { 35.0 } else { 0.0 };
+            return Ok(if self.drawing_offscreen()? { 7_162.0 } else { 7_125.0 - right });
         }
         if self.drawn_in()?.depth() == 2 {
             return self.gray_bitmap_clocks(head, (x, y), (across, down));
@@ -717,68 +720,50 @@ impl Engine {
         let shown = f64::from(down) / f64::from(height as i16);
         let height = f64::from(down);
         let offscreen = self.drawing_offscreen()?;
-        let last = x + (width as i16).max(1) - 1;
-        let words = last.div_euclid(16) - x.div_euclid(16) + 1;
+        // The words of the window's bits a row spans, from its own corner.
+        let first = self.drawn_in()?.origin().0 + i32::from(x);
+        let last = first + i32::from(width as i16).max(1) - 1;
+        let words = last.div_euclid(16) - first.div_euclid(16) + 1;
         if flags & 0x8000 != 0 {
-            // Compressed by rows: 11,955 (a word
-            // across, 11,920, off the screen 11,632, or
-            // 11,512 where it spans two of the window's, and 340 less at row
-            // 0: Pocket Racer's, traced), and a row 968 and 115.9 a byte,
-            // and 11.8 a byte that differs from the row above, which is
-            // what the packed bytes hold past a flag byte for each eight
-            // (64 and 128 across, 16 and 64 down, every byte differing
-            // and none past the first row, at column 8: case:trapcost8). Of
-            // a word within one of the display's, 163 a row less (10 by 16
-            // at column 0, case:trapcost33, and at 1, 2, 6, 101 and 102,
-            // Pocket Racer's, traced).
+            // Compressed by rows: 11,875 (off the screen 288 less of a word
+            // across, and 120 less again where it spans two of the window's:
+            // Pocket Racer's, traced), 340 less at row 0; and a row 968,
+            // 115.9 a byte and 11.8 a byte (14.3 in a row of one word) that
+            // differs from the row above,
+            // which is what the packed bytes hold past a flag byte for each
+            // eight; less where the row spans no more of the display's
+            // words than its own (five widths at sixteen columns,
+            // case:trapcost49, traced row by row, and case:trapcost8).
             let groups = f64::from(row_bytes.div_ceil(8));
             let packed = f64::from(head[8]);
             let differing = ((packed - 2.0) * shown - height * groups).max(0.0);
-            let row = if row_bytes <= 2 && words == 1 { 805.0 } else { 968.0 };
-            let part = match (row_bytes <= 2, offscreen, words) {
-                (true, false, _) => 11_770.0,
-                (true, true, 1) => 11_482.0,
-                (true, true, _) => 11_362.0,
-                _ => 11_920.0,
+            let row = match (words * 2 <= i32::from(row_bytes), row_bytes) {
+                (true, ..=2) => 804.0,
+                (true, 3..=4) => 864.0,
+                (true, _) => 870.0,
+                (_, ..=2) => 963.0,
+                _ => 968.0,
+            };
+            let byte = if row_bytes <= 2 { 14.3 } else { 11.8 };
+            let part = match (row_bytes <= 2 && offscreen, words) {
+                (true, 1) => 11_590.0,
+                (true, _) => 11_470.0,
+                _ => 11_875.0,
             };
             let part = if y == 0 { part - 340.0 } else { part };
-            let part = part + if row_bytes > 2 { 35.0 } else { 150.0 };
-            return Ok(part + height * (row + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
+            return Ok(part + height * (row + 115.9 * f64::from(row_bytes)) + byte * differing);
         }
-        let row_bytes = f64::from(row_bytes);
-        let below_top = if y == 0 { 0.0 } else { 340.0 };
-        // A bitmap above the display in memory, 347 less (PAC's in
-        // storage, the probes' in the heap).
-        let nearer = if above { 347.0 } else { 0.0 };
-        if x % 16 == 0 {
-            // Off the screen 280 less of 64 by 32, none of 16 by 21
-            // (Pocket Racer's, traced).
-            let less = if offscreen && row_bytes > 2.0 { 280.0 } else { 0.0 };
-            return Ok(AROUND + 3_568.0 + below_top - nearer - less + height * (96.1 + 14.93 * row_bytes));
-        }
-        // Off the screen, of two words 310 less at a column before the
-        // eighth (Pocket Racer's 10 by 16, traced), of others not measured.
-        if row_bytes <= 2.0 && (words > 1 && width > 8 || !offscreen) {
-            let (part, row) = match (words, x % 16) {
-                (1, 8) => (3_712.0, 266.0),
-                (1, _) => (4_150.0, 266.0),
-                (_, ..8) => (4_113.0, 391.0),
-                _ => (4_316.0, 387.0),
-            };
-            let less = if offscreen && x % 16 < 8 { 310.0 } else { 0.0 };
-            return Ok(AROUND + part + row * height + below_top - nearer - less);
-        }
-        let mut less = if offscreen { 118.4 * height } else { 0.0 };
-        // Its 10 by 16 within a word.
-        if offscreen && row_bytes <= 2.0 {
-            less += 280.0;
-        }
-        // At column 3, 330 less than at 8, to either (only those two of
-        // the columns not a multiple of 16 measured).
-        if x % 8 != 0 {
-            less += 330.0;
-        }
-        Ok(12_335.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
+        // Not compressed: 7,494 and the display's copy of what is shown, the
+        // ROM's own loops counted (86 of five widths, four heights and
+        // sixteen columns, each to within 2 clocks: case:trapcost48,
+        // traced).
+        let window = self.drawn_in()?;
+        let (left, top) = window.origin();
+        let from = ((clip.left - i32::from(x)).max(0), (clip.top - i32::from(y)).max(0));
+        let to = (left + i32::from(x) + from.0, top + i32::from(y) + from.1);
+        let rows = (i32::from(row_bytes), window.row_bytes());
+        let copy = super::copy_clocks::paint_copy(from, to, (across, down), rows, above);
+        Ok(7_494.0 + f64::from(copy))
     }
 
     /// A bitmap drawn to a window of two bits a pixel: 9,300, and what

@@ -3245,6 +3245,17 @@ only. It is now by rows, words or steps, with what its clip leaves out
 (`trapcost47`). Maze Race then parts at one picture, its walls' sort 0.22 of a
 tick short by the program's own comparison: a gap.
 
+`WinDrawBitmap`'s cost is no longer fitted. Not compressed, it is 7,494 clocks
+and the ROM's own copy loops, counted as they already were for
+`WinCopyRectangle`: 86 shapes at sixteen columns each to within 2 clocks
+(`trapcost48`), and every older probe with the same figure. Compressed, a row
+has one rule, by its bytes, those that change, and whether it reaches a word
+of the window's more than its own (`trapcost49`), counted from the display's
+edge and not the form's. A resource of the system's costs by its place there,
+or by a pass through all 125 where it has none. Three gaps closed by it
+(`trapcost32`, `trapcost33`, one picture of `tjtaps`), and Pocket Racer's race
+keeps time.
+
 ## Risks
 
 
