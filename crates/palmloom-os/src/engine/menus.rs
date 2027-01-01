@@ -259,7 +259,7 @@ impl Engine {
         self.menus.status_until = None;
         self.erase_status_of(bar)?;
         if self.bar_attr(bar)? & VISIBLE != 0 {
-            self.close_menu(bar)?;
+            self.close_menu_disposed(bar)?;
         }
         self.free(bar, "a form's menu let go of")
     }
@@ -631,6 +631,29 @@ impl Engine {
             self.change_window(active, saved, None);
         }
         self.draw = if saved == 0 { self.display } else { saved };
+        let insertion = self.bar_attr(bar)? & INSERTION != 0;
+        self.insertion_enable(insertion)
+    }
+
+    /// A menu showing disposed of: its bar's and pull-down's windows
+    /// deleted, one of them the active one, and none made active in its
+    /// place, nor drawn in [read out: +$4348A to +$43584, +$4A75C,
+    /// +$4A768; measured: case:flowzoo#16 popup, #20 set menu].
+    fn close_menu_disposed(&mut self, bar: u32) -> Answer {
+        let mut windows = vec![self.read32(bar + BAR_WIN)?];
+        let current = self.read16(bar + CUR_MENU)?;
+        if current != NO_MENU {
+            let pull_down = self.pull_down(bar, current)?;
+            windows.push(self.read32(pull_down + MENU_WIN)?);
+        }
+        // Its enter not given yet, as it goes when its item is chosen.
+        if self.events.activating.is_some() || !windows.contains(&self.events.active) {
+            return self.close_menu(bar);
+        }
+        let was = self.draw;
+        self.take_down(bar)?;
+        self.draw = if windows.contains(&was) { self.display } else { was };
+        self.set_active_window(0);
         let insertion = self.bar_attr(bar)? & INSERTION != 0;
         self.insertion_enable(insertion)
     }

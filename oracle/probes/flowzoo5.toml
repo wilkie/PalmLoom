@@ -1,0 +1,3 @@
+about = "Five forms gone to, popped up, returned from, updated, saved and closed in a pseudo-random order, seed 5"
+configurations = ["iii-30"]
+timeout = 900

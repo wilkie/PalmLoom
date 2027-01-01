@@ -1,0 +1,164 @@
+{
+  "case": "closekept",
+  "caseHash": "sha256:b5d3516f5bf53c6ed2b47aad0b6fb3ccb60859bf8e09443c5f6a5aafadbf7f71",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "none kept",
+          "function": "closed",
+          "result": "|0 0 1 [2200 2200][2100 2100][2000 2000]"
+        },
+        {
+          "args": "none kept",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "its events",
+          "function": "closed",
+          "result": "|0 0 1 6 "
+        },
+        {
+          "args": "its events",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "closed again",
+          "function": "closed",
+          "result": "|0 0 1 "
+        },
+        {
+          "args": "closed again",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "the first kept",
+          "function": "closed",
+          "result": "2000 |0 0 1 [2200 2200][2100 2100][2000 2000]"
+        },
+        {
+          "args": "the first kept",
+          "function": "drawn",
+          "result": "307F1E77 726 0 0 159 50"
+        },
+        {
+          "args": "its events",
+          "function": "closed",
+          "result": "2000 |0 0 1 6 "
+        },
+        {
+          "args": "its events",
+          "function": "drawn",
+          "result": "307F1E77 726 0 0 159 50"
+        },
+        {
+          "args": "closed again",
+          "function": "closed",
+          "result": "|0 0 1 [2000 2000]"
+        },
+        {
+          "args": "closed again",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "the middle kept",
+          "function": "closed",
+          "result": "2100 |0 0 1 [2200 2200][2100 2100][2000 2000]"
+        },
+        {
+          "args": "the middle kept",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "its events",
+          "function": "closed",
+          "result": "2100 |0 0 1 6 "
+        },
+        {
+          "args": "its events",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "closed again",
+          "function": "closed",
+          "result": "|0 0 1 [2100 2100]"
+        },
+        {
+          "args": "closed again",
+          "function": "drawn",
+          "result": "4AA0B854 79 19 44 57 50"
+        },
+        {
+          "args": "two kept",
+          "function": "closed",
+          "result": "2200 2000 |0 1 1 [2200 2200][2100 2100][2000 2000]"
+        },
+        {
+          "args": "two kept",
+          "function": "drawn",
+          "result": "39D840D0 927 0 0 159 130"
+        },
+        {
+          "args": "its events",
+          "function": "closed",
+          "result": "2200 2000 |0 0 1 6 "
+        },
+        {
+          "args": "its events",
+          "function": "drawn",
+          "result": "39D840D0 927 0 0 159 130"
+        },
+        {
+          "args": "closed again",
+          "function": "closed",
+          "result": "|0 0 1 [2200 2200][2000 2000]"
+        },
+        {
+          "args": "closed again",
+          "function": "drawn",
+          "result": "4AA0B854 79 19 44 57 50"
+        },
+        {
+          "args": "gone from, kept",
+          "function": "closed",
+          "result": "2000 |2000 1 0 28 [2000 2000]23 24 "
+        },
+        {
+          "args": "gone from, kept",
+          "function": "drawn",
+          "result": "307F1E77 726 0 0 159 50"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

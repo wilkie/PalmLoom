@@ -21,6 +21,8 @@ use super::{Answer, Engine, Stop, fatal, fault, save_clocks};
 pub(super) const SCREEN: i32 = 160;
 /// Its bytes a row, a bit a pixel, the first pixel the high bit.
 const ROW_BYTES: i32 = SCREEN / 8;
+/// A window's `nextWindow`, the one made before it.
+const NEXT_WINDOW: u32 = 36;
 /// `WindowType`'s size.
 pub(super) const WINDOW: u32 = 40;
 
@@ -612,10 +614,30 @@ impl Engine {
         self.write16(at + 8, flags)?;
         self.write_rectangle(at + 10, [corner.0, corner.1, window.width, window.height])?;
         self.write16(at + 30, window.frame)?;
-        self.windows.retain(|kept| kept.handle != at);
+        self.unlink_window(at)?;
+        // The display, the first of them, to none.
+        let bottom = if at == self.display { 0 } else { self.display };
+        let next = self.windows.last().map_or(bottom, |window| window.handle);
+        self.write32(at + NEXT_WINDOW, next)?;
         self.windows.push(window);
         self.set_clip(at, window.clip)?;
         self.patched_window(at)
+    }
+
+    /// A window taken out of the list of them, the one made after it
+    /// leading to the one made before it, or to the display [read out: Palm
+    /// III ROM 3.0 +$4A8C8, +$4A89A; measured: case:closekept].
+    fn unlink_window(&mut self, handle: u32) -> Answer {
+        let Some(index) = self.windows.iter().position(|kept| kept.handle == handle) else {
+            return Ok(());
+        };
+        self.windows.remove(index);
+        if let Some(after) = self.windows.get(index).map(|window| window.handle) {
+            let bottom = if after == self.display { 0 } else { self.display };
+            let before = index.checked_sub(1).map_or(bottom, |index| self.windows[index].handle);
+            self.write32(after + NEXT_WINDOW, before)?;
+        }
+        Ok(())
     }
 
     /// `void WinAddWindow(WinHandle winHandle)`, as a patch calls the
@@ -1335,7 +1357,7 @@ impl Engine {
                 }
             }
         }
-        self.windows.retain(|kept| kept.handle != window.handle);
+        self.unlink_window(window.handle)?;
         if self.draw == window.handle {
             self.draw = self.display;
         }

@@ -2854,6 +2854,17 @@ and the system's (`prefzoo`, three seeds) in all but the last error: each
 call opens the preferences' database, which clears it, and looks for a
 resource, which sets it where there is none yet.
 
+A program of five forms, gone to, popped up, returned from, drawn again,
+saved and closed by an event loop, its menus changed and opened
+(`flowzoo`, five seeds), drew every picture alike, and its windows' events
+apart: the device keeps one window to be left and one to be entered, and
+`FrmSaveAllForms` and `FrmCloseAllForms` make each form the active one with
+no window made active; a menu showing as its form goes, or as the form's
+menu is changed, leaves no window active. A form whose handler answers that
+it handled `frmCloseEvent` is left open by `FrmCloseAllForms`
+(`closekept`), and each window leads by its `nextWindow` to the one made
+before it.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

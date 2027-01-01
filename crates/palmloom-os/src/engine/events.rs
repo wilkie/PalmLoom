@@ -602,6 +602,17 @@ impl Engine {
         self.events.activating = Some(window);
     }
 
+    /// No window made the active one, by the exit the next `EvtGetEvent`
+    /// gives [read out: +$4A3C2, +$3324A; measured: case:closekept#two
+    /// kept].
+    pub(super) fn activate_none(&mut self) {
+        if self.events.active == 0 {
+            self.let_activation_go(0);
+        } else {
+            self.activate_later(0);
+        }
+    }
+
     /// What was to come of a window asked to be active before another was,
     /// not to come; but the exit of one gone since does, for the other
     /// [read out: Palm III ROM 3.0 +$4A3D2, +$4A766].
@@ -1357,6 +1368,11 @@ impl Engine {
             self.events.activating = None;
             self.events.active = entered;
             self.draw = entered;
+        }
+        if kind == WIN_EXIT && entered == 0 && self.events.activating == Some(0) {
+            self.events.activating = None;
+            self.events.active = 0;
+            self.draw = self.display;
         }
         // One the pen went down in too, drawn in from here [read out: Palm
         // III ROM 3.0 +$3325E; measured: case:frmzoo2#12]; but not a menu's,

@@ -186,11 +186,12 @@ pub(super) enum Waiting {
         kept: Kept,
     },
     /// `FrmCloseAllForms`, on a form's handler: where the program resumes,
-    /// its stack, the form.
+    /// its stack, the form, and the forms left.
     Closing {
         resume: u32,
         sp: u32,
         form: u32,
+        forms: Vec<u32>,
         kept: Kept,
     },
     /// `FrmSaveAllForms`, on a form's handler: where the program resumes,
@@ -199,7 +200,7 @@ pub(super) enum Waiting {
         resume: u32,
         sp: u32,
         forms: Vec<u32>,
-        was: u32,
+        was: (u32, u32),
         kept: Kept,
     },
     /// Drawing, on a table column's routine: where the program resumes,
@@ -1314,17 +1315,25 @@ impl Engine {
     /// queued [measured: case:forms#again].
     pub(super) fn frm_close_all_forms(&mut self) -> Answer {
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
-        self.close_next_form(resume, sp)
+        let forms = self.forms.open.iter().map(|&(form, _)| form).collect();
+        self.close_next_form(resume, sp, forms)
     }
 
     /// The first open form made active and sent a `frmCloseEvent` of its
     /// id, to its handler, which the Address Book takes to delete an
     /// address left empty [measured: case:addredit, its trace; Memo Pad's
     /// handler, its active form deleted, asks for the active form,
-    /// case:memodelete]; then erased and deleted, whatever the handler
-    /// said; then the next. The program resumes with none left.
-    fn close_next_form(&mut self, resume: u32, sp: u32) -> Answer {
-        let Some(&(form, _)) = self.forms.open.first() else {
+    /// case:memodelete]; then erased and deleted, but where the handler
+    /// answered that it had handled it, left open and on the screen; then
+    /// the next. The program resumes with no form active, no window to be,
+    /// and the display drawn in [read out: +$3F920, +$3F996 to +$3F9A6;
+    /// measured: case:closekept].
+    fn close_next_form(&mut self, resume: u32, sp: u32, mut forms: Vec<u32>) -> Answer {
+        forms.retain(|&form| self.forms.open.iter().any(|&(at, _)| at == form));
+        let Some(&form) = forms.first() else {
+            self.forms.active = 0;
+            self.activate_none();
+            self.draw = self.display;
             self.cpu.registers.pc = resume;
             self.cpu.registers.set_sp(sp);
             return Ok(());
@@ -1334,7 +1343,7 @@ impl Engine {
             self.erase_status()?;
             self.erase_form(form)?;
             self.delete_form(form)?;
-            return self.close_next_form(resume, sp);
+            return self.close_next_form(resume, sp, forms);
         }
         let event = sp - EVENT_SIZE;
         let mut bytes = [0; EVENT_SIZE as usize];
@@ -1342,20 +1351,24 @@ impl Engine {
         bytes[8..10].copy_from_slice(&self.read16(form + FORM_ID)?.to_be_bytes());
         self.write(event, &bytes)?;
         self.cpu.registers.set_sp(event);
-        self.set_active_form(form)?;
+        // As `FrmSaveAllForms` does, no window made active [read out:
+        // +$3F988; measured: case:flowzoo3#9 close all].
+        self.forms.active = form;
+        self.draw = form;
         let kept = self.caller_kept();
-        self.forms.waiting.push(Waiting::Closing { resume, sp, form, kept });
+        forms.remove(0);
+        self.forms.waiting.push(Waiting::Closing { resume, sp, form, forms, kept });
         self.call_handler(handler, form, event)
     }
 
     /// A form's handler has had its `frmCloseEvent`.
-    fn closing_called_back(&mut self, resume: u32, sp: u32, form: u32) -> Answer {
-        if self.forms.open.iter().any(|&(at, _)| at == form) {
+    fn closing_called_back(&mut self, (resume, sp): (u32, u32), form: u32, forms: Vec<u32>, handled: bool) -> Answer {
+        if !handled && self.forms.open.iter().any(|&(at, _)| at == form) {
             self.erase_status()?;
             self.erase_form(form)?;
             self.delete_form(form)?;
         }
-        self.close_next_form(resume, sp)
+        self.close_next_form(resume, sp, forms)
     }
 
     // --- events -------------------------------------------------------
@@ -1466,9 +1479,10 @@ impl Engine {
                 Ok(())
             }
             Waiting::Drawing { resume, sp, steps } => self.drawing_called_back(resume, sp, steps),
-            Waiting::Closing { resume, sp, form, kept } => {
+            Waiting::Closing { resume, sp, form, forms, kept } => {
+                let handled = self.cpu.registers.d[0] & 0xFF != 0;
                 self.put_back(kept);
-                self.closing_called_back(resume, sp, form)
+                self.closing_called_back((resume, sp), form, forms, handled)
             }
             Waiting::Saving {
                 resume,
@@ -5662,16 +5676,20 @@ impl Engine {
     pub(super) fn frm_save_all_forms(&mut self) -> Answer {
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let forms: Vec<u32> = self.forms.open.iter().map(|&(form, _)| form).collect();
-        let was = self.forms.active;
+        let was = (self.forms.active, self.draw);
         self.save_next_form(resume, sp, forms, was)
     }
 
     /// The next form sent its `frmSaveEvent`; with none left, the program
     /// resumes, drawing where it drew.
-    fn save_next_form(&mut self, resume: u32, sp: u32, mut forms: Vec<u32>, was: u32) -> Answer {
+    fn save_next_form(&mut self, resume: u32, sp: u32, mut forms: Vec<u32>, was: (u32, u32)) -> Answer {
         if forms.is_empty() {
-            if was != 0 && self.forms.open.iter().any(|&(at, _)| at == was) {
-                self.set_active_form(was)?;
+            let (active, draw) = was;
+            if self.forms.open.iter().any(|&(at, _)| at == active) {
+                self.forms.active = active;
+            }
+            if self.window_exists(draw) {
+                self.draw = draw;
             }
             self.cpu.registers.pc = resume;
             self.cpu.registers.set_sp(sp);
@@ -5688,7 +5706,11 @@ impl Engine {
         bytes[8..10].copy_from_slice(&self.read16(form + FORM_ID)?.to_be_bytes());
         self.write(event, &bytes)?;
         self.cpu.registers.set_sp(event);
-        self.set_active_form(form)?;
+        // The active form and the one drawn in, and no more: its menu and
+        // focus as they are, and no window made active [read out: +$3F904,
+        // +$3F908, +$3FA16; measured: case:flowzoo#17 save all].
+        self.forms.active = form;
+        self.draw = form;
         self.forms.waiting.push(Waiting::Saving {
             resume,
             sp,

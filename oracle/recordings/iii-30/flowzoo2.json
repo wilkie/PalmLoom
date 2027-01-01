@@ -1,0 +1,574 @@
+{
+  "case": "flowzoo2",
+  "caseHash": "sha256:704a630e92340f01bacb352b3e2d5a8e2d22e193ca30759f89ae31ec6fa23a89",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 first 2000",
+          "function": "flow",
+          "result": "2000 23 2000 5 2000 0 24 2000 [24 2000 ]"
+        },
+        {
+          "args": "0 first 2000",
+          "function": "drawn",
+          "result": "DB5DB8B9 3030 0 0 159 159"
+        },
+        {
+          "args": "1 save all 4",
+          "function": "flow",
+          "result": "2000 [27 2000 ]"
+        },
+        {
+          "args": "1 save all 4",
+          "function": "drawn",
+          "result": "DB5DB8B9 3030 0 0 159 159"
+        },
+        {
+          "args": "2 goto 2100",
+          "function": "flow",
+          "result": "2100 28 2000 [28 2000 ]6 0 1 23 2100 5 2100 2100 24 2100 [24 2100 ]"
+        },
+        {
+          "args": "2 goto 2100",
+          "function": "drawn",
+          "result": "934CFE5D 572 54 59 159 141"
+        },
+        {
+          "args": "3 goto 2000",
+          "function": "flow",
+          "result": "2000 28 2100 [28 2100 ]6 0 1 23 2000 5 2000 2000 24 2000 [24 2000 ]"
+        },
+        {
+          "args": "3 goto 2000",
+          "function": "drawn",
+          "result": "DB5DB8B9 3030 0 0 159 159"
+        },
+        {
+          "args": "4 popup 2100",
+          "function": "flow",
+          "result": "2100 23 2100 6 2100 2000 5 2100 2000 24 2100 [24 2100 ]"
+        },
+        {
+          "args": "4 popup 2100",
+          "function": "drawn",
+          "result": "959D582E 2578 0 0 159 159"
+        },
+        {
+          "args": "5 goto 2300",
+          "function": "flow",
+          "result": "2300 28 2100 [28 2100 ]6 0 1 23 2300 5 2300 2300 24 2300 [24 2300 ]"
+        },
+        {
+          "args": "5 goto 2300",
+          "function": "drawn",
+          "result": "15AA3541 5225 0 0 159 159"
+        },
+        {
+          "args": "6 goto 2100",
+          "function": "flow",
+          "result": "2100 28 2300 [28 2300 ]6 0 1 23 2100 5 2100 2100 24 2100 [24 2100 ]"
+        },
+        {
+          "args": "6 goto 2100",
+          "function": "drawn",
+          "result": "959D582E 2578 0 0 159 159"
+        },
+        {
+          "args": "7 set menu 1100",
+          "function": "flow",
+          "result": "2100 "
+        },
+        {
+          "args": "7 set menu 1100",
+          "function": "drawn",
+          "result": "959D582E 2578 0 0 159 159"
+        },
+        {
+          "args": "8 update 3",
+          "function": "flow",
+          "result": "2100 26 2000 3 [26 2100 ]"
+        },
+        {
+          "args": "8 update 3",
+          "function": "drawn",
+          "result": "A60E325A 2655 0 0 159 159"
+        },
+        {
+          "args": "9 update 4",
+          "function": "flow",
+          "result": "2100 26 2000 4 [26 2100 ]"
+        },
+        {
+          "args": "9 update 4",
+          "function": "drawn",
+          "result": "A60E325A 2655 0 0 159 159"
+        },
+        {
+          "args": "10 goto 2200",
+          "function": "flow",
+          "result": "2200 28 2100 [28 2100 ]6 0 1 23 2200 5 2200 2200 24 2200 [24 2200 ]"
+        },
+        {
+          "args": "10 goto 2200",
+          "function": "drawn",
+          "result": "40539AE6 3837 0 0 159 159"
+        },
+        {
+          "args": "11 return 0",
+          "function": "flow",
+          "result": "2000 6 2000 1 5 2000 1 "
+        },
+        {
+          "args": "11 return 0",
+          "function": "drawn",
+          "result": "DFEFA720 1762 0 0 159 159"
+        },
+        {
+          "args": "12 set menu 1000",
+          "function": "flow",
+          "result": "2000 "
+        },
+        {
+          "args": "12 set menu 1000",
+          "function": "drawn",
+          "result": "DFEFA720 1762 0 0 159 159"
+        },
+        {
+          "args": "13 goto 2100",
+          "function": "flow",
+          "result": "2100 28 2000 [28 2000 ]6 0 1 23 2100 5 2100 2100 24 2100 [24 2100 ]"
+        },
+        {
+          "args": "13 goto 2100",
+          "function": "drawn",
+          "result": "934CFE5D 572 54 59 159 141"
+        },
+        {
+          "args": "14 goto 2200",
+          "function": "flow",
+          "result": "2200 28 2100 [28 2100 ]6 0 1 23 2200 5 2200 2200 24 2200 [24 2200 ]"
+        },
+        {
+          "args": "14 goto 2200",
+          "function": "drawn",
+          "result": "51F6FDF6 1284 44 1 114 142"
+        },
+        {
+          "args": "15 update 2",
+          "function": "flow",
+          "result": "2200 26 2200 2 [26 2200 ]"
+        },
+        {
+          "args": "15 update 2",
+          "function": "drawn",
+          "result": "51F6FDF6 1284 44 1 114 142"
+        },
+        {
+          "args": "16 goto 2000",
+          "function": "flow",
+          "result": "2000 28 2200 [28 2200 ]6 0 1 23 2000 5 2000 2000 24 2000 [24 2000 ]"
+        },
+        {
+          "args": "16 goto 2000",
+          "function": "drawn",
+          "result": "DB5DB8B9 3030 0 0 159 159"
+        },
+        {
+          "args": "17 save all 5",
+          "function": "flow",
+          "result": "2000 [27 2000 ]"
+        },
+        {
+          "args": "17 save all 5",
+          "function": "drawn",
+          "result": "DB5DB8B9 3030 0 0 159 159"
+        },
+        {
+          "args": "18 update 0",
+          "function": "flow",
+          "result": "2000 26 2000 0 [26 2000 ]"
+        },
+        {
+          "args": "18 update 0",
+          "function": "drawn",
+          "result": "DB5DB8B9 3030 0 0 159 159"
+        },
+        {
+          "args": "19 goto 2100",
+          "function": "flow",
+          "result": "2100 28 2000 [28 2000 ]6 0 1 23 2100 5 2100 2100 24 2100 [24 2100 ]"
+        },
+        {
+          "args": "19 goto 2100",
+          "function": "drawn",
+          "result": "934CFE5D 572 54 59 159 141"
+        },
+        {
+          "args": "20 popup 2200",
+          "function": "flow",
+          "result": "2200 23 2200 6 2200 2100 5 2200 2100 24 2200 [24 2200 ]"
+        },
+        {
+          "args": "20 popup 2200",
+          "function": "drawn",
+          "result": "D819E59D 1699 44 1 159 142"
+        },
+        {
+          "args": "21 menu open 1",
+          "function": "flow",
+          "result": "2200 4 "
+        },
+        {
+          "args": "21 menu open 1",
+          "function": "drawn",
+          "result": "D819E59D 1699 44 1 159 142"
+        },
+        {
+          "args": "21 menu 1",
+          "function": "flow",
+          "result": "2200 "
+        },
+        {
+          "args": "21 menu 1",
+          "function": "drawn",
+          "result": "D819E59D 1699 44 1 159 142"
+        },
+        {
+          "args": "22 popup 2300",
+          "function": "flow",
+          "result": "2300 23 2300 6 2300 2200 5 2300 2200 24 2300 [24 2300 ]"
+        },
+        {
+          "args": "22 popup 2300",
+          "function": "drawn",
+          "result": "097313FD 3923 6 1 159 142"
+        },
+        {
+          "args": "23 return 0",
+          "function": "flow",
+          "result": "2200 6 2200 1 5 2200 1 "
+        },
+        {
+          "args": "23 return 0",
+          "function": "drawn",
+          "result": "D819E59D 1699 44 1 159 142"
+        },
+        {
+          "args": "24 return 0",
+          "function": "flow",
+          "result": "2100 6 2100 1 5 2100 1 "
+        },
+        {
+          "args": "24 return 0",
+          "function": "drawn",
+          "result": "32DBBF36 223 118 59 159 108"
+        },
+        {
+          "args": "25 save all 1",
+          "function": "flow",
+          "result": "2100 [27 2100 ]"
+        },
+        {
+          "args": "25 save all 1",
+          "function": "drawn",
+          "result": "32DBBF36 223 118 59 159 108"
+        },
+        {
+          "args": "26 return 2",
+          "function": "flow",
+          "result": "2100 "
+        },
+        {
+          "args": "26 return 2",
+          "function": "drawn",
+          "result": "32DBBF36 223 118 59 159 108"
+        },
+        {
+          "args": "27 return 4",
+          "function": "flow",
+          "result": "2100 "
+        },
+        {
+          "args": "27 return 4",
+          "function": "drawn",
+          "result": "32DBBF36 223 118 59 159 108"
+        },
+        {
+          "args": "28 popup 2000",
+          "function": "flow",
+          "result": "2000 23 2000 6 2000 2100 5 2000 2100 24 2000 [24 2000 ]"
+        },
+        {
+          "args": "28 popup 2000",
+          "function": "drawn",
+          "result": "086BD8CA 3151 0 0 159 159"
+        },
+        {
+          "args": "29 popup 2300",
+          "function": "flow",
+          "result": "2300 23 2300 6 2300 2000 5 2300 2000 24 2300 [24 2300 ]"
+        },
+        {
+          "args": "29 popup 2300",
+          "function": "drawn",
+          "result": "6AE9CAAC 5249 0 0 159 159"
+        },
+        {
+          "args": "30 save all 4",
+          "function": "flow",
+          "result": "2300 [27 2300 ][27 2000 ][27 2100 ]"
+        },
+        {
+          "args": "30 save all 4",
+          "function": "drawn",
+          "result": "6AE9CAAC 5249 0 0 159 159"
+        },
+        {
+          "args": "31 menu open 1",
+          "function": "flow",
+          "result": "2300 4 6 1 2300 5 1 2300 "
+        },
+        {
+          "args": "31 menu open 1",
+          "function": "drawn",
+          "result": "138D1EAE 4475 0 0 159 159"
+        },
+        {
+          "args": "31 menu 1",
+          "function": "flow",
+          "result": "2300 "
+        },
+        {
+          "args": "31 menu 1",
+          "function": "drawn",
+          "result": "138D1EAE 4475 0 0 159 159"
+        },
+        {
+          "args": "32 close all 2300",
+          "function": "flow",
+          "result": "2300 [28 2300 ][28 2000 ][28 2100 ]6 0 1 23 2300 5 2300 1 24 2300 [24 2300 ]"
+        },
+        {
+          "args": "32 close all 2300",
+          "function": "drawn",
+          "result": "61BB46C5 2689 6 75 157 118"
+        },
+        {
+          "args": "33 goto 2400",
+          "function": "flow",
+          "result": "2400 28 2300 [28 2300 ]6 0 1 23 2400 5 2400 2400 24 2400 [24 2400 ]"
+        },
+        {
+          "args": "33 goto 2400",
+          "function": "drawn",
+          "result": "DA5C81DC 2195 53 83 149 159"
+        },
+        {
+          "args": "34 popup 2200",
+          "function": "flow",
+          "result": "2200 23 2200 6 2200 2400 5 2200 2400 24 2200 [24 2200 ]"
+        },
+        {
+          "args": "34 popup 2200",
+          "function": "drawn",
+          "result": "3BCFCF65 3214 44 1 149 159"
+        },
+        {
+          "args": "35 popup 2000",
+          "function": "flow",
+          "result": "2000 23 2000 6 2000 2200 5 2000 2200 24 2000 [24 2000 ]"
+        },
+        {
+          "args": "35 popup 2000",
+          "function": "drawn",
+          "result": "66EDE207 5436 0 0 159 159"
+        },
+        {
+          "args": "36 popup 2100",
+          "function": "flow",
+          "result": "2100 23 2100 6 2100 2000 5 2100 2000 24 2100 [24 2100 ]"
+        },
+        {
+          "args": "36 popup 2100",
+          "function": "drawn",
+          "result": "81320704 2721 0 0 159 159"
+        },
+        {
+          "args": "37 update 0",
+          "function": "flow",
+          "result": "2100 26 2100 0 [26 2100 ]"
+        },
+        {
+          "args": "37 update 0",
+          "function": "drawn",
+          "result": "81320704 2721 0 0 159 159"
+        },
+        {
+          "args": "38 return 2200",
+          "function": "flow",
+          "result": "2200 6 2200 1 5 2200 1 "
+        },
+        {
+          "args": "38 return 2200",
+          "function": "drawn",
+          "result": "66EDE207 5436 0 0 159 159"
+        },
+        {
+          "args": "39 update 3",
+          "function": "flow",
+          "result": "2200 26 2000 3 [26 2200 ]"
+        },
+        {
+          "args": "39 update 3",
+          "function": "drawn",
+          "result": "F5C0BF5F 5531 0 0 159 159"
+        },
+        {
+          "args": "40 popup 2100",
+          "function": "flow",
+          "result": "2100 23 2100 6 2100 2200 5 2100 2200 24 2100 [24 2100 ]"
+        },
+        {
+          "args": "40 popup 2100",
+          "function": "drawn",
+          "result": "6EFB03C6 2683 0 0 159 159"
+        },
+        {
+          "args": "41 popup 2300",
+          "function": "flow",
+          "result": "2300 23 2300 6 2300 2100 5 2300 2100 24 2300 [24 2300 ]"
+        },
+        {
+          "args": "41 popup 2300",
+          "function": "drawn",
+          "result": "3E097EE9 5034 0 0 159 159"
+        },
+        {
+          "args": "42 update 2",
+          "function": "flow",
+          "result": "2300 26 2300 2 [26 2300 ]"
+        },
+        {
+          "args": "42 update 2",
+          "function": "drawn",
+          "result": "3E097EE9 5034 0 0 159 159"
+        },
+        {
+          "args": "43 return 0",
+          "function": "flow",
+          "result": "2100 6 2100 1 5 2100 1 "
+        },
+        {
+          "args": "43 return 0",
+          "function": "drawn",
+          "result": "6EFB03C6 2683 0 0 159 159"
+        },
+        {
+          "args": "44 save all 2",
+          "function": "flow",
+          "result": "2100 [27 2100 ][27 2000 ][27 2200 ][27 2400 ]"
+        },
+        {
+          "args": "44 save all 2",
+          "function": "drawn",
+          "result": "6EFB03C6 2683 0 0 159 159"
+        },
+        {
+          "args": "45 return 0",
+          "function": "flow",
+          "result": "2000 6 2000 1 5 2000 1 "
+        },
+        {
+          "args": "45 return 0",
+          "function": "drawn",
+          "result": "F5C0BF5F 5531 0 0 159 159"
+        },
+        {
+          "args": "46 update 3",
+          "function": "flow",
+          "result": "2000 26 2200 3 [26 2000 ]"
+        },
+        {
+          "args": "46 update 3",
+          "function": "drawn",
+          "result": "57AB39E2 5526 0 0 159 159"
+        },
+        {
+          "args": "47 goto 2300",
+          "function": "flow",
+          "result": "2300 28 2000 [28 2000 ]6 0 1 23 2300 5 2300 2300 24 2300 [24 2300 ]"
+        },
+        {
+          "args": "47 goto 2300",
+          "function": "drawn",
+          "result": "61BB46C5 2689 6 75 157 118"
+        },
+        {
+          "args": "48 goto 2000",
+          "function": "flow",
+          "result": "2000 28 2300 [28 2300 ]6 0 1 23 2000 5 2000 2000 24 2000 [24 2000 ]"
+        },
+        {
+          "args": "48 goto 2000",
+          "function": "drawn",
+          "result": "DB5DB8B9 3030 0 0 159 159"
+        },
+        {
+          "args": "49 menu open 1",
+          "function": "flow",
+          "result": "2000 4 6 1 2000 5 1 2000 "
+        },
+        {
+          "args": "49 menu open 1",
+          "function": "drawn",
+          "result": "B48313CC 2219 0 0 159 159"
+        },
+        {
+          "args": "49 menu 1",
+          "function": "flow",
+          "result": "2000 "
+        },
+        {
+          "args": "49 menu 1",
+          "function": "drawn",
+          "result": "B48313CC 2219 0 0 159 159"
+        },
+        {
+          "args": "50 close all 2300",
+          "function": "flow",
+          "result": "2300 [28 2000 ][28 2200 ][28 2400 ]6 0 1 23 2300 5 2300 1 24 2300 [24 2300 ]"
+        },
+        {
+          "args": "50 close all 2300",
+          "function": "drawn",
+          "result": "C37DE629 3856 0 0 159 118"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

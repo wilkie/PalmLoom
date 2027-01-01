@@ -1,0 +1,3 @@
+about = "FrmCloseAllForms and FrmGotoForm where a form's handler answers that it has handled frmCloseEvent"
+configurations = ["iii-30"]
+timeout = 300
