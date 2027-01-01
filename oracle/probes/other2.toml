@@ -1,0 +1,4 @@
+about = "Another program installed, al-v15, asked of and launched without globals"
+with = ["game-al-v15"]
+configurations = ["iii-30-install"]
+timeout = 300

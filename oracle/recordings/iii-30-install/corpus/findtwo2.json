@@ -1,0 +1,134 @@
+{
+  "case": "corpus/findtwo2",
+  "caseHash": "sha256:6c1ef112097a6f074e85df7ae40cc01499a326f232e9c87c421ad8171dbd02a9",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "1113"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "E01861E2 4624 0 0 159 157"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "E1DC61A4 6108 0 0 159 159"
+        },
+        {
+          "args": "p2",
+          "function": "drawn",
+          "result": "E30634E8 6099 0 0 159 159"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "D62972ED 5410 0 0 159 159"
+        },
+        {
+          "args": "p4",
+          "function": "drawn",
+          "result": "D62972ED 5410 0 0 159 159"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "D62972ED 5410 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 4.6,
+      "picture": "p0"
+    },
+    {
+      "at": 5.0,
+      "tap": [
+        146,
+        206
+      ]
+    },
+    {
+      "at": 6.6,
+      "picture": "p1"
+    },
+    {
+      "at": 7.0,
+      "keys": "e"
+    },
+    {
+      "at": 8.0,
+      "picture": "p2"
+    },
+    {
+      "at": 8.4,
+      "tap": [
+        20,
+        146
+      ]
+    },
+    {
+      "at": 15.0,
+      "picture": "p3"
+    },
+    {
+      "at": 15.5,
+      "tap": [
+        60,
+        36
+      ]
+    },
+    {
+      "at": 19.0,
+      "picture": "p4"
+    },
+    {
+      "at": 19.5,
+      "tap": [
+        14,
+        178
+      ]
+    },
+    {
+      "at": 22.5,
+      "picture": "p5"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+about = "Another program installed, dietlog, asked of and launched without globals"
+with = ["game-dietlog"]
+configurations = ["iii-30-install"]
+timeout = 300

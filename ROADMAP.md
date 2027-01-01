@@ -3112,6 +3112,14 @@ second's (case `corpus/launcherinfotwo`; its Delete and its Category with
 two installed agree, `corpus/launcherdeletetwo`,
 `corpus/launchercategorytwo`).
 
+Two programs installed agree further, with nothing to mend: Find over both
+(cases `corpus/findtwo1` and `corpus/findtwo2`), one listed, sized, opened
+and launched without globals by the other and given a hard button (`other1`,
+`other2`), and a program that lists the others (`corpus/appmantwo`; eleven
+more such played once and not kept). Records shuffled by `DmQuickSort` with
+a comparator answering at random agree too (`dmshuffle`, `dmshuffle2`), but
+for about one sort in sixty, where the device stops, and ours.
+
 ## Risks
 
 

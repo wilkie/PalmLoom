@@ -1,0 +1,264 @@
+{
+  "case": "other1",
+  "caseHash": "sha256:cd2011286bd654edb88092de8c341f7f0aa1cf694648a089f064b0f92ffd9acc",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "1058"
+        },
+        {
+          "args": "any",
+          "function": "the probe's place",
+          "result": "0"
+        },
+        {
+          "args": "any",
+          "function": "the other's place",
+          "result": "1"
+        },
+        {
+          "args": "any",
+          "function": "applications",
+          "result": "13"
+        },
+        {
+          "args": "latest",
+          "function": "the probe's place",
+          "result": "0"
+        },
+        {
+          "args": "latest",
+          "function": "the other's place",
+          "result": "1"
+        },
+        {
+          "args": "latest",
+          "function": "applications",
+          "result": "13"
+        },
+        {
+          "args": "",
+          "function": "DmDatabaseInfo",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "name",
+          "result": "Dietlog"
+        },
+        {
+          "args": "",
+          "function": "attributes",
+          "result": "65"
+        },
+        {
+          "args": "",
+          "function": "version",
+          "result": "7"
+        },
+        {
+          "args": "",
+          "function": "backed up",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "modification number",
+          "result": "212"
+        },
+        {
+          "args": "",
+          "function": "app info",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "sort info",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "type",
+          "result": "1634758764"
+        },
+        {
+          "args": "",
+          "function": "creator",
+          "result": "1396917059"
+        },
+        {
+          "args": "",
+          "function": "DmDatabaseSize",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "entries",
+          "result": "211"
+        },
+        {
+          "args": "",
+          "function": "total bytes",
+          "result": "119202"
+        },
+        {
+          "args": "",
+          "function": "data bytes",
+          "result": "114476"
+        },
+        {
+          "args": "",
+          "function": "found by name",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "opened by type and creator",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "DmNumResources",
+          "result": "211"
+        },
+        {
+          "args": "",
+          "function": "DmFindResource code 1",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "DmFindResourceType tFRM 0",
+          "result": "2"
+        },
+        {
+          "args": "",
+          "function": "DmGet1Resource code 1",
+          "result": "59724"
+        },
+        {
+          "args": "",
+          "function": "DmGetResource tFRM 1000",
+          "result": "1364"
+        },
+        {
+          "args": "",
+          "function": "DmCloseDatabase",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "DmDeleteDatabase of none such",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "its place in the card's",
+          "result": "41"
+        },
+        {
+          "args": "3",
+          "function": "SysAppLaunch",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "SysAppLaunch",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "5",
+          "function": "SysAppLaunch",
+          "result": "0"
+        },
+        {
+          "args": "5",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "SysAppLaunch",
+          "result": "0"
+        },
+        {
+          "args": "10",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "32769",
+          "function": "SysAppLaunch",
+          "result": "0"
+        },
+        {
+          "args": "32769",
+          "function": "answered",
+          "result": "0"
+        },
+        {
+          "args": "press 1 after 500",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "",
+          "function": "event",
+          "result": "4516"
+        },
+        {
+          "args": "",
+          "function": "event",
+          "result": "22000"
+        },
+        {
+          "args": "",
+          "function": "event",
+          "result": "4516"
+        },
+        {
+          "args": "",
+          "function": "event",
+          "result": "22000"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

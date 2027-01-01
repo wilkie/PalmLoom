@@ -1,0 +1,53 @@
+about = "Two programs installed, phonelog and dietlog: Find from the Launcher, its second line tapped"
+program = "game-phonelog"
+with = ["game-dietlog"]
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 5.00
+tap = [146, 206]
+
+[[timeline]]
+at = 6.60
+picture = "p1"
+
+[[timeline]]
+at = 7.00
+keys = "e"
+
+[[timeline]]
+at = 8.00
+picture = "p2"
+
+[[timeline]]
+at = 8.40
+tap = [20, 146]
+
+[[timeline]]
+at = 15.00
+picture = "p3"
+
+[[timeline]]
+at = 15.50
+tap = [60, 36]
+
+[[timeline]]
+at = 19.00
+picture = "p4"
+
+[[timeline]]
+at = 19.50
+tap = [14, 178]
+
+[[timeline]]
+at = 22.50
+picture = "p5"

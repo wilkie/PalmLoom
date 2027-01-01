@@ -1,0 +1,3 @@
+about = "Records shuffled by DmQuickSort with a comparator answering at random"
+configurations = ["iii-30"]
+timeout = 300

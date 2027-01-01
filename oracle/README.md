@@ -1231,6 +1231,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `almsoon`, `almtogether` | an alarm set for now and each of the next four seconds; two alarms one to four seconds apart: when each is told of, and the keys |
 | `almother1`, `almother2` | an alarm of another program installed, one that shows nothing and one that shows its alert, over the probe: what shows, and the events in order |
 | `almpoll` | an alarm come due while the program polls for events with no time to wait, and while it only looks whether one is there |
+| `other1`, `other2` | another program installed: its place among the applications, its database's information, size and resources, launched without globals by five commands, given the first hard button |
+| `dmshuffle`, `dmshuffle2` | records shuffled by `DmQuickSort` with a comparator answering at random: the order each leaves, and the changes counted |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

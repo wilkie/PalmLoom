@@ -2864,9 +2864,12 @@ impl Engine {
             }
             // A part of every record, or of none below the pivot, cannot
             // be but of a comparator at odds with itself: a sample not less than the pivot stops the first search,
-            // and one not more stops the second.
+            // and one not more stops the second. One answering at random
+            // comes to it in two of 128 sorts tried, and the device's probe
+            // ends there too, at the same two; the rest agree [measured:
+            // case:dmshuffle, case:dmshuffle2].
             if down <= low || down >= high {
-                return fault("DmQuickSort of a part at an end: not measured");
+                return fault("DmQuickSort on a comparator at odds with itself: the device stops too");
             }
             if 4 * exchanged > count || down == pivot_at {
                 records.swap(low, down);
