@@ -399,7 +399,8 @@ impl Engine {
         }
         if handle == 0 {
             let Some(made) = self.new_handle(0, size)? else {
-                return super::fault("no room for a field's text");
+                // Its handle of nothing is locked [read out: +$3567E].
+                return super::fatal("MemoryMgrNew.c", 3970, "Invalid handle");
             };
             handle = made;
             self.write32(field + HANDLE, handle)?;
@@ -414,14 +415,7 @@ impl Engine {
             }
             self.write16(field + BLOCK, size as u16)?;
         } else if block < needed {
-            let locked = self.fields.locked.contains(&(field, handle));
-            if locked {
-                self.unlock_handle(handle)?;
-            }
-            self.resize_handle(handle, size)?;
-            if locked {
-                self.lock_handle(handle)?;
-            }
+            self.text_sized(field, handle, size)?;
             // Its block grown for a character typed, 26,000 clocks (sixteen
             // in case:todonotekey, traced).
             if typed {
@@ -457,7 +451,8 @@ impl Engine {
         }
         let size = (self.whole_lines(field)? * 4).max(4);
         let Some(handle) = self.new_handle(DYNAMIC, size)? else {
-            return super::fault("no room for a field's lines: not measured");
+            // [read out: +$33DFA; measured: case:unrun7#full].
+            return super::fatal("Field.c", 773, "Allocation error");
         };
         let at = self.lock_handle(handle)?;
         self.write(at, &vec![0; size as usize])?;
@@ -489,6 +484,29 @@ impl Engine {
         Ok(())
     }
 
+    /// A field's text's chunk made a size, its lock let go meanwhile. No
+    /// room for a record's is an alert, and the text refused; for one of
+    /// the dynamic heap's it is fatal [read out: +$355C0; measured:
+    /// case:unrun7#full].
+    fn text_sized(&mut self, field: u32, handle: u32, size: u32) -> Answer {
+        let locked = self.fields.locked.contains(&(field, handle));
+        if locked {
+            self.unlock_handle(handle)?;
+        }
+        let error = self.resize_handle(handle, size)?;
+        if locked {
+            self.lock_handle(handle)?;
+        }
+        if error == 0 {
+            return Ok(());
+        }
+        let (chunk, _) = self.handle_chunk(handle)?;
+        if self.heap_of(chunk) != Some(DYNAMIC) {
+            return super::fault("a record's field with no room to grow: not measured");
+        }
+        super::fatal("Field.c", 2665, "Memory reallocation error")
+    }
+
     /// A block that begins inside its chunk made another size, what follows
     /// it in the chunk moved with its end.
     fn resize_block(
@@ -504,14 +522,7 @@ impl Engine {
         let rest: Vec<u8> = (after..chunk + whole)
             .map(|at| self.byte(at))
             .collect::<Result<_, _>>()?;
-        let locked = self.fields.locked.contains(&(field, handle));
-        if locked {
-            self.unlock_handle(handle)?;
-        }
-        self.resize_handle(handle, offset + size + rest.len() as u32)?;
-        if locked {
-            self.lock_handle(handle)?;
-        }
+        self.text_sized(field, handle, offset + size + rest.len() as u32)?;
         let (chunk, _) = self.handle_chunk(handle)?;
         self.write(chunk + offset + size, &rest)?;
         self.write16(field + BLOCK, size as u16)
@@ -697,14 +708,7 @@ impl Engine {
             let (chunk, _) = self.handle_chunk(handle)?;
             return self.write32(field + TEXT, chunk + offset);
         }
-        let locked = self.fields.locked.contains(&(field, handle));
-        if locked {
-            self.unlock_handle(handle)?;
-        }
-        self.resize_handle(handle, size)?;
-        if locked {
-            self.lock_handle(handle)?;
-        }
+        self.text_sized(field, handle, size)?;
         // Where the chunk is after: the field's text, whoever locked it
         // [measured: case:addrdetails, the Address Book's own lock].
         let (at, _) = self.handle_chunk(handle)?;
@@ -1719,7 +1723,9 @@ impl Engine {
             return Ok(());
         };
         let Some(handle) = self.new_handle(DYNAMIC, u32::from(length))? else {
-            return super::fault("ClipboardAddItem with no room: not measured");
+            // Its handle of nothing is locked [read out: +$329BE;
+            // measured: case:unrun7#full].
+            return super::fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         };
         let (chunk, _) = self.handle_chunk(handle)?;
         self.set_owner(chunk, 0)?;

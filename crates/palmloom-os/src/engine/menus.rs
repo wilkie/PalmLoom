@@ -17,6 +17,7 @@
 #![allow(clippy::unnecessary_wraps)]
 
 use super::events::{EVENT, WAKE_BY};
+use super::fatal;
 use super::font::Ink;
 use super::frame_clocks::{erase_clocks, invert_clocks, popup_frame_clocks};
 use super::memory::DYNAMIC;
@@ -163,7 +164,8 @@ impl Engine {
             return Ok(None);
         };
         let Some(handle) = self.new_handle(DYNAMIC, resource.len() as u32)? else {
-            return fault("no room for a menu: not measured");
+            // As a form's [read out: +$48F88].
+            return fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         };
         let bar = self.lock_handle(handle)?;
         self.write(bar, &resource)?;

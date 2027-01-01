@@ -390,7 +390,9 @@ impl Engine {
         // a form deleted and another made is where the first was
         // [measured: case:forms#again].
         let Some(handle) = self.new_handle(super::memory::DYNAMIC, size)? else {
-            return fault("a form: no room in the dynamic heap");
+            // Its handle of nothing is locked [read out: +$48C9E;
+            // measured: case:unrun7#full].
+            return fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         };
         self.form_made_in(handle, resource)
     }

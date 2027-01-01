@@ -3010,6 +3010,14 @@ database's list there is no room for is `dmErrMemError`, a resource that cannot
 grow nil with the memory manager's error, a preference not kept, or left as it
 was. And a handle or a resource of no bytes is never made, full or not.
 
+The dynamic heap full (`unrun7`) showed a worse fault: a field's text that could
+not grow was written all the same, over what came after it. It is fatal on the
+device, as are a window, a form, the clipboard and an array of pointers with no
+room, each in its own words; a database is not opened, and told of by an error.
+`FtrSet` with no room is fatal by a fault of the ROM's own, its chunk unlocked
+twice. A field whose text is a record's, with the storage full, is an alert and
+the text refused; PalmLoom refuses to go on there, not measured yet.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -178,7 +178,9 @@ impl Engine {
         let mut lines = 0;
         for (index, part) in parts.iter().enumerate().skip(1) {
             size = size.next_multiple_of(2) + 6 + part;
-            self.resize_handle(form, size)?;
+            if self.resize_handle(form, size)? != 0 {
+                return fault("an alert's message with no room: not measured");
+            }
             if index == usize::from(MESSAGE_INDEX) {
                 lines = chunk(self, 40)?;
             }

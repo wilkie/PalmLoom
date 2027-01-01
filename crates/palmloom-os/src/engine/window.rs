@@ -2129,7 +2129,8 @@ impl Engine {
     /// case:heapcalls#WinCreateWindow].
     fn window_chunk(&mut self) -> Result<u32, Stop> {
         let Some(handle) = self.new_chunk(DYNAMIC, WINDOW, None) else {
-            return fault("a window with no room: not measured");
+            // [measured: case:unrun7#full].
+            return fatal("WindowNew.c", 478, "Error creating window");
         };
         self.write(handle, &[0; WINDOW as usize])?;
         Ok(handle)

@@ -157,7 +157,8 @@ impl Engine {
             return super::fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         }
         let Some(handle) = self.new_handle(super::memory::DYNAMIC, count * 4)? else {
-            return super::fault("no room for an array of pointers");
+            // [measured: case:unrun7#full].
+            return super::fatal("MemoryMgrNew.c", 3970, "Invalid handle");
         };
         let array = self.read32(handle)?;
         for index in 0..count {

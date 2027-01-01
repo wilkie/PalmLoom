@@ -631,31 +631,42 @@ impl Engine {
     /// bytes more of what the system keeps of it, and for one in the ROM
     /// the places of its records, four bytes each [read out: Palm III ROM
     /// 3.0 +$F25E, +$F32E, +$F45E; measured: case:heapcalls#DmOpenDatabase].
-    fn new_reference(&mut self, id: u32) -> Result<u32, Stop> {
+    /// None where there is no room for one of them, and none kept [read
+    /// out: +$F272, +$F556; measured: case:unrun7#full].
+    fn new_reference(&mut self, id: u32) -> Result<Option<u32>, Stop> {
         let kept = |engine: &mut Self, size: u32| {
             let Some(at) = engine.new_chunk(super::memory::DYNAMIC, size, None) else {
-                return fault("DmOpenDatabase with no room: not measured");
+                return Ok(None);
             };
             engine.write(at, &vec![0; size as usize])?;
             engine.set_owner(at, 0)?;
-            Ok(at)
+            Ok(Some(at))
         };
-        let reference = kept(self, 14)?;
+        let Some(reference) = kept(self, 14)? else {
+            return Ok(None);
+        };
         let before = (self.dm.kept.values()).find(|(open, _)| *open == id).map(|(_, held)| held.clone());
         let system = self.dm.before.iter().any(|&(open, _)| self.reference_of(open) == Some(id));
         let held = match before {
             Some(held) => held,
             None if system => Vec::new(),
             None => {
-                let mut held = vec![kept(self, 36)?];
-                if let Some(entries) = self.rom_entries(id) {
-                    held.push(kept(self, entries * 4)?);
+                let mut held = Vec::new();
+                let entries = self.rom_entries(id).map(|entries| entries * 4);
+                for size in std::iter::once(36).chain(entries) {
+                    let Some(at) = kept(self, size)? else {
+                        for at in held.into_iter().chain([reference]) {
+                            self.free(at, "DmOpenDatabase")?;
+                        }
+                        return Ok(None);
+                    };
+                    held.push(at);
                 }
                 held
             }
         };
         self.dm.kept.insert(reference, (id, held));
-        Ok(reference)
+        Ok(Some(reference))
     }
 
     /// A database's reference kept, and its modification number then.
@@ -763,7 +774,9 @@ impl Engine {
         if let Some(error) = self.open_refused(id, mode, true) {
             return self.not_opened(error);
         }
-        let reference = self.new_reference(id)?;
+        let Some(reference) = self.new_reference(id)? else {
+            return self.not_opened(ERR_MEMORY);
+        };
         self.dm.rom_open.insert(reference, id);
         self.dm.rom_modes.insert(reference, mode);
         self.dm.order.push(reference);
@@ -1874,10 +1887,12 @@ impl Engine {
         if let Some(error) = self.open_refused(id, mode, read_only) {
             return self.not_opened(error);
         }
+        let Some(reference) = self.new_reference(id)? else {
+            return self.not_opened(ERR_MEMORY);
+        };
         if let Some(database) = self.database(id) {
             database.opens += 1;
         }
-        let reference = self.new_reference(id)?;
         self.keep_open(reference, id, mode);
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
@@ -3405,7 +3420,9 @@ impl Engine {
         }
         database.opens += 1;
         let id = database.id;
-        let reference = self.new_reference(id)?;
+        let Some(reference) = self.new_reference(id)? else {
+            return fault("PrefOpenPreferenceDB with no room: not measured");
+        };
         self.dm.open.insert(reference, (id, READ_WRITE));
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;

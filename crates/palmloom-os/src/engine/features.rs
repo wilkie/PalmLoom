@@ -78,7 +78,13 @@ impl Engine {
             let last = self.features.iter().rposition(|feature| feature.0 == creator);
             let at = last.map_or(self.features.len(), |last| last + 1);
             self.features.insert(at, (creator, number, value));
-            self.resize_features()?;
+            // No room: the chunk unlocked to grow is unlocked again on the
+            // way out [read out: +$CDE4, +$CCEC; measured:
+            // case:unrun7#full].
+            if self.features_sized()? != 0 {
+                self.features.remove(at);
+                return super::fatal("MemoryMgrNew.c", 4498, "Chunk under-locked");
+            }
         }
         self.answer_err(0)
     }
@@ -106,12 +112,17 @@ impl Engine {
     /// size they take: two bytes, six for each creator and six for each of
     /// its features [measured: case:heapcalls#FtrSet].
     fn resize_features(&mut self) -> Answer {
-        let creators: std::collections::BTreeSet<u32> = self.features.iter().map(|feature| feature.0).collect();
-        let size = 2 + 6 * (creators.len() + self.features.len()) as u32;
-        if self.resize_system_features(size)? != 0 {
-            return super::fault("a feature set with no room: not measured");
+        if self.features_sized()? != 0 {
+            return super::fault("a feature taken away with no room: not measured");
         }
         Ok(())
+    }
+
+    /// The same: the memory manager's error.
+    fn features_sized(&mut self) -> Result<u32, super::Stop> {
+        let creators: std::collections::BTreeSet<u32> = self.features.iter().map(|feature| feature.0).collect();
+        let size = 2 + 6 * (creators.len() + self.features.len()) as u32;
+        self.resize_system_features(size)
     }
 
     /// `Err FtrGetByIndex(UInt16 index, Boolean romTable, UInt32

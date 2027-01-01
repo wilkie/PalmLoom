@@ -414,7 +414,7 @@ fn no_such_heap() -> Answer {
 
 impl Engine {
     /// The index of the heap an address is in.
-    fn heap_of(&self, address: u32) -> Option<usize> {
+    pub(super) fn heap_of(&self, address: u32) -> Option<usize> {
         self.heaps.iter().position(|heap| heap.contains(address))
     }
 

@@ -1329,8 +1329,13 @@ impl Engine {
     /// the dynamic heap each call, the caller's to free [measured:
     /// case:osversion].
     pub(super) fn sys_get_os_version_string(&mut self) -> Answer {
+        // Of a resource found, no error the last [read out: +$88EC;
+        // measured: case:unrun7#with room].
+        self.set_last_error(0);
         let Some(at) = self.new_chunk(super::memory::DYNAMIC, OS_VERSION.len() as u32 + 1, None) else {
-            return fault("SysGetOSVersionString with no room: not measured");
+            // [measured: case:unrun7#full].
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
         };
         self.write(at, OS_VERSION)?;
         self.write(at + OS_VERSION.len() as u32, &[0])?;

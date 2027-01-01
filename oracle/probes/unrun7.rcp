@@ -1,0 +1,15 @@
+// The forms the unrun7 probe works in and would open.
+
+FORM ID 1700 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Full"
+    FIELD ID 1701 AT (10 30 140 60) MAXCHARS 200 MULTIPLELINES
+END
+
+FORM ID 1702 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Another"
+    LABEL "Never shown" AUTOID AT (10 30)
+END
