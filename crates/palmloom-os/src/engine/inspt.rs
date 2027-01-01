@@ -122,13 +122,6 @@ impl Engine {
         (self.inspt.enabled, self.inspt.at)
     }
 
-    /// Put back as it was kept, as the dialog goes: where it was, and
-    /// enabled as it was, drawn again so [read out: +$40410, +$4043E].
-    pub(super) fn insertion_put_back(&mut self, (enabled, at): (bool, (i16, i16))) -> Answer {
-        self.insertion_locate(at)?;
-        self.insertion_enable(enabled)
-    }
-
     /// Whether it is enabled and any of its box, two wide, is in a
     /// rectangle of the display.
     pub(super) fn insertion_under(&self, [left, top, width, height]: [i32; 4]) -> bool {

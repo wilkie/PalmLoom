@@ -1,0 +1,4 @@
+about = "duel run twice with other formats set, in 2004"
+with = ["game-duel"]
+configurations = ["iii-30-install"]
+timeout = 300

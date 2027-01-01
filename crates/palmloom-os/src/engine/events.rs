@@ -3086,7 +3086,9 @@ impl Engine {
     /// `void EvtAddEventToQueue(const EventType *event)`: copied whole.
     pub(super) fn evt_add_event_to_queue(&mut self) -> Answer {
         let event = self.read_event(self.arg32(0)?)?;
-        self.enqueue(event)
+        self.enqueue(event)?;
+        self.place_answered();
+        Ok(())
     }
 
     /// The pen's strokes that were only looked at as they came, left for

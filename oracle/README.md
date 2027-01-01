@@ -1248,6 +1248,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `writeover`, `writeover2` | Graffiti and a key typed over the Tips, Set Date, About and an alert; they and a scroll button with a menu open |
 | `offover3`, `offover4`, `batteryover6` to `batteryover8` | the auto-off time and the low battery's key over Set Date, Set Time, About and an alert |
 | `dialogover` | an alert, the Tips, Graffiti Help, the keyboard and Set Date over a program's own dialog |
+| `twiceplay` to `twiceplay6` | a program of the collection run twice, other formats set, over the end of 28 February 2004: registers, databases left open, `FrmGotoForm`'s D0, the insertion point after an alert, D3 in a handler, a dialog's form deleted under it |
+| `gotoregs2` | what `FrmGotoForm`, `FrmPopupForm` and `EvtAddEventToQueue` leave in D0 with the draw window lower down, offscreen, and a form active |
+| `handlerregs2` | what a form's handler finds in D3 to D7, dispatched to, saved and closed, and the caller after |
+| `insptalert` | the insertion point after an alert, a dialog and `FrmActiveState`, moved before out of the field with the focus |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

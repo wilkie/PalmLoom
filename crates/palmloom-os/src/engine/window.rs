@@ -519,6 +519,11 @@ impl Window {
         self.origin
     }
 
+    /// How far down the display it is: an offscreen one, nought.
+    pub(super) fn down(&self) -> i32 {
+        if self.offscreen { 0 } else { self.origin.1 }
+    }
+
     fn extent(&self) -> Bounds {
         Bounds {
             left: 0,

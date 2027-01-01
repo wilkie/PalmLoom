@@ -837,13 +837,23 @@ impl Engine {
         self.dm_error(0)
     }
 
+    /// The databases open, by reference, in the order opened.
+    pub(super) fn databases_open(&self) -> Vec<u32> {
+        self.dm.order.clone()
+    }
+
     /// The databases a program leaves open closed as it ends, the last
     /// opened first, but those to be left so [read out: Palm III ROM 3.0's
     /// `SysAppExit`, +$7B52 to +$7BA8; measured: case:corpus/connect4back,
-    /// its own opened to write again as it is run again].
-    pub(super) fn close_left_open(&mut self) -> Answer {
+    /// its own opened to write again as it is run again]. Of one launched
+    /// by another, its own alone, not those the caller had open [measured:
+    /// case:twiceplay2].
+    pub(super) fn close_left_open(&mut self, callers: &[u32]) -> Answer {
         const LEAVE_OPEN: u16 = 4;
         for reference in self.dm.order.clone().into_iter().rev() {
+            if callers.contains(&reference) {
+                continue;
+            }
             let mode = (self.dm.open.get(&reference).map(|held| held.1)).or(self.dm.rom_modes.get(&reference).copied());
             if mode.is_some_and(|mode| mode & LEAVE_OPEN == 0) {
                 self.with_arguments(&reference.to_be_bytes(), Self::dm_close_database)?;

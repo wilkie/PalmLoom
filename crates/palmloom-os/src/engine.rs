@@ -2185,7 +2185,12 @@ pub(super) struct Program {
     got: std::collections::BTreeMap<u32, ([u8; 4], u16, u32)>,
     launch: (u16, u32, u16),
     running: Option<u32>,
-    a5: u32,
+    /// D3 to D7 and A2 to A6, which `SysAppLaunch` keeps for its caller,
+    /// whatever the program leaves in them [read out: Palm III ROM 3.0
+    /// +$73B4, +$78D6; measured: case:twiceplay].
+    kept: ([u32; 5], [u32; 5]),
+    /// The databases it has open.
+    open: Vec<u32>,
     /// Where its code begins.
     entry: u32,
 }
@@ -2523,6 +2528,15 @@ impl Engine {
         Ok((parsed.header.clone(), resources.collect()))
     }
 
+    /// The registers `SysAppLaunch` keeps for its caller.
+    fn registers_kept(&self) -> ([u32; 5], [u32; 5]) {
+        let registers = &self.cpu.registers;
+        let mut kept = ([0; 5], [0; 5]);
+        kept.0.copy_from_slice(&registers.d[3..8]);
+        kept.1.copy_from_slice(&registers.a[2..7]);
+        kept
+    }
+
     /// A program made the one running, its launch the one
     /// given, its code put in a chunk: what it puts aside, and where its
     /// code begins.
@@ -2534,7 +2548,8 @@ impl Engine {
             got: std::mem::take(&mut self.got),
             launch: std::mem::replace(&mut self.launch, launch),
             running: self.running.replace(id),
-            a5: self.cpu.registers.a[5],
+            kept: self.registers_kept(),
+            open: self.databases_open(),
             entry: self.own_entry,
         };
         let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) else {
@@ -2646,7 +2661,8 @@ impl Engine {
             got: std::mem::take(&mut self.got),
             launch: std::mem::replace(&mut self.launch, launch),
             running: self.running.take(),
-            a5: self.cpu.registers.a[5],
+            kept: self.registers_kept(),
+            open: self.databases_open(),
             entry: std::mem::replace(&mut self.own_entry, self.probe_entry),
         }
     }
@@ -2690,7 +2706,8 @@ impl Engine {
         self.launch = program.launch;
         self.running = program.running;
         self.own_entry = program.entry;
-        self.cpu.registers.a[5] = program.a5;
+        self.cpu.registers.d[3..8].copy_from_slice(&program.kept.0);
+        self.cpu.registers.a[2..7].copy_from_slice(&program.kept.1);
     }
 
     /// A program `SysAppLaunch` ran has returned: the caller's own again,
@@ -2704,6 +2721,10 @@ impl Engine {
         lookup: Option<lookup::Lookup>,
     ) -> Answer {
         let answer = self.cpu.registers.d[0];
+        // With globals of its own, by `SysAppExit`.
+        if self.launch.2 & NEW_GLOBALS != 0 {
+            self.close_left_open(&program.open)?;
+        }
         self.leave_program(program);
         self.cpu.registers.pc = resume;
         self.cpu.registers.set_sp(sp);

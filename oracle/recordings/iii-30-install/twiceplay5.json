@@ -1,0 +1,201 @@
+{
+  "case": "twiceplay5",
+  "caseHash": "sha256:d273e03dfbbca781b4159af3fdcdf804e588a72d62338bd508973db20f113915",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "970"
+        },
+        {
+          "args": "Alog first",
+          "function": "picture",
+          "result": "2500",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 80 90 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog tapped",
+          "function": "picture",
+          "result": "4500",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 20 150 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog lower",
+          "function": "picture",
+          "result": "6500",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 14 206 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 20 22 after 7800",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog menu",
+          "function": "picture",
+          "result": "9000",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 14 175 after 9500",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 14 175 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog first",
+          "function": "drawn",
+          "result": "C383E871 813 0 0 159 157",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog tapped",
+          "function": "drawn",
+          "result": "C383E871 813 0 0 159 157",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog lower",
+          "function": "drawn",
+          "result": "B9048FF9 2329 0 0 159 157",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog menu",
+          "function": "drawn",
+          "result": "4D4AB569 5506 0 0 159 159",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog",
+          "function": "launched",
+          "result": "0",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog again",
+          "function": "picture",
+          "result": "2500",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 80 40 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog upper",
+          "function": "picture",
+          "result": "4500",
+          "section": "Alog"
+        },
+        {
+          "args": "type 12a after 5000",
+          "function": "key",
+          "result": "100",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog typed",
+          "function": "picture",
+          "result": "6500",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 140 150 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog right",
+          "function": "picture",
+          "result": "8500",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 14 175 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "tap 14 175 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "Alog"
+        },
+        {
+          "args": "Alog",
+          "function": "launched",
+          "result": "0",
+          "section": "Alog"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

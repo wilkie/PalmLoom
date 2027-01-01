@@ -1,0 +1,201 @@
+{
+  "case": "twiceplay6",
+  "caseHash": "sha256:0863704e55c1b5c283e98277216500ed4d8e7f8d7a46b28c43a74be7a9b812fe",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "971"
+        },
+        {
+          "args": "AutoDuel first",
+          "function": "picture",
+          "result": "2500",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 80 90 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel tapped",
+          "function": "picture",
+          "result": "4500",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 20 150 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel lower",
+          "function": "picture",
+          "result": "6500",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 14 206 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 20 22 after 7800",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel menu",
+          "function": "picture",
+          "result": "9000",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 14 175 after 9500",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 14 175 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel first",
+          "function": "drawn",
+          "result": "5F4AB2B2 3952 6 6 151 124",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel tapped",
+          "function": "drawn",
+          "result": "5F4AB2B2 3952 6 6 151 124",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel lower",
+          "function": "drawn",
+          "result": "5F4AB2B2 3952 6 6 151 124",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel menu",
+          "function": "drawn",
+          "result": "69821929 3931 6 6 151 124",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel",
+          "function": "launched",
+          "result": "0",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel again",
+          "function": "picture",
+          "result": "2500",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 80 40 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel upper",
+          "function": "picture",
+          "result": "4500",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "type 12a after 5000",
+          "function": "key",
+          "result": "100",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel typed",
+          "function": "picture",
+          "result": "6500",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 140 150 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel right",
+          "function": "picture",
+          "result": "8500",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 14 175 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "tap 14 175 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "AutoDuel"
+        },
+        {
+          "args": "AutoDuel",
+          "function": "launched",
+          "result": "0",
+          "section": "AutoDuel"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

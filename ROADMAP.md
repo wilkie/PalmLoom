@@ -3168,6 +3168,22 @@ alert (`offover3`, `offover4`), the low battery over the first three
 the keyboard and Set Date over a program's own dialog, from its handler
 (`dialogover`).
 
+The programs of the collection were each run twice by a program of the
+probe's, with Europe's formats and the clock at the end of 28 February 2004,
+and left by Applications. Of the 270 whose recording came to its end 63
+parted; six causes were the system's. A program that launches another has its
+own registers again after (`twiceplay`), and the databases the other left open
+are closed (`twiceplay2`). What adding an event leaves in D0 is how far down
+the draw window is: programs that take `FrmGotoForm`'s for an answer quit at
+once when run again with a menu left open (`gotoregs2`, `twiceplay3`). The
+insertion point is in the field with the focus after an alert, wherever text
+was inserted before it (`insptalert`, `twiceplay4`). A form's handler finds
+nought in D3 as all forms are closed or saved (`handlerregs2`, `twiceplay5`).
+A dialog whose form a close event left over has deleted goes on to its end
+(`twiceplay6`). Those that still part are left unfixed, most of them games
+dealt, clocks or animations by what was looked at of them; three are not
+explained yet (PalmJongg, BJ11, PilotSenso).
+
 ## Risks
 
 

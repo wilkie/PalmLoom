@@ -1,0 +1,201 @@
+{
+  "case": "twiceplay4",
+  "caseHash": "sha256:9dd6702b79b2d2ef95f9be08eb15d718ba09bd1ffce1269f2896cf023ccd8a3d",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "963"
+        },
+        {
+          "args": "Timezone first",
+          "function": "picture",
+          "result": "2500",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 80 90 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone tapped",
+          "function": "picture",
+          "result": "4500",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 20 150 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone lower",
+          "function": "picture",
+          "result": "6500",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 14 206 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 20 22 after 7800",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone menu",
+          "function": "picture",
+          "result": "9000",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 14 175 after 9500",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 14 175 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone first",
+          "function": "drawn",
+          "result": "8D32C2F2 2419 0 0 159 138",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone tapped",
+          "function": "drawn",
+          "result": "664CC741 2441 0 0 159 140",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone lower",
+          "function": "drawn",
+          "result": "664CC741 2441 0 0 159 140",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone menu",
+          "function": "drawn",
+          "result": "CD4BC79E 4945 0 0 159 159",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone",
+          "function": "drawn",
+          "result": "758EE0C9 2441 0 0 159 138",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone",
+          "function": "launched",
+          "result": "0",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone again",
+          "function": "picture",
+          "result": "2500",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 80 40 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone upper",
+          "function": "picture",
+          "result": "4500",
+          "section": "Timezone"
+        },
+        {
+          "args": "type 12a after 5000",
+          "function": "key",
+          "result": "100",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone typed",
+          "function": "picture",
+          "result": "6500",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 140 150 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone right",
+          "function": "picture",
+          "result": "8500",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 14 175 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "tap 14 175 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone",
+          "function": "drawn",
+          "result": "664CC741 2441 0 0 159 140",
+          "section": "Timezone"
+        },
+        {
+          "args": "Timezone",
+          "function": "launched",
+          "result": "0",
+          "section": "Timezone"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

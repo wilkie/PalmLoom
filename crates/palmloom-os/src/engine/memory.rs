@@ -981,7 +981,7 @@ impl Engine {
     pub(super) fn free_program(&mut self, table: u32, globals: u32, stack: u32) -> Answer {
         self.free_owned(u16::from(OWNER))?;
         self.compact(DYNAMIC)?;
-        self.close_left_open()?;
+        self.close_left_open(&[])?;
         for (at, asked) in [(table, "a program's table"), (globals, "a program's globals"), (stack, "a stack")] {
             if at != 0 {
                 self.free(at, asked)?;

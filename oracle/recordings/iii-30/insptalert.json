@@ -1,0 +1,179 @@
+{
+  "case": "insptalert",
+  "caseHash": "sha256:32f06478f69021c8833a66b084737affaf4e619ac75a3b74f726f7320228e396",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "focus",
+          "function": "inspt",
+          "result": "19 30 1"
+        },
+        {
+          "args": "alert, inserted",
+          "function": "inspt",
+          "result": "15 110 1"
+        },
+        {
+          "args": "tap 20 147 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "alert, after",
+          "function": "inspt",
+          "result": "19 30 1"
+        },
+        {
+          "args": "alert, after",
+          "function": "drawn",
+          "result": "3C4D61B8 1070 0 0 159 120"
+        },
+        {
+          "args": "tap 20 147 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "alert, placed",
+          "function": "inspt",
+          "result": "19 30 1"
+        },
+        {
+          "args": "alert, placed",
+          "function": "drawn",
+          "result": "3C4D61B8 1070 0 0 159 120"
+        },
+        {
+          "args": "dialog, inserted",
+          "function": "inspt",
+          "result": "21 110 1"
+        },
+        {
+          "args": "tap 78 146 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "dialog, after",
+          "function": "inspt",
+          "result": "19 30 1"
+        },
+        {
+          "args": "dialog, after",
+          "function": "drawn",
+          "result": "5CE20385 1079 0 0 159 120"
+        },
+        {
+          "args": "tap 78 146 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "dialog, placed",
+          "function": "inspt",
+          "result": "19 30 1"
+        },
+        {
+          "args": "dialog, placed",
+          "function": "drawn",
+          "result": "5CE20385 1079 0 0 159 120"
+        },
+        {
+          "args": "state, none active, inserted",
+          "function": "inspt",
+          "result": "27 110 1"
+        },
+        {
+          "args": "state, none active, after",
+          "function": "inspt",
+          "result": "19 30 1"
+        },
+        {
+          "args": "state, none active, after",
+          "function": "drawn",
+          "result": "31E0F352 1088 0 0 159 120"
+        },
+        {
+          "args": "state, none active, placed",
+          "function": "inspt",
+          "result": "19 30 1"
+        },
+        {
+          "args": "state, none active, placed",
+          "function": "drawn",
+          "result": "31E0F352 1088 0 0 159 120"
+        },
+        {
+          "args": "state, inserted",
+          "function": "inspt",
+          "result": "33 110 1"
+        },
+        {
+          "args": "state, after",
+          "function": "inspt",
+          "result": "33 110 1"
+        },
+        {
+          "args": "state, after",
+          "function": "drawn",
+          "result": "0BA1FD98 1097 0 0 159 120"
+        },
+        {
+          "args": "state, placed",
+          "function": "inspt",
+          "result": "100 70 1"
+        },
+        {
+          "args": "state, placed",
+          "function": "drawn",
+          "result": "BDD204BD 1098 0 0 159 120"
+        },
+        {
+          "args": "tap 20 147 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "alert, no focus",
+          "function": "inspt",
+          "result": "100 70 1"
+        },
+        {
+          "args": "tap 78 146 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "dialog, no focus",
+          "function": "inspt",
+          "result": "100 70 1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

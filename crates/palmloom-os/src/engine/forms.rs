@@ -173,8 +173,14 @@ const POP_SELECT: u16 = 14;
 /// What an id is where an object has none.
 pub(super) const NO_ID: u16 = 0xFFFF;
 
-/// The caller's own A2 and A3, put back as a form's handler returns.
-type Kept = [u32; 2];
+/// A form's field given the focus again past its insertion point's drawing:
+/// its font set, its text before the point measured and Graffiti's state
+/// set, 104,000 in all from `FldGrabFocus` to the menu's being set
+/// (case:twiceplay4, traced; case:corpus/exerlogkeys2, a blink by it).
+const FOCUSED_CLOCKS: u64 = 56_000;
+
+/// The caller's own A2, A3 and D3, put back as a form's handler returns.
+type Kept = [u32; 3];
 
 /// A trap waiting on a program's own code it called.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -1109,6 +1115,7 @@ impl Engine {
         {
             self.focus_field(Some(field), None)?;
             self.shift_if_empty(field)?;
+            self.cpu.cycles += FOCUSED_CLOCKS;
         }
         if another {
             self.indicator_again()?;
@@ -1286,10 +1293,18 @@ impl Engine {
         }
         self.enqueue_form_event(FRM_LOAD, id)?;
         self.enqueue_form_event(FRM_OPEN, id)?;
-        // D0 left 0, though nothing is answered: some programs take it
-        // for their own answer [measured: case:gotoregs].
-        self.cpu.registers.d[0] = 0;
+        self.place_answered();
         Ok(())
+    }
+
+    /// What adding an event leaves in D0, though nothing is answered: how
+    /// far down the draw window is, by `WinWindowToDisplayPt`. Some
+    /// programs take it for their own answer, and quit where it is not
+    /// nought [read out: Palm III ROM 3.0 +$32FCE, +$4AD1A; measured:
+    /// case:gotoregs, case:gotoregs2].
+    pub(super) fn place_answered(&mut self) {
+        let down = self.drawn_in().map_or(0, |window| window.down());
+        self.cpu.registers.d[0] = down as u32 & 0xFFFF;
     }
 
     /// `void FrmPopupForm(UInt16 formId)`: a `frmLoadEvent` and a
@@ -1298,7 +1313,9 @@ impl Engine {
     pub(super) fn frm_popup_form(&mut self) -> Answer {
         let id = self.arg16(0)?;
         self.enqueue_form_event(FRM_LOAD, id)?;
-        self.enqueue_form_event(FRM_OPEN, id)
+        self.enqueue_form_event(FRM_OPEN, id)?;
+        self.place_answered();
+        Ok(())
     }
 
     /// `void FrmReturnToForm(UInt16 formId)`: the active form erased and
@@ -1400,7 +1417,7 @@ impl Engine {
         let kept = self.caller_kept();
         forms.remove(0);
         self.forms.waiting.push(Waiting::Closing { resume, sp, form, forms, kept });
-        self.call_handler(handler, form, event)
+        self.call_each(handler, form, event)
     }
 
     /// A form's handler has had its `frmCloseEvent`.
@@ -1443,14 +1460,24 @@ impl Engine {
         self.call(handler, &[event])
     }
 
-    /// The registers `call_handler` changes that a call keeps.
-    fn caller_kept(&self) -> Kept {
-        [self.cpu.registers.a[2], self.cpu.registers.a[3]]
+    /// The same as each open form is closed or saved, by a routine that
+    /// has nought in D3 as well: a handler that answers a D3 it has not
+    /// set, as Alog's does, has not handled it [read out: Palm III ROM 3.0
+    /// +$3F8F8; measured: case:handlerregs2, case:twiceplay5].
+    fn call_each(&mut self, handler: u32, form: u32, event: u32) -> Answer {
+        self.cpu.registers.d[3] = 0;
+        self.call_handler(handler, form, event)
     }
 
-    fn put_back(&mut self, [a2, a3]: Kept) {
+    /// The registers `call_handler` changes that a call keeps.
+    fn caller_kept(&self) -> Kept {
+        [self.cpu.registers.a[2], self.cpu.registers.a[3], self.cpu.registers.d[3]]
+    }
+
+    fn put_back(&mut self, [a2, a3, d3]: Kept) {
         self.cpu.registers.a[2] = a2;
         self.cpu.registers.a[3] = a3;
+        self.cpu.registers.d[3] = d3;
     }
 
     /// `Boolean FrmDispatchEvent(EventType *eventP)`: to the form a
@@ -1560,7 +1587,10 @@ impl Engine {
     pub(super) fn frm_handle_event(&mut self) -> Answer {
         const HANDLED: [u16; 16] = [1, 4, 7, 9, 10, 11, 14, 15, 16, 18, 21, 26, 28, 29, 32, 34];
         let kind = self.read16(self.arg32(4)?)?;
-        if self.arg32(0)? == 0 && !HANDLED.contains(&kind) {
+        // Nor of one deleted, its dialog's loop going on: the close left
+        // over from a run before has closed it [measured: case:twiceplay6].
+        let form = self.arg32(0)?;
+        if (form == 0 || self.forms.deleted.contains(&form)) && !HANDLED.contains(&kind) {
             self.cpu.registers.d[0] = 0;
             return Ok(());
         }
@@ -4849,10 +4879,16 @@ impl Engine {
         chosen: u16,
     ) -> Answer {
         self.erase_form(form)?;
+        // Where the insertion point was, and only then the form, whose
+        // field with the focus has it again, wherever it was put since
+        // [read out: Palm III ROM 3.0 +$40410, +$40420; measured:
+        // case:insptalert].
+        let (enabled, at) = insertion;
+        self.insertion_locate(at)?;
         if was != 0 {
             self.make_form_active(was, later)?;
         }
-        self.insertion_put_back(insertion)?;
+        self.insertion_enable(enabled)?;
         self.cpu.registers.d[0] = u32::from(chosen);
         Ok(())
     }
@@ -5816,7 +5852,7 @@ impl Engine {
             was,
             kept: self.caller_kept(),
         });
-        self.call_handler(handler, form, event)
+        self.call_each(handler, form, event)
     }
 }
 

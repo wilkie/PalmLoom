@@ -1,0 +1,4 @@
+about = "sweethea run twice with other formats set, in 2004"
+with = ["game-sweethea"]
+configurations = ["iii-30-install"]
+timeout = 300
