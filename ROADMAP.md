@@ -3089,9 +3089,21 @@ in every picture. Of the others, three were looked at and are the insertion
 point's blink within half a tick of the picture, and two tick boxes from
 what they never set, `List` from its stack and ` ALARM` from a register;
 21 of the other 24 call `SysRandom`, and were not looked at one by one;
-Knight, PilotHack and TinyLife do not, and why they part is not known.
+Knight shows the time, a digit apart; PilotHack reads low memory ours does
+not fill, and TinyLife memory it never set.
 
-## Risks
+Alarms go off as the ROM has them. Its `TimSetAlarm` lets one not two
+seconds ahead go off at once, and one going off takes with it every other
+due within two seconds, one key queued for them all; ours had each wait for
+its own second and queue its own key. And the key comes from the same call
+of `EvtGetEvent` the programs were launched in, before the window event of a
+dialog shown by one: ours gave that first. An alarm of a program installed
+that does not run was refused before the last change and is measured now,
+its alert shown over the program that waits (cases `almsoon`,
+`almtogether`, `almother1`, `almother2`). One that looks for its database's
+ID where it never kept it stops the device, and ours.
+
+
 
 | Risk | Why it matters | What retires it |
 | --- | --- | --- |

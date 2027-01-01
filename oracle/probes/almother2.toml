@@ -1,0 +1,4 @@
+about = "An alarm set for another program installed, a timer, its alert shown, going off while the probe waits"
+with = ["game-ti-v20"]
+configurations = ["iii-30-install"]
+timeout = 300

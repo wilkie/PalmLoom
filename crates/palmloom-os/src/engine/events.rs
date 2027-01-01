@@ -1500,6 +1500,19 @@ impl Engine {
         Ok(())
     }
 
+    /// The first key queued given as the event: whether there was one.
+    fn key_given(&mut self, at: u32) -> Result<bool, super::Stop> {
+        let Some(key) = self.events.keys.pop_front() else {
+            return Ok(false);
+        };
+        let point = self.pen_here()?;
+        self.write_pen_event(at, KEY_DOWN, point)?;
+        for (index, word) in key.into_iter().enumerate() {
+            self.write16(at + 8 + index as u32 * 2, word)?;
+        }
+        Ok(true)
+    }
+
     /// `EvtGetEvent`'s event, once the insertion point is turned: not
     /// turned again as the pen ends the wait, till the next call
     /// (fieldtapshift, traced: a stroke and a turn due at one tick, the
@@ -1521,12 +1534,7 @@ impl Engine {
         self.all_due();
         // The keys queued before anything of the pen's [read out: Palm III
         // ROM 3.0 +$16906; measured: case:delaytap#keys].
-        if let Some(key) = self.events.keys.pop_front() {
-            let point = self.pen_here()?;
-            self.write_pen_event(at, KEY_DOWN, point)?;
-            for (index, word) in key.into_iter().enumerate() {
-                self.write16(at + 8 + index as u32 * 2, word)?;
-            }
+        if self.key_given(at)? {
             return Ok(());
         }
         let down = self.pen_found_again(timeout);
@@ -1580,6 +1588,12 @@ impl Engine {
                 let point = self.pen_here()?;
                 return self.write_pen_event(at, 0, point);
             }
+            // A key queued in the wait, before the window events of what an
+            // alarm showed in it [read out: +$169CC; measured:
+            // case:almother2].
+            if self.key_given(at)? {
+                return Ok(());
+            }
             return self.event_got(at, asked);
         }
         // Waiting for ever with the pen down, until it is lifted: before
@@ -1600,6 +1614,9 @@ impl Engine {
         // [measured: case:memopad#launch].
         if timeout < 0 && self.tap_waiting() {
             if self.alarm_before_tap()? || self.battery_key_before_tap() {
+                if self.key_given(at)? {
+                    return Ok(());
+                }
                 return self.evt_get_event();
             }
             if self.woken_before_keys()? {

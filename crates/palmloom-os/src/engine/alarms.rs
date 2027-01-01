@@ -22,6 +22,9 @@ pub(super) struct Alarms {
     /// By the database and its card.
     set: BTreeMap<(u32, u16), (u32, u32)>,
     shown: Vec<(u32, u32, u32)>,
+    /// One told of to be gone off as the next event is waited for, before
+    /// its second has come.
+    rung: bool,
     /// How many times over they are kept from going off.
     held: u8,
 }
@@ -48,6 +51,7 @@ impl Engine {
         } else {
             self.alarms.set.insert((db, card), (reference, seconds));
         }
+        self.alarm_rung();
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -68,20 +72,37 @@ impl Engine {
         Ok(())
     }
 
-    /// The alarms whose time has come, gone off, earliest first: each one
-    /// taken away, its program launched with `sysAppLaunchCmdAlarmTriggered`,
-    /// and, where it does not purge it, the alarm key queued for
-    /// `SysHandleEvent` to show it [measured: case:alarmoff]. Only the
-    /// running program's own alarm is measured. Whether one went off.
+    /// `TimSetAlarm`, called with the next alarm as one is set or has gone
+    /// off: where it is not two seconds ahead it goes off now [read out:
+    /// Palm III ROM 3.0 +$19710 to +$19722; measured: case:almother2].
+    fn alarm_rung(&mut self) {
+        let soon = self.seconds_now().saturating_add(1);
+        self.alarms.rung |= self.alarms.set.values().any(|&(_, at)| at <= soon);
+    }
+
+    /// The alarms gone off as one's time has come, those due within two
+    /// seconds with it, earliest first: each one taken away, its program
+    /// launched with `sysAppLaunchCmdAlarmTriggered`, and, where any does
+    /// not purge its own, the alarm key queued, once, for `SysHandleEvent`
+    /// to show them [read out: Palm III ROM 3.0 +$17E10 to +$17F36;
+    /// measured: case:alarmoff; of a program that does not run,
+    /// case:almother1, case:almother2; two together, case:almtogether].
+    /// Whether one went off.
     pub(in super::super) fn alarms_due(&mut self) -> Result<bool, Stop> {
         if self.alarms.held != 0 {
             return Ok(false);
         }
         let now = self.seconds_now();
-        let mut due: Vec<_> = self.alarms.set.iter().filter(|(_, (_, at))| *at <= now).map(|(&db, &(r, at))| (at, db, r)).collect();
+        let set = &self.alarms.set;
+        if !self.alarms.rung && set.values().all(|&(_, at)| at > now) {
+            return Ok(false);
+        }
+        let mut due: Vec<_> = set.iter().filter(|(_, (_, at))| *at <= now.saturating_add(2)).map(|(&db, &(r, at))| (at, db, r)).collect();
+        self.alarms.rung = false;
         if due.is_empty() {
             return Ok(false);
         }
+        let mut shows = false;
         due.sort_unstable();
         self.used_now();
         for (at, (db, card), reference) in due {
@@ -92,8 +113,12 @@ impl Engine {
             let purge = self.alarm_launch(db, ALARM_TRIGGERED, reference, at)?;
             if !purge {
                 self.alarms.shown.push((db, reference, at));
-                self.enqueue_key([ALARM_KEY, 0, COMMAND]);
+                shows = true;
             }
+        }
+        self.alarm_rung();
+        if shows {
+            self.enqueue_key([ALARM_KEY, 0, COMMAND]);
         }
         Ok(true)
     }
@@ -123,7 +148,7 @@ impl Engine {
     pub(in super::super) fn next_alarm_tick(&self) -> Option<u32> {
         let at = self.next_alarm()?;
         let ahead = at.saturating_sub(self.seconds_now());
-        if ahead == 0 {
+        if ahead == 0 || self.alarms.rung {
             return Some(self.events.ticks);
         }
         // As the clock's second turns, then a hundred ticks a second

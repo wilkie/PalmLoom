@@ -1,0 +1,4 @@
+about = "An alarm set for another program installed, nap, going off while the probe waits"
+with = ["game-nap"]
+configurations = ["iii-30-install"]
+timeout = 300

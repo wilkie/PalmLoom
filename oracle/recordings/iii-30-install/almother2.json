@@ -1,0 +1,174 @@
+{
+  "case": "almother2",
+  "caseHash": "sha256:262cdc702e27d55d66ce4030375f0f025afe1c11eb12b16848e6a5fce2a9e62b",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "964"
+        },
+        {
+          "args": "the other",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "the other gone off, 0",
+          "function": "picture",
+          "result": "3500"
+        },
+        {
+          "args": "tap 25 148 after 5500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "the other gone off, 0 tapped",
+          "function": "picture",
+          "result": "7500"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "the other gone off, 0",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "the other gone off, 0 tapped",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "the other",
+          "function": "tenths of a second",
+          "result": "88"
+        },
+        {
+          "args": "the other",
+          "function": "reference left",
+          "result": "0"
+        },
+        {
+          "args": "the other",
+          "function": "an alarm left",
+          "result": "0"
+        },
+        {
+          "args": "the other",
+          "function": "AlmSetAlarm",
+          "result": "0"
+        },
+        {
+          "args": "the other gone off, 1",
+          "function": "picture",
+          "result": "3500"
+        },
+        {
+          "args": "tap 25 148 after 5500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "the other gone off, 1 tapped",
+          "function": "picture",
+          "result": "7500"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "the other gone off, 1",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "6"
+        },
+        {
+          "args": "the other",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "the other gone off, 1 tapped",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "the other",
+          "function": "tenths of a second",
+          "result": "88"
+        },
+        {
+          "args": "the other",
+          "function": "reference left",
+          "result": "0"
+        },
+        {
+          "args": "the other",
+          "function": "an alarm left",
+          "result": "0"
+        },
+        {
+          "args": "the other",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
