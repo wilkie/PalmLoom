@@ -1,0 +1,654 @@
+{
+  "case": "memozoo4",
+  "caseHash": "sha256:245e59a2b303e1402404137d12763cc930329669eee75715a589a4c8eb5eef4e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 open",
+          "function": "memo",
+          "result": "243 243 243 243 0,0 0 16 6,0 10 5 |5 "
+        },
+        {
+          "args": "0 open",
+          "function": "drawn",
+          "result": "23F0DC22 2563 0 0 159 159"
+        },
+        {
+          "args": "1 press",
+          "function": "memo",
+          "result": "243 243 243 243 0,0 0 16 6,0 10 5 |"
+        },
+        {
+          "args": "1 press",
+          "function": "drawn",
+          "result": "23F0DC22 2563 0 0 159 159"
+        },
+        {
+          "args": "tap 7 69 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "2 tap",
+          "function": "memo",
+          "result": "67 67 67 243 1,0 0 16 6,0 10 5 |1 15 2001 2 "
+        },
+        {
+          "args": "2 tap",
+          "function": "drawn",
+          "result": "23F0DC22 2563 0 0 159 159"
+        },
+        {
+          "args": "tap 156 40 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "3 bar",
+          "function": "memo",
+          "result": "67 67 67 243 1,0 0 16 6,0 10 5 |1 32 2002 33 2002 2 "
+        },
+        {
+          "args": "3 bar",
+          "function": "drawn",
+          "result": "23F0DC22 2563 0 0 159 159"
+        },
+        {
+          "args": "tap 156 20 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "4 bar",
+          "function": "memo",
+          "result": "67 67 67 243 1,0 0 16 6,0 10 5 |1 32 2002 33 2002 2 "
+        },
+        {
+          "args": "4 bar",
+          "function": "drawn",
+          "result": "23F0DC22 2563 0 0 159 159"
+        },
+        {
+          "args": "tap 115 7 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 100 8 after 900",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "5 popup",
+          "function": "memo",
+          "result": "67 67 67 243 1,0 0 16 6,0 10 5 |1 7 2003 9 2003 6 5 14 2003 2 "
+        },
+        {
+          "args": "5 popup",
+          "function": "drawn",
+          "result": "23F0DC22 2563 0 0 159 159"
+        },
+        {
+          "args": "tap 115 7 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 100 19 after 900",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "6 popup",
+          "function": "memo",
+          "result": "67 67 67 243 1,0 0 16 6,0 10 5 |1 7 2003 9 2003 6 5 14 2003 2 "
+        },
+        {
+          "args": "6 popup",
+          "function": "drawn",
+          "result": "0A5A4D8B 2570 0 0 159 159"
+        },
+        {
+          "args": "7 press",
+          "function": "memo",
+          "result": "42 67 67 243 1,0 0 16 6,0 10 5 |"
+        },
+        {
+          "args": "7 press",
+          "function": "drawn",
+          "result": "0A5A4D8B 2570 0 0 159 159"
+        },
+        {
+          "args": "8 ink",
+          "function": "memo",
+          "result": "42 67 67 243 1,0 0 16 6,0 10 5 |"
+        },
+        {
+          "args": "8 ink",
+          "function": "drawn",
+          "result": "8C4376D5 2581 0 0 159 159"
+        },
+        {
+          "args": "9 type",
+          "function": "memo",
+          "result": "39 67 67 240 1,0 0 16 6,0 10 5 |"
+        },
+        {
+          "args": "9 type",
+          "function": "drawn",
+          "result": "1BD1D97D 2550 0 0 159 159"
+        },
+        {
+          "args": "tap 76 57 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "10 tap",
+          "function": "memo",
+          "result": "56 56 56 240 1,0 0 16 6,0 10 5 |1 15 2001 2 "
+        },
+        {
+          "args": "10 tap",
+          "function": "drawn",
+          "result": "1BD1D97D 2550 0 0 159 159"
+        },
+        {
+          "args": "11 ink",
+          "function": "memo",
+          "result": "56 56 56 240 1,0 0 16 6,0 10 5 |"
+        },
+        {
+          "args": "11 ink",
+          "function": "drawn",
+          "result": "AE4341D5 2594 0 0 159 159"
+        },
+        {
+          "args": "stroke 43,47 80,33 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "12 drag",
+          "function": "memo",
+          "result": "13 13 23 240 0,0 0 16 6,0 10 5 |1 15 2001 2 "
+        },
+        {
+          "args": "12 drag",
+          "function": "drawn",
+          "result": "7BFCAD9D 2841 0 0 159 159"
+        },
+        {
+          "args": "tap 115 7 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 100 41 after 900",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "13 popup",
+          "function": "memo",
+          "result": "13 13 23 240 0,0 0 16 6,0 10 5 |1 7 2003 9 2003 6 5 14 2003 2 "
+        },
+        {
+          "args": "13 popup",
+          "function": "drawn",
+          "result": "FA2E43FA 2822 0 0 159 159"
+        },
+        {
+          "args": "tap 50 6 after 400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 54 31 after 1000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "14 item",
+          "function": "memo",
+          "result": "13 13 13 230 1,0 0 15 6,0 9 5 |6 5 6 5 1 6 5 2 6 5 1 6 5 21 1202 17 2001 2 "
+        },
+        {
+          "args": "14 item",
+          "function": "drawn",
+          "result": "E667CC2E 2537 0 0 159 159"
+        },
+        {
+          "args": "tap 50 6 after 400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 54 31 after 1000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "15 item",
+          "function": "memo",
+          "result": "13 13 13 230 1,0 0 15 6,0 9 5 |6 5 6 5 1 5 2 6 5 1 2 "
+        },
+        {
+          "args": "15 item",
+          "function": "drawn",
+          "result": "E667CC2E 2537 0 0 159 159"
+        },
+        {
+          "args": "tap 12 6 after 400",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 16 31 after 1000",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "16 item",
+          "function": "memo",
+          "result": "13 13 13 230 1,0 0 15 6,0 9 5 |6 5 1 6 5 2 6 5 1 6 5 21 1102 2 "
+        },
+        {
+          "args": "16 item",
+          "function": "drawn",
+          "result": "E667CC2E 2537 0 0 159 159"
+        },
+        {
+          "args": "stroke 84,43 84,19 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "17 drag",
+          "function": "memo",
+          "result": "12 12 54 230 0,0 0 15 6,0 9 5 |1 15 2001 2 "
+        },
+        {
+          "args": "17 drag",
+          "function": "drawn",
+          "result": "B38D8081 3651 0 0 159 159"
+        },
+        {
+          "args": "tap 115 7 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 120 19 after 900",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "18 popup",
+          "function": "memo",
+          "result": "12 12 54 230 0,0 0 15 6,0 9 5 |1 7 2003 9 2003 6 5 14 2003 2 "
+        },
+        {
+          "args": "18 popup",
+          "function": "drawn",
+          "result": "325F6EE6 3670 0 0 159 159"
+        },
+        {
+          "args": "19 type",
+          "function": "memo",
+          "result": "15 12 12 191 1,0 0 13 6,0 7 5 |17 2001 "
+        },
+        {
+          "args": "19 type",
+          "function": "drawn",
+          "result": "66B67297 2144 0 0 159 159"
+        },
+        {
+          "args": "20 press",
+          "function": "memo",
+          "result": "15 15 15 191 0,57 6 13 6,6 7 5 |"
+        },
+        {
+          "args": "20 press",
+          "function": "drawn",
+          "result": "6E1873E3 2807 0 0 159 159"
+        },
+        {
+          "args": "tap 84 54 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "21 tap",
+          "function": "memo",
+          "result": "132 132 132 191 1,57 6 13 6,6 7 5 |1 15 2001 2 "
+        },
+        {
+          "args": "21 tap",
+          "function": "drawn",
+          "result": "6E1873E3 2807 0 0 159 159"
+        },
+        {
+          "args": "22 press",
+          "function": "memo",
+          "result": "103 132 132 191 1,57 6 13 6,6 7 5 |"
+        },
+        {
+          "args": "22 press",
+          "function": "drawn",
+          "result": "6E1873E3 2807 0 0 159 159"
+        },
+        {
+          "args": "23 press",
+          "function": "memo",
+          "result": "102 132 132 191 1,57 6 13 6,6 7 5 |"
+        },
+        {
+          "args": "23 press",
+          "function": "drawn",
+          "result": "6E1873E3 2807 0 0 159 159"
+        },
+        {
+          "args": "24 type",
+          "function": "memo",
+          "result": "107 132 132 196 1,57 6 13 6,6 7 5 |"
+        },
+        {
+          "args": "24 type",
+          "function": "drawn",
+          "result": "2D240069 2912 0 0 159 159"
+        },
+        {
+          "args": "tap 118 39 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "25 tap",
+          "function": "memo",
+          "result": "81 81 81 196 1,57 6 13 6,6 7 5 |1 15 2001 2 "
+        },
+        {
+          "args": "25 tap",
+          "function": "drawn",
+          "result": "2D240069 2912 0 0 159 159"
+        },
+        {
+          "args": "26 press",
+          "function": "memo",
+          "result": "81 81 81 196 0,0 0 13 6,0 7 5 |"
+        },
+        {
+          "args": "26 press",
+          "function": "drawn",
+          "result": "66B67297 2144 0 0 159 159"
+        },
+        {
+          "args": "stroke 55,72 55,49 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "27 drag",
+          "function": "memo",
+          "result": "39 39 55 196 0,0 0 13 6,0 7 5 |1 15 2001 2 "
+        },
+        {
+          "args": "27 drag",
+          "function": "drawn",
+          "result": "5140DBFA 2634 0 0 159 159"
+        },
+        {
+          "args": "tap 17 25 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "28 tap",
+          "function": "memo",
+          "result": "3 3 3 196 1,0 0 13 6,0 7 5 |1 15 2001 2 "
+        },
+        {
+          "args": "28 tap",
+          "function": "drawn",
+          "result": "66B67297 2144 0 0 159 159"
+        },
+        {
+          "args": "29 press",
+          "function": "memo",
+          "result": "3 3 3 196 1,0 0 13 6,0 7 5 |"
+        },
+        {
+          "args": "29 press",
+          "function": "drawn",
+          "result": "66B67297 2144 0 0 159 159"
+        },
+        {
+          "args": "tap 141 80 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "30 tap",
+          "function": "memo",
+          "result": "57 57 57 196 1,0 0 13 6,0 7 5 |1 15 2001 2 "
+        },
+        {
+          "args": "30 tap",
+          "function": "drawn",
+          "result": "66B67297 2144 0 0 159 159"
+        },
+        {
+          "args": "stroke 156,28 156,33 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "31 pull",
+          "function": "memo",
+          "result": "57 57 57 196 1,29 1 13 6,1 7 5 |1 32 2002 33 2002 2 "
+        },
+        {
+          "args": "31 pull",
+          "function": "drawn",
+          "result": "E473198B 2142 0 0 159 159"
+        },
+        {
+          "args": "tap 115 7 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "tap 20 19 after 900",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "32 popup",
+          "function": "memo",
+          "result": "57 57 57 196 1,29 1 13 6,1 7 5 |1 7 2003 9 2003 6 5 2 "
+        },
+        {
+          "args": "32 popup",
+          "function": "drawn",
+          "result": "E473198B 2142 0 0 159 159"
+        },
+        {
+          "args": "tap 156 81 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "33 bar",
+          "function": "memo",
+          "result": "57 57 57 196 1,35 3 13 6,2 7 5 |1 32 2002 33 2002 2 "
+        },
+        {
+          "args": "33 bar",
+          "function": "drawn",
+          "result": "72418EFA 2477 0 0 159 159"
+        },
+        {
+          "args": "tap 156 81 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "34 bar",
+          "function": "memo",
+          "result": "57 57 57 196 1,40 4 13 6,3 7 5 |1 32 2002 33 2002 2 "
+        },
+        {
+          "args": "34 bar",
+          "function": "drawn",
+          "result": "2EDBB0B8 2775 0 0 159 159"
+        },
+        {
+          "args": "35 type",
+          "function": "memo",
+          "result": "59 57 57 198 1,40 4 15 6,4 9 5 |17 2001 17 2001 "
+        },
+        {
+          "args": "35 type",
+          "function": "drawn",
+          "result": "B6093A63 1954 0 0 159 159"
+        },
+        {
+          "args": "36 type",
+          "function": "memo",
+          "result": "76 57 57 215 1,40 4 15 6,4 9 5 |"
+        },
+        {
+          "args": "36 type",
+          "function": "drawn",
+          "result": "D4A4AD72 2196 0 0 159 159"
+        },
+        {
+          "args": "37 type",
+          "function": "memo",
+          "result": "73 57 57 212 1,40 4 15 6,4 9 5 |"
+        },
+        {
+          "args": "37 type",
+          "function": "drawn",
+          "result": "9D73F329 2168 0 0 159 159"
+        },
+        {
+          "args": "38 press",
+          "function": "memo",
+          "result": "73 57 57 212 1,40 4 15 6,4 9 5 |"
+        },
+        {
+          "args": "38 press",
+          "function": "drawn",
+          "result": "9D73F329 2168 0 0 159 159"
+        },
+        {
+          "args": "39 type",
+          "function": "memo",
+          "result": "70 57 57 209 1,40 4 15 6,4 9 5 |"
+        },
+        {
+          "args": "39 type",
+          "function": "drawn",
+          "result": "1FC055E2 2133 0 0 159 159"
+        },
+        {
+          "args": "tap 82 32 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "40 tap",
+          "function": "memo",
+          "result": "56 56 56 209 1,40 4 15 6,4 9 5 |1 15 2001 2 "
+        },
+        {
+          "args": "40 tap",
+          "function": "drawn",
+          "result": "1FC055E2 2133 0 0 159 159"
+        },
+        {
+          "args": "stroke 156,57 156,50 after 50",
+          "function": "pen",
+          "result": "400"
+        },
+        {
+          "args": "41 pull",
+          "function": "memo",
+          "result": "56 56 56 209 1,29 1 15 6,2 9 5 |1 32 2002 33 2002 2 "
+        },
+        {
+          "args": "41 pull",
+          "function": "drawn",
+          "result": "8DD56691 1687 0 0 159 159"
+        },
+        {
+          "args": "tap 112 44 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "42 tap",
+          "function": "memo",
+          "result": "45 45 45 209 1,29 1 15 6,2 9 5 |1 15 2001 2 "
+        },
+        {
+          "args": "42 tap",
+          "function": "drawn",
+          "result": "8DD56691 1687 0 0 159 159"
+        },
+        {
+          "args": "tap 56 153 after 50",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "43 button",
+          "function": "memo",
+          "result": "5 5 5 5 1,0 0 1 6,0 0 5 |1 7 2006 9 2006 2 "
+        },
+        {
+          "args": "43 button",
+          "function": "drawn",
+          "result": "38797D42 1172 0 0 159 159"
+        },
+        {
+          "args": "44 press",
+          "function": "memo",
+          "result": "5 5 5 5 1,0 0 1 6,0 0 5 |"
+        },
+        {
+          "args": "44 press",
+          "function": "drawn",
+          "result": "38797D42 1172 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

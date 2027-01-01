@@ -91,6 +91,9 @@ pub(super) struct Fields {
     /// An insertion point `FldSetInsertionPoint` put past the text's end:
     /// as given, and where it is kept, at the end.
     past_end: std::collections::BTreeMap<u32, (u16, u16)>,
+    /// Whether the character typed last ended the last line shown, too wide
+    /// for it.
+    overran: bool,
     /// The fields whose insertion point is not among the lines they show:
     /// it is where their selection begins.
     hidden: std::collections::BTreeSet<u32>,
@@ -1194,7 +1197,8 @@ impl Engine {
     /// Text put in at the insertion point, or over the selection, which
     /// goes: the insertion point after it, the selection, where there was
     /// one, empty where it began [measured: case:fields#insert]. None where
-    /// it would pass the field's limit.
+    /// it would pass the field's limit. A character typed over a selection
+    /// goes in as `FldInsert` has it [read out: +$33866].
     fn put_in(&mut self, field: u32, text: &[u8], typed: bool) -> Result<bool, Stop> {
         let place = self.inspt.at;
         let was_top = self.top_line(field);
@@ -1219,7 +1223,7 @@ impl Engine {
             self.insertion_brought(field)?;
         }
         let shown_from = self.top_line(field);
-        let begun = !typed && self.begins_at_change(field, from)?;
+        let begun = (!typed || first < last) && self.begins_at_change(field, from)?;
         whole.splice(from..to, text.iter().copied());
         self.set_field_text(field, &whole, typed)?;
         // Off while the field is drawn, wherever it was, once the text's
@@ -1264,6 +1268,10 @@ impl Engine {
         let mut drawn = false;
         if typed && first >= last && self.top_line(field) >= shown_from {
             let ends = self.typed_at_end(field, usize::from(after))?;
+            self.fields.overran = ends && was_line + 1 == shown_from + before.visible() && {
+                let start = before.starts.get(was_line).copied().unwrap_or(0).min(from);
+                font::line_width(usize::from(before.font), &whole[start..usize::from(after)]) > before.bounds[2]
+            };
             drawn = ends
                 && self.top_line(field) == shown_from
                 && self.insertion_line(field, &self.shape(field)?) == was_line
@@ -2881,7 +2889,7 @@ impl Engine {
     fn key_put_in(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
         let at = self.insertion(field);
         let shown = self.shown_with_scroll_bar(field)?;
-        let mut inserted = false;
+        let (mut inserted, mut overran) = (false, false);
         // A character or a backspace over a selection too long to keep
         // for Undo asks first, as a Paste does: Cancel leaves all as it
         // was, OK goes on and leaves nothing to undo [measured:
@@ -2972,13 +2980,20 @@ impl Engine {
                     .unwrap_or_default()
                     .to_vec();
                 self.fields.undo = None;
-                if self.field_attr(field)? & EDITABLE != 0
-                    && self.put_in(field, &[key as u8], true)?
-                    && !replaced.is_empty()
-                    && keeps
-                {
-                    self.fields.undo = Some(Undo::Replaced(first, 1, replaced));
-                    inserted = true;
+                self.fields.overran = false;
+                if self.field_attr(field)? & EDITABLE != 0 && self.put_in(field, &[key as u8], true)? {
+                    // At the end of the last line shown and too wide for
+                    // it, a space say, it is counted in that line twice,
+                    // and taken for a scrolling [read out: +$33998,
+                    // +$33A34 to +$33A40, +$33AAC; measured:
+                    // case:memozoo16#47].
+                    overran = self.fields.overran && self.field_attr(field)? & HAS_SCROLL_BAR != 0;
+                    if !replaced.is_empty() {
+                        inserted = true;
+                        if keeps {
+                            self.fields.undo = Some(Undo::Replaced(first, 1, replaced));
+                        }
+                    }
                 }
                 if key == 0x20 || key == 0x0A {
                     self.shift_after_typed(field)?;
@@ -2992,7 +3007,7 @@ impl Engine {
         // table's field, which has none, as its row grows].
         // Over a selection, `FldInsert` puts it in, which always queues one
         // [read out: +$33866, +$365FA; measured: case:memoretyped].
-        if brought || inserted || self.scroll_bar_moved(field, shown)? {
+        if brought || inserted || overran || self.scroll_bar_moved(field, shown)? {
             self.queue_field_changed(field)?;
         }
         Ok(true)

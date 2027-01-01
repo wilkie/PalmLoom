@@ -1,0 +1,3 @@
+about = "A field with a scroll bar, a popup and a menu as Memo Pad has them, used in a pseudo-random order, seed 9"
+configurations = ["iii-30"]
+timeout = 900

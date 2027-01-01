@@ -2892,6 +2892,13 @@ moved with the rows as one grew past the table's foot. And the pen held
 still in a drag was said to move every second tick (`penwait`): a
 `penMoveEvent` comes only where it has.
 
+A program as Memo Pad's edit view, a long text with a scroll bar, a category
+popup, menus and their shortcuts over lines of its own (`memozoo`, twenty
+seeds), parted in two things: a character typed over a selection that began
+above what was shown left the field showing lines its text no longer had, and
+the next one stopped PalmLoom; and a character too wide for the last line
+shown, at its end, tells of a change as a scrolling does.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
