@@ -1216,6 +1216,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `macrokeys` | Shortcuts whose expansions hold keys in hexadecimal digits, a byte 2, and a byte 3 of no act, drawn as strokes |
 | `unrun4` | More that no other recording reached: a menu's item with the bit that hides it from Palm OS 3.5 on; the serial link's sockets there are not, open already, all taken and not open |
 | `unrun5` | More that no other recording reached: a list's items dragged past its ends at a leap; a repeating button left and come back to; a file stream with a block spoilt, its blocks' attributes as it is read and written; the storage filled, how many records it takes, and records and streams made and grown with it full; a locked record grown; an event dispatched to a form with no handler |
+| `unrun6` | The storage full: a database, handles, a record, resources and a preference made, a resource and a preference grown, and of no bytes, each with its last error; all again with room; a locked resource grown |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

@@ -840,6 +840,10 @@ impl Engine {
     /// first it fits from the bottom [measured: case:storageholes, the run
     /// of 138 left 50]; none where there is no room.
     pub(super) fn new_header_chunk(&mut self, size: u32) -> Option<u32> {
+        self.keep_storage_end();
+        if self.heaps[STORAGE_HEAP].place(size, true, MADE_KEPT).is_none() {
+            self.compact(STORAGE_HEAP).ok()?;
+        }
         let heap = &mut self.heaps[STORAGE_HEAP];
         let (at, spare) = heap.place(size, true, MADE_KEPT)?;
         let chunk = Chunk {

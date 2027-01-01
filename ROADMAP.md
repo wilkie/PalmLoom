@@ -3004,6 +3004,12 @@ to another or is closed, flushed or truncated. The program's `code` 1, asked
 for, is the code that runs, where PalmLoom had made a copy; and the display's bits are
 in the dynamic heap, in the chunk of 6,400 bytes the heap's walk had shown.
 
+What else a program meets with the storage full (`unrun6`) stopped PalmLoom,
+and answers as the device does now: a database, a resource or an entry of a
+database's list there is no room for is `dmErrMemError`, a resource that cannot
+grow nil with the memory manager's error, a preference not kept, or left as it
+was. And a handle or a resource of no bytes is never made, full or not.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

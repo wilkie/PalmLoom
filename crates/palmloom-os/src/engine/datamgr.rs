@@ -309,6 +309,11 @@ impl Engine {
         {
             return self.dm_error(ERR_ALREADY_EXISTS);
         }
+        // Its header's chunk is made first: no room, no number drawn [read
+        // out: +$DD6C; measured: case:unrun6#full].
+        let Some(header) = self.new_header_chunk(80) else {
+            return self.dm_error(ERR_MEMORY);
+        };
         // A number of SysRandom's is drawn for each made, a call of 0's,
         // what it is for not measured [measured: case:randomcreate]. Where
         // the name or the creator is refused, not measured.
@@ -333,7 +338,7 @@ impl Engine {
             resources: Vec::new(),
             program_made: true,
             baseline: 0,
-            header: None,
+            header: Some(header),
         };
         self.dm.databases.push(database);
         self.dm_error(0)
@@ -995,8 +1000,17 @@ impl Engine {
             unique: database.next_id,
             handle: Some(handle),
         };
-        database.next_id += 1;
         database.records.insert(index, record);
+        // No room for the list with it [read out: +$1116C].
+        if !self.lists_placed()? {
+            self.opened(reference)?.0.records.remove(index);
+            self.free_handle(handle)?;
+            self.cpu.registers.a[0] = 0;
+            self.dm.last_error = ERR_MEMORY;
+            return Ok(());
+        }
+        let (database, _) = self.opened(reference)?;
+        database.next_id += 1;
         database.modification += 2;
         self.write16(at, index as u16)?;
         self.cpu.registers.a[0] = handle;
@@ -2389,7 +2403,9 @@ impl Engine {
     /// as it was [measured: case:newhandle, 100 to 2,000,000 bytes].
     pub(super) fn dm_new_handle(&mut self) -> Answer {
         let size = self.arg32(4)?;
-        let handle = self.new_handle(STORAGE_HEAP, size)?.unwrap_or(0);
+        // None of no bytes [read out: +$12282; measured:
+        // case:unrun6#0 bytes].
+        let handle = if size == 0 { None } else { self.new_handle(STORAGE_HEAP, size)? }.unwrap_or(0);
         if handle != 0 {
             self.dm.loose.push(handle);
         }
@@ -2447,6 +2463,13 @@ impl Engine {
                 handle: (handle != 0).then_some(handle),
             },
         );
+        // No room for the list with it [read out: +$FF20].
+        if !self.lists_placed()? {
+            self.opened(reference)?.0.records.remove(index);
+            self.dm.loose.extend((handle != 0).then_some(handle));
+            return self.dm_error(ERR_MEMORY);
+        }
+        let (database, _) = self.opened(reference)?;
         database.next_id += 1;
         database.modification += 1;
         self.write16(at, index as u16)?;
@@ -3413,6 +3436,14 @@ impl Engine {
     /// case:storageholes, a database of records made taking 88 of a run
     /// and 4 of another, case:dbheap].
     pub(super) fn place_headers(&mut self) -> Answer {
+        if self.lists_placed()? {
+            return Ok(());
+        }
+        fault("a database's header: no room in the storage heap, not measured")
+    }
+
+    /// The same: whether there was room.
+    fn lists_placed(&mut self) -> Result<bool, Stop> {
         let mut made = 0;
         for index in 0..self.dm.databases.len() {
             let database = &self.dm.databases[index];
@@ -3426,11 +3457,12 @@ impl Engine {
                 Some(at) => self.resize_storage_held(at, size),
             };
             if header.is_none() {
-                return fault("a database's header: no room in the storage heap, not measured");
+                return Ok(false);
             }
             self.dm.databases[index].header = header;
         }
-        self.size_directory(made)
+        self.size_directory(made)?;
+        Ok(true)
     }
 
     /// The reset's databases' lists counted as the heap's at the start.
@@ -3471,13 +3503,19 @@ impl Engine {
             .position(|resource| resource.kind == creator && resource.id == id);
         let handle = if let Some(at) = found {
             let handle = self.dm.databases[index].resources[at].handle;
-            if self.resize_handle(handle, bytes.len() as u32)? != 0 {
-                return fault("a preference with no room: not measured");
+            // No room: as it was [read out: +$1DD32].
+            let error = self.resize_handle(handle, bytes.len() as u32)?;
+            if error != 0 {
+                self.dm.last_error = error;
+                return Ok(true);
             }
             handle
         } else {
             let Some(handle) = self.new_handle(STORAGE_HEAP, bytes.len() as u32)? else {
-                return fault("a preference with no room: not measured");
+                // Not kept [read out: +$1DD34; measured:
+                // case:unrun6#full, a preference].
+                self.dm.last_error = ERR_MEMORY;
+                return Ok(true);
             };
             self.dm.databases[index].resources.push(Resource { kind: creator, id, handle });
             handle
@@ -3554,11 +3592,24 @@ impl Engine {
             self.cpu.registers.a[0] = 0;
             return Ok(());
         }
-        let Some(handle) = self.new_handle(STORAGE_HEAP, size)? else {
-            return fault("DmNewResource with no room: not measured");
+        // As `DmNewRecord`'s [read out: +$12D7A; measured:
+        // case:unrun6#full, #0 bytes].
+        let made = if size == 0 { None } else { self.new_handle(STORAGE_HEAP, size)? };
+        let Some(handle) = made else {
+            self.dm.last_error = ERR_MEMORY;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
         };
         let (database, _) = self.opened(reference)?;
         database.resources.push(Resource { kind, id, handle });
+        if !self.lists_placed()? {
+            self.opened(reference)?.0.resources.pop();
+            self.free_handle(handle)?;
+            self.dm.last_error = ERR_MEMORY;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        }
+        let (database, _) = self.opened(reference)?;
         database.modification += 1;
         self.cpu.registers.a[0] = handle;
         Ok(())
@@ -3675,8 +3726,16 @@ impl Engine {
             self.dm.last_error = ERR_CHUNK_SIZE;
             return Ok(());
         }
-        if self.resize_handle(handle, size)? != 0 {
-            return fault("DmResizeResource with no room: not measured");
+        // As `DmResizeRecord`'s [read out: +$124D6; measured:
+        // case:unrun6#grown].
+        match self.resize_handle(handle, size)? {
+            0 => {}
+            super::memory::ERR_CHUNK_LOCKED => return fatal("DataMgr.c", 5672, "Err resizing rsrc"),
+            error => {
+                self.cpu.registers.a[0] = 0;
+                self.dm.last_error = error;
+                return Ok(());
+            }
         }
         self.dm.databases[at].modification += 1;
         self.cpu.registers.a[0] = handle;
@@ -3713,6 +3772,10 @@ impl Engine {
             return fatal("DataMgr.c", 6158, "Err adding rsrc");
         }
         self.resources_of(reference, 6110)?.push(Resource { kind, id, handle });
+        if !self.lists_placed()? {
+            self.opened(reference)?.0.resources.pop();
+            return self.dm_error(ERR_MEMORY);
+        }
         self.opened(reference)?.0.modification += 1;
         self.dm.loose.retain(|&loose| loose != handle);
         self.dm_error(0)
