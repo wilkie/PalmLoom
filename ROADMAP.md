@@ -2899,6 +2899,14 @@ above what was shown left the field showing lines its text no longer had, and
 the next one stopped PalmLoom; and a character too wide for the last line
 shown, at its end, tells of a change as a scrolling does.
 
+The calls no random probe had made (`leftzoo`, eight seeds: a form's arrows,
+gadgets' data, the insertion point's height, a table's scroll bar, bounds and
+fonts, the keys' mask, the active state) parted where a Boolean is neither
+nought nor one: twelve setters take its lowest bit, and an arrow given two is
+drawn able to scroll and is not. `KeySetMask` keeps a byte. And arrows shown
+on a form that is not are drawn. An insertion point of a height below nought
+is not measured, and stops a program.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

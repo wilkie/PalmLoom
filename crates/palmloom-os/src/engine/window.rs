@@ -1232,11 +1232,11 @@ impl Engine {
     pub(super) fn win_create_window(&mut self) -> Answer {
         let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
         let frame = self.arg16(4)?;
-        let flags = (if self.byte(self.cpu.registers.sp() + 6)? != 0 {
+        let flags = (if self.byte(self.cpu.registers.sp() + 6)? & 1 != 0 {
             MODAL
         } else {
             0
-        }) | (if self.byte(self.cpu.registers.sp() + 8)? != 0 {
+        }) | (if self.byte(self.cpu.registers.sp() + 8)? & 1 != 0 {
             FOCUSABLE
         } else {
             0

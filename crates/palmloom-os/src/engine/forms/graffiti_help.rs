@@ -53,7 +53,7 @@ impl Engine {
         let arrows = (self.object_index(form, ARROWS.0)?, self.object_index(form, ARROWS.1)?);
         let picture = self.object_index(form, PAGES + page)?;
         self.set_object_usable(form, picture, true)?;
-        self.update_scrollers(form, arrows, (page > 0, page < LAST))?;
+        self.update_scrollers(form, arrows, (u8::from(page > 0), u8::from(page < LAST)))?;
         self.events_taken_by_dialog();
         self.set_active_form(form)?;
         self.draw_form(form)?;
@@ -146,7 +146,7 @@ impl Engine {
         let (from, picture) = (self.object_index(form, PAGES + *page)?, self.object_index(form, PAGES + to)?);
         self.set_object_usable(form, from, false)?;
         self.set_object_usable(form, picture, true)?;
-        self.update_scrollers(form, arrows, (to > 0, to < LAST))?;
+        self.update_scrollers(form, arrows, (u8::from(to > 0), u8::from(to < LAST)))?;
         *page = to;
         self.cpu.cycles = self.cpu.cycles.max(began + (TURNING * TICK) as u64);
         Ok(())

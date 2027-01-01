@@ -1040,7 +1040,7 @@ impl Engine {
     }
 
     pub(super) fn tbl_set_row_usable(&mut self) -> Answer {
-        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let on = self.byte(self.cpu.registers.sp() + 6)? & 1 != 0;
         self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_USABLE, on)
     }
 
@@ -1053,7 +1053,7 @@ impl Engine {
     /// selectable)`: the row's flag, as `TblRowSelectable` reads it, the
     /// other rows' kept [measured: case:traps37].
     pub(super) fn tbl_set_row_selectable(&mut self) -> Answer {
-        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let on = self.byte(self.cpu.registers.sp() + 6)? & 1 != 0;
         self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_SELECTABLE, on)
     }
 
@@ -1062,7 +1062,7 @@ impl Engine {
     /// height, not growing as it is typed in [read out: Palm III ROM 3.0
     /// +$4EAFC; measured: case:tablestatic].
     pub(super) fn tbl_set_row_static_height(&mut self) -> Answer {
-        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let on = self.byte(self.cpu.registers.sp() + 6)? & 1 != 0;
         self.set_row_flag(self.table_arg()?, self.row_arg(4)?, ROW_STATIC, on)
     }
 
@@ -1090,7 +1090,7 @@ impl Engine {
 
     pub(super) fn tbl_set_column_usable(&mut self) -> Answer {
         let at = self.column_at(self.table_arg()?, self.arg16(4)?)? + COLUMN_FLAGS;
-        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let on = self.byte(self.cpu.registers.sp() + 6)? & 1 != 0;
         let flags = self.read16(at)?;
         self.write16(
             at,
@@ -1120,7 +1120,7 @@ impl Engine {
     /// Boolean editIndicator)`: kept; what it draws is not yet measured.
     pub(super) fn tbl_set_column_edit_indicator(&mut self) -> Answer {
         let at = self.column_at(self.table_arg()?, self.arg16(4)?)? + COLUMN_FLAGS;
-        let on = self.byte(self.cpu.registers.sp() + 6)? != 0;
+        let on = self.byte(self.cpu.registers.sp() + 6)? & 1 != 0;
         let flags = self.read16(at)?;
         self.write16(
             at,
@@ -1248,11 +1248,12 @@ impl Engine {
     }
 
     /// `void TblHasScrollBar(TableType *tableP, Boolean hasScrollBar)`: its
-    /// attribute so, and nothing drawn [measured: case:mail#new, Mail's
-    /// new message].
+    /// attribute so, by its argument's lowest bit as the setters have it,
+    /// and nothing drawn [read out: +$4FA10; measured: case:mail#new,
+    /// Mail's new message; case:leftzoo2].
     pub(super) fn tbl_has_scroll_bar(&mut self) -> Answer {
         let table = self.table_arg()?;
-        let has = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let has = self.byte(self.cpu.registers.sp() + 4)? & 1 != 0;
         let attr = self.read16(table + ATTR)?;
         let attr = if has { attr | HAS_SCROLL_BAR } else { attr & !HAS_SCROLL_BAR };
         self.write16(table + ATTR, attr)

@@ -221,6 +221,6 @@ impl Engine {
     /// field can scroll.
     fn help_scrollers(&mut self, form: u32, field: u32, (up, down): (u16, u16)) -> Answer {
         let (top, visible, total) = self.field_lines(field)?;
-        self.update_scrollers(form, (up, down), (top > 0, top + visible < total))
+        self.update_scrollers(form, (up, down), (u8::from(top > 0), u8::from(top + visible < total)))
     }
 }

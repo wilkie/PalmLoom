@@ -4519,16 +4519,23 @@ impl Engine {
     /// the active form at once, drawn or not, as `CtlDrawControl` draws
     /// it; shown again, drawn again [measured: case:ctlshow].
     pub(super) fn ctl_show_control(&mut self) -> Answer {
-        let control = self.arg32(0)?;
+        self.show_control(self.arg32(0)?)
+    }
+
+    fn show_control(&mut self, control: u32) -> Answer {
         self.set_control_attr(control, USABLE, true)?;
-        self.ctl_draw_control()
+        self.draw_control(control)?;
+        Ok(())
     }
 
     /// `void CtlHideControl(ControlType *controlP)`: not usable, and
     /// erased where it was drawn, as `CtlEraseControl` erases it
     /// [measured: case:ctlshow].
     pub(super) fn ctl_hide_control(&mut self) -> Answer {
-        let control = self.arg32(0)?;
+        self.hide_control(self.arg32(0)?)
+    }
+
+    fn hide_control(&mut self, control: u32) -> Answer {
         self.erase_drawn_control(control)?;
         self.set_control_attr(control, USABLE, false)
     }
@@ -4541,10 +4548,11 @@ impl Engine {
     }
 
     /// `void CtlSetEnabled(ControlType *controlP, Boolean usable)`: drawn
-    /// no differently [measured: case:forms#shown].
+    /// no differently [measured: case:forms#shown]; by its argument's
+    /// lowest bit, as others that set a bit [read out: +$38DF4].
     pub(super) fn ctl_set_enabled(&mut self) -> Answer {
         let control = self.arg32(0)?;
-        let on = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let on = self.byte(self.cpu.registers.sp() + 4)? & 1 != 0;
         self.set_control_attr(control, ENABLED, on)
     }
 
@@ -4557,7 +4565,7 @@ impl Engine {
     /// Cancel].
     pub(super) fn ctl_set_usable(&mut self) -> Answer {
         let control = self.arg32(0)?;
-        let usable = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let usable = self.byte(self.cpu.registers.sp() + 4)? & 1 != 0;
         self.set_control_attr(control, USABLE, usable)
     }
 
@@ -5627,43 +5635,57 @@ impl Engine {
         let form = self.form_arg()?;
         let (up, down) = (self.arg16(4)?, self.arg16(6)?);
         let sp = self.cpu.registers.sp();
-        let on = (self.byte(sp + 8)? != 0, self.byte(sp + 10)? != 0);
+        let on = (self.byte(sp + 8)?, self.byte(sp + 10)?);
         self.update_scrollers(form, (up, down), on)
     }
 
     /// A form's arrows set as `FrmUpdateScrollers` sets them.
-    fn update_scrollers(&mut self, form: u32, (up, down): (u16, u16), (up_on, down_on): (bool, bool)) -> Answer {
-        if !up_on && !down_on {
-            self.set_object_usable(form, up, false)?;
-            return self.set_object_usable(form, down, false);
+    fn update_scrollers(&mut self, form: u32, (up, down): (u16, u16), (up_on, down_on): (u8, u8)) -> Answer {
+        if up_on == 0 && down_on == 0 {
+            for index in [up, down] {
+                let at = self.arrow(form, index)?;
+                self.hide_control(at)?;
+            }
+            return Ok(());
         }
         for (index, on, glyph) in [
-            (up, up_on, if up_on { 1 } else { 3 }),
-            (down, down_on, if down_on { 2 } else { 4 }),
+            (up, up_on, if up_on != 0 { 1 } else { 3 }),
+            (down, down_on, if down_on != 0 { 2 } else { 4 }),
         ] {
-            let (kind, at) = self.object(form, index)?;
-            if kind != CONTROL {
-                return fault("FrmUpdateScrollers of an object not a control");
-            }
+            let at = self.arrow(form, index)?;
             // Only what changes is drawn: an arrow hidden is shown, one
             // enabled or disabled erased and drawn, and one as it was left
             // alone, inverted under the pen as it may be [read out:
-            // +$3F528 to +$3F638; measured: case:graffitihelphold].
+            // +$3F528 to +$3F638; measured: case:graffitihelphold]. A flag
+            // of two is another than either state, and sets it by its
+            // lowest bit, the arrow an enabled one's [read out: +$3F590;
+            // measured: case:leftzoo2#35].
             let attr = self.control_attr(at)?;
-            let changed = (attr & ENABLED != 0) != on;
+            let changed = u8::from(attr & ENABLED != 0) != on;
             if changed {
                 let label = self.read32(at + CONTROL_TEXT)?;
                 self.write(label, &[glyph])?;
-                self.set_control_attr(at, ENABLED, on)?;
+                self.set_control_attr(at, ENABLED, on & 1 != 0)?;
             }
+            // Shown, it is drawn though its form is not [read out: +$3F5B6;
+            // measured: case:leftzoo6#47].
             if attr & USABLE == 0 {
-                self.set_object_usable(form, index, true)?;
+                self.show_control(at)?;
             } else if changed && self.read16(form + ATTR)? & VISIBLE != 0 {
                 self.erase_control(at)?;
                 self.draw_control(at)?;
             }
         }
         Ok(())
+    }
+
+    /// The control `FrmUpdateScrollers` is given an index of.
+    fn arrow(&mut self, form: u32, index: u16) -> Result<u32, Stop> {
+        let (kind, at) = self.object(form, index)?;
+        if kind != CONTROL {
+            return fault("FrmUpdateScrollers of an object not a control");
+        }
+        Ok(at)
     }
 
     /// `void FrmSaveAllForms(void)`: a `frmSaveEvent` of each open

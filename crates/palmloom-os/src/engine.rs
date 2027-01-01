@@ -311,7 +311,7 @@ pub struct Engine {
     /// Where the silkscreen's buttons are, once asked for.
     pen_buttons: Option<u32>,
     /// The hard keys that make key events, `KeySetMask`'s.
-    key_mask: u32,
+    key_mask: u8,
     /// The buttons down as the Key Manager's globals last had them.
     keys_kept: u8,
     /// Graffiti's caps lock, num lock and upper shift.
@@ -436,7 +436,7 @@ impl Engine {
             char_caseless: None,
             char_sort: None,
             pen_buttons: None,
-            key_mask: u32::MAX,
+            key_mask: u8::MAX,
             keys_kept: 0,
             graffiti: [false; 3],
             graffiti_auto: false,
@@ -2401,7 +2401,7 @@ impl Engine {
         self.fields.reset();
         self.inspt = inspt::InsPt::default();
         self.menus = menus::Menus::default();
-        self.key_mask = u32::MAX;
+        self.key_mask = u8::MAX;
         // What is drawn with, too: a font the last one left set is not the
         // next one's [read out: +$4A302 to +$4A3AA; measured:
         // case:corpus/tialarm, an alert as high as the standard font has it].

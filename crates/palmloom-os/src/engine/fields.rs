@@ -236,7 +236,7 @@ impl Engine {
     /// case:traps36].
     pub(super) fn fld_set_usable(&mut self) -> Answer {
         let field = self.field_arg()?;
-        let usable = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let usable = self.byte(self.cpu.registers.sp() + 4)? & 1 != 0;
         let attr = self.field_attr(field)?;
         self.write16(field + 10, if usable { attr | USABLE } else { attr & !USABLE })
     }
@@ -2318,7 +2318,7 @@ impl Engine {
     /// `void FldSetDirty(FieldType *fldP, Boolean dirty)`.
     pub(super) fn fld_set_dirty(&mut self) -> Answer {
         let field = self.field_arg()?;
-        let dirty = self.byte(self.cpu.registers.sp() + 4)? != 0;
+        let dirty = self.byte(self.cpu.registers.sp() + 4)? & 1 != 0;
         self.set_field_attr(field, DIRTY, dirty)
     }
 

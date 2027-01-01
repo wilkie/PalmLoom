@@ -1,0 +1,3 @@
+about = "Arrows, a gadget, the insertion point's height, a table's scroll bar and bounds, called in a pseudo-random order, seed 5"
+configurations = ["iii-30"]
+timeout = 600

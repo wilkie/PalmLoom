@@ -323,7 +323,7 @@ impl Engine {
     pub(super) fn grf_process_stroke(&mut self) -> Answer {
         /// Where the letters' half is written in, clear of its buttons.
         const IN_LETTERS: (i16, i16) = (60, 190);
-        let shift = self.byte(self.cpu.registers.sp() + 8)? != 0;
+        let shift = self.byte(self.cpu.registers.sp() + 8)? & 1 != 0;
         let Some((mut points, ms)) = self.traced_stroke() else {
             return fault("GrfProcessStroke of no stroke, or one in the writing area: not measured");
         };
@@ -1278,11 +1278,12 @@ impl Engine {
     }
 
     /// `UInt32 KeySetMask(UInt32 keyMask)`: the mask before, all the keys
-    /// after a reset. What a key masked does is not yet modelled: the host
+    /// after a reset, only its lowest byte kept [read out: Palm III ROM 3.0
+    /// +$1DF42; measured: case:leftzoo#12]. What a key masked does is not yet modelled: the host
     /// presses none.
     pub(super) fn key_set_mask(&mut self) -> Answer {
-        let mask = self.arg32(0)?;
-        self.cpu.registers.d[0] = std::mem::replace(&mut self.key_mask, mask);
+        let mask = self.arg32(0)? as u8;
+        self.cpu.registers.d[0] = u32::from(std::mem::replace(&mut self.key_mask, mask));
         Ok(())
     }
 }

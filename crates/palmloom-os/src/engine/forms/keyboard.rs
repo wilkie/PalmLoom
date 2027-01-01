@@ -129,7 +129,7 @@ impl Engine {
         let (mut board, mut state) = self.keyboard_opened(kind, original)?;
         self.set_control_value(buttons[board].1, true)?;
         let (top, visible, total) = self.field_lines(field)?;
-        self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
+        self.update_scrollers(form, (up, down), (u8::from(top > 0), u8::from(top + visible < total)))?;
         self.events_taken_by_dialog();
         self.set_active_form(form)?;
         self.write16(form + super::FOCUS, focus)?;
@@ -254,7 +254,7 @@ impl Engine {
         }
         if !self.menu_showing()? {
             let (top, visible, total) = self.field_lines(field)?;
-            self.update_scrollers(form, arrows, (top > 0, top + visible < total))?;
+            self.update_scrollers(form, arrows, (u8::from(top > 0), u8::from(top + visible < total)))?;
         }
         Ok(true)
     }
@@ -393,7 +393,7 @@ impl Engine {
                 }
                 self.field_key(field, u16::from(character))?;
                 let (top, visible, total) = self.field_lines(field)?;
-                self.update_scrollers(form, (up, down), (top > 0, top + visible < total))?;
+                self.update_scrollers(form, (up, down), (u8::from(top > 0), u8::from(top + visible < total)))?;
                 return Ok(after);
             }
         };
@@ -529,7 +529,7 @@ impl Engine {
         }
         self.scroll_field(field, room.min(LINES) as u16, downward)?;
         let (top, visible, total) = self.field_lines(field)?;
-        self.update_scrollers(form, arrows, (top > 0, top + visible < total))?;
+        self.update_scrollers(form, arrows, (u8::from(top > 0), u8::from(top + visible < total)))?;
         Ok(false)
     }
 
@@ -571,7 +571,7 @@ impl Engine {
         self.repeat_held(form, arrow, super::Acted::AsItComes, |engine| {
             engine.scroll_field(field, 1, index == down)?;
             let (top, visible, total) = engine.field_lines(field)?;
-            engine.update_scrollers(form, (up, down), (top > 0, top + visible < total))
+            engine.update_scrollers(form, (up, down), (u8::from(top > 0), u8::from(top + visible < total)))
         })?;
         Ok(true)
     }

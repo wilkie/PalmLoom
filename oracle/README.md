@@ -1200,6 +1200,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `tabzoo` to `tabzoo8` | 50 steps each of a program of a table of records as To Do's, its texts edited in place by an event loop: taps, drags, keys, records paged, the focus let go; the events that came, the rows' heights, and a picture |
 | `penwait` | `EvtGetEvent` by its timeout while the pen is down, held still or moved: the `nilEvent`s and `penMoveEvent`s till it is up |
 | `memozoo1` to `memozoo20` | 36 to 50 steps each of a program as Memo Pad's edit view, by an event loop: keys, taps, drags, pages, the scroll bar, menus, shortcuts, a category popup, the alert before what cannot be undone, over lines the program draws; the events, the selection, the scrolling, and a picture |
+| `leftzoo` to `leftzoo8` | 90 or 110 calls each of those no other random probe makes: `FrmUpdateScrollers`, `FrmSetGadgetData`, `InsPtSetHeight`, `TblHasScrollBar`, `TblSetBounds`, `TblGetItemFont`, `KeySetMask`, `GetCharCaselessValue`, `FrmActiveState`, with Booleans of 0 to 3 |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |
