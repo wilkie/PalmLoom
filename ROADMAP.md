@@ -3056,6 +3056,17 @@ button turns it on, where that button is the running program's or is masked by
 another program's, the dialog ends as the device comes on. The popup list closes
 by the key that turns the device off, nothing chosen.
 
+`EvtFlushPenQueue` with the pen down lets go of its stroke so far, as games call
+it at a `penDownEvent` (`penflush`): the pen goes down again where it is at the
+next sample, every second tick, and if it is lifted before one no `penUpEvent`
+comes. Ours left the stroke whole, and refused one in the writing area. A stroke
+there is followed now as one over the display is: a program that does not give
+its `penDownEvent` to `SysHandleEvent` has its moves and its points, where ours
+passed its time first. `SysHandleEvent` given a `penUpEvent` whose queue was
+flushed since is not measured. In the built-in applications the device turns
+itself off and on as it does elsewhere, a menu open too (`offapps`, `offapps2`:
+nothing to mend).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

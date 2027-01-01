@@ -1223,6 +1223,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `wakeup` | Off by SysSleep, woken by the first hard button, tapped and held, with the scroll button before it, by an alarm on the minute and within one, and by the button before an alarm: the clock, the ticks, the buttons down and the events then |
 | `autooff` | The auto-off time set to seven seconds: the key that turns the device off, unhandled and come again each tick; held off by EvtResetAutoOffTimer; handled, the device off, a minute turning, and woken by the first hard button; and never, set to nought |
 | `offdialog` | The device turning itself off while FrmHelp, a popup list, an alert and a dialog wait, and turned on by the first hard button: the running program's, masked by KeySetMask, and the Date Book's; pictured off and on |
+| `penflush` | EvtFlushPenQueue with the pen down: at its going down, at every one, at a move, at its lifting and after the program was busy; strokes of several lengths and taps, over the display and in the writing area, whose events and points are told |
+| `offapps`, `offapps2` | The device turning itself off in the Date Book, Memo Pad, To Do List, Address Book and Calculator, in the view each opens with and with its menu open, and on by the first hard button |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

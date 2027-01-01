@@ -1,0 +1,316 @@
+{
+  "case": "offapps2",
+  "caseHash": "sha256:c57cd14aa215c299bcab6e296fd54de016ab6573ceeab0a62cb53f9ab38faf6a",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "Address Book off",
+          "function": "picture",
+          "result": "9000",
+          "section": "Address Book"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book on",
+          "function": "picture",
+          "result": "11000",
+          "section": "Address Book"
+        },
+        {
+          "args": "tap 14 206 after 11500",
+          "function": "pen",
+          "result": "200",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book menu",
+          "function": "picture",
+          "result": "12500",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book menu off",
+          "function": "picture",
+          "result": "21000",
+          "section": "Address Book"
+        },
+        {
+          "args": "press 1 after 21500",
+          "function": "button",
+          "result": "300",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book menu on",
+          "function": "picture",
+          "result": "23000",
+          "section": "Address Book"
+        },
+        {
+          "args": "tap 14 175 after 23500",
+          "function": "pen",
+          "result": "200",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book off",
+          "function": "drawn",
+          "result": "6DF178C9 1964 0 0 159 159",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book on",
+          "function": "drawn",
+          "result": "B89E2484 1943 0 0 159 159",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book menu",
+          "function": "drawn",
+          "result": "B03C413E 2292 0 0 159 159",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book menu off",
+          "function": "drawn",
+          "result": "B03C413E 2292 0 0 159 159",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book menu on",
+          "function": "drawn",
+          "result": "B89E2484 1943 0 0 159 159",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book",
+          "function": "launched",
+          "result": "0",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book",
+          "function": "off two seconds or more",
+          "result": "1",
+          "section": "Address Book"
+        },
+        {
+          "args": "Address Book",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "Address Book"
+        },
+        {
+          "args": "Calculator off",
+          "function": "picture",
+          "result": "9000",
+          "section": "Calculator"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator on",
+          "function": "picture",
+          "result": "11000",
+          "section": "Calculator"
+        },
+        {
+          "args": "tap 14 206 after 11500",
+          "function": "pen",
+          "result": "200",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator menu",
+          "function": "picture",
+          "result": "12500",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator menu off",
+          "function": "picture",
+          "result": "21000",
+          "section": "Calculator"
+        },
+        {
+          "args": "press 1 after 21500",
+          "function": "button",
+          "result": "300",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator menu on",
+          "function": "picture",
+          "result": "23000",
+          "section": "Calculator"
+        },
+        {
+          "args": "tap 14 175 after 23500",
+          "function": "pen",
+          "result": "200",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator off",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator on",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator menu",
+          "function": "drawn",
+          "result": "52C96B7F 11474 0 0 159 158",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator menu off",
+          "function": "drawn",
+          "result": "52C96B7F 11474 0 0 159 158",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator menu on",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator",
+          "function": "launched",
+          "result": "0",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator",
+          "function": "off two seconds or more",
+          "result": "1",
+          "section": "Calculator"
+        },
+        {
+          "args": "Calculator",
+          "function": "drawn",
+          "result": "B60F8A39 11193 1 0 158 158",
+          "section": "Calculator"
+        },
+        {
+          "args": "Memo Pad off",
+          "function": "picture",
+          "result": "9000",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad on",
+          "function": "picture",
+          "result": "11000",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "tap 14 206 after 11500",
+          "function": "pen",
+          "result": "200",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad menu",
+          "function": "picture",
+          "result": "12500",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad menu off",
+          "function": "picture",
+          "result": "21000",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "press 1 after 21500",
+          "function": "button",
+          "result": "300",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad menu on",
+          "function": "picture",
+          "result": "23000",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "tap 14 175 after 23500",
+          "function": "pen",
+          "result": "200",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad off",
+          "function": "drawn",
+          "result": "D1CC1A99 1484 0 0 159 159",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "launched",
+          "result": "0",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "off two seconds or more",
+          "result": "1",
+          "section": "Memo Pad"
+        },
+        {
+          "args": "Memo Pad",
+          "function": "drawn",
+          "result": "CB7B98A6 0",
+          "section": "Memo Pad"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

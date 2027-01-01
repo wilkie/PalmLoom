@@ -206,7 +206,7 @@ impl Engine {
             // traced), and what it drew read then.
             PEN_DOWN if writes => {
                 if self.events.stroke.is_some() {
-                    self.lift_stroke();
+                    self.stroke_waited_out();
                 } else {
                     self.events.graffiti.tapping = true;
                     self.events.ticks = self.pen_free_at();
@@ -226,6 +226,7 @@ impl Engine {
             // any [measured: case:memoshift, its N begun at 40,208]; only a
             // tap is the button's.
             PEN_UP if writes && self.events.stroke.is_some() => {
+                self.traced_stroke();
                 if let Some((points, ms)) = self.events.stroke.take() {
                     self.graffiti_stroke(&points, ms)?;
                 }
@@ -327,7 +328,8 @@ impl Engine {
         /// Where the letters' half is written in, clear of its buttons.
         const IN_LETTERS: (i16, i16) = (60, 190);
         let shift = self.byte(self.cpu.registers.sp() + 8)? & 1 != 0;
-        let Some((mut points, ms)) = self.traced_stroke() else {
+        let traced = self.traced_stroke().filter(|(points, _)| points[0].1 < 160);
+        let Some((mut points, ms)) = traced else {
             return fault("GrfProcessStroke of no stroke, or one in the writing area: not measured");
         };
         if shift {

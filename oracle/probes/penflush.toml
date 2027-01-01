@@ -1,0 +1,3 @@
+about = "EvtFlushPenQueue with the pen down, over the display and in the writing area, and the points of a stroke there"
+configurations = ["iii-30"]
+timeout = 300

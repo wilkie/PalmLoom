@@ -223,6 +223,11 @@ pub(super) struct Events {
     /// went down so many clocks before, and the ticks it was held.
     pub(super) button_presses: Vec<(u16, u32, u64, u32)>,
     said_down: bool,
+    /// The tick the pen, held as its queue was flushed, is found down
+    /// again at.
+    seen_again: u32,
+    /// The tick the stroke in the writing area is made out by.
+    written_by: u32,
     /// Whether the window under the pen has been made active for it.
     entered_for_pen: bool,
     pen_left: PenLeft,
@@ -304,11 +309,18 @@ struct Drag {
     /// The display's frame the host puts it down at, in thousandths of a
     /// tick from the reference's power on.
     put: u64,
+    /// The ticks it is held there.
+    dwell: u32,
+    /// The tick of the last sample that finds it down.
+    last: u32,
     /// How many ticks the host moves it for.
     ticks: u32,
     next: u32,
     /// Where the last event of it said the pen was, on the display.
     told: (i16, i16),
+    /// The tick it is taken from: its going down, or the first sample of
+    /// it since the pen's queue was flushed.
+    from: u32,
     /// Whether it was lifted before the program came to it: then nothing
     /// follows it [measured: case:busyzoo#2 form].
     over: bool,
@@ -324,6 +336,8 @@ pub(super) const WAKE_BY: u32 = 0x1D2;
 /// in thousandths of a tick (`Engine::pen_seen`).
 const BEHIND: u64 = 226_930;
 const SEEN: u64 = 8_200;
+/// How long before a sample of the pen is said the digitizer found it.
+const FOUND: u64 = 3_700;
 
 /// The first of the host's display's frames at a time or after it, or the
 /// last not past it, in thousandths of a tick from the reference's power
@@ -345,8 +359,17 @@ impl Drag {
     fn seen(points: Vec<(i16, i16)>, down: u32, ticks: u32) -> Self {
         const LIFTED: u64 = 1_600;
         let put = frame_by((u64::from(down) * 1000 + BEHIND).saturating_sub(SEEN));
-        let moved = frame_from(put + u64::from(DWELL + ticks) * 1000);
-        let lifted = frame_from(moved + u64::from(DWELL_END) * 1000) + LIFTED;
+        // Held at its ends over the display alone: in the writing area it
+        // is lifted the frame after it comes to its end.
+        let (dwell, held) = if points[0].1 < 160 { (DWELL, u64::from(DWELL_END) * 1000) } else { (0, 1) };
+        let moved = frame_from(put + u64::from(dwell + ticks) * 1000);
+        let up = frame_from(moved + held);
+        // The last sample that finds it, often before the last place it was
+        // moved to in the writing area [measured: case:penflush, ten
+        // lengths].
+        let found = (up + LIFTED).saturating_sub(u64::from(down) * 1000 + BEHIND + 1);
+        let last = down + (found / 2_000) as u32 * MOVE_TICKS;
+        let lifted = up + LIFTED;
         let after = lifted.saturating_sub(u64::from(down) * 1000 + BEHIND);
         let until = down + after.div_ceil(2_000) as u32 * MOVE_TICKS + 4;
         let told = (points[0].0, digitized(i32::from(points[0].1)) as i16);
@@ -355,9 +378,12 @@ impl Drag {
             down,
             until,
             put,
+            dwell,
+            last,
             told,
             ticks,
             next: down + MOVE_TICKS,
+            from: down,
             over: false,
         }
     }
@@ -366,8 +392,8 @@ impl Drag {
     /// stroke's points as the host had moved it 3.7 ticks before, at an
     /// even speed, y found as the digitizer finds it.
     fn at(&self, tick: u32) -> (i16, i16) {
-        const FOUND: u64 = 3_700;
-        let began = self.put + u64::from(DWELL) * 1000;
+        let tick = tick.min(self.last);
+        let began = self.put + u64::from(self.dwell) * 1000;
         let frame = frame_by((u64::from(tick) * 1000 + BEHIND).saturating_sub(FOUND));
         let whole = self.ticks * 1000;
         let gone = u32::try_from(frame.saturating_sub(began)).unwrap_or(whole).min(whole);
@@ -489,6 +515,8 @@ impl Default for Events {
             touch: None,
             presses: Vec::new(),
             said_down: false,
+            seen_again: 0,
+            written_by: 0,
             pen_left: PenLeft::Nothing,
             entered_for_pen: false,
             start: (0, 0),
@@ -902,16 +930,26 @@ impl Engine {
             self.events.said_down = false;
             self.events.entered_for_pen = false;
             self.events.drag = Some(drag);
+            self.events.stroke = None;
             return;
         }
+        // In the writing area it is followed so too, till `SysHandleEvent`
+        // is given its going down and waits it out [measured:
+        // case:penflush#writing].
         let y = digitized(i32::from(y)) as i16;
+        let now = self.events.ticks;
         let drawn = stroke_ticks(ms);
-        self.woken_at(self.events.ticks.max(at + drawn));
-        self.events.presses.push((self.events.ticks - drawn, self.events.ticks, left_at));
-        self.events.touch = Some((x, y, u32::MAX));
+        let lifted = now.max(at + drawn);
+        self.woken_by_pen(at);
+        self.events.presses.push((lifted - drawn, lifted, left_at));
+        let mut drag = Drag::seen(points.clone(), at, ms / 10);
+        drag.over = lifted <= now;
+        self.events.touch = Some((x, y, if drag.over { u32::MAX } else { drag.until }));
         self.events.pen = (x, y, true);
         self.events.said_down = false;
         self.events.entered_for_pen = false;
+        self.events.written_by = lifted;
+        self.events.drag = Some(drag);
         self.events.stroke = Some((points, ms));
     }
 
@@ -1211,14 +1249,13 @@ impl Engine {
     /// start, wherever it has moved to since [measured: case:dragbusy].
     fn pen_put_down(&self) -> (i16, i16) {
         let (x, y, _) = self.events.pen;
-        self.events.drag.as_ref().map_or((x, y), |drag| drag.at(drag.down))
+        self.events.drag.as_ref().map_or((x, y), |drag| drag.at(drag.from))
     }
 
     /// The pen moved to where a drag has it now, to its end once lifted.
     fn pen_dragged(&mut self) {
         if let Some(drag) = &self.events.drag {
-            let tick = self.events.ticks.min(drag.until);
-            let (x, y) = drag.at(tick);
+            let (x, y) = drag.at(self.events.ticks);
             self.events.pen = (x, y, self.events.pen.2);
             if let Some((_, _, until)) = self.events.touch {
                 self.events.touch = Some((x, y, until));
@@ -1492,7 +1529,7 @@ impl Engine {
             }
             return Ok(());
         }
-        let down = self.pen_down_now();
+        let down = self.pen_found_again(timeout);
         if down && !self.events.said_down && !self.events.entered_for_pen {
             let (x, y) = self.pen_put_down();
             self.events.entered_for_pen = true;
@@ -1596,18 +1633,15 @@ impl Engine {
 
     /// A stroke over the display as the pen's queue holds it: where the
     /// digitizer found it at each sample, the same place twice running
-    /// kept once [read out: Palm III ROM 3.0 +$16D00; measured:
-    /// case:penpoints]. One in the writing area, not measured.
-    fn stroke_points(&self) -> Option<VecDeque<(i16, i16)>> {
-        if self.events.stroke.is_some() {
-            return None;
-        }
+    /// kept once; one in the writing area too [read out: Palm III ROM 3.0
+    /// +$16D00; measured: case:penpoints, case:penflush].
+    fn stroke_points(&self) -> VecDeque<(i16, i16)> {
         let mut points = vec![self.events.start];
         if let Some(drag) = &self.events.drag {
-            points.extend((drag.down..drag.until).step_by(MOVE_TICKS as usize).map(|tick| drag.at(tick)));
+            points.extend((drag.from..drag.until).step_by(MOVE_TICKS as usize).map(|tick| drag.at(tick)));
         }
         points.dedup();
-        Some(points.into())
+        points.into()
     }
 
     /// `Err EvtDequeuePenPoint(PointType *retP)`: the next point of the
@@ -1618,8 +1652,8 @@ impl Engine {
     pub(super) fn evt_dequeue_pen_point(&mut self) -> Answer {
         let to = self.arg32(0)?;
         let Some(points) = &mut self.events.drawn else {
-            if self.events.touch.is_some() || self.events.stroke.is_some() || self.events.graffiti.tapping {
-                return fault("EvtDequeuePenPoint of a stroke in the writing area: not measured");
+            if self.events.touch.is_some() {
+                return fault("EvtDequeuePenPoint with a stroke under way: not measured");
             }
             return fatal("SysEvtMgr.c", 1218, "Pen q out of sync");
         };
@@ -1744,8 +1778,8 @@ impl Engine {
         // two points the data [measured: case:latesilk].
         let (now_x, now_y) = self.tap_since().map_or((x, y), |(point, _)| point);
         let point = (now_x - left, now_y - top);
-        self.events.drawn = self.stroke_points();
-        self.events.traced = self.events.drawn.is_some().then(|| match &self.events.drag {
+        self.events.drawn = Some(self.stroke_points());
+        self.events.traced = Some(match &self.events.drag {
             Some(drag) => (drag.points.clone(), drag.ticks * 10),
             None => (vec![self.events.start], 0),
         });
@@ -1986,12 +2020,12 @@ impl Engine {
     /// the Digitizer panel asks after its last tap. A tap or a stroke made
     /// and lifted while the program was busy is gone, as 4 In Line's are
     /// while it thinks [measured: case:corpus/finlinekeys, traced]. One the
-    /// pen is still down in is left whole, and one flushed while a stroke
-    /// is under way is refused, neither measured.
+    /// pen is still down in is let go of so far: the pen goes down again,
+    /// where it is, at the next sample that finds it, and where none does
+    /// its lifting is not said [read out: +$16C2E to +$16C5C, +$16D2A,
+    /// +$16E0C; measured: case:penflush].
     pub(super) fn evt_flush_pen_queue(&mut self) -> Answer {
-        if self.events.stroke.is_some() {
-            return fault("EvtFlushPenQueue with a stroke under way: not measured");
-        }
+        self.read_pen_requests();
         let now = self.events.ticks;
         let mut lifted = Vec::new();
         self.events.later.retain(|later| {
@@ -2007,8 +2041,58 @@ impl Engine {
         });
         // The battery's converted all the same as each was lifted.
         self.events.presses.extend(lifted);
+        self.taps_due();
+        self.stroke_let_go();
+        self.pen_flushed();
         self.cpu.registers.d[0] = 0;
         Ok(())
+    }
+
+    /// Whether the pen is down, as is known within a wait: held as its
+    /// queue was flushed, from the next sample of it.
+    fn pen_found_again(&mut self, timeout: i32) -> bool {
+        let again = self.events.seen_again;
+        if again > self.events.ticks && (timeout < 0 || again <= self.events.ticks + timeout as u32) {
+            self.woken_at(again);
+        }
+        self.pen_down_now() && again <= self.events.ticks
+    }
+
+    /// The stroke the pen is down in let go of so far.
+    fn pen_flushed(&mut self) {
+        let now = self.events.ticks;
+        let events = &mut self.events;
+        events.said_down = false;
+        events.entered_for_pen = false;
+        let held = events.touch.filter(|_| events.pen_left != PenLeft::Lifted);
+        let began = events.presses.last().map_or(now, |press| press.0);
+        let again = now + MOVE_TICKS - now.saturating_sub(began) % MOVE_TICKS;
+        // A tap's last samples before it is said to be lifted find it up.
+        let last = |touch: &(i16, i16, u32)| events.drag.as_ref().map_or(touch.2.saturating_sub(3), |drag| drag.last);
+        let Some((_, _, until)) = held.filter(|touch| again <= last(touch)) else {
+            if let Some(drag) = &events.drag {
+                let (x, y) = drag.at(drag.until);
+                events.pen = (x, y, false);
+            }
+            events.touch = None;
+            events.drag = None;
+            events.stroke = None;
+            events.pen.2 = false;
+            events.pen_left = PenLeft::Nothing;
+            return;
+        };
+        events.seen_again = again;
+        if let Some(drag) = &mut events.drag {
+            drag.from = again;
+            drag.told = drag.at(again);
+            drag.next = again + MOVE_TICKS;
+            // What is left of it, for Graffiti to read.
+            if let Some((points, ms)) = &mut events.stroke {
+                *points = (again..until).step_by(MOVE_TICKS as usize).map(|tick| drag.at(tick)).collect();
+                points.dedup();
+                *ms = (until - again) * 10;
+            }
+        }
     }
 
     /// `Err PenResetCalibration(void)`: nought [measured: case:pencalib].
@@ -2567,18 +2651,14 @@ impl Engine {
         true
     }
 
-    /// The taps whose time has come down, and the drags on the display, for
+    /// The taps whose time has come down, and the strokes, for
     /// a program that reads the pen without waiting for an event: the pen
     /// is on the screen then, whatever the program is doing (case:penraw;
     /// case:penload, a drag).
     fn taps_due(&mut self) {
         while let Some((index, at)) = self.next_coming() {
-            let on_display = match &self.events.later[index] {
-                Later::Tap { .. } => true,
-                Later::Stroke { points, .. } => points.first().is_some_and(|&(_, y)| y < 160),
-                _ => false,
-            };
-            if at > self.events.ticks || !on_display {
+            let of_pen = matches!(self.events.later[index], Later::Tap { .. } | Later::Stroke { .. });
+            if at > self.events.ticks || !of_pen {
                 break;
             }
             // One whose events wait behind another's, or have another's
@@ -2677,6 +2757,7 @@ impl Engine {
         let now = self.events.ticks;
         let down = if at + held > now { at.min(now) } else { now };
         self.events.touch = Some((x, y, down + held));
+        self.events.stroke = None;
         let seen = at.min(now);
         self.events.presses.push((seen, seen + held, x));
     }
@@ -2898,18 +2979,26 @@ impl Engine {
     /// The stroke the pen has drawn, taken: its points and milliseconds,
     /// and the pen lifted.
     pub(super) fn take_stroke(&mut self) -> Option<(Vec<(i16, i16)>, u32)> {
-        self.lift_stroke();
+        self.events.stroke.as_ref()?;
+        self.stroke_waited_out();
         self.events.stroke.take()
+    }
+
+    /// A stroke in the writing area followed till it is made out, and the
+    /// pen lifted, the stroke kept.
+    pub(super) fn stroke_waited_out(&mut self) {
+        self.woken_at(self.events.ticks.max(self.events.written_by));
+        self.lift_stroke();
     }
 
     /// The pen lifted from the stroke it has drawn, the stroke kept.
     pub(super) fn lift_stroke(&mut self) {
         // Lifted at its end, as its `penUpEvent` says, within two rows
         // [measured: case:writingedge, whether past the middle].
-        if let Some(&(x, y)) = self.events.stroke.as_ref().and_then(|(points, _)| points.last())
+        if self.events.stroke.is_some()
             && self.events.touch.is_some()
+            && let Some((x, y)) = self.events.drag.as_ref().map(|drag| drag.at(drag.until))
         {
-            let y = digitized(i32::from(y)) as i16;
             self.events.touch = Some((x, y, self.events.ticks));
             self.events.pen = (x, y, self.events.pen.2);
         }
@@ -3110,7 +3199,7 @@ impl Engine {
         self.read_pen_requests();
         !self.events.keys.is_empty()
             || self.pen_due()
-            || self.pen_down_now() && !self.events.said_down
+            || self.pen_down_now() && !self.events.said_down && self.events.seen_again <= self.events.ticks
             || self.events.pen_left == PenLeft::Stroke
     }
 

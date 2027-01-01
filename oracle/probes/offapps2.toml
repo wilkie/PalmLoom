@@ -1,0 +1,3 @@
+about = "The Address Book and Calculator turned off by the auto-off time and on by their own hard button, and the Memo Pad by the Date Book's"
+configurations = ["iii-30"]
+timeout = 300

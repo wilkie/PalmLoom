@@ -1,0 +1,3 @@
+about = "The Date Book, Memo Pad and To Do List turned off by the auto-off time, a menu open and not, and on by their own hard button"
+configurations = ["iii-30"]
+timeout = 300

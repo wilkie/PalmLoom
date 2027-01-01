@@ -1,0 +1,2764 @@
+{
+  "case": "penflush",
+  "caseHash": "sha256:fe6c973cafb24209202083af74248c6f9d09644b0fa3cd46c76544d0aa58df86",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "across"
+        },
+        {
+          "args": "across",
+          "function": "events",
+          "result": "D20,40 M23,40 M30,41 M33,43 M37,43 M40,44 M43,44 M50,45 M53,47 M57,47 M60,47 M63,48 M70,49 M73,51 M77,51 M80,51 M83,52 M90,53 M93,55 M97,55 M100,55 M103,56 M110,58 M113,58 M117,58 M120,59 U120,59 [20,40 23,40 30,41 33,43 ]",
+          "section": "across"
+        },
+        {
+          "args": "across",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across"
+        },
+        {
+          "args": "across",
+          "function": "down",
+          "result": "0",
+          "section": "across"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "across, at the down"
+        },
+        {
+          "args": "across, at the down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at the down"
+        },
+        {
+          "args": "across, at the down",
+          "function": "events",
+          "result": "D20,40 D20,40 M23,40 M30,41 M33,43 M37,43 M40,44 M43,44 M50,45 M53,47 M57,47 M60,47 M63,48 M70,49 M73,51 M77,51 M80,51 M83,52 M90,53 M93,55 M97,55 M100,55 M103,56 M110,58 M113,58 M117,58 M120,59 U120,59 [20,40 23,40 30,41 ]",
+          "section": "across, at the down"
+        },
+        {
+          "args": "across, at the down",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across, at the down"
+        },
+        {
+          "args": "across, at the down",
+          "function": "down",
+          "result": "0",
+          "section": "across, at the down"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "events",
+          "result": "D20,40 D20,40 D20,40 D20,40 D23,40 D30,41 D33,43 D37,43 D40,44 D43,44 D50,45 D53,47 D57,47 D60,47 D63,48 D70,49 D73,51 D77,51 D80,51 D83,52 D90,53 D93,55 D97,55 D100,55 D103,56 D110,58 D113,58 D117,58 D120,59 D120,59 D120,59 ",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across, at every down"
+        },
+        {
+          "args": "across, at every down",
+          "function": "down",
+          "result": "0",
+          "section": "across, at every down"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "across, at a move"
+        },
+        {
+          "args": "across, at a move",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at a move"
+        },
+        {
+          "args": "across, at a move",
+          "function": "events",
+          "result": "D20,40 M23,40 M30,41 D33,43 M37,43 M40,44 M43,44 M50,45 M53,47 M57,47 M60,47 M63,48 M70,49 M73,51 M77,51 M80,51 M83,52 M90,53 M93,55 M97,55 M100,55 M103,56 M110,58 M113,58 M117,58 M120,59 U120,59 [33,43 37,43 40,44 43,44 ]",
+          "section": "across, at a move"
+        },
+        {
+          "args": "across, at a move",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across, at a move"
+        },
+        {
+          "args": "across, at a move",
+          "function": "down",
+          "result": "0",
+          "section": "across, at a move"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "across, at the up"
+        },
+        {
+          "args": "across, at the up",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across, at the up"
+        },
+        {
+          "args": "across, at the up",
+          "function": "events",
+          "result": "D20,40 M23,40 M30,41 M33,43 M37,43 M40,44 M43,44 M50,45 M53,47 M57,47 M60,47 M63,48 M70,49 M73,51 M77,51 M80,51 M83,52 M90,53 M93,55 M97,55 M100,55 M103,56 M110,58 M113,58 M117,58 M120,59 U120,59 ",
+          "section": "across, at the up"
+        },
+        {
+          "args": "across, at the up",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across, at the up"
+        },
+        {
+          "args": "across, at the up",
+          "function": "down",
+          "result": "0",
+          "section": "across, at the up"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "700",
+          "section": "across, busy"
+        },
+        {
+          "args": "across, busy",
+          "function": "events",
+          "result": "D44,44 M46,44 M49,45 M51,45 M56,47 M58,47 M60,47 M63,48 M65,48 M70,49 M72,49 M75,51 M77,51 M80,51 M84,52 M87,52 M89,53 M91,53 M94,55 M99,55 M101,55 M103,56 M106,56 M108,58 M113,58 M115,58 M118,59 M120,59 U120,59 [44,44 46,44 ]",
+          "section": "across, busy"
+        },
+        {
+          "args": "across, busy",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across, busy"
+        },
+        {
+          "args": "across, busy",
+          "function": "down",
+          "result": "0",
+          "section": "across, busy"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "300",
+          "section": "across after"
+        },
+        {
+          "args": "across after",
+          "function": "events",
+          "result": "D20,40 M26,40 M37,43 M42,44 M48,45 M53,47 M59,47 M70,49 M76,51 M81,51 M87,52 M92,53 M103,56 M109,58 M114,58 M120,59 U120,59 [20,40 26,40 37,43 42,44 48,45 53,47 59,47 70,49 76,51 81,51 87,52 92,53 103,56 109,58 114,58 120,59 ]",
+          "section": "across after"
+        },
+        {
+          "args": "across after",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across after"
+        },
+        {
+          "args": "across after",
+          "function": "down",
+          "result": "0",
+          "section": "across after"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "tap"
+        },
+        {
+          "args": "tap",
+          "function": "events",
+          "result": "D60,44 U60,44 [60,44 -1,-1 ]",
+          "section": "tap"
+        },
+        {
+          "args": "tap",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap"
+        },
+        {
+          "args": "tap",
+          "function": "down",
+          "result": "0",
+          "section": "tap"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "tap, at the down"
+        },
+        {
+          "args": "tap, at the down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at the down"
+        },
+        {
+          "args": "tap, at the down",
+          "function": "events",
+          "result": "D60,44 D60,44 U60,44 [60,44 -1,-1 ]",
+          "section": "tap, at the down"
+        },
+        {
+          "args": "tap, at the down",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap, at the down"
+        },
+        {
+          "args": "tap, at the down",
+          "function": "down",
+          "result": "0",
+          "section": "tap, at the down"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "200",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "events",
+          "result": "D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 ",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap, at every down",
+          "function": "down",
+          "result": "0",
+          "section": "tap, at every down"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "700",
+          "section": "tap, busy"
+        },
+        {
+          "args": "tap, busy",
+          "function": "events",
+          "result": "D60,44 U60,44 [60,44 -1,-1 ]",
+          "section": "tap, busy"
+        },
+        {
+          "args": "tap, busy",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap, busy"
+        },
+        {
+          "args": "tap, busy",
+          "function": "down",
+          "result": "0",
+          "section": "tap, busy"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "100",
+          "section": "tap, busy, lifted"
+        },
+        {
+          "args": "tap, busy, lifted",
+          "function": "events",
+          "result": "",
+          "section": "tap, busy, lifted"
+        },
+        {
+          "args": "tap, busy, lifted",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap, busy, lifted"
+        },
+        {
+          "args": "tap, busy, lifted",
+          "function": "down",
+          "result": "0",
+          "section": "tap, busy, lifted"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "writing"
+        },
+        {
+          "args": "writing",
+          "function": "events",
+          "result": "D51,177 M51,178 M52,178 M52,180 M52,181 M53,182 M53,184 M54,185 M54,186 M55,189 M56,191 M56,192 M56,193 M57,195 M57,196 M58,197 M58,199 M59,200 M59,202 M60,203 U60,203 [51,177 51,178 52,178 52,180 52,181 53,182 53,184 54,185 ]",
+          "section": "writing"
+        },
+        {
+          "args": "writing",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing"
+        },
+        {
+          "args": "writing",
+          "function": "down",
+          "result": "0",
+          "section": "writing"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "writing, at the down"
+        },
+        {
+          "args": "writing, at the down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at the down"
+        },
+        {
+          "args": "writing, at the down",
+          "function": "events",
+          "result": "D51,177 D51,178 M52,178 M52,180 M52,181 M53,182 M53,184 M54,185 M54,186 M55,189 M56,191 M56,192 M56,193 M57,195 M57,196 M58,197 M58,199 M59,200 M59,202 M60,203 U60,203 [51,178 52,178 52,180 52,181 53,182 53,184 54,185 54,186 ]",
+          "section": "writing, at the down"
+        },
+        {
+          "args": "writing, at the down",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing, at the down"
+        },
+        {
+          "args": "writing, at the down",
+          "function": "down",
+          "result": "0",
+          "section": "writing, at the down"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "events",
+          "result": "D51,177 D51,178 D52,178 D52,180 D52,181 D53,182 D53,184 D54,185 D54,186 D54,186 D55,189 D55,189 D56,191 D56,192 D56,193 D57,195 D57,196 D58,197 D58,197 D58,199 D59,200 D59,202 D60,203 ",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "writing, at every down",
+          "function": "down",
+          "result": "0",
+          "section": "writing, at every down"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "writing, at a move"
+        },
+        {
+          "args": "writing, at a move",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at a move"
+        },
+        {
+          "args": "writing, at a move",
+          "function": "events",
+          "result": "D51,177 M51,178 M52,178 D52,180 M52,181 M53,182 M53,184 M54,185 M54,186 M55,189 M56,191 M56,192 M56,193 M57,195 M57,196 M58,197 M58,199 M59,200 M59,202 M60,203 U60,203 [52,180 52,181 53,182 53,184 54,185 54,186 55,189 56,191 ]",
+          "section": "writing, at a move"
+        },
+        {
+          "args": "writing, at a move",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing, at a move"
+        },
+        {
+          "args": "writing, at a move",
+          "function": "down",
+          "result": "0",
+          "section": "writing, at a move"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "writing, at the up"
+        },
+        {
+          "args": "writing, at the up",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing, at the up"
+        },
+        {
+          "args": "writing, at the up",
+          "function": "events",
+          "result": "D51,177 M51,178 M52,178 M52,180 M52,181 M53,182 M53,184 M54,185 M54,186 M55,189 M56,191 M56,192 M56,193 M57,195 M57,196 M58,197 M58,199 M59,200 M59,202 M60,203 U60,203 ",
+          "section": "writing, at the up"
+        },
+        {
+          "args": "writing, at the up",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing, at the up"
+        },
+        {
+          "args": "writing, at the up",
+          "function": "down",
+          "result": "0",
+          "section": "writing, at the up"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "700",
+          "section": "writing, busy"
+        },
+        {
+          "args": "writing, busy",
+          "function": "events",
+          "result": "D54,185 M54,186 M55,188 M55,189 M56,191 M56,192 M56,193 M57,193 M57,195 M57,196 M58,197 M58,199 M59,200 M59,202 M60,203 U60,203 [54,185 54,186 55,188 55,189 56,191 56,192 56,193 57,193 57,195 57,196 58,197 58,199 59,200 ]",
+          "section": "writing, busy"
+        },
+        {
+          "args": "writing, busy",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing, busy"
+        },
+        {
+          "args": "writing, busy",
+          "function": "down",
+          "result": "0",
+          "section": "writing, busy"
+        },
+        {
+          "args": "tap 70 190 after 100",
+          "function": "pen",
+          "result": "500",
+          "section": "writing tapped, at the down"
+        },
+        {
+          "args": "writing tapped, at the down",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing tapped, at the down"
+        },
+        {
+          "args": "writing tapped, at the down",
+          "function": "events",
+          "result": "D70,189 D70,189 U70,189 [70,189 -1,-1 ]",
+          "section": "writing tapped, at the down"
+        },
+        {
+          "args": "writing tapped, at the down",
+          "function": "EvtGetPen",
+          "result": "70,189 ",
+          "section": "writing tapped, at the down"
+        },
+        {
+          "args": "writing tapped, at the down",
+          "function": "down",
+          "result": "0",
+          "section": "writing tapped, at the down"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "200",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "events",
+          "result": "D60,44 U60,44 [60,44 -1,-1 ]",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "after"
+        },
+        {
+          "args": "after",
+          "function": "down",
+          "result": "0",
+          "section": "after"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "310",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "events",
+          "result": "D20,40 D20,40 D20,40 D20,40 D25,40 D36,43 D42,44 D47,44 D52,45 D58,47 D68,49 D74,51 D79,51 D85,52 D90,53 D101,55 D106,56 D111,58 D117,58 D120,59 D120,59 D120,59 D120,59 D120,59 D120,59 D120,59 D120,59 D120,59 D120,59 D120,59 ",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across 310"
+        },
+        {
+          "args": "across 310",
+          "function": "down",
+          "result": "0",
+          "section": "across 310"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "420",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "events",
+          "result": "D20,40 D20,40 D20,40 D20,40 D24,40 D32,41 D36,43 D40,44 D44,44 D48,45 D56,47 D60,47 D64,48 D68,49 D72,49 D80,51 D83,52 D87,52 D91,53 D95,55 D103,56 D107,56 D111,58 D115,58 D119,59 D120,59 D120,59 D120,59 D120,59 D120,59 ",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across 420"
+        },
+        {
+          "args": "across 420",
+          "function": "down",
+          "result": "0",
+          "section": "across 420"
+        },
+        {
+          "args": "stroke 20,40 120,60 after 100",
+          "function": "pen",
+          "result": "630",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "events",
+          "result": "D20,40 D20,40 D20,40 D20,40 D23,40 D28,41 D31,41 D33,43 D36,43 D39,44 D44,44 D46,44 D49,45 D52,45 D54,47 D60,47 D62,47 D65,48 D68,49 D70,49 D76,51 D78,51 D81,51 D83,52 D86,52 D91,53 D94,55 D97,55 D99,55 D102,55 D107,56 D110,58 ",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "EvtGetPen",
+          "result": "120,59 ",
+          "section": "across 630"
+        },
+        {
+          "args": "across 630",
+          "function": "down",
+          "result": "0",
+          "section": "across 630"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "310",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "events",
+          "result": "D52,178 D52,180 D53,182 D53,184 D54,185 D55,189 D55,189 D56,192 D56,193 D57,195 D58,197 D59,200 D59,200 D60,203 ",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing 310"
+        },
+        {
+          "args": "writing 310",
+          "function": "down",
+          "result": "0",
+          "section": "writing 310"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "420",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "events",
+          "result": "D51,178 D52,178 D52,180 D52,181 D53,182 D54,185 D54,186 D54,186 D55,188 D55,189 D56,192 D56,193 D57,193 D57,195 D58,197 D58,199 D59,200 D59,200 D60,203 ",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing 420"
+        },
+        {
+          "args": "writing 420",
+          "function": "down",
+          "result": "0",
+          "section": "writing 420"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "640",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "events",
+          "result": "D51,176 D51,177 D51,178 D52,178 D52,178 D52,181 D53,182 D53,182 D53,182 D53,184 D54,186 D54,186 D54,186 D55,188 D55,189 D55,189 D56,191 D56,192 D56,193 D57,193 D57,195 D57,196 D58,197 D58,197 D58,197 D59,200 D59,200 D59,200 ",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing 640"
+        },
+        {
+          "args": "writing 640",
+          "function": "down",
+          "result": "0",
+          "section": "writing 640"
+        },
+        {
+          "args": "stroke 50,175 60,205 after 100",
+          "function": "pen",
+          "result": "750",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "events",
+          "result": "D51,176 D51,177 D51,177 D51,178 D52,178 D52,180 D52,181 D52,181 D53,182 D53,182 D53,184 D54,185 D54,185 D54,186 D54,186 D55,188 D55,189 D55,189 D55,189 D56,191 D56,192 D56,193 D56,193 D57,193 D57,195 D57,196 D58,197 D58,197 ",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "EvtGetPen",
+          "result": "60,203 ",
+          "section": "writing 750"
+        },
+        {
+          "args": "writing 750",
+          "function": "down",
+          "result": "0",
+          "section": "writing 750"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "110",
+          "section": "tap 110"
+        },
+        {
+          "args": "tap 110",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 110"
+        },
+        {
+          "args": "tap 110",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 110"
+        },
+        {
+          "args": "tap 110",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 110"
+        },
+        {
+          "args": "tap 110",
+          "function": "events",
+          "result": "D60,44 D60,44 D60,44 ",
+          "section": "tap 110"
+        },
+        {
+          "args": "tap 110",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap 110"
+        },
+        {
+          "args": "tap 110",
+          "function": "down",
+          "result": "0",
+          "section": "tap 110"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "330",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "events",
+          "result": "D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 ",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 330",
+          "function": "down",
+          "result": "0",
+          "section": "tap 330"
+        },
+        {
+          "args": "tap 60 45 after 100",
+          "function": "pen",
+          "result": "440",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtFlushPenQueue",
+          "result": "0",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "events",
+          "result": "D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 D60,44 ",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "EvtGetPen",
+          "result": "60,44 ",
+          "section": "tap 440"
+        },
+        {
+          "args": "tap 440",
+          "function": "down",
+          "result": "0",
+          "section": "tap 440"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
