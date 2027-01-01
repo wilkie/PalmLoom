@@ -3049,6 +3049,13 @@ queues the key `0x0114`, and each tick after till something is; `SysHandleEvent`
 turns the device off by it. The pen, the buttons, an alarm and
 `EvtResetAutoOffTimer` count it again; a program's own keys do not.
 
+It turns itself off while a call of the system's waits as well (`offdialog`):
+Tips, a popup list, an alert and a dialog are there still when the first hard
+button turns it on, where that button is the running program's or is masked by
+`KeySetMask`, which does not keep it from turning the device on. Where it is
+another program's, the dialog ends as the device comes on. The popup list closes
+by the key that turns the device off, nothing chosen.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

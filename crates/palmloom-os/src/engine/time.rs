@@ -373,17 +373,26 @@ impl Engine {
         }
         let (reset, asked) = self.events.small.used;
         let lifts = self.events.presses.iter().map(|&(down, lift, _)| (down, lift)).chain(self.pen_waiting());
-        let pens = lifts.filter(|&(down, _)| down <= until).map(|(_, lift)| lift);
-        let buttons = self.button_keys().into_iter().filter(|&at| at <= until);
-        let used = pens.chain(buttons).max().unwrap_or(0).max(reset);
-        let first = used.saturating_add(seconds * 100).saturating_add(1);
+        let pens = lifts.flat_map(|(down, lift)| [down, lift]);
+        let now = self.events.ticks;
+        let (past, mut coming): (Vec<u32>, Vec<u32>) =
+            pens.chain(self.button_keys()).filter(|&at| at <= until).partition(|&at| at <= now);
+        let mut used = past.into_iter().max().unwrap_or(0).max(reset);
+        coming.sort_unstable();
         if asked > used {
-            return Some(asked + 1).filter(|&at| at <= until);
+            let next = coming.first().copied().unwrap_or(u32::MAX);
+            return Some(asked + 1).filter(|&at| at <= until && at < next);
         }
-        if first > until {
-            return None;
+        // Between what is done and what is next.
+        let runs = self.timer_runs(until);
+        for next in coming.into_iter().chain([u32::MAX]) {
+            let first = used.saturating_add(seconds * 100).saturating_add(1);
+            if let Some(&at) = runs.iter().find(|&&at| at >= first && at < next) {
+                return Some(at);
+            }
+            used = next;
         }
-        self.timer_runs(until).into_iter().find(|&at| at >= first)
+        None
     }
 
     /// Something done, by which the auto-off time is counted again. The
@@ -432,7 +441,23 @@ impl Engine {
                 self.enqueue_key(key);
             }
         }
+        self.woken_by_button_over()?;
         Ok(true)
+    }
+
+    /// The button that turned the device on again, off while a dialog
+    /// waited: its program asked for, or the key dropped [measured:
+    /// case:offdialog#date book, #alert].
+    fn woken_by_button_over(&mut self) -> Answer {
+        let on = |key: &[u16; 3]| key[0] == super::events::HARD_KEYS && key[2] & super::events::POWERED_ON != 0;
+        let (buttons, others): (Vec<_>, Vec<_>) = self.keys_queued().into_iter().partition(on);
+        for key in others {
+            self.enqueue_key(key);
+        }
+        if !buttons.is_empty() {
+            self.hard_button(0)?;
+        }
+        Ok(())
     }
 
     /// An alarm gone off, or the low battery's key queued, before the next

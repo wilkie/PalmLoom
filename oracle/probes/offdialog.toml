@@ -1,0 +1,3 @@
+about = "The device turning itself off while FrmHelp, a popup list, an alert and a dialog wait, and a hard button, masked too, turning it on"
+configurations = ["iii-30"]
+timeout = 300

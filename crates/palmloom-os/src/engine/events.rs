@@ -291,6 +291,8 @@ pub(super) const PAGE_UP: u16 = 0x000B;
 pub(super) const PAGE_DOWN: u16 = 0x000C;
 pub(super) const COMMAND: u16 = 0x0008;
 const AUTO_REPEAT: u16 = 0x0080;
+/// `poweredOnKeyMask`: the key's button turned the device on.
+pub(super) const POWERED_ON: u16 = 0x0100;
 
 /// A stroke over the display, a drag, being drawn.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -2257,7 +2259,6 @@ impl Engine {
     /// more.
     pub(super) fn sys_sleep(&mut self) -> Answer {
         self.read_pen_requests();
-        self.masked_buttons_passed();
         self.keys_pressed_by_now();
         let wakes = |character: u16| !matches!(character, PAGE_UP | PAGE_DOWN);
         if self.events.later.iter().any(|later| matches!(later, Later::Key { key: [character, ..], .. } if wakes(*character))) {
@@ -2345,7 +2346,6 @@ impl Engine {
     /// is let go as ever [read out: Palm III ROM 3.0 +$1E0BC to +$1E0CE;
     /// measured: case:wakeup].
     fn woken_by_button(&mut self) {
-        const POWERED_ON: u16 = 0x0100;
         let now = self.events.ticks;
         let woke = self.events.later.iter().position(|later| {
             matches!(later, Later::Button { character, at, .. } if *at <= now && !matches!(*character, PAGE_UP | PAGE_DOWN))
@@ -2358,7 +2358,9 @@ impl Engine {
         self.events.button_presses.push((character, at, early, held));
         self.events.last_button = Some(character);
         self.events.keys.clear();
-        self.enqueue_button_key([character, 0, COMMAND | POWERED_ON]);
+        // Masked by `KeySetMask` or not [read out: +$1E0AA; measured:
+        // case:offdialog#masked].
+        self.enqueue_key([character, 0, COMMAND | POWERED_ON]);
         let key = [character, 0, COMMAND | AUTO_REPEAT];
         self.events.later.push_back(Later::Key { key, at: at + held, early });
     }

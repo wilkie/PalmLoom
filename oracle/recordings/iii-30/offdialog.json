@@ -1,0 +1,334 @@
+{
+  "case": "offdialog",
+  "caseHash": "sha256:effae16e6234b6139659854bdb512004df1155e94d29e0bdba45b7fbe4fdf3bc",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "help off",
+          "function": "picture",
+          "result": "9000"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "help on",
+          "function": "picture",
+          "result": "10500"
+        },
+        {
+          "args": "tap 20 150 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "help off",
+          "function": "drawn",
+          "result": "770927E6 5868 0 0 159 159"
+        },
+        {
+          "args": "help on",
+          "function": "drawn",
+          "result": "770927E6 5868 0 0 159 159"
+        },
+        {
+          "args": "help",
+          "function": "off a second or more",
+          "result": "1"
+        },
+        {
+          "args": "help",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "help",
+          "function": "events",
+          "result": "6 5 "
+        },
+        {
+          "args": "help",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        },
+        {
+          "args": "list off",
+          "function": "picture",
+          "result": "9000"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "list on",
+          "function": "picture",
+          "result": "10500"
+        },
+        {
+          "args": "tap 40 40 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "list off",
+          "function": "drawn",
+          "result": "D8C46E19 2323 0 0 159 87"
+        },
+        {
+          "args": "list",
+          "function": "off a second or more",
+          "result": "1"
+        },
+        {
+          "args": "list",
+          "function": "answer",
+          "result": "-1"
+        },
+        {
+          "args": "list",
+          "function": "events",
+          "result": "6 5 4:516:264 4:516:136 "
+        },
+        {
+          "args": "list on",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        },
+        {
+          "args": "list",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        },
+        {
+          "args": "alert off",
+          "function": "picture",
+          "result": "9000"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "alert on",
+          "function": "picture",
+          "result": "10500"
+        },
+        {
+          "args": "tap 20 145 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "alert off",
+          "function": "drawn",
+          "result": "51DB2A67 3984 0 0 159 159"
+        },
+        {
+          "args": "alert on",
+          "function": "drawn",
+          "result": "51DB2A67 3984 0 0 159 159"
+        },
+        {
+          "args": "alert",
+          "function": "off a second or more",
+          "result": "1"
+        },
+        {
+          "args": "alert",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "alert",
+          "function": "events",
+          "result": "6 5 "
+        },
+        {
+          "args": "alert",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        },
+        {
+          "args": "dialog off",
+          "function": "picture",
+          "result": "9000"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "dialog on",
+          "function": "picture",
+          "result": "10500"
+        },
+        {
+          "args": "tap 28 146 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "dialog off",
+          "function": "drawn",
+          "result": "ED3E425C 3708 0 0 159 159"
+        },
+        {
+          "args": "dialog on",
+          "function": "drawn",
+          "result": "ED3E425C 3708 0 0 159 159"
+        },
+        {
+          "args": "dialog",
+          "function": "off a second or more",
+          "result": "1"
+        },
+        {
+          "args": "dialog",
+          "function": "answer",
+          "result": "1302"
+        },
+        {
+          "args": "dialog",
+          "function": "events",
+          "result": "6 5 "
+        },
+        {
+          "args": "dialog",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        },
+        {
+          "args": "masked off",
+          "function": "picture",
+          "result": "9000"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "masked on",
+          "function": "picture",
+          "result": "10500"
+        },
+        {
+          "args": "tap 20 145 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "masked off",
+          "function": "drawn",
+          "result": "51DB2A67 3984 0 0 159 159"
+        },
+        {
+          "args": "masked on",
+          "function": "drawn",
+          "result": "51DB2A67 3984 0 0 159 159"
+        },
+        {
+          "args": "masked",
+          "function": "off a second or more",
+          "result": "1"
+        },
+        {
+          "args": "masked",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "masked",
+          "function": "events",
+          "result": "6 5 "
+        },
+        {
+          "args": "masked",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        },
+        {
+          "args": "date book off",
+          "function": "picture",
+          "result": "9000"
+        },
+        {
+          "args": "press 1 after 9500",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "date book on",
+          "function": "picture",
+          "result": "10500"
+        },
+        {
+          "args": "tap 20 145 after 11000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "date book off",
+          "function": "drawn",
+          "result": "51DB2A67 3984 0 0 159 159"
+        },
+        {
+          "args": "date book",
+          "function": "off a second or more",
+          "result": "1"
+        },
+        {
+          "args": "date book",
+          "function": "answer",
+          "result": "0"
+        },
+        {
+          "args": "date book",
+          "function": "events",
+          "result": "6 5 22 4:516:136 "
+        },
+        {
+          "args": "date book on",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        },
+        {
+          "args": "date book",
+          "function": "drawn",
+          "result": "254580ED 751 0 0 159 14"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
