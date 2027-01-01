@@ -3076,6 +3076,21 @@ day of the week is the ROM's own sum now, for days there are not and years befor
 `ExgDisconnect`'s alert says there is no infrared hardware, and changes nothing
 (`exgyes`).
 
+Another program installed can be started. Ours knew only the ROM's
+programs and the case's own: `SysAppLaunch` of any other stopped the run,
+and `SysUIAppSwitch` to one, which is how the Launcher starts what is
+tapped, was let pass, the run ending where the program returned. Both now
+take a program's header and resources from its database in RAM (cases
+`offplay` and `offplay2`; `corpus/twoprograms` and `corpus/twoprograms2`, a
+game left for the Launcher and another tapped there). The same probe was
+played over the collection's 288 programs, each turned off by the auto-off
+time, woken, tapped and left: 276 could be recorded, and 247 of them agree
+in every picture. Of the others, three were looked at and are the insertion
+point's blink within half a tick of the picture, and two tick boxes from
+what they never set, `List` from its stack and ` ALARM` from a register;
+21 of the other 24 call `SysRandom`, and were not looked at one by one;
+Knight, PilotHack and TinyLife do not, and why they part is not known.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

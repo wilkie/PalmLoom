@@ -2174,6 +2174,9 @@ impl Engine {
     }
 }
 
+/// A program's header and its resources.
+pub(super) type OwnProgram = (palmloom_pdb::Header, Vec<(FourCc, u16, Vec<u8>)>);
+
 /// A program's own: what `SysAppLaunch` puts aside for the one it runs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Program {
@@ -2500,26 +2503,34 @@ impl Engine {
         self.call(entry, &[])
     }
 
-    /// A program of the ROM made the one running, its launch the one
-    /// given, its code put in a chunk: what it puts aside, and where its
-    /// code begins.
-    fn enter_program(&mut self, id: u32, launch: (u16, u32, u16)) -> Result<(Program, u32), Stop> {
-        let Some(file) = self.rom_database(id).map(|database| database.file.clone()) else {
-            return fault(format!("SysAppLaunch of {id:08x}: no program of the ROM's"));
+    /// The header and the resources of a program of the ROM's, or of
+    /// another installed beside the one a case is of [measured:
+    /// case:offplay].
+    fn program_of(&self, id: u32) -> Result<OwnProgram, Stop> {
+        let Some(file) = self.rom_database(id).map(|database| &database.file) else {
+            return match self.ram_program(id)? {
+                Some(program) => Ok(program),
+                None => fault(format!("SysAppLaunch of {id:08x}: no program")),
+            };
         };
-        let Ok(parsed) = Database::parse(&file) else {
+        let Ok(parsed) = Database::parse(file) else {
             return fault("a ROM's program that does not read");
         };
         let Entries::Resources(found) = &parsed.entries else {
             return fault("SysAppLaunch of a database of records");
         };
-        let resources = found
-            .iter()
-            .map(|resource| (resource.kind, resource.id, resource.data.to_vec()))
-            .collect();
+        let resources = found.iter().map(|resource| (resource.kind, resource.id, resource.data.to_vec()));
+        Ok((parsed.header.clone(), resources.collect()))
+    }
+
+    /// A program made the one running, its launch the one
+    /// given, its code put in a chunk: what it puts aside, and where its
+    /// code begins.
+    fn enter_program(&mut self, id: u32, launch: (u16, u32, u16)) -> Result<(Program, u32), Stop> {
+        let (header, resources) = self.program_of(id)?;
         let program = Program {
             resources: std::mem::replace(&mut self.resources, resources),
-            header: std::mem::replace(&mut self.header, parsed.header.clone()),
+            header: std::mem::replace(&mut self.header, header),
             got: std::mem::take(&mut self.got),
             launch: std::mem::replace(&mut self.launch, launch),
             running: self.running.replace(id),
@@ -2527,7 +2538,7 @@ impl Engine {
             entry: self.own_entry,
         };
         let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) else {
-            return fault("a ROM's program with no code 1");
+            return fault("a program with no code 1");
         };
         let entry = self.chunk(code.len() as u32)?;
         self.write(entry, &code)?;
@@ -2612,6 +2623,9 @@ impl Engine {
         } else {
             let entry = self.enter_program(id, launch)?.1;
             self.resource_table = self.new_resource_table(self.resources.len())?;
+            if self.installed && self.rom_database(id).is_none() {
+                self.launch_registers(0x00D1_FA98);
+            }
             entry
         };
         self.make_stack()?;

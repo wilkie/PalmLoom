@@ -1668,8 +1668,9 @@ impl Engine {
     /// case:corpus/sort#first, case:corpus/alarmbee#first]; so is the
     /// program installed, from the Launcher [measured:
     /// case:corpus/openedagain], and one that names itself [measured:
-    /// case:switchheap]. With another the run ends where the program
-    /// returns.
+    /// case:switchheap], and another installed, from the Launcher
+    /// [measured: case:corpus/twoprograms]. With any other ID the run ends
+    /// where the program returns.
     pub(super) fn sys_ui_app_switch(&mut self) -> Answer {
         let card = self.arg16(0)?;
         if card != 0 {
@@ -1677,7 +1678,8 @@ impl Engine {
             return Err(Stop::Fatal { file: "SystemMgr.c", line: 2321, message: "Invalid card" });
         }
         let (id, command, block) = (self.arg32(2)?, self.arg16(6)?, self.arg32(8)?);
-        let known = self.rom_database(id).is_some() && (self.installed || block == 0);
+        let there = self.rom_database(id).is_some() || self.ram_program(id)?.is_some();
+        let known = there && (self.installed || block == 0);
         if known || id == super::launched::SELF {
             self.switch_named((id, command, block))?;
         }

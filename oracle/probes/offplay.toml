@@ -1,0 +1,4 @@
+about = "3ddemo turned off by the auto-off time, on again, tapped and left"
+with = ["game-3ddemo"]
+configurations = ["iii-30-install"]
+timeout = 300

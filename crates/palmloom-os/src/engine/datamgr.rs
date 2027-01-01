@@ -514,6 +514,9 @@ impl Engine {
             self.cpu.registers.d[0] = ERR_ROM_BASED;
             return Ok(());
         }
+        if self.running == Some(id) {
+            return self.dm_error(ERR_DATABASE_OPEN);
+        }
         if id == super::launched::SELF {
             // Open while it runs, and while a program it launched does
             // [measured: case:launcherdeleteyes, the probe's Launcher].
@@ -1763,6 +1766,35 @@ impl Engine {
             header: None,
         });
         Ok(id)
+    }
+
+    /// The header and the resources of a program installed beside the one
+    /// a case is of; none of any other database.
+    pub(super) fn ram_program(&self, id: u32) -> Result<Option<super::OwnProgram>, Stop> {
+        let Some(held) = self.dm.databases.iter().find(|held| held.id == id && !held.resources.is_empty()) else {
+            return Ok(None);
+        };
+        let [created, modified, backed_up] = held.dates;
+        let header = palmloom_pdb::Header {
+            name: held.name.clone(),
+            attributes: held.attributes,
+            version: held.version,
+            created,
+            modified,
+            backed_up,
+            modification_number: held.modification,
+            app_info: 0,
+            sort_info: 0,
+            kind: palmloom_pdb::FourCc(held.kind.to_be_bytes()),
+            creator: palmloom_pdb::FourCc(held.creator.to_be_bytes()),
+            unique_id_seed: held.next_id,
+        };
+        let mut resources = Vec::new();
+        for resource in &held.resources {
+            let (at, size) = self.handle_chunk(resource.handle)?;
+            resources.push((palmloom_pdb::FourCc(resource.kind.to_be_bytes()), resource.id, self.bytes(at, size)?));
+        }
+        Ok(Some((header, resources)))
     }
 
     /// A chunk of the storage heap's holding these bytes.

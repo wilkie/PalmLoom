@@ -169,7 +169,7 @@ impl Engine {
             Some(id) => id == db,
             None => db == super::launched::SELF,
         };
-        if !running && db != super::launched::SELF && self.rom_database(db).is_none() {
+        if !running && db != super::launched::SELF && self.rom_database(db).is_none() && self.ram_program(db)?.is_none() {
             return fault("an alarm going off for a program that is neither installed nor the ROM's: not measured");
         }
         let sp = self.cpu.registers.sp();

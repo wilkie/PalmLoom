@@ -1,0 +1,53 @@
+about = "A game left for the Launcher, and another installed beside it (5x5) started from there, tapped, left, and started again"
+program = "game-decider"
+with = ["game-5x5"]
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [14, 178]
+
+[[timeline]]
+at = 4.60
+picture = "p0"
+
+[[timeline]]
+at = 5.00
+tap = [27, 30]
+
+[[timeline]]
+at = 8.00
+picture = "p1"
+
+[[timeline]]
+at = 8.50
+tap = [80, 90]
+
+[[timeline]]
+at = 10.50
+picture = "p2"
+
+[[timeline]]
+at = 11.00
+tap = [14, 178]
+
+[[timeline]]
+at = 14.00
+picture = "p3"
+
+[[timeline]]
+at = 14.50
+tap = [27, 30]
+
+[[timeline]]
+at = 17.50
+picture = "p4"
+
+[[timeline]]
+at = 18.00
+tap = [14, 178]
+
+[[timeline]]
+at = 21.00
+picture = "p5"

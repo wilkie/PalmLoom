@@ -1,0 +1,4 @@
+about = "addassis turned off by the auto-off time, on again, tapped and left"
+with = ["game-addassis"]
+configurations = ["iii-30-install"]
+timeout = 300
