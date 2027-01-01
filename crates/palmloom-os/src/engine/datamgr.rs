@@ -237,6 +237,23 @@ impl Engine {
         }
     }
 
+    /// A change to a database's records while nothing has it open to write:
+    /// fatal on the device, each call in its own words. It is the
+    /// database's openings that are asked, not the one given [read out:
+    /// Palm III ROM 3.0 +$11232, +$F406; measured: case:unrun2#to read].
+    fn records_writable(&mut self, reference: u32, line: u16, message: &'static str) -> Answer {
+        if self.written_by_any(reference)? { Ok(()) } else { fatal("DataMgr.c", line, message) }
+    }
+
+    /// Whether the database of an open reference is open to write, by it or
+    /// by another.
+    fn written_by_any(&mut self, reference: u32) -> Result<bool, Stop> {
+        const WRITE: u16 = 0x0002;
+        let (database, mode) = self.opened(reference)?;
+        let id = database.id;
+        Ok(mode & WRITE != 0 || self.dm.open.values().any(|&(held, mode)| held == id && mode & WRITE != 0))
+    }
+
     /// The database and index of a record asked of, which must be there:
     /// past the end is a fatal error on the reference
     /// [seen: "DataMgr.c, Line:6503, Index out of range"].
@@ -957,6 +974,7 @@ impl Engine {
     /// dirty, with the next ID. The modification number goes up by two
     /// [measured: case:datamgr#records, case:datamgr#modification number].
     pub(super) fn dm_new_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 4027, "Err creating new rec")?;
         let (reference, at, size) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
         let asked = usize::from(self.read16(at)?);
         let Some(handle) = self.new_handle(STORAGE_HEAP, size)? else {
@@ -1119,6 +1137,7 @@ impl Engine {
     /// dirty is not kept, and busy is taken [measured: case:datamgr#info/
     /// busy and delete asked]. The modification number up by one.
     pub(super) fn dm_set_record_info(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 2685, "Err setting rec info")?;
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
         let (attributes, unique) = (self.arg32(6)?, self.arg32(10)?);
         let attributes = if attributes == 0 {
@@ -1165,6 +1184,7 @@ impl Engine {
     /// the record that was at `to`, or the end; the modification number up
     /// by one, a move to where it is too [measured: case:datamgr#move].
     pub(super) fn dm_move_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 3049, "Err Moving rec")?;
         let (reference, from, to) = (self.arg32(0)?, self.arg16(4)?, usize::from(self.arg16(6)?));
         let (database, from) = self.record(reference, from)?;
         if to > database.records.len() {
@@ -1182,6 +1202,7 @@ impl Engine {
     /// `MemHandle DmResizeRecord(DmOpenRef dbP, UInt16 index, UInt32
     /// newSize)`: the same handle [measured: case:datamgr#resize].
     pub(super) fn dm_resize_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 4908, "Resizing record")?;
         let (reference, index, size) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
         let (database, index) = self.record(reference, index)?;
         database.modification += 1;
@@ -1207,6 +1228,7 @@ impl Engine {
     /// Pad's memo deleted while it has it is busy after [measured:
     /// case:memorecord#after].
     pub(super) fn dm_delete_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 4159, "Err Deleting rec")?;
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
         let (database, index) = self.record(reference, index)?;
         let record = &mut database.records[index];
@@ -1226,6 +1248,7 @@ impl Engine {
     /// One change is counted, whether any was or not [read out: Palm III
     /// ROM 3.0 +$11BAA; measured: case:categoryedges#deleted].
     pub(super) fn dm_delete_category(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 4817, "Err deleting category")?;
         let (reference, category) = (self.arg32(0)?, self.arg16(4)?);
         let (database, _) = self.opened(reference)?;
         let mut freed = Vec::new();
@@ -1250,6 +1273,7 @@ impl Engine {
     /// byte's other bits set in the attributes too [measured:
     /// case:categoryedges#to 0x51].
     pub(super) fn dm_move_category(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 4738, "Err moving category")?;
         let (reference, to, from) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
         let dirty = if self.byte(self.cpu.registers.sp() + 8)? == 0 { 0 } else { DIRTY };
         let (database, _) = self.opened(reference)?;
@@ -1266,6 +1290,7 @@ impl Engine {
     /// or not, removed as `DmRemoveRecord` removes it [read out: +$FD5A;
     /// measured: case:dmothers#secret].
     pub(super) fn dm_remove_secret_records(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 2736, "Err Removing Secret Records")?;
         let (database, _) = self.opened(self.arg32(0)?)?;
         let (gone, kept): (Vec<_>, Vec<_>) =
             database.records.drain(..).partition(|record| record.attributes & SECRET != 0);
@@ -1386,6 +1411,7 @@ impl Engine {
     /// memo archived while it has it is busy after [measured:
     /// case:memodelete#after].
     pub(super) fn dm_archive_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 4215, "Err Archiving rec")?;
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
         let (database, index) = self.record(reference, index)?;
         database.records[index].attributes |= DELETE | DIRTY;
@@ -1396,6 +1422,7 @@ impl Engine {
     /// `Err DmRemoveRecord(DmOpenRef dbP, UInt16 index)`: the record gone;
     /// the modification number up by two.
     pub(super) fn dm_remove_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 4090, "Err Removing rec")?;
         let (reference, index) = (self.arg32(0)?, self.arg16(4)?);
         let (database, index) = self.record(reference, index)?;
         let record = database.records.remove(index);
@@ -2358,6 +2385,7 @@ impl Engine {
     /// *oldHP)`: the record taken out, its handle given; the modification
     /// number up by one [measured: case:sorting#detach].
     pub(super) fn dm_detach_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 2965, "Err Detaching Rec")?;
         let (reference, index, out) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
         let (database, index) = self.record(reference, index)?;
         let record = database.records.remove(index);
@@ -2375,6 +2403,7 @@ impl Engine {
     /// number up by one either way [measured: case:sorting#attach,
     /// case:sorting#replace, case:sorting#past].
     pub(super) fn dm_attach_record(&mut self) -> Answer {
+        self.records_writable(self.arg32(0)?, 2888, "Err Attaching rec")?;
         let (reference, at, handle, old) = (
             self.arg32(0)?,
             self.arg32(4)?,
@@ -2594,6 +2623,10 @@ impl Engine {
     fn sort_records(&mut self, quick: bool) -> Answer {
         let (reference, compare) = (self.arg32(0)?, self.arg32(4)?);
         let other = self.arg16(8)?;
+        if !self.written_by_any(reference)? {
+            self.cpu.registers.d[0] = ERR_READ_ONLY;
+            return Ok(());
+        }
         let (database, _) = self.opened(reference)?;
         let app_info = database.app_info.unwrap_or(0);
         let mut records = database.records.clone();
@@ -3498,6 +3531,12 @@ impl Engine {
         let (reference, kind, id, size) =
             (self.arg32(0)?, self.arg32(4)?, self.arg16(8)?, self.arg32(10)?);
         self.resources_of(reference, 6281)?;
+        // Its error left as the last, and no alert [read out: +$12DB8].
+        if self.opened(reference)?.1 & 0x0002 == 0 {
+            self.dm.last_error = ERR_READ_ONLY;
+            self.cpu.registers.a[0] = 0;
+            return Ok(());
+        }
         let Some(handle) = self.new_handle(STORAGE_HEAP, size)? else {
             return fault("DmNewResource with no room: not measured");
         };
@@ -3513,6 +3552,13 @@ impl Engine {
     /// case:resedit].
     pub(super) fn dm_remove_resource(&mut self) -> Answer {
         let (reference, index) = (self.arg32(0)?, usize::from(self.arg16(4)?));
+        self.resources_of(reference, 6338)?;
+        // Open to read only: refused, the last error left [read out:
+        // +$12E1E; measured: case:unrun2#to read].
+        if self.opened(reference)?.1 & 0x0002 == 0 {
+            self.cpu.registers.d[0] = ERR_READ_ONLY;
+            return Ok(());
+        }
         let resources = self.resources_of(reference, 6338)?;
         if index >= resources.len() {
             return fatal("DataMgr.c", 6240, "Err detaching rsrc");
@@ -3626,8 +3672,9 @@ impl Engine {
     /// read out: +$12BE4; measured: case:dmothers#resources].
     pub(super) fn dm_detach_resource(&mut self) -> Answer {
         let (reference, index, out) = (self.arg32(0)?, usize::from(self.arg16(4)?), self.arg32(6)?);
+        let writable = self.opened(reference)?.1 & 0x0002 != 0;
         let resources = self.resources_of(reference, 6206)?;
-        if index >= resources.len() {
+        if !writable || index >= resources.len() {
             return fatal("DataMgr.c", 6240, "Err detaching rsrc");
         }
         let taken = resources.remove(index);
@@ -3644,6 +3691,10 @@ impl Engine {
     pub(super) fn dm_attach_resource(&mut self) -> Answer {
         let (reference, handle) = (self.arg32(0)?, self.arg32(4)?);
         let (kind, id) = (self.arg32(8)?, self.arg16(12)?);
+        self.resources_of(reference, 6110)?;
+        if self.opened(reference)?.1 & 0x0002 == 0 {
+            return fatal("DataMgr.c", 6158, "Err adding rsrc");
+        }
         self.resources_of(reference, 6110)?.push(Resource { kind, id, handle });
         self.opened(reference)?.0.modification += 1;
         self.dm.loose.retain(|&loose| loose != handle);

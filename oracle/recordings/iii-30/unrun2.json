@@ -1,0 +1,664 @@
+{
+  "case": "unrun2",
+  "caseHash": "sha256:93e880879fa586de030c8bed09041c343a8255a7d9f20c2e47062180c3b7e0b7",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn",
+          "function": "rows",
+          "result": "11 0 1 11 0 1 11 0 1 11 0 1 "
+        },
+        {
+          "args": "drawn",
+          "function": "drawn",
+          "result": "FA273E4E 996 0 0 159 123"
+        },
+        {
+          "args": "tap 20 86 after 100",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "tapped",
+          "function": "rows",
+          "result": "11 0 1 11 0 1 11 0 1 11 0 1 "
+        },
+        {
+          "args": "tapped",
+          "function": "drawn",
+          "result": "FA273E4E 996 0 0 159 123"
+        },
+        {
+          "args": "two",
+          "function": "rows",
+          "result": "22 0 1 11 0 1 11 0 1 11 1 0 "
+        },
+        {
+          "args": "two",
+          "function": "drawn",
+          "result": "1F915CA0 997 0 0 159 123"
+        },
+        {
+          "args": "three",
+          "function": "rows",
+          "result": "33 0 1 11 0 1 11 1 0 11 1 0 "
+        },
+        {
+          "args": "three",
+          "function": "drawn",
+          "result": "290C099E 1019 0 0 159 123"
+        },
+        {
+          "args": "four",
+          "function": "rows",
+          "result": "44 0 1 11 1 0 11 1 0 11 1 0 "
+        },
+        {
+          "args": "four",
+          "function": "drawn",
+          "result": "0D8D8462 1027 0 0 159 123"
+        },
+        {
+          "args": "five",
+          "function": "rows",
+          "result": "55 0 1 11 1 0 11 1 0 11 1 0 "
+        },
+        {
+          "args": "five",
+          "function": "drawn",
+          "result": "91DEA956 1113 0 0 159 134"
+        },
+        {
+          "args": "six",
+          "function": "rows",
+          "result": "66 0 1 11 1 0 11 1 0 11 1 0 "
+        },
+        {
+          "args": "six",
+          "function": "drawn",
+          "result": "C2B61A40 1117 0 0 159 145"
+        },
+        {
+          "args": "released",
+          "function": "rows",
+          "result": "66 0 1 11 1 0 11 1 0 11 1 0 "
+        },
+        {
+          "args": "released",
+          "function": "drawn",
+          "result": "C2B61A40 1117 0 0 159 145"
+        },
+        {
+          "args": "negative",
+          "function": "drawn",
+          "result": "E0D7F4DB 7152 0 0 159 145"
+        },
+        {
+          "args": "negative, inverted",
+          "function": "drawn",
+          "result": "3F9489EC 6900 0 0 159 145"
+        },
+        {
+          "args": "by none",
+          "function": "WinScrollRectangle",
+          "result": "10 120 30 0"
+        },
+        {
+          "args": "twenty",
+          "function": "FileWrite",
+          "result": "0"
+        },
+        {
+          "args": "a negative count",
+          "function": "FileWrite",
+          "result": "0"
+        },
+        {
+          "args": "a negative count",
+          "function": "its error",
+          "result": "5634"
+        },
+        {
+          "args": "ten",
+          "function": "FileRead",
+          "result": "10"
+        },
+        {
+          "args": "ten",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "ten",
+          "function": "read",
+          "result": "00070E151C23"
+        },
+        {
+          "args": "ten",
+          "function": "FileTell",
+          "result": "10"
+        },
+        {
+          "args": "a negative size",
+          "function": "FileRead",
+          "result": "0"
+        },
+        {
+          "args": "a negative size",
+          "function": "its error",
+          "result": "5634"
+        },
+        {
+          "args": "a negative size",
+          "function": "read",
+          "result": "000000000000"
+        },
+        {
+          "args": "a negative size",
+          "function": "FileTell",
+          "result": "10"
+        },
+        {
+          "args": "a negative count",
+          "function": "FileRead",
+          "result": "0"
+        },
+        {
+          "args": "a negative count",
+          "function": "its error",
+          "result": "5634"
+        },
+        {
+          "args": "a negative count",
+          "function": "read",
+          "result": "000000000000"
+        },
+        {
+          "args": "a negative count",
+          "function": "FileTell",
+          "result": "10"
+        },
+        {
+          "args": "none",
+          "function": "FileRead",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "none",
+          "function": "read",
+          "result": "000000000000"
+        },
+        {
+          "args": "none",
+          "function": "FileTell",
+          "result": "10"
+        },
+        {
+          "args": "threes",
+          "function": "FileRead",
+          "result": "7"
+        },
+        {
+          "args": "threes",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "threes",
+          "function": "read",
+          "result": "464D545B6269"
+        },
+        {
+          "args": "threes",
+          "function": "FileTell",
+          "result": "31"
+        },
+        {
+          "args": "",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "destructive",
+          "function": "FileControl",
+          "result": "0"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "600"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "900"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "1200"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "1500"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "1800"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "2100"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "destructive",
+          "function": "FileRead",
+          "result": "300"
+        },
+        {
+          "args": "destructive",
+          "function": "FileTell",
+          "result": "2400"
+        },
+        {
+          "args": "destructive",
+          "function": "its size",
+          "result": "10000"
+        },
+        {
+          "args": "past all",
+          "function": "its error",
+          "result": "5648"
+        },
+        {
+          "args": "past all",
+          "function": "FileTell",
+          "result": "0"
+        },
+        {
+          "args": "past all",
+          "function": "its size",
+          "result": "0"
+        },
+        {
+          "args": "destructive",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "no room",
+          "function": "WinCreateOffscreenWindow",
+          "result": "0"
+        },
+        {
+          "args": "no room",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "one row",
+          "function": "WinCreateOffscreenWindow",
+          "result": "1"
+        },
+        {
+          "args": "one row",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "coloured",
+          "function": "drawn",
+          "result": "1BB80447 6916 0 0 159 145"
+        },
+        {
+          "args": "back",
+          "function": "lines",
+          "result": "0"
+        },
+        {
+          "args": "back",
+          "function": "position",
+          "result": "39"
+        },
+        {
+          "args": "back",
+          "function": "lines",
+          "result": "1001"
+        },
+        {
+          "args": "back",
+          "function": "position",
+          "result": "28"
+        },
+        {
+          "args": "back",
+          "function": "lines",
+          "result": "2002"
+        },
+        {
+          "args": "back",
+          "function": "position",
+          "result": "19"
+        },
+        {
+          "args": "back",
+          "function": "lines",
+          "result": "3003"
+        },
+        {
+          "args": "back",
+          "function": "position",
+          "result": "8"
+        },
+        {
+          "args": "nine back",
+          "function": "lines",
+          "result": "4"
+        },
+        {
+          "args": "nine back",
+          "function": "position",
+          "result": "0"
+        },
+        {
+          "args": "to write",
+          "function": "DmSetResourceInfo",
+          "result": "0"
+        },
+        {
+          "args": "past the last",
+          "function": "DmSetResourceInfo",
+          "result": "514"
+        },
+        {
+          "args": "past the last",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "past the last",
+          "function": "DmDetachResource",
+          "result": "DataMgr.c:6240 Err detaching rsrc"
+        },
+        {
+          "args": "detached past the last",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "set",
+          "function": "DmFindResource",
+          "result": "1"
+        },
+        {
+          "args": "to read",
+          "function": "DmSetResourceInfo",
+          "result": "516"
+        },
+        {
+          "args": "to read",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "to read",
+          "function": "DmRemoveResource",
+          "result": "516"
+        },
+        {
+          "args": "removed, to read",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "to read",
+          "function": "DmNewResource",
+          "result": "0"
+        },
+        {
+          "args": "to read",
+          "function": "DmDetachResource",
+          "result": "DataMgr.c:6240 Err detaching rsrc"
+        },
+        {
+          "args": "to read",
+          "function": "DmNumResources",
+          "result": "3"
+        },
+        {
+          "args": "a handle's",
+          "function": "MemPtrRecoverHandle",
+          "result": "1"
+        },
+        {
+          "args": "15",
+          "function": "MemPtrSetOwner",
+          "result": "259"
+        },
+        {
+          "args": "20",
+          "function": "MemPtrSetOwner",
+          "result": "259"
+        },
+        {
+          "args": "a pointer's",
+          "function": "MemPtrRecoverHandle",
+          "result": "MemoryMgrNew.c:1812 Not a Handle"
+        },
+        {
+          "args": "the dynamic heap's",
+          "function": "MemPtrCardNo",
+          "result": "MemoryMgrNew.c:2021 Invalid Chunk Ptr"
+        },
+        {
+          "args": "the dynamic heap's",
+          "function": "MemHandleCardNo",
+          "result": "MemoryMgrNew.c:2021 Invalid Chunk Ptr"
+        },
+        {
+          "args": "past the end",
+          "function": "DmWrite",
+          "result": "DataMgr.c:5206 DmWriteCheck failed"
+        },
+        {
+          "args": "to the end",
+          "function": "DmWrite",
+          "result": "0"
+        },
+        {
+          "args": "a duration, no options",
+          "function": "SndPlaySmf",
+          "result": "SoundMidi.c:1060 null param"
+        },
+        {
+          "args": "card 1",
+          "function": "MemCardInfo",
+          "result": "MemoryMgrNew.c:5689 Invalid Card #"
+        },
+        {
+          "args": "to read",
+          "function": "DmNewRecord",
+          "result": "DataMgr.c:4027 Err creating new rec"
+        },
+        {
+          "args": "to read",
+          "function": "DmRemoveRecord",
+          "result": "DataMgr.c:4090 Err Removing rec"
+        },
+        {
+          "args": "to read, past the last",
+          "function": "DmRemoveRecord",
+          "result": "DataMgr.c:4090 Err Removing rec"
+        },
+        {
+          "args": "to read",
+          "function": "DmDeleteRecord",
+          "result": "DataMgr.c:4159 Err Deleting rec"
+        },
+        {
+          "args": "to read",
+          "function": "DmArchiveRecord",
+          "result": "DataMgr.c:4215 Err Archiving rec"
+        },
+        {
+          "args": "to read",
+          "function": "DmDetachRecord",
+          "result": "DataMgr.c:2965 Err Detaching Rec"
+        },
+        {
+          "args": "to read",
+          "function": "DmMoveRecord",
+          "result": "DataMgr.c:3049 Err Moving rec"
+        },
+        {
+          "args": "to read",
+          "function": "DmSetRecordInfo",
+          "result": "DataMgr.c:2685 Err setting rec info"
+        },
+        {
+          "args": "to read",
+          "function": "DmResizeRecord",
+          "result": "DataMgr.c:4908 Resizing record"
+        },
+        {
+          "args": "to read",
+          "function": "DmRemoveSecretRecords",
+          "result": "DataMgr.c:2736 Err Removing Secret Records"
+        },
+        {
+          "args": "to read",
+          "function": "DmMoveCategory",
+          "result": "DataMgr.c:4738 Err moving category"
+        },
+        {
+          "args": "to read",
+          "function": "DmDeleteCategory",
+          "result": "DataMgr.c:4817 Err deleting category"
+        },
+        {
+          "args": "to read",
+          "function": "DmQuickSort",
+          "result": "516"
+        },
+        {
+          "args": "to read",
+          "function": "DmInsertionSort",
+          "result": "516"
+        },
+        {
+          "args": "to read",
+          "function": "DmNumRecords",
+          "result": "3"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

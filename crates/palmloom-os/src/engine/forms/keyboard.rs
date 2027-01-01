@@ -304,20 +304,28 @@ impl Engine {
         self.set_active_form(active)?;
         self.draw = draw;
         self.set_field_dirty(original, dirty)?;
-        self.set_insertion(original, at)?;
-        self.redraw_field(original)?;
-        // Its change told, a `fldChangedEvent` queued [measured:
+        // Of a field of dynamic size now of more lines or fewer, its height's
+        // event queued, it drawn from its first line and not scrolled to
+        // the insertion point, which is put once it has the focus [read
+        // out: Palm III ROM 3.0 +$47B66, +$47BAC; measured:
+        // case:keyboardheight]. Else its change told, a `fldChangedEvent` queued [measured:
         // case:keyboardscroll#done, its trace: `FldSendChangeNotification`
-        // after `FldDrawField`, Memo Pad's scroll bar set by it]; or, of a
-        // field of dynamic size now of more lines or fewer, its height's
-        // [measured: case:keyboardheight].
-        if !self.keyboard_changed_height(original)? {
+        // after `FldDrawField`, Memo Pad's scroll bar set by it].
+        let resized = self.keyboard_changed_height(original, at)?;
+        if resized {
+            self.redraw_field(original)?;
+        } else {
+            self.set_insertion(original, at)?;
+            self.redraw_field(original)?;
             self.queue_field_changed(original)?;
         }
         let (top, visible, total) = self.field_lines(original)?;
         let shown = total.saturating_sub(top).min(visible);
         self.cpu.cycles += CLOSED_CLOCKS + CLOSED_LINE_CLOCKS * shown as u64;
         self.focus_field(Some(original), None)?;
+        if resized {
+            self.point_put(original, at)?;
+        }
         // Graffiti's shift as it was, its arrow not drawn again [measured:
         // case:dialogkeyboard#back, no arrow; #written, i a capital].
         self.graffiti[2] = shifted;

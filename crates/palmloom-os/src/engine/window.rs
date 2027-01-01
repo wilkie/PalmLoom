@@ -955,13 +955,18 @@ impl Engine {
         Ok(self.window(self.draw)?.width)
     }
 
-    /// A rectangle drawn in the draw window, rounded.
+    /// A rectangle drawn in the draw window, rounded. One of less than no
+    /// height or width is the rows above its top or the columns left of it,
+    /// as a table whose edited row outgrows it erases the foot of that row
+    /// [read out: Palm III ROM 3.0 +$4D94C; measured: case:unrun2#negative,
+    /// case:unrun2#six].
     pub(super) fn rectangle_in_draw(
         &mut self,
-        bounds: [i32; 4],
+        [left, top, width, height]: [i32; 4],
         diameter: u16,
         mode: Mode,
     ) -> Answer {
+        let bounds = [left + width.min(0), top + height.min(0), width.abs(), height.abs()];
         let once = matches!(mode, Mode::Invert);
         let pixels = filled(bounds, diameter)
             .into_iter()

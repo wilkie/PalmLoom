@@ -1919,7 +1919,7 @@ impl Engine {
         let on = self.inspt.enabled;
         self.insertion_enable(false)?;
         self.fit_edited_row(table, field, height)?;
-        self.show_grown(field, at)?;
+        self.set_insertion(field, at)?;
         self.insertion_enable(on)
     }
 
@@ -1988,7 +1988,7 @@ impl Engine {
                 }
             }
         }
-        self.write_rectangle(field + 2, [l, t, w, height])
+        self.set_field_bounds(field, [l, t, w, height])
     }
 
     /// The rows past a table's foot made unusable, and to be drawn: one

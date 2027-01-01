@@ -2958,6 +2958,22 @@ a file opened twice but for that, `FrmActiveState` with no form active, a
 field's and a table's events handed on, a repeating button left and come back
 to, and a dialog's check box, popup trigger and push buttons.
 
+The next of it found three more (`unrun2`). A database no one has open to
+write was changed all the same: on the device each call on its records is
+fatal, in its own words, but for the sorts, which answer 516, as removing or
+renaming a resource does; a new resource is nil. `FntWordWrapReverseNLines`
+came back to the position where it was asked for no lines, and not to a line's
+start. A character typed that needs a line more than a field shows was scrolled to,
+and the field drawn whole once it had grown; the device scrolls nothing, hides
+the insertion point till the field has grown, and then draws the new lines
+alone; so does the keyboard's Done where its text takes more lines or fewer.
+It shows where a table's row is edited till it is taller than its
+table: that erases a rectangle of negative height, which is the rows above it,
+and the foot of the line before is not drawn again. Right as they were: files read
+by negative sizes and destructively, a window off the screen there is no room
+for, a bitmap with a table of colours, and the memory calls of chunks they are
+not for.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

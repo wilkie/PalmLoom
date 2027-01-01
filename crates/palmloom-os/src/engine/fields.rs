@@ -1242,7 +1242,7 @@ impl Engine {
         // the insertion point left where it was [read out: Palm III ROM
         // 3.0 +$365CC to +$365F4; measured: case:fldzoo3#13].
         let after = (from + text.len()) as u16;
-        let grows = !typed && self.queue_height_changed(field, after)?;
+        let grows = self.queue_height_changed(field, after)?;
         if !grows {
             self.set_insertion(field, after)?;
         }
@@ -1293,15 +1293,19 @@ impl Engine {
         // Put in, it goes to a field without the focus too [read out: Palm
         // III ROM 3.0 +$365E2; measured: case:fieldbounds#one,
         // case:fieldcalls].
-        if grows {
+        if grows && typed && first >= last {
+            // Typed, it is put after the character, and the field not
+            // scrolled to it: hidden till the field has grown [read out:
+            // +$33A5C, +$33A92; measured: case:unrun2#six].
+            self.point_put(field, after)?;
+        } else if grows {
             self.insertion_locate(place)?;
         } else if !typed {
             self.move_insertion_point(field)?;
         }
         // Not grown, it may take fewer lines, a character typed only where
         // it is a space or a tab [read out: +$33A66, +$365CC].
-        let told = grows || typed && self.queue_height_changed(field, after)?;
-        if !told && (!typed || matches!(text, b" " | b"\t")) {
+        if !grows && (!typed || matches!(text, b" " | b"\t")) {
             self.queue_height_less(field)?;
         }
         Ok(true)
@@ -1601,7 +1605,7 @@ impl Engine {
     /// The same after the keyboard's Done, but fewer lines too: whether the
     /// height is another's [read out: +$47B66; measured:
     /// case:keyboardheight].
-    pub(super) fn keyboard_changed_height(&mut self, field: u32) -> Result<bool, Stop> {
+    pub(super) fn keyboard_changed_height(&mut self, field: u32, at: u16) -> Result<bool, Stop> {
         if self.field_attr(field)? & DYNAMIC_SIZE == 0 || self.one_line_only(field)? {
             return Ok(false);
         }
@@ -1611,7 +1615,6 @@ impl Engine {
             return Ok(false);
         }
         let height = (needed as i32 * shape.line) as i16;
-        let at = self.insertion(field);
         self.enqueue_height_changed(field, height, at)?;
         Ok(true)
     }
@@ -2144,6 +2147,11 @@ impl Engine {
     /// never returns on the reference, and ours puts its text at the end.
     pub(super) fn fld_set_insertion_point(&mut self) -> Answer {
         let (field, at) = (self.field_arg()?, self.arg16(4)?);
+        self.point_put(field, at)
+    }
+
+    /// The insertion point put as `FldSetInsertionPoint` puts it.
+    pub(super) fn point_put(&mut self, field: u32, at: u16) -> Answer {
         // One not shown is hidden, the field not scrolled to it [read out:
         // Palm III ROM 3.0 +$37114 to +$3715C; measured: case:fieldcalls].
         // The point is off meanwhile, and on again only where it was and is
@@ -2303,16 +2311,6 @@ impl Engine {
             lines.push((start as u16, length as u16));
         }
         Ok(())
-    }
-
-    /// A field grown to show its text: its first line shown again, the
-    /// insertion point put, and it drawn [measured:
-    /// case:datepaste#pasted].
-    pub(super) fn show_grown(&mut self, field: u32, at: u16) -> Answer {
-        let kept = self.kept(field);
-        self.fields.kept.insert(field, (kept.0, 0));
-        self.set_insertion(field, at)?;
-        self.redraw_field(field)
     }
 
     /// `void FldSetDirty(FieldType *fldP, Boolean dirty)`.

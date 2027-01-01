@@ -407,9 +407,12 @@ impl Engine {
 
     /// `void FntWordWrapReverseNLines(Char const *const chars, UInt16
     /// maxWidth, UInt16 *linesToScrollP, UInt16 *scrollPosP)`: the start
-    /// of the line so many before the position, and how many that was.
-    /// One line back is measured; more, and the empty string, which does
-    /// not come back, are not.
+    /// of the line so many before the position, and how many that was. A
+    /// paragraph at a time back, its lines counted from its start to the
+    /// position or past it, then down again by the lines too many: of no
+    /// lines asked, or from within a line, it is the lines' starts that are
+    /// come to and not the position [read out: Palm III ROM 3.0 +$38904;
+    /// measured: case:unrun2#back]. The empty string does not come back.
     pub(super) fn fnt_word_wrap_reverse_n_lines(&mut self) -> Answer {
         let text = self.text(self.arg32(0)?, None)?;
         if text.is_empty() {
@@ -417,21 +420,47 @@ impl Engine {
         }
         let max = i32::from(self.arg16(4)?);
         let (lines_at, position_at) = (self.arg32(6)?, self.arg32(10)?);
-        let wanted = usize::from(self.read16(lines_at)?);
-        let position = usize::from(self.read16(position_at)?);
-        let before: Vec<usize> = self
-            .lines(&text, max)?
-            .into_iter()
-            .filter(|&start| start < position)
-            .collect();
-        let back = wanted.min(before.len());
-        let to = if back == 0 {
-            position
-        } else {
-            before[before.len() - back]
-        };
-        self.write16(lines_at, back as u16)?;
-        self.write16(position_at, to as u16)
+        let wanted = self.read16(lines_at)?;
+        let mut position = usize::from(self.read16(position_at)?);
+        if position == 0 {
+            // The device looks past the string's end for a line's.
+            return self.write16(lines_at, 0);
+        }
+        let font = self.font()?;
+        let mut from = position - 1;
+        if from != 0 && text.get(from) == Some(&b'\n') {
+            from -= 1;
+        }
+        let mut lines = 0;
+        let mut start;
+        loop {
+            start = text[..from.min(text.len())].iter().rposition(|&c| c == b'\n').map_or(0, |at| at + 1);
+            let mut at = start;
+            while at < position {
+                let line = text.get(at..).map_or(0, |rest| wrap(font, rest, max));
+                if line == 0 {
+                    return fault("FntWordWrapReverseNLines of a line of nothing: the reference does not come back");
+                }
+                lines += 1;
+                at += line;
+            }
+            if start == 1 {
+                start = 0;
+                lines += 1;
+            }
+            if start == 0 || lines >= wanted {
+                break;
+            }
+            position = start;
+            from = position - 2;
+        }
+        for _ in wanted..lines {
+            start += text.get(start..).map_or(0, |rest| wrap(font, rest, max));
+        }
+        if lines < wanted {
+            self.write16(lines_at, lines)?;
+        }
+        self.write16(position_at, start as u16)
     }
 }
 
