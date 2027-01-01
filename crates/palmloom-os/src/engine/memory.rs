@@ -1522,7 +1522,7 @@ impl Engine {
     /// `MemHeapFreeBytes` of the dynamic heap: its free runs' bytes, their
     /// headers with them, and the largest less its header [read out: Palm
     /// III ROM 3.0 +$9676; measured: case:dynheap3, case:dynheap4].
-    fn dynamic_free_bytes(&self) -> (u32, u32) {
+    pub(super) fn dynamic_free_bytes(&self) -> (u32, u32) {
         let runs = self.heaps[DYNAMIC].holes();
         let free = runs.iter().map(|(from, to)| to - from).sum();
         let largest = runs.iter().map(|(from, to)| (to - from).saturating_sub(HEADER)).max().unwrap_or(0);

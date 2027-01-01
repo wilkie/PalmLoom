@@ -2828,8 +2828,13 @@ down and up at once, and nothing follows it; the pen is found where the
 last drag or tap made since left it, whichever is handled; and a tap
 waits for as long as keys go before it. A tap below the last row a field
 has room for is on that row; and a menu's item come to with the pen since
-on the bar gives the bar the tap, the menu left open. Not yet tried so:
-bits saved in a dialog. In a field of several lines, text inserted with its NUL counted
+on the bar gives the bar the tap, the menu left open. And bits
+saved and put back with a dialog drawn and erased among them (`dlgzoo`):
+what a form or a popup list saves, erases and frames is what the display's
+clip leaves of it, put back at the corner the clip leaves then; where that
+is nothing, or 4,000 bytes or fewer are free, it saves nothing. Two rows of
+sixteen across spoil the device's heap as one row does. Not modelled: a
+form erased with nothing saved, over another that would be drawn again. In a field of several lines, text inserted with its NUL counted
 hangs the device (`fieldnul` has a field of one): not modelled.
 
 ## Risks

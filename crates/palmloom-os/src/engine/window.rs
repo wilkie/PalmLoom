@@ -296,15 +296,41 @@ fn framed(
         }
     }
     if shadow > 0 {
-        for x in right + 2..right + 2 + shadow {
-            pixels.extend((top + 1..=bottom).map(|y| (x, y)));
-        }
-        for y in bottom + 2..bottom + 2 + shadow {
-            pixels.extend((left + 1..=right).map(|x| (x, y)));
-        }
-        pixels.insert((right + 1, bottom + 1));
+        pixels.extend(frame_shadow([left, top, width, height], shadow).into_keys());
     }
     Ok(pixels)
+}
+
+/// How many times the device draws each pixel of a frame's shadow: the
+/// rows below the rectangle, the columns beside it, and the pixel between.
+/// Of a rectangle with no height the columns are one row less than none,
+/// which is the row above where they begin, and so with no width [read out:
+/// Palm III ROM 3.0 +$4C23C to +$4C2BC; measured: case:framenil,
+/// case:dlgzoo2].
+fn frame_shadow([left, top, width, height]: [i32; 4], shadow: i32) -> BTreeMap<(i32, i32), u32> {
+    let mut times = Times::default();
+    let (right, bottom) = (left + width, top + height);
+    let (wide, high) = ((width - 1).abs(), (height - 1).abs());
+    times.block(if width > 0 { left + 1 } else { right }, bottom + 1, wide, shadow);
+    times.block(right + 1, if height > 0 { top + 1 } else { bottom }, shadow, high);
+    times.block(right, bottom, 1, 1);
+    times.0
+}
+
+/// How many times the device draws each pixel of a square frame about a
+/// rectangle: four lines a pixel of its width, those at the sides between
+/// the other two, whose ends pass each other about one of no height [read
+/// out: Palm III ROM 3.0 +$4C1E4; measured: case:framenil].
+fn square_frame([left, top, width, height]: [i32; 4], wide: i32) -> BTreeMap<(i32, i32), u32> {
+    let mut times = Times::default();
+    for k in 1..=wide {
+        let (west, north, east, south) = (left - k, top - k, left + width - 1 + k, top + height - 1 + k);
+        times.line((west, north), (east, north));
+        times.line((west, south), (east, south));
+        times.line((west, north + 1), (west, south - 1));
+        times.line((east, north + 1), (east, south - 1));
+    }
+    times.0
 }
 
 /// How many times the device draws each pixel of a round frame about a
@@ -982,9 +1008,20 @@ impl Engine {
         let (left, top, width, height) = self.drawn_rectangle(self.arg32(2)?)?;
         let frame = self.arg16(0)?;
         let mut pixels = framed(frame, left, top, width, height)?;
-        let (corner, _, _, wide) = frame_parts(frame);
-        if corner > 0 && wide > 0 {
-            for (at, times) in round_frame([left, top, width, height], i32::from(corner), wide) {
+        let (corner, three_d, shadow, wide) = frame_parts(frame);
+        if (corner > 0 || !three_d) && wide > 0 {
+            let rectangle = [left, top, width, height];
+            let mut times = if corner > 0 {
+                round_frame(rectangle, i32::from(corner), wide)
+            } else {
+                square_frame(rectangle, wide)
+            };
+            if shadow > 0 {
+                for (at, more) in frame_shadow(rectangle, shadow) {
+                    *times.entry(at).or_insert(0) += more;
+                }
+            }
+            for (at, times) in times {
                 if times % 2 == 0 {
                     pixels.remove(&at);
                 }
@@ -1372,7 +1409,8 @@ impl Engine {
     }
 
     /// `void WinDrawWindowFrame(void)`: the draw window's frame, about it
-    /// on the display, outside its clip [measured: case:copy#framed].
+    /// on the display, outside its own clip and under the display's [read
+    /// out: Palm III ROM 3.0 +$4AB00; measured: case:copy#framed].
     pub(super) fn win_draw_window_frame(&mut self) -> Answer {
         let window = self.drawn_in()?;
         let display = self.window(self.display)?;
@@ -1384,7 +1422,7 @@ impl Engine {
             window.height,
         )?;
         for (x, y) in pixels {
-            self.plot_in(&display, WHOLE, x, y, Mode::Draw)?;
+            self.plot_in(&display, display.clip, x, y, Mode::Draw)?;
         }
         Ok(())
     }
@@ -1663,7 +1701,7 @@ impl Engine {
     /// `save_bits`, or nil with no room. Bits it compresses are left as
     /// they compress, in a chunk no bigger than they are [read out: Palm
     /// III ROM 3.0 +$4AA44; measured: case:heapcalls#WinSaveBits].
-    fn saved_bits(
+    pub(super) fn saved_bits(
         &mut self,
         window: u32,
         [left, top, width, height]: [i32; 4],
@@ -1863,7 +1901,8 @@ impl Engine {
         Ok(save_clocks::restore_clocks(at, (saved.width, saved.height), rows, compressed))
     }
 
-    /// A window's frame drawn about it, on the display.
+    /// A window's frame drawn about it, on the display, under its clip
+    /// [read out: Palm III ROM 3.0 +$4AB00; measured: case:dlgzoo2].
     pub(super) fn draw_frame_of(&mut self, handle: u32) -> Answer {
         let window = self.window(handle)?;
         let display = self.window(self.display)?;
@@ -1875,9 +1914,20 @@ impl Engine {
             window.height,
         )?;
         for (x, y) in pixels {
-            self.plot_in(&display, WHOLE, x, y, Mode::Draw)?;
+            self.plot_in(&display, display.clip, x, y, Mode::Draw)?;
         }
         Ok(())
+    }
+
+    /// What the display's clip leaves of a rectangle.
+    pub(super) fn cut_to_display(&self, rectangle: [i32; 4]) -> Result<[i32; 4], Stop> {
+        Ok(cut_to(self.window(self.display)?.clip, rectangle))
+    }
+
+    /// The display's clip all of it.
+    pub(super) fn display_clip_whole(&mut self) -> Answer {
+        let display = self.window(self.display)?;
+        self.set_clip(display.handle, display.extent())
     }
 
     /// A rectangle of the display erased.

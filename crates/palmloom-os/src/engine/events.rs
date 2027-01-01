@@ -2127,11 +2127,16 @@ impl Engine {
     /// whose clocks into its tick are known is taken then, not as the tick
     /// is over [measured: case:corpus/tjtaps].
     pub(super) fn pictures_meanwhile(&mut self) -> Answer {
+        // A program woken for the insertion point's turn turns it as the
+        // tick begins, before the host's frame 0.07 into it [measured:
+        // case:corpus/wwalk407#p3, its trace].
+        const TURNED_BY: u64 = 16_000;
         let now = self.events.ticks;
         let into = self.cpu.cycles.saturating_sub(self.cycles_counted) + TICKS_OWN;
+        let turning = into < TURNED_BY && self.insertion_due() == Some(now);
         let until = self.events.later.iter().filter_map(|later| match later {
             Later::Picture { at, .. } if *at < now => Some(now - 1),
-            Later::Picture { at, into: Some(due), .. } if *at == now && *due <= into => Some(now),
+            Later::Picture { at, into: Some(due), .. } if *at == now && *due <= into && !turning => Some(now),
             _ => None,
         });
         let until = until.max();

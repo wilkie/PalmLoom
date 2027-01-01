@@ -73,6 +73,8 @@ const RIGHT_ARROW: u16 = 0x1D;
 /// What the engine keeps of fields.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct Fields {
+    /// Whether the field the pen is followed in is a table's.
+    pub(super) of_table: bool,
     /// The field the pen went down in, and where, its insertion point put
     /// there as it went down.
     pressed: Option<(u32, (i32, i32))>,
@@ -2908,6 +2910,14 @@ impl Engine {
     /// fieldselect's drag off its right and graffiticommand's tap below its
     /// line, traced; fieldselect's tap within the text, not out of it].
     fn past_insertion_line(&mut self, field: u32, (x, y): (i32, i32)) -> Result<bool, Stop> {
+        // Of several lines and no text at all, its left edge is never set,
+        // but is what the stack had [read out: Palm III ROM 3.0 +$35D96]: a
+        // table's field, the pen is past it wherever it is [measured:
+        // case:corpus/wwalk308#p1, its trace], and a form's, it is not
+        // [measured: case:corpus/bigclipkeys, case:fldzoo2#17].
+        if self.fields.of_table && self.field_attr(field)? & SINGLE_LINE == 0 && self.read32(field + TEXT)? == 0 {
+            return Ok(true);
+        }
         let shape = self.shape(field)?;
         let at = usize::from(self.insertion(field)).min(shape.text.len());
         let line = self.insertion_line(field, &shape);

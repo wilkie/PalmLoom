@@ -523,9 +523,19 @@ impl Engine {
         let attr = self.read16(form + ATTR)?;
         let (_, framed) = self.window_rectangles(form)?;
         if attr & SAVE_BEHIND != 0 && self.read32(form + BITS_BEHIND)? == 0 {
-            // What the screen shows of it: a form of 161 by 161 at 0,0
-            // keeps 160 by 160 [measured: case:savebeyond].
-            let saved = self.save_bits(Self::on_screen(framed))?;
+            // What the display's clip leaves of it: a form of 161 by 161 at
+            // 0,0 keeps 160 by 160 [read out: Palm III ROM 3.0 +$3D1A8;
+            // measured: case:savebeyond, case:dlgzoo]. None where that is
+            // nothing [measured: case:dlgzoo3#16], or the heap has no more
+            // than 4,000 bytes free [read
+            // out: +$3D1BA].
+            const LEAST_FREE: u32 = 4000;
+            let cut = self.cut_to_display(framed)?;
+            let saved = if cut[2] == 0 || cut[3] == 0 || self.dynamic_free_bytes().0 <= LEAST_FREE {
+                0
+            } else {
+                self.saved_bits(self.display, cut)?
+            };
             self.write32(form + BITS_BEHIND, saved)?;
         }
         // A form that saves what is behind it: its frame's rectangle erased
@@ -540,7 +550,8 @@ impl Engine {
         // case:expensewho#attended; its trace: `FrmDrawForm` erases
         // nothing].
         if attr & SAVE_BEHIND != 0 && attr & VISIBLE == 0 {
-            self.erase_on_display(framed)?;
+            let cut = self.cut_to_display(framed)?;
+            self.erase_on_display(cut)?;
         }
         self.draw_frame_of(form)?;
         // In steps, for a table's column may call the program's own code
@@ -935,15 +946,39 @@ impl Engine {
         }
         let (_, framed) = self.window_rectangles(form)?;
         let behind = self.read32(form + BITS_BEHIND)?;
-        if behind == 0 {
-            self.erase_on_display(framed)?;
-        } else {
-            let [left, top, _, _] = Self::on_screen(framed);
-            self.restore_bits(behind, (left, top))?;
-            self.write32(form + BITS_BEHIND, 0)?;
-        }
         let attr = self.read16(form + ATTR)?;
-        self.write16(form + ATTR, attr & !VISIBLE)
+        self.write16(form + ATTR, attr & !VISIBLE)?;
+        // At the corner the display's clip leaves now, wherever they were
+        // saved from [read out: Palm III ROM 3.0 +$3D38C, +$3D3A2;
+        // measured: case:dlgzoo].
+        let cut = self.cut_to_display(framed)?;
+        if behind != 0 {
+            self.restore_bits(behind, (cut[0], cut[1]))?;
+            return self.write32(form + BITS_BEHIND, 0);
+        }
+        self.erase_on_display(cut)?;
+        if attr & SAVE_BEHIND != 0 {
+            self.drawn_again_behind(cut)?;
+        }
+        Ok(())
+    }
+
+    /// Where a form that saves what is behind it had nothing saved, the
+    /// forms shown there drawn again by an update event each, and the
+    /// display's clip left all of it [read out: Palm III ROM 3.0 +$3D028;
+    /// measured: case:dlgzoo3, no other form there].
+    fn drawn_again_behind(&mut self, [left, top, width, height]: [i32; 4]) -> Answer {
+        let open: Vec<u32> = self.forms.open.iter().map(|&(form, _)| form).collect();
+        for form in open {
+            if self.read16(form + ATTR)? & VISIBLE == 0 {
+                continue;
+            }
+            let (_, [l, t, w, h]) = self.window_rectangles(form)?;
+            if l.max(left) < (l + w).min(left + width) && t.max(top) < (t + h).min(top + height) {
+                return fault("a form erased with nothing saved behind it, over another: not measured");
+            }
+        }
+        self.display_clip_whole()
     }
 
     // --- the forms there are ------------------------------------------
@@ -2559,7 +2594,11 @@ impl Engine {
         // A pixel more erased about the frame and its shadow
         // [measured: case:popups#popped, a label under the list's left].
         let framed = [fl - 1, ft - 1, fw + 2, fh + 2];
-        let saved = self.save_bits(framed)?;
+        // What the display's clip leaves of it [read out: Palm III ROM 3.0
+        // +$424D8], put back at the corner it leaves then [read out:
+        // +$42684].
+        let cut = self.cut_to_display(framed)?;
+        let saved = if cut[2] == 0 || cut[3] == 0 { 0 } else { self.save_bits(cut)? };
         let window = self.new_window(bounds, POPUP_FRAME)?;
         // One with nothing to draw is framed over what was there [measured:
         // case:popupodd#no texts].
@@ -2661,7 +2700,10 @@ impl Engine {
         self.write16(list + 2, placed.0)?;
         self.write16(list + 4, placed.1)?;
         self.forget_window(window)?;
-        self.restore_bits(saved, (framed[0], framed[1]))?;
+        if saved != 0 {
+            let cut = self.cut_to_display(framed)?;
+            self.restore_bits(saved, (cut[0], cut[1]))?;
+        }
         self.draw = was_draw;
         self.set_active_window(was_active);
         // Nothing chosen, its selection and its top as they were, whatever
