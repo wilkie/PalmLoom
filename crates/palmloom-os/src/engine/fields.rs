@@ -1543,7 +1543,8 @@ impl Engine {
     }
 
     /// What a character typed costs beyond its drawing and the insertion
-    /// point's: 61,000 clocks and 620 a character before it on its line;
+    /// point's: 45,000 clocks and 620 a character before it on its line,
+    /// 16,500 fewer in a field of one line not underlined (case:trapcost46);
     /// gone on to another line, its word with it, 241,000 more and 10,000
     /// a line above, and each line scrolled as `scroll_cost` has it (traced,
     /// case:todonotekey's twelve lines of To Do's note: 7.7 to 8.9 ms a
@@ -1557,14 +1558,15 @@ impl Engine {
         let at = usize::from(self.insertion(field));
         let line = self.insertion_line(field, &shape);
         let before = at - shape.starts.get(line).copied().unwrap_or(0).min(at);
-        let mut clocks = 61_000.0 + 620.0 * count(before);
+        let plain = self.field_attr(field)? & (SINGLE_LINE | UNDERLINED) == SINGLE_LINE;
+        let mut clocks = if plain { 28_500.0 } else { 45_000.0 } + 620.0 * count(before);
         if line > was_line {
             clocks += 241_000.0 + 10_000.0 * count(line);
         } else if line < shape.starts.len() {
             // Within its line, the line drawn again whole.
             let chars = shape.line_text(line).len();
             if chars > before {
-                clocks += 27_000.0 + 5_270.0 * count(chars);
+                clocks += if plain { 26_500.0 } else { 24_000.0 } + 5_270.0 * count(chars);
             }
         }
         if self.top_line(field) != was_top {

@@ -932,6 +932,10 @@ impl Engine {
             let held = self.records_held(first);
             let _ = write!(more, " records {held}");
         }
+        if selector == 0xA226 {
+            let [width, height, bytes, flags] = [0, 2, 4, 6].map(|at| self.read16(first + at).unwrap_or(0));
+            let _ = write!(more, " sp {sp:08X} bitmap {width} {height} {bytes} {flags:X}");
+        }
         if selector == 0xA180 {
             let index = self.object_index(first, (second >> 16) as u16).unwrap_or(u16::MAX);
             let _ = write!(more, " index {index}");
@@ -972,7 +976,7 @@ impl Engine {
                     / TICK;
             let first = self.read32(self.cpu.registers.sp()).unwrap_or(0);
             let more = self.told(selector);
-            eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.3}{more}");
+            eprintln!("trap {selector:04X} {name} from {from:08x} {first:08X} at {ticks:.6}{more}");
         }
         self.table_checks(selector)?;
         self.charge(selector)?;
@@ -2232,8 +2236,11 @@ impl Engine {
         }
         // What the launch costs before the program's own first call: 178,000
         // to 251,000 clocks for eight of the ROM's, traced, by its code and
-        // its place among them, the mean taken.
-        self.cpu.cycles += 208_000;
+        // its place among them, the mean taken; of a program installed
+        // beside the case's own, 125,000 to 135,000 past what
+        // `SysAppStartup` is charged (13 programs of 10 to 60 resources,
+        // each twice, traced; case:launchbeside, case:launchbeside2).
+        self.cpu.cycles += if self.rom_database(id).is_some() { 208_000 } else { 130_500 };
         self.launch_program(id, (command, block, flags | DATA_RELOCATED), result, None)
     }
 

@@ -1,0 +1,4 @@
+about = "king run twice with other formats set, in 2004"
+with = ["game-king"]
+configurations = ["iii-30-install"]
+timeout = 300

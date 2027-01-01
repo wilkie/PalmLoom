@@ -1,0 +1,201 @@
+{
+  "case": "launchbeside",
+  "caseHash": "sha256:783ad1e40e77b5e92afd32ed2d2885acc3afcce5ef5f4603af214f6d5a746506",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "965"
+        },
+        {
+          "args": "king first",
+          "function": "picture",
+          "result": "2500",
+          "section": "king"
+        },
+        {
+          "args": "tap 80 90 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "king tapped",
+          "function": "picture",
+          "result": "4500",
+          "section": "king"
+        },
+        {
+          "args": "tap 20 150 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "king lower",
+          "function": "picture",
+          "result": "6500",
+          "section": "king"
+        },
+        {
+          "args": "tap 14 206 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "tap 20 22 after 7800",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "king menu",
+          "function": "picture",
+          "result": "9000",
+          "section": "king"
+        },
+        {
+          "args": "tap 14 175 after 9500",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "tap 14 175 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "king first",
+          "function": "drawn",
+          "result": "C82B3C43 1387 0 3 133 134",
+          "section": "king"
+        },
+        {
+          "args": "king tapped",
+          "function": "drawn",
+          "result": "69DA4572 1508 0 3 133 134",
+          "section": "king"
+        },
+        {
+          "args": "king lower",
+          "function": "drawn",
+          "result": "69DA4572 1508 0 3 133 134",
+          "section": "king"
+        },
+        {
+          "args": "king menu",
+          "function": "drawn",
+          "result": "C82B3C43 1387 0 3 133 134",
+          "section": "king"
+        },
+        {
+          "args": "king",
+          "function": "drawn",
+          "result": "C82B3C43 1387 0 3 133 134",
+          "section": "king"
+        },
+        {
+          "args": "king",
+          "function": "launched",
+          "result": "0",
+          "section": "king"
+        },
+        {
+          "args": "king again",
+          "function": "picture",
+          "result": "2500",
+          "section": "king"
+        },
+        {
+          "args": "tap 80 40 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "king upper",
+          "function": "picture",
+          "result": "4500",
+          "section": "king"
+        },
+        {
+          "args": "type 12a after 5000",
+          "function": "key",
+          "result": "100",
+          "section": "king"
+        },
+        {
+          "args": "king typed",
+          "function": "picture",
+          "result": "6500",
+          "section": "king"
+        },
+        {
+          "args": "tap 140 150 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "king right",
+          "function": "picture",
+          "result": "8500",
+          "section": "king"
+        },
+        {
+          "args": "tap 14 175 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "tap 14 175 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "king"
+        },
+        {
+          "args": "king",
+          "function": "drawn",
+          "result": "5E049D8C 1348 0 3 133 134",
+          "section": "king"
+        },
+        {
+          "args": "king",
+          "function": "launched",
+          "result": "0",
+          "section": "king"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

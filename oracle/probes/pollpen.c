@@ -72,7 +72,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     probe("pen", "stroke 20,40 120,40 after 1000", "800");
     polled("dragged", 350, 0, false);
     begin("written");
-    probe("pen", "stroke 30,180 30,210 after 1100", "600");
+    probe("pen", "stroke 30,180 30,210 after 1120", "600");
     polled("written", 350, 0, false);
     probeEnd();
     return 0;

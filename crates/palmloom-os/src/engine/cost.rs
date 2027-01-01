@@ -19,7 +19,22 @@ use super::{Answer, Engine, TICK};
 /// handler not handling it, in clocks: the whole dispatch's 1,235, less
 /// the 465 of one whose handler handles it (PAC's 17,435, traced; the
 /// Fire Escape's and Pipe's 1,472 of the other: traced).
-pub(super) const NIL_HANDLED: f64 = 770.0;
+pub(super) const NIL_HANDLED: f64 = 755.0;
+/// And of a character's, a pen down's and a control's, any other event's
+/// as a nil one's (case:trapcost44).
+pub(super) const KEY_HANDLED: u64 = 515;
+pub(super) const PEN_HANDLED: u64 = 50;
+pub(super) const CONTROL_HANDLED: u64 = 600;
+
+/// `MemSet`: 603 clocks, and its bytes to the next long one by one, all
+/// four where it begins on one, 50 each, then 30.2 a long, and 26 a byte
+/// left [read out: Palm III ROM 3.0 +$AB34 to +$AB7C, its instructions'
+/// clocks; measured: case:trapcost, its 7.55 a byte].
+fn set_clocks(at: u32, size: u32) -> f64 {
+    let first = size.min(4 - (at & 3));
+    let (longs, left) = ((size - first) / 4, (size - first) % 4);
+    603.0 + 50.0 * f64::from(first) + 30.2 * f64::from(longs) + 26.0 * f64::from(left)
+}
 
 /// What the program has made and not let go of, for what the next costs.
 #[derive(Debug, Default)]
@@ -84,6 +99,34 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether `MenuHandleEvent` has a menu to look at, the one given or
+    /// the one loaded: an event that is not for it then goes past each
+    /// test, the instructions' clocks counted [read out: Palm III ROM 3.0
+    /// +$43788 to +$43962; measured: case:corpus/blockskeys, its 38,000
+    /// turns of its loop some 125 more of it, traced].
+    fn menu_loaded(&mut self) -> Result<bool, super::Stop> {
+        Ok(self.arg32(0)? != 0 || self.menu_current())
+    }
+
+    /// What the system's handlers cost of an event that is not nil
+    /// [measured: case:trapcost44]; what a pen down costs to look for
+    /// among the form's objects is charged as it is (`charge_passed`).
+    fn handled_clocks(&mut self, selector: u16) -> Result<f64, super::Stop> {
+        use super::events::{KEY_DOWN, PEN_DOWN};
+        let event = self.arg32(if matches!(selector, 0xA0A9 | 0xA1A0) { 0 } else { 4 })?;
+        Ok(match (selector, self.read16(event)?) {
+            (0xA0A9, PEN_DOWN) => 855.0,
+            (0xA0A9, KEY_DOWN) => 555.0,
+            (0xA0A9, _) => 470.0,
+            (0xA1BF, _) => 475.0 + if self.menu_loaded()? { 48.0 } else { 0.0 },
+            (0xA17A, PEN_DOWN) => 0.0,
+            (0xA17A, KEY_DOWN) => 480.0,
+            (0xA17A, super::forms::CTL_SELECT) => 565.0,
+            (0xA17A, _) => 706.0,
+            _ => 465.0,
+        })
+    }
+
     /// Charges a call of the system's its clocks, before it is answered:
     /// its arguments as the program gave them.
     ///
@@ -113,12 +156,15 @@ impl Engine {
             }
             0xA306 => self.flp_em_cost()?,
             0xA0C2 => 669.0,
+            // EvtEnqueueKey, and EvtFlushKeyQueue (case:trapcost45).
+            0xA12D => 2_000.0,
+            0xA12C => 1_000.0,
             // StrLen: 264 and 22 a character (0, 7 and 70 measured).
             0xA0C7 => 264.0 + 22.0 * self.string_length(self.arg32(0)?)?,
             // StrCopy: 381.0 and 30.04 a character copied (7 and 70).
             0xA0C5 => 381.0 + 30.04 * self.string_length(self.arg32(4)?)?,
             // MemSet: 773.4 and 7.551 a byte (16 and 160).
-            0xA027 => 773.4 + 7.551 * f64::from(self.arg32(4)?),
+            0xA027 => set_clocks(self.arg32(0)?, self.arg32(4)?),
             // MemMove: 538.9 and 16.035 a byte (16 and 160).
             0xA026 => 538.9 + 16.035 * f64::from(self.arg32(8)?),
             // FntCharsWidth: read out (`text_clocks`).
@@ -153,7 +199,7 @@ impl Engine {
             // Of another depth than one bit a pixel, not measured.
             0xA20A => self.scroll_clocks()?.unwrap_or(0.0),
             0xA213 => self.line_cost()?,
-            0xA226 => self.bitmap_cost()?,
+            0xA226 => self.bitmap_cost()? - self.bitmap_aligned(),
             // MemHandleLock with MemHandleUnlock 9,553: halved between the
             // two, how the pair is split not measured.
             0xA021 | 0xA022 => 4_776.0,
@@ -163,10 +209,7 @@ impl Engine {
             // here within three of what each passed); MemChunkFree 5,250
             // (200, 400 and 800 chunks of 16 bytes in a run, 18, 55 and 178
             // ticks to make, 6, 12 and 25 to free, and 60 in 3).
-            0xA013 => {
-                let walked = u32::try_from(self.heaps[0].walked()).unwrap_or(u32::MAX);
-                8_400.0 + 70.5 * (f64::from(walked) - 44.0)
-            }
+            0xA013 => 8_400.0 + self.heap_walk(),
             0xA012 => 5_150.0,
             // WinCreateOffscreenWindow: 23,400 and 600 for each made before
             // it and not deleted, whatever its size; WinDeleteWindow
@@ -210,8 +253,10 @@ impl Engine {
             }
             // PrefGetAppPreferencesV10, finding nothing (prefv10):
             // 2,000 in 2,994 ticks from a probe of 4 resources, and a
-            // search through the program's own, as `DmGetResource`'s.
-            0xA22E => 246_200.0 + self.own_search(4),
+            // search through the program's own, as `DmGetResource`'s; two
+            // chunks made in it, the heap walked for each (PJongg's 177
+            // blocks 25,000 more, traced).
+            0xA22E => 245_800.0 + self.own_search(4) + 2.0 * self.heap_walk().max(0.0),
             // FtrGet of the system's version (1,000 in 128 ticks),
             // PrefGetPreference of the time format (100 in 129),
             // PrefSetAppPreferencesV10 of 8 bytes (50 in 70), and
@@ -229,7 +274,7 @@ impl Engine {
             // As case:trapcost9 has it of the probe's few resources and
             // Tank!'s seventeen; of more, looked through (Solitaire's 106,
             // traced, 20,000 more still).
-            0xA22F => 230_400.0 + self.own_search(17).max(0.0),
+            0xA22F => 230_400.0 + self.own_search(17).max(0.0) + 2.0 * self.heap_walk().max(0.0),
             0xA04A => 14_300.0,
             0xA11E => self.pen_cost(),
             // EvtAddEventToQueue with EvtGetEvent taking the event back
@@ -251,9 +296,10 @@ impl Engine {
             // of FrmHandleEvent than trapcost15 said to a tick (traced).
             0xA11D if self.arg32(4)? == 0 && self.no_change_waiting() => 7_362.0,
             0xA0A9 if self.nil_event(0)? => self.nil_handled_cost(),
-            0xA1BF if self.nil_event(4)? => 495.0,
+            0xA1BF if self.nil_event(4)? => 475.0 + if self.menu_loaded()? { 108.0 } else { 0.0 },
             0xA17A if self.nil_event(4)? => 706.0,
             0xA1A0 if self.nil_event(0)? => 465.0,
+            0xA0A9 | 0xA1BF | 0xA17A | 0xA1A0 => self.handled_clocks(selector)?,
             0xA2CC => 296.0,
             0xA173 => 236.0,
             0xA183 => 565.0,
@@ -402,11 +448,11 @@ impl Engine {
             // MemHandleNew, and some 130 for each made before it.
             0xA01E => {
                 self.live.handles += 1;
-                6_200.0 + 130.0 * f64::from(self.live.handles - 1)
+                6_800.0 + 130.0 * f64::from(self.live.handles - 1)
             }
             0xA02B => {
                 self.live.handles = self.live.handles.saturating_sub(1);
-                5_600.0
+                5_210.0
             }
             // MemSemaphoreReserve and MemSemaphoreRelease.
             0xA03C => 1_440.0,
@@ -608,6 +654,14 @@ impl Engine {
         Ok(4_612.0 + per * f64::from(across.max(down)))
     }
 
+    /// What `WinDrawBitmap` saves where its bitmap on the stack begins
+    /// within a long: its `MemSet`, 1,423 clocks for 1,540, every other
+    /// step alike (case:corpus/pac run by itself and by another program,
+    /// traced).
+    fn bitmap_aligned(&self) -> f64 {
+        if self.cpu.registers.sp() & 2 == 0 { 117.0 } else { 0.0 }
+    }
+
     /// `WinDrawBitmap` of an uncompressed bitmap: 12,240, a row 271.07 and
     /// 51.254 a byte of it, less 58.33 a byte of a row -- fitted to
     /// four sizes, 16, 32 and 64 square and 64 by 16, drawn at x 8, which
@@ -618,11 +672,18 @@ impl Engine {
         for (index, word) in (0..).zip(&mut words) {
             *word = self.read16(bitmap + index * 2).unwrap_or(0);
         }
-        self.bitmap_clocks(&words, (self.arg16(4)? as i16, self.arg16(6)? as i16))
+        self.bitmap_clocks(&words, (self.arg16(4)? as i16, self.arg16(6)? as i16), bitmap > self.machine.screen_start)
     }
 
     /// The same of a bitmap's first words, at a point.
-    pub(super) fn bitmap_clocks(&self, head: &[u16; 9], (x, y): (i16, i16)) -> Result<f64, super::Stop> {
+    pub(super) fn bitmap_clocks(&self, head: &[u16; 9], (x, y): (i16, i16), above: bool) -> Result<f64, super::Stop> {
+        // All but its `MemSet` and `ScrCopyRectangle` 5,718; these where
+        // its bitmap on the stack begins a long (`bitmap_aligned`) and by
+        // the words of the display a row of it spans, each of 38 bitmaps
+        // drawn a thousand times or more to within 40 clocks, but one 123
+        // (case:trapcost3, case:trapcost10, case:trapcost16,
+        // case:trapcost32, case:trapcost33, traced step by step).
+        const AROUND: f64 = 5_718.0 + 1_540.0;
         let [width, height, row_bytes, flags, ..] = *head;
         // None of it in the clip, no bit is copied (PAC's 8 by 8 below the
         // display and right of it, traced: case:corpus/pac).
@@ -630,7 +691,8 @@ impl Engine {
         let across = clip.right.min(i32::from(x) + i32::from(width as i16)) - clip.left.max(i32::from(x));
         let down = clip.bottom.min(i32::from(y) + i32::from(height as i16)) - clip.top.max(i32::from(y));
         if across <= 0 || down <= 0 {
-            return Ok(7_110.0);
+            // 52 more off the screen (Pocket Racer's, traced).
+            return Ok(if self.drawing_offscreen()? { 7_162.0 } else { 7_110.0 });
         }
         if self.drawn_in()?.depth() == 2 {
             return self.gray_bitmap_clocks(head, (x, y), (across, down));
@@ -643,9 +705,9 @@ impl Engine {
         let last = x + (width as i16).max(1) - 1;
         let words = last.div_euclid(16) - x.div_euclid(16) + 1;
         if flags & 0x8000 != 0 {
-            // Compressed by rows: 11,920 (a word
-            // across, 11,770, off the screen 11,430, or
-            // 11,310 where it spans two of the window's, and 340 less at row
+            // Compressed by rows: 11,955 (a word
+            // across, 11,920, off the screen 11,632, or
+            // 11,512 where it spans two of the window's, and 340 less at row
             // 0: Pocket Racer's, traced), and a row 968 and 115.9 a byte,
             // and 11.8 a byte that differs from the row above, which is
             // what the packed bytes hold past a flag byte for each eight
@@ -660,51 +722,36 @@ impl Engine {
             let row = if row_bytes <= 2 && words == 1 { 805.0 } else { 968.0 };
             let part = match (row_bytes <= 2, offscreen, words) {
                 (true, false, _) => 11_770.0,
-                (true, true, 1) => 11_430.0,
-                (true, true, _) => 11_310.0,
+                (true, true, 1) => 11_482.0,
+                (true, true, _) => 11_362.0,
                 _ => 11_920.0,
             };
             let part = if y == 0 { part - 340.0 } else { part };
+            let part = part + if row_bytes > 2 { 35.0 } else { 150.0 };
             return Ok(part + height * (row + 115.9 * f64::from(row_bytes)) + 11.8 * differing);
         }
         let row_bytes = f64::from(row_bytes);
         let below_top = if y == 0 { 0.0 } else { 340.0 };
-        // At a column a multiple of 16, about half: 10,610 and a row 91.75
-        // and 15.9 a byte (8 by 8, 16 by 8 and 8 by 16 at column 0, row 0,
-        // case:trapcost16; 64 by 32, 17,705, case:trapcost10; PAC's 8 by 8,
-        // at row 0 and, 340 more, 19 others, traced;
-        // 440 more at 48 and 150, case:trapcost33); off the screen 417
-        // less (64 by 32 alone).
+        // A bitmap above the display in memory, 347 less (PAC's in
+        // storage, the probes' in the heap).
+        let nearer = if above { 347.0 } else { 0.0 };
         if x % 16 == 0 {
-            let part = if offscreen { 10_193.0 } else { 10_610.0 };
-            let below_top = if y == 0 { 0.0 } else { 440.0 };
-            return Ok(part + below_top + height * (91.75 + 15.9 * row_bytes));
+            // Off the screen 280 less of 64 by 32, none of 16 by 21
+            // (Pocket Racer's, traced).
+            let less = if offscreen && row_bytes > 2.0 { 280.0 } else { 0.0 };
+            return Ok(AROUND + 3_568.0 + below_top - nearer - less + height * (96.1 + 14.93 * row_bytes));
         }
-        // A bitmap a word across, to the display, by the words of the
-        // display a row of it spans: one, 11,529 and 247 a row (8 by 8 and
-        // 8 by 16 at column 3), 589 less shifted by a whole byte (8 by 8 at
-        // column 8, traced in PAC, the rows' cost not measured apart); two, 11,280 and
-        // 401 a row for 9 to 16 across, 70 more shifted by a whole byte
-        // and 130 less at a column in a word's
-        // first half (16 by 8 at column 3, case:trapcost16, 16 square at
-        // 8 8, case:trapcost3, and 4 to 21 rows of 10, 13 and 16 across at
-        // 5 and 10, case:trapcost33), 11,029 and 442.5 for 8 across (at 75
-        // and 76), its rows not measured apart; 330 more at a row other
-        // than 0 (340 for PAC's, traced; 8 by 8 at 68, 72, 75 and 76, rows 0 and 68). Off the
-        // screen, of two words 310 less (Pocket Racer's 10 by 16, traced),
-        // of others not measured.
-        let two = words > 1 && width > 8;
-        if row_bytes <= 2.0 && (two || !offscreen) {
-            let (part, row) = match (words, x % 8 == 0, two) {
-                (1, true, _) => (10_940.0, 247.0),
-                (1, false, _) => (11_529.0, 247.0),
-                (_, _, false) => (11_029.0, 442.5),
-                (_, _, true) if x % 16 < 8 => (11_150.0, 401.0),
-                (_, true, true) => (11_350.0, 401.0),
-                (_, _, true) => (11_280.0, 401.0),
+        // Off the screen, of two words 310 less at a column before the
+        // eighth (Pocket Racer's 10 by 16, traced), of others not measured.
+        if row_bytes <= 2.0 && (words > 1 && width > 8 || !offscreen) {
+            let (part, row) = match (words, x % 16) {
+                (1, 8) => (3_712.0, 266.0),
+                (1, _) => (4_150.0, 266.0),
+                (_, ..8) => (4_113.0, 391.0),
+                _ => (4_316.0, 387.0),
             };
-            let less = if offscreen { 310.0 } else { 0.0 };
-            return Ok(part + row * height + below_top - less);
+            let less = if offscreen && x % 16 < 8 { 310.0 } else { 0.0 };
+            return Ok(AROUND + part + row * height + below_top - nearer - less);
         }
         let mut less = if offscreen { 118.4 * height } else { 0.0 };
         // Its 10 by 16 within a word.
@@ -716,7 +763,7 @@ impl Engine {
         if x % 8 != 0 {
             less += 330.0;
         }
-        Ok(12_240.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
+        Ok(12_335.0 + height * (271.07 + 51.254 * row_bytes) - 58.33 * row_bytes - less)
     }
 
     /// A bitmap drawn to a window of two bits a pixel: 9,300, and what
@@ -777,6 +824,13 @@ impl Engine {
     /// `measured` the probe it was measured in held: 390 a resource.
     fn own_search(&self, measured: u32) -> f64 {
         390.0 * (self.own_held() - f64::from(measured))
+    }
+
+    /// What a chunk's making takes past the 44 chunks and free runs of the
+    /// dynamic heap a program starts with: 70.5 for each passed.
+    fn heap_walk(&self) -> f64 {
+        let walked = u32::try_from(self.heaps[0].walked()).unwrap_or(u32::MAX);
+        70.5 * (f64::from(walked) - 44.0)
     }
 
     /// How many resources the program has.

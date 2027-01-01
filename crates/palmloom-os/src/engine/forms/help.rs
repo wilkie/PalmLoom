@@ -11,6 +11,16 @@ const FORM: u16 = 10400;
 const PAGE_UP: u16 = 0x000B;
 const PAGE_DOWN: u16 = 0x000C;
 
+/// The Tips opened, past their drawing: their form made, the string found
+/// and, by its length, laid out in their field, and their arrows set; and
+/// closed, past what was behind them put back: their button let go of and
+/// its sound, and the form deleted [measured: case:trapcost42, traced: of
+/// 6, 121 and 460 characters 8.6, 13.3 and 19.6 ticks to the first event
+/// waited for, and 3.7 from the pen's going up].
+const OPENED_CLOCKS: u64 = 245_000;
+const OPENED_CHARACTER_CLOCKS: u64 = 330;
+const CLOSED_CLOCKS: u64 = 60_000;
+
 /// Where a title's "i" is taken, in its window: the round place it is
 /// drawn on [measured: case:formhelp, a tap on its middle].
 pub(in super::super) fn on_help(width: i32, (x, y): (i32, i32)) -> bool {
@@ -59,21 +69,7 @@ impl Engine {
         self.insertion_enable(false)?;
         self.init_form(FORM)?;
         let form = self.cpu.registers.a[0];
-        let (mut field, mut done, mut arrows) = (None, None, Vec::new());
-        for index in 0..self.object_count(form)? {
-            match self.object(form, index)? {
-                (FIELD, at) => field = Some(at),
-                (CONTROL, at) => match self.byte(at + CONTROL_STYLE)? {
-                    BUTTON => done = Some(self.read16(at)?),
-                    REPEATING_BUTTON => arrows.push(index),
-                    _ => {}
-                },
-                _ => {}
-            }
-        }
-        let (Some(field), Some(done), &[up, down]) = (field, done, arrows.as_slice()) else {
-            return fault("the Tips form not a field, a button and two arrows");
-        };
+        let (field, done, (up, down)) = self.help_parts(form)?;
         // Its own loop takes the window events made so far, and its own
         // [measured: case:formhelp, after the alert only its closing's].
         self.events_taken_by_dialog();
@@ -84,6 +80,11 @@ impl Engine {
             self.set_field_text_at(field, handle, 0, text.len() as u16)?;
         }
         self.set_active_form(form)?;
+        // Drawn in the time a dialog takes, and what is done about that:
+        // a tap made meanwhile is answered when it is over [measured:
+        // case:trapcost42].
+        let characters = text.as_ref().map_or(0, |text| text.len() as u64);
+        self.cpu.cycles += OPENED_CLOCKS + OPENED_CHARACTER_CLOCKS * characters + self.form_clocks(form)? as u64;
         self.draw_form(form)?;
         // Its arrows set after it is drawn: with nothing to scroll, hidden,
         // their places erased [measured: case:formhelp#tips, the frame's
@@ -178,6 +179,7 @@ impl Engine {
         // the dialog's it is over [measured: case:corpus/tinylifekeys, its
         // trace].
         self.events_taken_by_dialog();
+        self.cpu.cycles += CLOSED_CLOCKS;
         self.erase_form(form)?;
         self.let_go_text(field)?;
         self.delete_form(form)?;
@@ -189,6 +191,26 @@ impl Engine {
         self.draw = draw;
         self.insertion_enable(insertion)?;
         Ok(())
+    }
+
+    /// The Tips' field, its button's ID and its two arrows' places.
+    fn help_parts(&mut self, form: u32) -> Result<(u32, u16, (u16, u16)), Stop> {
+        let (mut field, mut done, mut arrows) = (None, None, Vec::new());
+        for index in 0..self.object_count(form)? {
+            match self.object(form, index)? {
+                (FIELD, at) => field = Some(at),
+                (CONTROL, at) => match self.byte(at + CONTROL_STYLE)? {
+                    BUTTON => done = Some(self.read16(at)?),
+                    REPEATING_BUTTON => arrows.push(index),
+                    _ => {}
+                },
+                _ => {}
+            }
+        }
+        let (Some(field), Some(done), &[up, down]) = (field, done, arrows.as_slice()) else {
+            return fault("the Tips form not a field, a button and two arrows");
+        };
+        Ok((field, done, (up, down)))
     }
 
     /// The Tips paged a way: `FldScrollField` of the lines it shows less

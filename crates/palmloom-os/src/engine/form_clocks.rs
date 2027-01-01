@@ -44,11 +44,46 @@ impl Engine {
                 match self.object(at, self.arg16(4)?)? {
                     (CONTROL, control) if shown => 1_400.0 + self.control_clocks(at, control, None, true)?,
                     // Erased: 24,467 to 35,044, eleven traced.
-                    (CONTROL, control) if self.control_attr(control)? & DRAWN != 0 => 33_100.0,
+                    // A push button's less (case:trapcost43).
+                    (CONTROL, control) if self.control_attr(control)? & DRAWN != 0 => {
+                        if self.byte(control + CONTROL_STYLE)? == PUSH_BUTTON { 10_000.0 } else { 33_100.0 }
+                    }
+                    (kind @ (LABEL | FIELD | BITMAP), object) => self.object_shown_clocks(at, (kind, object), shown)?,
                     _ => 1_450.0,
                 }
             }
             _ => self.control_clocks(self.forms.active, at, None, false)?,
+        })
+    }
+
+    /// A label, a field or a bitmap shown, drawn whether it was shown or
+    /// not; or hidden, erased where it was [measured: case:trapcost43].
+    fn object_shown_clocks(&mut self, form: u32, (kind, at): (u8, u32), shown: bool) -> Result<f64, Stop> {
+        const LITTLE: f64 = 1_450.0;
+        let place = at + match kind {
+            LABEL => 6,
+            FIELD => 10,
+            _ => 0,
+        };
+        let attr = self.read16(place)?;
+        if self.read16(form + ATTR)? & VISIBLE == 0 || (!shown && attr & USABLE == 0) {
+            return Ok(LITTLE);
+        }
+        if shown {
+            self.write16(place, attr | USABLE)?;
+            let clocks = self.object_clocks(form, kind, at);
+            self.write16(place, attr)?;
+            // A bitmap's 5,000 more than drawn with its form.
+            return Ok(LITTLE + clocks? + if kind == BITMAP { 5_000.0 } else { 0.0 });
+        }
+        Ok(match kind {
+            LABEL => {
+                let text = self.string(self.read32(at + 10)?)?;
+                let (wide, _) = Self::measured(self.byte(at + 8)?, &text)?;
+                14_500.0 + 107.0 * f64::from(wide)
+            }
+            FIELD => 6_000.0,
+            _ => 53_000.0,
         })
     }
 
@@ -146,6 +181,29 @@ impl Engine {
         })
     }
 
+    /// `LstDrawList`'s clocks: its frame, its clip set and put back, and
+    /// each item's text shown with 833 more (case:corpus/datedifkeys2,
+    /// traced: 32,122 of no items, 10,833 and 12,094 an item). Its arrows
+    /// and the current item's row inverted are not in it.
+    pub(super) fn list_clocks(&mut self, list: u32) -> Result<f64, Stop> {
+        const FRAMED: f64 = 32_122.0;
+        if self.read16(list + 10)? & USABLE == 0 || self.read32(list + 12)? == 0 {
+            return Ok(0.0);
+        }
+        let [left, top, ..] = self.rect_at(list + 2)?;
+        let font = self.byte(list + 22)?;
+        let ([x, y, ..], _) = self.window_rectangles(self.draw)?;
+        let origin = (x, y);
+        let (line, shown) = self.list_rows(list)?;
+        let (first, table) = (self.read16(list + 20)?, self.read32(list + 12)?);
+        let mut clocks = FRAMED;
+        for row in 0..shown {
+            let text = self.string(self.read32(table + u32::from(first.wrapping_add(row)) * 4)?)?;
+            clocks += 833.0 + self.text_shown(font, &text, (left + 2, top + i32::from(row) * line), origin)?;
+        }
+        Ok(clocks)
+    }
+
     /// A form's bitmap: its resource found, locked and let go of, 9,553,
     /// and drawn, as `DmGetResource` and `WinDrawBitmap` cost.
     fn form_bitmap_clocks(&self, at: u32) -> Result<f64, Stop> {
@@ -161,7 +219,7 @@ impl Engine {
         for (word, bytes) in head.iter_mut().zip(bitmap.chunks_exact(2)) {
             *word = u16::from_be_bytes([bytes[0], bytes[1]]);
         }
-        Ok(9_553.0 + self.found_cost(0xA05F, *b"Tbmp", id) + self.bitmap_clocks(&head, place)?)
+        Ok(9_553.0 + self.found_cost(0xA05F, *b"Tbmp", id) + self.bitmap_clocks(&head, place, true)?)
     }
 
     /// A control drawn: its text and, a button with no frame, 10,900; with

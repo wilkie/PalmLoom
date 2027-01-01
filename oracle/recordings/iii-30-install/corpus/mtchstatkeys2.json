@@ -1,6 +1,6 @@
 {
   "case": "corpus/mtchstatkeys2",
-  "caseHash": "sha256:247029e5eb52ba7a893dafc01caa51e2a1059b2bde096833ffb7f8b910429aa6",
+  "caseHash": "sha256:7eddf8b528da7e4102200b477f93ee67e8bc42f9b62dec94e1a6ed70339cd144",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -45,7 +45,7 @@
         {
           "args": "p6",
           "function": "drawn",
-          "result": "402351F9 3926 0 0 159 159"
+          "result": "B413D973 3905 0 0 159 159"
         },
         {
           "args": "p7",
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "at": 21.3,
+      "at": 21.4,
       "picture": "p6"
     },
     {

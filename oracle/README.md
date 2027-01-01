@@ -1254,6 +1254,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `insptalert` | the insertion point after an alert, a dialog and `FrmActiveState`, moved before out of the field with the focus |
 | `clockwakes`, `clockwakes2` | what setting the clock does besides: a nil event, the auto-off time begun again, no first second of a minute; and when the seconds turn after |
 | `trapcost39`, `trapcost40` | setting preferences and the clock and the search for programs, timed, alone and with a program installed beside |
+| `trapcost41`, `trapcost42`, `trapcost43` | the sorts past their comparators, the Tips opened and closed, and objects of a form shown and hidden, timed |
+| `trapcost44`, `trapcost45` | the system's handlers given events that are not nil, and keys queued, taken and handled, timed |
+| `trapcost46` | characters typed into fields of one line and many, underlined and not, at the end and before others, timed |
+| `launchbeside`, `launchbeside2` | King and YahtC, which deal by the ticks, run twice: the same deal only where a launch, and the Tips, take the device's time |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

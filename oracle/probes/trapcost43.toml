@@ -1,0 +1,3 @@
+about = "FrmShowObject and FrmHideObject, timed"
+configurations = ["iii-30"]
+timeout = 900

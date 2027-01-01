@@ -209,7 +209,7 @@ impl Engine {
                     self.stroke_waited_out();
                 } else {
                     self.events.graffiti.tapping = true;
-                    self.events.ticks = self.pen_free_at();
+                    self.pen_followed_out();
                 }
                 true
             }
@@ -248,7 +248,7 @@ impl Engine {
             // measured: case:latesilk, case:corpus/sigmakeys, traced].
             PEN_DOWN => {
                 if on_silkscreen && self.take_stroke().is_none() {
-                    self.events.ticks = self.pen_free_at();
+                    self.pen_followed_out();
                 }
                 on_silkscreen
             }
@@ -1325,6 +1325,34 @@ struct Elements {
     other: u32,
 }
 
+/// What `SysQSort` and `SysInsertionSort` take past their comparator's own
+/// clocks, which are counted as it runs [measured: case:trapcost41, 13
+/// sorts of 5 to 400 elements, each within one tick in a hundred]: each
+/// stretch sorted by insertion, and each pivot put in its place by way of
+/// a buffer, a chunk made and freed; each part a quicksort makes, its
+/// products and its divisions, and the quicksort itself; asking the comparator, of a
+/// quicksort's less; each step of the search for an element's place, its
+/// division and its product; and an element put in there, past 16 clocks
+/// a byte moved. Two exchanged take 43 a byte past theirs.
+const SORT_CALL: u64 = 14_400;
+const SORT_COMPARE: u64 = 128;
+const SORT_QUICK_COMPARE: u64 = 99;
+const SORT_STEP: u64 = 884;
+const SORT_PART: u64 = 2_100;
+const SORT_EXCHANGE: u64 = 120;
+const SORT_QUICK: u64 = 700;
+const SORT_PUT_IN: u64 = 2_120;
+
+impl Elements {
+    /// Clocks spent sorting for a program; the system's own sorts are
+    /// within what the calls that make them are charged.
+    fn spend(&self, cycles: &mut u64, clocks: u64) {
+        if matches!(self.compare, Compare::Program(_)) {
+            *cycles += clocks;
+        }
+    }
+}
+
 /// The most elements `SysQSort` sorts by insertion [read out: Palm III ROM
 /// 3.0 +$19F20].
 const INSERTION_MOST: u32 = 12;
@@ -1383,7 +1411,10 @@ impl Engine {
     /// rest up one [read out: +$19EFC; measured: case:sysqsort#quick].
     pub(super) fn sys_q_sort(&mut self) -> Answer {
         match self.elements()? {
-            Some((elements, count)) => self.quick_elements(&elements, 0, count),
+            Some((elements, count)) => {
+                elements.spend(&mut self.cpu.cycles, SORT_QUICK);
+                self.quick_elements(&elements, 0, count)
+            }
             None => Ok(()),
         }
     }
@@ -1493,6 +1524,7 @@ impl Engine {
     /// The last of elements `from` to `last` put first, the others up one.
     fn last_first(&mut self, elements: &Elements, from: u32, last: u32) -> Answer {
         let width = elements.width;
+        elements.spend(&mut self.cpu.cycles, SORT_PUT_IN + 16 * u64::from((last - from + 2) * width));
         let at = elements.base + from * width;
         let mut moved = self.bytes(elements.base + last * width, width)?;
         moved.extend(self.bytes(at, (last - from) * width)?);
@@ -1500,6 +1532,7 @@ impl Engine {
     }
 
     fn swap_elements(&mut self, elements: &Elements, one: u32, two: u32) -> Answer {
+        elements.spend(&mut self.cpu.cycles, SORT_EXCHANGE + 43 * u64::from(elements.width));
         let [one, two] = [one, two].map(|index| elements.base + index * elements.width);
         let (first, second) = (self.bytes(one, elements.width)?, self.bytes(two, elements.width)?);
         self.write(one, &second)?;
@@ -1514,13 +1547,16 @@ impl Engine {
     /// bounds are apart; then compared with the one at the lower bound, it
     /// goes in before that one where less, else after.
     fn insert_elements(&mut self, elements: &Elements, start: u32, count: u32) -> Answer {
+        elements.spend(&mut self.cpu.cycles, SORT_CALL);
         for index in start + 1..start + count {
+            elements.spend(&mut self.cpu.cycles, SORT_COMPARE);
             if self.compare_elements(elements, index - 1, index)? <= 0 {
                 continue;
             }
             let (mut low, mut high) = (i64::from(start), i64::from(index) - 1);
             while low < high {
                 let middle = i64::midpoint(low, high);
+                elements.spend(&mut self.cpu.cycles, SORT_STEP);
                 if self.compare_elements(elements, index, middle as u32)? < 0 {
                     high = middle - 1;
                 } else {
@@ -1528,6 +1564,7 @@ impl Engine {
                 }
             }
             let mut place = low as u32;
+            elements.spend(&mut self.cpu.cycles, SORT_COMPARE);
             if self.compare_elements(elements, index, place)? >= 0 {
                 place += 1;
             }
@@ -1546,6 +1583,7 @@ impl Engine {
             let end = start + count;
             let (middle, apart) = (start + count / 2, count >> 4 | 1);
             let (mut first, mut pivot, mut last) = (middle - apart, middle, middle + apart);
+            elements.spend(&mut self.cpu.cycles, SORT_PART + 3 * SORT_QUICK_COMPARE);
             if self.compare_elements(elements, first, pivot)? > 0 {
                 std::mem::swap(&mut first, &mut pivot);
             }
@@ -1558,18 +1596,21 @@ impl Engine {
             self.swap_elements(elements, start, pivot)?;
             let (mut up, mut down, mut exchanged) = (start + 1, end - 1, 0);
             loop {
+                elements.spend(&mut self.cpu.cycles, 2 * SORT_QUICK_COMPARE);
                 // Of a comparator at odds with itself, as one that shuffles
                 // by answering at random is, past the part's ends and the
                 // array's [read out: +$1A02C to +$1A05E; measured:
                 // case:shuffles].
                 while self.compare_elements(elements, up, start)? < 0 {
                     up += 1;
+                    elements.spend(&mut self.cpu.cycles, SORT_QUICK_COMPARE);
                 }
                 while self.compare_elements(elements, start, down)? < 0 {
                     if down == start {
                         return fault("SysQSort on a comparator at odds with itself: the device moves memory by less than nothing");
                     }
                     down -= 1;
+                    elements.spend(&mut self.cpu.cycles, SORT_QUICK_COMPARE);
                 }
                 if up > down {
                     break;
@@ -1582,6 +1623,7 @@ impl Engine {
             if exchanged > count >> 2 || down == pivot {
                 self.swap_elements(elements, start, down)?;
             } else {
+                elements.spend(&mut self.cpu.cycles, SORT_CALL);
                 self.last_first(elements, start, down)?;
             }
             // A few exchanged: nearly in order, and all sorted by insertion

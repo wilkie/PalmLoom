@@ -18,7 +18,7 @@ const QUEUE: usize = 10;
 /// [measured: case:events#keys, case:events#pen].
 const KEY_QUEUE: u32 = 64;
 const PEN_QUEUE: u32 = 256;
-const PEN_DOWN: u16 = 1;
+pub(super) const PEN_DOWN: u16 = 1;
 const PEN_UP: u16 = 2;
 const PEN_MOVE: u16 = 3;
 /// The ticks from one of a drag's `penMoveEvent`s to the next [measured:
@@ -45,7 +45,7 @@ fn stroke_ticks(ms: u32) -> u32 {
     (ms / 10).saturating_sub(2)
 }
 
-const KEY_DOWN: u16 = 4;
+pub(super) const KEY_DOWN: u16 = 4;
 const WIN_ENTER: u16 = 5;
 const WIN_EXIT: u16 = 6;
 
@@ -1456,11 +1456,19 @@ impl Engine {
     /// `charge` counts only where the program waits for nothing.
     pub(super) fn evt_get_event_asked(&mut self) -> Answer {
         const AT_ONCE: u64 = 7_362;
+        const VIRTUAL: u64 = 500;
         let (at, timeout, before) = (self.arg32(0)?, self.arg32(4)?, self.events.ticks);
         self.evt_get_event()?;
         let kind = self.read16(at)?;
         if timeout != 0 && self.events.ticks == before && matches!(kind, PEN_DOWN | PEN_UP) {
             self.cpu.cycles += AT_ONCE;
+        }
+        // The pen lifted as it waits: 0.03 of a tick past what the end of
+        // its time takes, the stroke taken from its queue (93 of 20
+        // programs', traced).
+        if self.events.ticks != before && kind == PEN_UP {
+            const LIFTED: u64 = 5_000;
+            self.cpu.cycles += LIFTED;
         }
         // A key's takes 1,762 less, 5,991 with the program's own (16 of
         // three programs', traced).
@@ -1470,6 +1478,11 @@ impl Engine {
                 self.cpu.cycles = self.cpu.cycles.saturating_sub(KEY_LESS);
             } else {
                 self.cpu.cycles += AT_ONCE - KEY_LESS;
+            }
+            // A virtual character's more than a letter's: a next field's
+            // 400 in 20 ticks for 18 (case:trapcost45).
+            if self.read16(at + 8)? > 0xFF {
+                self.cpu.cycles += VIRTUAL;
             }
         }
         Ok(())
@@ -2210,12 +2223,17 @@ impl Engine {
     /// while for each event, as the General panel does to keep its clock,
     /// is pictured when the time has passed [measured:
     /// case:prefgeneral#launch].
+    ///
+    /// One whose clocks into this tick are known and yet to come is left
+    /// to what the program does next (`pictures_meanwhile`), what it draws
+    /// as it is woken seen [measured: case:corpus/finlinekeys2#p6].
     fn pictures_due(&mut self) -> Answer {
         let ticks = self.events.ticks;
+        let into = self.cpu.cycles.saturating_sub(self.cycles_counted) + TICKS_OWN;
         let mut kept = VecDeque::new();
         while let Some(later) = self.events.later.pop_front() {
             match later {
-                Later::Picture { name, rows, at, .. } if at <= ticks => {
+                Later::Picture { name, rows, at, into: due } if at < ticks || at == ticks && due.is_none_or(|due| due <= into) => {
                     let records = self.picture_records(&name, rows)?;
                     self.machine.sent.extend_from_slice(records.as_bytes());
                 }
@@ -3060,6 +3078,18 @@ impl Engine {
         {
             self.events.touch = Some((x, y, self.events.ticks));
             self.events.pen = (x, y, self.events.pen.2);
+        }
+    }
+
+    /// The pen followed by `SysHandleEvent` till it is lifted, looked for
+    /// at each tick: back to the program 0.12 of a tick past the edge it is
+    /// found lifted at (case:corpus/renjukeys2 and four more, traced;
+    /// case:alarmmenu).
+    pub(super) fn pen_followed_out(&mut self) {
+        const BACK: u64 = 20_000;
+        let free = self.pen_free_at();
+        if free > self.events.ticks {
+            self.woken_past(free, BACK);
         }
     }
 

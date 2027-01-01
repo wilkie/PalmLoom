@@ -142,7 +142,9 @@ pub(super) const PEN_DOWN_EVENT: u16 = 1;
 pub(super) const KEY_DOWN_EVENT: u16 = 4;
 const CTL_ENTER: u16 = 7;
 pub(super) const CTL_EXIT: u16 = 8;
-const CTL_SELECT: u16 = 9;
+/// What a control let go of takes, in clocks.
+const LET_GO: u64 = 20_000;
+pub(super) const CTL_SELECT: u16 = 9;
 /// The bit of a form's attributes `FrmGetUserModifiedState` asks.
 const USER_MODIFIED: u8 = 0x10;
 const CTL_REPEAT: u16 = 10;
@@ -844,6 +846,10 @@ impl Engine {
         let attr = self.read16(list + 10)?;
         self.write16(list + 10, attr & !LIST_DRAWN)?;
         let [left, top, width, height] = self.rect_at(list + 2)?;
+        // Erased, one pixel wider all round (case:corpus/datedifkeys2,
+        // traced).
+        let erased = super::frame_clocks::erase_clocks(f64::from(width + 2), f64::from(height + 2));
+        self.cpu.cycles += (2_200.0 + erased) as u64;
         self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
     }
 
@@ -926,7 +932,17 @@ impl Engine {
     /// it saved them, else its frame's rectangle erased; and it not
     /// visible.
     pub(super) fn frm_erase_form(&mut self) -> Answer {
+        /// Its steps but the erasing, of the active form (case:corpus/renjukeys2,
+        /// traced: 66,155 of a whole screen, 302 of them the call's).
+        const AROUND: f64 = 5_380.0;
         let form = self.form_arg()?;
+        let shown = self.read16(form + ATTR)? & VISIBLE != 0;
+        if shown && self.read32(form + BITS_BEHIND)? == 0 {
+            let (_, framed) = self.window_rectangles(form)?;
+            let [_, _, width, height] = self.cut_to_display(framed)?;
+            let erased = super::frame_clocks::erase_clocks(f64::from(width), f64::from(height));
+            self.cpu.cycles += (AROUND + erased) as u64;
+        }
         self.erase_form(form)
     }
 
@@ -1540,8 +1556,13 @@ impl Engine {
                 self.put_back(kept);
                 self.cpu.registers.pc = resume;
                 let handled = self.cpu.registers.d[0] & 0xFF != 0;
-                if !handled && self.read16(event)? == 0 {
-                    self.cpu.cycles += super::cost::NIL_HANDLED as u64;
+                if !handled {
+                    self.cpu.cycles += match self.read16(event)? {
+                        super::events::KEY_DOWN => super::cost::KEY_HANDLED,
+                        super::events::PEN_DOWN => super::cost::PEN_HANDLED,
+                        CTL_SELECT => super::cost::CONTROL_HANDLED,
+                        _ => super::cost::NIL_HANDLED as u64,
+                    };
                 }
                 let handled = handled || self.handle_event(form, event)?;
                 self.cpu.registers.d[0] = u32::from(handled);
@@ -2102,10 +2123,13 @@ impl Engine {
         // measured: case:ctldrag; its frame: case:ctlhandle#edge frame,
         // #edge past].
         self.show_pressed(control, true)?;
+        self.looked_late()?;
         let mut on = true;
         let point = loop {
-            self.pictures_taken(Some(self.events.ticks))?;
+            // Found lifted, it is let go of as the tick begins, before a
+            // picture asked for within it.
             let (point, down) = self.pen_followed()?;
+            self.pictures_taken(Some(if down { self.events.ticks } else { self.events.ticks.saturating_sub(1) }))?;
             let within = Self::contains(framed, point);
             if within != on {
                 self.show_pressed(control, within)?;
@@ -2122,9 +2146,13 @@ impl Engine {
                 self.enqueue_made_of(event, CTL_REPEAT, true, &data)?;
                 return Ok(true);
             }
-            self.events.ticks += 1;
+            self.woken_at(self.events.ticks + 1);
         };
         self.track_pen();
+        // Shown let go of, its sound asked for and its event queued: 0.12
+        // of a tick from the pen found lifted (case:corpus/roadkeys2 and
+        // case:corpus/deuceskeys2, 38 traced).
+        self.cpu.cycles += LET_GO;
         if !on {
             self.enqueue_lifted(event, CTL_EXIT, &data, point)?;
             return Ok(false);
@@ -2527,6 +2555,18 @@ impl Engine {
         }
     }
 
+    /// What follows the pen looking for it the first time, where it is
+    /// lifted already, the program come late to it: `EvtGetPen` waits for
+    /// the tick's end with nothing queued [read out: Palm III ROM 3.0
+    /// +$17510; measured: case:corpus/roadkeys2#p2, its trace].
+    pub(super) fn looked_late(&mut self) -> Answer {
+        if !self.pen_followed()?.1 {
+            self.cpu.cycles += self.pen_cost() as u64;
+            self.spent();
+        }
+        Ok(())
+    }
+
     /// Where the pen is now, in the active window, and whether it is down.
     pub(super) fn pen_followed(&mut self) -> Result<((i32, i32), bool), Stop> {
         self.read_pen_requests();
@@ -2569,6 +2609,7 @@ impl Engine {
         // The square inverted while the pen is on it, and the list scrolled
         // once it is lifted there [measured: case:corpus/heldexpense].
         self.rectangle_in_draw(square, 0, Mode::Invert)?;
+        self.looked_late()?;
         let mut on = true;
         let point = loop {
             self.pictures_taken(Some(self.events.ticks))?;
@@ -3405,9 +3446,9 @@ impl Engine {
     const FIND_FORM: u16 = 10500;
 
     /// What Find's form takes to make and draw beyond what ours charges:
-    /// 69 ms from `Find` to its insertion point lit, 20 of them ours'
-    /// (case:findcommand, traced).
-    const FIND_CLOCKS: u64 = 812_000;
+    /// 69 ms from `Find` to its insertion point lit, 46 of them ours'
+    /// (case:findcommand, case:corpus/crossfind, traced).
+    const FIND_CLOCKS: u64 = 384_000;
 
     /// The Find button's key: the System's Find form as a dialog, its
     /// field focused [measured: case:find#find, its trace: `Find`,
@@ -6064,6 +6105,7 @@ impl Engine {
     /// Categories after a purge].
     pub(super) fn lst_draw_list(&mut self) -> Answer {
         let list = self.arg32(0)?;
+        self.cpu.cycles += self.list_clocks(list)? as u64;
         self.draw_list(list)
     }
 
@@ -6098,7 +6140,7 @@ impl Engine {
     }
 
     /// A list's line's height, and how many of its items show.
-    fn list_rows(&self, list: u32) -> Result<(i32, u16), Stop> {
+    pub(super) fn list_rows(&self, list: u32) -> Result<(i32, u16), Stop> {
         let (_, line) = Self::measured(self.byte(list + 22)?, b"")?;
         let height = self.rect_at(list + 2)?[3];
         Ok((line, self.read16(list + 16)?.min((height / line) as u16)))

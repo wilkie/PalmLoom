@@ -1,0 +1,3 @@
+about = "What characters typed into a field take: plain and underlined, one line and many"
+configurations = ["iii-30"]
+timeout = 900

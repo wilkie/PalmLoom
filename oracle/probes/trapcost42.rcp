@@ -1,0 +1,12 @@
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+  TITLE "A form"
+  LABEL "Some words on it" ID 1100 AT (10 30)
+  LABEL "And more of them" ID 1101 AT (10 50)
+  BUTTON "One" ID 1102 AT (10 140 40 12)
+  FIELD ID 1103 AT (10 70 120 24) UNDERLINED MULTIPLELINES MAXCHARS 40
+END
+STRING ID 1001 "A tip."
+STRING ID 1002 "A tip of a few lines, as most of them are: what the form is for, and what its buttons do when they are tapped with the pen."
+STRING ID 1003 "A tip of many lines, as some of them are: what the form is for, and what its buttons do when they are tapped with the pen. Then what each of its fields holds, and what may be written there, and what may not. Then what becomes of it all when the form is closed, and how it may be had back. Then something more, that there be more than the dialog can show at once, and that its arrows be there to scroll it. And then a last line, and one after it, to be safe; and the end."

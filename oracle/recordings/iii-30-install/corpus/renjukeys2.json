@@ -1,6 +1,6 @@
 {
   "case": "corpus/renjukeys2",
-  "caseHash": "sha256:1f73e1eca7d5cb1a308a34608f4bb7b7ecc48c6126a1113a13be0bd769532506",
+  "caseHash": "sha256:1a8e5e08891f41ce5cb4ce5ca4a24a46d160b9255e59dd2d7138694f511e0858",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -15,7 +15,7 @@
         {
           "args": "p0",
           "function": "drawn",
-          "result": "C7470CF3 4265 2 0 156 158"
+          "result": "5DFC996F 5510 2 0 156 158"
         },
         {
           "args": "p1",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "at": 4.15,
+      "at": 4.45,
       "picture": "p0"
     },
     {

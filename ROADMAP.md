@@ -3188,10 +3188,52 @@ first second of a minute, the next instead (`clockwakes`); setting a
 preference takes 1.34 ticks, the clock 3.9 more for each program installed,
 and a search for programs its time for each (`trapcost39`, `trapcost40`). With
 those, and the seconds where the device has them (`clockwakes2`), programs
-that take a seed from the clock play the same game, and 25 of the 270 part;
-those are not all explained. BJ11's and PalmJongg's second runs part by
+that take a seed from the clock play the same game, and 25 of the 270 part,
+not all explained. BJ11's and PalmJongg's second runs part by
 midnight: the ROM's interrupt then waits for the clock's second to turn twice
 (+$19464), and no tick passes for two seconds, which ours does not follow.
+
+Lining up the calls of a program as the device makes them with ours, and
+looking where the time between them parts (`oracle/build/drift.py`), found
+four things charged wrongly or not at all: launching an installed program by
+`SysAppLaunch`, 130,500 clocks and not the 208,000 of the ROM's own
+(`launchbeside`); `SysQSort` and `SysInsertionSort` past their comparators
+(`trapcost41`); the Tips, which take 8.6 to 19.6 ticks to open, a tap made
+meanwhile waiting (`trapcost42`, `launchbeside2`); and `FrmShowObject` and
+`FrmHideObject` of a label, a field or a bitmap, which draw and erase
+(`trapcost43`). 21 of the 270 programs part now.
+
+The system's handlers were charged for nil events alone. Of a key, a pen's
+event or a control's they cost as much or more (`trapcost44`), as do the
+keys' queue and its keys (`trapcost45`), and a pen lifted ends a wait 0.03 of
+a tick later than its time's end does: Maze Race's moves are the device's
+again. A picture asked for some way into the tick that ends a `SysTaskDelay`
+was taken before the program drew in that tick, and now is not (Fin Line). A
+tick's edge at the start of `HwrDelay` counted as a turn of its timer, and no
+longer does; the game tj, of 25,000 such delays, still falls 0.04 per cent
+behind, which earlier errors had hidden, and is a gap.
+With these right, two games that had agreed by luck parted, each for a cause
+of its own: a button given a tap lifted already waits for the tick's end, as
+`EvtGetPen` does, before it sees so (Road); and `MenuHandleEvent` with a menu
+loaded goes past each of its tests, 108 clocks more of a nil event, which a
+game that times its falls by its turns feels (Blocks).
+A character typed cost 16,500 clocks too much, and twice that in a plain
+field of one line (`trapcost46`); a button let go took nothing, and one
+followed kept its place in the tick where the device wakes at each. And
+`WinDrawBitmap`, traced step by step, is one rule where eight were fitted: a
+part, a part a row, 340 below the top row and 347 less of a bitmap above the
+display in memory, with 117 by where the stack is, which is what made the two
+halves of `trapcost32` differ. PAC, drawn in tiles, was four ticks behind in
+500 and is within half a tick.
+Seven more older cases parted as these came right, each for its own:
+`FrmEraseForm`, `LstDrawList` and `LstEraseList` cost nothing when a program
+called them; a tap on a silkscreen button kept its place in the tick, where
+the device is woken at the next; each `FlpEmDispatch` was some clocks short,
+0.6 of a tick in Spirals' first hundred and thirty; and the preferences'
+calls walk the heap twice, 25,000 clocks in a game of 177 blocks; and
+Find's form was charged its drawing twice, 2.6 ticks. Four pictures taken as the insertion point turned, or in the midst of a drawing,
+are taken a moment from it.
+`EvtEnqueuePenPoint`, called by a program, is not answered yet.
 
 ## Risks
 

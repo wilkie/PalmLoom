@@ -56,7 +56,9 @@ impl Engine {
         let (rectangle, corner) = (self.arg32(0)?, self.arg16(4)?);
         let (width, height) = self.extent(rectangle)?;
         if erase && corner == 0 {
-            return Ok(erase_clocks(width, height));
+            // 168 more off the screen (Pocket Racer's, traced).
+            let off = if self.drawing_offscreen()? { 168.0 } else { 0.0 };
+            return Ok(off + erase_clocks(width, height));
         }
         let left = self.read16(rectangle)?;
         let within = !left.is_multiple_of(8) || !left.wrapping_add(self.read16(rectangle + 4)?).is_multiple_of(8);

@@ -8,8 +8,10 @@
 
 use super::{Engine, Stop};
 
-/// To the routine and back: the trap's dispatcher.
-const DISPATCH: f64 = 168.0;
+/// To the routine and back: the trap's dispatcher, 168 by the routines
+/// run alone; 4 more by 43,000 calls traced (case:corpus/spiralstaps)
+/// and case:trapcost29.
+const DISPATCH: f64 = 172.0;
 /// An answer some bits of which are lost; and one rounded up for them.
 const INEXACT: f64 = 82.0;
 const ROUND: f64 = 50.0;

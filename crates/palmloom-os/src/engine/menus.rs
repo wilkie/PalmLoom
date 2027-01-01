@@ -317,6 +317,11 @@ impl Engine {
         self.menus.set = None;
     }
 
+    /// Whether a menu is the current one.
+    pub(super) fn menu_current(&self) -> bool {
+        self.menus.bar != 0
+    }
+
     /// `MenuBarType *MenuGetActiveMenu(void)`: nil until a form's menu is
     /// first asked for [measured: case:menus#open].
     pub(super) fn menu_get_active_menu(&mut self) -> Answer {

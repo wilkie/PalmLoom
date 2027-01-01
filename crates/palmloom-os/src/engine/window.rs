@@ -2082,6 +2082,10 @@ impl Engine {
     /// takes it: a program that moves the screen itself, as the corpus's
     /// minesweeper does, is pictured where it moved it.
     pub(super) fn picture_records(&self, name: &str, rows: bool) -> Result<String, Stop> {
+        if self.trace {
+            let into = self.cpu.cycles.saturating_sub(self.cycles_counted);
+            eprintln!("picture {name} at {} and {into} clocks", self.events.ticks);
+        }
         // As long as the LCD controller has them, LVPW in words: twice as
         // long where the display has four grays.
         let row_bytes = i32::from(self.machine.lcd[5]) * 2;

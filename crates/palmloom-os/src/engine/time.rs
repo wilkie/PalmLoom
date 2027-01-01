@@ -671,6 +671,11 @@ impl Engine {
         let mut passed = u64::from(self.events.ticks) * TICKS_OWN;
         let mut tick = self.cycles_counted + CYCLES_PER_TICK;
         let mut cleared = self.cpu.cycles + IN;
+        // A tick's edge before the flag is first cleared ends no turn.
+        if turns > 0 && cleared >= tick {
+            tick += CYCLES_PER_TICK;
+            passed += TICKS_OWN;
+        }
         for _ in 0..turns {
             let turned = ((cleared + passed) / TURN + 1) * TURN - passed;
             let looks = turned.saturating_sub(cleared + FIRST).div_ceil(LOOK);

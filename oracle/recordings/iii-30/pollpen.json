@@ -1,6 +1,6 @@
 {
   "case": "pollpen",
-  "caseHash": "sha256:1391450afa6550de64a0d56b52cc67cda2cebf11ad4f411f4d9901f8ea6b838d",
+  "caseHash": "sha256:dd58a5cb1ed32afd3f4024dd394971ddd906d2358581bbdfdb34585ab876ed2d",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -53,7 +53,7 @@
           "result": "2 120 40 at 11"
         },
         {
-          "args": "stroke 30,180 30,210 after 1100",
+          "args": "stroke 30,180 30,210 after 1120",
           "function": "pen",
           "result": "600"
         },

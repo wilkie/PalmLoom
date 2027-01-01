@@ -1,0 +1,3 @@
+about = "The handlers of events of a few kinds, timed"
+configurations = ["iii-30"]
+timeout = 900

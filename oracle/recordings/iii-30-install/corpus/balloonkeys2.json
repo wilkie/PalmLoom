@@ -1,6 +1,6 @@
 {
   "case": "corpus/balloonkeys2",
-  "caseHash": "sha256:2c8a4bea52359026e54a99bb8620de56d4472ca4980c03a500eb9f8902f489c0",
+  "caseHash": "sha256:bb57f0f6e35bb6c1a93d58ee6deccdfa90854b8ba64055254f3e6cbf58486a4e",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "at": 20.85,
+      "at": 20.83,
       "picture": "p5"
     },
     {

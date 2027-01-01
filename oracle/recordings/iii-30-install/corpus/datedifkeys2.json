@@ -1,6 +1,6 @@
 {
   "case": "corpus/datedifkeys2",
-  "caseHash": "sha256:9b30b7abe45104a57a05a2705664d746885acf3740a22961675b1a3473b2f87f",
+  "caseHash": "sha256:52a939c6b5482a5bc74887d52f1e89d70068169e0940983e8b27bf5b6eadb0a4",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -15,7 +15,7 @@
         {
           "args": "p0",
           "function": "drawn",
-          "result": "646B900C 5295 0 0 159 159"
+          "result": "17C56950 5274 0 0 159 159"
         },
         {
           "args": "p1",
@@ -115,7 +115,7 @@
       "keys": "7"
     },
     {
-      "at": 5.6,
+      "at": 5.7,
       "picture": "p0"
     },
     {
