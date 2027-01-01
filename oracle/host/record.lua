@@ -612,6 +612,19 @@ keep.portc = mem:install_read_tap(PCDATA, PCDATA + 1, "PCDATA", function(offset,
   return woken and data | 0x0010 or data
 end)
 
+-- HwrWake then looks whether the clock's interrupt alone is what the status
+-- register has, and where it is, no alarm due, has the device sleep on
+-- (+$4FD4): so a minute turns unseen. MAME keeps in that register those
+-- that are masked too, the PWM's here, and every minute turned the device
+-- on. HwrWake's own readings are given it without them; no others, which
+-- would be to time anew all that is recorded.
+local ISR, IMR = 0xFFF30E, 0xFFF306
+keep.isr = mem:install_read_tap(ISR, ISR + 1, "ISR", function(offset, data, mask)
+  local past = hwr_wake and cpu.state["CURPC"].value - hwr_wake or -1
+  if past >= 0 and past < 0x60 then return data & ~mem:read_u16(IMR) & 0xFFFF end
+  return data
+end)
+
 -- Every instruction the processor runs between two emulated times, for
 -- looking: PALMLOOM_INSTRUCTIONS, "FILE FROM TO", with MAME run with its
 -- debugger (mame.sh), which stops at the start until told to go.

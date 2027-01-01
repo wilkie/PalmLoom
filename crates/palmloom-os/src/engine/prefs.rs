@@ -612,13 +612,18 @@ impl Engine {
     }
 
     /// `UInt16 SysSetAutoOffTime(UInt16 seconds)`: the seconds kept, and
-    /// those before answered [measured: case:prefset]. PalmLoom does not
-    /// turn itself off.
+    /// those before answered [measured: case:prefset].
     pub(super) fn sys_set_auto_off_time(&mut self) -> Answer {
         let seconds = self.arg16(0)?;
         let before = self.prefs.auto_off.replace(seconds).unwrap_or(AUTO_OFF_SECONDS);
         self.cpu.registers.d[0] = u32::from(before);
         Ok(())
+    }
+
+    /// The seconds with nothing done the device turns itself off after;
+    /// nought, never.
+    pub(super) fn auto_off_seconds(&self) -> u16 {
+        self.prefs.auto_off.unwrap_or(AUTO_OFF_SECONDS)
     }
 
     /// A choice of the system's preferences, nought for one there is none

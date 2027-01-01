@@ -55,7 +55,7 @@ static void slept(const Char *name, Boolean handled)
     SysSleep(false, false);
     ticks = TimGetTicks() - ticks;
     seconds = TimGetSeconds() - seconds;
-    number("seconds asleep, 3 to 9", name, seconds >= 3 && seconds <= 9);
+    number("seconds asleep, by fives", name, (seconds + 1) / 5);
     number("ticks counted", name, ticks / 10);
     number("KeyCurrentState", name, KeyCurrentState());
     events(name, 100, handled);
@@ -90,8 +90,12 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     AlmSetAlarm(0, own, 76, ref + 60, true);
     slept("an alarm on the minute", true);
     number("alarms triggered", "an alarm on the minute", rang);
-    AlmSetAlarm(0, own, 77, TimGetSeconds() + 5, true);
+    /* Within a minute, which turns ten seconds after. */
+    ref = (TimGetSeconds() / 60 + 1) * 60;
+    TimSetSeconds(ref + 44);
+    AlmSetAlarm(0, own, 77, ref + 50, true);
     slept("an alarm", true);
+    number("on the minute", "an alarm", (TimGetSeconds() - ref) / 2);
     number("alarms triggered", "an alarm", rang);
     number("alarms shown", "an alarm", shown);
     AlmSetAlarm(0, own, 78, TimGetSeconds() + 60, true);

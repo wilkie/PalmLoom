@@ -326,7 +326,7 @@ impl Engine {
     /// battery's key, if it does: the first it runs at with the ticks run
     /// out, or the battery under its warning, and 6,000 gone since the
     /// last [read out: +$64746 to +$64792; measured: case:lowbattery].
-    pub(super) fn battery_key_by(&self, until: u32) -> Option<u32> {
+    fn battery_key_by(&self, until: u32) -> Option<u32> {
         let battery = self.events.small.battery;
         let (count, from) = battery.ticks;
         let out = i64::from(from) + i64::from(count) + 1;
@@ -350,7 +350,7 @@ impl Engine {
     }
 
     /// The low battery's key queued, if it is due: whether it was.
-    pub(super) fn battery_key_due(&mut self) -> bool {
+    fn battery_key_due(&mut self) -> bool {
         let now = self.events.ticks;
         let Some(at) = self.battery_key_by(now) else {
             return false;
@@ -359,6 +359,64 @@ impl Engine {
         self.events.small.battery.ticks = (BATTERY_EACH as i16, at);
         self.enqueue_key([super::system::LOW_BATTERY, 0, super::events::COMMAND]);
         true
+    }
+
+    /// The tick by `until` at which the system's timer queues the key that
+    /// turns the device off, if it does: the first it runs at with more
+    /// gone since anything was done than the auto-off time, where there is
+    /// one, and each tick after till something is [read out: +$64794 to
+    /// +$647C0; measured: case:autooff].
+    fn auto_off_by(&self, until: u32) -> Option<u32> {
+        let seconds = u32::from(self.auto_off_seconds());
+        if seconds == 0 {
+            return None;
+        }
+        let (reset, asked) = self.events.small.used;
+        let lifts = self.events.presses.iter().map(|&(down, lift, _)| (down, lift)).chain(self.pen_waiting());
+        let pens = lifts.filter(|&(down, _)| down <= until).map(|(_, lift)| lift);
+        let buttons = self.button_keys().into_iter().filter(|&at| at <= until);
+        let used = pens.chain(buttons).max().unwrap_or(0).max(reset);
+        let first = used.saturating_add(seconds * 100).saturating_add(1);
+        if asked > used {
+            return Some(asked + 1).filter(|&at| at <= until);
+        }
+        if first > until {
+            return None;
+        }
+        self.timer_runs(until).into_iter().find(|&at| at >= first)
+    }
+
+    /// Something done, by which the auto-off time is counted again. The
+    /// timer, run each tick once it was out, finds so the tick after, and
+    /// goes on from there [read out: +$647C0; measured: case:autooff].
+    pub(super) fn used_now(&mut self) {
+        if self.events.small.used.1 != 0 {
+            self.events.small.timer_again.push(self.events.ticks + 1);
+        }
+        self.events.small.used = (self.events.ticks, 0);
+    }
+
+    /// The tick by `until` at which the system's timer queues a key of its
+    /// own, the low battery's or the one that turns the device off.
+    pub(super) fn timer_key_by(&self, until: u32) -> Option<u32> {
+        self.battery_key_by(until).into_iter().chain(self.auto_off_by(until)).min()
+    }
+
+    /// The timer's keys queued, where one is due: whether one was.
+    pub(super) fn timer_key_due(&mut self) -> bool {
+        /// As many as the queue holds and more.
+        const MOST: usize = 64;
+        let battery = self.battery_key_due();
+        let mut off = false;
+        for _ in 0..MOST {
+            let Some(at) = self.auto_off_by(self.events.ticks) else {
+                break;
+            };
+            self.events.small.used.1 = at;
+            self.enqueue_key([super::system::AUTO_OFF, 0, super::events::COMMAND]);
+            off = true;
+        }
+        battery || off
     }
 
     /// A dialog of the system's waiting, an alarm gone off or the low
@@ -387,7 +445,7 @@ impl Engine {
         let alarm = self.next_alarm_tick().filter(|&alarm| alarm < next);
         // One a hard button sets off comes after the button's [measured:
         // case:corpus/wwalk305, its trace].
-        let battery = self.battery_key_by(next).filter(|&at| at < next);
+        let battery = self.timer_key_by(next).filter(|&at| at < next);
         let Some(at) = alarm.into_iter().chain(battery).min() else {
             return Ok(false);
         };
@@ -396,7 +454,7 @@ impl Engine {
             self.woken_at(at);
         }
         self.alarms_due()?;
-        self.battery_key_due();
+        self.timer_key_due();
         Ok(true)
     }
 
@@ -406,6 +464,7 @@ impl Engine {
             _ if modifiers != super::events::COMMAND => return Ok(false),
             super::alarms::ALARM_KEY => self.alarms_shown()?,
             super::system::LOW_BATTERY => self.sys_battery_dialog()?,
+            super::system::AUTO_OFF => self.sys_sleep()?,
             _ => return Ok(false),
         }
         Ok(true)
@@ -434,14 +493,14 @@ impl Engine {
         let Some((_, tap)) = self.next_coming() else {
             return false;
         };
-        let Some(at) = self.battery_key_by(tap) else {
+        let Some(at) = self.timer_key_by(tap) else {
             return false;
         };
         if at == tap && self.button_keys().contains(&at) {
             return false;
         }
         self.events.ticks = self.events.ticks.max(at);
-        self.battery_key_due()
+        self.timer_key_due()
     }
 
     /// The emulator's battery, in hundredths of a volt, from the level the
@@ -494,7 +553,8 @@ impl Engine {
         // [measured: case:corpus/balloonkeys, its trace].
         let buttons = self.button_keys().into_iter().filter(|&at| at <= now);
         let pens = taken.chain(waiting).map(|(down, lift)| (down, lift, true));
-        let mut ran: Vec<(u32, u32, bool)> = pens.chain(buttons.map(|at| (at, at, false))).collect();
+        let again = self.events.small.timer_again.iter().filter(|&&at| at <= now).map(|&at| (at + PEN_SEEN, at, true));
+        let mut ran: Vec<(u32, u32, bool)> = pens.chain(buttons.map(|at| (at, at, false))).chain(again).collect();
         ran.sort_unstable();
         for (down, lift, pen) in ran {
             // Not with the pen down, from its touch on [read out: Palm III

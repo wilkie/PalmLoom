@@ -1,0 +1,3 @@
+about = "The device turning itself off: the key that does it, when it comes, what holds it off, and a button waking it"
+configurations = ["iii-30"]
+timeout = 300

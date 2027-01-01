@@ -41,6 +41,9 @@ const WRITING_RIGHT: i16 = 133;
 pub(super) const WRITING_TOP: i16 = 164;
 /// `lowBatteryChr`, the battery to be looked at.
 pub(super) const LOW_BATTERY: u16 = 0x0101;
+/// `autoOffChr`, the system's timer's once nothing is done for as long as
+/// the auto-off time.
+pub(super) const AUTO_OFF: u16 = 0x0114;
 /// `vchrRonamatic`, the key of a stroke up the display, and the preference
 /// naming the key it is taken for.
 const RONAMATIC: u16 = 0x010E;

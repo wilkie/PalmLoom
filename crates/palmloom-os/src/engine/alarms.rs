@@ -83,6 +83,7 @@ impl Engine {
             return Ok(false);
         }
         due.sort_unstable();
+        self.used_now();
         for (at, (db, card), reference) in due {
             self.alarms.set.remove(&(db, card));
             if card != 0 {

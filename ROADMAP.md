@@ -3035,11 +3035,19 @@ recorder holds it high now, but for the scroll button, which the ROM takes out
 of what wakes it and MAME does not (`host/record.lua`). Off by `SysSleep`, the
 first hard button wakes it (`wakeup`): its ticks stood still and its clock went
 on, and the button's key has the modifier of one that turned it on. An alarm
-wakes it too, and on a whole minute, as the Date Book's are, is gone off at
-once; within a minute the ROM waits as many seconds again as it was off, by a
-fault of its own that PalmLoom has with it. The other hard buttons stop the
-reference's emulator, and Auto-off is not done: a probe's serial port open may
-keep it off, not shown.
+on a whole minute, as the Date Book's are, wakes it too. One within a minute
+does not till the next minute turns: the seconds the ROM counts stand still
+while it is off but as a minute does. (Held to MAME alone it woke at once and
+waited as long again: MAME shows a masked interrupt in the register the ROM
+looks at, by which every minute woke it. The recorder leaves that out, for the
+routine that wakes the device alone.) The other hard buttons stop the
+reference's emulator.
+
+Auto-off is done now (`autooff`): with nothing done for as long as it is set to,
+two minutes as the device comes, the system's timer, which runs every 500 ticks,
+queues the key `0x0114`, and each tick after till something is; `SysHandleEvent`
+turns the device off by it. The pen, the buttons, an alarm and
+`EvtResetAutoOffTimer` count it again; a program's own keys do not.
 
 ## Risks
 

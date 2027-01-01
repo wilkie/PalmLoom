@@ -1,6 +1,6 @@
 {
   "case": "wakeup",
-  "caseHash": "sha256:6a723a5bd447667045549719e332f6fb87f7b96fe788ce9fe436b23567df68e4",
+  "caseHash": "sha256:ca9171f2371d7d4b5d4e7332ba85a14837891f966803d2d26f2ef55f66fccd1f",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -19,8 +19,8 @@
         },
         {
           "args": "the first button",
-          "function": "seconds asleep, 3 to 9",
-          "result": "1"
+          "function": "seconds asleep, by fives",
+          "result": "0"
         },
         {
           "args": "the first button",
@@ -44,8 +44,8 @@
         },
         {
           "args": "held",
-          "function": "seconds asleep, 3 to 9",
-          "result": "1"
+          "function": "seconds asleep, by fives",
+          "result": "0"
         },
         {
           "args": "held",
@@ -74,7 +74,7 @@
         },
         {
           "args": "a scroll button, then the first",
-          "function": "seconds asleep, 3 to 9",
+          "function": "seconds asleep, by fives",
           "result": "1"
         },
         {
@@ -94,7 +94,7 @@
         },
         {
           "args": "an alarm on the minute",
-          "function": "seconds asleep, 3 to 9",
+          "function": "seconds asleep, by fives",
           "result": "1"
         },
         {
@@ -119,13 +119,13 @@
         },
         {
           "args": "an alarm",
-          "function": "seconds asleep, 3 to 9",
-          "result": "1"
+          "function": "seconds asleep, by fives",
+          "result": "3"
         },
         {
           "args": "an alarm",
           "function": "ticks counted",
-          "result": "39"
+          "result": "0"
         },
         {
           "args": "an alarm",
@@ -136,6 +136,11 @@
           "args": "an alarm",
           "function": "events",
           "result": "4:269:8 "
+        },
+        {
+          "args": "an alarm",
+          "function": "on the minute",
+          "result": "30"
         },
         {
           "args": "an alarm",
@@ -154,8 +159,8 @@
         },
         {
           "args": "an alarm later",
-          "function": "seconds asleep, 3 to 9",
-          "result": "1"
+          "function": "seconds asleep, by fives",
+          "result": "0"
         },
         {
           "args": "an alarm later",

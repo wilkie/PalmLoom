@@ -150,6 +150,12 @@ pub(super) struct Small {
     pub(super) level_reads: Vec<u32>,
     /// The battery's thresholds and what goes with them.
     pub(super) battery: super::time::Battery,
+    /// The tick the auto-off time was last counted again from by a call
+    /// or an alarm, and that of the last key it queued since, or nought.
+    pub(super) used: (u32, u32),
+    /// The ticks the system's timer ran at last of those it ran at one
+    /// after another, the key that turns the device off queued at each.
+    pub(super) timer_again: Vec<u32>,
     /// The flags `MemSetDebugMode` was given.
     pub(super) memory_debugged: u16,
     /// What the ROM's card says of itself, for `MemCardInfo`.
@@ -1545,7 +1551,7 @@ impl Engine {
         {
             // The low battery's key ends it sooner [measured:
             // case:corpus/heldmail#p34, its alert while the pen is held].
-            let key = self.battery_key_by(until).filter(|&key| key > self.events.ticks);
+            let key = self.timer_key_by(until).filter(|&key| key > self.events.ticks);
             self.woken_at(key.unwrap_or(until));
             return self.evt_get_event();
         }
@@ -1781,7 +1787,7 @@ impl Engine {
             && self.next_waking().is_some_and(|waking| {
                 waking <= now.wrapping_add(timeout)
                     && self.next_alarm_tick().is_none_or(|alarm| waking < alarm)
-                    && self.battery_key_by(waking).is_none()
+                    && self.timer_key_by(waking).is_none()
             })
     }
 
@@ -1871,7 +1877,7 @@ impl Engine {
         let mut until = read.wrapping_add(timeout);
         until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));
         // The low battery's key too [measured: case:lowbattery].
-        until = self.battery_key_by(until).map_or(until, |key| key.max(self.events.ticks));
+        until = self.timer_key_by(until).map_or(until, |key| key.max(self.events.ticks));
         // The pen lifted before the time is out comes then, its event
         // the wait's, not a nil event (MineSweeper's square, a tap held
         // 0.3 s within a wait of a second: traced).
@@ -1908,7 +1914,7 @@ impl Engine {
         // [measured: case:waitwake, TimGetTicks called 511 times before
         // the next tick turns].
         self.woken_past(until, 7_056);
-        let key = self.battery_key_due();
+        let key = self.timer_key_due();
         Ok(self.alarms_due()? || key || lifting)
     }
 
@@ -2269,24 +2275,20 @@ impl Engine {
         // An alarm for after all that is asked for changes nothing seen
         // [measured: case:corpus/lockmebuttons].
         let last = seen.max().unwrap_or(0).max(self.events.ticks).saturating_add(100);
-        let alarm = self.next_alarm_tick().filter(|&at| button.map_or(at <= last || self.events.later.is_empty(), |button| at < button));
+        // The seconds the system counts stand still while it is off but as
+        // a minute turns: an alarm within a minute does not wake it, its
+        // interrupt taken over and over, till the minute after turns [read
+        // out: +$4FD4, +$193B0, +$1952A; measured: case:wakeup#an alarm].
+        let alarm = self.next_alarm().zip(self.next_alarm_tick()).map(|(alarm, tick)| tick + (60 - alarm % 60) % 60 * 100);
+        let alarm = alarm.filter(|&at| button.map_or(at <= last || self.events.later.is_empty(), |button| at < button));
         let Some(woken) = alarm.or(button) else {
             self.pictures_taken(None)?;
             return fault("SysSleep: the device is off, and nothing asked for wakes it");
         };
         self.pictures_taken(Some(woken))?;
-        let since = self.seconds_now();
         self.slept_till(woken);
         if alarm.is_some() {
-            // The seconds the system counts stand still while it is off but
-            // as a minute turns, and go on from there: an alarm within a
-            // minute wakes it, and its interrupt is taken over and over
-            // till they have come to it [read out: +$193B0, +$1952A;
-            // measured: case:wakeup#an alarm, 394 ticks of four seconds,
-            // and none on the minute].
-            let now = self.seconds_now();
-            let behind = now - since.max(now - now % 60).min(now);
-            self.events.ticks += (behind * 100).saturating_sub(6);
+            self.used_now();
         } else {
             self.woken_by_button();
         }
@@ -2333,7 +2335,7 @@ impl Engine {
             | Later::Button { at, .. }
             | Later::Key { at, .. }
             | Later::Picture { at, .. }) = later;
-            *at = at.saturating_sub(slept);
+            *at = at.saturating_sub(slept + WAKING);
         }
     }
 
@@ -2348,9 +2350,11 @@ impl Engine {
         let woke = self.events.later.iter().position(|later| {
             matches!(later, Later::Button { character, at, .. } if *at <= now && !matches!(*character, PAGE_UP | PAGE_DOWN))
         });
-        let Some(Later::Button { character, at, early, held }) = woke.and_then(|index| self.events.later.remove(index)) else {
+        let Some(Later::Button { character, early, held, .. }) = woke.and_then(|index| self.events.later.remove(index)) else {
             return;
         };
+        let (at, held) = (now, held.saturating_sub(WAKING));
+        self.used_now();
         self.events.button_presses.push((character, at, early, held));
         self.events.last_button = Some(character);
         self.events.keys.clear();
@@ -2775,16 +2779,16 @@ impl Engine {
     /// button's as it is let go come after].
     fn all_due(&mut self) {
         if self.battery_before_keys() {
-            self.battery_key_due();
+            self.timer_key_due();
         }
         self.keys_due();
         self.pen_dragged();
-        self.battery_key_due();
+        self.timer_key_due();
     }
 
     /// Whether the low battery's key is due, and before any other that is.
     fn battery_before_keys(&self) -> bool {
-        self.battery_key_by(self.events.ticks).is_some_and(|battery| {
+        self.timer_key_by(self.events.ticks).is_some_and(|battery| {
             self.events.later.iter().all(|later| match later {
                 Later::Keys { at, .. } | Later::Key { at, .. } | Later::Button { at, .. } => battery < *at,
                 _ => true,
@@ -3136,6 +3140,7 @@ impl Engine {
     /// case:autooffreset]. PalmLoom does not turn the device off for want
     /// of use, so there is nothing to put off.
     pub(super) fn evt_reset_auto_off_timer(&mut self) -> Answer {
+        self.used_now();
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -3267,6 +3272,10 @@ impl Engine {
 fn digitized(y: i32) -> i32 {
     calibrated(y * 160 / 220).min(BOTTOM_ROW)
 }
+
+/// The ticks not counted as the device is woken, its display's turning on
+/// waited out: 77 milliseconds (case:wakeup, traced).
+const WAKING: u32 = 7;
 
 /// The lowest row the system finds the pen on.
 const BOTTOM_ROW: i32 = 215;
