@@ -324,6 +324,10 @@ impl Engine {
         let text = match self.read32(field + TEXT)? {
             0 => Vec::new(),
             _ if self.read16(field + LENGTH)? == 0 => Vec::new(),
+            // Of one line, as many as it keeps, a NUL put in among them
+            // drawn as any character it has none for [measured:
+            // case:fieldnul].
+            _ if self.field_attr(field)? & SINGLE_LINE != 0 => self.field_text(field)?,
             at => self.string(at)?,
         };
         let starts = if text.is_empty() {
@@ -2937,7 +2941,9 @@ impl Engine {
     /// The offset of the text the pen at a point of the window is at: the
     /// nearer edge of the character under it, in the line of its row; a
     /// row past the text's last line, the text's end [measured:
-    /// case:fieldselect#across, #below]. A right-justified line's from
+    /// case:fieldselect#across, #below], and below the last it has room for,
+    /// that one [read out: Palm III ROM 3.0 +$34F42; measured:
+    /// case:busyzoo6#9 form]. A right-justified line's from
     /// where its text begins, left of that its start [read out: +$36FC8
     /// to +$36FF6; measured: case:corpus/offsettokeys].
     fn offset_at(&mut self, field: u32, (x, y): (i32, i32)) -> Result<usize, Stop> {
@@ -2948,6 +2954,10 @@ impl Engine {
         // case:corpus/ipcalckeys2].
         let single = self.field_attr(field)? & SINGLE_LINE != 0;
         let row = if single { 0 } else { ((y - top) / shape.line).max(0) as usize };
+        let row = match shape.visible() {
+            0 => row,
+            rows => row.min(rows - 1),
+        };
         let line = self.top_line(field) + row;
         if line >= shape.starts.len() {
             return Ok(shape.text.len());

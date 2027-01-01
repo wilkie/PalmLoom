@@ -1043,8 +1043,9 @@ impl Engine {
     fn menu_pen(&mut self, bar: u32, point: (i32, i32)) -> Answer {
         let mut current = self.read16(bar + CUR_MENU)?;
         // The bar left alone is the active window, and the pen is its
-        // wherever it goes down: the menu stays [read out: +$437EA].
-        let alone = current == NO_MENU && self.events.active == self.read32(bar + BAR_WIN)?;
+        // wherever it goes down: the menu stays [read out: +$437EA]. So it
+        // is with a pull-down still open that the pen came up from.
+        let alone = self.events.active == self.read32(bar + BAR_WIN)?;
         let mut on_bar = alone || inside(BAR_BOUNDS, point);
         if !on_bar {
             let on_pull_down =
@@ -1110,6 +1111,9 @@ impl Engine {
                 under = to;
             }
             if y - bounds[1] < -1 {
+                if lifted {
+                    return self.crossed_up_lifted(bar, (x - bounds[0], y - bounds[1]));
+                }
                 self.held_to(tick)?;
                 self.change_pull_down(bar, NO_MENU)?;
                 (current, kept, on_bar) = (NO_MENU, false, true);
@@ -1178,6 +1182,21 @@ impl Engine {
         self.change_window(self.events.active, window, None);
         self.draw = window;
         Ok(())
+    }
+
+    /// A pull-down's item handled with the pen lifted already and found
+    /// above it, a tap since on the bar: the bar made active, and a pen
+    /// event queued for it, its point still the pull-down's [read out: Palm
+    /// III ROM 3.0 +$431A4; measured: case:busyzoo4#9 menu].
+    fn crossed_up_lifted(&mut self, bar: u32, (x, y): (i32, i32)) -> Answer {
+        let mut event = [0; EVENT];
+        event[..2].copy_from_slice(&super::forms::PEN_DOWN_EVENT.to_be_bytes());
+        event[2] = 1;
+        event[4..6].copy_from_slice(&(x as i16).to_be_bytes());
+        event[6..8].copy_from_slice(&(y as i16).to_be_bytes());
+        self.enqueue(event)?;
+        self.write16(bar + CUR_ITEM, NO_ITEM)?;
+        self.bar_active(bar)
     }
 
     fn bar_active(&mut self, bar: u32) -> Answer {

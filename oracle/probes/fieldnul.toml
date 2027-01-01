@@ -1,0 +1,3 @@
+about = "Text inserted in a field of one line with its NUL counted in its length"
+configurations = ["iii-30"]
+timeout = 300

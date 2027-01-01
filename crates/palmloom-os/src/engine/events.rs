@@ -299,6 +299,9 @@ struct Drag {
     /// How many ticks the host moves it for.
     ticks: u32,
     next: u32,
+    /// Whether it was lifted before the program came to it: then nothing
+    /// follows it [measured: case:busyzoo#2 form].
+    over: bool,
 }
 
 /// Where a program puts the tick `EvtGetEvent` is to give it a `nilEvent`
@@ -343,6 +346,7 @@ impl Drag {
             put,
             ticks,
             next: down + MOVE_TICKS,
+            over: false,
         }
     }
 
@@ -422,6 +426,10 @@ pub(super) enum Later {
         text: Vec<u8>,
         at: u32,
         into: u64,
+        /// Whether a probe asked for them, and the time is when: the host
+        /// queues them as the program next asks for an event after it. Of a
+        /// play it is when they were queued.
+        asked: bool,
     },
     /// A hard button the host presses: its key's character, when it goes
     /// down, so many clocks before a tick, and how long it is held, in
@@ -729,6 +737,7 @@ impl Engine {
                         text: text.as_bytes().to_vec(),
                         at,
                         into: 0,
+                        asked: true,
                     });
                 }
                 continue;
@@ -828,7 +837,7 @@ impl Engine {
                 ticks: held,
             },
             Step::Stroke { points, at, ms } => Later::Stroke { points, at, ms },
-            Step::Keys { text, at, into } => Later::Keys { text, at, into },
+            Step::Keys { text, at, into } => Later::Keys { text, at, into, asked: false },
             Step::Button { name, at, early, held } => {
                 let Some(character) = button_character(&name) else {
                     return false;
@@ -856,10 +865,15 @@ impl Engine {
             // From when the pen went down, the program busy then or not: it
             // moves on meanwhile [measured: case:dragbusy].
             let down = at;
-            let drag = Drag::seen(points, down, ms / 10);
+            let mut drag = Drag::seen(points, down, ms / 10);
             let until = drag.until;
+            drag.over = until <= self.events.ticks;
             self.woken_by_pen(down);
             self.events.presses.push((down, until, left_at));
+            // Over already, it is down and lifted at once to a program come
+            // late, as a tap is [measured: case:busyzoo2#6 form].
+            let now = self.events.ticks;
+            let until = if until <= now { now + (until - down) } else { until };
             self.events.touch = Some((x, digitized(i32::from(y)) as i16, until));
             self.events.pen = (x, digitized(i32::from(y)) as i16, true);
             self.events.said_down = false;
@@ -939,6 +953,11 @@ impl Engine {
                 self.stroke_now(points, at, ms);
                 self.events.said_down = true;
                 let (x, y, _) = self.events.pen;
+                // Over already, as a tap's is below.
+                let now = self.events.ticks;
+                if self.events.drag.as_ref().is_some_and(|drag| drag.until <= now) {
+                    self.events.touch = Some((x, y, now));
+                }
                 // Its lift is this drag's, not of the tap that opened the
                 // dialog, the silkscreen's Find [measured:
                 // case:dialogdrag#within].
@@ -1107,7 +1126,7 @@ impl Engine {
     /// Where a drag over the display is, on the display, at each of the
     /// digitizer's samples till it is lifted; none for a tap.
     pub(super) fn drag_samples(&self) -> Vec<(i32, i32)> {
-        let Some(drag) = &self.events.drag else {
+        let Some(drag) = self.events.drag.as_ref().filter(|drag| !drag.over) else {
             return Vec::new();
         };
         (drag.down..drag.until)
@@ -1122,7 +1141,7 @@ impl Engine {
     /// Where a drag over the display was, on the display, at each of the
     /// digitizer's samples till it was lifted, now, with their ticks.
     pub(super) fn drag_timed(&self) -> Vec<(u32, (i32, i32))> {
-        let Some(drag) = &self.events.drag else {
+        let Some(drag) = self.events.drag.as_ref().filter(|drag| !drag.over) else {
             return Vec::new();
         };
         (drag.down..drag.until)
@@ -1307,6 +1326,12 @@ impl Engine {
         let now = self.events.ticks;
         let made = self.events.later.iter().filter_map(|later| match *later {
             Later::Tap { x, y, at, ticks } if at <= now => Some((at, ((x, y), at + ticks))),
+            // A drag's end, or where it is yet [measured: case:busyzoo#6
+            // form, case:busyzoo3#10 form].
+            Later::Stroke { ref points, at, ms } if at <= now && points.first().is_some_and(|&(_, y)| y < 160) => {
+                let drag = Drag::seen(points.clone(), at, ms / 10);
+                Some((at, (drag.at(now.min(drag.until)), drag.until)))
+            }
             _ => None,
         });
         made.max_by_key(|&(at, _)| at).map(|(_, tap)| tap)
@@ -1904,7 +1929,7 @@ impl Engine {
 
     /// Whether the pen is being dragged.
     pub(super) fn dragged(&self) -> bool {
-        self.events.drag.is_some()
+        self.events.drag.as_ref().is_some_and(|drag| !drag.over)
     }
 
     /// `UInt16 SysUIBusy(Boolean set, Boolean value)`: the flag, clear
@@ -2299,7 +2324,7 @@ impl Engine {
                 self.events.later = kept;
                 held.sort_by_key(|&(at, _)| at);
                 let text = held.into_iter().flat_map(|(_, text)| text).collect();
-                self.events.later.push_back(Later::Keys { text, at: waking, into: 0 });
+                self.events.later.push_back(Later::Keys { text, at: waking, into: 0, asked: false });
             }
         } else if let Some(text) = self.keys_next()? {
             self.type_keys(&text);
@@ -2537,6 +2562,12 @@ impl Engine {
     fn already_lifted(&mut self, lifted: u32) {
         if lifted <= self.events.ticks {
             self.events.pen_left = PenLeft::Lifted;
+            // However long it is before they are asked for: a menu opened
+            // and closed by keys before them [measured: case:busyzoo#1
+            // menu].
+            if let Some(touch) = &mut self.events.touch {
+                touch.2 = u32::MAX;
+            }
         }
     }
 
@@ -2612,9 +2643,26 @@ impl Engine {
         let mut kept = VecDeque::new();
         let mut pen = None;
         let free = !self.pen_down_now() && !self.events.said_down;
+        // The buttons' keys, queued by their interrupts, before what a
+        // probe has typed: that the host queues only as the program next
+        // asks [measured: case:busyzoo#3 form].
+        let typed = |later: &Later| matches!(later, Later::Keys { at, asked: true, .. } if *at < ticks);
+        while self.events.later.iter().any(typed)
+            && let Some(index) = self.events.later.iter().position(|later| {
+                matches!(later, Later::Key { at, .. } | Later::Button { at, .. } if *at < ticks)
+            })
+        {
+            match self.events.later.remove(index) {
+                Some(Later::Key { key, .. }) => self.enqueue_key(key),
+                Some(Later::Button { character, at, early, held }) => {
+                    self.press_button(character, at, early, held);
+                }
+                _ => {}
+            }
+        }
         while let Some(later) = self.events.later.pop_front() {
             match later {
-                Later::Keys { text, at, into } if at < ticks || (at == ticks && into <= now) => {
+                Later::Keys { text, at, into, .. } if at < ticks || (at == ticks && into <= now) => {
                     self.type_keys(&text);
                 }
                 Later::Key { key, at, .. } if at <= ticks => self.enqueue_key(key),
@@ -2633,12 +2681,13 @@ impl Engine {
         match pen {
             Some(Later::Stroke { points, at, ms }) => {
                 self.stroke_now(points, at, ms);
-                self.already_lifted(at + stroke_ticks(ms));
+                let lifted = self.events.drag.as_ref().map_or(at + stroke_ticks(ms), |drag| drag.until);
+                self.already_lifted(lifted);
             }
             Some(Later::Tap { x, y, at, ticks }) => {
-                self.already_lifted(at + ticks);
                 self.events.drag = None;
                 self.pressed((x, y), at, ticks);
+                self.already_lifted(at + ticks);
                 self.events.pen = (x, y, true);
                 self.events.said_down = false;
                 self.events.entered_for_pen = false;

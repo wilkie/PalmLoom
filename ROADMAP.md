@@ -2820,8 +2820,17 @@ were first; the pen put down with no window active makes the one under it
 so; and `CategorySelect` leaves the trigger and the name it was given
 where the item chosen is the one selected already. One row of bits saved
 runs past its chunk on the device and spoils its heap: not modelled, and
-the probes save two at least. Not yet tried so: drags, menus and tables
-come late to, and bits saved in a dialog.
+the probes save two at least. Then drags, typed text, the menu's key and
+buttons come late to by a form of a table, a field of lines, a popup
+trigger, a scroll bar and a menu, by a form popped up over it and by a
+dialog (`busyzoo`): a drag over before the program comes to it is the pen
+down and up at once, and nothing follows it; the pen is found where the
+last drag or tap made since left it, whichever is handled; and a tap
+waits for as long as keys go before it. A tap below the last row a field
+has room for is on that row; and a menu's item come to with the pen since
+on the bar gives the bar the tap, the menu left open. Not yet tried so:
+bits saved in a dialog. In a field of several lines, text inserted with its NUL counted
+hangs the device (`fieldnul` has a field of one): not modelled.
 
 ## Risks
 
