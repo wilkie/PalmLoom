@@ -2909,6 +2909,13 @@ impl Engine {
                         keeps.then_some(Undo::Replaced(first, 0, replaced));
                     self.unselected(field)?;
                     self.set_selection(field, (first, first))?;
+                    // Hidden though the insertion point be, the field is
+                    // not drawn whole for it, as `FldDelete` has it [read
+                    // out: +$33B6C; measured: case:penzoo3#42].
+                    let shape = self.laid_shape(field)?;
+                    if shape.starts.get(self.top_line(field)).is_some_and(|&start| start <= usize::from(first)) {
+                        self.fields.hidden.remove(&field);
+                    }
                     self.take_out(field, usize::from(first), usize::from(last))?;
                 } else if at > 0 {
                     // Undo puts back what backspaces one after another took,
@@ -3380,8 +3387,8 @@ impl Engine {
         }
         if anchor == end {
             if first != last {
+                self.unselected(field)?;
                 self.set_selection(field, (first, first))?;
-                self.redraw_field(field)?;
             }
             return self.field_tapped(field, down);
         }
@@ -3390,9 +3397,10 @@ impl Engine {
         if (first, last) == selected && usize::from(self.insertion(field)) == end {
             return Ok(());
         }
-        self.set_selection(field, selected)?;
-        self.insertion_tapped(field, end, up)?;
-        self.redraw_field(field)
+        // What changes of it inverted, nothing else drawn [read out:
+        // +$35B54, +$358D6].
+        self.select_text(field, selected)?;
+        self.insertion_tapped(field, end, up)
     }
 
     /// A field of lines scrolled by a drag from `anchor` out above it or
@@ -3432,10 +3440,12 @@ impl Engine {
         let mut place = (shape.line_of(anchor).saturating_sub(first), 0);
         place.1 = anchor - line_start(first + place.0);
         let mut now = 0.0_f64;
+        // The line the screen shows it from.
+        let mut drawn = first;
         for (tick, (x, y)) in samples {
             let point = (x - left, y - over);
             if scrolled {
-                self.scrolled_shown(field, (anchor, until), shown, tick)?;
+                drawn = self.scrolled_shown(field, (anchor, until), (drawn, shown), tick)?;
             }
             let next = f64::from(tick + 2);
             // None read once it is found lifted, four ticks before the end.
@@ -3450,7 +3460,7 @@ impl Engine {
             let above = point.1 < top;
             while now < next && if above { shown > 0 } else { shown + visible < total } {
                 if scrolled {
-                    self.scrolled_shown(field, (anchor, until), shown, now as u32)?;
+                    drawn = self.scrolled_shown(field, (anchor, until), (drawn, shown), now as u32)?;
                 }
                 shown = if above { shown - 1 } else { shown + 1 };
                 until = line_start(if above { shown } else { shown + visible });
@@ -3462,10 +3472,9 @@ impl Engine {
         if !scrolled {
             return Ok(false);
         }
-        self.set_selection(field, (anchor.min(until) as u16, anchor.max(until) as u16))?;
+        self.scroll_selected(field, (drawn, shown), (anchor.min(until) as u16, anchor.max(until) as u16))?;
         let at = (line_start(shown + place.0) + place.1).min(length);
         self.fields.kept.insert(field, (at as u16, shown as u16));
-        self.redraw_field(field)?;
         self.update_insertion(field)?;
         if shown != first {
             self.queue_field_changed(field)?;
@@ -3476,19 +3485,39 @@ impl Engine {
     /// A field a drag scrolls as it shows till a tick, its text selected
     /// from where the drag began: drawn only where a picture is due by
     /// then [measured: case:heldscroll].
-    fn scrolled_shown(&mut self, field: u32, (from, to): (usize, usize), top: usize, till: u32) -> Answer {
+    fn scrolled_shown(
+        &mut self,
+        field: u32,
+        (from, to): (usize, usize),
+        (drawn, top): (usize, usize),
+        till: u32,
+    ) -> Result<usize, Stop> {
         if !self.picture_due(till) {
-            return Ok(());
+            return Ok(drawn);
         }
         let kept = self.fields.kept.get(&field).copied();
-        self.set_top_line(field, top);
-        self.set_selection(field, (from.min(to) as u16, from.max(to) as u16))?;
-        self.redraw_field(field)?;
+        self.scroll_selected(field, (drawn, top), (from.min(to) as u16, from.max(to) as u16))?;
         self.pictures_taken(Some(till))?;
         if let Some(kept) = kept {
             self.fields.kept.insert(field, kept);
         }
-        Ok(())
+        Ok(top)
+    }
+
+    /// A field shown from a line scrolled to be shown from another, its
+    /// selection now another: that before inverted back, the lines moved,
+    /// and this inverted [read out: +$35BF4, +$35C70].
+    fn scroll_selected(&mut self, field: u32, (drawn, top): (usize, usize), selected: (u16, u16)) -> Answer {
+        if self.has_focus(field)? {
+            self.insertion_enable(false)?;
+        }
+        self.set_top_line(field, drawn);
+        self.unselected(field)?;
+        self.set_selection(field, (selected.0, selected.0))?;
+        self.set_top_line(field, top);
+        self.scroll_shown(field, drawn)?;
+        self.set_selection(field, selected)?;
+        if self.field_attr(field)? & VISIBLE != 0 { self.invert_selection(field) } else { Ok(()) }
     }
 
     fn set_top_line(&mut self, field: u32, top: usize) {

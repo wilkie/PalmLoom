@@ -1,0 +1,3 @@
+about = "Fields over labels tapped, dragged over, scrolled and typed in in a pseudo-random order, seed 4"
+configurations = ["iii-30"]
+timeout = 900

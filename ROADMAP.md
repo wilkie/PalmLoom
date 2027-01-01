@@ -2878,6 +2878,12 @@ which ours did not draw at all for an arrow. Found with them: where the
 field is scrolled to as the insertion point goes above it, as a word goes
 up from its first line, and as a key is typed with it out of sight.
 
+The same fields tapped and dragged over (`penzoo`, four seeds): what the pen
+selects is inverted alone, a drag out of the field that scrolls it moving
+its pixels, where ours drew it all again. Not modelled: a field scrolled by
+`FldScrollField` past its last line, where `FldScrollable` says it cannot
+be, and then typed in, breaks its lines from there.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
