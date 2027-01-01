@@ -1760,9 +1760,14 @@ impl Engine {
         window: u32,
         [left, top, width, height]: [i32; 4],
     ) -> Result<u32, Stop> {
+        const OF_PROBES: f64 = 2_000.0;
         let Some(saved) = self.offscreen(width, height)? else {
             return Ok(0);
         };
+        // A chunk so big is looked for past the heap's small ones (PalmJongg's
+        // 27,000 clocks for 2,600, traced); the few of the probes the save
+        // was measured in are in what it is charged.
+        self.cpu.cycles += (self.heap_walk() - OF_PROBES).max(0.0) as u64;
         let from = self.window(window)?;
         self.write16(saved.bits, 0)?;
         self.copy(from, saved, [left, top, width, height], (0, 0), 0)?;

@@ -1334,6 +1334,21 @@ impl Engine {
         Ok(())
     }
 
+    /// What letting go of a form costs by what it holds, as the active one
+    /// is returned from: 353 clocks each of its objects, 700 more a field
+    /// and 18,000 its text freed, and 6,400 its menu let go of [read out:
+    /// +$3CC12; 17 programs', traced].
+    fn closed_clocks(&self, form: u32) -> Result<u64, Stop> {
+        let mut clocks = if self.menu_current() { 6_400 } else { 0 };
+        for index in 0..self.object_count(form)? {
+            clocks += 353;
+            if let (FIELD, at) = self.object(form, index)? {
+                clocks += if self.read32(at + super::fields::HANDLE)? == 0 { 700 } else { 18_700 };
+            }
+        }
+        Ok(clocks)
+    }
+
     /// `void FrmReturnToForm(UInt16 formId)`: the active form erased and
     /// deleted, and the form of that id active, or the latest where it is
     /// nought, its field with the focus given it again; not drawn again
@@ -1350,6 +1365,7 @@ impl Engine {
             self.insertion_enable(false)?;
             // The menu's status before that [read out: +$3F858].
             self.erase_status()?;
+            self.cpu.cycles += self.closed_clocks(active)?;
             self.forms.active = 0;
             self.erase_form(active)?;
             self.delete_form(active)?;
@@ -1369,6 +1385,13 @@ impl Engine {
         self.set_active_form(to)?;
         if to == 0 {
             return Ok(());
+        }
+        // Its objects gone through for its Graffiti indicator, 353 each.
+        for index in 0..self.object_count(to)? {
+            self.cpu.cycles += 353;
+            if self.object(to, index)?.0 == GRAFFITI_STATE {
+                break;
+            }
         }
         // Its field with the focus given it again, and Graffiti's shift set
         // for it [measured: case:expensewho#attended, Expense's Details

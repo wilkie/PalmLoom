@@ -520,7 +520,9 @@ impl Engine {
             0xA0C9 => self.digits_cost()?,
             // DateToAscii in a short format.
             0xA266 => 5_250.0,
-            0xA1BD => 41_700.0,
+            // MenuInit, past the menu loaded (`load_menu`): 38,800 and 42,400
+            // in all of two programs' (traced).
+            0xA1BD => 400.0,
             0xA22B => 50_000.0,
             // WinDrawGrayLine: by the pixel, across, down and aslant.
             0xA214 => {
@@ -878,7 +880,7 @@ impl Engine {
 
     /// What a chunk's making takes past the 44 chunks and free runs of the
     /// dynamic heap a program starts with: 70.5 for each passed.
-    fn heap_walk(&self) -> f64 {
+    pub(super) fn heap_walk(&self) -> f64 {
         let walked = u32::try_from(self.heaps[0].walked()).unwrap_or(u32::MAX);
         70.5 * (f64::from(walked) - 44.0)
     }

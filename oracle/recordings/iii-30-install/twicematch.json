@@ -1,0 +1,201 @@
+{
+  "case": "twicematch",
+  "caseHash": "sha256:7da5ad81d28f584c3ba4a86b538c334e5cd0e058a5cd3b1d27aabab38d367fb7",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "974"
+        },
+        {
+          "args": "Match first",
+          "function": "picture",
+          "result": "2500",
+          "section": "Match"
+        },
+        {
+          "args": "tap 80 90 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "Match tapped",
+          "function": "picture",
+          "result": "4500",
+          "section": "Match"
+        },
+        {
+          "args": "tap 20 150 after 5000",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "Match lower",
+          "function": "picture",
+          "result": "6500",
+          "section": "Match"
+        },
+        {
+          "args": "tap 14 206 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "tap 20 22 after 7800",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "Match menu",
+          "function": "picture",
+          "result": "9000",
+          "section": "Match"
+        },
+        {
+          "args": "tap 14 175 after 9500",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "tap 14 175 after 10500",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "Match first",
+          "function": "drawn",
+          "result": "9EA454EF 10852 0 0 159 159",
+          "section": "Match"
+        },
+        {
+          "args": "Match tapped",
+          "function": "drawn",
+          "result": "9EA454EF 10852 0 0 159 159",
+          "section": "Match"
+        },
+        {
+          "args": "Match lower",
+          "function": "drawn",
+          "result": "D2AB254F 10875 0 0 159 159",
+          "section": "Match"
+        },
+        {
+          "args": "Match menu",
+          "function": "drawn",
+          "result": "9EA454EF 10852 0 0 159 159",
+          "section": "Match"
+        },
+        {
+          "args": "Match",
+          "function": "drawn",
+          "result": "9EA454EF 10852 0 0 159 159",
+          "section": "Match"
+        },
+        {
+          "args": "Match",
+          "function": "launched",
+          "result": "0",
+          "section": "Match"
+        },
+        {
+          "args": "Match again",
+          "function": "picture",
+          "result": "2500",
+          "section": "Match"
+        },
+        {
+          "args": "tap 80 40 after 3000",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "Match upper",
+          "function": "picture",
+          "result": "4500",
+          "section": "Match"
+        },
+        {
+          "args": "type 12a after 5000",
+          "function": "key",
+          "result": "100",
+          "section": "Match"
+        },
+        {
+          "args": "Match typed",
+          "function": "picture",
+          "result": "6500",
+          "section": "Match"
+        },
+        {
+          "args": "tap 140 150 after 7000",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "Match right",
+          "function": "picture",
+          "result": "8500",
+          "section": "Match"
+        },
+        {
+          "args": "tap 14 175 after 9000",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "tap 14 175 after 10000",
+          "function": "pen",
+          "result": "200",
+          "section": "Match"
+        },
+        {
+          "args": "Match",
+          "function": "drawn",
+          "result": "9EA454EF 10852 0 0 159 159",
+          "section": "Match"
+        },
+        {
+          "args": "Match",
+          "function": "launched",
+          "result": "0",
+          "section": "Match"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

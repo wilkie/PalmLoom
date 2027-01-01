@@ -1,0 +1,4 @@
+about = "bridge run twice with other formats set, in 2004"
+with = ["game-bridge"]
+configurations = ["iii-30-install"]
+timeout = 300

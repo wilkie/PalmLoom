@@ -1,0 +1,4 @@
+about = "match12 run twice with other formats set, in 2004"
+with = ["game-match12"]
+configurations = ["iii-30-install"]
+timeout = 300

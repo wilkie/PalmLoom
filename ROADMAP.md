@@ -3277,6 +3277,12 @@ application's preference by whether it is kept and how many are kept before it
 ticks of the device from their start through a launch, and Bridge, which deals
 by the ticks, deals the device's hand.
 
+Returning from a form costs by the objects of both forms, the closed one's menu
+and its fields' texts, where it was a flat figure; the chunk that keeps the bits
+behind a form is looked for through the heap; and `MenuInit` was charged twice.
+Bridge and Match-12, run twice with the clock moved between, agree in full
+(`twicebridge`, `twicematch`).
+
 ## Risks
 
 
