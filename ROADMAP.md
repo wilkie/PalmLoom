@@ -2839,6 +2839,17 @@ sixteen across spoil the device's heap as one row does. Not modelled: a
 form erased with nothing saved, over another that would be drawn again. In a field of several lines, text inserted with its NUL counted
 hangs the device (`fieldnul` has a field of one): not modelled.
 
+File streams (`filezoo`, three seeds: opened in every mode, written, read,
+sought, truncated and used up across a block's end) agreed at the first
+comparison. Resources of two databases open at once (`reszoo`, four seeds)
+did not: `DmGetResource` looks through every open database of resources,
+the last opened first, where PalmLoom asked the last alone, and
+`DmGet1Resource` passes over databases of records opened since. Both set
+the last error each time. What every other call of the data manager leaves
+of the last error was asked then (`lasterr2`): those that open a database,
+find one or ask for a record set it, a sort among them, and the rest leave
+it be.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

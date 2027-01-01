@@ -1,0 +1,3 @@
+about = "Resources of two open databases made, resized, renamed, detached, attached, removed and sought in a pseudo-random order, seed 1"
+configurations = ["iii-30"]
+timeout = 900

@@ -1,0 +1,974 @@
+{
+  "case": "filezoo2",
+  "caseHash": "sha256:97488e4e69e9a747bb91b77ec068bf2fb9475add512a7ca1153ede28d2b96e3a",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 1 5 2 ",
+          "function": "FileOpen",
+          "result": "1 0 0 0 0 0 0 "
+        },
+        {
+          "args": "1 1 64 1 ",
+          "function": "FileWrite",
+          "result": "1 0 64 64 0 0 0 "
+        },
+        {
+          "args": "2 1 ",
+          "function": "FileFlush",
+          "result": "0 99 64 64 0 0 0 "
+        },
+        {
+          "args": "3 0 0 5 ",
+          "function": "FileOpen",
+          "result": "1 5636 "
+        },
+        {
+          "args": "4 0 5 7 ",
+          "function": "FileOpen",
+          "result": "1 0 0 0 0 0 0 "
+        },
+        {
+          "args": "5 1 ",
+          "function": "FileClearerr",
+          "result": "0 99 64 64 0 0 0 "
+        },
+        {
+          "args": "6 2 2 3 ",
+          "function": "FileOpen",
+          "result": "1 0 0 0 0 0 0 "
+        },
+        {
+          "args": "7 1 500 3 ",
+          "function": "FileRead",
+          "result": "0 5648 64 64 0 1 0 "
+        },
+        {
+          "args": "8 1 3 40 ",
+          "function": "FileSeek",
+          "result": "0 99 40 64 0 0 0 "
+        },
+        {
+          "args": "9 2 2 3 ",
+          "function": "FileWrite",
+          "result": "3 0 6 6 0 0 0 "
+        },
+        {
+          "args": "10 1 4096 1 ",
+          "function": "FileWrite",
+          "result": "1 0 4160 4160 0 0 0 "
+        },
+        {
+          "args": "11 2 3 1 ",
+          "function": "FileSeek",
+          "result": "0 99 1 6 0 0 0 "
+        },
+        {
+          "args": "12 2 7 0 ",
+          "function": "FileRead",
+          "result": "0 0 1 6 0 0 0 "
+        },
+        {
+          "args": "13 1 500 4 ",
+          "function": "FileWrite",
+          "result": "4 0 6160 6160 0 0 0 "
+        },
+        {
+          "args": "14 0 64 2 ",
+          "function": "FileRead",
+          "result": "0 5648 0 0 0 1 0 "
+        },
+        {
+          "args": "15 1 1 0 ",
+          "function": "FileRead",
+          "result": "0 0 6160 6160 0 0 0 "
+        },
+        {
+          "args": "16 1 0 358 ",
+          "function": "FileSeek",
+          "result": "0 99 358 6160 0 0 0 "
+        },
+        {
+          "args": "17 2 1 3 ",
+          "function": "FileSeek",
+          "result": "0 99 3 6 0 0 0 "
+        },
+        {
+          "args": "18 0 500 2 ",
+          "function": "FileRead",
+          "result": "0 5648 0 0 0 1 0 "
+        },
+        {
+          "args": "19 2 3000 1 ",
+          "function": "FileRead",
+          "result": "0 5648 6 6 0 1 0 1518734426 "
+        },
+        {
+          "args": "20 0 1 4 ",
+          "function": "FileRead",
+          "result": "0 5648 0 0 0 1 0 "
+        },
+        {
+          "args": "21 2 7 3 ",
+          "function": "FileRead",
+          "result": "0 5648 6 6 0 1 0 "
+        },
+        {
+          "args": "22 1 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo two",
+          "function": "database",
+          "result": "2"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B00001000252C333A"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "2072 44424C4B00000810BEC5CCD3"
+        },
+        {
+          "args": "23 0 2 0 ",
+          "function": "FileWrite",
+          "result": "0 0 0 0 0 1 0 "
+        },
+        {
+          "args": "24 0 2 0 ",
+          "function": "FileSeek",
+          "result": "0 99 0 0 0 0 0 "
+        },
+        {
+          "args": "25 0 4 0 ",
+          "function": "FileSeek",
+          "result": "0 99 0 0 0 0 0 "
+        },
+        {
+          "args": "26 2 4096 1 ",
+          "function": "FileWrite",
+          "result": "1 0 4102 4102 0 1 0 "
+        },
+        {
+          "args": "27 0 5 0 ",
+          "function": "FileSeek",
+          "result": "0 99 0 0 0 0 0 "
+        },
+        {
+          "args": "28 2 1000 2 ",
+          "function": "FileWrite",
+          "result": "2 0 6102 6102 0 1 0 "
+        },
+        {
+          "args": "29 1 2 5 ",
+          "function": "FileOpen",
+          "result": "1 5637 "
+        },
+        {
+          "args": "30 0 2 0 ",
+          "function": "FileSeek",
+          "result": "0 99 0 0 0 0 0 "
+        },
+        {
+          "args": "31 0 7 1 ",
+          "function": "FileWrite",
+          "result": "1 0 7 7 0 0 0 "
+        },
+        {
+          "args": "32 1 2 3 ",
+          "function": "FileOpen",
+          "result": "1 0 0 6160 0 0 0 "
+        },
+        {
+          "args": "33 2 5 1477 ",
+          "function": "FileSeek",
+          "result": "0 99 4625 6102 0 0 0 "
+        },
+        {
+          "args": "34 0 6 6 ",
+          "function": "FileSeek",
+          "result": "0 99 1 7 0 0 0 "
+        },
+        {
+          "args": "35 2 1000 0 ",
+          "function": "FileRead",
+          "result": "0 0 4625 6102 0 0 0 "
+        },
+        {
+          "args": "36 1 6 104 ",
+          "function": "FileSeek",
+          "result": "5645 99 0 6160 0 0 5647 "
+        },
+        {
+          "args": "37 0 1 5 ",
+          "function": "FileSeek",
+          "result": "0 99 5 7 0 0 0 "
+        },
+        {
+          "args": "38 1 7 213 ",
+          "function": "FileSeek",
+          "result": "5645 99 0 6160 0 0 5647 "
+        },
+        {
+          "args": "39 0 3000 0 ",
+          "function": "FileWrite",
+          "result": "0 0 5 7 0 0 0 "
+        },
+        {
+          "args": "40 1 4096 1 ",
+          "function": "FileRead",
+          "result": "1 0 4096 6160 0 0 5647 -680322048 "
+        },
+        {
+          "args": "41 2 3 979 ",
+          "function": "FileSeek",
+          "result": "0 99 979 6102 0 0 0 "
+        },
+        {
+          "args": "42 0 0 2 ",
+          "function": "FileSeek",
+          "result": "0 99 2 7 0 0 0 "
+        },
+        {
+          "args": "43 2 2 1881 ",
+          "function": "FileSeek",
+          "result": "0 99 1881 6102 0 0 0 "
+        },
+        {
+          "args": "44 1 7 1 ",
+          "function": "FileWrite",
+          "result": "1 0 4103 6160 0 0 5647 "
+        },
+        {
+          "args": "45 1 4096 1 ",
+          "function": "FileWrite",
+          "result": "1 0 8199 8199 0 0 5647 "
+        },
+        {
+          "args": "46 1 1 5312 ",
+          "function": "FileSeek",
+          "result": "0 99 5312 8199 0 0 5647 "
+        },
+        {
+          "args": "47 0 6 6 ",
+          "function": "FileSeek",
+          "result": "5645 99 2 7 0 0 5647 "
+        },
+        {
+          "args": "48 1 ",
+          "function": "FileFlush",
+          "result": "0 99 5312 8199 0 0 5647 "
+        },
+        {
+          "args": "49 2 3000 1 ",
+          "function": "FileRead",
+          "result": "1 0 4881 6102 0 0 0 -919734395 "
+        },
+        {
+          "args": "50 2 2 0 ",
+          "function": "FileWrite",
+          "result": "0 0 4881 6102 0 0 0 "
+        },
+        {
+          "args": "51 2 2 4 ",
+          "function": "FileWrite",
+          "result": "4 0 4889 6102 0 0 0 "
+        },
+        {
+          "args": "52 2 1 3 ",
+          "function": "FileRead",
+          "result": "3 0 4892 6102 0 0 0 513452334 "
+        },
+        {
+          "args": "53 1 5 6809 ",
+          "function": "FileSeek",
+          "result": "0 99 1390 8199 0 0 5647 "
+        },
+        {
+          "args": "54 0 1000 1 ",
+          "function": "FileWrite",
+          "result": "1 0 1007 1007 0 0 5647 "
+        },
+        {
+          "args": "55 2 1 0 ",
+          "function": "FileRead",
+          "result": "0 0 4892 6102 0 0 0 "
+        },
+        {
+          "args": "56 0 500 3 ",
+          "function": "FileWrite",
+          "result": "3 0 2507 2507 0 0 5647 "
+        },
+        {
+          "args": "57 2 4 1515 ",
+          "function": "FileSeek",
+          "result": "0 99 4587 6102 0 0 0 "
+        },
+        {
+          "args": "58 1 ",
+          "function": "FileDelete",
+          "result": "5641 99 1390 8199 0 0 5647 "
+        },
+        {
+          "args": "59 0 4096 1 ",
+          "function": "FileWrite",
+          "result": "1 0 6603 6603 0 0 5647 "
+        },
+        {
+          "args": "60 0 7 1 ",
+          "function": "FileWrite",
+          "result": "1 0 6610 6610 0 0 5647 "
+        },
+        {
+          "args": "61 1 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo two",
+          "function": "database",
+          "result": "3"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B00001000252C333A"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B0000100072798087"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "15 44424C4B00000007757C838A"
+        },
+        {
+          "args": "62 0 4096 0 ",
+          "function": "FileWrite",
+          "result": "0 0 6610 6610 0 0 5647 "
+        },
+        {
+          "args": "63 2 7 0 ",
+          "function": "FileWrite",
+          "result": "0 0 4587 6102 0 0 0 "
+        },
+        {
+          "args": "64 0 2 3 ",
+          "function": "FileWrite",
+          "result": "3 0 6616 6616 0 0 5647 "
+        },
+        {
+          "args": "65 1 5 6 ",
+          "function": "FileOpen",
+          "result": "1 0 0 8199 0 0 0 "
+        },
+        {
+          "args": "66 1 7 6600 ",
+          "function": "FileSeek",
+          "result": "5645 99 0 8199 0 0 5647 "
+        },
+        {
+          "args": "67 1 4096 1 ",
+          "function": "FileWrite",
+          "result": "1 0 12295 12295 0 0 5647 "
+        },
+        {
+          "args": "68 2 1 4 ",
+          "function": "FileWrite",
+          "result": "4 0 4591 6102 0 0 0 "
+        },
+        {
+          "args": "69 1 1 1402 ",
+          "function": "FileSeek",
+          "result": "0 99 1402 12295 0 0 5647 "
+        },
+        {
+          "args": "70 2 7 1269 ",
+          "function": "FileSeek",
+          "result": "5645 99 4591 6102 0 0 5647 "
+        },
+        {
+          "args": "71 1 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo two",
+          "function": "database",
+          "result": "4"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B00001000252C333A"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B0000100072798087"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B00001000757C838A"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "15 44424C4B00000007E7EEF5FC"
+        },
+        {
+          "args": "72 1 3 0 ",
+          "function": "FileOpen",
+          "result": "1 0 0 12295 0 0 0 "
+        },
+        {
+          "args": "73 1 500 2 ",
+          "function": "FileRead",
+          "result": "2 0 1000 12295 0 0 0 212393132 "
+        },
+        {
+          "args": "74 2 ",
+          "function": "FileClearerr",
+          "result": "0 99 4591 6102 0 0 0 "
+        },
+        {
+          "args": "75 0 500 3 ",
+          "function": "FileRead",
+          "result": "0 5648 6616 6616 0 1 5647 "
+        },
+        {
+          "args": "76 0 4096 1 ",
+          "function": "FileRead",
+          "result": "0 5648 6616 6616 0 1 5647 "
+        },
+        {
+          "args": "77 0 64 2 ",
+          "function": "FileWrite",
+          "result": "2 0 6744 6744 0 1 5647 "
+        },
+        {
+          "args": "78 2 1695 ",
+          "function": "FileTruncate",
+          "result": "0 99 1695 1695 0 0 0 "
+        },
+        {
+          "args": "79 2 7 3 ",
+          "function": "FileWrite",
+          "result": "3 0 1716 1716 0 0 0 "
+        },
+        {
+          "args": "80 1 500 3 ",
+          "function": "FileRead",
+          "result": "3 0 2500 12295 0 0 0 1668606850 "
+        },
+        {
+          "args": "81 0 3000 2 ",
+          "function": "FileWrite",
+          "result": "2 0 12744 12744 0 1 5647 "
+        },
+        {
+          "args": "82 2 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo three",
+          "function": "database",
+          "result": "1"
+        },
+        {
+          "args": "Zoo three",
+          "function": "block",
+          "result": "1724 44424C4B000006B44A51585F"
+        },
+        {
+          "args": "83 1 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo two",
+          "function": "database",
+          "result": "4"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B00001000252C333A"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B0000100072798087"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "4104 44424C4B00001000757C838A"
+        },
+        {
+          "args": "Zoo two",
+          "function": "block",
+          "result": "15 44424C4B00000007E7EEF5FC"
+        },
+        {
+          "args": "84 2 4 0 ",
+          "function": "FileOpen",
+          "result": "1 0 0 1716 0 0 0 "
+        },
+        {
+          "args": "85 1 4 5 ",
+          "function": "FileOpen",
+          "result": "1 5637 "
+        },
+        {
+          "args": "86 2 64 1 ",
+          "function": "FileRead",
+          "result": "1 0 64 1716 0 0 0 -481523680 "
+        },
+        {
+          "args": "87 2 1000 3 ",
+          "function": "FileWrite",
+          "result": "3 0 3064 3064 0 0 0 "
+        },
+        {
+          "args": "88 2 ",
+          "function": "FileDelete",
+          "result": "5641 99 3064 3064 0 0 0 "
+        },
+        {
+          "args": "89 2 1000 3 ",
+          "function": "FileWrite",
+          "result": "3 0 6064 6064 0 0 0 "
+        },
+        {
+          "args": "90 0 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo one",
+          "function": "database",
+          "result": "4"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "4104 44424C4B00001000282F363D"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "4104 44424C4B00001000C9D0D7DE"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "4104 44424C4B000010003A41484F"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "464 44424C4B000001C84A51585F"
+        },
+        {
+          "args": "91 0 4 0 ",
+          "function": "FileOpen",
+          "result": "1 0 0 12744 0 0 0 "
+        },
+        {
+          "args": "92 0 ",
+          "function": "FileFlush",
+          "result": "0 99 0 12744 0 0 0 "
+        },
+        {
+          "args": "93 1 1 6 ",
+          "function": "FileOpen",
+          "result": "1 0 0 0 0 0 0 "
+        },
+        {
+          "args": "94 1 7 0 ",
+          "function": "FileSeek",
+          "result": "5645 99 0 0 0 0 5647 "
+        },
+        {
+          "args": "95 0 7 4454 ",
+          "function": "FileSeek",
+          "result": "5645 99 0 12744 0 0 5647 "
+        },
+        {
+          "args": "96 1 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo two",
+          "function": "database",
+          "result": "0"
+        },
+        {
+          "args": "97 2 1 3 ",
+          "function": "FileRead",
+          "result": "0 5648 6064 6064 0 1 0 "
+        },
+        {
+          "args": "98 2 ",
+          "function": "FileDelete",
+          "result": "5641 99 6064 6064 0 1 0 "
+        },
+        {
+          "args": "99 2 2 4013 ",
+          "function": "FileSeek",
+          "result": "0 99 4013 6064 0 0 0 "
+        },
+        {
+          "args": "100 1 4 4 ",
+          "function": "FileOpen",
+          "result": "1 0 0 0 0 0 0 "
+        },
+        {
+          "args": "101 0 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo one",
+          "function": "database",
+          "result": "4"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "4104 44424C4B00001000282F363D"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "4104 44424C4B00001000C9D0D7DE"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "4104 44424C4B000010003A41484F"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "464 44424C4B000001C84A51585F"
+        },
+        {
+          "args": "102 0 4 4 ",
+          "function": "FileOpen",
+          "result": "1 0 0 12744 0 0 0 "
+        },
+        {
+          "args": "103 0 ",
+          "function": "FileDelete",
+          "result": "5641 99 0 12744 0 0 0 "
+        },
+        {
+          "args": "104 1 3 0 ",
+          "function": "FileSeek",
+          "result": "0 99 0 0 0 0 0 "
+        },
+        {
+          "args": "105 2 7 3 ",
+          "function": "FileWrite",
+          "result": "3 0 4034 6064 0 0 0 "
+        },
+        {
+          "args": "106 0 500 0 ",
+          "function": "FileWrite",
+          "result": "0 0 0 12744 0 0 0 "
+        },
+        {
+          "args": "107 1 7 0 ",
+          "function": "FileWrite",
+          "result": "0 0 0 0 0 0 0 "
+        },
+        {
+          "args": "108 0 2 7590 ",
+          "function": "FileSeek",
+          "result": "0 99 7590 12744 0 0 0 "
+        },
+        {
+          "args": "109 0 4096 1 ",
+          "function": "FileWrite",
+          "result": "1 0 11686 12744 0 0 0 "
+        },
+        {
+          "args": "110 1 3 0 ",
+          "function": "FileSeek",
+          "result": "0 99 0 0 0 0 0 "
+        },
+        {
+          "args": "111 2 ",
+          "function": "FileClearerr",
+          "result": "0 99 4034 6064 0 0 0 "
+        },
+        {
+          "args": "112 2 4096 1 ",
+          "function": "FileRead",
+          "result": "0 5648 6064 6064 0 1 0 -1021252223 "
+        },
+        {
+          "args": "113 1 500 2 ",
+          "function": "FileWrite",
+          "result": "2 0 1000 1000 0 0 0 "
+        },
+        {
+          "args": "114 2 1 4 ",
+          "function": "FileRead",
+          "result": "0 5648 6064 6064 0 1 0 "
+        },
+        {
+          "args": "115 1 7 0 ",
+          "function": "FileWrite",
+          "result": "0 0 1000 1000 0 0 0 "
+        },
+        {
+          "args": "116 2 ",
+          "function": "FileFlush",
+          "result": "0 99 6064 6064 0 1 0 "
+        },
+        {
+          "args": "117 0 ",
+          "function": "destructive",
+          "result": "0 99 0 12744 0 0 0 "
+        },
+        {
+          "args": "118 1 1000 2 ",
+          "function": "FileWrite",
+          "result": "2 0 3000 3000 0 0 0 "
+        },
+        {
+          "args": "119 2 2 0 ",
+          "function": "FileRead",
+          "result": "0 0 6064 6064 0 1 0 "
+        },
+        {
+          "args": "120 2 2408 ",
+          "function": "FileTruncate",
+          "result": "0 99 2408 2408 0 1 0 "
+        },
+        {
+          "args": "121 1 2284 ",
+          "function": "FileTruncate",
+          "result": "0 99 2284 2284 0 0 0 "
+        },
+        {
+          "args": "122 0 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo one",
+          "function": "database",
+          "result": "none"
+        },
+        {
+          "args": "123 0 3 0 ",
+          "function": "FileOpen",
+          "result": "1 0 0 0 0 0 0 "
+        },
+        {
+          "args": "124 2 500 4 ",
+          "function": "FileWrite",
+          "result": "4 0 4408 4408 0 1 0 "
+        },
+        {
+          "args": "125 2 ",
+          "function": "destructive",
+          "result": "0 99 0 4408 0 0 0 "
+        },
+        {
+          "args": "126 2 1 1312 ",
+          "function": "FileSeek",
+          "result": "5646 99 0 4408 0 0 5647 "
+        },
+        {
+          "args": "127 1 1000 3 ",
+          "function": "FileWrite",
+          "result": "3 0 5284 5284 0 0 0 "
+        },
+        {
+          "args": "128 1 1 3574 ",
+          "function": "FileSeek",
+          "result": "0 99 3574 5284 0 0 0 "
+        },
+        {
+          "args": "129 2 4096 1 ",
+          "function": "FileWrite",
+          "result": "0 5646 0 4408 0 0 5647 "
+        },
+        {
+          "args": "130 2 1000 3 ",
+          "function": "FileWrite",
+          "result": "0 5646 0 4408 0 0 5647 "
+        },
+        {
+          "args": "131 2 1000 1 ",
+          "function": "FileRead",
+          "result": "1 0 1000 4408 0 0 5647 1105934188 "
+        },
+        {
+          "args": "132 1 ",
+          "function": "FileFlush",
+          "result": "0 99 3574 5284 0 0 0 "
+        },
+        {
+          "args": "133 0 3000 1 ",
+          "function": "FileWrite",
+          "result": "1 0 3000 3000 0 0 0 "
+        },
+        {
+          "args": "134 0 4096 1 ",
+          "function": "FileRead",
+          "result": "0 5648 3000 3000 0 1 0 "
+        },
+        {
+          "args": "135 1 7 4261 ",
+          "function": "FileSeek",
+          "result": "5645 99 3574 5284 0 0 5647 "
+        },
+        {
+          "args": "136 0 ",
+          "function": "FileDelete",
+          "result": "5641 99 3000 3000 0 1 0 "
+        },
+        {
+          "args": "137 0 64 0 ",
+          "function": "FileWrite",
+          "result": "0 0 3000 3000 0 1 0 "
+        },
+        {
+          "args": "138 1 ",
+          "function": "FileClose",
+          "result": "0 99 "
+        },
+        {
+          "args": "Zoo two",
+          "function": "database",
+          "result": "none"
+        },
+        {
+          "args": "139 2 4096 0 ",
+          "function": "FileWrite",
+          "result": "0 5646 1000 4408 0 0 5647 "
+        },
+        {
+          "args": "140 1 1 4 ",
+          "function": "FileOpen",
+          "result": "1 0 0 0 0 0 0 "
+        },
+        {
+          "args": "141 2 64 1 ",
+          "function": "FileRead",
+          "result": "1 0 1064 4408 0 0 5647 -550619936 "
+        },
+        {
+          "args": "142 2 2 3 ",
+          "function": "FileRead",
+          "result": "3 0 1070 4408 0 0 5647 -632480587 "
+        },
+        {
+          "args": "143 2 1 1 ",
+          "function": "FileRead",
+          "result": "1 0 1071 4408 0 0 5647 -17711911 "
+        },
+        {
+          "args": "144 0 64 0 ",
+          "function": "FileRead",
+          "result": "0 0 3000 3000 0 1 0 "
+        },
+        {
+          "args": "145 1 3000 2 ",
+          "function": "FileWrite",
+          "result": "2 0 6000 6000 0 0 0 "
+        },
+        {
+          "args": "146 0 3 928 ",
+          "function": "FileSeek",
+          "result": "0 99 928 3000 0 0 0 "
+        },
+        {
+          "args": "147 0 7 3 ",
+          "function": "FileWrite",
+          "result": "3 0 3021 3021 0 0 0 "
+        },
+        {
+          "args": "148 2 ",
+          "function": "FileClearerr",
+          "result": "0 99 1071 4408 0 0 0 "
+        },
+        {
+          "args": "149 1 3000 0 ",
+          "function": "FileWrite",
+          "result": "0 0 6000 6000 0 0 0 "
+        },
+        {
+          "args": "Zoo one",
+          "function": "database",
+          "result": "1"
+        },
+        {
+          "args": "Zoo one",
+          "function": "block",
+          "result": "3029 44424C4B00000BCDA3AAB1B8"
+        },
+        {
+          "args": "Zoo two",
+          "function": "database",
+          "result": "none"
+        },
+        {
+          "args": "Zoo three",
+          "function": "database",
+          "result": "2"
+        },
+        {
+          "args": "Zoo three",
+          "function": "block",
+          "result": "4104 44424C4B000010004A51585F"
+        },
+        {
+          "args": "Zoo three",
+          "function": "block",
+          "result": "320 44424C4B000001383D444B52"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1191,6 +1191,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `wincalls`, `wincalls2` | 55 drawing calls each in a pseudo-random order: lines, rectangles, frames, text, copies, scrolls, clips, patterns, in the form's window, a framed one and one off the screen; and the screen after every one |
 | `patternplace` | Where a pattern, a gray line and frame and an underline count their dots from, in windows at even and odd corners and off the screen; and text underlined over black |
 | `patternleft` | The pattern that lines, frames, text, a field, selector triggers and a form drawn in gray leave for the next fill |
+| `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
+| `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |
+| `reszoo`, `reszoo2`, `reszoo3`, `reszoo4` | 150 calls each in a pseudo-random order on the resources of two open databases: made, resized, renamed, moved between them, removed, and sought in one and in all; the last error and every resource after each |
 | `dmcalls`, `dmcalls2` | 120 data manager calls each in a pseudo-random order on one database's records: made, removed, deleted, archived, moved, resized, sorted, sought by category; and every record after each |
 | `txtcalls` | 300 string, font and date calls with pseudo-random arguments, and what each answers |
 | `frmcalls`, `frmcalls2`, `frmcalls3` | 50 form calls each in a pseudo-random order on a form of twelve objects: hidden, shown, moved, given the focus, titled, erased and drawn; and the screen after each |

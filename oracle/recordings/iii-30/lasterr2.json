@@ -1,0 +1,359 @@
+{
+  "case": "lasterr2",
+  "caseHash": "sha256:21310377bdadfa5a20a020e26bdde275688170b1ed5bec670e92b223a85b089c",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "nothing",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmCreateDatabase",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmFindDatabase",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmFindDatabase of the ROM's",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmFindDatabase of none",
+          "function": "DmGetLastErr",
+          "result": "519"
+        },
+        {
+          "args": "DmGetDatabase",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmNumDatabases",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmOpenDatabase",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmOpenDatabaseInfo",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmDatabaseInfo",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmDatabaseSize",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmNextOpenDatabase",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmNumRecords",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmNewRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmReleaseRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmNumRecords of one",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmGetRecord",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmQueryRecord",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmWrite",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmSet",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmStrCopy",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmWriteCheck",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmRecordInfo",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmSetRecordInfo",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmFindRecordByID",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmResizeRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmQuickSort of one",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmInsertionSort of one",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmMoveRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmQuickSort",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmInsertionSort",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmFindSortPosition",
+          "function": "DmGetLastErr",
+          "result": "514"
+        },
+        {
+          "args": "DmFindSortPosition before all",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmFindSortPosition after all",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmFindSortPosition after the first",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmNumRecordsInCategory",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmPositionInCategory",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmSeekRecordInCategory",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmQueryNextInCategory",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmQueryNextInCategory past",
+          "function": "DmGetLastErr",
+          "result": "514"
+        },
+        {
+          "args": "DmMoveCategory",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmDetachRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmAttachRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmNewHandle",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmDeleteRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmFindSortPosition to a deleted",
+          "function": "DmGetLastErr",
+          "result": "522"
+        },
+        {
+          "args": "DmQuickSort with a deleted",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmQuickSort of deleted",
+          "function": "DmGetLastErr",
+          "result": "522"
+        },
+        {
+          "args": "DmInsertionSort of deleted",
+          "function": "DmGetLastErr",
+          "result": "522"
+        },
+        {
+          "args": "DmRemoveRecord",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmFindSortPosition of none",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmResetRecordStates",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmCloseDatabase",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmOpenDatabaseByTypeCreator",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmGetNextDatabaseByTypeCreator",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmSetDatabaseInfo",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmDeleteDatabase",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmNewResource",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmReleaseResource",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmGetResourceIndex",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmResizeResource",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmResourceInfo",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmSetResourceInfo",
+          "function": "DmGetLastErr",
+          "result": "528"
+        },
+        {
+          "args": "DmGet1Resource",
+          "function": "DmGetLastErr",
+          "result": "0"
+        },
+        {
+          "args": "DmRemoveResource",
+          "function": "DmGetLastErr",
+          "result": "528"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

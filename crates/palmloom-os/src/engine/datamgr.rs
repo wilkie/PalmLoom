@@ -396,6 +396,9 @@ impl Engine {
             }
         }
         self.dm.databases.push(database);
+        // Opened as it is filled, and the last error gone with that [read
+        // out: +$E032; measured: case:dbimage].
+        self.dm.last_error = 0;
         self.dm_error(0)
     }
 
@@ -438,9 +441,9 @@ impl Engine {
         .or_else(|| self.rom_database_named(&name))
         // The probe's own, by its name [measured: case:deleteself].
         .or_else(|| (name == self.own.0.name).then_some(super::launched::SELF));
-        if found.is_none() {
-            self.dm.last_error = ERR_CANT_FIND;
-        }
+        // The last error, nought where found [read out: +$EA84; measured:
+        // case:lasterr2].
+        self.dm.last_error = if found.is_none() { ERR_CANT_FIND } else { 0 };
         // Its cost: of a database the program made, 144,900 clocks and
         // 10,700 for each it made before; of a name none has, 303,000 and
         // 10,600 for each it has made (none, ten and twenty made,
@@ -523,6 +526,9 @@ impl Engine {
         for handle in [database.app_info, database.sort_info].into_iter().flatten() {
             self.free_handle(handle)?;
         }
+        // Opened to be emptied, and the last error gone with that [read
+        // out: +$E3BC; measured: case:lasterr2].
+        self.dm.last_error = 0;
         self.dm_error(0)
     }
 
@@ -650,9 +656,10 @@ impl Engine {
     /// mode)`.
     pub(super) fn dm_open_database(&mut self) -> Answer {
         let (id, mode) = (self.arg32(2)?, self.arg16(6)?);
+        // The last error gone, of none given too [read out: +$F55A;
+        // measured: case:pastcalls, case:reszoo2].
+        self.dm.last_error = 0;
         if id == 0 {
-            // The last error gone first [measured: case:pastcalls].
-            self.dm.last_error = 0;
             return fatal("DataMgr.c", 1792, "Null dbID passed");
         }
         if self.rom_database(id).is_some() || id == super::launched::SELF {
@@ -1817,6 +1824,9 @@ impl Engine {
             .category_indexes(reference, category)?
             .into_iter()
             .find(|&index| index >= from);
+        // The last error its own [read out: +$1171C, +$117A8; measured:
+        // case:lasterr2].
+        self.dm.last_error = if found.is_some() { 0 } else { ERR_INDEX_OUT_OF_RANGE };
         let Some(index) = found else {
             self.cpu.registers.a[0] = 0;
             return Ok(());
@@ -1870,6 +1880,8 @@ impl Engine {
     /// +$117D0; measured: case:dmcalls].
     pub(super) fn dm_position_in_category(&mut self) -> Answer {
         let (reference, index, category) = (self.arg32(0)?, self.arg16(4)?, self.arg16(6)?);
+        // No last error [read out: +$117FA; measured: case:lasterr2].
+        self.dm.last_error = 0;
         let through = self
             .category_indexes(reference, category)?
             .into_iter()
@@ -2402,12 +2414,16 @@ impl Engine {
             let count = self.opened(search.reference)?.0.records.len() as u16;
             search.probe += 1;
             if search.probe >= count {
+                // Asked for all the same [read out: +$10F64; measured:
+                // case:lasterr2].
+                self.dm.last_error = ERR_INDEX_OUT_OF_RANGE;
                 return self.search_done(&search, search.probe);
             }
             // A deleted record ends a run of equal ones: the place is it,
             // nothing more asked [measured: case:sortdeleted2, "abbD",
             // "abbDb", "bDb"].
             if self.is_deleted(search.reference, search.probe)? {
+                self.dm.last_error = ERR_RECORD_DELETED;
                 return self.search_done(&search, search.probe);
             }
             return self.compare_with(search);
@@ -2418,6 +2434,7 @@ impl Engine {
         search.probe = u16::midpoint(search.low, search.high);
         while self.is_deleted(search.reference, search.probe)? {
             search.high = search.probe;
+            self.dm.last_error = ERR_RECORD_DELETED;
             if search.low >= search.high {
                 return self.search_done(&search, search.low);
             }
@@ -2438,6 +2455,7 @@ impl Engine {
             return fault("DmFindSortPosition of a record with no chunk");
         };
         let (at, _) = self.handle_chunk(handle)?;
+        self.dm.last_error = 0;
         self.cpu.cycles += COMPARED;
         if search.v10 {
             let mut sp = search.sp - 2;
@@ -2534,6 +2552,12 @@ impl Engine {
         let (database, _) = self.opened(reference)?;
         database.records = records;
         database.modification += sort.changes;
+        // Each record asked for, the first the last of them, where there
+        // are two [read out: +$10EAC, +$105C0; measured: case:lasterr2].
+        let first = database.records.first().filter(|_| count > 1).map(|first| first.attributes & DELETE);
+        if let Some(deleted) = first {
+            self.dm.last_error = if deleted == 0 { 0 } else { ERR_RECORD_DELETED };
+        }
         self.cpu.registers.d[0] = 0;
         Ok(())
     }
@@ -3050,7 +3074,7 @@ impl Engine {
 
     /// The resources, types and IDs in their order, of a database open that
     /// is a program's or the ROM's: None of one made in RAM.
-    fn kept_resources(&self, reference: u32) -> Option<Vec<([u8; 4], u16)>> {
+    pub(super) fn kept_resources(&self, reference: u32) -> Option<Vec<([u8; 4], u16)>> {
         let id = self.rom_opened(reference)?;
         if id == self.running.unwrap_or(super::launched::SELF) {
             return Some(self.resources.iter().map(|&(kind, id, _)| (kind.0, id)).collect());
@@ -3483,6 +3507,9 @@ impl Engine {
     /// [measured: case:declined].
     pub(super) fn dm_resize_resource(&mut self) -> Answer {
         let (handle, size) = (self.arg32(0)?, self.arg32(4)?);
+        // The last error cleared first [read out: +$1245C; measured:
+        // case:reszoo].
+        self.dm.last_error = 0;
         let holder = self.dm.order.iter().rev().copied().find(|&reference| {
             self.open_resources(reference)
                 .is_some_and(|resources| resources.iter().any(|&(.., held)| held == handle))

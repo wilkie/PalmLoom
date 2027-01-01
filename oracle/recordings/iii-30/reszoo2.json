@@ -1,0 +1,784 @@
+{
+  "case": "reszoo2",
+  "caseHash": "sha256:0c4ea03dccdd0b5a267de23f0cf662a632d80c8efdfb46035179c09b3978a858",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 0 0 3 2 5 ",
+          "function": "DmNewResource",
+          "result": "0 0 1 C2:6:0 "
+        },
+        {
+          "args": "1 1 0 1 0 99 ",
+          "function": "DmNewResource",
+          "result": "100 0 1 B0:100:3 "
+        },
+        {
+          "args": "2 1 0 0 3 163 ",
+          "function": "DmResizeResource",
+          "result": "100 0 2 B0:164:3 "
+        },
+        {
+          "args": "3 1 0 2 1 68 ",
+          "function": "DmDetachResource",
+          "result": "0 0 3 "
+        },
+        {
+          "args": "4 0 1 1 0 34 ",
+          "function": "DmNewResource",
+          "result": "2 0 3 C2:6:0 R1:164:3 B0:35:12 "
+        },
+        {
+          "args": "5 1 0 1 2 38 ",
+          "function": "DmNewResource",
+          "result": "100 0 4 B2:39:15 "
+        },
+        {
+          "args": "6 0 0 0 0 51 ",
+          "function": "DmResizeResource",
+          "result": "0 0 4 C2:52:0 R1:164:3 B0:35:12 "
+        },
+        {
+          "args": "7 0 2 1 0 108 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 0 5 C2:52:0 R1:164:3 B0:35:12 "
+        },
+        {
+          "args": "8 1 0 0 3 103 ",
+          "function": "DmNewResource",
+          "result": "101 0 5 B2:39:15 A3:104:24 "
+        },
+        {
+          "args": "9 0 1 0 3 116 ",
+          "function": "DmDetachResource",
+          "result": "0 0 7 C2:52:0 B0:35:12 A3:164:3 "
+        },
+        {
+          "args": "10 1 1 3 1 1 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 0 6 B2:39:15 C3:104:24 "
+        },
+        {
+          "args": "11 0 2 2 1 153 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 8 C2:52:0 B0:35:12 "
+        },
+        {
+          "args": "12 0 1 1 1 191 ",
+          "function": "DmFindResource",
+          "result": "65535 0 8 C2:52:0 B0:35:12 "
+        },
+        {
+          "args": "13 1 1 0 3 8 ",
+          "function": "DmFindResource by handle",
+          "result": "65535 0 6 B2:39:15 C3:104:24 "
+        },
+        {
+          "args": "14 0 0 3 3 5 ",
+          "function": "DmNewResource",
+          "result": "2 0 9 C2:52:0 B0:35:12 C3:6:42 "
+        },
+        {
+          "args": "15 0 1 3 3 37 ",
+          "function": "DmResizeResource",
+          "result": "1 0 10 C2:52:0 B0:38:12 C3:6:42 "
+        },
+        {
+          "args": "16 1 1 0 4 67 ",
+          "function": "DmResizeResource",
+          "result": "101 0 7 B2:39:15 C3:68:24 "
+        },
+        {
+          "args": "17 0 2 3 2 132 ",
+          "function": "DmSearchResource",
+          "result": "1 0 10 C2:52:0 B0:38:12 C3:6:42 "
+        },
+        {
+          "args": "18 0 0 2 0 24 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 0 11 C2:52:0 B0:38:12 C3:6:42 "
+        },
+        {
+          "args": "19 0 2 3 0 104 ",
+          "function": "DmNewResource",
+          "result": "3 0 12 C2:52:0 B0:38:12 C3:6:42 C0:105:57 "
+        },
+        {
+          "args": "20 0 1 1 0 132 ",
+          "function": "DmDetachResource",
+          "result": "0 0 14 C2:52:0 C3:6:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "21 0 3 3 3 73 ",
+          "function": "DmFindResourceType",
+          "result": "1 0 14 C2:52:0 C3:6:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "22 1 1 2 3 55 ",
+          "function": "DmNewResource",
+          "result": "102 0 8 B2:39:15 C3:68:24 R3:56:66 "
+        },
+        {
+          "args": "23 1 0 2 1 8 ",
+          "function": "DmFindResourceType",
+          "result": "2 0 8 B2:39:15 C3:68:24 R3:56:66 "
+        },
+        {
+          "args": "24 1 0 0 2 29 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 9 C3:68:24 R3:56:66 "
+        },
+        {
+          "args": "25 0 1 0 1 114 ",
+          "function": "DmResizeResource",
+          "result": "1 0 15 C2:52:0 C3:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "26 1 1 2 0 62 ",
+          "function": "DmDetachResource",
+          "result": "0 0 10 C3:68:24 "
+        },
+        {
+          "args": "27 0 4 1 2 125 ",
+          "function": "DmDetachResource",
+          "result": "0 0 17 C2:52:0 C3:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "28 1 1 3 2 7 ",
+          "function": "DmSearchResource",
+          "result": "1 0 11 C3:68:24 B2:56:66 "
+        },
+        {
+          "args": "29 0 0 3 3 125 ",
+          "function": "DmGet1Resource",
+          "result": "100 0 17 C2:52:0 C3:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "30 1 0 1 1 82 ",
+          "function": "DmNewResource",
+          "result": "102 0 12 C3:68:24 B2:56:66 B1:83:90 "
+        },
+        {
+          "args": "31 1 1 3 4 181 ",
+          "function": "DmGetResource",
+          "result": "-1 528 12 C3:68:24 B2:56:66 B1:83:90 "
+        },
+        {
+          "args": "32 0 0 1 2 190 ",
+          "function": "DmFindResource by handle",
+          "result": "0 528 17 C2:52:0 C3:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "33 1 2 1 4 142 ",
+          "function": "DmFindResource by handle",
+          "result": "65535 528 12 C3:68:24 B2:56:66 B1:83:90 "
+        },
+        {
+          "args": "34 0 1 0 4 14 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 528 18 C2:52:0 C4:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "35 1 1 0 2 105 ",
+          "function": "DmGetResource",
+          "result": "-1 528 12 C3:68:24 B2:56:66 B1:83:90 "
+        },
+        {
+          "args": "36 0 0 2 4 113 ",
+          "function": "DmGetResource",
+          "result": "-1 528 18 C2:52:0 C4:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "37 0 3 2 1 92 ",
+          "function": "DmSearchResource",
+          "result": "655350 528 18 C2:52:0 C4:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "38 1 1 3 3 143 ",
+          "function": "DmNewResource",
+          "result": "103 528 13 C3:68:24 B2:56:66 B1:83:90 C3:144:114 "
+        },
+        {
+          "args": "39 0 3 2 3 110 ",
+          "function": "DmFindResourceType",
+          "result": "65535 528 18 C2:52:0 C4:115:42 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "40 0 1 1 1 30 ",
+          "function": "DmRemoveResource",
+          "result": "0 528 19 C2:52:0 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "41 1 0 3 3 82 ",
+          "function": "DmRemoveResource",
+          "result": "0 528 14 B2:56:66 B1:83:90 C3:144:114 "
+        },
+        {
+          "args": "42 1 1 3 0 184 ",
+          "function": "DmFindResourceType",
+          "result": "2 528 14 B2:56:66 B1:83:90 C3:144:114 "
+        },
+        {
+          "args": "43 0 1 3 4 109 ",
+          "function": "DmFindResource by handle",
+          "result": "65535 528 19 C2:52:0 C0:105:57 B0:38:12 "
+        },
+        {
+          "args": "44 0 1 0 1 29 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 528 20 C2:52:0 A0:105:57 B0:38:12 "
+        },
+        {
+          "args": "45 0 1 3 2 95 ",
+          "function": "DmSearchResource",
+          "result": "1 528 20 C2:52:0 A0:105:57 B0:38:12 "
+        },
+        {
+          "args": "46 1 1 3 2 118 ",
+          "function": "DmNewResource",
+          "result": "103 528 15 B2:56:66 B1:83:90 C3:144:114 C2:119:138 "
+        },
+        {
+          "args": "47 1 3 1 1 179 ",
+          "function": "DmNewResource",
+          "result": "104 528 16 B2:56:66 B1:83:90 C3:144:114 C2:119:138 B1:180:141 "
+        },
+        {
+          "args": "48 1 4 3 3 40 ",
+          "function": "DmDetachResource",
+          "result": "0 528 17 B2:56:66 B1:83:90 C3:144:114 C2:119:138 "
+        },
+        {
+          "args": "49 1 1 3 0 71 ",
+          "function": "DmNewResource",
+          "result": "104 528 18 B2:56:66 B1:83:90 C3:144:114 C2:119:138 C0:72:147 "
+        },
+        {
+          "args": "50 0 0 3 0 141 ",
+          "function": "DmNewResource",
+          "result": "4 528 22 C2:52:0 A0:105:57 B0:38:12 C3:180:141 C0:142:150 "
+        },
+        {
+          "args": "51 1 0 2 1 81 ",
+          "function": "DmSearchResource",
+          "result": "655350 528 18 B2:56:66 B1:83:90 C3:144:114 C2:119:138 C0:72:147 "
+        },
+        {
+          "args": "52 1 2 1 4 1 ",
+          "function": "DmGetResource",
+          "result": "-1 528 18 B2:56:66 B1:83:90 C3:144:114 C2:119:138 C0:72:147 "
+        },
+        {
+          "args": "53 1 4 2 2 15 ",
+          "function": "DmNewResource",
+          "result": "105 528 19 B2:56:66 B1:83:90 C3:144:114 C2:119:138 C0:72:147 R2:16:159 "
+        },
+        {
+          "args": "54 0 2 3 2 65 ",
+          "function": "DmNewResource",
+          "result": "5 528 23 C2:52:0 A0:105:57 B0:38:12 C3:180:141 C0:142:150 C2:66:162 "
+        },
+        {
+          "args": "55 0 4 0 2 165 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 528 24 C2:52:0 A0:105:57 B0:38:12 C3:180:141 A0:142:150 C2:66:162 "
+        },
+        {
+          "args": "56 1 3 2 2 44 ",
+          "function": "DmRemoveResource",
+          "result": "0 528 20 B2:56:66 B1:83:90 C3:144:114 C0:72:147 R2:16:159 "
+        },
+        {
+          "args": "57 0 2 1 3 85 ",
+          "function": "DmRemoveResource",
+          "result": "0 528 25 C2:52:0 A0:105:57 C3:180:141 A0:142:150 C2:66:162 "
+        },
+        {
+          "args": "58 1 0 2 1 182 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 528 21 B1:56:66 B1:83:90 C3:144:114 C0:72:147 R2:16:159 "
+        },
+        {
+          "args": "59 1 4 2 4 0 ",
+          "function": "DmDetachResource",
+          "result": "0 528 22 B1:56:66 B1:83:90 C3:144:114 C0:72:147 "
+        },
+        {
+          "args": "60 0 2 0 2 153 ",
+          "function": "DmNewResource",
+          "result": "6 528 27 C2:52:0 A0:105:57 C3:180:141 A0:142:150 C2:66:162 R4:16:159 A2:154:180 "
+        },
+        {
+          "args": "61 0 2 0 0 54 ",
+          "function": "opened again",
+          "result": "7 0 27 C2:52:0 A0:105:57 C3:180:141 A0:142:150 C2:66:162 R4:16:159 A2:154:180 "
+        },
+        {
+          "args": "62 1 1 1 2 58 ",
+          "function": "DmResizeResource",
+          "result": "101 0 23 B1:56:66 B1:59:90 C3:144:114 C0:72:147 "
+        },
+        {
+          "args": "63 0 3 1 0 126 ",
+          "function": "DmNewResource",
+          "result": "7 0 28 C2:52:0 A0:105:57 C3:180:141 A0:142:150 C2:66:162 R4:16:159 A2:154:180 B0:127:189 "
+        },
+        {
+          "args": "64 1 3 2 3 67 ",
+          "function": "DmDetachResource",
+          "result": "0 0 25 B1:56:66 B1:59:90 C3:144:114 R3:72:147 "
+        },
+        {
+          "args": "65 1 3 0 0 38 ",
+          "function": "DmNewResource",
+          "result": "104 0 26 B1:56:66 B1:59:90 C3:144:114 R3:72:147 A0:39:195 "
+        },
+        {
+          "args": "66 0 4 3 3 133 ",
+          "function": "DmDetachResource",
+          "result": "0 0 29 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:127:189 "
+        },
+        {
+          "args": "67 1 0 0 1 114 ",
+          "function": "DmFindResource",
+          "result": "65535 0 27 B1:56:66 B1:59:90 C3:144:114 R3:72:147 A0:39:195 C3:66:162 "
+        },
+        {
+          "args": "68 1 5 3 3 195 ",
+          "function": "DmResizeResource",
+          "result": "105 0 28 B1:56:66 B1:59:90 C3:144:114 R3:72:147 A0:39:195 C3:196:162 "
+        },
+        {
+          "args": "69 1 4 3 4 92 ",
+          "function": "DmGet1Resource",
+          "result": "-1 528 28 B1:56:66 B1:59:90 C3:144:114 R3:72:147 A0:39:195 C3:196:162 "
+        },
+        {
+          "args": "70 1 2 0 1 55 ",
+          "function": "DmResizeResource",
+          "result": "102 0 29 B1:56:66 B1:59:90 C3:56:114 R3:72:147 A0:39:195 C3:196:162 "
+        },
+        {
+          "args": "71 1 3 0 1 103 ",
+          "function": "DmResizeResource",
+          "result": "103 0 30 B1:56:66 B1:59:90 C3:56:114 R3:104:147 A0:39:195 C3:196:162 "
+        },
+        {
+          "args": "72 0 6 0 0 134 ",
+          "function": "DmResizeResource",
+          "result": "6 0 30 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 "
+        },
+        {
+          "args": "73 1 1 3 3 10 ",
+          "function": "DmGet1Resource",
+          "result": "2 0 30 B1:56:66 B1:59:90 C3:56:114 R3:104:147 A0:39:195 C3:196:162 "
+        },
+        {
+          "args": "74 1 2 3 1 194 ",
+          "function": "DmNewResource",
+          "result": "106 0 31 B1:56:66 B1:59:90 C3:56:114 R3:104:147 A0:39:195 C3:196:162 C1:195:222 "
+        },
+        {
+          "args": "75 1 2 1 2 31 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 32 B1:56:66 B1:59:90 R3:104:147 A0:39:195 C3:196:162 C1:195:222 "
+        },
+        {
+          "args": "76 1 2 2 1 171 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 33 B1:56:66 B1:59:90 A0:39:195 C3:196:162 C1:195:222 "
+        },
+        {
+          "args": "77 0 5 3 0 57 ",
+          "function": "DmNewResource",
+          "result": "7 0 31 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 "
+        },
+        {
+          "args": "78 1 1 2 0 116 ",
+          "function": "DmSearchResource",
+          "result": "655350 0 33 B1:56:66 B1:59:90 A0:39:195 C3:196:162 C1:195:222 "
+        },
+        {
+          "args": "79 1 1 3 2 16 ",
+          "function": "DmResizeResource",
+          "result": "101 0 34 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 "
+        },
+        {
+          "args": "80 0 7 1 1 54 ",
+          "function": "DmSearchResource",
+          "result": "2 0 31 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 "
+        },
+        {
+          "args": "81 0 1 0 2 68 ",
+          "function": "DmFindResource by handle",
+          "result": "0 0 31 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 "
+        },
+        {
+          "args": "82 0 2 2 4 159 ",
+          "function": "DmNewResource",
+          "result": "8 0 32 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 R4:160:246 "
+        },
+        {
+          "args": "83 0 4 2 4 153 ",
+          "function": "DmGetResource",
+          "result": "4 0 32 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 R4:160:246 "
+        },
+        {
+          "args": "84 1 1 0 3 184 ",
+          "function": "DmNewResource",
+          "result": "105 0 35 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 A3:185:252 "
+        },
+        {
+          "args": "85 0 3 1 0 152 ",
+          "function": "DmGetResource",
+          "result": "6 0 32 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 R4:160:246 "
+        },
+        {
+          "args": "86 0 8 0 2 161 ",
+          "function": "DmGetResource",
+          "result": "5 0 32 C2:52:0 A0:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 R4:160:246 "
+        },
+        {
+          "args": "87 1 4 2 4 154 ",
+          "function": "DmGetResource",
+          "result": "4 0 35 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 A3:185:252 "
+        },
+        {
+          "args": "88 1 3 2 0 164 ",
+          "function": "DmDetachResource",
+          "result": "-1 0 35 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 A3:185:252 "
+        },
+        {
+          "args": "89 1 3 0 3 171 ",
+          "function": "DmSearchResource",
+          "result": "52 0 35 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 A3:185:252 "
+        },
+        {
+          "args": "90 1 5 1 0 60 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 36 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 "
+        },
+        {
+          "args": "91 1 4 0 4 106 ",
+          "function": "DmNewResource",
+          "result": "105 0 37 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 A4:107:17 "
+        },
+        {
+          "args": "92 1 5 3 3 179 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 0 38 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 "
+        },
+        {
+          "args": "93 0 1 2 3 82 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 0 33 C2:52:0 A3:105:57 C3:180:141 A0:142:150 R4:16:159 A2:154:180 B0:135:189 C0:58:231 R4:160:246 "
+        },
+        {
+          "args": "94 1 2 3 1 198 ",
+          "function": "DmNewResource",
+          "result": "106 0 39 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C1:199:26 "
+        },
+        {
+          "args": "95 1 6 3 1 14 ",
+          "function": "DmNewResource",
+          "result": "107 0 40 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C1:199:26 C1:15:29 "
+        },
+        {
+          "args": "96 0 4 1 3 113 ",
+          "function": "DmDetachResource",
+          "result": "0 0 34 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 "
+        },
+        {
+          "args": "97 0 4 3 3 128 ",
+          "function": "opened again",
+          "result": "8 0 34 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 "
+        },
+        {
+          "args": "98 1 1 2 1 106 ",
+          "function": "too many",
+          "result": "-1 0 41 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C1:199:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "99 0 7 0 2 25 ",
+          "function": "DmNewResource",
+          "result": "8 0 35 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "100 0 2 3 4 158 ",
+          "function": "too many",
+          "result": "-1 0 35 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "101 0 5 0 4 86 ",
+          "function": "too many",
+          "result": "-1 0 35 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "102 1 4 0 3 37 ",
+          "function": "too many",
+          "result": "-1 0 41 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C1:199:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "103 1 6 3 4 54 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 0 42 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C4:199:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "104 1 5 2 0 62 ",
+          "function": "too many",
+          "result": "-1 0 42 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C4:199:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "105 1 7 3 3 30 ",
+          "function": "DmGetResource",
+          "result": "2 0 42 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C4:199:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "106 0 5 1 1 138 ",
+          "function": "DmDetachResource",
+          "result": "-1 0 35 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "107 0 6 3 4 64 ",
+          "function": "too many",
+          "result": "-1 0 35 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "108 0 1 3 1 98 ",
+          "function": "DmDetachResource",
+          "result": "-1 0 35 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "109 1 0 3 3 95 ",
+          "function": "DmGetResource",
+          "result": "2 0 42 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C4:199:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "110 1 6 3 3 23 ",
+          "function": "DmResizeResource",
+          "result": "106 0 43 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C4:24:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "111 1 4 2 2 195 ",
+          "function": "DmSearchResource",
+          "result": "655350 0 43 B1:56:66 B1:17:90 A0:39:195 C3:196:162 C1:195:222 C3:107:17 C4:24:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "112 1 3 2 1 149 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 44 B1:56:66 B1:17:90 A0:39:195 C1:195:222 C3:107:17 C4:24:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "113 1 1 2 0 12 ",
+          "function": "DmFindResource",
+          "result": "65535 0 44 B1:56:66 B1:17:90 A0:39:195 C1:195:222 C3:107:17 C4:24:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "114 1 2 0 3 102 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 45 B1:56:66 B1:17:90 C1:195:222 C3:107:17 C4:24:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "115 1 2 3 0 152 ",
+          "function": "DmResizeResource",
+          "result": "102 0 46 B1:56:66 B1:17:90 C1:153:222 C3:107:17 C4:24:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "116 0 2 2 0 7 ",
+          "function": "DmFindResource by handle",
+          "result": "65535 0 35 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "117 1 0 1 1 36 ",
+          "function": "DmFindResource",
+          "result": "0 0 46 B1:56:66 B1:17:90 C1:153:222 C3:107:17 C4:24:26 C1:15:29 B3:16:159 "
+        },
+        {
+          "args": "118 0 3 3 2 92 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 0 36 C2:52:0 A3:105:57 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "119 0 1 2 0 45 ",
+          "function": "DmDetachResource",
+          "result": "0 0 37 C2:52:0 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "120 0 7 2 0 149 ",
+          "function": "DmFindResource by handle",
+          "result": "65535 0 37 C2:52:0 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "121 1 2 2 1 75 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 48 B1:56:66 B1:17:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 "
+        },
+        {
+          "args": "122 0 3 3 3 101 ",
+          "function": "DmFindResourceType",
+          "result": "1 0 37 C2:52:0 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 "
+        },
+        {
+          "args": "123 0 1 3 0 154 ",
+          "function": "DmNewResource",
+          "result": "8 0 38 C2:52:0 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:155:113 "
+        },
+        {
+          "args": "124 1 6 1 3 143 ",
+          "function": "DmNewResource",
+          "result": "107 0 49 B1:56:66 B1:17:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 "
+        },
+        {
+          "args": "125 0 0 1 4 120 ",
+          "function": "DmFindResource",
+          "result": "65535 0 38 C2:52:0 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:155:113 "
+        },
+        {
+          "args": "126 0 0 0 1 47 ",
+          "function": "DmResizeResource",
+          "result": "0 0 39 C2:48:0 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:155:113 "
+        },
+        {
+          "args": "127 0 4 3 0 69 ",
+          "function": "too many",
+          "result": "-1 0 39 C2:48:0 C3:180:141 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:155:113 "
+        },
+        {
+          "args": "128 0 1 3 3 136 ",
+          "function": "DmRemoveResource",
+          "result": "0 0 40 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:155:113 "
+        },
+        {
+          "args": "129 1 6 3 0 198 ",
+          "function": "DmSearchResource",
+          "result": "41 0 49 B1:56:66 B1:17:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 "
+        },
+        {
+          "args": "130 0 5 3 4 131 ",
+          "function": "DmSearchResource",
+          "result": "32 0 40 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:155:113 "
+        },
+        {
+          "args": "131 0 7 1 3 103 ",
+          "function": "DmNewResource",
+          "result": "8 0 41 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:155:113 B3:104:137 "
+        },
+        {
+          "args": "132 1 4 2 0 178 ",
+          "function": "DmGetResource",
+          "result": "106 0 49 B1:56:66 B1:17:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 "
+        },
+        {
+          "args": "133 0 7 2 4 139 ",
+          "function": "DmResizeResource",
+          "result": "7 0 42 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:140:113 B3:104:137 "
+        },
+        {
+          "args": "134 0 4 2 3 143 ",
+          "function": "DmFindResource",
+          "result": "65535 0 42 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:140:113 B3:104:137 "
+        },
+        {
+          "args": "135 1 1 2 0 77 ",
+          "function": "DmResizeResource",
+          "result": "101 0 50 B1:56:66 B1:78:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 "
+        },
+        {
+          "args": "136 0 2 2 2 79 ",
+          "function": "too many",
+          "result": "-1 0 42 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:140:113 B3:104:137 "
+        },
+        {
+          "args": "137 0 2 1 4 84 ",
+          "function": "DmGetResource",
+          "result": "-1 528 42 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:140:113 B3:104:137 "
+        },
+        {
+          "args": "138 1 5 2 2 70 ",
+          "function": "DmFindResource",
+          "result": "65535 528 50 B1:56:66 B1:78:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 "
+        },
+        {
+          "args": "139 0 5 3 2 96 ",
+          "function": "DmGetResource",
+          "result": "0 0 42 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:140:113 B3:104:137 "
+        },
+        {
+          "args": "140 1 3 2 1 162 ",
+          "function": "DmGetResource",
+          "result": "-1 528 50 B1:56:66 B1:78:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 "
+        },
+        {
+          "args": "141 1 2 1 3 30 ",
+          "function": "DmNewResource",
+          "result": "108 528 51 B1:56:66 B1:78:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 B3:31:167 "
+        },
+        {
+          "args": "142 0 6 0 2 86 ",
+          "function": "too many",
+          "result": "-1 528 42 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 C0:140:113 B3:104:137 "
+        },
+        {
+          "args": "143 0 7 2 3 53 ",
+          "function": "DmSetResourceInfo",
+          "result": "0 528 43 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 R0:140:113 B3:104:137 "
+        },
+        {
+          "args": "144 0 7 1 2 108 ",
+          "function": "DmFindResource by handle",
+          "result": "0 528 43 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:58:231 R4:160:246 A2:26:41 R0:140:113 B3:104:137 "
+        },
+        {
+          "args": "145 1 0 0 1 62 ",
+          "function": "opened again",
+          "result": "9 0 51 B1:56:66 B1:78:90 C3:107:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 B3:31:167 "
+        },
+        {
+          "args": "146 1 2 0 0 81 ",
+          "function": "DmResizeResource",
+          "result": "102 0 52 B1:56:66 B1:78:90 C3:82:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 B3:31:167 "
+        },
+        {
+          "args": "147 1 6 0 0 118 ",
+          "function": "DmDetachResource",
+          "result": "-1 0 52 B1:56:66 B1:78:90 C3:82:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 B3:31:167 "
+        },
+        {
+          "args": "148 1 7 2 2 87 ",
+          "function": "DmFindResource by handle",
+          "result": "0 0 52 B1:56:66 B1:78:90 C3:82:17 C4:24:26 C1:15:29 B3:16:159 R0:105:57 B3:144:116 B3:31:167 "
+        },
+        {
+          "args": "149 0 4 1 3 179 ",
+          "function": "DmResizeResource",
+          "result": "4 0 44 C2:48:0 A0:142:150 A2:154:180 B0:135:189 C0:180:231 R4:160:246 A2:26:41 R0:140:113 B3:104:137 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

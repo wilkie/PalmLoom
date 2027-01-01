@@ -170,58 +170,63 @@ impl Engine {
         self.own_info()?;
         let kind = self.arg32(0)?.to_be_bytes();
         let id = self.arg16(4)?;
-        // Of a database of resources in RAM opened last, its own only: its
-        // handle, as the Modem panel reads its settings from the unsaved
-        // preferences [measured: case:prefmodem]; one with none such gives
-        // nil, as the Launcher names a program without a name resource by
-        // its database's [measured: case:launcherdeleteother].
-        // `DmGetResource` looks there first too, and goes on to the
-        // program's and the system's where it has none such, as the
-        // Preferences program finds the digitizer's calibration in the
-        // unsaved preferences and so opens its last panel, not the
-        // Digitizer's [measured: case:corpus/alarmbee#first].
-        if let Some(&last) = self.dm.order.last()
-            && let Some(resources) = self.open_resources(last)
-        {
-            let wanted = u32::from_be_bytes(kind);
-            match resources.iter().find(|&&(of, at, _)| of == wanted && at == id) {
-                Some(&(.., handle)) => {
-                    if system_too {
-                        self.set_last_error(0);
-                    }
+        // Of the database of resources opened last, others of records opened
+        // since passed over, its own only: its handle, as the Modem panel
+        // reads its settings from the unsaved preferences [measured:
+        // case:prefmodem]; one with none such gives nil, as the Launcher
+        // names a program without a name resource by its database's
+        // [measured: case:launcherdeleteother]. `DmGetResource` looks
+        // through them all, the last opened first, and then the program's
+        // and the system's, as the Preferences program finds the
+        // digitizer's calibration in the unsaved preferences and so opens
+        // its last panel, not the Digitizer's [read out: +$1236E, +$1282E,
+        // +$123CA; measured: case:corpus/alarmbee#first, case:reszoo].
+        let wanted = u32::from_be_bytes(kind);
+        let running = self.running.unwrap_or(SELF);
+        let mut found = None;
+        for reference in self.dm.order.iter().rev().copied().collect::<Vec<_>>() {
+            if let Some(resources) = self.open_resources(reference) {
+                if let Some(&(.., handle)) = resources.iter().find(|&&(of, at, _)| of == wanted && at == id) {
+                    self.set_last_error(0);
                     self.cpu.registers.a[0] = handle;
                     return Ok(());
                 }
-                None if !system_too => return self.nil(),
-                None => {}
+            } else if self.kept_resources(reference).is_some() {
+                // The running program's own opened again is no other: its
+                // handles are the same [measured: case:ownresources#to
+                // write].
+                let Some(database) = self.rom_opened(reference).filter(|&database| database != running) else {
+                    break;
+                };
+                found = self.rom_resource(database, kind, id).map(|data| (database, data));
+            } else {
+                continue;
+            }
+            if found.is_some() {
+                break;
+            }
+            if !system_too {
+                self.set_last_error(super::datamgr::ERR_RESOURCE_NOT_FOUND);
+                return self.nil();
             }
         }
-        // The running program's own opened again is no other: its handles
-        // are the same [measured: case:ownresources#to write].
-        let opened = (self.dm.order.last())
-            .and_then(|reference| self.rom_opened(*reference))
-            .filter(|&database| database != self.running.unwrap_or(SELF));
-        let found = match opened.and_then(|database| self.rom_resource(database, kind, id)) {
-            Some(data) => Some(data),
-            None if opened.is_some() && !system_too => None,
-            None => match self.resource(kind, id) {
-                Some(data) => Some(data.to_vec()),
-                None if system_too => self.any_resource(kind, id),
+        if found.is_none() {
+            found = match self.resource(kind, id) {
+                Some(data) => Some((0, data.to_vec())),
+                None if system_too => self.any_resource(kind, id).map(|data| (0, data)),
                 None => None,
-            },
-        };
-        // `DmGetResource`'s last error: nought where found, else
-        // `dmErrResourceNotFound`, whatever it was before [measured:
-        // case:lasterr].
-        if system_too {
-            let error = if found.is_some() { 0 } else { super::datamgr::ERR_RESOURCE_NOT_FOUND };
-            self.set_last_error(error);
+            };
         }
-        let Some(data) = found else {
+        // The last error: nought where found, else
+        // `dmErrResourceNotFound`, whatever it was before [read out:
+        // +$1235C, +$12380, +$123C4, +$12408; measured: case:lasterr,
+        // case:reszoo].
+        let error = if found.is_some() { 0 } else { super::datamgr::ERR_RESOURCE_NOT_FOUND };
+        self.set_last_error(error);
+        let Some((source, data)) = found else {
             return self.nil();
         };
-        let source = opened.filter(|&database| self.rom_resource(database, kind, id).is_some());
-        let handle = self.resource_handle((kind, id, source.unwrap_or(0)), &data)?;
+        let handle = self.resource_handle((kind, id, source), &data)?;
         self.cpu.registers.a[0] = handle;
         Ok(())
     }

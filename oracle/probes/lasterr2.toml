@@ -1,0 +1,3 @@
+about = "The last error after each data manager call, one set before it"
+configurations = ["iii-30"]
+timeout = 300
