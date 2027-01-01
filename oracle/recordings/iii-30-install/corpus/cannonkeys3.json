@@ -1,0 +1,335 @@
+{
+  "case": "corpus/cannonkeys3",
+  "caseHash": "sha256:350f3a1a0b46b3ba7d0c26361be424bd8ebdf18d3b4f86bbc5594d588e1bea1c",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "963"
+        },
+        {
+          "args": "p0",
+          "function": "drawn",
+          "result": "F58054CE 6703 0 0 159 159"
+        },
+        {
+          "args": "p1",
+          "function": "drawn",
+          "result": "AAF8A14D 6700 0 0 159 159"
+        },
+        {
+          "args": "p2",
+          "function": "drawn",
+          "result": "AC85012D 6721 0 0 159 159"
+        },
+        {
+          "args": "p3",
+          "function": "drawn",
+          "result": "A7425FFE 7643 0 0 159 159"
+        },
+        {
+          "args": "p4",
+          "function": "drawn",
+          "result": "CA3B8436 6661 0 0 159 159"
+        },
+        {
+          "args": "p5",
+          "function": "drawn",
+          "result": "A3EA94C4 6675 0 0 159 159"
+        },
+        {
+          "args": "p6",
+          "function": "drawn",
+          "result": "9C51F3C6 6654 0 0 159 159"
+        },
+        {
+          "args": "p7",
+          "function": "drawn",
+          "result": "4F07DC0F 6680 0 0 159 159"
+        },
+        {
+          "args": "p8",
+          "function": "drawn",
+          "result": "C6136A61 6674 0 0 159 159"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  },
+  "timeline": [
+    {
+      "at": 1.6,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 2.5,
+      "tap": [
+        45,
+        6
+      ]
+    },
+    {
+      "at": 3.2,
+      "tap": [
+        20,
+        42
+      ]
+    },
+    {
+      "at": 4.2,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 5.1,
+      "tap": [
+        45,
+        6
+      ]
+    },
+    {
+      "at": 5.8,
+      "tap": [
+        81,
+        31
+      ]
+    },
+    {
+      "at": 6.8,
+      "keys": "a"
+    },
+    {
+      "at": 7.6,
+      "picture": "p0"
+    },
+    {
+      "at": 7.95,
+      "tap": [
+        117,
+        122
+      ]
+    },
+    {
+      "at": 8.7,
+      "tap": [
+        117,
+        122
+      ]
+    },
+    {
+      "at": 9.7,
+      "tap": [
+        19,
+        95
+      ]
+    },
+    {
+      "at": 10.9,
+      "picture": "p1"
+    },
+    {
+      "at": 11.25,
+      "button": "up"
+    },
+    {
+      "at": 12.0,
+      "keys": "q"
+    },
+    {
+      "at": 12.6,
+      "tap": [
+        102,
+        114
+      ]
+    },
+    {
+      "at": 13.8,
+      "picture": "p2"
+    },
+    {
+      "at": 14.15,
+      "tap": [
+        117,
+        114
+      ]
+    },
+    {
+      "at": 15.15,
+      "tap": [
+        80,
+        143
+      ]
+    },
+    {
+      "at": 15.75,
+      "button": "down"
+    },
+    {
+      "at": 16.7,
+      "picture": "p3"
+    },
+    {
+      "at": 17.05,
+      "button": "up"
+    },
+    {
+      "at": 17.8,
+      "tap": [
+        102,
+        131
+      ]
+    },
+    {
+      "at": 18.4,
+      "keys": "Hi"
+    },
+    {
+      "at": 19.2,
+      "picture": "p4"
+    },
+    {
+      "at": 19.55,
+      "tap": [
+        14,
+        206
+      ]
+    },
+    {
+      "at": 20.45,
+      "tap": [
+        15,
+        6
+      ]
+    },
+    {
+      "at": 21.15,
+      "tap": [
+        20,
+        31
+      ]
+    },
+    {
+      "at": 22.15,
+      "tap": [
+        117,
+        131
+      ]
+    },
+    {
+      "at": 23.15,
+      "tap": [
+        117,
+        122
+      ]
+    },
+    {
+      "at": 23.95,
+      "picture": "p5"
+    },
+    {
+      "at": 24.3,
+      "tap": [
+        102,
+        114
+      ]
+    },
+    {
+      "at": 24.9,
+      "tap": [
+        43,
+        152
+      ]
+    },
+    {
+      "at": 25.5,
+      "tap": [
+        24,
+        151
+      ]
+    },
+    {
+      "at": 26.3,
+      "picture": "p6"
+    },
+    {
+      "at": 26.65,
+      "tap": [
+        117,
+        131
+      ]
+    },
+    {
+      "at": 27.25,
+      "tap": [
+        117,
+        114
+      ]
+    },
+    {
+      "at": 28.0,
+      "tap": [
+        75,
+        64
+      ]
+    },
+    {
+      "at": 28.8,
+      "picture": "p7"
+    },
+    {
+      "at": 29.15,
+      "tap": [
+        24,
+        151
+      ]
+    },
+    {
+      "at": 29.75,
+      "tap": [
+        117,
+        114
+      ]
+    },
+    {
+      "at": 30.75,
+      "tap": [
+        117,
+        139
+      ]
+    },
+    {
+      "at": 31.55,
+      "picture": "p8"
+    }
+  ]
+}

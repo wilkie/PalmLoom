@@ -1,0 +1,181 @@
+about = "CalConvert: tapped and typed at, a third play"
+program = "game-calconve"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [35, 83]
+
+[[timeline]]
+at = 2.35
+tap = [24, 152]
+
+[[timeline]]
+at = 2.95
+tap = [38, 45]
+
+[[timeline]]
+at = 3.75
+picture = "p0"
+
+[[timeline]]
+at = 4.10
+tap = [24, 152]
+
+[[timeline]]
+at = 4.85
+keys = "7"
+
+[[timeline]]
+at = 5.45
+tap = [14, 206]
+
+[[timeline]]
+at = 6.35
+tap = [75, 6]
+
+[[timeline]]
+at = 7.05
+tap = [51, 53]
+
+[[timeline]]
+at = 8.25
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+tap = [50, 152]
+
+[[timeline]]
+at = 9.60
+tap = [143, 108]
+
+[[timeline]]
+at = 10.35
+tap = [14, 206]
+
+[[timeline]]
+at = 11.25
+tap = [45, 6]
+
+[[timeline]]
+at = 11.95
+tap = [51, 20]
+
+[[timeline]]
+at = 13.15
+picture = "p2"
+
+[[timeline]]
+at = 13.50
+keys = "Hi"
+
+[[timeline]]
+at = 14.10
+keys = "Hi"
+
+[[timeline]]
+at = 14.70
+tap = [85, 30]
+
+[[timeline]]
+at = 15.90
+picture = "p3"
+
+[[timeline]]
+at = 16.25
+tap = [104, 152]
+
+[[timeline]]
+at = 17.00
+tap = [58, 110]
+
+[[timeline]]
+at = 17.60
+tap = [104, 152]
+
+[[timeline]]
+at = 18.40
+picture = "p4"
+
+[[timeline]]
+at = 18.75
+tap = [24, 151]
+
+[[timeline]]
+at = 19.50
+tap = [9, 152]
+
+[[timeline]]
+at = 20.50
+tap = [146, 103]
+
+[[timeline]]
+at = 21.45
+picture = "p5"
+
+[[timeline]]
+at = 21.80
+tap = [24, 152]
+
+[[timeline]]
+at = 22.80
+tap = [14, 206]
+
+[[timeline]]
+at = 23.70
+tap = [75, 6]
+
+[[timeline]]
+at = 24.40
+tap = [51, 42]
+
+[[timeline]]
+at = 25.40
+tap = [24, 151]
+
+[[timeline]]
+at = 26.20
+picture = "p6"
+
+[[timeline]]
+at = 26.55
+tap = [24, 152]
+
+[[timeline]]
+at = 27.15
+tap = [14, 206]
+
+[[timeline]]
+at = 28.05
+tap = [45, 6]
+
+[[timeline]]
+at = 28.75
+tap = [81, 53]
+
+[[timeline]]
+at = 29.75
+tap = [118, 47]
+
+[[timeline]]
+at = 30.55
+picture = "p7"
+
+[[timeline]]
+at = 30.90
+tap = [86, 56]
+
+[[timeline]]
+at = 31.65
+tap = [16, 151]
+
+[[timeline]]
+at = 32.65
+tap = [36, 106]
+
+[[timeline]]
+at = 33.85
+picture = "p8"

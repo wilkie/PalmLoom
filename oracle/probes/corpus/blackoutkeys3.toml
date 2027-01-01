@@ -1,0 +1,173 @@
+about = "Blackout: tapped and typed at, a third play"
+program = "game-blackout"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [131, 108]
+
+[[timeline]]
+at = 2.35
+tap = [81, 148]
+
+[[timeline]]
+at = 3.35
+tap = [80, 151]
+
+[[timeline]]
+at = 4.55
+picture = "p0"
+
+[[timeline]]
+at = 4.90
+tap = [89, 25]
+
+[[timeline]]
+at = 5.90
+button = "up"
+
+[[timeline]]
+at = 6.65
+tap = [16, 151]
+
+[[timeline]]
+at = 7.85
+picture = "p1"
+
+[[timeline]]
+at = 8.20
+tap = [131, 148]
+
+[[timeline]]
+at = 9.20
+tap = [131, 108]
+
+[[timeline]]
+at = 10.20
+tap = [24, 151]
+
+[[timeline]]
+at = 11.15
+picture = "p2"
+
+[[timeline]]
+at = 11.50
+tap = [81, 148]
+
+[[timeline]]
+at = 12.25
+keys = "12"
+
+[[timeline]]
+at = 12.85
+tap = [135, 129]
+
+[[timeline]]
+at = 13.80
+picture = "p3"
+
+[[timeline]]
+at = 14.15
+tap = [131, 148]
+
+[[timeline]]
+at = 15.15
+tap = [81, 148]
+
+[[timeline]]
+at = 15.90
+tap = [14, 206]
+
+[[timeline]]
+at = 16.80
+tap = [75, 6]
+
+[[timeline]]
+at = 17.50
+tap = [81, 42]
+
+[[timeline]]
+at = 18.70
+picture = "p4"
+
+[[timeline]]
+at = 19.05
+tap = [81, 148]
+
+[[timeline]]
+at = 20.05
+tap = [134, 154]
+
+[[timeline]]
+at = 20.65
+tap = [14, 206]
+
+[[timeline]]
+at = 21.55
+tap = [75, 6]
+
+[[timeline]]
+at = 22.25
+tap = [20, 20]
+
+[[timeline]]
+at = 23.45
+picture = "p5"
+
+[[timeline]]
+at = 23.80
+tap = [131, 148]
+
+[[timeline]]
+at = 24.40
+keys = "a"
+
+[[timeline]]
+at = 25.00
+tap = [131, 148]
+
+[[timeline]]
+at = 26.20
+picture = "p6"
+
+[[timeline]]
+at = 26.55
+tap = [25, 147]
+
+[[timeline]]
+at = 27.55
+button = "up"
+
+[[timeline]]
+at = 28.30
+keys = "12"
+
+[[timeline]]
+at = 29.10
+picture = "p7"
+
+[[timeline]]
+at = 29.45
+tap = [14, 206]
+
+[[timeline]]
+at = 30.35
+tap = [75, 6]
+
+[[timeline]]
+at = 31.05
+tap = [51, 53]
+
+[[timeline]]
+at = 32.05
+tap = [16, 151]
+
+[[timeline]]
+at = 32.80
+button = "up"
+
+[[timeline]]
+at = 33.75
+picture = "p8"
