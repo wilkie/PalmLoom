@@ -896,6 +896,9 @@ impl Engine {
         let seconds = asked.wrapping_add(u32::from(asked % 60 == 0));
         let now = CLOCK_START.wrapping_add(seconds_of(self.events.ticks));
         self.events.clock = seconds.wrapping_sub(now);
+        let before = self.events.midnight;
+        self.events.midnight = self.midnight_from(self.events.ticks);
+        self.past_midnight(0, before);
         // The auto-off time begun again [read out: +$17F98].
         self.used_now();
         // The alarms looked at, and whatever waits woken: what ends the
@@ -907,9 +910,30 @@ impl Engine {
 
     /// The clock, in seconds from the first of 1904.
     pub(super) fn seconds_now(&self) -> u32 {
+        // Midnight's own tick is the last of the day before; the next, and
+        // those after, past the ticks uncounted.
+        let (ticks, midnight) = (self.events.ticks, self.events.midnight);
+        match ticks.checked_sub(midnight) {
+            None => self.seconds_unstalled(ticks),
+            Some(0) => self.seconds_unstalled(ticks - 1),
+            Some(since) => self.seconds_unstalled(ticks + STALL * (1 + since / (DAY_TICKS - STALL))),
+        }
+    }
+
+    fn seconds_unstalled(&self, ticks: u32) -> u32 {
         CLOCK_START
             .wrapping_add(self.events.clock)
-            .wrapping_add(seconds_of(self.events.ticks))
+            .wrapping_add(seconds_of(ticks))
+    }
+
+    /// The tick of the next midnight after one, no midnight having passed
+    /// since the clock was set. As the clock's day turns, the ROM's
+    /// interrupt waits, no other let in, for its second to turn twice [read
+    /// out: Palm III ROM 3.0 +$1945E to +$19494]: two seconds pass and no
+    /// tick is counted [measured: case:midnight].
+    pub(super) fn midnight_from(&self, ticks: u32) -> u32 {
+        let left = DAY_TICKS / 100 - self.seconds_unstalled(ticks) % (DAY_TICKS / 100);
+        ticks + to_next_second(ticks) + 100 * (left - 1)
     }
 }
 
@@ -919,6 +943,16 @@ impl Engine {
 fn seconds_of(ticks: u32) -> u32 {
     (ticks + SECOND_TURNS) / 100
 }
+
+/// A day, in ticks.
+const DAY_TICKS: u32 = 8_640_000;
+
+/// The ticks that go by uncounted at midnight: two seconds', but for the one
+/// counted as the interrupt ends.
+pub(super) const STALL: u32 = 199;
+
+/// The first midnight, the clock not set: it starts at one.
+pub(super) const FIRST_MIDNIGHT: u32 = DAY_TICKS - SECOND_TURNS;
 
 /// How long before the hundreds of ticks the clock's second turns.
 const SECOND_TURNS: u32 = 27;

@@ -738,12 +738,47 @@ impl Engine {
     }
 
     /// What a program's start makes in the dynamic heap once its globals
-    /// are.
-    pub(super) fn make_start_chunks(&mut self) -> Answer {
-        for size in START_CHUNKS {
-            self.new_chunk(DYNAMIC, size, None);
+    /// are: kept with them, to be freed as it exits (`free_launched`).
+    pub(super) fn make_start_chunks(&mut self, globals: u32) -> Answer {
+        if !self.start_chunks.is_empty() {
+            self.start_chunks.push(globals);
+            return Ok(());
         }
+        let made = START_CHUNKS.map(|size| self.new_chunk(DYNAMIC, size, None));
+        self.start_chunks = made.into_iter().rev().flatten().chain([globals]).collect();
         self.preferences_opened()
+    }
+
+    /// What `SysAppLaunch` makes for a program with globals of its own, before
+    /// them: what it tells it of its launch, and its database open, one of
+    /// the ROM's with its table [read out: Palm III ROM 3.0 +$73EA, +$F25A,
+    /// +$F32E; measured: case:launchleaves].
+    pub(super) fn make_launch_chunks(&mut self, table: Option<usize>) -> Answer {
+        const INFO: u32 = 60;
+        for size in [INFO, OPEN_CHUNKS[0], OPEN_CHUNKS[1]] {
+            if let Some(at) = self.new_chunk(DYNAMIC, size, None) {
+                self.set_owner(at, 0)?;
+                self.start_chunks.push(at);
+            }
+        }
+        if let Some(resources) = table {
+            let table = self.new_resource_table(resources)?;
+            self.start_chunks.push(table);
+        }
+        Ok(())
+    }
+
+    /// What the start of a program `SysAppLaunch` ran made, its globals
+    /// last, freed as it exits; a form or a chunk of its own it leaves
+    /// stays its caller's [read out: Palm III ROM 3.0's `SysAppExit`,
+    /// +$7B20 to +$7C0C; measured: case:launchleaves].
+    pub(super) fn free_launched(&mut self) -> Answer {
+        for at in std::mem::take(&mut self.start_chunks) {
+            if self.heaps[DYNAMIC].chunks.contains_key(&at) {
+                self.free(at, "SysAppExit")?;
+            }
+        }
+        Ok(())
     }
 
     pub(super) fn free(&mut self, at: u32, asked: &str) -> Answer {

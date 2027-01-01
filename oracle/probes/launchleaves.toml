@@ -1,0 +1,4 @@
+about = "What is free in the RAM heaps after preferences and the clock are set and a program is launched and left, twice"
+with = ["game-fpsutpr3"]
+configurations = ["iii-30-install"]
+timeout = 300

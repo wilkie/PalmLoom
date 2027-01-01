@@ -1,0 +1,164 @@
+{
+  "case": "midnight",
+  "caseHash": "sha256:796e5df5031f3b628c39b73a9b7a61dedaafb1b64dec882b14b064ca161bfcce",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "read 2",
+          "function": "second turned",
+          "result": "46"
+        },
+        {
+          "args": "read 3",
+          "function": "second turned",
+          "result": "146"
+        },
+        {
+          "args": "read 4",
+          "function": "second turned",
+          "result": "246"
+        },
+        {
+          "args": "read 7",
+          "function": "second turned",
+          "result": "347"
+        },
+        {
+          "args": "read 8",
+          "function": "second turned",
+          "result": "447"
+        },
+        {
+          "args": "read 9",
+          "function": "second turned",
+          "result": "547"
+        },
+        {
+          "args": "read 10",
+          "function": "second turned",
+          "result": "647"
+        },
+        {
+          "args": "read 11",
+          "function": "second turned",
+          "result": "747"
+        },
+        {
+          "args": "read 12",
+          "function": "second turned",
+          "result": "847"
+        },
+        {
+          "args": "tap 80 90 after 9450",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "type a after 10500",
+          "function": "key",
+          "result": "100"
+        },
+        {
+          "args": "waited 1",
+          "function": "second turned",
+          "result": "40"
+        },
+        {
+          "args": "waited 2",
+          "function": "second turned",
+          "result": "140"
+        },
+        {
+          "args": "waited 3",
+          "function": "second turned",
+          "result": "240"
+        },
+        {
+          "args": "waited 4",
+          "function": "second turned",
+          "result": "340"
+        },
+        {
+          "args": "waited 7",
+          "function": "second turned",
+          "result": "440"
+        },
+        {
+          "args": "waited 8",
+          "function": "second turned",
+          "result": "540"
+        },
+        {
+          "args": "waited 9",
+          "function": "second turned",
+          "result": "640"
+        },
+        {
+          "args": "waited 10",
+          "function": "second turned",
+          "result": "740"
+        },
+        {
+          "args": "",
+          "function": "event",
+          "result": "1"
+        },
+        {
+          "args": "",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "waited 11",
+          "function": "second turned",
+          "result": "840"
+        },
+        {
+          "args": "",
+          "function": "event",
+          "result": "4"
+        },
+        {
+          "args": "waited 12",
+          "function": "second turned",
+          "result": "940"
+        },
+        {
+          "args": "waited 13",
+          "function": "second turned",
+          "result": "1040"
+        },
+        {
+          "args": "waited 14",
+          "function": "second turned",
+          "result": "1140"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

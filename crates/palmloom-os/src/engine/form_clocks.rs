@@ -196,6 +196,12 @@ impl Engine {
         let origin = (x, y);
         let (line, shown) = self.list_rows(list)?;
         let (first, table) = (self.read16(list + 20)?, self.read32(list + 12)?);
+        // Its rows drawn by a function of the program's, what it is given
+        // for choices need not be texts (the ShortCuts panel's are words:
+        // case:prefshortcuts), and the function's calls cost their own.
+        if self.read32(list + super::forms::LIST_DRAW_FUNCTION)? != 0 {
+            return Ok(FRAMED + 833.0 * f64::from(shown));
+        }
         let mut clocks = FRAMED;
         for row in 0..shown {
             let text = self.string(self.read32(table + u32::from(first.wrapping_add(row)) * 4)?)?;

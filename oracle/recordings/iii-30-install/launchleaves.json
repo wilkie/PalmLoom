@@ -1,0 +1,149 @@
+{
+  "case": "launchleaves",
+  "caseHash": "sha256:4902095739e0bf1a8739ed712fb276d477f1787ac2792092e1002e3951e22aeb",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "982"
+        },
+        {
+          "args": "at first, heap 0",
+          "function": "free",
+          "result": "56774 53278"
+        },
+        {
+          "args": "at first, heap 1",
+          "function": "free",
+          "result": "1955902 1955352"
+        },
+        {
+          "args": "one set, heap 0",
+          "function": "free",
+          "result": "56774 53278"
+        },
+        {
+          "args": "one set, heap 1",
+          "function": "free",
+          "result": "1955902 1955352"
+        },
+        {
+          "args": "three set, heap 0",
+          "function": "free",
+          "result": "56774 53278"
+        },
+        {
+          "args": "three set, heap 1",
+          "function": "free",
+          "result": "1955902 1955352"
+        },
+        {
+          "args": "clock set, heap 0",
+          "function": "free",
+          "result": "56774 53278"
+        },
+        {
+          "args": "clock set, heap 1",
+          "function": "free",
+          "result": "1955902 1955352"
+        },
+        {
+          "args": "tap 14 206 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 20 22 after 3800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 175 after 5500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 175 after 6500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0"
+        },
+        {
+          "args": "launched, heap 0",
+          "function": "free",
+          "result": "56092 52292"
+        },
+        {
+          "args": "launched, heap 1",
+          "function": "free",
+          "result": "1955776 1955352"
+        },
+        {
+          "args": "tap 14 206 after 3000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 20 22 after 3800",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 175 after 5500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 14 175 after 6500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "",
+          "function": "launched",
+          "result": "0"
+        },
+        {
+          "args": "launched again, heap 0",
+          "function": "free",
+          "result": "56092 52596"
+        },
+        {
+          "args": "launched again, heap 1",
+          "function": "free",
+          "result": "1955776 1955352"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

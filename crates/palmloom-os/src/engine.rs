@@ -288,6 +288,9 @@ pub struct Engine {
     link: serial_link::Link,
     /// Where the running program's code begins, its `PilotMain`'s caller.
     own_entry: u32,
+    /// What the running program's start made in the dynamic heap
+    /// (`make_start_chunks`).
+    start_chunks: Vec<u32>,
     /// The open references `DmSearchResource` gives the program's own
     /// database and the system's, made when first given.
     search_refs: [u32; 2],
@@ -438,6 +441,7 @@ impl Engine {
             semaphores: Vec::new(),
             alarms: alarms::Alarms::default(),
             own_entry: 0,
+            start_chunks: Vec::new(),
             stack_size: 0,
             resource_table: 0,
             stack_top: 0,
@@ -1899,7 +1903,7 @@ impl Engine {
         self.write32(info_out, info)?;
         self.write32(previous_out, previous)?;
         self.write32(globals_out, globals)?;
-        self.make_start_chunks()?;
+        self.make_start_chunks(globals)?;
         self.app_info = info;
         self.write32(a5, info)?;
         self.cpu.registers.a[5] = a5;
@@ -2202,6 +2206,8 @@ pub(super) struct Program {
     open: Vec<u32>,
     /// Where its code begins.
     entry: u32,
+    /// What its start made in the dynamic heap.
+    start_chunks: Vec<u32>,
 }
 
 /// `sysAppLaunchFlagNewGlobals`, and the flag the system adds that the
@@ -2563,7 +2569,12 @@ impl Engine {
             kept: self.registers_kept(),
             open: self.databases_open(),
             entry: self.own_entry,
+            start_chunks: std::mem::take(&mut self.start_chunks),
         };
+        if launch.2 & NEW_GLOBALS != 0 {
+            let table = self.rom_database(id).map(|_| self.resources.len());
+            self.make_launch_chunks(table)?;
+        }
         let Some(code) = self.resource(*b"code", 1).map(<[u8]>::to_vec) else {
             return fault("a program with no code 1");
         };
@@ -2629,6 +2640,7 @@ impl Engine {
         let done = self.launch.1;
         let globals = if self.app_info == 0 { 0 } else { self.read32(self.app_info + 24)? };
         let table = std::mem::take(&mut self.resource_table);
+        self.start_chunks.clear();
         self.free_program(table, globals, self.stack_top - self.stack_size)?;
         if done != 0 && self.is_chunk(done) {
             self.free(done, "a launch's block")?;
@@ -2676,6 +2688,7 @@ impl Engine {
             kept: self.registers_kept(),
             open: self.databases_open(),
             entry: std::mem::replace(&mut self.own_entry, self.probe_entry),
+            start_chunks: std::mem::take(&mut self.start_chunks),
         }
     }
 
@@ -2718,6 +2731,7 @@ impl Engine {
         self.launch = program.launch;
         self.running = program.running;
         self.own_entry = program.entry;
+        self.start_chunks = program.start_chunks;
         self.cpu.registers.d[3..8].copy_from_slice(&program.kept.0);
         self.cpu.registers.a[2..7].copy_from_slice(&program.kept.1);
     }
@@ -2736,6 +2750,7 @@ impl Engine {
         // With globals of its own, by `SysAppExit`.
         if self.launch.2 & NEW_GLOBALS != 0 {
             self.close_left_open(&program.open)?;
+            self.free_launched()?;
         }
         self.leave_program(program);
         self.cpu.registers.pc = resume;

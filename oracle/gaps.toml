@@ -395,3 +395,45 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "p6" }
 kind = "gap"
 reason = "The game waits five ticks at a time and moves by the ticks gone by. PalmLoom's comes to its waits 0.35 of a tick sooner than the reference's, 0.22 of it in one SysQSort of 362 walls (22.63 ticks for 22.85, traced; case:trapcost41 has the sort's own cost, so the program's comparison is what differs), and one wait, 742 ticks on, ends on the other side of an edge."
+
+[[gap]]
+case = "launchleaves"
+configuration = "iii-30-install"
+where = { function = "free", args = "at first, heap 1" }
+kind = "gap"
+reason = "The storage heap has 28 bytes fewer free on the reference, and 380 more of them in small runs, from before the program does anything: what installing the program beside it leaves. The cause is not found; the second chunk of a long list of resources, which PalmLoom does not make, is a candidate."
+
+[[gap]]
+case = "launchleaves"
+configuration = "iii-30-install"
+where = { function = "free", args = "one set, heap 1" }
+kind = "gap"
+reason = "The storage heap has 28 bytes fewer free on the reference, and 380 more of them in small runs, from before the program does anything: what installing the program beside it leaves. The cause is not found; the second chunk of a long list of resources, which PalmLoom does not make, is a candidate."
+
+[[gap]]
+case = "launchleaves"
+configuration = "iii-30-install"
+where = { function = "free", args = "three set, heap 1" }
+kind = "gap"
+reason = "The storage heap has 28 bytes fewer free on the reference, and 380 more of them in small runs, from before the program does anything: what installing the program beside it leaves. The cause is not found; the second chunk of a long list of resources, which PalmLoom does not make, is a candidate."
+
+[[gap]]
+case = "launchleaves"
+configuration = "iii-30-install"
+where = { function = "free", args = "clock set, heap 1" }
+kind = "gap"
+reason = "The storage heap has 28 bytes fewer free on the reference, and 380 more of them in small runs, from before the program does anything: what installing the program beside it leaves. The cause is not found; the second chunk of a long list of resources, which PalmLoom does not make, is a candidate."
+
+[[gap]]
+case = "launchleaves"
+configuration = "iii-30-install"
+where = { function = "free", args = "launched, heap 1" }
+kind = "gap"
+reason = "The storage heap has 28 bytes fewer free on the reference, and 380 more of them in small runs, from before the program does anything: what installing the program beside it leaves. The cause is not found; the second chunk of a long list of resources, which PalmLoom does not make, is a candidate."
+
+[[gap]]
+case = "launchleaves"
+configuration = "iii-30-install"
+where = { function = "free", args = "launched again, heap 1" }
+kind = "gap"
+reason = "The storage heap has 28 bytes fewer free on the reference, and 380 more of them in small runs, from before the program does anything: what installing the program beside it leaves. The cause is not found; the second chunk of a long list of resources, which PalmLoom does not make, is a candidate."

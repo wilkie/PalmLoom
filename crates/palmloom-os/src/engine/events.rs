@@ -199,6 +199,9 @@ pub(super) struct Events {
     pub(super) entered: u32,
     /// Seconds the clock has been set on by, from where it starts.
     pub(super) clock: u32,
+    /// The tick of the clock's next midnight, as it was last set
+    /// (`Engine::midnight_from`), or of the last it passed since.
+    pub(super) midnight: u32,
     /// The point the last nil or key event gave, in the window it was given
     /// in; window events give it again, in theirs.
     last: (i16, i16),
@@ -493,10 +496,25 @@ pub(super) enum Later {
     },
 }
 
+impl Later {
+    /// When it is.
+    fn at_mut(&mut self) -> &mut u32 {
+        match self {
+            Self::Tap { at, .. }
+            | Self::Stroke { at, .. }
+            | Self::Keys { at, .. }
+            | Self::Button { at, .. }
+            | Self::Key { at, .. }
+            | Self::Picture { at, .. } => at,
+        }
+    }
+}
+
 impl Default for Events {
     fn default() -> Self {
         Self {
             clock: 0,
+            midnight: super::time::FIRST_MIDNIGHT,
             queue: VecDeque::new(),
             ids: Vec::new(),
             busy: false,
@@ -746,6 +764,7 @@ impl Engine {
     pub(super) fn read_pen_requests(&mut self) {
         let sent = &self.machine.sent;
         let mut found = None;
+        let before = self.events.later.len();
         while let Some(end) = sent[self.events.read..].iter().position(|&b| b == b'\n') {
             let line = &sent[self.events.read..self.events.read + end];
             self.events.read += end + 1;
@@ -845,6 +864,7 @@ impl Engine {
                 found = Some((x as i16, y as i16, ms));
             }
         }
+        self.past_midnight(before, u32::MAX);
         if let Some((x, y, ms)) = found {
             self.events.touch = Some((x, y, self.events.ticks + ms / 10));
             self.events.presses.push((self.events.ticks, self.events.ticks + ms / 10, x));
@@ -894,7 +914,26 @@ impl Engine {
             }
         };
         self.events.later.push_back(later);
+        self.past_midnight(self.events.later.len() - 1, u32::MAX);
         true
+    }
+
+    /// What the host is to do, from the `first` of it on, put where its time
+    /// falls among the ticks, `STALL` of which the clock's midnight passes
+    /// uncounted (`midnight_from`): later by so many where it was put past
+    /// the midnight `before`, and sooner past the one there is now; within
+    /// the two seconds, at their start.
+    pub(super) fn past_midnight(&mut self, first: usize, before: u32) {
+        let (now, midnight) = (self.events.ticks, self.events.midnight);
+        for later in self.events.later.iter_mut().skip(first) {
+            let at = later.at_mut();
+            if before > now && *at > before {
+                *at += super::time::STALL;
+            }
+            if midnight > now && *at > midnight {
+                *at = at.saturating_sub(super::time::STALL).max(midnight);
+            }
+        }
     }
 
     /// A stroke drawn, its time passed: the pen down at its start, as the
@@ -2478,14 +2517,10 @@ impl Engine {
             Later::Button { .. } | Later::Keys { .. } | Later::Picture { .. } => true,
         });
         for later in &mut self.events.later {
-            let (Later::Tap { at, .. }
-            | Later::Stroke { at, .. }
-            | Later::Keys { at, .. }
-            | Later::Button { at, .. }
-            | Later::Key { at, .. }
-            | Later::Picture { at, .. }) = later;
+            let at = later.at_mut();
             *at = at.saturating_sub(slept + WAKING);
         }
+        self.events.midnight = self.midnight_from(self.events.ticks);
     }
 
     /// The button that woke the device: the keys queued before it let go

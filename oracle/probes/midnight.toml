@@ -1,0 +1,3 @@
+about = "Midnight passing under a program: the ticks and the seconds as each second turns, read in a loop and waited for"
+configurations = ["iii-30"]
+timeout = 300

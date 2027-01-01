@@ -3191,7 +3191,7 @@ those, and the seconds where the device has them (`clockwakes2`), programs
 that take a seed from the clock play the same game, and 25 of the 270 part,
 not all explained. BJ11's and PalmJongg's second runs part by
 midnight: the ROM's interrupt then waits for the clock's second to turn twice
-(+$19464), and no tick passes for two seconds, which ours does not follow.
+(+$19464), and no tick passes for two seconds (followed since: `midnight`).
 
 Lining up the calls of a program as the device makes them with ours, and
 looking where the time between them parts (`oracle/build/drift.py`), found
@@ -3255,6 +3255,16 @@ edge and not the form's. A resource of the system's costs by its place there,
 or by a pass through all 125 where it has none. Three gaps closed by it
 (`trapcost32`, `trapcost33`, one picture of `tjtaps`), and Pocket Racer's race
 keeps time.
+
+Midnight is followed. As the clock's day turns the ROM's interrupt lets no
+other in until the second has turned twice: two seconds pass, one tick is
+counted, and the clock goes from 23:59:59 to two seconds past (`midnight`).
+PalmJongg's and BPM2Delay's second runs, which pass it, agree for it. A program
+launched beside another left its globals and three chunks behind it in the
+dynamic heap, some 1,700 bytes each time; they are freed as it exits, and are
+the sizes `SysAppLaunch` makes, not the first program's (`launchleaves`,
+FPSUTPR3). A form it leaves open stays, as on the device. What a list costs to
+draw no longer reads its choices as texts where the program draws its rows.
 
 ## Risks
 

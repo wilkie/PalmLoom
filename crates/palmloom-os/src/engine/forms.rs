@@ -92,7 +92,7 @@ const LIST_DRAWN: u16 = 0x2000;
 const LIST_SCROLL_BAR: u16 = 0x0800;
 /// `ListType`'s `drawItemsCallback`, the program's own drawing of its
 /// items [documented: `List.h`].
-const LIST_DRAW_FUNCTION: u32 = 28;
+pub(super) const LIST_DRAW_FUNCTION: u32 = 28;
 
 /// The scroll button's lower half, as a key.
 const PAGE_DOWN_KEY: u16 = 0x000C;
