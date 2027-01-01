@@ -3266,6 +3266,17 @@ the sizes `SysAppLaunch` makes, not the first program's (`launchleaves`,
 FPSUTPR3). A form it leaves open stays, as on the device. What a list costs to
 draw no longer reads its choices as texts where the program draws its rows.
 
+A program launched beside another costs what its file says: the launch and the
+start-up look for its `pref` 0, `code` 1, `code` 0 and `data` 0 one resource at
+a time, and clear and unpack its globals (sixteen programs traced call by call).
+The same for each program `TimSetSeconds` tells of the time, which takes longer
+the second time and the third. A search for databases gone on with costs by
+where it is, among memory's or the ROM's or from the one to the other, and an
+application's preference by whether it is kept and how many are kept before it
+(`trapcost50`, `trapcost51`). Programs installed with another keep within 0.03
+ticks of the device from their start through a launch, and Bridge, which deals
+by the ticks, deals the device's hand.
+
 ## Risks
 
 

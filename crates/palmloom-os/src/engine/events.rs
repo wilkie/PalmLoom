@@ -202,6 +202,8 @@ pub(super) struct Events {
     /// The tick of the clock's next midnight, as it was last set
     /// (`Engine::midnight_from`), or of the last it passed since.
     pub(super) midnight: u32,
+    /// How many times the program has set the clock.
+    pub(super) times_set: u32,
     /// The point the last nil or key event gave, in the window it was given
     /// in; window events give it again, in theirs.
     last: (i16, i16),
@@ -515,6 +517,7 @@ impl Default for Events {
         Self {
             clock: 0,
             midnight: super::time::FIRST_MIDNIGHT,
+            times_set: 0,
             queue: VecDeque::new(),
             ids: Vec::new(),
             busy: false,

@@ -894,6 +894,7 @@ impl Engine {
         // case:clockwakes].
         let asked = self.arg32(0)?;
         let seconds = asked.wrapping_add(u32::from(asked % 60 == 0));
+        self.events.times_set += 1;
         let now = CLOCK_START.wrapping_add(seconds_of(self.events.ticks));
         self.events.clock = seconds.wrapping_sub(now);
         let before = self.events.midnight;

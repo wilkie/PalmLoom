@@ -1,0 +1,104 @@
+{
+  "case": "trapcost51",
+  "caseHash": "sha256:1888055a6bd7f6910b7a5f2d4dd7a05fa5c726737b2c710e4e68dc85f4002d7e",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "967"
+        },
+        {
+          "args": "PrefGetAppPreferences of none, 100",
+          "function": "ticks",
+          "result": "152"
+        },
+        {
+          "args": "PrefGetAppPreferences, 100",
+          "function": "ticks",
+          "result": "127"
+        },
+        {
+          "args": "PrefSetAppPreferences again, 100",
+          "function": "ticks",
+          "result": "143"
+        },
+        {
+          "args": "PrefSetAppPreferences the first time, 20",
+          "function": "ticks",
+          "result": "38"
+        },
+        {
+          "args": "PrefGetAppPreferencesV10 of none, 100",
+          "function": "ticks",
+          "result": "157"
+        },
+        {
+          "args": "PrefGetAppPreferencesV10, 100",
+          "function": "ticks",
+          "result": "132"
+        },
+        {
+          "args": "PrefSetAppPreferencesV10 again, 100",
+          "function": "ticks",
+          "result": "161"
+        },
+        {
+          "args": "programs, 40",
+          "function": "ticks",
+          "result": "100"
+        },
+        {
+          "args": "programs, 40",
+          "function": "found",
+          "result": "13"
+        },
+        {
+          "args": "panels, 40",
+          "function": "ticks",
+          "result": "87"
+        },
+        {
+          "args": "panels, 40",
+          "function": "found",
+          "result": "8"
+        },
+        {
+          "args": "data, 40",
+          "function": "ticks",
+          "result": "89"
+        },
+        {
+          "args": "data, 40",
+          "function": "found",
+          "result": "6"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

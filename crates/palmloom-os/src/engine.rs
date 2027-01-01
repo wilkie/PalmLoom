@@ -564,6 +564,11 @@ impl Engine {
     /// A database of the program's own, put on the device after it by the
     /// host's installer: after the reset's, so after `read_fonts`.
     pub fn install(&mut self, image: &[u8]) -> Result<(), Stop> {
+        // Past this one too the program's launch looks five times for the
+        // saved preferences: 147,534 clocks each alone and 152,210 with one
+        // beside it (case:launchinstall and case:trapcost40, traced).
+        const PASSED: u64 = 5 * 4_676;
+        self.cpu.cycles += PASSED;
         self.installed_database(image).map(|_| ())
     }
 
@@ -2248,11 +2253,16 @@ impl Engine {
         // What the launch costs before the program's own first call: 178,000
         // to 251,000 clocks for eight of the ROM's, traced, by its code and
         // its place among them, the mean taken; of a program installed
-        // beside the case's own, 125,000 to 135,000 past what
-        // `SysAppStartup` is charged (13 programs of 10 to 60 resources,
-        // each twice, traced; case:launchbeside, case:launchbeside2).
-        self.cpu.cycles += if self.rom_database(id).is_some() { 208_000 } else { 130_500 };
-        self.launch_program(id, (command, block, flags | DATA_RELOCATED), result, None)
+        // beside the case's own, what its resources say (`launch_cost`).
+        let beside = self.rom_database(id).is_none();
+        if !beside {
+            self.cpu.cycles += 208_000;
+        }
+        self.launch_program(id, (command, block, flags | DATA_RELOCATED), result, None)?;
+        if beside {
+            self.cpu.cycles += self.launch_cost() as u64;
+        }
+        Ok(())
     }
 
     /// `Err SysLibFind(const Char *nameP, UInt16 *refNumP)`: the IR
@@ -2749,6 +2759,10 @@ impl Engine {
         let answer = self.cpu.registers.d[0];
         // With globals of its own, by `SysAppExit`.
         if self.launch.2 & NEW_GLOBALS != 0 {
+            // 35,700 to 38,200 clocks from that to what the launcher of it
+            // calls next (12 of 16 programs, traced; 55,000 and 96,000 of two
+            // that leave chunks behind).
+            self.cpu.cycles += 36_300;
             self.close_left_open(&program.open)?;
             self.free_launched()?;
         }

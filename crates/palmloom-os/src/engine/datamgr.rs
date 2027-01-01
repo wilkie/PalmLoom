@@ -196,10 +196,6 @@ fn no_header<T>() -> Result<T, Stop> {
     Err(Stop::Fatal { file: "MemoryMgrNew.c", line: 3009, message: "Nill ID" })
 }
 
-/// The next database of a search by type or creator gone on with: twelve
-/// programs' in 1.6 ticks past the first's (case:trapcost39).
-const GONE_ON: u64 = 21_750;
-
 impl Engine {
     /// Whether a database in RAM is of that type and creator.
     pub(super) fn ram_database_of(&self, kind: u32, creator: u32) -> bool {
@@ -291,6 +287,23 @@ impl Engine {
     pub(super) fn made_programs(&self) -> f64 {
         let programs = self.dm.databases.iter().filter(|held| held.program_made && held.kind == u32::from_be_bytes(*b"appl"));
         f64::from(u32::try_from(programs.count()).unwrap_or(u32::MAX))
+    }
+
+    /// What looking for a `pref` 0 and a `code` 1 costs as each of them is
+    /// launched, as `launch_cost` has it.
+    pub(super) fn made_programs_searched(&self) -> f64 {
+        let place = |held: &Database, kind: [u8; 4], id: u16| {
+            let kind = u32::from_be_bytes(kind);
+            held.resources.iter().position(|resource| resource.kind == kind && resource.id == id)
+        };
+        let programs = self.dm.databases.iter().filter(|held| held.program_made && held.kind == u32::from_be_bytes(*b"appl"));
+        programs
+            .map(|held| {
+                let all = held.resources.len();
+                let (pref, code) = (place(held, *b"pref", 0), place(held, *b"code", 1));
+                super::cost::searched(pref.unwrap_or(all) + code.unwrap_or(all), pref.is_some())
+            })
+            .sum()
     }
 
     pub(super) fn made_databases(&self) -> f64 {
@@ -3030,7 +3043,8 @@ impl Engine {
             let to = found.map(|(_, id)| id).filter(|_| !latest);
             self.cpu.cycles += self.search_clocks(to, any) as u64;
         } else {
-            self.cpu.cycles += GONE_ON;
+            let to = found.map_or(all.len(), |(index, _)| index);
+            self.cpu.cycles += self.gone_on_clocks(from, to, all.len()) as u64;
         }
         let Some((index, id)) = found else {
             // The card and the ID nought then [read out: +$E9F4; measured:
@@ -3053,7 +3067,7 @@ impl Engine {
     /// `List` and `OnTap`, traced, and case:trapcost26). Of the reset's the
     /// Address Book's is the fifth; the others, their places not told here,
     /// are taken for the sixth. A search gone on with, but of the latest
-    /// versions only, takes `GONE_ON`.
+    /// versions only, takes `gone_on_clocks`.
     fn search_clocks(&self, found: Option<u32>, any: bool) -> f64 {
         const MORE: f64 = 9_310.0;
         const ADDRESS: u32 = u32::from_be_bytes(*b"addr");
@@ -3080,6 +3094,34 @@ impl Engine {
             }
         };
         9_275.0 + MORE * before + 15_800.0
+    }
+
+    /// What a search by type and creator gone on with costs, from the
+    /// `from`th database to the `to`th of `all`: 6,400 clocks to go on among
+    /// memory's, 9,305 for each passed and 16,150 as one is found; 2,200
+    /// among the ROM's, 4,934 and 11,610, or 6,100 where none is; and 12,470
+    /// to go from the one to the other (the calls of 16 programs that look for
+    /// every other, traced, each to within 10 but for the interrupt's;
+    /// case:trapcost39).
+    fn gone_on_clocks(&self, from: usize, to: usize, all: usize) -> f64 {
+        let count = |n: usize| f64::from(u32::try_from(n).unwrap_or(u32::MAX));
+        let memory = all - self.rom_databases.len();
+        let passed = 9_305.0 * count(to.min(memory).saturating_sub(from)) + 4_934.0 * count(to.saturating_sub(from.max(memory)));
+        let start = if from > memory {
+            2_200.0
+        } else if to < memory {
+            6_400.0
+        } else {
+            12_470.0
+        };
+        let end = if to < memory {
+            16_150.0
+        } else if to < all {
+            11_610.0
+        } else {
+            6_100.0
+        };
+        start + passed + end
     }
 
     /// A made database's name, version and `tAIN` 1000's handle, if it has
@@ -3585,6 +3627,17 @@ impl Engine {
         let (at, _) = self.handle_chunk(resource.handle)?;
         let size = self.handle_size(resource.handle)?;
         Ok(Some((0..size).map(|offset| self.byte(at + offset)).collect::<Result<_, _>>()?))
+    }
+
+    /// How many preferences a search for one passes: those kept before it,
+    /// or all where it is not kept, past the ones there are from the reset.
+    pub(super) fn preferences_passed(&self, saved: bool, creator: u32, id: u16) -> u64 {
+        const FROM_RESET: usize = 2;
+        self.preferences_database(saved).map_or(0, |database| {
+            let all = &database.resources;
+            let at = all.iter().position(|resource| resource.kind == creator && resource.id == id);
+            at.unwrap_or(all.len()).saturating_sub(FROM_RESET) as u64
+        })
     }
 
     /// A program's preference set in a preferences' database: its resource

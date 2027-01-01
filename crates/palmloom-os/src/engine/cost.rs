@@ -45,6 +45,12 @@ pub(super) struct Live {
     handles: u32,
 }
 
+/// What is looked for in a program as it is launched: 392 clocks a resource
+/// passed, and 12,560 to read its `pref` 0 where it has one.
+pub(super) fn searched(passed: usize, read: bool) -> f64 {
+    392.0 * f64::from(u32::try_from(passed).unwrap_or(u32::MAX)) + if read { 12_560.0 } else { 0.0 }
+}
+
 impl Engine {
     /// Charges `FrmHandleEvent` of a pen come down for the objects it looks
     /// at: each asked its kind, those the pen can be on whether they are
@@ -143,17 +149,7 @@ impl Engine {
             // TimGetSeconds: 2,271.5, the loop's own taken away (40,000 in
             // 577 ticks; case:trapcost19).
             0xA0F5 => 2_271.5,
-            // TimSetSeconds: the system launching each program to tell
-            // it the time has changed: 58.9 ticks to the time it is, 59.0
-            // to another, less 6,000 (case:trapcost17; ten of the time it is, 589
-            // ticks, and twenty of a day later and back, 1,180).
-            0xA0F6 => {
-                let same = self.arg32(0)? == self.seconds_now();
-                // And 3.9 ticks for each installed beside it (five sets
-                // in 314 ticks for 294, case:trapcost40).
-                let beside = 3.9 * TICK * self.made_programs();
-                beside + if same { 58.9 * TICK } else { 59.0 * TICK - 6_000.0 }
-            }
+            0xA0F6 => self.time_set_cost()?,
             0xA306 => self.flp_em_cost()?,
             0xA0C2 => 669.0,
             // EvtEnqueueKey, and EvtFlushKeyQueue (case:trapcost45).
@@ -245,18 +241,18 @@ impl Engine {
             // Launched without globals, as Find's programs are, none of it:
             // 0.012 ticks to `SysAppExit` (27 traced).
             0xA08F if self.launch.2 & super::NEW_GLOBALS == 0 => 1_000.0,
+            0xA08F if self.launched_beside() => self.start_cost(),
             0xA08F => {
                 let passed = self.own_position(*b"code", 0)
                     + self.own_position(*b"data", 0)
                     + f64::from(u32::try_from(self.resources.len()).unwrap_or(u32::MAX));
                 self.globals_cost() + 391.0 * (passed - 6.0)
             }
-            // PrefGetAppPreferencesV10, finding nothing (prefv10):
-            // 2,000 in 2,994 ticks from a probe of 4 resources, and a
-            // search through the program's own, as `DmGetResource`'s; two
-            // chunks made in it, the heap walked for each (PJongg's 177
-            // blocks 25,000 more, traced).
-            0xA22E => 245_800.0 + self.own_search(4) + 2.0 * self.heap_walk().max(0.0),
+            // PrefGetAppPreferencesV10 of one that is kept (44 traced, 193,000
+            // to 207,000 past its one search and its two chunks made, the
+            // heap walked for each: PJongg's 177 blocks 25,000 more); of none,
+            // `pref_get_app_preferences_v10` adds what it has.
+            0xA22E => super::prefs::FOUND + 4_680.0 * self.made_databases() + 2.0 * self.heap_walk().max(0.0),
             // FtrGet of the system's version (1,000 in 128 ticks),
             // PrefGetPreference of the time format (100 in 129),
             // PrefSetAppPreferencesV10 of 8 bytes (50 in 70), and
@@ -271,10 +267,9 @@ impl Engine {
             // (case:trapcost39, case:trapcost40).
             0xA2D1 => 213_200.0 + 4_940.0 * self.made_databases(),
             0xA2D2 => 220_600.0 + 4_940.0 * self.made_databases(),
-            // As case:trapcost9 has it of the probe's few resources and
-            // Tank!'s seventeen; of more, looked through (Solitaire's 106,
-            // traced, 20,000 more still).
-            0xA22F => 230_400.0 + self.own_search(17).max(0.0) + 2.0 * self.heap_walk().max(0.0),
+            // As case:trapcost9 has it; the first time, the program's own are
+            // looked through too (`pref_set_app_preferences_v10`).
+            0xA22F => 230_700.0 + 4_940.0 * self.made_databases() + 2.0 * self.heap_walk().max(0.0),
             0xA04A => 14_300.0,
             0xA11E => self.pen_cost(),
             // EvtAddEventToQueue with EvtGetEvent taking the event back
@@ -479,8 +474,13 @@ impl Engine {
             }
             // DmDatabaseInfo, DmSetDatabaseInfo, DmNewHandle, DmSet and
             // MemLocalIDToLockedPtr, as DietLog sets up its databases.
-            // One of the ROM's, its header where it is, 6,830 (traced).
-            0xA046 => if self.rom_database(self.arg32(2)?).is_some() { 6_830.0 } else { 10_900.0 },
+            // One of the ROM's, its header where it is, 6,830 with its name
+            // asked for and 5,985 without (traced).
+            0xA046 => match (self.rom_database(self.arg32(2)?).is_some(), self.arg32(6)? == 0) {
+                (true, true) => 5_985.0,
+                (true, false) => 6_830.0,
+                (false, _) => 10_900.0,
+            },
             0xA047 => 12_150.0,
             // DmNewHandle: 16,300 and 128 a resource of the program's, the
             // storage heap looked through past them (14 calls of 11
@@ -796,9 +796,59 @@ impl Engine {
         Ok(3_920.0 + 1.0453 * height * (175.65 + 1.0638 * width))
     }
 
+    /// `TimSetSeconds`: the system launching each program to tell it the
+    /// time has changed: 58.8 ticks to the time it is and to another (ten
+    /// of the time it is 589 ticks, twenty of a day later and back 1,180,
+    /// case:trapcost17); for each installed beside it 3.7 and what is
+    /// looked for in it (`launch_cost`): 16 programs' to within 0.02, but
+    /// two that do something at it, traced; and more the second time and
+    /// the third, 12,000 clocks and 22,000, the heap looked through further
+    /// for a chunk, little more after (five sets in 314 ticks, traced call
+    /// by call, case:trapcost40).
+    fn time_set_cost(&self) -> Result<f64, super::Stop> {
+        let same = self.arg32(0)? == self.seconds_now();
+        let beside = 3.7 * TICK * self.made_programs() + self.made_programs_searched();
+        let again = match self.events.times_set {
+            0 => 0.0,
+            1 => 12_000.0,
+            _ => 22_000.0,
+        };
+        Ok(beside + again + if same { 58.79 * TICK } else { 58.84 * TICK })
+    }
+
+    /// Whether what runs is a program `SysAppLaunch` ran, and not the ROM's.
+    fn launched_beside(&self) -> bool {
+        self.running.is_some_and(|id| self.rom_database(id).is_none())
+            && self.forms.waiting.iter().any(|waiting| matches!(waiting, super::forms::Waiting::Launched { .. }))
+    }
+
+    /// From `SysAppLaunch` of a program installed beside the case's own to
+    /// its `SysAppStartup`: its `pref` 0 and its `code` 1 looked for, 392 a
+    /// resource passed, and 12,560 to read the first where it has one (16
+    /// programs of 9 to 81 resources, traced call by call; of them
+    /// case:launchbeside's and case:launchbeside2's).
+    pub(super) fn launch_cost(&self) -> f64 {
+        let place = |kind, id| self.resources.iter().position(|(k, i, _)| k.0 == kind && *i == id);
+        let (pref, code, all) = (place(*b"pref", 0), place(*b"code", 1), self.resources.len());
+        72_855.0 + searched(pref.unwrap_or(all) + code.unwrap_or(all), pref.is_some())
+    }
+
+    /// Such a program's `SysAppStartup`, past what unpacking its globals
+    /// and relocating them is charged (`unpack_data`): its `code` 0 and
+    /// `data` 0 looked for, and its globals cleared (the same 16).
+    fn start_cost(&self) -> f64 {
+        let passed = self.own_position(*b"code", 0) + self.own_position(*b"data", 0);
+        47_900.0 + 392.0 * passed + 848.0 + 7.5 * self.globals_bytes()
+    }
+
     /// What `SysAppStartup` costs past the 300 bytes of globals of the
     /// programs the launch was fitted to.
     fn globals_cost(&self) -> f64 {
+        7.47 * (self.globals_bytes() - 300.0)
+    }
+
+    /// The bytes of the program's globals, as its `code` 0 says.
+    fn globals_bytes(&self) -> f64 {
         let bytes = self
             .resource(*b"code", 0)
             .filter(|code| code.len() >= 8)
@@ -806,7 +856,7 @@ impl Engine {
                 u32::from_be_bytes([code[0], code[1], code[2], code[3]])
                     .saturating_add(u32::from_be_bytes([code[4], code[5], code[6], code[7]]))
             });
-        7.47 * (f64::from(bytes) - 300.0)
+        f64::from(bytes)
     }
 
     /// The resources of the program's own a search passes to find one: all

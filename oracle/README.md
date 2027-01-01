@@ -1264,6 +1264,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost49` | The same of bitmaps compressed by rows, every byte of a row changing, half, and none |
 | `midnight` | The ticks and the seconds as each second turns, past midnight, by a loop that reads the clock and by waits, a tap and a key due after |
 | `launchleaves` | What is free in the RAM's heaps as preferences and the clock are set and a program is launched and left, twice |
+| `trapcost50`, `trapcost51` | application preferences kept and not, and the search for databases gone on with, timed, alone and with a program installed beside |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

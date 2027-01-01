@@ -1,0 +1,4 @@
+about = "trapcost50 with a program of the collection beside it"
+with = ["game-fiveches"]
+configurations = ["iii-30-install"]
+timeout = 900

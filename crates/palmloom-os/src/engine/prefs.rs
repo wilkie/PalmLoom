@@ -112,6 +112,11 @@ const CHOICES: [Place; 37] = [
     Place::Long(72),
 ];
 
+/// What a program's preference that is kept takes to be got, in clocks:
+/// 100 in 124 ticks (case:trapcost50; 57 calls traced, most within 6,000),
+/// and 391 for each kept before it.
+pub(super) const FOUND: f64 = 205_000.0;
+
 impl Engine {
     /// Whether a program has set any preference that the preferences'
     /// databases do not follow: the password, a resource of Unsaved
@@ -243,17 +248,19 @@ impl Engine {
         );
         let saved = self.byte(self.cpu.registers.sp() + 14)? != 0;
         let kept = self.kept_app_preference(saved, creator, id)?;
+        self.cpu.cycles += 391 * self.preferences_passed(saved, creator, id);
         let Some(kept) = kept.filter(|kept| kept.len() >= 2) else {
-            // 245,050 clocks, saved or not, 391 for each of the program's
+            // 243,600 clocks, saved or not, 391 for each of the program's
             // resources, looked through first, and 4,680 for each database
-            // it has made (case:trapcost21, twenty made; 9 of 10 programs
-            // traced within 4,000); found, not measured, and nothing
-            // charged.
-            self.cpu.cycles += 245_050 + 391 * self.resources.len() as u64 + 4_680 * self.made_databases() as u64;
+            // it has made (100 in 149 ticks, case:trapcost50; twenty made,
+            // case:trapcost21; 9 of 10 programs traced within 4,000).
+            self.cpu.cycles += 243_600 + 391 * self.resources.len() as u64 + 4_680 * self.made_databases() as u64;
             self.cpu.registers.d[0] = NONE_FOUND;
             self.set_last_error(super::datamgr::ERR_RESOURCE_NOT_FOUND);
             return Ok(());
         };
+        // Found, the program's own are not looked through (13 traced).
+        self.cpu.cycles += FOUND as u64 + 4_680 * self.made_databases() as u64;
         let (version, bytes) = (u16::from_be_bytes([kept[0], kept[1]]), kept[2..].to_vec());
         let room = usize::from(self.read16(size_at)?);
         if prefs != 0 {
@@ -284,10 +291,13 @@ impl Engine {
         // case:appprefsdb]; where the reset made none, here.
         let mut kept = version.to_be_bytes().to_vec();
         kept.extend_from_slice(&bytes);
-        // 232,100 clocks set again, and 110,000 more the first time (Lode
-        // Runner's two and Weight Log's, traced).
+        // 230,700 clocks set again, and the first time 306,400 and 391 for
+        // each of the program's resources, looked through (100 in 140 ticks
+        // and 20 in 37, case:trapcost50; 15 programs' first traced some
+        // 8,000 dearer).
         let again = self.preference_kept(saved, creator, id)?;
-        self.cpu.cycles += if again { 232_100 } else { 342_100 };
+        let first = 306_400 + 391 * self.resources.len() as u64;
+        self.cpu.cycles += if again { 230_700 } else { first } + 4_940 * self.made_databases() as u64;
         self.preference_sought(again);
         if !self.set_app_preference(saved, creator, id, &kept)? {
             self.prefs.set.insert((creator, id, saved), (version, bytes));
@@ -375,6 +385,13 @@ impl Engine {
         let (creator, version) = (self.arg32(0)?, self.arg16(4)?);
         let (prefs, size) = (self.arg32(6)?, self.arg16(10)?);
         let kept = self.kept_app_preference(true, creator, 0)?;
+        self.cpu.cycles += 391 * self.preferences_passed(true, creator, 0);
+        if kept.is_none() {
+            // The program's own looked through after, and the ROM's: from a
+            // probe of 4 resources 245,800 in all, 2,000 in 2,994 ticks
+            // (case:prefv10), and 390 for each more.
+            self.cpu.cycles += 39_240 + 390 * self.resources.len() as u64;
+        }
         self.preference_sought(kept.is_some());
         let found = kept.filter(|kept| kept.len() == usize::from(size) + 2 && kept[..2] == version.to_be_bytes());
         if let Some(kept) = &found {
@@ -397,12 +414,16 @@ impl Engine {
             .collect::<Result<Vec<_>, _>>()?;
         let mut kept = version.to_be_bytes().to_vec();
         kept.extend_from_slice(&bytes);
-        // The first time, 89,000 clocks more than `cost.rs` has of one set
-        // again (Tank!'s and Salvo's, traced).
+        // The first time, 84,600 clocks more than `cost.rs` has of one set
+        // again, and 720 for each of the program's resources (nine programs
+        // of 10 to 81, traced, within 10,000).
         let again = self.preference_kept(true, creator, 0)?;
         if !again {
-            self.cpu.cycles += 89_000;
+            self.cpu.cycles += 84_600 + 720 * self.resources.len() as u64;
         }
+        // Each kept before it is passed, 1,410 in all (21 of them, 100 in
+        // 158 ticks for 140, case:trapcost50).
+        self.cpu.cycles += 1_410 * self.preferences_passed(true, creator, 0);
         self.preference_sought(again);
         if !self.set_app_preference(true, creator, 0, &kept)? {
             self.prefs.set.insert((creator, 0, true), (version, bytes));
