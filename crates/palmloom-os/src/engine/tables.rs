@@ -1741,6 +1741,11 @@ impl Engine {
 }
 
 impl Engine {
+    /// Whether a table is to be edited at all.
+    pub(super) fn table_editable(&self, table: u32) -> Result<bool, Stop> {
+        Ok(self.read16(table + ATTR)? & EDITABLE != 0)
+    }
+
     /// The table's own field, where the table is editing.
     pub(super) fn table_editing_field(&self, table: u32) -> Result<Option<u32>, Stop> {
         Ok((self.read16(table + ATTR)? & EDITING != 0).then_some(table + TABLE_FIELD))
@@ -1862,7 +1867,7 @@ impl Engine {
     pub(super) fn tbl_handle_event(&mut self) -> Answer {
         let (table, event) = (self.table_arg()?, self.arg32(4)?);
         let kind = self.read16(event)?;
-        if self.read16(table + ATTR)? & EDITABLE == 0 {
+        if !self.table_editable(table)? {
             self.cpu.registers.d[0] = 0;
             return Ok(());
         }

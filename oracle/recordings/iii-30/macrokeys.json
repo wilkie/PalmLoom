@@ -1,0 +1,174 @@
+{
+  "case": "macrokeys",
+  "caseHash": "sha256:e376b8d83922b7e61dbc61c6de17053484efd80fdb58f5f3a4c1b5a6347402ea",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 35,172 65,172 65,208 after 1700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,172 60,182 60,198 38,208 after 3100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "*td",
+          "function": "keys",
+          "result": "158 116 100 8 8 8 65 "
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 35,172 65,172 65,208 after 1700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 35,172 65,172 65,208 after 3100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "*tt",
+          "function": "keys",
+          "result": "158 116 116 8 8 8 66:31+4 "
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 64,174 40,175 38,186 62,194 60,206 36,207 after 1700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 35,172 65,172 65,208 after 3100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "*st",
+          "function": "keys",
+          "result": "158 115 116 8 8 8 99+43 "
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,172 60,182 60,198 38,208 after 1700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,172 60,182 60,198 38,208 after 3100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "*dd",
+          "function": "keys",
+          "result": "158 100 100 8 8 8 97 98 "
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 64,174 40,175 38,186 62,194 60,206 36,207 after 1700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,172 60,182 60,198 38,208 after 3100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "*sd",
+          "function": "keys",
+          "result": "158 115 100 8 8 8 68:10+8 "
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 38,172 38,208 38,172 60,182 60,198 38,208 after 1700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 35,172 65,172 65,208 after 3100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "*dt",
+          "function": "keys",
+          "result": "158 100 116 8 8 8 17215 "
+        },
+        {
+          "args": "stroke 35,190 65,190 50,172 50,208 after 300",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 64,174 40,175 38,186 62,194 60,206 36,207 after 1700",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "stroke 64,174 40,175 38,186 62,194 60,206 36,207 after 3100",
+          "function": "pen",
+          "result": "1000"
+        },
+        {
+          "args": "*ss",
+          "function": "keys",
+          "result": "158 115 115 8 8 8 120 121 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

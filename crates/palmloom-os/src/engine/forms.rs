@@ -1666,6 +1666,11 @@ impl Engine {
                 let (TABLE, table) = self.object(form, focus)? else {
                     return Ok(false);
                 };
+                // A table not to be edited takes none [read out: +$4E0A4;
+                // measured: case:unrun3#put in].
+                if !self.table_editable(table)? {
+                    return Ok(false);
+                }
                 self.table_height_changed(table, event).map(|()| true)
             }
             MENU_EVENT => match self.focused_field(form)? {

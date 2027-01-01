@@ -1,0 +1,3 @@
+about = "Shortcuts whose expansions hold keys in hexadecimal digits, and the bytes 2 and 3"
+configurations = ["iii-30"]
+timeout = 300

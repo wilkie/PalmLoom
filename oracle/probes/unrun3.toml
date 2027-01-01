@@ -1,0 +1,3 @@
+about = "More that no other recording reached: a drag back to its start, a table left, grown and shortened, ErrLongJump, and calls that are fatal"
+configurations = ["iii-30"]
+timeout = 300

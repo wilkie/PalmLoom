@@ -560,9 +560,12 @@ impl Engine {
     /// time [measured: case:graffitishortcut3, 2:02 am]; any other but one
     /// its characters [measured: case:graffitishortcut, lu, br and me]. A
     /// 1 in it, and what is after it is a key: its character, its code and
-    /// its modifiers, of four digits in hexadecimal each; a 3, and the byte
-    /// after it is a thing to do [read out: Palm III ROM 3.0 +$1F81C;
-    /// measured: case:dotshortcuts].
+    /// its modifiers, of four digits in hexadecimal each, the modifiers'
+    /// as many as are left (fewer before them, or a 1 not the first, and
+    /// the device reads what is past the expansion's end); a 2, and it and
+    /// the byte after it type nothing; a 3, and the byte after it is a thing
+    /// to do [read out: Palm III ROM 3.0 +$1F81C, +$1F93E; measured:
+    /// case:dotshortcuts, case:macrokeys].
     fn expand_shortcut(&mut self, expansion: &[u8]) -> Answer {
         let expansion = self.stamps_put_in(expansion)?;
         let mut rest = expansion.as_slice();
@@ -580,6 +583,7 @@ impl Engine {
                     self.enqueue_key([digits(0, 4), digits(4, 8), digits(8, after.len())]);
                     return Ok(());
                 }
+                2 => rest = after.get(1..).unwrap_or(&[]),
                 3 => {
                     let Some((&act, after)) = after.split_first() else {
                         return fault("a shortcut's act with none after it");
@@ -1033,10 +1037,11 @@ impl Engine {
     /// `void ErrLongJump(ErrJumpBuf buf, Int16 result)`: the registers
     /// `ErrSetJump` kept put back, and it returns again, answering the
     /// result [measured: case:errjump, by `ErrThrow`], out of code the
-    /// system called back too [measured: case:errjumpout].
+    /// system called back too [measured: case:errjumpout]; of nought, 1
+    /// [read out: Palm III ROM 3.0 +$13EE6; measured: case:unrun3].
     pub(super) fn err_long_jump(&mut self) -> Answer {
         let (buffer, result) = (self.arg32(0)?, self.arg16(4)?);
-        self.long_jump(buffer, result)
+        self.long_jump(buffer, if result == 0 { 1 } else { result })
     }
 
     fn long_jump(&mut self, buffer: u32, result: u16) -> Answer {

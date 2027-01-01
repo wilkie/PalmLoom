@@ -2974,6 +2974,17 @@ by negative sizes and destructively, a window off the screen there is no room
 for, a bitmap with a table of colours, and the memory calls of chunks they are
 not for.
 
+And the next, 96.8% run, found three small ones (`unrun3`, `macrokeys`). In a
+shortcut's expansion a byte 2 and the one after it type nothing, where they
+were typed. A table not to be edited takes no height's event from the form
+whose focus it has; such a program was stopped. And `ErrLongJump` with nought
+answers 1. Right as they were: text dragged over and back to where the drag
+began, a table's label left while another is selected, a row grown till rows
+are taken off the table's top and made shorter again, a shortcut's key in
+hexadecimal digits, and what is fatal of a table with the focus, a form with
+no handler or none to return to, `FrmActiveState`, the clipboard's formats and
+a full event queue.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |
