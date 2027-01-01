@@ -2806,6 +2806,23 @@ Left out, for a seed or an animation's frame: `decider`, `froggy`, `galax`,
 `sbattle` and `tinylife`; and the end of `microtre`, whose insertion point's
 blink hangs, after a tap in a field with no text, on what the ROM's stack held.
 
+And what the second plays had found in passing looked for on purpose, by
+probes made at random: taps and buttons made while a program sleeps, then
+an alert, a dialog, a popup list or the form's own events come late to
+them (`latezoo`); lists of categories and of 1 to 30 items popped up
+anywhere, paged and tapped (`catzoo`); bits saved and put back under clips
+in one window or another (`savezoo`). What they showed, mended:
+`WinSaveBits` saves from the draw window, by its clip, not from the
+display; bits it kept compressed cannot be cut on the left or above, and
+the ROM stops with "Invalid Params" where a clip does (`savedcut`); a
+loop come late reads the keys and the buttons before the taps, whichever
+were first; the pen put down with no window active makes the one under it
+so; and `CategorySelect` leaves the trigger and the name it was given
+where the item chosen is the one selected already. One row of bits saved
+runs past its chunk on the device and spoils its heap: not modelled, and
+the probes save two at least. Not yet tried so: drags, menus and tables
+come late to, and bits saved in a dialog.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -1,0 +1,3 @@
+about = "Lists of categories and of items, made at random, popped up, paged and tapped, seed 3"
+configurations = ["iii-30"]
+timeout = 900

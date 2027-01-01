@@ -1,0 +1,3 @@
+about = "Saved bits put back under clips that cut them on each side, kept compressed or not, their fatal errors caught"
+configurations = ["iii-30"]
+timeout = 300

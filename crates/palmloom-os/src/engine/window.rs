@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 
 use super::memory::DYNAMIC;
-use super::{Answer, Engine, Stop, fault, save_clocks};
+use super::{Answer, Engine, Stop, fatal, fault, save_clocks};
 
 /// The display, in pixels each way [measured: case:draw#window].
 pub(super) const SCREEN: i32 = 160;
@@ -1592,6 +1592,7 @@ impl Engine {
         let at = (self.coord(12)?, self.coord(14)?);
         // An enum is a byte, in the high half of its word.
         let mode = u16::from(self.byte(self.cpu.registers.sp() + 16)?);
+        self.whole_or_fatal(&from, &to, [left, top, width, height], at)?;
         let from = self.expanded(from)?;
         self.copy(from, to, [left, top, width, height], at, mode)
     }
@@ -1653,7 +1654,7 @@ impl Engine {
     /// and the processor's time the device spends compressing them, a line
     /// at a time, charged (`save_cost`).
     pub(super) fn save_bits(&mut self, bounds: [i32; 4]) -> Result<u32, Stop> {
-        match self.saved_bits(bounds)? {
+        match self.saved_bits(self.display, bounds)? {
             0 => fault("the bits behind something kept with no room for them: not measured"),
             saved => Ok(saved),
         }
@@ -1662,14 +1663,18 @@ impl Engine {
     /// `save_bits`, or nil with no room. Bits it compresses are left as
     /// they compress, in a chunk no bigger than they are [read out: Palm
     /// III ROM 3.0 +$4AA44; measured: case:heapcalls#WinSaveBits].
-    fn saved_bits(&mut self, [left, top, width, height]: [i32; 4]) -> Result<u32, Stop> {
+    fn saved_bits(
+        &mut self,
+        window: u32,
+        [left, top, width, height]: [i32; 4],
+    ) -> Result<u32, Stop> {
         let Some(saved) = self.offscreen(width, height)? else {
             return Ok(0);
         };
-        let display = self.window(self.display)?;
+        let from = self.window(window)?;
         self.write16(saved.bits, 0)?;
-        self.copy(display, saved, [left, top, width, height], (0, 0), 0)?;
-        let (clocks, compressed, packed) = self.save_cost(&saved, (left, top), display.height)?;
+        self.copy(from, saved, [left, top, width, height], (0, 0), 0)?;
+        let (clocks, compressed, packed) = self.save_cost(&saved, &from, (left, top))?;
         self.cpu.cycles += clocks as u64;
         self.saved.insert(saved.handle, compressed);
         if compressed.is_some() {
@@ -1690,12 +1695,38 @@ impl Engine {
     fn restore_bits_in(&mut self, window: u32, handle: u32, at: (i32, i32)) -> Answer {
         let saved = self.window(handle)?;
         let to = self.window(window)?;
+        self.whole_or_fatal(&saved, &to, [0, 0, saved.width, saved.height], at)?;
         let whole = self.expanded(saved)?;
         let compressed = self.saved.remove(&handle).flatten();
         let clocks = self.restore_cost(&saved, compressed, at, to.height)?;
         self.cpu.cycles += clocks as u64;
         self.copy(whole, to, [0, 0, saved.width, saved.height], at, 0)?;
         self.delete_window(saved, false)
+    }
+
+    /// Bits kept compressed are copied from their first row and column
+    /// only: where what both clips leave begins past either, the ROM stops
+    /// with an alert [read out: Palm III ROM 3.0 +$39ADC; measured:
+    /// case:savedcut].
+    fn whole_or_fatal(
+        &self,
+        from: &Window,
+        to: &Window,
+        [left, top, width, height]: [i32; 4],
+        at: (i32, i32),
+    ) -> Answer {
+        if !matches!(self.saved.get(&from.handle), Some(Some(_))) {
+            return Ok(());
+        }
+        let (dx, dy) = (at.0 - left, at.1 - top);
+        let x = left.max(from.clip.left).max(to.clip.left - dx);
+        let y = top.max(from.clip.top).max(to.clip.top - dy);
+        let right = (left + width).min(from.clip.right).min(to.clip.right - dx);
+        let bottom = (top + height).min(from.clip.bottom).min(to.clip.bottom - dy);
+        if x < right && y < bottom && (x, y) != (0, 0) {
+            return fatal("ScrDriverNew.c", 499, "Invalid Params");
+        }
+        Ok(())
     }
 
     /// A window as it is to copy from: one whose bits are kept compressed,
@@ -1746,9 +1777,8 @@ impl Engine {
     /// device's stack, whatever was there; most often one byte differs
     /// between them [measured: case:heapcalls#WinSaveBits;
     /// case:trapcost18, traced], and here the last bit always does.
-    fn compression(&self, (left, top): (i32, i32), width: i32, row_bytes: i32, lines: i32) -> Result<(i32, i32, Option<Vec<u8>>), Stop> {
-        let display = self.window(self.display)?;
-        let per_byte = 8 / display.depth;
+    fn compression(&self, from: &Window, (left, top): (i32, i32), width: i32, row_bytes: i32, lines: i32) -> Result<(i32, i32, Option<Vec<u8>>), Stop> {
+        let per_byte = 8 / from.depth;
         let mut above = vec![0u8; usize::try_from(row_bytes).unwrap_or(0)];
         let mut differing = 0i32;
         let mut packed = vec![0u8; 2];
@@ -1758,10 +1788,10 @@ impl Engine {
                 let mut byte = 0u8;
                 for pixel in 0..per_byte {
                     let x = index as i32 * per_byte + pixel;
-                    let value = if x < width { self.pixel(&display, left + x, top + y)? } else { 0 };
-                    byte = byte << display.depth | value;
+                    let value = if x < width { self.pixel(from, left + x, top + y)? } else { 0 };
+                    byte = byte << from.depth | value;
                 }
-                if index as i32 == row_bytes - 1 && width * display.depth % 16 != 0 {
+                if index as i32 == row_bytes - 1 && width * from.depth % 16 != 0 {
                     byte |= (y % 2) as u8;
                 }
                 if index % 8 == 0 {
@@ -1784,7 +1814,7 @@ impl Engine {
         Ok((lines, differing, Some(packed)))
     }
 
-    /// What saving bits from a point of the display costs the device in
+    /// What saving bits from a point of a window costs the device in
     /// clocks, and how many lines it keeps compressed and how many bytes
     /// of those differ, if it keeps them compressed.
     ///
@@ -1795,14 +1825,15 @@ impl Engine {
     /// up (`compression`); where it gives up, and from above the display or
     /// left of it, it keeps the bits as they are. Its clocks are read out
     /// (`save_clocks`).
-    fn save_cost(&self, saved: &Window, (left, top): (i32, i32), screen: i32) -> Result<Saving, Stop> {
+    fn save_cost(&self, saved: &Window, from: &Window, (left, top): (i32, i32)) -> Result<Saving, Stop> {
+        let screen = self.window(self.display)?.height;
         let mut save = save_clocks::Save {
-            left,
-            top,
+            left: left + from.origin.0,
+            top: top + from.origin.1,
             width: saved.width,
             height: saved.height,
             row_bytes: saved.row_bytes,
-            display_rows: self.window(self.display)?.row_bytes,
+            display_rows: from.row_bytes,
             screen,
             compressed: 0,
             differing: 0,
@@ -1811,9 +1842,11 @@ impl Engine {
         let mut packed = Vec::new();
         // Nor does it compress less than sixteen across [read out: Palm III
         // ROM 3.0 +$39B02; measured: case:savedbits#bitmap, 2 across].
-        if left >= 0 && top >= 0 && saved.width.min(screen - left) >= 16 {
-            let lines = ((top + saved.height).min(screen) - top).max(0);
-            let (compressed, differing, bytes) = self.compression((left, top), saved.width.min(screen - left), saved.row_bytes, lines)?;
+        // What the clip cuts on the left or above is the same to it.
+        let width = saved.width.min(from.clip.right - left);
+        if left >= from.clip.left && top >= from.clip.top && width >= 16 {
+            let lines = ((top + saved.height).min(from.clip.bottom) - top).max(0);
+            let (compressed, differing, bytes) = self.compression(from, (left, top), width, saved.row_bytes, lines)?;
             save.compressed = compressed;
             save.differing = differing;
             save.gave_up = bytes.is_none();
@@ -2062,10 +2095,11 @@ impl Engine {
     }
 
     /// `WinHandle WinSaveBits(const RectangleType *source, UInt16 *error)`:
-    /// a window off the screen with the display's bits in it.
+    /// a window off the screen with the draw window's bits in it [read out:
+    /// Palm III ROM 3.0 +$4AA18; measured: case:savezoo].
     pub(super) fn win_save_bits(&mut self) -> Answer {
         let (left, top, width, height) = self.plain_rectangle(self.arg32(0)?)?;
-        let handle = self.saved_bits([left, top, width, height])?;
+        let handle = self.saved_bits(0, [left, top, width, height])?;
         let error = self.arg32(4)?;
         if error != 0 {
             self.write16(error, 0)?;

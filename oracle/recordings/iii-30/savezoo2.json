@@ -1,0 +1,1174 @@
+{
+  "case": "savezoo2",
+  "caseHash": "sha256:7f4c787090b76e303386caad68aad7e00d89f2afdb88ccb9ed740096e13c51a2",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "0",
+          "function": "state",
+          "result": "40 27 10 49 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "0",
+          "function": "drawn",
+          "result": "50AE1329 633 93 22 159 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "ScrDriverNew.c:499 Invalid Params"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "1",
+          "function": "state",
+          "result": "0 0 160 160 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "1",
+          "function": "drawn",
+          "result": "547B8B57 5412 8 22 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "2",
+          "function": "state",
+          "result": "30 40 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "2",
+          "function": "drawn",
+          "result": "D4474267 5524 8 22 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "state",
+          "result": "12 40 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "3",
+          "function": "drawn",
+          "result": "C2DD2531 5698 8 22 159 159"
+        },
+        {
+          "args": "behind 3",
+          "function": "drawn",
+          "result": "15FE5AE7 856 0 24 44 75"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "state",
+          "result": "49 59 0 17 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "4",
+          "function": "drawn",
+          "result": "2DCE19A1 6484 8 13 159 159"
+        },
+        {
+          "args": "5",
+          "function": "state",
+          "result": "0 0 47 41 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "5",
+          "function": "drawn",
+          "result": "05115EAD 7129 8 10 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "6",
+          "function": "state",
+          "result": "5 75 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "6",
+          "function": "drawn",
+          "result": "881B7FCC 7155 8 10 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "7",
+          "function": "state",
+          "result": "0 24 0 14 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "7",
+          "function": "drawn",
+          "result": "E6CF1F89 7148 8 10 159 159"
+        },
+        {
+          "args": "behind 7",
+          "function": "drawn",
+          "result": "7338B3B1 361 14 8 44 43"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "8",
+          "function": "state",
+          "result": "0 0 47 41 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "8",
+          "function": "drawn",
+          "result": "CC1B52BF 7308 8 10 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "9",
+          "function": "state",
+          "result": "0 0 47 41 0 0 0 0 55AA55AA55AA55AA"
+        },
+        {
+          "args": "9",
+          "function": "drawn",
+          "result": "E28AEFCE 12818 8 10 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "ScrDriverNew.c:499 Invalid Params"
+        },
+        {
+          "args": "10",
+          "function": "state",
+          "result": "14 8 7 11 0 0 0 0 55AA55AA55AA55AA"
+        },
+        {
+          "args": "10",
+          "function": "drawn",
+          "result": "9A0E9838 12738 8 10 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "11",
+          "function": "state",
+          "result": "0 0 160 160 0 0 0 0 55AA55AA55AA55AA"
+        },
+        {
+          "args": "11",
+          "function": "drawn",
+          "result": "873F1DD0 10531 8 10 159 159"
+        },
+        {
+          "args": "behind 11",
+          "function": "drawn",
+          "result": "43F0FB73 779 17 8 45 68"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "12",
+          "function": "state",
+          "result": "25 40 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "12",
+          "function": "drawn",
+          "result": "5233F454 9081 8 10 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "13",
+          "function": "state",
+          "result": "0 0 160 160 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "13",
+          "function": "drawn",
+          "result": "BC085C38 8126 1 10 159 159"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "14",
+          "function": "state",
+          "result": "49 13 0 63 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "14",
+          "function": "drawn",
+          "result": "7839776C 1213 33 16 155 76"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "15",
+          "function": "state",
+          "result": "46 40 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "15",
+          "function": "drawn",
+          "result": "98900356 1751 33 15 155 76"
+        },
+        {
+          "args": "behind 15",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "ScrDriverNew.c:499 Invalid Params"
+        },
+        {
+          "args": "16",
+          "function": "state",
+          "result": "0 0 160 160 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "16",
+          "function": "drawn",
+          "result": "900FE764 2713 33 15 155 137"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "17",
+          "function": "state",
+          "result": "61 0 3 0 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "17",
+          "function": "drawn",
+          "result": "0504A2CD 4105 33 15 155 140"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "18",
+          "function": "state",
+          "result": "27 62 16 74 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "18",
+          "function": "drawn",
+          "result": "A3D7A7AC 4689 33 15 157 140"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "19",
+          "function": "state",
+          "result": "39 35 6 6 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "19",
+          "function": "drawn",
+          "result": "B6E472AA 6840 24 15 157 140"
+        },
+        {
+          "args": "behind 19",
+          "function": "drawn",
+          "result": "5308C0F7 1252 0 0 46 75"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "ScrDriverNew.c:499 Invalid Params"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "20",
+          "function": "state",
+          "result": "27 0 20 41 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "20",
+          "function": "drawn",
+          "result": "623A15D3 7974 24 15 157 144"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "21",
+          "function": "state",
+          "result": "20 28 20 13 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "21",
+          "function": "drawn",
+          "result": "D56C56D8 7968 24 15 157 144"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "22",
+          "function": "state",
+          "result": "101 69 59 91 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "22",
+          "function": "drawn",
+          "result": "F743DF0A 8084 24 15 157 152"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "23",
+          "function": "state",
+          "result": "0 0 28 39 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "23",
+          "function": "drawn",
+          "result": "14F5A3CF 8680 24 15 157 153"
+        },
+        {
+          "args": "behind 23",
+          "function": "drawn",
+          "result": "10C63EA1 1224 0 0 46 75"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "24",
+          "function": "state",
+          "result": "24 60 10 0 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "24",
+          "function": "drawn",
+          "result": "BE0A2D6D 8706 24 15 157 153"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "25",
+          "function": "state",
+          "result": "2 56 12 20 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "25",
+          "function": "drawn",
+          "result": "7FED8DB1 8745 24 15 157 153"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "ScrDriverNew.c:499 Invalid Params"
+        },
+        {
+          "args": "26",
+          "function": "state",
+          "result": "0 34 44 39 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "26",
+          "function": "drawn",
+          "result": "8E2251EB 8993 24 15 157 153"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "27",
+          "function": "state",
+          "result": "18 33 24 74 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "27",
+          "function": "drawn",
+          "result": "3E1BCA6D 9129 18 6 157 153"
+        },
+        {
+          "args": "behind 27",
+          "function": "drawn",
+          "result": "856A90D5 1232 0 0 46 75"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "28",
+          "function": "state",
+          "result": "0 0 5 0 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "28",
+          "function": "drawn",
+          "result": "5AB5729B 881 107 22 155 64"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "29",
+          "function": "state",
+          "result": "32 16 8 9 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "29",
+          "function": "drawn",
+          "result": "71932A63 6645 0 22 155 122"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "ScrDriverNew.c:499 Invalid Params"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "30",
+          "function": "state",
+          "result": "53 43 6 0 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "30",
+          "function": "drawn",
+          "result": "467CFBF1 6873 0 22 155 122"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "31",
+          "function": "state",
+          "result": "0 13 0 0 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "31",
+          "function": "drawn",
+          "result": "204EC732 7113 0 22 155 156"
+        },
+        {
+          "args": "behind 31",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "32",
+          "function": "state",
+          "result": "33 46 7 7 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "32",
+          "function": "drawn",
+          "result": "AC0D8ACC 7249 0 0 155 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "33",
+          "function": "state",
+          "result": "46 40 0 1 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "33",
+          "function": "drawn",
+          "result": "49BE1198 9965 0 0 155 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "34",
+          "function": "state",
+          "result": "49 35 0 17 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "34",
+          "function": "drawn",
+          "result": "FA652640 10021 0 0 155 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "35",
+          "function": "state",
+          "result": "24 20 26 10 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "35",
+          "function": "drawn",
+          "result": "B87F7206 9970 0 0 155 156"
+        },
+        {
+          "args": "behind 35",
+          "function": "drawn",
+          "result": "CF375583 117 24 20 46 29"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "36",
+          "function": "state",
+          "result": "59 71 28 29 0 0 0 0 AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "36",
+          "function": "drawn",
+          "result": "B87F7206 9970 0 0 155 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "37",
+          "function": "state",
+          "result": "46 40 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "37",
+          "function": "drawn",
+          "result": "3214BCBE 10356 0 0 155 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "38",
+          "function": "state",
+          "result": "24 40 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "38",
+          "function": "drawn",
+          "result": "54715D53 10334 0 0 159 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "39",
+          "function": "state",
+          "result": "49 43 1 29 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "39",
+          "function": "drawn",
+          "result": "E916F7DF 10331 0 0 159 156"
+        },
+        {
+          "args": "behind 39",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "40",
+          "function": "state",
+          "result": "31 25 6 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "40",
+          "function": "drawn",
+          "result": "E916F7DF 10331 0 0 159 156"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "WinRestoreBits",
+          "result": "0"
+        },
+        {
+          "args": "41",
+          "function": "state",
+          "result": "49 75 0 1 0 0 0 0 AA55AA55AA55AA55"
+        },
+        {
+          "args": "41",
+          "function": "drawn",
+          "result": "09632B5B 9950 0 0 159 156"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

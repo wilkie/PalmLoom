@@ -3400,10 +3400,15 @@ impl Engine {
         items: &[CategoryItem],
         (uneditable, current, category_at, name_at): (usize, u16, u32, u32),
     ) -> Answer {
+        let before = self.read16(list + 18)?;
         let chosen = self.popup_list(list)?;
         // None chosen, a tap away from the list: all left as it was, the
-        // list let go of [measured: case:memocatedit#closed].
-        let Some(chosen) = chosen else {
+        // list let go of [measured: case:memocatedit#closed]; and so where
+        // it is the one selected already, its name not given either [read
+        // out: Palm III ROM 3.0 +$32694; measured: case:catzoo2#1].
+        let Some(chosen) =
+            chosen.filter(|&chosen| chosen != before || items[usize::from(chosen)].1.is_none())
+        else {
             self.write32(list + 12, 0)?;
             self.free(chunk, "CategoryFreeList")?;
             self.cpu.registers.d[0] = 0;

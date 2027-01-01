@@ -643,13 +643,21 @@ impl Engine {
     /// [measured: case:menus#away, case:menus#Options, case:menus#About].
     pub(super) fn pen_into_window(&mut self, (x, y): (i16, i16)) -> Answer {
         let active = self.events.active;
-        if active == 0 {
-            return Ok(());
-        }
         let inside = |[left, top, width, height]: [i32; 4]| {
             let (x, y) = (i32::from(x), i32::from(y));
             x >= left && x < left + width && y >= top && y < top + height
         };
+        // With none active, as after a list popped up before any event, the
+        // one under the pen is made it, an enter alone [read out: Palm III
+        // ROM 3.0 +$32E76; measured: case:latezoo#0 popup].
+        if active == 0 {
+            if let Some(under) = self.window_under(inside)? {
+                let (left, top) = self.draw_origin()?;
+                let point = (x - left, y - top);
+                self.change_window(0, under, Some([point, point]));
+            }
+            return Ok(());
+        }
         let (bounds, _) = self.window_rectangles(active)?;
         // A modal window stays active, and the pen's events are its, its
         // point outside it [measured: case:mailreplyoutside#above, Mail's
@@ -2444,21 +2452,23 @@ impl Engine {
         self.next_coming().is_some()
     }
 
-    /// The tap or the keys asked for that come first: which, and when.
+    /// The tap or the keys asked for that come first: which, and when. To
+    /// a loop come late to both, the keys and buttons before any tap [read
+    /// out: Palm III ROM 3.0 +$16906; measured: case:latezoo#0 popup,
+    /// case:latezoo2#7 alert].
     pub(super) fn next_coming(&self) -> Option<(usize, u32)> {
+        let now = self.events.ticks;
         self.events
             .later
             .iter()
             .enumerate()
             .filter_map(|(index, later)| match later {
-                Later::Tap { at, .. }
-                | Later::Keys { at, .. }
-                | Later::Stroke { at, .. }
-                | Later::Button { at, .. }
-                | Later::Key { at, .. } => Some((index, *at)),
+                Later::Tap { at, .. } | Later::Stroke { at, .. } => Some((true, *at, index)),
+                Later::Keys { at, .. } | Later::Button { at, .. } | Later::Key { at, .. } => Some((*at > now, *at, index)),
                 Later::Picture { .. } => None,
             })
-            .min_by_key(|&(index, at)| (at, index))
+            .min()
+            .map(|(_, at, index)| (index, at))
     }
 
     /// When the first of what is asked for that ends a wait comes: any
