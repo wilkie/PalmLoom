@@ -2923,6 +2923,18 @@ a `frmUpdateEvent` straight to its handler, the clip what was covered, and
 `KeyCurrentState` tells it (`keyhard`); `FrmDoDialog` with a table whose rows
 the program draws or loads (`dlgtable`) agreed as it was.
 
+Every program of the corpus played at random sixteen times more, in PalmLoom
+alone: seven stopped it. Five of those sessions, recorded, agree now
+(`corpus/5x5stop`, `appmanstop`, `databasestop`, `directlistop`,
+`tgtelnetstop`). A search for a database that finds none leaves the card and
+the ID nought, which AppMan goes by; `DmSetDatabaseInfo` refuses a name taken,
+empty or too long, and leaves a database of the ROM's as it was (`setinfo`);
+an odd handle is the processor's address error, "Fatal Exception". The Net
+library opens, counts how often, and with no interface up finds no host by
+name, connects to none and sends nothing, each its own error (`netlibopen`).
+Not done: the Network panel's Connect, which wants the PPP interface's
+settings kept; PilHack, which shows low memory.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

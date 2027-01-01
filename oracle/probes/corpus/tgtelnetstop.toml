@@ -1,0 +1,173 @@
+about = "TG Telnet: tapped and typed at, where PalmLoom stopped"
+program = "game-tgtelnet"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [80, 4]
+
+[[timeline]]
+at = 2.60
+tap = [64, 139]
+
+[[timeline]]
+at = 3.60
+tap = [52, 110]
+
+[[timeline]]
+at = 4.40
+picture = "p0"
+
+[[timeline]]
+at = 4.75
+tap = [54, 85]
+
+[[timeline]]
+at = 5.75
+tap = [23, 150]
+
+[[timeline]]
+at = 6.35
+tap = [104, 150]
+
+[[timeline]]
+at = 7.15
+picture = "p1"
+
+[[timeline]]
+at = 7.50
+button = "down"
+
+[[timeline]]
+at = 8.25
+tap = [23, 150]
+
+[[timeline]]
+at = 9.25
+tap = [77, 109]
+
+[[timeline]]
+at = 10.45
+picture = "p2"
+
+[[timeline]]
+at = 10.80
+tap = [80, 151]
+
+[[timeline]]
+at = 11.55
+tap = [80, 4]
+
+[[timeline]]
+at = 12.55
+tap = [23, 150]
+
+[[timeline]]
+at = 13.35
+picture = "p3"
+
+[[timeline]]
+at = 13.70
+button = "down"
+
+[[timeline]]
+at = 14.45
+tap = [14, 206]
+
+[[timeline]]
+at = 15.35
+tap = [45, 6]
+
+[[timeline]]
+at = 16.05
+tap = [81, 53]
+
+[[timeline]]
+at = 17.05
+tap = [80, 4]
+
+[[timeline]]
+at = 18.00
+picture = "p4"
+
+[[timeline]]
+at = 18.35
+tap = [79, 143]
+
+[[timeline]]
+at = 18.95
+tap = [80, 4]
+
+[[timeline]]
+at = 19.70
+tap = [14, 206]
+
+[[timeline]]
+at = 20.60
+tap = [75, 6]
+
+[[timeline]]
+at = 21.30
+tap = [81, 20]
+
+[[timeline]]
+at = 22.50
+picture = "p5"
+
+[[timeline]]
+at = 22.85
+keys = "12"
+
+[[timeline]]
+at = 23.45
+tap = [80, 143]
+
+[[timeline]]
+at = 24.45
+tap = [56, 90]
+
+[[timeline]]
+at = 25.40
+picture = "p6"
+
+[[timeline]]
+at = 25.75
+tap = [98, 52]
+
+[[timeline]]
+at = 26.50
+tap = [24, 151]
+
+[[timeline]]
+at = 27.50
+button = "up"
+
+[[timeline]]
+at = 28.45
+picture = "p7"
+
+[[timeline]]
+at = 28.80
+tap = [14, 206]
+
+[[timeline]]
+at = 29.70
+tap = [15, 6]
+
+[[timeline]]
+at = 30.40
+tap = [20, 20]
+
+[[timeline]]
+at = 31.40
+keys = "a"
+
+[[timeline]]
+at = 32.00
+button = "down"
+
+[[timeline]]
+at = 32.65
+picture = "p8"

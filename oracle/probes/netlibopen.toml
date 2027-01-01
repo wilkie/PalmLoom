@@ -1,0 +1,3 @@
+about = "The Net library opened and closed by a program with nothing set up: errors, the open count, ticks and the screen"
+configurations = ["iii-30"]
+timeout = 400

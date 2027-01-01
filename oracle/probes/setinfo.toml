@@ -1,0 +1,3 @@
+about = "DmSetDatabaseInfo of names taken, empty and too long, and of a database in the ROM; a search that finds nothing; a handle with its top bit set"
+configurations = ["iii-30"]
+timeout = 300

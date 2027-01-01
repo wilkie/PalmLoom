@@ -1,0 +1,165 @@
+about = "Starter: tapped and typed at, where PalmLoom stopped"
+program = "game-database"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [24, 151]
+
+[[timeline]]
+at = 2.35
+tap = [98, 21]
+
+[[timeline]]
+at = 3.10
+keys = "."
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [138, 33]
+
+[[timeline]]
+at = 5.00
+tap = [40, 84]
+
+[[timeline]]
+at = 6.00
+tap = [98, 74]
+
+[[timeline]]
+at = 7.20
+picture = "p1"
+
+[[timeline]]
+at = 7.55
+tap = [139, 151]
+
+[[timeline]]
+at = 8.30
+tap = [130, 147]
+
+[[timeline]]
+at = 9.30
+tap = [108, 95]
+
+[[timeline]]
+at = 10.25
+picture = "p2"
+
+[[timeline]]
+at = 10.60
+tap = [45, 122]
+
+[[timeline]]
+at = 11.60
+tap = [134, 117]
+
+[[timeline]]
+at = 12.20
+tap = [14, 153]
+
+[[timeline]]
+at = 13.00
+picture = "p3"
+
+[[timeline]]
+at = 13.35
+tap = [53, 34]
+
+[[timeline]]
+at = 14.10
+tap = [124, 37]
+
+[[timeline]]
+at = 15.10
+button = "up"
+
+[[timeline]]
+at = 15.95
+picture = "p4"
+
+[[timeline]]
+at = 16.40
+tap = [118, 107]
+
+[[timeline]]
+at = 17.00
+tap = [89, 122]
+
+[[timeline]]
+at = 17.75
+tap = [118, 107]
+
+[[timeline]]
+at = 18.95
+picture = "p5"
+
+[[timeline]]
+at = 19.30
+tap = [44, 31]
+
+[[timeline]]
+at = 20.05
+button = "up"
+
+[[timeline]]
+at = 20.80
+button = "up"
+
+[[timeline]]
+at = 21.75
+picture = "p6"
+
+[[timeline]]
+at = 22.10
+tap = [14, 206]
+
+[[timeline]]
+at = 23.00
+tap = [75, 6]
+
+[[timeline]]
+at = 23.70
+tap = [51, 31]
+
+[[timeline]]
+at = 24.70
+keys = "a"
+
+[[timeline]]
+at = 25.30
+tap = [14, 206]
+
+[[timeline]]
+at = 26.20
+tap = [75, 6]
+
+[[timeline]]
+at = 26.90
+tap = [51, 20]
+
+[[timeline]]
+at = 28.10
+picture = "p7"
+
+[[timeline]]
+at = 28.45
+tap = [35, 95]
+
+[[timeline]]
+at = 29.20
+tap = [35, 95]
+
+[[timeline]]
+at = 29.80
+tap = [80, 151]
+
+[[timeline]]
+at = 30.60
+picture = "p8"

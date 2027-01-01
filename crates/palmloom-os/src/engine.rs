@@ -161,6 +161,13 @@ type Switch = (u32, u16, u32);
 fn routine(selector: u16) -> u32 {
     ROUTINES + u32::from(selector - traps::SYSTEM_BASE) * 2
 }
+/// `netErrNotOpen`, and the PPP interface's as it is brought up, nothing
+/// set up.
+const NET_NOT_OPEN: u16 = 0x1202;
+const NET_NOT_UP: u16 = 0x120C;
+/// The Net library's interfaces, by creator.
+const PPP: u32 = u32::from_be_bytes(*b"ppp_");
+const LOOPBACK: u32 = u32::from_be_bytes(*b"loop");
 /// `TRAP #15`'s vector.
 const VECTOR_TRAP_15: u32 = 47 * 4;
 /// What the other vectors hold, those that are not nought or the system's
@@ -310,6 +317,9 @@ pub struct Engine {
     char_sort: Option<u32>,
     /// Where the silkscreen's buttons are, once asked for.
     pen_buttons: Option<u32>,
+    /// How many times the Net library is open, and whether its one socket
+    /// is.
+    net_open: (u16, bool),
     /// The hard keys that make key events, `KeySetMask`'s.
     key_mask: u8,
     /// The buttons down as the Key Manager's globals last had them.
@@ -436,6 +446,7 @@ impl Engine {
             char_caseless: None,
             char_sort: None,
             pen_buttons: None,
+            net_open: (0, false),
             key_mask: u8::MAX,
             keys_kept: 0,
             graffiti: [false; 3],
@@ -2226,31 +2237,168 @@ impl Engine {
         Ok(())
     }
 
-    /// The Net library's trap. It is never opened here: `NetLibOpenCount`,
-    /// no error and the count nought; `NetLibOpenIfCloseWait`,
-    /// `netErrNotOpen`, and the count still nought [measured:
-    /// case:netopen, as the Network panel asks on launch]. What the panel
-    /// sets on leaving, `NetLibSettingSet` of 0, 1, 2 and 9,
-    /// `NetLibIFSettingSet` of its settings of the PPP interface and
+    /// The Net library's sockets and hosts, no interface up: a socket
+    /// opens, sends nothing and connects to nothing, each its error, reads
+    /// nothing, no error, and closes; a host is not found by name, but is
+    /// by its four numbers, no fewer and nothing about them. None of it
+    /// waits [measured: case:netlibopen; case:corpus/tgtelnetstop].
+    fn net_socket_trap(&mut self, selector: u16) -> Answer {
+        const SOCKET_OPEN: u16 = 0xA807;
+        const SOCKET_CLOSE: u16 = 0xA808;
+        const CONNECT: u16 = 0xA80C;
+        const SEND: u16 = 0xA811;
+        const RECEIVE: u16 = 0xA813;
+        const HOST_BY_NAME: u16 = 0xA81B;
+        const NOT_CONNECTED: u16 = 0x120B;
+        const NO_HOST: u16 = 0x1250;
+        const FAILED: u32 = 0xFFFF;
+        let (count, socket) = self.net_open;
+        let refused = || fault(format!("the Net library's trap {selector:04X}: not measured"));
+        let ours = !matches!(selector, SOCKET_OPEN | HOST_BY_NAME);
+        if ours && !(socket && self.arg16(2)? == 1) {
+            return refused();
+        }
+        let (error, at, answer) = match selector {
+            SOCKET_OPEN if count == 0 => (NET_NOT_OPEN, 12, FAILED),
+            SOCKET_OPEN if !socket => {
+                self.net_open.1 = true;
+                (0, 12, 1)
+            }
+            SOCKET_CLOSE => {
+                self.net_open.1 = false;
+                (0, 8, 0)
+            }
+            CONNECT => (NET_NOT_UP, 14, FAILED),
+            SEND => (NOT_CONNECTED, 22, FAILED),
+            RECEIVE => (0, 24, 0),
+            HOST_BY_NAME => {
+                let name = self.string(self.arg32(2)?)?;
+                let address = std::str::from_utf8(&name).ok().and_then(|text| text.parse::<std::net::Ipv4Addr>().ok());
+                let (error, host) = match address {
+                    _ if count == 0 => (NET_NOT_OPEN, 0),
+                    Some(address) => (0, self.net_host_told(&name, address.octets())?),
+                    None => (NO_HOST, 0),
+                };
+                self.cpu.registers.a[0] = host;
+                (error, 14, host)
+            }
+            _ => return refused(),
+        };
+        self.write16(self.arg32(at)?, error)?;
+        self.cpu.registers.d[0] = answer;
+        Ok(())
+    }
+
+    /// A host's `NetHostInfoBufType` filled, of an address by its numbers:
+    /// the `NetHostInfoType`, its name, the list of its aliases, the name
+    /// again the only one, and the list of its addresses, that one; the
+    /// rest left as it was [measured: case:netlibopen#first].
+    fn net_host_told(&mut self, name: &[u8], address: [u8; 4]) -> Result<u32, Stop> {
+        const INTERNET: u16 = 2;
+        let host = self.arg32(6)?;
+        let [named, aliases, alias, addresses, at] = [16, 272, 280, 536, 552].map(|offset| host + offset);
+        let text = [name, &[0]].concat();
+        for (to, value) in [(0, named), (4, aliases), (12, addresses), (272, alias), (276, 0), (536, at), (540, 0)] {
+            self.write32(host + to, value)?;
+        }
+        self.write16(host + 8, INTERNET)?;
+        self.write16(host + 10, address.len() as u16)?;
+        self.write(named, &text)?;
+        self.write(alias, &text)?;
+        self.write(at, &address)?;
+        Ok(host)
+    }
+
+    /// `NetLibIFSettingSet`, as told of `net_library_trap`.
+    fn net_interface_setting(&mut self) -> Answer {
+        const NO_INTERFACE: u32 = 0x121C;
+        /// The loopback's, of the PPP interface's baud.
+        const NO_SETTING: u32 = 0x1218;
+        const WRONG_LENGTH: u32 = 0x121E;
+        let (interface, instance, setting) = (self.arg32(2)?, self.arg16(6)?, self.arg16(8)?);
+        if !matches!(interface, 0 | PPP | LOOPBACK) && instance == 0 {
+            self.cpu.registers.d[0] = NO_INTERFACE;
+            return Ok(());
+        }
+        let length = self.arg16(14)?;
+        let wrong = match setting {
+            0x11 | 0x12 | 0x1C => length != 1,
+            0x17 => length != 4,
+            0x1D => length == 4,
+            _ => false,
+        };
+        if interface == LOOPBACK && setting == 0x1C {
+            self.cpu.registers.d[0] = NO_SETTING;
+            return Ok(());
+        }
+        if interface != LOOPBACK && wrong {
+            self.cpu.registers.d[0] = WRONG_LENGTH;
+            return Ok(());
+        }
+        if !matches!(interface, 0 | PPP) || instance != 0 || !matches!(setting, 0 | 0x0C | 0x0D | 0x10 | 0x11 | 0x12 | 0x17 | 0x1C | 0x23 | 0x1004) {
+            return fault(format!("NetLibIFSettingSet of {interface:08x} {instance} {setting:04x}: not measured"));
+        }
+        self.cpu.registers.d[0] = 0;
+        Ok(())
+    }
+
+    /// The Net library's trap. `NetLibOpenCount`, no error and how many
+    /// times it is open; `NetLibOpenIfCloseWait`, `netErrNotOpen` where it
+    /// is not, for closed it is closed, no wait kept [measured:
+    /// case:netopen, as the Network panel asks on launch;
+    /// case:netlibopen#opened again].
+    ///
+    /// `NetLibOpen` opens it, no error, though the PPP interface, nothing
+    /// being set up, answers 0x120C; again, one more, and
+    /// `netErrAlreadyOpen`, no interface's error. `NetLibClose`, at once
+    /// or not, one less: `netErrStillOpen` till the last [measured:
+    /// case:netlibopen; case:corpus/directlistop, its error told].
+    ///
+    /// What the panel sets on leaving, `NetLibSettingSet` of 0, 1, 2 and
+    /// 9, `NetLibIFSettingSet` of its settings of the PPP interface and
     /// `NetLibIFAttach` of it and the loopback, each no error [measured:
-    /// case:netsettings]. The reference keeps them in Net Prefs, five
-    /// records; PalmLoom keeps nothing of them (`oracle/gaps.toml`). The
-    /// rest are not measured.
+    /// case:netsettings]; an interface of no creator is the first, the PPP
+    /// one, one not attached refused, and a setting of a wrong length too
+    /// [measured: case:netlibopen#none 1C]. The reference keeps them in
+    /// Net Prefs, five records; PalmLoom keeps nothing of them
+    /// (`oracle/gaps.toml`). The rest are not measured.
     fn net_library_trap(&mut self, selector: u16) -> Answer {
+        const OPEN: u16 = 0xA801;
+        const CLOSE: u16 = 0xA802;
         const OPEN_COUNT: u16 = 0xA82E;
         const OPEN_IF_CLOSE_WAIT: u16 = 0xA831;
-        const NOT_OPEN: u32 = 0x1202;
+        const ALREADY_OPEN: u32 = 0x1201;
+        const NOT_OPEN: u32 = NET_NOT_OPEN as u32;
+        const STILL_OPEN: u32 = 0x1203;
         const SETTING_SET: u16 = 0xA81D;
         const IF_ATTACH: u16 = 0xA81E;
         const IF_SETTING_SET: u16 = 0xA822;
-        const PPP: u32 = u32::from_be_bytes(*b"ppp_");
-        const LOOPBACK: u32 = u32::from_be_bytes(*b"loop");
+        let (count, socket) = self.net_open;
         match selector {
             OPEN_COUNT => {
-                self.write16(self.arg32(2)?, 0)?;
+                self.write16(self.arg32(2)?, count)?;
                 self.cpu.registers.d[0] = 0;
             }
-            OPEN_IF_CLOSE_WAIT => self.cpu.registers.d[0] = NOT_OPEN,
+            OPEN_IF_CLOSE_WAIT if count == 0 => self.cpu.registers.d[0] = NOT_OPEN,
+            OPEN => {
+                let first = count == 0;
+                self.write16(self.arg32(2)?, if first { NET_NOT_UP } else { 0 })?;
+                self.net_open.0 = count + 1;
+                // Its task made, and the interface tried (DirectLink's two
+                // and tgtelnet's, traced: 2,265,000 to 2,345,000 clocks).
+                self.cpu.cycles += if first { 2_330_000 } else { 0 };
+                self.cpu.registers.d[0] = if first { 0 } else { ALREADY_OPEN };
+            }
+            CLOSE => {
+                // (DirectLink's two, traced.)
+                self.cpu.cycles += if count == 1 { 830_000 } else { 0 };
+                self.net_open = (count.saturating_sub(1), socket && count > 1);
+                self.cpu.registers.d[0] = match count {
+                    0 => NOT_OPEN,
+                    1 => 0,
+                    _ => STILL_OPEN,
+                };
+            }
             SETTING_SET => {
                 let setting = self.arg16(2)?;
                 if !matches!(setting, 0 | 1 | 2 | 9) {
@@ -2258,13 +2406,7 @@ impl Engine {
                 }
                 self.cpu.registers.d[0] = 0;
             }
-            IF_SETTING_SET => {
-                let (interface, instance, setting) = (self.arg32(2)?, self.arg16(6)?, self.arg16(8)?);
-                if interface != PPP || instance != 0 || !matches!(setting, 0 | 0x0C | 0x0D | 0x10 | 0x11 | 0x12 | 0x1C | 0x23 | 0x1004) {
-                    return fault(format!("NetLibIFSettingSet of {interface:08x} {instance} {setting:04x}: not measured"));
-                }
-                self.cpu.registers.d[0] = 0;
-            }
+            IF_SETTING_SET => return self.net_interface_setting(),
             IF_ATTACH => {
                 let (interface, instance) = (self.arg32(2)?, self.arg16(6)?);
                 if !matches!(interface, PPP | LOOPBACK) || instance != 0 {
@@ -2272,7 +2414,7 @@ impl Engine {
                 }
                 self.cpu.registers.d[0] = 0;
             }
-            _ => return fault(format!("the Net library's trap {selector:04X}: not measured")),
+            _ => return self.net_socket_trap(selector),
         }
         Ok(())
     }

@@ -1,0 +1,784 @@
+{
+  "case": "netlibopen",
+  "caseHash": "sha256:3e1d3b7b9a8cacf340f235d9b4815797cc4a107a6b9873f4b0e0d09a0b0c3148",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "none 1C",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "none 1C short",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "ppp 1C",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "other 1C",
+          "function": "face",
+          "result": "4636"
+        },
+        {
+          "args": "none 1D",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "none 1C 1",
+          "function": "face",
+          "result": "0"
+        },
+        {
+          "args": "none 1C 32",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "none 12",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "none 11",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "none 0D",
+          "function": "face",
+          "result": "0"
+        },
+        {
+          "args": "loop 1C",
+          "function": "face",
+          "result": "4632"
+        },
+        {
+          "args": "none 17",
+          "function": "face",
+          "result": "0"
+        },
+        {
+          "args": "none 17 short",
+          "function": "face",
+          "result": "4638"
+        },
+        {
+          "args": "closed library",
+          "function": "host",
+          "result": "4610 0 0 0"
+        },
+        {
+          "args": "closed library",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "closed library",
+          "function": "host by number",
+          "result": "4610 0 0 0"
+        },
+        {
+          "args": "closed library",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "closed library",
+          "function": "socket",
+          "result": "4610"
+        },
+        {
+          "args": "its number",
+          "function": "socket",
+          "result": "-1"
+        },
+        {
+          "args": "never open",
+          "function": "close",
+          "result": "4610 0 0 0"
+        },
+        {
+          "args": "never open",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "open",
+          "result": "0 4620 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "first",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "first",
+          "function": "host",
+          "result": "4688 0 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "host by number",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "host told",
+          "result": "0 16 10.0.0.1 272 1 2 4 536 552 0A000001 0"
+        },
+        {
+          "args": "first",
+          "function": "host bytes",
+          "result": "0-25 272-289 536-544 552-556 "
+        },
+        {
+          "args": "first",
+          "function": "socket",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "send",
+          "result": "4619 65535 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "receive",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "connect",
+          "result": "4620 65535 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "socket closed",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "first",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "12",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "10.1",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "10.1.2",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "300.1.1.1",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "1.2.3.4.",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "1.2.3.4.5",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": ".1.2.3",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "1..2.3",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "1.2.3.4x",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "010.0x10.1.2",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "4294967295",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "0.0.0.0",
+          "function": "odd",
+          "result": "0 00000000 0.0.0.0"
+        },
+        {
+          "args": "255.255.255.255",
+          "function": "odd",
+          "result": "0 FFFFFFFF 255.255.255.255"
+        },
+        {
+          "args": " 1.2.3.4",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "localhost",
+          "function": "odd",
+          "result": "4688"
+        },
+        {
+          "args": "second",
+          "function": "open",
+          "result": "4609 0 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "second",
+          "function": "host",
+          "result": "4688 0 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "host by number",
+          "result": "0 1 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "host told",
+          "result": "0 16 10.0.0.1 272 1 2 4 536 552 0A000001 0"
+        },
+        {
+          "args": "second",
+          "function": "host bytes",
+          "result": "0-25 272-289 536-544 552-556 "
+        },
+        {
+          "args": "second",
+          "function": "socket",
+          "result": "0 1 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "send",
+          "result": "4619 65535 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "receive",
+          "result": "0 0 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "connect",
+          "result": "4620 65535 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "second",
+          "function": "socket closed",
+          "result": "0 0 0 2"
+        },
+        {
+          "args": "second",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "once",
+          "function": "close",
+          "result": "4611 0 0 1"
+        },
+        {
+          "args": "once",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "twice",
+          "function": "close",
+          "result": "0 0 0 0"
+        },
+        {
+          "args": "twice",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "thrice",
+          "function": "close",
+          "result": "4610 0 0 0"
+        },
+        {
+          "args": "thrice",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "open",
+          "result": "0 4620 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "again",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "again",
+          "function": "host",
+          "result": "4688 0 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "host by number",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "host told",
+          "result": "0 16 10.0.0.1 272 1 2 4 536 552 0A000001 0"
+        },
+        {
+          "args": "again",
+          "function": "host bytes",
+          "result": "0-25 272-289 536-544 552-556 "
+        },
+        {
+          "args": "again",
+          "function": "socket",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "send",
+          "result": "4619 65535 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "receive",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "connect",
+          "result": "4620 65535 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "socket closed",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "again",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "at once",
+          "function": "close",
+          "result": "0 0 0 0"
+        },
+        {
+          "args": "at once",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "for a wait",
+          "function": "open",
+          "result": "0 4620 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "for a wait",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "for a wait",
+          "function": "host",
+          "result": "4688 0 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "for a wait",
+          "function": "host by number",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "for a wait",
+          "function": "host told",
+          "result": "0 16 10.0.0.1 272 1 2 4 536 552 0A000001 0"
+        },
+        {
+          "args": "for a wait",
+          "function": "host bytes",
+          "result": "0-25 272-289 536-544 552-556 "
+        },
+        {
+          "args": "for a wait",
+          "function": "socket",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "for a wait",
+          "function": "send",
+          "result": "4619 65535 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "for a wait",
+          "function": "receive",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "for a wait",
+          "function": "connect",
+          "result": "4620 65535 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "for a wait",
+          "function": "socket closed",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "for a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "with a wait",
+          "function": "close",
+          "result": "0 0 0 0"
+        },
+        {
+          "args": "with a wait",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "opened again",
+          "function": "wait",
+          "result": "4610"
+        },
+        {
+          "args": "again with a wait",
+          "function": "close",
+          "result": "4610 0 0 0"
+        },
+        {
+          "args": "again with a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "later",
+          "function": "count",
+          "result": "0 0 0 0"
+        },
+        {
+          "args": "later",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "after a wait",
+          "function": "open",
+          "result": "0 4620 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "2"
+        },
+        {
+          "args": "after a wait",
+          "function": "drawn",
+          "result": "CB7B98A6 0"
+        },
+        {
+          "args": "after a wait",
+          "function": "host",
+          "result": "4688 0 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "after a wait",
+          "function": "host by number",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "after a wait",
+          "function": "host told",
+          "result": "0 16 10.0.0.1 272 1 2 4 536 552 0A000001 0"
+        },
+        {
+          "args": "after a wait",
+          "function": "host bytes",
+          "result": "0-25 272-289 536-544 552-556 "
+        },
+        {
+          "args": "after a wait",
+          "function": "socket",
+          "result": "0 1 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "after a wait",
+          "function": "send",
+          "result": "4619 65535 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "after a wait",
+          "function": "receive",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "after a wait",
+          "function": "connect",
+          "result": "4620 65535 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "after a wait",
+          "function": "socket closed",
+          "result": "0 0 0 1"
+        },
+        {
+          "args": "after a wait",
+          "function": "ticks",
+          "result": "0"
+        },
+        {
+          "args": "the last",
+          "function": "close",
+          "result": "0 0 0 0"
+        },
+        {
+          "args": "the last",
+          "function": "ticks",
+          "result": "1"
+        },
+        {
+          "args": "closed",
+          "function": "wait",
+          "result": "4610"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

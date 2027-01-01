@@ -2802,6 +2802,10 @@ impl Engine {
             self.cpu.cycles += self.search_clocks(to, any) as u64;
         }
         let Some((index, id)) = found else {
+            // The card and the ID nought then [read out: +$E9F4; measured:
+            // case:setinfo#nothing; case:corpus/appmanstop goes by them].
+            self.out16(card, 0)?;
+            self.out32(id_at, 0)?;
             return self.dm_error(ERR_CANT_FIND);
         };
         self.write32(state, index as u32 + 1)?;
@@ -2905,6 +2909,24 @@ impl Engine {
             0 => None,
             at => Some(self.string(at)?),
         };
+        // A name empty or past 31 characters refused, and one a database
+        // in RAM has, this one too, nothing set then [read out: Palm III ROM 3.0
+        // +$EC84 to +$ECBC; measured: case:setinfo].
+        if let Some(name) = &name {
+            if name.is_empty() || name.len() >= NAME {
+                return self.answer_number(ERR_INVALID_NAME as i32);
+            }
+            if self.dm.databases.iter().any(|database| database.name == *name)
+                || self.default_database(|header| header.name == *name)?.is_some()
+            {
+                return self.answer_number(ERR_ALREADY_EXISTS as i32);
+            }
+        }
+        // A database of the ROM's: written to, and as it was [measured:
+        // case:setinfo#rom words, case:corpus/databasestop].
+        if self.rom_database(id).is_some() {
+            return self.dm_error(0);
+        }
         let word = |engine: &Self, offset: u32| -> Result<Option<u16>, Stop> {
             match engine.arg32(offset)? {
                 0 => Ok(None),

@@ -1,0 +1,117 @@
+about = "5x5: tapped and typed at, where PalmLoom stopped"
+program = "game-5x5"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [15, 76]
+
+[[timeline]]
+at = 2.35
+button = "down"
+
+[[timeline]]
+at = 3.40
+tap = [115, 155]
+
+[[timeline]]
+at = 4.20
+picture = "p0"
+
+[[timeline]]
+at = 4.55
+button = "up"
+
+[[timeline]]
+at = 5.60
+tap = [24, 151]
+
+[[timeline]]
+at = 6.20
+tap = [15, 56]
+
+[[timeline]]
+at = 7.40
+picture = "p1"
+
+[[timeline]]
+at = 7.75
+tap = [15, 36]
+
+[[timeline]]
+at = 8.35
+button = "up"
+
+[[timeline]]
+at = 8.80
+button = "down"
+
+[[timeline]]
+at = 10.05
+picture = "p2"
+
+[[timeline]]
+at = 10.40
+button = "up"
+
+[[timeline]]
+at = 11.15
+keys = "q"
+
+[[timeline]]
+at = 11.75
+tap = [16, 151]
+
+[[timeline]]
+at = 12.70
+picture = "p3"
+
+[[timeline]]
+at = 13.05
+button = "down"
+
+[[timeline]]
+at = 14.10
+tap = [15, 36]
+
+[[timeline]]
+at = 14.85
+button = "down"
+
+[[timeline]]
+at = 15.50
+picture = "p4"
+
+[[timeline]]
+at = 15.85
+tap = [155, 111]
+
+[[timeline]]
+at = 16.60
+tap = [15, 36]
+
+[[timeline]]
+at = 17.60
+tap = [16, 151]
+
+[[timeline]]
+at = 18.80
+picture = "p5"
+
+[[timeline]]
+at = 19.15
+button = "up"
+
+[[timeline]]
+at = 20.20
+button = "down"
+
+[[timeline]]
+at = 20.65
+button = "up"
+
+[[timeline]]
+at = 21.60
+picture = "p6"

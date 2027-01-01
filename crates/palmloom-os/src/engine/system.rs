@@ -1654,7 +1654,8 @@ impl Engine {
     pub(super) fn sys_ui_app_switch(&mut self) -> Answer {
         let card = self.arg16(0)?;
         if card != 0 {
-            return fault(format!("SysUIAppSwitch on card {card}: there is one card"));
+            // [read out: Palm III ROM 3.0 +$709E to +$70BA]
+            return Err(Stop::Fatal { file: "SystemMgr.c", line: 2321, message: "Invalid card" });
         }
         let (id, command, block) = (self.arg32(2)?, self.arg16(6)?, self.arg32(8)?);
         let known = self.rom_database(id).is_some() && (self.installed || block == 0);

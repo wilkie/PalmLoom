@@ -461,6 +461,14 @@ impl Engine {
         if handle == 0 {
             return Err(Stop::Fatal { file: "MemoryMgrNew.c", line: 3970, message: "Invalid handle" });
         }
+        // Its top bit not looked at; an odd one the processor's address
+        // error [read out: Palm III ROM 3.0 +$B1CA; measured:
+        // case:setinfo#top bit, case:corpus/5x5stop].
+        if handle & 1 != 0 {
+            return Err(Stop::Fatal { file: "", line: 0, message: "Fatal Exception" });
+        }
+        let other = handle ^ 0x8000_0000;
+        let handle = if self.heaps.iter().any(|heap| heap.is_handle(other)) { other } else { handle };
         if !self.heaps.iter().any(|heap| heap.is_handle(handle)) {
             return fault(format!("{asked} of {handle:08x}, which is no handle"));
         }
